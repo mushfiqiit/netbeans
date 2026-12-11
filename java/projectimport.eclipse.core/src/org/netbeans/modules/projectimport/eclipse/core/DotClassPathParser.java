@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.projectimport.eclipse.core.spi.DotClassPathEntry;
 import org.openide.util.Utilities;
 import org.openide.xml.XMLUtil;
@@ -133,6 +134,7 @@ final class DotClassPathParser {
         return new DotClassPath(new ArrayList<DotClassPathEntry>(), new ArrayList<DotClassPathEntry>(), null, null);
     }
     
+    @CheckForNull
     private static String resolveLink(String value, List<Link> links) {
         String[] v = EclipseUtils.splitVariable(value);
         for (Link l : links) {

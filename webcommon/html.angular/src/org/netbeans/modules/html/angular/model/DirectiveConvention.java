@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.html.angular.model;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.common.api.LexerUtils;
 
 /**
@@ -79,7 +81,7 @@ public enum DirectiveConvention {
     private final char delimiter;
     private final String fullPrefix;
     
-    private DirectiveConvention(String prefix, char delimiter) {
+    private DirectiveConvention(@NullAllowed String prefix, char delimiter) {
         this.delimiter = delimiter;
         this.fullPrefix = prefix == null ? NG_PREFIX : prefix + '-' + NG_PREFIX; //XXX is this correct? data-ng_bind? or data_ng_bind???
     }
@@ -98,6 +100,7 @@ public enum DirectiveConvention {
      * @param attributeName
      * @return the convention or null
      */
+    @CheckForNull
     public static DirectiveConvention getConvention(CharSequence attributeName) {
         for(DirectiveConvention dc : values()) {
             //data-ng:bind

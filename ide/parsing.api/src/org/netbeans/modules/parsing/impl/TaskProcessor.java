@@ -105,9 +105,9 @@ public class TaskProcessor {
     private static int lockCount = 0;
 
     //Regexp of class names of tasks which shouldn't be scheduled - used for debugging & performance testing
-    private static final Pattern excludedTasks;
+    @NullAllowed private static final Pattern excludedTasks;
     //Regexp of class names of tasks which should be scheduled - used for debugging & performance testing
-    private static final Pattern includedTasks;
+    @NullAllowed private static final Pattern includedTasks;
     //Already logged warninig about running in AWT
     private static final Set<StackTraceElement> warnedAboutRunInEQ = new HashSet<>();
 
@@ -292,7 +292,7 @@ public class TaskProcessor {
      * @param task to reschedule
      * @param source to which the task it bound
      */
-    public static void rescheduleTasks(final Collection<SchedulerTask> tasks, final Source source, final Class<? extends Scheduler> schedulerType) {
+    public static void rescheduleTasks(final Collection<SchedulerTask> tasks, final Source source, @NullAllowed final Class<? extends Scheduler> schedulerType) {
         Parameters.notNull("task", tasks);
         Parameters.notNull("source", source);        
         final Request request = currentRequest.cancel (new CancelStrategy(Parser.CancelReason.PARSER_RESULT_TASK) {
@@ -358,6 +358,7 @@ public class TaskProcessor {
     private static final AtomicReference<Request> rst = new AtomicReference<Request>();
     
     //DO NOT CALL DIRECTLY - called by Source
+    @CheckForNull
     public static Request resetState (final Source source,
             final boolean mayInterruptParser,
             final boolean sync) {
@@ -379,7 +380,7 @@ public class TaskProcessor {
     }
     
     //DO NOT CALL DIRECTLY - called by EventSupport
-    public static void resetStateImpl (final Source source) {
+    public static void resetStateImpl (@NullAllowed final Source source) {
         final Request r = rst.getAndSet(null);
         currentRequest.cancelCompleted(r);
         if (source != null) {
@@ -444,6 +445,7 @@ public class TaskProcessor {
                 return priority;
             }
 
+            @CheckForNull
             @Override
             public Class<? extends Scheduler> getSchedulerClass() {
                 return null;
@@ -598,6 +600,7 @@ public class TaskProcessor {
         parser.parse(snapshot, task, event);
     }
 
+    @CheckForNull
     public static Parser.Result callGetResult(
             final @NonNull Parser parser,
             final @NonNull Task task) throws ParseException {
@@ -959,7 +962,7 @@ public class TaskProcessor {
         private final SourceCache cache;
         private final ReschedulePolicy reschedule;
         private final Lookup context;
-        private Class<? extends Scheduler> schedulerType;
+        @NullAllowed private Class<? extends Scheduler> schedulerType;
 
         /**
          * Creates new Request
@@ -1001,6 +1004,7 @@ public class TaskProcessor {
                     public int getPriority() {
                         return 0;
                     }
+                    @CheckForNull
                     @Override
                     public Class<? extends Scheduler> getSchedulerClass() {
                         return null;
@@ -1063,7 +1067,7 @@ public class TaskProcessor {
     private abstract static class CancelStrategy {
         
         private final Parser.CancelReason cancelReason;
-        private final Request cancelReplace;
+        @NullAllowed private final Request cancelReplace;
         private final boolean callDeprecatedParserCancel;
         
         CancelStrategy(final @NonNull Parser.CancelReason cancelReason) {
@@ -1103,13 +1107,13 @@ public class TaskProcessor {
     private static final class CurrentRequestReference {                        
 
         //@GuardedBy("CRR_LOCK")
-        private Request reference;
+        @NullAllowed private Request reference;
         //@GuardedBy("CRR_LOCK")
-        private Request canceledReference;
+        @NullAllowed private Request canceledReference;
         //@GuardedBy("CRR_LOCK")
-        private Parser activeParser;       
+        @NullAllowed private Parser activeParser;       
         //@GuardedBy("CRR_LOCK")
-        private SchedulerTask canceled;
+        @NullAllowed private SchedulerTask canceled;
         /**
          * Threading: The CurrentRequestReference has it's own private lock
          * rather than the INTERNAL_LOCK to prevent deadlocks caused by events
@@ -1119,7 +1123,7 @@ public class TaskProcessor {
         private static class CRRLock {};
         private static final Object CRR_LOCK = new CRRLock();
         
-        boolean setCurrentTask (Request reference) throws InterruptedException {
+        boolean setCurrentTask (@NullAllowed Request reference) throws InterruptedException {
             boolean result = false;
             assert !parserLock.isHeldByCurrentThread();
             assert reference == null || reference.cache == null || !Thread.holdsLock(INTERNAL_LOCK);
@@ -1141,12 +1145,13 @@ public class TaskProcessor {
             }
         }
 
-        void setCurrentParser (final Parser parser) {
+        void setCurrentParser (@NullAllowed final Parser parser) {
             synchronized (CRR_LOCK) {
                 activeParser = parser;
             }
         }
         
+        @CheckForNull
         Request cancel (final @NonNull CancelStrategy cancelStrategy) {
             Request request = null;
             Parser parser = null;
@@ -1202,7 +1207,7 @@ public class TaskProcessor {
             return request;
         }                                                                                        
         
-        void cancelCompleted (final Request request) {
+        void cancelCompleted (@NullAllowed final Request request) {
             if (request != null) {
                 synchronized (CRR_LOCK) {
                     assert request == this.canceledReference;
@@ -1273,7 +1278,7 @@ public class TaskProcessor {
         //GuardedBy("this")
         private boolean samplingEnabled;
         //@GuardedBy("this")
-        private SelfProfile profiler;
+        @NullAllowed private SelfProfile profiler;
         //@GuardedBy("this")
         private long cancelTime;
 
@@ -1330,7 +1335,7 @@ public class TaskProcessor {
         }
     }
 
-    private static volatile ScanSuspendImplementation scanSuspend;
+    @NullAllowed private static volatile ScanSuspendImplementation scanSuspend;
 
     @NonNull
     private static ScanSuspendImplementation getScanSuspend() {
@@ -1352,7 +1357,7 @@ public class TaskProcessor {
         return suspend;
     }
 
-    private static volatile IndexerBridge indexingBridge;
+    @NullAllowed private static volatile IndexerBridge indexingBridge;
 
     public static IndexerBridge getIndexerBridge() {
         IndexerBridge bridge = indexingBridge;

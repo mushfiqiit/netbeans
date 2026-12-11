@@ -19,6 +19,8 @@
 package org.netbeans.modules.javascript2.model;
 
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript2.model.spi.PathNodeVisitor;
 import org.netbeans.modules.javascript2.model.api.ModelUtils;
 import com.oracle.js.parser.Token;
@@ -117,7 +119,7 @@ public class ModelVisitor extends PathNodeVisitor implements ModelResolver {
 
     // keeps objects that are created as arguments of a function call
     private final Stack<Collection<JsObjectImpl>> functionArgumentStack = new Stack<>();
-    private Map<FunctionInterceptor, Collection<FunctionCall>> functionCalls = null;
+    @NullAllowed private Map<FunctionInterceptor, Collection<FunctionCall>> functionCalls = null;
 
     private static final String BLOCK_OBJECT_NAME_PREFIX = "block-"; //NOI18N
 
@@ -1736,6 +1738,7 @@ public class ModelVisitor extends PathNodeVisitor implements ModelResolver {
         }
     }
 
+    @CheckForNull
     private JsArray handleArrayCreation(Node initNode, JsObject parent, Identifier name) {
         if (initNode instanceof UnaryNode && parent != null) {
             UnaryNode uNode = (UnaryNode)initNode;
@@ -2784,6 +2787,7 @@ public class ModelVisitor extends PathNodeVisitor implements ModelResolver {
 
 //--------------------------------End of visit methods--------------------------------------
 
+    @CheckForNull
     public Map<FunctionInterceptor, Collection<FunctionCall>> getCallsForProcessing() {
         return functionCalls;
     }
@@ -2861,6 +2865,7 @@ public class ModelVisitor extends PathNodeVisitor implements ModelResolver {
         return name;
     }
 
+    @CheckForNull
     private static List<Identifier> getName(BinaryNode binaryNode, ParserResult parserResult) {
         List<Identifier> name = new ArrayList<>();
         Node lhs = binaryNode.lhs();
@@ -2899,6 +2904,7 @@ public class ModelVisitor extends PathNodeVisitor implements ModelResolver {
         return name;
     }
 
+    @CheckForNull
     private static List<Identifier> getName(AccessNode aNode) {
         List<Identifier> name = new ArrayList<>();
         name.add(new Identifier(aNode.getProperty(),
@@ -3105,6 +3111,7 @@ public class ModelVisitor extends PathNodeVisitor implements ModelResolver {
      * @param node examined node for getting its name
      * @return name of the node if it supports it
      */
+    @CheckForNull
     public static List<Identifier> getNodeName(Node node, ParserResult parserResult) {
         if (node instanceof AccessNode) {
             return getName((AccessNode) node);
@@ -3323,7 +3330,8 @@ public class ModelVisitor extends PathNodeVisitor implements ModelResolver {
         return result;
     }
 
-    private JsObject processLhs(Identifier name, JsObject parent, boolean lastOnLeft) {
+    @CheckForNull
+    private JsObject processLhs(@NullAllowed Identifier name, JsObject parent, boolean lastOnLeft) {
         JsObject lObject = null;
         if (name != null) {
             if (ModelUtils.THIS.equals(name.getName())) {
@@ -3470,6 +3478,7 @@ public class ModelVisitor extends PathNodeVisitor implements ModelResolver {
         return where;
     }
 
+    @CheckForNull
     private JsObject resolveThisInSingletonPattern(JsObject where) {
         int pathIndex = 1;
         Node lastNode = getPreviousFromPath(1);

@@ -88,6 +88,8 @@ import com.sun.tools.javac.tree.JCTree.JCSwitchExpression;
 import com.sun.tools.javac.tree.JCTree.JCVariableDecl;
 import com.sun.tools.javac.tree.JCTree.Tag;
 import com.sun.tools.javac.tree.TreeMaker;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.nbjavac.services.CancelService;
 import com.sun.tools.javac.util.FatalError;
 import com.sun.tools.javac.util.ListBuffer;
@@ -151,10 +153,11 @@ import org.openide.util.Exceptions;
  */
 final class VanillaCompileWorker extends CompileWorker {
 
+    @CheckForNull
     @Override
     @SuppressWarnings("UseSpecificCatch")
     protected ParsingOutput compile(
-            final ParsingOutput previous,
+            @NullAllowed final ParsingOutput previous,
             final Context context,
             final JavaParsingContext javaContext,
             final Collection<? extends CompileTuple> files) {
@@ -480,7 +483,7 @@ final class VanillaCompileWorker extends CompileWorker {
             Exceptions.printStackTrace(ex);
         }
         }
-    private static void copyRecursively(FileObject source, File targetRoot, File target, Set<String> filter, FileManagerTransaction fmtx, List<File> copied) throws IOException {
+    private static void copyRecursively(FileObject source, File targetRoot, File target, @NullAllowed Set<String> filter, FileManagerTransaction fmtx, List<File> copied) throws IOException {
         if (source.isFolder()) {
             if (target.exists() && !target.isDirectory()) {
                 throw new IOException("Cannot create folder: " + target.getAbsolutePath() + ", already exists as a file.");
@@ -557,7 +560,7 @@ final class VanillaCompileWorker extends CompileWorker {
         //TODO: should preserve error types!!!
         new TreePathScanner<Void, Void>() {
             private Set<JCNewClass> anonymousClasses = Collections.newSetFromMap(new LinkedHashMap<>());
-            private ClassSymbol currentClass = null;
+            @NullAllowed private ClassSymbol currentClass = null;
             private TreeMap<Long, List<Diagnostic<? extends JavaFileObject>>> diags;
 
             @Override
@@ -693,7 +696,7 @@ final class VanillaCompileWorker extends CompileWorker {
                 return throwTree(message);
             }
 
-            private JCStatement throwTree(String message) {
+            private JCStatement throwTree(@NullAllowed String message) {
                 message = message == null ? "Uncompilable code"
                                           : "Uncompilable code - " + message;
                 JCNewClass nct =
@@ -1070,6 +1073,7 @@ final class VanillaCompileWorker extends CompileWorker {
             private boolean errorFound;
             private final Map<Type, Boolean> seen = new IdentityHashMap<>();
 
+            @CheckForNull
             private Type error2Object(Type t) {
                 if (t == null)
                     return null;
@@ -1135,6 +1139,7 @@ final class VanillaCompileWorker extends CompileWorker {
                 tv.lower = error2Object(tv.lower);
             }
 
+            @CheckForNull
             private com.sun.tools.javac.util.List<Type> error2Object(com.sun.tools.javac.util.List<Type> types) {
                 if (types == null)
                     return null;

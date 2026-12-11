@@ -22,6 +22,7 @@ package org.netbeans.modules.java.jarloader;
 import java.beans.PropertyChangeListener;
 import javax.swing.Action;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.SourceGroup;
 import org.netbeans.spi.java.project.support.ui.PackageView;
 import org.openide.filesystems.FileObject;
@@ -50,6 +51,7 @@ final class JarDataNode extends DataNode {
         setIconBaseWithExtension("org/netbeans/modules/java/jarloader/jar.gif"); // NOI18N
     }
     
+    @CheckForNull
     public Action getPreferredAction() {
         return null;
     }
@@ -65,6 +67,7 @@ final class JarDataNode extends DataNode {
                 @Override public FileObject getRootFolder() {return root;}
                 @Override public String getName() {return null;}
                 @Override public String getDisplayName() {return null;}
+                @CheckForNull
                 @Override public Icon getIcon(boolean opened) {return null;}
                 @Override public boolean contains(FileObject file) {return true;}
                 @Override public void addPropertyChangeListener(PropertyChangeListener listener) {}

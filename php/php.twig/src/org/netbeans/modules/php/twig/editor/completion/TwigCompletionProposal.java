@@ -20,6 +20,8 @@ package org.netbeans.modules.php.twig.editor.completion;
 
 import java.util.Set;
 import javax.swing.ImageIcon;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.CompletionProposal;
 import org.netbeans.modules.csl.api.ElementHandle;
 import org.netbeans.modules.csl.api.ElementKind;
@@ -68,6 +70,7 @@ public abstract class TwigCompletionProposal implements CompletionProposal {
         return element.getName();
     }
 
+    @CheckForNull
     @Override
     public ImageIcon getIcon() {
         return null;
@@ -224,7 +227,7 @@ public abstract class TwigCompletionProposal implements CompletionProposal {
     public static class CompletionRequest {
         public int anchorOffset;
         public String prefix;
-        public TwigParserResult parserResult;
+        @NullAllowed public TwigParserResult parserResult;
         public CompletionContext context;
     }
 

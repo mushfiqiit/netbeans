@@ -24,6 +24,8 @@ import java.net.URL;
 import java.util.Date;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.java.queries.UnitTestForSourceQuery;
 import org.netbeans.api.project.FileOwnerQuery;
@@ -63,11 +65,11 @@ public class CopyResourcesIndexer extends CustomIndexer {
 
     public static class Factory extends CustomIndexerFactory {
 
-        private volatile String cachedPath;
-        private FileObject activeRoot;
-        private Date timestampPersistenceXml = null;
+        @NullAllowed private volatile String cachedPath;
+        @NullAllowed private FileObject activeRoot;
+        @NullAllowed private Date timestampPersistenceXml = null;
         private long lengthPersistenceXml = 0;
-        private Date timestampOrmXml = null;
+        @NullAllowed private Date timestampOrmXml = null;
         private long lengthOrmXml = 0;
 
         @Override
@@ -189,6 +191,7 @@ public class CopyResourcesIndexer extends CustomIndexer {
         public int getIndexVersion() {
             return VERSION;
         }
+        @CheckForNull
         private  String getCachePath() {
             String path = cachedPath;
             if (path != null) {

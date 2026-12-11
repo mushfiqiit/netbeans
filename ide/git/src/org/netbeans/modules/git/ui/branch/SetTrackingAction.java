@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.git.ui.branch;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.git.client.GitClientExceptionHandler;
 import java.io.File;
 import org.netbeans.libs.git.GitBranch;
@@ -53,7 +54,7 @@ public class SetTrackingAction extends SingleRepositoryAction {
         }
     }
 
-    public void setupTrackedBranch (final File repository, final String branchName, String currentTrackedBranch) {
+    public void setupTrackedBranch (final File repository, final String branchName, @NullAllowed String currentTrackedBranch) {
         SelectTrackedBranch selectBranch = new SelectTrackedBranch(repository, branchName, currentTrackedBranch);
         if (selectBranch.open()) {
             setupTrackedBranchImmediately(repository, branchName, selectBranch.getSelectedBranch());

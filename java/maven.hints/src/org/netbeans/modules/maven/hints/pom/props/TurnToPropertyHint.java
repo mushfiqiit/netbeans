@@ -28,6 +28,8 @@ import java.util.logging.Logger;
 import java.util.prefs.Preferences;
 import javax.swing.JComponent;
 import org.apache.maven.project.MavenProject;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.editor.NbEditorUtilities;
 import org.netbeans.modules.maven.api.NbMavenProject;
@@ -119,6 +121,7 @@ public class TurnToPropertyHint implements SelectionPOMFixProvider {
         return err;
     }
 
+    @CheckForNull
     @Override
     public JComponent getCustomizer(Preferences preferences) {
         return null;
@@ -172,7 +175,7 @@ public class TurnToPropertyHint implements SelectionPOMFixProvider {
         private POMModel mdl;
         private final int start;
         private final int end;
-        private String key;
+        @NullAllowed private String key;
         private final String old;
         private final POMExtensibilityElement element;
 
@@ -180,7 +183,7 @@ public class TurnToPropertyHint implements SelectionPOMFixProvider {
             this(oldValue, offset, endOffset, el, model, null);
         }
 
-        private PropFix(String oldValue, int offset, int endOffset, POMExtensibilityElement el, POMModel model, String key) {
+        private PropFix(String oldValue, int offset, int endOffset, POMExtensibilityElement el, POMModel model, @NullAllowed String key) {
             mdl = model;
             this.old = oldValue;
             start = offset;

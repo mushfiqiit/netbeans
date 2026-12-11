@@ -24,6 +24,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.java.source.TypeMirrorHandle;
 import org.netbeans.modules.javafx2.editor.JavaFXEditorUtils;
@@ -61,7 +63,7 @@ public class PropertyCompleter extends InstanceCompleter {
     
     private boolean itemsFiltered;
     
-    private String namePrefix;
+    @NullAllowed private String namePrefix;
     
     public boolean hasMoreItems() {
         return itemsFiltered;
@@ -157,6 +159,7 @@ public class PropertyCompleter extends InstanceCompleter {
         }
     }
     
+    @CheckForNull
     @Override
     public List<CompletionItem> complete() {
         init();

@@ -23,6 +23,8 @@ import java.awt.Image;
 import java.beans.BeanInfo;
 import java.lang.ref.WeakReference;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.SourceGroup;
 import org.netbeans.modules.refactoring.spi.ui.TreeElement;
@@ -40,7 +42,7 @@ public class SourceGroupTreeElement implements TreeElement {
     
     private WeakReference<SourceGroup> sg;
     private FileObject dir;
-    private Icon icon;
+    @NullAllowed private Icon icon;
     private String displayName;
     
     private static String PACKAGE_BADGE = "org/netbeans/spi/java/project/support/ui/packageBadge.gif"; // NOI18N
@@ -66,6 +68,7 @@ public class SourceGroupTreeElement implements TreeElement {
         return TreeElementFactory.getTreeElement(FileOwnerQuery.getOwner(dir));
     }
 
+    @CheckForNull
     @Override
     public Icon getIcon() {
         return icon;
@@ -76,6 +79,7 @@ public class SourceGroupTreeElement implements TreeElement {
         return displayName;
     }
 
+    @CheckForNull
     @Override
     public Object getUserObject() {
         SourceGroup s = sg.get();

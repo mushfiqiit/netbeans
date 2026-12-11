@@ -23,6 +23,8 @@ import java.awt.Image;
 import java.io.IOException;
 import java.net.URL;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.UpdateManager.TYPE;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.modules.autoupdate.services.UpdateUnitProviderImpl;
@@ -78,6 +80,7 @@ public final class UpdateUnitProvider {
      * 
      * @return description of provider or null
      */
+    @CheckForNull
     public String getDescription () {
         return impl.getDescription ();
     }
@@ -117,6 +120,7 @@ public final class UpdateUnitProvider {
      * @return textual description of content or <code>null</code>
      * @since 1.33
      */
+    @CheckForNull
     public String getContentDescription() {
         return impl.getContentDescription();
     }
@@ -167,7 +171,7 @@ public final class UpdateUnitProvider {
      * @return true if refresh succeed
      * @throws java.io.IOException when any network problem appreared
      */
-    public boolean refresh (ProgressHandle handle, boolean force) throws IOException {
+    public boolean refresh (@NullAllowed ProgressHandle handle, boolean force) throws IOException {
         return impl.refresh (handle, force);
     }
     

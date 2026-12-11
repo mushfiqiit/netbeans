@@ -25,6 +25,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.WizardDescriptor;
 import org.openide.awt.Mnemonics;
 import org.openide.util.Utilities;
@@ -36,7 +37,7 @@ import org.openide.util.Utilities;
 final class NewObjectPanel extends javax.swing.JPanel implements DocumentListener {
 
     /** listener to changes in panel */
-    private ChangeListener listener;
+    @NullAllowed private ChangeListener listener;
     
     /**  Creates new form NewObjectPanel */
     public NewObjectPanel() {
@@ -186,7 +187,7 @@ final class NewObjectPanel extends javax.swing.JPanel implements DocumentListene
     * @param l the listener to add
     * @see #isValid
     */
-    void addChangeListener (ChangeListener l) {
+    void addChangeListener (@NullAllowed ChangeListener l) {
         if (listener != null) {
             throw new IllegalStateException ();
         }

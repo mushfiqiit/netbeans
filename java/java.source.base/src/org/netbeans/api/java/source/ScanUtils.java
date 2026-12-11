@@ -517,10 +517,10 @@ public final class ScanUtils {
      * package-private so users are not tempted to throw or catch it.
      */
     static class RetryWhenScanFinished extends Error {
-        private ElementHandle   elHandle;
-        private Source          source;
+        @NullAllowed private ElementHandle   elHandle;
+        @NullAllowed private Source          source;
 
-        public RetryWhenScanFinished(CompilationInfo ci, ElementHandle elHandle) {
+        public RetryWhenScanFinished(CompilationInfo ci, @NullAllowed ElementHandle elHandle) {
             if (ci != null && ci.getSnapshot() != null) {
                source = ci.getSnapshot().getSource();
             }

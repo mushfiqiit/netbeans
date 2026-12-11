@@ -20,6 +20,8 @@
 package org.netbeans.modules.j2ee.persistence.spi.entitymanagergenerator;
 
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.j2ee.persistence.action.*;
 import com.sun.source.tree.AnnotationTree;
 import com.sun.source.tree.ClassTree;
@@ -79,8 +81,8 @@ public abstract class EntityManagerGenerationStrategySupport implements EntityMa
     private TreeMaker treeMaker;
     private ClassTree classTree;
     private WorkingCopy workingCopy;
-    private GenerationUtils genUtils;
-    private PersistenceUnit persistenceUnit;
+    @NullAllowed private GenerationUtils genUtils;
+    @NullAllowed private PersistenceUnit persistenceUnit;
     private GenerationOptions generationOptions;
     
     protected enum Initialization {INJECT, EMF, INIT}
@@ -188,6 +190,7 @@ public abstract class EntityManagerGenerationStrategySupport implements EntityMa
      * @param annotationTypeFqn the fully qualified name of the annotation's type.
      * @return the element or null if no matching annotation was found.
      */
+    @CheckForNull
     protected Element getAnnotation(final String annotationTypeFqn){
         
         Parameters.notEmpty("annotationTypeFqn", annotationTypeFqn); //NOI18N
@@ -203,6 +206,7 @@ public abstract class EntityManagerGenerationStrategySupport implements EntityMa
         return checkElementsForAnnotationType(elements, annotationType);
     }
     
+    @CheckForNull
     private Element checkElementsForType(List <? extends Element> elements, TypeElement type){
         for (Element element : elements){
             if (getWorkingCopy().getTypes().isSameType(element.asType(), type.asType())){
@@ -212,6 +216,7 @@ public abstract class EntityManagerGenerationStrategySupport implements EntityMa
         return null;
     }
     
+    @CheckForNull
     private Element checkElementsForAnnotationType(List<? extends Element> elements, TypeElement annotationType){
         for (Element element : elements){
             for (AnnotationMirror mirror : getWorkingCopy().getElements().getAllAnnotationMirrors(element)){
@@ -431,12 +436,13 @@ public abstract class EntityManagerGenerationStrategySupport implements EntityMa
         this.genUtils = genUtils;
     }
     
+    @CheckForNull
     protected PersistenceUnit getPersistenceUnit() {
         return persistenceUnit;
     }
     
     @Override
-    public void setPersistenceUnit(PersistenceUnit persistenceUnit) {
+    public void setPersistenceUnit(@NullAllowed PersistenceUnit persistenceUnit) {
         this.persistenceUnit = persistenceUnit;
     }
     

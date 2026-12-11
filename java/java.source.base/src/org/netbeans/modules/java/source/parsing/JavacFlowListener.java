@@ -30,6 +30,7 @@ import java.util.Set;
 import com.sun.tools.javac.tree.JCTree.JCCompilationUnit;
 import com.sun.tools.javac.util.Context;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.filesystems.FileObject;
 
 /**
@@ -41,6 +42,7 @@ public class JavacFlowListener {
     protected static final Context.Key<JavacFlowListener> flowListenerKey =
         new Context.Key<JavacFlowListener>();
     
+    @CheckForNull
     public static JavacFlowListener instance (final Context context) {
         final JavacFlowListener flowListener = context.get(flowListenerKey);
         return flowListener != null ? flowListener : null;

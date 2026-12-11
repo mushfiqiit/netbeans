@@ -49,6 +49,8 @@ import java.util.concurrent.locks.ReentrantReadWriteLock.ReadLock;
 import java.util.concurrent.locks.ReentrantReadWriteLock.WriteLock;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileLock;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileUtil;
@@ -66,7 +68,7 @@ public abstract class Properties {
     
     private static final Logger LOG = Logger.getLogger(Properties.class.getName());
 
-    private static Properties defaultProperties;
+    @NullAllowed private static Properties defaultProperties;
 
     /**
      * Returns shared instance of Properties class.
@@ -87,7 +89,7 @@ public abstract class Properties {
      * @param defaultValue a default value to be used if property is not set
      * @return a current value of property
      */
-    public abstract String getString (String propertyName, String defaultValue);
+    public abstract String getString (String propertyName, @NullAllowed String defaultValue);
 
     /**
      * Sets a new value of property with given propertyName.
@@ -95,7 +97,7 @@ public abstract class Properties {
      * @param propertyName a propertyName of property
      * @param value the new value of property
      */
-    public abstract void setString (String propertyName, String value);
+    public abstract void setString (String propertyName, @NullAllowed String value);
 
     /**
      * Reads int property from storage.
@@ -240,7 +242,8 @@ public abstract class Properties {
      * @return a current value of property
      */
 
-    public abstract Object getObject (String propertyName, Object defaultValue);
+    @CheckForNull
+    public abstract Object getObject (String propertyName, @NullAllowed Object defaultValue);
 
     /**
      * Sets a new value of property with given propertyName.
@@ -257,7 +260,7 @@ public abstract class Properties {
      * @param defaultValue a default value to be used if property is not set
      * @return a current value of property
      */
-    public abstract Object[] getArray (String propertyName, Object[] defaultValue);
+    public abstract Object[] getArray (String propertyName, @NullAllowed Object[] defaultValue);
 
     /**
      * Sets a new value of property with given propertyName.
@@ -282,7 +285,7 @@ public abstract class Properties {
      * @param propertyName a propertyName of property
      * @param value the new value of property
      */
-    public abstract void setCollection (String propertyName, Collection value);
+    public abstract void setCollection (String propertyName, @NullAllowed Collection value);
 
     /**
      * Reads Map property from storage.
@@ -372,6 +375,7 @@ public abstract class Properties {
          *        for this object
          * @return a new instance of className class
          */
+        @CheckForNull
         public Object read (String className, Properties properties);
 
         /**
@@ -412,7 +416,8 @@ public abstract class Properties {
         private Map<String, Integer> propertyRWLockCounts = new HashMap<>();
 
 
-        public String getProperty (String propertyName, String defaultValue) {
+        @CheckForNull
+        public String getProperty (String propertyName, @NullAllowed String defaultValue) {
             synchronized (this) {
                 if (!isInitialized) {
                     load ();
@@ -426,7 +431,7 @@ public abstract class Properties {
             return defaultValue;
         }
 
-        public void setProperty (String propertyName, String value) {
+        public void setProperty (String propertyName, @NullAllowed String value) {
             synchronized (this) {
                 if (!isInitialized) {
                     load ();
@@ -533,7 +538,7 @@ public abstract class Properties {
 
         // currently waiting / running refresh task
         // there is at most one
-        private RequestProcessor.Task task;
+        @NullAllowed private RequestProcessor.Task task;
         private final boolean[] scheduledLock = new boolean[] { false };
 
         private void save () {
@@ -652,6 +657,7 @@ public abstract class Properties {
             }
         }
 
+        @CheckForNull
         private static FileObject findSettings(boolean create) throws IOException {
             FileObject r = FileUtil.getConfigFile("Services"); // NOI18N
             if (r == null) {
@@ -693,7 +699,7 @@ public abstract class Properties {
 
             private Class<T> clazz;
             // Holds the list to prevent from garbage-collect. Do not remove!
-            private List<? extends T> servicesList;
+            @NullAllowed private List<? extends T> servicesList;
             protected HashMap<String, T> register;
 
             public ServicesHolder(Class<T> clazz) {
@@ -740,6 +746,7 @@ public abstract class Properties {
 
             protected abstract void unregisterService(T s);
 
+            @CheckForNull
             public synchronized T find(String name) {
                 if (register == null) {
                     init();
@@ -786,6 +793,7 @@ public abstract class Properties {
                 }
             }
 
+            @CheckForNull
             @Override
             public synchronized Reader find(String typeID) {
 
@@ -843,6 +851,7 @@ public abstract class Properties {
         private final PrimitiveRegister impl = new PrimitiveRegister ();
 
 
+        @CheckForNull
         private <T> T getInitialValue(String propertyName, Class<T> clazz) {
             Initializer initializer = initializers.find(propertyName);
             if (initializer != null) {
@@ -861,8 +870,9 @@ public abstract class Properties {
 
         // primitive properties ....................................................................................
 
+        @CheckForNull
         @Override
-        public String getString (String propertyName, String defaultValue) {
+        public String getString (String propertyName, @NullAllowed String defaultValue) {
             String value = impl.getProperty (propertyName, null);
             if (value == null) {
                 String initialValue = getInitialValue(propertyName, String.class);
@@ -882,7 +892,7 @@ public abstract class Properties {
         }
 
         @Override
-        public void setString (String propertyName, String value) {
+        public void setString (String propertyName, @NullAllowed String value) {
             if (value != null) {
                 impl.setProperty (propertyName, "\"" + value + "\""); // NOI18N
             } else {
@@ -1075,8 +1085,9 @@ public abstract class Properties {
             pcs.firePropertyChange(propertyName, null, value);
         }
 
+        @CheckForNull
         @Override
-        public Object getObject (String propertyName, Object defaultValue) {
+        public Object getObject (String propertyName, @NullAllowed Object defaultValue) {
             try {
                 impl.lockRead(propertyName);
                 String typeID = impl.getProperty (propertyName, null);
@@ -1175,8 +1186,9 @@ public abstract class Properties {
             pcs.firePropertyChange(propertyName, null, value);
         }
 
+        @CheckForNull
         @Override
-        public Object[] getArray (String propertyName, Object[] defaultValue) {
+        public Object[] getArray (String propertyName, @NullAllowed Object[] defaultValue) {
             try {
                 impl.lockRead(propertyName);
                 String arrayType = impl.getProperty (propertyName + ".array_type", null); // NOI18N
@@ -1293,7 +1305,7 @@ public abstract class Properties {
         }
 
         @Override
-        public void setCollection (String propertyName, Collection value) {
+        public void setCollection (String propertyName, @NullAllowed Collection value) {
             try {
                 impl.lockWrite(propertyName);
                 if (value == null) {
@@ -1420,7 +1432,7 @@ public abstract class Properties {
         }
 
 
-        private static ClassLoader classLoader;
+        @NullAllowed private static ClassLoader classLoader;
         private static ClassLoader getClassLoader () {
             if (classLoader == null) {
                 //Thread.currentThread ().getContextClassLoader ();
@@ -1514,12 +1526,12 @@ public abstract class Properties {
         }
 
         @Override
-        public String getString (String propertyName, String defaultValue) {
+        public String getString (String propertyName, @NullAllowed String defaultValue) {
             return delegatingProperties.getString (root + '.' + propertyName, defaultValue);
         }
 
         @Override
-        public void setString (String propertyName, String value) {
+        public void setString (String propertyName, @NullAllowed String value) {
             delegatingProperties.setString (root + '.' + propertyName, value);
         }
 
@@ -1603,8 +1615,9 @@ public abstract class Properties {
             delegatingProperties.setFloat (root + '.' + propertyName, value);
         }
 
+        @CheckForNull
         @Override
-        public Object getObject (String propertyName, Object defaultValue) {
+        public Object getObject (String propertyName, @NullAllowed Object defaultValue) {
             return delegatingProperties.getObject (root + '.' + propertyName, defaultValue);
         }
 
@@ -1614,7 +1627,7 @@ public abstract class Properties {
         }
 
         @Override
-        public Object[] getArray (String propertyName, Object[] defaultValue) {
+        public Object[] getArray (String propertyName, @NullAllowed Object[] defaultValue) {
             return delegatingProperties.getArray (root + '.' + propertyName, defaultValue);
         }
 
@@ -1629,7 +1642,7 @@ public abstract class Properties {
         }
 
         @Override
-        public void setCollection (String propertyName, Collection value) {
+        public void setCollection (String propertyName, @NullAllowed Collection value) {
             delegatingProperties.setCollection (root + '.' + propertyName, value);
         }
 

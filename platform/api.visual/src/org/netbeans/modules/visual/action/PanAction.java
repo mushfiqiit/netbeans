@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.visual.action;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.widget.Scene;
 import org.netbeans.api.visual.widget.Widget;
 import org.netbeans.api.visual.action.WidgetAction;
@@ -31,8 +33,8 @@ import java.awt.event.MouseEvent;
  */
 public final class PanAction extends WidgetAction.LockedAdapter {
 
-    private Scene scene;
-    private JScrollPane scrollPane;
+    @NullAllowed private Scene scene;
+    @NullAllowed private JScrollPane scrollPane;
     private Point lastLocation;
 
     protected boolean isLocked () {
@@ -55,6 +57,7 @@ public final class PanAction extends WidgetAction.LockedAdapter {
         return State.REJECTED;
     }
 
+    @CheckForNull
     private JScrollPane findScrollPane (JComponent component) {
         for (;;) {
             if (component == null)

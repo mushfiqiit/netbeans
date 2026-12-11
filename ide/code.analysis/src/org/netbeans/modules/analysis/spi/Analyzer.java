@@ -60,7 +60,7 @@ public interface Analyzer extends Cancellable {
         private final String id;
         private final String displayName;
         private final String iconPath;
-        private final Image icon;
+        @NullAllowed private final Image icon;
 
         /**
          *
@@ -175,15 +175,15 @@ public interface Analyzer extends Cancellable {
 
     public static final class Context {
         private final Scope scope;
-        private final Preferences settings;
-        private final String singleWarningId;
+        @NullAllowed private final Preferences settings;
+        @NullAllowed private final String singleWarningId;
         private final ProgressHandle progress;
         private final int bucketStart;
         private final int bucketSize;
         private final Collection<AnalysisProblem> problems = new ArrayList<AnalysisProblem>();
         private int totalWork;
 
-        Context(Scope scope, Preferences settings, String singleWarningId, ProgressHandle progress, int bucketStart, int bucketSize) {
+        Context(Scope scope, @NullAllowed Preferences settings, @NullAllowed String singleWarningId, ProgressHandle progress, int bucketStart, int bucketSize) {
             this.scope = scope;
             this.settings = settings;
             this.singleWarningId = singleWarningId;
@@ -196,10 +196,12 @@ public interface Analyzer extends Cancellable {
             return scope;
         }
 
+        @CheckForNull
         public Preferences getSettings() {
             return settings;
         }
 
+        @CheckForNull
         public String getSingleWarningId() {
             return singleWarningId;
         }
@@ -235,7 +237,7 @@ public interface Analyzer extends Cancellable {
         static {
             SPIAccessor.ACCESSOR = new SPIAccessor() {
                 @Override
-                public Context createContext(Scope scope, Preferences settings, String singleWarningId, ProgressHandle progress, int bucketStart, int bucketSize) {
+                public Context createContext(@NullAllowed Scope scope, @NullAllowed Preferences settings, @NullAllowed String singleWarningId, ProgressHandle progress, int bucketStart, int bucketSize) {
                     return new Context(scope, settings, singleWarningId, progress, bucketStart, bucketSize);
                 }
 
@@ -363,11 +365,11 @@ public interface Analyzer extends Cancellable {
     public static final class CustomizerContext<D, C extends JComponent> {
         private final Preferences preferences;
         private final String preselectId;
-        private final C      previousComponent;
+        @NullAllowed private final C      previousComponent;
         private final D      data;
         private final ErrorListener errorListener;
 
-        /*XXX*/ public CustomizerContext(Preferences preferences, String preselectId, C previousComponent, D data, ErrorListener errorListener) {
+        /*XXX*/ public CustomizerContext(Preferences preferences, String preselectId, @NullAllowed C previousComponent, D data, ErrorListener errorListener) {
             this.preferences = preferences;
             this.preselectId = preselectId;
             this.previousComponent = previousComponent;
@@ -383,6 +385,7 @@ public interface Analyzer extends Cancellable {
             return preselectId;
         }
 
+        @CheckForNull
         public C getPreviousComponent() {
             return previousComponent;
         }

@@ -24,6 +24,8 @@ import java.beans.PropertyChangeListener;
 import java.beans.PropertyVetoException;
 import java.util.List;
 import javax.swing.AbstractAction;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.UiUtils;
 import org.netbeans.spi.editor.hints.ErrorDescription;
 import org.openide.nodes.Node;
@@ -54,7 +56,7 @@ public class PreviousError extends AbstractAction implements PropertyChangeListe
         return enabled;
     }
 
-    public void actionPerformed(ActionEvent e) {
+    public void actionPerformed(@NullAllowed ActionEvent e) {
         Node node = getNextMeaningfullNode();
         
         comp.nodesForNext.add(0, node);
@@ -78,6 +80,7 @@ public class PreviousError extends AbstractAction implements PropertyChangeListe
         firePropertyChange("enabled", null, isEnabled());
     }
     
+    @CheckForNull
     private Node getNextMeaningfullNode() {
         List<Node> seenNodes = comp.seenNodes;
 

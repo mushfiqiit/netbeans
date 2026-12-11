@@ -32,6 +32,7 @@ import com.sun.tools.javac.util.Names;
 import java.util.Set;
 import javax.lang.model.element.ModuleElement;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 
 /** TODO
@@ -40,10 +41,12 @@ import org.netbeans.api.java.source.CompilationInfo;
  */
 public class ElementUtils {
 
+    @CheckForNull
     public static TypeElement getTypeElementByBinaryName(CompilationInfo info, String name) {
         return getTypeElementByBinaryName(CompilationInfoAccessor.getInstance().getJavacTask(info), name);
     }
 
+    @CheckForNull
     public static TypeElement getTypeElementByBinaryName(JavacTask task, String name) {
         Set<? extends ModuleElement> allModules = task.getElements().getAllModuleElements();
         Context ctx = ((JavacTaskImpl) task).getContext();
@@ -86,10 +89,12 @@ public class ElementUtils {
         return result;
     }
 
+    @CheckForNull
     public static TypeElement getTypeElementByBinaryName(CompilationInfo info, ModuleElement mod, String name) {
         return getTypeElementByBinaryName(CompilationInfoAccessor.getInstance().getJavacTask(info), mod, name);
     }
 
+    @CheckForNull
     public static TypeElement getTypeElementByBinaryName(JavacTask task, ModuleElement mod, String name) {
         Context ctx = ((JavacTaskImpl) task).getContext();
         Names names = Names.instance(ctx);

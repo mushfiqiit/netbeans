@@ -28,6 +28,8 @@ import java.nio.CharBuffer;
 import java.nio.charset.Charset;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.keyring.gnome.libsecret.Glib.GError;
 import org.netbeans.modules.keyring.gnome.libsecret.LibSecret.SecretSchema;
 import org.netbeans.modules.keyring.gnome.libsecret.LibSecret.SecretSchemaAttribute;
@@ -44,7 +46,7 @@ public class GnomeLibSecretProvider implements KeyringProvider {
 
     private final String appName;
 
-    private SecretSchema secretSchema = null;
+    @NullAllowed private SecretSchema secretSchema = null;
 
     public GnomeLibSecretProvider() {
         appName = KeyringSupport.getAppName();
@@ -83,6 +85,7 @@ public class GnomeLibSecretProvider implements KeyringProvider {
         }
     }
 
+    @CheckForNull
     @Override
     public char[] read(String key) {
         PointerByReference gerrorBuffer = new PointerByReference();

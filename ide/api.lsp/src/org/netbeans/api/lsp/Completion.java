@@ -43,8 +43,8 @@ public final class Completion {
     static {
         CompletionAccessor.setDefault(new CompletionAccessor() {
             @Override
-            public Completion createCompletion(String label, String labelDetail, String description, Kind kind, List<Tag> tags, CompletableFuture<String> detail, CompletableFuture<String> documentation,
-                    boolean preselect, String sortText, String filterText, String insertText, TextFormat insertTextFormat, TextEdit textEdit, Command command,
+            public Completion createCompletion(String label, @NullAllowed String labelDetail, @NullAllowed String description, @NullAllowed Kind kind, @NullAllowed List<Tag> tags, @NullAllowed CompletableFuture<String> detail, @NullAllowed CompletableFuture<String> documentation,
+                    boolean preselect, @NullAllowed String sortText, @NullAllowed String filterText, String insertText, TextFormat insertTextFormat, TextEdit textEdit, Command command,
                     CompletableFuture<List<TextEdit>> additionalTextEdits, List<Character> commitCharacters) {
                 return new Completion(label, labelDetail, description, kind, tags, detail, documentation, preselect, sortText, filterText, insertText, insertTextFormat, textEdit, command, additionalTextEdits, commitCharacters);
             }
@@ -52,12 +52,12 @@ public final class Completion {
     }
 
     private final String label;
-    private final String labelDetail;
-    private final String labelDescription;
-    private final Kind kind;
-    private final List<Tag> tags;
-    private final CompletableFuture<String> detail;
-    private final CompletableFuture<String> documentation;
+    @NullAllowed private final String labelDetail;
+    @NullAllowed private final String labelDescription;
+    @NullAllowed private final Kind kind;
+    @NullAllowed private final List<Tag> tags;
+    @NullAllowed private final CompletableFuture<String> detail;
+    @NullAllowed private final CompletableFuture<String> documentation;
     private final boolean preselect;
     private final String sortText;
     private final String filterText;
@@ -68,8 +68,8 @@ public final class Completion {
     private final CompletableFuture<List<TextEdit>> additionalTextEdits;
     private final List<Character> commitCharacters;
 
-    private Completion(String label, String labelDetail, String labelDescription, Kind kind, List<Tag> tags, CompletableFuture<String> detail, CompletableFuture<String> documentation,
-            boolean preselect, String sortText, String filterText, String insertText, TextFormat insertTextFormat,
+    private Completion(String label, @NullAllowed String labelDetail, @NullAllowed String labelDescription, @NullAllowed Kind kind, @NullAllowed List<Tag> tags, @NullAllowed CompletableFuture<String> detail, @NullAllowed CompletableFuture<String> documentation,
+            boolean preselect, @NullAllowed String sortText, String filterText, String insertText, TextFormat insertTextFormat,
             TextEdit textEdit, Command command, CompletableFuture<List<TextEdit>> additionalTextEdits, List<Character> commitCharacters) {
         this.label = label;
         this.labelDetail = labelDetail;
@@ -303,7 +303,7 @@ public final class Completion {
     public static final class Context {
 
         private final TriggerKind triggerKind;
-        private final Character triggerCharacter;
+        @NullAllowed private final Character triggerCharacter;
 
         public Context(@NonNull TriggerKind triggerKind, @NullAllowed Character triggerCharacter) {
             this.triggerKind = triggerKind;

@@ -45,8 +45,8 @@ public final class ParameterElementImpl implements ParameterElement {
 
     private final String name;
     private final String defaultValue;
-    private final String declaredType;
-    private final String phpdocType;
+    @NullAllowed private final String declaredType;
+    @NullAllowed private final String phpdocType;
     private final Set<TypeResolver> types;
     private final int offset;
     private final boolean isRawType;
@@ -61,10 +61,10 @@ public final class ParameterElementImpl implements ParameterElement {
 
     public ParameterElementImpl(
             final String name,
-            final String defaultValue,
+            @NullAllowed final String defaultValue,
             final int offset,
-            final String declaredType,
-            final String phpdocType,
+            @NullAllowed final String declaredType,
+            @NullAllowed final String phpdocType,
             final Set<TypeResolver> types,
             final boolean isMandatory,
             final boolean isRawType,
@@ -106,7 +106,7 @@ public final class ParameterElementImpl implements ParameterElement {
         this.isMagicMethod = builder.isMagicMethod;
     }
 
-    static List<ParameterElement> parseParameters(final String signature) {
+    static List<ParameterElement> parseParameters(@NullAllowed final String signature) {
         List<ParameterElement> retval = new ArrayList<>();
         if (signature != null && signature.length() > 0) {
             final String regexp = String.format("\\%s", Separator.COMMA.toString()); //NOI18N
@@ -459,9 +459,9 @@ public final class ParameterElementImpl implements ParameterElement {
     static class Builder {
 
         private final String name;
-        private String defaultValue = null;
-        private String declaredType = null;
-        private String phpdocType = null;
+        @NullAllowed private String defaultValue = null;
+        @NullAllowed private String declaredType = null;
+        @NullAllowed private String phpdocType = null;
         private Set<TypeResolver> types = Collections.emptySet();
         private int offset = 0;
         private int modifier = 0;

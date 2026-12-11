@@ -43,6 +43,7 @@ import javax.tools.SimpleJavaFileObject;
 import javax.tools.StandardLocation;
 import javax.tools.ToolProvider;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.spi.java.classpath.PathResourceImplementation;
 import org.netbeans.spi.java.classpath.support.ClassPathSupport;
@@ -148,7 +149,7 @@ public class BootClassPathUtil {
 
     //create fake "system module path" while running on JDK 8
     //java.base contains rt.jar and exports all java.* packages:
-    private static ClassPath moduleBootOnJDK8;
+    @NullAllowed private static ClassPath moduleBootOnJDK8;
 
     private static ClassPath getModuleBootOnJDK8() throws Exception {
         if (moduleBootOnJDK8 == null) {

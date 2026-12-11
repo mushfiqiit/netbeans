@@ -21,6 +21,7 @@ package org.netbeans.modules.csl.core;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.api.indexing.IndexingManager;
 import org.netbeans.spi.tasklist.PushTaskScanner;
 import org.netbeans.spi.tasklist.TaskScanningScope;
@@ -43,8 +44,8 @@ import static org.netbeans.modules.csl.core.Bundle.*;
 class TasklistStateBackdoor extends PushTaskScanner {
     private static final TasklistStateBackdoor INSTANCE = new TasklistStateBackdoor();
     
-    private volatile TaskScanningScope scope;
-    private volatile Callback callback;
+    @NullAllowed private volatile TaskScanningScope scope;
+    @NullAllowed private volatile Callback callback;
     private volatile boolean seenByTlIndexer = true;
     private boolean wasScanning;
     

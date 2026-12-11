@@ -29,6 +29,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenHierarchy;
 import org.netbeans.api.lexer.TokenSequence;
@@ -302,7 +303,7 @@ public class AddOverrideAttributeHint extends HintRule {
         private final Map<String, Set<String>> typesAndInheritedMethods;
         private final Set<MethodDeclaration> missingOverrideAttributeMethods = new HashSet<>();
         private final Set<InvalidOverrideAttributeMethod> invalidOverrideAttributeMethods = new HashSet<>();
-        private String currentTypeName = null;
+        @NullAllowed private String currentTypeName = null;
         private NamespaceDeclaration currentNamespace = null;
         private final FileScope fileScope;
 
@@ -437,7 +438,7 @@ public class AddOverrideAttributeHint extends HintRule {
             return Collections.unmodifiableSet(missingOverrideAttributeMethods);
         }
 
-        private boolean isOverrideAttibute(String attributeName, int offset) {
+        private boolean isOverrideAttibute(@NullAllowed String attributeName, int offset) {
             if (OVERRIDE.getFqName().equals(attributeName)) {
                 return true;
             }

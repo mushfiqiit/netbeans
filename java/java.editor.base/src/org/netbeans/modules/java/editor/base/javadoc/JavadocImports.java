@@ -42,6 +42,8 @@ import com.sun.source.util.DocTrees;
 import com.sun.source.util.TreePath;
 import com.sun.source.util.Trees;
 import java.io.IOException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -287,7 +289,7 @@ public final class JavadocImports {
                 }
                 return super.visitReference(node, p);
             }
-            private TokenSequence<JavadocTokenId> javadoc;
+            @NullAllowed private TokenSequence<JavadocTokenId> javadoc;
             private void handleUsage(int start) {
                 if (javadoc == null) {
                     javadoc = getJavadocTS(javac, start);
@@ -319,6 +321,7 @@ public final class JavadocImports {
         return result;
     }
 
+    @CheckForNull
     private static Element paramElementFor(Element methodOrClass, ParamTree ptag) {
         ElementKind kind = methodOrClass.getKind();
         List<? extends Element> params = Collections.emptyList();
@@ -506,6 +509,7 @@ public final class JavadocImports {
         return result[0];
     }
     
+    @CheckForNull
     public static Token findNameTokenOfReferencedElement(final CompilationInfo javac, final int offset) {
         final DocTrees trees = javac.getDocTrees();
         final TreePath tp = JavadocCompletionUtils.findJavadoc(javac, offset);
@@ -601,6 +605,7 @@ public final class JavadocImports {
         return result[0];
     }
 
+    @CheckForNull
     private static Token<JavadocTokenId> findNameTokenOfParamTag(int startPos, TokenSequence<JavadocTokenId> jdTokenSequence) {
         Token<JavadocTokenId> result = null;
         if (isInsideParamName(jdTokenSequence, startPos)) {
@@ -804,14 +809,14 @@ public final class JavadocImports {
     static final class JavadocContext {
         int anchorOffset = -1;
         ElementHandle<Element> handle;
-        TypeElement typeElement;
+        @NullAllowed TypeElement typeElement;
         Element commentFor;
-        DocCommentTree comment;
+        @NullAllowed DocCommentTree comment;
         DocSourcePositions positions;
-        TokenSequence<JavadocTokenId> jdts;
-        Document doc;
+        @NullAllowed TokenSequence<JavadocTokenId> jdts;
+        @NullAllowed Document doc;
         CompilationInfo javac;
-        private TreePath javadocFor;
+        @NullAllowed private TreePath javadocFor;
         Set<String> declaredType = new HashSet<>();
         Set<String> errorType = new HashSet<>();
         Set<VariableElement> variableElements = new HashSet<>();

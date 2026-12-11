@@ -31,6 +31,8 @@ import java.net.URL;
 import java.util.Arrays;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.project.PhpProject;
 import org.netbeans.modules.php.project.ProjectPropertiesSupport;
 import org.netbeans.modules.php.project.SourceRoots;
@@ -56,9 +58,9 @@ final class SourcePathImplementation implements ClassPathImplementation, Propert
     private final PropertyChangeSupport support = new PropertyChangeSupport(this);
     private final PhpProject project;
     private final PropertyEvaluator evaluator;
-    private List<PathResourceImplementation> resources;
+    @NullAllowed private List<PathResourceImplementation> resources;
     private final SourceRoots sources;
-    private final SourceRoots tests;
+    @NullAllowed private final SourceRoots tests;
     private final SourceRoots selenium;
 
 
@@ -66,7 +68,7 @@ final class SourcePathImplementation implements ClassPathImplementation, Propert
         this(project, sources, null, null);
     }
 
-    public SourcePathImplementation(PhpProject project, SourceRoots sources, SourceRoots tests, SourceRoots selenium) {
+    public SourcePathImplementation(PhpProject project, SourceRoots sources, @NullAllowed SourceRoots tests, SourceRoots selenium) {
         assert project != null;
         assert sources != null;
 
@@ -149,7 +151,7 @@ final class SourcePathImplementation implements ClassPathImplementation, Propert
         return buffer.toString();
     }
 
-    private void ignoreTests(StringBuilder buffer, File root, SourceRoots tests) {
+    private void ignoreTests(StringBuilder buffer, File root, @NullAllowed SourceRoots tests) {
         if (tests == null) {
             return;
         }
@@ -170,7 +172,7 @@ final class SourcePathImplementation implements ClassPathImplementation, Propert
         }
     }
 
-    private boolean isUnderneath(String relativePath) {
+    private boolean isUnderneath(@NullAllowed String relativePath) {
         return relativePath != null
                     && !relativePath.equals(".") // NOI18N
                     && !relativePath.startsWith("../"); // NOI18N
@@ -179,7 +181,7 @@ final class SourcePathImplementation implements ClassPathImplementation, Propert
     private final class FilteringPathResource implements FilteringPathResourceImplementation, PropertyChangeListener, ChangeListener {
 
         final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
-        volatile PathMatcher matcher;
+        @NullAllowed volatile PathMatcher matcher;
         private final URL root;
 
         FilteringPathResource(PhpProject project, URL root) {
@@ -209,6 +211,7 @@ final class SourcePathImplementation implements ClassPathImplementation, Propert
             return matcher.matches(resource, true);
         }
 
+        @CheckForNull
         @Override
         public ClassPathImplementation getContent() {
             return null;
@@ -234,7 +237,7 @@ final class SourcePathImplementation implements ClassPathImplementation, Propert
             }
         }
 
-        private void fireChange(PropertyChangeEvent event) {
+        private void fireChange(@NullAllowed PropertyChangeEvent event) {
             matcher = null;
             PropertyChangeEvent ev = new PropertyChangeEvent(this, FilteringPathResourceImplementation.PROP_INCLUDES, null, null);
             if (event != null) {

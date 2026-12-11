@@ -19,6 +19,8 @@
 package org.netbeans.modules.html.editor.api.completion;
 
 import java.util.Arrays;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.html.editor.lib.api.HelpItem;
 import org.netbeans.modules.html.editor.lib.api.model.HtmlTag;
 import org.netbeans.modules.html.editor.completion.*;
@@ -74,7 +76,7 @@ public class HtmlCompletionItem implements CompletionItem {
         return new EndTag(tag, name, substitutionOffset, helpId, order, type);
     }
 
-    public static HtmlCompletionItem createEndTag(String name, int substitutionOffset, String helpId, int order, EndTag.Type type) {
+    public static HtmlCompletionItem createEndTag(String name, int substitutionOffset, @NullAllowed String helpId, int order, EndTag.Type type) {
         return new EndTag(name, substitutionOffset, helpId, order, type);
     }
 
@@ -137,7 +139,7 @@ public class HtmlCompletionItem implements CompletionItem {
     protected boolean shift;
     protected HelpItem help;
 
-    protected HtmlCompletionItem(HelpItem help, String text, int substitutionOffset, String helpId) {
+    protected HtmlCompletionItem(@NullAllowed HelpItem help, String text, int substitutionOffset, @NullAllowed String helpId) {
         this(text, substitutionOffset, helpId);
         this.help = help;
     }
@@ -147,7 +149,7 @@ public class HtmlCompletionItem implements CompletionItem {
         this.text = text;
     }
 
-    protected HtmlCompletionItem(String text, int substituteOffset, String helpId) {
+    protected HtmlCompletionItem(String text, int substituteOffset, @NullAllowed String helpId) {
         this(text, substituteOffset);
         this.helpId = helpId;
     }
@@ -310,6 +312,7 @@ public class HtmlCompletionItem implements CompletionItem {
         CompletionUtilities.renderHtml(getIcon(), getLeftHtmlText(), getRightHtmlText(), g, defaultFont, defaultColor, width, height, selected);
     }
 
+    @CheckForNull
     protected ImageIcon getIcon() {
         return null;
     }
@@ -329,6 +332,7 @@ public class HtmlCompletionItem implements CompletionItem {
     /**
      * Returns a url or null, if the help is not URL or the help is not defined.
      */
+    @CheckForNull
     public URL getHelpURL() {
         if (helpId == null || helpId.equals("")) {
             return null;
@@ -436,7 +440,7 @@ public class HtmlCompletionItem implements CompletionItem {
         private static final Color GRAY_COLOR = Color.GRAY;
         private static final Color DEFAULT_FG_COLOR = new Color(64, 64, 217);
         private boolean possible;
-        private HtmlTag tag;
+        @NullAllowed private HtmlTag tag;
 
         protected Tag(HtmlTag tag, String name, int substitutionOffset, String helpId, boolean possible) {
             super(tag.getHelp(), name, substitutionOffset, helpId);
@@ -444,7 +448,7 @@ public class HtmlCompletionItem implements CompletionItem {
             this.possible = possible;
         }
 
-        protected Tag(String text, int substitutionOffset, String helpId, boolean possible) {
+        protected Tag(String text, int substitutionOffset, @NullAllowed String helpId, boolean possible) {
             super(text, substitutionOffset, helpId);
             this.possible = possible;
         }
@@ -489,6 +493,7 @@ public class HtmlCompletionItem implements CompletionItem {
             return null;
         }
 
+        @CheckForNull
         @Override
         protected ImageIcon getIcon() {
             if (tag != null) {
@@ -540,7 +545,7 @@ public class HtmlCompletionItem implements CompletionItem {
 
         private int orderIndex;
         private Type type;
-        private HtmlTag tag;
+        @NullAllowed private HtmlTag tag;
 
         EndTag(HtmlTag tag, String name, int substitutionOffset, String helpId, int order, Type type) {
             super(tag.getHelp(), name, substitutionOffset, helpId);
@@ -549,7 +554,7 @@ public class HtmlCompletionItem implements CompletionItem {
             this.tag = tag;
         }
 
-        EndTag(String text, int substitutionOffset, String helpId, int order, Type type) {
+        EndTag(String text, int substitutionOffset, @NullAllowed String helpId, int order, Type type) {
             super(text, substitutionOffset, helpId);
             this.orderIndex = order;
             this.type = type;
@@ -696,7 +701,7 @@ public class HtmlCompletionItem implements CompletionItem {
 
         private boolean required;
         private boolean autocompleteQuotes;
-        private HtmlTagAttribute attr;
+        @NullAllowed private HtmlTagAttribute attr;
 
         public Attribute(HtmlTagAttribute attr, String value, int offset, boolean required, String helpId) {
             super(attr != null ? attr.getHelp() : null, value, offset, helpId);
@@ -705,7 +710,7 @@ public class HtmlCompletionItem implements CompletionItem {
             this.autocompleteQuotes = HtmlPreferences.autocompleteQuotesAfterEqualSign();
         }
 
-        public Attribute(String value, int offset, boolean required, HelpItem helpItem) {
+        public Attribute(String value, int offset, boolean required, @NullAllowed HelpItem helpItem) {
             super(helpItem, value, offset, null);
             this.required = required;
             this.autocompleteQuotes = HtmlPreferences.autocompleteQuotesAfterEqualSign();
@@ -810,18 +815,19 @@ public class HtmlCompletionItem implements CompletionItem {
      */
     public static class FileAttributeValue extends HtmlCompletionItem implements PropertyChangeListener, LazyCompletionItem {
 
-        private javax.swing.ImageIcon icon;
-        private final Color color;
+        @NullAllowed private javax.swing.ImageIcon icon;
+        @NullAllowed private final Color color;
         private boolean visible;
         private final boolean folder;
 
-        FileAttributeValue(boolean folder, String text, int substitutionOffset, Color color, javax.swing.ImageIcon icon) {
+        FileAttributeValue(boolean folder, String text, int substitutionOffset, @NullAllowed Color color, javax.swing.ImageIcon icon) {
             super(text, substitutionOffset);
             this.folder = folder;
             this.color = color;
             this.icon = icon;
         }
 
+        @CheckForNull
         @Override
         protected ImageIcon getIcon() {
             return icon;

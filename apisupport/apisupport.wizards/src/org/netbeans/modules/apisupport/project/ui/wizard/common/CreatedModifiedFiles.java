@@ -54,6 +54,8 @@ import javax.script.ScriptEngine;
 import javax.script.ScriptEngineFactory;
 import javax.script.ScriptEngineManager;
 import javax.script.ScriptException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ClasspathInfo;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.GeneratorUtilities;
@@ -158,9 +160,9 @@ public final class CreatedModifiedFiles {
     public abstract static class AbstractOperation implements Operation {
 
         private Project project;
-        private SortedSet<String> createdPaths;
-        private SortedSet<String> modifiedPaths;
-        private SortedSet<String> invalidPaths;
+        @NullAllowed private SortedSet<String> createdPaths;
+        @NullAllowed private SortedSet<String> modifiedPaths;
+        @NullAllowed private SortedSet<String> invalidPaths;
 
         protected AbstractOperation(Project project) {
             this.project = project;
@@ -247,6 +249,7 @@ public final class CreatedModifiedFiles {
          * Doesn't check given arguments. Be sure they are valid as supposed by
          * {@link PropertyUtils#relativizeFile(File, File)} method.
          */
+        @CheckForNull
         private String getProjectPath(FileObject file) {
             return PropertyUtils.relativizeFile(
                     FileUtil.toFile(getProject().getProjectDirectory()),
@@ -263,7 +266,7 @@ public final class CreatedModifiedFiles {
     private final List<Operation> operations = new ArrayList<Operation>();
     // For use from LayerModifications; XXX would be better to have an operation context or similar
     // (so that multiple operations could group pre- and post-actions)
-    private LayerHandle layerHandle;
+    @NullAllowed private LayerHandle layerHandle;
 
     LayerHandle getLayerHandle() {
         if (layerHandle == null) {
@@ -430,13 +433,13 @@ public final class CreatedModifiedFiles {
 
         private String path;
         private FileObject content;
-        private Map<String, ? extends Object> tokens;
+        @NullAllowed private Map<String, ? extends Object> tokens;
 
         public CreateFile(Project project, String path, FileObject content) {
             this(project, path, content, null);
         }
 
-        public CreateFile(Project project, String path, FileObject content, Map<String, ? extends Object> tokens) {
+        public CreateFile(Project project, String path, FileObject content, @NullAllowed Map<String, ? extends Object> tokens) {
             super(project);
             this.path = path;
             if (content == null) {
@@ -474,7 +477,7 @@ public final class CreatedModifiedFiles {
      * the
      * <code>packageBundlePath</code> parameter.
      */
-    public Operation bundleKeyFromPackagePath(String bundlePath, String key, String value) {
+    public Operation bundleKeyFromPackagePath(@NullAllowed String bundlePath, String key, @NullAllowed String value) {
         return new BundleKey(project, key, value, bundlePath, true);
     }
 
@@ -485,7 +488,7 @@ public final class CreatedModifiedFiles {
      * the
      * <code>bundlePath</code> parameter.
      */
-    public Operation bundleKey(String bundlePath, String key, String value) {
+    public Operation bundleKey(String bundlePath, String key, @NullAllowed String value) {
         return new BundleKey(project, key, value, bundlePath, false);
     }
 
@@ -495,21 +498,21 @@ public final class CreatedModifiedFiles {
      * <code>key</code> into the project's default <em>localized bundle</em>
      * which is specified in the project's <em>manifest</em>.
      */
-    public Operation bundleKeyDefaultBundle(String key, String value) {
+    public Operation bundleKeyDefaultBundle(String key, @NullAllowed String value) {
         return new BundleKey(project, key, value);
     }
 
     private static final class BundleKey extends AbstractOperation {
 
         private final String bundlePath;
-        private final String key;
-        private final String value;
+        @NullAllowed private final String key;
+        @NullAllowed private final String value;
 
-        public BundleKey(Project project, String key, String value) {
+        public BundleKey(Project project, @NullAllowed String key, @NullAllowed String value) {
             this(project, key, value, null, false);
         }
 
-        public BundleKey(Project project, String key, String value, String bundlePath, Boolean packageBundlePath) {
+        public BundleKey(Project project, @NullAllowed String key, @NullAllowed String value, @NullAllowed String bundlePath, Boolean packageBundlePath) {
             super(project);
             this.key = key;
             this.value = value;
@@ -555,7 +558,7 @@ public final class CreatedModifiedFiles {
      * @param installBefore content of Install-Before attribute, or null if not
      * specified
      */
-    public Operation addLoaderSection(String dataLoaderClass, String installBefore) {
+    public Operation addLoaderSection(String dataLoaderClass, @NullAllowed String installBefore) {
         return new AddLoaderSection(project, dataLoaderClass, installBefore);
     }
 
@@ -563,9 +566,9 @@ public final class CreatedModifiedFiles {
 
         private FileObject mfFO;
         private String dataLoaderClass;
-        private String installBefore;
+        @NullAllowed private String installBefore;
 
-        public AddLoaderSection(Project project, String dataLoaderClass, String installBefore) {
+        public AddLoaderSection(Project project, String dataLoaderClass, @NullAllowed String installBefore) {
             super(project);
             this.dataLoaderClass = dataLoaderClass + ".class"; // NOI18N
             this.installBefore = installBefore;
@@ -681,7 +684,7 @@ public final class CreatedModifiedFiles {
      * @param useInCompiler do this module needs a module beeing added at a
      * compile time?
      */
-    public Operation addModuleDependency(String codeNameBase, String releaseVersion, SpecificationVersion version, boolean useInCompiler) {
+    public Operation addModuleDependency(String codeNameBase, @NullAllowed String releaseVersion, @NullAllowed SpecificationVersion version, boolean useInCompiler) {
         return new AddModuleDependency(project, codeNameBase, releaseVersion, version, useInCompiler, false);
     }
 
@@ -711,7 +714,7 @@ public final class CreatedModifiedFiles {
      * compile time?
      * @param clusterName module's cluster name
      */
-    public Operation addModuleDependency(String codeNameBase, String releaseVersion, SpecificationVersion version, boolean useInCompiler, String clusterName) {
+    public Operation addModuleDependency(String codeNameBase, @NullAllowed String releaseVersion, SpecificationVersion version, boolean useInCompiler, String clusterName) {
         return new AddModuleDependency(project, codeNameBase, releaseVersion, version, useInCompiler, false, clusterName);
     }
 
@@ -762,7 +765,7 @@ public final class CreatedModifiedFiles {
      * compile time?
      * @param clusterName module's cluster name
      */
-    public Operation addModuleToTargetPlatform(String codeNameBase, String releaseVersion, SpecificationVersion version, boolean useInCompiler, String clusterName) {
+    public Operation addModuleToTargetPlatform(String codeNameBase, @NullAllowed String releaseVersion, SpecificationVersion version, boolean useInCompiler, String clusterName) {
         return new AddModuleToTargetPlatform(project, codeNameBase, releaseVersion, version, useInCompiler, false, clusterName);
     }
 
@@ -783,7 +786,7 @@ public final class CreatedModifiedFiles {
         private Map<String, ModuleDependency> codenamebaseMap;
 
         public AddOperation(Project project, String codeNameBase,
-                String releaseVersion, SpecificationVersion specVersion, boolean useInCompiler, boolean test, String clusterName) {
+                @NullAllowed String releaseVersion, @NullAllowed SpecificationVersion specVersion, boolean useInCompiler, boolean test, @NullAllowed String clusterName) {
             super(project);
             this.dependencies = new ArrayList<ModuleDependency>();
             this.codenamebaseMap = new HashMap<String, ModuleDependency>();
@@ -796,7 +799,7 @@ public final class CreatedModifiedFiles {
         }
 
         public AddOperation(Project project, String codeNameBase,
-                String releaseVersion, SpecificationVersion specVersion, boolean useInCompiler, boolean test) {
+                @NullAllowed String releaseVersion, @NullAllowed SpecificationVersion specVersion, boolean useInCompiler, boolean test) {
             this(project, codeNameBase, releaseVersion, specVersion, useInCompiler, test, null);
         }
 
@@ -819,11 +822,11 @@ public final class CreatedModifiedFiles {
 
     private static final class AddModuleDependency extends AddOperation {
 
-        public AddModuleDependency(Project project, String codeNameBase, String releaseVersion, SpecificationVersion specVersion, boolean useInCompiler, boolean test, String clusterName) {
+        public AddModuleDependency(Project project, String codeNameBase, @NullAllowed String releaseVersion, SpecificationVersion specVersion, boolean useInCompiler, boolean test, String clusterName) {
             super(project, codeNameBase, releaseVersion, specVersion, useInCompiler, test, clusterName);
         }
 
-        public AddModuleDependency(Project project, String codeNameBase, String releaseVersion, SpecificationVersion specVersion, boolean useInCompiler, boolean test) {
+        public AddModuleDependency(Project project, String codeNameBase, @NullAllowed String releaseVersion, @NullAllowed SpecificationVersion specVersion, boolean useInCompiler, boolean test) {
             super(project, codeNameBase, releaseVersion, specVersion, useInCompiler, test);
         }
         
@@ -839,7 +842,7 @@ public final class CreatedModifiedFiles {
 
     private static final class AddModuleToTargetPlatform extends AddOperation {
 
-        public AddModuleToTargetPlatform(Project project, String codeNameBase, String releaseVersion, SpecificationVersion specVersion, boolean useInCompiler, boolean test, String clusterName) {
+        public AddModuleToTargetPlatform(Project project, String codeNameBase, @NullAllowed String releaseVersion, SpecificationVersion specVersion, boolean useInCompiler, boolean test, String clusterName) {
             super(project, codeNameBase, releaseVersion, specVersion, useInCompiler, test, clusterName);
         }
         
@@ -865,7 +868,7 @@ public final class CreatedModifiedFiles {
      * @param attributes attribute names and values
      * @return see {@link Operation}
      */
-    public Operation manifestModification(String section, Map<String, String> attributes) {
+    public Operation manifestModification(@NullAllowed String section, Map<String, String> attributes) {
         ModifyManifest retval =
                 new ModifyManifest(project);
         for (Map.Entry<String, String> entry : attributes.entrySet()) {
@@ -890,7 +893,7 @@ public final class CreatedModifiedFiles {
             }
 
             protected @Override
-            void performModification(EditableManifest em, String name, String value, String section) throws IllegalArgumentException {
+            void performModification(EditableManifest em, String name, String value, @NullAllowed String section) throws IllegalArgumentException {
                 String originalValue = em.getAttribute(name, section);
                 if (originalValue != null) {
                     if (!Arrays.asList(originalValue.split("[, ]+")).contains(value)) {
@@ -926,7 +929,7 @@ public final class CreatedModifiedFiles {
          * @param value the new attribute value
          * @param section the name of the section or null for the main section
          */
-        public final void setAttribute(final String name, final String value, final String section) {
+        public final void setAttribute(final String name, final String value, @NullAllowed final String section) {
             Map<String, String> attribs = attributesToAdd.get(section);
             if (attribs == null) {
                 attribs = new HashMap<String, String>();
@@ -946,7 +949,7 @@ public final class CreatedModifiedFiles {
          * main section
          */
         protected void performModification(final EditableManifest em, final String name, final String value,
-                final String section) {
+                @NullAllowed final String section) {
             if (section != null && em.getSectionNames().contains(section)) {
                 em.addSection(section);
             }
@@ -1010,10 +1013,10 @@ public final class CreatedModifiedFiles {
 
     private static class ModifyProperties extends AbstractOperation {
 
-        private Map<String, String> properties;
+        @NullAllowed private Map<String, String> properties;
         private final String propertyPath;
-        private EditableProperties ep;
-        private FileObject propertiesFile;
+        @NullAllowed private EditableProperties ep;
+        @NullAllowed private FileObject propertiesFile;
 
         private ModifyProperties(final Project project, final String propertyPath) {
             super(project);
@@ -1169,22 +1172,22 @@ public final class CreatedModifiedFiles {
      */
     public Operation createLayerEntry(
             String layerPath,
-            FileObject content,
-            Map<String, ? extends Object> substitutionTokens,
-            String localizedDisplayName,
-            Map<String, ?> fileAttributes) {
+            @NullAllowed FileObject content,
+            @NullAllowed Map<String, ? extends Object> substitutionTokens,
+            @NullAllowed String localizedDisplayName,
+            @NullAllowed Map<String, ?> fileAttributes) {
         return new CreateLayerEntry(this, project, layerPath, content,
                 substitutionTokens, localizedDisplayName, fileAttributes);
     }
 
     private static final class CreateLayerEntry extends AbstractOperation {
 
-        private final Operation createBundleKey;
+        @NullAllowed private final Operation createBundleKey;
         private final Operation layerOp;
 
         public CreateLayerEntry(final CreatedModifiedFiles cmf, final Project project, final String layerPath,
-                final FileObject content,
-                final Map<String, ? extends Object> tokens, final String localizedDisplayName, final Map<String, ?> attrs) {
+                @NullAllowed final FileObject content,
+                @NullAllowed final Map<String, ? extends Object> tokens, @NullAllowed final String localizedDisplayName, @NullAllowed final Map<String, ?> attrs) {
 
             super(project);
             final String locBundleKey = (localizedDisplayName != null ? LayerUtil.generateBundleKeyForFile(layerPath) : null);
@@ -1317,8 +1320,8 @@ public final class CreatedModifiedFiles {
      * @param followingItemName item to be after <em>newItemName</em> (may be
      * null)
      */
-    public Operation orderLayerEntry(final String layerPath, final String precedingItemName, final String newItemName,
-            final String followingItemName) {
+    public Operation orderLayerEntry(final String layerPath, @NullAllowed final String precedingItemName, final String newItemName,
+            @NullAllowed final String followingItemName) {
         return layerModifications(new LayerOperation() {
             @Override
             public void run(FileSystem layer) throws IOException {
@@ -1348,7 +1351,8 @@ public final class CreatedModifiedFiles {
                 }
             }
 
-            private Integer getPosition(FileObject folder, String name) {
+            @CheckForNull
+            private Integer getPosition(FileObject folder, @NullAllowed String name) {
                 if (name == null) {
                     return null;
                 }

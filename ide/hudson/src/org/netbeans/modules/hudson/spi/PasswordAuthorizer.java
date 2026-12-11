@@ -20,6 +20,7 @@
 package org.netbeans.modules.hudson.spi;
 
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * Service for supplying an username and password to authorize a user.
@@ -33,6 +34,7 @@ public interface PasswordAuthorizer {
      * @param home the root URL of the Hudson server
      * @return a pair of username and password, or null if no authentication is available
      */
+    @CheckForNull
     String[] authorize(URL home);
 
 }

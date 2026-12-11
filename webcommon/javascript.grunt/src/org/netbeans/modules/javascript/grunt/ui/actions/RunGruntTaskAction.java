@@ -74,11 +74,11 @@ public final class RunGruntTaskAction extends AbstractAction implements ContextA
         this(null);
     }
 
-    private RunGruntTaskAction(Project project) {
+    private RunGruntTaskAction(@NullAllowed Project project) {
         this(project, null);
     }
 
-    private RunGruntTaskAction(Project project, FileObject gruntfile) {
+    private RunGruntTaskAction(@NullAllowed Project project, @NullAllowed FileObject gruntfile) {
         this.project = project;
         this.gruntfile = gruntfile;
         setEnabled(project != null);

@@ -35,6 +35,7 @@ import javax.lang.model.element.Element;
 import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.QualifiedNameable;
 import javax.lang.model.util.Elements;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.GeneratorUtilities;
 import org.netbeans.api.java.source.TreeMaker;
 import org.netbeans.api.java.source.WorkingCopy;
@@ -72,30 +73,30 @@ import static org.netbeans.modules.java.source.save.PositionEstimator.*;
  */
 public class ImmutableTreeTranslator implements TreeVisitor<Tree,Object> {
 
-    public Element currentSym;
+    @NullAllowed public Element currentSym;
 
     protected TreeFactory make;
     protected Elements elements;
-    protected CommentHandler comments;
+    @NullAllowed protected CommentHandler comments;
     protected ASTService model;
     private ElementOverlay overlay;
     private ImportAnalysis2 importAnalysis;
-    private Map<Tree, Object> tree2Tag;
+    @NullAllowed private Map<Tree, Object> tree2Tag;
     /**
      * Newly created nodes will be mareked as replacements for the old ones
      */
-    private TreeMaker tmaker;
+    @NullAllowed private TreeMaker tmaker;
     
-    private WorkingCopy copy;
+    @NullAllowed private WorkingCopy copy;
 
-    public ImmutableTreeTranslator(WorkingCopy copy) {
+    public ImmutableTreeTranslator(@NullAllowed WorkingCopy copy) {
         this.copy = copy;
         if (copy != null) {
             tmaker = copy.getTreeMaker();
         }
     }
 
-    public void attach(Context context, ImportAnalysis2 importAnalysis, Map<Tree, Object> tree2Tag) {
+    public void attach(Context context, ImportAnalysis2 importAnalysis, @NullAllowed Map<Tree, Object> tree2Tag) {
         make = TreeFactory.instance(context);
         elements = JavacElements.instance(context);
         comments = CommentHandlerService.instance(context);

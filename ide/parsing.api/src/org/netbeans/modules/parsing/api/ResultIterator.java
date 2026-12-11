@@ -26,6 +26,7 @@ import java.util.LinkedList;
 import java.util.List;
 
 import java.util.Map;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.impl.ParserAccessor;
 import org.netbeans.modules.parsing.impl.ResultIteratorAccessor;
 import org.netbeans.modules.parsing.impl.SourceAccessor;
@@ -50,15 +51,15 @@ public final class ResultIterator {
     
     private SourceCache     sourceCache;
     private UserTask        task;
-    private Parser.Result   result;
-    private Parser          parser;
+    @NullAllowed private Parser.Result   result;
+    @NullAllowed private Parser          parser;
     
     static {
         ResultIteratorAccessor.setINSTANCE(new MyAccessor());
     }
 
     ResultIterator (
-        Result              result
+        @NullAllowed Result              result
     ) {
         this.result = result;
     }
@@ -73,7 +74,7 @@ public final class ResultIterator {
 
     ResultIterator (
         SourceCache         sourceCache,
-        Parser              parser,
+        @NullAllowed Parser              parser,
         UserTask            task
     ) {
         this.sourceCache = sourceCache;

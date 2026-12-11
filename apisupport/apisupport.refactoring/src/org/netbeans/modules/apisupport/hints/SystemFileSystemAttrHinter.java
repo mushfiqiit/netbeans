@@ -21,6 +21,7 @@ package org.netbeans.modules.apisupport.hints;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.editor.hints.Severity;
 import org.openide.filesystems.FileObject;
 import org.openide.util.NbBundle.Messages;
@@ -56,6 +57,7 @@ public class SystemFileSystemAttrHinter implements Hinter {
                     public @Override String getText() {
                         return use_displayName();
                     }
+                    @CheckForNull
                     public @Override ChangeInfo implement() throws Exception {
                         file.setAttribute("SystemFileSystem.localizingBundle", null);
                         file.setAttribute("displayName", "bundlevalue:" + locBundle + "#" + file.getPath());
@@ -77,6 +79,7 @@ public class SystemFileSystemAttrHinter implements Hinter {
                         public @Override String getText() {
                             return use_iconBase();
                         }
+                        @CheckForNull
                         public @Override ChangeInfo implement() throws Exception {
                             file.setAttribute("SystemFileSystem.icon", null);
                             file.setAttribute("iconBase", iconBase);

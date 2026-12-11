@@ -28,6 +28,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.codehaus.plexus.util.xml.pull.XmlPullParserException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.execute.model.ActionToGoalMapping;
 import org.netbeans.modules.maven.execute.model.NetbeansActionMapping;
 import org.netbeans.modules.maven.spi.actions.AbstractMavenActionsProvider;
@@ -54,8 +56,9 @@ public class NbGlobalActionGoalProvider extends AbstractMavenActionsProvider {
     private static final Logger LOG = Logger.getLogger(NbGlobalActionGoalProvider.class.getName());
     
     private final AtomicBoolean resetCache = new AtomicBoolean(false);
-    private FileChangeListener listener = null;
+    @NullAllowed private FileChangeListener listener = null;
     
+    @CheckForNull
     @Override
     public InputStream getActionDefinitionStream() {
         checkListener();

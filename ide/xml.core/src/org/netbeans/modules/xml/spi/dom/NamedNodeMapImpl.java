@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.xml.spi.dom;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.w3c.dom.*;
 import java.util.*;
 
@@ -60,10 +61,12 @@ public final class NamedNodeMapImpl implements NamedNodeMap {
         throw new ROException();
     }
     
+    @CheckForNull
     public org.w3c.dom.Node getNamedItemNS(String uri, String local) {
         return (Node) peer.get(createKey(uri, local));
     }
     
+    @CheckForNull
     public org.w3c.dom.Node item(int param) {
         int i = 0;
         Iterator it = peer.values().iterator(); 
@@ -75,6 +78,7 @@ public final class NamedNodeMapImpl implements NamedNodeMap {
         return null;
     }
     
+    @CheckForNull
     public org.w3c.dom.Node getNamedItem(String str) {
         return (Node) peer.get(createKey(str));
     }

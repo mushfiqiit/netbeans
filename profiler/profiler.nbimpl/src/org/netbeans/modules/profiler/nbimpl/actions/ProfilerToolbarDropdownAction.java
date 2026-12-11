@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.profiler.nbimpl.actions;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.awt.Actions;
 import org.openide.awt.DropDownButtonFactory;
 import org.openide.util.actions.Presenter;
@@ -43,7 +44,7 @@ public class ProfilerToolbarDropdownAction implements Action, Presenter.Toolbar 
     //~ Instance fields ----------------------------------------------------------------------------------------------------------
 
     private final Action defaultAction;
-    private Component toolbarPresenter;
+    @NullAllowed private Component toolbarPresenter;
 
     //~ Constructors -------------------------------------------------------------------------------------------------------------
 

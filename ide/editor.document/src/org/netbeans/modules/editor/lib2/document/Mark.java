@@ -22,6 +22,7 @@ package org.netbeans.modules.editor.lib2.document;
 import java.lang.ref.WeakReference;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Mark is an element of the {@link MarkVector}.
@@ -57,12 +58,12 @@ final class Mark extends WeakReference<EditorPosition> implements Runnable {
      * Knowing that mark is no longer in the vector helps to make the algorithm
      * that restores positions' offsets upon undo more manageable and efficient.
      */
-    private MarkVector markVector; // 28 + 4 = 32 bytes
+    @NullAllowed private MarkVector markVector; // 28 + 4 = 32 bytes
     
     /**
      * Construct mark instance.
      */
-    Mark(MarkVector markVector, int rawOffset, EditorPosition pos) {
+    Mark(@NullAllowed MarkVector markVector, int rawOffset, EditorPosition pos) {
         super(pos, org.openide.util.BaseUtilities.activeReferenceQueue()); // The queue calls run() when unreachable
         this.markVector = markVector;
         this.rawOffset = rawOffset;

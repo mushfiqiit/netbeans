@@ -43,6 +43,7 @@ import javax.lang.model.element.ExecutableElement;
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.modules.java.hints.errors.Utilities;
 import org.netbeans.modules.java.hints.introduce.Flow;
@@ -73,6 +74,7 @@ import org.openide.util.NbBundle;
     "TEXT_ThrowableValueNotThrown=Throwable method result is ignored"
 })
 public class ThrowableNotThrown {
+    @CheckForNull
     @Hint(displayName = "#DN_CreatedThrowableNotThrown", description = "#DESC_DN_CreatedThrowableNotThrown",
             category = "bugs",
             enabled = true,
@@ -109,6 +111,7 @@ public class ThrowableNotThrown {
         return enclosingMethodPath;
     }
 
+    @CheckForNull
     @Hint(displayName = "#DN_ThrowableMethodResultIgnored", description = "#DESC_ThrowableMethodResultIgnored",
             category = "bugs",
             enabled = true,
@@ -195,6 +198,7 @@ public class ThrowableNotThrown {
          * Process variable usages. Usages are found by reversing basic Flow data and translated to Paths.
          * Paths are cached in the Flow for other potential uses.
          */
+        @CheckForNull
         private Boolean processVariables() {
             Collection<Tree> vars = getNewAssignments();
             if (vars.isEmpty()) {
@@ -250,6 +254,7 @@ public class ThrowableNotThrown {
          * and either signals an exit, or records an expression assignment for further analysis in varAssignments.
          * 
          */
+        @CheckForNull
         Boolean processEnclosingStatement(TreePath excPath) {
             Tree prevLeaf = excPath.getLeaf();
 

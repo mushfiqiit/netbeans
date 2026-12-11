@@ -44,6 +44,7 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.queries.JavadocForBinaryQuery;
@@ -132,6 +133,7 @@ public class RepositoryForBinaryQueryImpl extends AbstractMavenForBinaryQueryImp
         }
     };
     
+    @CheckForNull
     @Override
     public synchronized Result findSourceRoots2(URL url) {
         if (!"jar".equals(url.getProtocol())) { //NOI18N
@@ -208,6 +210,7 @@ public class RepositoryForBinaryQueryImpl extends AbstractMavenForBinaryQueryImp
     }
 
 
+    @CheckForNull
     @Override
     public JavadocForBinaryQuery.Result findJavadoc(URL url) {
         URL binRoot;
@@ -289,24 +292,24 @@ public class RepositoryForBinaryQueryImpl extends AbstractMavenForBinaryQueryImp
 
         private static final String ATTR_PATH = "lastRootCheckPath"; //NOI18N
         private static final String ATTR_STAMP = "lastRootCheckStamp"; //NOI18N
-        private final File sourceJarFile;
-        private final File fallbackSourceJarFile;
+        @NullAllowed private final File sourceJarFile;
+        @NullAllowed private final File fallbackSourceJarFile;
         private final ChangeSupport support;
         private final ChangeListener mfoListener;
         private final PropertyChangeListener projectListener;
         private final FileChangeListener sourceJarChangeListener;
         private final RequestProcessor.Task checkChangesTask;
         private static final int CHECK_CHANGES_DELAY = 50;
-        private final String groupId;
-        private final String artifactId;
-        private final String version;
-        private final String classifier;
+        @NullAllowed private final String groupId;
+        @NullAllowed private final String artifactId;
+        @NullAllowed private final String version;
+        @NullAllowed private final String classifier;
         private final URL binary;
 
         //TODO should this be weak referenced? how to add/remove project listeners then.
-        private Project currentProject;
-        private FileObject[] cached;
-        private Boolean cachedPreferedSources;
+        @NullAllowed private Project currentProject;
+        @NullAllowed private FileObject[] cached;
+        @NullAllowed private Boolean cachedPreferedSources;
         private boolean avoidScheduling = false; //to be accessed and modified only under synchronized lock
         private final AtomicBoolean needsFiring = new AtomicBoolean(false);
         private final Function<File, List<Coordinates>> coorProvider;
@@ -485,6 +488,7 @@ public class RepositoryForBinaryQueryImpl extends AbstractMavenForBinaryQueryImp
             }
         }
 
+        @CheckForNull
         private static String checkPath(FileObject jarRoot, FileObject fo) {
             String toRet = null;
             FileObject root = JavadocAndSourceRootDetection.findSourceRoot(jarRoot);
@@ -589,6 +593,7 @@ public class RepositoryForBinaryQueryImpl extends AbstractMavenForBinaryQueryImp
         }
     }
 
+    @CheckForNull
     private List<Coordinates> getJarMetadataCoordinatesIntern(File binaryFile) {        
         if (binaryFile == null || !binaryFile.exists() || !binaryFile.isFile()) {
             return null;
@@ -606,6 +611,7 @@ public class RepositoryForBinaryQueryImpl extends AbstractMavenForBinaryQueryImp
         }
     }
     
+    @CheckForNull
     public static List<Coordinates> getJarMetadataCoordinates(File binaryFile) {
         if (binaryFile == null || !binaryFile.exists() || !binaryFile.isFile()) {
             return null;
@@ -647,19 +653,19 @@ public class RepositoryForBinaryQueryImpl extends AbstractMavenForBinaryQueryImp
     }
 
     private static class JavadocResult implements JavadocForBinaryQuery.Result {
-        private final File javadocJarFile;
-        private final File fallbackJavadocJarFile;
-        private final String groupId;
-        private final String artifactId;
-        private final String version;
-        private final String classifier;
+        @NullAllowed private final File javadocJarFile;
+        @NullAllowed private final File fallbackJavadocJarFile;
+        @NullAllowed private final String groupId;
+        @NullAllowed private final String artifactId;
+        @NullAllowed private final String version;
+        @NullAllowed private final String classifier;
         private final URL binary;
         private final String gav;
         private final ChangeSupport support;
         private final PropertyChangeListener projectListener;
         private final FileChangeAdapter javadocJarChangeListener;
-        private Project currentProject;
-        private URL[] cached;
+        @NullAllowed private Project currentProject;
+        @NullAllowed private URL[] cached;
         private static final String ATTR_PATH = "lastRootCheckPath"; //NOI18N
         private static final String ATTR_STAMP = "lastRootCheckStamp"; //NOI18N
         private final ChangeListener mfoListener;
@@ -828,6 +834,7 @@ public class RepositoryForBinaryQueryImpl extends AbstractMavenForBinaryQueryImp
         }
 
 
+        @CheckForNull
         private String checkPath(FileObject jarRoot, FileObject fo) {
             String toRet = null;
             FileObject root = JavadocAndSourceRootDetection.findJavadocRoot(jarRoot);

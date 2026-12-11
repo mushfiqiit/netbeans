@@ -25,6 +25,7 @@ import java.util.List;
 import java.util.StringTokenizer;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.SourceGroup;
 import org.netbeans.spi.project.ui.templates.support.Templates;
@@ -195,7 +196,7 @@ public class ModuleTargetChooserPanel implements WizardDescriptor.Panel<WizardDe
          return Arrays.stream(root.getChildren()).anyMatch(module -> module.getName().equalsIgnoreCase(newModuleName));
     }
 
-    private void setErrorMessage(String key) {
+    private void setErrorMessage(@NullAllowed String key) {
         if (key == null) {
             wizard.getNotificationLineSupport().clearMessages();
         } else {

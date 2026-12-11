@@ -31,6 +31,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 import javax.swing.SwingUtilities;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.ActionsManager;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerManager;
@@ -118,6 +119,7 @@ public abstract class AbstractIDEBridge {
                 TreeModel.class);
     }
 
+    @CheckForNull
     public CallStackModel getCallStackModel() {
         DebuggerEngine engine = getEngine();
         if ( engine == null ) {
@@ -127,6 +129,7 @@ public abstract class AbstractIDEBridge {
                 TreeModel.class);
     }
 
+    @CheckForNull
     public WatchesModel getWatchesModel() {
         DebuggerEngine engine = getEngine();
         if ( engine == null ) {
@@ -136,6 +139,7 @@ public abstract class AbstractIDEBridge {
                 TreeModel.class);
     }
 
+    @CheckForNull
     public BreakpointModel getBreakpointModel() {
         DebuggerManager debuggerManager = DebuggerManager.getDebuggerManager();
         Iterator it = debuggerManager != null ? debuggerManager.lookup(
@@ -151,6 +155,7 @@ public abstract class AbstractIDEBridge {
         return null;
     }
 
+    @CheckForNull
     public ThreadsModel getThreadsModel() {
         DebuggerEngine engine = getEngine();
         if ( engine == null ) {
@@ -196,6 +201,7 @@ public abstract class AbstractIDEBridge {
         return isSuspended.get();
     }
 
+    @CheckForNull
     protected abstract DebuggerEngine getEngine();
 
     protected abstract DebugSession getDebugSession();

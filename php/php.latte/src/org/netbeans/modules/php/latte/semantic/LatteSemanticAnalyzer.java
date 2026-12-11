@@ -21,6 +21,7 @@ package org.netbeans.modules.php.latte.semantic;
 import java.util.Collections;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.ColoringAttributes;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.csl.api.SemanticAnalyzer;
@@ -51,6 +52,7 @@ public class LatteSemanticAnalyzer extends SemanticAnalyzer<LatteParserResult> {
         return 300;
     }
 
+    @CheckForNull
     @Override
     public Class<? extends Scheduler> getSchedulerClass() {
         return null;

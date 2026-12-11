@@ -36,6 +36,8 @@ import javax.swing.ListCellRenderer;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.modules.web.clientproject.api.network.NetworkException;
 import org.netbeans.modules.web.clientproject.api.network.NetworkSupport;
@@ -210,6 +212,7 @@ public class SiteTemplateWizard extends JPanel {
         });
     }
 
+    @CheckForNull
     @NbBundle.Messages({"SiteTemplateWizard.error.noTemplateSelected=No online template selected."})
     public String getErrorMessage() {
         boolean isArchiveSiteTemplate;
@@ -227,6 +230,7 @@ public class SiteTemplateWizard extends JPanel {
         return null;
     }
 
+    @CheckForNull
     public String getWarningMessage() {
         boolean isArchiveSiteTemplate;
         synchronized (siteTemplateLock) {
@@ -264,6 +268,7 @@ public class SiteTemplateWizard extends JPanel {
         }
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "# {0} - template name",
         "SiteTemplateWizard.template.preparing=Preparing template \"{0}\" for first usage...",
@@ -516,7 +521,7 @@ public class SiteTemplateWizard extends JPanel {
         }
 
         @Override
-        public void apply(FileObject projectDir, ProjectProperties projectProperties, ProgressHandle handle) throws IOException {
+        public void apply(FileObject projectDir, ProjectProperties projectProperties, @NullAllowed ProgressHandle handle) throws IOException {
             // noop
         }
 

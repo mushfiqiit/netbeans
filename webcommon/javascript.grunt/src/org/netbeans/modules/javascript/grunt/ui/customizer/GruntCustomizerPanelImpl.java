@@ -21,6 +21,8 @@ package org.netbeans.modules.javascript.grunt.ui.customizer;
 import java.awt.EventQueue;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript.grunt.preferences.GruntPreferences;
 import org.netbeans.modules.web.clientproject.spi.build.CustomizerPanelImplementation;
 
@@ -29,7 +31,7 @@ public class GruntCustomizerPanelImpl implements CustomizerPanelImplementation {
     private final GruntPreferences preferences;
 
     // @GuardedBy("this")
-    private GruntCustomizerPanel panel;
+    @NullAllowed private GruntCustomizerPanel panel;
 
 
     GruntCustomizerPanelImpl(GruntPreferences preferences) {
@@ -57,11 +59,13 @@ public class GruntCustomizerPanelImpl implements CustomizerPanelImplementation {
         return getErrorMessage() == null;
     }
 
+    @CheckForNull
     @Override
     public String getErrorMessage() {
         return getPanel().getErrorMessage();
     }
 
+    @CheckForNull
     @Override
     public String getWarningMessage() {
         return getPanel().getWarningMessage();

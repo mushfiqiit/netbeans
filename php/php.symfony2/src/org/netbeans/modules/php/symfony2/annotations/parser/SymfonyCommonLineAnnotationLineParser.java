@@ -22,6 +22,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.php.api.annotation.util.AnnotationUtils;
 import org.netbeans.modules.php.spi.annotation.AnnotationLineParser;
@@ -76,6 +77,7 @@ public class SymfonyCommonLineAnnotationLineParser implements AnnotationLinePars
         return INSTANCE;
     }
 
+    @CheckForNull
     @Override
     public AnnotationParsedLine parse(String line) {
         AnnotationParsedLine result = null;

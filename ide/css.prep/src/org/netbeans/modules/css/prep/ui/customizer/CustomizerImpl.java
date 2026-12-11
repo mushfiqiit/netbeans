@@ -25,6 +25,8 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.css.prep.CssPreprocessorType;
 import org.netbeans.modules.css.prep.options.CssPrepOptions;
@@ -45,8 +47,8 @@ public final class CustomizerImpl implements CssPreprocessorUIImplementation.Cus
     private final CssPreprocessorType type;
     private final ChangeSupport changeSupport = new ChangeSupport(this);
 
-    private CustomizerOptionsPanel customizerPanel = null;
-    private volatile OptionsPanel optionsPanel = null;
+    @NullAllowed private CustomizerOptionsPanel customizerPanel = null;
+    @NullAllowed private volatile OptionsPanel optionsPanel = null;
 
 
     public CustomizerImpl(BaseCssPreprocessor cssPreprocessor, Project project, CssPreprocessorType type) {
@@ -106,11 +108,13 @@ public final class CustomizerImpl implements CssPreprocessorUIImplementation.Cus
         return !getValidationResult().hasErrors();
     }
 
+    @CheckForNull
     @Override
     public String getErrorMessage() {
         return getValidationResult().getFirstErrorMessage();
     }
 
+    @CheckForNull
     @Override
     public String getWarningMessage() {
         return getValidationResult().getFirstWarningMessage();

@@ -21,6 +21,7 @@ package org.netbeans.modules.java.lsp.server.explorer.api;
 import java.util.concurrent.CompletableFuture;
 import org.eclipse.lsp4j.jsonrpc.services.JsonRequest;
 import org.eclipse.lsp4j.jsonrpc.services.JsonSegment;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.java.lsp.server.explorer.TreeItem;
 
 /**
@@ -49,6 +50,7 @@ public interface TreeViewService {
     @JsonRequest("getresource")
     public CompletableFuture<ResourceData> getResource(GetResourceParams params);
     
+    @CheckForNull
     @JsonRequest("findpath")
     public CompletableFuture<int[]> findPath(FindPathParams params);
     

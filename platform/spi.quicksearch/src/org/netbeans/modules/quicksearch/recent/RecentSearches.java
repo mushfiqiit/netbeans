@@ -31,6 +31,7 @@ import java.util.logging.Logger;
 import java.util.prefs.Preferences;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.modules.quicksearch.CategoryResult;
 import org.netbeans.modules.quicksearch.CommandEvaluator;
@@ -58,7 +59,7 @@ public class RecentSearches {
     private static final long FIVE_DAYS = 86400000 * 5;
 
     private LinkedList<ItemResult> recent;
-    private static RecentSearches instance;
+    @NullAllowed private static RecentSearches instance;
     private static final char dateSep = ':';
     private static final Pattern RECENT_PREFS_PATTERN =
             Pattern.compile("^(.*):(\\d{8,})(?::(.*))?$");              //NOI18N
@@ -179,7 +180,7 @@ public class RecentSearches {
 
         private String name; //display name to search for
         private String category;
-        private Runnable action; //remembered action
+        @NullAllowed private Runnable action; //remembered action
 
         private FakeAction(String name, String category) {
             this.name = name;

@@ -35,13 +35,13 @@ public final class PathRegistryEvent extends EventObject {
     public static final class Change {
 
         private final EventKind eventKind;
-        private final PathKind pathKind;
+        @NullAllowed private final PathKind pathKind;
         private final Set<? extends ClassPath> pahs;
-        private final String pathId;
+        @NullAllowed private final String pathId;
 
         public Change (final EventKind eventKind,
-                       final PathKind pathKind,
-                       final String pathId,
+                       @NullAllowed final PathKind pathKind,
+                       @NullAllowed final String pathId,
                        final Set<? extends ClassPath> paths) {
 
             assert eventKind != null;
@@ -59,10 +59,12 @@ public final class PathRegistryEvent extends EventObject {
             return eventKind;
         }
 
+        @CheckForNull
         public PathKind getPathKind () {
             return pathKind;
         }
 
+        @CheckForNull
         public String getPathId () {
             return this.pathId;
         }
@@ -71,7 +73,7 @@ public final class PathRegistryEvent extends EventObject {
 
 
     private final Iterable<? extends Change> changes;
-    private final LogContext logCtx;
+    @NullAllowed private final LogContext logCtx;
 
     public PathRegistryEvent (
             @NonNull final PathRegistry regs,

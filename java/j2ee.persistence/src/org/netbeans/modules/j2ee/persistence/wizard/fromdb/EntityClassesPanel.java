@@ -39,6 +39,7 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.db.explorer.ConnectionManager;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.project.JavaProjectConstants;
@@ -83,7 +84,7 @@ public class EntityClassesPanel extends javax.swing.JPanel {
 
     private PersistenceGenerator persistenceGen;
     private Project project;
-    private String tableSourceName; //either Datasource or a connection
+    @NullAllowed private String tableSourceName; //either Datasource or a connection
 
     private SelectedTables selectedTables;
     private final boolean puRequired;
@@ -221,7 +222,7 @@ public class EntityClassesPanel extends javax.swing.JPanel {
         }
     }
 
-    public void update(TableClosure tableClosure, String tableSourceName) {
+    public void update(TableClosure tableClosure, @NullAllowed String tableSourceName) {
         try {
             if (selectedTables == null) {
                 selectedTables = new SelectedTables(persistenceGen, tableClosure, getLocationValue(), getPackageName());
@@ -603,7 +604,7 @@ public class EntityClassesPanel extends javax.swing.JPanel {
 
         private final ChangeSupport changeSupport = new ChangeSupport(this);
 
-        private EntityClassesPanel component;
+        @NullAllowed private EntityClassesPanel component;
         private boolean componentInitialized;
 
         private WizardDescriptor wizardDescriptor;
@@ -613,7 +614,7 @@ public class EntityClassesPanel extends javax.swing.JPanel {
         private boolean isFinishable;
         private boolean isJPA;
 
-        private List<Provider> providers;
+        @NullAllowed private List<Provider> providers;
 
         public WizardPanel(){
             this(false);

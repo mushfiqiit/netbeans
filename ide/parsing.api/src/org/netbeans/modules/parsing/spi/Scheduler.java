@@ -22,6 +22,7 @@ package org.netbeans.modules.parsing.spi;
 import java.beans.PropertyChangeListener;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.api.Source;
 import org.netbeans.modules.parsing.impl.SchedulerAccessor;
 import org.netbeans.modules.parsing.impl.SourceAccessor;
@@ -60,9 +61,9 @@ public abstract class Scheduler {
     int                     reparseDelay = DEFAULT_REPARSE_DELAY;
 
     //@GuardedBy("this")
-    private Source          source;
+    @NullAllowed private Source          source;
     //@GuardedBy("this")
-    private PropertyChangeListener wlistener;
+    @NullAllowed private PropertyChangeListener wlistener;
     
     /**
      * This implementations of {@link Scheduler} reschedules all tasks when:
@@ -89,7 +90,7 @@ public abstract class Scheduler {
      * This implementations of {@link Scheduler} reschedules all tasks when
      * nodes selected in editor are changed.
      */
-    public static final Class<? extends Scheduler>
+    @NullAllowed public static final Class<? extends Scheduler>
                             SELECTED_NODES_SENSITIVE_TASK_SCHEDULER;
 
     static {
@@ -109,9 +110,9 @@ public abstract class Scheduler {
             schedule (source, event);
     }
 
-    private RequestProcessor 
+    @NullAllowed private RequestProcessor 
                             requestProcessor;
-    private Task            task;
+    @NullAllowed private Task            task;
     
     private final SchedulerControl         ctrl = new Control(this);
     
@@ -124,7 +125,7 @@ public abstract class Scheduler {
     //tzezula: really unclear usages of sources field (synchronization, live cycle, may it be called twice with different set of sources?).
     //tzezula: should set CHANGE_EXPECTED flag on the sources.
     protected final synchronized void schedule (
-        final Source        source,
+        @NullAllowed final Source        source,
         final SchedulerEvent event) {
         if (task != null) {
             task.cancel ();
@@ -178,6 +179,7 @@ public abstract class Scheduler {
         return this.source;
     }
 
+    @CheckForNull
     protected abstract SchedulerEvent createSchedulerEvent (SourceModificationEvent event);
 
     static {
@@ -186,6 +188,7 @@ public abstract class Scheduler {
     
     private static class Accessor extends SchedulerAccessor {
 
+        @CheckForNull
         @Override
         public SchedulerEvent createSchedulerEvent (Scheduler scheduler, SourceModificationEvent event) {
             return scheduler.createSchedulerEvent (event);

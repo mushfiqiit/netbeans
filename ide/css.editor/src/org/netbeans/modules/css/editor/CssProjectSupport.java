@@ -21,6 +21,7 @@ package org.netbeans.modules.css.editor;
 import java.io.IOException;
 import java.util.WeakHashMap;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.csl.api.DataLoadersBridge;
@@ -46,6 +47,7 @@ public class CssProjectSupport {
 
     private static final WeakHashMap<Project, CssProjectSupport> INSTANCIES = new WeakHashMap<>();
 
+    @CheckForNull
     public static CssProjectSupport findFor(Source source) {
 	FileObject fo = source.getFileObject();
 	if (fo == null) {
@@ -55,10 +57,12 @@ public class CssProjectSupport {
 	}
     }
 
+    @CheckForNull
     public static CssProjectSupport findFor(Document doc) {
 	return findFor(DataLoadersBridge.getDefault().getFileObject(doc));
     }
 
+    @CheckForNull
     public static CssProjectSupport findFor(FileObject fo) {
 	try {
 	    Project p = FileOwnerQuery.getOwner(fo);

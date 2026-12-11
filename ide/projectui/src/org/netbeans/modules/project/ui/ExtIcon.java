@@ -27,6 +27,8 @@ import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.ImageUtilities;
 import org.openide.util.Utilities;
 
@@ -37,7 +39,7 @@ import org.openide.util.Utilities;
  */
 public class ExtIcon {
 
-    Icon icon;
+    @NullAllowed Icon icon;
 
     public ExtIcon() {
     }
@@ -71,6 +73,7 @@ public class ExtIcon {
         return icon;
     }
 
+    @CheckForNull
     public byte[] getBytes() throws IOException {
         if (getIcon() == null) {
             return null;

@@ -32,6 +32,7 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.GeneratorUtilities;
 import org.netbeans.api.java.source.TreeMaker;
@@ -96,8 +97,8 @@ public class ExtraCatch implements ErrorRule<Void> {
     }
     
     private static final class RemoveCatch extends JavaFix {
-        final String typeName;
-        public RemoveCatch(CompilationInfo info, TreePath tp, String typeName) {
+        @NullAllowed final String typeName;
+        public RemoveCatch(CompilationInfo info, TreePath tp, @NullAllowed String typeName) {
             super(info, tp);
             this.typeName = typeName;
         }

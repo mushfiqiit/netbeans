@@ -66,7 +66,7 @@ public final class RemotePlatform extends JavaPlatform {
     private final String displayName;
     private final Map<String,String> props;
     private final Specification spec;
-    private volatile ConnectionMethod connectionMethod;
+    @NullAllowed private volatile ConnectionMethod connectionMethod;
 
     private RemotePlatform(
         @NonNull final String displayName,
@@ -151,6 +151,7 @@ public final class RemotePlatform extends JavaPlatform {
         return ClassPath.EMPTY;
     }
 
+    @CheckForNull
     @Override
     public String getVendor() {
         return getSystemProperties().get("java.vm.vendor"); //NOI18N

@@ -19,6 +19,7 @@
 package org.netbeans.modules.php.project.ui.actions;
 
 import java.util.Enumeration;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.api.util.FileUtils;
 import org.netbeans.modules.php.project.PhpProject;
 import org.netbeans.modules.php.project.ui.actions.support.CommandUtils;
@@ -68,6 +69,7 @@ public class RunTestsCommand extends Command implements Displayable {
         return DISPLAY_NAME;
     }
 
+    @CheckForNull
     private FileObject findFolderWithTest(Lookup context) {
         FileObject[] files = CommandUtils.filesForContextOrSelectedNodes(context);
         if (files.length != 1) {

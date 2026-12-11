@@ -21,6 +21,7 @@ package org.netbeans.modules.debugger.jpda.js.vars;
 
 import java.util.Arrays;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.jpda.JPDADebugger;
 import org.netbeans.api.debugger.jpda.LocalVariable;
 import org.netbeans.api.debugger.jpda.ObjectVariable;
@@ -34,7 +35,7 @@ public final class ScopeVariable {
     private final JPDADebugger debugger;
     private final LocalVariable lv;
     private final String name;
-    private JSVariable[] scopeVars;
+    @NullAllowed private JSVariable[] scopeVars;
     
     private ScopeVariable(JPDADebugger debugger, LocalVariable lv) {
         this.debugger = debugger;

@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.gradle.customizer;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.TemplateAttrProvider;
 import org.netbeans.modules.gradle.api.GradleBaseProject;
 import org.netbeans.modules.gradle.api.NbGradleProject;
@@ -47,7 +49,7 @@ public class LicenseHeadersPanel extends javax.swing.JPanel {
 
     private static final String PROP_LICENSE = "license";
     private boolean hasLicenseProperty = false;
-    private FileObject projectLicense;
+    @NullAllowed private FileObject projectLicense;
     private Project project;
     private final ActionListener storeListener = new ActionListener() {
         @Override
@@ -264,7 +266,7 @@ public class LicenseHeadersPanel extends javax.swing.JPanel {
         }
     }
 
-    private void setGlobalLicense(String lic) {
+    private void setGlobalLicense(@NullAllowed String lic) {
         lic = lic != null ? lic : "default"; //NOI18N
         ComboBoxModel<GlobalItem> model = cbGlobalLicense.getModel();
         for (int i = 0; i < model.getSize(); i++) {
@@ -350,6 +352,7 @@ public class LicenseHeadersPanel extends javax.swing.JPanel {
             position = 620)
     public static ProjectCustomizer.CompositeCategoryProvider licenseHeaderCustomizerProvider() {
         return new ProjectCustomizer.CompositeCategoryProvider() {
+            @CheckForNull
             @Override
             public ProjectCustomizer.Category createCategory(Lookup context) {
                 return null;

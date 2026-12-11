@@ -28,6 +28,8 @@ import javax.swing.JTextField;
 import javax.swing.MutableComboBoxModel;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileUtil;
 import org.openide.util.ChangeSupport;
 import org.openide.util.NbBundle;
@@ -40,7 +42,7 @@ public final class LocalServerController {
 
     private final JComboBox<LocalServer> localServerComboBox;
     private final JButton localServerBrowseButton;
-    private final SourcesFolderProvider sourcesFolderProvider; // can be null
+    @NullAllowed private final SourcesFolderProvider sourcesFolderProvider; // can be null
     private final String browseDialogTitle;
     final ChangeSupport changeSupport = new ChangeSupport(this);
     private /*final*/ MutableComboBoxModel<LocalServer> localServerComboBoxModel;
@@ -60,7 +62,7 @@ public final class LocalServerController {
     }
 
     private LocalServerController(JComboBox<LocalServer> localServerComboBox, JButton localServerBrowseButton,
-            SourcesFolderProvider sourcesFolderProvider, BrowseHandler browseHandler, String browseDialogTitle, LocalServer... defaultLocalServers) {
+            @NullAllowed SourcesFolderProvider sourcesFolderProvider, BrowseHandler browseHandler, String browseDialogTitle, LocalServer... defaultLocalServers) {
         assert localServerComboBox != null;
         assert localServerBrowseButton != null;
         assert browseHandler != null;
@@ -150,6 +152,7 @@ public final class LocalServerController {
      * @return error message or <code>null</code> if source root is ok.
      * @see Utils#validateProjectDirectory(java.lang.String, java.lang.String, boolean)
      */
+    @CheckForNull
     public static String validateLocalServer(final LocalServer localServer, String type, boolean allowNonEmpty,
             boolean allowInRoot) {
         if (!localServer.isEditable()) {

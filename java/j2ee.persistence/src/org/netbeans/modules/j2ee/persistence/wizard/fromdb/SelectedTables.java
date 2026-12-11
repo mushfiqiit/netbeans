@@ -31,6 +31,8 @@ import java.util.Set;
 import java.util.TreeMap;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.SourceGroup;
 import org.netbeans.modules.j2ee.core.api.support.SourceGroups;
 import org.netbeans.modules.j2ee.persistence.dd.JavaPersistenceQLKeywords;
@@ -60,7 +62,7 @@ public final class SelectedTables {
     private TableClosure tableClosure;
     private SourceGroup location;
     private String packageName;
-    private FileObject targetFolder;
+    @NullAllowed private FileObject targetFolder;
 
     private Set<Table> validatedTables = Collections.emptySet();
 
@@ -248,6 +250,7 @@ public final class SelectedTables {
         return ut;
     }
 
+    @CheckForNull
     FileObject getTargetFolder(){
         return targetFolder;
     }
@@ -297,6 +300,7 @@ public final class SelectedTables {
      * a JPA QL reserved keyword, or the class might exist in the target
      * folder.
      */
+    @CheckForNull
     public String getFirstProblemDisplayName() {
         Map.Entry<Table, Set<Problem>> firstProblemEntry = getFirstProblemEntry();
         if (firstProblemEntry == null) {
@@ -306,6 +310,7 @@ public final class SelectedTables {
             firstProblemEntry.getValue());
     }
 
+    @CheckForNull
     private Map.Entry<Table, Set<Problem>> getFirstProblemEntry() {
         Set<Map.Entry<Table, Set<Problem>>> problemEntries = table2Problems.entrySet();
         if (problemEntries.isEmpty()) {
@@ -314,11 +319,13 @@ public final class SelectedTables {
         return problemEntries.iterator().next();
     }
 
+    @CheckForNull
     private String getProblemDisplayNameForTable(Table table, Set<Problem> problems) {
         Problem problem = problems.iterator().next();
         return getProblemDisplayName(problem, getClassName(table));
     }
 
+    @CheckForNull
     String getProblemDisplayNameForTable(Table table) {
         Set<Problem> problems = table2Problems.get(table);
         return ((problems != null) ? 
@@ -332,6 +339,7 @@ public final class SelectedTables {
     /**
      * Not private because used in tests.
      */
+    @CheckForNull
     Problem getFirstProblem() {
         Map.Entry<Table, Set<Problem>> firstProblemEntry = getFirstProblemEntry();
         if (firstProblemEntry == null) {
@@ -341,6 +349,7 @@ public final class SelectedTables {
         return problems.iterator().next();
     }
 
+    @CheckForNull
     private static String getProblemDisplayName(Problem problem, String className) {
         switch (problem) {
             case NO_JAVA_IDENTIFIER:

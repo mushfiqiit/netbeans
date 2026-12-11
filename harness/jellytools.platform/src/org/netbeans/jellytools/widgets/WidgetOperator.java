@@ -26,6 +26,8 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.widget.Scene;
 import org.netbeans.api.visual.widget.Widget;
 import org.netbeans.jellytools.TopComponentOperator;
@@ -103,7 +105,7 @@ public class WidgetOperator extends Operator {
      * @param widgetChooser implementation of WidgetChooser
      * @param index index of widget to be found
      */
-    public WidgetOperator(WidgetOperator parentWidgetOper, WidgetChooser widgetChooser, int index) {
+    public WidgetOperator(WidgetOperator parentWidgetOper, @NullAllowed WidgetChooser widgetChooser, int index) {
         this(waitWidget(parentWidgetOper.getWidget(), widgetChooser, index));
         copyEnvironment(parentWidgetOper);
     }
@@ -137,7 +139,7 @@ public class WidgetOperator extends Operator {
      * @param widgetChooser implementation of WidgetChooser
      * @param index index of widget to be found
      */
-    public WidgetOperator(TopComponentOperator tco, WidgetChooser widgetChooser, int index) {
+    public WidgetOperator(TopComponentOperator tco, @NullAllowed WidgetChooser widgetChooser, int index) {
         this(waitWidget(waitScene(tco), widgetChooser, index));
         copyEnvironment(tco);
     }
@@ -187,7 +189,7 @@ public class WidgetOperator extends Operator {
      * @param index index to be found
      * @return Widget instance if found or throws JemmyException if not found.
      */
-    private static Widget waitWidget(final Widget parentWidget, final WidgetChooser widgetChooser, final int index) {
+    private static Widget waitWidget(final Widget parentWidget, @NullAllowed final WidgetChooser widgetChooser, final int index) {
         try {
             Waiter waiter = new Waiter(new Waitable() {
 
@@ -264,7 +266,7 @@ public class WidgetOperator extends Operator {
      * @param index index to be found
      * @return Widget instance or null if not found
      */
-    public static Widget findWidget(final Widget parentWidget, final WidgetChooser widgetChooser, final int index) {
+    public static Widget findWidget(final Widget parentWidget, @NullAllowed final WidgetChooser widgetChooser, final int index) {
         return (Widget) new QueueTool().invokeSmoothly(new QueueTool.QueueAction("findWidget") {    // NOI18N
 
             @Override
@@ -284,7 +286,7 @@ public class WidgetOperator extends Operator {
      * @param conter shared counter for indexes
      * @return Widget instance or null if not found
      */
-    private static Widget findWidget(Widget parentWidget, WidgetChooser widgetChooser, int index, Counter counter) {
+    private static Widget findWidget(Widget parentWidget, @NullAllowed WidgetChooser widgetChooser, int index, Counter counter) {
         List<Widget> children = parentWidget.getChildren();
         for (Iterator<Widget> it = children.iterator(); it.hasNext();) {
             Widget child = it.next();
@@ -360,6 +362,7 @@ public class WidgetOperator extends Operator {
      * @return WidgetOperator instance of parent Widget or null if parent
      * doesn't exist
      */
+    @CheckForNull
     public WidgetOperator getParent() {
         Widget parent = (Widget) runMapping(new MapAction("widget.getParentWidget") {
 

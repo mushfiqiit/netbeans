@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.javascript.v8debug.ui.eval;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript.v8debug.vars.EvaluationError;
 import org.netbeans.modules.javascript.v8debug.vars.Variable;
 
@@ -29,7 +30,7 @@ import org.netbeans.modules.javascript.v8debug.vars.Variable;
 final class VarOrError {
     
     private final Variable var;
-    private final String err;
+    @NullAllowed private final String err;
     
     public VarOrError(Variable var) {
         this.var = var;

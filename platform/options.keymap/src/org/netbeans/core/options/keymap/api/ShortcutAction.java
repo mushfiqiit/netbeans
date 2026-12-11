@@ -20,6 +20,8 @@
 
 package org.netbeans.core.options.keymap.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 
 /**
  * A special object for representing the action to which the shortcut
@@ -56,6 +58,7 @@ public interface ShortcutAction {
      * org.openide.actions.CutAction.
      * @return 
      */
+    @CheckForNull
     public String getDelegatingActionId ();
     
     /**

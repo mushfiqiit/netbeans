@@ -22,6 +22,8 @@ import java.util.Collections;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.BadLocationException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.modules.csl.api.Formatter;
 import org.netbeans.modules.csl.spi.ParserResult;
@@ -44,7 +46,7 @@ public class GsfReformatTask implements ReformatTask {
     
     private final Context context;
     private final Source source;
-    private Formatter formatter;
+    @NullAllowed private Formatter formatter;
     private String mimeType;
     
     
@@ -53,6 +55,7 @@ public class GsfReformatTask implements ReformatTask {
         this.source = source;
     }
 
+    @CheckForNull
     private synchronized Formatter getFormatter() {
         if (formatter == null) {
             // XXX: Carefull here, generally context.mimePath() != mimeType. This

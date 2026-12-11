@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.maven.model.pom;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 /**
  *
  * @author mkleint
@@ -38,6 +40,7 @@ public interface Reporting extends POMComponent, ReportPluginContainer {
      * POM RELATED PROPERTY
      * @return
      */
+    @CheckForNull
     Boolean isExcludeDefaults();
     void setExcludeDefaults(Boolean exclude);
 

@@ -28,6 +28,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.lib.editor.codetemplates.api.CodeTemplate;
 import org.netbeans.lib.editor.codetemplates.spi.CodeTemplateFilter;
 import org.netbeans.modules.parsing.api.ParserManager;
@@ -57,6 +58,7 @@ public class TwigCodeTemplateFilter extends UserTask implements CodeTemplateFilt
         this.offset = offset;
         future = RP.submit(new Callable<Future<Void>>() {
 
+            @CheckForNull
             @Override
             public Future<Void> call() throws Exception {
                 try {

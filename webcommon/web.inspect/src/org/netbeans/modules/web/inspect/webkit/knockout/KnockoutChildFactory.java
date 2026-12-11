@@ -21,6 +21,7 @@ package org.netbeans.modules.web.inspect.webkit.knockout;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.webkit.debugging.api.WebKitDebugging;
 import org.netbeans.modules.web.webkit.debugging.api.debugger.PropertyDescriptor;
 import org.netbeans.modules.web.webkit.debugging.api.debugger.RemoteObject;
@@ -38,7 +39,7 @@ public class KnockoutChildFactory extends ChildFactory<PropertyDescriptor> {
     /** WebKit debugging. */
     private WebKitDebugging webKit;
     /** WebKit node whose Knockout context is the parent of the children. */
-    private org.netbeans.modules.web.webkit.debugging.api.dom.Node webKitNode;
+    @NullAllowed private org.netbeans.modules.web.webkit.debugging.api.dom.Node webKitNode;
 
     /**
      * Creates a new {@code KnockoutChildFactory} for a WebKit node.

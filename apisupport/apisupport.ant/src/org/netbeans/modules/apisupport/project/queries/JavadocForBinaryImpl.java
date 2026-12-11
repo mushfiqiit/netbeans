@@ -27,6 +27,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.queries.JavadocForBinaryQuery;
 import org.netbeans.api.java.queries.JavadocForBinaryQuery.Result;
 import org.netbeans.modules.apisupport.project.NbModuleProject;
@@ -55,6 +56,7 @@ public final class JavadocForBinaryImpl implements JavadocForBinaryQueryImplemen
         this.project = project;
     }
 
+    @CheckForNull
     public JavadocForBinaryQuery.Result findJavadoc(URL binaryRoot) {
         if (!binaryRoot.equals(FileUtil.urlForArchiveOrDir(project.getModuleJarLocation()))) {
             return findForCPExt(binaryRoot);
@@ -106,6 +108,7 @@ public final class JavadocForBinaryImpl implements JavadocForBinaryQueryImplemen
      * @param binaryRoot
      * @return
      */
+    @CheckForNull
     private Result findForCPExt(URL binaryRoot) {
         URL jar = FileUtil.getArchiveFile(binaryRoot);
         if (jar == null)

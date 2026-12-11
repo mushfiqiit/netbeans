@@ -21,6 +21,8 @@ package org.netbeans.modules.css.editor.module.main;
 import java.net.URL;
 import java.util.Collection;
 import java.util.Collections;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.editor.Css3Utils;
 import org.netbeans.modules.css.editor.module.BrowserSpecificDefinitionParser;
 import org.netbeans.modules.css.editor.module.spi.Browser;
@@ -64,6 +66,7 @@ public class BrowserSupportModule extends CssEditorModule implements CssModule {
         return parser.getVendorSpecificProperties().keySet();
     }
 
+    @CheckForNull
     @Override
     public PropertyDefinition getPropertyDefinition(String propertyName) {
         PropertyDefinition pd = parser.getVendorSpecificProperties().get(propertyName);
@@ -77,6 +80,7 @@ public class BrowserSupportModule extends CssEditorModule implements CssModule {
     @Override
     public Factory getPropertySupportResolverFactory() {
         return new PropertySupportResolver.Factory() {
+            @CheckForNull
             @Override
             public PropertySupportResolver createPropertySupportResolver(Browser browser) {
                 return browser == getBrowser() ? parser : null;
@@ -85,9 +89,10 @@ public class BrowserSupportModule extends CssEditorModule implements CssModule {
     }
 
     @Override
-    public Collection<HelpResolver> getHelpResolvers(FileObject context) {
+    public Collection<HelpResolver> getHelpResolvers(@NullAllowed FileObject context) {
         return Collections.<HelpResolver>singleton(new HelpResolver() {
 
+            @CheckForNull
             @Override
             public String getHelp(FileObject context, PropertyDefinition property) {
                 if(property.getName().startsWith(getBrowser().getVendorSpecificPropertyPrefix())) {
@@ -108,8 +113,9 @@ public class BrowserSupportModule extends CssEditorModule implements CssModule {
                 }
             }
 
+            @CheckForNull
             @Override
-            public URL resolveLink(FileObject context, PropertyDefinition property, String link) {
+            public URL resolveLink(@NullAllowed FileObject context, PropertyDefinition property, String link) {
                 return null;
             }
 
@@ -138,6 +144,7 @@ public class BrowserSupportModule extends CssEditorModule implements CssModule {
     
     protected class SupportAllFactory implements PropertySupportResolver.Factory {
 
+        @CheckForNull
         @Override
         public PropertySupportResolver createPropertySupportResolver(Browser browser) {
             return getBrowser().equals(browser) ? new  SupportAll(browser) : null;

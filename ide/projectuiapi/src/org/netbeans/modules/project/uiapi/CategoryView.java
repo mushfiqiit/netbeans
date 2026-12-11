@@ -27,6 +27,7 @@ import java.beans.PropertyChangeListener;
 import java.beans.PropertyVetoException;
 import javax.swing.JPanel;
 import javax.swing.tree.TreeSelectionModel;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.spi.project.ui.support.ProjectCustomizer;
 import org.openide.explorer.ExplorerManager;
@@ -106,6 +107,7 @@ public class CategoryView extends JPanel implements ExplorerManager.Provider, Pr
 
     }
 
+    @CheckForNull
     private Node findNode( ProjectCustomizer.Category category, Node node ) {
 
         Children ch = node.getChildren();

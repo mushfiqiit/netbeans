@@ -21,6 +21,7 @@ package org.netbeans.modules.parsing.impl.indexing;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 import java.util.function.Function;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Iterable wrapping another iterable, yielding an interator, that only offers
@@ -49,7 +50,7 @@ class FilteringIterable<T> implements Iterable<T> {
             this.filter = filter;
         }
 
-        private T next;
+        @NullAllowed private T next;
 
         @Override
         public boolean hasNext() {

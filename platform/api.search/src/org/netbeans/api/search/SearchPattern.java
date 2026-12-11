@@ -18,6 +18,7 @@
  */
 package org.netbeans.api.search;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.util.NbBundle;
 
 /**
@@ -301,6 +302,7 @@ public final class SearchPattern {
         return "" + m + r + w + "-" + getSearchExpression(); //NOI18N
     }
 
+    @CheckForNull
     static SearchPattern parsePattern(String canonicalString) {
         //format mrw-findwhat
         if (canonicalString == null

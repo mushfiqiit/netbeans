@@ -38,6 +38,8 @@ import javax.swing.text.html.HTML;
 import javax.swing.text.html.HTML.Tag;
 import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.parser.ParserDelegator;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.source.JavadocHelper;
 
 /**
@@ -53,6 +55,7 @@ class HTMLJavadocParser {
      *  @param url location of Javadoc
      *  @param pkg true if URL should be retrieved for a package
      */
+    @CheckForNull
     public static String getJavadocText(URL url, boolean pkg) {
         return getJavadocText(new JavadocHelper.TextStream(url), pkg);
     }
@@ -61,6 +64,7 @@ class HTMLJavadocParser {
      *  @param page location of Javadoc
      *  @param pkg true if URL should be retrieved for a package
      */
+    @CheckForNull
     public static String getJavadocText(JavadocHelper.TextStream page, boolean pkg) {
         if (page == null) return null;
 
@@ -132,6 +136,7 @@ class HTMLJavadocParser {
         return null;
     }
     
+    @CheckForNull
     private static String getCharSet(ChangedCharSetException e) {
         String spec = e.getCharSetSpec();
         if (e.keyEqualsCharSet()) {
@@ -174,7 +179,8 @@ class HTMLJavadocParser {
         return null;
     }
     
-    private static String getTextFromURLStream(JavadocHelper.TextStream page, int[] offsets, String charset) throws IOException {
+    @CheckForNull
+    private static String getTextFromURLStream(JavadocHelper.TextStream page, int[] offsets, @NullAllowed String charset) throws IOException {
         if (page == null)
             return null;
 

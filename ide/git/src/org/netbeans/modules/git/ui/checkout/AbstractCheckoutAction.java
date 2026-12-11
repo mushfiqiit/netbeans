@@ -31,6 +31,7 @@ import java.util.concurrent.Callable;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JButton;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.git.GitBranch;
 import org.netbeans.modules.git.client.GitClient;
 import org.netbeans.libs.git.GitException;
@@ -64,7 +65,7 @@ public abstract class AbstractCheckoutAction extends SingleRepositoryAction {
         this(null);
     }
 
-    protected AbstractCheckoutAction (String iconResource) {
+    protected AbstractCheckoutAction (@NullAllowed String iconResource) {
         super(iconResource);
     }
     
@@ -77,7 +78,7 @@ public abstract class AbstractCheckoutAction extends SingleRepositoryAction {
         }
     }
     
-    public final void checkoutRevision (final File repository, final String revisionToCheckout, final String newBranchName, String progressLabel) {
+    public final void checkoutRevision (final File repository, final String revisionToCheckout, @NullAllowed final String newBranchName, String progressLabel) {
         GitProgressSupport supp = new GitProgressSupport() {
 
             private String revision;

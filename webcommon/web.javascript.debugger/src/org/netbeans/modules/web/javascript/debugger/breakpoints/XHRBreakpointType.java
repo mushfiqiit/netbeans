@@ -21,6 +21,7 @@ package org.netbeans.modules.web.javascript.debugger.breakpoints;
 import java.lang.ref.Reference;
 import java.lang.ref.WeakReference;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.web.javascript.debugger.breakpoints.ui.XHRBreakpointCustomizer;
 import org.netbeans.spi.debugger.ui.BreakpointType;
 import org.netbeans.spi.debugger.ui.Controller;
@@ -48,6 +49,7 @@ public class XHRBreakpointType extends BreakpointType {
         return cust;
     }
 
+    @CheckForNull
     @Override
     public Controller getController() {
         XHRBreakpointCustomizer cust = customizerRef.get();

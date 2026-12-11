@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.cordova.wizard;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.cordova.project.CordovaNotFound;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeListener;
@@ -34,7 +35,7 @@ import org.openide.util.NbBundle;
 public class CordovaSetupPanel implements WizardDescriptor.Panel<WizardDescriptor> {
 
     private WizardDescriptor myDescriptor;
-    private JComponent panel;
+    @NullAllowed private JComponent panel;
 
 
     public CordovaSetupPanel(WizardDescriptor descriptor) {

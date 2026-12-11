@@ -26,6 +26,7 @@ import java.util.Set;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.KeystrokeHandler;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.csl.spi.ParserResult;
@@ -114,7 +115,7 @@ public class PHPBracketCompleter implements KeystrokeHandler {
         final Set<OffsetRange> ranges = new LinkedHashSet<>();
         final DefaultVisitor pathVisitor = new DefaultVisitor() {
             @Override
-            public void scan(ASTNode node) {
+            public void scan(@NullAllowed ASTNode node) {
                 if (node != null && node.getStartOffset() <= caretOffset && caretOffset <= node.getEndOffset()) {
                     ranges.add(new OffsetRange(node.getStartOffset(), node.getEndOffset()));
                     super.scan(node);

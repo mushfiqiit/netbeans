@@ -25,6 +25,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
 import javax.swing.Action;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.jpda.ClassLoadUnloadBreakpoint;
@@ -247,6 +248,7 @@ public class BreakpointsActionsProvider implements NodeActionsProviderFilter {
         );
     }
     
+    @CheckForNull
     private static FileObject getFileObject(String classRelPath) {
         DebuggerEngine engine = DebuggerManager.getDebuggerManager ().getCurrentEngine();
         if (engine != null) {

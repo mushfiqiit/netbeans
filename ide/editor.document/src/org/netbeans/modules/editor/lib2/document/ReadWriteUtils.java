@@ -21,6 +21,7 @@ package org.netbeans.modules.editor.lib2.document;
 import java.io.IOException;
 import java.io.Reader;
 import java.io.Writer;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * Utilities related to reading/writing data from/to Reader/Writer
@@ -62,6 +63,7 @@ public final class ReadWriteUtils {
      *
      * @param buffer read/write buffer to analyze.
      */
+    @CheckForNull
     public static String findFirstLineSeparator(ReadWriteBuffer buffer) {
         for (int i = 0; i < buffer.length(); i++) {
             switch (buffer.text[i]) {

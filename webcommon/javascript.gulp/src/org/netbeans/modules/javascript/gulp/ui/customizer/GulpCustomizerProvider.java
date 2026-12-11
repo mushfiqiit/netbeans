@@ -19,6 +19,8 @@
 package org.netbeans.modules.javascript.gulp.ui.customizer;
 
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.javascript.gulp.GulpBuildTool;
 import org.netbeans.modules.javascript.gulp.preferences.GulpPreferences;
@@ -33,6 +35,7 @@ public final class GulpCustomizerProvider implements ProjectCustomizer.Composite
     public static final String CUSTOMIZER_IDENT = "Gulp"; // NOI18N
 
 
+    @CheckForNull
     @NbBundle.Messages("GulpCustomizerProvider.name=Gulp")
     @Override
     public ProjectCustomizer.Category createCategory(Lookup context) {
@@ -108,6 +111,7 @@ public final class GulpCustomizerProvider implements ProjectCustomizer.Composite
             return Bundle.CustomizerSupportImpl_header();
         }
 
+        @CheckForNull
         @Override
         public String getTask(String commandId) {
             assert commandId != null;
@@ -115,11 +119,12 @@ public final class GulpCustomizerProvider implements ProjectCustomizer.Composite
         }
 
         @Override
-        public void setTask(String commandId, String task) {
+        public void setTask(String commandId, @NullAllowed String task) {
             assert commandId != null;
             preferences.setTask(commandId, task);
         }
 
+        @CheckForNull
         @Override
         public CustomizerPanelImplementation getCustomizerPanel() {
             return null;

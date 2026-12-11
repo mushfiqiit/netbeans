@@ -25,6 +25,8 @@ import java.util.Collections;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.UpdateUnitProvider.CATEGORY;
 import org.netbeans.modules.autoupdate.services.Trampoline;
 import org.netbeans.spi.autoupdate.UpdateItem;
@@ -41,10 +43,10 @@ public class AutoupdateCatalogProvider implements UpdateProvider {
     private String displayName;
     private AutoupdateCatalogCache cache = AutoupdateCatalogCache.getDefault ();
     private static final Logger LOG = Logger.getLogger ("org.netbeans.modules.autoupdate.updateprovider.AutoupdateCatalog");
-    private String description;
+    @NullAllowed private String description;
     private boolean descriptionInitialized;
     private ProviderCategory category;
-    private String contentDescription;
+    @NullAllowed private String contentDescription;
     private boolean contentDescriptionInitialized;
     private boolean trusted;
 
@@ -76,6 +78,7 @@ public class AutoupdateCatalogProvider implements UpdateProvider {
         return displayName == null ? codeName : displayName;
     }
     
+    @CheckForNull
     @Override
     public String getDescription () {
         if (description == null && !descriptionInitialized) {
@@ -92,6 +95,7 @@ public class AutoupdateCatalogProvider implements UpdateProvider {
         this.descriptionInitialized = true;
     }
 
+    @CheckForNull
     public String getContentDescription () {
         if (contentDescription == null && !contentDescriptionInitialized) {
             try {

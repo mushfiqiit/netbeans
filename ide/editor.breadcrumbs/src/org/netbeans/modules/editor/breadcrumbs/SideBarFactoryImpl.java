@@ -39,6 +39,7 @@ import javax.swing.UIManager;
 import javax.swing.border.Border;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.editor.SideBarFactory;
@@ -94,7 +95,7 @@ public class SideBarFactoryImpl implements SideBarFactory {
         }
 
         @Override
-        public void preferenceChange(PreferenceChangeEvent evt) {
+        public void preferenceChange(@NullAllowed PreferenceChangeEvent evt) {
             if (evt == null || KEY_BREADCRUMBS.equals(evt.getKey())) {
                 enabled = prefs.getBoolean(KEY_BREADCRUMBS, DEF_BREADCRUMBS);
                 updatePreferredSize();

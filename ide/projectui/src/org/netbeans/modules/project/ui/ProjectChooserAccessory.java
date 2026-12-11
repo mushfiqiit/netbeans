@@ -45,6 +45,8 @@ import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 import javax.swing.filechooser.FileFilter;
 import javax.swing.filechooser.FileView;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.api.project.ProjectUtils;
@@ -68,13 +70,13 @@ public class ProjectChooserAccessory extends javax.swing.JPanel
     implements ActionListener, PropertyChangeListener {
 
     private RequestProcessor.Task updateSubprojectsTask;
-    private RequestProcessor.Task displayNameTask;
+    @NullAllowed private RequestProcessor.Task displayNameTask;
     private RequestProcessor RP;
     private RequestProcessor RP2;
     
-    ModelUpdater modelUpdater;  //#101227 -> non-private
+    @NullAllowed ModelUpdater modelUpdater;  //#101227 -> non-private
 
-    private Map<Project,Set<? extends Project>> subprojectsCache = new HashMap<Project,Set<? extends Project>>(); // #59098
+    @NullAllowed private Map<Project,Set<? extends Project>> subprojectsCache = new HashMap<Project,Set<? extends Project>>(); // #59098
     /** Creates new form ProjectChooserAccessory */
     public ProjectChooserAccessory(JFileChooser chooser, boolean isOpenSubprojects, boolean trustAndPrime) {
         initComponents();
@@ -359,10 +361,12 @@ public class ProjectChooserAccessory extends javax.swing.JPanel
         return cnt;
     }
 
+    @CheckForNull
     private static Project getProject( File dir ) {
         return OpenProjectList.fileToProject( dir );
     }
 
+    @CheckForNull
     private static ProjectManager.Result getProjectResult(File dir) {
         FileObject fo = FileUtil.toFileObject(dir);
         if (fo != null && /* #60518 */ fo.isFolder()) {
@@ -388,6 +392,7 @@ public class ProjectChooserAccessory extends javax.swing.JPanel
      * and this is possible.
      * May return null.
      */
+    @CheckForNull
     private static String relativizePath(File f1, File f2) {
         if (f1 == null || f2 == null) {
             return null;
@@ -564,7 +569,7 @@ public class ProjectChooserAccessory extends javax.swing.JPanel
         private final JFileChooser chooser;
         private final Map<File,Icon> knownProjectIcons = new HashMap<File,Icon>();
         private final RequestProcessor.Task task = Hacks.RP.create(this);
-        private File lookingForIcon;
+        @NullAllowed private File lookingForIcon;
 
         public ProjectFileView(JFileChooser chooser) {
             this.chooser = chooser;
@@ -572,6 +577,7 @@ public class ProjectChooserAccessory extends javax.swing.JPanel
             task.setPriority(Thread.MIN_PRIORITY);
         }
 
+        @CheckForNull
         @Override
         public Icon getIcon(File f) {
             if(f == null) {
@@ -650,7 +656,7 @@ public class ProjectChooserAccessory extends javax.swing.JPanel
 
     class ModelUpdater implements Runnable, Cancellable { //#101227 -> non-private
         // volatile Project project;
-        volatile List<Project> projects;
+        @NullAllowed volatile List<Project> projects;
         private DefaultListModel subprojectsToSet;
         private boolean cancel = false;
 

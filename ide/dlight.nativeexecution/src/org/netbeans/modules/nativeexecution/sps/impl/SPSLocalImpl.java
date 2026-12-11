@@ -31,6 +31,8 @@ import java.util.MissingResourceException;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
 import java.util.logging.Level;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 import org.netbeans.modules.nativeexecution.api.util.CommonTasksSupport;
 import org.netbeans.modules.nativeexecution.support.Encrypter;
@@ -46,7 +48,7 @@ public final class SPSLocalImpl extends SPSCommonImpl {
 
     private static final Map<String, Long> csums = new HashMap<>();
     private final String privp;
-    private String pid = null;
+    @NullAllowed private String pid = null;
 
     static {
         csums.put("SunOS-x86", 4216904528L); // NOI18N
@@ -137,6 +139,7 @@ public final class SPSLocalImpl extends SPSCommonImpl {
         return false;
     }
 
+    @CheckForNull
     @Override
     synchronized String getPID() {
         if (pid != null) {

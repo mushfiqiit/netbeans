@@ -22,6 +22,8 @@ import java.io.File;
 import java.util.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.libs.git.GitException;
 import org.netbeans.libs.git.GitRevisionInfo;
@@ -38,7 +40,7 @@ import org.openide.util.NbBundle;
  * @author Tomas Stupka
  */
 public class HistoryRegistry {
-    private static HistoryRegistry instance;
+    @NullAllowed private static HistoryRegistry instance;
 
     private static final Logger LOG = Logger.getLogger("org.netbeans.modules.mercurial.HistoryRegistry"); // NOI18N
     
@@ -78,6 +80,7 @@ public class HistoryRegistry {
         }
     }
     
+    @CheckForNull
     public File getHistoryFile(final File repository, final File originalFile, final String revision, final boolean dryTry) {
         long t = System.currentTimeMillis();
         String originalPath = GitUtils.getRelativePath(repository, originalFile);

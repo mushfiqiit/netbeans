@@ -149,8 +149,8 @@ public final class ProjectHooks {
         private final List<Runnable> preClose = new LinkedList<Runnable>();
         private final List<Runnable> postClose = new LinkedList<Runnable>();
         private String buildScriptProperty = ProjectProperties.BUILD_SCRIPT;
-        private URL buildTemplate;
-        private URL buildImplTemplate;
+        @NullAllowed private URL buildTemplate;
+        @NullAllowed private URL buildImplTemplate;
         
         private ProjectOpenedHookBuilder(
             @NonNull final Project project,
@@ -306,9 +306,9 @@ public final class ProjectHooks {
         private final List<Runnable> preActions = new LinkedList<Runnable>();
         private final List<Runnable> postActions = new LinkedList<Runnable>();
         private String buildScriptProperty = ProjectProperties.BUILD_SCRIPT;
-        private URL buildImplTemplate;
-        private URL buildTemplate;
-        private Callable<Boolean> overridePredicate;
+        @NullAllowed private URL buildImplTemplate;
+        @NullAllowed private URL buildTemplate;
+        @NullAllowed private Callable<Boolean> overridePredicate;
         
         private ProjectXmlSavedHookBuilder(
             @NonNull final PropertyEvaluator eval,
@@ -433,8 +433,8 @@ public final class ProjectHooks {
         private final List<? extends Runnable> postClose;
         private final List<? extends Runnable> preOpen;
         private final List<? extends Runnable> postOpen;
-        private final URL buildTemplate;
-        private final URL buildImplTemplate;
+        @NullAllowed private final URL buildTemplate;
+        @NullAllowed private final URL buildImplTemplate;
         private final String buildScriptProperty;
         private final Map</*@GuardedBy("cpCache")*/String,Set<ClassPath>> cpCache;
         private final AtomicReference<AbstractClassPathProvider.ClassPathsChangeListener> cpListener;
@@ -700,10 +700,10 @@ public final class ProjectHooks {
         private final GeneratedFilesHelper genFilesHelper;
         private final List<? extends Runnable> preActions;
         private final List<? extends Runnable> postActions;
-        private final URL buildImplTemplate;
-        private final URL buildTemplate;
+        @NullAllowed private final URL buildImplTemplate;
+        @NullAllowed private final URL buildTemplate;
         private final String buildScriptProperty;
-        private final Callable<Boolean> overridePredicate;
+        @NullAllowed private final Callable<Boolean> overridePredicate;
 
         ProjectXmlSavedHookImpl(
             @NonNull final PropertyEvaluator eval,

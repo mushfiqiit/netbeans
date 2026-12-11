@@ -43,6 +43,8 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.api.Source;
 import org.openide.cookies.EditorCookie;
 import org.openide.filesystems.FileChangeAdapter;
@@ -103,7 +105,7 @@ public final class ResourceStringLoader {
      * @param key message key
      * @return message content, or {@code null} if the message is not present, or the resource could not be loaded.
      */
-    public String getMessage(FileObject f, String key) {
+    public String getMessage(FileObject f, @NullAllowed String key) {
         Holder h;
         synchronized (this) {
             h = resourceContents.get(f);
@@ -129,9 +131,9 @@ public final class ResourceStringLoader {
         // @GuardedBy(this)
         private final Collection<Reference<ResourceStringLoader>>  toNotify = new ArrayList<>(5);
         // @GuardedBy(this)
-        private DocumentListener docWL;
+        @NullAllowed private DocumentListener docWL;
         // @GuardedBy(this)
-        private volatile Properties content;
+        @NullAllowed private volatile Properties content;
         
         Holder(Cache c, FileObject f) {
             this.cache = c;
@@ -202,6 +204,7 @@ public final class ResourceStringLoader {
         public void changedUpdate(DocumentEvent e) {
         }
         
+        @CheckForNull
         private FileObject extractFileObject(Document d) {
             if (d == null) {
                 return null;
@@ -241,7 +244,7 @@ public final class ResourceStringLoader {
             }
         }
         
-        private void invalidate(FileObject myFile) {
+        private void invalidate(@NullAllowed FileObject myFile) {
             this.content = null;
             cache.invalidate(myFile);
         }
@@ -307,7 +310,7 @@ public final class ResourceStringLoader {
             return h;
         }
         
-        private void invalidate(FileObject f) {
+        private void invalidate(@NullAllowed FileObject f) {
             synchronized (loaded) {
                 invalid.add(f);
                 REFRESHER.post(this, CACHE_REFRESH_TIMEOUT);

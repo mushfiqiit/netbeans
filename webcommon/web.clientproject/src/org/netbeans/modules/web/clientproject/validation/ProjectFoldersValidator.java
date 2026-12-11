@@ -19,6 +19,7 @@
 package org.netbeans.modules.web.clientproject.validation;
 
 import java.io.File;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.clientproject.api.validation.FolderValidator;
 import org.netbeans.modules.web.common.api.ValidationResult;
 import org.openide.util.NbBundle;
@@ -41,7 +42,7 @@ public final class ProjectFoldersValidator {
         return result;
     }
 
-    public ProjectFoldersValidator validate(File sourceFolder, File siteRootFolder, File testFolder, File testSeleniumFolder) {
+    public ProjectFoldersValidator validate(@NullAllowed File sourceFolder, @NullAllowed File siteRootFolder, @NullAllowed File testFolder, @NullAllowed File testSeleniumFolder) {
         validateSourceFolder(sourceFolder);
         validateSiteRootFolder(siteRootFolder);
         validateSourceAndSiteRootFolders(sourceFolder, siteRootFolder);
@@ -51,12 +52,12 @@ public final class ProjectFoldersValidator {
     }
 
     @NbBundle.Messages("ProjectFoldersValidator.sources=Sources")
-    public ProjectFoldersValidator validateSourceFolder(File sourceFolder) {
+    public ProjectFoldersValidator validateSourceFolder(@NullAllowed File sourceFolder) {
         return validateProjectFolder(sourceFolder, SOURCE_FOLDER, Bundle.ProjectFoldersValidator_sources());
     }
 
     @NbBundle.Messages("ProjectFoldersValidator.siteRoot=Site Root")
-    public ProjectFoldersValidator validateSiteRootFolder(File siteRootFolder) {
+    public ProjectFoldersValidator validateSiteRootFolder(@NullAllowed File siteRootFolder) {
         return validateProjectFolder(siteRootFolder, SITE_ROOT_FOLDER, Bundle.ProjectFoldersValidator_siteRoot());
     }
 
@@ -65,7 +66,7 @@ public final class ProjectFoldersValidator {
         "ProjectFoldersValidator.error.sourcesEqualsSiteRoot=Source directory and Site Root directory are the same.",
         "ProjectFoldersValidator.error.sourcesUnderneathSiteRoot=Source directory is underneath Site Root directory.",
     })
-    public ProjectFoldersValidator validateSourceAndSiteRootFolders(File sourceFolder, File siteRootFolder) {
+    public ProjectFoldersValidator validateSourceAndSiteRootFolders(@NullAllowed File sourceFolder, @NullAllowed File siteRootFolder) {
         if (sourceFolder == null
                 && siteRootFolder == null) {
             result.addError(new ValidationResult.Message(SOURCE_OR_SITE_ROOT_FOLDER, Bundle.ProjectFoldersValidator_error_noSourcesOrSiteRoot()));
@@ -88,16 +89,16 @@ public final class ProjectFoldersValidator {
     }
 
     @NbBundle.Messages("ProjectFoldersValidator.tests=Unit Tests")
-    ProjectFoldersValidator validateTestFolder(File testFolder) {
+    ProjectFoldersValidator validateTestFolder(@NullAllowed File testFolder) {
         return validateProjectFolder(testFolder, TEST_FOLDER, Bundle.ProjectFoldersValidator_tests());
     }
 
     @NbBundle.Messages("ProjectFoldersValidator.tests.selenium=Selenium Tests")
-    ProjectFoldersValidator validateTestSeleniumFolder(File testSeleniumFolder) {
+    ProjectFoldersValidator validateTestSeleniumFolder(@NullAllowed File testSeleniumFolder) {
         return validateProjectFolder(testSeleniumFolder, TEST_SELENIUM_FOLDER, Bundle.ProjectFoldersValidator_tests_selenium());
     }
 
-    private ProjectFoldersValidator validateProjectFolder(File folder, String source, String dirName) {
+    private ProjectFoldersValidator validateProjectFolder(@NullAllowed File folder, String source, String dirName) {
         if (folder == null) {
             // can be empty
             return this;

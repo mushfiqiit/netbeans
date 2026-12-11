@@ -22,6 +22,7 @@ import java.beans.PropertyChangeListener;
 import java.util.Arrays;
 import java.util.LinkedHashSet;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.jpda.JPDADebugger;
 import org.netbeans.api.debugger.jpda.SmartSteppingFilter;
 
@@ -32,8 +33,8 @@ import org.netbeans.api.debugger.jpda.SmartSteppingFilter;
 public final class SmartSteppingFilterWrapper implements SmartSteppingFilter {
 
     private final SmartSteppingFilter delegate;
-    private Set<String> addedPatterns;
-    private Set<String> removedPatterns;
+    @NullAllowed private Set<String> addedPatterns;
+    @NullAllowed private Set<String> removedPatterns;
 
     public SmartSteppingFilterWrapper(SmartSteppingFilter delegate) {
         this.delegate = delegate;

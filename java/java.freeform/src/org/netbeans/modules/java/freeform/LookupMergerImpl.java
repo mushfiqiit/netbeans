@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.java.freeform;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.spi.java.classpath.ClassPathProvider;
 import org.netbeans.spi.project.LookupMerger;
@@ -50,6 +51,7 @@ public class LookupMergerImpl implements LookupMerger<ClassPathProvider> {
             this.lkp = lkp;
         }
         
+        @CheckForNull
         public ClassPath findClassPath(FileObject file, String type) {
             for (ClassPathProvider cpp : lkp.lookupAll(ClassPathProvider.class)) {
                 ClassPath cp = cpp.findClassPath(file, type);

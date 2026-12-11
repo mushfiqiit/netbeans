@@ -31,6 +31,8 @@ import javax.swing.DefaultComboBoxModel;
 import javax.swing.DefaultListModel;
 import javax.swing.JDialog;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.editor.HtmlTags;
 import org.openide.DialogDescriptor;
 import org.openide.DialogDisplayer;
@@ -45,7 +47,7 @@ import org.openide.util.NbBundle;
 public class CssRuleCreateActionDialog extends javax.swing.JPanel {
 
     private JDialog dialog;
-    private DialogDescriptor dlg = null;
+    @NullAllowed private DialogDescriptor dlg = null;
 
     private static final String ELEMENT_TYPE = "elelment"; //NOI18N
     private static final String CLASS_TYPE = "class"; //NOI18N
@@ -55,7 +57,7 @@ public class CssRuleCreateActionDialog extends javax.swing.JPanel {
 
     DefaultListModel selectedRules = new DefaultListModel();
 
-    private String styleRuleName = "";
+    @NullAllowed private String styleRuleName = "";
 
     /** Creates new form CssRuleCreateActionDialog */
     public CssRuleCreateActionDialog() {
@@ -109,6 +111,7 @@ public class CssRuleCreateActionDialog extends javax.swing.JPanel {
         dialog.setVisible(true);
     }
     
+    @CheckForNull
     public String getStyleRuleName(){
         return styleRuleName;
     }
@@ -478,6 +481,7 @@ public class CssRuleCreateActionDialog extends javax.swing.JPanel {
         resetRuleHierarchy();
     }//GEN-LAST:event_addRuleButtonActionPerformed
     
+    @CheckForNull
     private String getRule(String ruleType){
         String rule = null;
         switch (ruleType) {

@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.php.smarty.editor.gsf;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.lexer.Language;
 import org.netbeans.modules.csl.api.StructureScanner;
 import org.netbeans.modules.csl.spi.CommentHandler;
@@ -34,6 +35,7 @@ public class TplLanguage extends DefaultLanguageConfig {
     public TplLanguage() {
     }
 
+    @CheckForNull
     @Override
     public CommentHandler getCommentHandler() {
         return null;

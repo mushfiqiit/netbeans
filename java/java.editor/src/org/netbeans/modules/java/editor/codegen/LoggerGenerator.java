@@ -50,6 +50,7 @@ import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.ElementFilter;
 import javax.swing.text.JTextComponent;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CodeStyle;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.CompilationInfo;
@@ -170,7 +171,7 @@ public class LoggerGenerator implements CodeGenerator {
     }
 
     /** if info is null return the default, not project, setting. */
-    public static boolean isUseSystemLogger(CompilationInfo info) {
+    public static boolean isUseSystemLogger(@NullAllowed CompilationInfo info) {
         if (info != null && info.getSourceVersion().compareTo(SourceVersion.RELEASE_9) < 0)
             return false;
 

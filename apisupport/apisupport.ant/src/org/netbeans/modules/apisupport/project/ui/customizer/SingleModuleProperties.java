@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.apisupport.project.ui.customizer;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.ModuleDependency;
 import java.awt.EventQueue;
 import java.io.File;
@@ -144,7 +145,7 @@ public final class SingleModuleProperties extends ModuleProperties {
     // helpers for storing and retrieving real values currently stored on the disk
     private NbModuleType moduleType;
     private SuiteProvider suiteProvider;
-    private ProjectXMLManager projectXMLManager;
+    @NullAllowed private ProjectXMLManager projectXMLManager;
     private final LocalizedBundleInfo.Provider bundleInfoProvider;
     private LocalizedBundleInfo bundleInfo;
     // keeps current state of the user changes
@@ -154,23 +155,23 @@ public final class SingleModuleProperties extends ModuleProperties {
     private String provTokensString;
     private SortedSet<String> requiredTokens;
     private Boolean autoUpdateShowInClient;
-    private NbPlatform activePlatform;
-    private NbPlatform originalPlatform;
-    private JavaPlatform activeJavaPlatform;
+    @NullAllowed private NbPlatform activePlatform;
+    @NullAllowed private NbPlatform originalPlatform;
+    @NullAllowed private JavaPlatform activeJavaPlatform;
     private boolean javaPlatformChanged; // #115989
     /** package name / selected */
-    private SortedSet<String> availablePublicPackages;
-    private String[] allTokens;
+    @NullAllowed private SortedSet<String> availablePublicPackages;
+    @NullAllowed private String[] allTokens;
     /** Unmodifiable sorted set of all categories in the module's universe. */
-    private SortedSet<String> modCategories;
+    @NullAllowed private SortedSet<String> modCategories;
     /** Unmodifiable sorted set of all dependencies in the module's universe. */
-    private Set<ModuleDependency> universeDependencies;
+    @NullAllowed private Set<ModuleDependency> universeDependencies;
     // models
-    private PublicPackagesTableModel publicPackagesModel;
-    private DependencyListModel dependencyListModel;
-    private FriendListModel friendListModel;
-    private RequiredTokenListModel requiredTokensListModel;
-    private DefaultListModel wrappedJarsListModel;
+    @NullAllowed private PublicPackagesTableModel publicPackagesModel;
+    @NullAllowed private DependencyListModel dependencyListModel;
+    @NullAllowed private FriendListModel friendListModel;
+    @NullAllowed private RequiredTokenListModel requiredTokensListModel;
+    @NullAllowed private DefaultListModel wrappedJarsListModel;
     private boolean wrappedJarsChanged; // #171125
     public static final String NB_PLATFORM_PROPERTY = "nbPlatform"; // NOI18N
     public static final String DEPENDENCIES_PROPERTY = "moduleDependencies"; // NOI18N
@@ -183,9 +184,9 @@ public final class SingleModuleProperties extends ModuleProperties {
         return new SingleModuleProperties(project.getHelper(), project.evaluator(), sp, project.getModuleType(),
                 project.getLookup().lookup(LocalizedBundleInfo.Provider.class));
     }
-    private ReferenceHelper refHelper;
-    private UpdateHelper updHelper;
-    private ClassPathSupport cps;
+    @NullAllowed private ReferenceHelper refHelper;
+    @NullAllowed private UpdateHelper updHelper;
+    @NullAllowed private ClassPathSupport cps;
 
     /**
      * Creates a new instance of SingleModuleProperties
@@ -537,7 +538,7 @@ public final class SingleModuleProperties extends ModuleProperties {
                 dependencyListModel = DependencyListModel.createBgWaitModel(true);
                 // add listener and fire DEPENDENCIES_PROPERTY when deps are changed
                 dependencyListModel.addListDataListener(new ListDataListener() {
-                    public void contentsChanged(ListDataEvent e) {
+                    public void contentsChanged(@NullAllowed ListDataEvent e) {
                         firePropertyChange(DEPENDENCIES_PROPERTY, null,
                                 getDependenciesListModel());
                     }
@@ -573,7 +574,7 @@ public final class SingleModuleProperties extends ModuleProperties {
                     // add listener and fire DEPENDENCIES_PROPERTY when deps are changed
                     dependencyListModel.addListDataListener(new ListDataListener() {
 
-                        public void contentsChanged(ListDataEvent e) {
+                        public void contentsChanged(@NullAllowed ListDataEvent e) {
                             firePropertyChange(DEPENDENCIES_PROPERTY, null,
                                     getDependenciesListModel());
                         }
@@ -1209,6 +1210,7 @@ public final class SingleModuleProperties extends ModuleProperties {
      * Just use a combination of evaluator and resolver. May return
      * <code>null</code> if evaluating fails.
      */
+    @CheckForNull
     File evaluateFile(final String currentLicence) {
         String evaluated = getEvaluator().evaluate(currentLicence);
         return evaluated == null ? null : getHelper().resolveFile(evaluated);

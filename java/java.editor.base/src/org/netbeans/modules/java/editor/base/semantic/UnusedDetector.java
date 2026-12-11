@@ -58,6 +58,7 @@ import javax.lang.model.element.Modifier;
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.java.source.ClassIndex;
@@ -232,7 +233,7 @@ public class UnusedDetector {
         return false;
     }
 
-    private static Field signatureAccessField;
+    @NullAllowed private static Field signatureAccessField;
 
     /**
      * Hack to get signature out of ElementHandle - there's no API method for that
@@ -304,7 +305,7 @@ public class UnusedDetector {
                isLookedUp(null, name, type2LookedUp, allStringLiterals);
     }
 
-    private static boolean isLookedUp(Element owner, String name, Map<Element, Set<String>> type2LookedUp, Set<String> allStringLiterals) {
+    private static boolean isLookedUp(@NullAllowed Element owner, String name, Map<Element, Set<String>> type2LookedUp, Set<String> allStringLiterals) {
         Set<String> lookedUp = type2LookedUp.getOrDefault(owner, Collections.emptySet());
         return lookedUp.contains(name) || (allStringLiterals.contains(name) && lookedUp.contains(null));
     }
@@ -438,7 +439,7 @@ public class UnusedDetector {
      */
     private static class PkgScanResultCache {
         
-        private static FileObject lastSource;
+        @NullAllowed private static FileObject lastSource;
         private static Map<ElementHandle<Element>, Usage> cache = new HashMap<>();
         
         private record Usage(FileObject inFile, Instant markedTime) {}
@@ -496,7 +497,7 @@ public class UnusedDetector {
         private final Set<String> allStringLiterals = new HashSet<>();
         private final TypeElement methodHandlesLookup;
         private final CompilationInfo info;
-        private ExecutableElement recursionDetector;
+        @NullAllowed private ExecutableElement recursionDetector;
 
         public UnusedVisitor(CompilationInfo info) {
             this.info = info;

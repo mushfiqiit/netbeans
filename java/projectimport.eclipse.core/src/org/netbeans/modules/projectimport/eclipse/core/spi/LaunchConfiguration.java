@@ -19,6 +19,10 @@
 
 package org.netbeans.modules.projectimport.eclipse.core.spi;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * Represents an Eclipse launch configuration (*.launch file).
  */
@@ -29,13 +33,13 @@ public final class LaunchConfiguration {
 
     private final String name;
     private final String type;
-    private final String projectName;
-    private final String mainType;
-    private final String programArguments;
-    private final String vmArguments;
+    @NullAllowed private final String projectName;
+    @NullAllowed private final String mainType;
+    @NullAllowed private final String programArguments;
+    @NullAllowed private final String vmArguments;
     // XXX should support classpath, and map to NB run.classpath; but format is too tricky to deal with for now
 
-    public LaunchConfiguration(String name, String type, String projectName, String mainType, String programArguments, String vmArguments) {
+    public LaunchConfiguration(String name, String type, @NullAllowed String projectName, @NullAllowed String mainType, @NullAllowed String programArguments, @NullAllowed String vmArguments) {
         this.name = name;
         this.type = type;
         this.projectName = projectName;
@@ -64,6 +68,7 @@ public final class LaunchConfiguration {
      * Gets the project for which the configuration applies.
      * @return the project name (could be null for a general configuration)
      */
+    @CheckForNull
     public String getProjectName() {
         return projectName;
     }
@@ -72,6 +77,7 @@ public final class LaunchConfiguration {
      * Gets the main class run to run.
      * @return the main type (as a Java FQN), if set; else null
      */
+    @CheckForNull
     public String getMainType() {
         return mainType;
     }
@@ -80,6 +86,7 @@ public final class LaunchConfiguration {
      * Gets a list of program arguments.
      * @return a (space-separated) list of arguments, if set; else null
      */
+    @CheckForNull
     public String getProgramArguments() {
         return programArguments;
     }
@@ -88,6 +95,7 @@ public final class LaunchConfiguration {
      * Gets a list of (J)VM arguments.
      * @return a (space-separated) list of arguments, if set; else null
      */
+    @CheckForNull
     public String getVmArguments() {
         return vmArguments;
     }

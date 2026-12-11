@@ -25,6 +25,7 @@ import java.util.Set;
 import java.util.concurrent.Callable;
 
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 
 import org.netbeans.api.annotations.common.NullAllowed;
@@ -174,6 +175,7 @@ public class Utilities {
      * @param classesToFilterOut
      * @return 
      */
+    @CheckForNull
     public static StackTraceElement findCaller(StackTraceElement[] elements, Object... classesToFilterOut) {
         loop: for (StackTraceElement e : elements) {
             if (e.getClassName().equals(Utilities.class.getName()) || e.getClassName().startsWith("java.lang.")) { //NOI18N
@@ -199,7 +201,7 @@ public class Utilities {
         return null;
     }
 
-    private static volatile EnvironmentFactory   envFactory;
+    @NullAllowed private static volatile EnvironmentFactory   envFactory;
     
     public static synchronized EnvironmentFactory getEnvFactory() {
         EnvironmentFactory f = envFactory;
@@ -222,6 +224,7 @@ public class Utilities {
     }
     
     public static final class NopScheduler extends Scheduler {
+        @CheckForNull
         @Override
         protected SchedulerEvent createSchedulerEvent(SourceModificationEvent event) {
             return null;

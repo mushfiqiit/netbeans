@@ -22,6 +22,8 @@ package org.netbeans.modules.refactoring.java.callhierarchy;
 import com.sun.source.tree.*;
 import com.sun.source.tree.Tree.Kind;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import java.awt.EventQueue;
 import java.io.IOException;
@@ -61,7 +63,7 @@ final class CallHierarchyTasks {
     
     private static final Object LOCK = new Object();
     private static final List<CancellableTask> CURR_TASK = new LinkedList<CancellableTask>();
-    private static CancellableTask CLEAN_TASK;
+    @NullAllowed private static CancellableTask CLEAN_TASK;
     
     public static void stop() {
         synchronized (LOCK) {
@@ -180,10 +182,10 @@ final class CallHierarchyTasks {
     static final class RootResolver implements Task<CompilationController> {
         
         private int offset = -1;
-        private TreePathHandle tHandle;
+        @NullAllowed private TreePathHandle tHandle;
         private final boolean isCallerGraph;
         private final boolean searchFromBase;
-        private Call root;
+        @NullAllowed private Call root;
 
         public RootResolver(TreePathHandle tHandle, boolean isCallerGraph, boolean searchFromBase) {
             this.tHandle = tHandle;
@@ -414,6 +416,7 @@ final class CallHierarchyTasks {
             result.addAll(usageDescs);
         }
         
+        @CheckForNull
         private static TreePath resolveDeclarationContext(TreePath usage) {
             TreePath declaration = usage;
             
@@ -466,7 +469,7 @@ final class CallHierarchyTasks {
             return result.values();
         }
         
-        protected final void processFiles(Set<FileObject> files, Task<CompilationController> task, ClasspathInfo info) throws IOException {
+        protected final void processFiles(Set<FileObject> files, Task<CompilationController> task, @NullAllowed ClasspathInfo info) throws IOException {
             Iterable<? extends List<FileObject>> work = groupByRoot(files);
             for (List<FileObject> fos : work) {
                 if (isCanceled()) {
@@ -660,6 +663,7 @@ final class CallHierarchyTasks {
             return isStatic ? STATICM : Collections.<Modifier>emptySet();
         }
 
+        @CheckForNull
         @Override
         public Name getSimpleName() {
             return null;

@@ -20,6 +20,7 @@ package org.netbeans.modules.selenium2.webclient.mocha;
 
 import java.awt.EventQueue;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.selenium2.webclient.mocha.preferences.MochaJSPreferences;
 import org.netbeans.modules.selenium2.webclient.mocha.preferences.MochaSeleniumPreferences;
@@ -81,11 +82,13 @@ public class CustomizerMochaPanel implements CustomizerPanelImplementation {
         return getErrorMessage() == null;
     }
 
+    @CheckForNull
     @Override
     public String getErrorMessage() {
         return getComponent().getErrorMessage();
     }
 
+    @CheckForNull
     @Override
     public String getWarningMessage() {
         return getComponent().getWarningMessage();

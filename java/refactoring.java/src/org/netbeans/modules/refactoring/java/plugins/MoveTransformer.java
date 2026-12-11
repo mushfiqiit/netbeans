@@ -28,6 +28,8 @@ import com.sun.source.util.TreePath;
 import java.io.IOException;
 import java.util.*;
 import javax.lang.model.element.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.java.source.WorkingCopy;
 import org.netbeans.modules.refactoring.api.Problem;
@@ -46,19 +48,20 @@ import org.openide.util.NbBundle;
  */
 public class MoveTransformer extends RefactoringVisitor {
 
-    private FileObject originalFolder;
+    @NullAllowed private FileObject originalFolder;
     private MoveFileRefactoringPlugin move;
     private Set<Element> elementsToImport;
     private Set<ImportTree> importToRemove;
     private Set<String> importToAdd;
     private boolean isThisFileMoving;
     private boolean isThisFileReferencingOldPackage = false;
-    private Problem problem;
+    @NullAllowed private Problem problem;
     private boolean moveToDefaulPackageProblem = false;
-    private String originalPackage;
+    @NullAllowed private String originalPackage;
     private SourceUtilsEx.Cache cacheOfSrcFiles = new SourceUtilsEx.Cache();
     private final Set<ElementHandle<TypeElement>> classes2Move;
 
+    @CheckForNull
     public Problem getProblem() {
         return problem;
     }
@@ -270,7 +273,7 @@ public class MoveTransformer extends RefactoringVisitor {
         }
         return t;
     }
-    static final Problem createProblem(Problem result, boolean isFatal, String message) {
+    static final Problem createProblem(@NullAllowed Problem result, boolean isFatal, String message) {
         Problem problem = new Problem(isFatal, message);
         if (result == null) {
             return problem;

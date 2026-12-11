@@ -24,6 +24,7 @@ import javax.swing.AbstractAction;
 import javax.swing.Action;
 import javax.swing.JMenuItem;
 import javax.swing.JRadioButtonMenuItem;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.ImageUtilities;
 import org.openide.util.NbBundle;
 import org.openide.util.actions.Presenter;
@@ -35,7 +36,7 @@ import org.openide.util.actions.Presenter;
 @NbBundle.Messages({"LBL_SortByName=Sort by name", "LBL_SortBySource=Sort by source"})
 public abstract class SortActionSupport extends AbstractAction implements Presenter.Popup {
     
-    private JRadioButtonMenuItem menuItem;
+    @NullAllowed private JRadioButtonMenuItem menuItem;
     
     /** Creates a new instance of SortByNameAction */
     public SortActionSupport () {

@@ -22,7 +22,9 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.lib.profiler.ProfilerLogger;
@@ -205,7 +207,7 @@ public class ProfilerLauncher {
         private SessionSettings ss;
         private ProfilingSettings ps;
         private Map<String, String> props;
-        private Launcher launcher;
+        @NullAllowed private Launcher launcher;
         private Project project;
         private FileObject fo;
         private JavaPlatform platform;
@@ -266,6 +268,7 @@ public class ProfilerLauncher {
             this.ss.store(props);
         }
         
+        @CheckForNull
         public Map<String, String> getProperties() {
             if (!configured) {
                 if (configure()) {
@@ -297,6 +300,7 @@ public class ProfilerLauncher {
             return command;
         }
         
+        @CheckForNull
         public Object getAttribute(String name) {
             return customProps.get(name);
         }
@@ -368,6 +372,7 @@ public class ProfilerLauncher {
     }
     
     public interface LauncherFactory {
+        @CheckForNull
         Launcher createLauncher(Session session);
     }
     
@@ -388,6 +393,7 @@ public class ProfilerLauncher {
             this.prj = prj;
         }
 
+        @CheckForNull
         @Override
         public Launcher createLauncher(Session session) {
             ActionProvider ap = prj.getLookup().lookup(ActionProvider.class);
@@ -419,12 +425,13 @@ public class ProfilerLauncher {
         }
     }
     
-    private static Session lastSession;
+    @NullAllowed private static Session lastSession;
     
     public static Session newSession(@NonNull final String command, @NonNull final Lookup context) {
         return Session.createSession(command, context);                
     }
     
+    @CheckForNull
     public static Session getLastSession() {
         return lastSession;
     }
@@ -573,6 +580,7 @@ public class ProfilerLauncher {
         return false;
     }
     
+    @CheckForNull
     private static String getRemotePlatformWorkDirectory(final JavaPlatform platform) {
         JavaPlatformManagerImpl impl = Lookup.getDefault().lookup(JavaPlatformManagerImpl.class);
         for (JavaPlatformProvider jpp : impl.getPlatforms(JavaPlatformManagerImpl.REMOTE_J2SE)) {

@@ -21,6 +21,7 @@ package org.netbeans.modules.nativeexecution.support.windows;
 import java.io.File;
 import java.io.IOException;
 import java.util.logging.Level;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.nativeexecution.api.util.ProcessUtils;
 import org.netbeans.modules.nativeexecution.api.util.Shell;
 import org.netbeans.modules.nativeexecution.api.util.Shell.ShellType;
@@ -35,7 +36,7 @@ import org.openide.util.Exceptions;
 public final class SimpleConverter implements PathConverter {
 
     private String cygwinPrefix = null;
-    private String shellRootWinPath = null;
+    @NullAllowed private String shellRootWinPath = null;
 
     @Override
     public String convert(PathType srcType, PathType trgType, String path) {

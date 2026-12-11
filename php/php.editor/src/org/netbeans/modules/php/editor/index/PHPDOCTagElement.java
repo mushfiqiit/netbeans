@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.php.editor.index;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.ElementKind;
 
 /**
@@ -27,9 +29,9 @@ import org.netbeans.modules.csl.api.ElementKind;
  */
 public class PHPDOCTagElement extends PHPElement {
     private final String tagName;
-    private final String documentation;
+    @NullAllowed private final String documentation;
 
-    public PHPDOCTagElement(String tagName, String documentation) {
+    public PHPDOCTagElement(String tagName, @NullAllowed String documentation) {
         this.tagName = tagName;
         this.documentation = documentation;
     }
@@ -44,6 +46,7 @@ public class PHPDOCTagElement extends PHPElement {
         return ElementKind.OTHER;
     }
 
+    @CheckForNull
     public String getDoc() {
         return documentation;
     }

@@ -44,6 +44,7 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.TableCellEditor;
 import javax.swing.table.TableColumn;
 import javax.swing.text.Position.Bias;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.j2ee.persistence.wizard.fromdb.Table.DisabledReason;
 import org.openide.util.NbBundle;
 
@@ -295,6 +296,7 @@ public class TableUISupport {
             return component;
         }
 
+        @CheckForNull
         private static String getTableTooltip(Table table, TableClosure tableClosure) {
             List<Table> tables = new ArrayList<>();
             Set<Table> relatedTables;
@@ -364,6 +366,7 @@ public class TableUISupport {
             return !selectedTables.hasProblem(table);
         }
 
+        @CheckForNull
         public String getProblemDisplayName(Table table) {
             return selectedTables.getProblemDisplayNameForTable(table);
         }
@@ -378,6 +381,7 @@ public class TableUISupport {
             return 3;
         }
 
+        @CheckForNull
         @Override
         public Object getValueAt(int rowIndex, int columnIndex) {
             switch (columnIndex) {
@@ -421,6 +425,7 @@ public class TableUISupport {
             return !table.isJoin() && (columnIndex == 1 || columnIndex == 2) && (UpdateType.NEW.equals(ut) || columnIndex == 2);
         }
 
+        @CheckForNull
         @Override
         public String getColumnName(int column) {
             switch (column) {

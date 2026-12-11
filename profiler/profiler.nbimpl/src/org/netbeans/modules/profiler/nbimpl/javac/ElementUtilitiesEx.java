@@ -19,6 +19,8 @@
 package org.netbeans.modules.profiler.nbimpl.javac;
 
 import com.sun.source.tree.ClassTree;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import java.io.IOException;
 import java.util.Collections;
@@ -97,6 +99,7 @@ public class ElementUtilitiesEx {
      * @param fuzzy Indicates whether in case of an unresolvable anonymous inner class the parent class should be returned instead
      * @return Returns a handle representing the resolved class or NULL
      */
+    @CheckForNull
     public static ElementHandle<TypeElement> resolveClassByName(
             final String className, final ClasspathInfo cpInfo, final boolean fuzzy) {
         if (className == null || cpInfo == null) {
@@ -131,6 +134,7 @@ public class ElementUtilitiesEx {
      * @param fuzzy Indicates whether in case of an unresolvable anonymous inner class the parent class should be returned instead
      * @return Returns a TypeElement representing the resolved class or NULL
      */
+    @CheckForNull
     @NbBundle.Messages("MDRUtils_ClassNotResolvedMessage=Can not resolve class {0}")
     public static TypeElement resolveClassByName(
             final String className, final CompilationController controller, final boolean fuzzy) {
@@ -211,6 +215,7 @@ public class ElementUtilitiesEx {
         return resolvedClassElement[0];
     }
 
+    @CheckForNull
     private static TypeElement getAnonymousFromBinary(CompilationController controller, final String className) throws IOException {
         String resPath = className.replace('.', '/') + ".class"; // NOI18N
         FileObject fo = controller.getClasspathInfo().getClassPath(ClasspathInfo.PathKind.BOOT).findResource(resPath);
@@ -298,8 +303,9 @@ public class ElementUtilitiesEx {
      * @param signature The VM signature of the method
      * @return Returns an ExecutableElement representing the method or null
      */
+    @CheckForNull
     public static ExecutableElement resolveMethodByName(CompilationInfo ci,
-            TypeElement parentClass, String methodName, String signature) {
+            @NullAllowed TypeElement parentClass, String methodName, String signature) {
         // TODO: static initializer
         if ((parentClass == null) || (methodName == null)) {
             return null;
@@ -369,7 +375,7 @@ public class ElementUtilitiesEx {
         /**
      * Returns the JavaSource repository for given source roots
      */
-    private static JavaSource getSources(FileObject[] roots) {
+    private static JavaSource getSources(@NullAllowed FileObject[] roots) {
         // create the javasource repository for all the source files
         return JavaSource.create(getClasspathInfo(roots), Collections.<FileObject>emptyList());
     }
@@ -379,7 +385,7 @@ public class ElementUtilitiesEx {
      * @param roots Source roots
      * @return 
      */
-    private static ClasspathInfo getClasspathInfo(FileObject[] roots) {
+    private static ClasspathInfo getClasspathInfo(@NullAllowed FileObject[] roots) {
         ClassPath srcPath;
         ClassPath bootPath;
 

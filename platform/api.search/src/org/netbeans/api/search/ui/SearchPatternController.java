@@ -68,11 +68,11 @@ public final class SearchPatternController
             new EnumMap<>(Option.class);
     private final Map<Option, Boolean> options =
             new EnumMap<>(Option.class);
-    private JComboBox matchTypeComboBox = null;
+    @NullAllowed private JComboBox matchTypeComboBox = null;
     private MatchType matchType = MatchType.LITERAL;
     private final ItemListener listener;
     private boolean valid;
-    private Color defaultTextColor = null;
+    @NullAllowed private Color defaultTextColor = null;
 
     SearchPatternController(final JComboBox component) {
         super(component);

@@ -29,6 +29,7 @@ import java.util.Map;
 import java.util.concurrent.Callable;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
@@ -271,6 +272,7 @@ final class RootsListener {
         }
     }
 
+    @CheckForNull
     private static <T> T performSave(@NonNull final Callable<T> action) {
         try {
             return action.call();

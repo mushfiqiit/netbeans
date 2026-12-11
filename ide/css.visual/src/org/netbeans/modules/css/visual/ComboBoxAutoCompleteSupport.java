@@ -29,6 +29,7 @@ import javax.swing.plaf.basic.ComboPopup;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  *
@@ -152,6 +153,7 @@ final class ComboBoxAutoCompleteSupport {
         return -1;
     }
 
+    @CheckForNull
     private static JList getPopupList( JComboBox combo ) {
         Accessible a = combo.getUI().getAccessibleChild(combo, 0);
 

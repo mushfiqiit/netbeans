@@ -27,6 +27,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.impl.indexing.RepositoryUpdater.Work;
 import org.openide.filesystems.FileEvent;
 import org.openide.util.Pair;
@@ -56,7 +57,7 @@ class FileEventLog implements Runnable {
     @org.netbeans.api.annotations.common.SuppressWarnings(
         value="DMI_COLLECTION_OF_URLS",
         justification="URLs have never host part")
-    public void record (final FileOp operation, final URL root, String relativePath, FileEvent event, final Work work) {
+    public void record (final FileOp operation, final URL root, @NullAllowed String relativePath, FileEvent event, final Work work) {
         assert operation != null;
         assert root != null;
         assert PathRegistry.noHostPart(root) : root;

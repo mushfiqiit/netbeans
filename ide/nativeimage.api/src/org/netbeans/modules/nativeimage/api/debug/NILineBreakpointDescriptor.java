@@ -19,6 +19,7 @@
 package org.netbeans.modules.nativeimage.api.debug;
 
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Description of a line native breakpoint.
@@ -30,10 +31,10 @@ public final class NILineBreakpointDescriptor {
     private final String filePath;
     private final int line;
     private final boolean enabled;
-    private final String condition;
+    @NullAllowed private final String condition;
     private final boolean hidden;
 
-    private NILineBreakpointDescriptor(String filePath, int line, boolean enabled, String condition, boolean hidden) {
+    private NILineBreakpointDescriptor(String filePath, int line, boolean enabled, @NullAllowed String condition, boolean hidden) {
         this.filePath = filePath;
         this.line = line;
         this.enabled = enabled;
@@ -110,7 +111,7 @@ public final class NILineBreakpointDescriptor {
         private String filePath;
         private int line;
         private boolean enabled = true;
-        private String condition;
+        @NullAllowed private String condition;
         private boolean hidden = false;
 
         Builder(String filePath, int lineNumber) {

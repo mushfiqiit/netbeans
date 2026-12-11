@@ -32,6 +32,8 @@ import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.ElementFilter;
 import javax.lang.model.util.Elements;
 import javax.lang.model.util.Types;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.*;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
 import org.netbeans.modules.refactoring.api.Problem;
@@ -61,13 +63,13 @@ public final class EncapsulateFieldRefactoringPlugin extends JavaRefactoringPlug
     /**
      * most restrictive accessibility modifier on tree path
      */
-    private Modifier fieldEncloserAccessibility;
+    @NullAllowed private Modifier fieldEncloserAccessibility;
     /**
      * present accessibility of field
      */
     private Set<Modifier> fieldAccessibility;
-    private ElementHandle<ExecutableElement> currentGetter;
-    private ElementHandle<ExecutableElement> currentSetter;
+    @NullAllowed private ElementHandle<ExecutableElement> currentGetter;
+    @NullAllowed private ElementHandle<ExecutableElement> currentSetter;
     private static Set<Modifier> accessModifiers = EnumSet.of(Modifier.PRIVATE, Modifier.PROTECTED, Modifier.PUBLIC);
     private static List<Modifier> MODIFIERS = Arrays.asList(Modifier.PRIVATE, null, Modifier.PROTECTED, Modifier.PUBLIC);
     private final EncapsulateFieldRefactoring refactoring;
@@ -76,7 +78,7 @@ public final class EncapsulateFieldRefactoringPlugin extends JavaRefactoringPlug
      * path in source with field declaration; refactoring.getSelectedObject()
      * may contain path to a reference
      */
-    private TreePathHandle sourceType;
+    @NullAllowed private TreePathHandle sourceType;
 
     /**
      * Creates a new instance of RenameRefactoring
@@ -86,6 +88,7 @@ public final class EncapsulateFieldRefactoringPlugin extends JavaRefactoringPlug
         this.refactoring = refactoring;
     }
 
+    @CheckForNull
     @Override
     protected JavaSource getJavaSource(Phase p) {
         TreePathHandle handle = getSourceType();
@@ -93,6 +96,7 @@ public final class EncapsulateFieldRefactoringPlugin extends JavaRefactoringPlug
         return JavaSource.forFileObject(fo);
     }
 
+    @CheckForNull
     @Override
     protected Problem preCheck(CompilationController javac) throws IOException {
         fireProgressListenerStart(AbstractRefactoring.PRE_CHECK, 2);
@@ -134,11 +138,13 @@ public final class EncapsulateFieldRefactoringPlugin extends JavaRefactoringPlug
         }
     }
 
+    @CheckForNull
     @Override
     public Problem fastCheckParameters() {
         return fastCheckParameters(refactoring.getGetterName(), refactoring.getSetterName(), refactoring.getMethodModifiers(), refactoring.getFieldModifiers(), refactoring.isAlwaysUseAccessors());
     }
 
+    @CheckForNull
     @Override
     protected Problem checkParameters(CompilationController javac) throws IOException {
         Problem p = null;
@@ -199,6 +205,7 @@ public final class EncapsulateFieldRefactoringPlugin extends JavaRefactoringPlug
         return p;
     }
 
+    @CheckForNull
     private Problem fastCheckParameters(String getter, String setter,
             Set<Modifier> methodModifier, Set<Modifier> fieldModifier,
             boolean alwaysUseAccessors) {
@@ -215,6 +222,7 @@ public final class EncapsulateFieldRefactoringPlugin extends JavaRefactoringPlug
         }
     }
 
+    @CheckForNull
     private Modifier resolveVisibility(TypeElement clazz) {
         NestingKind nestingKind = clazz.getNestingKind();
 
@@ -244,7 +252,8 @@ public final class EncapsulateFieldRefactoringPlugin extends JavaRefactoringPlug
         return max(mod1, mod2);
     }
 
-    private Modifier max(Modifier a, Modifier b) {
+    @CheckForNull
+    private Modifier max(@NullAllowed Modifier a, @NullAllowed Modifier b) {
         if (a == b) {
             return a;
         }
@@ -253,6 +262,7 @@ public final class EncapsulateFieldRefactoringPlugin extends JavaRefactoringPlug
         return ai > bi ? a : b;
     }
 
+    @CheckForNull
     private static Modifier getAccessibility(Set<Modifier> mods) {
         if (mods.isEmpty()) {
             return null;
@@ -263,7 +273,7 @@ public final class EncapsulateFieldRefactoringPlugin extends JavaRefactoringPlug
         return s.isEmpty() ? null : s.iterator().next();
     }
 
-    private static Set<Modifier> replaceAccessibility(Modifier currentAccess, Modifier futureAccess, Element elm) {
+    private static Set<Modifier> replaceAccessibility(@NullAllowed Modifier currentAccess, @NullAllowed Modifier futureAccess, Element elm) {
         Set<Modifier> mods = EnumSet.noneOf(Modifier.class);
         mods.addAll(elm.getModifiers());
 
@@ -276,6 +286,7 @@ public final class EncapsulateFieldRefactoringPlugin extends JavaRefactoringPlug
         return mods;
     }
 
+    @CheckForNull
     public static ExecutableElement findMethod(CompilationInfo javac, TypeElement clazz, String name, List<? extends VariableElement> params, boolean includeSupertypes) {
         if (name == null || name.length() == 0) {
             return null;
@@ -302,7 +313,8 @@ public final class EncapsulateFieldRefactoringPlugin extends JavaRefactoringPlug
         }
     }
     
-    private Problem overridingHasWeakerAccess(Problem p, CompilationController javac, TypeElement clazz, String name, String msgKey, List<? extends VariableElement> params) {
+    @CheckForNull
+    private Problem overridingHasWeakerAccess(@NullAllowed Problem p, CompilationController javac, TypeElement clazz, String name, String msgKey, List<? extends VariableElement> params) {
         if (name == null || name.length() == 0) {
             return null;
         }
@@ -369,6 +381,7 @@ public final class EncapsulateFieldRefactoringPlugin extends JavaRefactoringPlug
         return false;
     }
 
+    @CheckForNull
     @Override
     public Problem prepare(RefactoringElementsBag bag) {
 
@@ -398,7 +411,7 @@ public final class EncapsulateFieldRefactoringPlugin extends JavaRefactoringPlug
         }
     }
 
-    EncapsulateDesc prepareEncapsulator(Problem previousProblem) {
+    EncapsulateDesc prepareEncapsulator(@NullAllowed Problem previousProblem) {
         Set<FileObject> refs = getRelevantFiles();
         EncapsulateDesc etask = new EncapsulateDesc();
 
@@ -458,7 +471,7 @@ public final class EncapsulateFieldRefactoringPlugin extends JavaRefactoringPlug
         return refs;
     }
 
-    private static boolean isSubclassOf(TypeElement subclass, TypeElement superclass) {
+    private static boolean isSubclassOf(TypeElement subclass, @NullAllowed TypeElement superclass) {
         TypeMirror superType = subclass.getSuperclass();
         while (superType.getKind() != TypeKind.NONE) {
             TypeElement superTypeElm = (TypeElement) ((DeclaredType) superType).asElement();
@@ -476,16 +489,16 @@ public final class EncapsulateFieldRefactoringPlugin extends JavaRefactoringPlug
 
     static final class Encapsulator extends RefactoringVisitor {
 
-        private final FileObject sourceFile;
+        @NullAllowed private final FileObject sourceFile;
         private final Integer insertPoint;
         private final SortBy sortBy;
         private final Javadoc javadocType;
-        private Problem problem;
+        @NullAllowed private Problem problem;
         private List<EncapsulateDesc> descs;
         private Map<VariableElement, EncapsulateDesc> fields;
         private boolean setterUsed;
 
-        public Encapsulator(List<EncapsulateDesc> descs, Problem problem, Integer ip, SortBy sortBy, Javadoc jd) {
+        public Encapsulator(List<EncapsulateDesc> descs, @NullAllowed Problem problem, Integer ip, SortBy sortBy, Javadoc jd) {
             assert descs != null && descs.size() > 0;
             this.sourceFile = descs.get(0).fieldHandle.getFileObject();
             this.descs = descs;
@@ -495,6 +508,7 @@ public final class EncapsulateFieldRefactoringPlugin extends JavaRefactoringPlug
             this.javadocType = jd == null ? Javadoc.NONE : jd;
         }
 
+        @CheckForNull
         public Problem getProblem() {
             if (setterUsed && descs.get(0).refactoring.isGenerateVetoableChangeSupport()) {
                 problem = createProblem(problem, 
@@ -619,6 +633,7 @@ public final class EncapsulateFieldRefactoringPlugin extends JavaRefactoringPlug
             return result;
         }
 
+        @CheckForNull
         private VariableTree getPropertyChangeSupport(javax.lang.model.element.TypeElement node, String support) {
             TypeElement supportElement = workingCopy.getElements().getTypeElement(support);
             if(supportElement != null) {
@@ -803,6 +818,7 @@ public final class EncapsulateFieldRefactoringPlugin extends JavaRefactoringPlug
             return scan(node.getExpression(), field);
         }
 
+        @CheckForNull
         @Override
         public Tree visitUnary(UnaryTree node, Element field) {
             ExpressionTree t = node.getExpression();
@@ -866,6 +882,7 @@ public final class EncapsulateFieldRefactoringPlugin extends JavaRefactoringPlug
             return super.visitMemberSelect(node, field);
         }
 
+        @CheckForNull
         @Override
         public Tree visitIdentifier(IdentifierTree node, Element field) {
             Element el = workingCopy.getTrees().getElement(getCurrentPath());
@@ -945,7 +962,7 @@ public final class EncapsulateFieldRefactoringPlugin extends JavaRefactoringPlug
         private MethodTree[] createGetterAndSetter(
                 VariableElement field, String getterName, String setterName,
                 Set<Modifier> useModifiers, CodeStyle cs,
-                VariableTree propertyChange, VariableTree vetoableChange, VariableTree propName) {
+                @NullAllowed VariableTree propertyChange, @NullAllowed VariableTree vetoableChange, VariableTree propName) {
             boolean staticMod = field.getModifiers().contains(Modifier.STATIC);
             String fieldName = CodeStyleUtils.removePrefixSuffix(field.getSimpleName(),
                     staticMod ? cs.getStaticFieldNamePrefix() : cs.getFieldNamePrefix(),
@@ -1056,6 +1073,7 @@ public final class EncapsulateFieldRefactoringPlugin extends JavaRefactoringPlug
             return result;
         }
 
+        @CheckForNull
         private String trimNewLines(String javadoc) {
             if (javadoc == null) {
                 return null;
@@ -1187,8 +1205,8 @@ public final class EncapsulateFieldRefactoringPlugin extends JavaRefactoringPlug
 
         private boolean isInGetterSetter(
                 TreePath path,
-                ElementHandle<ExecutableElement> currentGetter,
-                ElementHandle<ExecutableElement> currentSetter) {
+                @NullAllowed ElementHandle<ExecutableElement> currentGetter,
+                @NullAllowed ElementHandle<ExecutableElement> currentSetter) {
 
             if (sourceFile != workingCopy.getFileObject()) {
                 return false;
@@ -1225,13 +1243,13 @@ public final class EncapsulateFieldRefactoringPlugin extends JavaRefactoringPlug
      */
     static final class EncapsulateDesc {
 
-        Problem p;
+        @NullAllowed Problem p;
         Set<FileObject> refs;
         TreePathHandle fieldHandle;
         // following fields are used solely by Encapsulator
         VariableElement field;
-        private ElementHandle<ExecutableElement> currentGetter;
-        private ElementHandle<ExecutableElement> currentSetter;
+        @NullAllowed private ElementHandle<ExecutableElement> currentGetter;
+        @NullAllowed private ElementHandle<ExecutableElement> currentSetter;
         private EncapsulateFieldRefactoring refactoring;
         private boolean useAccessors;
     }

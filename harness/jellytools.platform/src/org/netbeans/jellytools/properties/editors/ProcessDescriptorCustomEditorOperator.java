@@ -26,6 +26,7 @@ package org.netbeans.jellytools.properties.editors;
  */
 
 import javax.swing.JDialog;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.jellytools.Bundle;
 import org.netbeans.jellytools.NbDialogOperator;
 import org.netbeans.jemmy.operators.JButtonOperator;
@@ -52,10 +53,10 @@ public class ProcessDescriptorCustomEditorOperator extends NbDialogOperator {
         super((JDialog)wrapper.getSource());
     }
 
-    private JTextAreaOperator _txtArgumentKey;
-    private JButtonOperator _btSelectProcessExecutable;
-    private JTextFieldOperator _txtProcess;
-    private JTextAreaOperator _txtArguments;
+    @NullAllowed private JTextAreaOperator _txtArgumentKey;
+    @NullAllowed private JButtonOperator _btSelectProcessExecutable;
+    @NullAllowed private JTextFieldOperator _txtProcess;
+    @NullAllowed private JTextAreaOperator _txtArguments;
 
     /** Tries to find null JTextArea in this dialog.
      * @throws org.netbeans.jemmy.TimeoutExpiredException when component not found

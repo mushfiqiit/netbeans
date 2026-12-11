@@ -22,6 +22,7 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.php.editor.CodeUtils;
 import org.netbeans.modules.php.editor.NavUtils;
@@ -66,7 +67,7 @@ import org.netbeans.modules.php.editor.parser.astnodes.visitors.DefaultVisitor;
  */
 public class ASTNodeInfo<T extends ASTNode> {
     private final T node;
-    private Kind kind;
+    @NullAllowed private Kind kind;
 
     public enum Kind {
         NAMESPACE_DECLARATION, USE_STATEMENT, GROUP_USE_STATEMENT, IFACE, CLASS, CLASS_INSTANCE_CREATION,

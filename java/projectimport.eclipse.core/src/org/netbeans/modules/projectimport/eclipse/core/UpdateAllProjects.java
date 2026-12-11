@@ -30,6 +30,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectInformation;
 import org.netbeans.api.project.ProjectManager;
@@ -77,7 +79,7 @@ public class UpdateAllProjects {
     
     static class ProjectsAndDestination {
         private Set<EclipseProject> eps;
-        private File dest;
+        @NullAllowed private File dest;
 
         public ProjectsAndDestination() {
             this.eps = new HashSet<EclipseProject>();
@@ -96,8 +98,9 @@ public class UpdateAllProjects {
      * 
      * @return null for abort; TRUE for new projects otherwise FALSE
      */
+    @CheckForNull
     private Boolean resolveNewRequiredProjects(List<UpgradableProject> ups, boolean silent, 
-            List<String> importProblems, List<Project> createdProjects) throws IOException {
+            List<String> importProblems, @NullAllowed List<Project> createdProjects) throws IOException {
         Map<File, ProjectsAndDestination> workspaceProjectsMap = new HashMap<File, ProjectsAndDestination>();
         Set<File> workspaces = new HashSet<File>();
         for (UpgradableProject up : ups) {

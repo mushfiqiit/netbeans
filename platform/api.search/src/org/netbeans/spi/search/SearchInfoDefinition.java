@@ -22,6 +22,7 @@ import java.net.URI;
 import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.search.SearchRoot;
 import org.netbeans.api.search.SearchScopeOptions;
@@ -165,6 +166,7 @@ public abstract class SearchInfoDefinition {
                 return inner.hasNext();
             }
 
+            @CheckForNull
             @Override
             public URI next() {
                 FileObject next = inner.next();

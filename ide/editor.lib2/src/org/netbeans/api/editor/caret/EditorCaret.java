@@ -202,7 +202,7 @@ public final class EditorCaret implements Caret {
      * <br>
      * Once the list gets created both the list content and information in each caret info are immutable.
      */
-    private List<CaretInfo> caretInfos;
+    @NullAllowed private List<CaretInfo> caretInfos;
     
     /**
      * Cached infos corresponding to sorted caret items or null if any of the sorted items were changed
@@ -211,7 +211,7 @@ public final class EditorCaret implements Caret {
      * <br>
      * Once the list gets created both the list content and information in each caret info are immutable.
      */
-    private List<CaretInfo> sortedCaretInfos;
+    @NullAllowed private List<CaretInfo> sortedCaretInfos;
     
     /** Component this caret is bound to */
     private JTextComponent component;
@@ -276,20 +276,20 @@ public final class EditorCaret implements Caret {
     /**
      * Carets blinking timer.
      */
-    private Timer blinkTimer;
+    @NullAllowed private Timer blinkTimer;
     
-    private ActionListener weakTimerListener;
+    @NullAllowed private ActionListener weakTimerListener;
 
-    private Action selectWordAction;
-    private Action selectLineAction;
+    @NullAllowed private Action selectWordAction;
+    @NullAllowed private Action selectLineAction;
 
-    private AbstractDocument activeDoc;
+    @NullAllowed private AbstractDocument activeDoc;
     
-    private Thread lockThread;
+    @NullAllowed private Thread lockThread;
     
     private int lockDepth;
     
-    private CaretTransaction activeTransaction;
+    @NullAllowed private CaretTransaction activeTransaction;
     
     /**
      * Caret item to which the view should scroll or null for no scrolling.
@@ -331,9 +331,9 @@ public final class EditorCaret implements Caret {
      */
     private transient int atomicSectionEndChangeOffset;
     
-    private Preferences prefs = null;
+    @NullAllowed private Preferences prefs = null;
 
-    private PreferenceChangeListener weakPrefsListener = null;
+    @NullAllowed private PreferenceChangeListener weakPrefsListener = null;
     
     private boolean caretUpdatePending;
     
@@ -362,18 +362,18 @@ public final class EditorCaret implements Caret {
     /**
      * Rectangle that corresponds to model2View of beginning of selection.
      */
-    private Rectangle rsMarkRect;
+    @NullAllowed private Rectangle rsMarkRect;
     
     /**
      * Rectangle marking rectangular selection.
      */
-    private Rectangle rsPaintRect;
+    @NullAllowed private Rectangle rsPaintRect;
     
     /**
      * List of start-pos and end-pos pairs that denote rectangular selection
      * on the selected lines.
      */
-    private List<Position> rsRegions;
+    @NullAllowed private List<Position> rsRegions;
 
     /**
      * Used for showing the default cursor instead of the text cursor when the
@@ -812,7 +812,7 @@ public final class EditorCaret implements Caret {
      *  Returns Integer.MIN_VALUE if the operation was cancelled due to the caret not being installed in any text component
      *  or no document installed in the text component.
      */
-    public int replaceCarets(@NonNull List<Position> dotAndMarkPosPairs, List<Position.Bias> dotAndMarkBiases) {
+    public int replaceCarets(@NonNull List<Position> dotAndMarkPosPairs, @NullAllowed List<Position.Bias> dotAndMarkBiases) {
         if (dotAndMarkPosPairs.isEmpty()) {
             throw new IllegalArgumentException("dotAndSelectionStartPosPairs list must not be empty");
         }
@@ -1182,7 +1182,7 @@ public final class EditorCaret implements Caret {
         }
     }
 
-    public @Override void setMagicCaretPosition(final Point p) {
+    public @Override void setMagicCaretPosition(@NullAllowed final Point p) {
         runTransaction(CaretTransaction.RemoveType.NO_REMOVE, 0, null, new CaretMoveHandler() {
             @Override
             public void moveCarets(CaretMoveContext context) {
@@ -1191,6 +1191,7 @@ public final class EditorCaret implements Caret {
         }, MoveCaretsOrigin.DISABLE_FILTERS);
     }
 
+    @CheckForNull
     public @Override final Point getMagicCaretPosition() {
         return getLastCaretItem().getMagicCaretPosition();
     }
@@ -1381,7 +1382,7 @@ public final class EditorCaret implements Caret {
      * @param type type of nav filter
      * @param n the filter instance
      */
-    private static void doPutNavigationFilter(JTextComponent component, String type, NavigationFilter n) {
+    private static void doPutNavigationFilter(JTextComponent component, String type, @NullAllowed NavigationFilter n) {
         if (component == null) {
             throw new IllegalStateException("Not attached to a Component");
         }
@@ -1400,6 +1401,7 @@ public final class EditorCaret implements Caret {
         }
     }
     
+    @CheckForNull
     private static NavigationFilter doGetNavigationFilter(JTextComponent component, String n) {
         if (component == null) {
             throw new IllegalStateException("Not attached to a Component");
@@ -1560,11 +1562,11 @@ public final class EditorCaret implements Caret {
      *  and only pick the valid non-removed items.
      * @return 
      */
-    private int runTransaction(CaretTransaction.RemoveType removeType, int offset, CaretItem[] addCarets, CaretMoveHandler moveHandler) {
+    private int runTransaction(CaretTransaction.RemoveType removeType, int offset, @NullAllowed CaretItem[] addCarets, @NullAllowed CaretMoveHandler moveHandler) {
         return runTransaction(removeType, offset, addCarets, moveHandler, MoveCaretsOrigin.DEFAULT);
     }
     
-    private int runTransaction(CaretTransaction.RemoveType removeType, int offset, CaretItem[] addCarets, CaretMoveHandler moveHandler, MoveCaretsOrigin org) {
+    private int runTransaction(CaretTransaction.RemoveType removeType, int offset, @NullAllowed CaretItem[] addCarets, @NullAllowed CaretMoveHandler moveHandler, MoveCaretsOrigin org) {
         lock();
         try {
             if (activeTransaction == null) {
@@ -1724,7 +1726,7 @@ public final class EditorCaret implements Caret {
     /**
      * Notifies listeners that caret position has changed.
      */
-    private void fireStateChanged(final MoveCaretsOrigin origin) {
+    private void fireStateChanged(@NullAllowed final MoveCaretsOrigin origin) {
         Runnable runnable = new Runnable() {
             public @Override void run() {
                 JTextComponent c = component;
@@ -1853,7 +1855,7 @@ public final class EditorCaret implements Caret {
         }
     }
     
-    private void modelChanged(Document oldDoc, Document newDoc) {
+    private void modelChanged(@NullAllowed Document oldDoc, @NullAllowed Document newDoc) {
         if (oldDoc != null) {
             // ideally the oldDoc param shouldn't exist and only listenDoc should be used
             assert (oldDoc == activeDoc);
@@ -1966,6 +1968,7 @@ public final class EditorCaret implements Caret {
         return (lwt instanceof String) && !"none".equals(lwt);
     }
 
+    @CheckForNull
     private JViewport getViewport() {
         Component parent = component.getParent();
         if (parent instanceof JLayeredPane) {
@@ -2258,6 +2261,7 @@ public final class EditorCaret implements Caret {
      * @exception IllegalArgumentException if the selection doesn't
      *  have a valid mapping into the document for some reason
      */
+    @CheckForNull
     private String getSelectedText(CaretItem caret) {
         String txt = null;
         int p0 = Math.min(caret.getDot(), caret.getMark());
@@ -2773,7 +2777,7 @@ public final class EditorCaret implements Caret {
          * @param offset offset to be used for implicit dot setting.
          * @return true if the given offset was used or false if not.
          */
-        private boolean implicitSetDot(DocumentEvent evt, int offset) {
+        private boolean implicitSetDot(@NullAllowed DocumentEvent evt, int offset) {
             if (evt == null || UndoRedoDocumentEventResolver.isUndoRedoEvent(evt)) {
                 if (getCarets().size() == 1) { // And if there is just a single caret
                     boolean inActiveTransaction;
@@ -3180,7 +3184,7 @@ public final class EditorCaret implements Caret {
         }
 
         // FocusListener methods
-        public @Override void focusGained(FocusEvent evt) {
+        public @Override void focusGained(@NullAllowed FocusEvent evt) {
             if (LOG.isLoggable(Level.FINE)) {
                 LOG.fine(
                         "EditorCaret.focusGained: doc=" + // NOI18N

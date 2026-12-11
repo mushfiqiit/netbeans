@@ -35,7 +35,7 @@ import org.openide.windows.OutputWriter;
 public final class TestSessionVo {
 
     private final List<TestSuiteVo> testSuites = new ArrayList<>();
-    private final String customSuitePath;
+    @NullAllowed private final String customSuitePath;
 
     private long time = -1;
     private int tests = -1;
@@ -69,6 +69,7 @@ public final class TestSessionVo {
         this.time = time;
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "# {0} - suite name",
         "TestSessionVo.msg.customSuite=Using custom test suite {0}."

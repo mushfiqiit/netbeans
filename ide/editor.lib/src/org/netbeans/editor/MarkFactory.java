@@ -20,6 +20,8 @@
 package org.netbeans.editor;
 
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
 * Various marks are located here
@@ -46,11 +48,12 @@ public class MarkFactory {
     public static class SyntaxMark extends Mark {
 
         /** Syntax mark state info */
-        private Syntax.StateInfo stateInfo;
+        @NullAllowed private Syntax.StateInfo stateInfo;
 
-        private TokenItem tokenItem;
+        @NullAllowed private TokenItem tokenItem;
 
         /** Get state info of this mark */
+        @CheckForNull
         public Syntax.StateInfo getStateInfo() {
             return stateInfo;
         }
@@ -66,6 +69,7 @@ public class MarkFactory {
           this.stateInfo = stateInfo;
         }
 
+        @CheckForNull
         public TokenItem getTokenItem() {
             return tokenItem;
         }

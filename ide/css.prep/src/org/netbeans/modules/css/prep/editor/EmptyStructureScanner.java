@@ -21,6 +21,7 @@ package org.netbeans.modules.css.prep.editor;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.csl.api.StructureItem;
 import org.netbeans.modules.csl.api.StructureScanner;
@@ -42,6 +43,7 @@ public class EmptyStructureScanner implements StructureScanner {
         return Collections.emptyMap();
     }
 
+    @CheckForNull
     @Override
     public Configuration getConfiguration() {
         return null;

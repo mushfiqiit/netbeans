@@ -24,6 +24,8 @@ import java.util.prefs.Preferences;
 import javax.swing.Action;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.AtomicLockDocument;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.editor.BaseAction;
@@ -37,7 +39,7 @@ import org.openide.util.NbPreferences;
  */
 public abstract class AbstractCamelCasePosition extends BaseAction {
 
-    private Action originalAction;
+    @NullAllowed private Action originalAction;
     
     public AbstractCamelCasePosition(String name, Action originalAction) {
         super(name, MAGIC_POSITION_RESET);
@@ -93,6 +95,7 @@ public abstract class AbstractCamelCasePosition extends BaseAction {
     protected abstract int newOffset(JTextComponent textComponent) throws BadLocationException;
     protected abstract void moveToNewOffset(JTextComponent textComponent, int offset) throws BadLocationException;
 
+    @CheckForNull
     public String getShortDescription(){
         String name = (String)getValue(Action.NAME);
         if (name == null) return null;

@@ -28,6 +28,8 @@ import java.util.Locale;
 import javax.swing.AbstractListModel;
 import javax.swing.KeyStroke;
 import javax.swing.Timer;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.quicksearch.SearchRequest;
 import org.openide.xml.XMLUtil;
 
@@ -42,9 +44,9 @@ import org.openide.xml.XMLUtil;
  */
 public final class ResultsModel extends AbstractListModel implements ActionListener {
 
-    private static ResultsModel instance;
+    @NullAllowed private static ResultsModel instance;
 
-    private List<? extends CategoryResult> results;
+    @NullAllowed private List<? extends CategoryResult> results;
 
     /* Timer for coalescing fast coming changes of model */
     private Timer fireTimer;
@@ -64,7 +66,7 @@ public final class ResultsModel extends AbstractListModel implements ActionListe
         return instance;
     }
 
-    public void setContent (List<? extends CategoryResult> categories) {
+    public void setContent (@NullAllowed List<? extends CategoryResult> categories) {
         List<? extends CategoryResult> oldRes = this.results;
         this.results = categories;
 
@@ -77,6 +79,7 @@ public final class ResultsModel extends AbstractListModel implements ActionListe
         maybeFireChanges();
     }
 
+    @CheckForNull
     public List<? extends CategoryResult> getContent () {
         return results;
     }
@@ -120,12 +123,12 @@ public final class ResultsModel extends AbstractListModel implements ActionListe
         private CategoryResult category;
         private Runnable action;
         private String displayName;
-        private List<? extends KeyStroke> shortcut;
-        private String displayHint;
+        @NullAllowed private List<? extends KeyStroke> shortcut;
+        @NullAllowed private String displayHint;
 
         private Date date; //time of last access, used for recent searches
 
-        public ItemResult (CategoryResult category, SearchRequest sRequest,
+        public ItemResult (CategoryResult category, @NullAllowed SearchRequest sRequest,
                 Runnable action, String displayName) {
             this(category, sRequest, action, displayName, null, null);
         }
@@ -135,9 +138,9 @@ public final class ResultsModel extends AbstractListModel implements ActionListe
             this.date = date;
         }
 
-        public ItemResult (CategoryResult category, SearchRequest sRequest, 
-                Runnable action, String displayName, List<? extends KeyStroke> shortcut,
-                String displayHint) {
+        public ItemResult (CategoryResult category, @NullAllowed SearchRequest sRequest, 
+                Runnable action, String displayName, @NullAllowed List<? extends KeyStroke> shortcut,
+                @NullAllowed String displayHint) {
             this.category = category;
             this.action = action;
             this.displayName = sRequest != null ?
@@ -162,10 +165,12 @@ public final class ResultsModel extends AbstractListModel implements ActionListe
             return displayName;
         }
 
+        @CheckForNull
         public String getDisplayHint() {
             return displayHint;
         }
 
+        @CheckForNull
         public List<? extends KeyStroke> getShortcut() {
             return shortcut;
         }

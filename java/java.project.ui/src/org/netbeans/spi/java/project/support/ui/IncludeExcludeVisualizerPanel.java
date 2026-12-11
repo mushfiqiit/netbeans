@@ -29,6 +29,7 @@ import javax.swing.JPanel;
 import javax.swing.ListCellRenderer;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.HelpCtx;
 
 class IncludeExcludeVisualizerPanel extends JPanel implements HelpCtx.Provider {
@@ -49,7 +50,7 @@ class IncludeExcludeVisualizerPanel extends JPanel implements HelpCtx.Provider {
     };
     private final DefaultListModel<File> includedListModel = new DefaultListModel<>();
     private final DefaultListModel<File> excludedListModel = new DefaultListModel<>();
-    private String rootPrefix;
+    @NullAllowed private String rootPrefix;
 
     @Override
     public HelpCtx getHelpCtx() {
@@ -89,7 +90,7 @@ class IncludeExcludeVisualizerPanel extends JPanel implements HelpCtx.Provider {
         this.excludes.getDocument().addDocumentListener(listener);
     }
 
-    void setFiles(File[] included, File[] excluded, boolean busy, File singleRoot) {
+    void setFiles(File[] included, File[] excluded, boolean busy, @NullAllowed File singleRoot) {
         assert EventQueue.isDispatchThread();
         includedListModel.clear();
         for (File f : included) {

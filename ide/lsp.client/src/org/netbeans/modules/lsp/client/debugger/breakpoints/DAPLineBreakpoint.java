@@ -27,6 +27,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerManager;
@@ -55,7 +56,7 @@ public final class DAPLineBreakpoint extends Breakpoint {
     private final AtomicBoolean hidden = new AtomicBoolean(false);
     private final FileObject fileObject; // The user file that contains the breakpoint
     private final int lineNumber; // The breakpoint line number
-    private volatile String condition;
+    @NullAllowed private volatile String condition;
 
     private DAPLineBreakpoint (FileObject fileObject, String filePath, int lineNumber) {
         this.fileObject = fileObject;
@@ -148,6 +149,7 @@ public final class DAPLineBreakpoint extends Breakpoint {
     /**
      * Get the breakpoint condition, or <code>null</code>.
      */
+    @CheckForNull
     public String getCondition() {
         return condition;
     }
@@ -195,7 +197,7 @@ public final class DAPLineBreakpoint extends Breakpoint {
 
     private final class CPPGroupProperties extends GroupProperties {
 
-        private CPPEngineListener engineListener;
+        @NullAllowed private CPPEngineListener engineListener;
 
         @Override
         public String getLanguage() {
@@ -216,6 +218,7 @@ public final class DAPLineBreakpoint extends Breakpoint {
             return new FileObject[] { getFileObject() };
         }
 
+        @CheckForNull
         @Override
         public Project[] getProjects() {
             FileObject f = getFile();
@@ -235,6 +238,7 @@ public final class DAPLineBreakpoint extends Breakpoint {
             return null;
         }
 
+        @CheckForNull
         @Override
         public DebuggerEngine[] getEngines() {
             if (engineListener == null) {

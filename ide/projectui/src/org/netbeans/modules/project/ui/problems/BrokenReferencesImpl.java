@@ -27,7 +27,9 @@ import javax.swing.JButton;
 import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
 import org.openide.DialogDescriptor;
@@ -55,11 +57,12 @@ public class BrokenReferencesImpl implements ProjectProblemsImplementation {
     // @GuardedBy(this)
     private BrokenReferencesModel.Context context;
     // @GuardedBy(this)
-    private RequestProcessor.Task rpTask;
+    @NullAllowed private RequestProcessor.Task rpTask;
     // @GuardedBy(this)
-    private CompletableFuture<Void> runningFuture;
+    @NullAllowed private CompletableFuture<Void> runningFuture;
     
 
+    @CheckForNull
     @Override
     @NbBundle.Messages({
         "CTL_Broken_References_Resolve=Resolve Problems...",

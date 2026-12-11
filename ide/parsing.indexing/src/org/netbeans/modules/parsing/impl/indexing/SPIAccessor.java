@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.Map;
 import java.util.concurrent.Callable;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.spi.Parser;
@@ -91,6 +92,7 @@ public abstract class SPIAccessor {
 
     public abstract void context_attachIndexingSupport(Context context, IndexingSupport support);
 
+    @CheckForNull
     public abstract IndexingSupport context_getAttachedIndexingSupport(Context context);
 
     public abstract void context_clearAttachedIndexingSupport(Context context);
@@ -121,9 +123,11 @@ public abstract class SPIAccessor {
 
     public abstract void putProperty(@NonNull Context context, @NonNull String propName, @NullAllowed Object value);
 
+    @CheckForNull
     public abstract Object getProperty(@NonNull Context context, @NonNull String propName);
 
     public abstract boolean isTypeOf (@NonNull Indexable indexable, @NonNull String mimeType);
 
+    @CheckForNull
     public abstract FileObject getFileObject(@NonNull Indexable indexable);
 }

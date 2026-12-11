@@ -25,6 +25,8 @@ import javax.swing.JEditorPane;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.StyledDocument;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.spi.DefaultDataLoadersBridge;
 import org.openide.cookies.EditorCookie;
 import org.openide.filesystems.FileChangeListener;
@@ -40,6 +42,7 @@ import org.openide.util.Lookup;
  */
 public abstract class DataLoadersBridge {
 
+    @CheckForNull
     public abstract Object createInstance(FileObject file);
 
     public abstract <T> T getCookie(FileObject fo, Class<T> aClass) throws IOException;
@@ -50,6 +53,7 @@ public abstract class DataLoadersBridge {
 
     public abstract Node getNodeDelegate(JTextComponent target);
 
+    @CheckForNull
     public abstract <T> T getSafeCookie(FileObject fo, Class<T> aClass);
 
     public abstract StyledDocument getDocument(FileObject fo);
@@ -63,8 +67,10 @@ public abstract class DataLoadersBridge {
 
     public abstract FileObject getFileObject(Document doc);
 
+    @CheckForNull
     public abstract FileObject getPrimaryFile(FileObject fileObject);
 
+    @CheckForNull
     public abstract EditorCookie isModified(FileObject file);
 
     public FileObject getFileObject(JTextComponent text) {
@@ -80,7 +86,7 @@ public abstract class DataLoadersBridge {
      */
     public abstract PropertyChangeListener getDataObjectListener(FileObject fo, FileChangeListener fcl) throws IOException;
     //---
-    private static DataLoadersBridge instance = null;
+    @NullAllowed private static DataLoadersBridge instance = null;
 
     public static synchronized DataLoadersBridge getDefault() {
         if (instance == null) {

@@ -27,6 +27,7 @@ import java.util.Map;
 import java.util.concurrent.Callable;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.api.indexing.IndexingManager;
@@ -56,16 +57,16 @@ public final class Context {
     private final boolean followUpJob;
     private final boolean checkForEditorModifications;
     private final boolean sourceForBinaryRoot;
-    private final CancelRequest cancelRequest;
+    @NullAllowed private final CancelRequest cancelRequest;
     private final SuspendStatus suspendedStatus;
-    private final LogContext logContext;
+    @NullAllowed private final LogContext logContext;
     private final Map<String,Object> props;
     private final Callable<FileObject> indexBaseFolderFactory;
     private FileObject indexFolder;
     private boolean allFilesJob;
-    private FileObject root;
-    private FileObject indexBaseFolder;
-    private IndexingSupport indexingSupport;    
+    @NullAllowed private FileObject root;
+    @NullAllowed private FileObject indexBaseFolder;
+    @NullAllowed private IndexingSupport indexingSupport;    
 
     private final IndexFactoryImpl factory;
 
@@ -338,6 +339,7 @@ public final class Context {
         }
     }
 
+    @CheckForNull
     IndexingSupport getAttachedIndexingSupport() {
         return this.indexingSupport;
     }
@@ -357,6 +359,7 @@ public final class Context {
         props.put(propName, value);
     }
 
+    @CheckForNull
     Object getProperty(@NonNull String propName) {
         Parameters.notNull("propName", propName);   //NOI18N
         return props.get(propName);

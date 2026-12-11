@@ -31,6 +31,7 @@ import java.util.TreeMap;
 import java.util.WeakHashMap;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.NbGradleProjectImpl;
 import org.netbeans.modules.gradle.cache.ProjectInfoDiskCache.QualifiedProjectInfo;
 import org.netbeans.modules.gradle.api.NbGradleProject.Quality;
@@ -121,10 +122,10 @@ public final class ProjectInfoDiskCache extends AbstractDiskCache<GradleFiles, Q
         private final int line;
         private final String message;
         private final String detail;
-        private final Report causedBy;
+        @NullAllowed private final Report causedBy;
         private final Severity severity;
 
-        public CacheReport(Severity severity, String errorClass, String location, int line, String message, String detail, Report causedBy) {
+        public CacheReport(Severity severity, String errorClass, String location, int line, String message, String detail, @NullAllowed Report causedBy) {
             this.severity = severity;
             this.errorClass = errorClass;
             this.location = location;

@@ -23,6 +23,7 @@ import java.awt.Image;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.maven.model.DependencyManagement;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.modules.maven.indexer.api.NBVersionInfo;
 import org.netbeans.modules.maven.spi.IconResources;
@@ -48,7 +49,7 @@ public final class MavenNodeFactory {
         return new VersionNode(versionInfo, fromMng);
     }
 
-    public static ArtifactNode createArtifactNode (String name, final List<NBVersionInfo> list) {
+    public static ArtifactNode createArtifactNode (String name, @NullAllowed final List<NBVersionInfo> list) {
         return new ArtifactNode(name, list);
     }
 
@@ -124,10 +125,10 @@ public final class MavenNodeFactory {
 
     public static class ArtifactNode extends AbstractNode {
 
-        private List<NBVersionInfo> versionInfos;
+        @NullAllowed private List<NBVersionInfo> versionInfos;
         private final ArtifactNodeChildren myChildren;
 
-        public ArtifactNode(String name, final List<NBVersionInfo> list) {
+        public ArtifactNode(String name, @NullAllowed final List<NBVersionInfo> list) {
             super(new ArtifactNodeChildren(list));
             myChildren = (ArtifactNodeChildren)getChildren();
             this.versionInfos = list;
@@ -158,9 +159,9 @@ public final class MavenNodeFactory {
 
         static class ArtifactNodeChildren extends Children.Keys<NBVersionInfo> {
 
-            private List<NBVersionInfo> keys;
+            @NullAllowed private List<NBVersionInfo> keys;
 
-            public ArtifactNodeChildren(List<NBVersionInfo> keys) {
+            public ArtifactNodeChildren(@NullAllowed List<NBVersionInfo> keys) {
                 this.keys = keys;
             }
 

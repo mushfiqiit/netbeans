@@ -22,6 +22,8 @@ import java.awt.BorderLayout;
 import java.io.File;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.git.GitModuleConfig;
 import org.netbeans.modules.git.ui.repository.RevisionDialogController;
 import org.netbeans.modules.versioning.util.ExportDiffSupport;
@@ -36,7 +38,7 @@ abstract class ExportCommit extends ExportDiffSupport {
 
     private final ExportCommitPanel panel;
     private AbstractExportDiffPanel aedp;
-    private DocumentListener listener;
+    @NullAllowed private DocumentListener listener;
     private DialogDescriptor dd;
     private final RevisionDialogController controller;
     
@@ -56,6 +58,7 @@ abstract class ExportCommit extends ExportDiffSupport {
         }
     }
 
+    @CheckForNull
     public String getOutputFileName () {
         if (aedp == null) {
             return null;

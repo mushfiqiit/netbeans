@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.php.editor.elements;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.editor.api.ElementQuery;
 import org.netbeans.modules.php.editor.api.QualifiedName;
 import org.netbeans.modules.php.editor.api.elements.FullyQualifiedElement;
@@ -29,8 +30,8 @@ import org.netbeans.modules.php.editor.api.elements.NamespaceElement;
  * @author Radek Matous
  */
 public abstract class FullyQualifiedElementImpl extends PhpElementImpl implements FullyQualifiedElement {
-    FullyQualifiedElementImpl(final String name, final String in, final String fileUrl,
-            final int offset, final ElementQuery elementQuery, boolean isDeprecated) {
+    FullyQualifiedElementImpl(final String name, final String in, @NullAllowed final String fileUrl,
+            final int offset, @NullAllowed final ElementQuery elementQuery, boolean isDeprecated) {
         super(name, in, fileUrl, offset, elementQuery, isDeprecated);
     }
 
@@ -52,7 +53,7 @@ public abstract class FullyQualifiedElementImpl extends PhpElementImpl implement
                 : QualifiedName.createFullyQualified(className, namespaceName);
     }
 
-    static boolean isDefaultNamespaceName(String namespaceName) {
+    static boolean isDefaultNamespaceName(@NullAllowed String namespaceName) {
         boolean isDefaultNamespace = namespaceName == null || NamespaceElement.DEFAULT_NAMESPACE_NAME.equalsIgnoreCase(namespaceName);
         return isDefaultNamespace;
     }

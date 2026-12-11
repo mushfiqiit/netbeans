@@ -28,6 +28,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.DefaultComboBoxModel;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.ui.wizard.common.BasicWizardIterator;
 import org.openide.DialogDisplayer;
 import org.openide.NotifyDescriptor;
@@ -106,7 +107,7 @@ final class BasicSettingsPanel extends BasicWizardIterator.Panel {
 
         Utilities.attachInitJob(comMode, new AsyncGUIJob() {
 
-            Set<String> modes;
+            @NullAllowed Set<String> modes;
 
             @Override
             public void construct() {

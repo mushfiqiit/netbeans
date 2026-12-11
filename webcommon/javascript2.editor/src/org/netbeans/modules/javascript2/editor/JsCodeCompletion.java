@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.javascript2.editor;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript2.model.api.JsFunction;
 import org.netbeans.modules.javascript2.model.api.JsElement;
 import org.netbeans.modules.javascript2.model.api.Model;
@@ -284,6 +286,7 @@ class JsCodeCompletion implements CodeCompletionHandler2 {
         }
     }
 
+    @CheckForNull
     @Override
     public String document(ParserResult info, ElementHandle element) {
         Documentation doc = documentElement(info, element, () -> false);
@@ -293,6 +296,7 @@ class JsCodeCompletion implements CodeCompletionHandler2 {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Documentation documentElement(ParserResult info, ElementHandle element, Callable<Boolean> cancel) {
         if (element == null) {
@@ -358,11 +362,13 @@ class JsCodeCompletion implements CodeCompletionHandler2 {
     }
 
 
+    @CheckForNull
     @Override
     public ElementHandle resolveLink(String link, ElementHandle originalHandle) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public String getPrefix(ParserResult info, int caretOffset, boolean upToOffset) {
         String prefix = "";
@@ -498,11 +504,13 @@ class JsCodeCompletion implements CodeCompletionHandler2 {
         return QueryType.NONE;
     }
 
+    @CheckForNull
     @Override
-    public String resolveTemplateVariable(String variable, ParserResult info, int caretOffset, String name, Map parameters) {
+    public String resolveTemplateVariable(String variable, ParserResult info, int caretOffset, String name, @NullAllowed Map parameters) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Set<String> getApplicableTemplates(Document doc, int selectionBegin, int selectionEnd) {
         // must return null - CSL reasons, see #217101 for more information
@@ -510,7 +518,7 @@ class JsCodeCompletion implements CodeCompletionHandler2 {
     }
 
     @Override
-    public ParameterInfo parameters(ParserResult info, int caretOffset, CompletionProposal proposal) {
+    public ParameterInfo parameters(ParserResult info, int caretOffset, @NullAllowed CompletionProposal proposal) {
         // TODO needs to be implemented.
         return ParameterInfo.NONE;
     }
@@ -659,6 +667,7 @@ class JsCodeCompletion implements CodeCompletionHandler2 {
         return addedProperties;
     }
 
+    @CheckForNull
     private Identifier findNameOfFunctionCall (CompletionRequest request) {
         // is an argument of a function call?
         TokenHierarchy<?> th = request.result.getSnapshot().getTokenHierarchy();
@@ -731,6 +740,7 @@ class JsCodeCompletion implements CodeCompletionHandler2 {
         return result;
     }
 
+    @CheckForNull
     private List<TypeUsage> findPossibleCallArgTypes(CompletionRequest request) {
         Identifier functionName = findNameOfFunctionCall(request);
         if (functionName == null) {

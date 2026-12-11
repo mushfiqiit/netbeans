@@ -24,6 +24,7 @@ import java.beans.PropertyChangeSupport;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript.grunt.options.GruntOptions;
 import org.netbeans.modules.javascript.grunt.options.GruntOptionsValidator;
 import org.netbeans.modules.web.common.api.ValidationResult;
@@ -47,7 +48,7 @@ public class GruntOptionsPanelController extends OptionsPanelController implemen
     private final PropertyChangeSupport propertyChangeSupport = new PropertyChangeSupport(this);
 
     // @GuardedBy("EDT")
-    private GruntOptionsPanel gruntOptionsPanel;
+    @NullAllowed private GruntOptionsPanel gruntOptionsPanel;
     private volatile boolean changed = false;
     private boolean firstOpening = true;
 

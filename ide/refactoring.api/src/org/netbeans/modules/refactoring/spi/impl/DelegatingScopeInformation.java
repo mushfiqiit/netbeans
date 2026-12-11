@@ -20,6 +20,7 @@ package org.netbeans.modules.refactoring.spi.impl;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.refactoring.api.Scope;
 import org.openide.util.Lookup;
 
@@ -29,6 +30,7 @@ import org.openide.util.Lookup;
  */
 public interface DelegatingScopeInformation {
 
+    @CheckForNull
     public String getDisplayName();
     
     public int getPosition();
@@ -37,9 +39,11 @@ public interface DelegatingScopeInformation {
 
     public String getDetail();
 
+    @CheckForNull
     public Icon getIcon();
 
     public boolean initialize(Lookup context, AtomicBoolean cancel);
 
+    @CheckForNull
     public Scope getScope();
 }

@@ -21,6 +21,8 @@ package org.netbeans.api.search.provider.impl;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 import java.util.concurrent.atomic.AtomicBoolean;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.search.SearchScopeOptions;
 import org.netbeans.api.search.provider.SearchListener;
 
@@ -41,11 +43,11 @@ public abstract class AbstractCompoundIterator<E, T> implements Iterator<T> {
     /**
      *
      */
-    private Iterator<T> elementIterator = null;
+    @NullAllowed private Iterator<T> elementIterator = null;
     /**
      *
      */
-    private T nextObject;
+    @NullAllowed private T nextObject;
     /**
      *
      */
@@ -98,6 +100,7 @@ public abstract class AbstractCompoundIterator<E, T> implements Iterator<T> {
 
     /**
      */
+    @CheckForNull
     @Override
     public T next() {
         if (!hasNext()) {

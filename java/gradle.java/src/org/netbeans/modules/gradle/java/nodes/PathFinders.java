@@ -69,6 +69,7 @@ class PathFinders {
 
     private static final class SubNodesPathFinder implements PathFinder {
 
+        @CheckForNull
         @Override
         public Node findPath(Node root, Object target) {
             Node result = null;
@@ -95,17 +96,18 @@ class PathFinders {
         private static final String CLASS = ".class"; // NOI18N
 
         //@GuardBy("PathFinder.class")
-        private static URI currentKey;
+        @NullAllowed private static URI currentKey;
         //@GuardBy("PathFinder.class")
         private static Set<URI> currentValues;
 
-        private volatile org.netbeans.spi.project.ui.PathFinder delegate;
+        @NullAllowed private volatile org.netbeans.spi.project.ui.PathFinder delegate;
 
 
         void setDelegate (@NullAllowed final org.netbeans.spi.project.ui.PathFinder delegate) {
             this.delegate = delegate;
         }
 
+        @CheckForNull
         @Override
         public Node findPath(Node root, Object target) {
             Node result = null;

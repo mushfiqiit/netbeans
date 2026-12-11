@@ -20,6 +20,8 @@ package org.netbeans.modules.git.ui.blame;
 
 import java.io.File;
 import java.util.logging.Level;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.git.GitLineDetails;
 import org.netbeans.libs.git.GitRevisionInfo;
 import org.netbeans.libs.git.GitUser;
@@ -34,9 +36,9 @@ public class AnnotateLine {
 
     private final GitUser  author;
     private final String   authorShort;
-    private final GitUser  committer;
+    @NullAllowed private final GitUser  committer;
     private final GitRevisionInfo  revision;
-    private final File    file;
+    @NullAllowed private final File    file;
     private final String  content;
     private final int     lineNum;
     private final int sourceLine;
@@ -83,6 +85,7 @@ public class AnnotateLine {
     /**
      * Returns the file of this line.
      */
+    @CheckForNull
     public File getFile () {
         return file;
     }

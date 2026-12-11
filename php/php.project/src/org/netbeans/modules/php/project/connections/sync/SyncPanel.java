@@ -79,6 +79,8 @@ import javax.swing.table.TableColumn;
 import javax.swing.table.TableColumnModel;
 import javax.swing.table.TableModel;
 import javax.swing.table.TableRowSorter;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.modules.php.project.PhpProject;
 import org.netbeans.modules.php.project.ProjectPropertiesSupport;
@@ -160,11 +162,11 @@ public final class SyncPanel extends JPanel implements HelpCtx.Provider {
     private final ItemListener viewListener = new ViewListener();
 
     // @GuardedBy(AWT)
-    private PopupMenuListener popupMenuListener;
+    @NullAllowed private PopupMenuListener popupMenuListener;
     // @GuardedBy(AWT)
     private DialogDescriptor descriptor = null;
     // @GuardedBy(AWT)
-    private Boolean rememberShowSummary = null;
+    @NullAllowed private Boolean rememberShowSummary = null;
     // @GuardedBy(AWT)
     private JButton okButton = null;
 
@@ -750,6 +752,7 @@ public final class SyncPanel extends JPanel implements HelpCtx.Provider {
         diffButton.setEnabled(isDiffActionPossible(false));
     }
 
+    @CheckForNull
     SyncItem getSelectedItem(boolean includingMousePosition) {
         assert SwingUtilities.isEventDispatchThread();
         List<SyncItem> selectedItems = getSelectedItems(includingMousePosition);
@@ -1350,6 +1353,7 @@ public final class SyncPanel extends JPanel implements HelpCtx.Provider {
             return 4;
         }
 
+        @CheckForNull
         @Override
         public Object getValueAt(int rowIndex, int columnIndex) {
             assert SwingUtilities.isEventDispatchThread();
@@ -1545,10 +1549,10 @@ public final class SyncPanel extends JPanel implements HelpCtx.Provider {
 
     private final class OperationButtonListener implements ActionListener {
 
-        private final SyncItem.Operation operation;
+        @NullAllowed private final SyncItem.Operation operation;
 
 
-        public OperationButtonListener(SyncItem.Operation operation) {
+        public OperationButtonListener(@NullAllowed SyncItem.Operation operation) {
             this.operation = operation;
         }
 

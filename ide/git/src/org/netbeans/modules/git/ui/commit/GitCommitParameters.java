@@ -26,6 +26,7 @@ import java.util.regex.Matcher;
 import javax.swing.JLabel;
 import javax.swing.JTextArea;
 import javax.swing.event.DocumentEvent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.versioning.util.common.VCSCommitParameters.DefaultCommitParameters;
 import java.util.prefs.Preferences;
 import java.util.regex.Pattern;
@@ -41,17 +42,17 @@ import org.openide.util.NbBundle;
  * @author Tomas Stupka
  */
 public class GitCommitParameters extends DefaultCommitParameters implements ItemListener, DocumentListener {
-    private CommitPanel panel;
+    @NullAllowed private CommitPanel panel;
     private String commitMessage;
-    private GitUser user;
-    private String errorMessage;
+    @NullAllowed private GitUser user;
+    @NullAllowed private String errorMessage;
     private final boolean preferredCommitMessage;
 
-    GitCommitParameters(Preferences preferences, String commitMessage, GitUser user) {
+    GitCommitParameters(Preferences preferences, String commitMessage, @NullAllowed GitUser user) {
         this(preferences, commitMessage, false, user);
     }
 
-    GitCommitParameters(Preferences preferences, String commitMessage, boolean preferredCommitMessage, GitUser user) {
+    GitCommitParameters(Preferences preferences, String commitMessage, boolean preferredCommitMessage, @NullAllowed GitUser user) {
         super(preferences);
         this.commitMessage = commitMessage;
         this.preferredCommitMessage = preferredCommitMessage;
@@ -117,7 +118,7 @@ public class GitCommitParameters extends DefaultCommitParameters implements Item
         return getUser(getPanel().commiterComboBox);        
     }
     
-    static String getUserString(GitUser user) {
+    static String getUserString(@NullAllowed GitUser user) {
         if(user == null) return "";                                             // NOI18N
         String name = user.getName();
         String mail = user.getEmailAddress();

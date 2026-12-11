@@ -21,6 +21,7 @@ package org.netbeans.modules.refactoring.php.delete;
 import java.util.Collections;
 import java.util.Set;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.editor.api.ElementQuery.Index;
 import org.netbeans.modules.php.editor.model.ModelElement;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
@@ -63,11 +64,13 @@ public class PhpDeleteRefactoringPlugin extends ProgressProviderAdapter implemen
         return refactoring;
     }
 
+    @CheckForNull
     @Override
     public Problem preCheck() {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Problem fastCheckParameters() {
         return null;
@@ -77,6 +80,7 @@ public class PhpDeleteRefactoringPlugin extends ProgressProviderAdapter implemen
     public void cancelRequest() {
     }
 
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         Set<ModelElement> visibleElements = safeDeleteSupport.getVisibleElements();
@@ -91,6 +95,7 @@ public class PhpDeleteRefactoringPlugin extends ProgressProviderAdapter implemen
         return null;
     }
 
+    @CheckForNull
     @Override
     public Problem prepare(RefactoringElementsBag refactoringElements) {
         RefactoringSession inner = RefactoringSession.create("delete"); // NOI18N

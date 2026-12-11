@@ -20,6 +20,7 @@ package org.netbeans.modules.project.dependency;
 
 import java.util.Collections;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.openide.filesystems.FileObject;
 
@@ -120,7 +121,7 @@ public final class ProjectOperationException extends IllegalStateException {
      * @param message message
      * @param cause underlying exception
      */
-    public ProjectOperationException(Project project, State state, String message, Throwable cause) {
+    public ProjectOperationException(Project project, State state, @NullAllowed String message, @NullAllowed Throwable cause) {
         super(message, cause);
         this.state = state;
         this.project = project;

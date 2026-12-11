@@ -29,11 +29,12 @@ import org.apache.maven.index.ArtifactInfo;
 import org.apache.maven.index.IndexerField;
 import org.apache.maven.index.creator.AbstractIndexCreator;
 import org.apache.maven.index.creator.MinimalArtifactInfoIndexCreator;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /** Just tracks what is being unpacked after a remote index has been downloaded. */
 final class NotifyingIndexCreator extends AbstractIndexCreator {
 
-    private RemoteIndexTransferListener listener;
+    @NullAllowed private RemoteIndexTransferListener listener;
 
     NotifyingIndexCreator() {
         super(NotifyingIndexCreator.class.getName(), Arrays.asList(MinimalArtifactInfoIndexCreator.ID));

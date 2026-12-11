@@ -19,6 +19,7 @@
 package org.netbeans.modules.html.angular.model;
 
 import java.util.Arrays;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.html.angular.index.AngularJsIndexer;
 import java.util.Collection;
 import java.util.Collections;
@@ -205,7 +206,7 @@ public class AngularModuleInterceptor implements FunctionInterceptor{
      * @param fo
      * @param controllerDecl
      */
-    private void indexComponents(Snapshot snapshot, FileObject fo, JsObject controllerDecl) {
+    private void indexComponents(Snapshot snapshot, @NullAllowed FileObject fo, JsObject controllerDecl) {
         JsObject routerConfig = controllerDecl.getProperty(ROUTECONFIG_PROP);
         if (routerConfig instanceof JsArray) {
             Collection<? extends TypeUsage> assignments = routerConfig.getAssignments();

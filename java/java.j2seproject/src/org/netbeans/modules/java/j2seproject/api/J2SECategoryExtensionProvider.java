@@ -22,6 +22,7 @@ package org.netbeans.modules.java.j2seproject.api;
 import java.util.Map;
 import javax.swing.JComponent;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 
 /**
@@ -56,6 +57,7 @@ public interface J2SECategoryExtensionProvider {
      * @param listener listener to be notified when properties should be updated
      * @return extension panel to be added to the specified category
      */
+    @CheckForNull
     JComponent createComponent(Project proj, ConfigChangeListener listener);
     
     /**

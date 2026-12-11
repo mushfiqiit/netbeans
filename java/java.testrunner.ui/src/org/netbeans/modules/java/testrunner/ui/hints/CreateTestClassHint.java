@@ -27,6 +27,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.source.ClasspathInfo;
 import org.netbeans.api.java.source.CompilationInfo;
@@ -51,6 +52,7 @@ import org.openide.util.NbBundle.Messages;
 })
 public class CreateTestClassHint {
 
+    @CheckForNull
     @TriggerTreeKind(Tree.Kind.CLASS)
     @Messages("ERR_CreateTestClassHint=Create Test Class")
     public static ErrorDescription computeWarning(HintContext context) {
@@ -125,6 +127,7 @@ public class CreateTestClassHint {
 	    return Bundle.FIX_CreateTestClassHint(testingFramework, Utils.getLocationText(location));
 	}
 
+	@CheckForNull
 	@Override
 	public ChangeInfo implement() throws Exception {
 	    TestCreatorPanelDisplayer.getDefault().displayPanel(activatedFOs, location, testingFramework);

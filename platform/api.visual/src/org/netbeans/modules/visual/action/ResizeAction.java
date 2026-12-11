@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.visual.action;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.action.ResizeProvider;
 import org.netbeans.api.visual.action.ResizeStrategy;
 import org.netbeans.api.visual.action.WidgetAction;
@@ -38,9 +39,9 @@ public final class ResizeAction extends WidgetAction.LockedAdapter {
     private ResizeControlPointResolver resolver;
     private ResizeProvider provider;
 
-    private Widget resizingWidget = null;
+    @NullAllowed private Widget resizingWidget = null;
     private ResizeProvider.ControlPoint controlPoint;
-    private Rectangle originalSceneRectangle = null;
+    @NullAllowed private Rectangle originalSceneRectangle = null;
     private Insets insets;
     private Point dragSceneLocation = null;
 

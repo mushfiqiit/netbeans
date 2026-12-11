@@ -21,6 +21,8 @@ package org.netbeans.spi.quicksearch;
 
 import java.util.List;
 import javax.swing.KeyStroke;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.quicksearch.Accessor;
 
 /**
@@ -43,9 +45,9 @@ public final class SearchRequest {
     private String text;
     
     /** Shortcut to search for */
-    private List <? extends KeyStroke> stroke;
+    @NullAllowed private List <? extends KeyStroke> stroke;
 
-    SearchRequest (String text, List<? extends KeyStroke> stroke) {
+    SearchRequest (String text, @NullAllowed List<? extends KeyStroke> stroke) {
         this.text = text;
         this.stroke = stroke;
     }
@@ -66,6 +68,7 @@ public final class SearchRequest {
      * 
      * @return Shortcut entered by user into Quick Search UI or null.
      */
+    @CheckForNull
     public List<? extends KeyStroke> getShortcut () {
         return stroke;
     }

@@ -32,6 +32,8 @@ import javax.swing.AbstractButton;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.KeyStroke;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.ui.wizard.common.WizardUtils;
 import org.openide.DialogDescriptor;
 import org.openide.DialogDisplayer;
@@ -85,7 +87,7 @@ public class ShortcutEnterPanel extends javax.swing.JPanel {
     }
     
     // --- see defect #217279
-    private static final Method keyEvent_getExtendedKeyCode;
+    @NullAllowed private static final Method keyEvent_getExtendedKeyCode;
     
     static {
         Class eventClass = KeyEvent.class;
@@ -117,6 +119,7 @@ public class ShortcutEnterPanel extends javax.swing.JPanel {
     }
     // --- end defect #217279
 
+    @CheckForNull
     static KeyStroke[] showDialog() {        
         Object[] buttons = new Object[] {
             DialogDescriptor.OK_OPTION,

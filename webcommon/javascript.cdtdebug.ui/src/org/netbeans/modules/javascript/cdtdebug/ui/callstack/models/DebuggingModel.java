@@ -23,6 +23,8 @@ import java.awt.datatransfer.Transferable;
 import java.io.IOException;
 import java.lang.ref.WeakReference;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.chrome_devtools_protocol.debugger.CallFrame;
 import org.netbeans.lib.chrome_devtools_protocol.debugger.Location;
 import org.netbeans.modules.javascript.cdtdebug.CDTDebugger;
@@ -202,6 +204,7 @@ public class DebuggingModel extends ViewModelSupport implements TreeModel, Exten
         throw new UnknownTypeException(node);
     }
 
+    @CheckForNull
     static String getScriptName(CDTDebugger dbg, CallFrame cf) {
         CDTScript script = dbg.getScriptsHandler()
                     .getScript(cf.getLocation().getScriptId());
@@ -255,7 +258,7 @@ public class DebuggingModel extends ViewModelSupport implements TreeModel, Exten
         }
 
         @Override
-        public void notifyCurrentFrame(CallFrame cf) {
+        public void notifyCurrentFrame(@NullAllowed CallFrame cf) {
             CallFrame last = lastCurrentFrame.get();
             if (last != null) {
                 fireChangeEvent(new ModelEvent.NodeChanged(DebuggingModel.this, last));

@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.javascript.bower.options;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.common.api.ValidationResult;
 import org.netbeans.modules.web.common.ui.api.ExternalExecutableValidator;
 import org.openide.util.NbBundle;
@@ -38,7 +39,7 @@ public final class BowerOptionsValidator {
     }
 
     @NbBundle.Messages("BowerOptionsValidator.bower.name=Bower")
-    public BowerOptionsValidator validateBower(String bower) {
+    public BowerOptionsValidator validateBower(@NullAllowed String bower) {
         String warning = ExternalExecutableValidator.validateCommand(bower, Bundle.BowerOptionsValidator_bower_name());
         if (warning != null) {
             result.addWarning(new ValidationResult.Message(BOWER_PATH, warning));

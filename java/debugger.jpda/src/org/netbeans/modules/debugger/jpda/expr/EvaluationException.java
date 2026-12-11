@@ -27,6 +27,7 @@ import com.sun.source.tree.Tree;
 import java.util.*;
 import java.text.MessageFormat;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.debugger.jpda.jdi.ArrayReferenceWrapper;
 import org.netbeans.modules.debugger.jpda.jdi.InternalExceptionWrapper;
 import org.netbeans.modules.debugger.jpda.jdi.ObjectCollectedExceptionWrapper;
@@ -48,7 +49,7 @@ public class EvaluationException extends RuntimeException {
     private String    reason;
     private Object[]  params;
 
-    private String    message;
+    @NullAllowed private String    message;
 
     public EvaluationException(Tree node, String reason, Object[] params) {
         this.node = node;
@@ -217,7 +218,7 @@ public class EvaluationException extends RuntimeException {
         return message;
     }
 
-    private String formatMessage(String msg, String [] params) {
+    private String formatMessage(String msg, @NullAllowed String [] params) {
         ResourceBundle bundle = NbBundle.getBundle (EvaluationException.class);
         msg = bundle.getString(msg);
         return MessageFormat.format(msg, (Object[]) params);

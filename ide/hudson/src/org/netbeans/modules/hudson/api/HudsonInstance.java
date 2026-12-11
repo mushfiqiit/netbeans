@@ -56,6 +56,7 @@ public interface HudsonInstance extends Comparable<HudsonInstance> {
      *
      * @return hudson version
      */
+    @CheckForNull
     public HudsonVersion getVersion();
     
     /**
@@ -184,8 +185,8 @@ public interface HudsonInstance extends Comparable<HudsonInstance> {
         private static final Persistence PERSISTENT_INSTANCE =
                 new Persistence(true);
         private boolean isPersistent;
-        private String info;
-        private Action newJobAction = null;
+        @NullAllowed private String info;
+        @NullAllowed private Action newJobAction = null;
 
         /**
          * Constructor for persistence settings that use default info message.
@@ -200,7 +201,7 @@ public interface HudsonInstance extends Comparable<HudsonInstance> {
          *
          * @since 1.27.
          */
-        public Persistence(boolean isPersistent, String info, Action newJob) {
+        public Persistence(boolean isPersistent, String info, @NullAllowed Action newJob) {
             this.isPersistent = isPersistent;
             this.info = (info == null ? "" : info);                     //NOI18N
             this.newJobAction = newJob;
@@ -274,6 +275,7 @@ public interface HudsonInstance extends Comparable<HudsonInstance> {
          * @return Custom "New Build" action, can be null.
          * @since 1.27
          */
+        @CheckForNull
         public Action getNewJobAction() {
             return newJobAction;
         }

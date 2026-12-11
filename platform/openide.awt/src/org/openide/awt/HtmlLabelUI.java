@@ -33,6 +33,8 @@ import javax.swing.JComponent;
 import javax.swing.UIManager;
 import javax.swing.plaf.ComponentUI;
 import javax.swing.plaf.LabelUI;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Exceptions;
 
 /**
@@ -40,7 +42,7 @@ import org.openide.util.Exceptions;
  * instance should ever exist.
  */
 class HtmlLabelUI extends LabelUI {
-    private static HtmlLabelUI uiInstance;
+    @NullAllowed private static HtmlLabelUI uiInstance;
     
     private static int FIXED_HEIGHT;
 
@@ -57,8 +59,8 @@ class HtmlLabelUI extends LabelUI {
         }
     }
 
-    private static Color unfocusedSelBg;
-    private static Color unfocusedSelFg;
+    @NullAllowed private static Color unfocusedSelBg;
+    @NullAllowed private static Color unfocusedSelFg;
 
     public static ComponentUI createUI(JComponent c) {
         assert c instanceof HtmlRendererImpl;
@@ -357,7 +359,7 @@ class HtmlLabelUI extends LabelUI {
     (int pos, String s, Graphics g, int x,
     int y, int w, int h, Font f, Color defaultColor, int style,
     boolean paint, Color background) {  */
-    static Color ensureContrastingColor(Color fg, Color bg) {
+    static Color ensureContrastingColor(@NullAllowed Color fg, @NullAllowed Color bg) {
         if (bg == null) {
             if (isNimbus()) {
                 bg = UIManager.getColor( "Tree.background" ); //NOI18N
@@ -418,6 +420,7 @@ class HtmlLabelUI extends LabelUI {
         return (299*c.getRed() + 587*c.getGreen() + 114*c.getBlue()) / 1000;
     }
 
+    @CheckForNull
     static Color getBackgroundFor(HtmlRendererImpl r) {
         if (r.isOpaque()) {
             return r.getBackground();

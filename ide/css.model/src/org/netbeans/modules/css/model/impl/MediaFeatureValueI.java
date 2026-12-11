@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.css.model.impl;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.lib.api.Node;
 import org.netbeans.modules.css.model.api.Expression;
 import org.netbeans.modules.css.model.api.MediaFeatureValue;
@@ -29,7 +31,7 @@ import org.netbeans.modules.css.model.api.Model;
  */
 public class MediaFeatureValueI extends ModelElement implements MediaFeatureValue {
 
-    private Expression expression;
+    @NullAllowed private Expression expression;
     
     private final ModelElementListener elementListener = new ModelElementListener.Adapter() {
 
@@ -64,6 +66,7 @@ public class MediaFeatureValueI extends ModelElement implements MediaFeatureValu
         return elementListener;
     }
 
+    @CheckForNull
     @Override
     public Expression getExpression() {
         return expression;

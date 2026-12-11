@@ -42,6 +42,7 @@ import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.DeclaredType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.GeneratorUtilities;
 import org.netbeans.api.java.source.TreeMaker;
 import org.netbeans.api.java.source.TreePathHandle;
@@ -65,6 +66,7 @@ import org.openide.util.NbBundle;
  */
 public class ClassStructure {
 
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.ClassStructure.finalClass", description = "#DESC_org.netbeans.modules.java.hints.ClassStructure.finalClass", category = "class_structure", enabled = false, suppressWarnings = "FinalClass") //NOI18N
     @TriggerTreeKind({Tree.Kind.ANNOTATION_TYPE, Tree.Kind.CLASS, Tree.Kind.ENUM, Tree.Kind.INTERFACE})
     public static ErrorDescription finalClass(HintContext context) {
@@ -76,6 +78,7 @@ public class ClassStructure {
         return null;
     }
 
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.ClassStructure.finalMethod", description = "#DESC_org.netbeans.modules.java.hints.ClassStructure.finalMethod", category = "class_structure", enabled = false, suppressWarnings = {"FinalMethod"}) //NOI18N
     @TriggerTreeKind(Kind.METHOD)
     public static ErrorDescription finalMethod(HintContext context) {
@@ -87,6 +90,7 @@ public class ClassStructure {
         return null;
     }
 
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.ClassStructure.finalPrivateMethod", description = "#DESC_org.netbeans.modules.java.hints.ClassStructure.finalPrivateMethod", category = "class_structure", suppressWarnings = {"FinalPrivateMethod"}) //NOI18N
     @TriggerTreeKind(Kind.METHOD)
     public static ErrorDescription finalPrivateMethod(HintContext context) {
@@ -98,6 +102,7 @@ public class ClassStructure {
         return null;
     }
 
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.ClassStructure.finalMethodInFinalClass", description = "#DESC_org.netbeans.modules.java.hints.ClassStructure.finalMethodInFinalClass", category = "class_structure", enabled = false, suppressWarnings = {"FinalMethodInFinalClass"}) //NOI18N
     @TriggerTreeKind(Kind.METHOD)
     public static ErrorDescription finalMethodInFinalClass(HintContext context) {
@@ -114,6 +119,7 @@ public class ClassStructure {
         return null;
     }
 
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.ClassStructure.noopMethodInAbstractClass", description = "#DESC_org.netbeans.modules.java.hints.ClassStructure.noopMethodInAbstractClass", category = "class_structure", enabled = false, suppressWarnings = {"NoopMethodInAbstractClass"}, options=Options.QUERY) //NOI18N
     @TriggerTreeKind(Kind.METHOD)
     public static ErrorDescription noopMethodInAbstractClass(HintContext context) {
@@ -128,6 +134,7 @@ public class ClassStructure {
         return null;
     }
 
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.ClassStructure.publicConstructorInNonPublicClass", description = "#DESC_org.netbeans.modules.java.hints.ClassStructure.publicConstructorInNonPublicClass", category = "class_structure", enabled = false, suppressWarnings = {"PublicConstructorInNonPublicClass"}) //NOI18N
     @TriggerTreeKind(Kind.METHOD)
     public static ErrorDescription publicConstructorInNonPublicClass(HintContext context) {
@@ -141,6 +148,7 @@ public class ClassStructure {
         return null;
     }
 
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.ClassStructure.protectedMemberInFinalClass", description = "#DESC_org.netbeans.modules.java.hints.ClassStructure.protectedMemberInFinalClass", category = "class_structure", enabled = false, suppressWarnings = {"ProtectedMemberInFinalClass"}) //NOI18N
     @TriggerTreeKind({Kind.METHOD, Kind.VARIABLE})
     public static ErrorDescription protectedMemberInFinalClass(HintContext context) {
@@ -180,6 +188,7 @@ public class ClassStructure {
         return null;
     }
 
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.ClassStructure.markerInterface", description = "#DESC_org.netbeans.modules.java.hints.ClassStructure.markerInterface", category = "class_structure", enabled = false, suppressWarnings = {"MarkerInterface"}, options=Options.QUERY) //NOI18N
     @TriggerTreeKind({Tree.Kind.ANNOTATION_TYPE, Tree.Kind.CLASS, Tree.Kind.ENUM, Tree.Kind.INTERFACE})
     public static ErrorDescription markerInterface(HintContext context) {
@@ -190,6 +199,7 @@ public class ClassStructure {
         return null;
     }
 
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.ClassStructure.classMayBeInterface", description = "#DESC_org.netbeans.modules.java.hints.ClassStructure.classMayBeInterface", category = "class_structure", enabled = false, suppressWarnings = {"ClassMayBeInterface"}, options=Options.NO_BATCH) //NOI18N
     @TriggerTreeKind({Tree.Kind.ANNOTATION_TYPE, Tree.Kind.CLASS, Tree.Kind.ENUM, Tree.Kind.INTERFACE})
     public static ErrorDescription classMayBeInterface(HintContext context) {
@@ -202,6 +212,7 @@ public class ClassStructure {
         return null;
     }
 
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.ClassStructure.multipleTopLevelClassesInFile", description = "#DESC_org.netbeans.modules.java.hints.ClassStructure.multipleTopLevelClassesInFile", category = "class_structure", enabled = false, suppressWarnings = {"MultipleTopLevelClassesInFile"}, options=Options.QUERY) //NOI18N
     @TriggerTreeKind({Tree.Kind.ANNOTATION_TYPE, Tree.Kind.CLASS, Tree.Kind.ENUM, Tree.Kind.INTERFACE})
     public static ErrorDescription multipleTopLevelClassesInFile(HintContext context) {

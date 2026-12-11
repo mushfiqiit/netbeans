@@ -24,6 +24,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.modules.apisupport.project.ui.ApisupportAntUIUtils;
 import org.netbeans.spi.project.ui.support.ProjectCustomizer;
@@ -127,7 +128,7 @@ final class CustomizerSources extends NbPropertyPanel.Single {
     }
 
     @SuppressWarnings("UnnecessaryTemporaryOnConversionFromString")
-    private static boolean isInteger(String release) {
+    private static boolean isInteger(@NullAllowed String release) {
         try {
             Integer.parseInt(release);
             return true;

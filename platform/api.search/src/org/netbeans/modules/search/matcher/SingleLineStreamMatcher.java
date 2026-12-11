@@ -29,6 +29,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.queries.FileEncodingQuery;
 import org.netbeans.api.search.SearchPattern;
 import org.netbeans.api.search.provider.SearchListener;
@@ -59,6 +60,7 @@ public class SingleLineStreamMatcher extends AbstractMatcher {
         this.pattern = TextRegexpUtil.makeTextPattern(searchPattern);
     }
 
+    @CheckForNull
     @Override
     public Def checkMeasuredInternal(FileObject file, SearchListener listener) {
 
@@ -85,6 +87,7 @@ public class SingleLineStreamMatcher extends AbstractMatcher {
     /**
      * Get text details for single-line pattern matching.
      */
+    @CheckForNull
     private List<TextDetail> getTextDetailsSL(final FileObject fo,
             CharsetDecoder decoder, SearchListener listener)
             throws FileNotFoundException, DataObjectNotFoundException,

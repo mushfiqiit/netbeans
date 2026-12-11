@@ -18,6 +18,7 @@
  */
 package org.netbeans.api.visual.vmd;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.visual.action.ActionFactory;
 import org.netbeans.api.visual.action.WidgetAction;
 import org.netbeans.api.visual.anchor.Anchor;
@@ -165,6 +166,7 @@ public class VMDGraphScene extends GraphPinScene<String, String, String> {
         ((ConnectionWidget) findWidget (edge)).setTargetAnchor (getPinAnchor (targetPin));
     }
 
+    @CheckForNull
     private Anchor getPinAnchor (String pin) {
         if (pin == null)
             return null;

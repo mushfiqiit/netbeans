@@ -27,6 +27,7 @@ import java.util.LinkedList;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /*package*/ final class RemoteMeasurements {
 
@@ -213,7 +214,7 @@ import java.util.concurrent.atomic.AtomicLong;
     private static final class Stat {
 
         private final String category;
-        private final String[] args;
+        @NullAllowed private final String[] args;
         private final int stackID;
         private final AtomicLong deltaTime = new AtomicLong(0);
         private final AtomicLong count = new AtomicLong(0);

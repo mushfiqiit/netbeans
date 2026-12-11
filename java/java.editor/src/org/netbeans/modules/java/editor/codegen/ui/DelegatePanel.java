@@ -26,6 +26,7 @@ import javax.lang.model.element.TypeElement;
 import javax.lang.model.element.VariableElement;
 import javax.swing.SwingUtilities;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.modules.java.editor.codegen.DelegateMethodGenerator;
 import org.openide.explorer.ExplorerManager;
@@ -85,6 +86,7 @@ public class DelegatePanel extends javax.swing.JPanel implements PropertyChangeL
 	this.getAccessibleContext().setAccessibleDescription(NbBundle.getMessage(DelegateMethodGenerator.class, "A11Y_Generate_Delegate"));
     }
 
+    @CheckForNull
     public ElementHandle<? extends Element> getDelegateField() {
         List<ElementHandle<? extends Element>> handles = delegateSelector.getTreeSelectedElements();
         return handles.size() == 1 ? handles.get(0) : null;

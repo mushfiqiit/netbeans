@@ -24,6 +24,7 @@ import java.io.*;
 import java.util.*;
 import java.util.logging.*;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.filesystems.*;
 import org.openide.nodes.NodeOp;
 import org.openide.util.*;
@@ -209,6 +210,7 @@ public abstract class DataLoader extends SharedClassObject implements DataObject
      * @return the string name of the context on layer files to read/write actions to
      * @since 5.0
      */
+    @CheckForNull
     protected String actionsContext () {
         return null;
     }
@@ -226,6 +228,7 @@ public abstract class DataLoader extends SharedClassObject implements DataObject
     
     /** Actions manager.
      */
+    @CheckForNull
     private final DataLdrActions findManager () {
         Object manager = getProperty (ACTION_MANAGER);
         if (manager instanceof Class) {

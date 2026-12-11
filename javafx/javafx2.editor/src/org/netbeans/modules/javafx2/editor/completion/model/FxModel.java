@@ -41,7 +41,7 @@ import org.netbeans.modules.javafx2.editor.parser.NodeInfo;
  * @author sdedic
  */
 public final class FxModel extends FxNode {
-    private URL                        baseURL;
+    @NullAllowed private URL                        baseURL;
     /**
      * Import declarations
      */
@@ -55,7 +55,7 @@ public final class FxModel extends FxNode {
     /**
      * The declared language for scripting
      */
-    private LanguageDecl               language;
+    @NullAllowed private LanguageDecl               language;
     
     /**
      * Root component instance
@@ -68,7 +68,7 @@ public final class FxModel extends FxNode {
      */
     private String                      controller;
     
-    private ElementHandle<TypeElement>  controllerType;
+    @NullAllowed private ElementHandle<TypeElement>  controllerType;
     
     /**
      * Instance with IDs; both definitions and ordinary instances with fx:id
@@ -99,10 +99,11 @@ public final class FxModel extends FxNode {
         return rootComponent;
     }
     
-    FxModel(URL baseURL) {
+    FxModel(@NullAllowed URL baseURL) {
         this.baseURL = baseURL;
     }
 
+    @CheckForNull
     public URL getBaseURL() {
         return baseURL;
     }
@@ -189,6 +190,7 @@ public final class FxModel extends FxNode {
         this.controller = controller;
     }
 
+    @CheckForNull
     public ElementHandle<TypeElement> getControllerType() {
         return controllerType;
     }
@@ -199,7 +201,7 @@ public final class FxModel extends FxNode {
 
     @Override
     @SuppressWarnings({ "rawtypes", "unchecked" })
-    void resolve(ElementHandle nameHandle, TypeMirrorHandle typeHandle, ElementHandle<TypeElement> sourceTypeHandle, FxDefinition info) {
+    void resolve(@NullAllowed ElementHandle nameHandle, @NullAllowed TypeMirrorHandle typeHandle, @NullAllowed ElementHandle<TypeElement> sourceTypeHandle, @NullAllowed FxDefinition info) {
         this.controllerType = nameHandle;
     }
 
@@ -210,7 +212,7 @@ public final class FxModel extends FxNode {
     private static final class AccessorImpl extends ModelAccessor {
 
         @Override
-        public FxModel newModel(URL baseURL, List<ImportDecl> imports, List<FxNewInstance> defs) {
+        public FxModel newModel(@NullAllowed URL baseURL, List<ImportDecl> imports, List<FxNewInstance> defs) {
             FxModel m = new FxModel(baseURL);
             m.setImports(imports);
             m.setDefinitions(defs);
@@ -229,24 +231,24 @@ public final class FxModel extends FxNode {
         }
 
         @Override
-        public FxInclude createInclude(String included, String id) {
+        public FxInclude createInclude(String included, @NullAllowed String id) {
             return (FxInclude)new FxInclude(included).withId(id);
         }
 
         @Override
-        public FxScriptFragment createScript(String sourceRef) {
+        public FxScriptFragment createScript(@NullAllowed String sourceRef) {
             return new FxScriptFragment(sourceRef);
         }
         
         @Override
-        public FxNewInstance createCustomRoot(String sourceName, String id) {
+        public FxNewInstance createCustomRoot(String sourceName, @NullAllowed String id) {
             FxNewInstance n = new FxNewInstance(sourceName, true);
             n.withId(id);
             return n;
         }
 
         @Override
-        public FxNewInstance createInstance(String sourceName, CharSequence value, boolean constant, String factory, String id) {
+        public FxNewInstance createInstance(String sourceName, @NullAllowed CharSequence value, boolean constant, @NullAllowed String factory, @NullAllowed String id) {
             FxNewInstance n = new FxNewInstance(sourceName);
             n.fromValue(value).usingFactory(factory).withId(id);
             n.setConstant(constant);
@@ -255,14 +257,14 @@ public final class FxModel extends FxNode {
         }
 
         @Override
-        public FxObjectBase createCopyReference(boolean copy, String targetName) {
+        public FxObjectBase createCopyReference(boolean copy, @NullAllowed String targetName) {
             return copy ?
                     new FxInstanceCopy(targetName) :
                     new FxReference(targetName);
         }
 
         @Override
-        public PropertySetter createProperty(String name, boolean implicit) {
+        public PropertySetter createProperty(@NullAllowed String name, boolean implicit) {
             PropertySetter s = new PropertySetter(name);
             if (implicit) {
                 s = s.asImplicitDefault();
@@ -308,7 +310,7 @@ public final class FxModel extends FxNode {
 
         @Override
         @SuppressWarnings("rawtypes")
-        public void resolve(FxNode n, ElementHandle nameHandle, TypeMirrorHandle typeHandle, ElementHandle<TypeElement> sourceTypeHandle, FxDefinition info) {
+        public void resolve(FxNode n, @NullAllowed ElementHandle nameHandle, @NullAllowed TypeMirrorHandle typeHandle, @NullAllowed ElementHandle<TypeElement> sourceTypeHandle, @NullAllowed FxDefinition info) {
             n.resolve(nameHandle, typeHandle, sourceTypeHandle, info);
         }
 

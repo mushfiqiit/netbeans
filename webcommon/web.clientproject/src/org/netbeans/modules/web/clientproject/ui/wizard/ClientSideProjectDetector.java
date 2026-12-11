@@ -84,8 +84,11 @@ public final class ClientSideProjectDetector {
          * @return {@code true} if it is "part" of this detector
          */
         boolean detected(File siteRoot);
+        @CheckForNull
         String getName();
+        @CheckForNull
         String getProjectDirPath();
+        @CheckForNull
         String getTestDirPath();
 
         Detector NULL_DETECTOR = new Detector() {
@@ -93,14 +96,17 @@ public final class ClientSideProjectDetector {
             public boolean detected(File siteRoot) {
                 throw new UnsupportedOperationException();
             }
+            @CheckForNull
             @Override
             public String getName() {
                 return null;
             }
+            @CheckForNull
             @Override
             public String getProjectDirPath() {
                 return null;
             }
+            @CheckForNull
             @Override
             public String getTestDirPath() {
                 return null;
@@ -141,6 +147,7 @@ public final class ClientSideProjectDetector {
             return siteRoot.getParentFile().getAbsolutePath();
         }
 
+        @CheckForNull
         @Override
         public String getTestDirPath() {
             return null;

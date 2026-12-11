@@ -28,6 +28,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.source.JavaSource;
 import org.netbeans.api.java.source.SourceUtils;
@@ -275,6 +276,7 @@ public class RefactoringActionsProvider extends ActionsImplementationProvider{
         UIUtilities.runWhenScanFinished(task, getActionName(RefactoringActionsFactory.safeDeleteAction()));
     }
     
+    @CheckForNull
     public static FileObject getTarget(Lookup look) {
         ExplorerContext drop = look.lookup(ExplorerContext.class);
         if (drop==null) {
@@ -291,6 +293,7 @@ public class RefactoringActionsProvider extends ActionsImplementationProvider{
         return null;
     }
     
+    @CheckForNull
     public static PasteType getPaste(Lookup look) {
         ExplorerContext drop = look.lookup(ExplorerContext.class);
         if (drop==null) {
@@ -311,6 +314,7 @@ public class RefactoringActionsProvider extends ActionsImplementationProvider{
         return pt[1];
     }
     
+    @CheckForNull
     static String getName(Lookup look) {
         ExplorerContext ren = look.lookup(ExplorerContext.class); 
         if (ren==null) {

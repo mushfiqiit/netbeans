@@ -23,6 +23,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript2.doc.api.JsDocumentationSupport;
 import org.netbeans.modules.javascript2.doc.spi.JsDocumentationProvider;
 import org.netbeans.modules.parsing.api.Snapshot;
@@ -36,7 +37,7 @@ import org.openide.util.lookup.Lookups;
 public class JsDocumentationResolver {
 
     private static final Logger LOG = Logger.getLogger(JsDocumentationResolver.class.getName());
-    private static JsDocumentationResolver instance;
+    @NullAllowed private static JsDocumentationResolver instance;
 
     private static final List<? extends JsDocumentationProvider> PROVIDERS = new ArrayList<JsDocumentationProvider>(
             Lookups.forPath(JsDocumentationSupport.DOCUMENTATION_PROVIDER_PATH).lookupResult(JsDocumentationProvider.class).allInstances());

@@ -27,6 +27,7 @@ import java.util.prefs.Preferences;
 
 import javax.swing.JButton;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.openide.DialogDescriptor;
 import org.openide.DialogDisplayer;
@@ -47,7 +48,7 @@ public class UIProviderImpl implements UIProvider {
     @StaticResource
     private static final String WARNING_ICON = "org/netbeans/modules/java/source/resources/icons/warning.png"; //NOI18N
     private static final NotificationDisplayer.Priority DEFAULT_PRIORITY = NotificationDisplayer.Priority.SILENT;
-    private static final NotificationDisplayer.Priority PRIORITY;
+    @NullAllowed private static final NotificationDisplayer.Priority PRIORITY;
     static {
         final String val = System.getProperty("UIProviderImpl.mem.priority");   //NOI18N
         if ("high".equals(val)) {   //NOI18N

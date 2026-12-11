@@ -38,6 +38,7 @@ import javax.swing.event.HyperlinkEvent.EventType;
 import javax.swing.event.HyperlinkListener;
 import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.StyleSheet;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.settings.ConvertAsProperties;
 import org.netbeans.modules.analysis.AnalysisResult;
@@ -91,7 +92,7 @@ public final class AnalysisResultTopComponent extends TopComponent implements Ex
     private final ExplorerManager manager = new ExplorerManager();
 
     private Lookup context;
-    private DialogState dialogState;
+    @NullAllowed private DialogState dialogState;
     private BeanTreeView btv;
     
     public AnalysisResultTopComponent() {
@@ -402,7 +403,7 @@ public final class AnalysisResultTopComponent extends TopComponent implements Ex
 
     AnalysisResult analysisResult;
 
-    public void setData(Lookup context, DialogState dialogState, AnalysisResult analysisResult) {
+    public void setData(Lookup context, @NullAllowed DialogState dialogState, AnalysisResult analysisResult) {
         this.context = context;
         this.dialogState = dialogState;
         this.analysisResult = analysisResult;

@@ -21,6 +21,7 @@ package org.netbeans.modules.php.twig.editor.completion;
 import java.util.Collections;
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.ElementHandle;
 import org.netbeans.modules.csl.api.ElementKind;
 import org.netbeans.modules.csl.api.HtmlFormatter;
@@ -71,6 +72,7 @@ public interface TwigElement extends ElementHandle {
             return name;
         }
 
+        @CheckForNull
         @Override
         public FileObject getFileObject() {
             return null;

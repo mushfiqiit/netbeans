@@ -24,6 +24,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.analysis.spi.Analyzer;
@@ -53,7 +54,7 @@ public abstract class SPIAccessor {
         }
     }
 
-    public abstract Context createContext(Scope scope, Preferences settings, String singleWarningId, ProgressHandle progress, int bucketStart, int bucketSize);
+    public abstract Context createContext(@NullAllowed Scope scope, @NullAllowed Preferences settings, @NullAllowed String singleWarningId, ProgressHandle progress, int bucketStart, int bucketSize);
 
     public abstract Result createResult(List<ErrorDescription> errors, Map<ErrorDescription, Project> errorsToProjects, Collection<AnalysisProblem> analysisProblems);
 

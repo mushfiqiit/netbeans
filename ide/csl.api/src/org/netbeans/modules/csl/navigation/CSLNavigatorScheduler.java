@@ -21,6 +21,7 @@ package org.netbeans.modules.csl.navigation;
 
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.parsing.api.ParserManager;
 
 import org.netbeans.modules.parsing.spi.SchedulerEvent;
@@ -74,6 +75,7 @@ public class CSLNavigatorScheduler extends Scheduler {
         return "CSLNavigatorScheduler"; //NOI18N
     }
 
+    @CheckForNull
     @Override
     protected SchedulerEvent createSchedulerEvent (SourceModificationEvent event) {
         if (event.getModifiedSource () == getSource())

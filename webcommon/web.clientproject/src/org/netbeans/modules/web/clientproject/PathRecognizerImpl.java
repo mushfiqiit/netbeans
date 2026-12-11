@@ -21,6 +21,7 @@ package org.netbeans.modules.web.clientproject;
 
 import java.util.Collections;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.parsing.spi.indexing.PathRecognizer;
 import org.openide.util.lookup.ServiceProvider;
 
@@ -35,11 +36,13 @@ public final class PathRecognizerImpl extends PathRecognizer {
         return Collections.singleton(ClassPathProviderImpl.SOURCE_CP);
     }
 
+    @CheckForNull
     @Override
     public Set<String> getLibraryPathIds() {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Set<String> getBinaryLibraryPathIds() {
         return null;

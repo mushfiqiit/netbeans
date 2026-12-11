@@ -22,6 +22,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.ElementKind;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.css.lib.api.Node;
@@ -53,11 +54,13 @@ public class CPWhereUsedQueryPlugin implements RefactoringPlugin {
         this.refactoring = refactoring;
     }
 
+    @CheckForNull
     @Override
     public Problem preCheck() {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Problem prepare(final RefactoringElementsBag elements) {
         try {
@@ -202,11 +205,13 @@ public class CPWhereUsedQueryPlugin implements RefactoringPlugin {
         return elements;
     }
 
+    @CheckForNull
     @Override
     public Problem fastCheckParameters() {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         return null;

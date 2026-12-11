@@ -45,6 +45,8 @@ import javax.swing.UIManager;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.Keymap;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.debugger.ui.ViewFactory;
 import org.openide.util.ImageUtilities;
 
@@ -53,12 +55,12 @@ public final class ToolTipView extends JComponent implements org.openide.util.He
     public static final String TOOLTIP_VIEW_NAME = "ToolTipView";               // NOI18N
     private static final String TOOLTIP_HELP_ID = "NetbeansDebuggerToolTipNode";// NOI18N
 
-    private static volatile String expression;
-    private static volatile Object variable;
+    @NullAllowed private static volatile String expression;
+    @NullAllowed private static volatile Object variable;
 
-    private transient JComponent contentComponent;
+    @NullAllowed private transient JComponent contentComponent;
 
-    private ToolTipView(String expression, Object v, String icon) {
+    private ToolTipView(@NullAllowed String expression, Object v, String icon) {
         ToolTipView.expression = expression;
         variable = v;
         JComponent c = ViewFactory.getDefault().createViewComponent(
@@ -74,6 +76,7 @@ public final class ToolTipView extends JComponent implements org.openide.util.He
         return expression;
     }
 
+    @CheckForNull
     public static Object getVariable() {
         return variable;
     }
@@ -102,7 +105,7 @@ public final class ToolTipView extends JComponent implements org.openide.util.He
     }
 
     /** Creates the view. */
-    public static synchronized ToolTipView createToolTipView(String expression, Object variable) {
+    public static synchronized ToolTipView createToolTipView(@NullAllowed String expression, Object variable) {
         return new ToolTipView(
                 expression,
                 variable,

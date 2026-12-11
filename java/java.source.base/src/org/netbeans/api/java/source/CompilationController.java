@@ -24,6 +24,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.NullUnknown;
 import org.netbeans.modules.java.source.parsing.CompilationInfoImpl;
 import org.netbeans.modules.java.source.parsing.JavacParser;
@@ -104,7 +105,7 @@ public class CompilationController extends CompilationInfo {
         }
     }
 
-    void addForceSource(FileObject file) {
+    void addForceSource(@NullAllowed FileObject file) {
         forcedSources.add(file);
     }
 

@@ -39,6 +39,8 @@ import javax.lang.model.element.ExecutableElement;
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.util.ElementFilter;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.CompilationInfo;
@@ -75,6 +77,7 @@ public class LspCallHierarchyProvider implements CallHierarchyProvider {
     
     private static final RequestProcessor HIERARCHY_RP = new RequestProcessor();
     
+    @CheckForNull
     private static TreePath findEnclosingMethorOrInvocation(CompilationInfo ci, TreePath tp) {
         boolean immediateBody = false;
         while (tp != null && tp.getLeaf().getKind() != Tree.Kind.COMPILATION_UNIT) {
@@ -187,7 +190,7 @@ public class LspCallHierarchyProvider implements CallHierarchyProvider {
      * @param <T> 
      */
     private static class CancellableF<T> extends CompletableFuture<T> {
-        private volatile Cancellable c;
+        @NullAllowed private volatile Cancellable c;
 
         public CancellableF() {
         }
@@ -218,7 +221,7 @@ public class LspCallHierarchyProvider implements CallHierarchyProvider {
         final CallHierarchyEntry callTarget;
         final AtomicBoolean cancelled = new AtomicBoolean();
         final FileObject fo;
-        protected volatile CompletableFuture toCancel;
+        @NullAllowed protected volatile CompletableFuture toCancel;
 
         public CallTask(CallHierarchyEntry callTarget, CallHierarchyModel.HierarchyType type) {
             this.callTarget = callTarget;
@@ -373,6 +376,7 @@ public class LspCallHierarchyProvider implements CallHierarchyProvider {
                 });
         }
 
+        @CheckForNull
         public CompletableFuture<List<CallHierarchyEntry.Call>> process() {
             JavaSource js = JavaSource.forFileObject(fo);
             if (js == null) {
@@ -408,6 +412,7 @@ public class LspCallHierarchyProvider implements CallHierarchyProvider {
         }
     }
     
+    @CheckForNull
     @Override
     public CompletableFuture<List<CallHierarchyEntry.Call>> findIncomingCalls(CallHierarchyEntry callTarget) {
         
@@ -432,6 +437,7 @@ public class LspCallHierarchyProvider implements CallHierarchyProvider {
         return new T(callTarget).process();
     }
 
+    @CheckForNull
     @Override
     public CompletableFuture<List<CallHierarchyEntry.Call>> findOutgoingCalls(CallHierarchyEntry callSource) {
         class T extends CallTask {

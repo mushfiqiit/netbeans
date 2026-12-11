@@ -29,6 +29,7 @@ import java.util.Set;
 import java.util.concurrent.Callable;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.project.ProjectConfiguration;
 import org.openide.util.BaseUtilities;
 import org.openide.util.Lookup;
@@ -69,22 +70,22 @@ public final class ProjectActionContext {
     /**
      * The project action.
      */
-    private String projectAction;
+    @NullAllowed private String projectAction;
     
     /**
      * The desired project configuration.
      */
-    private ProjectConfiguration configuration;
+    @NullAllowed private ProjectConfiguration configuration;
     
     /**
      * Specific property values.
      */
-    private Map<String, String> properties;
+    @NullAllowed private Map<String, String> properties;
     
     /**
      * Specific profiles to be included.
      */
-    private Set<String> profiles;
+    @NullAllowed private Set<String> profiles;
     
     /**
      * Specific Lookup contents that may modify the processing.
@@ -213,7 +214,7 @@ public final class ProjectActionContext {
          * @param projectAction project action.
          * @return the builder instance
          */
-        public @NonNull Builder forProjectAction(String projectAction) {
+        public @NonNull Builder forProjectAction(@NullAllowed String projectAction) {
             ctx.projectAction = projectAction;
             return this;
         }
@@ -224,7 +225,7 @@ public final class ProjectActionContext {
          * @param configuration
          * @return builder instance
          */
-        public @NonNull Builder useConfiguration(ProjectConfiguration configuration) {
+        public @NonNull Builder useConfiguration(@NullAllowed ProjectConfiguration configuration) {
             ctx.configuration = configuration;
             return this;
         }
@@ -234,7 +235,7 @@ public final class ProjectActionContext {
          * @param properties user properties.
          * @return builder instance
          */
-        public @NonNull Builder withProperties(Map<String, String> properties) {
+        public @NonNull Builder withProperties(@NullAllowed Map<String, String> properties) {
             if (properties == null) {
                 return this;
             }
@@ -250,7 +251,7 @@ public final class ProjectActionContext {
          * @param profiles applied profile(s).
          * @return builder instance
          */
-        public @NonNull Builder withProfiles(Collection<String> profiles) {
+        public @NonNull Builder withProfiles(@NullAllowed Collection<String> profiles) {
             if (profiles == null) {
                 return this;
             }
@@ -343,6 +344,7 @@ public final class ProjectActionContext {
      * @param <E> exception thrown from the executed code.
      * @param otherProjectContexts optional instances for other projects
      */
+    @CheckForNull
     public <V, E extends Exception> V apply(ProjectCallback<V, E> r, ProjectActionContext... otherProjectContexts) throws E {
         Lookup add;
         if (otherProjectContexts == null || otherProjectContexts.length == 0) {

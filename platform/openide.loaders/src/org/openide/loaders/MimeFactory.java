@@ -25,6 +25,8 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.Collections;
 import java.util.Set;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileStateInvalidException;
 import org.openide.filesystems.FileUIUtils;
@@ -42,10 +44,10 @@ class MimeFactory<T extends DataObject> implements DataObject.Factory {
     final Class<? extends T> clazz;
     final Constructor<? extends T> factory;
     final String mimeType;
-    Image img;
-    final FileObject fo;
+    @NullAllowed Image img;
+    @NullAllowed final FileObject fo;
 
-    public MimeFactory(Class<? extends T> clazz, String mimeType, Image img, FileObject fo) {
+    public MimeFactory(Class<? extends T> clazz, String mimeType, @NullAllowed Image img, @NullAllowed FileObject fo) {
         super();
         this.clazz = clazz;
         this.mimeType = mimeType;
@@ -104,6 +106,7 @@ class MimeFactory<T extends DataObject> implements DataObject.Factory {
         return obj;
     }
     
+    @CheckForNull
     final Image getImage(int type) {
         if (img == null && fo != null) {
             img = ImageUtilities.loadImage("org/openide/loaders/empty.gif", true); // NOI18N

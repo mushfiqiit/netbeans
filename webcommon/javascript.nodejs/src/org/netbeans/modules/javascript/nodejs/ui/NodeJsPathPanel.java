@@ -76,7 +76,7 @@ public final class NodeJsPathPanel extends JPanel {
     private final RequestProcessor.Task versionTask;
     private final List<String> debugProtocolIds = new ArrayList<>();
 
-    volatile File nodeSources = null;
+    @NullAllowed volatile File nodeSources = null;
 
     public NodeJsPathPanel() {
         initComponents();
@@ -137,7 +137,7 @@ public final class NodeJsPathPanel extends JPanel {
         return nodeTextField.getText();
     }
 
-    public void setNode(String node) {
+    public void setNode(@NullAllowed String node) {
         nodeTextField.setText(node);
     }
 
@@ -149,7 +149,7 @@ public final class NodeJsPathPanel extends JPanel {
         return null;
     }
 
-    public void setNodeSources(String nodeSources) {
+    public void setNodeSources(@NullAllowed String nodeSources) {
         if (StringUtilities.hasText(nodeSources)) {
             this.nodeSources = new File(nodeSources);
             setNodeSourcesDescription();
@@ -160,7 +160,7 @@ public final class NodeJsPathPanel extends JPanel {
         return debugProtocolIds.get(debugProcotolComboBox.getSelectedIndex());
     }
 
-    public void setDebugProtocol(String debugProtocolId) {
+    public void setDebugProtocol(@NullAllowed String debugProtocolId) {
         int protocolIdx = debugProtocolIds.indexOf(debugProtocolId);
         if(protocolIdx < 0) {
             protocolIdx = 0;

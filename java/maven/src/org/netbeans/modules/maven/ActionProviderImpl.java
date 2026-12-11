@@ -38,6 +38,7 @@ import javax.swing.JSeparator;
 import javax.swing.SwingUtilities;
 import org.apache.maven.artifact.Artifact;
 import org.apache.maven.artifact.versioning.ComparableVersion;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
@@ -163,6 +164,7 @@ public class ActionProviderImpl implements ActionProvider {
         this.proj = proj;
     }
     
+    @CheckForNull
     protected M2Configuration usedConfiguration(boolean useActive, Lookup ctx) {
         ProjectConfiguration selected = ctx.lookup(ProjectConfiguration.class);
         M2ConfigProvider configs = proj.getLookup().lookup(M2ConfigProvider.class);
@@ -669,6 +671,7 @@ public class ActionProviderImpl implements ActionProvider {
             assert false;
         }
 
+        @CheckForNull
         protected abstract Action forProject(@NonNull Project p, @NullAllowed FileObject file);
 
         public final @Override Action createContextAwareInstance(Lookup actionContext) {
@@ -721,6 +724,7 @@ public class ActionProviderImpl implements ActionProvider {
             return a != null ? a : this;
         }
 
+        @CheckForNull
         private Project findOwner(Collection<? extends Project> projects, FileObject fo) {
             FileObject parent = fo.getParent();
             if(parent == null) {
@@ -747,7 +751,8 @@ public class ActionProviderImpl implements ActionProvider {
     public static ContextAwareAction customPopupActions() {
         return new ConditionallyShownAction() {
             
-            protected @Override Action forProject(Project p, FileObject fo) {
+            @CheckForNull
+            protected @Override Action forProject(Project p, @NullAllowed FileObject fo) {
                 ActionProviderImpl ap = p.getLookup().lookup(ActionProviderImpl.class);
                 return ap != null ? ap.new CustomPopupActions(triggeredOnFile, triggeredOnPom, fo) : null;
             }
@@ -758,7 +763,7 @@ public class ActionProviderImpl implements ActionProvider {
         private final boolean onPom;
         private final Lookup lookup;
 
-        private CustomPopupActions(boolean onFile, boolean onPomFile, FileObject fo) {
+        private CustomPopupActions(boolean onFile, boolean onPomFile, @NullAllowed FileObject fo) {
             putValue(Action.NAME, onFile ? LBL_Custom_Run_File() : LBL_Custom_Run());
             this.onFile = onFile;
             this.onPom = onPomFile;
@@ -827,7 +832,8 @@ public class ActionProviderImpl implements ActionProvider {
     @Messages("ACT_CloseRequired=Close Required Projects")
     public static ContextAwareAction closeSubprojectsAction() {
         return new ConditionallyShownAction() {
-            protected @Override Action forProject(Project p, FileObject fo) {
+            @CheckForNull
+            protected @Override Action forProject(Project p, @NullAllowed FileObject fo) {
                 NbMavenProjectImpl project = p.getLookup().lookup(NbMavenProjectImpl.class);
                 if (project != null && NbMavenProject.TYPE_POM.equalsIgnoreCase(project.getProjectWatcher().getPackagingType())) {
                     return new CloseSubprojectsAction(project);
@@ -861,8 +867,8 @@ public class ActionProviderImpl implements ActionProvider {
     }
 
     private static class UpdateSurefireOperation implements ModelOperation<POMModel> {
-        private final String newJUnit;
-        private final String newSurefirePluginVersion;
+        @NullAllowed private final String newJUnit;
+        @NullAllowed private final String newSurefirePluginVersion;
 
         public UpdateSurefireOperation(@NullAllowed String newSurefirePluginVersion, @NullAllowed String newJUnit) {
             this.newSurefirePluginVersion = newSurefirePluginVersion;

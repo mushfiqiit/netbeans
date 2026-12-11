@@ -25,6 +25,7 @@ import java.nio.file.Paths;
 import java.util.Objects;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileUtil;
 import org.openide.util.NbBundle;
@@ -37,13 +38,13 @@ import org.openide.util.NbBundle;
  * @since 2.27
  */
 public final class GradleReport {
-    private final String errorClass;
-    private final String location;
+    @NullAllowed private final String errorClass;
+    @NullAllowed private final String location;
     private final int line;
     private final String message;
-    private final GradleReport causedBy;
+    @NullAllowed private final GradleReport causedBy;
     private final Severity severity;
-    private final String[] details;
+    @NullAllowed private final String[] details;
     
     /**
      * Severity of the report.
@@ -74,7 +75,7 @@ public final class GradleReport {
         INFO,
     }
     
-    GradleReport(Severity severity, String errorClass, String location, int line, String message, GradleReport causedBy, String... details) {
+    GradleReport(Severity severity, @NullAllowed String errorClass, @NullAllowed String location, int line, @NullAllowed String message, @NullAllowed GradleReport causedBy, String... details) {
         this.severity = severity;
         this.errorClass = errorClass;
         this.location = location;
@@ -110,6 +111,7 @@ public final class GradleReport {
         return hash;
     }
 
+    @CheckForNull
     public String getErrorClass() {
         return errorClass;
     }
@@ -122,6 +124,7 @@ public final class GradleReport {
         return severity;
     }
     
+    @CheckForNull
     public String[] getDetails() {
         return details;
     }
@@ -174,7 +177,7 @@ public final class GradleReport {
         "# {1} - the stack trace, one line per stack frame",
         "FMT_MessageWithTrace={0}\nError stack trace: {1}"
     })
-    public String formatReportForHintOrProblem(boolean includeLocation, FileObject relativeTo) {
+    public String formatReportForHintOrProblem(boolean includeLocation, @NullAllowed FileObject relativeTo) {
         String msg = "";
         String prevMessage = null;
         

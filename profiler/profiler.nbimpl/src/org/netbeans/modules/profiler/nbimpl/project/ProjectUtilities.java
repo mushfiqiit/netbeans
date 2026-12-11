@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.profiler.nbimpl.project;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.project.*;
 import org.netbeans.api.project.ui.OpenProjects;
@@ -209,10 +210,12 @@ public final class ProjectUtilities {
         return m.find();
     }
 
+    @CheckForNull
     public static String getProjectBuildScript(final Project project) {
         return getProjectBuildScript(project, "build.xml");
     }
 
+    @CheckForNull
     public static String getProjectBuildScript(final Project project, final String buildXml) {
         final FileObject buildFile = AntProjectSupport.get(project).getProjectBuildScript(buildXml);
         if (buildFile == null) {
@@ -297,6 +300,7 @@ public final class ProjectUtilities {
         return ret;
     }
 
+    @CheckForNull
     public static Project getProjectForBuildScript(String fileName) {
         FileObject projectFO = FileUtil.toFileObject(new File(fileName));
 
@@ -531,6 +535,7 @@ public final class ProjectUtilities {
         }
     }
 
+    @CheckForNull
     public static URL copyAppletHTML(Project project, PropertyEvaluator props, FileObject profiledClassFile, String value) {
         try {
             String buildDirProp = props.getProperty("build.dir"); //NOI18N
@@ -582,6 +587,7 @@ public final class ProjectUtilities {
         }
     }
 
+    @CheckForNull
     public static URL generateAppletHTML(Project project, PropertyEvaluator props, FileObject profiledClassFile) {
         String buildDirProp = props.getProperty("build.dir"); //NOI18N
         String classesDirProp = props.getProperty("build.classes.dir"); //NOI18N
@@ -663,6 +669,7 @@ public final class ProjectUtilities {
      * @param messageType type of dialog -1 when the main class is not set, -2 when the main class in not valid
      * @return true if user selected main class
      */
+    @CheckForNull
     @NbBundle.Messages({
         "LBL_MainClassWarning_ChooseMainClass_OK=OK",
         "LBL_MainClassNotFound=Project {0} does not have a main class set correctly.",

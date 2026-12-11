@@ -88,7 +88,7 @@ final class NexusRepositoryQueries implements
 
     private static final Logger LOGGER = Logger.getLogger(NexusRepositoryQueries.class.getName());
 
-    private SmoSearchBackend smo;
+    @NullAllowed private SmoSearchBackend smo;
     private final NexusRepositoryIndexManager indexer;
 
     NexusRepositoryQueries(NexusRepositoryIndexManager indexer) {
@@ -233,14 +233,14 @@ final class NexusRepositoryQueries implements
     }
 
     @Override
-    public ResultImplementation<NBVersionInfo> getVersions(String groupId, String artifactId, List<RepositoryInfo> repos) {
+    public ResultImplementation<NBVersionInfo> getVersions(@NullAllowed String groupId, @NullAllowed String artifactId, List<RepositoryInfo> repos) {
         ResultImpl<NBVersionInfo> result = new ResultImpl<>((ResultImpl<NBVersionInfo> result1) -> {
             getVersions(groupId, artifactId, result1, result1.getSkipped(), false);
         });
         return getVersions(groupId, artifactId, result, repos, true);
     }
 
-    private ResultImplementation<NBVersionInfo> getVersions(String groupId, String artifactId, ResultImpl<NBVersionInfo> result, List<RepositoryInfo> repos, boolean skipUnIndexed) {
+    private ResultImplementation<NBVersionInfo> getVersions(@NullAllowed String groupId, @NullAllowed String artifactId, ResultImpl<NBVersionInfo> result, List<RepositoryInfo> repos, boolean skipUnIndexed) {
         final List<NBVersionInfo> infos = new ArrayList<>(result.getResults());
         final SkippedAction skipAction = new SkippedAction(result);
         String id = groupId + ArtifactInfo.FS + artifactId + ArtifactInfo.FS;
@@ -513,14 +513,14 @@ final class NexusRepositoryQueries implements
     }
 
     @Override
-    public ResultImplementation<NBVersionInfo> findArchetypes(List<RepositoryInfo> repos) {
+    public ResultImplementation<NBVersionInfo> findArchetypes(@NullAllowed List<RepositoryInfo> repos) {
         ResultImpl<NBVersionInfo> result = new ResultImpl<>((ResultImpl<NBVersionInfo> result1) -> {
             findArchetypes(result1, result1.getSkipped(), false);
         });
         return findArchetypes( result, repos, true);
     }
 
-    private ResultImplementation<NBVersionInfo> findArchetypes(ResultImpl<NBVersionInfo> result, List<RepositoryInfo> repos, boolean skipUnIndexed) {
+    private ResultImplementation<NBVersionInfo> findArchetypes(ResultImpl<NBVersionInfo> result, @NullAllowed List<RepositoryInfo> repos, boolean skipUnIndexed) {
         final List<NBVersionInfo> infos = new ArrayList<>(result.getResults());
         final SkippedAction skipAction = new SkippedAction(result);
         BooleanQuery bq = new BooleanQuery.Builder()
@@ -724,7 +724,7 @@ final class NexusRepositoryQueries implements
     }
 
     @SuppressWarnings("AssignmentToMethodParameter")
-    private void iterate(List<RepositoryInfo> repos, RepoAction action, RepoAction actionSkip, boolean skipUnIndexed) {
+    private void iterate(@NullAllowed List<RepositoryInfo> repos, RepoAction action, RepoAction actionSkip, boolean skipUnIndexed) {
         if (repos == null) {
             repos = RepositoryPreferences.getInstance().getRepositoryInfos();
         }
@@ -856,6 +856,7 @@ final class NexusRepositoryQueries implements
         return bVersionInfos;
     }
 
+    @CheckForNull
     static NBVersionInfo convertToNBVersionInfo(ArtifactInfo ai) {
         if ("javadoc".equals(ai.getClassifier()) || "sources".equals(ai.getClassifier())) { //NOI18N
             // we don't want javadoc and sources shown anywhere, we use the getJavadocExists(), getSourceExists() methods.
@@ -900,12 +901,12 @@ final class NexusRepositoryQueries implements
     }
 
     private interface RepoAction {
-        void run(RepositoryInfo repo, IndexingContext context) throws IOException;
+        void run(RepositoryInfo repo, @NullAllowed IndexingContext context) throws IOException;
     }
 
     private record SkippedAction(ResultImpl<?> result) implements RepoAction {
         @Override
-        public void run(RepositoryInfo repo, IndexingContext context) throws IOException {
+        public void run(RepositoryInfo repo, @NullAllowed IndexingContext context) throws IOException {
             //indexing context is always null here..
             result.addSkipped(repo);
         }

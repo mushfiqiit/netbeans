@@ -20,6 +20,7 @@ package org.netbeans.modules.java.hints.errors;
 
 import java.util.logging.Level;
 import java.io.CharConversionException;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.xml.XMLUtil;
 import java.util.logging.Logger;
 import javax.lang.model.element.Name;
@@ -177,11 +178,11 @@ public class Utilities {
         return guessName(info, tp, scope, null, null);
     }
     
-    public static String guessName(CompilationInfo info, TreePath tp, TreePath scope, String prefix, String suffix) {
+    public static String guessName(CompilationInfo info, TreePath tp, TreePath scope, @NullAllowed String prefix, String suffix) {
         return guessName(info, org.netbeans.modules.editor.java.Utilities.varNameSuggestion(tp.getLeaf()), scope, prefix, suffix, false);
     }
     
-    public static String guessName(CompilationInfo info, String name, TreePath scope, String prefix, String suffix, boolean acceptExistingPrefixes) {
+    public static String guessName(CompilationInfo info, String name, TreePath scope, @NullAllowed String prefix, String suffix, boolean acceptExistingPrefixes) {
         
         if (name == null) {
             return DEFAULT_NAME;
@@ -199,11 +200,11 @@ public class Utilities {
         "static", "statik"
     );
     
-    public static String makeNameUnique(CompilationInfo info, Scope s, String name, String prefix, String suffix) {
+    public static String makeNameUnique(CompilationInfo info, Scope s, String name, @NullAllowed String prefix, String suffix) {
         return makeNameUnique(info, s, name, Collections.<String>emptySet(), prefix, suffix);
     }
     
-    public static String makeNameUnique(CompilationInfo info, Scope s, String name, Set<String> usedVariables, String prefix, String suffix) {
+    public static String makeNameUnique(CompilationInfo info, Scope s, String name, Set<String> usedVariables, @NullAllowed String prefix, String suffix) {
         return makeNameUnique(info, s, name, usedVariables, prefix, suffix, false);
     }
     
@@ -223,7 +224,7 @@ public class Utilities {
      * @param acceptExisting true, if existing prefix and suffix in the `name' should be accepted
      * @return unique name that contains the prefix and suffix if they are specified.
      */
-    public static String makeNameUnique(CompilationInfo info, Scope s, String name, Set<String> usedVariables, String prefix, String suffix, boolean acceptExisting) {
+    public static String makeNameUnique(CompilationInfo info, Scope s, String name, Set<String> usedVariables, @NullAllowed String prefix, String suffix, boolean acceptExisting) {
         boolean prefixOK = false;
         boolean suffixOK = false;
         
@@ -290,7 +291,7 @@ public class Utilities {
         return proposedName;
     }
     
-    private static String safeString(String str) {
+    private static String safeString(@NullAllowed String str) {
         return str == null ? "" : str;
     }
 
@@ -341,6 +342,7 @@ public class Utilities {
      * @param iterable tested {@link TreePath}
      * @return generic type of an {@link Iterable} or {@link ArrayType} at a TreePath
      */
+    @CheckForNull
     public static TypeMirror getIterableGenericType(CompilationInfo info, TreePath iterable) {
         TypeElement iterableElement = info.getElements().getTypeElement("java.lang.Iterable"); //NOI18N
         if (iterableElement == null) {
@@ -432,6 +434,7 @@ public class Utilities {
     }
 
     public static final String TAG_SELECT = "select";
+    @CheckForNull
     public static ChangeInfo commitAndComputeChangeInfo(FileObject target, final ModificationResult diff) throws IOException {
         return commitAndComputeChangeInfo(target, diff, TAG_SELECT);
     }
@@ -445,7 +448,8 @@ public class Utilities {
      * @return set of changes made by hint
      * @throws java.io.IOException
      */
-    public static ChangeInfo commitAndComputeChangeInfo(FileObject target, final ModificationResult diff, final Object tag) throws IOException {
+    @CheckForNull
+    public static ChangeInfo commitAndComputeChangeInfo(FileObject target, final ModificationResult diff, @NullAllowed final Object tag) throws IOException {
         if (!target.canWrite()) {
             NotifyDescriptor nd = new NotifyDescriptor.Message(NbBundle.getMessage(Utilities.class, "ERR_ReadOnlyTargetFile", FileUtil.getFileDisplayName(target)), NotifyDescriptor.WARNING_MESSAGE);
             DialogDisplayer.getDefault().notifyLater(nd);
@@ -457,7 +461,8 @@ public class Utilities {
         return computeChangeInfo(target, diff, tag);
     }
         
-    public static ChangeInfo computeChangeInfo(FileObject target, final ModificationResult diff, final Object tag) {
+    @CheckForNull
+    public static ChangeInfo computeChangeInfo(FileObject target, final ModificationResult diff, @NullAllowed final Object tag) {
         List<? extends Difference> differences = diff.getDifferences(target);
         ChangeInfo result = null;
         
@@ -567,7 +572,8 @@ public class Utilities {
      * Note: may return {@code null}, if an intersection type is encountered, to indicate a 
      * real type cannot be created.
      */
-    private static TypeMirror resolveCapturedTypeInt(CompilationInfo info, TypeMirror tm) {
+    @CheckForNull
+    private static TypeMirror resolveCapturedTypeInt(CompilationInfo info, @NullAllowed TypeMirror tm) {
         if (tm == null) return tm;
         
         TypeMirror orig = SourceUtils.resolveCapturedType(tm);
@@ -675,12 +681,12 @@ public class Utilities {
         return tm;
     }
 
-    public static List<List<TreePath>> splitStringConcatenationToElements(CompilationInfo info, TreePath tree) {
+    public static List<List<TreePath>> splitStringConcatenationToElements(CompilationInfo info, @NullAllowed TreePath tree) {
         return sortOut(info, linearize(tree));
     }
 
     //where:
-    private static List<TreePath> linearize(TreePath tree) {
+    private static List<TreePath> linearize(@NullAllowed TreePath tree) {
         List<TreePath> todo = new LinkedList<TreePath>();
         List<TreePath> result = new LinkedList<TreePath>();
 
@@ -966,11 +972,13 @@ public class Utilities {
      * @return the direct owning executable block or {@code null} if the owning exec
      * block does not satisfy the filter.
      */
+    @CheckForNull
     @SuppressWarnings({"AssignmentToMethodParameter", "NestedAssignment"})
     public static TreePath findOwningExecutable(HintContext ctx, TreePath from, boolean lambdaOrInitializer) {
         return findOwningExecutable(from, lambdaOrInitializer);
     }
     
+    @CheckForNull
     public static TreePath findOwningExecutable(TreePath from, boolean lambdaOrInitializer) {
         Tree.Kind k = null;
         
@@ -1114,7 +1122,8 @@ public class Utilities {
         return false;
     }
 
-    public static Pair<List<? extends TypeMirror>, List<String>> resolveArguments(CompilationInfo info, TreePath invocation, List<? extends ExpressionTree> realArguments, Element target) {
+    @CheckForNull
+    public static Pair<List<? extends TypeMirror>, List<String>> resolveArguments(CompilationInfo info, TreePath invocation, List<? extends ExpressionTree> realArguments, @NullAllowed Element target) {
         MethodArguments ma = resolveArguments(info, invocation, realArguments, target, null);
         
         if (ma == null) return null;
@@ -1122,7 +1131,8 @@ public class Utilities {
         return Pair.<List<? extends TypeMirror>, List<String>>of(ma.parameterTypes, ma.parameterNames);
     }
     
-    public static MethodArguments resolveArguments(CompilationInfo info, TreePath invocation, List<? extends ExpressionTree> realArguments, Element target, TypeMirror returnType) {
+    @CheckForNull
+    public static MethodArguments resolveArguments(CompilationInfo info, TreePath invocation, List<? extends ExpressionTree> realArguments, @NullAllowed Element target, @NullAllowed TypeMirror returnType) {
         List<TypeMirror> argumentTypes = new LinkedList<TypeMirror>();
         List<String>     argumentNames = new LinkedList<String>();
         List<Element>    usedLocalTypeVariables = new ArrayList<Element>();
@@ -1237,7 +1247,7 @@ public class Utilities {
         }
     }
 
-    private static boolean verifyTypeVarAccessible(ExecutableElement method, TypeMirror forType, List<Element> usedLocalTypeVariables, Element target) {
+    private static boolean verifyTypeVarAccessible(@NullAllowed ExecutableElement method, TypeMirror forType, List<Element> usedLocalTypeVariables, @NullAllowed Element target) {
         Collection<TypeVariable> typeVars = Utilities.containedTypevarsRecursively(forType);
         
         if (method != null) {
@@ -1325,6 +1335,7 @@ public class Utilities {
             return pending ? Boolean.FALSE : ret;
         }
 
+        @CheckForNull
         @Override
         public Boolean scan(Tree tree, Void p) {
             // if a jump to an outer statement is seen, do not bother with further processing.
@@ -1374,6 +1385,7 @@ public class Utilities {
             return super.visitArrayType(node, p); //To change body of generated methods, choose Tools | Templates.
         }
 
+        @CheckForNull
         @Override
         public Boolean visitDoWhileLoop(DoWhileLoopTree node, Void p) {
             return scan(node.getStatement(), p);
@@ -1382,16 +1394,19 @@ public class Utilities {
         /**
          * Loops with a condition at the start may skip the body at all, so
          */
+        @CheckForNull
         @Override
         public Boolean visitEnhancedForLoop(EnhancedForLoopTree node, Void p) {
             return null;
         }
 
+        @CheckForNull
         @Override
         public Boolean visitForLoop(ForLoopTree node, Void p) {
             return null;
         }
 
+        @CheckForNull
         @Override
         public Boolean visitWhileLoop(WhileLoopTree node, Void p) {
             return null;
@@ -1454,7 +1469,7 @@ public class Utilities {
         }
 
         @Override
-        public Boolean visitBreak(BreakTree node, Void p) {
+        public Boolean visitBreak(@NullAllowed BreakTree node, Void p) {
             Tree target = info.getTreeUtilities().getBreakContinueTarget(getCurrentPath());
             boolean known = seenTrees.contains(target);
             if (known) {
@@ -1553,7 +1568,7 @@ public class Utilities {
         }
     }
 
-    public static boolean allTypeVarsAccessible(Collection<TypeVariable> typeVars, Element target) {
+    public static boolean allTypeVarsAccessible(Collection<TypeVariable> typeVars, @NullAllowed Element target) {
         if (target == null) {
             return typeVars.isEmpty();
         }
@@ -1615,6 +1630,7 @@ public class Utilities {
         }
     }
 
+    @CheckForNull
     public static Visibility effectiveVisibility(TreePath tp) {
         Visibility result = null;
 
@@ -1659,6 +1675,7 @@ public class Utilities {
             if (el.getModifiers().contains(Modifier.PRIVATE)) return PRIVATE;
             return PACKAGE_PRIVATE;
         }
+        @CheckForNull
         public static Visibility forTree(Tree t) {
             switch (t.getKind()) {
                 case ANNOTATION_TYPE:
@@ -1672,7 +1689,7 @@ public class Utilities {
         }
     }
     
-    public static boolean isValidElement(Element e) {
+    public static boolean isValidElement(@NullAllowed Element e) {
         return e != null && isValidType(e.asType());
     }
     
@@ -1680,7 +1697,7 @@ public class Utilities {
         return isValidType(m) && m.getKind() != TypeKind.EXECUTABLE;
     }
     
-    public static boolean isValidType(TypeMirror m) {
+    public static boolean isValidType(@NullAllowed TypeMirror m) {
         return m != null && (
                 m.getKind() != TypeKind.PACKAGE &&
                 m.getKind() != TypeKind.OTHER && 
@@ -1833,6 +1850,7 @@ public class Utilities {
         "java.lang.Double" // NOI18N
     );
 
+    @CheckForNull
     public static TypeKind getPrimitiveKind(CompilationInfo ci, TypeMirror tm) {
         if (tm == null) {
             return null;
@@ -1876,7 +1894,7 @@ public class Utilities {
      */
     public static boolean checkAlternativeInvocation(CompilationInfo ci, TreePath invPath, 
             TreePath origPath,
-            TreePath valPath, String customPrefix) {
+            TreePath valPath, @NullAllowed String customPrefix) {
         Tree l = invPath.getLeaf();
         Tree sel;
         
@@ -1894,6 +1912,7 @@ public class Utilities {
                 origPath, sel, valPath, customPrefix);
     }
     
+    @CheckForNull
     private static Tree getInvocationIdentifier(Tree inv) {
         if (inv.getKind() == Tree.Kind.METHOD_INVOCATION) {
             return ((MethodInvocationTree)inv).getMethodSelect();
@@ -1953,7 +1972,7 @@ public class Utilities {
     private static boolean resolveAlternativeInvocation(
             CompilationInfo ci, TreePath invPath, 
             TreePath origPath,
-            Tree sel, TreePath valPath, String customPrefix) {
+            Tree sel, TreePath valPath, @NullAllowed String customPrefix) {
         CharSequence source = ci.getSnapshot().getText();
         Element e = ci.getTrees().getElement(invPath);
         if (!(e instanceof ExecutableElement)) {
@@ -2358,7 +2377,8 @@ public class Utilities {
      * @param after code to insert after
      * @return parent of the inserted code.
      */
-    public static Tree insertStatement(WorkingCopy wc, TreePath anchor, List<? extends StatementTree> before, List<? extends StatementTree> after) {
+    @CheckForNull
+    public static Tree insertStatement(WorkingCopy wc, TreePath anchor, List<? extends StatementTree> before, @NullAllowed List<? extends StatementTree> after) {
         anchor = findStatementOrExpression(anchor);
         return insertStatement(wc, anchor.getParentPath(), anchor.getLeaf(), before, after, 0);
     }
@@ -2396,8 +2416,9 @@ public class Utilities {
      * @param position for control flow commands, specifies the part where new statements should be inserted
      * @return parent of the inserted statements
      */
+    @CheckForNull
     public static Tree insertStatement(WorkingCopy wc, TreePath parentBlock,
-            Tree anchor, List<? extends StatementTree> before, List<? extends StatementTree> after, int position) {
+            @NullAllowed Tree anchor, List<? extends StatementTree> before, @NullAllowed List<? extends StatementTree> after, int position) {
         if (parentBlock == null) {
             throw new IllegalArgumentException("One of parent/anchor must be specified");
         }
@@ -2696,7 +2717,7 @@ public class Utilities {
         return path;
     }
     
-    public static Tree removeStatements(WorkingCopy wc, TreePath toRemove, Tree removeEnd) {
+    public static Tree removeStatements(WorkingCopy wc, TreePath toRemove, @NullAllowed Tree removeEnd) {
         toRemove = findStatementOrExpression(toRemove);
         TreePath parent = toRemove.getParentPath();
         switch (parent.getLeaf().getKind()) {
@@ -2801,7 +2822,7 @@ public class Utilities {
     }
     
     public static Tree replaceStatements(WorkingCopy wc, 
-            TreePath tp, Tree last, List<? extends StatementTree> stats) {
+            TreePath tp, @NullAllowed Tree last, List<? extends StatementTree> stats) {
         tp = findStatementOrExpression(tp);
         if (tp == null) {
             throw new IllegalArgumentException();
@@ -3060,6 +3081,7 @@ public class Utilities {
         return make.Binary(newKind, left, right);
     }
     
+    @CheckForNull
     public static FileObject getModuleInfo(CompilationInfo info) {
         if (info.getSourceVersion().compareTo(SourceVersion.RELEASE_9) > 0) {
             return null;
@@ -3082,6 +3104,7 @@ public class Utilities {
         return false;
     }
 
+    @CheckForNull
     public static ExecutableElement getFunctionalMethodFromElement(CompilationInfo info, Element element) {
         Element classType = info.getTypes().asElement(element.asType());
 
@@ -3399,6 +3422,7 @@ public class Utilities {
         }
     }
     
+    @CheckForNull
     private static Name getLeftTreeName(StatementTree statement) {
         if (statement.getKind() != Kind.EXPRESSION_STATEMENT) {
             return null;

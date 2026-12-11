@@ -29,6 +29,7 @@ import javax.swing.AbstractAction;
 import javax.swing.SwingUtilities;
 import org.apache.maven.model.Scm;
 import org.apache.maven.project.MavenProject;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.modules.maven.actions.scm.ui.CheckoutUI;
 import org.netbeans.modules.maven.api.execute.RunConfig;
@@ -74,6 +75,7 @@ public class CheckoutAction extends AbstractAction implements LookupListener {
         result.addLookupListener(this);
     }
 
+    @CheckForNull
     private Scm getScm() {
         Iterator<? extends MavenProject> prj = result.allInstances().iterator();
         if (!prj.hasNext()) {

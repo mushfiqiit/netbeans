@@ -28,6 +28,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.extexecution.ExecutionDescriptor;
 import org.netbeans.modules.php.api.executable.InvalidPhpExecutableException;
 import org.netbeans.modules.php.api.executable.PhpExecutable;
@@ -105,6 +106,7 @@ public final class ApiGenScript {
         return new ApiGenScript(apiGen);
     }
 
+    @CheckForNull
     @NbBundle.Messages("ApiGenScript.script.label=ApiGen script")
     public static String validate(String apiGenPath) {
         return PhpExecutableValidator.validateCommand(apiGenPath, Bundle.ApiGenScript_script_label());

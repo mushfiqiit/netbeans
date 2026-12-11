@@ -25,6 +25,8 @@ import java.util.Map;
 import java.util.Set;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenHierarchy;
 import org.netbeans.api.lexer.TokenSequence;
@@ -72,11 +74,13 @@ public class NeonCompletionHandler implements CodeCompletionHandler {
         return new DefaultCompletionResult(completionProposals, false);
     }
 
+    @CheckForNull
     @Override
     public String document(ParserResult info, ElementHandle element) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public ElementHandle resolveLink(String link, ElementHandle originalHandle) {
         return null;
@@ -92,18 +96,20 @@ public class NeonCompletionHandler implements CodeCompletionHandler {
         return QueryType.NONE;
     }
 
+    @CheckForNull
     @Override
-    public String resolveTemplateVariable(String variable, ParserResult info, int caretOffset, String name, Map parameters) {
+    public String resolveTemplateVariable(String variable, ParserResult info, int caretOffset, String name, @NullAllowed Map parameters) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Set<String> getApplicableTemplates(Document doc, int selectionBegin, int selectionEnd) {
         return null;
     }
 
     @Override
-    public ParameterInfo parameters(ParserResult info, int caretOffset, CompletionProposal proposal) {
+    public ParameterInfo parameters(ParserResult info, int caretOffset, @NullAllowed CompletionProposal proposal) {
         return ParameterInfo.NONE;
     }
 

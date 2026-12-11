@@ -23,6 +23,8 @@ import java.io.File;
 import javax.swing.JPanel;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.projectimport.eclipse.core.EclipseUtils;
 import org.openide.filesystems.FileChooserBuilder;
 import org.openide.filesystems.FileUtil;
@@ -34,7 +36,7 @@ import org.openide.filesystems.FileUtil;
  */
 final class SelectionPanel extends JPanel {
 
-    private String errorMessage;
+    @NullAllowed private String errorMessage;
 
     /** Creates new form ProjectSelectionPanel */
     public SelectionPanel() {
@@ -117,7 +119,7 @@ final class SelectionPanel extends JPanel {
         setErrorMessage(null);
     }
     
-    void setErrorMessage(String newMessage) {
+    void setErrorMessage(@NullAllowed String newMessage) {
         String oldMessage = this.errorMessage;
         this.errorMessage = newMessage;
         firePropertyChange("errorMessage", oldMessage, newMessage); // NOI18N
@@ -133,6 +135,7 @@ final class SelectionPanel extends JPanel {
     }
     
     /** Returns destination directory for single-selected project. */
+    @CheckForNull
     public String getProjectDestinationDir() {
         if (projectDestDir.getText().trim().equals(projectDir.getText().trim())) {
             return null;

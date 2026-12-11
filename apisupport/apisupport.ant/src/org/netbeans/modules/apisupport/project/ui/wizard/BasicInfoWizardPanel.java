@@ -22,6 +22,7 @@ package org.netbeans.modules.apisupport.project.ui.wizard;
 import java.awt.Component;
 import java.io.File;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.WizardDescriptor;
 import org.openide.WizardValidationException;
 import org.openide.util.HelpCtx;
@@ -47,7 +48,7 @@ import org.openide.util.WeakListeners;
 final class BasicInfoWizardPanel extends NewTemplatePanel implements WizardDescriptor.ValidatingPanel<WizardDescriptor> {
     
     /** Representing visual component for this step. */
-    private BasicInfoVisualPanel visualPanel;
+    @NullAllowed private BasicInfoVisualPanel visualPanel;
     
     /** Creates a new instance of BasicInfoWizardPanel */
     public BasicInfoWizardPanel(final NewModuleProjectData data) {

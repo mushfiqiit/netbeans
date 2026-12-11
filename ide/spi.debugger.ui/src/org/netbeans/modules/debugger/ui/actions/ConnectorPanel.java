@@ -38,6 +38,8 @@ import javax.swing.JPanel;
 import javax.swing.JSeparator;
 import javax.swing.border.EmptyBorder;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.Properties;
 
@@ -68,7 +70,7 @@ public class ConnectorPanel extends JPanel implements ActionListener, HelpCtx.Pr
     /** Contains list of installed AttachTypes.*/
     private List<AttachType>      attachTypes;
     /** Currently displayed panel.*/
-    private Controller            controller;
+    @NullAllowed private Controller            controller;
     /** Current attach type, which is stored into settings for the next invocation. */
     private AttachType            currentAttachType;
     /** Help for the dialog */
@@ -207,6 +209,7 @@ public class ConnectorPanel extends JPanel implements ActionListener, HelpCtx.Pr
         if (w != null) ((Window) w).pack (); // ugly hack...
     }
     
+    @CheckForNull
     Controller getController() {
         return controller;
     }

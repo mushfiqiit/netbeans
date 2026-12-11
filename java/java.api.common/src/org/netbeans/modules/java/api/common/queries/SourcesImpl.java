@@ -34,6 +34,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Collectors;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.modules.java.api.common.Roots;
@@ -159,7 +161,7 @@ final class SourcesImpl implements Sources, SourceGroupModifierImplementation, S
     }
 
     @Override
-    public SourceGroupModifierImplementation relativeTo(SourceGroup existingGroup, String... projectPart) {
+    public SourceGroupModifierImplementation relativeTo(@NullAllowed SourceGroup existingGroup, String... projectPart) {
         if (sgmi instanceof SourceGroupRelativeModifierImplementation) {
             return ((SourceGroupRelativeModifierImplementation)sgmi).relativeTo(existingGroup, projectPart);
         } else {
@@ -167,6 +169,7 @@ final class SourcesImpl implements Sources, SourceGroupModifierImplementation, S
         }
     }
 
+    @CheckForNull
     @Override
     public SourceGroup createSourceGroup(String type, String hint) {
         return sgmi.createSourceGroup(type, hint);
@@ -187,6 +190,7 @@ final class SourcesImpl implements Sources, SourceGroupModifierImplementation, S
         changeSupport.removeChangeListener(changeListener);
     }
 
+    @CheckForNull
     private FileObject getSharedLibraryFolderLocation() {
         String libLoc = helper.getLibrariesLocation();
         if (libLoc != null) {

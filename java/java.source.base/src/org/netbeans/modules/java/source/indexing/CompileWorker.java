@@ -27,6 +27,7 @@ import java.util.*;
 import javax.lang.model.element.ModuleElement;
 import javax.lang.model.element.TypeElement;
 import javax.tools.JavaFileObject;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.java.source.TreeUtilities;
@@ -42,7 +43,8 @@ import org.netbeans.modules.parsing.spi.indexing.Indexable;
  */
 public abstract class CompileWorker {
 
-    protected abstract ParsingOutput compile(ParsingOutput previous, Context context, JavaParsingContext javaContext, Collection<? extends CompileTuple> files);
+    @CheckForNull
+    protected abstract ParsingOutput compile(@NullAllowed ParsingOutput previous, Context context, JavaParsingContext javaContext, Collection<? extends CompileTuple> files);
 
     protected void computeFQNs(final Map<JavaFileObject, List<String>> file2FQNs, CompilationUnitTree cut, CompileTuple tuple) {
         String pack;
@@ -90,10 +92,10 @@ public abstract class CompileWorker {
     }
     
     protected static class ModuleName {
-        public String name;
+        @NullAllowed public String name;
         public boolean assigned;
         
-        public ModuleName(final String name) {
+        public ModuleName(@NullAllowed final String name) {
             this.name = name;
         }
     }
@@ -101,7 +103,7 @@ public abstract class CompileWorker {
     public static class ParsingOutput {
         public final boolean success;
         public final boolean lowMemory;
-        public final String moduleName;
+        @NullAllowed public final String moduleName;
         public final Map<JavaFileObject, List<String>> file2FQNs;
         public final Set<ElementHandle<TypeElement>> addedTypes;
         public final Set<ElementHandle<ModuleElement>> addedModules;

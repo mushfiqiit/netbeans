@@ -29,6 +29,8 @@ import javax.swing.text.TextAction;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.BadLocationException;
 import javax.swing.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.lexer.Language;
@@ -75,7 +77,7 @@ public class XMLKit extends NbEditorKit implements org.openide.util.HelpCtx.Prov
     public static final String xmlTestAction = "xml-dump";
     
     // hack to be settings browseable //??? more info needed
-    public static Map settings;
+    @NullAllowed public static Map settings;
     
     //temporary - will be removed when lexer is stabilized
     private static final boolean J2EE_LEXER_COLORING = Boolean.getBoolean("j2ee_lexer_coloring"); //NOI18N
@@ -131,6 +133,7 @@ public class XMLKit extends NbEditorKit implements org.openide.util.HelpCtx.Prov
     }
 
     // hack to be settings browseable //??? more info needed        
+    @CheckForNull
     public Map getMap() {
         return settings;
     }
@@ -167,7 +170,7 @@ public class XMLKit extends NbEditorKit implements org.openide.util.HelpCtx.Prov
         /**
          * Uniform way of reporting problem while action executing #15589
          */
-        protected void problem(String reason) {
+        protected void problem(@NullAllowed String reason) {
             if (reason != null) StatusDisplayer.getDefault().setStatusText("Cannot proceed: " + reason);
             new Panel().getToolkit().beep();
         }

@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.javafx2.editor.parser;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javafx2.editor.completion.model.FxTreeUtilities;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -64,19 +66,19 @@ import org.xml.sax.SAXException;
  * @author sdedic
  */
 class FxmlParser extends Parser implements ErrorReporter {
-    private FxmlParserResult result;
+    @NullAllowed private FxmlParserResult result;
     
     private Collection<ErrorMark>   problems = new ArrayList<ErrorMark>();
     
     private FxModel model;
     
-    private CompilationInfo info;
+    @NullAllowed private CompilationInfo info;
     
     private Snapshot snapshot;
     
-    private BuildEnvironment env;
+    @NullAllowed private BuildEnvironment env;
     
-    private List<ModelBuilderStep> steps;
+    @NullAllowed private List<ModelBuilderStep> steps;
 
     @Override
     public void addError(ErrorMark em) {
@@ -146,7 +148,7 @@ class FxmlParser extends Parser implements ErrorReporter {
     }
     
     private static final class ResultImpl extends FxmlParserResult {
-        private ImportProcessor importProcessor;
+        @NullAllowed private ImportProcessor importProcessor;
         
         public ResultImpl(Snapshot _snapshot, FxModel sourceModel, Collection<ErrorMark> problems, TokenHierarchy<?>  h) {
             super(_snapshot, sourceModel, problems, h);
@@ -163,6 +165,7 @@ class FxmlParser extends Parser implements ErrorReporter {
             return new FxTreeUtilities(ModelAccessor.INSTANCE, getSourceModel(), getTokenHierarchy());
         }
 
+        @CheckForNull
         @Override
         public Set<String> resolveClassName(CompilationInfo info, String className) {
             if (importProcessor == null) {
@@ -199,6 +202,7 @@ class FxmlParser extends Parser implements ErrorReporter {
         return env;
     }
 
+    @CheckForNull
     @Override
     public Result getResult(Task task) throws ParseException {
         return result;

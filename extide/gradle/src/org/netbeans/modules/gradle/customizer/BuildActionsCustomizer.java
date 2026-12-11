@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.gradle.customizer;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.gradle.api.execute.ActionMapping;
 import org.netbeans.modules.gradle.spi.actions.ProjectActionMappingProvider;
 import java.awt.CardLayout;
@@ -588,6 +589,7 @@ public class BuildActionsCustomizer extends javax.swing.JPanel {
         cbAdd.setSelectedIndex(0);
     }//GEN-LAST:event_cbAddActionPerformed
 
+    @CheckForNull
     private ActionMapping findBuiltinConfiguration(String actionId) {
         GradleExecConfiguration cfg = configSnapshot.getActiveConfiguration();
         ConfigurableActionProvider cap = project.getLookup().lookup(ConfigurableActionProvider.class);

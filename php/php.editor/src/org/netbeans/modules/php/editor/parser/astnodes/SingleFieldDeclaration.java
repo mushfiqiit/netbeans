@@ -19,6 +19,7 @@
 package org.netbeans.modules.php.editor.parser.astnodes;
 
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Represents a fields declaration.
@@ -34,9 +35,9 @@ import org.netbeans.api.annotations.common.CheckForNull;
 public class SingleFieldDeclaration extends ASTNode {
 
     private final Variable name;
-    private final Expression value;
-    private final Expression fieldType;
-    private final Block propertyHooks;
+    @NullAllowed private final Expression value;
+    @NullAllowed private final Expression fieldType;
+    @NullAllowed private final Block propertyHooks;
 
     private SingleFieldDeclaration(Builder builder) {
         super(builder.start, builder.end);
@@ -65,10 +66,12 @@ public class SingleFieldDeclaration extends ASTNode {
     /**
      * @return the initial value of this field, null if none
      */
+    @CheckForNull
     public Expression getValue() {
         return this.value;
     }
 
+    @CheckForNull
     public Expression getFieldType() {
         return fieldType;
     }
@@ -121,9 +124,9 @@ public class SingleFieldDeclaration extends ASTNode {
         private final int start;
         private final int end;
         private final Variable name;
-        private Expression value = null;
-        private Expression fieldType = null;
-        private Block propertyHooks = null;
+        @NullAllowed private Expression value = null;
+        @NullAllowed private Expression fieldType = null;
+        @NullAllowed private Block propertyHooks = null;
 
         public Builder(int start, int end, Variable name) {
             this.start = start;
@@ -131,17 +134,17 @@ public class SingleFieldDeclaration extends ASTNode {
             this.name = name;
         }
 
-        public Builder value(Expression value) {
+        public Builder value(@NullAllowed Expression value) {
             this.value = value;
             return this;
         }
 
-        public Builder fieldType(Expression fieldType) {
+        public Builder fieldType(@NullAllowed Expression fieldType) {
             this.fieldType = fieldType;
             return this;
         }
 
-        public Builder propertyHooks(Block propertyHooks) {
+        public Builder propertyHooks(@NullAllowed Block propertyHooks) {
             this.propertyHooks = propertyHooks;
             return this;
         }

@@ -26,6 +26,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.fold.FoldTemplate;
 import org.netbeans.api.editor.fold.FoldType;
 import org.netbeans.api.lexer.Token;
@@ -398,7 +399,7 @@ public final class FoldingScanner {
         return ranges;
     }
 
-    private List<Scope>  getEmbededScopes(Scope scope, Set<Scope> collectedScopes) {
+    private List<Scope>  getEmbededScopes(Scope scope, @NullAllowed Set<Scope> collectedScopes) {
         if (collectedScopes == null) {
             collectedScopes = new HashSet<>();
         }
@@ -617,7 +618,7 @@ public final class FoldingScanner {
             }
         }
 
-        private void addFold(final OffsetRange offsetRange) {
+        private void addFold(@NullAllowed final OffsetRange offsetRange) {
             if (offsetRange != null && offsetRange.getLength() > 1) {
                 getRanges(folds, TYPE_CODE_BLOCKS).add(offsetRange);
             }

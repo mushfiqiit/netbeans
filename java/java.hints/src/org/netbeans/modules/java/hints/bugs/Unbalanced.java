@@ -42,6 +42,7 @@ import javax.lang.model.type.ArrayType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.Types;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.spi.editor.hints.ErrorDescription;
 import org.netbeans.spi.java.hints.ErrorDescriptionFactory;
@@ -75,6 +76,7 @@ public class Unbalanced {
              .addAll(Arrays.asList(states));
     }
 
+    @CheckForNull
     private static ErrorDescription produceWarning(HintContext ctx, String keyBase) {
         Element el = ctx.getInfo().getTrees().getElement(ctx.getPath());
 
@@ -101,6 +103,7 @@ public class Unbalanced {
           category="bugs", options=Options.QUERY, suppressWarnings="MismatchedReadAndWriteOfArray")
     public static final class Array {
 
+        @CheckForNull
         private static VariableElement testElement(HintContext ctx) {
             Element el = ctx.getInfo().getTrees().getElement(ctx.getPath());
 
@@ -111,6 +114,7 @@ public class Unbalanced {
             return (VariableElement) el;
         }
 
+        @CheckForNull
         @TriggerTreeKind({Kind.IDENTIFIER, Kind.MEMBER_SELECT})
         @TriggerOptions(TriggerOptions.PROCESS_GUARDED)
         public static ErrorDescription before(HintContext ctx) {
@@ -156,6 +160,7 @@ public class Unbalanced {
             return null;
         }
 
+        @CheckForNull
         @TriggerPattern(value="$mods$ $type[] $name = $init$;")
         public static ErrorDescription after(HintContext ctx) {
             VariableElement var = testElement(ctx);
@@ -213,6 +218,7 @@ public class Unbalanced {
             return t.isAssignable(t.erasure(actualType), t.erasure(juCollection.asType()));
         }
 
+        @CheckForNull
         private static VariableElement testElement(HintContext ctx) {
             TreePath tp = ctx.getPath();
             Element el = ctx.getInfo().getTrees().getElement(tp);
@@ -230,6 +236,7 @@ public class Unbalanced {
             }
         }
 
+        @CheckForNull
         @TriggerTreeKind({Kind.IDENTIFIER, Kind.MEMBER_SELECT})
         @TriggerOptions(TriggerOptions.PROCESS_GUARDED)
         public static ErrorDescription before(HintContext ctx) {
@@ -263,6 +270,7 @@ public class Unbalanced {
             return null;
         }
 
+        @CheckForNull
         @TriggerPattern(value="$mods$ $type $name = $init$;")
         public static ErrorDescription after(HintContext ctx) {
             if (testElement(ctx) == null) return null;

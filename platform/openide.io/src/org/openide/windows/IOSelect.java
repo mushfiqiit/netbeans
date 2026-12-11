@@ -20,6 +20,7 @@
 package org.openide.windows;
 
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.util.Lookup;
 import org.openide.util.Parameters;
 
@@ -53,6 +54,7 @@ public abstract class IOSelect {
 	REQUEST_ACTIVE
     }
 
+    @CheckForNull
     private static IOSelect find(InputOutput io) {
         if (io instanceof Lookup.Provider) {
             Lookup.Provider p = (Lookup.Provider) io;

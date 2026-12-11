@@ -29,6 +29,7 @@ import javax.swing.Icon;
 import javax.swing.JFileChooser;
 import javax.swing.event.ChangeListener;
 import javax.swing.filechooser.FileView;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.modules.javafx2.project.JFXProjectProperties;
@@ -49,10 +50,10 @@ public class JFXPreloaderChooserWizardPanel2 implements WizardDescriptor.Panel<J
             "org/netbeans/modules/javawebstart/resources/jar.gif",   // NOI18N
             false);
 
-    private JFileChooser projectChooser;
-    private static String lastProjectDirectoryUsed;
-    private JFileChooser jarFileChooser;
-    private static String lastJARDirectoryUsed;
+    @NullAllowed private JFileChooser projectChooser;
+    @NullAllowed private static String lastProjectDirectoryUsed;
+    @NullAllowed private JFileChooser jarFileChooser;
+    @NullAllowed private static String lastJARDirectoryUsed;
 
     //private JFXPreloaderChooserWizard wizard;
     

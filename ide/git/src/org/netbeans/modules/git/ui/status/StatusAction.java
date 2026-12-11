@@ -26,6 +26,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 import java.util.logging.Level;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.git.Git;
 import org.netbeans.modules.git.client.GitProgressSupport;
 import org.netbeans.modules.git.ui.actions.GitAction;
@@ -77,6 +78,7 @@ public class StatusAction extends GitAction {
      * @param context
      * @return running task
      */
+    @CheckForNull
     public final GitProgressSupport scanStatus (final VCSContext context) {
         Set<File> repositories = GitUtils.getRepositoryRoots(context);
         if (repositories.isEmpty()) {

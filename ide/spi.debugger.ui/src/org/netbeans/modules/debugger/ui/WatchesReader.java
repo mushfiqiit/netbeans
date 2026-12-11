@@ -24,6 +24,7 @@ import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.Properties;
 import org.netbeans.api.debugger.Watch;
@@ -59,6 +60,7 @@ public class WatchesReader implements Properties.Reader {
             EditorPin.class.getName()
         };
     }
+    @CheckForNull
     public Object read (String typeID, Properties properties) {
         if (typeID.equals (Watch.class.getName ())) {
             String expression = properties.getString (Watch.PROP_EXPRESSION, null);
@@ -123,6 +125,7 @@ public class WatchesReader implements Properties.Reader {
     
     public static interface PinReaderAccess {
 
+        @CheckForNull
         String getVpId(EditorPin pin);
 
         void setVpId(EditorPin pin, String vpId);

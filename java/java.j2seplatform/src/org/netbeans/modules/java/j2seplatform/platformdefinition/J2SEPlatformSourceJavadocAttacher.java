@@ -25,6 +25,7 @@ import java.net.URI;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.platform.JavaPlatform;
@@ -128,6 +129,7 @@ public class J2SEPlatformSourceJavadocAttacher implements SourceJavadocAttacherI
         return result;
     }
 
+    @CheckForNull
     private J2SEPlatformImpl findOwner(final URL root) {
         for (JavaPlatform p : JavaPlatformManager.getDefault().getPlatforms(null, new Specification(J2SEPlatformImpl.PLATFORM_J2SE))) {
             if (!(p instanceof J2SEPlatformImpl)) {

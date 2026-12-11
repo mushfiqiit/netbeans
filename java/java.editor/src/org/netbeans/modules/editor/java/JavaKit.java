@@ -31,6 +31,8 @@ import javax.swing.JMenuItem;
 import javax.swing.KeyStroke;
 import javax.swing.text.*;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorActionNames;
 import org.netbeans.api.editor.EditorActionRegistration;
 import org.netbeans.api.editor.document.LineDocumentUtils;
@@ -107,6 +109,7 @@ public class JavaKit extends NbEditorKit {
 //        return new JavaSyntax(sourceLevel);
 //    }
 
+    @CheckForNull
     public String getSourceLevel(BaseDocument doc) {
         DataObject dob = NbEditorUtilities.getDataObject(doc);
         return dob != null ? SourceLevelQuery.getSourceLevel(dob.getPrimaryFile()) : null;
@@ -736,7 +739,7 @@ public class JavaKit extends NbEditorKit {
             }
         }
 
-        public String getPopupMenuText(JTextComponent target) {
+        public String getPopupMenuText(@NullAllowed JTextComponent target) {
             return NbBundle.getBundle(JavaKit.class).getString("goto_source_open_source_not_formatted"); //NOI18N
         }
 
@@ -808,7 +811,7 @@ public class JavaKit extends NbEditorKit {
             }
         }
 
-        public String getPopupMenuText(JTextComponent target) {
+        public String getPopupMenuText(@NullAllowed JTextComponent target) {
             return NbBundle.getBundle(JavaKit.class).getString("show_javadoc"); // NOI18N
         }
 

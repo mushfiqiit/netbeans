@@ -25,6 +25,7 @@ import java.io.IOException;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.ant.freeform.spi.ProjectAccessor;
@@ -44,6 +45,7 @@ import org.openide.util.NbBundle;
 @ProjectCustomizer.CompositeCategoryProvider.Registration(projectType="org-netbeans-modules-ant-freeform", position=400)
 public class ClasspathCategoryProvider implements ProjectCustomizer.CompositeCategoryProvider {
     
+    @CheckForNull
     public Category createCategory(Lookup context) {
         AuxiliaryConfiguration aux = context.lookup(AuxiliaryConfiguration.class);
         assert aux != null;

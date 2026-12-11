@@ -25,6 +25,8 @@ import java.util.List;
 import java.util.logging.Logger;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.lib.api.Node;
 import org.netbeans.modules.css.lib.api.NodeType;
 import org.netbeans.modules.css.lib.api.NodeUtil;
@@ -48,10 +50,10 @@ public abstract class ModelElement implements Element {
     private static final Logger LOG = Logger.getLogger(ModelElement.class.getName());
     
     private final List<ClassElement> CLASSELEMENTS = new ArrayList<>();
-    private Collection<ElementListener> LISTENERS;
+    @NullAllowed private Collection<ElementListener> LISTENERS;
     protected final Model model;
     private Node node;
-    private Element parent;
+    @NullAllowed private Element parent;
     //used in there's no document to get the indent from
     private static final String DEFAULT_INDENT = "    "; //NOI18N
 
@@ -68,6 +70,7 @@ public abstract class ModelElement implements Element {
      * Overriding classes may define their own way of identification of the element in a String form.
      * @see ElementHandleImpl
      */
+    @CheckForNull
     protected String getCustomElementID() {
         return null;
     }
@@ -141,7 +144,7 @@ public abstract class ModelElement implements Element {
     }
 
     @Override
-    public void setParent(Element e) {
+    public void setParent(@NullAllowed Element e) {
         parent = e;
     }
 
@@ -266,6 +269,7 @@ public abstract class ModelElement implements Element {
         return CLASSELEMENTS.size();
     }
 
+    @CheckForNull
     @Override
     public Element setElementAt(int index, Element e) {
         Class<?> clazz = getModelClass(e);
@@ -289,6 +293,7 @@ public abstract class ModelElement implements Element {
         return elements.iterator();
     }
 
+    @CheckForNull
     @Override
     public Element removeElement(int index) {
         ClassElement removed = CLASSELEMENTS.remove(index);
@@ -416,6 +421,7 @@ public abstract class ModelElement implements Element {
      * children element bounds. It just returns null in this case.
      *
      */
+    @CheckForNull
     protected <T extends Element> T getElementAt(int index, Class<T> type) {
         if (index < 0 || index >= getElementsCount()) {
             //XXX why not to throw IOOBE????
@@ -528,9 +534,9 @@ public abstract class ModelElement implements Element {
     private static class ClassElement {
 
         private Class clazz;
-        private Element element;
+        @NullAllowed private Element element;
 
-        public ClassElement(Class clazz, Element element) {
+        public ClassElement(Class clazz, @NullAllowed Element element) {
             this.clazz = clazz;
             this.element = element;
         }

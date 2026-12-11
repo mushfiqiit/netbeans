@@ -70,7 +70,7 @@ public final class MavenCoverageProvider implements CoverageProvider {
     private static final Logger LOG = Logger.getLogger(MavenCoverageProvider.class.getName());
 
     private final Project p;
-    private Map<String, MavenSummary> summaryCache;
+    @NullAllowed private Map<String, MavenSummary> summaryCache;
 
     public MavenCoverageProvider(Project p) {
         this.p = p;
@@ -162,7 +162,7 @@ public final class MavenCoverageProvider implements CoverageProvider {
         }
     }
 
-    private FileChangeListener listener;
+    @NullAllowed private FileChangeListener listener;
 
     private @CheckForNull Pair<File, org.w3c.dom.Document> parse() {
         File r = report();
@@ -227,6 +227,7 @@ public final class MavenCoverageProvider implements CoverageProvider {
         return cp;
     }
     
+    @CheckForNull
     public @Override FileCoverageDetails getDetails(final FileObject fo, final Document doc) {
         String path = srcPath().getResourceName(fo);
         if (path == null) {
@@ -244,6 +245,7 @@ public final class MavenCoverageProvider implements CoverageProvider {
         return det;
     }
 
+    @CheckForNull
     public @Override List<FileCoverageSummary> getResults() {
         Pair<File, org.w3c.dom.Document> r = parse();
         if (r == null) {

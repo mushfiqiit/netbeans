@@ -46,7 +46,9 @@ import javax.swing.border.Border;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.core.spi.multiview.CloseOperationState;
 import org.netbeans.core.spi.multiview.MultiViewElement;
@@ -89,8 +91,8 @@ final class GraphTopComponent extends TopComponent implements MultiViewElement, 
     private final ChangeSupport changeSupport;
     private boolean alreadyShown;
     private boolean needsRefresh;
-    private MultiViewElementCallback callback;
-    private EditorToolbar toolbar;
+    @NullAllowed private MultiViewElementCallback callback;
+    @NullAllowed private EditorToolbar toolbar;
     private DependencyGraphScene<ModuleNode> scene;
 
     private Collection<? extends DependencyEdge> edges;
@@ -473,6 +475,7 @@ final class GraphTopComponent extends TopComponent implements MultiViewElement, 
                 }
             }
             
+            @CheckForNull
             @Override
             public Stroke getStroke(ModuleNode source, ModuleNode target) {
                 if(!transitiveCheckBox.isSelected()) {
@@ -487,11 +490,13 @@ final class GraphTopComponent extends TopComponent implements MultiViewElement, 
                 return s;
             }            
 
+            @CheckForNull
             @Override
             public Icon getIcon(ModuleNode node) {
                 return null;
             }
 
+            @CheckForNull
             @Override
             public Color getColor(ModuleNode node) {
                 return null;
@@ -567,7 +572,7 @@ final class GraphTopComponent extends TopComponent implements MultiViewElement, 
         private final Runnable resetAction;
         private final FileObject file;
         private final EditorCookie.Observable ec;
-        private Document currentDoc;
+        @NullAllowed private Document currentDoc;
 
         ChangeSupport(
                 @NonNull final FileObject file,

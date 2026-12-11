@@ -20,6 +20,7 @@ package org.netbeans.modules.refactoring.java;
 
 import java.beans.BeanInfo;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.refactoring.java.spi.JavaWhereUsedFilters;
 import org.netbeans.modules.refactoring.java.ui.tree.ElementGripFactory;
 import org.netbeans.modules.refactoring.spi.FiltersManager;
@@ -74,6 +75,7 @@ public class WhereUsedBinaryElement extends SimpleRefactoringElementImplementati
         return icon != null ? Lookups.fixed(icon, fo.getParent()) : Lookups.fixed(fo.getParent());
     }
 
+    @CheckForNull
     @Override
     public PositionBounds getPosition() {
         return null;

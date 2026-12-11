@@ -25,6 +25,7 @@ import javax.swing.SwingConstants;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Position;
 import javax.swing.text.View;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.view.spi.FlyView;
 
 /**
@@ -93,7 +94,7 @@ public class ViewUtilitiesImpl {
      * in case there is a view starting exactly
      * at the requested offset.
      */
-    private static int findViewIndex(View view, int offset, OffsetMatchUpdater updater) {
+    private static int findViewIndex(View view, int offset, @NullAllowed OffsetMatchUpdater updater) {
         FlyView.Parent flyParent = (view instanceof FlyView.Parent)
             ? (FlyView.Parent)view
             : null;
@@ -374,7 +375,7 @@ public class ViewUtilitiesImpl {
      */
     interface OffsetMatchUpdater {
         
-        int updateIndex(int viewIndex, int offset, View view, FlyView.Parent flyParent);
+        int updateIndex(int viewIndex, int offset, View view, @NullAllowed FlyView.Parent flyParent);
 
     }
     
@@ -389,7 +390,7 @@ public class ViewUtilitiesImpl {
             this.lowerAdjacent = lowerAdjacent;
         }
        
-        public int updateIndex(int viewIndex, int offset, View view, FlyView.Parent flyParent) {
+        public int updateIndex(int viewIndex, int offset, View view, @NullAllowed FlyView.Parent flyParent) {
             while (--viewIndex >= 0) {
                 int startOffset = (flyParent != null)
                     ? flyParent.getStartOffset(viewIndex)
@@ -419,7 +420,7 @@ public class ViewUtilitiesImpl {
             this.excludeAtOffset = excludeAtOffset;
         }
        
-        public int updateIndex(int viewIndex, int offset, View view, FlyView.Parent flyParent) {
+        public int updateIndex(int viewIndex, int offset, View view, @NullAllowed FlyView.Parent flyParent) {
             int lastViewIndex = view.getViewCount() - 1;
 
             while (true) {

@@ -21,6 +21,7 @@ package org.netbeans.modules.docker.api;
 import java.util.EventListener;
 import java.util.EventObject;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -30,18 +31,18 @@ public final class StatusEvent extends EventObject {
 
     private final DockerInstance instance;
 
-    private final String id;
+    @NullAllowed private final String id;
 
     private final String message;
 
-    private final String progress;
+    @NullAllowed private final String progress;
 
-    private final Progress detail;
+    @NullAllowed private final Progress detail;
 
     private final boolean error;
 
-    StatusEvent(DockerInstance instance, String id, String message,
-            String progress, boolean error, Progress detail) {
+    StatusEvent(DockerInstance instance, @NullAllowed String id, String message,
+            @NullAllowed String progress, boolean error, @NullAllowed Progress detail) {
         super(instance);
         this.instance = instance;
         this.id = id;
@@ -51,6 +52,7 @@ public final class StatusEvent extends EventObject {
         this.detail = detail;
     }
 
+    @CheckForNull
     public String getId() {
         return id;
     }
@@ -59,6 +61,7 @@ public final class StatusEvent extends EventObject {
         return message;
     }
 
+    @CheckForNull
     public String getProgress() {
         return progress;
     }

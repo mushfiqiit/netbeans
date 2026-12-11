@@ -21,6 +21,8 @@ package org.netbeans.modules.javascript.cdnjs.ui;
 import java.awt.BorderLayout;
 import java.awt.dnd.DnDConstants;
 import javax.swing.JPanel;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript.cdnjs.Library;
 import org.netbeans.swing.outline.Outline;
 import org.openide.explorer.ExplorerManager;
@@ -73,7 +75,7 @@ public class FileSelectionPanel extends JPanel implements ExplorerManager.Provid
      * @param version library version whose files should be selected.
      * @param installedFiles files that are installed.
      */
-    public void setLibrary(Library.Version version, String[] installedFiles) {
+    public void setLibrary(Library.Version version, @NullAllowed String[] installedFiles) {
         manager.setRootContext(new FilesNode(version, installedFiles));
     }
 
@@ -84,6 +86,7 @@ public class FileSelectionPanel extends JPanel implements ExplorerManager.Provid
      * @return version of the library whose files reflect the selection made
      * by the user.
      */
+    @CheckForNull
     public Library.Version getSelection() {
         FilesNode filesNode = (FilesNode)manager.getRootContext();
         return filesNode.getSelection();

@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.gradle.actions;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.gradle.api.execute.ActionMapping;
 import java.io.IOException;
 import java.io.InputStream;
@@ -54,6 +55,7 @@ import org.xml.sax.SAXException;
 public final class ActionMappingScanner {
 
     private static final EntityResolver DTD_RESOLVER = new EntityResolver() {
+        @CheckForNull
         @Override
         public InputSource resolveEntity(String publicId, String systemId) throws SAXException, IOException {
             if (systemId.contains("action-mapping.dtd")) {
@@ -227,6 +229,7 @@ public final class ActionMappingScanner {
     /**
      * Scan through Element named args.
      */
+    @CheckForNull
     String visitElement_args(Element element) {
         return element.hasChildNodes() ? ((Text) element.getFirstChild()).getData() : null;
     }

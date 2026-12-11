@@ -27,6 +27,8 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.BaseDocument;
 import org.netbeans.spi.editor.completion.CompletionItem;
 import org.netbeans.spi.editor.completion.CompletionTask;
@@ -42,7 +44,7 @@ abstract class AbstractCompletionItem implements CompletionItem {
     private final int length;
     private final String text;
     protected final CompletionContext ctx;
-    private Position  substPos;
+    @NullAllowed private Position  substPos;
     
     protected AbstractCompletionItem(CompletionContext ctx, String text) {
         this.substOffset = ctx.getStartOffset();
@@ -132,6 +134,7 @@ abstract class AbstractCompletionItem implements CompletionItem {
         return text;
     }
     
+    @CheckForNull
     protected String getRightHtmlText() {
         return null;
     }

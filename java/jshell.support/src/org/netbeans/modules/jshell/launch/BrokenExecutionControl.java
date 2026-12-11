@@ -19,6 +19,7 @@
 package org.netbeans.modules.jshell.launch;
 
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.lib.nbjshell.NbExecutionControl;
 import org.netbeans.lib.nbjshell.RemoteJShellService;
 
@@ -33,6 +34,7 @@ public final class BrokenExecutionControl implements NbExecutionControl, RemoteJ
         this.originalException = originalException;
     }
     
+    @CheckForNull
     @Override
     public Map<String, String> commandVersionInfo() {
         return null;
@@ -86,6 +88,7 @@ public final class BrokenExecutionControl implements NbExecutionControl, RemoteJ
     public void closeStreams() {
     }
 
+    @CheckForNull
     @Override
     public String getTargetSpec() {
         return null;

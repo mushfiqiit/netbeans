@@ -40,7 +40,9 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileUtil;
 import org.openide.util.Utilities;
 
@@ -84,10 +86,10 @@ public final class GradleFiles implements Serializable {
     final boolean knownProject;
     File rootDir;
     File buildScript;
-    File parentScript;
+    @NullAllowed File parentScript;
     File settingsScript;
-    File gradlew;
-    File wrapperProperties;
+    @NullAllowed File gradlew;
+    @NullAllowed File wrapperProperties;
 
     public GradleFiles(File dir) {
         this(dir, false);
@@ -150,6 +152,7 @@ public final class GradleFiles implements Serializable {
         return buildScript;
     }
 
+    @CheckForNull
     public File getParentScript() {
         return parentScript;
     }
@@ -176,10 +179,12 @@ public final class GradleFiles implements Serializable {
         return rootDir;
     }
 
+    @CheckForNull
     public File getGradlew() {
         return gradlew;
     }
 
+    @CheckForNull
     public File getWrapperProperties() {
         return wrapperProperties;
     }
@@ -440,7 +445,7 @@ public final class GradleFiles implements Serializable {
      */
     public static class Searcher {
         private static final Set<String> forbiddenFolders;
-        private static final Set<String> projectScanRoots;
+        @NullAllowed private static final Set<String> projectScanRoots;
 
         static {
             Set<String> folders = null;
@@ -500,6 +505,7 @@ public final class GradleFiles implements Serializable {
             return true;
         }
 
+        @CheckForNull
         private static Set<String> separatePaths(String joinedPaths, String pathSeparator) {
             if (joinedPaths == null || joinedPaths.isEmpty())
                 return null;

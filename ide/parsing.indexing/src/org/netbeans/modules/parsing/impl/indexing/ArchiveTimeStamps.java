@@ -54,7 +54,7 @@ final class ArchiveTimeStamps {
     private static final RequestProcessor.Task saverTask = RP.create(saver);
     private static final Logger LOG = Logger.getLogger(ArchiveTimeStamps.class.getName());
     //@GuardedBy("ArchiveTimeStamps.class")
-    private static Reference<? extends Store> cachedStore;
+    @NullAllowed private static Reference<? extends Store> cachedStore;
 
     private ArchiveTimeStamps() {}
 
@@ -185,7 +185,7 @@ final class ArchiveTimeStamps {
     private static class Saver implements Runnable {
 
         //@GuardedBy("this")
-        private Store toSave;
+        @NullAllowed private Store toSave;
 
         @Override
         public void run() {

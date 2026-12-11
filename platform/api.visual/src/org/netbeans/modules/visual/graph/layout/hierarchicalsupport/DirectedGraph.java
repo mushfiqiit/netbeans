@@ -27,6 +27,8 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.graph.GraphScene;
 import org.netbeans.api.visual.graph.layout.UniversalGraph;
 import org.netbeans.api.visual.widget.Widget;
@@ -104,7 +106,7 @@ public class DirectedGraph<N, E> {
     //printGraph();
     }
 
-    private Vertex<N> getVertex(N node) {
+    private Vertex<N> getVertex(@NullAllowed N node) {
         Vertex<N> vertex = vertexMap.get(node);
 
         if (vertex == null) {
@@ -116,7 +118,7 @@ public class DirectedGraph<N, E> {
         return vertex;
     }
 
-    protected Vertex<N> createVertex(N node) {
+    protected Vertex<N> createVertex(@NullAllowed N node) {
         return new Vertex<>(node);
     }
 
@@ -188,7 +190,7 @@ public class DirectedGraph<N, E> {
         return dv;
     }
 
-    protected DummyVertex<N> createDummyVertex(Edge<?> originalEdge, DummyVertex.Type type) {
+    protected DummyVertex<N> createDummyVertex(@NullAllowed Edge<?> originalEdge, DummyVertex.Type type) {
         return new DummyVertex<N>(originalEdge, type);
     }
 
@@ -203,7 +205,7 @@ public class DirectedGraph<N, E> {
     }
 
     protected DummyEdge<E> createDummyEdge(Vertex<?> source, Vertex<?> target,
-            Edge<E> originalEdge) {
+            @NullAllowed Edge<E> originalEdge) {
         return new DummyEdge<>(source, target, originalEdge);
     }
 
@@ -293,7 +295,7 @@ public class DirectedGraph<N, E> {
      */
     public static class Vertex<N> {
 
-        private N nodeDE;
+        @NullAllowed private N nodeDE;
         private List<Vertex<N>> upperNeighbors;
         private List<Vertex<N>> lowerNeighbors;
         private Collection<Edge<?>> incomingEdges;
@@ -301,11 +303,11 @@ public class DirectedGraph<N, E> {
         private int number = -1;
         private int x;
         private int y;
-        private Object vertexData;
+        @NullAllowed private Object vertexData;
         private Dimension size = new Dimension(0, 0);
 
         /** Creates a new instance of Vertex */
-        public Vertex(N nodeDE) {
+        public Vertex(@NullAllowed N nodeDE) {
             this.nodeDE = nodeDE;
             upperNeighbors = new ArrayList<>();
             lowerNeighbors = new ArrayList<>();
@@ -325,6 +327,7 @@ public class DirectedGraph<N, E> {
          *
          *
          */
+        @CheckForNull
         public N getNodeDesignElement() {
             return nodeDE;
         }
@@ -541,6 +544,7 @@ public class DirectedGraph<N, E> {
          *
          *
          */
+        @CheckForNull
         public Object getVertexData() {
             return vertexData;
         }
@@ -562,13 +566,13 @@ public class DirectedGraph<N, E> {
 
         private Vertex<?> source;
         private Vertex<?> target;
-        private E edgeDE;
+        @NullAllowed private E edgeDE;
 
         /**
          *
          *
          */
-        public Edge(Vertex<?> source, Vertex<?> target, E edgeDE) {
+        public Edge(Vertex<?> source, Vertex<?> target, @NullAllowed E edgeDE) {
             this.source = source;
             this.target = target;
             this.edgeDE = edgeDE;
@@ -594,6 +598,7 @@ public class DirectedGraph<N, E> {
          *
          *
          */
+        @CheckForNull
         public E getEdgeDesignElement() {
             return edgeDE;
         }
@@ -611,11 +616,11 @@ public class DirectedGraph<N, E> {
 
             CROSSING, HYPEREDGE, BEND, TEMPORARY
         };
-        private Edge<?> originalEdge;
+        @NullAllowed private Edge<?> originalEdge;
         private Type type;
         private int index;
 
-        public DummyVertex(Edge<?> originalEdge, Type type) {
+        public DummyVertex(@NullAllowed Edge<?> originalEdge, Type type) {
             super(null);
             this.originalEdge = originalEdge;
             this.type = type;
@@ -630,6 +635,7 @@ public class DirectedGraph<N, E> {
             this.originalEdge = originalEdge;
         }
 
+        @CheckForNull
         public Edge<?> getOriginalEdge() {
             return originalEdge;
         }
@@ -650,9 +656,9 @@ public class DirectedGraph<N, E> {
      */
     public static class DummyEdge<E> extends Edge<E> {
 
-        private Edge<E> originalEdge;
+        @NullAllowed private Edge<E> originalEdge;
 
-        public DummyEdge(Vertex<?> source, Vertex<?> target, Edge<E> originalEdge) {
+        public DummyEdge(Vertex<?> source, Vertex<?> target, @NullAllowed Edge<E> originalEdge) {
             super(source, target, null);
             this.originalEdge = originalEdge;
         }
@@ -665,6 +671,7 @@ public class DirectedGraph<N, E> {
             this.originalEdge = originalEdge;
         }
 
+        @CheckForNull
         public Edge<E> getOriginalEdge() {
             return originalEdge;
         }

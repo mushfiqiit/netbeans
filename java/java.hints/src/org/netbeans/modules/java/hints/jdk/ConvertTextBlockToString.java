@@ -23,6 +23,7 @@ import com.sun.source.tree.ExpressionTree;
 import com.sun.source.tree.LiteralTree;
 import com.sun.source.tree.Tree;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.lexer.JavaTokenId;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.lexer.TokenSequence;
@@ -43,6 +44,7 @@ import org.openide.util.NbBundle.Messages;
 })
 public class ConvertTextBlockToString {
 
+    @CheckForNull
     @TriggerTreeKind(Tree.Kind.STRING_LITERAL)
     @Messages("ERR_ConvertTextBlockToString=Text block can be converted to String")//NOI18N
     public static ErrorDescription computeWarning(HintContext ctx) {

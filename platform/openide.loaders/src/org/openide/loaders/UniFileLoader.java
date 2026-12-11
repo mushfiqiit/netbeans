@@ -21,6 +21,7 @@ package org.openide.loaders;
 
 import java.io.IOException;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.filesystems.*;
 import org.openide.util.io.SafeException;
 
@@ -62,6 +63,7 @@ public abstract class UniFileLoader extends MultiFileLoader {
     *
     * @return the primary file, or <code>null</code> if its extension is not {@link #getExtensions recognized}
     */
+    @CheckForNull
     protected FileObject findPrimaryFile (FileObject fo) {
         // never recognize folders
         if (fo.isFolder()) return null;
@@ -77,6 +79,7 @@ public abstract class UniFileLoader extends MultiFileLoader {
     * @return the data object for this file
     * @exception DataObjectExistsException if the primary file already has data object
     */
+    @CheckForNull
     protected abstract MultiDataObject createMultiObject (FileObject primaryFile)
     throws DataObjectExistsException, java.io.IOException;
 
@@ -124,6 +127,7 @@ public abstract class UniFileLoader extends MultiFileLoader {
     *    as bellonging to obj data object
     * @return null 
     */
+    @CheckForNull
     @Override
     final DataObject checkCollision (DataObject obj, FileObject file) {
         return null;

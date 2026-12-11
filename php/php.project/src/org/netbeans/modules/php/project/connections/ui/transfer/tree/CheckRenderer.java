@@ -29,6 +29,7 @@ import javax.swing.JPanel;
 import javax.swing.JTree;
 import javax.swing.tree.TreeCellRenderer;
 import javax.swing.tree.TreePath;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.explorer.view.NodeRenderer;
 import org.openide.explorer.view.Visualizer;
 import org.openide.nodes.Node;
@@ -46,7 +47,7 @@ final class CheckRenderer extends JPanel implements TreeCellRenderer {
     private final TransferSelectorModel model;
     private final JCheckBox check = new JCheckBox();
 
-    private static Rectangle checkBounds;
+    @NullAllowed private static Rectangle checkBounds;
     /** The component returned by HtmlRenderer.Renderer.getTreeCellRendererComponent() */
     private Component stringDisplayer = new JLabel(" "); // NOI18N
 

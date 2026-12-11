@@ -32,6 +32,7 @@ import com.sun.source.tree.Tree;
 import com.sun.source.tree.Tree.Kind;
 import com.sun.source.tree.VariableTree;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.support.ErrorAwareTreeScanner;
 import java.util.EnumSet;
 import java.util.List;
@@ -131,6 +132,7 @@ public class Tiny {
         return ErrorDescriptionFactory.forName(ctx, ctx.getPath(), displayName, f);
     }
 
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.threading.Tiny.threadStartInConstructor", description = "#DESC_org.netbeans.modules.java.hints.threading.Tiny.threadStartInConstructor", category="thread", suppressWarnings="CallToThreadStartDuringObjectConstruction", options=Options.QUERY)
     @TriggerPattern(value="$thread.start()",
                     constraints=@ConstraintVariableType(variable="$thread", type="java.lang.Thread"))
@@ -165,6 +167,7 @@ public class Tiny {
         return ErrorDescriptionFactory.forName(ctx, ctx.getPath(), displayName);
     }
 
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.threading.Tiny.nestedSynchronized", description = "#DESC_org.netbeans.modules.java.hints.threading.Tiny.nestedSynchronized", category="thread", suppressWarnings="NestedSynchronizedStatement", options=Options.QUERY)
     @TriggerPattern(value="synchronized ($lock) $block",
                     constraints=@ConstraintVariableType(variable="$lock", type="java.lang.Object"))
@@ -234,6 +237,7 @@ public class Tiny {
         return ErrorDescriptionFactory.forName(ctx, ctx.getPath(), displayName, f);
     }
 
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.threading.Tiny.volatileArray", description = "#DESC_org.netbeans.modules.java.hints.threading.Tiny.volatileArray", category="thread", suppressWarnings="VolatileArrayField", options=Options.QUERY)
     @TriggerPatterns({
 //        @TriggerPattern(value="volatile $mods$ $type[] $name;"),
@@ -252,6 +256,7 @@ public class Tiny {
         return ErrorDescriptionFactory.forName(ctx, ctx.getPath(), displayName);
     }
 
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.threading.Tiny.unsyncWait", description = "#DESC_org.netbeans.modules.java.hints.threading.Tiny.unsyncWait", category="thread", suppressWarnings="WaitWhileNotSynced", options=Options.QUERY)
     @TriggerPatterns({
         @TriggerPattern(value="$site.wait()",
@@ -272,6 +277,7 @@ public class Tiny {
         return unsyncHint(ctx, "ERR_UnsyncedWait");
     }
     
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.threading.Tiny.unsyncNotify", description = "#DESC_org.netbeans.modules.java.hints.threading.Tiny.unsyncNotify", category="thread", suppressWarnings={"NotifyNotInSynchronizedContext", "", "NotifyWhileNotSynced"}, options=Options.QUERY)
     @TriggerPatterns({
         @TriggerPattern(value="$site.notify()",
@@ -285,6 +291,7 @@ public class Tiny {
 
     private static final Set<ElementKind> VARIABLES = EnumSet.of(ElementKind.ENUM_CONSTANT, ElementKind.EXCEPTION_PARAMETER, ElementKind.FIELD, ElementKind.LOCAL_VARIABLE, ElementKind.PARAMETER);
 
+    @CheckForNull
     private static ErrorDescription unsyncHint(HintContext ctx, String key) {
         VariableElement syncedOn;
         TreePath site = ctx.getVariables().get("$site");
@@ -359,6 +366,7 @@ public class Tiny {
         }
     }
     
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.threading.Tiny.sleepInSync", description = "#DESC_org.netbeans.modules.java.hints.threading.Tiny.sleepInSync", category="thread", suppressWarnings="SleepWhileHoldingLock", options=Options.QUERY)
     @TriggerPatterns({
         @TriggerPattern(value="java.lang.Thread.sleep($to)",
@@ -379,6 +387,7 @@ public class Tiny {
         return ErrorDescriptionFactory.forName(ctx, ctx.getPath(), displayName);
     }
 
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.threading.Tiny.sleepInLoop", description = "#DESC_org.netbeans.modules.java.hints.threading.Tiny.sleepInLoop", category="thread", suppressWarnings={"SleepWhileInLoop", "", "BusyWait"}, options=Options.QUERY)
     @TriggerPatterns({
         @TriggerPattern(value="java.lang.Thread.sleep($to)",
@@ -443,6 +452,7 @@ public class Tiny {
 
     private static final Set<Kind> LOOP_KINDS = EnumSet.of(Kind.DO_WHILE_LOOP, Kind.ENHANCED_FOR_LOOP, Kind.FOR_LOOP, Kind.WHILE_LOOP);
 
+    @CheckForNull
     private static TreePath findLoop(TreePath inspect) {
         while (inspect != null && !TreeUtilities.CLASS_TREE_KINDS.contains(inspect.getLeaf().getKind()) && !LOOP_KINDS.contains(inspect.getLeaf().getKind())) {
             inspect = inspect.getParentPath();
@@ -451,6 +461,7 @@ public class Tiny {
         return LOOP_KINDS.contains(inspect.getLeaf().getKind()) ? inspect : null;
     }
 
+    @CheckForNull
     @Hint(displayName = "#DN_CanBeFinal", description = "#DESC_CanBeFinal", category="thread", suppressWarnings="FieldMayBeFinal")
     @TriggerTreeKind(Kind.VARIABLE)
     public static ErrorDescription canBeFinal(HintContext ctx) {

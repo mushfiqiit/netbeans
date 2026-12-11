@@ -39,6 +39,8 @@ import org.apache.maven.project.MavenProject;
 import org.apache.maven.project.ProjectBuildingException;
 import org.apache.maven.project.ProjectBuildingRequest;
 import org.apache.maven.project.ProjectBuildingResult;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.modules.maven.NbMavenProjectFactory;
@@ -71,6 +73,7 @@ public class RepositoryMavenCPProvider implements ClassPathProvider {
         }
     };
     
+    @CheckForNull
     @Override
     public ClassPath findClassPath(FileObject file, String type) {
         //#223841 at least one project opened is a stronger condition, embedder gets sometimes reset.
@@ -151,6 +154,7 @@ public class RepositoryMavenCPProvider implements ClassPathProvider {
         return false;
     }
 
+    @CheckForNull
     private MavenProject getMavenProject(FileObject archive, File pom, String groupId, String artifact, String version) {
         SoftReference<MavenProject> ref = cache.get(archive);
         MavenProject mp = ref != null ? ref.get() : null;
@@ -161,6 +165,7 @@ public class RepositoryMavenCPProvider implements ClassPathProvider {
         return mp;
     }
     
+    @CheckForNull
     private MavenProject loadMavenProject(File pom, String groupId, String artifactId, String version) {
         MavenEmbedder embedder = EmbedderFactory.getProjectEmbedder();
         Artifact projectArtifact = embedder.createArtifact(groupId, artifactId, version,  "jar");
@@ -191,7 +196,7 @@ public class RepositoryMavenCPProvider implements ClassPathProvider {
     
     
     
-    private ClassPathImplementation createCompileCPI(MavenProject project, File binary) {
+    private ClassPathImplementation createCompileCPI(@NullAllowed MavenProject project, File binary) {
         List<PathResourceImplementation> items = new ArrayList<PathResourceImplementation>();
         //according to jglick this could be posisble to leave out on compilation CP..
         items.add(ClassPathSupport.createResource(FileUtil.urlForArchiveOrDir(binary)));
@@ -210,7 +215,7 @@ public class RepositoryMavenCPProvider implements ClassPathProvider {
         return ClassPathSupport.createClassPathImplementation(items);
     } 
     
-    private ClassPathImplementation createExecuteCPI(MavenProject project, File binary) {
+    private ClassPathImplementation createExecuteCPI(@NullAllowed MavenProject project, File binary) {
         List<PathResourceImplementation> items = new ArrayList<PathResourceImplementation>(); 
         items.add(ClassPathSupport.createResource(FileUtil.urlForArchiveOrDir(binary)));
         if (project != null) {

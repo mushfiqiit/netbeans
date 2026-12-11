@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.web.javascript.debugger.eval;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.modules.web.javascript.debugger.locals.VariablesModel;
@@ -32,6 +33,7 @@ public final class Evaluator {
     
     private Evaluator() {}
     
+    @CheckForNull
     public static VariablesModel.ScopedRemoteObject evaluateExpression(
             CallFrame frame, String expression, boolean doCacheResults) {
         

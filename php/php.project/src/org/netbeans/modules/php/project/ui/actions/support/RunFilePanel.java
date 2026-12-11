@@ -23,6 +23,7 @@ import java.io.File;
 import javax.swing.JPanel;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.project.runconfigs.RunConfigScript;
 import org.netbeans.modules.php.project.runconfigs.validation.RunConfigScriptValidator;
 import org.openide.DialogDescriptor;
@@ -69,6 +70,7 @@ final class RunFilePanel extends JPanel {
         });
     }
 
+    @CheckForNull
     public static RunFileActionProvider.RunFileArgs open(RunFileActionProvider.RunFileArgs args, File file, boolean debug) {
         final RunFilePanel panel = new RunFilePanel(args);
         panel.dialogDescriptor = new DialogDescriptor(

@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.xml.text.syntax.javacc;
 import java.io.*;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.xml.text.syntax.javacc.lib.*;
 
 public class XMLSyntaxTokenManager implements XMLSyntaxConstants {
@@ -5124,7 +5125,7 @@ public class XMLSyntaxTokenManager implements XMLSyntaxConstants {
     private UCode_CharStream input_stream;
     private final int[] jjrounds = new int[27];
     private final int[] jjstateSet = new int[54];
-    StringBuffer image;
+    @NullAllowed StringBuffer image;
     int jjimageLen;
     int lengthOfMatch;
     protected char curChar;

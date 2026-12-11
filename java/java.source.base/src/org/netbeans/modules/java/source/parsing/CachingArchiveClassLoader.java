@@ -38,6 +38,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.tools.FileObject;
 import javax.tools.JavaFileObject;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
@@ -65,7 +66,7 @@ public final class CachingArchiveClassLoader extends ClassLoader {
     private final Map<URL, ProtectionDomain> codeDomains = new HashMap<>();
     private final List<Pair<URL,Archive>> archives;
     private final Optional<Consumer<? super URL>> usedRoots;
-    private byte[] buffer;
+    @NullAllowed private byte[] buffer;
 
     private CachingArchiveClassLoader(
             @NonNull final List<Pair<URL,Archive>> archives,
@@ -97,6 +98,7 @@ public final class CachingArchiveClassLoader extends ClassLoader {
         Class<?> c = null;
         try {
             c = readAction(new Callable<Class<?>>() {
+                @CheckForNull
                 @Override
                 public Class<?> call() throws Exception {
                     final Pair<URL, FileObject> locFile = findFileObject(sb.toString());
@@ -142,6 +144,7 @@ public final class CachingArchiveClassLoader extends ClassLoader {
         FileObject file = null;
         try {
             file = readAction(new Callable<FileObject>() {
+                @CheckForNull
                 @Override
                 public FileObject call() throws Exception {
                     Pair<URL, FileObject> p = findFileObject(name);
@@ -223,6 +226,7 @@ public final class CachingArchiveClassLoader extends ClassLoader {
         return len;
     }
 
+    @CheckForNull
     private Pair<URL, FileObject> findFileObject(final String resName) {
         assert LOCK.getReadLockCount() > 0;
         for (final Pair<URL,Archive> p : archives) {

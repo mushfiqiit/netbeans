@@ -25,6 +25,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.DebuggerManagerAdapter;
@@ -171,7 +173,7 @@ public final class PinWatchUISupport {
     private static final class DelegatingValueProvider implements ValueProvider {
         
         private final String id;
-        private volatile ValueProvider delegate;
+        @NullAllowed private volatile ValueProvider delegate;
         private final Map<Watch, ValueChangeListener> listeners = new HashMap<>();
         
         DelegatingValueProvider(String id) {
@@ -183,6 +185,7 @@ public final class PinWatchUISupport {
             return id;
         }
 
+        @CheckForNull
         @Override
         public String getValue(Watch watch) {
             ValueProvider vp = delegate;
@@ -203,6 +206,7 @@ public final class PinWatchUISupport {
             }
         }
 
+        @CheckForNull
         @Override
         public String getEditableValue(Watch watch) {
             ValueProvider vp = delegate;
@@ -223,6 +227,7 @@ public final class PinWatchUISupport {
             }
         }
 
+        @CheckForNull
         @Override
         public Action[] getHeadActions(Watch watch) {
             ValueProvider vp = delegate;
@@ -233,6 +238,7 @@ public final class PinWatchUISupport {
             }
         }
 
+        @CheckForNull
         @Override
         public Action[] getTailActions(Watch watch) {
             ValueProvider vp = delegate;
@@ -261,7 +267,7 @@ public final class PinWatchUISupport {
             listeners.remove(watch);
         }
         
-        synchronized void setDelegate(ValueProvider delegate) {
+        synchronized void setDelegate(@NullAllowed ValueProvider delegate) {
             this.delegate = delegate;
             if (delegate == null) {
                 for (Map.Entry<Watch, ValueChangeListener> wvl : listeners.entrySet()) {
@@ -300,6 +306,7 @@ public final class PinWatchUISupport {
          * @return The current value of the watch, or {@link #getEvaluatingText()},
          *         or <code>null</code>.
          */
+        @CheckForNull
         String getValue(Watch watch);
         
         /**
@@ -328,6 +335,7 @@ public final class PinWatchUISupport {
          * @return The string representation of the editable value,
          * or <code>null</code> when the value is not editable.
          */
+        @CheckForNull
         default String getEditableValue(Watch watch) {
             return null;
         }
@@ -358,6 +366,7 @@ public final class PinWatchUISupport {
          * @return An array of actions or <code>null</code> elements (for action separators),
          *         or <code>null</code> when no actions should be displayed.
          */
+        @CheckForNull
         default Action[] getHeadActions(Watch watch) {
             return null;
         }
@@ -372,6 +381,7 @@ public final class PinWatchUISupport {
          * @return An array of actions or <code>null</code> elements (for action separators),
          *         or <code>null</code> when no actions should be displayed.
          */
+        @CheckForNull
         default Action[] getTailActions(Watch watch) {
             return null;
         }

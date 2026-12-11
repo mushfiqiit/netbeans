@@ -21,6 +21,7 @@ package org.netbeans.modules.javascript.nodejs.ui.actions;
 import java.awt.event.ActionEvent;
 import javax.swing.AbstractAction;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.javascript.nodejs.exec.NpmExecutable;
 import org.netbeans.modules.javascript.nodejs.util.NodeJsUtils;
@@ -49,14 +50,14 @@ public final class NpmInstallAction extends AbstractAction implements ContextAwa
 
     private static final RequestProcessor RP = new RequestProcessor(NpmInstallAction.class);
 
-    private final Project project;
+    @NullAllowed private final Project project;
 
 
     public NpmInstallAction() {
         this(null);
     }
 
-    public NpmInstallAction(Project project) {
+    public NpmInstallAction(@NullAllowed Project project) {
         this.project = project;
         setEnabled(project != null);
         putValue(DynamicMenuContent.HIDE_WHEN_DISABLED, true);

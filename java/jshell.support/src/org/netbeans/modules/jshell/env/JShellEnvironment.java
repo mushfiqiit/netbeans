@@ -32,6 +32,8 @@ import java.util.List;
 import javax.swing.text.Document;
 import jdk.jshell.JShell;
 import jdk.jshell.spi.ExecutionControlProvider;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.java.queries.SourceLevelQuery;
@@ -93,7 +95,7 @@ public class JShellEnvironment {
     
     private ClassPath         userLibraryPath = ClassPathFactory.createClassPath(userClassPathImpl);
     
-    private ClassPath         snippetClassPath;
+    @NullAllowed private ClassPath         snippetClassPath;
     
     private InputOutput       inputOutput;
     
@@ -106,11 +108,11 @@ public class JShellEnvironment {
     
     private List<ShellListener>   shellListeners = new ArrayList<>();
     
-    private Lookup            envLookup;
+    @NullAllowed private Lookup            envLookup;
     
     private final ShellL            shellL = new ShellL();
     
-    private Document document;
+    @NullAllowed private Document document;
     
     protected JShellEnvironment(Project project, String displayName) {
         this.project = project;
@@ -141,7 +143,7 @@ public class JShellEnvironment {
         }
     }
     
-    private L inst;
+    @NullAllowed private L inst;
     
     void init(FileObject workRoot) throws IOException {
         this.workRoot = workRoot;
@@ -155,12 +157,13 @@ public class JShellEnvironment {
         platform = org.netbeans.modules.jshell.project.ShellProjectUtils.findPlatform(project);
     }
     
+    @CheckForNull
     protected InputOutput createInputOutput() {
         return null;
     }
     
-    private PrintStream outStream;
-    private PrintStream errStream;
+    @NullAllowed private PrintStream outStream;
+    @NullAllowed private PrintStream errStream;
     
     public InputStream getInputStream() throws IOException {
         if (inputOutput == null) {
@@ -248,6 +251,7 @@ public class JShellEnvironment {
      * @return modules which should be added to the compiler, or {@code null},
      * if not modular
      */
+    @CheckForNull
     public List<String> getCompilerRequiredModules() {
         return requiredModules;
     }
@@ -270,6 +274,7 @@ public class JShellEnvironment {
         return b;
     }
     
+    @CheckForNull
     public ClassPath    getVMClassPath() {
         return ShellProjectUtils.projecRuntimeClassPath(project);
     }
@@ -304,7 +309,7 @@ public class JShellEnvironment {
     
     private volatile boolean starting;
     
-    private List<String>    requiredModules;
+    @NullAllowed private List<String>    requiredModules;
 
     public synchronized void start() throws IOException {
         assert workRoot != null;
@@ -529,6 +534,7 @@ public class JShellEnvironment {
         return consoleFile;
     }
     
+    @CheckForNull
     private Document forceOpenDocument() throws IOException {
         EditorCookie cake = consoleFile.getLookup().lookup(EditorCookie.class);
         if (cake == null) {
@@ -545,6 +551,7 @@ public class JShellEnvironment {
         return document;
     }
     
+    @CheckForNull
     public ClassPath getSnippetClassPath() {
         return snippetClassPath;
     }
@@ -682,6 +689,7 @@ public class JShellEnvironment {
         this.shellListeners.remove(l);
     }
     
+    @CheckForNull
     public ExecutionControlProvider createExecutionEnv() {
         return null;
     }
@@ -706,6 +714,7 @@ public class JShellEnvironment {
         return "launch"; // NOI18N
     }
     
+    @CheckForNull
     public JShell getShell() {
         ShellSession s = shellSession;
         return s == null ? null : s.getShell();

@@ -23,6 +23,8 @@ import com.sun.source.tree.Tree;
 import com.sun.source.tree.VariableTree;
 import com.sun.source.util.SourcePositions;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -64,7 +66,7 @@ import org.openide.util.NbBundle;
  */
 public class TreeNavigatorProviderImpl implements NavigatorPanel {
     
-    private JComponent panel;
+    @NullAllowed private JComponent panel;
     private final ExplorerManager manager = new ExplorerManager();
     
     /**
@@ -112,6 +114,7 @@ public class TreeNavigatorProviderImpl implements NavigatorPanel {
         return panel;
     }
     
+    @CheckForNull
     public Lookup getLookup() {
         return null;
     }
@@ -137,8 +140,8 @@ public class TreeNavigatorProviderImpl implements NavigatorPanel {
         return bag;
     }
 
-    private static Reference<FileObject> lastFile = null;
-    static synchronized void setHighlights(FileObject file, ExplorerManager manager) {
+    @NullAllowed private static Reference<FileObject> lastFile = null;
+    static synchronized void setHighlights(@NullAllowed FileObject file, ExplorerManager manager) {
         FileObject last = lastFile != null ? lastFile.get() : null;
         Document lastDoc = documentFor(last);
 
@@ -178,7 +181,8 @@ public class TreeNavigatorProviderImpl implements NavigatorPanel {
         }
     }
 
-    private static Document documentFor(FileObject file) {
+    @CheckForNull
+    private static Document documentFor(@NullAllowed FileObject file) {
         if (file == null) {
             return null;
         }
@@ -235,6 +239,7 @@ public class TreeNavigatorProviderImpl implements NavigatorPanel {
 
     }
 
+    @CheckForNull
     private static TreePath plainPathFor(final CompilationInfo info, int pos) {
         //TODO: TreeUtilities.pathFor handles error trees in a strange way - not sure if intentional, but unusable for the tree navigator
         class Result extends Error {

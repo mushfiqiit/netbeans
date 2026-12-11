@@ -24,6 +24,8 @@ import java.text.MessageFormat;
 import java.util.EnumSet;
 import java.util.Set;
 import java.util.logging.Level;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.git.GitConflictDescriptor.Type;
 import org.netbeans.libs.git.GitStatus;
 import org.netbeans.modules.git.GitFileNode.FileNodeInformation;
@@ -38,7 +40,7 @@ public class FileInformation extends FileNodeInformation {
     private boolean seenInUI;
     private final boolean directory;
     private final boolean renamed, copied;
-    private final File oldFile;
+    @NullAllowed private final File oldFile;
     private Type conflictType;
 
     FileInformation (EnumSet<Status> status, boolean isDirectory) {
@@ -325,6 +327,7 @@ public class FileInformation extends FileNodeInformation {
         return copied;
     }
 
+    @CheckForNull
     @Override
     public File getOldFile () {
         return oldFile;

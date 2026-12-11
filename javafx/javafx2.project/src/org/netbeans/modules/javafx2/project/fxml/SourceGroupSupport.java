@@ -32,7 +32,9 @@ import javax.swing.DefaultComboBoxModel;
 import javax.swing.DefaultListCellRenderer;
 import javax.swing.Icon;
 import javax.swing.JList;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.SourceGroup;
@@ -55,7 +57,7 @@ public class SourceGroupSupport {
     private SourceGroupProxy currentSourceGroup = null;
     private String currentPackageName = null;
     private SourceGroupSupport parent = null;
-    private String currentFileName = null;    
+    @NullAllowed private String currentFileName = null;    
     
     public SourceGroupSupport(@NonNull String type) {
         this.type = type;
@@ -149,7 +151,7 @@ public class SourceGroupSupport {
         return currentPackageName;
     }
     
-    public void setCurrentFileName(String fileName) {
+    public void setCurrentFileName(@NullAllowed String fileName) {
         this.currentFileName = fileName;
     }
     
@@ -159,6 +161,7 @@ public class SourceGroupSupport {
     
     // get folders
     
+    @CheckForNull
     public String getCurrentPackagePath() {
         if(currentPackageName != null && currentSourceGroup != null) {
             String packageNameDecorated = (currentPackageName.startsWith("/") || currentPackageName.startsWith(File.separator) ? "" : "/") + // NOI18N
@@ -248,9 +251,9 @@ public class SourceGroupSupport {
         private FileObject root = null;
         private String name = "n/a"; // NOI18N
         private String displayName = "n/a"; // NOI18N
-        private Icon iconTrue = null;
-        private Icon iconFalse = null;
-        private List<String> packageProxy = null;
+        @NullAllowed private Icon iconTrue = null;
+        @NullAllowed private Icon iconFalse = null;
+        @NullAllowed private List<String> packageProxy = null;
       
         public SourceGroupProxy(@NonNull SourceGroup sourceGroup) {
             this.sourceGroup = sourceGroup;
@@ -347,6 +350,7 @@ public class SourceGroupSupport {
             return displayName;
         }
 
+        @CheckForNull
         @Override
         public Icon getIcon(boolean opened) {
             if(sourceGroup != null) {

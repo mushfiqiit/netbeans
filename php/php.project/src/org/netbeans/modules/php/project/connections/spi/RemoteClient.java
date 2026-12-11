@@ -22,6 +22,7 @@ package org.netbeans.modules.php.project.connections.spi;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.project.connections.RemoteException;
 
 /**
@@ -73,12 +74,14 @@ public interface RemoteClient {
      * Get the last message from a remote server (from the last operation).
      * @return the last message from a remote server or <code>null</code> if the server does not support it.
      */
+    @CheckForNull
     String getReplyString();
 
     /**
      * Get the last negative message from a remote server (from the last operation).
      * @return the last negative message from a remote server or <code>null</code> if the server does not support it.
      */
+    @CheckForNull
     String getNegativeReplyString();
 
     /**
@@ -179,6 +182,7 @@ public interface RemoteClient {
      * @return {@link RemoteFile} for the path if the path is file (or symbolic link) or <code>null</code>
      * @throws RemoteException if any unexpected error occurs.
      */
+    @CheckForNull
     RemoteFile listFile(String absolutePath) throws RemoteException;
 
 }

@@ -25,6 +25,7 @@ import java.awt.FontMetrics;
 import java.util.Collections;
 import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.hints.spiimpl.refactoring.Utilities.ClassPathBasedHintWrapper;
@@ -108,12 +109,14 @@ public class InspectAndRefactorUI implements RefactoringUI {
         };
     }
 
+    @CheckForNull
     public Problem setParameters() {
         refactoring.setPattern(panel.getPattern().second());
         refactoring.setScope(panel.getScope());
         return refactoring.checkParameters();
     }
 
+    @CheckForNull
     public Problem checkParameters() {
         refactoring.setPattern(panel.getPattern().second());
         refactoring.setScope(panel.getScope());

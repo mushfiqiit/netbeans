@@ -56,7 +56,9 @@ import javax.lang.model.type.TypeMirror;
 import javax.lang.model.type.TypeVariable;
 import javax.lang.model.type.UnionType;
 import javax.lang.model.type.WildcardType;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Represents a handle for {@link TypeMirror} which can be kept and later resolved
@@ -231,6 +233,7 @@ public final class TypeMirrorHandle<T extends TypeMirror> {
         return resolve(info, new HashMap<TypeMirrorHandle, PlaceholderType>());
     }
     
+    @CheckForNull
     private T resolve(CompilationInfo info, Map<TypeMirrorHandle, PlaceholderType> map) {
         if (kind == null) {
             TypeMirrorHandle handle = typeMirrors.getFirst();
@@ -410,7 +413,7 @@ public final class TypeMirrorHandle<T extends TypeMirror> {
     
     private static class PlaceholderType extends Type implements ReferenceType {
 
-        private Type delegate = null;
+        @NullAllowed private Type delegate = null;
         
         public PlaceholderType() {
             this(com.sun.tools.javac.util.List.nil());

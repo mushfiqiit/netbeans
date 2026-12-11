@@ -19,6 +19,7 @@
 package org.netbeans.modules.project.dependency.spi;
 
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.project.dependency.reload.ProjectStateListener;
 import org.netbeans.modules.project.dependency.reload.ReloadSpiAccessor;
 import org.netbeans.modules.project.dependency.reload.Reloader.LoadContextImpl;
@@ -55,7 +56,7 @@ class ReloadSpiAccessorImpl {
             }
 
             @Override
-            public void clear(ProjectReloadImplementation.LoadContext ctx) {
+            public void clear(@NullAllowed ProjectReloadImplementation.LoadContext ctx) {
                 if (ctx != null) {
                     ctx.impl = null;
                 }

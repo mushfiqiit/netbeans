@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.Collection;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.fileinfo.NonRecursiveFolder;
 import org.netbeans.modules.refactoring.api.*;
 import org.netbeans.modules.refactoring.spi.RefactoringPlugin;
@@ -39,6 +40,7 @@ import org.openide.util.Lookup;
 @org.openide.util.lookup.ServiceProvider(service=org.netbeans.modules.refactoring.spi.RefactoringPluginFactory.class, position=50)
 public class FileHandlingFactory implements RefactoringPluginFactory {
    
+    @CheckForNull
     @Override
     public RefactoringPlugin createInstance(AbstractRefactoring refactoring) {
         Lookup look = refactoring.getRefactoringSource();

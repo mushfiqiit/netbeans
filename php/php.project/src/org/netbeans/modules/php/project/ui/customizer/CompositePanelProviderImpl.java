@@ -31,6 +31,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.editor.indent.project.api.Customizers;
@@ -88,6 +89,7 @@ public class CompositePanelProviderImpl implements ProjectCustomizer.CompositeCa
         }
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "CompositePanelProviderImpl.category.testing.title=Testing",
         "CompositePanelProviderImpl.category.selenium.testing.title=Selenium Testing",
@@ -198,14 +200,17 @@ public class CompositePanelProviderImpl implements ProjectCustomizer.CompositeCa
             return new CustomizerSeleniumTesting(category, uiProps);
         } else if (LICENSE.equals(nm)) {
             CustomizerUtilities.LicensePanelContentHandler handler = new CustomizerUtilities.LicensePanelContentHandler() {
+                @CheckForNull
                 @Override
                 public String getProjectLicenseLocation() {
                     return uiProps.getLicensePathValue();
                 }
+                @CheckForNull
                 @Override
                 public String getGlobalLicenseName() {
                     return uiProps.getLicenseNameValue();
                 }
+                @CheckForNull
                 @Override
                 public FileObject resolveProjectLocation(@NonNull String path) {
                     PhpProject project = uiProps.getProject();
@@ -435,7 +440,7 @@ public class CompositePanelProviderImpl implements ProjectCustomizer.CompositeCa
         private final Lookup context;
 
         // @GuardedBy("EDT")
-        private TestingProviderPanel panel;
+        @NullAllowed private TestingProviderPanel panel;
 
 
         public TestingProviderPanelProvider(ProjectCustomizer.Category category, PhpProjectProperties uiProps,

@@ -27,6 +27,8 @@ import java.util.Map;
 import java.util.ArrayDeque;
 import java.util.Queue;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.GradleModuleFileCache21;
 
 /**
@@ -37,19 +39,19 @@ import org.netbeans.modules.gradle.GradleModuleFileCache21;
 public final class GradleConfiguration implements Serializable, ModuleSearchSupport, Comparable<GradleConfiguration> {
 
     final String name;
-    String description;
+    @NullAllowed String description;
     Set<GradleDependency.ModuleDependency> modules = Collections.emptySet();
     Set<GradleDependency.ProjectDependency> projects = Collections.emptySet();
     Set<GradleDependency.UnresolvedDependency> unresolved = Collections.emptySet();
     Set<GradleConfiguration> extendsFrom = Collections.emptySet();
-    GradleDependency.FileCollectionDependency files;
+    @NullAllowed GradleDependency.FileCollectionDependency files;
     Map<GradleDependency, Collection<GradleDependency>> dependencyMap = Collections.emptyMap();
     Set<GradleDependency> directChildren = Collections.emptySet();
     
     boolean transitive;
     boolean canBeResolved = true;
     boolean canBeConsumed;
-    Map<String, String> attributes;
+    @NullAllowed Map<String, String> attributes;
 
     GradleConfiguration(String name) {
         this.name = name;
@@ -103,6 +105,7 @@ public final class GradleConfiguration implements Serializable, ModuleSearchSupp
      * @param d dependency to inspect
      * @return configuration of origin or {@code null}.
      */
+    @CheckForNull
     public GradleConfiguration getDependencyOrigin(GradleDependency d) {
         if (!getDependencies().contains(d) && !getConfiguredDependencies().contains(d)) {
             return null;
@@ -154,13 +157,14 @@ public final class GradleConfiguration implements Serializable, ModuleSearchSupp
         return dependencyMap.getOrDefault(SELF_DEPENDENCY, Collections.emptySet());
     }
     
+    @CheckForNull
     public Collection<GradleDependency> getDependenciesOf(GradleDependency... path) {
         GradleDependency parent = path == null || path.length == 0 ? SELF_DEPENDENCY : path[path.length - 1];
         return dependencyMap.get(parent);
     }
 
     @Override
-    public Set<GradleDependency.ModuleDependency> findModules(String group, String artifact, String version) {
+    public Set<GradleDependency.ModuleDependency> findModules(@NullAllowed String group, @NullAllowed String artifact, @NullAllowed String version) {
         Set<GradleDependency.ModuleDependency> ret = new HashSet<>();
         for (GradleDependency.ModuleDependency module : modules) {
             boolean match = true;
@@ -192,6 +196,7 @@ public final class GradleConfiguration implements Serializable, ModuleSearchSupp
         return Collections.unmodifiableSet(ret);
     }
 
+    @CheckForNull
     public GradleDependency.FileCollectionDependency getFiles() {
         return files;
     }

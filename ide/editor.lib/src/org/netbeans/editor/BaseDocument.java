@@ -62,6 +62,8 @@ import javax.swing.text.WrappedPlainView;
 import javax.swing.undo.CannotRedoException;
 import javax.swing.undo.CannotUndoException;
 import javax.swing.undo.UndoableEdit;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.CustomUndoDocument;
 import org.netbeans.api.editor.document.LineDocument;
 import org.netbeans.api.editor.document.LineDocumentUtils;
@@ -272,15 +274,15 @@ public class BaseDocument extends AbstractDocument implements AtomicLockDocument
     protected boolean modified;
 
     /** Default element - lazily inited */
-    protected Element defaultRootElem;
+    @NullAllowed protected Element defaultRootElem;
 
-    private SyntaxSupport syntaxSupport;
+    @NullAllowed private SyntaxSupport syntaxSupport;
 
     /** Reset merging next created undoable edit to the last one. */
     boolean undoMergeReset;
 
     /** Kit class stored here */
-    private final Class deprecatedKitClass;
+    @NullAllowed private final Class deprecatedKitClass;
     private String mimeType;
 
     /** Undo event for atomic events is fired after the successful
@@ -303,10 +305,10 @@ public class BaseDocument extends AbstractDocument implements AtomicLockDocument
      * by the lastly done modification undoable edit.
      * BaseDocumentEvent.canUndo() checks this flag.
      */
-    UndoableEdit lastModifyUndoEdit; // #8692 check last modify undo edit
+    @NullAllowed UndoableEdit lastModifyUndoEdit; // #8692 check last modify undo edit
 
     /** List of annotations for this document. */
-    private Annotations annotations;
+    @NullAllowed private Annotations annotations;
 
     /* Bug #6258 during composing I18N text using input method the Undoable Edit
      * actions must be disabled so only the final push (and not all intermediate
@@ -317,19 +319,19 @@ public class BaseDocument extends AbstractDocument implements AtomicLockDocument
     /** Atomic lock event instance shared by all the atomic lock firings done for this document */
     private AtomicLockEvent atomicLockEventInstance = new AtomicLockEvent(this);
 
-    private FixLineSyntaxState fixLineSyntaxState;
+    @NullAllowed private FixLineSyntaxState fixLineSyntaxState;
 
-    private Object[] atomicLockListenerList;
+    @NullAllowed private Object[] atomicLockListenerList;
     
     private int postModificationDepth;
 
-    private DocumentListener postModificationDocumentListener;
+    @NullAllowed private DocumentListener postModificationDocumentListener;
 
     private ListenerList<DocumentListener> postModificationDocumentListenerList = new ListenerList<DocumentListener>();
 
     private ListenerList<DocumentListener> updateDocumentListenerList = new ListenerList<DocumentListener>();
 
-    private Position lastPositionEditedByTyping = null;
+    @NullAllowed private Position lastPositionEditedByTyping = null;
 
     /** Size of one indentation level. If this variable is null (value
      * is not set in Settings, then the default algorithm will be used.
@@ -339,11 +341,11 @@ public class BaseDocument extends AbstractDocument implements AtomicLockDocument
     
     private CharSequence text;
     
-    private UndoableEdit removeUpdateLineUndo;
+    @NullAllowed private UndoableEdit removeUpdateLineUndo;
 
-    private Collection<? extends UndoableEditWrapper> undoEditWrappers;
+    @NullAllowed private Collection<? extends UndoableEditWrapper> undoEditWrappers;
 
-    private DocumentFilter.FilterBypass filterBypass;
+    @NullAllowed private DocumentFilter.FilterBypass filterBypass;
     
     private int runExclusiveDepth;
 
@@ -452,7 +454,7 @@ public class BaseDocument extends AbstractDocument implements AtomicLockDocument
             SettingsConversions.callSettingsChange(BaseDocument.this);
         }
     };
-    private PreferenceChangeListener weakPrefsListener;
+    @NullAllowed private PreferenceChangeListener weakPrefsListener;
 
     /**
      * Creates a new document.
@@ -526,6 +528,7 @@ public class BaseDocument extends AbstractDocument implements AtomicLockDocument
         putProperty(VERSION_PROP, new AtomicLong());
         putProperty(LAST_MODIFICATION_TIMESTAMP_PROP, new AtomicLong());
         putProperty(SimpleValueNames.TAB_SIZE, new BaseDocument_PropertyHandler() {
+            @CheckForNull
             public @Override Object setValue(Object value) {
                 return null;
             }
@@ -727,7 +730,7 @@ public class BaseDocument extends AbstractDocument implements AtomicLockDocument
     }
     
     /** Inserts string into document */
-    public @Override void insertString(int offset, String text, AttributeSet attrs)
+    public @Override void insertString(int offset, String text, @NullAllowed AttributeSet attrs)
     throws BadLocationException {
 //        if (LOG_EDT.isLoggable(Level.FINE)) { // Only permit operations in EDT
 //            // Disabled due to failing OpenEditorEnablesEditMenuFactoryTest
@@ -752,7 +755,7 @@ public class BaseDocument extends AbstractDocument implements AtomicLockDocument
         }
     }
     
-    void handleInsertString(int offset, String text, AttributeSet attrs) throws BadLocationException {
+    void handleInsertString(int offset, String text, @NullAllowed AttributeSet attrs) throws BadLocationException {
         if (text == null || text.length() == 0) {
             return;
         }
@@ -1045,7 +1048,7 @@ public class BaseDocument extends AbstractDocument implements AtomicLockDocument
         }
     }
 
-    public void replace(int offset, int length, String text, AttributeSet attrs) throws BadLocationException {
+    public void replace(int offset, int length, String text, @NullAllowed AttributeSet attrs) throws BadLocationException {
         // Always acquire atomic lock (it simplifies processing and improves readability)
         atomicLockImpl();
         try {
@@ -1082,7 +1085,7 @@ public class BaseDocument extends AbstractDocument implements AtomicLockDocument
     * @param text string to be inserted
     * @param a attributes of the inserted text
     */
-    protected void preInsertCheck(int offset, String text, AttributeSet a)
+    protected void preInsertCheck(int offset, String text, @NullAllowed AttributeSet a)
     throws BadLocationException {
     }
 
@@ -1096,7 +1099,7 @@ public class BaseDocument extends AbstractDocument implements AtomicLockDocument
     throws BadLocationException {
     }
 
-    protected @Override void insertUpdate(DefaultDocumentEvent chng, AttributeSet attr) {
+    protected @Override void insertUpdate(DefaultDocumentEvent chng, @NullAllowed AttributeSet attr) {
         super.insertUpdate(chng, attr);
 
         BaseDocumentEvent baseE = (BaseDocumentEvent)chng;
@@ -1110,7 +1113,7 @@ public class BaseDocument extends AbstractDocument implements AtomicLockDocument
         firePreInsertUpdate(chng);
     }
 
-    protected void preInsertUpdate(DefaultDocumentEvent chng, AttributeSet attr) {
+    protected void preInsertUpdate(DefaultDocumentEvent chng, @NullAllowed AttributeSet attr) {
         fixLineSyntaxState = new FixLineSyntaxState(chng);
         chng.addEdit(fixLineSyntaxState.createBeforeLineUndo());
     }
@@ -1981,7 +1984,7 @@ public class BaseDocument extends AbstractDocument implements AtomicLockDocument
         return new BaseDocumentEvent(this, pos, length, type);
     }
 
-    /* package */ final BaseDocumentEvent getDocumentEvent(int pos, int length, DocumentEvent.EventType type, AttributeSet attribs) {
+    /* package */ final BaseDocumentEvent getDocumentEvent(int pos, int length, DocumentEvent.EventType type, @NullAllowed AttributeSet attribs) {
         BaseDocumentEvent bde = createDocumentEvent(pos, length, type);
         bde.attachChangeAttribs(attribs);
         return bde;
@@ -2006,7 +2009,7 @@ public class BaseDocument extends AbstractDocument implements AtomicLockDocument
      * @deprecated Use addPostModificationDocumentListener(DocumentListener)
      */
     @Deprecated
-    public void setPostModificationDocumentListener(DocumentListener listener) {
+    public void setPostModificationDocumentListener(@NullAllowed DocumentListener listener) {
         this.postModificationDocumentListener = listener;
     }
 
@@ -2280,7 +2283,7 @@ public class BaseDocument extends AbstractDocument implements AtomicLockDocument
          */
         private static final int MERGE_PROHIBITED = -2;
 
-        private UndoableEdit previousEdit;
+        @NullAllowed private UndoableEdit previousEdit;
 
         private boolean nonSignificant;
         
@@ -2330,6 +2333,7 @@ public class BaseDocument extends AbstractDocument implements AtomicLockDocument
             }
         }
 
+        @CheckForNull
         private TokenHierarchyControl<?> thcInactive() {
             TokenHierarchyControl<?> thc = null;
             if (getEdits().size() > DEACTIVATE_LEXER_THRESHOLD) {
@@ -2420,6 +2424,7 @@ public class BaseDocument extends AbstractDocument implements AtomicLockDocument
             this.nonSignificant = !significant;
         }
         
+        @CheckForNull
         BaseDocumentEvent getMergeEdit() {
             return (BaseDocumentEvent) ((mergeEditIndex >= 0) ? getEdits().get(mergeEditIndex) : null);
         }
@@ -2438,7 +2443,7 @@ public class BaseDocument extends AbstractDocument implements AtomicLockDocument
     private static final class MimeTypePropertyEvaluator implements BaseDocument_PropertyHandler {
 
         private final BaseDocument doc;
-        private String hackMimeType = null;
+        @NullAllowed private String hackMimeType = null;
 
         public MimeTypePropertyEvaluator(BaseDocument baseDocument) {
             this.doc = baseDocument;
@@ -2490,7 +2495,7 @@ public class BaseDocument extends AbstractDocument implements AtomicLockDocument
 
     protected static class LazyPropertyMap extends Hashtable {
 
-        private PropertyChangeSupport pcs = null;
+        @NullAllowed private PropertyChangeSupport pcs = null;
 
         protected LazyPropertyMap(Dictionary dict) {
             super(5);
@@ -2502,6 +2507,7 @@ public class BaseDocument extends AbstractDocument implements AtomicLockDocument
             }
         }
 
+        @CheckForNull
         public @Override Object get(Object key) {
             Object val = super.get(key);
             if (val instanceof PropertyEvaluator) {
@@ -2558,6 +2564,7 @@ public class BaseDocument extends AbstractDocument implements AtomicLockDocument
             return null; // doc.marksStorage no longer supported; DrawEngine no longer used
         }
 
+        @CheckForNull
         @Override
         public Mark BaseDocument_getMark(BaseDocument doc, MultiMark multiMark) {
             return null; // doc.marks.get(multiMark) no longer supported; DrawEngine no longer used

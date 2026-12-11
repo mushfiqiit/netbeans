@@ -21,6 +21,7 @@ package org.netbeans.lib.editor.hyperlink.spi;
 
 import java.util.Set;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.editor.mimelookup.MimeLocation;
 
 /**
@@ -96,6 +97,7 @@ public interface HyperlinkProviderExt {
      *         that should be on a given offset
      * @since 1.18
      */
+    @CheckForNull
     int[] getHyperlinkSpan(Document doc, int offset, HyperlinkType type);
     
     /**
@@ -124,6 +126,7 @@ public interface HyperlinkProviderExt {
      * @param type the hyperlink type
      * @since 1.18
      */
+    @CheckForNull
     String getTooltipText(Document doc, int offset, HyperlinkType type);
     
 }

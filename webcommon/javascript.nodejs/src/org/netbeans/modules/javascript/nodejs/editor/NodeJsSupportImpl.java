@@ -23,6 +23,8 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.io.File;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.javascript.nodejs.exec.NodeExecutable;
 import org.netbeans.modules.javascript.nodejs.platform.NodeJsPlatformProvider;
@@ -45,7 +47,7 @@ public final class NodeJsSupportImpl implements NodeJsSupport {
     private final PropertyChangeListener nodeJsChangeListener = new NodeJsChangeListener();
 
     // @GuardedBy("this")
-    private org.netbeans.modules.javascript.nodejs.platform.NodeJsSupport nodeJsSupport = null;
+    @NullAllowed private org.netbeans.modules.javascript.nodejs.platform.NodeJsSupport nodeJsSupport = null;
 
 
     public NodeJsSupportImpl(Project project) {
@@ -57,6 +59,7 @@ public final class NodeJsSupportImpl implements NodeJsSupport {
         return getNodeJsSupport().getPreferences().isEnabled();
     }
 
+    @CheckForNull
     @Override
     public Version getVersion() {
         assert !EventQueue.isDispatchThread() : "Should not be called in the UI thread";
@@ -67,6 +70,7 @@ public final class NodeJsSupportImpl implements NodeJsSupport {
         return node.getVersion();
     }
 
+    @CheckForNull
     @Override
     public String getDocumentationUrl() {
         assert !EventQueue.isDispatchThread() : "Should not be called in the UI thread";
@@ -81,6 +85,7 @@ public final class NodeJsSupportImpl implements NodeJsSupport {
         return String.format(node.isIojs() ? IOJS_DOC_URL : NODEJS_DOC_URL, version.toString());
     }
 
+    @CheckForNull
     @Override
     public FileObject getDocumentationFolder() {
         assert !EventQueue.isDispatchThread() : "Should not be called in the UI thread";

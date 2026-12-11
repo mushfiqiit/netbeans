@@ -26,6 +26,8 @@ import java.util.List;
 import java.util.Set;
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.java.source.TypeMirrorHandle;
@@ -49,11 +51,11 @@ import org.netbeans.spi.editor.completion.CompletionProvider;
 public class StaticPropertyCompleter extends InstanceCompleter {
     private Set<String>     directClasses = new HashSet<String>();
     
-    private String  propertyPrefix;
+    @NullAllowed private String  propertyPrefix;
     
-    private String  classPrefix;
+    @NullAllowed private String  classPrefix;
     
-    private String simpleClassPrefix;
+    @NullAllowed private String simpleClassPrefix;
     
     private List<CompletionItem>    result = new ArrayList<CompletionItem>();
 
@@ -128,6 +130,7 @@ public class StaticPropertyCompleter extends InstanceCompleter {
         }
     }
     
+    @CheckForNull
     private Collection<String> findProperties(FxBean bi) {
         Collection<String> c = null;
         
@@ -208,6 +211,7 @@ public class StaticPropertyCompleter extends InstanceCompleter {
         return true;
     }
 
+    @CheckForNull
     @Override
     protected InstanceCompleter createCompleter(FxInstance instance, boolean attribute, CompletionContext ctx) {
         if (instance.getJavaType() == null) {

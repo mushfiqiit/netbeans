@@ -253,6 +253,7 @@ public final class PhpDocScript {
             this.pattern = pattern;
         }
 
+        @CheckForNull
         @Override
         public List<ConvertedLine> convert(String line) {
             Matcher matcher = pattern.matcher(line);

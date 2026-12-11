@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.php.nette2.utils;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.api.editor.PhpBaseElement;
 import org.netbeans.modules.php.api.editor.PhpClass;
 import org.openide.filesystems.FileObject;
@@ -66,6 +67,7 @@ public final class EditorUtils {
         return Constants.LATTE_MIME_TYPE.equals(fileObject.getMIMEType());
     }
 
+    @CheckForNull
     public static FileObject getAction(FileObject fileObject) {
         assert fileObject != null;
         FileObject result = null;
@@ -95,6 +97,7 @@ public final class EditorUtils {
         return fileObject.isData() && fileObject.getName().endsWith(Constants.NETTE_PRESENTER_SUFFIX);
     }
 
+    @CheckForNull
     public static FileObject getView(FileObject fileObject, PhpBaseElement phpElement) {
         assert fileObject != null;
         assert phpElement != null;
@@ -125,6 +128,7 @@ public final class EditorUtils {
         return firstLetterSmall(simple);
     }
 
+    @CheckForNull
     private static FileObject getView(FileObject fileObject, String viewName) {
         assert fileObject != null;
         assert viewName != null;

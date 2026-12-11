@@ -24,6 +24,8 @@ import java.net.URL;
 import java.text.MessageFormat;
 import java.util.Collection;
 import java.util.Collections;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CancellableTask;
 import org.netbeans.api.java.source.JavaSource;
 import org.netbeans.api.java.source.ModificationResult;
@@ -63,11 +65,13 @@ public class CopyClassRefactoringPlugin extends JavaRefactoringPlugin {
         this.refactoring = refactoring;
     }
     
+    @CheckForNull
     @Override
     protected JavaSource getJavaSource(Phase p) {
         return JavaSource.forFileObject(refactoring.getRefactoringSource().lookup(FileObject.class));
     }
 
+    @CheckForNull
     @Override
     public Problem fastCheckParameters() {
         if (!Utilities.isJavaIdentifier(refactoring.getNewName()) && !"package-info".equals(refactoring.getNewName())) { //NOI18N
@@ -104,11 +108,13 @@ public class CopyClassRefactoringPlugin extends JavaRefactoringPlugin {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Problem preCheck() {
         cancelRequest = false;
@@ -116,6 +122,7 @@ public class CopyClassRefactoringPlugin extends JavaRefactoringPlugin {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Problem prepare(RefactoringElementsBag refactoringElements) {
         refactoringElements.add(refactoring, new CopyClass());
@@ -144,6 +151,7 @@ public class CopyClassRefactoringPlugin extends JavaRefactoringPlugin {
             return Lookup.EMPTY;
         }
 
+        @CheckForNull
         @Override
         public PositionBounds getPosition() {
             return null;
@@ -194,7 +202,7 @@ public class CopyClassRefactoringPlugin extends JavaRefactoringPlugin {
     private class UpdateReferences implements CancellableTask<WorkingCopy> {
 
         private boolean insertImport;
-        private String oldPackage;
+        @NullAllowed private String oldPackage;
         private String oldName;
         public UpdateReferences(boolean insertImport, String oldPackage, String oldName) {
             this.insertImport = insertImport;

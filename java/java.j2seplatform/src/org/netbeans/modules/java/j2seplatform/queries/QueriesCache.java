@@ -35,6 +35,7 @@ import java.util.prefs.BackingStoreException;
 import java.util.prefs.Preferences;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.queries.JavadocForBinaryQuery;
 import org.netbeans.spi.java.queries.SourceForBinaryQueryImplementation2;
 import org.openide.filesystems.FileObject;
@@ -52,14 +53,14 @@ final class QueriesCache<T extends QueriesCache.ResultBase> {
 
     private static final Logger LOG = Logger.getLogger(QueriesCache.class.getName());
 
-    private static QueriesCache<Javadoc> javadoc;
-    private static QueriesCache<Sources> sources;
+    @NullAllowed private static QueriesCache<Javadoc> javadoc;
+    @NullAllowed private static QueriesCache<Sources> sources;
     private static final char SEP = '-';  //NOI18N
 
     private final Object lck = new Object();
     private final Class<T> clazz;
     //@GuardedBy("lck")
-    private Map<URL,T> cache;
+    @NullAllowed private Map<URL,T> cache;
 
     private QueriesCache(@NonNull final Class<T> clazz){
         assert clazz != null;

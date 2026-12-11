@@ -25,6 +25,8 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
 import org.eclipse.persistence.config.PersistenceUnitProperties;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.db.explorer.DatabaseConnection;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.modules.j2ee.persistence.dd.common.Persistence;
@@ -48,7 +50,7 @@ public abstract class Provider {
     private final String providerClass;
     
     private final Set vendorSpecificProperties;
-    private final String version;
+    @NullAllowed private final String version;
     
     
     /**
@@ -61,7 +63,7 @@ public abstract class Provider {
     /**
      * Creates a new instance of Provider
      */
-    protected Provider(String providerClass, String version) {
+    protected Provider(String providerClass, @NullAllowed String version) {
         assert !(null == providerClass || "".equals(providerClass.trim())) : "Provider class must be given!";
         this.providerClass = providerClass;
         this.version = version;
@@ -102,6 +104,7 @@ public abstract class Provider {
         return ret;
     }
 
+    @CheckForNull
     protected String getVersion()
     {
         return version;
@@ -136,6 +139,7 @@ public abstract class Provider {
     /**
      * @return the property that represents table generation strategy.
      */
+    @CheckForNull
     public final Property getTableGenerationProperty(String strategy, String version){
         if ("".equals(getTableGenerationPropertyName())){
             // provider doesn't support table generation
@@ -222,6 +226,7 @@ public abstract class Provider {
     /**
      * Return annotation processor for metamodel generation
      */
+    @CheckForNull
     public String getAnnotationProcessor() {
         return null;
     }
@@ -229,6 +234,7 @@ public abstract class Provider {
     /**
      * Return annotation processor subpackage property name for metamodel generation for differet pu in deifferent packages
      */
+    @CheckForNull
     public String getAnnotationSubPackageProperty() {
         return null;
     }
@@ -277,7 +283,7 @@ public abstract class Provider {
      * @return Map (key String representing name of the property, value String
      *  representing value of the property).
      */
-    public final Map<String, String> getConnectionPropertiesMap(DatabaseConnection connection, String version){
+    public final Map<String, String> getConnectionPropertiesMap(@NullAllowed DatabaseConnection connection, @NullAllowed String version){
         Map<String, String> result = new HashMap<>();
         result.put(getJdbcDriver(), connection != null ? connection.getDriverClass() : "");
         result.put(getJdbcUrl(), connection != null ? connection.getDatabaseURL() : "");
@@ -307,7 +313,7 @@ public abstract class Provider {
     }
     
     @Override
-    public boolean equals(Object obj) {
+    public boolean equals(@NullAllowed Object obj) {
         if (obj == null || !(obj instanceof Provider)){
             return false;
         }

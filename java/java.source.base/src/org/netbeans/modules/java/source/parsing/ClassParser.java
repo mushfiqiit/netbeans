@@ -23,6 +23,8 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.logging.Logger;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.platform.JavaPlatformManager;
 import org.netbeans.api.java.source.ClasspathInfo;
@@ -60,7 +62,7 @@ public class ClassParser extends Parser {
     private final ClasspathInfoListener cpInfoListener;
     private CompilationInfoImpl ciImpl;
     private Snapshot lastSnapshot;
-    private ClasspathInfo info;
+    @NullAllowed private ClasspathInfo info;
     private ChangeListener wl;
 
     ClassParser() {
@@ -69,7 +71,7 @@ public class ClassParser extends Parser {
     }
 
     @Override
-    public void parse(final Snapshot snapshot, Task task, final SourceModificationEvent event) throws ParseException {
+    public void parse(final Snapshot snapshot, Task task, @NullAllowed final SourceModificationEvent event) throws ParseException {
         assert snapshot != null;
         lastSnapshot = snapshot;
         final Source source = snapshot.getSource();
@@ -129,6 +131,7 @@ public class ClassParser extends Parser {
         }
     }
 
+    @CheckForNull
     @Override
     public Result getResult(Task task) throws ParseException {
         assert ciImpl != null;

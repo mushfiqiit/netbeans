@@ -69,6 +69,7 @@ public class JavadocAndSourceRootDetection {
      *  deep before giving up; cannot be null; must be folder
      * @return found Javadoc root or null if none found
      */
+    @CheckForNull
     public static FileObject findJavadocRoot(FileObject baseFolder) {
         Parameters.notNull("baseFolder", baseFolder);
         if (!baseFolder.isFolder()) {
@@ -124,6 +125,7 @@ public class JavadocAndSourceRootDetection {
      *  to find a Java file to detect package root; cannot be null; must be folder
      * @return found package root of first Java file found or null if none found
      */
+    @CheckForNull
     public static FileObject findSourceRoot(FileObject fo) {
         Parameters.notNull("fo", fo);
         if (!fo.isFolder()) {
@@ -164,6 +166,7 @@ public class JavadocAndSourceRootDetection {
      * @param fo either .java or .class file; never null
      * @return package root of the given file or null if none found
      */
+    @CheckForNull
     public static FileObject findPackageRoot(final FileObject fo) {
         if ("java".equals(fo.getExt())) { // NOI18N
             return findJavaPackage (fo);
@@ -174,8 +177,9 @@ public class JavadocAndSourceRootDetection {
         }
     }
 
+    @CheckForNull
     private static FileObject findAllSourceRoots(final FileObject folder, final Collection<? super FileObject> result,
-            final AtomicBoolean canceled, final int depth) {
+            @NullAllowed final AtomicBoolean canceled, final int depth) {
         if (depth == SRC_TRAVERSE_DEEPTH) {
             return null;
         }
@@ -249,6 +253,7 @@ public class JavadocAndSourceRootDetection {
         return false;
     }
 
+    @CheckForNull
     private static FileObject findJavaSourceFile(FileObject fo, int level) {
         if (level == SRC_TRAVERSE_DEEPTH) {
             return null;
@@ -287,6 +292,7 @@ public class JavadocAndSourceRootDetection {
         PACKAGE_INFO = Pattern.compile("(?ms)(?:.*" + whitespace + ")?" + packageStatement + whitespace + "*", Pattern.MULTILINE | Pattern.DOTALL); //NOI18N
     }
 
+    @CheckForNull
     @SuppressWarnings({"OS_OPEN_STREAM", "RR_NOT_CHECKED"})
     private static FileObject findJavaPackage(FileObject fo) {
         try {
@@ -351,6 +357,7 @@ public class JavadocAndSourceRootDetection {
      *
      * @return package or null if not found
      */
+    @CheckForNull
     private static FileObject findClassPackage(FileObject file) {
         try {
             InputStream in = file.getInputStream();

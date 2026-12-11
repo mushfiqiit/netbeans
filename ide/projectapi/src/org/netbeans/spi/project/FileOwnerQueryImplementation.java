@@ -20,6 +20,7 @@
 package org.netbeans.spi.project;
 
 import java.net.URI;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.openide.filesystems.FileObject;
 
@@ -37,6 +38,7 @@ public interface FileOwnerQueryImplementation {
      * @param file an absolute URI to some file (typically on disk; need not currently exist)
      * @return a project which owns it, or null for no response
      */
+    @CheckForNull
     Project getOwner(URI file);
 
     /**
@@ -44,6 +46,7 @@ public interface FileOwnerQueryImplementation {
      * @param file FileObject of an existing file
      * @return a project which owns it, or null for no response
      */
+    @CheckForNull
     Project getOwner(FileObject file);
 
 }

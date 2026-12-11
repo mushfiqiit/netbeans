@@ -19,6 +19,8 @@
 package org.netbeans.modules.html.editor;
 
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
@@ -40,8 +42,9 @@ public class ProjectDefaultHtmlSourceVersionController implements HtmlSourceVers
     public static final String HTML_VERSION_PUBLIC_ID_AUX_PROPERTY_NAME = "default-html-public-id"; //NOI18N
     public static final String XHTML_VERSION_PUBLIC_ID_AUX_PROPERTY_NAME = "default-xhtml-public-id"; //NOI18N
 
+    @CheckForNull
     @Override
-    public HtmlVersion getSourceCodeVersion(SyntaxAnalyzerResult analyzerResult, HtmlVersion detectedVersion) {
+    public HtmlVersion getSourceCodeVersion(SyntaxAnalyzerResult analyzerResult, @NullAllowed HtmlVersion detectedVersion) {
         if (detectedVersion != null) {
             return null;
         }
@@ -57,15 +60,18 @@ public class ProjectDefaultHtmlSourceVersionController implements HtmlSourceVers
         return findHtmlVersion(project, analyzerResult);
     }
 
+    @CheckForNull
     public static HtmlVersion getDefaultHtmlVersion(Project project, boolean xhtml) {
         return findHtmlVersion(project, null, xhtml);
     }
 
+    @CheckForNull
     private static HtmlVersion findHtmlVersion(Project project, SyntaxAnalyzerResult analyzerResult) {
         return findHtmlVersion(project, analyzerResult.getHtmlTagDefaultNamespace(), analyzerResult.mayBeXhtml());
     }
 
-    private static HtmlVersion findHtmlVersion(Project project, String namespace, boolean xhtml) {
+    @CheckForNull
+    private static HtmlVersion findHtmlVersion(Project project, @NullAllowed String namespace, boolean xhtml) {
         Preferences prefs = ProjectUtils.getPreferences(project, HtmlSourceVersionController.class, true);
         String publicId = prefs.get(getPropertyKey(xhtml), null);
         if (publicId == null) {

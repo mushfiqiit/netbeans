@@ -85,6 +85,7 @@ import org.eclipse.lsp4j.services.LanguageServer;
 import org.eclipse.lsp4j.services.TextDocumentService;
 import org.eclipse.lsp4j.services.WorkspaceService;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.progress.*;
 import org.netbeans.api.project.FileOwnerQuery;
@@ -446,7 +447,7 @@ public class LSPBindings {
     }
 
     @SuppressWarnings("deprecation")
-    private static InitializeResult initServer(Process p, LanguageServer server, FileObject root) throws InterruptedException, ExecutionException {
+    private static InitializeResult initServer(@NullAllowed Process p, LanguageServer server, FileObject root) throws InterruptedException, ExecutionException {
        InitializeParams initParams = new InitializeParams();
        initParams.setRootUri(Utils.toURI(root));
        final File rootFile = FileUtil.toFile(root);
@@ -526,7 +527,7 @@ public class LSPBindings {
     private final Process process;
     private final LanguageIdResolver languageIdResolver;
 
-    private LSPBindings(LanguageServer server, InitializeResult initResult, Process process, LanguageIdResolver languageIdResolver) {
+    private LSPBindings(LanguageServer server, InitializeResult initResult, @NullAllowed Process process, LanguageIdResolver languageIdResolver) {
         this.server = server;
         this.initResult = initResult;
         this.process = process;
@@ -713,7 +714,7 @@ public class LSPBindings {
     private static class ServerDescription {
         public long lastStartTimeStamp;
         public int failedCount;
-        public Reference<LSPBindings> bindings;
+        @NullAllowed public Reference<LSPBindings> bindings;
         public Set<String> mimeTypes;
     }
 }

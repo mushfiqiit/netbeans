@@ -31,6 +31,7 @@ import java.util.TreeSet;
 import java.util.logging.Level;
 import java.util.logging.LogRecord;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.modules.apisupport.project.api.ManifestManager;
 import org.netbeans.modules.apisupport.project.api.Util;
@@ -81,9 +82,9 @@ public class NbModuleProjectGenerator {
     }
     
     /** Generates standalone NetBeans Module. */
-    public static void createStandAloneModule(final File projectDir, final String cnb,
+    public static void createStandAloneModule(final File projectDir, @NullAllowed final String cnb,
             final String name, final String bundlePath,
-            final String layerPath, final String platformID, final boolean osgi, final boolean tests) throws IOException {
+            @NullAllowed final String layerPath, final String platformID, final boolean osgi, final boolean tests) throws IOException {
         try {
             logUsage("StandAloneModule"); // NOI18N
             ProjectManager.mutex().writeAccess(new Mutex.ExceptionAction<Void>() {
@@ -114,9 +115,9 @@ public class NbModuleProjectGenerator {
     }
     
     /** Generates suite component NetBeans Module. */
-    public static void createSuiteComponentModule(final File projectDir, final String cnb,
+    public static void createSuiteComponentModule(final File projectDir, @NullAllowed final String cnb,
             final String name, final String bundlePath,
-            final String layerPath, final File suiteDir, final boolean osgi, final boolean tests) throws IOException {
+            @NullAllowed final String layerPath, final File suiteDir, final boolean osgi, final boolean tests) throws IOException {
         try {
             logUsage("SuiteComponentModule"); // NOI18N
             ProjectManager.mutex().writeAccess(new Mutex.ExceptionAction<Void>() {
@@ -148,9 +149,9 @@ public class NbModuleProjectGenerator {
     }
     
     /** Generates suite component Library Wrapper NetBeans Module. */
-    public static void createSuiteLibraryModule(final File projectDir, final String cnb,
+    public static void createSuiteLibraryModule(final File projectDir, @NullAllowed final String cnb,
             final String name, final String bundlePath, final File suiteDir,
-            final File license, final File[] jars) throws IOException {
+            @NullAllowed final File license, final File[] jars) throws IOException {
         try {
             logUsage("SuiteLibraryModule"); // NOI18N
             ProjectManager.mutex().writeAccess(new Mutex.ExceptionAction<Void>() {
@@ -215,8 +216,8 @@ public class NbModuleProjectGenerator {
     /**
      * Generates NetBeans Module within the netbeans.org source tree.
      */
-    public static void createNetBeansOrgModule(final File projectDir, final String cnb,
-            final String name, final String bundlePath, final String layerPath, final boolean osgi) throws IOException {
+    public static void createNetBeansOrgModule(final File projectDir, @NullAllowed final String cnb,
+            final String name, final String bundlePath, @NullAllowed final String layerPath, final boolean osgi) throws IOException {
         try {
             logUsage("NetBeansOrgModule"); // NOI18N
             ProjectManager.mutex().writeAccess(new Mutex.ExceptionAction<Void>() {
@@ -255,7 +256,7 @@ public class NbModuleProjectGenerator {
      * <em>standalone</em> or <em>module in suite</em> module.
      */
     private static void createProjectXML(FileObject projectDir,
-            String cnb, NbModuleType type, boolean osgi) throws IOException {
+            @NullAllowed String cnb, NbModuleType type, boolean osgi) throws IOException {
         String[] deps = osgi ? new String[] {"org.netbeans.libs.osgi"} : new String[0]; // NOI18N
         ProjectXMLManager.generateEmptyModuleTemplate(
                 createFileObject(projectDir, AntProjectHelper.PROJECT_XML_PATH),
@@ -266,7 +267,7 @@ public class NbModuleProjectGenerator {
      * Creates basic <em>build.xml</em> or whatever
      * <code>GeneratedFilesHelper.BUILD_XML_PATH</code> is pointing to.
      */
-    private static void createNetBeansOrgBuildXML(FileObject projectDir, String cnb,
+    private static void createNetBeansOrgBuildXML(FileObject projectDir, @NullAllowed String cnb,
             File nborg) throws IOException {
         FileObject buildScript = NbModuleProjectGenerator.createFileObject(
                 projectDir, GeneratedFilesHelper.BUILD_XML_PATH);
@@ -333,7 +334,7 @@ public class NbModuleProjectGenerator {
      * absolute and uses either <em>nbproject/project.properties</em> or
      * <em>nbproject/private/private.properties</em> appropriately.
      */
-    private static void appendToSuite(String cnb, FileObject projectDir, File suiteDir) throws IOException {
+    private static void appendToSuite(@NullAllowed String cnb, FileObject projectDir, File suiteDir) throws IOException {
         File projectDirF = FileUtil.toFile(projectDir);
         File suiteGlobalPropsFile = new File(suiteDir, "nbproject/project.properties"); // NOI18N
         FileObject suiteGlobalPropFO;
@@ -393,8 +394,8 @@ public class NbModuleProjectGenerator {
         Util.storeProperties(plafPropsFO, props);
     }
     
-    private static void createManifest(FileObject projectDir, String cnb,
-            String bundlePath, String layerPath, boolean osgi) throws IOException {
+    private static void createManifest(FileObject projectDir, @NullAllowed String cnb,
+            String bundlePath, @NullAllowed String layerPath, boolean osgi) throws IOException {
         FileObject manifestFO = createFileObject(
                 projectDir, "manifest.mf"); // NOI18N
         createManifest(manifestFO, cnb, "1.0", bundlePath, layerPath, osgi); // NOI18N
@@ -404,8 +405,8 @@ public class NbModuleProjectGenerator {
      * Generates module manifest with the given values into the given
      * <code>manifest</code>.
      */
-    static void createManifest(FileObject manifest, String cnb, String specVer,
-            String bundlePath, String layerPath, boolean osgi) throws IOException {
+    static void createManifest(FileObject manifest, @NullAllowed String cnb, String specVer,
+            String bundlePath, @NullAllowed String layerPath, boolean osgi) throws IOException {
         EditableManifest em = new EditableManifest();
         if (osgi) {
             em.setAttribute(ManifestManager.BUNDLE_SYMBOLIC_NAME, cnb, null);

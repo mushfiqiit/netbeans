@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.j2ee.persistence.unit;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.j2ee.persistence.dd.common.Persistence;
 import org.netbeans.modules.j2ee.persistence.dd.common.PersistenceUnit;
 import org.netbeans.modules.j2ee.persistence.provider.Provider;
@@ -87,8 +89,8 @@ public class PropertiesPanel extends SectionInnerPanel {
     public static class PropertiesParamHolder{
         private final Persistence persistence;
         private final PersistenceUnit pu;
-        private final Provider prov;
-        PropertiesParamHolder(Persistence persistence, PersistenceUnit pu, Provider prov){
+        @NullAllowed private final Provider prov;
+        PropertiesParamHolder(Persistence persistence, PersistenceUnit pu, @NullAllowed Provider prov){
             this.persistence = persistence;
             this.pu = pu;
             this.prov = prov;
@@ -100,6 +102,7 @@ public class PropertiesPanel extends SectionInnerPanel {
         public PersistenceUnit getPU(){
             return pu;
         }
+        @CheckForNull
         public Provider getProvider(){
             return prov;
         }

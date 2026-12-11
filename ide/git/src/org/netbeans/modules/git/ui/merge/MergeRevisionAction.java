@@ -22,6 +22,7 @@ package org.netbeans.modules.git.ui.merge;
 import java.awt.EventQueue;
 import java.awt.event.ActionEvent;
 import java.lang.reflect.InvocationTargetException;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.git.client.GitClientExceptionHandler;
 import java.io.File;
 import java.util.Arrays;
@@ -81,7 +82,7 @@ public class MergeRevisionAction extends SingleRepositoryAction {
         final MergeRevision mergeRevision = new MergeRevision(repository, new File[0], preselectedRevision, defaultFFOption);
         if (mergeRevision.show()) {
             GitProgressSupport supp = new GitProgressSupport() {
-                private String revision;
+                @NullAllowed private String revision;
                 
                 @Override
                 protected void perform () {
@@ -231,11 +232,11 @@ public class MergeRevisionAction extends SingleRepositoryAction {
     }
 
     public static class MergeContext {
-        private FastForwardOption ffOption;
+        @NullAllowed private FastForwardOption ffOption;
         private final String revision;
         private boolean cont;
 
-        public MergeContext (String revision, FastForwardOption ffOption) {
+        public MergeContext (String revision, @NullAllowed FastForwardOption ffOption) {
             this.revision = revision;
             this.ffOption = ffOption;
         }

@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.php.dbgp.ui;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.awt.Mnemonics;
 import org.openide.util.NbBundle;
 
@@ -42,7 +43,7 @@ public class WatchPanel {
     private static final String WEST = "West"; // NOI18N
     private static final String WATCH_NAME = "CTL_Watch_Name"; // NOI18N
     private static final String WATCH_PANEL = "ACSD_WatchPanel"; // NOI18N
-    private JPanel myPanel;
+    @NullAllowed private JPanel myPanel;
     private JTextField myTextField;
     private String myExpression;
 

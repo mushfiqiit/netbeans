@@ -26,6 +26,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.api.templates.CreateDescriptor;
@@ -112,6 +113,7 @@ public class IDENativeTemplateHandler extends CreateFromTemplateHandler {
         return sb.toString();
     }
     
+    @CheckForNull
     protected List<FileObject> createProjectContents(FileObject target, CreateDescriptor cd, ProjectInfo pi, Properties p) throws IOException {
         Map<String, Object> params = new HashMap<>(cd.getParameters());
         // remove parameters that were meant for this template

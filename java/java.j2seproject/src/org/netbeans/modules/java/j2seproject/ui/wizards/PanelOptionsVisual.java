@@ -28,6 +28,7 @@ import java.io.File;
 import java.util.StringTokenizer;
 import javax.swing.event.DocumentListener;
 import javax.swing.event.DocumentEvent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.queries.CollocationQuery;
 import org.netbeans.spi.java.project.support.ui.SharableLibrariesUtils;
 import org.netbeans.spi.project.support.ant.PropertyUtils;
@@ -50,7 +51,7 @@ public class PanelOptionsVisual extends SettingsPanel implements ActionListener,
     private PanelConfigureProject panel;
     private boolean valid;
     private String currentLibrariesLocation;
-    private String projectLocation;
+    @NullAllowed private String projectLocation;
     private final NewJ2SEProjectWizardIterator.WizardType type;
     
     @SuppressWarnings("LeakingThisInConstructor")

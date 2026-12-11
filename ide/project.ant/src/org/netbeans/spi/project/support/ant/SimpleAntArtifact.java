@@ -24,6 +24,7 @@ import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ant.AntArtifact;
 import org.netbeans.modules.project.ant.AntBasedProjectFactorySingleton;
@@ -42,13 +43,13 @@ final class SimpleAntArtifact extends AntArtifact {
     private final PropertyEvaluator eval;
     private final String targetName;
     private final String cleanTargetName;
-    private final String buildScriptProperty;
+    @NullAllowed private final String buildScriptProperty;
     
     /**
      * @see AntProjectHelper#createSimpleAntArtifact
      */
     public SimpleAntArtifact(AntProjectHelper helper, String type, String locationProperty, 
-            PropertyEvaluator eval, String targetName, String cleanTargetName, String buildScriptProperty) {
+            PropertyEvaluator eval, String targetName, String cleanTargetName, @NullAllowed String buildScriptProperty) {
         this.h = helper;
         this.type = type;
         this.locationProperty = locationProperty;

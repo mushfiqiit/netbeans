@@ -41,6 +41,8 @@ import javax.swing.UIManager;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.UiUtils;
 import org.netbeans.modules.php.project.classpath.BasePathSupport;
 import org.netbeans.modules.php.project.classpath.GlobalIncludePathSupport;
@@ -83,6 +85,7 @@ public final  class PhpOptionsPanel extends JPanel {
             public String getDirKey() {
                 return LastUsedFolders.GLOBAL_INCLUDE_PATH;
             }
+            @CheckForNull
             @Override
             public File getCurrentDirectory() {
                 return null;
@@ -103,7 +106,7 @@ public final  class PhpOptionsPanel extends JPanel {
         return phpInterpreterTextField.getText();
     }
 
-    public void setPhpInterpreter(String phpInterpreter) {
+    public void setPhpInterpreter(@NullAllowed String phpInterpreter) {
         phpInterpreterTextField.setText(phpInterpreter);
     }
 
@@ -147,7 +150,7 @@ public final  class PhpOptionsPanel extends JPanel {
         errorLabel.setText(message);
     }
 
-    public void setWarning(String message) {
+    public void setWarning(@NullAllowed String message) {
         errorLabel.setText(" "); // NOI18N
         errorLabel.setForeground(UIManager.getColor("nb.warningForeground")); // NOI18N
         errorLabel.setText(message);
@@ -165,6 +168,7 @@ public final  class PhpOptionsPanel extends JPanel {
         changeSupport.fireChange();
     }
 
+    @CheckForNull
     private Integer parseInteger(String input) {
         Integer number = null;
         try {

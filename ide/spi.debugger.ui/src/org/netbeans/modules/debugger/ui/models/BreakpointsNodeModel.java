@@ -22,6 +22,7 @@ package org.netbeans.modules.debugger.ui.models;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.spi.viewmodel.CheckNodeModel;
@@ -131,6 +132,7 @@ public class BreakpointsNodeModel implements CheckNodeModel  {
     
     enum Enabled { YES, NO, NA }
 
+    @CheckForNull
     private static Enabled isEnabled(BreakpointGroup group) {
         Enabled enabled = null; // We do not know anything
         for (BreakpointGroup g : group.getSubGroups()) {

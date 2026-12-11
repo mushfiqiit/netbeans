@@ -19,6 +19,7 @@
 package org.netbeans.modules.php.api.documentation.ui.customizer;
 
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.api.documentation.PhpDocumentations;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.spi.project.ui.support.ProjectCustomizer;
@@ -40,6 +41,7 @@ public final class CompositeCategoryProviderImpl  implements ProjectCustomizer.C
                 null);
     }
 
+    @CheckForNull
     @Override
     public JComponent createComponent(ProjectCustomizer.Category category, Lookup context) {
         if (PhpDocumentations.CUSTOMIZER_IDENT.equals(category.getName())) {

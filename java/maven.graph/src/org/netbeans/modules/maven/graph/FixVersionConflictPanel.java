@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.maven.graph;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.graph.GraphNode;
 import org.netbeans.modules.java.graph.DependencyGraphScene;
 import java.awt.Component;
@@ -55,7 +57,7 @@ public class FixVersionConflictPanel extends javax.swing.JPanel {
 
     private DependencyGraphScene scene;
     private GraphNode<MavenDependencyNode> conflictNode;
-    private List<ArtifactVersion> clashingVersions;
+    @NullAllowed private List<ArtifactVersion> clashingVersions;
     private ExclusionTargets eTargets;
 
     public FixVersionConflictPanel (DependencyGraphScene scene, GraphNode<MavenDependencyNode> node) {
@@ -147,7 +149,7 @@ public class FixVersionConflictPanel extends javax.swing.JPanel {
     static class FixDescription {
         boolean isSet = false;
         boolean isExclude = false;
-        ArtifactVersion version2Set = null;
+        @NullAllowed ArtifactVersion version2Set = null;
         Set<Artifact> exclusionTargets = null;
         Set<MavenDependencyNode> conflictParents = null;
     }
@@ -592,6 +594,7 @@ public class FixVersionConflictPanel extends javax.swing.JPanel {
             return false;
         }
 
+        @CheckForNull
         public Set<MavenDependencyNode> getConflictParents (Artifact art) {
             return targets2ConfPar.get(art);
         }

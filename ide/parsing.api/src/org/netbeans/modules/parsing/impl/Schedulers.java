@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.spi.Scheduler;
 import org.openide.util.Lookup;
 import org.openide.util.LookupEvent;
@@ -37,17 +38,17 @@ import org.openide.util.WeakListeners;
 public class Schedulers {
 
     //@GuardedBy("Schedulers.class")
-    private Collection<? extends Scheduler> taskSchedulers;
+    @NullAllowed private Collection<? extends Scheduler> taskSchedulers;
     //@GuardedBy("Scheduler.class")
-    private Lookup.Result<Scheduler> result;
+    @NullAllowed private Lookup.Result<Scheduler> result;
     //@GuardedBy("Scheduler.class")
-    private LookupListener listener;
+    @NullAllowed private LookupListener listener;
     
-    private Lookup lookup;
+    @NullAllowed private Lookup lookup;
     
     private static final Schedulers INSTANCE = new Schedulers(null);
     
-    private Schedulers(Lookup lookup) {
+    private Schedulers(@NullAllowed Lookup lookup) {
         this.lookup = lookup;
     }
     

@@ -25,6 +25,7 @@ import javax.swing.JComponent;
 import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.UiUtils;
 import org.netbeans.modules.php.api.validation.ValidationResult;
 import org.netbeans.modules.php.atoum.options.AtoumOptions;
@@ -48,7 +49,7 @@ public class AtoumOptionsPanelController extends OptionsPanelController implemen
     private final PropertyChangeSupport propertyChangeSupport = new PropertyChangeSupport(this);
 
     // @GuardedBy("EDT")
-    private AtoumOptionsPanel atoumOptionsPanel = null;
+    @NullAllowed private AtoumOptionsPanel atoumOptionsPanel = null;
     private volatile boolean changed = false;
     private boolean firstOpening = true;
 

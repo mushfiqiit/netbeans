@@ -26,6 +26,7 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.WeakHashMap;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.html.editor.api.gsf.HtmlParserResult;
 import org.netbeans.modules.html.editor.lib.api.elements.Attribute;
 import org.netbeans.modules.html.editor.lib.api.elements.AttributeFilter;
@@ -65,7 +66,7 @@ public class AngularModel {
     private Map<OpenTag, Collection<Attribute>> elements2ngAttributes = new HashMap<>();
     
     private EnumMap<DirectiveConvention, Integer> directiveConventionOccurrenceCount = new EnumMap<>(DirectiveConvention.class);
-    private DirectiveConvention mostUsedConvention;
+    @NullAllowed private DirectiveConvention mostUsedConvention;
     
     /**
      * All ng attributes.

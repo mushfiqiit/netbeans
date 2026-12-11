@@ -31,7 +31,9 @@ import org.apache.maven.artifact.handler.DefaultArtifactHandler;
 import org.apache.maven.artifact.repository.ArtifactRepository;
 import org.apache.maven.model.Model;
 import org.apache.maven.model.building.ModelBuildingException;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.modules.maven.api.Constants;
 import org.netbeans.modules.maven.embedder.EmbedderFactory;
@@ -64,7 +66,7 @@ public class POMInheritancePanel extends javax.swing.JPanel implements ExplorerM
     private final transient ExplorerManager explorerManager = new ExplorerManager();
     
     private final BeanTreeView treeView;
-    private DataObject current;
+    @NullAllowed private DataObject current;
     private final FileChangeAdapter adapter = new FileChangeAdapter(){
             @Override
             public void fileChanged(FileEvent fe) {
@@ -217,6 +219,7 @@ public class POMInheritancePanel extends javax.swing.JPanel implements ExplorerM
             return true;
         }
         
+        @CheckForNull
         protected @Override Node createNodeForKey(Model mdl) {
             File fl = mdl.getPomFile();
             String version = mdl.getVersion();

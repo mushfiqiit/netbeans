@@ -27,6 +27,8 @@ import java.util.HashMap;
 import java.util.Map;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.java.preprocessorbridge.spi.JavaFileFilterImplementation;
@@ -45,7 +47,7 @@ final class JavaFileFilterListener implements ChangeListener {
 
     private static final String ATTR_FILTER_CFG = "filterCfg";  //NOI18N
 
-    private static JavaFileFilterListener instance;
+    @NullAllowed private static JavaFileFilterListener instance;
 
     private final Map<URL, JavaFileFilterImplementation> listensOn = Collections.synchronizedMap(new HashMap<URL, JavaFileFilterImplementation>());
 
@@ -76,6 +78,7 @@ final class JavaFileFilterListener implements ChangeListener {
         return result;
     }
 
+    @CheckForNull
     JavaFileFilterImplementation stopListeningOn (final URL rootURL) {
         assert rootURL != null;
         final JavaFileFilterImplementation filter = listensOn.remove(rootURL);

@@ -75,6 +75,8 @@ import java.util.stream.Collectors;
 import javax.tools.Diagnostic;
 import javax.tools.DiagnosticListener;
 import javax.tools.JavaFileObject;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.JavaParserResultTask;
@@ -110,7 +112,7 @@ public class VanillaPartialReparser implements PartialReparser {
 
     private final Field lazyDocCommentsTable;
     private final Field parserDocComments;
-    private final Method lineMapBuild;
+    @NullAllowed private final Method lineMapBuild;
     private final boolean allowPartialReparse;
 
     @SuppressWarnings("LocalVariableHidesMemberVariable")
@@ -314,6 +316,7 @@ public class VanillaPartialReparser implements PartialReparser {
         return true;
     }
 
+    @CheckForNull
     public JCTree.JCBlock reparseMethodBody(Context ctx, CompilationUnitTree topLevel, MethodTree methodToReparse, String newBodyText,
             final Map<JCTree, Object> docComments) throws IllegalArgumentException, IllegalAccessException {
         int startPos = ((JCTree.JCBlock)methodToReparse.getBody()).pos;

@@ -30,6 +30,7 @@ import javax.swing.AbstractAction;
 import javax.swing.Action;
 import javax.swing.JButton;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.spi.debugger.ui.BreakpointType;
 import org.netbeans.spi.debugger.ui.Controller;
@@ -48,7 +49,7 @@ import org.openide.util.NbBundle;
  */
 public class AddBreakpointAction extends AbstractAction {
 
-    private static WeakReference<AddBreakpointDialogManager> abdmRef;
+    @NullAllowed private static WeakReference<AddBreakpointDialogManager> abdmRef;
 
     
     public AddBreakpointAction () {
@@ -61,7 +62,7 @@ public class AddBreakpointAction extends AbstractAction {
         );
     }
 
-    public void actionPerformed (ActionEvent e) {
+    public void actionPerformed (@NullAllowed ActionEvent e) {
         DebuggerManager dm = DebuggerManager.getDebuggerManager ();
             
         if (dm.lookup (null, BreakpointType.class).size () == 0) 
@@ -88,13 +89,13 @@ public class AddBreakpointAction extends AbstractAction {
 
         /** true if ok was pressed */
         private boolean okPressed;
-        private Dialog dialog;
+        @NullAllowed private Dialog dialog;
         private AddBreakpointPanel panel;
-        private DialogDescriptor descriptor;
+        @NullAllowed private DialogDescriptor descriptor;
         private NotificationLineSupport notificationSupport;
-        private Controller controller;
+        @NullAllowed private Controller controller;
         private JButton bOk;
-        private JButton bCancel;
+        @NullAllowed private JButton bCancel;
 
         /** Accessor for managed dialog instance */
         Dialog getDialog () {

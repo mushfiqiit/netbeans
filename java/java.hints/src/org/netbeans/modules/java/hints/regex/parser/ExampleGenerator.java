@@ -21,6 +21,7 @@ package org.netbeans.modules.java.hints.regex.parser;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.hints.regex.parser.RegexConstructs.*;
 
 /**
@@ -29,12 +30,12 @@ import org.netbeans.modules.java.hints.regex.parser.RegexConstructs.*;
  */
 public class ExampleGenerator {
 
-    private final RegEx regEx;
+    @NullAllowed private final RegEx regEx;
     private Random rnd;
 
     private boolean DOT_ALL = false;
 
-    public ExampleGenerator(RegEx regEx) {
+    public ExampleGenerator(@NullAllowed RegEx regEx) {
         this.rnd = new Random();
         this.regEx = regEx;
     }
@@ -56,7 +57,7 @@ public class ExampleGenerator {
         return result;
     }
 
-    private void buildExample(RegEx regex, StringBuilder sb) {
+    private void buildExample(@NullAllowed RegEx regex, StringBuilder sb) {
 
         if (regex instanceof Blank) {
             return;

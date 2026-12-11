@@ -25,6 +25,7 @@ import java.util.HashSet;
 import java.util.Set;
 import javax.lang.model.element.*;
 import javax.lang.model.type.TypeKind;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.java.hints.Hint;
 import org.netbeans.spi.java.hints.TriggerPattern;
 import org.netbeans.spi.java.hints.HintContext;
@@ -39,6 +40,7 @@ import org.openide.util.NbBundle;
 @Hint(displayName = "#DN_org.netbeans.modules.java.hints.bugs.CheckReturnValueHint", description = "#DESC_org.netbeans.modules.java.hints.bugs.CheckReturnValueHint", category="bugs", suppressWarnings="ResultOfMethodCallIgnored")
 public class CheckReturnValueHint {
 
+    @CheckForNull
     @TriggerPattern("$method($params$);")
     public static ErrorDescription hint(HintContext ctx) {
         Element invoked = ctx.getInfo().getTrees().getElement(new TreePath(ctx.getPath(), ((ExpressionStatementTree) ctx.getPath().getLeaf()).getExpression()));

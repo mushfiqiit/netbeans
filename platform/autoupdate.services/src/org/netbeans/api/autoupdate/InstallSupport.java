@@ -19,6 +19,8 @@
 
 package org.netbeans.api.autoupdate;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.OperationSupport.Restarter;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.modules.autoupdate.services.InstallSupportImpl;
@@ -69,6 +71,7 @@ public final class InstallSupport {
      * @throws org.netbeans.api.autoupdate.OperationException
      * @deprecated Use {@link #doDownload(ProgressHandle, Boolean, boolean)} instead.
      */
+    @CheckForNull
     @Deprecated
     public Validator doDownload(ProgressHandle progress/*or null*/, boolean isGlobal) throws OperationException {
         if (impl.doDownload (progress, isGlobal ? Boolean.TRUE : null, false)) {
@@ -88,7 +91,7 @@ public final class InstallSupport {
      * @throws org.netbeans.api.autoupdate.OperationException
      * @since 1.33
      */
-    public Validator doDownload(ProgressHandle progress/*or null*/, Boolean isGlobal/*or null*/, boolean useUserdirAsFallback) throws OperationException {
+    public Validator doDownload(ProgressHandle progress/*or null*/, @NullAllowed Boolean isGlobal/*or null*/, boolean useUserdirAsFallback) throws OperationException {
         if (impl.doDownload (progress, isGlobal, useUserdirAsFallback)) {
             return new Validator ();
         } else {
@@ -104,7 +107,7 @@ public final class InstallSupport {
      * @throws org.netbeans.api.autoupdate.OperationException
      * @see #doDownload
      */
-    public Installer doValidate(Validator validator, ProgressHandle progress/*or null*/) throws OperationException {
+    public Installer doValidate(Validator validator, @NullAllowed ProgressHandle progress/*or null*/) throws OperationException {
         if (impl.doValidate (validator, progress)) {
             return new Installer ();
         } else {
@@ -120,6 +123,7 @@ public final class InstallSupport {
      * @throws org.netbeans.api.autoupdate.OperationException
      * @see #doValidate
      */
+    @CheckForNull
     public Restarter doInstall(Installer installer ,ProgressHandle progress/*or null*/) throws OperationException {
         Boolean restart = impl.doInstall (installer, progress, false);
         if (restart == null /*was problem*/ || ! restart.booleanValue ()) {
@@ -148,7 +152,7 @@ public final class InstallSupport {
      * @throws org.netbeans.api.autoupdate.OperationException
      * @see OperationException
      */
-    public void doRestart(Restarter restarter,ProgressHandle progress/*or null*/) throws OperationException {
+    public void doRestart(Restarter restarter,@NullAllowed ProgressHandle progress/*or null*/) throws OperationException {
         impl.doRestart (restarter, progress);
     }
 
@@ -170,6 +174,7 @@ public final class InstallSupport {
      * @return content of UpdateElement's certificate
      * @see #doValidate
      */
+    @CheckForNull
     public String getCertificate(Installer validator, UpdateElement uElement) {
         return impl.getCertificate (validator, uElement);
     }

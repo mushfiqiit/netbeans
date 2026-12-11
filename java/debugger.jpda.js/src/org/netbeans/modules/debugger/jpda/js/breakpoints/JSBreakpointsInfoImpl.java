@@ -23,6 +23,8 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.DebuggerManagerAdapter;
 import org.netbeans.api.debugger.Session;
@@ -83,7 +85,7 @@ public class JSBreakpointsInfoImpl implements JSBreakpointsInfo {
     
     private class SessionActiveListener extends DebuggerManagerAdapter {
         
-        private JPDADebugger currentDebugger;
+        @NullAllowed private JPDADebugger currentDebugger;
         
         public SessionActiveListener() {
             currentDebugger = getCurrentDebugger();
@@ -114,6 +116,7 @@ public class JSBreakpointsInfoImpl implements JSBreakpointsInfo {
             }
         }
         
+        @CheckForNull
         private JPDADebugger getCurrentDebugger() {
             Session s = DebuggerManager.getDebuggerManager().getCurrentSession();
             if (s != null) {

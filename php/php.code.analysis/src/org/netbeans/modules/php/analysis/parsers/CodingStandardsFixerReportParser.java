@@ -32,6 +32,7 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.analysis.results.Result;
 import org.netbeans.modules.php.api.util.FileUtils;
 import org.netbeans.modules.php.api.util.StringUtils;
@@ -50,10 +51,10 @@ public final class CodingStandardsFixerReportParser extends DefaultHandler {
     private final List<Result> results = new ArrayList<>();
     private final XMLReader xmlReader;
 
-    private Result currentResult = null;
-    private String currentFile = null;
+    @NullAllowed private Result currentResult = null;
+    @NullAllowed private String currentFile = null;
     private final List<String> appliedFixers = new ArrayList<>();
-    private StringBuilder description = null;
+    @NullAllowed private StringBuilder description = null;
     private final FileObject root;
 
     private CodingStandardsFixerReportParser(FileObject root) throws SAXException {
@@ -149,6 +150,7 @@ public final class CodingStandardsFixerReportParser extends DefaultHandler {
         return String.format("<pre>%s</pre>", replaced); // NOI18N
     }
 
+    @CheckForNull
     private String getCurrentFile(String fileName) {
         if (root.isFolder()) {
             FileObject current = root.getFileObject(fileName);

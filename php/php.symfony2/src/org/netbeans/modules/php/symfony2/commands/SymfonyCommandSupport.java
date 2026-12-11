@@ -22,6 +22,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.spi.framework.commands.FrameworkCommand;
 import org.netbeans.modules.php.spi.framework.commands.FrameworkCommandSupport;
@@ -57,11 +58,13 @@ public final class SymfonyCommandSupport extends FrameworkCommandSupport {
         }
     }
 
+    @CheckForNull
     @Override
     protected String getOptionsPath() {
         return null;
     }
 
+    @CheckForNull
     @Override
     protected File getPluginsDirectory() {
         FileObject sourceDirectory = phpModule.getSourceDirectory();
@@ -76,6 +79,7 @@ public final class SymfonyCommandSupport extends FrameworkCommandSupport {
         return null;
     }
 
+    @CheckForNull
     @Override
     protected List<FrameworkCommand> getFrameworkCommandsInternal() {
         SymfonyScript console = SymfonyScript.forPhpModule(phpModule, true);

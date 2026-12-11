@@ -18,6 +18,7 @@
  */
 package org.openide.awt;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.RequestProcessor;
 import org.openide.util.Utilities;
 
@@ -46,8 +47,8 @@ import javax.swing.SwingUtilities;
 public class JPopupMenuUtils {
     private static boolean problemTested = false;
     private static boolean problem = false;
-    private static RequestProcessor reqProc;
-    private static RequestProcessor.Task task;
+    @NullAllowed private static RequestProcessor reqProc;
+    @NullAllowed private static RequestProcessor.Task task;
 //    private static final boolean NO_POPUP_PLACEMENT_HACK = Boolean.getBoolean("netbeans.popup.no_hack"); // NOI18N
 
     /*

@@ -28,6 +28,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Pattern;
 import java.util.regex.Matcher;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.fold.Fold;
 import org.netbeans.api.editor.fold.FoldHierarchy;
 import org.netbeans.api.editor.fold.FoldType;
@@ -58,7 +60,7 @@ final class CustomFoldManager implements FoldManager, Runnable {
     private org.netbeans.editor.GapObjectArray markArray = new org.netbeans.editor.GapObjectArray();
     private int minUpdateMarkOffset = Integer.MAX_VALUE;
     private int maxUpdateMarkOffset = -1;
-    private List removedFoldList;
+    @NullAllowed private List removedFoldList;
     private HashMap customFoldId = new HashMap();
 
     private static final RequestProcessor RP = new RequestProcessor(CustomFoldManager.class.getName(),
@@ -252,6 +254,7 @@ final class CustomFoldManager implements FoldManager, Runnable {
         return low; // return higher index (e.g. for insert)
     }
     
+    @CheckForNull
     private List<FoldMarkInfo> getMarkList(TokenSequence seq) {
         List<FoldMarkInfo> markList = null;
         
@@ -454,6 +457,7 @@ final class CustomFoldManager implements FoldManager, Runnable {
             "(?:(?:\\s+id=\"(\\S*)\")?(?:\\s+defaultstate=\"(\\S*?)\")?(?:\\s+desc=\"([\\S \\t]*?)\")?(?:\\s+defaultstate=\"(\\S*?)\")?)" +
             "\\s*>)|(?:</\\s*editor-fold\\s*>)"); // NOI18N
 
+    @CheckForNull
     private FoldMarkInfo scanToken(Token token) throws BadLocationException {
         // ignore any token that is not comment
         if (token.id().primaryCategory() != null && token.id().primaryCategory().startsWith("comment")) { //NOI18N
@@ -488,15 +492,15 @@ final class CustomFoldManager implements FoldManager, Runnable {
         private boolean startMark;
         private Position pos;
         private int length;
-        private String id;
+        @NullAllowed private String id;
         private boolean collapsed;
         private String description;
 
         /** Matching pair mark used for fold construction */
-        private FoldMarkInfo pairMark;
+        @NullAllowed private FoldMarkInfo pairMark;
         
         /** Parent mark defining nesting in the mark hierarchy. */
-        private FoldMarkInfo parentMark;
+        @NullAllowed private FoldMarkInfo parentMark;
         
         /**
          * Fold that corresponds to this mark (if it's start mark).
@@ -508,7 +512,7 @@ final class CustomFoldManager implements FoldManager, Runnable {
         private boolean released;
         
         private FoldMarkInfo(boolean startMark, int offset,
-                             int length, String id, boolean collapsed, String description)
+                             int length, @NullAllowed String id, boolean collapsed, String description)
         throws BadLocationException {
 
             this.startMark = startMark;
@@ -519,6 +523,7 @@ final class CustomFoldManager implements FoldManager, Runnable {
             this.description = description;
         }
 
+        @CheckForNull
         public String getId() {
             return id;
         }
@@ -588,11 +593,11 @@ final class CustomFoldManager implements FoldManager, Runnable {
             return pairMark;
         }
         
-        private void setPairMark(FoldMarkInfo pairMark) {
+        private void setPairMark(@NullAllowed FoldMarkInfo pairMark) {
             this.pairMark = pairMark;
         }
 
-        public void setEndMark(FoldMarkInfo endMark, boolean forced,
+        public void setEndMark(@NullAllowed FoldMarkInfo endMark, boolean forced,
         FoldHierarchyTransaction transaction) {
             if (!isStartMark()) {
                 throw new IllegalStateException("Not start mark"); // NOI18N
@@ -617,11 +622,12 @@ final class CustomFoldManager implements FoldManager, Runnable {
             }
         }
         
+        @CheckForNull
         public FoldMarkInfo getParentMark() {
             return parentMark;
         }
         
-        public void setParentMark(FoldMarkInfo parentMark) {
+        public void setParentMark(@NullAllowed FoldMarkInfo parentMark) {
             this.parentMark = parentMark;
         }
         
@@ -639,6 +645,7 @@ final class CustomFoldManager implements FoldManager, Runnable {
             }
         }
 
+        @CheckForNull
         public Fold getFold() {
             if (isSolitaire()) {
                 return null;

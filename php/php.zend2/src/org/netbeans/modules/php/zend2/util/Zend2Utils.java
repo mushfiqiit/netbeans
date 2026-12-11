@@ -20,6 +20,7 @@ package org.netbeans.modules.php.zend2.util;
 
 import java.io.File;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.api.editor.PhpBaseElement;
 import org.netbeans.modules.php.api.editor.PhpClass;
 import org.netbeans.spi.project.support.ant.PropertyUtils;
@@ -67,6 +68,7 @@ public final class Zend2Utils {
         return VIEW_DIRECTORY.equals(parent.getName());
     }
 
+    @CheckForNull
     public static File getView(File controller, PhpBaseElement phpElement) {
         if (phpElement instanceof PhpClass.Method) {
             String namespace = getNamespaceFromController(controller);
@@ -80,6 +82,7 @@ public final class Zend2Utils {
         return null;
     }
 
+    @CheckForNull
     static String getViewName(String actionName) {
         if (!actionName.endsWith(CONTROLLER_METHOD_SUFFIX)) {
             return null;
@@ -97,6 +100,7 @@ public final class Zend2Utils {
                 && file.getParentFile().getName().equals(CONTROLLER_DIRECTORY);
     }
 
+    @CheckForNull
     public static File getController(File view) {
         String namespace = getNamespaceFromView(view);
         String controllerName = getControllerName(view);

@@ -42,6 +42,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.classpath.JavaClassPathConstants;
 import org.netbeans.api.java.platform.JavaPlatform;
@@ -86,18 +87,18 @@ public final class ClassPathProviderImpl implements ClassPathProvider {
     private final Object cpLock = new Object();
     private volatile ClassPath boot;
     private volatile ClassPath moduleBoot;
-    private volatile ClassPath source;
-    private volatile ClassPath compile;
-    private volatile ClassPath execute;
-    private volatile ClassPath processor;
-    private volatile ClassPath testSource;
-    private volatile ClassPath testCompile;
-    private volatile ClassPath testExecute;
-    private volatile ClassPath testProcessor;
-    private volatile ClassPath funcTestSource;
-    private volatile ClassPath funcTestCompile;
-    private volatile ClassPath funcTestExecute;
-    private volatile ClassPath funcTestProcessor;
+    @NullAllowed private volatile ClassPath source;
+    @NullAllowed private volatile ClassPath compile;
+    @NullAllowed private volatile ClassPath execute;
+    @NullAllowed private volatile ClassPath processor;
+    @NullAllowed private volatile ClassPath testSource;
+    @NullAllowed private volatile ClassPath testCompile;
+    @NullAllowed private volatile ClassPath testExecute;
+    @NullAllowed private volatile ClassPath testProcessor;
+    @NullAllowed private volatile ClassPath funcTestSource;
+    @NullAllowed private volatile ClassPath funcTestCompile;
+    @NullAllowed private volatile ClassPath funcTestExecute;
+    @NullAllowed private volatile ClassPath funcTestProcessor;
     private volatile Map<FileObject,ClassPath> extraCompilationUnitsCompile = null;
     private volatile Map<FileObject,ClassPath> extraCompilationUnitsExecute = null;
 
@@ -428,6 +429,7 @@ public final class ClassPathProviderImpl implements ClassPathProvider {
         return null;
     }
 
+    @CheckForNull
     private JavaPlatform findPlatformFor(String path) {
         final File locf = new File(path);
         for (JavaPlatform jp : JavaPlatformManager.getDefault().getInstalledPlatforms()) {
@@ -458,7 +460,7 @@ public final class ClassPathProviderImpl implements ClassPathProvider {
         return createPathFromProperty(Evaluator.CP);
     }
     
-    private void addPathFromProjectEvaluated(List<PathResourceImplementation> entries, String path) {
+    private void addPathFromProjectEvaluated(List<PathResourceImplementation> entries, @NullAllowed String path) {
         if (path != null) {
             for (String piece : PropertyUtils.tokenizePath(path)) {
                 URL url = FileUtil.urlForArchiveOrDir(project.getHelper().resolveFile(piece));
@@ -735,7 +737,7 @@ next:       for (PathResourceImplementation pri : resources) {
 
         private final PropertyChangeSupport listeners = new PropertyChangeSupport(this);
         private final NbModuleProject project;
-        private volatile List<? extends PathResourceImplementation> jfx;
+        @NullAllowed private volatile List<? extends PathResourceImplementation> jfx;
 
         FxPathImpl(@NonNull final NbModuleProject project) {
             Parameters.notNull("project", project); //NOI18N

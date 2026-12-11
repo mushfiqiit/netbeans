@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.visual.action;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.action.MoveProvider;
 import org.netbeans.api.visual.action.MoveStrategy;
 import org.netbeans.api.visual.action.WidgetAction;
@@ -34,10 +35,10 @@ public final class MoveAction extends WidgetAction.LockedAdapter {
     private MoveStrategy strategy;
     private MoveProvider provider;
 
-    private Widget movingWidget = null;
-    private Point dragSceneLocation = null;
-    private Point originalSceneLocation = null;
-    private Point initialMouseLocation = null;
+    @NullAllowed private Widget movingWidget = null;
+    @NullAllowed private Point dragSceneLocation = null;
+    @NullAllowed private Point originalSceneLocation = null;
+    @NullAllowed private Point initialMouseLocation = null;
 
     public MoveAction (MoveStrategy strategy, MoveProvider provider) {
         this.strategy = strategy;

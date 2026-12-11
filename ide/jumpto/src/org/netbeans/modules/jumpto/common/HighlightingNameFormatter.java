@@ -38,7 +38,7 @@ public class HighlightingNameFormatter {
     private static final String BOLD_FORMAT_PATTERN = "<b>%s</b>";    //NOI18N
     private static final String BASE_COLOR_FORMAT_PATTERN = "<font color=\"#%s\">%s</font>";    //NOI18N
     private final String formatPattern;
-    private final Pattern camelCasePattern;
+    @NullAllowed private final Pattern camelCasePattern;
 
     private HighlightingNameFormatter(
             @NonNull final String pattern,
@@ -140,7 +140,7 @@ public class HighlightingNameFormatter {
     }
 
     public static final class Builder {
-        private String camelCaseStart;
+        @NullAllowed private String camelCaseStart;
 
         private Builder() {}
 

@@ -23,6 +23,7 @@ import java.io.InputStream;
 import java.util.Collections;
 import java.util.List;
 import org.jdom2.Element;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.grammar.spi.AbstractSchemaBasedGrammar;
 import org.netbeans.modules.xml.api.model.GrammarEnvironment;
 import org.netbeans.modules.xml.api.model.GrammarResult;
@@ -47,7 +48,7 @@ public class MavenArchetypeGrammar extends AbstractSchemaBasedGrammar {
     
 
     @Override
-    protected List<GrammarResult> getDynamicCompletion(String path, HintContext hintCtx, Element lowestParent) {
+    protected List<GrammarResult> getDynamicCompletion(String path, HintContext hintCtx, @NullAllowed Element lowestParent) {
         return Collections.<GrammarResult>emptyList();
     }
     

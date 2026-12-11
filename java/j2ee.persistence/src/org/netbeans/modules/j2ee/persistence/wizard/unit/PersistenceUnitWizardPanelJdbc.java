@@ -27,6 +27,7 @@ import javax.swing.JLabel;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.db.explorer.ConnectionManager;
 import org.netbeans.api.db.explorer.DatabaseConnection;
 import org.netbeans.api.db.explorer.support.DatabaseExplorerUIs;
@@ -55,11 +56,11 @@ import org.openide.util.RequestProcessor;
 public class PersistenceUnitWizardPanelJdbc extends PersistenceUnitWizardPanel{
     private final RequestProcessor RP = new RequestProcessor(PersistenceUnitWizardPanelJdbc.class.getSimpleName(), 2);
 
-    public PersistenceUnitWizardPanelJdbc(Project project, ChangeListener changeListener,  boolean editName) {
+    public PersistenceUnitWizardPanelJdbc(Project project, @NullAllowed ChangeListener changeListener,  boolean editName) {
         this(project, changeListener, editName, TableGeneration.CREATE);
     }
     
-    public PersistenceUnitWizardPanelJdbc(final Project project, ChangeListener changeListener,
+    public PersistenceUnitWizardPanelJdbc(final Project project, @NullAllowed ChangeListener changeListener,
             boolean editName, TableGeneration tg) {
             
         super(project);
@@ -196,7 +197,7 @@ public class PersistenceUnitWizardPanelJdbc extends PersistenceUnitWizardPanel{
     }
     
     @Override
-    public void setErrorMessage(String msg) {
+    public void setErrorMessage(@NullAllowed String msg) {
         errorMessage.setText(msg);
         errorMessage.setVisible(msg!=null && msg.length()>0);
     }

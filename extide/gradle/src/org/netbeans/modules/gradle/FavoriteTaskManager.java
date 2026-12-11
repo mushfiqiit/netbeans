@@ -27,6 +27,8 @@ import java.util.Set;
 import java.util.TreeSet;
 import java.util.prefs.Preferences;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.gradle.api.GradleBaseProject;
 import org.netbeans.modules.gradle.api.GradleTask;
@@ -42,11 +44,11 @@ import org.openide.util.WeakListeners;
 @ProjectServiceProvider(service = FavoriteTaskManager.class, projectType = NbGradleProject.GRADLE_PROJECT_TYPE)
 public final class FavoriteTaskManager {
 
-    Set<GradleTask> favorites;
+    @NullAllowed Set<GradleTask> favorites;
 
     private static final String FAVORITE_TASKS_PROP = "favorite.tasks"; //NOI18N
 
-    ChangeSupport support;
+    @NullAllowed ChangeSupport support;
     PropertyChangeListener listener;
     private boolean loaded;
     final Project project;
@@ -132,6 +134,7 @@ public final class FavoriteTaskManager {
 
     }
 
+    @CheckForNull
     private Set<GradleTask> favorites() {
         if (!loaded) {
             updateFavorites(project);

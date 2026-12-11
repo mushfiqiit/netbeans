@@ -22,6 +22,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.lexer.JavaTokenId;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.lexer.Token;
@@ -51,6 +53,7 @@ public class CCParser {
         this.controller = controller;
     }
     
+    @CheckForNull
     public CC parseAnnotation(int offset) {
         int nnStart = findAnnotationStart(offset);
         if(nnStart == -1) {
@@ -297,18 +300,19 @@ public class CCParser {
     }
     
     public static class NNAttr {
-        private String name;
-        private Object value;
+        @NullAllowed private String name;
+        @NullAllowed private Object value;
         private int valueOffset;
         private boolean quoted;
         
-        NNAttr(String name, Object value, int valueOffset, boolean quoted) {
+        NNAttr(@NullAllowed String name, @NullAllowed Object value, int valueOffset, boolean quoted) {
             this.name = name;
             this.value = value;
             this.valueOffset = valueOffset;
             this.quoted = quoted;
         }
         
+        @CheckForNull
         public String getName() {
             return name;
         }
@@ -329,11 +333,11 @@ public class CCParser {
     
     public static class CC {
         
-        private String name;
+        @NullAllowed private String name;
         private List<NNAttr> attributes;
         private int startOffset, endOffset;
         
-        public CC(String name, List<NNAttr> attributes, int startOffset, int endOffset) {
+        public CC(@NullAllowed String name, List<NNAttr> attributes, int startOffset, int endOffset) {
             this.name = name;
             this.attributes = attributes;
             this.startOffset = startOffset;
@@ -356,6 +360,7 @@ public class CCParser {
             return map;
         }
         
+        @CheckForNull
         public NNAttr getAttributeForOffset(int offset) {
             NNAttr prevnn = null;
             for(NNAttr nnattr : getAttributesList()) {

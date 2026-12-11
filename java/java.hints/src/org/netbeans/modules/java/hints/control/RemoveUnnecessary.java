@@ -44,6 +44,8 @@ import com.sun.source.tree.TryTree;
 import com.sun.source.tree.TypeCastTree;
 import com.sun.source.tree.UnaryTree;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import java.util.ArrayList;
 import java.util.EnumSet;
@@ -93,19 +95,22 @@ import org.openide.util.NbBundle.Messages;
 })
 public class RemoveUnnecessary {
 
+    @CheckForNull
     @Hint(id="org.netbeans.modules.java.hints.RemoveUnnecessaryReturn", displayName = "#DN_org.netbeans.modules.java.hints.RemoveUnnecessaryReturn", description = "#DESC_org.netbeans.modules.java.hints.RemoveUnnecessaryReturn", category="general", suppressWarnings="UnnecessaryReturnStatement")
     @TriggerPattern("return $val$;")
     public static ErrorDescription unnecessaryReturn(HintContext ctx) {
         return unnecessaryReturnContinue(ctx, null, "UnnecessaryReturnStatement", true);
     }
     
+    @CheckForNull
     @Hint(displayName="#DN_RemoveUnnecessaryContinue", description="#DESC_RemoveUnnecessaryContinue", category="general", suppressWarnings="UnnecessaryContinue")
     @TriggerPattern("continue $val$;")
     public static ErrorDescription unnecessaryContinue(HintContext ctx) {
         return unnecessaryReturnContinue(ctx, ctx.getInfo().getTreeUtilities().getBreakContinueTargetTree(ctx.getPath()), "UnnecessaryContinueStatement", false);
     }
     
-    private static ErrorDescription unnecessaryReturnContinue(HintContext ctx, Tree targetLoop, String key, boolean isReturn) {
+    @CheckForNull
+    private static ErrorDescription unnecessaryReturnContinue(HintContext ctx, @NullAllowed Tree targetLoop, String key, boolean isReturn) {
         TreePath tp = ctx.getPath();
 
         OUTER: while (tp != null && !TreeUtilities.CLASS_TREE_KINDS.contains(tp.getLeaf().getKind())) {
@@ -293,6 +298,7 @@ public class RemoveUnnecessary {
             this.cinfo = cinfo;
         }
         
+        @CheckForNull
         private Object addExpressionStatement(ExpressionTree node, Object p) {
             if (mk != null) {
                 statements.add(mk.ExpressionStatement(node));
@@ -301,36 +307,43 @@ public class RemoveUnnecessary {
             return null;
         }
         
+        @CheckForNull
         @Override
         public Object visitLiteral(LiteralTree node, Object p) {
             return null;
         }
 
+        @CheckForNull
         @Override
         public Object visitIdentifier(IdentifierTree node, Object p) {
             return null;
         }
 
+        @CheckForNull
         @Override
         public Object visitMemberReference(MemberReferenceTree node, Object p) {
             return null;
         }
 
+        @CheckForNull
         @Override
         public Object visitMemberSelect(MemberSelectTree node, Object p) {
             return null;
         }
 
+        @CheckForNull
         @Override
         public Object visitInstanceOf(InstanceOfTree node, Object p) {
             return null;
         }
 
+        @CheckForNull
         @Override
         public Object visitLambdaExpression(LambdaExpressionTree node, Object p) {
             return null;
         }
 
+        @CheckForNull
         @Override
         public Object visitNewArray(NewArrayTree node, Object p) {
             return null;
@@ -341,6 +354,7 @@ public class RemoveUnnecessary {
             return scan(node.getExpression(), p);
         }
         
+        @CheckForNull
         public Object transformLogAndOr(BinaryTree node, Object p) {
             List<StatementTree> saveStats = this.statements;
             boolean saveRemove = this.remove;
@@ -383,6 +397,7 @@ public class RemoveUnnecessary {
             return null;
         }
 
+        @CheckForNull
         @Override
         public Object visitBinary(BinaryTree node, Object p) {
             switch (node.getKind()) {
@@ -395,27 +410,32 @@ public class RemoveUnnecessary {
             return null;
         }
 
+        @CheckForNull
         @Override
         public Object visitUnary(UnaryTree node, Object p) {
             scan(node.getExpression(), p);
             return null;
         }
 
+        @CheckForNull
         @Override
         public Object visitAssignment(AssignmentTree node, Object p) {
             return addExpressionStatement(node, p);
         }
 
+        @CheckForNull
         @Override
         public Object visitCompoundAssignment(CompoundAssignmentTree node, Object p) {
             return addExpressionStatement(node, p);
         }
 
+        @CheckForNull
         @Override
         public Object visitNewClass(NewClassTree node, Object p) {
             return addExpressionStatement(node, p);
         }
 
+        @CheckForNull
         @Override
         public Object visitMethodInvocation(MethodInvocationTree node, Object p) {
             return addExpressionStatement(node, p);
@@ -424,6 +444,7 @@ public class RemoveUnnecessary {
         /**
          * Conditional expression can be turned into an if-statement
          */
+        @CheckForNull
         @Override
         public Object visitConditionalExpression(ConditionalExpressionTree node, Object p) {
             List<StatementTree> saveStat = this.statements;
@@ -468,18 +489,21 @@ public class RemoveUnnecessary {
         }
     }
     
+    @CheckForNull
     @Hint(id="unnecessaryContinueLabel", displayName="#DN_RemoveUnnecessaryContinueLabel", description="#DESC_RemoveUnnecessaryContinueLabel", category="general", suppressWarnings="UnnecessaryLabelOnContinueStatement")
     @TriggerPattern("continue $val;")
     public static ErrorDescription unnecessaryContinueLabel(HintContext ctx) {
         return unnecessaryLabel(ctx, false);
     }
     
+    @CheckForNull
     @Hint(id="unnecessaryBreakLabel", displayName="#DN_RemoveUnnecessaryBreakLabel", description="#DESC_RemoveUnnecessaryBreakLabel", category="general", suppressWarnings="UnnecessaryLabelOnBreakStatement")
     @TriggerPattern("break $val;")
     public static ErrorDescription unnecessaryBreakLabel(HintContext ctx) {
         return unnecessaryLabel(ctx, true);
     }
     
+    @CheckForNull
     private static ErrorDescription unnecessaryLabel(HintContext ctx, boolean brk) {
         TreePath loop = ctx.getPath();
         

@@ -334,6 +334,7 @@ public final class TreeUtilities {
      *
      * @since 0.136
      */
+    @CheckForNull
     public TreePath getPathElementOfKind(Tree.Kind kind, TreePath path) {
         return getPathElementOfKind(EnumSet.of(kind), path);
     }
@@ -348,6 +349,7 @@ public final class TreeUtilities {
      *
      * @since 0.136
      */
+    @CheckForNull
     public TreePath getPathElementOfKind(Set<Tree.Kind> kinds, TreePath path) {
         while (path != null) {
             if (kinds.contains(path.getLeaf().getKind())) {
@@ -685,7 +687,7 @@ public final class TreeUtilities {
      * @param scope in which simple names should be resolved
      * @return parsed {@link TypeMirror} or null if the given specification cannot be parsed
      */
-    public TypeMirror parseType(String expr, TypeElement scope) {
+    public TypeMirror parseType(String expr, @NullAllowed TypeElement scope) {
         Enter enter = Enter.instance(info.impl.getJavacTask().getContext());
         com.sun.tools.javac.tree.TreeMaker jcMaker = com.sun.tools.javac.tree.TreeMaker.instance(info.impl.getJavacTask().getContext());
         int oldPos = jcMaker.pos;        
@@ -736,11 +738,11 @@ public final class TreeUtilities {
      * @param sourcePositions return value - new SourcePositions for the new tree
      * @return parsed {@link StatementTree} or null?
      */
-    public StatementTree parseStatement(String stmt, SourcePositions[] sourcePositions) {
+    public StatementTree parseStatement(String stmt, @NullAllowed SourcePositions[] sourcePositions) {
         return parseStatementImpl(info.impl.getJavacTask(), stmt, sourcePositions);
     }
 
-    private static StatementTree parseStatementImpl(JavacTaskImpl task, String stmt, SourcePositions[] sourcePositions) {
+    private static StatementTree parseStatementImpl(JavacTaskImpl task, String stmt, @NullAllowed SourcePositions[] sourcePositions) {
         return doParse(task, stmt, sourcePositions, 0, Parser::parseStatement);
     }
 
@@ -750,7 +752,7 @@ public final class TreeUtilities {
      * @param sourcePositions return value - new SourcePositions for the new tree
      * @return parsed {@link ExpressionTree} or null?
      */
-    public ExpressionTree parseExpression(String expr, SourcePositions[] sourcePositions) {
+    public ExpressionTree parseExpression(String expr, @NullAllowed SourcePositions[] sourcePositions) {
         return doParse(expr, sourcePositions, 0, Parser::parseExpression);
     }
     
@@ -783,11 +785,11 @@ public final class TreeUtilities {
      * @param sourcePositions return value - new SourcePositions for the new tree
      * @return parsed {@link T} or null?
      */
-    private <T extends Tree> T doParse(String text, SourcePositions[] sourcePositions, int offset, Function<Parser, T> actualParse) {
+    private <T extends Tree> T doParse(String text, @NullAllowed SourcePositions[] sourcePositions, int offset, Function<Parser, T> actualParse) {
         return doParse(info.impl.getJavacTask(), text, sourcePositions, offset, actualParse);
     }
 
-    private static <T extends Tree> T doParse(JavacTaskImpl task, String text, SourcePositions[] sourcePositions, int offset, Function<Parser, T> actualParse) {
+    private static <T extends Tree> T doParse(JavacTaskImpl task, String text, @NullAllowed SourcePositions[] sourcePositions, int offset, Function<Parser, T> actualParse) {
         if (text == null || (sourcePositions != null && sourcePositions.length != 1))
             throw new IllegalArgumentException();
         //use a working init order:
@@ -1096,7 +1098,7 @@ public final class TreeUtilities {
      * @deprecated since 0.111, {@link Trees#isAccessible(Scope, Element, DeclaredType)} should be used instead.
      */
     @Deprecated
-    public boolean isAccessible(Scope scope, Element member, TypeMirror type) {
+    public boolean isAccessible(Scope scope, Element member, @NullAllowed TypeMirror type) {
         return type instanceof DeclaredType ? info.getTrees().isAccessible(scope, member, (DeclaredType)type) : false;
     }
     
@@ -1108,7 +1110,7 @@ public final class TreeUtilities {
     
     /**Returns uncaught exceptions inside the given tree path.
      */
-    public Set<TypeMirror> getUncaughtExceptions(TreePath path) {
+    public Set<TypeMirror> getUncaughtExceptions(@NullAllowed TreePath path) {
         Set<TypeMirror> set = new UnrelatedTypeMirrorSet(info.getTypes());
         new UncaughtExceptionsVisitor(info).scan(path, set);
         return set;
@@ -1165,6 +1167,7 @@ public final class TreeUtilities {
      * @return the span of the body, or null if cannot be found
      * @since 0.127
      */
+    @CheckForNull
     public int[] findBodySpan(ClassTree clazz) {
         JCTree jcTree = (JCTree) clazz;
         int pos = jcTree.pos;
@@ -1358,6 +1361,7 @@ public final class TreeUtilities {
      * @return the span of the name, or null if cannot be found
      * @since 0.25
      */
+    @CheckForNull
     public int[] findNameSpan(MemberSelectTree mst) {
         return findNameSpan(mst.getIdentifier().toString(), mst, SPAN_COMMENT_TOKENS, Set.of());
     }
@@ -1371,6 +1375,7 @@ public final class TreeUtilities {
      * @return the span of the name, or null if cannot be found
      * @since 0.124
      */
+    @CheckForNull
     public int[] findNameSpan(MemberReferenceTree mst) {
         return findNameSpan(mst.getName().toString(), mst, SPAN_COMMENT_TOKENS, Set.of());
     }
@@ -1385,6 +1390,7 @@ public final class TreeUtilities {
      * @return the span of the name, or null if cannot be found
      * @since 0.124
      */
+    @CheckForNull
     public int[] findNameSpan(DocCommentTree docTree, ReferenceTree ref) {
         Name name = ((DCReference) ref).memberName;
         if (name == null || !SourceVersion.isIdentifier(name)) {
@@ -1433,6 +1439,7 @@ public final class TreeUtilities {
         return findNameSpan(name, tree, Set.of(), Set.of());
     }
 
+    @CheckForNull
     @SuppressWarnings("NestedAssignment")
     private int[] findNameSpan(String name, Tree tree, Set<JavaTokenId> allowedTokens, Set<String> allowedIdentifiers) {
         if (!SourceVersion.isIdentifier(name)) {
@@ -1553,6 +1560,7 @@ public final class TreeUtilities {
      *         is not in the {@link Phase#RESOLVED} phase.
      * @since 0.16
      */
+    @CheckForNull
     public StatementTree getBreakContinueTarget(TreePath breakOrContinue) throws IllegalArgumentException {
         if (info.getPhase().compareTo(Phase.RESOLVED) < 0)
             throw new IllegalArgumentException("Not in correct Phase. Required: Phase.RESOLVED, got: Phase." + info.getPhase().toString());
@@ -1736,7 +1744,7 @@ public final class TreeUtilities {
         return translate(original, original2Translated, new NoImports(info), null);
     }
     
-    @NonNull Tree translate(final @NonNull Tree original, final @NonNull Map<? extends Tree, ? extends Tree> original2Translated, ImportAnalysis2 ia, Map<Tree, Object> tree2Tag) {
+    @NonNull Tree translate(final @NonNull Tree original, final @NonNull Map<? extends Tree, ? extends Tree> original2Translated, ImportAnalysis2 ia, @NullAllowed Map<Tree, Object> tree2Tag) {
         ImmutableTreeTranslator itt = new ImmutableTreeTranslator(info instanceof WorkingCopy ? (WorkingCopy)info : null) {
             private @NonNull Map<Tree, Tree> map = new HashMap<Tree, Tree>(original2Translated);
             @Override
@@ -1787,11 +1795,11 @@ public final class TreeUtilities {
         return translate(original, original2Translated, new NoImports(info), null);
     }
     
-    @NonNull DocTree translate(final @NonNull DocTree original, final @NonNull Map<? extends DocTree, ? extends DocTree> original2Translated, ImportAnalysis2 ia, Map<Tree, Object> tree2Tag) {
+    @NonNull DocTree translate(final @NonNull DocTree original, final @NonNull Map<? extends DocTree, ? extends DocTree> original2Translated, ImportAnalysis2 ia, @NullAllowed Map<Tree, Object> tree2Tag) {
         ImmutableDocTreeTranslator itt = new ImmutableDocTreeTranslator(info instanceof WorkingCopy ? (WorkingCopy)info : null) {
             private @NonNull Map<DocTree, DocTree> map = new HashMap<DocTree, DocTree>(original2Translated);
             @Override
-            public DocTree translate(DocTree tree) {
+            public DocTree translate(@NullAllowed DocTree tree) {
                 DocTree translated = map.remove(tree);
 
                 if (translated != null) {
@@ -1825,7 +1833,7 @@ public final class TreeUtilities {
         public void classLeft() {}
 
         @Override
-        public ExpressionTree resolveImport(MemberSelectTree orig, Element element) {
+        public ExpressionTree resolveImport(MemberSelectTree orig, @NullAllowed Element element) {
             return orig;
         }
 
@@ -1842,7 +1850,7 @@ public final class TreeUtilities {
         }
 
         @Override
-        public void setPackage(ExpressionTree packageNameTree) {}
+        public void setPackage(@NullAllowed ExpressionTree packageNameTree) {}
 
     }
     

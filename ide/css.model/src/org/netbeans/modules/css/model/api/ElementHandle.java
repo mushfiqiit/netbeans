@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.css.model.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 /**
  * Acts as a handle for {@link Element}s objects from {@link Model}.
  * Can be later resolved back to {@link Element}.
@@ -33,6 +35,7 @@ public interface ElementHandle {
      * @return instance of {@link Element} or null if no corresponding element
      * can be found in the given model.
      */
+    @CheckForNull
     public Element resolve(Model model);
     
 }

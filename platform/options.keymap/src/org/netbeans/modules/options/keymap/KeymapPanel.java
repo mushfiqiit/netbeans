@@ -54,6 +54,8 @@ import javax.swing.event.RowSorterEvent;
 import javax.swing.event.TableModelEvent;
 import javax.swing.table.TableColumn;
 import javax.swing.table.TableModel;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.options.OptionsDisplayer;
 import org.netbeans.core.options.keymap.api.ShortcutAction;
 import org.netbeans.spi.options.OptionsPanelController;
@@ -85,7 +87,7 @@ public class KeymapPanel extends javax.swing.JPanel implements ActionListener, P
     private boolean ignoreActionEvents;
     
     //search fields
-    private Popup searchPopup;
+    @NullAllowed private Popup searchPopup;
     private SpecialkeyPanel specialkeyList;
 
 
@@ -226,7 +228,7 @@ public class KeymapPanel extends javax.swing.JPanel implements ActionListener, P
             }
         }
         
-        private String selectedActionId;
+        @NullAllowed private String selectedActionId;
 
         @Override
         public void valueChanged(ListSelectionEvent e) {
@@ -247,7 +249,7 @@ public class KeymapPanel extends javax.swing.JPanel implements ActionListener, P
             restoreSelection(aid, colIndex);
         }
         
-        private void restoreSelection(String id, int colIndex) {
+        private void restoreSelection(@NullAllowed String id, int colIndex) {
             if (id == null) {
                 clearSelection();
                 return;
@@ -262,6 +264,7 @@ public class KeymapPanel extends javax.swing.JPanel implements ActionListener, P
             }
         }
         
+        @CheckForNull
         private String getActionId(int modelIndex) {
             if (modelIndex >= 0 && modelIndex < getModel().getRowCount()) {
                 ActionHolder h = (ActionHolder)getModel().getValueAt(modelIndex, 0);
@@ -659,6 +662,7 @@ public class KeymapPanel extends javax.swing.JPanel implements ActionListener, P
     // End of variables declaration//GEN-END:variables
 
 
+    @CheckForNull
     @Override
     public Popup getPopup() {
         return searchPopup;

@@ -31,6 +31,8 @@ import org.apache.maven.model.InputLocation;
 import org.apache.maven.model.InputSource;
 import org.apache.maven.project.MavenProject;
 import org.codehaus.plexus.component.configurator.expression.ExpressionEvaluationException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.editor.mimelookup.MimeRegistrations;
 import org.netbeans.api.lexer.Token;
@@ -85,6 +87,7 @@ public class HyperlinkProviderImpl implements HyperlinkProviderExt {
         return hyperLinkInfo.isHyperlinkPoint();
     }
 
+    @CheckForNull
     @Override
     public int[] getHyperlinkSpan(final Document doc, final int offset, HyperlinkType type) {
         final PomHyperlinkInfo hyperLinkInfo = new PomHyperlinkInfo(doc, offset);
@@ -159,6 +162,7 @@ public class HyperlinkProviderImpl implements HyperlinkProviderExt {
         }
     }
 
+    @CheckForNull
     private Tuple findProperty(String textToken, int tokenOffset, int currentOffset) {
         if (textToken == null) {
             return null;
@@ -184,6 +188,7 @@ public class HyperlinkProviderImpl implements HyperlinkProviderExt {
         return null;
     }
 
+    @CheckForNull
     private FileObject getProjectDir(Document doc) {
         DataObject dObject = NbEditorUtilities.getDataObject(doc);
         if (dObject != null) {
@@ -192,6 +197,7 @@ public class HyperlinkProviderImpl implements HyperlinkProviderExt {
         return null;
     }
 
+    @CheckForNull
     private NbMavenProject getNbMavenProject(Document doc) {
         Project prj = getProject(doc);
         if (prj != null) {
@@ -200,6 +206,7 @@ public class HyperlinkProviderImpl implements HyperlinkProviderExt {
         return null;
     }
 
+    @CheckForNull
     private Project getProject(Document doc) {
         DataObject dobj = NbEditorUtilities.getDataObject(doc);
         if (dobj != null) {
@@ -255,7 +262,7 @@ public class HyperlinkProviderImpl implements HyperlinkProviderExt {
 
         final Document doc;
         final int documentOffset;
-        final FileObject projectFileObject;
+        @NullAllowed final FileObject projectFileObject;
         boolean isText;
         int ftokenOff;
         String ftext;
@@ -263,7 +270,7 @@ public class HyperlinkProviderImpl implements HyperlinkProviderExt {
         String artifactId;
         String groupId;
         String version;
-        String type;
+        @NullAllowed String type;
 
         public PomHyperlinkInfo(Document doc, int documentOffset) {
             this.doc = doc;
@@ -278,6 +285,7 @@ public class HyperlinkProviderImpl implements HyperlinkProviderExt {
                     ftext.startsWith("https://")); //NOI18N;
         }
 
+        @CheckForNull
         private FileObject getFileSystemLinkObject() {
             FileObject fo = getProjectDir(doc);
             if (fo != null && ftext != null) {
@@ -408,6 +416,7 @@ public class HyperlinkProviderImpl implements HyperlinkProviderExt {
             }
         }
 
+        @CheckForNull
         String[] getTooltipText() {
             if (isText) {
                 //we are in element text
@@ -439,6 +448,7 @@ public class HyperlinkProviderImpl implements HyperlinkProviderExt {
             return null;
         }
 
+        @CheckForNull
         String getMavenArtifactAbsolutePomPath() {
             if (!isMavenDependency()) {
                 return null;
@@ -453,6 +463,7 @@ public class HyperlinkProviderImpl implements HyperlinkProviderExt {
             }
         }
 
+        @CheckForNull
         private int[] getHyperLinkSpan() {
             if (isText) {
                 //we are in element text

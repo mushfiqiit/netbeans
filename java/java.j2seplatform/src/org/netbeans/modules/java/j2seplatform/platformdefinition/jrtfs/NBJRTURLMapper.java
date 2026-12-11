@@ -25,6 +25,7 @@ import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileSystem;
 import org.openide.filesystems.URLMapper;
@@ -42,6 +43,7 @@ public class NBJRTURLMapper extends URLMapper {
 
     private static final Logger LOG = Logger.getLogger(NBJRTURLMapper.class.getName());
 
+    @CheckForNull
     @Override
     public URL getURL(FileObject fo, int type) {
         if (type == NETWORK)

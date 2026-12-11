@@ -22,6 +22,8 @@
 
 package org.netbeans.modules.jumpto.file;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.jumpto.common.CurrentSearch;
 import java.awt.Dialog;
 import java.awt.Dimension;
@@ -114,15 +116,15 @@ public class FileSearchAction extends AbstractAction implements FileSearchPanel.
     //@GuardedBy("this")
     private FileComarator itemsComparator;
     //@GuardedBy("this")
-    private Worker[] running;
+    @NullAllowed private Worker[] running;
     //@GuardedBy("this")
-    private RequestProcessor.Task[] scheduledTasks;
+    @NullAllowed private RequestProcessor.Task[] scheduledTasks;
     //@GuardedBy("this")
     private Request slidingTaskData;
-    private Dialog dialog;
-    private JButton openBtn;
+    @NullAllowed private Dialog dialog;
+    @NullAllowed private JButton openBtn;
     private FileSearchPanel panel;
-    private Dimension initialDimension;
+    @NullAllowed private Dimension initialDimension;
 
     public FileSearchAction() {
         super( NbBundle.getMessage(FileSearchAction.class, "CTL_FileSearchAction") );
@@ -173,7 +175,7 @@ public class FileSearchAction extends AbstractAction implements FileSearchPanel.
 
 
     @Override
-    public boolean setListModel(final FileSearchPanel panel, String text ) {
+    public boolean setListModel(final FileSearchPanel panel, @NullAllowed String text ) {
         enableOK(false);
 
         cancel();
@@ -309,6 +311,7 @@ public class FileSearchAction extends AbstractAction implements FileSearchPanel.
         }
     }
 
+    @CheckForNull
     private static String getSearchScope(final FileSearchPanel panel) {
         //the string constant doesn't really matter, just that they are different values
         return panel.isSearchByFolders() ? "folders-scope" : null;
@@ -320,6 +323,7 @@ public class FileSearchAction extends AbstractAction implements FileSearchPanel.
         }
     }
 
+    @CheckForNull
     private FileDescriptor[] getSelectedFiles() {
         FileDescriptor[] result = null;
         panel = new FileSearchPanel(this, findCurrentProject());
@@ -520,7 +524,7 @@ public class FileSearchAction extends AbstractAction implements FileSearchPanel.
 
         private final FileDescriptor delegate;
         private final Runnable refreshCallback;
-        private volatile Icon icon;
+        @NullAllowed private volatile Icon icon;
 
         AsyncFileDescriptor(
             @NonNull final FileDescriptor delegate,

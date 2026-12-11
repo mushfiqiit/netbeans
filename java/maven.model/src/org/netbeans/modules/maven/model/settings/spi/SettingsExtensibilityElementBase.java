@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import javax.xml.namespace.QName;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.maven.model.settings.SettingsComponent;
 import org.netbeans.modules.maven.model.settings.SettingsComponentVisitor;
 import org.netbeans.modules.maven.model.settings.SettingsExtensibilityElement;
@@ -68,6 +69,7 @@ public class SettingsExtensibilityElementBase extends SettingsComponentImpl
         public Class getType() { return String.class; }
         @Override
         public String getName() { return name; }
+        @CheckForNull
         @Override
         public Class getMemberType() { return null; }
     }

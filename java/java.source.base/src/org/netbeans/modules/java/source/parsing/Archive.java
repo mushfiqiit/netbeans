@@ -24,7 +24,9 @@ import java.net.URI;
 import java.util.Collections;
 import java.util.Set;
 import javax.tools.JavaFileObject;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.modules.java.preprocessorbridge.spi.JavaFileFilterImplementation;
 /** Methods for accessing an archive. Archive represents zip file or
@@ -44,7 +46,7 @@ public interface Archive {
      *  @param recursive if true content of subfolders is included
      *  @return the listed files
      */
-    public Iterable<JavaFileObject> getFiles( String folderName, ClassPath.Entry entry, Set<JavaFileObject.Kind> kinds, JavaFileFilterImplementation filter, boolean recursive) throws IOException;
+    public Iterable<JavaFileObject> getFiles( String folderName, @NullAllowed ClassPath.Entry entry, @NullAllowed Set<JavaFileObject.Kind> kinds, @NullAllowed JavaFileFilterImplementation filter, boolean recursive) throws IOException;
 
     /*
      * Returns a new {@link JavaFileObject} for given path.
@@ -52,7 +54,8 @@ public interface Archive {
      * @param relativePath path from the root, separated by '/' character (resource name)
      * @return the {@link JavaFileObject}
      */
-    public JavaFileObject create (final String relativeName, JavaFileFilterImplementation filter) throws UnsupportedOperationException;
+    @CheckForNull
+    public JavaFileObject create (final String relativeName, @NullAllowed JavaFileFilterImplementation filter) throws UnsupportedOperationException;
 
     /**
      * Cleans cached data
@@ -64,6 +67,7 @@ public interface Archive {
      * @param name of resource
      * @return a file
      */
+    @CheckForNull
     public JavaFileObject getFile(final @NonNull String name) throws IOException;
 
     /**
@@ -73,6 +77,7 @@ public interface Archive {
      * @param dirName the name of the directory
      * @return a URI if the given directory is in this archive, {@code null} otherwise.
      */
+    @CheckForNull
     public URI getDirectory(final @NonNull String dirName) throws IOException;
 
     /**
@@ -83,12 +88,13 @@ public interface Archive {
 
     public static Archive EMPTY = new Archive() {
         @Override
-        public Iterable<JavaFileObject> getFiles(String folderName, ClassPath.Entry entry, Set<JavaFileObject.Kind> kinds, JavaFileFilterImplementation filter, boolean recursive) throws IOException {
+        public Iterable<JavaFileObject> getFiles(String folderName, @NullAllowed ClassPath.Entry entry, @NullAllowed Set<JavaFileObject.Kind> kinds, @NullAllowed JavaFileFilterImplementation filter, boolean recursive) throws IOException {
             return Collections.emptyList();
         }
 
+        @CheckForNull
         @Override
-        public JavaFileObject create(String relativeName, JavaFileFilterImplementation filter) throws UnsupportedOperationException {
+        public JavaFileObject create(String relativeName, @NullAllowed JavaFileFilterImplementation filter) throws UnsupportedOperationException {
             return null;
         }
 
@@ -96,11 +102,13 @@ public interface Archive {
         public void clear() {
         }
 
+        @CheckForNull
         @Override
         public JavaFileObject getFile(String name) throws IOException {
             return null;
         }
 
+        @CheckForNull
         @Override
         public URI getDirectory(String name) throws IOException {
             return null;

@@ -26,6 +26,7 @@ import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JList;
 import javax.swing.ListCellRenderer;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.hints.introduce.TargetDescription;
 import org.openide.awt.HtmlRenderer;
 import org.openide.awt.HtmlRenderer.Renderer;
@@ -97,7 +98,7 @@ public class CommonMembersPanel extends javax.swing.JPanel {
     }
 
     //For tests:
-    private TargetDescription targetDescriptionTest;
+    @NullAllowed private TargetDescription targetDescriptionTest;
 
     void setTargetDescription(String classBinaryName) {
         for (TargetDescription td : targets) {

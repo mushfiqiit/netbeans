@@ -33,6 +33,8 @@ import com.sun.source.tree.Tree;
 import com.sun.source.tree.UnaryTree;
 import com.sun.source.tree.VariableTree;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import java.util.Arrays;
 import java.util.Collections;
@@ -85,6 +87,7 @@ import org.openide.util.NbBundle;
     suppressWarnings = { "ReplaceStringBufferByString", "", "StringBufferReplaceableByString" }
 )
 public class ReplaceBufferByString {
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(value = "java.lang.StringBuffer $x = $expr;"),
         @TriggerPattern(value = "java.lang.StringBuilder $x = $expr;"),
@@ -174,7 +177,7 @@ public class ReplaceBufferByString {
         private final TreePathHandle initPath;
         private WorkingCopy wc;
         private TreeMaker mk;
-        private DeclaredType stringType;
+        @NullAllowed private DeclaredType stringType;
         private GeneratorUtilities gu;
         
         public RewriteToStringFix(TreePathHandle initPath, TreePathHandle handle) {
@@ -224,6 +227,7 @@ public class ReplaceBufferByString {
             }
         }
 
+        @CheckForNull
         private ExpressionTree rewriteNewClass(TreePath p) {
             ExpressionTree expr = (ExpressionTree) p.getLeaf();
             NewClassTree nct = (NewClassTree) expr;
@@ -254,6 +258,7 @@ public class ReplaceBufferByString {
          * @param p
          * @return
          */
+        @CheckForNull
         private ExpressionTree rewriteAppends(TreePath p) {
             ExpressionTree expr = (ExpressionTree) p.getLeaf();
             if (expr.getKind() == Tree.Kind.NEW_CLASS) {

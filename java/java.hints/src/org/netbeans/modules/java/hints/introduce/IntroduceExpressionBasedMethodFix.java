@@ -45,6 +45,7 @@ import javax.lang.model.element.VariableElement;
 import javax.lang.model.type.TypeMirror;
 import javax.swing.JButton;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.JavaSource;
 import org.netbeans.api.java.source.ModificationResult;
@@ -77,6 +78,7 @@ import org.openide.util.Union2;
  */
 final class IntroduceExpressionBasedMethodFix extends IntroduceFixBase implements Fix {
 
+    @CheckForNull
     static List<TargetDescription> computeViableTargets(final CompilationInfo info, TreePath commonParent, Iterable<? extends Tree> toInclude, Iterable<? extends Occurrence> duplicates, 
             AtomicBoolean cancel, AtomicBoolean allIfaces) {
         List<TargetDescription> targets = new ArrayList<>();
@@ -175,6 +177,7 @@ final class IntroduceExpressionBasedMethodFix extends IntroduceFixBase implement
         return "[IntroduceExpressionBasedMethodFix]"; // NOI18N
     }
 
+    @CheckForNull
     @NbBundle.Messages(value = {"MSG_ExpressionContainsLocalReferences=Could not move the expression that references local classes"})
     public ChangeInfo implement() throws Exception {
         JButton btnOk = new JButton(NbBundle.getMessage(IntroduceHint.class, "LBL_Ok"));
@@ -201,6 +204,7 @@ final class IntroduceExpressionBasedMethodFix extends IntroduceFixBase implement
         return null;
     }
 
+    @CheckForNull
     @Override
     public ModificationResult getModificationResult() throws ParseException {
         ModificationResult result = null;

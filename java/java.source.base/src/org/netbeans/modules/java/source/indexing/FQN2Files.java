@@ -41,6 +41,7 @@ import javax.lang.model.element.TypeElement;
 import javax.lang.model.element.VariableElement;
 import javax.lang.model.util.ElementScanner9;
 import javax.tools.JavaFileObject;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.util.Exceptions;
 
 /**
@@ -78,6 +79,7 @@ public final class FQN2Files {
                 }
                 return scan(e.getEnclosedElements(), p);
             }
+            @CheckForNull
             @Override
             public Object visitModule(ModuleElement e, Object p) {
                 if (e instanceof Symbol.ModuleSymbol) {
@@ -89,6 +91,7 @@ public final class FQN2Files {
                 }
                 return null;
             }
+            @CheckForNull
             @Override
             public Object visitPackage(PackageElement e, Object p) {
                 if (e instanceof Symbol.PackageSymbol) {

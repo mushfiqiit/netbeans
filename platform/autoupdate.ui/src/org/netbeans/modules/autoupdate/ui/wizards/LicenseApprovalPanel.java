@@ -26,6 +26,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.UpdateElement;
 import org.netbeans.modules.autoupdate.ui.Utilities;
 import org.netbeans.modules.autoupdate.ui.wizards.OperationWizardModel.OperationType;
@@ -41,7 +42,7 @@ public class LicenseApprovalPanel extends javax.swing.JPanel {
     private List<UpdateElement> license4plugins;
     
     /** Creates new form LicenseApprovalPanel */
-    public LicenseApprovalPanel (InstallUnitWizardModel model, boolean isApproved) {
+    public LicenseApprovalPanel (@NullAllowed InstallUnitWizardModel model, boolean isApproved) {
         initComponents ();
         cbAccept.setSelected (isApproved);
         if (model != null) {

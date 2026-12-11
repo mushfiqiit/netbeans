@@ -59,7 +59,7 @@ public abstract class JsElementImpl implements JsElement {
 
     private static final Logger LOG = Logger.getLogger(JsElementImpl.class.getSimpleName());
 
-    private FileObject fileObject;
+    @NullAllowed private FileObject fileObject;
 
     private final String name;
 
@@ -69,11 +69,11 @@ public abstract class JsElementImpl implements JsElement {
 
     private final Set<Modifier> modifiers;
 
-    private final String mimeType;
+    @NullAllowed private final String mimeType;
 
-    private final String sourceLabel;
+    @NullAllowed private final String sourceLabel;
 
-    public JsElementImpl(FileObject fileObject, String name, boolean isDeclared,
+    public JsElementImpl(@NullAllowed FileObject fileObject, String name, boolean isDeclared,
             OffsetRange offsetRange, Set<Modifier> modifiers,
             @NullAllowed String mimeType, @NullAllowed String sourceLabel) {
         this.fileObject = fileObject;
@@ -111,7 +111,7 @@ public abstract class JsElementImpl implements JsElement {
         return fileObject;
     }
 
-    protected void setFileObject(FileObject fileObject) {
+    protected void setFileObject(@NullAllowed FileObject fileObject) {
         this.fileObject = fileObject;
     }
 
@@ -128,6 +128,7 @@ public abstract class JsElementImpl implements JsElement {
         return name;
     }
 
+    @CheckForNull
     @Override
     public String getIn() {
         return null;

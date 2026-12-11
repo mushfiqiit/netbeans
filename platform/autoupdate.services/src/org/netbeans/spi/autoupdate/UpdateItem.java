@@ -23,6 +23,7 @@ import java.net.URL;
 import java.util.Locale;
 import java.util.Set;
 import java.util.jar.Manifest;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.autoupdate.services.Trampoline;
 import org.netbeans.modules.autoupdate.updateprovider.FeatureItem;
 import org.netbeans.modules.autoupdate.updateprovider.LocalizationItem;
@@ -41,7 +42,7 @@ public final class UpdateItem {
     }
     
     UpdateItemImpl impl;
-    UpdateItem original;
+    @NullAllowed UpdateItem original;
     
     /** Creates a new instance of UpdateItem */
     @SuppressWarnings("LeakingThisInConstructor")
@@ -72,8 +73,8 @@ public final class UpdateItem {
      */
     public static UpdateItem createModule (
                                     String codeName,
-                                    String specificationVersion,
-                                    URL distribution,
+                                    @NullAllowed String specificationVersion,
+                                    @NullAllowed URL distribution,
                                     String author,
                                     String downloadSize,
                                     String homepage,
@@ -117,20 +118,20 @@ public final class UpdateItem {
      */
     public static UpdateItem createModule (
                                     String codeName,
-                                    String specificationVersion,
-                                    URL distribution,
-                                    String author,
-                                    String downloadSize,
-                                    String homepage,
-                                    String publishDate,
-                                    String category,
-                                    Manifest manifest,
+                                    @NullAllowed String specificationVersion,
+                                    @NullAllowed URL distribution,
+                                    @NullAllowed String author,
+                                    @NullAllowed String downloadSize,
+                                    @NullAllowed String homepage,
+                                    @NullAllowed String publishDate,
+                                    @NullAllowed String category,
+                                    @NullAllowed Manifest manifest,
                                     Boolean isEager,
                                     Boolean isAutoload,
-                                    Boolean needsRestart,
-                                    Boolean isGlobal,
+                                    @NullAllowed Boolean needsRestart,
+                                    @NullAllowed Boolean isGlobal,
                                     Boolean isPreferedUpdate,
-                                    String targetCluster,
+                                    @NullAllowed String targetCluster,
                                     UpdateLicense license) {
         ModuleItem item = new ModuleItem (codeName, specificationVersion, distribution, 
                 author, publishDate, downloadSize, homepage, category,
@@ -161,7 +162,7 @@ public final class UpdateItem {
                                     Set<String> dependencies,
                                     String displayName,
                                     String description,
-                                    String category) {
+                                    @NullAllowed String category) {
         FeatureItem item = new FeatureItem (codeName, specificationVersion, dependencies, displayName, description, category);
         return new UpdateItem (item);
     }

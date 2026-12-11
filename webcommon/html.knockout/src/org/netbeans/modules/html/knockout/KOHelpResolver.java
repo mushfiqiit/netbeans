@@ -25,6 +25,8 @@ import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.html.editor.lib.api.HelpResolver;
 import org.openide.util.Exceptions;
 
@@ -36,7 +38,7 @@ public class KOHelpResolver implements HelpResolver {
 
     private static final Logger LOGGER = Logger.getLogger(KOHelpResolver.class.getSimpleName());
 
-    private static KOHelpResolver INSTANCE;
+    @NullAllowed private static KOHelpResolver INSTANCE;
     
     public static synchronized KOHelpResolver getDefault() {
         if(INSTANCE == null) {
@@ -45,6 +47,7 @@ public class KOHelpResolver implements HelpResolver {
         return INSTANCE;
     }
     
+    @CheckForNull
     @Override
     public URL resolveLink(URL baseURL, String relativeLink) {
         LOGGER.log(Level.FINE, "relativeLink = ''{0}''", relativeLink); //NOI18N
@@ -95,6 +98,7 @@ public class KOHelpResolver implements HelpResolver {
         return null;
     }
 
+    @CheckForNull
     private URL getRelativeURL(URL baseurl, String link) {
         if (link.trim().isEmpty()) {
             return null;

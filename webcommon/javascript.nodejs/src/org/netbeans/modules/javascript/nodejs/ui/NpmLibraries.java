@@ -30,6 +30,7 @@ import java.util.Objects;
 import javax.swing.AbstractAction;
 import javax.swing.Action;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.javascript.nodejs.file.PackageJson;
@@ -92,7 +93,7 @@ public final class NpmLibraries {
         private final ChangeSupport changeSupport = new ChangeSupport(this);
 
         // @GuardedBy("thread")
-        private Node npmLibrariesNode;
+        @NullAllowed private Node npmLibrariesNode;
 
 
         NpmLibrariesNodeList(Project project) {
@@ -270,7 +271,7 @@ public final class NpmLibraries {
             "# {2} - library type",
             "NpmLibrariesChildren.description.long={0}: {1} ({2})",
         })
-        private List<NpmLibraryInfo> getKeys(java.util.Map<String, String> dependencies, String badge, String libraryType) {
+        private List<NpmLibraryInfo> getKeys(java.util.Map<String, String> dependencies, @NullAllowed String badge, String libraryType) {
             if (dependencies.isEmpty()) {
                 return Collections.emptyList();
             }
@@ -288,7 +289,7 @@ public final class NpmLibraries {
             return keys;
         }
 
-        private Image geIcon(String badge) {
+        private Image geIcon(@NullAllowed String badge) {
             Image icon = icons.get(badge);
             if (icon == null) {
                 icon = ImageUtilities.loadImage(LIBRARIES_ICON);

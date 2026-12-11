@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.docker.ui.run;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.docker.api.PortMapping;
 import java.awt.Component;
 import java.awt.Font;
@@ -136,6 +137,7 @@ public class RunPortBindingsVisual extends javax.swing.JPanel {
             return 4;
         }
 
+        @CheckForNull
         @Override
         public Object getValueAt(int rowIndex, int columnIndex) {
             PortMapping single = mappings.get(rowIndex);

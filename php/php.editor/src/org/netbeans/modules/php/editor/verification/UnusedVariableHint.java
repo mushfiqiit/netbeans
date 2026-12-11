@@ -31,6 +31,7 @@ import java.util.Set;
 import java.util.prefs.Preferences;
 import javax.swing.JComponent;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.BaseDocument;
 import org.netbeans.modules.csl.api.Hint;
 import org.netbeans.modules.csl.api.HintSeverity;
@@ -221,8 +222,8 @@ public class UnusedVariableHint extends HintRule implements CustomisableRule {
         private String className = ""; // NOI18N
         private final Map<String, List<String>> allInheritedMethods; // method name, class names
         private final Map<ArrowFunctionDeclaration, Set<String>> arrowFunctionParameters = new HashMap<>();
-        private ArrowFunctionDeclaration firstArrowFunctionNode = null;
-        private ArrowFunctionDeclaration currentArrowFunctionNode = null;
+        @NullAllowed private ArrowFunctionDeclaration firstArrowFunctionNode = null;
+        @NullAllowed private ArrowFunctionDeclaration currentArrowFunctionNode = null;
 
         CheckVisitor(FileObject fileObject, BaseDocument baseDocument, Map<String, List<String>> allInheritedMethods) {
             this.fileObject = fileObject;

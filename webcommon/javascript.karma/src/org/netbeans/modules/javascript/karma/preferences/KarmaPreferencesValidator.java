@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.javascript.karma.preferences;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.javascript.karma.util.FileUtils;
 import org.netbeans.modules.web.common.api.ValidationResult;
@@ -40,7 +41,7 @@ public final class KarmaPreferencesValidator {
     }
 
     @NbBundle.Messages("KarmaPreferencesValidator.config.name=Configuration")
-    public KarmaPreferencesValidator validateConfig(String config) {
+    public KarmaPreferencesValidator validateConfig(@NullAllowed String config) {
         String warning = FileUtils.validateFile(Bundle.KarmaPreferencesValidator_config_name(), config, false);
         if (warning != null) {
             result.addWarning(new ValidationResult.Message("config", warning)); // NOI18N
@@ -49,7 +50,7 @@ public final class KarmaPreferencesValidator {
     }
 
     @NbBundle.Messages("KarmaPreferencesValidator.debug.browser=Browser for debugging must be set.")
-    public KarmaPreferencesValidator validateDebug(boolean debug, String debugBrowserId) {
+    public KarmaPreferencesValidator validateDebug(boolean debug, @NullAllowed String debugBrowserId) {
         if (debug
                 && debugBrowserId == null) {
             result.addWarning(new ValidationResult.Message("debugBrowser", Bundle.KarmaPreferencesValidator_debug_browser())); // NOI18N

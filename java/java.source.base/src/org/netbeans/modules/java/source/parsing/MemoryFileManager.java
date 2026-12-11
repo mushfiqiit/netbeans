@@ -33,6 +33,7 @@ import javax.tools.JavaFileManager;
 import javax.tools.JavaFileObject;
 import javax.tools.JavaFileObject.Kind;
 import javax.tools.StandardLocation;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.util.Parameters;
 
 /**
@@ -76,6 +77,7 @@ public class MemoryFileManager implements JavaFileManager {
         return result;
     }
 
+    @CheckForNull
     public String inferBinaryName(Location location, JavaFileObject file) {
         if (location == StandardLocation.SOURCE_PATH) {
             if (file instanceof InferableJavaFileObject) {
@@ -97,6 +99,7 @@ public class MemoryFileManager implements JavaFileManager {
         return location == StandardLocation.SOURCE_PATH;
     }
 
+    @CheckForNull
     public JavaFileObject getJavaFileForInput(Location location, String className, Kind kind) throws IOException {
         if (location == StandardLocation.SOURCE_PATH) {
             final String[] namePair = FileObjects.getPackageAndName (className);
@@ -118,6 +121,7 @@ public class MemoryFileManager implements JavaFileManager {
         throw new UnsupportedOperationException();
     }
 
+    @CheckForNull
     public FileObject getFileForInput(Location location, String packageName, String relativeName) throws IOException {
         if (location == StandardLocation.SOURCE_PATH) {                   
             final List<Integer> pkglst = packages.get(packageName);

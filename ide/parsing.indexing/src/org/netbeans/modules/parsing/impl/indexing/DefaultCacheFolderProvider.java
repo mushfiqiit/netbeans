@@ -32,6 +32,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.impl.indexing.implspi.CacheFolderProvider;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileSystem;
@@ -64,7 +65,7 @@ public final class DefaultCacheFolderProvider extends CacheFolderProvider {
     //@GuardedBy("this")
     private Properties segments;
     //@GuardedBy("this")
-    private Map<String, String> invertedSegments;
+    @NullAllowed private Map<String, String> invertedSegments;
     //@GuardedBy("this")
     private int index = 0;
 

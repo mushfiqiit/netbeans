@@ -20,6 +20,7 @@ package org.netbeans.lib.nbjshell;
 
 import java.util.Map;
 import jdk.jshell.spi.ExecutionControl;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * Extension ExecutionControl interface. Defines NB-specific commands to the agent
@@ -34,6 +35,7 @@ public interface NbExecutionControl extends ExecutionControl {
      * 
      * @return properties in a map
      */
+    @CheckForNull
     public Map<String, String> commandVersionInfo();
 
 }

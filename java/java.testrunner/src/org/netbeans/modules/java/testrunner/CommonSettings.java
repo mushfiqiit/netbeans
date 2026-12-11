@@ -20,6 +20,7 @@
 package org.netbeans.modules.java.testrunner;
 
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.util.HelpCtx;
 import org.openide.util.NbBundle;
 import org.openide.util.NbPreferences;
@@ -242,6 +243,7 @@ public class CommonSettings {
         getPreferences().putBoolean(PROP_GENERATE_CLASS_TEARDOWN, newVal);
     }
     
+    @CheckForNull
     public String getGenerator() {
         return null;//getPreferences().get(PROP_GENERATOR, DEFAULT_GENERATOR);
     }

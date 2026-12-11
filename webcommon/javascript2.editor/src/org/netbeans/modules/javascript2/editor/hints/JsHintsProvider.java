@@ -28,6 +28,7 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.BadLocationException;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.Error;
 import org.netbeans.modules.csl.api.Hint;
 import org.netbeans.modules.csl.api.HintFix;
@@ -280,7 +281,7 @@ public class JsHintsProvider implements HintsProvider {
 
     public class JsRuleContext extends RuleContext {
 
-        private JsParserResult jsParserResult = null;
+        @NullAllowed private JsParserResult jsParserResult = null;
 
         public JsParserResult getJsParserResult() {
             if (jsParserResult == null) {

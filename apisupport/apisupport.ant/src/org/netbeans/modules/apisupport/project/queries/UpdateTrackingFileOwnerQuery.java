@@ -22,6 +22,7 @@ package org.netbeans.modules.apisupport.project.queries;
 import java.io.File;
 import java.io.IOException;
 import java.net.URI;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.modules.apisupport.project.api.Util;
@@ -44,6 +45,7 @@ public final class UpdateTrackingFileOwnerQuery implements FileOwnerQueryImpleme
     /** Default constructor for lookup. */
     public UpdateTrackingFileOwnerQuery() {}
 
+    @CheckForNull
     public Project getOwner(URI file) {
         if (!ModuleList.existKnownEntries()) {
             return null; // #65700
@@ -55,6 +57,7 @@ public final class UpdateTrackingFileOwnerQuery implements FileOwnerQueryImpleme
         }
     }
 
+    @CheckForNull
     public Project getOwner(FileObject file) {
         if (!ModuleList.existKnownEntries()) {
             return null; // #65700
@@ -67,6 +70,7 @@ public final class UpdateTrackingFileOwnerQuery implements FileOwnerQueryImpleme
         }
     }
     
+    @CheckForNull
     private Project getOwner(File file) {
         for (ModuleEntry entry : ModuleList.getKnownEntries(file)) {
             File sourcedir = entry.getSourceLocation();

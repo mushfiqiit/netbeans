@@ -47,14 +47,14 @@ public final class JavaDocumentationTask<T> extends BaseTask {
 
     public static interface DocumentationFactory<T> {
 
-        T create(CompilationInfo compilationInfo, Element element, final Callable<Boolean> cancel);
+        T create(CompilationInfo compilationInfo, Element element, @NullAllowed final Callable<Boolean> cancel);
     }
 
-    private final ElementHandle<Element> element;
+    @NullAllowed private final ElementHandle<Element> element;
     private final DocumentationFactory factory;
     private T documentation;
 
-    private JavaDocumentationTask(final int caretOffset, final ElementHandle<Element> element, final DocumentationFactory factory, final Callable<Boolean> cancel) {
+    private JavaDocumentationTask(final int caretOffset, @NullAllowed final ElementHandle<Element> element, final DocumentationFactory factory, @NullAllowed final Callable<Boolean> cancel) {
         super(caretOffset, cancel);
         this.element = element;        
         this.factory = factory;

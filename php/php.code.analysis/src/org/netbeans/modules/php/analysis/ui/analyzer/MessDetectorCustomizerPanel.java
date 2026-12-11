@@ -40,6 +40,7 @@ import javax.swing.event.DocumentListener;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.analysis.spi.Analyzer;
 import org.netbeans.modules.php.analysis.options.AnalysisOptions;
 import org.netbeans.modules.php.analysis.options.AnalysisOptionsValidator;
@@ -82,7 +83,7 @@ public class MessDetectorCustomizerPanel extends JPanel {
     }
 
     @CheckForNull
-    public static List<String> getRuleSets(Preferences settings) {
+    public static List<String> getRuleSets(@NullAllowed Preferences settings) {
         if (settings == null) {
             return null;
         }

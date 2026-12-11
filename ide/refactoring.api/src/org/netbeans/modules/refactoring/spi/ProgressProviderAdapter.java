@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.refactoring.spi;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.refactoring.api.impl.ProgressSupport;
 import org.netbeans.modules.refactoring.api.ProgressListener;
 
@@ -29,7 +30,7 @@ import org.netbeans.modules.refactoring.api.ProgressListener;
  */
 public class ProgressProviderAdapter implements ProgressProvider {
 
-    private ProgressSupport progressSupport;
+    @NullAllowed private ProgressSupport progressSupport;
 
     /**
      * Default constructor

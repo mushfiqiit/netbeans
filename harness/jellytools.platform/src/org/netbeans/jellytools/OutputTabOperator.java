@@ -29,6 +29,7 @@ import javax.swing.JComponent;
 import javax.swing.JTabbedPane;
 import javax.swing.KeyStroke;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.jellytools.actions.Action;
 import org.netbeans.jellytools.actions.CopyAction;
 import org.netbeans.jellytools.actions.FindAction;
@@ -58,7 +59,7 @@ import org.openide.util.Lookup;
 public class OutputTabOperator extends JComponentOperator {
 
     // operator of OutputPane component
-    ComponentOperator outputPaneOperator;
+    @NullAllowed ComponentOperator outputPaneOperator;
     // actions used only in OutputTabOperator
     private static final Action findNextAction =
             new Action(null,
@@ -109,10 +110,10 @@ public class OutputTabOperator extends JComponentOperator {
      * They apply to depend on the currently open tab, so they're placed
      * here instead of OutputOperator. This way it's also more useful.
      */
-    private JButtonOperator btnReRun;
-    private JButtonOperator btnReRunWithDifferentParameters;
-    private JButtonOperator btnStop;
-    private JButtonOperator btnAntSettings;
+    @NullAllowed private JButtonOperator btnReRun;
+    @NullAllowed private JButtonOperator btnReRunWithDifferentParameters;
+    @NullAllowed private JButtonOperator btnStop;
+    @NullAllowed private JButtonOperator btnAntSettings;
 
     /** Create new instance of OutputTabOperator from given component.
      * @param source JComponent source

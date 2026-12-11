@@ -20,6 +20,7 @@ package org.netbeans.modules.javascript.nodejs.problems;
 
 import java.util.Objects;
 import java.util.concurrent.Future;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.javascript.nodejs.ui.customizer.NodeJsCustomizerProvider;
 import org.netbeans.modules.web.common.api.ValidationResult;
@@ -30,7 +31,7 @@ public class CustomizerProblemResolver implements ProjectProblemResolver {
 
     private final Project project;
     private final String ident;
-    private final ValidationResult result;
+    @NullAllowed private final ValidationResult result;
     private final String category;
 
 
@@ -42,7 +43,7 @@ public class CustomizerProblemResolver implements ProjectProblemResolver {
         this(project, ident, null, category);
     }
 
-    private CustomizerProblemResolver(Project project, String ident, ValidationResult result, String category) {
+    private CustomizerProblemResolver(Project project, String ident, @NullAllowed ValidationResult result, String category) {
         assert project != null;
         assert ident != null;
         this.project = project;

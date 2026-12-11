@@ -22,6 +22,7 @@ package org.netbeans.modules.java.freeform.ui;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.ant.freeform.spi.ProjectAccessor;
 import org.netbeans.modules.ant.freeform.spi.support.Util;
@@ -41,6 +42,7 @@ import org.openide.util.lookup.InstanceContent;
 @ProjectCustomizer.CompositeCategoryProvider.Registration(projectType="org-netbeans-modules-ant-freeform", position=200)
 public class SourceFoldersCategoryProvider implements ProjectCustomizer.CompositeCategoryProvider {
     
+    @CheckForNull
     public Category createCategory(Lookup context) {
         AuxiliaryConfiguration aux = context.lookup(AuxiliaryConfiguration.class);
         final ProjectAccessor acc = context.lookup(ProjectAccessor.class);

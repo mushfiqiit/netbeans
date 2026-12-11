@@ -43,6 +43,7 @@ public final class CacheFolder {
     private static final Set<CacheFolderProvider.Kind> EVERYTHING =
         Collections.unmodifiableSet(EnumSet.allOf(CacheFolderProvider.Kind.class));
 
+    @CheckForNull
     public static URL getSourceRootForDataFolder (final FileObject dataFolder) {
         try {
             return CacheFolderProvider.getRootForCacheFolder(dataFolder);

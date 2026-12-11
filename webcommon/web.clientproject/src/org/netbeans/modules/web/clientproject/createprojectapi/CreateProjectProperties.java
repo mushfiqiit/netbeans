@@ -45,15 +45,15 @@ public final class CreateProjectProperties {
     private final FileObject projectDir;
     private final String projectName;
 
-    private String sourceFolder;
-    private String siteRootFolder;
-    private String testFolder;
-    private String testSeleniumFolder;
-    private String jsTestingProvider;
-    private String platformProvider;
+    @NullAllowed private String sourceFolder;
+    @NullAllowed private String siteRootFolder;
+    @NullAllowed private String testFolder;
+    @NullAllowed private String testSeleniumFolder;
+    @NullAllowed private String jsTestingProvider;
+    @NullAllowed private String platformProvider;
     private boolean autoconfigured = false;
-    private String startFile;
-    private String projectUrl;
+    @NullAllowed private String startFile;
+    @NullAllowed private String projectUrl;
 
 
     /**

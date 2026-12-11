@@ -50,6 +50,8 @@ import javax.swing.event.ChangeListener;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.JSONValue;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
@@ -83,7 +85,7 @@ public class NodeJsDataProvider {
 
     private static RequestProcessor RP = new RequestProcessor(NodeJsDataProvider.class);
     private boolean loadingStarted;
-    private ProgressHandle progress;
+    @NullAllowed private ProgressHandle progress;
 
     private static final String API_ALL_HTML_FILE = "all.html";
     private static final String CACHE_FOLDER_NAME = "nodejs-doc"; //NOI18N
@@ -116,21 +118,21 @@ public class NodeJsDataProvider {
     private static final String MODULE_DESCRIPTION = "description"; //NOI18N
 
     private static final WeakHashMap<Project, NodeJsDataProvider> cache = new WeakHashMap<>();
-    private static NodeJsDataProvider noProjectInstance = null;
+    @NullAllowed private static NodeJsDataProvider noProjectInstance = null;
 
     private static String docApiFilePath = BACKUP_API_FILE;
-    private FileObject docFolder;
+    @NullAllowed private FileObject docFolder;
     private String docUrl = "https://nodejs.org/api/"; //NOI18N  
     private boolean isSupportEnabled;
 
-    private ProjectSupportChangeListener listener;
+    @NullAllowed private ProjectSupportChangeListener listener;
     
     /**
      * Caching the apifile from sources folder.
      */
-    private File apiFile = null;
+    @NullAllowed private File apiFile = null;
     
-    private NodeJsDataProvider(Project project) {
+    private NodeJsDataProvider(@NullAllowed Project project) {
         this.loadingStarted = false;
         this.isSupportEnabled = project == null;
         this.docFolder = null;
@@ -193,6 +195,7 @@ public class NodeJsDataProvider {
      * 
      * @return folder with the sources of the runtime modules or null
      */
+    @CheckForNull
     public FileObject getFolderWithRuntimeSources () {
         if (docFolder != null) {
             return docFolder.getFileObject("../lib"); //NOI18N
@@ -339,6 +342,7 @@ public class NodeJsDataProvider {
     }
     
     
+    @CheckForNull
     public String getDocForModule(final String moduleName) {
         Object jsonValue;
         JSONArray modules = getModules();
@@ -360,6 +364,7 @@ public class NodeJsDataProvider {
         return null;
     }
     
+    @CheckForNull
     @NbBundle.Messages({"NodeJsDataprovider.lbl.name=Name:", "NodeJsDataprovider.lbl.version=Version:"}) //NOI18N
     public String getDocForLocalModule(final FileObject moduleFolder) {
         FileObject packageFO = moduleFolder.getFileObject(NodeJsUtils.PACKAGE_NAME, NodeJsUtils.JSON_EXT);
@@ -496,6 +501,7 @@ public class NodeJsDataProvider {
         }
     }
 
+    @CheckForNull
     private String getJSONStringProperty(final JSONObject object, final String property) {
         Object value = object.get(property);
         if (value instanceof String) {
@@ -504,6 +510,7 @@ public class NodeJsDataProvider {
         return null;
     }
 
+    @CheckForNull
     private JSONArray getJSONArrayProperty(final JSONObject object, final String property) {
         Object value = object.get(property);
         if (value instanceof JSONArray) {
@@ -512,6 +519,7 @@ public class NodeJsDataProvider {
         return null;
     }
 
+    @CheckForNull
     private URL getDocumentationURL(String name) {
         StringBuilder sb = new StringBuilder();
         sb.append(docUrl).append(API_ALL_HTML_FILE).append("#all_");
@@ -529,6 +537,7 @@ public class NodeJsDataProvider {
         return result;
     }
 
+    @CheckForNull
     private URL getDocumentationURL(String name, Collection<String> params) {
         URL result = getDocumentationURL(name);
         if (result != null) {
@@ -547,6 +556,7 @@ public class NodeJsDataProvider {
         return result;
     }
 
+    @CheckForNull
     private JSONArray getModules() {
         String content = getContentApiFile();
         if (content != null && !content.isEmpty()) {
@@ -610,6 +620,7 @@ public class NodeJsDataProvider {
         return cacheFile;
     }
 
+    @CheckForNull
     private String getContentApiFile() {
         String result = null;
         try {
@@ -670,6 +681,7 @@ public class NodeJsDataProvider {
         }
     }
 
+    @CheckForNull
     public String getDocumentationForGlobalObject(String nameObject) {
         String content = getContentApiFile();
         if (content != null && !content.isEmpty()) {
@@ -711,6 +723,7 @@ public class NodeJsDataProvider {
      * @param fqn fully qualified name of the type.
      * @return
      */
+    @CheckForNull
     String getDocumentation(String fqn) {
         String moduleName = fqn.startsWith(NodeJsUtils.FAKE_OBJECT_NAME_PREFIX)
                 ? fqn.substring(NodeJsUtils.FAKE_OBJECT_NAME_PREFIX.length()) : fqn;
@@ -750,6 +763,7 @@ public class NodeJsDataProvider {
         return null;
     }
 
+    @CheckForNull
     private JSONObject findProperty(final JSONObject parent, final String name) {
         JSONArray properties = getJSONArrayProperty(parent, PROPERTIES);
         if (properties != null) {

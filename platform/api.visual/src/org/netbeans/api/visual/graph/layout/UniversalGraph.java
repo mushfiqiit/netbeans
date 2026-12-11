@@ -18,6 +18,7 @@
  */
 package org.netbeans.api.visual.graph.layout;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.visual.model.ObjectScene;
 import org.netbeans.api.visual.graph.GraphScene;
 import org.netbeans.api.visual.graph.GraphPinScene;
@@ -66,6 +67,7 @@ public abstract class UniversalGraph<N,E> {
      * @param edge the edge
      * @return the edge source
      */
+    @CheckForNull
     public abstract N getEdgeSource (E edge);
 
     /**
@@ -73,6 +75,7 @@ public abstract class UniversalGraph<N,E> {
      * @param edge the edge
      * @return the edge target
      */
+    @CheckForNull
     public abstract N getEdgeTarget (E edge);
 
     
@@ -95,10 +98,12 @@ public abstract class UniversalGraph<N,E> {
                 return scene.findNodeEdges (node, allowsOutputEdges, allowsInputEdges);
             }
 
+            @CheckForNull
             public N getEdgeSource (E edge) {
                 return scene.getEdgeSource (edge);
             }
 
+            @CheckForNull
             public N getEdgeTarget (E edge) {
                 return scene.getEdgeTarget (edge);
             }

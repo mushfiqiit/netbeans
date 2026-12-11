@@ -27,6 +27,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.extexecution.ExecutionDescriptor;
 import org.netbeans.api.extexecution.base.input.InputProcessor;
 import org.netbeans.api.extexecution.base.input.InputProcessors;
@@ -396,7 +397,8 @@ public final class Tester {
             addTestCases(suite.getTestCases());
         }
 
-        private FileObject getFileObject(String path) {
+        @CheckForNull
+        private FileObject getFileObject(@NullAllowed String path) {
             if (path == null) {
                 return null;
             }

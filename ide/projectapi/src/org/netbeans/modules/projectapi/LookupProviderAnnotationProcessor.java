@@ -40,6 +40,7 @@ import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.ElementFilter;
 import javax.lang.model.util.Types;
 import javax.tools.Diagnostic;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.spi.project.LookupMerger;
 import org.netbeans.spi.project.LookupProvider;
@@ -262,6 +263,7 @@ public class LookupProviderAnnotationProcessor extends LayerGeneratingProcessor 
         }
     }
 
+    @CheckForNull
     private DeclaredType findLookupMergerType(DeclaredType t) {
         String rawName = processingEnv.getTypeUtils().erasure(t).toString();
         if (rawName.equals(LookupMerger.class.getName())) {

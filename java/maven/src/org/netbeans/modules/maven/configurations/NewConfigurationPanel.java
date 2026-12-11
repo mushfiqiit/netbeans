@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.DialogDescriptor;
 import org.openide.text.CloneableEditorSupport;
 
@@ -32,7 +33,7 @@ import org.openide.text.CloneableEditorSupport;
  */
 public class NewConfigurationPanel extends javax.swing.JPanel implements DocumentListener {
 
-    private DialogDescriptor descriptor;
+    @NullAllowed private DialogDescriptor descriptor;
 
     public String getConfigurationId() {
         return txtId.getText().trim();

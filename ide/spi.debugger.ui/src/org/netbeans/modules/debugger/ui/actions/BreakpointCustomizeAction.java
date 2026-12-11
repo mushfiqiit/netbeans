@@ -32,6 +32,7 @@ import java.util.Collection;
 import javax.swing.Action;
 import javax.swing.JMenuItem;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.spi.debugger.ui.BreakpointAnnotation;
 
@@ -120,6 +121,7 @@ public class BreakpointCustomizeAction extends SystemAction implements ContextAw
             customize(ann.getBreakpoint());
         }
         
+        @CheckForNull
         private BeanInfo findBeanInfo(Class clazz) {
             Class biClass;
             try {
@@ -146,6 +148,7 @@ public class BreakpointCustomizeAction extends SystemAction implements ContextAw
             }
         }
 
+        @CheckForNull
         private Class getCustomizerClass(Breakpoint b) {
             BeanInfo bi = findBeanInfo(b.getClass());
             if (bi == null) {
@@ -162,6 +165,7 @@ public class BreakpointCustomizeAction extends SystemAction implements ContextAw
             return cc;
         }
         
+        @CheckForNull
         private Customizer getCustomizer(Breakpoint b) {
             Class cc = getCustomizerClass(b);
             if (cc == null) return null;

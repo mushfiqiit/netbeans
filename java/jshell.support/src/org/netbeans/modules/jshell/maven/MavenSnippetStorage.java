@@ -21,6 +21,7 @@ package org.netbeans.modules.jshell.maven;
 import java.io.IOException;
 //import org.codehaus.plexus.component.configurator.expression.ExpressionEvaluationException;
 //import org.codehaus.plexus.component.configurator.expression.ExpressionEvaluator;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.jshell.support.SnippetStorage;
 import org.netbeans.spi.project.AuxiliaryProperties;
@@ -52,6 +53,7 @@ public class MavenSnippetStorage implements SnippetStorage {
         return props.get(s, true);
     }
     
+    @CheckForNull
     private String[] snippetsFolderName() {
         String val = evaluate(SNIPPET_FOLDER);
         if (val == null) {
@@ -71,6 +73,7 @@ public class MavenSnippetStorage implements SnippetStorage {
         }
     }
     
+    @CheckForNull
     @Override
     public FileObject getStorageFolder(boolean createIfMissing) {
         FileObject root = project.getProjectDirectory();

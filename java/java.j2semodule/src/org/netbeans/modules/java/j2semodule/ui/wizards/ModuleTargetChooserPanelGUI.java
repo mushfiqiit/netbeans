@@ -32,6 +32,8 @@ import javax.swing.JList;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.api.project.SourceGroup;
@@ -59,7 +61,7 @@ public class ModuleTargetChooserPanelGUI extends javax.swing.JPanel implements A
     private final ThreadLocal<Boolean> ignoreChange;
 
     /** Creates new form SimpleTargetChooserGUI */
-    public ModuleTargetChooserPanelGUI(Project p, SourceGroup[] groups, Component bottomPanel) {
+    public ModuleTargetChooserPanelGUI(Project p, SourceGroup[] groups, @NullAllowed Component bottomPanel) {
         this.project = p;
         this.groups = groups;
         this.ignoreChange = new ThreadLocal<>();
@@ -139,6 +141,7 @@ public class ModuleTargetChooserPanelGUI extends javax.swing.JPanel implements A
         return (selectedItem instanceof SourceGroup) ? ((SourceGroup)selectedItem).getRootFolder() : null;
     }
     
+    @CheckForNull
     public String getTargetName() {
         final String text = documentNameTextField.getText().trim();
         return text.length() == 0 ? null : text;

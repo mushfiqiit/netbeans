@@ -39,6 +39,7 @@ import javax.swing.SwingConstants;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentListener;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.analysis.commands.CodingStandardsFixer;
 import org.netbeans.modules.php.analysis.options.AnalysisOptions;
 import org.netbeans.modules.php.analysis.options.AnalysisOptionsValidator;
@@ -98,7 +99,7 @@ public class CodingStandardsFixerOptionsPanel extends AnalysisCategoryPanel {
         return codingStandardsFixerTextField.getText();
     }
 
-    public void setCodingStandardsFixerPath(String path) {
+    public void setCodingStandardsFixerPath(@NullAllowed String path) {
         codingStandardsFixerTextField.setText(path);
     }
 
@@ -106,7 +107,7 @@ public class CodingStandardsFixerOptionsPanel extends AnalysisCategoryPanel {
         return (String) codingStandardsFixerVersionComboBox.getSelectedItem();
     }
 
-    public void setCodingStandardsFixerVersion(String version) {
+    public void setCodingStandardsFixerVersion(@NullAllowed String version) {
         codingStandardsFixerVersionComboBox.setSelectedItem(version);
     }
 
@@ -115,7 +116,7 @@ public class CodingStandardsFixerOptionsPanel extends AnalysisCategoryPanel {
         return (String) codingStandardsFixerLevelComboBox.getSelectedItem();
     }
 
-    public void setCodingStandardsFixerLevel(String level) {
+    public void setCodingStandardsFixerLevel(@NullAllowed String level) {
         codingStandardsFixerLevelComboBox.setSelectedItem(level);
     }
 
@@ -124,7 +125,7 @@ public class CodingStandardsFixerOptionsPanel extends AnalysisCategoryPanel {
         return (String) codingStandardsFixerConfigComboBox.getSelectedItem();
     }
 
-    public void setCodingStandardsFixerConfig(String config) {
+    public void setCodingStandardsFixerConfig(@NullAllowed String config) {
         codingStandardsFixerConfigComboBox.setSelectedItem(config);
     }
 

@@ -61,6 +61,7 @@ public final class InputOutputCache {
         }
     }
 
+    @CheckForNull
     public static CachedInputOutput get(InputOutput inputOutput) {
         CachedInputOutput result = null;
 
@@ -97,6 +98,7 @@ public final class InputOutputCache {
         }
     }
 
+    @CheckForNull
     private static CachedInputOutput getInputOutput(String name, List<Action> actions) {
         CachedInputOutput result = null;
 

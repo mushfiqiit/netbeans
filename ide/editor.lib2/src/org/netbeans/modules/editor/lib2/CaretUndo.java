@@ -21,6 +21,7 @@ package org.netbeans.modules.editor.lib2;
 import javax.swing.text.Caret;
 import javax.swing.text.Document;
 import javax.swing.undo.UndoableEdit;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.editor.caret.EditorCaret;
 import org.openide.util.Parameters;
@@ -45,6 +46,7 @@ public final class CaretUndo {
      *  Future optimizations may return null edit also in case when there was no change in carets
      *  since the preceding call to this method inside the same atomic transaction over the document.
      */
+    @CheckForNull
     public static UndoableEdit createCaretUndoEdit(@NonNull Caret caret, @NonNull Document doc) {
         Parameters.notNull("caret", caret);
         Parameters.notNull("doc", doc);

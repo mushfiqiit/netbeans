@@ -20,6 +20,7 @@ package org.netbeans.modules.maven.queries;
 
 import java.lang.ref.Reference;
 import java.lang.ref.WeakReference;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.maven.api.NbMavenProject;
@@ -52,6 +53,7 @@ public class MavenParentRootImpl implements ParentProjectProvider, RootProjectPr
         this.project = proj;
     }
     
+    @CheckForNull
     @Override
     public Project getPartentProject() {
         synchronized (this) {
@@ -70,6 +72,7 @@ public class MavenParentRootImpl implements ParentProjectProvider, RootProjectPr
         return found;
     }
     
+    @CheckForNull
     private static Project findParentProject(Project from, Project toFind) {
         FileObject dir = from.getProjectDirectory();
         FileObject findDir = toFind.getProjectDirectory();
@@ -101,6 +104,7 @@ public class MavenParentRootImpl implements ParentProjectProvider, RootProjectPr
         return findParentProject(parentProj, toFind);
     }
 
+    @CheckForNull
     @Override
     public Project getRootProject() {
         synchronized (this) {

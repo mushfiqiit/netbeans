@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.git.ui.checkout;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.git.client.GitClientExceptionHandler;
 import java.io.File;
 import java.util.Collection;
@@ -59,7 +60,7 @@ public class CheckoutPathsAction extends SingleRepositoryAction {
         }
     }
     
-    public void checkoutFiles (final File repository, final File[] roots, final String revision) {
+    public void checkoutFiles (final File repository, final File[] roots, @NullAllowed final String revision) {
         GitProgressSupport supp = new GitProgressSupport() {
 
             @Override

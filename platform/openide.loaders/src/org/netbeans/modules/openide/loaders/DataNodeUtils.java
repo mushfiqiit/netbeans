@@ -20,6 +20,7 @@ package org.netbeans.modules.openide.loaders;
 
 import java.util.Map;
 import java.util.WeakHashMap;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileStateInvalidException;
 import org.openide.filesystems.FileSystem;
@@ -49,7 +50,7 @@ public final class DataNodeUtils {
      * @param fo Some FileObject.
      * @return Request Processor (newly) assigned to the file's filesystem.
      */
-    public static RequestProcessor reqProcessor(FileObject fo) {
+    public static RequestProcessor reqProcessor(@NullAllowed FileObject fo) {
         if (fo == null) {
             return RP;
         }

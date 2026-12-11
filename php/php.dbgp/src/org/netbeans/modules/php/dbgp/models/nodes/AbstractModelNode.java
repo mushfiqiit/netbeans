@@ -24,6 +24,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.dbgp.models.VariablesModel;
 import org.netbeans.modules.php.dbgp.models.VariablesModelFilter.FilterType;
 import org.netbeans.modules.php.dbgp.packets.Property;
@@ -45,7 +46,7 @@ public abstract class AbstractModelNode {
     private List<AbstractVariableNode> myVars;
     private AbstractModelNode myParent;
 
-    AbstractModelNode(AbstractModelNode parent, List<Property> properties) {
+    AbstractModelNode(@NullAllowed AbstractModelNode parent, List<Property> properties) {
         myParent = parent;
         initVariables(properties);
     }

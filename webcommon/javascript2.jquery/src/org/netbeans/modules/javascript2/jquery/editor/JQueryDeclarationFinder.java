@@ -25,6 +25,8 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenSequence;
 import org.netbeans.api.project.FileOwnerQuery;
@@ -129,7 +131,8 @@ public class JQueryDeclarationFinder implements DeclarationFinder {
         
     }
     
-    private Rule getRule(TokenSequence<? extends JsTokenId> ts, int caretOffset) {
+    @CheckForNull
+    private Rule getRule(@NullAllowed TokenSequence<? extends JsTokenId> ts, int caretOffset) {
         if (ts == null) {
             return null;
         }
@@ -329,11 +332,13 @@ public class JQueryDeclarationFinder implements DeclarationFinder {
     
     private static class CssSelectorElementHandle implements ElementHandle {
 
+        @CheckForNull
         @Override
         public FileObject getFileObject() {
             return null;
         }
 
+        @CheckForNull
         @Override
         public String getMimeType() {
             return null;
@@ -344,6 +349,7 @@ public class JQueryDeclarationFinder implements DeclarationFinder {
             return ""; // NOI18N
         }
 
+        @CheckForNull
         @Override
         public String getIn() {
             return null;

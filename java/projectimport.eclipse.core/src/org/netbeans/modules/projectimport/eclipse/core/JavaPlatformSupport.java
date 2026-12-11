@@ -25,6 +25,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.java.platform.JavaPlatformManager;
 import org.netbeans.modules.java.j2seplatform.api.J2SEPlatformCreator;
@@ -35,9 +37,9 @@ import org.openide.util.NbBundle;
 public class JavaPlatformSupport {
     
     private List<JavaPlatform> justCreatedPlatforms = new ArrayList<JavaPlatform>(); // platforms created during import
-    private File defaultNetBeansPlatformFile = null; // NetBeans default platform directory
+    @NullAllowed private File defaultNetBeansPlatformFile = null; // NetBeans default platform directory
 
-    private static JavaPlatformSupport inst;
+    @NullAllowed private static JavaPlatformSupport inst;
     
     private JavaPlatformSupport() {
         JavaPlatform defPlf = JavaPlatformManager.getDefault().getDefaultPlatform();
@@ -64,6 +66,7 @@ public class JavaPlatformSupport {
      * Returns and if necessary creates JavaPlatform of the given Eclipse project.
      * @return null for default platform
      */
+    @CheckForNull
     public JavaPlatform getJavaPlatform(EclipseProject eclProject, List<String> importProblems) {
         String eclPlfDir = eclProject.getJDKDirectory();
         // eclPlfDir can be null in a case when a JDK was set for an eclipse

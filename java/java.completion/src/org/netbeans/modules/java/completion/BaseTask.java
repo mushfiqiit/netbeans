@@ -38,6 +38,8 @@ import com.sun.source.tree.*;
 import com.sun.source.tree.Tree.Kind;
 import com.sun.source.util.SourcePositions;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreeScanner;
 import javax.lang.model.element.Name;
 
@@ -58,10 +60,10 @@ import org.netbeans.modules.parsing.spi.Parser;
 abstract class BaseTask extends UserTask {
 
     protected final int caretOffset;
-    protected final Callable<Boolean> cancel;
+    @NullAllowed protected final Callable<Boolean> cancel;
     private int caretInSnapshot;
 
-    protected BaseTask(int caretOffset, Callable<Boolean> cancel) {
+    protected BaseTask(int caretOffset, @NullAllowed Callable<Boolean> cancel) {
         this.caretOffset = caretOffset;
         this.cancel = cancel;
     }
@@ -71,7 +73,7 @@ abstract class BaseTask extends UserTask {
         return caretInSnapshot;
     }
     
-    private CompilationController controller;
+    @NullAllowed private CompilationController controller;
     
     final int snapshotPos(int pos) {
         if (pos < 0) {
@@ -102,6 +104,7 @@ abstract class BaseTask extends UserTask {
 
     protected abstract void resolve(CompilationController controller) throws IOException;
 
+    @CheckForNull
     Tree unwrapErrTree(Tree tree) {
         if (tree != null && tree.getKind() == Tree.Kind.ERRONEOUS) {
             Iterator<? extends Tree> it = ((ErroneousTree) tree).getErrorTrees().iterator();
@@ -110,7 +113,7 @@ abstract class BaseTask extends UserTask {
         return tree;
     }
 
-    TypeMirror asMemberOf(Element element, TypeMirror type, Types types) {
+    TypeMirror asMemberOf(Element element, @NullAllowed TypeMirror type, Types types) {
         TypeMirror ret = element.asType();
         TypeMirror enclType = element.getEnclosingElement().asType();
         if (enclType.getKind() == TypeKind.DECLARED) {
@@ -126,6 +129,7 @@ abstract class BaseTask extends UserTask {
         return ret;
     }
 
+    @CheckForNull
     List<Tree> getArgumentsUpToPos(Env env, Iterable<? extends ExpressionTree> args, int startPos, int position, boolean strict) {
         List<Tree> ret = new ArrayList<>();
         CompilationUnitTree root = env.getRoot();
@@ -200,6 +204,7 @@ abstract class BaseTask extends UserTask {
         return ts;
     }
 
+    @CheckForNull
     TokenSequence<JavaTokenId> previousNonWhitespaceToken(TokenSequence<JavaTokenId> ts) {
         while (ts.movePrevious()) {
             switch (ts.token().id()) {
@@ -216,6 +221,7 @@ abstract class BaseTask extends UserTask {
         return null;
     }
 
+    @CheckForNull
     Env getCompletionEnvironment(CompilationController controller, boolean bottomUpSearch) throws IOException {
         controller.toPhase(JavaSource.Phase.PARSED);
         int offset = controller.getSnapshot().getEmbeddedOffset(caretOffset);
@@ -307,6 +313,7 @@ abstract class BaseTask extends UserTask {
         return new Env(offset, prefix, controller, path, controller.getTrees().getSourcePositions(), null);
     }
 
+    @CheckForNull
     private TreePath findNewClassForConstructorName(TreePath tp) {
         if (tp == null) {
             return null;
@@ -335,7 +342,8 @@ abstract class BaseTask extends UserTask {
         return null;
     }
 
-    private Env getEnvImpl(CompilationController controller, TreePath orig, TreePath path, TreePath pPath, TreePath gpPath, int offset, String prefix, boolean upToOffset) throws IOException {
+    @CheckForNull
+    private Env getEnvImpl(CompilationController controller, TreePath orig, TreePath path, TreePath pPath, @NullAllowed TreePath gpPath, int offset, @NullAllowed String prefix, boolean upToOffset) throws IOException {
         Tree tree = path != null ? path.getLeaf() : null;
         Tree parent = pPath != null ? pPath.getLeaf() : null;
         Tree grandParent = gpPath != null ? gpPath.getLeaf() : null;
@@ -747,7 +755,7 @@ abstract class BaseTask extends UserTask {
 
     }
 
-    private static boolean isCamelCasePrefix(String prefix) {
+    private static boolean isCamelCasePrefix(@NullAllowed String prefix) {
         if (prefix == null || prefix.length() < 2 || prefix.charAt(0) == '"') {
             return false;
         }
@@ -780,22 +788,22 @@ abstract class BaseTask extends UserTask {
         private final CompilationController controller;
         private final TreePath path;
         private final SourcePositions sourcePositions;
-        private Scope scope;
-        private ReferencesCount referencesCount;
-        private Map<Name, Element> refs = null;
+        @NullAllowed private Scope scope;
+        @NullAllowed private ReferencesCount referencesCount;
+        @NullAllowed private Map<Name, Element> refs = null;
         private boolean afterExtends = false;
         private boolean insideNew = false;
         private boolean insideForEachExpression = false;
         private boolean insideClass = false;
-        private Set<? extends TypeMirror> smartTypes = null;
-        private Set<Element> excludes = null;
+        @NullAllowed private Set<? extends TypeMirror> smartTypes = null;
+        @NullAllowed private Set<Element> excludes = null;
         private Set<String> kws = new HashSet<>();
         private boolean addSemicolon = false;
         private boolean checkAddSemicolon = true;
         private int assignToVarPos = -2;
         private boolean checkAccessibility = true;
 
-        private Env(int offset, String prefix, CompilationController controller, TreePath path, SourcePositions sourcePositions, Scope scope) {
+        private Env(int offset, @NullAllowed String prefix, CompilationController controller, TreePath path, SourcePositions sourcePositions, @NullAllowed Scope scope) {
             this.offset = offset;
             this.prefix = prefix;
             this.isCamelCasePrefix = BaseTask.isCamelCasePrefix(prefix);
@@ -890,10 +898,11 @@ abstract class BaseTask extends UserTask {
             return insideClass;
         }
 
-        public void setSmartTypes(Set<? extends TypeMirror> smartTypes) throws IOException {
+        public void setSmartTypes(@NullAllowed Set<? extends TypeMirror> smartTypes) throws IOException {
             this.smartTypes = smartTypes;
         }
 
+        @CheckForNull
         public Set<? extends TypeMirror> getSmartTypes() throws IOException {
             return smartTypes;
         }
@@ -907,6 +916,7 @@ abstract class BaseTask extends UserTask {
             }
         }
 
+        @CheckForNull
         public Set<? extends Element> getExcludes() {
             return excludes;
         }

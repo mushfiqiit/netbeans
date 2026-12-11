@@ -27,6 +27,8 @@ import java.lang.reflect.*;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.logging.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.ServiceType;
 import org.openide.actions.DeleteAction;
 import org.openide.cookies.*;
@@ -101,7 +103,7 @@ public class InstanceDataObject extends MultiDataObject implements InstanceCooki
 
     /** saving task status */
     private boolean savingCanceled = false;
-    private String nameCache;
+    @NullAllowed private String nameCache;
 
 
     private static final RequestProcessor PROCESSOR = new RequestProcessor ("Instance processor"); // NOI18N
@@ -151,7 +153,8 @@ public class InstanceDataObject extends MultiDataObject implements InstanceCooki
     * @param className the name of the class the new object should provide an instance of
     * @return the found file object or null if it does not exist
     */
-    private static FileObject findFO (DataFolder folder, String name, String className) {
+    @CheckForNull
+    private static FileObject findFO (DataFolder folder, @NullAllowed String name, String className) {
         FileObject fo = folder.getPrimaryFile ();
         String classNameEnc = className.replace ('.', '-');
 
@@ -201,6 +204,7 @@ public class InstanceDataObject extends MultiDataObject implements InstanceCooki
     * @param className the name of the class the new object should provide an instance of
     * @return the found instance data object or null if it does not exist
     */
+    @CheckForNull
     public static InstanceDataObject find (DataFolder folder, String name, String className) {
         FileObject newFile = findFO (folder, name, className);
         if (newFile != null) {
@@ -218,6 +222,7 @@ public class InstanceDataObject extends MultiDataObject implements InstanceCooki
     * @param clazz the class to create instance for (see class header for details)
     * @return the found instance data object or null if it does not exist
     */
+    @CheckForNull
     public static InstanceDataObject find(DataFolder folder, String name, Class<?> clazz) {
         return find (folder, name, clazz.getName ());
     }
@@ -234,7 +239,7 @@ public class InstanceDataObject extends MultiDataObject implements InstanceCooki
     * @return the newly created or existing instance data object
     * @exception IOException if the file cannot be created
     */
-    public static InstanceDataObject create (DataFolder folder, final String name, final String className) throws IOException {
+    public static InstanceDataObject create (DataFolder folder, @NullAllowed final String name, final String className) throws IOException {
         final FileObject fo = folder.getPrimaryFile ();
         if (name != null && name.length() == 0) {
             throw new IOException("name cannot be empty"); // NOI18N
@@ -272,7 +277,7 @@ public class InstanceDataObject extends MultiDataObject implements InstanceCooki
     * @return the newly created or existing instance data object
     * @exception IOException if the file cannot be created
     */
-    public static InstanceDataObject create(DataFolder folder, String name, Class<?> clazz) throws IOException {
+    public static InstanceDataObject create(DataFolder folder, @NullAllowed String name, Class<?> clazz) throws IOException {
         return create (folder, name, clazz.getName ());
     }
 
@@ -290,8 +295,8 @@ public class InstanceDataObject extends MultiDataObject implements InstanceCooki
     * @exception IOException if the file cannot be created
     * @since 1.28
     */
-    public static InstanceDataObject create (DataFolder folder, String name,
-        Object instance, ModuleInfo info) throws IOException {
+    public static InstanceDataObject create (DataFolder folder, @NullAllowed String name,
+        Object instance, @NullAllowed ModuleInfo info) throws IOException {
         return create(folder, name, instance, info, false);
     }
 
@@ -311,8 +316,8 @@ public class InstanceDataObject extends MultiDataObject implements InstanceCooki
     * @exception IOException if the file cannot be created
     * @since 2.9
     */
-    public static InstanceDataObject create (DataFolder folder, String name,
-        Object instance, ModuleInfo info, boolean create) throws IOException {
+    public static InstanceDataObject create (DataFolder folder, @NullAllowed String name,
+        Object instance, @NullAllowed ModuleInfo info, boolean create) throws IOException {
         if (name != null && name.length() == 0) {
             throw new IOException("name cannot be empty"); // NOI18N
         }
@@ -320,7 +325,7 @@ public class InstanceDataObject extends MultiDataObject implements InstanceCooki
 
     }
 
-    private static InstanceDataObject storeSettings (DataFolder df, String name, Object obj, ModuleInfo mi)
+    private static InstanceDataObject storeSettings (DataFolder df, String name, Object obj, @NullAllowed ModuleInfo mi)
     throws IOException {
         FileObject fo = df.getPrimaryFile ();
         FileObject newFile = fo.getFileObject (name, XML_EXT);
@@ -654,7 +659,7 @@ public class InstanceDataObject extends MultiDataObject implements InstanceCooki
         }
     }
     
-    private Lookup lkp;
+    @NullAllowed private Lookup lkp;
     private static Object INIT_LOOKUP = new Object();
     @Override
     public Lookup getLookup() {
@@ -671,11 +676,11 @@ public class InstanceDataObject extends MultiDataObject implements InstanceCooki
         }
     }
 
-    private Lookup.Result<Node.Cookie> cookieResult = null;
-    private Lookup.Result<InstanceCookie> nodeResult = null;
-    private Lookup cookiesLkp = null;
-    private LookupListener cookiesLsnr = null;
-    private LookupListener nodeLsnr = null;
+    @NullAllowed private Lookup.Result<Node.Cookie> cookieResult = null;
+    @NullAllowed private Lookup.Result<InstanceCookie> nodeResult = null;
+    @NullAllowed private Lookup cookiesLkp = null;
+    @NullAllowed private LookupListener cookiesLsnr = null;
+    @NullAllowed private LookupListener nodeLsnr = null;
 
     private Lookup getCookiesLookup() {
         return getCookiesLookup(false);       
@@ -981,9 +986,10 @@ public class InstanceDataObject extends MultiDataObject implements InstanceCooki
         ser.getSaveTask().schedule(SAVE_DELAY);
     }
 
-    private FileLock fileLock;
+    @NullAllowed private FileLock fileLock;
 
     /** try to lock the primary file; may return <code>null</code> */
+    @CheckForNull
     private FileLock doFileLock() {
         synchronized (getLock()) {
             if (fileLock != null) {
@@ -1247,7 +1253,7 @@ public class InstanceDataObject extends MultiDataObject implements InstanceCooki
         private long saveTime;
 
         /** Custom class loader */
-        private ClassLoader customClassLoader;
+        @NullAllowed private ClassLoader customClassLoader;
         private InstanceDataObject dobj;
 
         /** @param dobj IDO containing the serialized instance */
@@ -1482,6 +1488,7 @@ public class InstanceDataObject extends MultiDataObject implements InstanceCooki
         * @param fo file object to check
         * @return true if the class is in the list of objects
         */
+        @CheckForNull
         private static Boolean inListOfClasses (Class type, FileObject fo) {
             Object obj = fo.getAttribute (EA_INSTANCE_OF);
             if (obj instanceof String) {
@@ -1508,7 +1515,7 @@ public class InstanceDataObject extends MultiDataObject implements InstanceCooki
         }
 
         /** save task */
-        private RequestProcessor.Task task;
+        @NullAllowed private RequestProcessor.Task task;
 
         /** return the instance save task */
         public RequestProcessor.Task getSaveTask() {
@@ -1537,11 +1544,11 @@ public class InstanceDataObject extends MultiDataObject implements InstanceCooki
      * Not thread safe.
      */
     private static class Creator implements FileSystem.AtomicAction {
-        private ModuleInfo mi = null;
-        private DataFolder folder = null;
+        @NullAllowed private ModuleInfo mi = null;
+        @NullAllowed private DataFolder folder = null;
         private Object  instance = null;
-        private String  name = null;
-        private InstanceDataObject result = null;
+        @NullAllowed private String  name = null;
+        @NullAllowed private InstanceDataObject result = null;
         private boolean create;
 
         private static final Creator me = new Creator ();
@@ -1577,7 +1584,7 @@ public class InstanceDataObject extends MultiDataObject implements InstanceCooki
 
         /** see InstanceDataObject.create */
         public static InstanceDataObject createInstanceDataObject (
-        DataFolder folder, String name, Object instance, ModuleInfo mi,
+        DataFolder folder, @NullAllowed String name, Object instance, @NullAllowed ModuleInfo mi,
         boolean create) throws IOException {
             synchronized (me) {
                 me.mi = mi;
@@ -1693,12 +1700,12 @@ public class InstanceDataObject extends MultiDataObject implements InstanceCooki
         throw new FileNotFoundException("None convertor was found under SFS/xml/memory/ for " + clazz); //NOI18N
     }
 
-    private void attachToConvertor(Object obj) throws IOException {
+    private void attachToConvertor(@NullAllowed Object obj) throws IOException {
         attachToConvertor (obj, false);
     }
 
     /** propagate instance to convertor; obj can be null */
-    private void attachToConvertor(Object obj, boolean save) throws IOException {        
+    private void attachToConvertor(@NullAllowed Object obj, boolean save) throws IOException {        
         // InstanceCookie subclass has to implement
         // void setInstance(Object inst)
         Object ic = getCookiesLookup().lookup(InstanceCookie.class);
@@ -1711,7 +1718,7 @@ public class InstanceDataObject extends MultiDataObject implements InstanceCooki
     }
 
     /** reflection for void setInstance(Object inst) */
-    private static void convertorSetInstanceMethod(Object convertor, Object inst, boolean save) throws IOException {
+    private static void convertorSetInstanceMethod(Object convertor, @NullAllowed Object inst, boolean save) throws IOException {
         Exception e = null;
         try {
             Method method = convertor.getClass().getMethod(
@@ -1754,7 +1761,7 @@ public class InstanceDataObject extends MultiDataObject implements InstanceCooki
     private static final class WriterProvider extends Writer implements Lookup.Provider {
         private final Writer orig;
         private final FileObjectContext ctx;
-        private Lookup lookup;
+        @NullAllowed private Lookup lookup;
 
         public WriterProvider(Writer w, FileObjectContext ctx) {
             this.orig = w;

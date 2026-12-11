@@ -35,6 +35,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.LayoutStyle;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.analysis.spi.Analyzer;
 import org.netbeans.modules.php.analysis.commands.CodeSniffer;
 import org.netbeans.modules.php.analysis.options.AnalysisOptions;
@@ -211,7 +212,7 @@ public class CodeSnifferCustomizerPanel extends JPanel {
         }
     }
 
-    void setStandards(final String selectedCodeSnifferStandard, String customCodeSnifferPath) {
+    void setStandards(@NullAllowed final String selectedCodeSnifferStandard, @NullAllowed String customCodeSnifferPath) {
         standardsModel.fetchStandards(standardComboBox, customCodeSnifferPath, null);
         standardsModel.setSelectedItem(selectedCodeSnifferStandard);
     }

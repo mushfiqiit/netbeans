@@ -26,6 +26,7 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.modules.nativeexecution.api.NativeProcessBuilder;
 import org.netbeans.modules.nativeexecution.api.util.ProcessUtils;
@@ -43,7 +44,7 @@ import org.openide.util.NbBundle;
 public final class RequestPrivilegesTask implements Computable<RequestPrivilegesTaskParams, Boolean> {
 
     private static final java.util.logging.Logger log = Logger.getInstance();
-    private WeakReference<GrantPrivilegesProvider> dialogRef = null;
+    @NullAllowed private WeakReference<GrantPrivilegesProvider> dialogRef = null;
 
     public Boolean compute(RequestPrivilegesTaskParams args) throws InterruptedException {
         final RequestPrivilegesTaskPerformer performer = new RequestPrivilegesTaskPerformer(args);

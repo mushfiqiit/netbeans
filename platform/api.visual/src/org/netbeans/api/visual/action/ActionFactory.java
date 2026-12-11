@@ -18,6 +18,8 @@
  */
 package org.netbeans.api.visual.action;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.widget.ConnectionWidget;
 import org.netbeans.api.visual.widget.LayerWidget;
 import org.netbeans.api.visual.widget.Scene;
@@ -56,6 +58,7 @@ public final class ActionFactory {
         }
         public void movementFinished (Widget widget) {
         }
+        @CheckForNull
         public Point getOriginalLocation (Widget widget) {
             return widget.getPreferredLocation ();
         }
@@ -196,7 +199,7 @@ public final class ActionFactory {
      * @return the add-remove control point action
      * @since 2.9
      */
-    public static WidgetAction createAddRemoveControlPointAction (double createSensitivity, double deleteSensitivity, ConnectionWidget.RoutingPolicy routingPolicy) {
+    public static WidgetAction createAddRemoveControlPointAction (double createSensitivity, double deleteSensitivity, @NullAllowed ConnectionWidget.RoutingPolicy routingPolicy) {
         return new AddRemoveControlPointAction (createSensitivity, deleteSensitivity, routingPolicy);
     }
 
@@ -323,7 +326,7 @@ public final class ActionFactory {
      * @param provider the connect logic provider
      * @return the connect action
      */
-    public static WidgetAction createConnectAction (ConnectDecorator decorator, LayerWidget interractionLayer, ConnectProvider provider) {
+    public static WidgetAction createConnectAction (@NullAllowed ConnectDecorator decorator, LayerWidget interractionLayer, ConnectProvider provider) {
         assert interractionLayer != null  &&  provider != null;
         return new ConnectAction (decorator != null ? decorator : createDefaultConnectDecorator (), interractionLayer, provider);
     }
@@ -345,7 +348,7 @@ public final class ActionFactory {
      * @param provider the connect logic provider
      * @return the extended connect action
      */
-    public static WidgetAction createExtendedConnectAction (ConnectDecorator decorator, LayerWidget interractionLayer, ConnectProvider provider) {
+    public static WidgetAction createExtendedConnectAction (@NullAllowed ConnectDecorator decorator, LayerWidget interractionLayer, ConnectProvider provider) {
         assert interractionLayer != null  &&  provider != null;
         return new ExtendedConnectAction (decorator != null ? decorator : createDefaultConnectDecorator (), interractionLayer, provider, MouseEvent.CTRL_MASK);
     }
@@ -411,7 +414,7 @@ public final class ActionFactory {
      * @param expansionDirections the expansion directions
      * @return the in-place editor action
      */
-    public static WidgetAction createInplaceEditorAction (TextFieldInplaceEditor editor, EnumSet<InplaceEditorProvider.ExpansionDirection> expansionDirections) {
+    public static WidgetAction createInplaceEditorAction (TextFieldInplaceEditor editor, @NullAllowed EnumSet<InplaceEditorProvider.ExpansionDirection> expansionDirections) {
         return createInplaceEditorAction (new TextFieldInplaceEditorProvider (editor, expansionDirections));
     }
 
@@ -439,7 +442,7 @@ public final class ActionFactory {
      *            (provides movement for a widget where it is assigned).
      * @return the move action
      */
-    public static WidgetAction createMoveAction (MoveStrategy strategy, MoveProvider provider) {
+    public static WidgetAction createMoveAction (@NullAllowed MoveStrategy strategy, MoveProvider provider) {
         return new MoveAction (strategy != null ? strategy : createFreeMoveStrategy (), provider != null ? provider : createDefaultMoveProvider ());
     }
 
@@ -476,7 +479,7 @@ public final class ActionFactory {
      * @return the move control point action
      * @since 2.9
      */
-    public static WidgetAction createMoveControlPointAction (MoveControlPointProvider provider, ConnectionWidget.RoutingPolicy routingPolicy) {
+    public static WidgetAction createMoveControlPointAction (MoveControlPointProvider provider, @NullAllowed ConnectionWidget.RoutingPolicy routingPolicy) {
         assert provider != null;
         return new MoveControlPointAction (provider, routingPolicy);
     }
@@ -523,7 +526,7 @@ public final class ActionFactory {
      * @param provider the reconnect logic provider
      * @return the reconnect action
      */
-    public static WidgetAction createReconnectAction (ReconnectDecorator decorator, ReconnectProvider provider) {
+    public static WidgetAction createReconnectAction (@NullAllowed ReconnectDecorator decorator, ReconnectProvider provider) {
         return new ReconnectAction (decorator != null ? decorator : createDefaultReconnectDecorator (), provider);
     }
 
@@ -566,7 +569,7 @@ public final class ActionFactory {
      *            (the action affect preferredBounds of a widget where it is assigned)
      * @return the resize action
      */
-    public static WidgetAction createResizeAction (ResizeStrategy strategy, ResizeProvider provider) {
+    public static WidgetAction createResizeAction (@NullAllowed ResizeStrategy strategy, ResizeProvider provider) {
         return createResizeAction (strategy, null, provider);
     }
 
@@ -578,7 +581,7 @@ public final class ActionFactory {
      *            (the action affect preferredBounds of a widget where it is assigned)
      * @return the resize action
      */
-    public static WidgetAction createResizeAction (ResizeStrategy strategy, ResizeControlPointResolver resolver, ResizeProvider provider) {
+    public static WidgetAction createResizeAction (@NullAllowed ResizeStrategy strategy, @NullAllowed ResizeControlPointResolver resolver, ResizeProvider provider) {
         return new ResizeAction (strategy != null ? strategy : createFreeResizeStategy (), resolver != null ? resolver : createDefaultResizeControlPointResolver (), provider != null ? provider : createDefaultResizeProvider ());
     }
 

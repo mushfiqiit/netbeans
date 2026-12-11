@@ -39,6 +39,8 @@ import javax.swing.Action;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.fileinfo.NonRecursiveFolder;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.project.JavaProjectConstants;
@@ -84,9 +86,9 @@ public class CustomScopePanel extends javax.swing.JPanel implements ExplorerMana
         private PropertyChangeSupport propertyChangeSupport = new PropertyChangeSupport(this);
         public static final String PROP_SELECTED = "selected"; //NOI18N
         private String name;
-        private Data parent;
+        @NullAllowed private Data parent;
 
-        public Data(String name, Data parent) {
+        public Data(String name, @NullAllowed Data parent) {
             this.name = name;
             this.parent = parent;
         }
@@ -135,7 +137,7 @@ public class CustomScopePanel extends javax.swing.JPanel implements ExplorerMana
         private Icon icon;
         private List<SourceData> sources;
 
-        public ProjectData(String name, Data parent) {
+        public ProjectData(String name, @NullAllowed Data parent) {
             super(name, parent);
             sources = new LinkedList<SourceData>();
         }
@@ -652,7 +654,7 @@ public class CustomScopePanel extends javax.swing.JPanel implements ExplorerMana
         return manager;
     }
 
-    public void initialize(Scope customScope) {
+    public void initialize(@NullAllowed Scope customScope) {
         if (!initialized) {
             if(customScope != null) {
                 sourceRoots.addAll(customScope.getSourceRoots());
@@ -757,6 +759,7 @@ public class CustomScopePanel extends javax.swing.JPanel implements ExplorerMana
     }
     private static final Logger LOG = Logger.getLogger(CustomScopePanel.class.getName());
     
+    @CheckForNull
     private static FileObject resolveFile(final FileObject root, String classBinaryName) {
         assert classBinaryName != null;
         classBinaryName = classBinaryName.replace('.', '/');    //NOI18N

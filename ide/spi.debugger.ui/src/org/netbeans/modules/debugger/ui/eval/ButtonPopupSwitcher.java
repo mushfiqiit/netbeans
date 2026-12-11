@@ -32,6 +32,7 @@ import javax.swing.Popup;
 import javax.swing.PopupFactory;
 import javax.swing.SwingUtilities;
 import javax.swing.event.MouseInputListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Utilities;
 
 /**
@@ -47,14 +48,14 @@ final class ButtonPopupSwitcher
      * Reference to the popup object currently showing the default instance, if
      * it is visible
      */
-    private static Popup popup;
+    @NullAllowed private static Popup popup;
     
     /**
      * Reference to the focus owner when addNotify was called. This is the
      * component that received the mouse event, so it's what we need to listen
      * on to update the selected cell as the user drags the mouse
      */
-    private Component invokingComponent = null;
+    @NullAllowed private Component invokingComponent = null;
     
     /**
      * Time of invocation, used to determine if a mouse release is delayed long

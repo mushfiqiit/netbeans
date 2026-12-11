@@ -35,6 +35,7 @@ import javax.swing.JTextField;
 import javax.swing.LayoutStyle;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.analysis.commands.PHPStan;
 import org.netbeans.modules.php.analysis.options.AnalysisOptions;
 import org.netbeans.modules.php.analysis.options.AnalysisOptionsValidator;
@@ -356,7 +357,7 @@ public class PHPStanOptionsPanel extends AnalysisCategoryPanel {
         return phpStanTextField.getText().trim();
     }
 
-    private void setPHPStanPath(String path) {
+    private void setPHPStanPath(@NullAllowed String path) {
         phpStanTextField.setText(path);
     }
 
@@ -364,7 +365,7 @@ public class PHPStanOptionsPanel extends AnalysisCategoryPanel {
         return phpStanConfigurationTextField.getText().trim();
     }
 
-    private void setPHPStanConfigurationPath(String path) {
+    private void setPHPStanConfigurationPath(@NullAllowed String path) {
         phpStanConfigurationTextField.setText(path);
     }
 

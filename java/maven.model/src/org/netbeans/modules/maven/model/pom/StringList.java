@@ -19,6 +19,7 @@
 package org.netbeans.modules.maven.model.pom;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 
 /**
@@ -27,6 +28,7 @@ import java.util.List;
  */
 public interface StringList extends POMComponent {
 
+    @CheckForNull
     List<String> getListChildren();
 
     void addListChild(String child);

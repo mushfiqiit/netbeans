@@ -28,6 +28,7 @@ import java.net.URISyntaxException;
 
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.URLMapper;
 import org.openide.util.Lookup;
@@ -118,6 +119,7 @@ public class URLUtil {
      * First attempts to get an EXTERNAL URL, if that is a suitable URL, it is used;
      * otherwise a NETWORK URL is used.
      */
+    @CheckForNull
     private static URL getURLOfAppropriateType(FileObject fo, boolean allowJar) {
         // PENDING - there is still the problem that the HTTP server will be started 
         // (because the HttpServerURLMapper.getURL(...) method starts it), 

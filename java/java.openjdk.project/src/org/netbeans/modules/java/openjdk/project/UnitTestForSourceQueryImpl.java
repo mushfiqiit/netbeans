@@ -23,6 +23,7 @@ import java.util.Arrays;
 import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.stream.Collectors;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.api.project.SourceGroup;
@@ -42,6 +43,7 @@ public class UnitTestForSourceQueryImpl implements MultipleRootsUnitTestForSourc
         this.prj = prj;
     }
 
+    @CheckForNull
     @Override
     public URL[] findUnitTests(FileObject source) {
         Set<FileObject> roots = getRoots(SourcesImpl.SOURCES_TYPE_JDK_PROJECT_TESTS);
@@ -53,6 +55,7 @@ public class UnitTestForSourceQueryImpl implements MultipleRootsUnitTestForSourc
         return null;
     }
 
+    @CheckForNull
     @Override
     public URL[] findSources(FileObject unitTest) {
         Set<FileObject> roots = getRoots(JavaProjectConstants.SOURCES_TYPE_JAVA);

@@ -27,6 +27,8 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.project.libraries.LibraryTypeProvider;
 import org.netbeans.spi.project.libraries.LibraryImplementation;
 import org.netbeans.spi.project.support.ant.EditableProperties;
@@ -142,6 +144,7 @@ public final class J2SELibraryTypeProvider implements LibraryTypeProvider {
             });
     }
 
+    @CheckForNull
     @Override
     public Customizer getCustomizer(String volumeType) {
         if (VOLUME_TYPES[0].equals(volumeType)||
@@ -237,20 +240,20 @@ public final class J2SELibraryTypeProvider implements LibraryTypeProvider {
 
     //Like DefaultLibraryTypeProvider but in addition checks '/' on the end of folder URLs.
     private static class J2SELibraryImpl implements LibraryImplementation3 {
-        private String description;
+        @NullAllowed private String description;
 
         private Map<String,List<URL>> contents;
 
         // library 'binding name' as given by user
         private String name;
 
-        private String displayName;
+        @NullAllowed private String displayName;
 
-        private String localizingBundle;
+        @NullAllowed private String localizingBundle;
 
         private Map<String,String> properties;
 
-        private List<PropertyChangeListener> listeners;
+        @NullAllowed private List<PropertyChangeListener> listeners;
 
         /**
          * Create new LibraryImplementation supporting given <tt>library</tt>.
@@ -282,10 +285,11 @@ public final class J2SELibraryTypeProvider implements LibraryTypeProvider {
         }
 
         @Override
-        public void setDisplayName(String displayName) {
+        public void setDisplayName(@NullAllowed String displayName) {
             this.displayName = displayName;
         }
 
+        @CheckForNull
         @Override
         public String getDisplayName() {
             return this.displayName;
@@ -351,25 +355,27 @@ public final class J2SELibraryTypeProvider implements LibraryTypeProvider {
             return checkedResources;
         }
 
+        @CheckForNull
         @Override
         public String getDescription () {
                 return this.description;
         }
 
         @Override
-        public void setDescription (String text) {
+        public void setDescription (@NullAllowed String text) {
             String oldDesc = this.description;
             this.description = text;
             this.firePropertyChange (PROP_DESCRIPTION, oldDesc, this.description);
         }
 
+        @CheckForNull
         @Override
         public String getLocalizingBundle() {
             return this.localizingBundle;
         }
 
         @Override
-        public void setLocalizingBundle(String resourceName) {
+        public void setLocalizingBundle(@NullAllowed String resourceName) {
             this.localizingBundle = resourceName;
         }
 
@@ -392,7 +398,7 @@ public final class J2SELibraryTypeProvider implements LibraryTypeProvider {
             return this.getClass().getName()+"[" + name + "]"; // NOI18N
         }
 
-        private void firePropertyChange (String propName, Object oldValue, Object newValue) {
+        private void firePropertyChange (String propName, @NullAllowed Object oldValue, @NullAllowed Object newValue) {
             List<PropertyChangeListener> ls;
             synchronized (this) {
                 if (this.listeners == null)

@@ -38,6 +38,7 @@ import javax.script.ScriptContext;
 import javax.script.ScriptEngine;
 import javax.script.ScriptEngineManager;
 import javax.script.ScriptException;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.queries.FileEncodingQuery;
 import org.netbeans.api.scripting.Scripting;
 import org.netbeans.api.templates.CreateDescriptor;
@@ -59,7 +60,7 @@ public class ScriptingCreateFromTemplateHandler extends CreateFromTemplateHandle
     
     public static final String SCRIPT_ENGINE_ATTR = "javax.script.ScriptEngine";
     
-    private static ScriptEngineManager manager;
+    @NullAllowed private static ScriptEngineManager manager;
     
     private static final String ENCODING_PROPERTY_NAME = "encoding"; //NOI18N
     

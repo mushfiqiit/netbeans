@@ -32,6 +32,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.Enumeration;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.modules.html.angular.model.Directive;
 import org.openide.modules.Places;
@@ -52,7 +54,7 @@ public class AngularDoc {
 
     private static final Logger LOG = Logger.getLogger(AngularDoc.class.getSimpleName()); //NOI18N
     private static RequestProcessor RP = new RequestProcessor(AngularDoc.class);
-    private static AngularDoc INSTANCE;
+    @NullAllowed private static AngularDoc INSTANCE;
     private boolean loadingStarted;
 
     private static final String CACHE_FOLDER_NAME = "ajs-doc"; //NOI18N
@@ -75,6 +77,7 @@ public class AngularDoc {
         return getDoc(directive);
     }
 
+    @CheckForNull
     public String getFunctionDocumentation(FunctionDocUrl functionDocUrl) {
         return getDoc(functionDocUrl);
     }
@@ -114,6 +117,7 @@ public class AngularDoc {
 
     }
 
+    @CheckForNull
     private String getDoc(FunctionDocUrl functionDocUrl) {
         try {
             File cacheFile = getCacheFile(functionDocUrl.getFunctionName());
@@ -175,7 +179,7 @@ public class AngularDoc {
             LOG.log(Level.FINE, "Loading doc finished."); //NOI18N
         }
     }
-    private Directive directive;
+    @NullAllowed private Directive directive;
     private Enumeration<Directive> directives;
     private ProgressHandle progress;
     private int loaded = 0;

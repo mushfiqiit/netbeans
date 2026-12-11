@@ -45,6 +45,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.logging.Level;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.nativeexecution.ConnectionManagerAccessor;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 import org.netbeans.modules.nativeexecution.api.util.CommonTasksSupport.UploadStatus;
@@ -188,7 +190,7 @@ class SftpSupport {
 
         protected abstract String getTraceName();
 
-        protected void logException(Exception ex, Writer error) {
+        protected void logException(Exception ex, @NullAllowed Writer error) {
             if (LOG.isLoggable(Level.FINE)) {
                 LOG.log(Level.FINE, "Error " + getTraceName(), ex);
             }
@@ -205,7 +207,7 @@ class SftpSupport {
     private class Uploader extends BaseWorker implements Callable<UploadStatus> {
 
         private final CommonTasksSupport.UploadParameters parameters;
-        protected StatInfo statInfo;
+        @NullAllowed protected StatInfo statInfo;
 
         public Uploader(CommonTasksSupport.UploadParameters parameters) {
             this.parameters = parameters;
@@ -548,6 +550,7 @@ class SftpSupport {
             this.lstat = lstat;
         }
 
+        @CheckForNull
         @Override
         public StatInfo call() throws IOException, CancellationException, JSchException, ExecutionException, InterruptedException, SftpException {
             if (!path.startsWith("/")) { //NOI18N
@@ -638,6 +641,7 @@ class SftpSupport {
             return "moving " + execEnv + ':' + from + " to " + execEnv + ':' + to; //NOI18N
         }
 
+        @CheckForNull
         @Override
         public StatInfo call() throws Exception {
             StatInfo result = null;

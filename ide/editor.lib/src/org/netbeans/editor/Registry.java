@@ -28,6 +28,8 @@ import javax.swing.text.JTextComponent;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.ChangeEvent;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.openide.modules.PatchedPublic;
 
@@ -49,7 +51,7 @@ public class Registry {
     private static final WeakEventListenerList listenerList
 	= new WeakEventListenerList();
 
-    private static PropertyChangeListener editorRegistryListener = null;
+    @NullAllowed private static PropertyChangeListener editorRegistryListener = null;
     
     /** Add weak listener to listen to change of activity of documents or components.
      * The caller must
@@ -167,12 +169,14 @@ public class Registry {
         registerListener();
     }
     
+    @CheckForNull
     public static BaseDocument getMostActiveDocument() {
         registerListener();
         JTextComponent jtc = getMostActiveComponent();
         return jtc == null ? null : Utilities.getDocument(jtc);
     }
 
+    @CheckForNull
     public static BaseDocument getLeastActiveDocument() {
         registerListener();
         JTextComponent jtc = getLeastActiveComponent();
@@ -231,6 +235,7 @@ public class Registry {
         return EditorRegistry.focusedComponent();
     }
 
+    @CheckForNull
     public static JTextComponent getLeastActiveComponent() {
         registerListener();
         List<? extends JTextComponent> l = EditorRegistry.componentList();

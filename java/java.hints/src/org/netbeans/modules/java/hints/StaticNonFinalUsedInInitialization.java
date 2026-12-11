@@ -27,6 +27,7 @@ import com.sun.source.tree.VariableTree;
 import com.sun.source.util.TreePath;
 import javax.lang.model.element.Element;
 import javax.lang.model.element.Modifier;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.spi.java.hints.Hint;
 import org.netbeans.spi.java.hints.TriggerTreeKind;
@@ -45,6 +46,7 @@ public class StaticNonFinalUsedInInitialization {
     public StaticNonFinalUsedInInitialization() {
     }
 
+    @CheckForNull
     @TriggerTreeKind(Tree.Kind.IDENTIFIER)
     public static ErrorDescription hint(HintContext ctx) {
         IdentifierTree it = (IdentifierTree) ctx.getPath().getLeaf();

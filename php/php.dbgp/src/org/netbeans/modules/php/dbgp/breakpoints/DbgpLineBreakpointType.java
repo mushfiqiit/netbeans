@@ -21,6 +21,8 @@ package org.netbeans.modules.php.dbgp.breakpoints;
 import javax.swing.JComponent;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.editor.BaseDocument;
@@ -40,7 +42,7 @@ import org.openide.util.NbBundle;
 @BreakpointType.Registration(displayName = "#DbgpLineBreakpointType.TypeDisplayName")
 public class DbgpLineBreakpointType extends BreakpointType {
 
-    private Controller controller;
+    @NullAllowed private Controller controller;
 
     @Override
     public String getCategoryDisplayName() {
@@ -73,6 +75,7 @@ public class DbgpLineBreakpointType extends BreakpointType {
         return customizer;
     }
 
+    @CheckForNull
     @Override
     public Controller getController() {
         return controller;

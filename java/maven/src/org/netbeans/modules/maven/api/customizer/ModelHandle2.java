@@ -31,6 +31,7 @@ import java.util.TreeMap;
 import org.apache.maven.project.MavenProject;
 import org.codehaus.plexus.util.xml.pull.XmlPullParserException;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.maven.MavenProjectPropsImpl;
 import static org.netbeans.modules.maven.api.customizer.Bundle.*;
@@ -173,7 +174,7 @@ public class ModelHandle2 {
      * @param shared
      * @param value
      */
-    public void setRawAuxiliaryProperty(String propertyName, String value, boolean shared) {
+    public void setRawAuxiliaryProperty(String propertyName, @NullAllowed String value, boolean shared) {
         if (shared) {
             transPropsShared.put(propertyName, value);
         } else {
@@ -263,7 +264,7 @@ public class ModelHandle2 {
         }
     }
 
-    public void removePOMModification(ModelOperation<POMModel> operation) {
+    public void removePOMModification(@NullAllowed ModelOperation<POMModel> operation) {
         pomOperations.remove(operation);
     }
 
@@ -329,7 +330,7 @@ public class ModelHandle2 {
      * @return an action mapping model, or null
      * @since 2.19
      */
-    public static @CheckForNull NetbeansActionMapping getMapping(String action, Project project, ProjectConfiguration config) {
+    public static @CheckForNull NetbeansActionMapping getMapping(String action, Project project, @NullAllowed ProjectConfiguration config) {
         return ActionToGoalUtils.getActiveMapping(action, project, (M2Configuration) config);
     }
 
@@ -380,7 +381,7 @@ public class ModelHandle2 {
         private boolean defaul = false;
 
         private List<String> activatedProfiles;
-        private Map<String, String> properties;
+        @NullAllowed private Map<String, String> properties;
 
         private boolean shared = false;
         
@@ -430,6 +431,7 @@ public class ModelHandle2 {
         }
         
 
+        @CheckForNull
         public Map<String, String> getProperties() {
             return properties;
         }

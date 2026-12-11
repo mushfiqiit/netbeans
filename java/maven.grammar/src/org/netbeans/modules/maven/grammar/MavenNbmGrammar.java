@@ -28,6 +28,8 @@ import java.util.List;
 import org.apache.maven.model.Dependency;
 import org.apache.maven.project.MavenProject;
 import org.jdom2.Element;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.grammar.spi.AbstractSchemaBasedGrammar;
 import org.netbeans.modules.xml.api.model.GrammarEnvironment;
 import org.netbeans.modules.xml.api.model.GrammarResult;
@@ -50,8 +52,9 @@ public class MavenNbmGrammar extends AbstractSchemaBasedGrammar {
     }
     
 
+    @CheckForNull
     @Override
-    protected Enumeration<GrammarResult> getDynamicValueCompletion(String path, HintContext hintCtx, Element lowestParent) {
+    protected Enumeration<GrammarResult> getDynamicValueCompletion(String path, HintContext hintCtx, @NullAllowed Element lowestParent) {
         if ("/nbm/dependencies/dependency/type".equals(path)) { //NOI18N
             return createTextValueList(new String[] {
                 "spec", //NOI18N

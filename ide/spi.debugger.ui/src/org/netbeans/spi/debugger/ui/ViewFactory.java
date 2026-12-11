@@ -19,6 +19,7 @@
 package org.netbeans.spi.debugger.ui;
 
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.debugger.ui.views.CustomView;
 import org.netbeans.modules.debugger.ui.views.ViewComponent;
 import org.netbeans.modules.debugger.ui.views.ViewModelListener;
@@ -33,7 +34,7 @@ import org.openide.windows.TopComponent;
  */
 public class ViewFactory {
     
-    private static ViewFactory vf;
+    @NullAllowed private static ViewFactory vf;
     
     private ViewFactory() {}
     
@@ -59,7 +60,7 @@ public class ViewFactory {
      * @param toolTip Tooltip of the view
      * @return TopComponent containing the view created from registered models.
      */
-    public TopComponent createViewTC(String icon, String name, String helpID, String propertiesHelpID,
+    public TopComponent createViewTC(String icon, String name, String helpID, @NullAllowed String propertiesHelpID,
                                      String displayName, String toolTip) {
         CustomView v = new CustomView(icon, name, helpID, propertiesHelpID, displayName, toolTip);
         return v;
@@ -73,7 +74,7 @@ public class ViewFactory {
      * @param propertiesHelpID The helpID of properties displayed in the view
      * @return Component containing the view created from registered models.
      */
-    public JComponent createViewComponent(String icon, String name, String helpID, String propertiesHelpID) {
+    public JComponent createViewComponent(String icon, String name, String helpID, @NullAllowed String propertiesHelpID) {
         JComponent c = new ViewComponent(icon, name, helpID, propertiesHelpID);
         return c;
     }
@@ -84,7 +85,7 @@ public class ViewFactory {
      * @param propertiesHelpID The helpID of properties displayed in the view
      * @return ViewLifecycle support object for the custom view
      */
-    public ViewLifecycle createViewLifecycle(String name, String propertiesHelpID) {
+    public ViewLifecycle createViewLifecycle(String name, @NullAllowed String propertiesHelpID) {
         ViewLifecycle.CompoundModelUpdateListener cmul = new ViewLifecycle.CompoundModelUpdateListener();
         ViewModelListener vml = CustomView.createViewModelService(name, propertiesHelpID, cmul);
         return new ViewLifecycle(vml, cmul);
@@ -102,7 +103,7 @@ public class ViewFactory {
      * @since 2.54
      */
     public ToolTipUI createToolTip(String toolTipText,
-                                   ToolTipUI.Expandable expandable,
+                                   @NullAllowed ToolTipUI.Expandable expandable,
                                    ToolTipUI.Pinnable pinnable) {
         return new ToolTipUI(toolTipText, expandable, pinnable);
     }

@@ -31,6 +31,7 @@ import java.util.logging.Logger;
 import javax.lang.model.element.TypeElement;
 import javax.swing.SwingUtilities;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.classpath.JavaClassPathConstants;
 import org.netbeans.api.java.platform.JavaPlatformManager;
@@ -75,13 +76,13 @@ final class MainClassUpdater extends FileChangeAdapter implements PropertyChange
     private final String mainClassPropName;
     private final AtomicInteger state;
     //@GuardedBy("this")
-    private FileObject currentFo;
+    @NullAllowed private FileObject currentFo;
     //@GuardedBy("this")
-    private DataObject currentDo;
+    @NullAllowed private DataObject currentDo;
     //@GuardedBy("this")
-    private FileChangeListener foListener;
+    @NullAllowed private FileChangeListener foListener;
     //@GuardedBy("this")
-    private PropertyChangeListener doListener;
+    @NullAllowed private PropertyChangeListener doListener;
     //@GuardedBy("this")
     private long lc = 0;
 

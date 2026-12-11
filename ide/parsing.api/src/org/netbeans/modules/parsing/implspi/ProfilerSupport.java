@@ -21,6 +21,7 @@ package org.netbeans.modules.parsing.implspi;
 
 import java.io.DataOutputStream;
 import java.io.IOException;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * Semi-private SPI for self-profiling of the parsing system.
@@ -48,6 +49,7 @@ public abstract class ProfilerSupport {
     public abstract void stopAndSnapshot(DataOutputStream dos) throws IOException;
     
     public interface Factory {
+        @CheckForNull
         public ProfilerSupport  create(String id);
     }
 }

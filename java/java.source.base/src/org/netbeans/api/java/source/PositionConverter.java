@@ -19,6 +19,7 @@
 
 package org.netbeans.api.java.source;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.api.Snapshot;
 
 /**Binding between virtual Java source and the real source.
@@ -31,7 +32,7 @@ import org.netbeans.modules.parsing.api.Snapshot;
  */
 public final class PositionConverter {
     
-    private final Snapshot snapshot;
+    @NullAllowed private final Snapshot snapshot;
     
     PositionConverter (final Snapshot snapshot) {
         assert snapshot != null;

@@ -21,6 +21,8 @@ package org.netbeans.modules.php.symfony2;
 import java.util.EnumSet;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.api.util.StringUtils;
 import org.netbeans.modules.php.spi.framework.PhpModuleCustomizerExtender;
@@ -43,11 +45,11 @@ public class SymfonyPhpModuleCustomizerExtender extends PhpModuleCustomizerExten
     private final boolean originalCacheDirIgnored;
 
     // @GuardedBy(EDT)
-    private SymfonyCustomizerPanel component;
+    @NullAllowed private SymfonyCustomizerPanel component;
     // @GuardedBy(EDT)
     private boolean valid = false;
     // @GuardedBy(EDT)
-    private String errorMessage = null;
+    @NullAllowed private String errorMessage = null;
 
 
     SymfonyPhpModuleCustomizerExtender(PhpModule phpModule) {
@@ -88,6 +90,7 @@ public class SymfonyPhpModuleCustomizerExtender extends PhpModuleCustomizerExten
         return getPanel();
     }
 
+    @CheckForNull
     @Override
     public HelpCtx getHelp() {
         return null;
@@ -99,12 +102,14 @@ public class SymfonyPhpModuleCustomizerExtender extends PhpModuleCustomizerExten
         return valid;
     }
 
+    @CheckForNull
     @Override
     public String getErrorMessage() {
         validate();
         return errorMessage;
     }
 
+    @CheckForNull
     @Override
     public EnumSet<Change> save(PhpModule phpModule) {
         EnumSet<Change> changes = EnumSet.noneOf(Change.class);

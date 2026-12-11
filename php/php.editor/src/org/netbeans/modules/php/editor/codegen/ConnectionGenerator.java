@@ -22,6 +22,7 @@ package org.netbeans.modules.php.editor.codegen;
 import java.util.Collections;
 import java.util.List;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.db.explorer.DatabaseConnection;
 import org.netbeans.lib.editor.codetemplates.api.CodeTemplate;
 import org.netbeans.lib.editor.codetemplates.api.CodeTemplateManager;
@@ -100,7 +101,7 @@ public class ConnectionGenerator implements CodeGenerator {
         template.insert(component);
     }
 
-    private static void appendParameter(StringBuilder builder, String value) {
+    private static void appendParameter(StringBuilder builder, @NullAllowed String value) {
         builder.append('\'').append(value).append('\'');
     }
 

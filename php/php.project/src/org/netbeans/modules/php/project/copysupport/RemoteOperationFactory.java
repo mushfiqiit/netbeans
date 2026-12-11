@@ -23,6 +23,8 @@ import java.util.Set;
 import java.util.concurrent.Callable;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.StringUtils;
 import org.netbeans.modules.php.project.PhpProject;
 import org.netbeans.modules.php.project.PhpVisibilityQuery;
@@ -55,7 +57,7 @@ final class RemoteOperationFactory extends FileOperationFactory {
     private static final Logger LOGGER = Logger.getLogger(RemoteOperationFactory.class.getName());
 
     // @GuardedBy(this)
-    private RemoteClient remoteClient;
+    @NullAllowed private RemoteClient remoteClient;
 
     RemoteOperationFactory(PhpProject project) {
         super(project);
@@ -106,12 +108,14 @@ final class RemoteOperationFactory extends FileOperationFactory {
         return LOGGER;
     }
 
+    @CheckForNull
     @Override
     protected Callable<Boolean> createInitHandlerInternal(final FileObject source) {
         LOGGER.log(Level.FINE, "No INIT handler needed for project {0}", project.getName());
         return null;
     }
 
+    @CheckForNull
     @Override
     protected Callable<Boolean> createReinitHandlerInternal(FileObject source) {
         LOGGER.log(Level.FINE, "No REINIT handler needed for project {0}", project.getName());
@@ -122,6 +126,7 @@ final class RemoteOperationFactory extends FileOperationFactory {
     protected Callable<Boolean> createCopyHandlerInternal(final FileObject source, FileEvent fileEvent) {
         LOGGER.log(Level.FINE, "Creating COPY handler for {0} (project {1})", new Object[] {getPath(source), project.getName()});
         return new Callable<Boolean>() {
+            @CheckForNull
             @Override
             public Boolean call() throws Exception {
                 LOGGER.log(Level.FINE, "Running COPY handler for {0} (project {1})", new Object[] {getPath(source), project.getName()});
@@ -142,6 +147,7 @@ final class RemoteOperationFactory extends FileOperationFactory {
     protected Callable<Boolean> createRenameHandlerInternal(final FileObject source, final String oldName, FileRenameEvent fileRenameEvent) {
         LOGGER.log(Level.FINE, "Creating RENAME handler for {0} (project {1})", new Object[] {getPath(source), project.getName()});
         return new Callable<Boolean>() {
+            @CheckForNull
             @Override
             public Boolean call() throws Exception {
                 LOGGER.log(Level.FINE, "Running RENAME handler for {0} (project {1})", new Object[] {getPath(source), project.getName()});
@@ -162,6 +168,7 @@ final class RemoteOperationFactory extends FileOperationFactory {
     protected Callable<Boolean> createDeleteHandlerInternal(final FileObject source, FileEvent fileEvent) {
         LOGGER.log(Level.FINE, "Creating DELETE handler for {0} (project {1})", new Object[] {getPath(source), project.getName()});
         return new Callable<Boolean>() {
+            @CheckForNull
             @Override
             public Boolean call() throws Exception {
                 LOGGER.log(Level.FINE, "Running DELETE handler for {0} (project {1})", new Object[] {getPath(source), project.getName()});
@@ -250,6 +257,7 @@ final class RemoteOperationFactory extends FileOperationFactory {
         return RemoteConnections.get().remoteConfigurationForName(configName);
     }
 
+    @CheckForNull
     Boolean doCopy(RemoteClient client, FileObject source) throws RemoteException {
         LOGGER.log(Level.FINE, "Uploading file {0} for project {1}", new Object[] {getPath(source), project.getName()});
         FileObject sourceRoot = getSources();
@@ -270,6 +278,7 @@ final class RemoteOperationFactory extends FileOperationFactory {
         return null;
     }
 
+    @CheckForNull
     Boolean doRename(RemoteClient client, FileObject source, String oldName) throws RemoteException {
         FileObject sourceRoot = getSources();
         String baseDirectory = FileUtil.toFile(sourceRoot).getAbsolutePath();
@@ -291,6 +300,7 @@ final class RemoteOperationFactory extends FileOperationFactory {
         return doCopy(client, source);
     }
 
+    @CheckForNull
     Boolean doDelete(RemoteClient client, FileObject source) throws RemoteException {
         LOGGER.log(Level.FINE, "Deleting file {0} for project {1}", new Object[] {getPath(source), project.getName()});
         Boolean success = null;

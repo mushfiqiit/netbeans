@@ -28,6 +28,7 @@ import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.apache.maven.execution.ExecutionEvent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.options.OptionsDisplayer;
 import org.netbeans.modules.maven.api.FileUtilities;
 import org.netbeans.modules.maven.api.execute.RunConfig;
@@ -75,7 +76,7 @@ public class GlobalOutputProcessor implements OutputProcessor {
     private final RunConfig config;
     
     private boolean processReactorSummary = false;
-    private Iterator<ExecutionEventObject.Tree> projectIterator;
+    @NullAllowed private Iterator<ExecutionEventObject.Tree> projectIterator;
     
     GlobalOutputProcessor(RunConfig config) {
         this.config = config;

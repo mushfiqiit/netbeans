@@ -27,6 +27,7 @@ import java.util.logging.Logger;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Language;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenSequence;
@@ -61,7 +62,7 @@ public abstract class SanitizingParser<R extends BaseParserResult> extends Parse
     private final Language<JsTokenId> language;
     private final ChangeSupport listeners;
 
-    private R lastResult = null;
+    @NullAllowed private R lastResult = null;
 
     public SanitizingParser(Language<JsTokenId> language) {
         this.language = language;
@@ -514,6 +515,7 @@ public abstract class SanitizingParser<R extends BaseParserResult> extends Parse
         return false;
     }
 
+    @CheckForNull
     @Override
     public final Result getResult(Task task) throws ParseException {
         return lastResult;
@@ -561,13 +563,13 @@ public abstract class SanitizingParser<R extends BaseParserResult> extends Parse
 
         private final Language<JsTokenId> language;
 
-        private String source;
+        @NullAllowed private String source;
 
-        private String sanitizedSource;
+        @NullAllowed private String sanitizedSource;
 
-        private Sanitize sanitization;
+        @NullAllowed private Sanitize sanitization;
 
-        private Boolean isModule = null;
+        @NullAllowed private Boolean isModule = null;
 
         Context(String name, Snapshot snapshot, int caretOffset, Language<JsTokenId> language) {
             this.name = name;
@@ -602,6 +604,7 @@ public abstract class SanitizingParser<R extends BaseParserResult> extends Parse
             return source;
         }
 
+        @CheckForNull
         public String getSanitizedSource() {
             return sanitizedSource;
         }
@@ -610,6 +613,7 @@ public abstract class SanitizingParser<R extends BaseParserResult> extends Parse
             this.sanitizedSource = sanitizedSource;
         }
 
+        @CheckForNull
         public Sanitize getSanitization() {
             return sanitization;
         }

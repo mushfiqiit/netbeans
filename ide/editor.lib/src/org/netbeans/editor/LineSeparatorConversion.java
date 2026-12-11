@@ -22,6 +22,8 @@ package org.netbeans.editor;
 import java.io.IOException;
 import java.io.Reader;
 import javax.swing.text.Segment;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.editor.util.CharacterConversions;
 
 /**
@@ -109,7 +111,7 @@ public class LineSeparatorConversion {
      */
     public static class ToLineFeed {
         
-        private Reader reader;
+        @NullAllowed private Reader reader;
         
         private Segment convertedText;
         
@@ -127,6 +129,7 @@ public class LineSeparatorConversion {
             convertedText.array = new char[convertBufferSize];
         }
         
+        @CheckForNull
         public Segment nextConverted() throws IOException {
             readWholeBuffer = false;
             if (reader == null) { // no more chars to read
@@ -296,6 +299,7 @@ public class LineSeparatorConversion {
             convertedText.array = new char[conversionSegmentSize];
         }
 
+        @CheckForNull
         public Segment nextConverted() {
             if (offset == endOffset) { // no more chars to convert
                 return null;
@@ -365,7 +369,7 @@ public class LineSeparatorConversion {
         
         private static final int PS_SEPARATOR = 5;
         
-        private Reader delegate;
+        @NullAllowed private Reader delegate;
         
         private int status = INITIAL_STATUS;
         

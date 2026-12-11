@@ -18,6 +18,7 @@
  */
 package org.netbeans.spi.java.classpath.support;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.java.classpath.PathResourceImplementation;
 import org.netbeans.spi.java.classpath.ClassPathImplementation;
 
@@ -35,9 +36,9 @@ import java.util.Arrays;
  */
 public abstract class CompositePathResourceBase implements PathResourceImplementation {
 
-    private URL[] roots;
+    @NullAllowed private URL[] roots;
     private ClassPathImplementation model;
-    private ArrayList<PropertyChangeListener> pListeners;
+    @NullAllowed private ArrayList<PropertyChangeListener> pListeners;
 
     /**
      * Returns the roots of the PathResource
@@ -102,7 +103,7 @@ public abstract class CompositePathResourceBase implements PathResourceImplement
      * @param oldValue old property value or null
      * @param newValue new property value or null
      */
-    protected final void firePropertyChange (String propName, Object oldValue, Object newValue) {
+    protected final void firePropertyChange (String propName, @NullAllowed Object oldValue, Object newValue) {
         PropertyChangeListener[] _listeners;
         synchronized (this) {
             if (this.pListeners == null)

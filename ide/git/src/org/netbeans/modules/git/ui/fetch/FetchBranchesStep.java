@@ -33,6 +33,8 @@ import javax.swing.DefaultListModel;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.git.GitBranch;
 import org.netbeans.modules.git.client.GitClient;
 import org.netbeans.libs.git.GitException;
@@ -54,10 +56,10 @@ import org.openide.util.NbBundle;
  * @author ondra
  */
 public class FetchBranchesStep extends AbstractWizardPanel implements WizardDescriptor.FinishablePanel<WizardDescriptor>, ChangeListener {
-    private String fetchUri;
+    @NullAllowed private String fetchUri;
     private GitRemoteConfig remote;
-    private GitProgressSupport supp;
-    private GitProgressSupport validatingSupp;
+    @NullAllowed private GitProgressSupport supp;
+    @NullAllowed private GitProgressSupport validatingSupp;
     private final Mode mode;
     private final File repository;
     private final ItemSelector<BranchMapping> branches;
@@ -222,6 +224,7 @@ public class FetchBranchesStep extends AbstractWizardPanel implements WizardDesc
         }
     }
     
+    @CheckForNull
     @NbBundle.Messages({
         "# {0} - branch name", "MSG_FetchBranchesStep.toBeDeletedBranch=Branch {0} will be permanently removed."
     })

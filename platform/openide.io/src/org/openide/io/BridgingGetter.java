@@ -19,6 +19,7 @@
 package org.openide.io;
 
 import java.util.Collection;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.io.InputOutputProvider;
 import org.openide.util.Lookup;
 import org.openide.windows.IOProvider;
@@ -39,6 +40,7 @@ public class BridgingGetter {
      * @return The default implementation of IOProvider from default lookup (not
      * the trivial one), or null if not available.
      */
+    @CheckForNull
     public InputOutputProvider<?, ?, ?, ?> getDefault() {
         IOProvider io = Lookup.getDefault().lookup(IOProvider.class);
         return io == null ? null : new BridgingInputOutputProvider(io);
@@ -49,6 +51,7 @@ public class BridgingGetter {
      *
      * @return IOProvider with specified name, or null if not available.
      */
+    @CheckForNull
     public InputOutputProvider<?, ?, ?, ?> get(String name) {
         if (name == null) {
             throw new NullPointerException(

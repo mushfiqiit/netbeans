@@ -29,6 +29,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.apache.maven.project.MavenProject;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.project.FileOwnerQuery;
@@ -148,6 +149,7 @@ public class Selenium2MavenSupportImpl extends Selenium2SupportImpl {
         return Utils.isSupportEnabled(NbMavenProject.class, activatedFOs);
     }
     
+    @CheckForNull
     private FileObject getTestRoot(Project project) {
         NbMavenProject nbProject = project.getLookup().lookup(NbMavenProject.class);
         MavenProject mvp = nbProject.getMavenProject();
@@ -209,7 +211,7 @@ public class Selenium2MavenSupportImpl extends Selenium2SupportImpl {
         ExecutorTask executeMaven = RunUtils.executeMaven(rc);
     }
     
-    private String getTestParameter(FileObject[] activatedFOs, Project project, FileObject testDir) {
+    private String getTestParameter(FileObject[] activatedFOs, Project project, @NullAllowed FileObject testDir) {
         if(activatedFOs.length == 1 && project.getProjectDirectory().equals(activatedFOs[0])) {
             return Utils.RUN_SELENIUM_TESTS_REGEXP;
         }

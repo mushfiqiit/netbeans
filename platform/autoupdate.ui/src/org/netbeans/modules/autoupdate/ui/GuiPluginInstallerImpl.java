@@ -19,6 +19,7 @@
 package org.netbeans.modules.autoupdate.ui;
 
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.autoupdate.OperationException;
 import org.netbeans.spi.autoupdate.PluginInstallerImplementation;
 import org.openide.NotifyDescriptor;
@@ -36,6 +37,7 @@ import org.openide.util.lookup.ServiceProvider;
 @ServiceProvider(service = PluginInstallerImplementation.class, position = 30000)
 public class GuiPluginInstallerImpl implements PluginInstallerImplementation {
 
+    @CheckForNull
     @Override
     public Object install(Set<String> codenamebases, String displayName, Lookup context, Object... alternativeOptions) throws OperationException, UserCancelException {
         // copied from PluginManager, but displayName handling changed.

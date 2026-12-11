@@ -40,6 +40,8 @@ import javax.swing.JComponent;
 import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.event.EventListenerList;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.ext.ExtKit;
 import org.netbeans.modules.editor.lib.drawing.ChainDrawMark;
 import org.netbeans.modules.editor.lib.drawing.MarkChain;
@@ -105,7 +107,7 @@ public class Annotations implements DocumentListener {
 
     private int lastGetLineAnnotationsIdx = -1;
     private int lastGetLineAnnotationsLine = -1;
-    private LineAnnotations lastGetLineAnnotationsResult = null;
+    @NullAllowed private LineAnnotations lastGetLineAnnotationsResult = null;
 
     public Annotations(BaseDocument doc) {
         lineAnnotationsByMark = new HashMap<Mark, LineAnnotations>(30);
@@ -337,6 +339,7 @@ public class Annotations implements DocumentListener {
     
     /** Finds active annotation for the Mark. It is called from DrawLayer 
      * when it found the DrawMark */
+    @CheckForNull
     public AnnotationDesc getActiveAnnotation(Mark mark) {
         synchronized (lineAnnotationsArray) {
             LineAnnotations annos;
@@ -355,6 +358,7 @@ public class Annotations implements DocumentListener {
     }
 
     /** Returns the active annotation for the line given by Mark. */
+    @CheckForNull
     AnnotationDesc getLineActiveAnnotation(Mark mark) {
         synchronized (lineAnnotationsArray) {
             LineAnnotations annos;
@@ -368,6 +372,7 @@ public class Annotations implements DocumentListener {
     }
     
     /** Finds LineAnnotations for the given line number */
+    @CheckForNull
     protected LineAnnotations getLineAnnotations(int line) {
         synchronized (lineAnnotationsArray) {
             LineAnnotations annos;
@@ -412,6 +417,7 @@ public class Annotations implements DocumentListener {
 
     /** Returns the active annotation for the given line number.
      * It is called from the glyph gutter*/
+    @CheckForNull
     public AnnotationDesc getActiveAnnotation(int line) {
         LineAnnotations annos = getLineAnnotations(line);
         if (annos == null)
@@ -432,6 +438,7 @@ public class Annotations implements DocumentListener {
 
     /** Activate next annotation on the line. Used for cycling 
      * through the annotations */
+    @CheckForNull
     public AnnotationDesc activateNextAnnotation(int line) {
         LineAnnotations annos = getLineAnnotations(line);
         if (annos == null)
@@ -503,6 +510,7 @@ public class Annotations implements DocumentListener {
      * @param type annotation type name
      * @return {@link AnnotationDesc} of given type on provided line
      */
+    @CheckForNull
     public AnnotationDesc getAnnotation(int line, String type) {
         LineAnnotations lineAnnotations = getLineAnnotations(line);
         if (lineAnnotations != null)
@@ -515,6 +523,7 @@ public class Annotations implements DocumentListener {
      * Return list of passive annotations which should be drawn on the background.
      * @deprecated The method name contains a typo. Use {@link #getPassiveAnnotationsForLine(int) } 
      */
+    @CheckForNull
     @Deprecated
     public AnnotationDesc[] getPasiveAnnotations(int line) {
         return getPassiveAnnotationsForLine(line);
@@ -524,6 +533,7 @@ public class Annotations implements DocumentListener {
      * @param line
      * @return list of passive annotations which should be drawn on the background.
      */
+    @CheckForNull
     public AnnotationDesc[] getPassiveAnnotationsForLine(int line) {
         LineAnnotations annos = getLineAnnotations(line);
         if (annos == null)
@@ -532,6 +542,7 @@ public class Annotations implements DocumentListener {
     }
     
     /** Return list of passive annotations attached on the line of given offset */
+    @CheckForNull
     public AnnotationDesc[]  getPassiveAnnotations(int offset){
         int lineIndex = doc.getDefaultRootElement().getElementIndex(offset);
         return (lineIndex>=0) ? getPassiveAnnotationsForLine(lineIndex) : null;
@@ -734,6 +745,7 @@ public class Annotations implements DocumentListener {
         return createMenu(kit, line, false).getPopupMenu();
     }
 
+    @CheckForNull
     private JMenu createSubMenu(AnnotationDesc anno, BaseKit kit) {
         JMenu subMenu = null;
         Action[] actions = anno.getActions();
@@ -854,6 +866,7 @@ public class Annotations implements DocumentListener {
         menuInitialized = true;
     }
 
+    @CheckForNull
     private static JMenuItem getPopupMenuItem(Action action) {
         JMenuItem popupItem = null;
         if (action instanceof BaseAction) {
@@ -869,7 +882,7 @@ public class Annotations implements DocumentListener {
 
     private static final class DelayedMenu extends JMenu{
         
-        RequestProcessor.Task task;
+        @NullAllowed RequestProcessor.Task task;
         
         public DelayedMenu(String s){
             super(s);
@@ -962,7 +975,7 @@ public class Annotations implements DocumentListener {
         
         /** Active annotation. Used only in case there is more than one
          * annotation on the line */
-        private AnnotationDesc active;
+        @NullAllowed private AnnotationDesc active;
         
         protected LineAnnotations() {
             annos = new LinkedList<AnnotationDesc>();
@@ -987,6 +1000,7 @@ public class Annotations implements DocumentListener {
         }
 
         /** Return the active line annotation. */
+        @CheckForNull
         public AnnotationDesc getActive() {
             synchronized (annos) {
                 return active;
@@ -998,6 +1012,7 @@ public class Annotations implements DocumentListener {
          * @return {@link AnnotationDesc} of given type from currently visible
          * annotations or null if there is none for given type
          */
+        @CheckForNull
         AnnotationDesc getType(String type) {
             synchronized (annos) {
                 for (AnnotationDesc ad : annosVisible) {
@@ -1028,12 +1043,14 @@ public class Annotations implements DocumentListener {
          * Gets the array of all passive and visible annotations 
          * @deprecated The method name contains typo. Use {@link #getPassive()} instead.
          */
+        @CheckForNull
         @Deprecated
         public AnnotationDesc[] getPasive() {
             return getPassive();
         }
 
         /** Gets the array of all passive and visible annotations */
+        @CheckForNull
         public AnnotationDesc[] getPassive() {
             synchronized (annos) {
                 if (getCount() <= 1)
@@ -1098,6 +1115,7 @@ public class Annotations implements DocumentListener {
         }
 
         /** Activate next annoation on the line. Used during the cycling. */
+        @CheckForNull
         public AnnotationDesc activateNext() {
             synchronized (annos) {
                 if (getCount() <= 1)
@@ -1407,7 +1425,7 @@ public class Annotations implements DocumentListener {
         }
 
         /** Get Mark which represent this annotation in document */
-        /* package */ @Override Mark getMark() {
+        /* package */ @CheckForNull @Override Mark getMark() {
             return delegate.getMark();
         }
 

@@ -22,6 +22,7 @@ import java.io.File;
 import java.util.Collections;
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.api.framework.BadgeIcon;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.api.phpmodule.PhpModuleProperties;
@@ -112,6 +113,7 @@ public class Nette2FrameworkProvider extends PhpFrameworkProvider {
         };
     }
 
+    @CheckForNull
     @Override
     public FrameworkCommandSupport getFrameworkCommandSupport(PhpModule phpModule) {
         return null;
@@ -138,6 +140,7 @@ public class Nette2FrameworkProvider extends PhpFrameworkProvider {
      * @param parent Parent FileObject.
      * @param relPath Relative path, separated by slashes.
      */
+    @CheckForNull
     private FileObject getFileObject(FileObject parent, String relPath) {
         File parentFile = FileUtil.toFile(parent);
         if (parentFile != null) {

@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.javascript2.editor.hints;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.HintsProvider;
 import org.netbeans.modules.csl.api.HintsProvider.HintsManager;
 import org.netbeans.modules.javascript2.lexer.api.JsTokenId;
@@ -32,7 +33,7 @@ import org.openide.util.NbBundle.Messages;
  */
 public class HintsAdvancedOption extends AdvancedOption {
 
-    OptionsPanelController panelController;
+    @NullAllowed OptionsPanelController panelController;
 
     @Override
     @Messages("CTL_Hints_DisplayName=Hints")

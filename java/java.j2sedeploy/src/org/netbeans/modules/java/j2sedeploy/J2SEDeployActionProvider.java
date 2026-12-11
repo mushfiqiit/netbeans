@@ -205,7 +205,7 @@ public class J2SEDeployActionProvider implements ActionProvider {
         private final Project prj;
         private final RequestProcessor.Task refresh;
         private final AtomicBoolean initialized;
-        private volatile Boolean cachedEnabled;
+        @NullAllowed private volatile Boolean cachedEnabled;
 
         Listener(@NonNull final Project prj) {
             Parameters.notNull("prj", prj); //NOI18N

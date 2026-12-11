@@ -19,6 +19,8 @@
 package org.netbeans.api.java.source.support;
 
 import com.sun.source.tree.Tree;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreeScanner;
 import java.util.concurrent.atomic.AtomicBoolean;
 
@@ -29,7 +31,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public class CancellableTreeScanner<R,P> extends ErrorAwareTreeScanner<R,P> {
 
     private final AtomicBoolean internalCanceled;
-    private final AtomicBoolean canceled;
+    @NullAllowed private final AtomicBoolean canceled;
 
     /**Construct a new CancellableTreeScanner which can be canceled by calling
      * the {@link #cancel} method.
@@ -46,7 +48,7 @@ public class CancellableTreeScanner<R,P> extends ErrorAwareTreeScanner<R,P> {
      *                 The scanner never changes the state of the {@link AtomicBoolean}.
      * @since 0.29
      */
-    public CancellableTreeScanner(AtomicBoolean canceled) {
+    public CancellableTreeScanner(@NullAllowed AtomicBoolean canceled) {
         this.canceled = canceled;
         
         this.internalCanceled = new AtomicBoolean();
@@ -62,6 +64,7 @@ public class CancellableTreeScanner<R,P> extends ErrorAwareTreeScanner<R,P> {
 
     /** {@inheritDoc}
      */
+    @CheckForNull
     public R scan(Tree tree, P p) {
         if (isCanceled())
             return null;
@@ -71,7 +74,8 @@ public class CancellableTreeScanner<R,P> extends ErrorAwareTreeScanner<R,P> {
 
     /** {@inheritDoc}
      */
-    public R scan(Iterable<? extends Tree> trees, P p) {
+    @CheckForNull
+    public R scan(@NullAllowed Iterable<? extends Tree> trees, @NullAllowed P p) {
         if (isCanceled())
             return null;
         

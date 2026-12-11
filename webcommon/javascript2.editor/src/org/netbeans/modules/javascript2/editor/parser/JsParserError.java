@@ -19,6 +19,8 @@
 package org.netbeans.modules.javascript2.editor.parser;
 
 import java.util.Collection;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.Error;
 import org.netbeans.modules.csl.api.Severity;
 import org.netbeans.modules.css.lib.api.FilterableError;
@@ -31,7 +33,7 @@ import org.openide.filesystems.FileObject;
 public class JsParserError implements FilterableError, Error.Badging {
 
     private final JsErrorManager.SimpleError error;
-    private final FileObject file;
+    @NullAllowed private final FileObject file;
     private final Severity severity;
     private final Object[] parameters;
     private final boolean showExplorerBadge;
@@ -40,10 +42,10 @@ public class JsParserError implements FilterableError, Error.Badging {
     private final Collection<SetFilterAction> enableFilter;
     private final SetFilterAction disableFilter;
 
-    public JsParserError(JsErrorManager.SimpleError error, FileObject file,
-            Severity severity, Object[] parameters,
+    public JsParserError(JsErrorManager.SimpleError error, @NullAllowed FileObject file,
+            Severity severity, @NullAllowed Object[] parameters,
             boolean showExplorerBadge, boolean showInEditor,
-            Collection<FilterableError.SetFilterAction> enableFilter, FilterableError.SetFilterAction disableFilter) {
+            Collection<FilterableError.SetFilterAction> enableFilter, @NullAllowed FilterableError.SetFilterAction disableFilter) {
 
         this.error = error;
         this.file = file;
@@ -71,6 +73,7 @@ public class JsParserError implements FilterableError, Error.Badging {
         return "[" + position + "," + position + "]-" + error.getMessage();
     }
 
+    @CheckForNull
     @Override
     public FileObject getFile() {
         return file;

@@ -26,6 +26,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.spi.java.classpath.FlaggedClassPathImplementation;
 import org.netbeans.spi.java.classpath.PathResourceImplementation;
@@ -40,15 +41,15 @@ final class MuxClassPathImplementation implements FlaggedClassPathImplementation
     private final ClassPathSupport.Selector selector;
     private final PropertyChangeSupport listeners;
     //@GuardedBy("this")
-    private List<PathResourceImplementation> cache;
+    @NullAllowed private List<PathResourceImplementation> cache;
     //@GuardedBy("this")
-    private Set<ClassPath.Flag> flagsCache;
+    @NullAllowed private Set<ClassPath.Flag> flagsCache;
     //GuardedBy("this")
     private boolean activeClassPathValid;
     //GuardedBy("this")
-    private ClassPath activeClassPath;
+    @NullAllowed private ClassPath activeClassPath;
     //@GuardedBy("this")
-    private PropertyChangeListener activeListener;
+    @NullAllowed private PropertyChangeListener activeListener;
 
     MuxClassPathImplementation(@NonNull final ClassPathSupport.Selector selector) {
         Parameters.notNull("selector", selector);   //NOI18N

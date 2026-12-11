@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.php.project.runconfigs.validation;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.api.util.StringUtils;
 import org.netbeans.modules.php.project.runconfigs.RunConfigLocal;
 
@@ -29,6 +30,7 @@ public final class RunConfigLocalValidator {
     private RunConfigLocalValidator() {
     }
 
+    @CheckForNull
     public static String validateNewProject(RunConfigLocal config) {
         String error;
         error = RunConfigWebValidator.validateUrl(config.getUrl());
@@ -38,14 +40,17 @@ public final class RunConfigLocalValidator {
         return null;
     }
 
+    @CheckForNull
     public static String validateCustomizer(RunConfigLocal config) {
         return validate(config, true);
     }
 
+    @CheckForNull
     public static String validateConfigAction(RunConfigLocal config, boolean validateIndex) {
         return validate(config, validateIndex);
     }
 
+    @CheckForNull
     private static String validate(RunConfigLocal config, boolean validateIndex) {
         String error;
         error = RunConfigWebValidator.validateUrl(config.getUrl());

@@ -30,6 +30,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.api.ParserManager;
 import org.netbeans.modules.parsing.api.ResultIterator;
 import org.netbeans.modules.parsing.api.Source;
@@ -270,7 +271,7 @@ public class Zend2EditorExtender extends EditorExtender {
             }
         }
 
-        private void process(Set<Assignment> assignments) {
+        private void process(@NullAllowed Set<Assignment> assignments) {
             if (assignments == null) {
                 return;
             }
@@ -381,7 +382,7 @@ public class Zend2EditorExtender extends EditorExtender {
             }
         }
 
-        private void process(Set<Assignment> assignments) {
+        private void process(@NullAllowed Set<Assignment> assignments) {
             if (assignments == null) {
                 return;
             }
@@ -411,7 +412,7 @@ public class Zend2EditorExtender extends EditorExtender {
             this.model = model;
         }
 
-        protected void addPhpVariable(String varName, Expression value, int offset) {
+        protected void addPhpVariable(@NullAllowed String varName, Expression value, int offset) {
             PhpClass phpClass = null;
             Collection<? extends TypeScope> types = null;
             if (value instanceof VariableBase) {

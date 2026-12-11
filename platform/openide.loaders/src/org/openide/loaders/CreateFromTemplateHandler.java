@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.templates.CreateDescriptor;
 import org.openide.filesystems.FileObject;
 
@@ -80,7 +81,7 @@ public abstract class CreateFromTemplateHandler extends org.netbeans.api.templat
     protected abstract FileObject createFromTemplate(
         FileObject orig,
         FileObject f, 
-        String name,
+        @NullAllowed String name,
         Map<String,Object> parameters
     ) throws IOException;
 

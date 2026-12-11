@@ -32,6 +32,7 @@ import java.util.StringTokenizer;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.java.project.classpath.ProjectClassPathModifier;
@@ -197,6 +198,7 @@ public class ProjectFactorySupport {
         return sb.toString().replace("con=;", ""); // remove empty container entries //NOI18N
     }
     
+    @CheckForNull
     private static String encodeDotClassPathEntryToKey(DotClassPathEntry entry) {
         if (ClassPathContainerResolver.isJUnit(entry)) {
             // always ignore junit and never add it to key
@@ -227,6 +229,7 @@ public class ProjectFactorySupport {
         }
     }
 
+    @CheckForNull
     private static String getValueTag(DotClassPathEntry entry) {
         switch (entry.getKind()) {
             case PROJECT:
@@ -532,7 +535,7 @@ public class ProjectFactorySupport {
         return "${var."+varName+"}"+s[1]; // NOI18N
     }
 
-    private static void updateSourceAndJavadoc(AntProjectHelper helper, File file, String antProp, DotClassPathEntry entry, boolean removal) {
+    private static void updateSourceAndJavadoc(AntProjectHelper helper, File file, @NullAllowed String antProp, DotClassPathEntry entry, boolean removal) {
         if (!removal &&
             entry.getProperty(DotClassPathEntry.ATTRIBUTE_JAVADOC) == null  && 
             entry.getProperty(DotClassPathEntry.ATTRIBUTE_SOURCEPATH) == null) {
@@ -564,6 +567,7 @@ public class ProjectFactorySupport {
         helper.putProperties(AntProjectHelper.PROJECT_PROPERTIES_PATH, ep);
     }
 
+    @CheckForNull
     private static String findReferenceName(AntProjectHelper helper, EditableProperties ep, File file) {
         for (Map.Entry<String, String> entry : ep.entrySet()) {
             if (!entry.getKey().startsWith("file.reference.")) { // NOI18N

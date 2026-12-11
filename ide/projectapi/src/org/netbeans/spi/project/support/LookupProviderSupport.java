@@ -28,6 +28,7 @@ import java.util.Set;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.SourceGroup;
 import org.netbeans.api.project.Sources;
 import org.netbeans.api.queries.SharabilityQuery;
@@ -134,7 +135,7 @@ public final class LookupProviderSupport {
     private static class SourcesImpl implements Sources, ChangeListener, LookupListener {
         private final ChangeSupport changeSupport = new ChangeSupport(this);
         private final Lookup.Result<Sources> delegates;
-        private Sources[] currentDelegates;
+        @NullAllowed private Sources[] currentDelegates;
         
         @SuppressWarnings("LeakingThisInConstructor")
         SourcesImpl(Lookup lookup) {
@@ -211,6 +212,7 @@ public final class LookupProviderSupport {
     private static final class MergedActionProvider implements ActionProvider, LookupListener {
 
         private final Lookup.Result<ActionProvider> lkpResult;
+        @NullAllowed
         @SuppressWarnings("VolatileArrayField")
         private volatile String[] actionNamesCache;
 

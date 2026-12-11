@@ -37,6 +37,7 @@ import org.eclipse.lsp4j.Position;
 import org.eclipse.lsp4j.debug.BreakpointEventArguments;
 import org.eclipse.lsp4j.debug.Source;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.jpda.JPDABreakpoint;
@@ -114,6 +115,7 @@ public final class NbBreakpoint {
         }
     }
 
+    @CheckForNull
     public CompletableFuture<NbBreakpoint> install() {
         Breakpoint breakpoint;
         String sourceURLLower = sourceURL.toLowerCase();

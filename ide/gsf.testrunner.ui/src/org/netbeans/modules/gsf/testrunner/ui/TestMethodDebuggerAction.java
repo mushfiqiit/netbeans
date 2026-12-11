@@ -19,6 +19,7 @@
 package org.netbeans.modules.gsf.testrunner.ui;
 
 import java.util.Collection;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.modules.gsf.testrunner.ui.api.TestMethodDebuggerProvider;
 import org.openide.awt.ActionID;
@@ -45,8 +46,8 @@ import org.openide.util.actions.NodeAction;
 @NbBundle.Messages({"LBL_Action_DebugTestMethod=Debug Focused Test Method"})
 public class TestMethodDebuggerAction extends NodeAction {
 
-    private RequestProcessor.Task debugMethodTask;
-    private TestMethodDebuggerProvider debugMethodProvider;
+    @NullAllowed private RequestProcessor.Task debugMethodTask;
+    @NullAllowed private TestMethodDebuggerProvider debugMethodProvider;
 
     /**
      * Creates a new instance of TestMethodDebuggerAction

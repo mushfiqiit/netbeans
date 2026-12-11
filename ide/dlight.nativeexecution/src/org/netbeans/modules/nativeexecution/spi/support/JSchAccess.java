@@ -20,11 +20,14 @@ package org.netbeans.modules.nativeexecution.spi.support;
 
 import com.jcraft.jsch.Channel;
 import com.jcraft.jsch.JSchException;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 public interface JSchAccess {
 
+    @CheckForNull
     public String getServerVersion() throws JSchException;
 
+    @CheckForNull
     public Channel openChannel(String type) throws JSchException, InterruptedException, JSchException;
 
     public void releaseChannel(Channel channel) throws JSchException;
@@ -37,5 +40,6 @@ public interface JSchAccess {
 
     public void delPortForwardingL(int lport) throws JSchException ;
 
+    @CheckForNull
     public String getConfig(String key);
 }

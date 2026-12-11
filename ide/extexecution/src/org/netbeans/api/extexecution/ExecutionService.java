@@ -18,6 +18,8 @@
  */
 package org.netbeans.api.extexecution;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.extexecution.InputOutputManager;
 import org.netbeans.modules.extexecution.StopAction;
 import org.netbeans.modules.extexecution.RerunAction;
@@ -94,7 +96,7 @@ public final class ExecutionService {
         RerunAction.Accessor.setDefault(new RerunAction.Accessor() {
 
             @Override
-            public Future<Integer> run(ExecutionService service, InputOutput required) {
+            public Future<Integer> run(ExecutionService service, @NullAllowed InputOutput required) {
                 return service.run(required);
             }
         });
@@ -156,7 +158,7 @@ public final class ExecutionService {
         return run(null);
     }
 
-    private Future<Integer> run(InputOutput required) {
+    private Future<Integer> run(@NullAllowed InputOutput required) {
         final InputOutputManager.InputOutputData ioData = getInputOutput(required);
 
         final String displayName = ioData.getDisplayName();
@@ -196,7 +198,7 @@ public final class ExecutionService {
         realDescriptor = realDescriptor.postExecution(new ParametrizedRunnable<Integer>() {
 
             @Override
-            public void run(Integer exitCode) {
+            public void run(@NullAllowed Integer exitCode) {
                 cleanup(handle, ioData, ioData.getInputOutput() != descriptor.getInputOutput(),
                         descriptor.isFrontWindowOnError() && exitCode != null && exitCode != 0);
                 Consumer<? super Integer> orig = descriptor.getPostExecution();
@@ -309,7 +311,7 @@ public final class ExecutionService {
      * @param required output window required by rerun or <code>null</code>
      * @return the output window usable for the current run
      */
-    private InputOutputManager.InputOutputData getInputOutput(InputOutput required) {
+    private InputOutputManager.InputOutputData getInputOutput(@NullAllowed InputOutput required) {
         InputOutputManager.InputOutputData result = null;
 
         synchronized (InputOutputManager.class) {
@@ -372,6 +374,7 @@ public final class ExecutionService {
         inputOutput.setInputVisible(descriptor.isInputVisible());
     }
 
+    @CheckForNull
     private ProgressHandle createProgressHandle(InputOutput inputOutput,
             String displayName, Cancellable cancellable) {
 
@@ -393,7 +396,7 @@ public final class ExecutionService {
         return handle;
     }
 
-    private void cleanup(final ProgressHandle progressHandle,
+    private void cleanup(@NullAllowed final ProgressHandle progressHandle,
             final InputOutputManager.InputOutputData inputOutputData,
             final boolean managed, final boolean show) {
 
@@ -406,7 +409,7 @@ public final class ExecutionService {
         }
     }
 
-    private void cleanup(final ProgressHandle progressHandle,
+    private void cleanup(@NullAllowed final ProgressHandle progressHandle,
             final InputOutputManager.InputOutputData inputOutputData, final boolean show) {
 
         Runnable ui = new Runnable() {
@@ -482,7 +485,7 @@ public final class ExecutionService {
 
     private static class ProgressCancellable implements Cancellable {
 
-        private Future<Integer> task;
+        @NullAllowed private Future<Integer> task;
 
         public ProgressCancellable() {
             super();

@@ -20,6 +20,8 @@ package org.netbeans.modules.html.editor.lib.api.dtd;
 
 import java.io.Reader;
 import java.util.Collection;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 
 /**
@@ -47,7 +49,8 @@ public interface ReaderProvider {
      *      <CODE>null</CODE>. It is used only as helper to identifier.
      * @return Reader from which to read out the DTD content.
      */
-    public Reader getReaderForIdentifier( String identifier, String fileName );
+    @CheckForNull
+    public Reader getReaderForIdentifier( String identifier, @NullAllowed String fileName );
     
     /** Asks for all the identifiers available from this ReaderProvider.
      * @returns a Collection of all identifiers for which this ReaderProvider
@@ -60,6 +63,7 @@ public interface ReaderProvider {
      * @param publicId
      * @return an internall system ID resource as FileObject for the given public ID
      */
+    @CheckForNull
     public FileObject getSystemId(String publicId);
 
     /**

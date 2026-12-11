@@ -23,6 +23,7 @@ import java.awt.event.ActionEvent;
 import java.beans.PropertyChangeEvent;
 import javax.swing.text.Caret;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.editor.BaseAction;
 import org.netbeans.lib.editor.bookmarks.api.BookmarkList;
@@ -74,6 +75,7 @@ public final class ToggleBookmarkAction extends BaseAction {
         }
     }
 
+    @CheckForNull
     public static JTextComponent findComponent(Lookup lookup) {
         EditorCookie ec = lookup.lookup(EditorCookie.class);
         return ec == null ? null : NbDocument.findRecentEditorPane(ec);

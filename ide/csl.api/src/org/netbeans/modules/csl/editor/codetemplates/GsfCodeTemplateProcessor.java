@@ -24,6 +24,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 import javax.swing.text.JTextComponent;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.BaseDocument;
 import org.netbeans.modules.csl.api.CodeCompletionHandler;
 import org.netbeans.lib.editor.codetemplates.spi.*;
@@ -51,7 +53,7 @@ import org.openide.util.RequestProcessor;
 public class GsfCodeTemplateProcessor implements CodeTemplateProcessor {
     private CodeTemplateInsertRequest   request;
     private volatile ParserResult                cInfo = null;
-    private volatile Snapshot                    snapshot = null;
+    @NullAllowed private volatile Snapshot                    snapshot = null;
     
     private static final RequestProcessor RP = new RequestProcessor(GsfCodeTemplateProcessor.class.getName(), 1, false, false);
 
@@ -96,6 +98,7 @@ public class GsfCodeTemplateProcessor implements CodeTemplateProcessor {
     public void release() {
     }
 
+    @CheckForNull
     private String getProposedValue(CodeTemplateParameter param) {
         String variable = param.getName();
         JTextComponent c = request.getComponent();
@@ -108,6 +111,7 @@ public class GsfCodeTemplateProcessor implements CodeTemplateProcessor {
     }
 
     /** Delegate to the language plugin to indicate if it cares about this variable or not */
+    @CheckForNull
     private String delegatedResolve(int caretOffset, String name, String variable, Map params) {
         try {
             if (initParsing()) {

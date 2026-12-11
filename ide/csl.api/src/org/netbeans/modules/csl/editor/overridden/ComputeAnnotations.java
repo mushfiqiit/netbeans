@@ -32,6 +32,8 @@ import java.util.logging.Logger;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Position;
 import javax.swing.text.StyledDocument;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.DeclarationFinder.AlternativeLocation;
 import org.netbeans.modules.csl.api.ElementHandle;
 import org.netbeans.modules.csl.api.ElementKind;
@@ -273,9 +275,10 @@ public final class ComputeAnnotations extends ParserResultTask<Result> {
     public void cancel() {
     }
 
+    @CheckForNull
     private static Position getPosition(final StyledDocument doc, final int offset) {
         class Impl implements Runnable {
-            private Position pos;
+            @NullAllowed private Position pos;
             public void run() {
                 if (offset < 0 || offset >= doc.getLength())
                     return ;

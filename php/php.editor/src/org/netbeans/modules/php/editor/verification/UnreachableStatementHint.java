@@ -21,6 +21,8 @@ package org.netbeans.modules.php.editor.verification;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.BaseDocument;
 import org.netbeans.modules.csl.api.Hint;
 import org.netbeans.modules.csl.api.OffsetRange;
@@ -274,7 +276,7 @@ public class UnreachableStatementHint extends HintRule {
         }
 
         @Override
-        public void scan(ASTNode node) {
+        public void scan(@NullAllowed ASTNode node) {
             if (!blocks.isEmpty()) {
                 CheckedBlock lastCheckedBlock = blocks.peek();
                 if (lastCheckedBlock.hasLastStatement() && lastCheckedBlock.getUnreachableStatement() == null) {
@@ -287,8 +289,8 @@ public class UnreachableStatementHint extends HintRule {
     }
 
     private static final class CheckedBlock {
-        private Statement lastStatement;
-        private ASTNode unreachableStatement;
+        @NullAllowed private Statement lastStatement;
+        @NullAllowed private ASTNode unreachableStatement;
 
         public void setLastStatement(Statement lastStatement) {
             this.lastStatement = lastStatement;
@@ -298,10 +300,11 @@ public class UnreachableStatementHint extends HintRule {
             return lastStatement != null;
         }
 
-        public void setUnreachableStatement(ASTNode unreachableStatement) {
+        public void setUnreachableStatement(@NullAllowed ASTNode unreachableStatement) {
             this.unreachableStatement = unreachableStatement;
         }
 
+        @CheckForNull
         public ASTNode getUnreachableStatement() {
             return unreachableStatement;
         }

@@ -21,6 +21,7 @@ package org.netbeans.spi.autoupdate;
 
 import java.io.IOException;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.autoupdate.UpdateUnitProvider.CATEGORY;
 
 /** <code>UpdateProvider</code> providers items for Autoupdate infrastructure. The items
@@ -53,6 +54,7 @@ public interface UpdateProvider {
      * 
      * @return description of provider or null
      */
+    @CheckForNull
     public String getDescription ();
 
 

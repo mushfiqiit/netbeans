@@ -47,6 +47,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 import javax.swing.border.LineBorder;
 import org.netbeans.api.actions.Openable;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.JumpList;
 import org.netbeans.modules.editor.breadcrumbs.spi.BreadcrumbsController;
 import org.openide.awt.HtmlRenderer;
@@ -84,9 +85,9 @@ public class BreadCrumbComponent<T extends JLabel&Renderer> extends JComponent i
     private static final int MAX_ROWS_IN_POP_UP = 20;
     public static final int COMPONENT_HEIGHT = USABLE_HEIGHT;
 
-    private ExplorerManager seenManager;
+    @NullAllowed private ExplorerManager seenManager;
     
-    private PropertyChangeListener weakPCL;
+    @NullAllowed private PropertyChangeListener weakPCL;
 
     private ExplorerManager findManager() {
         ExplorerManager manager = ExplorerManager.find(this);

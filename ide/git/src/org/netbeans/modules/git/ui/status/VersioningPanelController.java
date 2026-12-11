@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.git.ui.status;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.git.GitStatusNode;
 import org.netbeans.modules.versioning.util.status.VCSStatusTableModel;
 import java.awt.Component;
@@ -103,7 +104,7 @@ class VersioningPanelController implements ActionListener, PropertyChangeListene
     private final RequestProcessor.Task changeTask = RP.create(applyChangeTask);
     static final Logger LOG = Logger.getLogger(VersioningPanelController.class.getName());
     private Mode mode;
-    private GitProgressSupport refreshStatusSupport;
+    @NullAllowed private GitProgressSupport refreshStatusSupport;
     private final ModeKeeper modeKeeper;
     private PreferenceChangeListener list;
     private FileViewComponent<GitStatusNodeImpl> activeComponent;

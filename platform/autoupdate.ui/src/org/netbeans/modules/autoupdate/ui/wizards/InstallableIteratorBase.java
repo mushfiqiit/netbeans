@@ -22,6 +22,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.WizardDescriptor;
 
 /**
@@ -34,9 +35,9 @@ abstract class InstallableIteratorBase  implements WizardDescriptor.Iterator<Wiz
     protected final InstallUnitWizardModel installModel;
     
     protected int index;
-    private WizardDescriptor.Panel<WizardDescriptor> licenseApprovalStep = null;
-    private WizardDescriptor.Panel<WizardDescriptor> customHandleStep = null;
-    private WizardDescriptor.Panel<WizardDescriptor> installStep = null;
+    @NullAllowed private WizardDescriptor.Panel<WizardDescriptor> licenseApprovalStep = null;
+    @NullAllowed private WizardDescriptor.Panel<WizardDescriptor> customHandleStep = null;
+    @NullAllowed private WizardDescriptor.Panel<WizardDescriptor> installStep = null;
     private boolean isCompact = false;
     private boolean clearLazyUnits = false;
     private final boolean allowRunInBackground;

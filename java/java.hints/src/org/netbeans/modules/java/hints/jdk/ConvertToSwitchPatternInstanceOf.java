@@ -39,6 +39,7 @@ import java.util.List;
 import java.util.Set;
 import javax.lang.model.element.Modifier;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.TreeMaker;
 import org.netbeans.api.java.source.WorkingCopy;
@@ -69,6 +70,7 @@ import org.openide.util.NbBundle;
         minSourceVersion = "17")
 public class ConvertToSwitchPatternInstanceOf {
 
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(value = "if ($expr0 instanceof $typeI0) { $statements0$;} else if ($expr1 instanceof $typeI1) { $statements1$;} else $else$;")
     })
@@ -173,6 +175,7 @@ public class ConvertToSwitchPatternInstanceOf {
 
     }
 
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(value = "if ($expr0 instanceof $typeI0 $var0) { $statements0$;} else if ($expr1 instanceof $typeI1 $var1) { $statements1$;} else $else$;")
     })
@@ -271,6 +274,7 @@ public class ConvertToSwitchPatternInstanceOf {
     }
 
 
+    @CheckForNull
     @TriggerTreeKind(Tree.Kind.SWITCH)
     public static ErrorDescription switchPatternMatchToSwitchNull(HintContext ctx) {
 

@@ -26,6 +26,8 @@ import java.util.Set;
 import java.util.TreeSet;
 import org.netbeans.Module;
 import org.netbeans.ModuleManager;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.UpdateElement;
 import org.netbeans.api.autoupdate.UpdateManager;
 import org.netbeans.api.autoupdate.UpdateManager.TYPE;
@@ -35,7 +37,7 @@ import static org.netbeans.modules.autoupdate.services.Bundle.*;
 import org.openide.util.NbBundle.Messages;
 
 public class ModuleUpdateUnitImpl extends UpdateUnitImpl {
-    private UpdateUnit visibleAncestor;
+    @NullAllowed private UpdateUnit visibleAncestor;
 
     public ModuleUpdateUnitImpl (String codename) {
         super (codename);
@@ -54,6 +56,7 @@ public class ModuleUpdateUnitImpl extends UpdateUnitImpl {
     @Messages("broad_category=Libraries, Bridges, Uncategorized")
     private static String BROAD_CATEGORY = broad_category();
 
+    @CheckForNull
     @Override
     public UpdateUnit getVisibleAncestor() {
         if (visibleAncestor == null) {

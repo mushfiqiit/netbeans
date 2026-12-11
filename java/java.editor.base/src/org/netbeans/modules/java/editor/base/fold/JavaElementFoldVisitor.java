@@ -37,6 +37,8 @@ import com.sun.source.tree.VariableTree;
 import com.sun.source.util.SourcePositions;
 import com.sun.source.util.TreePath;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.lexer.JavaTokenId;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.TreeUtilities;
@@ -144,11 +146,11 @@ public final class JavaElementFoldVisitor<T> extends CancellableTreePathScanner<
         }
     }
 
-    private void handleTree(Tree node, Tree javadocTree, boolean handleOnlyJavadoc) {
+    private void handleTree(Tree node, @NullAllowed Tree javadocTree, boolean handleOnlyJavadoc) {
         handleTree((int)sp.getStartPosition(node), node, javadocTree, handleOnlyJavadoc);
     }
 
-    private void handleTree(int symStart, Tree node, Tree javadocTree, boolean handleOnlyJavadoc) {
+    private void handleTree(int symStart, Tree node, @NullAllowed Tree javadocTree, boolean handleOnlyJavadoc) {
         try {
             if (!handleOnlyJavadoc) {
                 int start = (int)sp.getStartPosition(node);
@@ -169,6 +171,7 @@ public final class JavaElementFoldVisitor<T> extends CancellableTreePathScanner<
         }
     }
 
+    @CheckForNull
     @Override
     public Object visitMethod(MethodTree node, Object p) {
         super.visitMethod(node, Boolean.TRUE);
@@ -192,6 +195,7 @@ public final class JavaElementFoldVisitor<T> extends CancellableTreePathScanner<
         return null;
     }
 
+    @CheckForNull
     @Override
     public Object visitClass(ClassTree node, Object p) {
         super.visitClass(node, Boolean.TRUE);
@@ -216,6 +220,7 @@ public final class JavaElementFoldVisitor<T> extends CancellableTreePathScanner<
         return null;
     }
 
+    @CheckForNull
     @Override
     public Object visitVariable(VariableTree node,Object p) {
         super.visitVariable(node, p);
@@ -224,6 +229,7 @@ public final class JavaElementFoldVisitor<T> extends CancellableTreePathScanner<
         return null;
     }
 
+    @CheckForNull
     @Override
     public Object visitBlock(BlockTree node, Object p) {
         super.visitBlock(node, p);

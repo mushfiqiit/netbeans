@@ -21,6 +21,7 @@ package org.netbeans.modules.refactoring.java.api;
 
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.TreePathHandle;
@@ -50,7 +51,7 @@ public final class ReplaceConstructorWithBuilderRefactoring extends AbstractRefa
     
     private String builderName;
     private String buildMethodName;
-    private List<Setter> setters;
+    @NullAllowed private List<Setter> setters;
 
     /**
      * Constructor accepts TreePathHandles representing constructor
@@ -120,7 +121,7 @@ public final class ReplaceConstructorWithBuilderRefactoring extends AbstractRefa
         private final String name;
         private final String type;
         private final boolean optional;
-        private final String defaultValue;
+        @NullAllowed private final String defaultValue;
         private final String varName;
 
         /**
@@ -173,6 +174,7 @@ public final class ReplaceConstructorWithBuilderRefactoring extends AbstractRefa
          * Getter for default value.
          * @return can return null
          */
+        @CheckForNull
         public String getDefaultValue() {
             return defaultValue;
         }

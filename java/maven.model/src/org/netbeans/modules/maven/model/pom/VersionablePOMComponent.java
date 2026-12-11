@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.maven.model.pom;
 
+import org.netbeans.api.annotations.common.NullAllowed;
+
 
 /**
  *
@@ -33,20 +35,20 @@ public interface VersionablePOMComponent extends POMComponent {
      * @return
      */
     String getGroupId();
-    void setGroupId(String groupId);
+    void setGroupId(@NullAllowed String groupId);
 
     /**
      * POM RELATED PROPERTY
      * @return
      */
     String getArtifactId();
-    void setArtifactId(String artifactId);
+    void setArtifactId(@NullAllowed String artifactId);
 
     /**
      * POM RELATED PROPERTY
      * @return
      */
     String getVersion();
-    void setVersion(String version);
+    void setVersion(@NullAllowed String version);
 
 }

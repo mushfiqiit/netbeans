@@ -25,6 +25,7 @@ import java.util.List;
 import javax.swing.AbstractButton;
 import javax.swing.JButton;
 import javax.swing.JToggleButton;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.search.Constants;
 import org.netbeans.modules.search.ui.AbstractSearchResultsPanel.RootNode;
 import org.netbeans.spi.search.provider.SearchComposition;
@@ -51,7 +52,7 @@ public class DefaultSearchResultsPanel<T> extends AbstractSearchResultsPanel {
     public DefaultSearchResultsPanel(
             SearchResultsDisplayer.NodeDisplayer<T> nodeDisplayer,
             SearchComposition<T> searchComposition,
-            Presenter searchProviderPresenter) {
+            @NullAllowed Presenter searchProviderPresenter) {
 
         super(searchComposition, searchProviderPresenter);
         this.resultsNode = new ResultsNode();

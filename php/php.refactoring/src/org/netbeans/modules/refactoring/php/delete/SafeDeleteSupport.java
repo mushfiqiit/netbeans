@@ -21,6 +21,7 @@ package org.netbeans.modules.refactoring.php.delete;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.editor.api.ElementQuery;
 import org.netbeans.modules.php.editor.api.ElementQuery.Index;
 import org.netbeans.modules.php.editor.api.ElementQueryFactory;
@@ -37,15 +38,15 @@ import org.openide.filesystems.FileObject;
  */
 public final class SafeDeleteSupport {
 
-    private Collection<? extends ClassScope> declaredClasses;
-    private Collection<? extends ConstantElement> declaredConstants;
-    private Collection<? extends FunctionScope> declaredFunctions;
-    private Collection<? extends InterfaceScope> declaredInterfaces;
-    private Collection<? extends VariableName> declaredVariables;
-    private Set<FileObject> relevantFiles;
+    @NullAllowed private Collection<? extends ClassScope> declaredClasses;
+    @NullAllowed private Collection<? extends ConstantElement> declaredConstants;
+    @NullAllowed private Collection<? extends FunctionScope> declaredFunctions;
+    @NullAllowed private Collection<? extends InterfaceScope> declaredInterfaces;
+    @NullAllowed private Collection<? extends VariableName> declaredVariables;
+    @NullAllowed private Set<FileObject> relevantFiles;
     private ElementQuery.Index idx;
     private final Model model;
-    private Set<ModelElement> visibleElements;
+    @NullAllowed private Set<ModelElement> visibleElements;
 
     private SafeDeleteSupport(final Index idx, final Model model) {
         this.idx = idx;

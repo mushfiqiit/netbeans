@@ -24,6 +24,7 @@ import org.eclipse.lsp4j.jsonrpc.util.Preconditions;
 import org.eclipse.lsp4j.jsonrpc.validation.NonNull;
 import org.eclipse.xtext.xbase.lib.Pure;
 import org.eclipse.xtext.xbase.lib.util.ToStringBuilder;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -54,7 +55,7 @@ public final class QuickPickStep extends ShowQuickPickParams {
         this.stepId = Preconditions.checkNotNull(stepId, "stepId");
     }
 
-    public QuickPickStep(final int totalSteps, @NonNull final String stepId, final String title, @NonNull final String placeHolder, final boolean canPickMany, @NonNull final List<QuickPickItem> items) {
+    public QuickPickStep(final int totalSteps, @NonNull final String stepId, @NullAllowed final String title, @NonNull final String placeHolder, final boolean canPickMany, @NonNull final List<QuickPickItem> items) {
         super(title, placeHolder, canPickMany, items);
         this.totalSteps = totalSteps;
         this.stepId = Preconditions.checkNotNull(stepId, "stepId");

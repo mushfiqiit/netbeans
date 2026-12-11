@@ -24,6 +24,7 @@ import java.util.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.Util;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.modules.ModuleInfo;
 import org.openide.modules.Dependency;
 import org.openide.modules.SpecificationVersion;
@@ -158,6 +159,7 @@ class DependencyChecker extends Object {
         return res;
     }
     
+    @CheckForNull
     private static ModuleInfo matchDependencyModule (Dependency dep, Collection<ModuleInfo> modules) {
         for (ModuleInfo module : modules) {
             if (checkDependencyModule (dep, module)) {

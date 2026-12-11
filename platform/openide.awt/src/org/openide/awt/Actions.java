@@ -33,6 +33,8 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.LogRecord;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.HelpCtx;
 import org.openide.util.Lookup;
 import org.openide.util.LookupEvent;
@@ -101,7 +103,8 @@ public class Actions {
      * with no specified icon are correctly aligned. SystemAction already does this so
      * that is not affected.
      */
-    private static Icon nonNullIcon(Icon i) {
+    @CheckForNull
+    private static Icon nonNullIcon(@NullAllowed Icon i) {
         return null;
     }
 
@@ -109,12 +112,14 @@ public class Actions {
     * @param action action to find key for
     * @return the text representing the key or null if  there is no text assigned
     */
+    @CheckForNull
     public static String findKey(SystemAction action) {
         return findKey((Action) action);
     }
 
     /** Same method as above, but works just with plain actions.
      */
+    @CheckForNull
     private static String findKey(Action action) {
         if (action == null) {
             return null;
@@ -484,7 +489,7 @@ public class Actions {
      * @since 7.3
      */
     public static Action alwaysEnabled(
-        ActionListener delegate, String displayName, String iconBase, boolean noIconInMenu
+        ActionListener delegate, @NullAllowed String displayName, @NullAllowed String iconBase, boolean noIconInMenu
     ) {
         HashMap<String,Object> map = new HashMap<String,Object>();
         map.put("delegate", delegate); // NOI18N
@@ -1028,7 +1033,7 @@ public class Actions {
         /** @param changedProperty the name of property that has changed
         * or null if it is not known
         */
-        public abstract void updateState(String changedProperty);
+        public abstract void updateState(@NullAllowed String changedProperty);
 
         /** Listener to changes of some properties.
         * Multicast - reacts to keymap changes and ancestor changes
@@ -1200,7 +1205,7 @@ public class Actions {
             }
         }
 
-        static ImageIcon loadImage(String iconBase, boolean useSmallIcon, String suffix) {
+        static ImageIcon loadImage(String iconBase, boolean useSmallIcon, @NullAllowed String suffix) {
             if (!useSmallIcon) {
                 String bigBase = insertBeforeSuffix(iconBase, "24"); // NOI18N
                 ImageIcon icon = ImageUtilities.loadImageIcon(insertBeforeSuffix(bigBase, suffix), true);
@@ -1211,7 +1216,7 @@ public class Actions {
             return ImageUtilities.loadImageIcon(insertBeforeSuffix(iconBase, suffix), true); // NOI18N
         }
         
-        static String insertBeforeSuffix(String path, String toInsert) {
+        static String insertBeforeSuffix(String path, @NullAllowed String toInsert) {
             if (toInsert == null) {
                 return path;
             }
@@ -1229,7 +1234,7 @@ public class Actions {
         /** @param changedProperty the name of property that has changed
         * or null if it is not known
         */
-        public void updateState(String changedProperty) {
+        public void updateState(@NullAllowed String changedProperty) {
             // note: "enabled" (== SA.PROP_ENABLED) hardcoded in AbstractAction
             if ((changedProperty == null) || changedProperty.equals(SystemAction.PROP_ENABLED)) {
                 button.setEnabled(action.isEnabled());
@@ -1284,8 +1289,8 @@ public class Actions {
     /** Bridge for button and boolean action.
     */
     private static class BooleanButtonBridge extends ButtonBridge {
-        private final BooleanStateAction stateAction;
-        private final PropertyChangeListener bsaL;
+        @NullAllowed private final BooleanStateAction stateAction;
+        @NullAllowed private final PropertyChangeListener bsaL;
         
         public BooleanButtonBridge(AbstractButton button, BooleanStateAction bsa) {
             super(button, bsa);
@@ -1308,7 +1313,7 @@ public class Actions {
         * or null if it is not known
         */
         @Override
-        public void updateState(String changedProperty) {
+        public void updateState(@NullAllowed String changedProperty) {
             super.updateState(changedProperty);
 
             if ((changedProperty == null) || 
@@ -1363,7 +1368,7 @@ public class Actions {
         * or null if it is not known
         */
         @Override
-        public void updateState(String changedProperty) {
+        public void updateState(@NullAllowed String changedProperty) {
             if (this.button == null) {
                 this.button = (AbstractButton) this.comp;
             }
@@ -1517,7 +1522,7 @@ public class Actions {
         * or null if it is not known
         */
         @Override
-        public void updateState(String changedProperty) {
+        public void updateState(@NullAllowed String changedProperty) {
             super.updateState(changedProperty);
 
             if ((changedProperty == null) || !changedProperty.equals(Action.ACCELERATOR_KEY)) {
@@ -1608,7 +1613,7 @@ public class Actions {
         }
         
         @Override
-        public void updateState(String changedProperty) {
+        public void updateState(@NullAllowed String changedProperty) {
             super.updateState(changedProperty);
 //            checkVisibility();
         }        
@@ -1619,7 +1624,7 @@ public class Actions {
             return synchMenuPresenters(null);
         }
         
-        public JComponent[] synchMenuPresenters(JComponent[] items) {
+        public JComponent[] synchMenuPresenters(@NullAllowed JComponent[] items) {
             currentOnes.clear();
             int cnt = model.getCount();
             
@@ -1701,7 +1706,7 @@ public class Actions {
      */
     public static class MenuItem extends javax.swing.JMenuItem implements DynamicMenuContent {
         static final long serialVersionUID = -21757335363267194L;
-        private Actions.Bridge bridge;
+        @NullAllowed private Actions.Bridge bridge;
         /** Constructs a new menu item with the specified label
         * and no keyboard shortcut and connects it to the given SystemAction.
         * @param aAction the action to which this menu item should be connected
@@ -1941,7 +1946,7 @@ public class Actions {
         }
 
         @Override
-        public void resultChanged(LookupEvent ev) {
+        public void resultChanged(@NullAllowed LookupEvent ev) {
             all = result.allInstances();
             all.iterator().hasNext();
         }

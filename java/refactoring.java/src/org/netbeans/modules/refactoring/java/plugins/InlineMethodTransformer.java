@@ -28,6 +28,8 @@ import javax.lang.model.type.ArrayType;
 import javax.lang.model.type.DeclaredType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.Comment;
 import org.netbeans.api.java.source.ElementUtilities;
 import org.netbeans.api.java.source.GeneratorUtilities;
@@ -56,7 +58,7 @@ public class InlineMethodTransformer extends RefactoringVisitor {
     private Trees trees;
     private MethodTree methodTree;
     private boolean hasParameters;
-    private Problem problem;
+    @NullAllowed private Problem problem;
     private HashMap<Tree, Tree> original2Translated;
     private final Deque<Map<Tree, List<StatementTree>>> newStatsQueue;
     private final Deque<Map<Tree, Tree>> translateQueue;
@@ -78,6 +80,7 @@ public class InlineMethodTransformer extends RefactoringVisitor {
         super.setWorkingCopy(workingCopy);
     }
 
+    @CheckForNull
     public Problem getProblem() {
         return problem;
     }
@@ -414,7 +417,7 @@ public class InlineMethodTransformer extends RefactoringVisitor {
 
     @NbBundle.Messages({
         "WRN_InlineNotAccessible={0} is not accessible from {1}."})
-    private Tree fixReferences(Tree tree, TreePath treePath, final ExecutableElement method, final Scope scope, final ExpressionTree methodSelect) {
+    private Tree fixReferences(Tree tree, TreePath treePath, final ExecutableElement method, final Scope scope, @NullAllowed final ExpressionTree methodSelect) {
         final HashMap<Tree, Tree> orig2trans = new HashMap<>();
 
         final ElementUtilities elementUtilities = workingCopy.getElementUtilities();
@@ -719,9 +722,10 @@ public class InlineMethodTransformer extends RefactoringVisitor {
         }
     }
 
+    @CheckForNull
     @NbBundle.Messages(
             "WRN_InlineChangeReturn=Unsafe -- the return expression is not used in {0}.")
-    private Tree translateLastStatement(GeneratorUtilities genUtils, Tree parent, Tree grandparent, List<StatementTree> newStatementList, Tree lastStatement, Tree node, TreePath location, Element method, Map<Tree, Tree> translateMap) {
+    private Tree translateLastStatement(GeneratorUtilities genUtils, Tree parent, Tree grandparent, List<StatementTree> newStatementList, @NullAllowed Tree lastStatement, Tree node, TreePath location, Element method, Map<Tree, Tree> translateMap) {
         Tree result = lastStatement;
         TreeDuplicator duplicator = new TreeDuplicator(make, genUtils);
         if (parent.getKind() != Tree.Kind.EXPRESSION_STATEMENT) {
@@ -895,7 +899,7 @@ public class InlineMethodTransformer extends RefactoringVisitor {
         return result;
     }
 
-    private void addResultToStatementList(Tree result, List<StatementTree> newStatementList) {
+    private void addResultToStatementList(@NullAllowed Tree result, List<StatementTree> newStatementList) {
         if (result != null) {
             newStatementList.add((StatementTree) result);
         }

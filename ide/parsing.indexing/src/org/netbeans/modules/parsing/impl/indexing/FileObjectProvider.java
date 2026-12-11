@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.parsing.impl.indexing;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.filesystems.FileObject;
 
 /**
@@ -26,5 +27,6 @@ import org.openide.filesystems.FileObject;
  * @author Tomas Zezula
  */
 public interface FileObjectProvider {
+    @CheckForNull
     public FileObject getFileObject();
 }

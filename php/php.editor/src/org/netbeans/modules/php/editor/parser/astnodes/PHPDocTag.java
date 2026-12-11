@@ -20,6 +20,7 @@ package org.netbeans.modules.php.editor.parser.astnodes;
 
 import java.util.Collections;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.php.spi.annotation.AnnotationParsedLine;
 
@@ -95,6 +96,7 @@ public class PHPDocTag extends ASTNode {
      *
      * @return the documentation for a tag
      */
+    @CheckForNull
     public String getDocumentation() {
         return value;
     }

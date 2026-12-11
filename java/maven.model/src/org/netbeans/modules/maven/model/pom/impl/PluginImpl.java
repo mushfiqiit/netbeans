@@ -19,6 +19,8 @@
 package org.netbeans.modules.maven.model.pom.impl;
 
 import java.util.ArrayList;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.model.pom.*;
 import org.netbeans.modules.maven.model.util.ModelImplUtils;
 import org.w3c.dom.Element;
@@ -106,8 +108,9 @@ public class PluginImpl extends VersionablePOMComponentImpl implements Plugin {
         remove(dep, getModel().getPOMQNames().DEPENDENCIES.getName(), DependencyImpl.List.class);
     }
 
+    @CheckForNull
     @Override
-    public Dependency findDependencyById(String groupId, String artifactId, String classifier) {
+    public Dependency findDependencyById(String groupId, String artifactId, @NullAllowed String classifier) {
         assert groupId != null;
         assert artifactId != null;
         java.util.List<Dependency> deps = getDependencies();
@@ -123,6 +126,7 @@ public class PluginImpl extends VersionablePOMComponentImpl implements Plugin {
     }
 
 
+    @CheckForNull
     @Override
     public Boolean isExtensions() {
         String str = getChildElementText(getModel().getPOMQNames().EXTENSIONS.getQName());
@@ -139,6 +143,7 @@ public class PluginImpl extends VersionablePOMComponentImpl implements Plugin {
                 getModel().getPOMQNames().EXTENSIONS.getQName());
     }
 
+    @CheckForNull
     @Override
     public Boolean isInherited() {
         String str = getChildElementText(getModel().getPOMQNames().INHERITED.getQName());
@@ -166,11 +171,12 @@ public class PluginImpl extends VersionablePOMComponentImpl implements Plugin {
     }
 
     @Override
-    public void setConfiguration(Configuration config) {
+    public void setConfiguration(@NullAllowed Configuration config) {
         setChild(Configuration.class, getModel().getPOMQNames().CONFIGURATION.getName(), config,
                 getClassesBefore(ORDER, Configuration.class));
     }
 
+    @CheckForNull
     @Override
     public PluginExecution findExecutionById(String id) {
         assert id != null;
@@ -185,6 +191,7 @@ public class PluginImpl extends VersionablePOMComponentImpl implements Plugin {
         return null;
     }
 
+    @CheckForNull
     @Override
     public java.util.List<String> getGoals() {
         java.util.List<StringList> lists = getChildren(StringList.class);

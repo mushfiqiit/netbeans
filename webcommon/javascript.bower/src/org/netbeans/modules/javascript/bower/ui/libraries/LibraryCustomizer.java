@@ -19,6 +19,7 @@
 package org.netbeans.modules.javascript.bower.ui.libraries;
 
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.web.common.api.WebUtils;
 import org.netbeans.spi.project.ui.support.ProjectCustomizer;
@@ -43,6 +44,7 @@ public class LibraryCustomizer implements ProjectCustomizer.CompositeCategoryPro
         this.checkWebRoot = checkWebRoot;
     }
 
+    @CheckForNull
     @Override
     @NbBundle.Messages("LibraryCustomizer.displayName=Bower")
     public ProjectCustomizer.Category createCategory(Lookup context) {

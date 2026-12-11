@@ -43,6 +43,7 @@ import javax.swing.LayoutStyle.ComponentPlacement;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.api.util.FileUtils;
 import org.netbeans.modules.php.api.util.StringUtils;
@@ -251,6 +252,7 @@ final class ApiGenPanel extends JPanel {
         return getErrorMessage() == null;
     }
 
+    @CheckForNull
     public String getErrorMessage() {
         if (hasConfig()) {
             return validateConfigFile(true);
@@ -258,6 +260,7 @@ final class ApiGenPanel extends JPanel {
         return validateManualConfig(true);
     }
 
+    @CheckForNull
     public String getWarningMessage() {
         if (hasConfig()) {
             return validateConfigFile(false);
@@ -265,6 +268,7 @@ final class ApiGenPanel extends JPanel {
         return validateManualConfig(false);
     }
 
+    @CheckForNull
     @NbBundle.Messages("ApiGenPanel.warn.configNotNeon=Neon file is expected for configuration.")
     private String validateConfigFile(boolean forErrors) {
         String config = getConfig();
@@ -280,6 +284,7 @@ final class ApiGenPanel extends JPanel {
         return null;
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "ApiGenPanel.error.relativeTarget=Absolute path for target directory must be provided.",
         "ApiGenPanel.error.invalidTitle=Title must be provided.",

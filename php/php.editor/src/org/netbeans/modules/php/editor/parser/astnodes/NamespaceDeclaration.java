@@ -19,6 +19,7 @@
 package org.netbeans.modules.php.editor.parser.astnodes;
 
 import java.util.ArrayList;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Represents namespace declaration:
@@ -31,7 +32,7 @@ public class NamespaceDeclaration extends Statement {
     private Block body;
     private boolean bracketed = true;
 
-    public NamespaceDeclaration(int start, int end, NamespaceName name, Block body, boolean bracketed) {
+    public NamespaceDeclaration(int start, int end, NamespaceName name, @NullAllowed Block body, boolean bracketed) {
         super(start, end);
 
         if (!bracketed && name == null) {

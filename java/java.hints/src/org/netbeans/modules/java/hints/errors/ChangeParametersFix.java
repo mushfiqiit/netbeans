@@ -25,6 +25,7 @@ import java.util.Set;
 import javax.lang.model.element.Modifier;
 import javax.swing.Action;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.ModificationResult;
 import org.netbeans.api.java.source.TreePathHandle;
 import org.netbeans.modules.refactoring.api.Problem;
@@ -79,6 +80,7 @@ public final class ChangeParametersFix extends ModificationResultBasedFix implem
         return isConstr? LBL_FIX_ChangeConstructorParameters(declaration, newDeclaration) : LBL_FIX_ChangeMethodParameters(declaration, newDeclaration); // NOI18N
     }
 
+    @CheckForNull
     @Override
     public ChangeInfo implement() throws Exception {
         if(doFullRefactoring) {
@@ -118,11 +120,13 @@ public final class ChangeParametersFix extends ModificationResultBasedFix implem
         return results;
     }
 
+    @CheckForNull
     @Override
     public ModificationResult getModificationResult() throws IOException {
         return null;
     }
 
+    @CheckForNull
     private RefactoringSession getRefactoringSession(boolean allowFullRefactoring) {
         ChangeParametersRefactoring refactoring = new ChangeParametersRefactoring(tph);
         refactoring.setParameterInfo(new ChangeParametersRefactoring.ParameterInfo[]{});

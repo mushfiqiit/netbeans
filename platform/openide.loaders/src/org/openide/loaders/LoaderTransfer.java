@@ -27,6 +27,7 @@ import java.text.MessageFormat;
 import java.util.ArrayList;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.util.datatransfer.*;
 
 /** Class that contains specific datatransfer flavors and methods to work with
@@ -104,6 +105,7 @@ public abstract class LoaderTransfer {
     * @param action one of the <code>DND_*</code> or <code>CLIPBOARD_*</code> constants
     * @return the DataObject or <code>null</code>
     */
+    @CheckForNull
     public static DataObject getDataObject (Transferable t, int action) {
         DataFlavor[] flavors = t.getTransferDataFlavors ();
         if (flavors == null) {
@@ -172,6 +174,7 @@ public abstract class LoaderTransfer {
     * @param action a DnD or clipboard constant
     * @return a non-empty array of nodes, or <code>null</code>
     */
+    @CheckForNull
     public static DataObject[] getDataObjects (Transferable t, int action) {
         try {
             if (t.isDataFlavorSupported (ExTransferable.multiFlavor)) {

@@ -24,6 +24,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 import javax.swing.ImageIcon;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.editor.util.StringEscapeUtils;
 import org.netbeans.modules.csl.api.ElementHandle;
 import org.netbeans.modules.csl.api.ElementKind;
@@ -46,7 +48,7 @@ public abstract class TopLevelStructureItem implements StructureItem {
 
     private final ElementHandle elementHandle;
 
-    public TopLevelStructureItem(String name, FileObject fileObject) {
+    public TopLevelStructureItem(String name, @NullAllowed FileObject fileObject) {
         this.elementHandle = new TopElementHandle(fileObject, name);
     }
 
@@ -95,6 +97,7 @@ public abstract class TopLevelStructureItem implements StructureItem {
         return -1;
     }
 
+    @CheckForNull
     @Override
     public ImageIcon getCustomIcon() {
         return null;
@@ -120,7 +123,7 @@ public abstract class TopLevelStructureItem implements StructureItem {
 
         private final Collection<StructureItem> items;
 
-        public ChildrenSetStructureItem(String name, FileObject fileObject, Collection<StructureItem> items) {
+        public ChildrenSetStructureItem(String name, @NullAllowed FileObject fileObject, Collection<StructureItem> items) {
             super(name, fileObject);
             this.items = items;
         }
@@ -135,7 +138,7 @@ public abstract class TopLevelStructureItem implements StructureItem {
 
         private final List<StructureItem> items;
 
-        public ChildrenListStructureItem(String name, FileObject fileObject, List<StructureItem> items) {
+        public ChildrenListStructureItem(String name, @NullAllowed FileObject fileObject, List<StructureItem> items) {
             super(name, fileObject);
             this.items = items;
         }
@@ -212,14 +215,15 @@ public abstract class TopLevelStructureItem implements StructureItem {
     }
 
     private static class TopElementHandle implements ElementHandle {
-        private final FileObject fileObject;
+        @NullAllowed private final FileObject fileObject;
         private final String name;
 
-        public TopElementHandle(FileObject fileObject, String name) {
+        public TopElementHandle(@NullAllowed FileObject fileObject, String name) {
             this.fileObject = fileObject;
             this.name = name;
         }
 
+        @CheckForNull
         @Override
         public FileObject getFileObject() {
             return fileObject;
@@ -235,6 +239,7 @@ public abstract class TopLevelStructureItem implements StructureItem {
             return name;
         }
 
+        @CheckForNull
         @Override
         public String getIn() {
             return null;

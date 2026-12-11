@@ -20,6 +20,7 @@ package org.netbeans.modules.java.openjdk.project;
 
 import java.net.URL;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.queries.SourceForBinaryQuery;
 import org.netbeans.spi.java.queries.SourceForBinaryQueryImplementation2;
@@ -39,6 +40,7 @@ public class SourceForBinaryQueryImpl implements SourceForBinaryQueryImplementat
         this.result = new ResultImpl(sourceCP);
     }
 
+    @CheckForNull
     @Override
     public Result findSourceRoots2(URL binaryRoot) {
         if (fakeOutput.equals(binaryRoot)) {
@@ -47,6 +49,7 @@ public class SourceForBinaryQueryImpl implements SourceForBinaryQueryImplementat
         return null;
     }
 
+    @CheckForNull
     @Override
     public SourceForBinaryQuery.Result findSourceRoots(URL binaryRoot) {
         return findSourceRoots2(binaryRoot);

@@ -27,6 +27,7 @@ import java.util.WeakHashMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.modules.java.classpath.QueriesAccessor;
 import org.netbeans.spi.java.queries.BinaryForSourceQueryImplementation;
@@ -245,6 +246,7 @@ public final class BinaryForSourceQuery {
             return result;
         }
 
+        @CheckForNull
         synchronized Object findRegistered(Object prototype) {
             for (Object object : cache.keySet()) {
                 if (prototype.equals(object)) {

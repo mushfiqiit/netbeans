@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.gradle.java.classpath;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.api.GradleBaseProject;
 import org.netbeans.modules.gradle.java.api.GradleJavaSourceSet;
 import static org.netbeans.modules.gradle.java.api.GradleJavaSourceSet.SourceType;
@@ -143,7 +145,7 @@ public class GradleSourcesImpl implements Sources, SourceGroupModifierImplementa
     };
 
     private Map<String, GradleJavaSourceSet> gradleSources = Collections.emptyMap();
-    private Map<String, Collection<File>> sourceGroups;
+    @NullAllowed private Map<String, Collection<File>> sourceGroups;
     private final Map<Pair<String, File>, SourceGroup> cache = new HashMap<>();
 
     public GradleSourcesImpl(Project project) {
@@ -303,6 +305,7 @@ public class GradleSourcesImpl implements Sources, SourceGroupModifierImplementa
         }
     }
 
+    @CheckForNull
     @Override
     public SourceGroup createSourceGroup(String type, String hint) {
         SourceGroup ret = null;
@@ -372,6 +375,7 @@ public class GradleSourcesImpl implements Sources, SourceGroupModifierImplementa
             return displayName;
         }
 
+        @CheckForNull
         @Override
         public Icon getIcon(boolean opened) {
             return null;

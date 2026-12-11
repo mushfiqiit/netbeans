@@ -65,14 +65,14 @@ public abstract class AbstractSourceFileObject implements PrefetchableJavaFileOb
 
     private static final Logger LOG = Logger.getLogger(AbstractSourceFileObject.class.getName());
     //@GuardedBy("AbstractSourceFileObject.class")
-    private static SourceFileObjectProvider factory;
+    @NullAllowed private static SourceFileObjectProvider factory;
 
     private final Handle handle;
-    private final JavaFileFilterImplementation filter;
+    @NullAllowed private final JavaFileFilterImplementation filter;
     private final JavaFileObject.Kind kind;
 
-    private String text;
-    private TokenHierarchy<?> tokens;
+    @NullAllowed private String text;
+    @NullAllowed private TokenHierarchy<?> tokens;
     private URI uri;        //Cache for URI
 
     protected AbstractSourceFileObject (
@@ -321,7 +321,7 @@ public abstract class AbstractSourceFileObject implements PrefetchableJavaFileOb
         }
     }
 
-    public final void update (CharSequence content) throws IOException {
+    public final void update (@NullAllowed CharSequence content) throws IOException {
         if (content == null) {
             update();
         } else {
@@ -357,6 +357,7 @@ public abstract class AbstractSourceFileObject implements PrefetchableJavaFileOb
 
     //AbstractSourceFileObject SPI methods
 
+    @CheckForNull
     protected abstract Long isDirty();
 
     @CheckForNull
@@ -444,6 +445,7 @@ public abstract class AbstractSourceFileObject implements PrefetchableJavaFileOb
             return file == null ? null : file.toURL();
         }
 
+        @CheckForNull
         public String getExt() {
             return file == null ? null : file.getExt();
         }

@@ -19,6 +19,7 @@
 package org.netbeans.modules.maven.model.pom.impl;
 
 import java.util.Collections;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.w3c.dom.Element;
 import org.netbeans.modules.maven.model.pom.*;	
 import org.netbeans.modules.maven.model.pom.POMComponentVisitor;	
@@ -102,6 +103,7 @@ public class DeveloperImpl extends IdPOMComponentImpl implements Developer {
                 getModel().getPOMQNames().TIMEZONE.getQName());
     }
 
+    @CheckForNull
     @Override
     public java.util.List<String> getRoles() {
         StringList list = getRolesList();
@@ -133,6 +135,7 @@ public class DeveloperImpl extends IdPOMComponentImpl implements Developer {
         }
     }
 
+    @CheckForNull
     private StringList getRolesList() {
         java.util.List<StringList> lists = getChildren(StringList.class);
         for (StringList list : lists) {

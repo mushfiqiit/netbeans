@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.git.ui.repository;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.git.ui.stash.Stash;
 import java.awt.BorderLayout;
 import java.awt.Component;
@@ -132,7 +134,7 @@ public class RepositoryBrowserPanel extends JPanel implements Provider, Property
     private static final Logger LOG = Logger.getLogger(RepositoryBrowserPanel.class.getName());
     private final ExplorerManager manager;
     private final EnumSet<Option> options;
-    private Revision currRevision;
+    @NullAllowed private Revision currRevision;
     private File currRepository;
     public static final String PROP_REVISION_CHANGED = "RepositoryBrowserPanel.revision"; //NOI18N
     /**
@@ -142,7 +144,7 @@ public class RepositoryBrowserPanel extends JPanel implements Provider, Property
      */
     public static final String PROP_REVISION_ACCEPTED = "RepositoryBrowserPanel.acceptedRevision"; //NOI18N
     private final File[] roots;
-    private String branchMergeWith;
+    @NullAllowed private String branchMergeWith;
     private static final String PROP_DELETE_ACTION = "RepoBrowser.deleteAction"; //NOI18N
 
     public static enum Option {
@@ -174,7 +176,7 @@ public class RepositoryBrowserPanel extends JPanel implements Provider, Property
                 null, new File[0], null);
     }
 
-    public RepositoryBrowserPanel (final EnumSet<Option> options, File repository, File[] roots, RepositoryInfo info) {
+    public RepositoryBrowserPanel (final EnumSet<Option> options, File repository, File[] roots, @NullAllowed RepositoryInfo info) {
         Parameters.notNull("roots", roots);
         this.currRepository = repository;
         this.root = options.contains(Option.DISPLAY_ALL_REPOSITORIES)
@@ -396,7 +398,7 @@ public class RepositoryBrowserPanel extends JPanel implements Provider, Property
         }
     }
 
-    void displayBrancheMergedStatus (String revision) {
+    void displayBrancheMergedStatus (@NullAllowed String revision) {
         this.branchMergeWith = revision;
     }
 
@@ -446,7 +448,7 @@ public class RepositoryBrowserPanel extends JPanel implements Provider, Property
             this(children, repository, null);
         }
 
-        protected RepositoryBrowserNode (Children children, File repository, Lookup lookup) {
+        protected RepositoryBrowserNode (Children children, File repository, @NullAllowed Lookup lookup) {
             super(children, lookup == null ? Lookups.singleton(repository) : new ProxyLookup(Lookups.singleton(repository), lookup));
         }
 
@@ -481,6 +483,7 @@ public class RepositoryBrowserPanel extends JPanel implements Provider, Property
             return img;
         }
 
+        @CheckForNull
         private Image findIcon (String key1, String key2) {
             Image img = cachedIcons.containsKey(key1) ? cachedIcons.get(key1) : null;
             if (img == null) {
@@ -493,6 +496,7 @@ public class RepositoryBrowserPanel extends JPanel implements Provider, Property
             return img;
         }
 
+        @CheckForNull
         private Image findIcon (String key) {
             Object obj = UIManager.get(key);
             if (obj instanceof Image) {
@@ -591,10 +595,10 @@ public class RepositoryBrowserPanel extends JPanel implements Provider, Property
         "CTL_CloseRepositoryAction.name=Close Repository"
     })
     private class RepositoryNode extends RepositoryBrowserNode implements PropertyChangeListener {
-        private PropertyChangeListener list;
+        @NullAllowed private PropertyChangeListener list;
         private final File repository;
 
-        public RepositoryNode (final File repository, RepositoryInfo info) {
+        public RepositoryNode (final File repository, @NullAllowed RepositoryInfo info) {
             super(new RepositoryChildren(), repository);
             this.repository = repository;
             setIconBaseWithExtension("org/netbeans/modules/git/resources/icons/repository.png"); //NOI18N
@@ -1056,16 +1060,16 @@ public class RepositoryBrowserPanel extends JPanel implements Provider, Property
     }
 
     private class BranchNode extends RepositoryBrowserNode {
-        private PropertyChangeListener list;
+        @NullAllowed private PropertyChangeListener list;
         private boolean active;
         private final String branchName;
         private String branchId;
         private final GitBranch trackedBranch;
-        private String lastTrackingMyId;
-        private String lastTrackingOtherId;
+        @NullAllowed private String lastTrackingMyId;
+        @NullAllowed private String lastTrackingOtherId;
         private final Boolean mergeStatus;
         private final boolean remote;
-        private String trackingStatus;
+        @NullAllowed private String trackingStatus;
         private Boolean autoSyncState;
 
         public BranchNode (File repository, GitBranchInfo branchInfo) {
@@ -1630,7 +1634,7 @@ public class RepositoryBrowserPanel extends JPanel implements Provider, Property
         private final String tagName;
         private String revisionId;
         private final String message;
-        private final PropertyChangeListener list;
+        @NullAllowed private final PropertyChangeListener list;
 
         public TagNode (File repository, GitTag tag) {
             super(Children.LEAF, repository, Lookups.singleton(new Revision(tag.getTaggedObjectId(), tag.getTagName())));
@@ -2366,6 +2370,7 @@ public class RepositoryBrowserPanel extends JPanel implements Provider, Property
     }
     //</editor-fold>
 
+    @CheckForNull
     private static GitBranch getTrackedBranch (RepositoryInfo info) {
         GitBranch activeBranch = info.getActiveBranch();
         if (activeBranch == null) {

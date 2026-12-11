@@ -18,6 +18,10 @@
  */
 package org.netbeans.modules.php.editor.parser.astnodes;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * Represent a return statement
  * <pre>e.g.<pre> return;
@@ -25,13 +29,13 @@ package org.netbeans.modules.php.editor.parser.astnodes;
  */
 public class ReturnStatement extends Statement {
 
-    private Expression expression;
+    @NullAllowed private Expression expression;
 
     public ReturnStatement(int start, int end) {
         this(start, end, null);
     }
 
-    public ReturnStatement(int start, int end, Expression expr) {
+    public ReturnStatement(int start, int end, @NullAllowed Expression expr) {
         super(start, end);
         this.expression = expr;
     }
@@ -41,6 +45,7 @@ public class ReturnStatement extends Statement {
      *
      * @return the expression node
      */
+    @CheckForNull
     public Expression getExpression() {
         return expression;
     }

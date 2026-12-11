@@ -30,6 +30,8 @@ import com.sun.source.util.DocSourcePositions;
 import com.sun.source.util.DocTreePath;
 import com.sun.source.util.DocTrees;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -95,14 +97,14 @@ public final class InstantRefactoringUIImpl implements InstantRefactoringUI {
 //    private final Set<MutablePositionRegion> overloads;
     private final String oldName;
     private final RenameRefactoring refactoring;
-    private final TreePathHandle tph;
-    private final DocTreePathHandle dtph;
+    @NullAllowed private final TreePathHandle tph;
+    @NullAllowed private final DocTreePathHandle dtph;
     private final ArrayList<InstantOption> options;
     private InstantOption searchComments/*, renameProp, test, testMethod*/;
     private final Set<MutablePositionRegion> usages;
     private final Set<MutablePositionRegion> comments;
 
-    private InstantRefactoringUIImpl(Set<MutablePositionRegion> usages, Set<MutablePositionRegion> comments, String oldName, FileObject file, TreePathHandle tph) throws BadLocationException {
+    private InstantRefactoringUIImpl(Set<MutablePositionRegion> usages, Set<MutablePositionRegion> comments, String oldName, @NullAllowed FileObject file, TreePathHandle tph) throws BadLocationException {
         this(usages, comments, oldName, file != null? new RenameRefactoring(Lookups.fixed(tph, file)) :
                 new RenameRefactoring(Lookups.singleton(tph)), tph, null);
     }
@@ -111,7 +113,7 @@ public final class InstantRefactoringUIImpl implements InstantRefactoringUI {
         this(usages, comments, oldName, new RenameRefactoring(Lookups.singleton(dtph)), null, dtph);
     }
 
-    private InstantRefactoringUIImpl(Set<MutablePositionRegion> usages, Set<MutablePositionRegion> comments, /*Set<MutablePositionRegion> overloads, */String oldName, RenameRefactoring refactoring, TreePathHandle tph, DocTreePathHandle dtph) throws BadLocationException {
+    private InstantRefactoringUIImpl(Set<MutablePositionRegion> usages, Set<MutablePositionRegion> comments, /*Set<MutablePositionRegion> overloads, */String oldName, RenameRefactoring refactoring, @NullAllowed TreePathHandle tph, @NullAllowed DocTreePathHandle dtph) throws BadLocationException {
         this.refactoring = refactoring;
         this.tph = tph;
         this.dtph = dtph;
@@ -163,9 +165,11 @@ public final class InstantRefactoringUIImpl implements InstantRefactoringUI {
     private static Set<JavaTokenId> IGNORE_TOKES = EnumSet.of(
             JavaTokenId.WHITESPACE, JavaTokenId.BLOCK_COMMENT, JavaTokenId.LINE_COMMENT);
     
+    @CheckForNull
     public static InstantRefactoringUI create(final JavaSource js, final int caret) {
         InstantRefactoringUI ui;
         ui = ComputeOffAWT.computeOffAWT(new ComputeOffAWT.Worker<InstantRefactoringUI>() {
+            @CheckForNull
             @Override
             public InstantRefactoringUI process(final CompilationInfo info) {
                 try {
@@ -346,6 +350,7 @@ public final class InstantRefactoringUIImpl implements InstantRefactoringUI {
         return ui;
     }
     
+    @CheckForNull
     @Override
     public Set<MutablePositionRegion> optionChanged(InstantOption instantOption) {
         if(instantOption == searchComments) {
@@ -398,6 +403,7 @@ public final class InstantRefactoringUIImpl implements InstantRefactoringUI {
         return points;
     }
 
+    @CheckForNull
     private static Set<MutablePositionRegion> computeLabelChangePoints(TreePath[] path, final CompilationInfo info, final int[] adjustedCaret, final Document doc) throws IllegalArgumentException {
         final Tree tree = path[0].getLeaf();
         int[] nameSpan = null;

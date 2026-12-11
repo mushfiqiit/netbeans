@@ -25,6 +25,7 @@ import java.awt.Image;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.modules.maven.indexer.api.NBVersionInfo;
 
@@ -40,10 +41,10 @@ import org.openide.util.ImageUtilities;
 public class ArtifactNode extends AbstractNode {
     private static final @StaticResource String ARTIFACT_BADGE = "org/netbeans/modules/maven/hints/ArtifactBadge.png";
 
-    private List<NBVersionInfo> versionInfos;
+    @NullAllowed private List<NBVersionInfo> versionInfos;
     private final ArtifactNodeChildren myChildren;
     
-    public ArtifactNode(String name, List<NBVersionInfo> list) {
+    public ArtifactNode(String name, @NullAllowed List<NBVersionInfo> list) {
         super(new ArtifactNodeChildren(list));
         myChildren = (ArtifactNodeChildren)getChildren();
         this.versionInfos=list;
@@ -72,9 +73,9 @@ public class ArtifactNode extends AbstractNode {
 
     static class ArtifactNodeChildren extends Children.Keys<NBVersionInfo> {
 
-        private List<NBVersionInfo> keys;
+        @NullAllowed private List<NBVersionInfo> keys;
 
-        public ArtifactNodeChildren(List<NBVersionInfo> keys) {
+        public ArtifactNodeChildren(@NullAllowed List<NBVersionInfo> keys) {
             this.keys = keys;
         }
 

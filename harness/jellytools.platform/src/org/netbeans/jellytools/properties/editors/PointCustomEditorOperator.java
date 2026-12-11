@@ -20,6 +20,7 @@
 package org.netbeans.jellytools.properties.editors;
 
 import javax.swing.JDialog;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.jellytools.NbDialogOperator;
 import org.netbeans.jemmy.JemmyException;
 import org.netbeans.jemmy.operators.*;
@@ -30,8 +31,8 @@ import org.netbeans.jemmy.operators.*;
  * @author <a href="mailto:adam.sotona@sun.com">Adam Sotona</a> */
 public class PointCustomEditorOperator extends NbDialogOperator {
 
-    JTextFieldOperator _txtFieldX;
-    JTextFieldOperator _txtFieldY;
+    @NullAllowed JTextFieldOperator _txtFieldX;
+    @NullAllowed JTextFieldOperator _txtFieldY;
 
     /** creates new PointCustomEditorOperator
      * @param title String title of custom editor */    

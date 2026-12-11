@@ -30,6 +30,8 @@ import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.DeclaredType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.j2ee.metadata.model.api.support.annotation.AnnotationModelHelper;
 import org.netbeans.modules.j2ee.metadata.model.api.support.annotation.parser.AnnotationParser;
 import org.netbeans.modules.j2ee.metadata.model.api.support.annotation.JavaContextListener;
@@ -44,13 +46,13 @@ public class EntityImpl extends PersistentObject implements Entity, JavaContextL
     // persistent
     private String name;
     private String class2;
-    private String accessType;//is used to store access annotation value only, it's not final access type
-    private Table table;
+    @NullAllowed private String accessType;//is used to store access annotation value only, it's not final access type
+    @NullAllowed private Table table;
     private boolean valid;
     // transient: set to null in javaContextLeft()
-    private IdClassImpl idClass;
-    private AttributesImpl attributes;
-    ArrayList<NamedQuery> nqs;
+    @NullAllowed private IdClassImpl idClass;
+    @NullAllowed private AttributesImpl attributes;
+    @NullAllowed ArrayList<NamedQuery> nqs;
 
     public EntityImpl(AnnotationModelHelper helper, EntityMappingsImpl root, TypeElement typeElement) {
         super(helper, typeElement);
@@ -236,6 +238,7 @@ public class EntityImpl extends PersistentObject implements Entity, JavaContextL
         throw new UnsupportedOperationException("This operation is not implemented yet."); // NOI18N
     }
 
+    @CheckForNull
     public Table getTable() {
         if (!valid) {
             TypeElement te = null;
@@ -324,6 +327,7 @@ public class EntityImpl extends PersistentObject implements Entity, JavaContextL
         throw new UnsupportedOperationException("This operation is not implemented yet."); // NOI18N
     }
 
+    @CheckForNull
     public IdClass getIdClass() {
         if (idClass == null) {
             TypeElement typeElement = getTypeElement();
@@ -402,6 +406,7 @@ public class EntityImpl extends PersistentObject implements Entity, JavaContextL
         nqs.set(index, value); // NOI18N
     }
 
+    @CheckForNull
     @Override
     public NamedQuery getNamedQuery(int index) {
         return nqs != null && nqs.size() > index ? nqs.get(index) : null; // NOI18N

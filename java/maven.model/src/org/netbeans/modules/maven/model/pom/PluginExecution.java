@@ -19,6 +19,7 @@
 package org.netbeans.modules.maven.model.pom;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 
 /**
@@ -57,6 +58,7 @@ public interface PluginExecution extends IdPOMComponent {
      * POM RELATED PROPERTY
      * @return
      */
+    @CheckForNull
     List<String> getGoals();
     void addGoal(String goal);
     void removeGoal(String goal);

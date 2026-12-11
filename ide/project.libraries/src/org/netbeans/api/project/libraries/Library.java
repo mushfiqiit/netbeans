@@ -31,6 +31,7 @@ import java.util.MissingResourceException;
 import java.util.ResourceBundle;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.project.libraries.LibraryAccessor;
 import org.netbeans.spi.project.libraries.LibraryImplementation;
 import org.netbeans.spi.project.libraries.LibraryImplementation2;
@@ -75,7 +76,7 @@ public final class Library {
     // delegating peer
     private final LibraryImplementation impl;
 
-    private List<PropertyChangeListener> listeners;
+    @NullAllowed private List<PropertyChangeListener> listeners;
 
     private final LibraryManager manager;
 
@@ -258,7 +259,7 @@ public final class Library {
     }
 
 
-    private String getLocalizedString (String bundleName, String key) {
+    private String getLocalizedString (@NullAllowed String bundleName, @NullAllowed String key) {
         if (key == null) {
             return null;
         }

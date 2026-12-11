@@ -26,6 +26,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.EventListenerList;
 import javax.swing.event.ListDataEvent;
 import javax.swing.event.ListDataListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.jumpto.common.Models.Filter;
@@ -42,7 +43,7 @@ final class FilteredListModel<E> implements ListModel<E>, Runnable, ListDataList
     private final ListModel<E> listModel;
     private final Filter<E> filter;
     /** the value to return when nothing else can be returned */
-    private final E defaultValue;
+    @NullAllowed private final E defaultValue;
     /** simple event listener list */
     private final EventListenerList list = new javax.swing.event.EventListenerList ();
 
@@ -60,7 +61,7 @@ final class FilteredListModel<E> implements ListModel<E>, Runnable, ListDataList
     /** dirty means that we should really update assumptions */
     private boolean markDirty;
 
-    private FilteredListModel (ListModel<E> m, Filter<E> f, E defaultValue) {
+    private FilteredListModel (ListModel<E> m, Filter<E> f, @NullAllowed E defaultValue) {
         this.listModel = m;
         this.filter = f;
         this.defaultValue = defaultValue;
@@ -267,9 +268,10 @@ final class FilteredListModel<E> implements ListModel<E>, Runnable, ListDataList
     /** this variable is used from tests to prevent creation of elements in
      * certain cases.
      */
-    static Boolean CREATE;
+    @NullAllowed static Boolean CREATE;
     /** If value is not know for given index and CREATE.get() is Boolean.FALSE it returns defaultValue.
      */
+    @CheckForNull
     @Override
     public E getElementAt(int index) {
         initialize ();

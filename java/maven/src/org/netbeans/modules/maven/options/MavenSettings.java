@@ -45,6 +45,7 @@ import java.util.stream.Stream;
 import org.apache.maven.execution.MavenExecutionRequest;
 import org.codehaus.plexus.util.cli.CommandLineUtils;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.embedder.EmbedderFactory;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileUtil;
@@ -119,6 +120,7 @@ public final class MavenSettings  {
         return !hasOption("--batch", "-B"); //NOI18N
     }
 
+    @CheckForNull
     public Boolean isOffline() {
         if (hasOption("--offline", "-o")) { //NOI18N
             return Boolean.TRUE;
@@ -291,7 +293,7 @@ public final class MavenSettings  {
         firePropertyChange(PROP_DEFAULT_JDK, null, jdk);
     }
 
-    private void firePropertyChange(String propertyName, Object oldValue, Object newValue) {
+    private void firePropertyChange(String propertyName, @NullAllowed Object oldValue, Object newValue) {
         PropertyChangeListener[] arr;
         synchronized (listeners) {
             arr = listeners.toArray(new PropertyChangeListener[0]);
@@ -358,7 +360,7 @@ public final class MavenSettings  {
         putProperty(PROP_LAST_ARCHETYPE_VERSION, version); //NOI18N
     }
 
-    public void setProjectNodeNamePattern(String pattern) {
+    public void setProjectNodeNamePattern(@NullAllowed String pattern) {
         if (null == pattern) {
             getPreferences().remove(PROP_PROJECTNODE_NAME_PATTERN);
         } else {
@@ -424,6 +426,7 @@ public final class MavenSettings  {
      * Deprecated for removal - use mvnw instead.
      * Returns null.
      */
+    @CheckForNull
     @Deprecated/*(forRemoval = true)*/
     public String getBestMavenAltLocation() {
         return null;
@@ -614,6 +617,7 @@ public final class MavenSettings  {
 	 *
 	 * @return the default external Maven runtime on the path.
 	 */
+    @CheckForNull
     public static String getDefaultExternalMavenRuntime() {
         String paths = System.getenv("PATH"); // NOI18N
         String mavenHome = System.getenv("MAVEN_HOME"); // NOI18N

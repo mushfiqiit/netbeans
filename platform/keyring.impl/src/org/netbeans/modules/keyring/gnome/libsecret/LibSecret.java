@@ -23,40 +23,41 @@ import com.sun.jna.Native;
 import com.sun.jna.Pointer;
 import com.sun.jna.Structure;
 import com.sun.jna.ptr.PointerByReference;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.keyring.gnome.libsecret.Gio.GCancelable;
 
 public interface LibSecret extends Library {
 
     LibSecret INSTANCE = Native.load("secret-1", LibSecret.class);
 
-    Pointer secret_password_lookup_sync(SecretSchema schema, GCancelable cancellable, PointerByReference gerror, Object... attributes);
+    Pointer secret_password_lookup_sync(SecretSchema schema, @NullAllowed GCancelable cancellable, PointerByReference gerror, Object... attributes);
 
-    Pointer secret_password_store_sync(SecretSchema schema, String collection, String label, byte[] password, GCancelable cancelable, PointerByReference gerror, Object... attributes);
+    Pointer secret_password_store_sync(SecretSchema schema, String collection, String label, byte[] password, @NullAllowed GCancelable cancelable, PointerByReference gerror, Object... attributes);
 
-    Pointer secret_password_clear_sync(SecretSchema schema, GCancelable cancellable, PointerByReference gerror, Object... attributes);
+    Pointer secret_password_clear_sync(SecretSchema schema, @NullAllowed GCancelable cancellable, PointerByReference gerror, Object... attributes);
 
     void secret_password_free(Pointer pointer);
 
     @Structure.FieldOrder({"name", "flags", "attributes", "reserved", "reserved1", "reserved2", "reserved3", "reserved4", "reserved5", "reserved6", "reserved7"})
     class SecretSchema extends Structure {
 
-        public String name;
+        @NullAllowed public String name;
         public int flags;
         public SecretSchemaAttribute[] attributes = new SecretSchemaAttribute[32];
         public int reserved;
-        public Pointer reserved1;
-        public Pointer reserved2;
-        public Pointer reserved3;
-        public Pointer reserved4;
-        public Pointer reserved5;
-        public Pointer reserved6;
-        public Pointer reserved7;
+        @NullAllowed public Pointer reserved1;
+        @NullAllowed public Pointer reserved2;
+        @NullAllowed public Pointer reserved3;
+        @NullAllowed public Pointer reserved4;
+        @NullAllowed public Pointer reserved5;
+        @NullAllowed public Pointer reserved6;
+        @NullAllowed public Pointer reserved7;
     }
 
     @Structure.FieldOrder({"name", "type"})
     class SecretSchemaAttribute extends Structure {
 
-        public String name;
+        @NullAllowed public String name;
         public int type;
     }
 

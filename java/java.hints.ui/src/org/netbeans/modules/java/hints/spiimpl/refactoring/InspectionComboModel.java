@@ -32,6 +32,8 @@ import javax.swing.ComboBoxModel;
 import javax.swing.tree.DefaultMutableTreeNode;
 import javax.swing.tree.DefaultTreeModel;
 import javax.swing.tree.TreeNode;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.hints.providers.spi.HintMetadata;
 import org.netbeans.modules.java.hints.providers.spi.HintMetadata.Options;
 import org.netbeans.modules.java.hints.spiimpl.options.HintsPanelLogic.HintCategory;
@@ -41,7 +43,7 @@ import org.netbeans.modules.java.hints.spiimpl.options.HintsPanelLogic.HintCateg
  * @author Jan Becicka
  */
 public final class InspectionComboModel extends AbstractListModel implements ComboBoxModel {
-    private Object selected;
+    @NullAllowed private Object selected;
     private final ArrayList<Object> hintsList;
 
     public InspectionComboModel(Collection<? extends HintMetadata> hints) {
@@ -76,6 +78,7 @@ public final class InspectionComboModel extends AbstractListModel implements Com
         fireContentsChanged(this, -1, -1);
     }
 
+    @CheckForNull
     @Override
     public Object getSelectedItem() {
         return selected;

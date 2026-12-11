@@ -34,6 +34,8 @@ import javax.swing.JToggleButton;
 import javax.swing.SwingUtilities;
 import javax.swing.event.PopupMenuEvent;
 import javax.swing.event.PopupMenuListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.ImageUtilities;
 import org.openide.util.Parameters;
 
@@ -63,7 +65,7 @@ class DropDownToggleButton extends JToggleButton {
     private static final String ICON_ROLLOVER_LINE = "rolloverLine"; //NOI18N
     private static final String ICON_ROLLOVER_SELECTED_LINE = "rolloverSelectedLine"; //NOI18N
     
-    private PopupMenuListener menuListener;
+    @NullAllowed private PopupMenuListener menuListener;
     
     /** Creates a new instance of DropDownToggleButton */
     public DropDownToggleButton( Icon icon, JPopupMenu popup ) {
@@ -248,6 +250,7 @@ class DropDownToggleButton extends JToggleButton {
         return icon;
     }
     
+    @CheckForNull
     JPopupMenu getPopupMenu() {
         Object menu = getClientProperty( DropDownButtonFactory.PROP_DROP_DOWN_MENU );
         if( menu instanceof JPopupMenu ) {
@@ -276,6 +279,7 @@ class DropDownToggleButton extends JToggleButton {
         updateRollover( _getRolloverIcon(), _getRolloverSelectedIcon() );
     }
 
+    @CheckForNull
     private Icon updateIcons( Icon orig, String iconType ) {
         Icon arrow = null;
         if( null == orig ) {
@@ -335,6 +339,7 @@ class DropDownToggleButton extends JToggleButton {
         Logger.getLogger(DropDownToggleButton.class.getName()).log(Level.FINER, "DropDownToggleButton cannot display text."); //NOI18N
     }
 
+    @CheckForNull
     @Override
     public String getText() {
         return null;

@@ -69,8 +69,8 @@ public final class PersistentClassIndex extends ClassIndexImpl {
     private final Type finalType;
     private final IndexPatch indexPath;
     //@GuardedBy("this")
-    private Set<String> rootPkgCache;
-    private volatile FileObject cachedRoot;
+    @NullAllowed private Set<String> rootPkgCache;
+    @NullAllowed private volatile FileObject cachedRoot;
     @SuppressWarnings("VolatileArrayField")
     private volatile FileObject[] cachedAptRoots;
     private static final Logger LOGGER = Logger.getLogger(PersistentClassIndex.class.getName());
@@ -179,6 +179,7 @@ public final class PersistentClassIndex extends ClassIndexImpl {
         return res.toArray(new FileObject[0]);
     }
 
+    @CheckForNull
     @Override
     public String getSourceName (final String binaryName) throws IOException, InterruptedException {
         try {
@@ -399,7 +400,7 @@ public final class PersistentClassIndex extends ClassIndexImpl {
     }
 
     @Override
-    public void setDirty (final URL url) {
+    public void setDirty (@NullAllowed final URL url) {
         try {
             indexPath.setDirtyFile(url);
         } catch (IOException ex) {
@@ -513,11 +514,11 @@ public final class PersistentClassIndex extends ClassIndexImpl {
     private final class IndexPatch {
 
         //@GuardedBy("this")
-        private Index indexPatch;
+        @NullAllowed private Index indexPatch;
         //@GuardedBy("this")
-        private URL dirty;
+        @NullAllowed private URL dirty;
         //@GuardedBy("this")
-        private Set<String> typeFilter;
+        @NullAllowed private Set<String> typeFilter;
 
         IndexPatch() {
         }

@@ -36,6 +36,7 @@ import javax.swing.ImageIcon;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.completion.Completion;
 import org.netbeans.api.queries.VisibilityQuery;
 import org.netbeans.editor.BaseDocument;
@@ -304,7 +305,7 @@ public class FSCompletion implements CompletionProvider {
             this.prefix = prefix;
         }
 
-        private void doSubstitute(final JTextComponent component, String toAdd, final int backOffset) {
+        private void doSubstitute(final JTextComponent component, @NullAllowed String toAdd, final int backOffset) {
             final BaseDocument doc = (BaseDocument) component.getDocument();
             final int caretOffset = component.getCaretPosition();
             final String value = getText() + (toAdd != null && (!toAdd.equals("/") || (toAdd.equals("/") && !getText().endsWith(toAdd))) ? toAdd : ""); //NOI18N

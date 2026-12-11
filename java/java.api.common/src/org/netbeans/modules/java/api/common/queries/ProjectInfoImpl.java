@@ -21,6 +21,7 @@ package org.netbeans.modules.java.api.common.queries;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectInformation;
 import org.netbeans.api.project.ProjectManager;
@@ -45,8 +46,8 @@ abstract class ProjectInfoImpl implements ProjectInformation, AntProjectListener
     private final Project project;
     private final String elementName;
     private final Icon icon;
-    private String name;
-    private String displayName;
+    @NullAllowed private String name;
+    @NullAllowed private String displayName;
 
     /**
      * Create an instance with all items that will not change during the lifetime
@@ -130,7 +131,7 @@ abstract class ProjectInfoImpl implements ProjectInformation, AntProjectListener
      * @param oldValue old value of the property
      * @param newValue new value of the property
      */
-    protected void firePropertyChange(String prop, Object oldValue, Object newValue) {
+    protected void firePropertyChange(String prop, @NullAllowed Object oldValue, Object newValue) {
         pcs.firePropertyChange(prop, oldValue, newValue);
     }
 

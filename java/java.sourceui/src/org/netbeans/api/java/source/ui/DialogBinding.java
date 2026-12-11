@@ -19,6 +19,7 @@
 package org.netbeans.api.java.source.ui;
 
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.JavaSource;
 import org.openide.filesystems.FileObject;
 
@@ -44,6 +45,7 @@ public final class DialogBinding {
      * @since 1.1
      * @deprecated Use {@link org.netbeans.api.editor.DialogBinding#bindComponentToFile(FileObject,int,int,JTextComponent)} instead.
      */
+    @CheckForNull
     @Deprecated
     public static JavaSource bindComponentToFile(FileObject fileObject, int offset, int length, JTextComponent component) throws IllegalArgumentException {
         org.netbeans.api.editor.DialogBinding.bindComponentToFile(fileObject, offset, length, component);

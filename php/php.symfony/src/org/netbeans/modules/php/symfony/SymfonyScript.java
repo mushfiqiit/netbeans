@@ -37,6 +37,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.extexecution.ExecutionDescriptor;
 import org.netbeans.api.extexecution.base.input.InputProcessor;
 import org.netbeans.api.extexecution.base.input.InputProcessors;
@@ -128,6 +130,7 @@ public class SymfonyScript {
         return new SymfonyScript(symfony);
     }
 
+    @CheckForNull
     @NbBundle.Messages("SymfonyScript.script.label=Symfony script")
     public static String validate(String command) {
         return PhpExecutableValidator.validateCommand(command, Bundle.SymfonyScript_script_label());
@@ -147,7 +150,7 @@ public class SymfonyScript {
         return OPTIONS_SUB_PATH;
     }
 
-    public void runCommand(PhpModule phpModule, List<String> parameters, Runnable postExecution) {
+    public void runCommand(PhpModule phpModule, List<String> parameters, @NullAllowed Runnable postExecution) {
         createPhpExecutable(phpModule)
                 .displayName(getDisplayName(phpModule))
                 .additionalParameters(getAllParams(parameters))
@@ -224,6 +227,7 @@ public class SymfonyScript {
         return lineProcessor.getHelp();
     }
 
+    @CheckForNull
     public List<FrameworkCommand> getCommands(PhpModule phpModule) {
         List<FrameworkCommand> freshCommands = getFrameworkCommandsInternalXml(phpModule);
         if (freshCommands != null) {
@@ -258,7 +262,7 @@ public class SymfonyScript {
         return Bundle.SymfonyScript_command_title(phpModule.getDisplayName());
     }
 
-    private ExecutionDescriptor getDescriptor(Runnable postExecution) {
+    private ExecutionDescriptor getDescriptor(@NullAllowed Runnable postExecution) {
         ExecutionDescriptor executionDescriptor = PhpExecutable.DEFAULT_EXECUTION_DESCRIPTOR
                 .optionsPath(OPTIONS_SUB_PATH);
         if (postExecution != null) {
@@ -281,6 +285,7 @@ public class SymfonyScript {
                 .inputOutput(InputOutput.NULL);
     }
 
+    @CheckForNull
     private List<FrameworkCommand> getFrameworkCommandsInternalXml(PhpModule phpModule) {
         File tmpFile;
         try {
@@ -329,6 +334,7 @@ public class SymfonyScript {
         return commands;
     }
 
+    @CheckForNull
     private List<FrameworkCommand> getFrameworkCommandsInternalConsole(PhpModule phpModule) {
         CommandsLineProcessor lineProcessor = new CommandsLineProcessor(phpModule);
         List<FrameworkCommand> freshCommands;
@@ -385,7 +391,7 @@ public class SymfonyScript {
         // @GuardedBy(commands)
         private final List<FrameworkCommand> commands = new ArrayList<>();
         private final PhpModule phpModule;
-        private String prefix;
+        @NullAllowed private String prefix;
 
 
         public CommandsLineProcessor(PhpModule phpModule) {

@@ -39,6 +39,8 @@ import javax.swing.KeyStroke;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.git.GitModuleConfig;
 import org.netbeans.modules.versioning.util.StringSelector;
 import org.netbeans.modules.versioning.util.TemplateSelector;
@@ -51,7 +53,7 @@ import org.openide.util.NbBundle;
  */
 public class CommitPanel extends javax.swing.JPanel {
     private final GitCommitParameters parameters;
-    private String headCommitMessage;
+    @NullAllowed private String headCommitMessage;
     private boolean commitMessageEdited;
     private static final int TITLE_WIDTH;
     private static final int MESSAGE_WIDTH;
@@ -295,6 +297,7 @@ public class CommitPanel extends javax.swing.JPanel {
         return NbBundle.getMessage(CommitPanel.class, msgKey);
     }
 
+    @CheckForNull
     public String getHeadCommitMessage() {
         return headCommitMessage;
     }

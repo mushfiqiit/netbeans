@@ -19,6 +19,8 @@
 package org.netbeans.modules.docker.api;
 
 import java.util.Objects;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -43,11 +45,11 @@ public final class DockerContainer implements DockerInstanceEntity {
 
     private final String image;
 
-    private final String name;
+    @NullAllowed private final String name;
 
     private Status status;
 
-    DockerContainer(DockerInstance instance, String id, String image, String name, Status status) {
+    DockerContainer(DockerInstance instance, @NullAllowed String id, @NullAllowed String image, @NullAllowed String name, Status status) {
         this.instance = instance;
         this.id = id;
         this.image = image;
@@ -74,6 +76,7 @@ public final class DockerContainer implements DockerInstanceEntity {
         return image;
     }
 
+    @CheckForNull
     public String getName() {
         return name;
     }

@@ -31,6 +31,7 @@ import java.util.Set;
 import java.util.concurrent.Callable;
 import javax.swing.Action;
 import org.apache.tools.ant.module.api.support.ActionUtils;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
@@ -234,6 +235,7 @@ public final class SuiteOperations implements DeleteOperationImplementation,
     }
     
     /** Package private for unit tests <strong>only</strong>. */
+    @CheckForNull
     static Project moveModule(final NbModuleProject original, final FileObject targetParent) throws IOException, IllegalArgumentException {
         ProjectOperations.notifyMoving(original);
         SuiteOperations.close(original);
@@ -262,6 +264,7 @@ public final class SuiteOperations implements DeleteOperationImplementation,
     
 // XXX following is copy-pasted from the Project APIs
 //<editor-fold defaultstate="collapsed" desc="copy-pasted from Project API">
+    @CheckForNull
     private static FileObject doCopy(final Project original,
             final FileObject from, final FileObject toParent) throws IOException {
         if (!VisibilityQuery.getDefault().isVisible(from)) {

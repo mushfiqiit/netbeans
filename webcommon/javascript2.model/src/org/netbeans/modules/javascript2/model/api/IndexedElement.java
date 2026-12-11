@@ -19,6 +19,7 @@
 package org.netbeans.modules.javascript2.model.api;
 
 import java.util.*;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.ElementHandle;
 import org.netbeans.modules.csl.api.ElementKind;
 import org.netbeans.modules.csl.api.Modifier;
@@ -229,6 +230,7 @@ public class IndexedElement implements JsElement {
         return isDeclared;
     }
 
+    @CheckForNull
     @Override
     public String getSourceLabel() {
         return null;
@@ -249,6 +251,7 @@ public class IndexedElement implements JsElement {
         return name;
     }
 
+    @CheckForNull
     @Override
     public String getIn() {
         return null;

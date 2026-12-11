@@ -29,6 +29,8 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.project.libraries.Library;
 import org.netbeans.api.project.libraries.LibraryManager;
@@ -67,13 +69,14 @@ public class J2SELibrarySourceLevelQueryImpl implements SourceLevelQueryImplemen
     private Map<Library,String> sourceLevelCache = new WeakHashMap<Library,String>();
     
     //Cache for last used library, helps since queries are sequential
-    private /*Soft*/Reference<FileObject> lastUsedRoot;
+    @NullAllowed private /*Soft*/Reference<FileObject> lastUsedRoot;
     private /*Weak*/Reference<Library> lastUsedLibrary;
     
     /** Creates a new instance of J2SELibrarySourceLevelQueryImpl */
     public J2SELibrarySourceLevelQueryImpl() {
     }
     
+    @CheckForNull
     public String getSourceLevel(org.openide.filesystems.FileObject javaFile) {        
         Library ll = this.isLastUsed (javaFile);
         if (ll != null) {
@@ -99,6 +102,7 @@ public class J2SELibrarySourceLevelQueryImpl implements SourceLevelQueryImplemen
         return null;
     }    
     
+    @CheckForNull
     private String getSourceLevel (Library lib) {
         String slevel = sourceLevelCache.get(lib);
         if (slevel == null) {
@@ -137,6 +141,7 @@ public class J2SELibrarySourceLevelQueryImpl implements SourceLevelQueryImplemen
         }
     }
     
+    @CheckForNull
     private FileObject getClassFile (List<URL> cpRoots) {
         for (Iterator<URL> it = cpRoots.iterator(); it.hasNext();) {
             FileObject root = URLMapper.findFileObject(it.next());
@@ -151,6 +156,7 @@ public class J2SELibrarySourceLevelQueryImpl implements SourceLevelQueryImplemen
         return null;
     }
     
+    @CheckForNull
     private FileObject findClassFile (FileObject root) {
         if (root.isData()) {
             if (CLASS.equals(root.getExt())) {
@@ -201,6 +207,7 @@ public class J2SELibrarySourceLevelQueryImpl implements SourceLevelQueryImplemen
         lastUsedLibrary = new WeakReference<Library>(lib);
     }
     
+    @CheckForNull
     private synchronized Library isLastUsed (FileObject javaFile) {
         if (lastUsedRoot == null) {
             return null;

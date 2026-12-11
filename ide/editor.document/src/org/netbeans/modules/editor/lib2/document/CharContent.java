@@ -20,6 +20,7 @@
 package org.netbeans.modules.editor.lib2.document;
 
 import javax.swing.text.Segment;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.lib.editor.util.CharSequenceUtilities;
 
 /**
@@ -214,6 +215,7 @@ final class CharContent implements CharSequence {
         buffer = newBuffer;
     }
     
+    @CheckForNull
     String consistencyError() {
         String err = null;
         if (gapStart < 0) {

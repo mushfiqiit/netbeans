@@ -46,6 +46,7 @@ import com.sun.source.tree.Tree;
 import com.sun.source.tree.Tree.Kind;
 import com.sun.source.util.TreePath;
 import com.sun.source.util.TreePathScanner;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.java.source.SourceUtils;
@@ -75,6 +76,7 @@ import org.openide.util.TopologicalSortException;
 })
 public class ModulesHint {
 
+    @CheckForNull
     @TriggerTreeKind(Kind.COMPILATION_UNIT)
     @Messages("ERR_ModulesHint=Incorrect @modules tag")
     public static ErrorDescription computeWarning(final HintContext ctx) {
@@ -85,6 +87,7 @@ public class ModulesHint {
         return org.netbeans.spi.editor.hints.ErrorDescriptionFactory.createErrorDescription(idealED.getSeverity(), idealED.getDescription(), idealED.getFixes(), ctx.getInfo().getFileObject(), fix.second()[0], fix.second()[1]);
     }
 
+    @CheckForNull
     static Pair<Fix, int[]> computeChange(CompilationInfo info) {
         Result tags = TagParser.parseTags(info);
 

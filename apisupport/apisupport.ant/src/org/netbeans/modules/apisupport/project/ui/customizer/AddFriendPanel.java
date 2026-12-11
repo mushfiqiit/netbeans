@@ -27,6 +27,7 @@ import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.ApisupportAntUtils;
 import org.netbeans.modules.apisupport.project.api.UIUtil;
 import org.openide.util.NbBundle;
@@ -101,7 +102,7 @@ public class AddFriendPanel extends JPanel {
         return friends.getEditor().getItem().toString().trim();
     }
     
-    private void setErrorMessage(String errMessage) {
+    private void setErrorMessage(@NullAllowed String errMessage) {
         this.errorMessage.setText(errMessage == null ? " " : errMessage);
         boolean valid = errMessage == null;
         if (this.valid != valid) {

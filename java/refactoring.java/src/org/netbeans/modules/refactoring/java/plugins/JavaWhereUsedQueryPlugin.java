@@ -31,7 +31,9 @@ import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.ExecutableElement;
 import javax.lang.model.element.Modifier;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.fileinfo.NonRecursiveFolder;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.platform.JavaPlatform;
@@ -73,13 +75,14 @@ public class JavaWhereUsedQueryPlugin extends JavaRefactoringPlugin implements F
         String prop = System.getProperty("org.netbeans.modules.refactoring.java.plugins.JavaWhereUsedQueryPlugin.dependencies"); //NOI18N
         DEPENDENCIES = prop == null ? true : prop.equalsIgnoreCase("true"); //NOI18N
     }
-    private volatile CancellableTask queryTask;
+    @NullAllowed private volatile CancellableTask queryTask;
 
     /** Creates a new instance of WhereUsedQuery */
     public JavaWhereUsedQueryPlugin(WhereUsedQuery refactoring) {
         this.refactoring = refactoring;
     }
     
+    @CheckForNull
     @Override
     protected JavaSource getJavaSource(Phase p) {
         switch (p) {
@@ -88,6 +91,7 @@ public class JavaWhereUsedQueryPlugin extends JavaRefactoringPlugin implements F
         }
     }
     
+    @CheckForNull
     @Override
     public Problem preCheck() {
         cancelRequest = false;
@@ -102,6 +106,7 @@ public class JavaWhereUsedQueryPlugin extends JavaRefactoringPlugin implements F
         return super.preCheck();
     }
 
+    @CheckForNull
     @Override
     protected Problem preCheck(CompilationController javac) throws IOException {
         javac.toPhase(JavaSource.Phase.ELEMENTS_RESOLVED);
@@ -117,7 +122,7 @@ public class JavaWhereUsedQueryPlugin extends JavaRefactoringPlugin implements F
             final TreePathHandle tph, final ClasspathInfo cpInfo,
             final boolean isFindSubclasses, final boolean isFindDirectSubclassesOnly,
             final boolean isFindOverridingMethods, final boolean isSearchOverloadedMethods,
-            final boolean isFindUsages, final boolean isIncludeDependencies, final boolean isSearchInComments, final Set<NonRecursiveFolder> folders,
+            final boolean isFindUsages, final boolean isIncludeDependencies, final boolean isSearchInComments, @NullAllowed final Set<NonRecursiveFolder> folders,
             final AtomicBoolean cancel) {
         final ClassIndex idx = cpInfo.getClassIndex();
         final Set<FileObject> sourceSet = new TreeSet<>(new FileComparator());
@@ -153,6 +158,7 @@ public class JavaWhereUsedQueryPlugin extends JavaRefactoringPlugin implements F
                     }
                 }
                 searchScopeType.add(new SearchScopeType() {
+                    @CheckForNull
                     @Override
                     public Set<? extends String> getPackages() {
                         return packageSet.isEmpty() ? null : packageSet;
@@ -295,6 +301,7 @@ public class JavaWhereUsedQueryPlugin extends JavaRefactoringPlugin implements F
         return set;
     }
 
+    @CheckForNull
     @Override
     public Problem prepare(final RefactoringElementsBag elements) {
         fireProgressListenerStart(ProgressEvent.START, -1);
@@ -413,6 +420,7 @@ public class JavaWhereUsedQueryPlugin extends JavaRefactoringPlugin implements F
         }
     }
     
+    @CheckForNull
     @Override
     public Problem fastCheckParameters() {
         if (refactoring.getRefactoringSource().lookup(TreePathHandle.class).getKind() == Tree.Kind.METHOD) {
@@ -421,12 +429,14 @@ public class JavaWhereUsedQueryPlugin extends JavaRefactoringPlugin implements F
         return null;
     }
 
+    @CheckForNull
     @Override
     protected Problem checkParameters(CompilationController javac) throws IOException {
         // Rerun precheck, in-case the source has changed
         return preCheck(javac);
     }
     
+    @CheckForNull
     private Problem checkParametersForMethod(boolean overriders, boolean usages) {
         if (!(usages || overriders)) {
             return new Problem(true, NbBundle.getMessage(JavaWhereUsedQueryPlugin.class, "MSG_NothingToFind"));

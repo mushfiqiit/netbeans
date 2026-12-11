@@ -99,6 +99,7 @@ import org.eclipse.lsp4j.services.LanguageServer;
 import org.eclipse.lsp4j.services.TextDocumentService;
 import org.eclipse.lsp4j.services.WorkspaceService;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.source.ClasspathInfo;
@@ -162,7 +163,7 @@ public final class Server {
         return STUB_CLIENT;
     }
 
-    public static boolean isClientResponseThread(NbCodeLanguageClient client) {
+    public static boolean isClientResponseThread(@NullAllowed NbCodeLanguageClient client) {
         return client != null ?
                 DISPATCHERS.get() == client :
                 DISPATCHERS.get() != null;
@@ -240,7 +241,7 @@ public final class Server {
     private static class ConsumeWithLookup {
         private final Lookup sessionLookup;
         private NbCodeLanguageClient client;
-        private OperationContext initialContext;
+        @NullAllowed private OperationContext initialContext;
         private List<Object> additionalServices = new ArrayList<>();
 
         public ConsumeWithLookup(Lookup sessionLookup) {
@@ -368,7 +369,7 @@ public final class Server {
             @Override
             public Iterator<Project> iterator() {
                 return new Iterator<Project>() {
-                    Project next = excludeSelf ? project : parentOf(project);
+                    @NullAllowed Project next = excludeSelf ? project : parentOf(project);
                     @Override
                     public boolean hasNext() {
                         return next != null;
@@ -440,7 +441,7 @@ public final class Server {
          * @return future that yields the opened project instances.
          */
         @Override
-        public CompletableFuture<Project[]> asyncOpenSelectedProjects(List<FileObject> projectCandidates, boolean addWorkspace) {
+        public CompletableFuture<Project[]> asyncOpenSelectedProjects(@NullAllowed List<FileObject> projectCandidates, boolean addWorkspace) {
             return workspaceProjects.asyncOpenSelectedProjects(projectCandidates, addWorkspace);
         }
 
@@ -497,7 +498,7 @@ public final class Server {
             }
         }
 
-        private InitializeResult constructInitResponse(InitializeParams init, JavaSource src, NbCodeClientCapabilities capa) {
+        private InitializeResult constructInitResponse(InitializeParams init, JavaSource src, @NullAllowed NbCodeClientCapabilities capa) {
             ServerCapabilities capabilities = new ServerCapabilities();
             if (src != null) {
                 TextDocumentSyncOptions textDocumentSyncOptions = new TextDocumentSyncOptions();
@@ -1050,7 +1051,7 @@ public final class Server {
      * be revisited after NetBeans 12.5, after Groovy parsing improves
      * @param caps
      */
-    private static void hackConfigureGroovySupport(NbCodeClientCapabilities caps) {
+    private static void hackConfigureGroovySupport(@NullAllowed NbCodeClientCapabilities caps) {
         boolean b = caps != null && caps.wantsGroovySupport();
         try {
             Class<?> clazz = Lookup.getDefault().lookup(ClassLoader.class).loadClass("org.netbeans.modules.groovy.editor.api.GroovyIndexer");
@@ -1089,7 +1090,7 @@ public final class Server {
 
     public static class CustomIndexerTelemetryFactory extends CustomIndexerFactory {
 
-        private static CustomIndexerTelemetryFactory INSTANCE;
+        @NullAllowed private static CustomIndexerTelemetryFactory INSTANCE;
 
         private final CustomIndexer noOp = new CustomIndexer() {
             @Override

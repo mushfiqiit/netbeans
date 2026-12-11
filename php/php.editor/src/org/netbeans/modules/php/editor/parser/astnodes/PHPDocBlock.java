@@ -20,6 +20,7 @@
 package org.netbeans.modules.php.editor.parser.astnodes;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -28,9 +29,9 @@ import java.util.List;
 public class PHPDocBlock extends Comment{
 
     private String description;
-    private List<PHPDocTag> tags;
+    @NullAllowed private List<PHPDocTag> tags;
 
-    public PHPDocBlock(int start, int end, String description, List<PHPDocTag> tags) {
+    public PHPDocBlock(int start, int end, String description, @NullAllowed List<PHPDocTag> tags) {
         super(start, end, Comment.Type.TYPE_PHPDOC);
         this.description = description;
         this.tags = tags;

@@ -24,6 +24,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import jdk.jshell.JShell;
 import jdk.jshell.SourceCodeAnalysis;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.jshell.model.ConsoleSection;
 import org.netbeans.modules.jshell.model.ConsoleSection.Type;
 import org.netbeans.modules.jshell.model.Rng;
@@ -96,7 +97,7 @@ public class JShellParser2 {
      * The contents of the current line, after markup is recognized. Note that
      * lineStart != start of lineContents!
      */
-    private String lineContents;
+    @NullAllowed private String lineContents;
     
     /**
      * Offset of the line contents, within the SINGLE line
@@ -198,7 +199,7 @@ public class JShellParser2 {
     /**
      * Accumulates snippet text from the last incomplete snippet.
      */
-    private StringBuilder snippetText;
+    @NullAllowed private StringBuilder snippetText;
     
     /**
      * If s snippet is collected from multiple lines, this records
@@ -361,7 +362,7 @@ public class JShellParser2 {
         return lineStart + currentLine.length();
     }
 
-    private void addSnippetText(int pos, String text) {
+    private void addSnippetText(int pos, @NullAllowed String text) {
         if (snippetText == null || (section != null && !section.isIncomplete())) {
             snippetPrefixLen = 0;
             snippetText = new StringBuilder(text);

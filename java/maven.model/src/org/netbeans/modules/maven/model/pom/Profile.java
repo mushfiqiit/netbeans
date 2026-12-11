@@ -19,6 +19,7 @@
 package org.netbeans.modules.maven.model.pom;
 
 import java.util.*;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  *
@@ -55,6 +56,7 @@ public interface Profile extends IdPOMComponent, DependencyContainer, Repository
     public BuildBase getBuildBase();
     public void setBuildBase(BuildBase buildBase);
 
+    @CheckForNull
     public List<String> getModules();
     public void addModule(String module);
     public void removeModule(String module);

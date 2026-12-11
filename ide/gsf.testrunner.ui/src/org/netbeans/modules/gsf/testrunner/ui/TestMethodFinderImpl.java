@@ -37,6 +37,7 @@ import java.util.WeakHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.BiConsumer;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.modules.gsf.testrunner.ui.api.TestMethodController;
@@ -80,7 +81,7 @@ public final class TestMethodFinderImpl extends EmbeddingIndexer {
         }
     }
 
-    public void addListener(BiConsumer<FileObject, Collection<TestMethodController.TestMethod>> listener) {
+    public void addListener(@NullAllowed BiConsumer<FileObject, Collection<TestMethodController.TestMethod>> listener) {
         synchronized(listeners) {
             if (!listeners.contains(listener)) {
                 listeners.add(listener);

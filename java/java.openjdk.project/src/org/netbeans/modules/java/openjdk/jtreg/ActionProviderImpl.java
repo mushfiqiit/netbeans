@@ -51,6 +51,8 @@ import java.util.stream.Stream;
 import javax.swing.AbstractAction;
 import javax.swing.SwingUtilities;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.project.FileOwnerQuery;
@@ -126,6 +128,7 @@ public class ActionProviderImpl implements ActionProvider {
     static final String COMMAND_BUILD_GENERIC_FAST = "build-generic-fast";
 
     //public for test
+    @CheckForNull
     @Messages({"# {0} - simple file name",
                "DN_Debugging=Debugging ({0})",
                "# {0} - simple file name",
@@ -536,6 +539,7 @@ public class ActionProviderImpl implements ActionProvider {
         return false;
     }
 
+    @CheckForNull
     private static File builtClassesDirsForXOverride(FileObject testFile) {
         Project prj = FileOwnerQuery.getOwner(testFile);
         FileObject buildClasses;
@@ -643,7 +647,7 @@ public class ActionProviderImpl implements ActionProvider {
         }
     }
 
-    private static void genXPatchForDir(FileObject testFile, File dir, List<String> options) {
+    private static void genXPatchForDir(FileObject testFile, @NullAllowed File dir, List<String> options) {
         boolean newStyleXPatch = newStyleXPatch(testFile);
         File[] modules = dir != null ? dir.listFiles() : null;
         if (modules != null) {
@@ -660,6 +664,7 @@ public class ActionProviderImpl implements ActionProvider {
 
     private static final Pattern STACK_TRACE_PATTERN = Pattern.compile("\\s*at\\s*(([^/]*/[^/]*/)|([^/]*/))?(?<location>\\p{javaJavaIdentifierStart}\\p{javaJavaIdentifierPart}*(\\.\\p{javaJavaIdentifierStart}\\p{javaJavaIdentifierPart}*)*(\\.<init>|\\.<clinit>)?)\\s*\\([^:)]*(:(?<line>[0-9]+))?\\)");
 
+    @CheckForNull
     static StackTraceLine matches(String line) {
         Matcher m = STACK_TRACE_PATTERN.matcher(line);
         if (m.matches()) {
@@ -685,6 +690,7 @@ public class ActionProviderImpl implements ActionProvider {
         }
     }
 
+    @CheckForNull
     @Messages({
         "LBL_SelectJTReg=JTreg Location:",
         "TITLE_SelectJTReg=Please select JTReg location",
@@ -727,6 +733,7 @@ public class ActionProviderImpl implements ActionProvider {
     }
         private static final String JT_HOME_KEY = "JT_HOME:=";
 
+    @CheckForNull
     private static File findJTRegJar(String installDir) {
         File jtregHome = installDir != null ? new File(installDir) : null;
         File jtregJar = jtregHome != null ? new File(new File(jtregHome, "lib"), "jtreg.jar") : null;
@@ -749,6 +756,7 @@ public class ActionProviderImpl implements ActionProvider {
         return findJDKRoot(file) != null;
     }
 
+    @CheckForNull
     private static FileObject findJDKRoot(FileObject file) {
         while (!file.isRoot()) {
             if (Utilities.isJDKRepository(file))
@@ -819,7 +827,7 @@ public class ActionProviderImpl implements ActionProvider {
             return res;
         }
 
-        private Thread executor;
+        @NullAllowed private Thread executor;
 
         @Messages("DESC_Stop=Stop")
         public StopAction() {
@@ -957,13 +965,13 @@ public class ActionProviderImpl implements ActionProvider {
     private static final class CopyReaderWriter implements Runnable {
         private final Reader in;
         private final Writer out;
-        private final Writer secondaryOut;
+        @NullAllowed private final Writer secondaryOut;
 
         public CopyReaderWriter(Reader in, Writer out) {
             this(in, out, null);
         }
 
-        public CopyReaderWriter(Reader in, Writer out, Writer secondaryOut) {
+        public CopyReaderWriter(Reader in, Writer out, @NullAllowed Writer secondaryOut) {
             this.in = in;
             this.out = out;
             this.secondaryOut = secondaryOut;

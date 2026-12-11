@@ -26,6 +26,7 @@ import com.sun.source.tree.*;
 import com.sun.source.util.DocTreePath;
 import com.sun.source.util.DocTrees;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreeScanner;
 import com.sun.source.util.Trees;
 import java.util.HashMap;
@@ -65,7 +66,7 @@ public class RenameTransformer extends RefactoringVisitor {
     private final String newName;
     private final boolean renameInComments;
     private final RenameRefactoring refactoring;
-    private Iterable<? extends Element> shadowed;
+    @NullAllowed private Iterable<? extends Element> shadowed;
     private Map<ImportTree, ImportTree> imports;
     private List<ImportTree> newImports;
 
@@ -81,7 +82,7 @@ public class RenameTransformer extends RefactoringVisitor {
     }
 
     @Override
-    public Tree scan(Tree tree, Element p) {
+    public Tree scan(Tree tree, @NullAllowed Element p) {
         if(p == null && handle == null) {
             p = docHandle != null? ((DocTrees)workingCopy.getTrees()).getElement(docHandle.resolve(workingCopy))
                                                        : handle.resolveElement(workingCopy);

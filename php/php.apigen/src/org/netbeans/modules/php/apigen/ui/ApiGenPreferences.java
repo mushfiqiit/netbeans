@@ -21,6 +21,7 @@ package org.netbeans.modules.php.apigen.ui;
 import java.util.Arrays;
 import java.util.List;
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.api.phpmodule.PhpModuleProperties;
@@ -41,6 +42,7 @@ public final class ApiGenPreferences {
         }
     };
     public static final Property<String> CONFIG = new Property<String>("config") { // NOI18N
+        @CheckForNull
         @Override
         public String getDefaultValue(PhpModule phpModule) {
             List<FileObject> dirs = Arrays.asList(
@@ -130,6 +132,7 @@ public final class ApiGenPreferences {
         getPreferences(phpModule).putBoolean(ENABLED, enabled);
     }
 
+    @CheckForNull
     public static String getTarget(PhpModule phpModule, boolean showPanel) {
         String target = get(phpModule, TARGET);
         if (StringUtils.isEmpty(target) && showPanel) {
@@ -147,6 +150,7 @@ public final class ApiGenPreferences {
         put(phpModule, TARGET, target);
     }
 
+    @CheckForNull
     public static String get(PhpModule phpModule, Property<? extends Object> property) {
         // get default value lazyly since it can do anything...
         String value = getPreferences(phpModule).get(property.getKey(), null);
@@ -207,6 +211,7 @@ public final class ApiGenPreferences {
             return key;
         }
 
+        @CheckForNull
         public T getDefaultValue(PhpModule phpModule) {
             return null;
         }

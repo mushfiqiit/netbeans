@@ -24,6 +24,8 @@ import java.util.Stack;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.BadLocationException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenHierarchy;
@@ -340,10 +342,10 @@ public class TwigIndenter extends AbstractIndenter<TwigTopTokenId> {
     private static final class TwigStackItem {
         private StackItemState state;
         private Boolean processed = false;
-        private String macro;
+        @NullAllowed private String macro;
         private int indent;
 
-        private TwigStackItem(StackItemState state, String macro) {
+        private TwigStackItem(StackItemState state, @NullAllowed String macro) {
             assert state != StackItemState.IN_BODY || (state == StackItemState.IN_BODY && !macro.isEmpty());
             this.macro = macro;
             this.state = state;
@@ -355,6 +357,7 @@ public class TwigIndenter extends AbstractIndenter<TwigTopTokenId> {
             this.indent = -1;
         }
 
+        @CheckForNull
         public String getMacro() {
             return macro;
         }

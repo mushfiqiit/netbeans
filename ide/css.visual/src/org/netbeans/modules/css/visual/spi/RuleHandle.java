@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.css.visual.spi;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.css.model.api.Element;
 import org.netbeans.modules.css.model.api.ElementHandle;
 import org.netbeans.modules.css.model.api.Model;
@@ -61,6 +62,7 @@ public class RuleHandle extends Location {
         this.selectorsImage = selectorsImage;
     }
     
+    @CheckForNull
     public Rule getRule(Model model) {
         return (Rule)handle.resolve(model);
     }

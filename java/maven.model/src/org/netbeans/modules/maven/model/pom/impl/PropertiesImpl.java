@@ -22,6 +22,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.xml.namespace.QName;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.model.pom.*;
 import org.w3c.dom.Element;
 
@@ -45,7 +46,7 @@ public class PropertiesImpl extends POMComponentImpl implements Properties {
 
 
     @Override
-    public void setProperty(String key, String value) {
+    public void setProperty(@NullAllowed String key, @NullAllowed String value) {
         QName qname = POMQName.createQName(key, getModel().getPOMQNames().isNSAware());
         setChildElementText(qname.getLocalPart(), value,
                 qname);

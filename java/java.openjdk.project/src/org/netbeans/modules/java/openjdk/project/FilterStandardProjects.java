@@ -19,6 +19,7 @@
 package org.netbeans.modules.java.openjdk.project;
 
 import java.io.IOException;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ui.OpenProjects;
 import org.netbeans.modules.java.openjdk.common.BuildUtils;
@@ -48,6 +49,7 @@ public class FilterStandardProjects implements ProjectFactory {
 
     public static final String MSG_FILTER = "This project cannot be load while the NetBeans JDK project is open.";
     
+    @CheckForNull
     @Override
     public Project loadProject(FileObject projectDirectory, ProjectState state) throws IOException {
         if (!isProject(projectDirectory)) return null;

@@ -32,7 +32,7 @@ import org.openide.util.ChangeSupport;
 class ClasspathInfoListener implements ChangeListener {
     
     private final ChangeSupport changeSupport;
-    private final Runnable callBack;
+    @NullAllowed private final Runnable callBack;
     
     ClasspathInfoListener (
             @NonNull final ChangeSupport changedSupport,

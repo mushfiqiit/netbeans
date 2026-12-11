@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.java.hints.introduce;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.ModificationResult;
 import org.netbeans.api.java.source.TreePathHandle;
 import org.netbeans.modules.parsing.api.Source;
@@ -49,6 +50,7 @@ public abstract class IntroduceFixBase implements Fix {
         this.targetIsInterface = f;
     }
 
+    @CheckForNull
     public abstract ModificationResult getModificationResult() throws ParseException;
 
     public int getNameOffset(ModificationResult result) {

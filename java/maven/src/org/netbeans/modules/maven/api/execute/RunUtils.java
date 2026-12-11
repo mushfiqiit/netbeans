@@ -26,6 +26,7 @@ import java.io.File;
 import java.util.List;
 import javax.swing.JFrame;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.BuildArtifactMapper;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.maven.NbMavenProjectImpl;
@@ -116,7 +117,8 @@ public final class RunUtils {
      * @return configured {@link RunConfig} suitable for execution or {@code null} if the project is not maven, or action is unavailable.
      * @since 2.157
      */
-    public static RunConfig createRunConfig(String action, Project prj, ProjectConfiguration c, Lookup lookup) {
+    @CheckForNull
+    public static RunConfig createRunConfig(String action, Project prj, @NullAllowed ProjectConfiguration c, Lookup lookup) {
         NbMavenProjectImpl impl = prj.getLookup().lookup(NbMavenProjectImpl.class);
         if (impl == null) {
             return null;

@@ -19,6 +19,7 @@
 package org.netbeans.api.io;
 
 import java.io.PrintWriter;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.io.InputOutputProvider;
 
 /**
@@ -48,7 +49,7 @@ public abstract class Fold {
 
     static <IO, OW extends PrintWriter, P, F> Fold create(
             InputOutputProvider<IO, OW, P, F> provider, IO io, OW writer,
-            F fold) {
+            @NullAllowed F fold) {
         if (fold == null) {
             return UNSUPPORTED;
         } else {

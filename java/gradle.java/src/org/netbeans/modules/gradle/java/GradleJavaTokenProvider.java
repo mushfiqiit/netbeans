@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.gradle.java;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.api.execute.RunUtils;
 import org.netbeans.modules.gradle.java.api.GradleJavaProject;
 import org.netbeans.modules.gradle.java.api.GradleJavaSourceSet;
@@ -139,7 +141,8 @@ public class GradleJavaTokenProvider implements ReplaceTokenProvider {
         }
     }
 
-    private String evaluateClassName(GradleJavaProject gjp, FileObject fo, NestedClass nestedClass) {
+    @CheckForNull
+    private String evaluateClassName(GradleJavaProject gjp, @NullAllowed FileObject fo, @NullAllowed NestedClass nestedClass) {
         String ret = null;
         if ((gjp != null) && (fo != null)) {
             File f = FileUtil.toFile(fo);

@@ -20,6 +20,7 @@
 package org.netbeans.modules.php.spi.framework.commands;
 
 import java.util.Arrays;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.StringUtils;
 
 /**
@@ -32,7 +33,7 @@ public abstract class FrameworkCommand implements Comparable<FrameworkCommand> {
     private final String[] commands;
     private final String description;
     private final String displayName;
-    private volatile String help;
+    @NullAllowed private volatile String help;
 
 
     protected FrameworkCommand(String command, String description, String displayName) {

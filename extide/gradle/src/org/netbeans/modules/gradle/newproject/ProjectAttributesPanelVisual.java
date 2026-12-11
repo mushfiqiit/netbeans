@@ -32,6 +32,7 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.project.ui.support.CommonProjectActions;
 import org.netbeans.spi.project.ui.support.ProjectChooser;
 import org.openide.WizardDescriptor;
@@ -53,7 +54,7 @@ public final class ProjectAttributesPanelVisual extends JPanel implements Docume
      * Creates new form NewProjectVisualPanel1
      */
     @SuppressWarnings("LeakingThisInConstructor")
-    public ProjectAttributesPanelVisual(ProjectAttriburesPanel panel, Component bottomComponent) {
+    public ProjectAttributesPanelVisual(ProjectAttriburesPanel panel, @NullAllowed Component bottomComponent) {
         this.panel = panel;
 
         initComponents();

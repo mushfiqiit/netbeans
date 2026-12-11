@@ -104,9 +104,9 @@ public final class QuerySupport {
      */
     @NonNull
     public static Collection<FileObject> findRoots(
-            FileObject f,
-            Collection<String> sourcePathIds,
-            Collection<String> libraryPathIds,
+            @NullAllowed FileObject f,
+            @NullAllowed Collection<String> sourcePathIds,
+            @NullAllowed Collection<String> libraryPathIds,
             Collection<String> binaryLibraryPathIds)
     {
         final Set<FileObject> roots = collectClasspathRoots(
@@ -416,8 +416,8 @@ public final class QuerySupport {
         public static final class Factory {
 
             private final QuerySupport qs;
-            private String camelCaseSeparator;
-            private String camelCasePart;
+            @NullAllowed private String camelCaseSeparator;
+            @NullAllowed private String camelCasePart;
 
             private Factory(@NonNull final QuerySupport qs) {
                 assert qs != null;
@@ -733,7 +733,7 @@ public final class QuerySupport {
         return roots;
     }
 
-    private static void collectClasspathRoots(FileObject file, Collection<String> pathIds, boolean binaryPaths, Collection<FileObject> roots) {
+    private static void collectClasspathRoots(@NullAllowed FileObject file, Collection<String> pathIds, boolean binaryPaths, Collection<FileObject> roots) {
         for(String id : pathIds) {
             Collection<FileObject> classpathRoots = getClasspathRoots(file, id);
             if (binaryPaths) {
@@ -760,7 +760,7 @@ public final class QuerySupport {
         }
     }
 
-    private static Collection<FileObject> getClasspathRoots(FileObject file, String classpathId) {
+    private static Collection<FileObject> getClasspathRoots(@NullAllowed FileObject file, String classpathId) {
         Collection<FileObject> roots = Collections.<FileObject>emptySet();
 
         if (file != null) {

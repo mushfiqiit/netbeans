@@ -19,6 +19,7 @@
 package org.netbeans.modules.java.lsp.server.explorer.api;
 
 import java.util.concurrent.CompletionStage;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.explorer.ExplorerManager;
 import org.openide.util.Lookup;
 
@@ -48,5 +49,6 @@ public interface ExplorerManagerFactory {
      * @param context context passed to supplemental services.
      * @return handle to explorer manager creation process.
      */
+    @CheckForNull
     public CompletionStage<ExplorerManager> createManager(String id, Lookup context);
 }

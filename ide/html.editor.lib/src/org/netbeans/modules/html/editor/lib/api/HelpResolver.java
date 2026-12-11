@@ -20,6 +20,7 @@
 package org.netbeans.modules.html.editor.lib.api;
 
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  *
@@ -27,6 +28,7 @@ import java.net.URL;
  */
 public interface HelpResolver {
 
+    @CheckForNull
     public URL resolveLink(URL base, String link);
 
     /** returns appropriate content of the help section addressed by the URL.

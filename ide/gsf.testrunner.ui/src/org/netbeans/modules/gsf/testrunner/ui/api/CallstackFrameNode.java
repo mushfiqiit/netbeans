@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.gsf.testrunner.ui.api;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.nodes.AbstractNode;
 import org.openide.nodes.Children;
 
@@ -45,7 +46,7 @@ public class CallstackFrameNode extends AbstractNode {
      *                      callstack frame info
      */
     public CallstackFrameNode(final String frameInfo,
-                              final String displayName) {
+                              @NullAllowed final String displayName) {
         super(Children.LEAF);
         setDisplayName(displayName != null
                        ? displayName

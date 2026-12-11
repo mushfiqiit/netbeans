@@ -31,6 +31,8 @@ import java.util.Set;
 import java.util.TreeSet;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.OperationContainer;
 import org.netbeans.api.autoupdate.OperationContainer.OperationInfo;
 import org.netbeans.api.autoupdate.OperationSupport;
@@ -49,10 +51,10 @@ import org.openide.util.RequestProcessor;
 public abstract class Unit {
     UpdateUnit updateUnit = null;
     private boolean isVisible;
-    private String filter;
+    @NullAllowed private String filter;
     private String categoryName;
     static final Logger log = Logger.getLogger (Unit.class.getName ());
-    private String displayDate = null;
+    @NullAllowed private String displayDate = null;
     
     protected abstract UpdateElement getRelevantElement ();
     public abstract boolean isMarked ();
@@ -147,6 +149,7 @@ public abstract class Unit {
         return retval;
     }     
     
+    @CheckForNull
     public String getFilter() {
         return filter;
     }
@@ -155,14 +158,17 @@ public abstract class Unit {
         return getRelevantElement ().getDescription ();
     }
     
+    @CheckForNull
     public String getNotification () {
         return getRelevantElement ().getNotification ();
     }
     
+    @CheckForNull
     public String getAuthor () {
         return getRelevantElement ().getAuthor ();
     }
     
+    @CheckForNull
     public String getHomepage () {
         return getRelevantElement ().getHomepage ();
     }
@@ -175,6 +181,7 @@ public abstract class Unit {
         return getRelevantElement ().getSpecificationVersion ();
     }
     
+    @CheckForNull
     public String getDisplayDate () {
         if (displayDate == null) {
             String sd = getRelevantElement ().getDate ();
@@ -250,7 +257,7 @@ public abstract class Unit {
     public static class Installed extends Unit {
         
         private UpdateElement installEl = null;
-        private UpdateElement backupEl = null;
+        @NullAllowed private UpdateElement backupEl = null;
         private boolean uninstallationAllowed;
         private boolean deactivationAllowed;
         private boolean activationAllowed;
@@ -382,6 +389,7 @@ public abstract class Unit {
             return backupEl == null ? "-" : backupEl.getSpecificationVersion ();
         }
         
+        @CheckForNull
         public Integer getMyRating () {
             return null;
         }
@@ -405,7 +413,7 @@ public abstract class Unit {
 
     public static class CompoundUpdate extends Unit.Update  {
         
-        private TreeSet<UpdateUnit> internalUpdates;
+        @NullAllowed private TreeSet<UpdateUnit> internalUpdates;
 
         public CompoundUpdate(UpdateUnit updateUnit, String categoryName) {
             super(updateUnit, false, categoryName);
@@ -425,6 +433,7 @@ public abstract class Unit {
             return internalUpdates;
         }
         
+        @CheckForNull
         public UpdateElement getRealUpdate() {
             return hasInternalsOnly() ? null : updateUnit.getAvailableUpdates().get(0);
         }
@@ -514,7 +523,7 @@ public abstract class Unit {
     }
     
     public static class Update extends Unit {
-        private UpdateElement installEl = null;
+        @NullAllowed private UpdateElement installEl = null;
         private UpdateElement updateEl = null;
         private boolean isNbms;
         protected int size = -1;
@@ -700,6 +709,7 @@ public abstract class Unit {
             return updateEl.getSpecificationVersion ();
         }
         
+        @CheckForNull
         public Integer getMyRating () {
             return null;
         }

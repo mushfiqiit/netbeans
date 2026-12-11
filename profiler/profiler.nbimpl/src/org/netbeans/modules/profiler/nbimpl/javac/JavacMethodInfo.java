@@ -22,6 +22,7 @@ import java.util.Set;
 import javax.lang.model.element.ExecutableElement;
 import javax.lang.model.element.Modifier;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.java.source.ElementUtilities;
@@ -39,6 +40,7 @@ public class JavacMethodInfo extends SourceMethodInfo {
         handle = ElementHandle.create(method);
     }
     
+    @CheckForNull
     public ExecutableElement resolve(CompilationController cc) {
         return handle.resolve(cc);
     }

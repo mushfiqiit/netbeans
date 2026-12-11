@@ -20,6 +20,8 @@
 package org.netbeans.editor.view.spi;
 
 import javax.swing.text.View;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * This is a layout queue similar to the {@link javax.swing.text.LayoutQueue}
@@ -43,9 +45,9 @@ import javax.swing.text.View;
 
 public class ViewLayoutQueue {
     
-    private static ViewLayoutQueue defaultQueue;
+    @NullAllowed private static ViewLayoutQueue defaultQueue;
     
-    private static SynchronousQueue synchronousQueue;
+    @NullAllowed private static SynchronousQueue synchronousQueue;
 
     private Runnable[] taskArray;
 
@@ -53,7 +55,7 @@ public class ViewLayoutQueue {
     
     private int endIndex;
     
-    private Thread worker;
+    @NullAllowed private Thread worker;
     
     /**
      * Construct a layout queue.
@@ -79,6 +81,7 @@ public class ViewLayoutQueue {
 	return synchronousQueue;
     }
 
+    @CheckForNull
     public synchronized Thread getWorkerThread() {
         ensureWorkerInited();
 
@@ -128,6 +131,7 @@ public class ViewLayoutQueue {
     /**
      * Used by the worker thread to get a new task to execute
      */
+    @CheckForNull
     synchronized Runnable waitForTask() {
 	while (startIndex == endIndex && taskArray[startIndex] == null) { // empty
 	    try {

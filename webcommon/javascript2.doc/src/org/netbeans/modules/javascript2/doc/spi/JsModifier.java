@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.javascript2.doc.spi;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 /**
  * Possible modifiers of the javaScript element declared by documentation tools.
  */
@@ -48,6 +50,7 @@ public enum JsModifier {
      * @param value {@code String} value of the {@code JsModifier}
      * @return {@code JsModifier}
      */
+    @CheckForNull
     public static JsModifier fromString(String value) {
         for (JsModifier modifier : JsModifier.values()) {
             if (value.equalsIgnoreCase(modifier.toString())) {

@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.j2ee.persistence.spi.entitymanagergenerator;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.filesystems.FileObject;
 
 /**
@@ -38,6 +39,7 @@ public interface EntityManagerGenerationStrategyResolver {
      * @return the class of the generation strategy or null if no appropriate strategy 
      * could be resolved.
      */ 
+    @CheckForNull
     Class<? extends EntityManagerGenerationStrategy> resolveStrategy(FileObject target);
     
 }

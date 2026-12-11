@@ -31,6 +31,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.UpdateElement;
 import org.netbeans.api.autoupdate.UpdateManager;
 import org.netbeans.api.autoupdate.UpdateUnit;
@@ -48,7 +50,7 @@ public class UpdateManagerImpl extends Object {
     private static final UpdateManagerImpl INSTANCE = new UpdateManagerImpl();
     private static final UpdateManager.TYPE [] DEFAULT_TYPES = new UpdateManager.TYPE [] {  UpdateManager.TYPE.KIT_MODULE };
     
-    private Reference<Cache> cacheReference = null;            
+    @NullAllowed private Reference<Cache> cacheReference = null;            
     
     // package-private for tests only
     
@@ -230,6 +232,7 @@ public class UpdateManagerImpl extends Object {
         return retval;
     }        
 
+    @CheckForNull
     Reference<UpdateManagerImpl.Cache> getCacheReference() {        
         synchronized(UpdateManagerImpl.Cache.class) {        
             return cacheReference;
@@ -242,8 +245,9 @@ public class UpdateManagerImpl extends Object {
         }        
     }
     
-    private Map<String, UpdateUnitProvider> source2UpdateUnitProvider = null;
+    @NullAllowed private Map<String, UpdateUnitProvider> source2UpdateUnitProvider = null;
 
+    @CheckForNull
     public UpdateUnitProvider getUpdateUnitProvider(String source) {
         if (source2UpdateUnitProvider == null) {
             List<UpdateUnitProvider> providers = UpdateUnitProviderFactory.getDefault().getUpdateUnitProviders(false);
@@ -257,11 +261,11 @@ public class UpdateManagerImpl extends Object {
     
     private class Cache {
         private final Map<String, UpdateUnit> units;
-        private Set<UpdateElement> availableEagers = null;
-        private Set<UpdateElement> installedEagers = null;
-        private Map<String, Collection<ModuleInfo>> token2installedProviders = null;
-        private Map<String, Collection<ModuleInfo>> token2availableProviders = null;
-        private Map<String, TreeSet<UpdateElement>> cluster2installedKits = null;
+        @NullAllowed private Set<UpdateElement> availableEagers = null;
+        @NullAllowed private Set<UpdateElement> installedEagers = null;
+        @NullAllowed private Map<String, Collection<ModuleInfo>> token2installedProviders = null;
+        @NullAllowed private Map<String, Collection<ModuleInfo>> token2availableProviders = null;
+        @NullAllowed private Map<String, TreeSet<UpdateElement>> cluster2installedKits = null;
 
         Cache() {
             units = UpdateUnitFactory.getDefault ().getUpdateUnits ();
@@ -275,6 +279,7 @@ public class UpdateManagerImpl extends Object {
             cluster2installedKits = null;
         }
         
+        @CheckForNull
         public synchronized Set<UpdateElement> getAvailableEagers() {
             if (availableEagers == null) {
                 createMaps ();
@@ -282,6 +287,7 @@ public class UpdateManagerImpl extends Object {
             assert availableEagers != null : "availableEagers initialized";
             return availableEagers;
         }
+        @CheckForNull
         public synchronized Set<UpdateElement> getInstalledEagers() {
             if (installedEagers == null) {
                 createMaps ();

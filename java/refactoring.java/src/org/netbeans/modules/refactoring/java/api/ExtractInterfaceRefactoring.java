@@ -24,6 +24,7 @@ import java.util.List;
 import javax.lang.model.element.ExecutableElement;
 import javax.lang.model.element.VariableElement;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.java.source.TreePathHandle;
 import org.netbeans.api.java.source.TypeMirrorHandle;
@@ -45,9 +46,9 @@ import org.openide.util.lookup.Lookups;
 public final class ExtractInterfaceRefactoring extends AbstractRefactoring {
     // name of the new class to be created
     private String ifcName;
-    private List<ElementHandle<ExecutableElement>> methods;
-    private List<ElementHandle<VariableElement>> fields;
-    private List<TypeMirrorHandle<TypeMirror>> implementz;
+    @NullAllowed private List<ElementHandle<ExecutableElement>> methods;
+    @NullAllowed private List<ElementHandle<VariableElement>> fields;
+    @NullAllowed private List<TypeMirrorHandle<TypeMirror>> implementz;
     
     /** Creates a new instance of ExtractInterfaceRefactoring 
      * @param sourceType Type the members of which should be extracted into an interface.

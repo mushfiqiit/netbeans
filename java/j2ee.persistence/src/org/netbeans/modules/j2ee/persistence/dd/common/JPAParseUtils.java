@@ -25,6 +25,8 @@ import java.net.URL;
 import java.util.jar.Attributes;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 import org.xml.sax.EntityResolver;
 import org.xml.sax.InputSource;
@@ -79,7 +81,7 @@ public class JPAParseUtils {
     //XXX: note that this resolver does not handle entities from included schemas
     // correctly. See #116379.
     private static class DDResolver implements EntityResolver {
-        static DDResolver resolver;
+        @NullAllowed static DDResolver resolver;
         static synchronized DDResolver getInstance() {
             if (resolver==null) {
                 resolver=new DDResolver();
@@ -87,6 +89,7 @@ public class JPAParseUtils {
             return resolver;
         }
 
+        @CheckForNull
         @Override
         public InputSource resolveEntity(String publicId, String systemId) {
             // additional logging for #127276
@@ -120,12 +123,14 @@ public class JPAParseUtils {
         }
     }
 
+    @CheckForNull
     public static SAXParseException parse(FileObject fo)
             throws SAXException, IOException {
         // no need to close the stream, will be closed by the parser, see @org.xml.sax.InputSource
         return parse(new InputSource(fo.getInputStream()));
     }
 
+    @CheckForNull
     public static SAXParseException parse (InputSource is)
             throws SAXException, IOException {
         return ParseUtils.parseDD(is, DDResolver.getInstance());
@@ -138,6 +143,7 @@ public class JPAParseUtils {
      * @return the SAX exception encountered during parsing or null if there was
      * no exception.
      */
+    @CheckForNull
     public static SAXParseException parse (InputSource is, EntityResolver resolver)
             throws SAXException, IOException {
         return ParseUtils.parseDD(is, resolver);

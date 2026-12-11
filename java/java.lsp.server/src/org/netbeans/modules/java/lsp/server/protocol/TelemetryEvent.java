@@ -18,6 +18,10 @@
  */
 package org.netbeans.modules.java.lsp.server.protocol;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  *
  * @author atalati
@@ -26,7 +30,7 @@ public class TelemetryEvent {
 
     private final String name;
     private final String type;
-    private final Object properties;
+    @NullAllowed private final Object properties;
 
     public TelemetryEvent(String type, String name) {
         this.name = name;        
@@ -48,6 +52,7 @@ public class TelemetryEvent {
         return type;
     }
 
+    @CheckForNull
     public Object getProperties() {
         return properties;
     }

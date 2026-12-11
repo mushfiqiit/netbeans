@@ -19,6 +19,10 @@
 
 package org.netbeans.modules.javascript.bower.ui.libraries;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * Dependency.
  *
@@ -32,7 +36,7 @@ public class Dependency {
     /** Required version of the package. */
     private String requiredVersion;
     /** Installed version of the package. */
-    private String installedVersion;
+    @NullAllowed private String installedVersion;
 
     /**
      * Creates a new {@code Dependency}.
@@ -75,6 +79,7 @@ public class Dependency {
      * 
      * @return installed version of the package.
      */
+    @CheckForNull
     public String getInstalledVersion() {
         return installedVersion;
     }
@@ -84,7 +89,7 @@ public class Dependency {
      * 
      * @param installedVersion installed version of the package.
      */
-    public void setInstalledVersion(String installedVersion) {
+    public void setInstalledVersion(@NullAllowed String installedVersion) {
         this.installedVersion = installedVersion;
     }
 

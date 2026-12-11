@@ -33,6 +33,8 @@ import org.eclipse.persistence.jpa.jpql.tools.spi.IConstructor;
 import org.eclipse.persistence.jpa.jpql.tools.spi.IType;
 import org.eclipse.persistence.jpa.jpql.tools.spi.ITypeDeclaration;
 import org.eclipse.persistence.jpa.jpql.tools.spi.ITypeRepository;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.j2ee.metadata.model.api.support.annotation.PersistentObject;
 
 /**
@@ -41,14 +43,14 @@ import org.netbeans.modules.j2ee.metadata.model.api.support.annotation.Persisten
  */
 public class Type implements IType{
     
-    private final Element element;
-    private PersistentObject po;
+    @NullAllowed private final Element element;
+    @NullAllowed private PersistentObject po;
     private final ITypeRepository repository;
-    private ITypeDeclaration tDeclaration;
-    private final Class<?> type;
-    private Collection<IConstructor> constructors;
-    private String[] enumConstants;
-    private  String typeName;
+    @NullAllowed private ITypeDeclaration tDeclaration;
+    @NullAllowed private final Class<?> type;
+    @NullAllowed private Collection<IConstructor> constructors;
+    @NullAllowed private String[] enumConstants;
+    @NullAllowed private  String typeName;
 
     public Type(ITypeRepository typeRepository, PersistentObject po) {
         element = null;
@@ -70,7 +72,7 @@ public class Type implements IType{
         element = null;
     }
     
-    Type(ITypeRepository typeRepository, String typeName){
+    Type(ITypeRepository typeRepository, @NullAllowed String typeName){
         this.repository = typeRepository;
         this.typeName = typeName;
         element = null;
@@ -213,7 +215,7 @@ public class Type implements IType{
         return super.toString() + ", name = " + getName();
     }
     
-    private void collectConstructors(Collection<IConstructor> constructors, Element element){
+    private void collectConstructors(Collection<IConstructor> constructors, @NullAllowed Element element){
         if(element == null || element.getKind()!=ElementKind.CLASS) {
             return;
         }
@@ -282,6 +284,7 @@ public class Type implements IType{
         return repository;
     }
     
+    @CheckForNull
     private TypeElement getTypeElement(final PersistentObject po){
         if(((TypeRepository) repository).isValid()){
             return po.getTypeElement();

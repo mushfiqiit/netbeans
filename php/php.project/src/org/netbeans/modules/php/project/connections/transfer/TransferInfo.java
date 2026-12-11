@@ -24,6 +24,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Information about remote file transfer.
@@ -101,7 +102,7 @@ public final class TransferInfo {
         transfered.add(transferFile);
     }
 
-    public void addFailed(TransferFile transferFile, String reason) {
+    public void addFailed(TransferFile transferFile, @NullAllowed String reason) {
         assertNotContains(transfered, transferFile, "transfered", "failed"); // NOI18N
         assertNotContains(ignored.keySet(), transferFile, "ignored", "failed"); // NOI18N
         assertNotContains(partiallyFailed.keySet(), transferFile, "partially failed", "failed"); // NOI18N

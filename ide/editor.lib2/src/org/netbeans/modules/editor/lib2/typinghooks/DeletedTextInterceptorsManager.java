@@ -30,6 +30,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.api.lexer.TokenHierarchy;
@@ -155,9 +156,9 @@ public final class DeletedTextInterceptorsManager {
 
     private static final Logger LOG = Logger.getLogger(DeletedTextInterceptorsManager.class.getName());
     
-    private static DeletedTextInterceptorsManager instance;
+    @NullAllowed private static DeletedTextInterceptorsManager instance;
 
-    private Transaction transaction = null;
+    @NullAllowed private Transaction transaction = null;
     private final Map<MimePath, Reference<Collection<DeletedTextInterceptor>>> cache = new WeakHashMap<MimePath, Reference<Collection<DeletedTextInterceptor>>>();
     
     private DeletedTextInterceptorsManager() {

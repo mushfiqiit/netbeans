@@ -31,6 +31,7 @@ import java.util.concurrent.locks.ReadWriteLock;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.StringUtils;
 import org.netbeans.modules.php.project.connections.RemoteClientImplementation;
 import org.netbeans.modules.php.project.connections.RemoteException;
@@ -89,12 +90,12 @@ public abstract class TransferFile {
     private Set<TransferFile> remoteChildren = null;
 
     // ok, does not matter if it is checked more times
-    private volatile Long timestamp = null; // in seconds, default -1
+    @NullAllowed private volatile Long timestamp = null; // in seconds, default -1
     // ok, does not matter if it is checked more times
-    private Long size = null; // 0 for directory
+    @NullAllowed private Long size = null; // 0 for directory
 
 
-    TransferFile(RemoteClientImplementation remoteClient, TransferFile parent) {
+    TransferFile(RemoteClientImplementation remoteClient, @NullAllowed TransferFile parent) {
         assert remoteClient != null;
         this.remoteClient = remoteClient;
         this.parent = parent;
@@ -111,7 +112,7 @@ public abstract class TransferFile {
      * @param fo local file object to be used
      * @return new remote file for the given parameters
      */
-    public static TransferFile fromFileObject(RemoteClientImplementation remoteClient, TransferFile parent, FileObject fo) {
+    public static TransferFile fromFileObject(RemoteClientImplementation remoteClient, @NullAllowed TransferFile parent, FileObject fo) {
         assert fo != null;
 
         return fromFile(remoteClient, parent, FileUtil.toFile(fo), fo.isFolder());
@@ -128,7 +129,7 @@ public abstract class TransferFile {
      * @return new remote file for the given parameters
      * @see #fromDirectory(TransferFile, File, String)
      */
-    public static TransferFile fromFile(RemoteClientImplementation remoteClient, TransferFile parent, File file) {
+    public static TransferFile fromFile(RemoteClientImplementation remoteClient, @NullAllowed TransferFile parent, File file) {
         return fromFile(remoteClient, parent, file, false);
     }
 
@@ -145,7 +146,7 @@ public abstract class TransferFile {
      * @return new remote file for the given parameters
      * @see #fromFile(TransferFile, File, String)
      */
-    public static TransferFile fromDirectory(RemoteClientImplementation remoteClient, TransferFile parent, File file) {
+    public static TransferFile fromDirectory(RemoteClientImplementation remoteClient, @NullAllowed TransferFile parent, File file) {
         return fromFile(remoteClient, parent, file, true);
     }
 
@@ -156,7 +157,7 @@ public abstract class TransferFile {
      * @param remoteClient remote client
      * @return new remote file for the given parameters
      */
-    public static TransferFile fromRemoteFile(RemoteClientImplementation remoteClient, TransferFile parent, RemoteFile remoteFile) {
+    public static TransferFile fromRemoteFile(RemoteClientImplementation remoteClient, @NullAllowed TransferFile parent, RemoteFile remoteFile) {
         TransferFile transferFile = new RemoteTransferFile(remoteClient, remoteFile, parent);
         if (parent != null) {
             parent.addRemoteChild(transferFile);
@@ -164,7 +165,7 @@ public abstract class TransferFile {
         return transferFile;
     }
 
-    private static TransferFile fromFile(RemoteClientImplementation remoteClient, TransferFile parent, File file, boolean forceDirectory) {
+    private static TransferFile fromFile(RemoteClientImplementation remoteClient, @NullAllowed TransferFile parent, File file, boolean forceDirectory) {
         TransferFile transferFile = new LocalTransferFile(remoteClient, FileUtil.normalizeFile(file), parent, forceDirectory);
         if (parent != null) {
             parent.addLocalChild(transferFile);

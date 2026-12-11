@@ -22,6 +22,8 @@ package org.netbeans.editor.ext;
 import java.io.File;
 import java.io.IOException;
 import java.io.RandomAccessFile;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.Analyzer;
 
 /**
@@ -43,7 +45,7 @@ public class FileStorage {
 
     private static final byte[] EMPTY_BYTES = new byte[0];
     
-    Thread currentLock;
+    @NullAllowed Thread currentLock;
 
     protected boolean openedForWrite;
     
@@ -219,6 +221,7 @@ public class FileStorage {
     }
 
     /** Get the string value from the bytes[] array */
+    @CheckForNull
     public String getString() {
         int len = getInteger(); // length of string
         

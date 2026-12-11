@@ -20,6 +20,7 @@
 package org.netbeans.jellytools.properties.editors;
 
 import javax.swing.JDialog;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.jellytools.NbDialogOperator;
 import org.netbeans.jemmy.JemmyException;
 import org.netbeans.jemmy.operators.*;
@@ -30,10 +31,10 @@ import org.netbeans.jemmy.operators.*;
  * @version 1.0 */
 public class RectangleCustomEditorOperator extends NbDialogOperator {
 
-    JTextFieldOperator _txtFieldX;
-    JTextFieldOperator _txtFieldY;
-    JTextFieldOperator _txtFieldWidth;
-    JTextFieldOperator _txtFieldHeight;
+    @NullAllowed JTextFieldOperator _txtFieldX;
+    @NullAllowed JTextFieldOperator _txtFieldY;
+    @NullAllowed JTextFieldOperator _txtFieldWidth;
+    @NullAllowed JTextFieldOperator _txtFieldHeight;
     
     /** creates new RectangleCustomEditorOperator
      * @param title String title of custom editor */    

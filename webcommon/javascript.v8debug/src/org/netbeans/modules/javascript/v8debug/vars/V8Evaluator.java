@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.javascript.v8debug.vars;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.v8debug.V8Command;
 import org.netbeans.lib.v8debug.V8Request;
 import org.netbeans.lib.v8debug.V8Response;
@@ -55,7 +56,7 @@ public class V8Evaluator {
                                             new Evaluate.Arguments(expression),
                                             new V8Debugger.CommandResponseCallback() {
             @Override
-            public void notifyResponse(V8Request request, V8Response response) {
+            public void notifyResponse(V8Request request, @NullAllowed V8Response response) {
                 synchronized (valueRef) {
                     if (response != null) {
                         if (!response.isSuccess()) {

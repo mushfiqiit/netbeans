@@ -23,6 +23,8 @@ import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.concurrent.Callable;
 import java.util.concurrent.Executors;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.project.PhpProject;
 import org.netbeans.modules.php.project.ProjectPropertiesSupport;
 import org.netbeans.modules.php.project.runconfigs.RunConfigLocal;
@@ -176,6 +178,7 @@ class ConfigActionLocal extends ConfigAction {
         debugFile(CommandUtils.fileForContextOrSelectedNodes(context, webRoot), urlForStartDebugging, urlForStopDebugging);
     }
 
+    @CheckForNull
     URL getUrlToShow(final URL defaultRunUrl) throws MalformedURLException, StopDebuggingException {
         URL urlToShow = null;
         // XXX run config
@@ -202,7 +205,7 @@ class ConfigActionLocal extends ConfigAction {
         return urlToShow;
     }
 
-    void debugFile(final FileObject selectedFile, final URL urlForStartDebugging, final URL urlForStopDebugging) {
+    void debugFile(final FileObject selectedFile, @NullAllowed final URL urlForStartDebugging, @NullAllowed final URL urlForStopDebugging) {
         assert selectedFile != null;
 
         Runnable runnable = new Runnable() {

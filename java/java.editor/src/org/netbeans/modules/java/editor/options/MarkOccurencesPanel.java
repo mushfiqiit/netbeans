@@ -26,6 +26,7 @@ import java.util.prefs.Preferences;
 import javax.swing.JCheckBox;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.editor.base.options.MarkOccurencesSettingsNames;
 import org.openide.util.Exceptions;
 
@@ -38,7 +39,7 @@ public class MarkOccurencesPanel extends javax.swing.JPanel {
     private static final boolean DEFAULT_VALUE = true; // May need to be splited if the defaunts ar not all on
     
     private List<JCheckBox> boxes;
-    private MarkOccurencesOptionsPanelController controller;
+    @NullAllowed private MarkOccurencesOptionsPanelController controller;
     private boolean changed = false;
     
     /** Creates new form MarkOccurencesPanel */

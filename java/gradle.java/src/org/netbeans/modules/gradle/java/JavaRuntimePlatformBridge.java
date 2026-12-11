@@ -24,6 +24,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.java.platform.JavaPlatformManager;
 import org.netbeans.api.java.platform.PlatformsCustomizer;
@@ -42,7 +43,7 @@ import org.openide.util.lookup.ServiceProvider;
 public class JavaRuntimePlatformBridge implements JavaRuntimeManager {
     private static final String PROP_PLATFORM_ID = "platform.ant.name"; //NOI18N
 
-    private Map<String, JavaRuntime> cachedRuntimes = null;
+    @NullAllowed private Map<String, JavaRuntime> cachedRuntimes = null;
     private boolean listenerInitialized = false;
     private final PropertyChangeListener clearCache;
 

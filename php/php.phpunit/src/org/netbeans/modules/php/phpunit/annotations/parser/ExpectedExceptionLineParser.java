@@ -20,6 +20,7 @@ package org.netbeans.modules.php.phpunit.annotations.parser;
 
 import java.util.HashMap;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.php.spi.annotation.AnnotationLineParser;
 import org.netbeans.modules.php.spi.annotation.AnnotationParsedLine;
@@ -34,6 +35,7 @@ class ExpectedExceptionLineParser implements AnnotationLineParser {
     static final String ANNOTATION_NAME = "expectedException"; //NOI18N
 
 
+    @CheckForNull
     @Override
     public AnnotationParsedLine parse(final String line) {
         AnnotationParsedLine result = null;

@@ -44,6 +44,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.gradle.tooling.BuildActionExecuter;
 import org.gradle.tooling.ConfigurableLauncher;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.gradle.api.NbGradleProject;
 import org.netbeans.modules.gradle.options.GradleExperimentalSettings;
@@ -130,13 +132,13 @@ public class GradleNetworkProxySupport {
     
     public static final class ProxyResult {
         private final Status status;
-        private final Proxy proxy;
-        private final String toolProxy;
-        private final String proxyHost;
-        private final String proxySpec;
+        @NullAllowed private final Proxy proxy;
+        @NullAllowed private final String toolProxy;
+        @NullAllowed private final String proxyHost;
+        @NullAllowed private final String proxySpec;
         private final int proxyPort;
 
-        public ProxyResult(Status status, Proxy proxy) {
+        public ProxyResult(Status status, @NullAllowed Proxy proxy) {
             this.status = status;
             this.proxy = proxy;
             this.toolProxy = null;
@@ -145,7 +147,7 @@ public class GradleNetworkProxySupport {
             this.proxyPort = -1;
         }
         
-        public ProxyResult(Status status, Proxy proxy, String toolProxy, String proxySpec, String proxyHost, int proxyPort) {
+        public ProxyResult(Status status, @NullAllowed Proxy proxy, String toolProxy, String proxySpec, String proxyHost, int proxyPort) {
             this.status = status;
             this.proxy = proxy;
             this.toolProxy = toolProxy;
@@ -158,14 +160,17 @@ public class GradleNetworkProxySupport {
             return status;
         }
 
+        @CheckForNull
         public Proxy getProxy() {
             return proxy;
         }
 
+        @CheckForNull
         public String getToolProxy() {
             return toolProxy;
         }
 
+        @CheckForNull
         public String getProxySpec() {
             return proxySpec;
         }
@@ -187,7 +192,7 @@ public class GradleNetworkProxySupport {
             return executor;
         }
         
-        private void addSystemProperty(ConfigurableLauncher<?> executer, String propName, String value) {
+        private void addSystemProperty(ConfigurableLauncher<?> executer, String propName, @NullAllowed String value) {
             executer.addJvmArguments("-D" + propName + "=" + (value == null ? "" : value));
         }
     }
@@ -222,17 +227,17 @@ public class GradleNetworkProxySupport {
         "CTRL_SuggestProxyOverride=true"
     })
     private class Processor {
-        Proxy publicProxy;
+        @NullAllowed Proxy publicProxy;
         String publicProxyHost;
         int publicProxyPort;
         int publicProxyNonDefaultPort;
         
         String proxyAuthority;
-        String proxyHost;
+        @NullAllowed String proxyHost;
         String publicProxySpec;
         
         int proxyPort;
-        GradleFiles gradleFiles;
+        @NullAllowed GradleFiles gradleFiles;
         
         public CompletableFuture<ProxyResult> checkProxy() {
             boolean supportOverride = NetworkProxySettings.allowProxyOverride();

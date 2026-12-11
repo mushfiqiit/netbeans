@@ -29,6 +29,7 @@ import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.JSplitPane;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.awt.DynamicMenuContent;
 import org.openide.awt.Mnemonics;
 import org.openide.util.NbBundle.Messages;
@@ -55,6 +56,7 @@ public class SplitAction extends AbstractAction implements Presenter.Menu, Prese
 	this.useSplitName = useSplitName;
     }
 
+    @CheckForNull
     static Action createSplitAction(Map<String, Object> map) {
 	if(!isSplitingEnabled()) {
 	    return null;

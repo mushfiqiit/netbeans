@@ -42,6 +42,8 @@ import java.util.Set;
 import java.util.concurrent.Callable;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.git.GitBranch;
 import org.netbeans.libs.git.GitException;
 import org.netbeans.libs.git.GitRemoteConfig;
@@ -612,6 +614,7 @@ class FilesystemInterceptor extends VCSInterceptor {
          * @return parent git folder for wlock file or null if the file is not
          * a write lock repository file
          */
+        @CheckForNull
         private File getGitFolderFor (File wlockFile) {
             File repository = Git.getInstance().getRepositoryRoot(wlockFile);
             File gitFolder = GitUtils.getGitFolderForRoot(repository);
@@ -787,7 +790,7 @@ class FilesystemInterceptor extends VCSInterceptor {
             return indexFile;
         }
 
-        private boolean isNewer (GitFolderTimestamps other) {
+        private boolean isNewer (@NullAllowed GitFolderTimestamps other) {
             boolean newer = true;
             if (other != null) {
                 newer = indexFileTS > other.indexFileTS || headFileTS > other.headFileTS
@@ -917,6 +920,7 @@ class FilesystemInterceptor extends VCSInterceptor {
             }
         }
 
+        @CheckForNull
         private File getFileToInitialize () {
             File nextFile = null;
             synchronized (filesToInitialize) {
@@ -1096,6 +1100,7 @@ class FilesystemInterceptor extends VCSInterceptor {
                 }
             }
             
+            @CheckForNull
             private File getNextRepository () {
                 File gitFolder = null;
                 synchronized (metadataFoldersToRefresh) {
@@ -1206,6 +1211,7 @@ class FilesystemInterceptor extends VCSInterceptor {
             }
         }
 
+        @CheckForNull
         private File getMetadataForReferences (File file) {
             List<File> metadataFolders;
             synchronized (timestamps) {

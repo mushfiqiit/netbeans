@@ -21,6 +21,7 @@ package org.netbeans.modules.php.editor.model;
 
 import java.util.Collection;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.editor.api.elements.FullyQualifiedElement;
 import org.netbeans.modules.php.editor.api.elements.ParameterElement;
 
@@ -35,6 +36,7 @@ public interface FunctionScope extends Scope, VariableScope, FullyQualifiedEleme
     Collection<? extends String> getReturnTypeNames();
     Collection<? extends TypeScope> getReturnTypes();
     Collection<? extends TypeScope> getReturnTypes(boolean resolve, Collection<? extends TypeScope> callerTypes);
+    @CheckForNull
     String getDeclaredReturnType();
     boolean isReturnUnionType();
     boolean isReturnIntersectionType();

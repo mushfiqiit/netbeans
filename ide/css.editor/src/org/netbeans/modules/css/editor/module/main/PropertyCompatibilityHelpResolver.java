@@ -19,6 +19,8 @@
 package org.netbeans.modules.css.editor.module.main;
 
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.editor.module.CssModuleSupport;
 import org.netbeans.modules.css.editor.module.spi.Browser;
 import org.netbeans.modules.css.editor.module.spi.HelpResolver;
@@ -54,8 +56,9 @@ public class PropertyCompatibilityHelpResolver extends HelpResolver {
         return sb.toString();
     }
 
+    @CheckForNull
     @Override
-    public URL resolveLink(FileObject context, PropertyDefinition property, String link) {
+    public URL resolveLink(@NullAllowed FileObject context, PropertyDefinition property, String link) {
         return null;
     }
 

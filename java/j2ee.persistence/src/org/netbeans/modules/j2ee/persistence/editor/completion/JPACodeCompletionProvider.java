@@ -27,6 +27,8 @@ import javax.lang.model.element.ElementKind;
 import javax.lang.model.type.TypeKind;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.completion.Completion;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.java.lexer.JavaTokenId;
@@ -85,7 +87,7 @@ public class JPACodeCompletionProvider implements CompletionProvider {
     public static class JPACompletionCollector implements CompletionCollector {
 
         @Override
-        public boolean collectCompletions(Document doc, int offset, org.netbeans.api.lsp.Completion.Context context, Consumer<org.netbeans.api.lsp.Completion> consumer) {
+        public boolean collectCompletions(Document doc, int offset, @NullAllowed org.netbeans.api.lsp.Completion.Context context, Consumer<org.netbeans.api.lsp.Completion> consumer) {
             JPACodeCompletionQuery query = new JPACodeCompletionQuery(COMPLETION_QUERY_TYPE, doc, offset, false);
             try {
                 query.doQuery(doc, offset);
@@ -283,6 +285,7 @@ public class JPACodeCompletionProvider implements CompletionProvider {
     }
     //
 
+    @CheckForNull
     private static TreePath getCompletionTreePath(CompilationController controller, int curOffset, int queryType) throws IOException {
         controller.toPhase(Phase.PARSED);
         int offset = controller.getSnapshot().getEmbeddedOffset(curOffset);
@@ -340,7 +343,7 @@ public class JPACodeCompletionProvider implements CompletionProvider {
         private EntityMappings emaps;
         private String completedMemberName, completedMemberJavaClassName;
         private CCParser CCParser;
-        private CCParser.CC parsednn = null;
+        @NullAllowed private CCParser.CC parsednn = null;
         private CCParser.MD methodName = null;
 
         public Context(Document doc, CompilationController controller, int endOffset, boolean autoPopup) {
@@ -416,6 +419,7 @@ public class JPACodeCompletionProvider implements CompletionProvider {
             return endOffset;
         }
 
+        @CheckForNull
         public CCParser.CC getParsedAnnotation() {
             synchronized (CCParser) {
                 if (parsednn == null) {
@@ -580,6 +584,7 @@ public class JPACodeCompletionProvider implements CompletionProvider {
             }
         }
 
+        @CheckForNull
         private TokenSequence<JavaTokenId> nextNonWhitespaceToken(TokenSequence<JavaTokenId> ts) {
             while (ts.moveNext()) {
                 switch (ts.token().id()) {
@@ -595,6 +600,7 @@ public class JPACodeCompletionProvider implements CompletionProvider {
             return null;
         }
 
+        @CheckForNull
         private TokenSequence<JavaTokenId> previousNonWhitespaceToken(TokenSequence<JavaTokenId> ts) {
             do {
                 if (ts.token() != null) {

@@ -95,14 +95,14 @@ public final class WhiteListSupport {
     private static class WhiteListScanner extends ErrorAwareTreePathScanner<Void, Map<Tree,WhiteListQuery.Result>> {
 
         private final Trees trees;
-        private final Callable<Boolean> cancel;
+        @NullAllowed private final Callable<Boolean> cancel;
         private final WhiteList whiteList;
         private final ArrayDeque<MethodInvocationTree> methodInvocation;
 
         WhiteListScanner(
             final Trees trees,
             final WhiteList whiteList,
-            final Callable<Boolean> cancel) {
+            @NullAllowed final Callable<Boolean> cancel) {
             this.trees = trees;
             this.whiteList = whiteList;
             this.cancel = cancel;

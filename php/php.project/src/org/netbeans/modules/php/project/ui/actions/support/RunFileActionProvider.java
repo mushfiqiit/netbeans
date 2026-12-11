@@ -23,6 +23,8 @@ import java.io.File;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.php.api.executable.InvalidPhpExecutableException;
 import org.netbeans.modules.php.api.executable.PhpInterpreter;
@@ -111,6 +113,7 @@ public class RunFileActionProvider implements ActionProvider {
         }
     }
 
+    @CheckForNull
     private FileRunner createFileRunner(File file, RunFileArgs args) {
         PhpInterpreter phpInterpreter;
         try {
@@ -130,18 +133,19 @@ public class RunFileActionProvider implements ActionProvider {
      * Holds the args last given for running (file specific).
      */
     static final class RunFileArgs {
-        private final String runArgs;
+        @NullAllowed private final String runArgs;
         private final String workDir;
-        private final String phpOpts;
+        @NullAllowed private final String phpOpts;
         private final boolean displayDialog;
 
-        public RunFileArgs(String runArgs, String workDir, String phpOpts, boolean displayDialog) {
+        public RunFileArgs(@NullAllowed String runArgs, String workDir, @NullAllowed String phpOpts, boolean displayDialog) {
             this.runArgs = runArgs;
             this.workDir = workDir;
             this.phpOpts = phpOpts;
             this.displayDialog = displayDialog;
         }
 
+        @CheckForNull
         public String getRunArgs() {
             return runArgs;
         }
@@ -154,6 +158,7 @@ public class RunFileActionProvider implements ActionProvider {
             return workDir;
         }
 
+        @CheckForNull
         public String getPhpOpts() {
             return phpOpts;
         }

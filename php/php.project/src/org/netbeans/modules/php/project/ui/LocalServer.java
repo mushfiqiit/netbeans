@@ -35,6 +35,8 @@ import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.plaf.UIResource;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.project.environment.PhpEnvironment;
 import org.openide.util.ChangeSupport;
 
@@ -46,7 +48,7 @@ public class LocalServer implements Comparable<LocalServer> {
     public static final LocalServer PENDING_LOCAL_SERVER = new LocalServer(PhpEnvironment.PENDING_DOCUMENT_ROOT.getDocumentRoot());
 
     private final String virtualHost;
-    private final String url;
+    @NullAllowed private final String url;
     private final String documentRoot;
     private final boolean editable;
     private String hint = " "; // NOI18N
@@ -68,15 +70,15 @@ public class LocalServer implements Comparable<LocalServer> {
         this(null, documentRoot, srcRoot);
     }
 
-    public LocalServer(String virtualHost, String documentRoot, String srcRoot) {
+    public LocalServer(@NullAllowed String virtualHost, String documentRoot, String srcRoot) {
         this(virtualHost, documentRoot, srcRoot, true);
     }
 
-    public LocalServer(String virtualHost, String documentRoot, String srcRoot, boolean editable) {
+    public LocalServer(@NullAllowed String virtualHost, String documentRoot, String srcRoot, boolean editable) {
         this(virtualHost, null, documentRoot, srcRoot, editable);
     }
 
-    public LocalServer(String virtualHost, String url, String documentRoot, String srcRoot, boolean editable) {
+    public LocalServer(@NullAllowed String virtualHost, @NullAllowed String url, String documentRoot, String srcRoot, boolean editable) {
         this.virtualHost = virtualHost;
         this.url = url;
         this.documentRoot = documentRoot;
@@ -88,6 +90,7 @@ public class LocalServer implements Comparable<LocalServer> {
         return virtualHost;
     }
 
+    @CheckForNull
     public String getUrl() {
         return url;
     }
@@ -152,7 +155,7 @@ public class LocalServer implements Comparable<LocalServer> {
     }
 
     @Override
-    public boolean equals(Object obj) {
+    public boolean equals(@NullAllowed Object obj) {
         if (obj == null) {
             return false;
         }
@@ -315,7 +318,7 @@ public class LocalServer implements Comparable<LocalServer> {
         private static final long serialVersionUID = 4857683465761112L;
 
         private final List<LocalServer> data;
-        private LocalServer selected = null;
+        @NullAllowed private LocalServer selected = null;
 
 
         public ComboBoxModel(LocalServer... defaultLocalServers) {
@@ -385,7 +388,7 @@ public class LocalServer implements Comparable<LocalServer> {
         }
 
         @Override
-        public void setSelectedItem(Object object) {
+        public void setSelectedItem(@NullAllowed Object object) {
             if ((selected != null && !selected.equals(object))
                     || selected == null && object != null) {
                 assert object == null || object instanceof LocalServer : "Trying to set object of type: " + object.getClass().getName();
@@ -398,6 +401,7 @@ public class LocalServer implements Comparable<LocalServer> {
             fireContentsChanged(this, -1, -1);
         }
 
+        @CheckForNull
         @Override
         public Object getSelectedItem() {
             return selected;

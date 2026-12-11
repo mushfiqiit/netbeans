@@ -20,6 +20,7 @@
 package org.netbeans.modules.jumpto.type;
 
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.NbPreferences;
 
 /** Holds all the UI options, names etc, Uses innerclasses plainly as namespaces.
@@ -39,7 +40,7 @@ public final class UiOptions {
         private static final String WIDTH = "width"; // NOI18N
         private static final String HEIGHT = "height"; // NOI18N
     
-        private static Preferences node;
+        @NullAllowed private static Preferences node;
         
         public static boolean getCaseSensitive() {
             return getNode().getBoolean(CASE_SENSITIVE, false);
@@ -82,7 +83,7 @@ public final class UiOptions {
         private static final String WIDTH = "width"; // NOI18N
         private static final String HEIGHT = "height"; // NOI18N
     
-        private static Preferences node;                       
+        @NullAllowed private static Preferences node;                       
         
         public static boolean getCaseSensitive() {
             return getNode().getBoolean(CASE_SENSITIVE, false);

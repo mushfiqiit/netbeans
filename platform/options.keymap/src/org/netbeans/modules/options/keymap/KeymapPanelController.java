@@ -21,6 +21,7 @@ package org.netbeans.modules.options.keymap;
 
 import java.beans.PropertyChangeListener;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.options.OptionsDisplayer;
 import org.netbeans.spi.options.OptionsPanelController;
 import org.openide.util.HelpCtx;
@@ -88,7 +89,7 @@ public final class KeymapPanelController extends OptionsPanelController {
     }
     
 
-    private KeymapPanel keymapPanel;
+    @NullAllowed private KeymapPanel keymapPanel;
 
     private synchronized KeymapPanel getKeymapPanel () {
         if (keymapPanel == null)

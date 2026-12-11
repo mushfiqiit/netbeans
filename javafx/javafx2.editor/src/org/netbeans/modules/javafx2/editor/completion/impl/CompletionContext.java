@@ -26,7 +26,9 @@ import java.util.List;
 import java.util.Map;
 import javax.lang.model.element.Element;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ClasspathInfo;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.ElementHandle;
@@ -85,12 +87,12 @@ public final class CompletionContext {
     /**
      * For processing instructions, this is the target of the instruction
      */
-    private String piTarget;
+    @NullAllowed private String piTarget;
     
     /**
      * The data / content for processing instructions
      */
-    private String piData;
+    @NullAllowed private String piData;
     
     /**
      * Tag name of the tag with the caret. Null if caret is outside of all tags or
@@ -116,7 +118,7 @@ public final class CompletionContext {
 
     private Document doc;
     
-    private WhiteListQuery.WhiteList    typeWhiteList;
+    @NullAllowed private WhiteListQuery.WhiteList    typeWhiteList;
     
     /**
      * Insertion offset for additional root element attributes
@@ -220,7 +222,7 @@ public final class CompletionContext {
      */
     private FxmlParserResult    fxmlParserResult;
     
-    private TokenHierarchy<?> hierarchy;
+    @NullAllowed private TokenHierarchy<?> hierarchy;
     
     /**
      * Parent FxNodes of the current position.
@@ -269,6 +271,7 @@ public final class CompletionContext {
         return fxmlParserResult.getSourceModel();
     }
     
+    @CheckForNull
     public FxBean   getBeanInfo(String className) {
         if (className == null) {
             return null;
@@ -276,10 +279,12 @@ public final class CompletionContext {
         return FxBean.getBeanProvider(compilationInfo).getBeanInfo(className);
     }
     
+    @CheckForNull
     public FxBean   getBeanInfo(FxInstance inst) {
         return getBeanInfo(inst.getResolvedName());
     }
     
+    @CheckForNull
     public String getSimpleClassName(String fqn) {
         int lastDot = fqn.lastIndexOf('.');
         String sn = fqn.substring(lastDot + 1);
@@ -296,6 +301,7 @@ public final class CompletionContext {
      * @param name
      * @return resolved name or null if not known or ambiguous.
      */
+    @CheckForNull
     public String resolveClassName(String name) {
         Collection<String> names = fxmlParserResult.resolveClassName(compilationInfo, name);
         if (names == null || names.size() > 1) {
@@ -523,6 +529,7 @@ public final class CompletionContext {
      * Provides enclosing property. If the caret is not positioned within
      * @return 
      */
+    @CheckForNull
     public FxProperty getEnclosingProperty() {
         if (parents.isEmpty()) {
             return null;
@@ -549,6 +556,7 @@ public final class CompletionContext {
         return null;
     }
     
+    @CheckForNull
     public FxInstance getInstanceElement() {
         return instanceElement;
     }
@@ -556,7 +564,7 @@ public final class CompletionContext {
     /**
      * Initialized by processPath
      */
-    private FxInstance instanceElement;
+    @NullAllowed private FxInstance instanceElement;
     
     /**
      * Processes path obtained from the parser, attempts to find context and initializes
@@ -662,10 +670,12 @@ public final class CompletionContext {
         return tokenTail;
     }
 
+    @CheckForNull
     public String getPiTarget() {
         return piTarget;
     }
 
+    @CheckForNull
     public String getPiData() {
         return piData;
     }
@@ -821,6 +831,7 @@ public final class CompletionContext {
      * Finds a prefix for the nsURi
      * @return prefix for the URI or {@code null} if URI was not declared
      */
+    @CheckForNull
     public String findNsPrefix(String nsUri) {
         return rootNamespacePrefixes.get(nsUri);
     }
@@ -968,9 +979,9 @@ public final class CompletionContext {
         private int argStart;
         private int valueStart;
         private int valueEnd;
-        private String valueContent;
+        @NullAllowed private String valueContent;
 
-        public ArgumentInfo(int argStart, int valueStart, int valueEnd, String valContent) {
+        public ArgumentInfo(int argStart, int valueStart, int valueEnd, @NullAllowed String valContent) {
             this.argStart = argStart;
             this.valueStart = valueStart;
             this.valueEnd = valueEnd;
@@ -992,6 +1003,7 @@ public final class CompletionContext {
         return Collections.enumeration(attributes.keySet());
     }
     
+    @CheckForNull
     public String value(String arg) {
         return attr(arg).valueContent;
     }
@@ -1004,6 +1016,7 @@ public final class CompletionContext {
         }
     }
     
+    @CheckForNull
     public String fxAttributeName(String name) {
         String prefix = findFxmlNsPrefix();
         if (prefix == null) {
@@ -1012,6 +1025,7 @@ public final class CompletionContext {
         return prefix + ":" + name; // NOI18N
     }
     
+    @CheckForNull
     public String attributeNSName(String prefix, String name) {
         if (prefix == null) {
             return name;
@@ -1022,6 +1036,7 @@ public final class CompletionContext {
         return prefix + ":" + name; // NOI18N
     }
     
+    @CheckForNull
     public String attributeName(String nsURI, String name) {
         if (nsURI == null) {
             return name;
@@ -1264,8 +1279,9 @@ public final class CompletionContext {
      * Name of the property, if property name or value is being completed. Does
      * NOT work for Type.CHILD_ELEMENT.
      */
-    private String propertyName;
+    @NullAllowed private String propertyName;
     
+    @CheckForNull
     public String getPropertyName() {
         if (type == Type.PROPERTY_VALUE) {
             return propertyName;

@@ -23,6 +23,7 @@ import java.io.File;
 import java.io.IOException;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectInformation;
 import org.netbeans.modules.hudson.spi.HudsonSCM;
@@ -43,6 +44,7 @@ public interface ProjectHudsonJobCreatorFactory {
      * @param project a local project
      * @return a factory for further work, or null if the project type is not handled
      */
+    @CheckForNull
     ProjectHudsonJobCreator forProject(Project project);
 
     /**

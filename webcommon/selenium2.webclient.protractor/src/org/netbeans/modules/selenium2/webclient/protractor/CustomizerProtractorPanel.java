@@ -20,6 +20,7 @@ package org.netbeans.modules.selenium2.webclient.protractor;
 
 import java.awt.EventQueue;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.selenium2.webclient.protractor.preferences.ProtractorPreferences;
 import org.netbeans.modules.web.clientproject.spi.CustomizerPanelImplementation;
@@ -78,11 +79,13 @@ public class CustomizerProtractorPanel implements CustomizerPanelImplementation 
         return getErrorMessage() == null;
     }
 
+    @CheckForNull
     @Override
     public String getErrorMessage() {
         return getComponent().getErrorMessage();
     }
 
+    @CheckForNull
     @Override
     public String getWarningMessage() {
         return getComponent().getWarningMessage();

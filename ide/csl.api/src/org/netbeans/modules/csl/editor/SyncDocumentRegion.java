@@ -24,6 +24,7 @@ import java.util.List;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.lib.editor.util.CharSequenceUtilities;
 import org.netbeans.lib.editor.util.swing.DocumentUtilities;
 import org.netbeans.lib.editor.util.swing.MutablePositionRegion;
@@ -141,10 +142,12 @@ public final class SyncDocumentRegion {
         }
     }
 
+    @CheckForNull
     private String getFirstRegionText() {
         return getRegionText(0);
     }
     
+    @CheckForNull
     private String getRegionText(int regionIndex) {
         try {
             MutablePositionRegion region = getRegion(regionIndex);

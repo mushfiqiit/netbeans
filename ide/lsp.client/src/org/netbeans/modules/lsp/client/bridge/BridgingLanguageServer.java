@@ -67,6 +67,8 @@ import org.eclipse.lsp4j.services.LanguageClientAware;
 import org.eclipse.lsp4j.services.LanguageServer;
 import org.eclipse.lsp4j.services.TextDocumentService;
 import org.eclipse.lsp4j.services.WorkspaceService;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocument;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
@@ -89,7 +91,7 @@ public class BridgingLanguageServer implements LanguageServer, LanguageClientAwa
     private static final RequestProcessor BACKGROUND = new RequestProcessor(BridgingLanguageServer.class.getName() + "-background", 1, false, false);
 
     private final Map<FileObject, Task> runDiagnostics = new WeakHashMap<>();
-    private LanguageClient client;
+    @NullAllowed private LanguageClient client;
 
     @Override
     public CompletableFuture<InitializeResult> initialize(InitializeParams params) {
@@ -377,6 +379,7 @@ public class BridgingLanguageServer implements LanguageServer, LanguageClientAwa
         return SymbolKind.Object;
     }
 
+    @CheckForNull
     private static List<SymbolTag> elementTags2SymbolTags (Set<StructureElement.Tag> tags) {
         if (tags != null) {
             // we now have only deprecated tag

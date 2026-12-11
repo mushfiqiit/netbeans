@@ -155,8 +155,8 @@ public class EffectivePomMD implements MultiViewDescription, Serializable {
 
         private final Lookup lookup;
         private final RequestProcessor.Task task = RP.create(this);
-        private JToolBar toolbar;
-        private JPanel panel;
+        @NullAllowed private JToolBar toolbar;
+        @NullAllowed private JPanel panel;
         boolean firstTimeShown = true;
         private final Lookup mime;
 

@@ -19,6 +19,10 @@
 
 package org.netbeans.modules.quicksearch.web;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  *
  * @author S. Aubrecht
@@ -26,14 +30,15 @@ package org.netbeans.modules.quicksearch.web;
 public class Item {
     private String url;
     private String title;
-    private String description;
+    @NullAllowed private String description;
     
-    Item( String url, String title, String description ) {
+    Item( String url, String title, @NullAllowed String description ) {
         this.url = url;
         this.title = title;
         this.description = description;
     }
 
+    @CheckForNull
     public String getDescription() {
         return description;
     }

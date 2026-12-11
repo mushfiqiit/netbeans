@@ -27,6 +27,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.parsing.api.indexing.IndexingManager;
 import org.netbeans.modules.parsing.impl.indexing.PathRegistry;
 import org.openide.filesystems.FileObject;
@@ -66,6 +67,7 @@ public final class RefreshAllIndexes implements ActionListener {
         IndexingManager.getDefault().refreshAllIndices(roots.toArray(new FileObject[0]));
     }
 
+    @CheckForNull
     @SuppressWarnings("AssignmentToMethodParameter")
     private FileObject findRoot(FileObject fobj, final Collection<? extends URL> roots) {
         while (fobj != null) {

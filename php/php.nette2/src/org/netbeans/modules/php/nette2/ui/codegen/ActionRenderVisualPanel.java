@@ -24,6 +24,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.UIManager;
 import javax.swing.table.DefaultTableModel;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.nette2.codegen.ActionRenderMethodChecker;
 import org.netbeans.modules.php.nette2.utils.Constants;
 import org.netbeans.modules.php.nette2.utils.EditorUtils;
@@ -35,7 +36,7 @@ import org.openide.util.NbBundle;
  */
 public final class ActionRenderVisualPanel extends JPanel {
     private DefaultTableModel tableModel;
-    private ActionRenderMethodChecker methodChecker;
+    @NullAllowed private ActionRenderMethodChecker methodChecker;
 
     public ActionRenderVisualPanel(DefaultTableModel tableModel) {
         this.tableModel = tableModel;

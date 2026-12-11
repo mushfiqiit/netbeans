@@ -45,6 +45,7 @@ import java.util.Iterator;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.modules.apisupport.project.api.Util;
@@ -157,6 +158,7 @@ public final class WritableXMLFileSystem extends AbstractFileSystem
         return false;
     }
     
+    @CheckForNull
     private TreeElement getRootElement() {
         if (doc == null) {
             return null;
@@ -175,11 +177,13 @@ public final class WritableXMLFileSystem extends AbstractFileSystem
     /** Given a resource name, find the matching DOM element.
      * @return a <folder> or <file> or <filesystem> element, or null if file does not exist
      */
+    @CheckForNull
     private TreeElement findElement(String name) {
         return findElementIn(getRootElement(), name);
     }
     /** helper method only */
-    private static TreeElement findElementIn(TreeElement el, String name) {
+    @CheckForNull
+    private static TreeElement findElementIn(@NullAllowed TreeElement el, String name) {
         if (el == null) return null;
         if (name.equals("")) { // NOI18N
             return el;
@@ -570,6 +574,7 @@ public final class WritableXMLFileSystem extends AbstractFileSystem
         return Collections.enumeration(l);
     }
     
+    @CheckForNull
     public Object readAttribute(String name, String attrName) {
         if (attrName.equals("WritableXMLFileSystem.cp")) { // NOI18N
             // XXX currently unused
@@ -1138,6 +1143,7 @@ public final class WritableXMLFileSystem extends AbstractFileSystem
      * 2. <attr> must be added to top of element in alpha order w.r.t. existing ones.
      * Returns a position to insert before (null for end).
      */
+    @CheckForNull
     private static TreeChild insertBefore(TreeElement parent, TreeChild child) throws ReadOnlyException {
         if (!(child instanceof TreeElement)) {
             return null; // TBD for now

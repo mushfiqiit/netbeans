@@ -28,6 +28,8 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.classpath.JavaClassPathConstants;
 import org.netbeans.api.java.project.JavaProjectConstants;
@@ -87,7 +89,7 @@ public class J2SEModularPersistenceProvider implements PersistenceLocationProvid
             }
         }
     };
-    private ClassPath projectSourcesClassPath;
+    @NullAllowed private ClassPath projectSourcesClassPath;
 
     public J2SEModularPersistenceProvider(J2SEModularProject project, MultiModuleClassPathProvider cpProvider) {
         this.project = project;
@@ -96,11 +98,13 @@ public class J2SEModularPersistenceProvider implements PersistenceLocationProvid
         propertyChange(null);
     }
 
+    @CheckForNull
     @Override
     public FileObject getLocation() {
         return null;
     }
 
+    @CheckForNull
     @Override
     public FileObject getLocation(FileObject fo) {
         for (FileObject root : findSourceRoots(fo)) {
@@ -112,13 +116,14 @@ public class J2SEModularPersistenceProvider implements PersistenceLocationProvid
         return null;
     }
 
+    @CheckForNull
     @Override
     public FileObject createLocation() throws IOException {
         return null;
     }
 
     @Override
-    public FileObject createLocation(FileObject fo) throws IOException {
+    public FileObject createLocation(@NullAllowed FileObject fo) throws IOException {
         List<FileObject> roots = findSourceRoots(fo);
         if (roots.isEmpty()) {
             throw new IOException("There is no target source root specified."); // NOI18N
@@ -138,6 +143,7 @@ public class J2SEModularPersistenceProvider implements PersistenceLocationProvid
         return metaInf;
     }
 
+    @CheckForNull
     @Override
     public PersistenceScope findPersistenceScope(FileObject fo) {
         Project proj = FileOwnerQuery.getOwner(fo);
@@ -148,6 +154,7 @@ public class J2SEModularPersistenceProvider implements PersistenceLocationProvid
         return null;
     }
 
+    @CheckForNull
     @Override
     public EntityClassScope findEntityClassScope(FileObject fo) {
         Project proj = FileOwnerQuery.getOwner(fo);
@@ -158,13 +165,15 @@ public class J2SEModularPersistenceProvider implements PersistenceLocationProvid
         return null;
     }
 
+    @CheckForNull
     @Override
     public PersistenceScopes getPersistenceScopes() {
         return null;
     }
 
+    @CheckForNull
     @Override
-    public PersistenceScopes getPersistenceScopes(FileObject fo) {
+    public PersistenceScopes getPersistenceScopes(@NullAllowed FileObject fo) {
         List<FileObject> roots = findSourceRoots(fo);
         if (roots.isEmpty()) {
             return null;
@@ -172,12 +181,13 @@ public class J2SEModularPersistenceProvider implements PersistenceLocationProvid
         return scopesHelpers.computeIfAbsent(roots.get(0), f -> new PersistenceScopesHelper()).getPersistenceScopes();
     }
     
-    private FileObject getSourceRoot(FileObject fo) {
+    @CheckForNull
+    private FileObject getSourceRoot(@NullAllowed FileObject fo) {
         final ClassPath cp = fo != null ? ClassPath.getClassPath(fo, ClassPath.SOURCE) : null;
         return cp != null ? cp.findOwnerRoot(fo) : null;
     }
 
-    private List<FileObject> findSourceRoots(FileObject fo) {
+    private List<FileObject> findSourceRoots(@NullAllowed FileObject fo) {
         final FileObject root = getSourceRoot(fo);
         if (root != null) {
             return Collections.singletonList(root);                    
@@ -194,6 +204,7 @@ public class J2SEModularPersistenceProvider implements PersistenceLocationProvid
         return roots;
     }
 
+    @CheckForNull
     private FileObject getMetaInfFolder(final FileObject root) {
         if (root != null) {
             final FileObject metaInf = root.getFileObject("META-INF"); // NOI18N
@@ -204,7 +215,8 @@ public class J2SEModularPersistenceProvider implements PersistenceLocationProvid
         return null;
     }
 
-    private PersistenceScope getPersistenceScope(FileObject root) {
+    @CheckForNull
+    private PersistenceScope getPersistenceScope(@NullAllowed FileObject root) {
         Pair<PersistenceScope, EntityClassScope> scope = scopes.get(root);
         final FileObject persistenceXml = scope != null ? scope.first().getPersistenceXml() : null;
         if (persistenceXml != null && persistenceXml.isValid()) {
@@ -213,7 +225,8 @@ public class J2SEModularPersistenceProvider implements PersistenceLocationProvid
         return null;
     }
 
-    private EntityClassScope getEntityClassScope(FileObject root) {
+    @CheckForNull
+    private EntityClassScope getEntityClassScope(@NullAllowed FileObject root) {
         Pair<PersistenceScope, EntityClassScope> scope = scopes.get(root);
         return scope != null ? scope.second() : null;
     }
@@ -240,7 +253,7 @@ public class J2SEModularPersistenceProvider implements PersistenceLocationProvid
     }
 
     @Override
-    public void propertyChange(PropertyChangeEvent event) {
+    public void propertyChange(@NullAllowed PropertyChangeEvent event) {
         for (FileObject root : project.getSourceRoots().getRoots()) {
             sourcesChanged(root);
         }
@@ -291,6 +304,7 @@ public class J2SEModularPersistenceProvider implements PersistenceLocationProvid
             this.root = root;
         }
         
+        @CheckForNull
         @Override
         public FileObject getPersistenceXml() {
             FileObject location = getLocation(root);

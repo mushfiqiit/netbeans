@@ -42,7 +42,9 @@ import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.ListCellRenderer;
 import javax.swing.plaf.UIResource;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.api.project.SourceGroup;
 import org.netbeans.api.queries.VisibilityQuery;
@@ -102,6 +104,7 @@ public class PackageView {
      * @param object object to find
      * @return a node representing the given object, or null if no such node was found
      */
+    @CheckForNull
     public static Node findPath(Node rootNode, Object object) {
         
         final PathFinder pf = rootNode.getLookup().lookup(PathFinder.class);
@@ -159,7 +162,7 @@ public class PackageView {
      * @param showProgress whether to show a progress handle or not
      */
     @Messages({"# {0} - root folder", "PackageView.find_packages_progress=Finding packages in {0}"})
-    static void findNonExcludedPackages(PackageViewChildren children, Collection<PackageItem> target, FileObject fo, SourceGroup group, boolean showProgress) {
+    static void findNonExcludedPackages(PackageViewChildren children, @NullAllowed Collection<PackageItem> target, FileObject fo, SourceGroup group, boolean showProgress) {
         if (showProgress) {
             ProgressHandle progress = ProgressHandle.createHandle(PackageView_find_packages_progress(FileUtil.getFileDisplayName(fo)));
             progress.start(1000);
@@ -170,7 +173,7 @@ public class PackageView {
         }
     }
 
-    private static void findNonExcludedPackages(PackageViewChildren children, Collection<PackageItem> target, FileObject fo, SourceGroup group, ProgressHandle progress, int start, int end) {
+    private static void findNonExcludedPackages(PackageViewChildren children, @NullAllowed Collection<PackageItem> target, FileObject fo, SourceGroup group, @NullAllowed ProgressHandle progress, int start, int end) {
         if (!fo.isValid() || fo.isVirtual()) {
             return;
         }
@@ -350,7 +353,7 @@ public class PackageView {
         private final boolean empty;
         private final FileObject pkg;
         private final String pkgname;
-        private Icon icon;
+        @NullAllowed private Icon icon;
         
         public PackageItem(SourceGroup group, FileObject pkg, boolean empty) {
             this.pkg = pkg;

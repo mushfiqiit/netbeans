@@ -31,6 +31,7 @@ import java.io.StringReader;
 import java.lang.reflect.InvocationTargetException;
 import java.util.Vector;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.Watch;
 import org.netbeans.modules.debugger.ui.WatchesReader;
@@ -55,6 +56,7 @@ public class WatchesNodeModel implements ExtendedNodeModel, DnDNodeModel, CheckN
 
     private Vector listeners = new Vector ();
 
+    @CheckForNull
     private static Watch getWatch(Object o) {
         if (o instanceof Watch) {
             return (Watch) o;
@@ -161,6 +163,7 @@ public class WatchesNodeModel implements ExtendedNodeModel, DnDNodeModel, CheckN
         return new StringSelection(getWatch(node).getExpression());
     }
 
+    @CheckForNull
     public PasteType[] getPasteTypes(final Object node, final Transferable t) throws UnknownTypeException {
         if (node != TreeModel.ROOT && getWatch(node) == null) {
             return null;

@@ -20,6 +20,7 @@
 package org.netbeans.modules.maven.customizer;
 
 import java.awt.Color;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.maven.runjar.PropertySplitter;
 import java.awt.Component;
 import java.awt.FlowLayout;
@@ -121,7 +122,7 @@ public class ActionMappings extends javax.swing.JPanel implements HelpCtx.Provid
     private final RecursiveListener recursiveListener;
     private final DepsListener depsListener;
     private ActionToGoalMapping actionmappings;
-    private ActionListener comboListener;
+    @NullAllowed private ActionListener comboListener;
     
     private ActionMappings() {
         initComponents();
@@ -941,7 +942,7 @@ public class ActionMappings extends javax.swing.JPanel implements HelpCtx.Provid
         lblProperties.setEnabled(false);
     }
     
-    private void updateColor(MappingWrapper wr) {
+    private void updateColor(@NullAllowed MappingWrapper wr) {
         if (isGlobal()) {
             return;
         }
@@ -952,7 +953,7 @@ public class ActionMappings extends javax.swing.JPanel implements HelpCtx.Provid
         lblProfiles.setFont(fnt);
     }
     
-    public static String createPropertiesList(Map<? extends String,? extends String> properties) {
+    public static String createPropertiesList(@NullAllowed Map<? extends String,? extends String> properties) {
         StringBuilder b = new StringBuilder();
         if (properties != null) {
             for (Map.Entry<? extends String,? extends String> entry : properties.entrySet()) {
@@ -1106,11 +1107,11 @@ public class ActionMappings extends javax.swing.JPanel implements HelpCtx.Provid
     
     
     private class MappingWrapper {
-        private NetbeansActionMapping mapping;
+        @NullAllowed private NetbeansActionMapping mapping;
         private final String action;
         private boolean userDefined = false;
-        private final String origToolbarIconPath;
-        private String toolbarIconPath;
+        @NullAllowed private final String origToolbarIconPath;
+        @NullAllowed private String toolbarIconPath;
         
         MappingWrapper(String action) {
             this.action = action;
@@ -1125,7 +1126,7 @@ public class ActionMappings extends javax.swing.JPanel implements HelpCtx.Provid
             toolbarIconPath = origToolbarIconPath;
         }
         
-        public void setMapping(NetbeansActionMapping mapp) {
+        public void setMapping(@NullAllowed NetbeansActionMapping mapp) {
             mapping = mapp;
         }
         
@@ -1159,7 +1160,7 @@ public class ActionMappings extends javax.swing.JPanel implements HelpCtx.Provid
             this.userDefined = userDefined;
         }
         
-        public void setToolbarPath(String path) {
+        public void setToolbarPath(@NullAllowed String path) {
             toolbarIconPath = path;
         }
         
@@ -1167,10 +1168,12 @@ public class ActionMappings extends javax.swing.JPanel implements HelpCtx.Provid
             return (toolbarIconPath == null && origToolbarIconPath != null) || (toolbarIconPath != null && !toolbarIconPath.equals(origToolbarIconPath));
         }
 
+        @CheckForNull
         public String getOrigToolbarIconPath() {
             return origToolbarIconPath;
         }
 
+        @CheckForNull
         public String getToolbarIconPath() {
             return toolbarIconPath;
         }

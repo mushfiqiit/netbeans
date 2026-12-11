@@ -21,6 +21,7 @@ package org.netbeans.modules.nativeexecution.api.util;
 import java.security.acl.NotOwnerException;
 import java.util.Collection;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.nativeexecution.api.util.ConnectionManager.CancellationException;
 
 /**
@@ -50,6 +51,7 @@ public interface SolarisPrivilegesSupport {
      * @param execEnv <tt>ExecutionEnvironment</tt> to get privileges list from
      * @return a list of currently effective execution privileges
      */
+    @CheckForNull
     public List<String> getExecutionPrivileges();
 
     public void requestPrivileges(

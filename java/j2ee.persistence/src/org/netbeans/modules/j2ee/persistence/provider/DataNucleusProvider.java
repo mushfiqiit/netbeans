@@ -22,6 +22,8 @@ package org.netbeans.modules.j2ee.persistence.provider;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.j2ee.persistence.dd.common.Persistence;
 import static org.netbeans.modules.j2ee.persistence.dd.common.PersistenceUnit.JAKARTA_NAMESPACE;
 import static org.netbeans.modules.j2ee.persistence.dd.common.PersistenceUnit.JAVAX_NAMESPACE;
@@ -43,7 +45,7 @@ class DataNucleusProvider extends Provider{
         this(null);
     }
     
-    protected DataNucleusProvider(String version){
+    protected DataNucleusProvider(@NullAllowed String version){
         super("org.datanucleus.api.jpa.PersistenceProviderImpl", version); //NOI18N
     }
 
@@ -72,6 +74,7 @@ class DataNucleusProvider extends Provider{
         return Persistence.VERSION_1_0.equals(getVersion()) ? "datanucleus.connectionPassword" : super.getJdbcPassword();
     }
     
+    @CheckForNull
     @Override
     public String getAnnotationProcessor() {
         return (getVersion()!=null && !Persistence.VERSION_1_0.equals(getVersion())) ? "org.datanucleus.jpa.query.JPACriteriaProcessor" : super.getAnnotationProcessor();

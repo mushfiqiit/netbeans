@@ -20,6 +20,8 @@ package org.netbeans.modules.html.editor.lib;
 
 import java.util.*;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.html.editor.lib.api.HelpItem;
 import org.netbeans.modules.html.editor.lib.api.HtmlVersion;
 import org.netbeans.modules.html.editor.lib.api.model.*;
@@ -52,6 +54,7 @@ public class Html4ModelProvider implements HtmlModelProvider {
         return value;
     }
 
+    @CheckForNull
     @Override
     public HtmlModel getModel(final HtmlVersion version) {
         switch (version) {
@@ -143,7 +146,7 @@ public class Html4ModelProvider implements HtmlModelProvider {
             private DTD.Element element;
             private DTD dtd; //needed just because of the html-body child hack
             private Collection<HtmlTagAttribute> attrs;
-            private Collection<HtmlTag> children;
+            @NullAllowed private Collection<HtmlTag> children;
 
             private DTDElement2HtmlTagAdapter(DTD dtd, DTD.Element element) {
                 this.dtd = dtd;
@@ -192,6 +195,7 @@ public class Html4ModelProvider implements HtmlModelProvider {
                 return element.hasOptionalEnd();
             }
 
+            @CheckForNull
             @Override
             public HtmlTagAttribute getAttribute(String name) {
                 DTD.Attribute attr = element.getAttribute(name);
@@ -238,6 +242,7 @@ public class Html4ModelProvider implements HtmlModelProvider {
                 return children;
             }
 
+            @CheckForNull
             @Override
             public HelpItem getHelp() {
                 return null;

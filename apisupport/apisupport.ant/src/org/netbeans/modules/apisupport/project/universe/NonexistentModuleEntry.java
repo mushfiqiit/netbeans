@@ -23,6 +23,8 @@ import java.io.File;
 import java.net.URL;
 import java.util.Collections;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.api.ManifestManager.PackageExport;
 
 /**
@@ -36,6 +38,7 @@ public class NonexistentModuleEntry implements ModuleEntry {
         this.cnb = cnb;
     }
 
+    @CheckForNull
     public @Override String getNetBeansOrgPath() {return null;}
 
     public @Override File getSourceLocation() {return null;}
@@ -48,23 +51,29 @@ public class NonexistentModuleEntry implements ModuleEntry {
     
     public @Override String getClassPathExtensions() {return "";}
     
+    @CheckForNull
     public @Override String getReleaseVersion() {return null;}
     
+    @CheckForNull
     public @Override String getSpecificationVersion() {return null;}
     
     public @Override String[] getProvidedTokens() {return new String[0];}
     
     public @Override String getLocalizedName() {return cnb;}
     
+    @CheckForNull
     public @Override String getCategory() {return null;}
     
+    @CheckForNull
     public @Override String getLongDescription() {return null;}
     
+    @CheckForNull
     public @Override String getShortDescription() {return null;}
     
     public @Override PackageExport[] getPublicPackages() {return new PackageExport[0];}
     
-    public @Override URL getJavadoc(NbPlatform platform) {return null;}
+    @CheckForNull
+    public @Override URL getJavadoc(@NullAllowed NbPlatform platform) {return null;}
     
     public @Override Set<String> getAllPackageNames() {return Collections.emptySet();}
     

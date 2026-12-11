@@ -21,6 +21,8 @@ package org.netbeans.modules.refactoring.java.ui.tree;
 
 import java.lang.ref.WeakReference;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectInformation;
@@ -35,7 +37,7 @@ import org.openide.filesystems.FileObject;
 public class ProjectTreeElement implements TreeElement {
 
     private String name;
-    private Icon icon;
+    @NullAllowed private Icon icon;
     private WeakReference<Project> prj;
     private FileObject prjDir;
     /** Creates a new instance of ProjectTreeElement */
@@ -47,11 +49,13 @@ public class ProjectTreeElement implements TreeElement {
         prjDir = prj.getProjectDirectory();
     }
 
+    @CheckForNull
     @Override
     public TreeElement getParent(boolean isLogical) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Icon getIcon() {
         return icon;

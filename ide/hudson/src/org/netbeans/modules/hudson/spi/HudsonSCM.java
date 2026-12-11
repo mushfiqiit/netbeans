@@ -22,6 +22,8 @@ package org.netbeans.modules.hudson.spi;
 import java.io.File;
 import java.util.List;
 import javax.swing.JButton;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.hudson.api.HudsonJob;
 import org.netbeans.modules.hudson.api.HudsonJobBuild;
 import org.w3c.dom.Document;
@@ -37,6 +39,7 @@ public interface HudsonSCM {
      * @param folder a disk folder which may or may not be versioned
      * @return information about its versioning, or null if unrecognized
      */
+    @CheckForNull
     Configuration forFolder(File folder);
 
     /**
@@ -55,6 +58,7 @@ public interface HudsonSCM {
          * Optional problem with the SCM configuration.
          * @return a problem (warning or error), or null
          */
+        @CheckForNull
         ConfigurationStatus problems();
 
         // XXX should permit SCM to say that project is in a specific subdir
@@ -66,9 +70,9 @@ public interface HudsonSCM {
      */
     public static final class ConfigurationStatus {
 
-        private String errorMessage;
-        private String warningMessage;
-        private JButton extraButton;
+        @NullAllowed private String errorMessage;
+        @NullAllowed private String warningMessage;
+        @NullAllowed private JButton extraButton;
 
         private ConfigurationStatus() {
         }
@@ -118,6 +122,7 @@ public interface HudsonSCM {
         /**
          * for internal use only
          */
+        @CheckForNull
         public String getErrorMessage() {
             return errorMessage;
         }
@@ -125,6 +130,7 @@ public interface HudsonSCM {
         /**
          * for internal use only
          */
+        @CheckForNull
         public String getWarningMessage() {
             return warningMessage;
         }
@@ -132,6 +138,7 @@ public interface HudsonSCM {
         /**
          * for internal use only
          */
+        @CheckForNull
         public JButton getExtraButton() {
             return extraButton;
         }
@@ -145,6 +152,7 @@ public interface HudsonSCM {
      * @param localRoot a local disk root to consider as a starting point
      * @return a file within {@code localRoot} corresponding to {@code workspacePath}, or null if unknown
      */
+    @CheckForNull
     String translateWorkspacePath(HudsonJob job, String workspacePath, File localRoot);
 
     /**
@@ -156,5 +164,6 @@ public interface HudsonSCM {
      * @param build the build
      * @return a list of parsed changelog items, or null if the SCM is unrecognized
      */
+    @CheckForNull
     List<? extends HudsonJobChangeItem> parseChangeSet(HudsonJobBuild build);
 }

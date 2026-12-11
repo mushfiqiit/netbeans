@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.visual.action;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.action.WidgetAction;
 import org.netbeans.api.visual.widget.ConnectionWidget;
 import org.netbeans.api.visual.widget.Widget;
@@ -34,9 +35,9 @@ public class AddRemoveControlPointAction extends WidgetAction.Adapter {
 
     private double createSensitivity;
     private double deleteSensitivity;
-    private ConnectionWidget.RoutingPolicy routingPolicy;
+    @NullAllowed private ConnectionWidget.RoutingPolicy routingPolicy;
 
-    public AddRemoveControlPointAction (double createSensitivity, double deleteSensitivity, ConnectionWidget.RoutingPolicy routingPolicy) {
+    public AddRemoveControlPointAction (double createSensitivity, double deleteSensitivity, @NullAllowed ConnectionWidget.RoutingPolicy routingPolicy) {
         this.createSensitivity = createSensitivity;
         this.deleteSensitivity = deleteSensitivity;
         this.routingPolicy = routingPolicy;

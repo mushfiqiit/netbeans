@@ -22,6 +22,8 @@ package org.netbeans.modules.j2ee.persistence.wizard.unit;
 import java.beans.PropertyChangeEvent;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.db.explorer.DatabaseConnection;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.j2ee.persistence.provider.InvalidPersistenceXmlException;
@@ -40,11 +42,11 @@ import org.openide.util.NbBundle;
  */
 public class PersistenceUnitWizardDescriptor implements WizardDescriptor.FinishablePanel, ChangeListener {
     
-    private PersistenceUnitWizardPanelDS datasourcePanel;
-    private PersistenceUnitWizardPanelJdbc jdbcPanel;
+    @NullAllowed private PersistenceUnitWizardPanelDS datasourcePanel;
+    @NullAllowed private PersistenceUnitWizardPanelJdbc jdbcPanel;
     private PersistenceUnitWizardPanel panel;
     private final ChangeSupport changeSupport = new ChangeSupport(this);
-    private WizardDescriptor wizardDescriptor;
+    @NullAllowed private WizardDescriptor wizardDescriptor;
     private Project project;
     private boolean isContainerManaged;
     private static String ERROR_MSG_KEY = WizardDescriptor.PROP_ERROR_MESSAGE;
@@ -135,7 +137,7 @@ public class PersistenceUnitWizardDescriptor implements WizardDescriptor.Finisha
     }
     
     @Override
-    public void stateChanged(ChangeEvent e) {
+    public void stateChanged(@NullAllowed ChangeEvent e) {
         changeSupport.fireChange();
     }
     
@@ -147,10 +149,12 @@ public class PersistenceUnitWizardDescriptor implements WizardDescriptor.Finisha
         return jdbcPanel == null ? null : jdbcPanel.getPersistenceConnection();
     }
     
+    @CheckForNull
     public String getDatasource() {
         return datasourcePanel == null ? null : datasourcePanel.getDatasource();
     }
 
+    @CheckForNull
     public String getDBResourceSelection() {
         return getPersistenceConnection()!=null ? getPersistenceConnection().getName() : getDatasource();
     }

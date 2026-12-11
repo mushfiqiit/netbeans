@@ -29,6 +29,8 @@ import javax.swing.JCheckBoxMenuItem;
 import javax.swing.JComponent;
 import javax.swing.JMenu;
 import javax.swing.JMenuItem;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.modules.web.javascript.debugger.breakpoints.DOMBreakpoint;
@@ -143,7 +145,7 @@ public class AddDOMBreakpointAction extends NodeAction {
     }
     
     private static void bind(final JCheckBoxMenuItem cmi, final Node node,
-                             final DOMBreakpoint.Type type, DOMBreakpoint db,
+                             final DOMBreakpoint.Type type, @NullAllowed DOMBreakpoint db,
                              final org.netbeans.modules.web.webkit.debugging.api.dom.Node domNode) {
         if (db != null) {
             cmi.setSelected(db.getTypes().contains(type));
@@ -186,6 +188,7 @@ public class AddDOMBreakpointAction extends NodeAction {
         });
     }
     
+    @CheckForNull
     private static DOMBreakpoint findBreakpointOn(org.netbeans.modules.web.webkit.debugging.api.dom.Node domNode,
                                                   Node node,
                                                   DOMBreakpoint[] domBreakpoints) {

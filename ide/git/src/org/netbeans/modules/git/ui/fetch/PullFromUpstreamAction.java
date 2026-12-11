@@ -22,6 +22,7 @@ package org.netbeans.modules.git.ui.fetch;
 import java.io.File;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.libs.git.GitBranch;
 import org.netbeans.libs.git.GitException;
 import org.netbeans.libs.git.GitRemoteConfig;
@@ -59,6 +60,7 @@ public class PullFromUpstreamAction extends MultipleRepositoryAction {
         return ICON_RESOURCE;
     }
     
+    @CheckForNull
     @Override
     protected RequestProcessor.Task performAction (File repository, File[] roots, VCSContext context) {
         ActionProgress p = pull(repository);

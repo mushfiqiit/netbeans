@@ -45,6 +45,7 @@ import javax.swing.JComponent;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.java.platform.JavaPlatformManager;
 import org.netbeans.modules.java.platform.InstallerRegistry;
@@ -83,12 +84,12 @@ public class PlatformsCustomizer extends javax.swing.JPanel implements PropertyC
     private static final String STORAGE = "Services/Platforms/org-netbeans-api-java-Platform";  //NOI18N
     private static final String ATTR_CAN_REMOVE = "can-remove"; //NOI18N
 
-    private PlatformCategoriesChildren children;
-    private ExplorerManager manager;
+    @NullAllowed private PlatformCategoriesChildren children;
+    @NullAllowed private ExplorerManager manager;
     private final JavaPlatform initialPlatform;
 
     /** Creates new form PlatformsCustomizer */
-    public PlatformsCustomizer (JavaPlatform initialPlatform) {
+    public PlatformsCustomizer (@NullAllowed JavaPlatform initialPlatform) {
         this.initialPlatform = (initialPlatform == null) ?
             JavaPlatformManager.getDefault().getDefaultPlatform() : initialPlatform;
         initComponents();
@@ -376,7 +377,7 @@ public class PlatformsCustomizer extends javax.swing.JPanel implements PropertyC
         return this.children;
     }
 
-    private void selectPlatform (Node pNode) {
+    private void selectPlatform (@NullAllowed Node pNode) {
         Component active = null;
         for (Component c : cards.getComponents()) {
             if (c.isVisible() &&
@@ -473,13 +474,13 @@ public class PlatformsCustomizer extends javax.swing.JPanel implements PropertyC
         return defaultPlatform!=null && defaultPlatform.equals(platform);
     }
 
-    private void expandPlatforms (JavaPlatform platform) {
+    private void expandPlatforms (@NullAllowed JavaPlatform platform) {
         ExplorerManager mgr = this.getExplorerManager();
         Node node = mgr.getRootContext();
         expandAllNodes(this.platforms, node, mgr, platform);
     }
 
-    private static void expandAllNodes (BeanTreeView btv, Node node, ExplorerManager mgr, JavaPlatform platform) {
+    private static void expandAllNodes (BeanTreeView btv, Node node, ExplorerManager mgr, @NullAllowed JavaPlatform platform) {
         btv.expandNode (node);
         Children ch = node.getChildren();
         if ( ch == Children.LEAF ) {

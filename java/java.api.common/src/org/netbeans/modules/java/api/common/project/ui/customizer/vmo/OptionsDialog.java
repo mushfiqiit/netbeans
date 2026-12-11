@@ -22,6 +22,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * @author Rastislav Komara
@@ -32,7 +33,7 @@ public class OptionsDialog extends JDialog {
         this((Frame) null);
     }
 
-    private OptionsDialog(Frame owner) {
+    private OptionsDialog(@NullAllowed Frame owner) {
         super(owner);
         if (owner != null) {
             setTitle(owner.getTitle());

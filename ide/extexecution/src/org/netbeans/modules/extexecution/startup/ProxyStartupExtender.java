@@ -23,6 +23,7 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.extexecution.startup.StartupExtender.StartMode;
 import org.netbeans.spi.extexecution.startup.StartupExtenderImplementation;
 import org.openide.util.Lookup;
@@ -37,7 +38,7 @@ public class ProxyStartupExtender implements StartupExtenderImplementation {
 
     private final Set<StartMode> startMode;
 
-    private StartupExtenderImplementation delegate;
+    @NullAllowed private StartupExtenderImplementation delegate;
 
     public ProxyStartupExtender(Map<String,?> attributes) {
         this.attributes = attributes;

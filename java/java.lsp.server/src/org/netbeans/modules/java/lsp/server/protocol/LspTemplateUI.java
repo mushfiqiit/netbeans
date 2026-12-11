@@ -43,6 +43,7 @@ import org.eclipse.lsp4j.ExecuteCommandParams;
 import org.eclipse.lsp4j.MessageParams;
 import org.eclipse.lsp4j.MessageType;
 import org.eclipse.lsp4j.WorkspaceFolder;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
@@ -458,6 +459,7 @@ final class LspTemplateUI {
         return categories;
     }
 
+    @CheckForNull
     private static String findDetail(DataObject obj) {
         URL description = org.openide.loaders.TemplateWizard.getDescription(obj);
         String descriptionText = null;

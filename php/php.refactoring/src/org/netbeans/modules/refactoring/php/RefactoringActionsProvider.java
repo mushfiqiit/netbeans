@@ -19,6 +19,7 @@
 package org.netbeans.modules.refactoring.php;
 
 import java.util.Collection;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.api.util.FileUtils;
 import org.netbeans.modules.php.editor.parser.PHPParseResult;
 import org.netbeans.modules.refactoring.api.ui.ExplorerContext;
@@ -51,6 +52,7 @@ public class RefactoringActionsProvider extends ActionsImplementationProvider {
         return fo != null && RefactoringUtils.isRefactorable(fo) ? !(RefactoringUtils.isOutsidePhp(lookup, fo) && RefactoringUtils.isOutsidePHPDoc(lookup, fo)) : false;
     }
 
+    @CheckForNull
     private FileObject getFileObject(Lookup lookup) {
         Collection<? extends Node> nodes = lookup.lookupAll(Node.class);
         Node n = (nodes.size() == 1) ? nodes.iterator().next() : null;

@@ -24,6 +24,7 @@ import javax.swing.text.Document;
 import javax.swing.text.Element;
 import javax.swing.text.Position;
 import javax.swing.text.SimpleAttributeSet;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * Abstract element (requires naming) consisting of two positions.
@@ -107,6 +108,7 @@ public abstract class AbstractPositionElement implements Element {
         return 0;
     }
 
+    @CheckForNull
     @Override
     public Element getElement(int index) {
         return null;

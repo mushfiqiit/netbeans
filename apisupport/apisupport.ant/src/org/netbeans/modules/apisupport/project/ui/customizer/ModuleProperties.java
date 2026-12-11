@@ -30,6 +30,7 @@ import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.java.platform.JavaPlatformManager;
 import org.netbeans.api.project.ProjectManager;
@@ -112,6 +113,7 @@ public abstract class ModuleProperties {
         return privateProperties;
     }
     
+    @CheckForNull
     public final String getProperty(String key) {
         String value = getProjectProperties().getProperty(key);
         return value != null ? value : getDefaultValues().get(key);
@@ -123,10 +125,12 @@ public abstract class ModuleProperties {
                 bValue.equalsIgnoreCase("yes")); // NOI18N
     }
     
+    @CheckForNull
     public final String removeProperty(String key) {
         return getProjectProperties().remove(key);
     }
     
+    @CheckForNull
     final String removePrivateProperty(String key) {
         return getPrivateProperties().remove(key);
     }
@@ -136,7 +140,7 @@ public abstract class ModuleProperties {
      * given value is equals to the default value it will be removed from the
      * properties.
      */
-    public final void setProperty(String key, String value) {
+    public final void setProperty(String key, @NullAllowed String value) {
         String def = getDefaultValues().get(key);
         if (def == null) {
             def = ""; // NOI18N
@@ -216,7 +220,7 @@ public abstract class ModuleProperties {
     /**
      * Helper method for storing platform into the appropriate place.
      */
-    static void storePlatform(AntProjectHelper helper, NbPlatform platform) {
+    static void storePlatform(AntProjectHelper helper, @NullAllowed NbPlatform platform) {
         if (platform != null && platform.getID() != null) {
             // store platform properties
             EditableProperties props = helper.getProperties(
@@ -235,7 +239,7 @@ public abstract class ModuleProperties {
         changeSupport.removePropertyChangeListener(pchl);
     }
     
-    protected void firePropertyChange(String propName, Object oldValue, Object newValue) {
+    protected void firePropertyChange(String propName, @NullAllowed Object oldValue, @NullAllowed Object newValue) {
         changeSupport.firePropertyChange(propName, oldValue, newValue);
     }
     
@@ -243,7 +247,7 @@ public abstract class ModuleProperties {
         firePropertyChange(PROPERTIES_REFRESHED, null, null);
     }
     
-    protected static void reportLostPlatform(final NbPlatform lostPlatform) {
+    protected static void reportLostPlatform(@NullAllowed final NbPlatform lostPlatform) {
         String plafText = lostPlatform != null
                 ? '"' + lostPlatform.getLabel() + '"'
                 : NbBundle.getMessage(ModuleProperties.class, "MSG_PreviouslySet");
@@ -263,6 +267,7 @@ public abstract class ModuleProperties {
         return id != null ? id : "default"; // NOI18N
     }
     
+    @CheckForNull
     static JavaPlatform findJavaPlatformByID(String id) {
         if (id == null || id.equals("default")) { // NOI18N
             return JavaPlatform.getDefault();
@@ -320,6 +325,7 @@ public abstract class ModuleProperties {
         }
     }
     
+    @CheckForNull
     private static File getPlatformLocation(JavaPlatform platform) {
         Collection<FileObject> installs = platform.getInstallFolders();
         if (installs.size() == 1) {
@@ -329,7 +335,8 @@ public abstract class ModuleProperties {
         }
     }
     
-    public static JavaPlatform findJavaPlatformByLocation(String home) {
+    @CheckForNull
+    public static JavaPlatform findJavaPlatformByLocation(@NullAllowed String home) {
         if (home == null) {
             return JavaPlatform.getDefault();
         }
@@ -345,6 +352,7 @@ public abstract class ModuleProperties {
         return getJavaPlatform(getEvaluator());
     }
 
+    @CheckForNull
     public static JavaPlatform getJavaPlatform(PropertyEvaluator eval) {
         String activeJdk = eval.getProperty(JAVA_PLATFORM_PROPERTY);
         if (activeJdk != null) {

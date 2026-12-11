@@ -31,6 +31,8 @@ import java.nio.charset.IllegalCharsetNameException;
 import java.nio.charset.UnsupportedCharsetException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.queries.FileEncodingQueryImplementation;
 import org.openide.filesystems.FileObject;
 import org.openide.util.Exceptions;
@@ -84,8 +86,8 @@ public final class XmlFileEncodingQueryImpl extends FileEncodingQueryImplementat
     
     private static class XMLEncoder extends CharsetEncoder {
             
-        private CharBuffer buffer = CharBuffer.allocate(4*1024);
-        private CharBuffer remainder;
+        @NullAllowed private CharBuffer buffer = CharBuffer.allocate(4*1024);
+        @NullAllowed private CharBuffer remainder;
         private CharsetEncoder encoder;
 
         public XMLEncoder (Charset cs) {
@@ -93,6 +95,7 @@ public final class XmlFileEncodingQueryImpl extends FileEncodingQueryImplementat
         }
 
 
+        @CheckForNull
         protected CoderResult encodeLoop(CharBuffer in, ByteBuffer out) {
             if (buffer == null) {
                 assert encoder != null;
@@ -121,7 +124,8 @@ public final class XmlFileEncodingQueryImpl extends FileEncodingQueryImplementat
            }
         }
 
-        private CoderResult handleHead (CharBuffer in, ByteBuffer out) {
+        @CheckForNull
+        private CoderResult handleHead (@NullAllowed CharBuffer in, ByteBuffer out) {
             String encoding = null;
             try {
                 encoding = getEncoding ();
@@ -152,7 +156,7 @@ public final class XmlFileEncodingQueryImpl extends FileEncodingQueryImplementat
             }
         }
 
-        private CoderResult flushHead (CharBuffer in , ByteBuffer out) {
+        private CoderResult flushHead (@NullAllowed CharBuffer in , ByteBuffer out) {
             buffer.flip();
             CoderResult r = encoder.encode(buffer,out, in==null);
             if (r.isOverflow()) {
@@ -179,6 +183,7 @@ public final class XmlFileEncodingQueryImpl extends FileEncodingQueryImplementat
             }
         }
 
+        @CheckForNull
         @Override
         protected CoderResult implFlush(ByteBuffer out) {
             CoderResult res;
@@ -207,14 +212,15 @@ public final class XmlFileEncodingQueryImpl extends FileEncodingQueryImplementat
 
     private static class XMLDecoder extends CharsetDecoder {
 
-        private ByteBuffer buffer = ByteBuffer.allocate(4*1024);
-        private ByteBuffer remainder;
+        @NullAllowed private ByteBuffer buffer = ByteBuffer.allocate(4*1024);
+        @NullAllowed private ByteBuffer remainder;
         private CharsetDecoder decoder;
 
         public XMLDecoder (Charset cs) {
             super (cs,1,2);
         }
         
+        @CheckForNull
         protected CoderResult decodeLoop(ByteBuffer in, CharBuffer out) {
             if (buffer == null) {                
                 assert decoder != null;
@@ -252,7 +258,8 @@ public final class XmlFileEncodingQueryImpl extends FileEncodingQueryImplementat
            }
         }
 
-        private CoderResult handleHead (ByteBuffer in, CharBuffer out) {
+        @CheckForNull
+        private CoderResult handleHead (@NullAllowed ByteBuffer in, CharBuffer out) {
             String encoding = null;
             try {
                 encoding = getEncoding ();
@@ -283,7 +290,7 @@ public final class XmlFileEncodingQueryImpl extends FileEncodingQueryImplementat
             }
         }
 
-        private CoderResult flushHead (ByteBuffer in , CharBuffer out) {
+        private CoderResult flushHead (@NullAllowed ByteBuffer in , CharBuffer out) {
             buffer.flip();
             CoderResult r = decoder.decode(buffer,out, in==null);
             if (r.isOverflow()) {                
@@ -316,6 +323,7 @@ public final class XmlFileEncodingQueryImpl extends FileEncodingQueryImplementat
             }
         }
 
+        @CheckForNull
         @Override
         protected CoderResult implFlush(CharBuffer out) {
             CoderResult res;

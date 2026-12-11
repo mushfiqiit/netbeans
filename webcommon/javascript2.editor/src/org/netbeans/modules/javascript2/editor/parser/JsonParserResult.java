@@ -31,7 +31,7 @@ import org.openide.util.lookup.Lookups;
  */
 public final class JsonParserResult extends BaseParserResult {
 
-    private final org.netbeans.modules.javascript2.json.parser.JsonParser.JsonContext parseTree;
+    @NullAllowed private final org.netbeans.modules.javascript2.json.parser.JsonParser.JsonContext parseTree;
 
     JsonParserResult(
             @NonNull final Snapshot snapshot,

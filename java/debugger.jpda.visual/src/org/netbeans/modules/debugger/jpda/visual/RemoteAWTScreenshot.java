@@ -47,6 +47,8 @@ import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.jpda.JPDADebugger;
@@ -113,7 +115,7 @@ public class RemoteAWTScreenshot {
 
     private RemoteAWTScreenshot() {}
     
-    private static RemoteScreenshot createRemoteAWTScreenshot(DebuggerEngine engine, String title, int width, int height, int[] dataArray, AWTComponentInfo componentInfo) {
+    private static RemoteScreenshot createRemoteAWTScreenshot(DebuggerEngine engine, @NullAllowed String title, int width, int height, int[] dataArray, AWTComponentInfo componentInfo) {
         final BufferedImage bi = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
         WritableRaster raster = bi.getRaster();
         raster.setDataElements(0, 0, width, height, dataArray);
@@ -631,8 +633,8 @@ public class RemoteAWTScreenshot {
         private VirtualMachine vm;
         private ClassType containerClass, componentClass;
         private Method getBounds, getComponents;
-        private String addAtStr;
-        private Stack addAt;
+        @NullAllowed private String addAtStr;
+        @NullAllowed private Stack addAt;
         
         public AWTComponentInfo(JPDAThreadImpl t, ObjectReference component) throws RetrievalException {
             this(t, component, Integer.MIN_VALUE, Integer.MIN_VALUE);
@@ -732,10 +734,11 @@ public class RemoteAWTScreenshot {
             init();
         }
         
-        private void setAddAt(String addAtStr) {
+        private void setAddAt(@NullAllowed String addAtStr) {
             this.addAtStr = addAtStr;
         }
 
+        @CheckForNull
         @Override
         public Stack getAddCallStack() {
             if (!FAST_SNAPSHOT_RETRIEVAL) {

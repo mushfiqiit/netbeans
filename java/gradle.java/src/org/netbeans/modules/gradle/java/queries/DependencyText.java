@@ -22,6 +22,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.project.dependency.Dependency;
 import org.netbeans.modules.project.dependency.DependencyResult;
 
@@ -38,11 +40,11 @@ public class DependencyText {
     /**
      * Container / target configuration name
      */
-    String configuration;
+    @NullAllowed String configuration;
     /**
      * Custom API call or "project" for project dependencies.
      */
-    String keyword;
+    @NullAllowed String keyword;
     boolean custom;
     /**
      * Starting position of this dependency. For {@link #single single=true}, the start
@@ -70,19 +72,20 @@ public class DependencyText {
      * GAV coordinates for dependency matching. In the future, the variable references may be
      * interpolated to their values.
      */
-    String group;
-    String name;
-    String version;
+    @NullAllowed String group;
+    @NullAllowed String name;
+    @NullAllowed String version;
     
-    Style style;
+    @NullAllowed Style style;
     
-    Container container;
+    @NullAllowed Container container;
 
-    public DependencyText(String container, int startPos) {
+    public DependencyText(@NullAllowed String container, int startPos) {
         this.configuration = container;
         this.startPos = startPos;
     }
     
+    @CheckForNull
     public String getProjectPath() {
         return KEYWORD_PROJECT.equals(keyword) ? contents : null;
     }
@@ -170,7 +173,7 @@ public class DependencyText {
         /**
          * Id of the part
          */
-        String partId;
+        @NullAllowed String partId;
         /**
          * Starting position. If the part is in form key: value, the first character of the key.
          */
@@ -178,7 +181,7 @@ public class DependencyText {
         /**
          * Part value, interpreted
          */
-        String value;
+        @NullAllowed String value;
         /**
          * Ending position, exclusive.
          */
@@ -215,14 +218,15 @@ public class DependencyText {
         /**
          * Container for all dependencies.
          */
-        private final DependencyText.Part container;
+        @NullAllowed private final DependencyText.Part container;
 
-        public Mapping(Map<Dependency, DependencyText> textMapping, Part container) {
+        public Mapping(Map<Dependency, DependencyText> textMapping, @NullAllowed Part container) {
             this.textMapping = textMapping;
             this.container = container;
         }
 
-        public DependencyText.Part getText(Dependency d, String part) {
+        @CheckForNull
+        public DependencyText.Part getText(@NullAllowed Dependency d, @NullAllowed String part) {
             if (d == null && DependencyResult.PART_CONTAINER.equals(part)) {
                 return container;
             }

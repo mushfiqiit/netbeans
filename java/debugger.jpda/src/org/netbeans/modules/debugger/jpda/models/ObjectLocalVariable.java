@@ -26,6 +26,8 @@ import com.sun.jdi.LocalVariable;
 import com.sun.jdi.ObjectReference;
 import com.sun.jdi.StackFrame;
 import com.sun.jdi.Value;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.jpda.CallStackFrame;
 import org.netbeans.api.debugger.jpda.InvalidExpressionException;
 import org.netbeans.api.debugger.jpda.JPDAThread;
@@ -52,14 +54,14 @@ class ObjectLocalVariable extends AbstractObjectVariable
     JPDAThread          thread;
     int                 depth;
     String              className;
-    String              genericSignature;
+    @NullAllowed String              genericSignature;
 
     ObjectLocalVariable (
         JPDADebuggerImpl debugger,
         ObjectReference value,
         String className,
         LocalVariable local,
-        String genericSignature,
+        @NullAllowed String genericSignature,
         CallStackFrameImpl frame
     ) {
         this(debugger, value, className, local, genericSignature,
@@ -67,6 +69,7 @@ class ObjectLocalVariable extends AbstractObjectVariable
              frame);
     }
 
+    @CheckForNull
     private static String getID(LocalVariable local) {
         try {
             return LocalVariableWrapper.name(local) + LocalVariableWrapper.hashCode(local) + "^";
@@ -82,9 +85,9 @@ class ObjectLocalVariable extends AbstractObjectVariable
         ObjectReference value,
         String className, 
         LocalVariable local, 
-        String genericSignature,
-        String id,
-        CallStackFrameImpl frame
+        @NullAllowed String genericSignature,
+        @NullAllowed String id,
+        @NullAllowed CallStackFrameImpl frame
     ) {
         super (debugger, 
             value, 
@@ -134,6 +137,7 @@ class ObjectLocalVariable extends AbstractObjectVariable
     *
     * @return string representation of type of this variable.
     */
+    @CheckForNull
     public String getDeclaredType () {
         try {
             return LocalVariableWrapper.typeName(local);
@@ -191,6 +195,7 @@ class ObjectLocalVariable extends AbstractObjectVariable
         this.depth = frame.getFrameDepth();
     }
 
+    @CheckForNull
     public String toString () {
         try {
             return "ObjectLocalVariable " + LocalVariableWrapper.name(local);

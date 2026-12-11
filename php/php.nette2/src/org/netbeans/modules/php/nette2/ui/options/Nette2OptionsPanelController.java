@@ -24,6 +24,7 @@ import java.io.File;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.api.util.FileUtils;
 import org.netbeans.modules.php.api.util.UiUtils;
 import org.netbeans.modules.php.nette2.options.Nette2Options;
@@ -99,6 +100,7 @@ public class Nette2OptionsPanelController extends OptionsPanelController impleme
         return true;
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "Nette2ValidationDirectory=Nette2 Directory",
         "# {0} - File in a root of Nette sources directory",
@@ -115,6 +117,7 @@ public class Nette2OptionsPanelController extends OptionsPanelController impleme
         return result;
     }
 
+    @CheckForNull
     @NbBundle.Messages("Nette2ValidationSandbox=Nette2 Sandbox")
     public static String validateSandbox(String sandbox) {
         return FileUtils.validateDirectory(Bundle.Nette2ValidationSandbox(), sandbox, false);

@@ -24,6 +24,8 @@ import java.io.StringReader;
 import javax.swing.text.Document;
 import javax.xml.parsers.SAXParser;
 import javax.xml.parsers.SAXParserFactory;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.TreePathHandle;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
@@ -61,6 +63,7 @@ public class NbWhereUsedRefactoringPlugin extends AbstractRefactoringPlugin {
         
     }
     
+    @CheckForNull
     public Problem fastCheckParameters() {
         return null;
     }
@@ -80,6 +83,7 @@ public class NbWhereUsedRefactoringPlugin extends AbstractRefactoringPlugin {
      * content.
      * @return Problems found or null (if no problems were identified)
      */
+    @CheckForNull
     public Problem prepare(RefactoringElementsBag refactoringElements) {
         if (semafor.get() != null) {
             return null;
@@ -133,6 +137,7 @@ public class NbWhereUsedRefactoringPlugin extends AbstractRefactoringPlugin {
                 attributeKey, section);
     }
 
+    @CheckForNull
     protected RefactoringElementImplementation createLayerRefactoring(String fqname,
             LayerHandle handle,
             FileObject layerFileObject,
@@ -141,6 +146,7 @@ public class NbWhereUsedRefactoringPlugin extends AbstractRefactoringPlugin {
         return fo != null ? new LayerWhereUsedRefactoringElement(fo, layerFileObject, layerAttribute) : null;
     }
     
+    @CheckForNull
     protected RefactoringElementImplementation createMethodLayerRefactoring(String method, String fqname,
             LayerHandle handle,
             FileObject layerFileObject,
@@ -149,6 +155,7 @@ public class NbWhereUsedRefactoringPlugin extends AbstractRefactoringPlugin {
         return fo != null ? new LayerWhereUsedRefactoringElement(fo, layerFileObject, layerAttribute) : null;
     }
     
+    @CheckForNull
     protected RefactoringElementImplementation createConstructorLayerRefactoring(String constructor, String fqname,
             LayerHandle handle,
             FileObject layerFileObject,
@@ -160,7 +167,7 @@ public class NbWhereUsedRefactoringPlugin extends AbstractRefactoringPlugin {
     public final class LayerWhereUsedRefactoringElement extends AbstractRefactoringElement {
         private String attr;
         private String path;
-        private String attrValue;
+        @NullAllowed private String attrValue;
         public LayerWhereUsedRefactoringElement(FileObject fo, FileObject layerFo, String attribute) {
             super(fo);
             attr = attribute;
@@ -302,7 +309,7 @@ public class NbWhereUsedRefactoringPlugin extends AbstractRefactoringPlugin {
     public final class ManifestWhereUsedRefactoringElement extends AbstractRefactoringElement {
         
         private String attrName;
-        private String sectionName = null;
+        @NullAllowed private String sectionName = null;
         public ManifestWhereUsedRefactoringElement(String name, FileObject parentFile, String attributeName) {
             super(parentFile);
             this.name = name;

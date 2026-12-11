@@ -28,6 +28,7 @@ import java.util.List;
 import java.util.Set;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.queries.VisibilityQuery;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.api.util.FileUtils;
@@ -48,7 +49,7 @@ public final class ConfigurationFiles extends FileChangeAdapter implements Impor
     private final ChangeSupport changeSupport = new ChangeSupport(this);
 
     // @GuardedBy("this")
-    private FileObject sourceDirectory = null;
+    @NullAllowed private FileObject sourceDirectory = null;
 
 
     static {

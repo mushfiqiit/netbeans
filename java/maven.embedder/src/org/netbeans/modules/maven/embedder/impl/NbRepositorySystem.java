@@ -45,6 +45,7 @@ import org.eclipse.aether.impl.VersionRangeResolver;
 import org.eclipse.aether.impl.VersionResolver;
 import org.eclipse.aether.spi.artifact.decorator.ArtifactDecoratorFactory;
 import org.eclipse.aether.spi.synccontext.SyncContextFactory;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * another piece of experimental code meant to replace the dependency-tree codebase
@@ -92,6 +93,7 @@ public class NbRepositorySystem extends DefaultRepositorySystem {
         return res;
     }
 
+    @CheckForNull
     public static DependencyNode getNonResolvedNode(DependencyNode node) {
         return (DependencyNode) node.getData().get("NB_TEST");
     }
@@ -112,6 +114,7 @@ public class NbRepositorySystem extends DefaultRepositorySystem {
             return session;
         }
 
+        @CheckForNull
         @Override
         public Object get(Object key) {
             return map.get(key);

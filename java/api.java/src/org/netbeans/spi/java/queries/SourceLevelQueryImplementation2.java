@@ -54,6 +54,7 @@ public interface SourceLevelQueryImplementation2 {
      * @return source level of the Java file encapsulated as {@link Result}, or
      *    null if the file is not handled by this provider.
      */
+    @CheckForNull
     Result getSourceLevel(FileObject javaFile);
 
     /**

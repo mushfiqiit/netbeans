@@ -36,6 +36,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.prefs.BackingStoreException;
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.*;
 import org.netbeans.api.autoupdate.UpdateUnitProvider.CATEGORY;
 import org.netbeans.api.progress.ProgressHandle;
@@ -86,6 +88,7 @@ public final class UpdateUnitProviderImpl {
         return getUpdateProvider ().getName ();
     }
     
+    @CheckForNull
     public String getDescription () {
         return getUpdateProvider ().getDescription ();
     }
@@ -108,6 +111,7 @@ public final class UpdateUnitProviderImpl {
         return ProviderCategory.forValue(CATEGORY.COMMUNITY).getDisplayName();
     }
 
+    @CheckForNull
     public String getContentDescription() {
         UpdateProvider up = getUpdateProvider();
         if (up instanceof AutoupdateCatalogProvider) {
@@ -156,7 +160,7 @@ public final class UpdateUnitProviderImpl {
      * @return true if refresh succeed
      * @throws java.io.IOException when any network problem is encountered
      */
-    public boolean refresh (ProgressHandle handle, boolean force) throws IOException {
+    public boolean refresh (@NullAllowed ProgressHandle handle, boolean force) throws IOException {
         boolean res = false;
         if (handle != null) {
             handle.progress (NbBundle.getMessage (UpdateUnitProviderImpl.class, "UpdateUnitProviderImpl_FormatCheckingForUpdates", getDisplayName ()));
@@ -306,7 +310,7 @@ public final class UpdateUnitProviderImpl {
         return unitProviders;
     }
     
-    public static void refreshProviders (ProgressHandle handle, boolean force) throws IOException {
+    public static void refreshProviders (@NullAllowed ProgressHandle handle, boolean force) throws IOException {
         List<UpdateUnitProvider> providers = getUpdateUnitProviders (true);
         for (UpdateUnitProvider p : providers) {
             p.refresh (handle, force);
@@ -339,7 +343,7 @@ public final class UpdateUnitProviderImpl {
         return NbPreferences.root ().node ("/org/netbeans/modules/autoupdate"); // NOI18N
     }    
     
-    /*private because tests*/ static UpdateProvider loadProvider (String codeName) {
+    /*private because tests*/ @CheckForNull static UpdateProvider loadProvider (String codeName) {
         try {
             if(getPreferences ().nodeExists(codeName + REMOVED_MASK)) {
                 return null;
@@ -426,6 +430,7 @@ public final class UpdateUnitProviderImpl {
         }
     }
     
+    @CheckForNull
     private static URL loadUrl (UpdateProvider p) {
         Preferences providerPreferences = getPreferences ().node (p.getName ());
         assert providerPreferences != null : "Preferences node " + p.getName () + " found.";

@@ -19,6 +19,8 @@
 package org.netbeans.modules.php.dbgp.packets;
 
 import java.util.Locale;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.dbgp.breakpoints.AbstractBreakpoint;
 
 /**
@@ -34,18 +36,18 @@ public class BrkpntSetCommand extends DbgpCommand {
     private static final String TEMP_ARG = "-r "; // NOI18N
     private static final String FUNC_ARG = "-m "; // NOI18N
     private static final String EXCEPTION_ARG = "-x "; // NOI18N
-    private String myFunction;
+    @NullAllowed private String myFunction;
     private Types myType;
-    private String myFile;
-    private String myException;
+    @NullAllowed private String myFile;
+    @NullAllowed private String myException;
     private State myState;
     private int myLineNumber;
-    private String myExpression;
+    @NullAllowed private String myExpression;
     private boolean isTemporary;
     private int myHitCount;
     private int myHitValue;
-    private String myHitCondition;
-    private AbstractBreakpoint myBrkpnt;
+    @NullAllowed private String myHitCondition;
+    @NullAllowed private AbstractBreakpoint myBrkpnt;
 
     public enum Types {
         LINE, // at the time of writing ( protocol version 2.0.0 ) this command is supported
@@ -71,6 +73,7 @@ public class BrkpntSetCommand extends DbgpCommand {
             return super.toString().toLowerCase(Locale.US);
         }
 
+        @CheckForNull
         public static State forString(String str) {
             State[] states = State.values();
             for (State state : states) {
@@ -104,6 +107,7 @@ public class BrkpntSetCommand extends DbgpCommand {
         myBrkpnt = breakpoint;
     }
 
+    @CheckForNull
     public AbstractBreakpoint getBreakpoint() {
         return myBrkpnt;
     }
@@ -132,7 +136,7 @@ public class BrkpntSetCommand extends DbgpCommand {
         myLineNumber = line;
     }
 
-    public void setExpression(String expression) {
+    public void setExpression(@NullAllowed String expression) {
         myExpression = expression;
     }
 
@@ -152,6 +156,7 @@ public class BrkpntSetCommand extends DbgpCommand {
         myHitCondition = condition;
     }
 
+    @CheckForNull
     @Override
     protected String getData() {
         return myExpression;

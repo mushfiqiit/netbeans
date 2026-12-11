@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.java.hints.declarative;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.spi.java.classpath.ClassPathProvider;
 import org.openide.filesystems.FileObject;
@@ -31,6 +32,7 @@ import org.openide.util.lookup.ServiceProvider;
 @ServiceProvider(service=ClassPathProvider.class, position=50)
 public class ClassPathProviderImpl implements ClassPathProvider {
 
+    @CheckForNull
     @Override
     public ClassPath findClassPath(FileObject file, String type) {
         if ("hint".equals(file.getExt())) {

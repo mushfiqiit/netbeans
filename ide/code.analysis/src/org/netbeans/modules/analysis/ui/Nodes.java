@@ -37,6 +37,8 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.analysis.AnalysisResult;
@@ -208,6 +210,7 @@ public class Nodes {
     }
 
     private static interface AttributeRetriever<A> {
+        @CheckForNull
         public A getAttribute(AnalyzerFactory a, ErrorDescription ed);
     }
 
@@ -218,6 +221,7 @@ public class Nodes {
     };
 
     private static final AttributeRetriever<String> BY_ID = new AttributeRetriever<String>() {
+        @CheckForNull
         @Override public String getAttribute(AnalyzerFactory a, ErrorDescription ed) {
             return ed.getId();
         }
@@ -243,6 +247,7 @@ public class Nodes {
         }
     }
 
+    @CheckForNull
     private static WarningDescription findWarningDescription(Map<AnalyzerFactory, Map<String, WarningDescription>> analyzerId2Description, AnalyzerFactory a, String id) {
         Map<String, WarningDescription> warnings = analyzerId2Description.get(a);
         
@@ -419,6 +424,7 @@ public class Nodes {
         return fileNodes;
     }
     
+    @CheckForNull
     private static Node locateChild(Node parent, LogicalViewProvider lvp, FileObject file) {
         if (lvp != null) {
             return lvp.findPath(parent, file);
@@ -450,7 +456,7 @@ public class Nodes {
             return new Action[0];
         }
 
-        private String displayName;
+        @NullAllowed private String displayName;
 
         @Override
         public String getDisplayName() {
@@ -460,7 +466,7 @@ public class Nodes {
             return displayName;
         }
 
-        private String htmlDisplayName;
+        @NullAllowed private String htmlDisplayName;
         
         @Override
         public String getHtmlDisplayName() {
@@ -627,6 +633,7 @@ public class Nodes {
 
         public ErrorDescriptionNode(AnalyzerFactory provider, final ErrorDescription ed) {
             super(Children.LEAF, Lookups.fixed(ed, new OpenErrorDescription(provider, ed), new DescriptionReader() {
+                @CheckForNull
                 @Override public CharSequence getDescription() {
                     return ed.getDetails();
                 }

@@ -38,6 +38,7 @@ import org.eclipse.lsp4j.UnregistrationParams;
 import org.eclipse.lsp4j.WorkDoneProgressCreateParams;
 import org.eclipse.lsp4j.WorkspaceFolder;
 import org.eclipse.lsp4j.jsonrpc.messages.Either;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.lsp.server.Utils;
 import org.netbeans.modules.java.lsp.server.input.QuickPickItem;
 import org.netbeans.modules.java.lsp.server.input.ShowQuickPickParams;
@@ -62,7 +63,7 @@ class NbCodeClientWrapper implements NbCodeLanguageClient {
         this.confManager = new ClientConfigurationManager(this);
     }
 
-    public void setClientCaps(NbCodeClientCapabilities clientCaps) {
+    public void setClientCaps(@NullAllowed NbCodeClientCapabilities clientCaps) {
         if (clientCaps != null) {
             this.clientCaps = clientCaps;
         }

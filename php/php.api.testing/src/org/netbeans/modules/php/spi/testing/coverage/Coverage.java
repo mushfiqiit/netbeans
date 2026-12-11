@@ -19,6 +19,7 @@
 package org.netbeans.modules.php.spi.testing.coverage;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * Interface representing code coverage.
@@ -46,6 +47,7 @@ public interface Coverage {
          * Get file metrics.
          * @return file metrics
          */
+        @CheckForNull
         FileMetrics getMetrics();
 
         /**

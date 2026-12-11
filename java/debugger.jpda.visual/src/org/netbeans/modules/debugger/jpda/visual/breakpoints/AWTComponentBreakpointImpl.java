@@ -30,6 +30,8 @@ import com.sun.jdi.ThreadReference;
 import com.sun.jdi.Value;
 import java.awt.event.HierarchyEvent;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.jpda.FieldBreakpoint;
 import org.netbeans.api.debugger.jpda.JPDADebugger;
@@ -146,8 +148,9 @@ public class AWTComponentBreakpointImpl extends BaseComponentBreakpointImpl {
         }
     }
     
+    @CheckForNull
     public static ObjectReference getComponentOfParentChanged(JPDABreakpointEvent event,
-                                                              ObjectReference[] parentPtr) {
+                                                              @NullAllowed ObjectReference[] parentPtr) {
         ThreadReference tr = ((JPDAThreadImpl) event.getThread()).getThreadReference();
         try {
             StackFrame frame = ThreadReferenceWrapper.frame(tr, 0);
@@ -199,6 +202,7 @@ public class AWTComponentBreakpointImpl extends BaseComponentBreakpointImpl {
         
     }
 
+    @CheckForNull
     private String findClassWithMethod(ObjectReference value, String name, String signature) {
         try {
             ReferenceType referenceType = ObjectReferenceWrapper.referenceType(value);

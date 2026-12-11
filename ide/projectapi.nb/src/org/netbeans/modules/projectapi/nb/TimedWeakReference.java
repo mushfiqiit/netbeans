@@ -25,6 +25,8 @@ package org.netbeans.modules.projectapi.nb;
 //     removed map key functionality
 
 import java.lang.ref.WeakReference;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.BaseUtilities;
 import org.openide.util.RequestProcessor;
 
@@ -54,7 +56,7 @@ public final class TimedWeakReference<T> extends WeakReference<T> implements Run
     
     private RequestProcessor.Task task;
     
-    private T o;
+    @NullAllowed private T o;
     
     /** Time when the object was last time touched */
     private long touched;
@@ -84,6 +86,7 @@ public final class TimedWeakReference<T> extends WeakReference<T> implements Run
         }
     }
     
+    @CheckForNull
     public synchronized T get() {
         if (o == null) {
             o = super.get();

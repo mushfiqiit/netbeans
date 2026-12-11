@@ -22,6 +22,8 @@ package org.netbeans.modules.refactoring.spi.impl;
 import java.text.MessageFormat;
 import java.util.ResourceBundle;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
 import org.netbeans.modules.refactoring.api.Problem;
 import org.netbeans.modules.refactoring.api.SafeDeleteRefactoring;
@@ -41,9 +43,9 @@ public class SafeDeleteUI<T> implements RefactoringUI{
     
     private final SafeDeleteRefactoring refactoring;
     
-    private SafeDeletePanel panel;
+    @NullAllowed private SafeDeletePanel panel;
     
-    private ResourceBundle bundle;
+    @NullAllowed private ResourceBundle bundle;
     
     /**
      * Creates a new instance of SafeDeleteUI
@@ -61,6 +63,7 @@ public class SafeDeleteUI<T> implements RefactoringUI{
      * @return Returns the result of fastCheckParameters of the
      * underlying refactoring
      */
+    @CheckForNull
     @Override
     public org.netbeans.modules.refactoring.api.Problem checkParameters() {
         return refactoring.fastCheckParameters();
@@ -110,6 +113,7 @@ public class SafeDeleteUI<T> implements RefactoringUI{
         return false;
     }
     
+    @CheckForNull
     @Override
     public Problem setParameters() {
         return refactoring.checkParameters();

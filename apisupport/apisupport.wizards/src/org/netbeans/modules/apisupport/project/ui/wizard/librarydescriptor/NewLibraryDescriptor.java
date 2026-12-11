@@ -23,6 +23,8 @@ import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.libraries.Library;
 import org.netbeans.api.templates.TemplateRegistration;
 import org.netbeans.modules.apisupport.project.api.LayerHandle;
@@ -42,7 +44,7 @@ import org.openide.filesystems.FileSystem;
 @TemplateRegistration(folder = UIUtil.TEMPLATE_FOLDER, position = 1100, displayName = "#Templates/NetBeansModuleDevelopment/emptyLibraryDescriptor", iconBase = UIUtil.LIBRARIES_ICON, description = "emptyLibraryDescriptor.html", category = UIUtil.TEMPLATE_CATEGORY)
 public final class NewLibraryDescriptor extends BasicWizardIterator {
     
-    NewLibraryDescriptor.DataModel data;
+    @NullAllowed NewLibraryDescriptor.DataModel data;
     
     public Set instantiate() throws IOException {
         CreatedModifiedFiles cmf = data.getCreatedModifiedFiles();
@@ -65,9 +67,9 @@ public final class NewLibraryDescriptor extends BasicWizardIterator {
     
     static final class DataModel extends BasicWizardIterator.BasicDataModel {
         
-        private Library library;
+        @NullAllowed private Library library;
         private String libraryName;
-        private String libraryDisplayName;
+        @NullAllowed private String libraryDisplayName;
         
         private CreatedModifiedFiles files;
         
@@ -80,7 +82,7 @@ public final class NewLibraryDescriptor extends BasicWizardIterator {
             return library;
         }
         
-        public void setLibrary(Library library) {
+        public void setLibrary(@NullAllowed Library library) {
             this.library = library;
         }
         
@@ -120,11 +122,12 @@ public final class NewLibraryDescriptor extends BasicWizardIterator {
             return true;
         }
         
+        @CheckForNull
         public String getLibraryDisplayName() {
             return libraryDisplayName;
         }
         
-        public void setLibraryDisplayName(String libraryDisplayName) {
+        public void setLibraryDisplayName(@NullAllowed String libraryDisplayName) {
             this.libraryDisplayName = libraryDisplayName;
         }
         

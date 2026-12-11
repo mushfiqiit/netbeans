@@ -30,6 +30,7 @@ import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerManager;
@@ -73,7 +74,7 @@ implements PropertyChangeListener, DebuggerManagerListener {
     private SourceRootsCache        sourceRootsCache;
     private boolean                 started = false;
     private Session                 session;
-    private BreakpointsReader       breakpointsReader;
+    @NullAllowed private BreakpointsReader       breakpointsReader;
 
 
     public BreakpointsEngineListener (ContextProvider lookupProvider) {

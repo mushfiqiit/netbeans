@@ -42,6 +42,7 @@ import javax.swing.JFileChooser;
 import javax.swing.JList;
 import javax.swing.filechooser.FileFilter;
 import javax.swing.plaf.UIResource;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.java.platform.JavaPlatformManager;
 import org.netbeans.api.java.platform.PlatformsCustomizer;
@@ -68,7 +69,7 @@ public class ClasspathPanel extends javax.swing.JPanel implements HelpCtx.Provid
     private static final Logger LOG = Logger.getLogger(ClasspathPanel.class.getName());
 
     private DefaultListModel<String> listModel;
-    private File lastChosenFile = null;
+    @NullAllowed private File lastChosenFile = null;
     private boolean isSeparateClasspath = true;
     private List<ProjectModel.CompilationUnitKey> compUnitsKeys;
     private boolean ignoreEvent;
@@ -655,7 +656,7 @@ public class ClasspathPanel extends javax.swing.JPanel implements HelpCtx.Provid
     }
 
     /** Reads "compile" mode classpath and updates panel's list box.*/
-    private void updateJListClassPath(List<JavaProjectGenerator.JavaCompilationUnit.CP> cps) {
+    private void updateJListClassPath(@NullAllowed List<JavaProjectGenerator.JavaCompilationUnit.CP> cps) {
         listModel.removeAllElements();
         if (cps == null) {
             return;

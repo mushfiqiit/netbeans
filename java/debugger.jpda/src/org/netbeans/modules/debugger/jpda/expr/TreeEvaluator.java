@@ -47,6 +47,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.jpda.InvalidExpressionException;
 import org.netbeans.api.debugger.jpda.ObjectVariable;
 
@@ -85,12 +87,12 @@ public class TreeEvaluator {
 
     private final JavaExpression expression;
     private final EvaluationContext evaluationContext;
-    private final CompilationInfoHolder ciHolder;
+    @NullAllowed private final CompilationInfoHolder ciHolder;
 
     private static final Logger loggerMethod = Logger.getLogger("org.netbeans.modules.debugger.jpda.invokeMethod"); // NOI18N
 
     TreeEvaluator(JavaExpression expression, EvaluationContext context,
-                  CompilationInfoHolder ciHolder) {
+                  @NullAllowed CompilationInfoHolder ciHolder) {
         this.expression = expression;
         this.evaluationContext = context;
         this.ciHolder = ciHolder;
@@ -269,7 +271,7 @@ public class TreeEvaluator {
         ThreadReference evaluationThread,
         List<Value> args,
         JPDADebuggerImpl debugger,
-        InvocationExceptionTranslated existingInvocationException
+        @NullAllowed InvocationExceptionTranslated existingInvocationException
      ) throws InvalidExpressionException {
         return invokeVirtual(objectReference, null, method, evaluationThread, args, debugger, existingInvocationException);
     }
@@ -285,24 +287,24 @@ public class TreeEvaluator {
     }
 
     public static Value invokeVirtual (
-        ClassType classType,
+        @NullAllowed ClassType classType,
         Method method,
         ThreadReference evaluationThread,
         List<Value> args,
         JPDADebuggerImpl debugger,
-        InvocationExceptionTranslated existingInvocationException
+        @NullAllowed InvocationExceptionTranslated existingInvocationException
      ) throws InvalidExpressionException {
         return invokeVirtual(null, classType, method, evaluationThread, args, debugger, existingInvocationException);
     }
 
     private static Value invokeVirtual (
-        ObjectReference objectReference,
-        ClassType classType,
+        @NullAllowed ObjectReference objectReference,
+        @NullAllowed ClassType classType,
         Method method,
         ThreadReference evaluationThread,
         List<Value> args,
         JPDADebuggerImpl debugger,
-        InvocationExceptionTranslated existingInvocationException
+        @NullAllowed InvocationExceptionTranslated existingInvocationException
      ) throws InvalidExpressionException {
 
         try {
@@ -395,6 +397,7 @@ public class TreeEvaluator {
         }
     }
 
+    @CheckForNull
     private ObjectVariable uploadClass(Pair<String, byte[]> namedClass) {
         if (!evaluationContext.canInvokeMethods()) {
             return null;

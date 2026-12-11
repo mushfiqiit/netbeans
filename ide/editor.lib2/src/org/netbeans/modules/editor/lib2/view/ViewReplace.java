@@ -21,6 +21,7 @@ package org.netbeans.modules.editor.lib2.view;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Information about views being replaced in a view.
@@ -47,7 +48,7 @@ final class ViewReplace<V extends EditorView, CV extends EditorView> {
         this.childViewCount = view.getViewCount();
     }
     
-    void add(CV childView) {
+    void add(@NullAllowed CV childView) {
         if (added == null) {
             added = new ArrayList<CV>();
         }

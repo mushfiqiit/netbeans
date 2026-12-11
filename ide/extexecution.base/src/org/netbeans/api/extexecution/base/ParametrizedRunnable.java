@@ -19,6 +19,8 @@
 
 package org.netbeans.api.extexecution.base;
 
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * The interface representing a runnable code accepting a parameter.
  *
@@ -32,5 +34,5 @@ public interface ParametrizedRunnable<T> {
      *
      * @param parameter the parameter
      */
-    void run(T parameter);
+    void run(@NullAllowed T parameter);
 }

@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.javascript.nodejs.util;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.javascript.nodejs.platform.NodeJsSupport;
 import org.netbeans.modules.javascript.nodejs.preferences.NodeJsPreferences;
@@ -25,7 +27,7 @@ import org.netbeans.modules.javascript.nodejs.preferences.NodeJsPreferences;
 public final class RunInfo {
 
     private final String startFile;
-    private final String startArgs;
+    @NullAllowed private final String startArgs;
 
 
     public RunInfo(Project project) {
@@ -43,6 +45,7 @@ public final class RunInfo {
         return startFile;
     }
 
+    @CheckForNull
     public String getStartArgs() {
         return startArgs;
     }

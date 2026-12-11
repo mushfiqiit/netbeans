@@ -20,6 +20,7 @@ package org.netbeans.modules.web.clientproject.ui.wizard;
 
 import java.awt.Component;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.clientproject.createprojectapi.CreateProjectUtils;
 import org.openide.WizardDescriptor;
 import org.openide.util.HelpCtx;
@@ -28,7 +29,7 @@ public class ToolsPanel implements WizardDescriptor.FinishablePanel<WizardDescri
 
     private final CreateProjectUtils.Tools tools;
     // @GuardedBy("EDT") - not possible, wizard support calls store() method in EDT as well as in a background thread
-    private volatile Tools panel;
+    @NullAllowed private volatile Tools panel;
 
 
     public ToolsPanel(CreateProjectUtils.Tools tools) {

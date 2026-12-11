@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.php.editor.index;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.ElementKind;
 import org.netbeans.modules.php.editor.PredefinedSymbols;
 
@@ -43,6 +44,7 @@ public class PredefinedSymbolElement extends PHPElement {
         return ElementKind.VARIABLE;
     }
 
+    @CheckForNull
     public String getDoc() {
         return PredefinedSymbols.getDocumentation(symbolName);
     }

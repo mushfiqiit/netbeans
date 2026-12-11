@@ -23,6 +23,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.ResourceBundle;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.awt.NotificationDisplayer.Category;
 import org.openide.util.Lookup;
 import org.openide.util.LookupEvent;
@@ -41,10 +42,10 @@ class NotificationCategoryFactory {
     static final String ATTR_DISPLAY_NAME_KEY = "diplayNameKey"; //NOI18N
     static final String ATTR_DESCRIPTION_KEY = "descriptionKey"; //NOI18N
     private static final String CATEGORY_LIST_PATH = "Notification/Category"; //NOI18N
-    private static NotificationCategoryFactory theInstance;
-    private Lookup.Result<Category> lookupRes;
-    private Map<String, Category> name2category;
-    private List<Category> categories;
+    @NullAllowed private static NotificationCategoryFactory theInstance;
+    @NullAllowed private Lookup.Result<Category> lookupRes;
+    @NullAllowed private Map<String, Category> name2category;
+    @NullAllowed private List<Category> categories;
 
     private NotificationCategoryFactory() {
     }
@@ -57,7 +58,7 @@ class NotificationCategoryFactory {
         return create(categoryName, bundleName, displayNameKey, descriptionKey);
     }
 
-    static Category create(String categoryName, String bundleName, String displayNameKey, String descriptionKey) {
+    static Category create(String categoryName, String bundleName, @NullAllowed String displayNameKey, @NullAllowed String descriptionKey) {
         ResourceBundle bundle = NbBundle.getBundle(bundleName);
         String displayName = bundle.getString(displayNameKey);
         String description = bundle.getString(descriptionKey);

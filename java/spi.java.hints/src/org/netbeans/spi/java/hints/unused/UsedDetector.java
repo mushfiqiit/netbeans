@@ -20,6 +20,7 @@ package org.netbeans.spi.java.hints.unused;
 
 import com.sun.source.util.TreePath;
 import javax.lang.model.element.Element;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 
 /**
@@ -52,6 +53,7 @@ public interface UsedDetector {
          * @return {@link UsedDetector} instance or null.
          * @since 1.56
          */
+        @CheckForNull
         UsedDetector create(CompilationInfo info);
     }
 }

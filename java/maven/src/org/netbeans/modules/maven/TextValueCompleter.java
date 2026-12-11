@@ -46,6 +46,7 @@ import javax.swing.event.CaretEvent;
 import javax.swing.event.CaretListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.NbBundle;
 
 /**
@@ -62,14 +63,14 @@ public class TextValueCompleter implements DocumentListener {
     private static final String ACTION_LISTUP = "listup"; //NOI18N
     private static final String ACTION_LISTPAGEUP = "listpageup"; //NOI18N
     private static final String ACTION_SHOWPOPUP = "showpopup"; //NOI18N
-    private Pattern pattern;
+    @NullAllowed private Pattern pattern;
     private Collection<String> completions;
     private JList completionList;
     private DefaultListModel<String> completionListModel;
     private JScrollPane listScroller;
-    private Popup popup;
+    @NullAllowed private Popup popup;
     private JTextField field;
-    private String separators;
+    @NullAllowed private String separators;
     private CaretListener caretListener;
     
     private boolean loading;

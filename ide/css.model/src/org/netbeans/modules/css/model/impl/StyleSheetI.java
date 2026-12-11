@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.css.model.impl;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.lib.api.Node;
 import org.netbeans.modules.css.model.api.Body;
 import org.netbeans.modules.css.model.api.CharSet;
@@ -32,9 +34,9 @@ import org.netbeans.modules.css.model.api.StyleSheet;
  */
 public class StyleSheetI extends ModelElement implements StyleSheet {
 
-    private CharSet charSet;
-    private Imports imports;
-    private Namespaces namespaces;
+    @NullAllowed private CharSet charSet;
+    @NullAllowed private Imports imports;
+    @NullAllowed private Namespaces namespaces;
     private Body body;
     
     private final ModelElementListener elementListener = new ModelElementListener.Adapter() {
@@ -79,6 +81,7 @@ public class StyleSheetI extends ModelElement implements StyleSheet {
         setElement(body);
     }
 
+    @CheckForNull
     @Override
     public CharSet getCharSet() {
         return charSet;
@@ -89,6 +92,7 @@ public class StyleSheetI extends ModelElement implements StyleSheet {
         setElement(charSet);
     }
 
+    @CheckForNull
     @Override
     public Imports getImports() {
         return imports;
@@ -99,6 +103,7 @@ public class StyleSheetI extends ModelElement implements StyleSheet {
         setElement(imports);
     }
 
+    @CheckForNull
     @Override
     public Namespaces getNamespaces() {
         return namespaces;

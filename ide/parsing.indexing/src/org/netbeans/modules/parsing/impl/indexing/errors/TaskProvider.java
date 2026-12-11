@@ -32,6 +32,7 @@ import java.util.WeakHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
@@ -57,10 +58,10 @@ public final class TaskProvider extends PushTaskScanner {
     
     private static final Logger LOG = Logger.getLogger(TaskProvider.class.getName());
     
-    private static TaskProvider INSTANCE;
+    @NullAllowed private static TaskProvider INSTANCE;
     
-    private TaskScanningScope scope;
-    private Callback callback;
+    @NullAllowed private TaskScanningScope scope;
+    @NullAllowed private Callback callback;
     
     public TaskProvider() {
         super( NbBundle.getBundle(TaskProvider.class).getString("LBL_ProviderName"),
@@ -106,7 +107,7 @@ public final class TaskProvider extends PushTaskScanner {
     }
 
     @Override
-    public synchronized void setScope(TaskScanningScope scope, Callback callback) {
+    public synchronized void setScope(@NullAllowed TaskScanningScope scope, @NullAllowed Callback callback) {
         //cancel all current operations:
         cancelAllCurrent();
         

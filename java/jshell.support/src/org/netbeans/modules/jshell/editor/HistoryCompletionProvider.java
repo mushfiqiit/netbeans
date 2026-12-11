@@ -30,6 +30,8 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 import jdk.jshell.Snippet;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.completion.Completion;
 import org.netbeans.api.editor.document.AtomicLockDocument;
 import org.netbeans.api.editor.document.LineDocument;
@@ -95,6 +97,7 @@ public class HistoryCompletionProvider implements CompletionProvider {
         }
     }
     
+    @CheckForNull
     static ShellSession checkInputSection(JTextComponent component) {
         Document doc = component.getDocument();
         ShellSession session = ShellSession.get(doc);
@@ -127,6 +130,7 @@ public class HistoryCompletionProvider implements CompletionProvider {
         return session;
     }
     
+    @CheckForNull
     @Override
     public CompletionTask createTask(int queryType, final JTextComponent component) {
         int a = isFirstJavaLine(component);
@@ -148,7 +152,7 @@ public class HistoryCompletionProvider implements CompletionProvider {
     }
     
     private static class T extends AsyncCompletionQuery {
-        private ConsoleContents contents;
+        @NullAllowed private ConsoleContents contents;
         private final ShellSession  session;
         private final ConsoleModel model;
         private final ConsoleSection input;

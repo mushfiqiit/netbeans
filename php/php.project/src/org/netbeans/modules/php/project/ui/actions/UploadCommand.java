@@ -23,6 +23,7 @@ import java.io.File;
 import java.util.Collections;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.modules.php.project.PhpProject;
 import org.netbeans.modules.php.project.ProjectPropertiesSupport;
@@ -82,7 +83,7 @@ public class UploadCommand extends RemoteCommand implements Displayable {
         uploadFiles(selectedFiles, (FileObject[]) null);
     }
 
-    public void uploadFiles(FileObject[] filesToUpload, FileObject[] preselectedFiles) {
+    public void uploadFiles(FileObject[] filesToUpload, @NullAllowed FileObject[] preselectedFiles) {
 
         FileObject sources = ProjectPropertiesSupport.getSourcesDirectory(getProject());
         assert sources != null;
@@ -98,7 +99,7 @@ public class UploadCommand extends RemoteCommand implements Displayable {
         upload(forUpload, sources, filesToUpload, remoteLog, remoteClient);
     }
 
-    private Set<TransferFile> prepareUpload(FileObject sources, FileObject[] filesToUpload, FileObject[] preselectedFiles, RemoteClient remoteClient) {
+    private Set<TransferFile> prepareUpload(FileObject sources, FileObject[] filesToUpload, @NullAllowed FileObject[] preselectedFiles, RemoteClient remoteClient) {
         Set<TransferFile> forUpload = Collections.emptySet();
         ProgressHandle progressHandle = ProgressHandle.createHandle(NbBundle.getMessage(UploadCommand.class, "MSG_UploadingFiles", getProject().getName()), remoteClient);
         try {

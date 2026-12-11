@@ -23,6 +23,7 @@ import java.util.logging.Logger;
 import javax.swing.text.Position;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Immutable info about a single caret used in caret API - see {@link EditorCaret}.
@@ -44,15 +45,15 @@ public final class CaretInfo {
     
     private final CaretItem caretItem;
 
-    private final Position dotPos;
+    @NullAllowed private final Position dotPos;
     
     private final Position.Bias dotBias;
 
-    private final Position markPos;
+    @NullAllowed private final Position markPos;
     
     private final Position.Bias markBias;
 
-    private final Point magicCaretPosition;
+    @NullAllowed private final Point magicCaretPosition;
 
     CaretInfo(CaretItem caretItem) {
         this.caretItem = caretItem;

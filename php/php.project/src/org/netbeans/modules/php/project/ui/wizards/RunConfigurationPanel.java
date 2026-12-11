@@ -32,6 +32,8 @@ import javax.swing.MutableComboBoxModel;
 import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.project.api.PhpOptions;
 import org.netbeans.modules.php.project.connections.ConfigManager;
 import org.netbeans.modules.php.project.connections.transfer.TransferFile;
@@ -101,17 +103,17 @@ public class RunConfigurationPanel implements WizardDescriptor.Panel<WizardDescr
     private final SourcesFolderProvider sourcesFolderProvider;
     private final NewPhpProjectWizardIterator.WizardType wizardType;
     private WizardDescriptor descriptor = null;
-    private PropertyChangeListener phpInterpreterListener;
+    @NullAllowed private PropertyChangeListener phpInterpreterListener;
 
     private ConfigManager configManager;
 
-    private RunConfigurationPanelVisual runConfigurationPanelVisual = null;
+    @NullAllowed private RunConfigurationPanelVisual runConfigurationPanelVisual = null;
     private RunAsLocalWeb runAsLocalWeb = null;
     private RunAsRemoteWeb runAsRemoteWeb = null;
     private RunAsScript runAsScript = null;
     private RunAsInternalServer runAsInternalServer = null;
     private String defaultLocalUrl = null;
-    private String originalProjectName = null;
+    @NullAllowed private String originalProjectName = null;
 
     private volatile boolean readingDocumentRoots = false;
     private volatile boolean canceled;
@@ -498,6 +500,7 @@ public class RunConfigurationPanel implements WizardDescriptor.Panel<WizardDescr
         return PhpProjectProperties.RunAsType.valueOf(runAs);
     }
 
+    @CheckForNull
     private String validateRunAsLocalWeb() {
         String error = RunConfigLocalValidator.validateNewProject(runAsLocalWeb.createRunConfig());
         if (error != null) {
@@ -510,18 +513,22 @@ public class RunConfigurationPanel implements WizardDescriptor.Panel<WizardDescr
         return null;
     }
 
+    @CheckForNull
     private String validateRunAsRemoteWeb() {
         return RunConfigRemoteValidator.validateNewProject(runAsRemoteWeb.createRunConfig());
     }
 
+    @CheckForNull
     private String validateRunAsScript() {
         return RunConfigScriptValidator.validateNewProject(runAsScript.createRunConfig());
     }
 
+    @CheckForNull
     private String validateRunAsInternalServer() {
         return RunConfigInternalValidator.validateNewProject(runAsInternalServer.createRunConfig());
     }
 
+    @CheckForNull
     private String validateServerLocation() {
         if (!runAsLocalWeb.isCopyFiles()) {
             return null;
@@ -550,6 +557,7 @@ public class RunConfigurationPanel implements WizardDescriptor.Panel<WizardDescr
     }
 
     // #131023
+    @CheckForNull
     private String validateSourcesAndCopyTarget() {
         LocalServer sources = (LocalServer) descriptor.getProperty(ConfigureProjectPanel.SOURCES_FOLDER);
         assert sources != null;
@@ -660,6 +668,7 @@ public class RunConfigurationPanel implements WizardDescriptor.Panel<WizardDescr
         return url;
     }
 
+    @CheckForNull
     private static String getUrlSuffix(String documentRoot, String srcRoot) {
         if (!documentRoot.endsWith(File.separator)) {
             documentRoot += File.separator;

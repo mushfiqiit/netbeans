@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.gradle.options;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.spi.GradleSettings;
 import java.awt.CardLayout;
 import java.awt.Component;
@@ -897,7 +898,7 @@ public class SettingsPanel extends javax.swing.JPanel {
         return dir != null ? dir : new File(System.getProperty("user.home"), ".gradle").getAbsolutePath(); //NOI18N
     }
     
-    private void selectRuntime(JavaRuntime selected) {
+    private void selectRuntime(@NullAllowed JavaRuntime selected) {
         ComboBoxModel<JavaRuntime> model = cbJavaRuntime.getModel();
         if (selected == null || selected.isBroken()) {
             model.setSelectedItem(selected);

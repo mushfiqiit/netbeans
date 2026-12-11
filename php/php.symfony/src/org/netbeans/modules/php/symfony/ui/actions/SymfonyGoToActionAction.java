@@ -20,6 +20,7 @@ package org.netbeans.modules.php.symfony.ui.actions;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.UiUtils;
 import org.netbeans.modules.php.api.editor.EditorSupport;
 import org.netbeans.modules.php.api.editor.PhpClass;
@@ -66,6 +67,7 @@ public final class SymfonyGoToActionAction extends GoToActionAction {
         return DEFAULT_OFFSET;
     }
 
+    @CheckForNull
     static String getActionMethodName(String filename) {
         Matcher matcher = ACTION_METHOD_NAME.matcher(filename);
         if (matcher.find()) {

@@ -30,6 +30,8 @@ import java.io.File;
 import java.util.prefs.Preferences;
 import javax.swing.JComponent;
 import javax.swing.filechooser.FileSystemView;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.project.ui.groups.Group;
 import org.openide.filesystems.FileUtil;
 import org.openide.util.Exceptions;
@@ -66,7 +68,7 @@ public class OpenProjectListSettings {
         return INSTANCE;
     }
     
-    protected final String putProperty(String key, String value) {
+    protected final String putProperty(String key, @NullAllowed String value) {
         String retval = getProperty(key);
         if (value != null) {
             getPreferences().put(key, value);
@@ -268,6 +270,7 @@ public class OpenProjectListSettings {
         getPreferences().putBoolean(TRUST_AND_PRIME, openSubprojects);
     }
 
+    @CheckForNull
     public URL getMainProjectURL() {
         String str = getProperty(MAIN_PROJECT_URL);
         if (str != null) {
@@ -280,10 +283,10 @@ public class OpenProjectListSettings {
         return null;
     }
     
-    public void setMainProjectURL( URL mainProjectURL ) {
+    public void setMainProjectURL( @NullAllowed URL mainProjectURL ) {
         setMainProjectURL(mainProjectURL != null ? mainProjectURL.toString() : null);
     }
-    public void setMainProjectURL(String mainProjectURL) {
+    public void setMainProjectURL(@NullAllowed String mainProjectURL) {
         putProperty(MAIN_PROJECT_URL, mainProjectURL);
     }
     

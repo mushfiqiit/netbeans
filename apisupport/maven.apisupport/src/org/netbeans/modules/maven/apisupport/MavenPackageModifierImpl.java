@@ -29,6 +29,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.java.api.common.ant.PackageModifierImplementation;
 import org.netbeans.modules.maven.api.NbMavenProject;
@@ -240,6 +241,7 @@ public class MavenPackageModifierImpl implements PackageModifierImplementation {
                         return toRet;
                     }
 
+                    @CheckForNull
                     private POMExtensibilityElement findPublicPackagesElement(PluginContainer bld) {
                         POMExtensibilityElement publicPackages = null;
                         Plugin plug = findNbmPlugin(bld);
@@ -261,6 +263,7 @@ public class MavenPackageModifierImpl implements PackageModifierImplementation {
                     }
                 }));
     }
+    @CheckForNull
     private Plugin findNbmPlugin(PluginContainer build) {
         // check old groupid of nbm maven plugin
         Plugin plugin = build.findPluginById("org.codehaus.mojo", "nbm-maven-plugin");

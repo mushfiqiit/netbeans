@@ -33,7 +33,9 @@ import java.util.function.Supplier;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.apache.maven.project.MavenProject;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.api.FileUtilities;
 import org.netbeans.modules.maven.NbMavenProjectImpl;
 import org.netbeans.modules.maven.api.classpath.ProjectSourcesClassPathProvider;
@@ -99,8 +101,8 @@ public final class ClassPathProviderImpl implements ClassPathProvider, ActiveJ2S
     
     private final ClassPath[] cache = new ClassPath[26];
     
-    private BootClassPathImpl bcpImpl;
-    private EndorsedClassPathImpl ecpImpl;
+    @NullAllowed private BootClassPathImpl bcpImpl;
+    @NullAllowed private EndorsedClassPathImpl ecpImpl;
     
     public ClassPathProviderImpl(@NonNull Project proj) {
         this.proj = proj;
@@ -154,6 +156,7 @@ public final class ClassPathProviderImpl implements ClassPathProvider, ActiveJ2S
         return null;
     }
     
+    @CheckForNull
     @Override public ClassPath findClassPath(FileObject file, String type) {
         assert file != null;
         if(file == null) {            
@@ -467,7 +470,7 @@ public final class ClassPathProviderImpl implements ClassPathProvider, ActiveJ2S
         return ClassPathFactory.createClassPath(new PlatformModulesPathImpl(getNBMavenProject()));
     }
     
-    private ClassPath createModuleInfoBasedPath(ClassPath base, ClassPath sourceRoots, ClassPath systemModules, ClassPath userModules, ClassPath legacyClassPath, Function<URL,Boolean> filter) {
+    private ClassPath createModuleInfoBasedPath(ClassPath base, ClassPath sourceRoots, ClassPath systemModules, ClassPath userModules, @NullAllowed ClassPath legacyClassPath, @NullAllowed Function<URL,Boolean> filter) {
         return ClassPathFactory.createClassPath(ClassPathSupportFactory.createModuleInfoBasedPath(base, sourceRoots, systemModules, userModules, legacyClassPath, filter));
     }
     
@@ -693,7 +696,7 @@ public final class ClassPathProviderImpl implements ClassPathProvider, ActiveJ2S
         protected final PropertyChangeSupport support = new PropertyChangeSupport(this);
         
         protected final NbMavenProjectImpl proj;
-        protected ClassPath active = null;
+        @NullAllowed protected ClassPath active = null;
         
         public ClassPathSelector(NbMavenProjectImpl proj) {
             this.proj = proj;   

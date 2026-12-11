@@ -20,6 +20,7 @@
 package org.netbeans.modules.j2ee.persistenceapi.metadata.orm.annotation;
 
 import javax.lang.model.element.AnnotationMirror;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.j2ee.metadata.model.api.support.annotation.AnnotationModelHelper;
 import org.netbeans.modules.j2ee.metadata.model.api.support.annotation.parser.AnnotationParser;
 import org.netbeans.modules.j2ee.metadata.model.api.support.annotation.parser.ParseResult;
@@ -29,7 +30,7 @@ public class ColumnImpl implements Column {
 
     private final ParseResult parseResult;
 
-    public ColumnImpl(AnnotationModelHelper helper, AnnotationMirror annotation, String defaultName) {
+    public ColumnImpl(AnnotationModelHelper helper, @NullAllowed AnnotationMirror annotation, String defaultName) {
         AnnotationParser parser = AnnotationParser.create(helper);
         parser.expectString("name", parser.defaultValue(defaultName)); // NOI18N
         parser.expectPrimitive("length", Integer.class, parser.defaultValue(255));  // NOI18N

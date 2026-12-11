@@ -29,6 +29,8 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.DocumentFilter;
 import javax.swing.text.PlainDocument;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Text-field that validates whether its text is a valid class name (may be
@@ -90,11 +92,11 @@ public final class ClassNameTextField extends JTextField {
     /** */
     private boolean externalStatusValid = false;
     /** */
-    private ChangeListener changeListener;
+    @NullAllowed private ChangeListener changeListener;
     /** */
-    private ChangeEvent changeEvent;
+    @NullAllowed private ChangeEvent changeEvent;
     /** */
-    private String defaultText;
+    @NullAllowed private String defaultText;
 
     /**
      * Creates an empty text-field.
@@ -111,7 +113,7 @@ public final class ClassNameTextField extends JTextField {
      *               (for empty text, use <code>&quot;&quot;</code>
      *               or <code>null</code>)
      */
-    public ClassNameTextField(String text) {
+    public ClassNameTextField(@NullAllowed String text) {
         super(text == null ? "" : text);                                //NOI18N
         setupDocumentListener();
     }
@@ -448,6 +450,7 @@ public final class ClassNameTextField extends JTextField {
             }
         }
 
+        @CheckForNull
         private String removeSpaces(String str) {
             int length = str.length();
             if (length == 0) {

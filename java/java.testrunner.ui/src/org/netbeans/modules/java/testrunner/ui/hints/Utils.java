@@ -26,6 +26,8 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.queries.UnitTestForSourceQuery;
 import org.netbeans.api.java.source.CompilationInfo;
@@ -43,7 +45,7 @@ public class Utils {
 
     private static final String TEST_CLASS_SUFFIX = "Test"; //NOI18N
     private static List<String> testingFrameworks;
-    private static Object[] locations;
+    @NullAllowed private static Object[] locations;
 
     public static String getLocationText(Object location) {
 	String text = location instanceof SourceGroup
@@ -54,7 +56,8 @@ public class Utils {
 	return text;
     }
 
-    public static Map<Object, List<String>> getValidCombinations(CompilationInfo info, String methodName) {
+    @CheckForNull
+    public static Map<Object, List<String>> getValidCombinations(CompilationInfo info, @NullAllowed String methodName) {
 	populateTestingFrameworks();
 	if(testingFrameworks.isEmpty()) {
 	    return null;

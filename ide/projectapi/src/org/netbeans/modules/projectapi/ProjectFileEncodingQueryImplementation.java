@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.nio.charset.Charset;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
@@ -39,6 +40,7 @@ public class ProjectFileEncodingQueryImplementation extends FileEncodingQueryImp
 
     public ProjectFileEncodingQueryImplementation() {}
 
+    @CheckForNull
     public Charset getEncoding(FileObject file) {
         if (isSystemFS(file)) {
             LOG.log(Level.FINER, "{0}: on system filesystem", file);    //NOI18N

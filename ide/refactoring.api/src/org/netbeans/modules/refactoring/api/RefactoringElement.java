@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.refactoring.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.modules.refactoring.spi.FiltersManager;
 import org.netbeans.modules.refactoring.spi.FiltersManager.Filterable;
@@ -107,6 +108,7 @@ public final class RefactoringElement {
     /** Returns position bounds of the text to be affected by this refactoring element.
      * @return position bounds
      */
+    @CheckForNull
     public PositionBounds getPosition() {
         return impl.getPosition();
     }

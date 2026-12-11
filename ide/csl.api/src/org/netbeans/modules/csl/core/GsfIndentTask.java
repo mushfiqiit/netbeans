@@ -21,6 +21,8 @@ package org.netbeans.modules.csl.core;
 import java.util.List;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.modules.csl.api.Formatter;
 import org.netbeans.modules.editor.indent.spi.Context;
@@ -30,7 +32,7 @@ import org.netbeans.modules.editor.indent.spi.IndentTask;
 public class GsfIndentTask implements IndentTask {
 
     private Context context;
-    private Formatter formatter;
+    @NullAllowed private Formatter formatter;
     
     GsfIndentTask(Context context) {
         this.context = context;
@@ -65,6 +67,7 @@ public class GsfIndentTask implements IndentTask {
         return null;
     }
 
+    @CheckForNull
     private synchronized Formatter getFormatter() {
         if(formatter == null) {
             // XXX: Carefull here, generally context.mimePath() != mimeType. This

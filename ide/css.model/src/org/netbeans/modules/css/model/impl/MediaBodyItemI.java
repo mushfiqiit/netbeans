@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.css.model.impl;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.lib.api.Node;
 import org.netbeans.modules.css.model.api.Model;
 import org.netbeans.modules.css.model.api.Page;
@@ -28,8 +30,8 @@ import org.netbeans.modules.css.model.api.Rule;
  */
 public class MediaBodyItemI extends ModelElement implements MediaBodyItem {
 
-    private Page page;
-    private Rule rule;
+    @NullAllowed private Page page;
+    @NullAllowed private Rule rule;
 
     private final ModelElementListener elementListener = new ModelElementListener.Adapter() {
 
@@ -57,11 +59,13 @@ public class MediaBodyItemI extends ModelElement implements MediaBodyItem {
         initChildrenElements();
     }
 
+    @CheckForNull
     @Override
     public Rule getRule() {
         return rule;
     }
 
+    @CheckForNull
     @Override
     public Page getPage() {
         return page;

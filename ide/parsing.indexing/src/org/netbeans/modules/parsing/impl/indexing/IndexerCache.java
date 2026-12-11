@@ -100,14 +100,14 @@ public abstract class IndexerCache <T extends SourceIndexerFactory> {
         return instanceEIF;
     }
 
-    public Collection<? extends IndexerInfo<T>> getIndexers(Set<IndexerInfo<T>> changedIndexers) {
+    public Collection<? extends IndexerInfo<T>> getIndexers(@NullAllowed Set<IndexerInfo<T>> changedIndexers) {
         final Object [] data = getData(changedIndexers, false);
         @SuppressWarnings("unchecked")
         List<IndexerInfo<T>> infos = (List<IndexerInfo<T>>) data[2];
         return infos;
     }
 
-    public Map<String, Collection<IndexerInfo<T>>> getIndexersMap(Set<IndexerInfo<T>> changedIndexers) {
+    public Map<String, Collection<IndexerInfo<T>>> getIndexersMap(@NullAllowed Set<IndexerInfo<T>> changedIndexers) {
         final Object [] data = getData(changedIndexers, false);
         @SuppressWarnings("unchecked")
         Map<String, Collection<IndexerInfo<T>>> infosMap = (Map<String, Collection<IndexerInfo<T>>>) data[1];
@@ -347,8 +347,8 @@ public abstract class IndexerCache <T extends SourceIndexerFactory> {
         "text/x-php5", //NOI18N
     });
 
-    private static IndexerCache<CustomIndexerFactory> instanceCIF = null;
-    private static IndexerCache<EmbeddingIndexerFactory> instanceEIF = null;
+    @NullAllowed private static IndexerCache<CustomIndexerFactory> instanceCIF = null;
+    @NullAllowed private static IndexerCache<EmbeddingIndexerFactory> instanceEIF = null;
 
     private final Comparator<IndexerInfo<T>> IIC = new Comparator<IndexerInfo<T>>() {
         @Override
@@ -369,9 +369,9 @@ public abstract class IndexerCache <T extends SourceIndexerFactory> {
     private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
 
     private boolean firstGetData = true;
-    private Map<String, Set<IndexerInfo<T>>> infosByName = null;
-    private Map<String, Collection<IndexerInfo<T>>> infosByMimeType = null;
-    private List<IndexerInfo<T>> orderedInfos = null;
+    @NullAllowed private Map<String, Set<IndexerInfo<T>>> infosByName = null;
+    @NullAllowed private Map<String, Collection<IndexerInfo<T>>> infosByMimeType = null;
+    @NullAllowed private List<IndexerInfo<T>> orderedInfos = null;
 
     private IndexerCache(Class<T> type) {
         this.type = type;
@@ -885,6 +885,7 @@ public abstract class IndexerCache <T extends SourceIndexerFactory> {
             return 0;
         }
 
+        @CheckForNull
         private Integer highestOrder(Collection<? extends String> mimeTypes) {
             Integer highest = null;
 

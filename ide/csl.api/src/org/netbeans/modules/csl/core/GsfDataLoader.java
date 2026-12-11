@@ -29,6 +29,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.openide.ErrorManager;
 import org.openide.filesystems.FileObject;
@@ -80,6 +81,7 @@ public class GsfDataLoader extends UniFileLoader {
      * @param fo file object to recognize 
      * @return primary file / null
      */
+    @CheckForNull
     @Override
     protected FileObject findPrimaryFile(FileObject fo) {
         FileObject pf = super.findPrimaryFile(fo);

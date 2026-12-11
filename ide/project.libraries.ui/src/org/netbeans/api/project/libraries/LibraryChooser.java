@@ -22,6 +22,8 @@ import java.awt.Component;
 import java.beans.PropertyChangeListener;
 import java.io.IOException;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Visual picker for libraries.
@@ -41,6 +43,7 @@ public final class LibraryChooser {
      *  import will not be allowed in UI
      * @return a nonempty set of libraries that were selected, or null if the dialog was cancelled
      */
+    @CheckForNull
     public static Set<Library> showDialog(LibraryManager manager, Filter filter, LibraryImportHandler handler) {
         return LibraryChooserGUI.showChooser(manager, filter, handler, true);
     }
@@ -52,7 +55,7 @@ public final class LibraryChooser {
      * @param filter optional libraries filter; null for no filtering
      * @return a panel controller
      */
-    public static Panel createPanel(LibraryManager manager, Filter filter) {
+    public static Panel createPanel(@NullAllowed LibraryManager manager, Filter filter) {
         return LibraryChooserGUI.createPanel(manager, filter);
     }
 

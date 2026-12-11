@@ -19,6 +19,8 @@
 package org.netbeans.modules.java.source.save;
 
 import java.util.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 
 /**
@@ -53,12 +55,12 @@ class ComputeDiff<E> {
     /**
      * The pending, uncommitted difference.
      */
-    private Difference pending;
+    @NullAllowed private Difference pending;
     
     /**
      * The comparator used, if any.
      */
-    private Comparator<E> comparator;
+    @NullAllowed private Comparator<E> comparator;
     
     /**
      * The thresholds.
@@ -70,7 +72,7 @@ class ComputeDiff<E> {
     /**
      * Constructs the Diff object for the two arrays, using the given comparator.
      */
-    public ComputeDiff(E[] a, E[] b, Comparator<E> comp, int[] sections) {
+    public ComputeDiff(E[] a, E[] b, @NullAllowed Comparator<E> comp, int[] sections) {
         this.a = a;
         this.b = b;
         this.sections = sections;
@@ -408,6 +410,7 @@ class ComputeDiff<E> {
     /**
      * Returns the value for the greatest key in the map.
      */
+    @CheckForNull
     protected Integer getLastValue() {
         return thresh.get(thresh.lastKey());
     }

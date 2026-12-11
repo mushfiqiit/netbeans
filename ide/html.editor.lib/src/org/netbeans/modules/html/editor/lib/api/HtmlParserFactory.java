@@ -20,6 +20,7 @@
 package org.netbeans.modules.html.editor.lib.api;
 
 import java.util.Collection;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.util.Lookup;
 
 /**
@@ -28,6 +29,7 @@ import org.openide.util.Lookup;
  */
 public final class HtmlParserFactory {
 
+    @CheckForNull
     public static HtmlParser findParser(HtmlVersion version) {
         Collection<? extends HtmlParser> parsers = Lookup.getDefault().lookupAll(HtmlParser.class);
         for(HtmlParser parser : parsers) {

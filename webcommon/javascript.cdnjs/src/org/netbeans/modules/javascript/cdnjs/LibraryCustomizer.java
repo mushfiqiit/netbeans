@@ -63,6 +63,7 @@ public class LibraryCustomizer implements ProjectCustomizer.CompositeCategoryPro
         this.checkWebRoot = checkWebRoot;
     }
 
+    @CheckForNull
     @Override
     @NbBundle.Messages("LibraryCustomizer.displayName=CDNJS")
     public ProjectCustomizer.Category createCategory(Lookup context) {
@@ -265,6 +266,7 @@ public class LibraryCustomizer implements ProjectCustomizer.CompositeCategoryPro
             }
         }
 
+        @CheckForNull
         private FileObject createLibrariesFolder(List<String> errors) {
             progressHandle.progress(Bundle.LibraryCustomizer_creatingLibraryFolder());
             FileObject librariesFob = null;

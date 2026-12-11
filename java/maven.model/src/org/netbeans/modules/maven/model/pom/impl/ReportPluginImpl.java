@@ -19,6 +19,7 @@
 package org.netbeans.modules.maven.model.pom.impl;
 
 import java.util.*;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.maven.model.pom.*;
 import org.w3c.dom.Element;
 
@@ -39,6 +40,7 @@ public class ReportPluginImpl extends VersionablePOMComponentImpl implements Rep
     // attributes
 
     // child elements
+    @CheckForNull
     @Override
     public java.util.List<ReportSet> getReportSets() {
         ModelList<ReportSet> childs = getChild(ReportSetImpl.List.class);
@@ -71,6 +73,7 @@ public class ReportPluginImpl extends VersionablePOMComponentImpl implements Rep
     }
 
 
+    @CheckForNull
     @Override
     public Boolean isInherited() {
         String str = getChildElementText(getModel().getPOMQNames().INHERITED.getQName());

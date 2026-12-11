@@ -18,12 +18,14 @@
  */
 package org.netbeans.modules.web.common.spi;
 
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  *
  * @author martin
  */
 public interface ExternalExecutableUserWarning {
 
-    public void displayError(String error, String optionsPath);
+    public void displayError(String error, @NullAllowed String optionsPath);
     
 }

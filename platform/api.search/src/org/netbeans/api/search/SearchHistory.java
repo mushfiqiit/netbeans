@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.search.FindDialogMemory;
 import org.openide.util.NbPreferences;
 
@@ -48,7 +49,7 @@ import org.openide.util.NbPreferences;
 public final class SearchHistory {
     
     /** Support for listeners */
-    private PropertyChangeSupport pcs;
+    @NullAllowed private PropertyChangeSupport pcs;
 
     /** Maximum items allowed in SearchPatternsList */
     private static final int MAX_SEARCH_PATTERNS_ITEMS = 10;
@@ -63,7 +64,7 @@ public final class SearchHistory {
     private List<ReplacePattern> replacePatternsList = new ArrayList<>(MAX_SEARCH_PATTERNS_ITEMS);
 
     /** Singleton instance */
-    private static SearchHistory INSTANCE = null;
+    @NullAllowed private static SearchHistory INSTANCE = null;
     
     /** Property name for last selected search pattern
      *  Firing: 

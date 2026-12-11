@@ -23,6 +23,8 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import java.util.concurrent.Future;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ui.OpenProjects;
 import org.netbeans.api.project.ui.ProjectGroup;
@@ -83,7 +85,7 @@ public final class OpenProjectsTrampolineImpl implements OpenProjectsTrampoline,
     }
     
     @Override
-    public void removePropertyChangeListenerAPI( PropertyChangeListener listener ) {
+    public void removePropertyChangeListenerAPI( @NullAllowed PropertyChangeListener listener ) {
         if (pchSupport != null) {
             pchSupport.removePropertyChangeListener( listener );        
         }
@@ -109,7 +111,7 @@ public final class OpenProjectsTrampolineImpl implements OpenProjectsTrampoline,
     }
     
     @Override
-    public void setMainProject(Project project) {
+    public void setMainProject(@NullAllowed Project project) {
         OpenProjectList.getDefault().setMainProject(project);
     }
     
@@ -128,6 +130,7 @@ public final class OpenProjectsTrampolineImpl implements OpenProjectsTrampoline,
         OpenProjectList.getDefault().removeProjectGroupChangeListener(listener);
     }
 
+    @CheckForNull
     @Override
     public ProjectGroup getActiveProjectGroupAPI() {
         Group gr = Group.getActiveGroup();

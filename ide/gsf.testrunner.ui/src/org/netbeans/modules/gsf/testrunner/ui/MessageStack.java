@@ -19,6 +19,10 @@
 
 package org.netbeans.modules.gsf.testrunner.ui;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * Manager of layered messages.
  * It serves for management of messages layered over. When a message is to be
@@ -62,7 +66,7 @@ public final class MessageStack {
      */
     private int visibleLayerIndex = -1;
     /** currently displayed volatile message (or <code>null</code>) */
-    private String volatileMsg;
+    @NullAllowed private String volatileMsg;
     
     /**
      * Creates a new <code>MessageStack</code> with a given number of layers.
@@ -84,6 +88,7 @@ public final class MessageStack {
      *          performed display modifications;
      *          or <code>null</code> if no message should be displayed
      */
+    @CheckForNull
     public String getDisplayedMessage() {
         return volatileMsg != null ? volatileMsg
                                    : getTopmostStackMessage();
@@ -95,6 +100,7 @@ public final class MessageStack {
      * @return  the topmost non-empty message on the stack;
      *          or <code>null</code> if the stack is empty
      */
+    @CheckForNull
     private String getTopmostStackMessage() {
         return visibleLayerIndex != -1 ? messageLayers[visibleLayerIndex]
                                        : null;
@@ -130,7 +136,8 @@ public final class MessageStack {
      * @exception  java.lang.IllegalArgumentException
      *             if value of the <code>msgType</code> parameter is illegal
      */
-    public String setMessage(final int layer, String message)
+    @CheckForNull
+    public String setMessage(final int layer, @NullAllowed String message)
             throws IllegalArgumentException {
         
         /* check parameters: */
@@ -188,6 +195,7 @@ public final class MessageStack {
      *          change of display is necessary
      * @see  #setMessage
      */
+    @CheckForNull
     public String clearMessage(final int layer) {
         return setMessage(layer, null);
     }
@@ -201,7 +209,8 @@ public final class MessageStack {
      *          on the top of the stack, or <code>null</code> if no change
      *          of display is necessary
      */
-    public String setVolatileMessage(String message) {
+    @CheckForNull
+    public String setVolatileMessage(@NullAllowed String message) {
         
         /* unify parameters: */
         if ((message != null) && (message.trim().length() == 0)) {
@@ -227,6 +236,7 @@ public final class MessageStack {
      *          (<code>&quot;&quot;</code>) if no message should be displayed
      * @see  #setVolatileMessage
      */
+    @CheckForNull
     public String clearVolatileMessage() {
         return setVolatileMessage(null);
     }
@@ -240,7 +250,8 @@ public final class MessageStack {
      *         or the new message if it is non-empty and different from
      *         the old message
      */
-    private String checkDisplayModified(String oldDisplay, String newDisplay) {
+    @CheckForNull
+    private String checkDisplayModified(@NullAllowed String oldDisplay, @NullAllowed String newDisplay) {
         if ((newDisplay == null) && (oldDisplay != null)) {
             return "";                                                  //NOI18N
         }

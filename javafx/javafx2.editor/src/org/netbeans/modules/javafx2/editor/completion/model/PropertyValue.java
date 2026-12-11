@@ -19,6 +19,7 @@
 package org.netbeans.modules.javafx2.editor.completion.model;
 
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.java.source.TypeMirrorHandle;
@@ -44,7 +45,7 @@ public abstract class PropertyValue extends FxNode {
     /**
      * Resolved FxProperty for this property
      */
-    private FxProperty    propertyInfo;
+    @NullAllowed private FxProperty    propertyInfo;
     
     PropertyValue(String name) {
         this.name = name;
@@ -66,6 +67,7 @@ public abstract class PropertyValue extends FxNode {
         return Kind.Property;
     }
 
+    @CheckForNull
     public TypeMirrorHandle getTypeHandle() {
         return typeHandle;
     }
@@ -83,7 +85,7 @@ public abstract class PropertyValue extends FxNode {
     }
     
     @Override
-    void resolve(ElementHandle nameHandle, TypeMirrorHandle typeHandle, ElementHandle<TypeElement> sourceTypeHandle, FxDefinition info) {
+    void resolve(@NullAllowed ElementHandle nameHandle, @NullAllowed TypeMirrorHandle typeHandle, @NullAllowed ElementHandle<TypeElement> sourceTypeHandle, @NullAllowed FxDefinition info) {
         this.typeHandle = typeHandle;
         this.propertyInfo = (FxProperty)info;
     }

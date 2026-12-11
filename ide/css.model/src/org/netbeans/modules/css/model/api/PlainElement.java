@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.css.model.api;
 
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * Element for all unsupported content
  *
@@ -27,6 +29,6 @@ public interface PlainElement extends Element {
     
     public CharSequence getContent();
     
-    public void setContent(CharSequence content);
+    public void setContent(@NullAllowed CharSequence content);
     
 }

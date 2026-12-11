@@ -24,6 +24,7 @@ import java.util.List;
 import java.util.function.Consumer;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.StyledDocument;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocument;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.lsp.CodeAction;
@@ -110,7 +111,7 @@ public class GsfErrorProvider implements ErrorProvider {
         return diagnostics;
     }
 
-    private Diagnostic error2Diagnostic(Error error, LineDocument lineDocument, int idx) {
+    private Diagnostic error2Diagnostic(Error error, @NullAllowed LineDocument lineDocument, int idx) {
         Diagnostic.Builder diagBuilder = Diagnostic.Builder.create(() -> {
             if (lineDocument != null && error.getStartPosition() >= error.getEndPosition()) {
                 try {

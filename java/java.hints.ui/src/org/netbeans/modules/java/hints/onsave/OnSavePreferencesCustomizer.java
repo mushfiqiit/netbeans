@@ -20,6 +20,7 @@ package org.netbeans.modules.java.hints.onsave;
 
 import java.util.prefs.Preferences;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.options.editor.spi.PreferencesCustomizer;
 import org.openide.util.HelpCtx;
 
@@ -30,7 +31,7 @@ import org.openide.util.HelpCtx;
 public class OnSavePreferencesCustomizer implements PreferencesCustomizer {
 
     private final Preferences preferences;
-    private OnSaveCustomizer component;
+    @NullAllowed private OnSaveCustomizer component;
 
     public OnSavePreferencesCustomizer(Preferences preferences) {
         this.preferences = preferences;

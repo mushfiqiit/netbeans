@@ -26,6 +26,7 @@ import java.util.logging.Logger;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.navigator.NavigatorPanel;
 import org.openide.explorer.ExplorerManager;
 import org.openide.explorer.view.BeanTreeView;
@@ -43,8 +44,8 @@ abstract class AbstractNavigatorPanel<K> extends Children.Keys<K> implements Nav
 
     private final ExplorerManager manager;
     private View view;
-    private Lookup.Result<FileObject> result;
-    private FileObject file;
+    @NullAllowed private Lookup.Result<FileObject> result;
+    @NullAllowed private FileObject file;
     private String displayName;
 
     @Messages("DN_Symbols=Symbols")
@@ -76,7 +77,7 @@ abstract class AbstractNavigatorPanel<K> extends Children.Keys<K> implements Nav
         return displayName;
     }
 
-    public synchronized final void setDisplayName(String displayName) {
+    public synchronized final void setDisplayName(@NullAllowed String displayName) {
         if (displayName == null) {
             displayName = Bundle.DN_Symbols();
         }

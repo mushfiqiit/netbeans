@@ -19,6 +19,7 @@
 package org.netbeans.modules.search.project;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.search.provider.SearchInfo;
 import org.netbeans.api.search.provider.SearchInfoUtils;
@@ -40,6 +41,7 @@ public class SearchInfoHelper {
     /**
      * Get search info for legacy or current definition in a lookup.
      */
+    @CheckForNull
     static org.netbeans.api.search.provider.SearchInfo getSearchInfoForLookup(
             Lookup lookup) {
 
@@ -62,6 +64,7 @@ public class SearchInfoHelper {
      * Get search info for a node. If there is no explicit search info
      * definition, try to create default search info.
      */
+    @CheckForNull
     static SearchInfo getSearchInfoForNode(Node node) {
 
         SearchInfo searchInfo = SearchInfoUtils.findDefinedSearchInfo(node);
@@ -94,6 +97,7 @@ public class SearchInfoHelper {
     /**
      * Check whether there is a project node among ancestors of a node.
      */
+    @CheckForNull
     private static Project findAncestorProjectNode(Node node) {
         if (node == null) {
             return null;
@@ -114,6 +118,7 @@ public class SearchInfoHelper {
      * SubTreeSearchOptions and a file object for the node can be found, null
      * otherwise.
      */
+    @CheckForNull
     private static org.netbeans.api.search.provider.SearchInfo findSearchInfoForProjectSubTree(
             Project ancestorProject, Node node) {
         SubTreeSearchOptions stso;

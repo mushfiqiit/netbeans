@@ -19,6 +19,7 @@
 package org.netbeans.spi.java.queries;
 
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.filesystems.FileObject;
 
 
@@ -54,6 +55,7 @@ public interface MultipleRootsUnitTestForSourceQueryImplementation {
      *     returned URLs need not point to an existing folder. It can be null
      *     when no mapping from source to unit test is known.
      */
+    @CheckForNull
     public URL[] findUnitTests(FileObject source);
 
     /**
@@ -63,6 +65,7 @@ public interface MultipleRootsUnitTestForSourceQueryImplementation {
      * @return a corresponding Java package roots with sources. It can be null
      *     when no mapping from unit test to source is known.
      */
+    @CheckForNull
     public URL[] findSources(FileObject unitTest);
 
 }

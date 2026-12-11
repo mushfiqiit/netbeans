@@ -19,6 +19,8 @@
 package org.netbeans.modules.javafx2.editor.completion.model;
 
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.java.source.TypeMirrorHandle;
 import org.netbeans.modules.javafx2.editor.completion.beans.FxDefinition;
@@ -29,7 +31,7 @@ import org.netbeans.modules.javafx2.editor.completion.beans.FxDefinition;
  */
 public final class StaticProperty extends PropertySetter {
     private String                      sourceClassName;
-    private ElementHandle<TypeElement>  sourceType;
+    @NullAllowed private ElementHandle<TypeElement>  sourceType;
     
     StaticProperty(String sourceClassName, String name) {
         super(name);
@@ -45,6 +47,7 @@ public final class StaticProperty extends PropertySetter {
         v.visitStaticProperty(this);
     }
     
+    @CheckForNull
     public ElementHandle<TypeElement>   getSourceClassHandle() {
         return sourceType;
     }
@@ -64,7 +67,7 @@ public final class StaticProperty extends PropertySetter {
 
     @Override
     @SuppressWarnings("rawtypes")
-    void resolve(ElementHandle nameHandle, TypeMirrorHandle typeHandle, ElementHandle<TypeElement> sourceTypeHandle, FxDefinition info) {
+    void resolve(@NullAllowed ElementHandle nameHandle, @NullAllowed TypeMirrorHandle typeHandle, @NullAllowed ElementHandle<TypeElement> sourceTypeHandle, @NullAllowed FxDefinition info) {
         super.resolve(nameHandle, typeHandle, sourceTypeHandle, info);
         sourceType = sourceTypeHandle;
     }

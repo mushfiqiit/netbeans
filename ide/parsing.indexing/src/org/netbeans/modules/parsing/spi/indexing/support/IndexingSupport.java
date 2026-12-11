@@ -22,6 +22,7 @@ package org.netbeans.modules.parsing.spi.indexing.support;
 import java.io.IOException;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.api.Task;
 import org.netbeans.modules.parsing.impl.indexing.ClusteredIndexables;
 import org.netbeans.modules.parsing.impl.indexing.FileObjectIndexable;
@@ -52,7 +53,7 @@ public final class IndexingSupport {
     
     private final Context context;
     private final IndexFactoryImpl spiFactory;
-    private final org.netbeans.modules.parsing.lucene.support.DocumentIndex spiIndex;
+    @NullAllowed private final org.netbeans.modules.parsing.lucene.support.DocumentIndex spiIndex;
 
     private IndexingSupport (final Context ctx) throws IOException {
         IndexFactoryImpl factory = SPIAccessor.getInstance().getIndexFactory(ctx);

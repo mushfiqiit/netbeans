@@ -21,6 +21,8 @@ package org.netbeans.modules.php.editor.parser.api;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.csl.spi.ParserResult;
 import org.netbeans.modules.php.editor.CodeUtils;
@@ -63,6 +65,7 @@ public final class Utils {
      * @param node  a Node for which a commen you want to find.
      * @return appropriate comment or null, if the comment doesn't exists.
      */
+    @CheckForNull
     public static Comment getCommentForNode(Program root, ASTNode node) {
         List<Comment> comments = root.getComments();
         Comment possible = null;
@@ -173,6 +176,7 @@ public final class Utils {
         }
     }
 
+    @CheckForNull
     public static ASTNode getNodeAtOffset(ParserResult info, int astOffset) {
         Program program = getRoot(info);
         return getNodeAtOffset(program, astOffset);
@@ -184,6 +188,7 @@ public final class Utils {
      * @param astOffset
      * @return null if there is not a node on this possition or an ASTNode except comments
      */
+    @CheckForNull
     public static ASTNode getNodeAtOffset(ASTNode node, int offset) {
         if (node.getStartOffset() > offset || node.getEndOffset() < offset) {
             return null;
@@ -192,6 +197,7 @@ public final class Utils {
 
     }
 
+    @CheckForNull
     public static ASTNode getNodeAfterOffset(ParserResult info, int offset) {
         return (new AfterOffsetLocator()).locate(getRoot(info), offset);
     }
@@ -212,6 +218,7 @@ public final class Utils {
      * @param terminus
      * @return null if there is not a node on this possition or an ASTNode except comments
      */
+    @CheckForNull
     public static ASTNode getNodeAtOffset(ASTNode node, int offset, Class<? extends ASTNode> terminus) {
         if (node.getStartOffset() > offset || node.getEndOffset() < offset) {
             return null;
@@ -222,9 +229,10 @@ public final class Utils {
 
     private static class AfterOffsetLocator extends DefaultVisitor {
         private int offset;
-        private ASTNode resultNode = null;
+        @NullAllowed private ASTNode resultNode = null;
         private int lastStartOffset = -1;
 
+        @CheckForNull
         public ASTNode locate(ASTNode beginNode, int offset) {
             this.offset = offset;
             scan(beginNode);
@@ -232,7 +240,7 @@ public final class Utils {
         }
 
         @Override
-        public void scan(final ASTNode node) {
+        public void scan(@NullAllowed final ASTNode node) {
             if (node != null) {
                 int startOffset = node.getStartOffset();
                 if (startOffset >= offset && (lastStartOffset == -1 || startOffset < lastStartOffset)) {
@@ -248,9 +256,10 @@ public final class Utils {
     private static class NodeLocator extends DefaultVisitor {
 
         protected int offset = 0;
-        protected ASTNode node = null;
-        private Program programNode = null;
+        @NullAllowed protected ASTNode node = null;
+        @NullAllowed private Program programNode = null;
 
+        @CheckForNull
         public ASTNode locate(ASTNode beginNode, int astOffset) {
             offset = astOffset;
             scan(beginNode);
@@ -276,7 +285,7 @@ public final class Utils {
         }
 
         @Override
-        public void scan(ASTNode node) {
+        public void scan(@NullAllowed ASTNode node) {
             if (node != null) {
                 if (node.getStartOffset() <= offset && offset <= node.getEndOffset()) {
                     this.node = node;
@@ -316,7 +325,7 @@ public final class Utils {
         }
 
         @Override
-        public void scan(ASTNode node) {
+        public void scan(@NullAllowed ASTNode node) {
             if (node != null) {
                 if (node.getStartOffset() <= offset && offset <= node.getEndOffset()) {
                     hierarchy = getPath().toArray(new ASTNode[getPath().size()]);
@@ -335,7 +344,7 @@ public final class Utils {
         }
 
         @Override
-        public void scan(ASTNode node) {
+        public void scan(@NullAllowed ASTNode node) {
             if (terminus.isInstance(node)) {
                 if (node.getStartOffset() <= offset && offset <= node.getEndOffset()) {
                     this.node = node;
@@ -358,7 +367,7 @@ public final class Utils {
         }
 
         @Override
-        public void scan(ASTNode node) {
+        public void scan(@NullAllowed ASTNode node) {
             if (node != null) {
                 if (range.getStart() <= node.getStartOffset() && node.getEndOffset() <= range.getEnd()) {
                     // node is in the range
@@ -375,6 +384,7 @@ public final class Utils {
         }
     }
 
+    @CheckForNull
     public static String resolveVariableName(Variable variable) {
         String name = null;
         if (variable.getName() instanceof Identifier) {

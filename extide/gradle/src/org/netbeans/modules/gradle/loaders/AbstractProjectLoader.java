@@ -25,6 +25,7 @@ import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.gradle.GradleProject;
 import org.netbeans.modules.gradle.NbGradleProjectImpl;
 import org.netbeans.modules.gradle.api.GradleBaseProject;
@@ -55,6 +56,7 @@ public abstract class AbstractProjectLoader {
         this.ctx = ctx;
     }
 
+    @CheckForNull
     abstract GradleProject load();
  
     abstract boolean isEnabled();
@@ -76,6 +78,7 @@ public abstract class AbstractProjectLoader {
             this.cmd = cmd;
         }
         
+        @CheckForNull
         public String getDescription() {
             return options.getDescription();
         }

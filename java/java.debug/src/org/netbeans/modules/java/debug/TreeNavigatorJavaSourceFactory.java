@@ -20,6 +20,8 @@ package org.netbeans.modules.java.debug;
 
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CancellableTask;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.JavaSource.Phase;
@@ -39,7 +41,7 @@ import org.openide.util.lookup.ServiceProvider;
 @org.openide.util.lookup.ServiceProvider(service=org.netbeans.api.java.source.JavaSourceTaskFactory.class)
 public final class TreeNavigatorJavaSourceFactory extends LookupBasedJavaSourceTaskFactory {
     
-    private CancellableTask<CompilationInfo> task;
+    @NullAllowed private CancellableTask<CompilationInfo> task;
     
     static TreeNavigatorJavaSourceFactory getInstance() {
         for (JavaSourceTaskFactory f :  Lookup.getDefault().lookupAll(JavaSourceTaskFactory.class)) {
@@ -69,6 +71,7 @@ public final class TreeNavigatorJavaSourceFactory extends LookupBasedJavaSourceT
         return Collections.emptyList();
     }
 
+    @CheckForNull
     public FileObject getFile() {
         List<FileObject> result = super.getFileObjects();
         
@@ -78,7 +81,7 @@ public final class TreeNavigatorJavaSourceFactory extends LookupBasedJavaSourceT
         return null;
     }
 
-    public synchronized void setLookup(Lookup l, CancellableTask<CompilationInfo> task) {
+    public synchronized void setLookup(Lookup l, @NullAllowed CancellableTask<CompilationInfo> task) {
         this.task = task;
         super.setLookup(l);
     }
@@ -90,7 +93,7 @@ public final class TreeNavigatorJavaSourceFactory extends LookupBasedJavaSourceT
             return Lookup.getDefault().lookup(CaretAwareFactoryImpl.class);
         }
 
-        private CancellableTask<CompilationInfo> task;
+        @NullAllowed private CancellableTask<CompilationInfo> task;
 
         public CaretAwareFactoryImpl() {
             super(Phase.UP_TO_DATE, Priority.LOW, TaskIndexingMode.ALLOWED_DURING_SCAN);
@@ -111,6 +114,7 @@ public final class TreeNavigatorJavaSourceFactory extends LookupBasedJavaSourceT
             return Collections.emptyList();
         }
 
+        @CheckForNull
         public FileObject getFile() {
             List<FileObject> result = super.getFileObjects();
 
@@ -120,7 +124,7 @@ public final class TreeNavigatorJavaSourceFactory extends LookupBasedJavaSourceT
             return null;
         }
 
-        public synchronized void setTask(CancellableTask<CompilationInfo> task) {
+        public synchronized void setTask(@NullAllowed CancellableTask<CompilationInfo> task) {
             this.task = task;
             FileObject file = getFile();
             if (file != null) {
@@ -131,9 +135,9 @@ public final class TreeNavigatorJavaSourceFactory extends LookupBasedJavaSourceT
 
     static class WrapperTask implements CancellableTask<CompilationInfo> {
         
-        private final CancellableTask<CompilationInfo> delegate;
+        @NullAllowed private final CancellableTask<CompilationInfo> delegate;
         
-        public WrapperTask(CancellableTask<CompilationInfo> delegate) {
+        public WrapperTask(@NullAllowed CancellableTask<CompilationInfo> delegate) {
             this.delegate = delegate;
         }
 

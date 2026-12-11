@@ -41,6 +41,8 @@ import javax.swing.text.Position.Bias;
 import javax.swing.text.TabExpander;
 import javax.swing.text.View;
 import javax.swing.text.ViewFactory;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.editor.util.PriorityMutex;
 import org.netbeans.lib.editor.util.swing.DocumentUtilities;
 import org.netbeans.spi.editor.highlighting.SplitOffsetHighlightsSequence;
@@ -103,6 +105,7 @@ public final class DocumentView extends EditorView implements EditorView.Parent 
      */
     static final String TEXT_ZOOM_PROPERTY = "text-zoom";
 
+    @CheckForNull
     public static DocumentView get(JTextComponent component) {
         TextUI textUI = component.getUI();
         if (textUI != null) {
@@ -173,12 +176,12 @@ public final class DocumentView extends EditorView implements EditorView.Parent 
     /**
      * Change that occurred in the view hierarchy.
      */
-    private ViewHierarchyChange change;
+    @NullAllowed private ViewHierarchyChange change;
 
-    private Map<TextLayout,String> textLayoutVerifier;
+    @NullAllowed private Map<TextLayout,String> textLayoutVerifier;
     
-    static Runnable testRun; // Used for testing - controlling proper values in ViewBuilder etc.
-    static Object[] testValues; // Complete state to be tested (depends on situation)
+    @NullAllowed static Runnable testRun; // Used for testing - controlling proper values in ViewBuilder etc.
+    @NullAllowed static Object[] testValues; // Complete state to be tested (depends on situation)
     
     public DocumentView(Element elem) {
         super(elem);
@@ -534,6 +537,7 @@ public final class DocumentView extends EditorView implements EditorView.Parent 
         return viewRenderContext;
     }
 
+    @CheckForNull
     public FontRenderContext getFontRenderContext() {
         return op.getFontRenderContext();
     }
@@ -652,6 +656,7 @@ public final class DocumentView extends EditorView implements EditorView.Parent 
                         : 0));
     }
     
+    @CheckForNull
     @Override
     public String getToolTipTextChecked(double x, double y, Shape alloc) {
         if (lock()) {
@@ -668,6 +673,7 @@ public final class DocumentView extends EditorView implements EditorView.Parent 
         return null;
     }
 
+    @CheckForNull
     @Override
     public JComponent getToolTip(double x, double y, Shape alloc) {
         if (lock()) {
@@ -963,6 +969,7 @@ public final class DocumentView extends EditorView implements EditorView.Parent 
         return "DV";
     }
 
+    @CheckForNull
     @Override
     public String findIntegrityError() {
         String err = super.findIntegrityError();

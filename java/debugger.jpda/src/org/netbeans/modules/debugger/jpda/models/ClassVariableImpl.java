@@ -20,6 +20,7 @@
 package org.netbeans.modules.debugger.jpda.models;
 
 import com.sun.jdi.ClassObjectReference;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.jpda.ClassVariable;
 import org.netbeans.api.debugger.jpda.JPDAClassType;
 import org.netbeans.modules.debugger.jpda.JPDADebuggerImpl;
@@ -41,7 +42,7 @@ public class ClassVariableImpl extends AbstractObjectVariable implements ClassVa
     public ClassVariableImpl(
         JPDADebuggerImpl debugger,
         ClassObjectReference clazz,
-        String parentID
+        @NullAllowed String parentID
     ) {
         super (
             debugger,

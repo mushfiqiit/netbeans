@@ -19,6 +19,7 @@
 package org.netbeans.modules.maven.model.pom;
 
 import java.util.Map;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 
 /**
@@ -30,7 +31,7 @@ public interface Properties extends POMComponent {
 //  <!--xs:complexType name="Configuration">
 //  </xs:complexType-->
 
-    void setProperty(String key, String value);
+    void setProperty(@NullAllowed String key, @NullAllowed String value);
     String getProperty(String key);
     Map<String, String> getProperties();
 

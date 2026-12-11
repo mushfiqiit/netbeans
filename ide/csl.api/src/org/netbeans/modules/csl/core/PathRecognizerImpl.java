@@ -23,6 +23,7 @@ import java.util.Collections;
 import java.util.Map;
 import java.util.Set;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.parsing.spi.indexing.PathRecognizer;
 
 /**
@@ -35,18 +36,21 @@ public final class PathRecognizerImpl extends PathRecognizer {
     // PathRecognizer implementation
     // ------------------------------------------------------------------------
 
+    @CheckForNull
     @Override
     public Set<String> getSourcePathIds() {
         Language l = LanguageRegistry.getInstance().getLanguageByMimeType(mimeType);
         return l != null ? l.getSourcePathIds() : null;
     }
 
+    @CheckForNull
     @Override
     public Set<String> getBinaryLibraryPathIds() {
         Language l = LanguageRegistry.getInstance().getLanguageByMimeType(mimeType);
         return l != null ? l.getBinaryLibraryPathIds() : null;
     }
 
+    @CheckForNull
     @Override
     public Set<String> getLibraryPathIds() {
         Language l = LanguageRegistry.getInstance().getLanguageByMimeType(mimeType);
@@ -62,6 +66,7 @@ public final class PathRecognizerImpl extends PathRecognizer {
     // Public implementation
     // ------------------------------------------------------------------------
 
+    @CheckForNull
     public static PathRecognizer createInstance(Map fileAttributes) {
         Object v = fileAttributes.get("mimeType"); //NOI18N
         if (v instanceof String) {

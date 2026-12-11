@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.java.lsp.server.explorer.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.nodes.Node;
 
 /**
@@ -25,6 +26,7 @@ import org.openide.nodes.Node;
  * @author sdedic
  */
 public interface TreeDataProvider {
+    @CheckForNull
     public TreeItemData createDecorations(Node n, boolean expanded);
     public void addTreeItemDataListener(TreeDataListener l);
     public void removeTreeItemDataListener(TreeDataListener l);

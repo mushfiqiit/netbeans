@@ -27,6 +27,8 @@ import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicReference;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Watch;
 import org.netbeans.modules.lsp.client.debugger.DAPDebugger;
 import org.netbeans.modules.lsp.client.debugger.DAPFrame;
@@ -325,9 +327,9 @@ public class WatchesModel extends CurrentFrameTracker implements TreeModelFilter
 
         private final Watch watch;
         private volatile AtomicReference<EvalStatus> status = new AtomicReference<>(EvalStatus.NEW);
-        private volatile String expression;
-        private volatile DAPVariable result;
-        private volatile Exception exception; //TODO: Throwable?
+        @NullAllowed private volatile String expression;
+        @NullAllowed private volatile DAPVariable result;
+        @NullAllowed private volatile Exception exception; //TODO: Throwable?
 
         private EvalWatch(Watch watch) {
             this.watch = watch;
@@ -366,6 +368,7 @@ public class WatchesModel extends CurrentFrameTracker implements TreeModelFilter
             }
         }
 
+        @CheckForNull
         String getExpression() {
             return expression;
         }

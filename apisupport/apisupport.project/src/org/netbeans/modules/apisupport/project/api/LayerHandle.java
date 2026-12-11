@@ -35,6 +35,8 @@ import java.util.WeakHashMap;
 import java.util.jar.Manifest;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.apisupport.project.layers.LayerUtils;
 import org.netbeans.modules.apisupport.project.layers.LayerUtils.SavableTreeEditorCookie;
@@ -62,7 +64,7 @@ import org.xml.sax.SAXException;
 public final class LayerHandle {
 
     private static class HandleRef extends WeakReference<LayerHandle> {
-        LayerHandle handle; // strong ref while modified, so handle will not be collected
+        @NullAllowed LayerHandle handle; // strong ref while modified, so handle will not be collected
         HandleRef(LayerHandle handle) {
             super(handle);
         }
@@ -85,13 +87,13 @@ public final class LayerHandle {
     }
 
     private final Project project;
-    private final FileObject layerXML;
-    private FileSystem fs;
-    private SavableTreeEditorCookie cookie;
+    @NullAllowed private final FileObject layerXML;
+    @NullAllowed private FileSystem fs;
+    @NullAllowed private SavableTreeEditorCookie cookie;
     private boolean autosave;
-    private /*final*/ HandleRef ref;
+    @NullAllowed private /*final*/ HandleRef ref;
 
-    public LayerHandle(Project project, FileObject layerXML) {
+    public LayerHandle(Project project, @NullAllowed FileObject layerXML) {
         //System.err.println("new LayerHandle for " + project);
         Parameters.notNull("project", project);
         this.project = project;
@@ -229,9 +231,9 @@ public final class LayerHandle {
     }
 
     private final class DualLayers extends MultiFileSystem implements FileChangeListener {
-        private final FileSystem explicit;
-        private final File generated;
-        DualLayers(FileSystem explicit) {
+        @NullAllowed private final FileSystem explicit;
+        @NullAllowed private final File generated;
+        DualLayers(@NullAllowed FileSystem explicit) {
             this.explicit = explicit;
             NbModuleProvider nbmp = project.getLookup().lookup(NbModuleProvider.class);
             File clazz = nbmp != null ? nbmp.getClassesDirectory() : null;
@@ -301,8 +303,8 @@ public final class LayerHandle {
     }
     
     private final class SingleLayer extends FileSystem implements FileChangeListener {
-        private final FileSystem explicit;
-        SingleLayer(FileSystem explicit) {
+        @NullAllowed private final FileSystem explicit;
+        SingleLayer(@NullAllowed FileSystem explicit) {
             this.explicit = explicit;
             configure();
         }
@@ -348,6 +350,7 @@ public final class LayerHandle {
         }
 
 //        @Override
+        @CheckForNull
         public SystemAction[] getActions() {
             return this.explicit!=null?getFSActions(this.explicit):null;
         }

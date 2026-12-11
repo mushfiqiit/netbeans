@@ -22,6 +22,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.Collection;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.classpath.JavaClassPathConstants;
@@ -58,6 +59,7 @@ public interface ProjectModulesModifier {
      * @param projectArtifact source, directory which will determine the proper {@code module-info.java}
      * @return modular replacement for the {@code classPathType}.
      */
+    @CheckForNull
     public String   provideModularClasspath(FileObject projectArtifact, String classPathType);
     
     /**

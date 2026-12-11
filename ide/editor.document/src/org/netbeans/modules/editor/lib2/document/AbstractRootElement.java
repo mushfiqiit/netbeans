@@ -22,6 +22,7 @@ import javax.swing.text.AttributeSet;
 import javax.swing.text.Document;
 import javax.swing.text.Element;
 import javax.swing.text.SimpleAttributeSet;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.lib.editor.util.GapList;
 
 /**
@@ -130,6 +131,7 @@ public abstract class AbstractRootElement<E extends Element> implements Element 
         return doc;
     }
 
+    @CheckForNull
     @Override
     public Element getParentElement() {
         return null;

@@ -23,6 +23,7 @@ import java.awt.*;
 import java.util.List;
 import javax.swing.*;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.awt.GraphicsUtils;
 
 /**
@@ -64,7 +65,7 @@ public class MethodParamsTipPaintComponent extends JToolTip {
         draw(g);
     }
 
-    protected void draw(Graphics g) {
+    protected void draw(@NullAllowed Graphics g) {
         Insets in = getInsets();
         GraphicsConfiguration gc = component.getGraphicsConfiguration();
         int screenWidth = gc != null ? gc.getBounds().width : Integer.MAX_VALUE;
@@ -109,7 +110,7 @@ public class MethodParamsTipPaintComponent extends JToolTip {
         }
     }
 
-    protected void drawString(Graphics g, String s, Font font) {
+    protected void drawString(@NullAllowed Graphics g, String s, Font font) {
         if (g != null) {
             g.setFont(font);
             g.drawString(s, drawX, drawY);

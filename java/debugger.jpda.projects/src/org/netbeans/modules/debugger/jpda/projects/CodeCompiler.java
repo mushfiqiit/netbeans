@@ -22,6 +22,7 @@ import java.io.IOException;
 import java.util.Map;
 import javax.tools.DiagnosticListener;
 import javax.tools.JavaFileObject;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.source.JavaSource;
 import org.netbeans.modules.java.preprocessorbridge.api.JavaSourceUtil;
@@ -34,6 +35,7 @@ import org.openide.filesystems.FileObject;
  */
 class CodeCompiler {
     
+    @CheckForNull
     static Map<String, byte[]> compile(FileObject fo, JavaSource js,
                                        String newSource,
                                        DiagnosticListener<? super JavaFileObject> diagnostics) throws IOException {

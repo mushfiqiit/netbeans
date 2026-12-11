@@ -28,6 +28,8 @@ import javax.lang.model.element.Element;
 import javax.lang.model.element.Modifier;
 import javax.lang.model.element.PackageElement;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.fileinfo.NonRecursiveFolder;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.source.*;
@@ -113,6 +115,7 @@ public class MoveFileRefactoringPlugin extends JavaRefactoringPlugin {
         handlesToMove = new HashSet<ElementHandle<TypeElement>>();
     }
     
+    @CheckForNull
     @Override
     public Problem preCheck() {
         cancelRequest =false;
@@ -147,11 +150,13 @@ public class MoveFileRefactoringPlugin extends JavaRefactoringPlugin {
         return preCheckProblem;
     }
 
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         return null;
     }
 
+    @CheckForNull
     @Override
     @NbBundle.Messages("ERR_ClasspathNotFound=No classpath defined for {0}.")
     public Problem fastCheckParameters() {
@@ -304,6 +309,7 @@ public class MoveFileRefactoringPlugin extends JavaRefactoringPlugin {
         return null;
     }
     
+    @CheckForNull
     @Override
     protected Problem fastCheckParameters(CompilationController javac) throws IOException {
         javac.toPhase(JavaSource.Phase.ELEMENTS_RESOLVED);
@@ -345,6 +351,7 @@ public class MoveFileRefactoringPlugin extends JavaRefactoringPlugin {
         return super.fastCheckParameters(javac);
     }
     
+    @CheckForNull
     @SuppressWarnings("CollectionContainsUrl")
     private Problem checkProjectDeps() {
         ClasspathInfo cpInfo = getClasspathInfo(refactoring);
@@ -391,6 +398,7 @@ public class MoveFileRefactoringPlugin extends JavaRefactoringPlugin {
         return null;
     }
 
+    @CheckForNull
     @SuppressWarnings("CollectionContainsUrl")
     private Problem checkProjectDeps(Set<FileObject> a) {
         if (!isRenameRefactoring) {
@@ -508,6 +516,7 @@ public class MoveFileRefactoringPlugin extends JavaRefactoringPlugin {
         }
     }
 
+    @CheckForNull
     private Problem initPackages() {
         if (foldersToMove.isEmpty()) {
             packageNames = Collections.emptySet();
@@ -532,6 +541,7 @@ public class MoveFileRefactoringPlugin extends JavaRefactoringPlugin {
         return null;
     }
     
+    @CheckForNull
     @Override
     public Problem prepare(RefactoringElementsBag elements) {
         fireProgressListenerStart(AbstractRefactoring.PREPARE, -1);
@@ -670,7 +680,7 @@ public class MoveFileRefactoringPlugin extends JavaRefactoringPlugin {
         }
     }
  
-    private String concat(String s1, String s2, String s3) {
+    private String concat(@NullAllowed String s1, String s2, @NullAllowed String s3) {
         String result = "";
         if (s1 != null && !"".equals(s1)) {
             result += s1 + "."; // NOI18N
@@ -682,6 +692,7 @@ public class MoveFileRefactoringPlugin extends JavaRefactoringPlugin {
         return result;
     }        
 
+    @CheckForNull
     @Override
     protected JavaSource getJavaSource(Phase p) {
         TreePathHandle tph = refactoring.getRefactoringSource().lookup(TreePathHandle.class);

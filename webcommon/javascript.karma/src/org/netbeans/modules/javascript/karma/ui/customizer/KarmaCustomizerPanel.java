@@ -21,6 +21,7 @@ package org.netbeans.modules.javascript.karma.ui.customizer;
 
 import java.awt.EventQueue;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.javascript.karma.preferences.KarmaPreferences;
 import org.netbeans.modules.web.clientproject.spi.CustomizerPanelImplementation;
@@ -73,11 +74,13 @@ public final class KarmaCustomizerPanel implements CustomizerPanelImplementation
         return getErrorMessage() == null;
     }
 
+    @CheckForNull
     @Override
     public String getErrorMessage() {
         return getComponent().getErrorMessage();
     }
 
+    @CheckForNull
     @Override
     public String getWarningMessage() {
         return getComponent().getWarningMessage();

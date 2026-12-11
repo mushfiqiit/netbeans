@@ -36,6 +36,7 @@ import org.gradle.tooling.ModelBuilder;
 import org.gradle.tooling.ProjectConnection;
 import org.gradle.tooling.ResultHandler;
 import org.gradle.tooling.TestLauncher;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.api.project.ProjectUtils;
@@ -58,7 +59,7 @@ public final class GradleProjectConnection implements ProjectConnection {
     private static final Logger LOG = Logger.getLogger(GradleProjectConnection.class.getName());
 
     final Project project;
-    ProjectConnection conn;
+    @NullAllowed ProjectConnection conn;
 
     final ChangeListener listener = (ChangeEvent e) -> {
         close();

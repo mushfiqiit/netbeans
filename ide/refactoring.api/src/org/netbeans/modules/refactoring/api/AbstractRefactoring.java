@@ -28,6 +28,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.queries.SharabilityQuery;
 import org.netbeans.modules.refactoring.api.impl.APIAccessor;
 import org.netbeans.modules.refactoring.api.impl.ProgressSupport;
@@ -92,16 +93,16 @@ public abstract class AbstractRefactoring {
     
     private static final int PLUGIN_STEPS = 30;
     
-    private ArrayList plugins;
+    @NullAllowed private ArrayList plugins;
     private FiltersDescription filtersDescription;
     
     ArrayList pluginsWithProgress;
     
-    private ArrayList gbHandlers;
+    @NullAllowed private ArrayList gbHandlers;
     
     private ProgressL progressListener = new ProgressL();
     
-    private ProgressSupport progressSupport;
+    @NullAllowed private ProgressSupport progressSupport;
     
     Lookup refactoringSource;
     
@@ -331,7 +332,7 @@ public abstract class AbstractRefactoring {
         return refactoringSource;
     }
     
-    private Context scope;
+    @NullAllowed private Context scope;
     
     private final AtomicBoolean cancel = new AtomicBoolean();
     /**
@@ -347,7 +348,8 @@ public abstract class AbstractRefactoring {
         }
     }
     
-    private Problem pluginsPreCheck(Problem problem) {
+    @CheckForNull
+    private Problem pluginsPreCheck(@NullAllowed Problem problem) {
         try {
             cancel.set(false);
             progressListener.start();
@@ -381,7 +383,8 @@ public abstract class AbstractRefactoring {
         return NbBundle.getMessage(RefactoringPanel.class, "ERR_ExceptionInModule", getModuleName(c), t.toString());
     }
     
-    private Problem createProblemAndLog(Problem p, Throwable t, Class source) {
+    @CheckForNull
+    private Problem createProblemAndLog(@NullAllowed Problem p, Throwable t, Class source) {
         Throwable cause = t.getCause();
         Problem newProblem;
         if (cause != null && (cause.getClass().getName().equals("org.netbeans.api.java.source.JavaSource$InsufficientMemoryException") ||  //NOI18N
@@ -395,7 +398,8 @@ public abstract class AbstractRefactoring {
         return chainProblems(newProblem, p);
     }
     
-    private Problem pluginsPrepare(Problem problem, RefactoringSession session) {
+    @CheckForNull
+    private Problem pluginsPrepare(@NullAllowed Problem problem, RefactoringSession session) {
         try {
             progressListener.start();
             return pluginsPrepare2(problem, session);
@@ -404,7 +408,8 @@ public abstract class AbstractRefactoring {
         }
     }
     
-    private Problem pluginsPrepare2(Problem problem, RefactoringSession session) {
+    @CheckForNull
+    private Problem pluginsPrepare2(@NullAllowed Problem problem, RefactoringSession session) {
         RefactoringElementsBag elements = session.getElementsBag();
         Iterator pIt=getPlugins().iterator();
         
@@ -458,6 +463,7 @@ public abstract class AbstractRefactoring {
         return problem;
     }
     
+    @CheckForNull
     private ReadOnlyFilesHandler getROHandler() {
         Lookup.Result result = Lookup.getDefault().lookup(new Lookup.Template(ReadOnlyFilesHandler.class));
         List handlers = (List) result.allInstances();
@@ -470,7 +476,8 @@ public abstract class AbstractRefactoring {
         return (ReadOnlyFilesHandler) handlers.get(0);
     }
     
-    private Problem pluginsCheckParams(Problem problem) {
+    @CheckForNull
+    private Problem pluginsCheckParams(@NullAllowed Problem problem) {
         try {
             progressListener.start();
             Iterator pIt=getPlugins().iterator();
@@ -495,7 +502,8 @@ public abstract class AbstractRefactoring {
         }
     }
     
-    private Problem pluginsFastCheckParams(Problem problem) {
+    @CheckForNull
+    private Problem pluginsFastCheckParams(@NullAllowed Problem problem) {
         try {
             progressListener.start();
             Iterator pIt=getPlugins().iterator();
@@ -520,7 +528,8 @@ public abstract class AbstractRefactoring {
         }
     }
     
-    static Problem chainProblems(Problem p,Problem p1) {
+    @CheckForNull
+    static Problem chainProblems(@NullAllowed Problem p,@NullAllowed Problem p1) {
         Problem problem;
         
         if (p==null) return p1;

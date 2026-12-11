@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.php.project.runconfigs.validation;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.api.util.StringUtils;
 import org.netbeans.modules.php.project.connections.common.RemoteValidator;
 import org.netbeans.modules.php.project.runconfigs.RunConfigInternal;
@@ -31,18 +32,22 @@ public final class RunConfigInternalValidator {
     private RunConfigInternalValidator() {
     }
 
+    @CheckForNull
     public static String validateNewProject(RunConfigInternal config) {
         return validate(config, false);
     }
 
+    @CheckForNull
     public static String validateCustomizer(RunConfigInternal config) {
         return validate(config, true);
     }
 
+    @CheckForNull
     public static String validateConfigAction(RunConfigInternal config) {
         return validate(config, true);
     }
 
+    @CheckForNull
     @NbBundle.Messages("RunConfigInternalValidator.router.label=Router")
     private static String validate(RunConfigInternal config, boolean validateRouter) {
         String error;

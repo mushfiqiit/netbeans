@@ -93,13 +93,13 @@ public class J2SEProjectBuilder {
 
     private boolean hasDefaultRoots;
     private boolean skipTests;
-    private SpecificationVersion defaultSourceLevel;
-    private String mainClass;
-    private String manifest;
-    private String librariesDefinition;
-    private String buildXmlName;
-    private String distFolder;
-    private String mainClassTemplate;
+    @NullAllowed private SpecificationVersion defaultSourceLevel;
+    @NullAllowed private String mainClass;
+    @NullAllowed private String manifest;
+    @NullAllowed private String librariesDefinition;
+    @NullAllowed private String buildXmlName;
+    @NullAllowed private String distFolder;
+    @NullAllowed private String mainClassTemplate;
     private JavaPlatform platform;
 
     /**
@@ -409,15 +409,15 @@ public class J2SEProjectBuilder {
             FileObject dirFO,
             String name,
             SpecificationVersion sourceLevel,
-            String srcRoot,
-            String testRoot,
+            @NullAllowed String srcRoot,
+            @NullAllowed String testRoot,
             boolean skipTests,
-            String buildXmlName,
-            String distFolder,
-            String mainClass,
-            String manifestFile,
+            @NullAllowed String buildXmlName,
+            @NullAllowed String distFolder,
+            @NullAllowed String mainClass,
+            @NullAllowed String manifestFile,
             boolean isLibrary,
-            String librariesDefinition,
+            @NullAllowed String librariesDefinition,
             String jvmArgs,
             String[] compileClassPath,
             String[] runtimeClassPath,

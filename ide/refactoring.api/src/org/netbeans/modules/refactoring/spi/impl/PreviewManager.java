@@ -34,6 +34,7 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.EditorKit;
 import javax.swing.text.StyledDocument;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.diff.DiffController;
 import org.netbeans.api.diff.Difference;
 import org.netbeans.api.diff.StreamSource;
@@ -71,7 +72,7 @@ public class PreviewManager {
         }
     }
 
-    private static PreviewManager manager;
+    @NullAllowed private static PreviewManager manager;
     private WeakHashMap<RefactoringPanel, HashMap<FileObject, Pair>> map = new WeakHashMap<>();
     private PreviewManager() {
     }
@@ -254,7 +255,7 @@ public class PreviewManager {
         }
         
         // @GuardedBy(this)
-        private Document internal;
+        @NullAllowed private Document internal;
         
         // accessed asynchronously from DiffController through Lookup, must protected
         // `internal' reference.

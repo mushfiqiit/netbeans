@@ -31,6 +31,8 @@ import javax.lang.model.element.Element;
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.DeclaredType;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.ElementHandle;
@@ -50,14 +52,14 @@ import org.netbeans.modules.parsing.spi.ParseException;
  */
 final class FieldValidator implements MemberValidator {
     private final Source            theSource;
-    private final TypeMirrorHandle      fieldTypeHandle;
+    @NullAllowed private final TypeMirrorHandle      fieldTypeHandle;
     private final TreePathHandle        srcHandle;
     
-    private String             name;
-    private ElementHandle<Element>  target;
-    private MemberSearchResult lastResult;
+    @NullAllowed private String             name;
+    @NullAllowed private ElementHandle<Element>  target;
+    @NullAllowed private MemberSearchResult lastResult;
 
-    public FieldValidator(Source theSource, TypeMirrorHandle fieldTypeHandle, TreePathHandle srcHandle) {
+    public FieldValidator(Source theSource, @NullAllowed TypeMirrorHandle fieldTypeHandle, TreePathHandle srcHandle) {
         this.theSource = theSource;
         this.fieldTypeHandle = fieldTypeHandle;
         this.srcHandle = srcHandle;
@@ -67,6 +69,7 @@ final class FieldValidator implements MemberValidator {
         return lastResult;
     }
     
+    @CheckForNull
     @Override
     public synchronized MemberSearchResult validateName(TreePathHandle target, String n) {
         if ((target == target || target.equals(target)) && n.equals(name)) {
@@ -87,8 +90,8 @@ final class FieldValidator implements MemberValidator {
         private final String name;
         
         private CompilationInfo cinfo;
-        private Element target;
-        private Scope initialScope;
+        @NullAllowed private Element target;
+        @NullAllowed private Scope initialScope;
 
         public SearchImpl(TreePathHandle targetHandle, String name) {
             this.targetHandle = targetHandle;
@@ -166,6 +169,7 @@ final class FieldValidator implements MemberValidator {
             }
         }
         
+        @CheckForNull
         private TreePath findLocalPathWorkaround(CompilationInfo cinfo, Element e, TreePath srcPath) {
             TreePath p = cinfo.getTrees().getPath(e);
             if (p != null) {

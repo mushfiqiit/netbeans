@@ -29,6 +29,8 @@ import javax.lang.model.element.PackageElement;
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.util.ElementFilter;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenHierarchy;
@@ -72,7 +74,7 @@ public final class ImportProcessor extends FxNodeVisitor.ModelTraversal {
      */
     private CompilationInfo info;
     
-    private ErrorReporter   errors;
+    @NullAllowed private ErrorReporter   errors;
     
     private TokenHierarchy<?>  hierarchy;
     
@@ -80,7 +82,7 @@ public final class ImportProcessor extends FxNodeVisitor.ModelTraversal {
     
     private FxTreeUtilities nodes;
     
-    public ImportProcessor(TokenHierarchy<?> h, ErrorReporter errors, FxTreeUtilities nodes) {
+    public ImportProcessor(TokenHierarchy<?> h, @NullAllowed ErrorReporter errors, FxTreeUtilities nodes) {
         Parameters.notNull("h", h);
         this.hierarchy = h;
         this.errors = errors;
@@ -100,6 +102,7 @@ public final class ImportProcessor extends FxNodeVisitor.ModelTraversal {
         }
     }
     
+    @CheckForNull
     public Set<String> resolveTypeName(CompilationInfo info, String anyName) {
         int dot = anyName.indexOf('.');
         if (dot == -1) {
@@ -150,6 +153,7 @@ public final class ImportProcessor extends FxNodeVisitor.ModelTraversal {
      * that contains the resolved fully qualified name, or a collection of
      * alternative names, if the identifier is ambiguous.
      */
+    @CheckForNull
     @SuppressWarnings("unchecked")
     public Set<String> resolveName(String simpleName) {
         String res = importedNames.get(simpleName);

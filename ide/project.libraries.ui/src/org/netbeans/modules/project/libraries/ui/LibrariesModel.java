@@ -39,6 +39,7 @@ import java.util.TreeSet;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.project.libraries.LibraryImplementation;
 import org.netbeans.spi.project.libraries.LibraryProvider;
@@ -104,6 +105,7 @@ public class LibrariesModel implements PropertyChangeListener {
         cs.removeChangeListener(l);
     }
 
+    @CheckForNull
     public LibraryStorageArea createArea() {
         for (ArealLibraryProvider alp : Lookup.getDefault().lookupAll(ArealLibraryProvider.class)) {
             LibraryStorageArea area = alp.createArea();
@@ -117,7 +119,7 @@ public class LibrariesModel implements PropertyChangeListener {
         return null;
     }
 
-    public LibraryImplementation createArealLibrary(String type, String name, LibraryStorageArea area) {
+    public LibraryImplementation createArealLibrary(String type, String name, @NullAllowed LibraryStorageArea area) {
         LibraryImplementation impl = new DummyArealLibrary(type, name);
         assert area2Storage.get(area) != null : unknownArea(area);
         library2Area.put(impl, area);
@@ -149,6 +151,7 @@ public class LibrariesModel implements PropertyChangeListener {
         LibraryStorageArea area = getAreaOrNull(library);
         return area != null ? area : LibraryStorageArea.GLOBAL;
     }
+    @CheckForNull
     private LibraryStorageArea getAreaOrNull(LibraryImplementation library) {
         if (library instanceof ProxyLibraryImplementation) {
             library = ((ProxyLibraryImplementation) library).getDelegate();
@@ -253,7 +256,7 @@ public class LibrariesModel implements PropertyChangeListener {
         }
     }
 
-    public void propertyChange(PropertyChangeEvent evt) {
+    public void propertyChange(@NullAllowed PropertyChangeEvent evt) {
         // compute libraries later in AWT thread and not in calling thread
         // to prevent deadlocks
         EventQueue.invokeLater(new Runnable() {
@@ -264,6 +267,7 @@ public class LibrariesModel implements PropertyChangeListener {
         });
     }
 
+    @CheckForNull
     private ProxyLibraryImplementation findModified (LibraryImplementation impl) {
         for (ProxyLibraryImplementation proxy : changedLibraries) {
             if (proxy.getDelegate().equals (impl)) {
@@ -341,7 +345,7 @@ public class LibrariesModel implements PropertyChangeListener {
         private final String type, name;
         final Map<String,List<URI>> contents = new HashMap<String,List<URI>>();
         private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
-        private String displayName;
+        @NullAllowed private String displayName;
 
         public DummyArealLibrary(String type, String name) {
             this.type = type;
@@ -358,16 +362,19 @@ public class LibrariesModel implements PropertyChangeListener {
             return name;
         }
 
+        @CheckForNull
         @Override
         public String getDisplayName() {
             return displayName;
         }
 
+        @CheckForNull
         @Override
         public String getDescription() {
             return null;
         }
 
+        @CheckForNull
         @Override
         public String getLocalizingBundle() {
             return null;
@@ -401,12 +408,12 @@ public class LibrariesModel implements PropertyChangeListener {
         }
 
         @Override
-        public void setDescription(String text) {
+        public void setDescription(@NullAllowed String text) {
             throw new UnsupportedOperationException();
         }
 
         @Override
-        public void setLocalizingBundle(String resourceName) {
+        public void setLocalizingBundle(@NullAllowed String resourceName) {
             throw new UnsupportedOperationException();
         }
 

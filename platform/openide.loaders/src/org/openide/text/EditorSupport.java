@@ -25,6 +25,8 @@ import java.io.*;
 import javax.swing.JEditorPane;
 import javax.swing.event.ChangeListener;
 import javax.swing.text.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.awt.UndoRedo;
 import org.openide.cookies.*;
 import org.openide.filesystems.*;
@@ -467,7 +469,7 @@ implements EditorCookie.Observable, OpenCookie, CloseCookie, PrintCookie {
     */
     public static class Editor extends CloneableEditor {
         /** data object to work with */
-        protected DataObject obj;
+        @NullAllowed protected DataObject obj;
 
         static final long serialVersionUID =-185739563792410059L;
         
@@ -515,7 +517,7 @@ implements EditorCookie.Observable, OpenCookie, CloseCookie, PrintCookie {
     private final class Del extends DataEditorSupport implements EditorCookie.Observable {
         
         /** Listener on node changes. */
-        private NodeListener nodeL;
+        @NullAllowed private NodeListener nodeL;
         
         
         /** Constrcutor. Takes environemnt and ref object to replace
@@ -881,7 +883,7 @@ implements EditorCookie.Observable, OpenCookie, CloseCookie, PrintCookie {
         }
 
         // UGLY
-        private static java.lang.reflect.Method getCookieSetMethod = null;
+        @NullAllowed private static java.lang.reflect.Method getCookieSetMethod = null;
         private static final org.openide.nodes.CookieSet getCookieSet (MultiDataObject obj) {
             try {
                 if (getCookieSetMethod == null) {
@@ -901,6 +903,7 @@ implements EditorCookie.Observable, OpenCookie, CloseCookie, PrintCookie {
         * state and the CloneableOpenSupport cannot be found for associated
         * data object
         */
+        @CheckForNull
         public CloneableOpenSupport findCloneableOpenSupport() {
             CloneableOpenSupport s = super.findCloneableOpenSupport ();
             if (s != null) {
@@ -929,6 +932,7 @@ implements EditorCookie.Observable, OpenCookie, CloseCookie, PrintCookie {
         
         /** Finds delegating environment for this editor object.
         */
+        @CheckForNull
         @Override
         public CloneableOpenSupport findCloneableOpenSupport() {
 	    // Svata: is this really needed ? EditorSupport does not implement CloneableOpenSupport anyway.

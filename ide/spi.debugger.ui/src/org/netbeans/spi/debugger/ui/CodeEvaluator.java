@@ -38,6 +38,8 @@ import java.util.concurrent.CopyOnWriteArraySet;
 import java.util.prefs.Preferences;
 import javax.swing.JEditorPane;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.Properties;
 import org.netbeans.modules.debugger.ui.eval.CodeEvaluatorUI;
@@ -148,7 +150,7 @@ public final class CodeEvaluator {
          * @param oldValue An old value
          * @param newValue A new value
          */
-        protected final void firePropertyChange(String propertyName, Object oldValue, Object newValue) {
+        protected final void firePropertyChange(String propertyName, @NullAllowed Object oldValue, Object newValue) {
             pchs.firePropertyChange(propertyName, oldValue, newValue);
         }
         
@@ -277,12 +279,12 @@ public final class CodeEvaluator {
         private final Preferences preferences = NbPreferences.forModule(ContextProvider.class).node(VariablesViewButtons.PREFERENCES_NAME);
         private final DebuggerEngine engine;
 
-        private TopComponent resultView;
+        @NullAllowed private TopComponent resultView;
         private volatile String expression;
-        private volatile R result;
+        @NullAllowed private volatile R result;
         private final List<H> historyItems = new ArrayList<H>();
         private final List<H> historyItemsRO = Collections.unmodifiableList(historyItems);
-        private H lastHistoryItem;
+        @NullAllowed private H lastHistoryItem;
         private int maxHistoryItems = 100;
         private final Set<Listener<R>> listeners = new CopyOnWriteArraySet<Listener<R>>();
         
@@ -345,7 +347,7 @@ public final class CodeEvaluator {
          * @param result The result of that expression
          * @param historyItem A history representation of the result
          */
-        public void setAndOpen(final String expression, final R result, final H historyItem) {
+        public void setAndOpen(final String expression, final R result, @NullAllowed final H historyItem) {
             this.expression = expression;
             this.result = result;
             if (lastHistoryItem != null) {
@@ -399,6 +401,7 @@ public final class CodeEvaluator {
          * Get the current result.
          * @return the result set by {@link #setAndOpen(java.lang.String, java.lang.Object, java.lang.Object)}
          */
+        @CheckForNull
         public R getResult() {
             return result;
         }

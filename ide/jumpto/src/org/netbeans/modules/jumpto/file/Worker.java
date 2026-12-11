@@ -217,14 +217,14 @@ final class Worker implements Runnable {
     static final class Request {
         private final String text;
         private final QuerySupport.Kind searchType;
-        private final Project currentProject;
+        @NullAllowed private final Project currentProject;
         private final boolean searchByFolders;
         private final int lineNr;
         private final Set<FileObject> excludes;
         //@GuardedBy("this")
-        private Collection<? extends FileObject> sgRoots;
+        @NullAllowed private Collection<? extends FileObject> sgRoots;
         //@GuardedBy("this")
-        private Collection<? extends Project> projects;
+        @NullAllowed private Collection<? extends Project> projects;
 
         private Request(
             @NonNull final String text,
@@ -425,8 +425,8 @@ final class Worker implements Runnable {
     private static final class ProviderStrategy extends Strategy {
 
         //@GuardedBy("this")
-        private List<? extends FileProvider> providers;
-        private volatile FileProvider currentProvider;
+        @NullAllowed private List<? extends FileProvider> providers;
+        @NullAllowed private volatile FileProvider currentProvider;
 
         @Override
         void execute(@NonNull final Request request, @NonNull final Worker worker) {

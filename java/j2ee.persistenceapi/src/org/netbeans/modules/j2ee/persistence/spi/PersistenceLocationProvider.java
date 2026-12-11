@@ -20,6 +20,8 @@
 package org.netbeans.modules.j2ee.persistence.spi;
 
 import java.io.IOException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 
 /**
@@ -38,6 +40,7 @@ public interface PersistenceLocationProvider {
      *
      * @return the default location or null if it does not exist.
      */
+    @CheckForNull
     FileObject getLocation();
 
     /**
@@ -48,6 +51,7 @@ public interface PersistenceLocationProvider {
      * @return the location or null if it does not exist.
      * @since 1.37
      */
+    @CheckForNull
     default FileObject getLocation(FileObject fo) {
         return getLocation();
     }
@@ -63,6 +67,7 @@ public interface PersistenceLocationProvider {
      * @throws IOException if an error occured while creating the location
      *         of persistence.xml
      */
+    @CheckForNull
     FileObject createLocation() throws IOException;
 
     /**
@@ -78,7 +83,8 @@ public interface PersistenceLocationProvider {
      *         of persistence.xml
      * @since 1.37
      */
-    default FileObject createLocation(FileObject fo) throws IOException {
+    @CheckForNull
+    default FileObject createLocation(@NullAllowed FileObject fo) throws IOException {
         return createLocation();
     }
 }

@@ -31,6 +31,7 @@ import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.UIManager;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.java.testrunner.GuiUtils;
 import org.netbeans.modules.gsf.testrunner.api.NamedObject;
 import org.netbeans.modules.gsf.testrunner.api.SizeRestrictedPanel;
@@ -192,6 +193,7 @@ public class SettingsPanel extends JPanel {
      *          in the combo-box; or <code>null</code> if no template is chosen
      *          (because of the combo-box being empty)
      */
+    @CheckForNull
     FileObject getTemplate() {
         Object selectedObject = cboTemplate.getSelectedItem();
         if (selectedObject == null) {

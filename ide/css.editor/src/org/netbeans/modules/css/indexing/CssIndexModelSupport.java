@@ -20,6 +20,7 @@ package org.netbeans.modules.css.indexing;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.css.indexing.api.CssIndexModel;
 import org.netbeans.modules.css.indexing.api.CssIndexModelFactory;
 import org.netbeans.modules.css.lib.api.CssParserResult;
@@ -44,6 +45,7 @@ public class CssIndexModelSupport {
         return models;
     }
 
+    @CheckForNull
     public static CssIndexModelFactory getFactory(Class modelFactoryClass) {
         Collection<? extends CssIndexModelFactory> factories = Lookup.getDefault().lookupAll(CssIndexModelFactory.class);
         for (CssIndexModelFactory factory : factories) {

@@ -25,6 +25,7 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.BadLocationException;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.editor.BaseDocument;
 import org.netbeans.modules.csl.api.EditList;
@@ -141,7 +142,7 @@ public class WrongParamNameHint extends HintRule {
         }
 
         @NbBundle.Messages("WrongParamNameHintText=Wrong Param Name")
-        private void createHint(PHPDocNode paramVariable, String parameterName) {
+        private void createHint(PHPDocNode paramVariable, @NullAllowed String parameterName) {
             OffsetRange checkOffsetRange = new OffsetRange(paramVariable.getStartOffset(), getLineEnd(paramVariable));
             if (showHint(checkOffsetRange, doc)) {
                 OffsetRange variableOffsetRange = new OffsetRange(paramVariable.getStartOffset(), paramVariable.getEndOffset());
@@ -187,9 +188,9 @@ public class WrongParamNameHint extends HintRule {
     private static final class Fix implements HintFix {
         private final BaseDocument doc;
         private final OffsetRange offsetRange;
-        private final String parameterName;
+        @NullAllowed private final String parameterName;
 
-        public Fix(BaseDocument doc, OffsetRange offsetRange, String parameterName) {
+        public Fix(BaseDocument doc, OffsetRange offsetRange, @NullAllowed String parameterName) {
             this.doc = doc;
             this.offsetRange = offsetRange;
             this.parameterName = parameterName;

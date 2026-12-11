@@ -23,6 +23,8 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import javax.swing.JLabel;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.api.customizer.ModelHandle;
 import org.netbeans.modules.maven.api.customizer.ModelHandle2;
 import org.netbeans.modules.maven.model.ModelOperation;
@@ -35,13 +37,13 @@ import org.netbeans.modules.maven.model.pom.POMModel;
  */
 public final class ReflectionTextComponentUpdater extends TextComponentUpdater {
     private final Object model;
-    private final Object defaults;
+    @NullAllowed private final Object defaults;
     private final Method modelgetter;
-    private Method defgetter;
+    @NullAllowed private Method defgetter;
     private Method modelsetter;
-    private ModelHandle handle;
-    private ModelHandle2 handle2;
-    private String initialValue2;
+    @NullAllowed private ModelHandle handle;
+    @NullAllowed private ModelHandle2 handle2;
+    @NullAllowed private String initialValue2;
     private Operation operation;
     /** Creates a new instance of ReflectionTextComponentUpdater */
     public ReflectionTextComponentUpdater(String getter, String setter, Object model, Object defaults, JTextComponent field, JLabel label, ModelHandle handle) 
@@ -51,7 +53,7 @@ public final class ReflectionTextComponentUpdater extends TextComponentUpdater {
         
     }
     
-    public ReflectionTextComponentUpdater(String getter, Object model, Object defaults, JTextComponent field, JLabel label, ModelHandle2 handle, Operation operation) 
+    public ReflectionTextComponentUpdater(String getter, Object model, @NullAllowed Object defaults, JTextComponent field, JLabel label, ModelHandle2 handle, Operation operation) 
                         throws NoSuchMethodException {
         this(getter, null, model, defaults, field, label);
         assert handle != null;
@@ -62,7 +64,7 @@ public final class ReflectionTextComponentUpdater extends TextComponentUpdater {
     }
     
     
-    private ReflectionTextComponentUpdater(String getter, String setter, Object model, Object defaults, JTextComponent field, JLabel label) 
+    private ReflectionTextComponentUpdater(String getter, @NullAllowed String setter, Object model, @NullAllowed Object defaults, JTextComponent field, JLabel label) 
                         throws NoSuchMethodException {
         super(field, label);
         this.model = model;
@@ -77,6 +79,7 @@ public final class ReflectionTextComponentUpdater extends TextComponentUpdater {
     }
     
     
+    @CheckForNull
     @Override
     public String getValue() {
         if (operation.isValueSet) {
@@ -94,6 +97,7 @@ public final class ReflectionTextComponentUpdater extends TextComponentUpdater {
         return null;
     }
     
+    @CheckForNull
     @Override
     public String getDefaultValue() {
         if (defgetter == null) {
@@ -144,13 +148,14 @@ public final class ReflectionTextComponentUpdater extends TextComponentUpdater {
     public abstract static class Operation implements ModelOperation<POMModel> {
 
         boolean isValueSet = false; 
-        private String newValue;
+        @NullAllowed private String newValue;
         
         public final void setNewValue(String value) {
             newValue = value;
             isValueSet = true;
         }
         
+        @CheckForNull
         public final String getNewValue() {
             return newValue;
         }

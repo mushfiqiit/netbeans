@@ -21,6 +21,8 @@ package org.netbeans.modules.autoupdate.services;
 
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.UpdateManager;
 import org.netbeans.modules.autoupdate.updateprovider.InstallInfo;
 import org.netbeans.modules.autoupdate.updateprovider.NativeComponentItem;
@@ -37,10 +39,10 @@ public class NativeComponentUpdateElementImpl extends UpdateElementImpl {
     private SpecificationVersion specVersion;
     private String description;
     private String source;
-    private String author;
-    private String homepage;
+    @NullAllowed private String author;
+    @NullAllowed private String homepage;
     private int downloadSize;
-    private String category;
+    @NullAllowed private String category;
     private InstallInfo installInfo;
     private NativeComponentItem nativeItem;
 
@@ -76,16 +78,19 @@ public class NativeComponentUpdateElementImpl extends UpdateElementImpl {
         return description;
     }
     
+    @CheckForNull
     @Override
     public String getNotification() {
         return null;
     }
     
+    @CheckForNull
     @Override
     public String getAuthor () {
         return author;
     }
     
+    @CheckForNull
     @Override
     public String getHomepage () {
         return homepage;
@@ -109,6 +114,7 @@ public class NativeComponentUpdateElementImpl extends UpdateElementImpl {
         return category;
     }
     
+    @CheckForNull
     @Override
     public String getDate () {
         return null;
@@ -119,6 +125,7 @@ public class NativeComponentUpdateElementImpl extends UpdateElementImpl {
         throw new UnsupportedOperationException("Not supported yet.");
     }
     
+    @CheckForNull
     @Override
     public String getLicence () {
         return nativeItem.getAgreement ();

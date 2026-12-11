@@ -39,7 +39,9 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.prefs.BackingStoreException;
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
@@ -70,7 +72,7 @@ public class SimpleFileOwnerQueryImplementation implements FileOwnerQueryImpleme
     private static final Logger LOG = Logger.getLogger(SimpleFileOwnerQueryImplementation.class.getName());
     private static final URI UNOWNED_URI = URI.create("http:unowned");
     private static final Set<String> forbiddenFolders;
-    private static final Set<String> projectScanRoots;
+    @NullAllowed private static final Set<String> projectScanRoots;
     
     static {
         Set<String> folders = null;
@@ -88,6 +90,7 @@ public class SimpleFileOwnerQueryImplementation implements FileOwnerQueryImpleme
     /** Do nothing */
     public SimpleFileOwnerQueryImplementation() {}
     
+    @CheckForNull
     public Project getOwner(URI fileURI) {
         // Try to find a FileObject for it.
         URI test = fileURI;
@@ -117,6 +120,7 @@ public class SimpleFileOwnerQueryImplementation implements FileOwnerQueryImpleme
     }
     
     
+    @CheckForNull
     public Project getOwner(FileObject f) {
         List<FileObject> folders = new ArrayList<>();
 
@@ -361,12 +365,12 @@ public class SimpleFileOwnerQueryImplementation implements FileOwnerQueryImpleme
     }
     
     /** @see FileOwnerQuery#markExternalOwner */
-    public static void markExternalOwnerTransient(FileObject root, Project owner) {
+    public static void markExternalOwnerTransient(FileObject root, @NullAllowed Project owner) {
         markExternalOwnerTransient(root.toURI(), owner);
     }
     
     /** @see FileOwnerQuery#markExternalOwner */
-    public static void markExternalOwnerTransient(URI root, Project owner) {
+    public static void markExternalOwnerTransient(URI root, @NullAllowed Project owner) {
         externalRootsIncludeNonFolders |= !root.getPath().endsWith("/");
         if (owner != null) {
             FileObject fo = owner.getProjectDirectory();
@@ -384,6 +388,7 @@ public class SimpleFileOwnerQueryImplementation implements FileOwnerQueryImpleme
         }
     }
     
+    @CheckForNull
     private static FileObject uri2FileObject(URI u) {
         URL url;
         try {
@@ -396,6 +401,7 @@ public class SimpleFileOwnerQueryImplementation implements FileOwnerQueryImpleme
         return URLMapper.findFileObject(url);
     }
     
+    @CheckForNull
     private static URI goUp(URI u) {
         assert u.isAbsolute() : u;
         assert u.getFragment() == null : u;
@@ -439,6 +445,7 @@ public class SimpleFileOwnerQueryImplementation implements FileOwnerQueryImpleme
         return nue;
     }
 
+    @CheckForNull
     private static Set<String> separatePaths(String joinedPaths, String pathSeparator) {
         if (joinedPaths == null || joinedPaths.isEmpty())
             return null;

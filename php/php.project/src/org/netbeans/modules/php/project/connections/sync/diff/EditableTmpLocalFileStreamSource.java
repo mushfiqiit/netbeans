@@ -21,6 +21,8 @@ package org.netbeans.modules.php.project.connections.sync.diff;
 import java.io.File;
 import java.io.IOException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.project.connections.TmpLocalFile;
 import org.openide.DialogDisplayer;
 import org.openide.NotifyDescriptor;
@@ -39,7 +41,7 @@ import org.openide.util.lookup.Lookups;
 public class EditableTmpLocalFileStreamSource extends TmpLocalFileStreamSource {
 
     private final EditorCookie editorCookie;
-    private final Document document;
+    @NullAllowed private final Document document;
 
 
     public EditableTmpLocalFileStreamSource(String name, TmpLocalFile tmpFile, String mimeType, String charsetName, boolean remote) throws IOException {
@@ -61,6 +63,7 @@ public class EditableTmpLocalFileStreamSource extends TmpLocalFileStreamSource {
         return Lookups.fixed(document);
     }
 
+    @CheckForNull
     @NbBundle.Messages("EditableTmpLocalFileStreamSource.open.confirm=File is too big. Do you really want to open it?")
     private Document getDocument() throws IOException {
         if (editorCookie == null) {

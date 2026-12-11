@@ -30,6 +30,7 @@ import java.util.logging.Logger;
 import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Properties;
 import org.netbeans.modules.javascript.cdtdebug.CDTDebuggerSessionProvider;
 import org.netbeans.modules.javascript.cdtdebug.api.Connector;
@@ -385,15 +386,15 @@ public class AttachCustomizer extends javax.swing.JPanel {
             firePropertyChange(PROP_VALID, !valid, valid);
         }
 
-        void setErrorMessage(String msg) {
+        void setErrorMessage(@NullAllowed String msg) {
             firePropertyChange(NotifyDescriptor.PROP_ERROR_NOTIFICATION, null, msg);
         }
 
-        void setInformationMessage(String msg) {
+        void setInformationMessage(@NullAllowed String msg) {
             firePropertyChange(NotifyDescriptor.PROP_INFO_NOTIFICATION, null, msg);
         }
 
-        private void firePropertyChange(String propertyName, Object oldValue, Object newValue) {
+        private void firePropertyChange(String propertyName, @NullAllowed Object oldValue, @NullAllowed Object newValue) {
             pcs.firePropertyChange(propertyName, oldValue, newValue);
         }
 
@@ -416,7 +417,7 @@ public class AttachCustomizer extends javax.swing.JPanel {
         String host;
         int port;
         boolean hasSources;
-        String localPath;
-        String serverPath;
+        @NullAllowed String localPath;
+        @NullAllowed String serverPath;
     }
 }

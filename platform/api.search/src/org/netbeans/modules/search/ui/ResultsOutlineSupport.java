@@ -49,6 +49,7 @@ import javax.swing.event.TableColumnModelListener;
 import javax.swing.event.TreeExpansionEvent;
 import javax.swing.event.TreeExpansionListener;
 import javax.swing.table.TableColumn;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.modules.search.BasicComposition;
 import org.netbeans.modules.search.FindDialogMemory;
@@ -98,7 +99,7 @@ public class ResultsOutlineSupport {
     private ResultModel resultModel;
     private FolderTreeItem rootPathItem = new FolderTreeItem();
     private BasicComposition basicComposition;
-    private List<FileObject> rootFiles = null;
+    @NullAllowed private List<FileObject> rootFiles = null;
     private Node infoNode;
     private Node invisibleRoot;
     private List<TableColumn> allColumns = new ArrayList<>(5);
@@ -351,7 +352,7 @@ public class ResultsOutlineSupport {
 
         private FlatChildren flatChildren;
         private FolderTreeChildren folderTreeChildren;
-        private String htmlDisplayName = null;
+        @NullAllowed private String htmlDisplayName = null;
 
         public ResultsNode(ResultModel model) {
             super(new FlatChildren());
@@ -562,7 +563,7 @@ public class ResultsOutlineSupport {
 
         static final String PROP_SELECTED = "selected";                 //NOI18N
         static final String PROP_CHILDREN = "children";                 //NOI18N
-        private FolderTreeItem parent;
+        @NullAllowed private FolderTreeItem parent;
         private DataObject folder = null;
         private MatchingObject matchingObject = null;
         private List<FolderTreeItem> children =
@@ -687,7 +688,7 @@ public class ResultsOutlineSupport {
             changeSupport.removePropertyChangeListener(listener);
         }
 
-        public void firePropertyChange(String propertyName, Object oldValue,
+        public void firePropertyChange(String propertyName, @NullAllowed Object oldValue,
                 Object newValue) {
             changeSupport.firePropertyChange(propertyName, oldValue, newValue);
         }

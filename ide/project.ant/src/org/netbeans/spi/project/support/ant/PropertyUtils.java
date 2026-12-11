@@ -42,6 +42,7 @@ import java.util.logging.Logger;
 import java.util.regex.Pattern;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.ProjectManager;
 import org.openide.filesystems.FileAttributeEvent;
 import org.openide.filesystems.FileChangeListener;
@@ -69,6 +70,7 @@ public class PropertyUtils {
      * Location in user directory of per-user global properties.
      * May be null if <code>netbeans.user</code> is not set.
      */
+    @CheckForNull
     static File userBuildProperties() {
         File nbuser = Places.getUserDirectory();
         if (nbuser != null) {
@@ -80,7 +82,7 @@ public class PropertyUtils {
     
     private static Map<File,Reference<PropertyProvider>> globalPropertyProviders = new HashMap<File,Reference<PropertyProvider>>();
     private static EditableProperties currentGlobalProperties;
-    private static File currentGlobalPropertiesFile;
+    @NullAllowed private static File currentGlobalPropertiesFile;
     private static long currentGlobalPropertiesLastModified;
     private static long currentGlobalPropertiesLength;
     
@@ -243,7 +245,7 @@ public class PropertyUtils {
         
         private final File properties;
         private final ChangeSupport cs = new ChangeSupport(this);
-        private Map<String,String> cached = null;
+        @NullAllowed private Map<String,String> cached = null;
         private long cachedTime = 0L;
         
         public FilePropertyProvider(File properties) {
@@ -463,7 +465,7 @@ public class PropertyUtils {
      * @param path an Ant-style path (elements arbitrary) using DOS or Unix separators
      * @return a tokenization of that path into components
      */
-    public static String[] tokenizePath(String path) {
+    public static String[] tokenizePath(@NullAllowed String path) {
         List<String> l = new ArrayList<String>();
         StringTokenizer tok = new StringTokenizer(path, ":;", true); // NOI18N
         char dosHack = '\0';
@@ -594,7 +596,7 @@ public class PropertyUtils {
      * @param providers a sequential list of property groups
      * @return an evaluator
      */
-    public static PropertyEvaluator sequentialPropertyEvaluator(PropertyProvider preprovider, PropertyProvider... providers) {
+    public static PropertyEvaluator sequentialPropertyEvaluator(@NullAllowed PropertyProvider preprovider, PropertyProvider... providers) {
         return new SequentialPropertyEvaluator(preprovider, providers);
     }
 

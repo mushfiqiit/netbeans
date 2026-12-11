@@ -30,6 +30,8 @@ import java.util.logging.Level;
 import javax.swing.SwingUtilities;
 import javax.swing.table.AbstractTableModel;
 import javax.swing.table.JTableHeader;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.UpdateManager;
 import org.netbeans.api.autoupdate.UpdateUnit;
 import org.openide.util.NbBundle;
@@ -43,15 +45,15 @@ import org.openide.util.RequestProcessor;
 public abstract class UnitCategoryTableModel extends AbstractTableModel {
     private static final String EXPAND_STATE = "ExpandState";//NOI18N
     private List<Unit> unitData = Collections.emptyList ();
-    private List<Unit> featuretData = Collections.emptyList ();    
+    @NullAllowed private List<Unit> featuretData = Collections.emptyList ();    
     private List<Unit> standAloneModules = Collections.emptyList ();    
     
     private List<UpdateUnitListener> listeners = new ArrayList<UpdateUnitListener> ();
     private String filter = "";//NOI18N
-    private Comparator<Unit> unitCmp;
+    @NullAllowed private Comparator<Unit> unitCmp;
     
     //null == NOT_EXPANDABLE, true == EXPANDED, false == COLLAPSED
-    private Boolean isExpanded = null; 
+    @NullAllowed private Boolean isExpanded = null; 
         
     public static enum Type {
         INSTALLED,UPDATE,AVAILABLE,LOCAL
@@ -104,7 +106,9 @@ public abstract class UnitCategoryTableModel extends AbstractTableModel {
         return isMarkedAsDefault(getType());
     }
     
+    @CheckForNull
     public abstract Object getValueAt (int row, int col);
+    @CheckForNull
     @Override
     public abstract Class getColumnClass (int c);
     public abstract Type getType ();
@@ -113,6 +117,7 @@ public abstract class UnitCategoryTableModel extends AbstractTableModel {
     public abstract boolean needsRestart ();
     protected abstract Comparator<Unit> getComparator (final Object columnIdentifier, final boolean sortAscending);
     public abstract void setUnits (List<UpdateUnit> units);
+    @CheckForNull
     public String getTabTooltipText() {
         return null;
     }
@@ -133,6 +138,7 @@ public abstract class UnitCategoryTableModel extends AbstractTableModel {
     public boolean isTabEnabled() {
         return true;
     }
+    @CheckForNull
     public String getToolTipText (int row, int col) {
         String retval = null;
         if (col == 0) {
@@ -164,6 +170,7 @@ public abstract class UnitCategoryTableModel extends AbstractTableModel {
         fireTableDataChanged ();
     }
 
+    @CheckForNull
     private String getTooltipForCheckBox(int row) {
         String key0 = null;
         switch (getType()) {
@@ -183,7 +190,7 @@ public abstract class UnitCategoryTableModel extends AbstractTableModel {
         return (key0 != null) ? NbBundle.getMessage (UnitCategoryTableModel.class, key0, (String)getValueAt (row, 1)) : null;
     }
     
-    private final void setData(List<UnitCategory> data,  Comparator<Unit> unitCmp) {
+    private final void setData(@NullAllowed List<UnitCategory> data,  @NullAllowed Comparator<Unit> unitCmp) {
         this.unitCmp = unitCmp != null ? unitCmp : getDefaultComparator();
         featuretData = null;
         if (data != null) {

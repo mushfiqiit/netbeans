@@ -30,6 +30,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.Document;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.api.lexer.TokenHierarchy;
 import org.netbeans.api.lexer.TokenSequence;
@@ -203,7 +204,7 @@ public final class LanguageRegistry implements Iterable<Language> {
 
     private static final Logger LOG = Logger.getLogger(LanguageRegistry.class.getName());
 
-    private static LanguageRegistry instance;
+    @NullAllowed private static LanguageRegistry instance;
 
     // Keep in sync with csl.api/anttask/**/GsfJar.java!
     private static final String STRUCTURE = "structure.instance"; // NOI18N
@@ -227,7 +228,7 @@ public final class LanguageRegistry implements Iterable<Language> {
     private static final String FOLDER = "CslPlugins"; // NOI18N
     private boolean cacheDirty = true;
     private Map<String, Language> languagesCache;
-    private FileChangeListener sfsTracker;
+    @NullAllowed private FileChangeListener sfsTracker;
 
     /**
      * Creates a new instance of LanguageRegistry

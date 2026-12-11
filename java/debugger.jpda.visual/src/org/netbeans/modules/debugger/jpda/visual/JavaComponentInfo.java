@@ -48,6 +48,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.concurrent.locks.Lock;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.jpda.CallStackFrame;
 import org.netbeans.modules.debugger.jpda.JPDADebuggerImpl;
 import org.netbeans.modules.debugger.jpda.expr.InvocationExceptionTranslated;
@@ -90,16 +92,16 @@ public abstract class JavaComponentInfo implements ComponentInfo {
     
     //private AWTComponentInfo parent;
     private Rectangle bounds;
-    private Rectangle windowBounds;
-    private String name;
+    @NullAllowed private Rectangle windowBounds;
+    @NullAllowed private String name;
     private String type;
-    private JavaComponentInfo[] subComponents;
+    @NullAllowed private JavaComponentInfo[] subComponents;
     private List<PropertySet> propertySets = new ArrayList<PropertySet>();
     private PropertyChangeSupport pchs = new PropertyChangeSupport(this);
     private JPDAThreadImpl thread;
     private ObjectReference component;
-    private FieldInfo fieldInfo;
-    private String componentText;
+    @NullAllowed private FieldInfo fieldInfo;
+    @NullAllowed private String componentText;
     private RemoteServices.ServiceType sType;
     long uid;
 
@@ -138,6 +140,7 @@ public abstract class JavaComponentInfo implements ComponentInfo {
     }
     
     /** Provide the stack information about where this component was added into the hierarchy */
+    @CheckForNull
     public Stack getAddCallStack() {
         return VisualDebuggerListener.getStackOf(thread.getDebugger(), component);
     }
@@ -201,6 +204,7 @@ public abstract class JavaComponentInfo implements ComponentInfo {
         return type;
     }
 
+    @CheckForNull
     public final FieldInfo getField() {
         return fieldInfo;
     }
@@ -262,7 +266,7 @@ public abstract class JavaComponentInfo implements ComponentInfo {
         pchs.removePropertyChangeListener(propertyChangeListener);
     }
 
-    protected final void firePropertyChange(String name, Object o, Object n) {
+    protected final void firePropertyChange(String name, @NullAllowed Object o, @NullAllowed Object n) {
         pchs.firePropertyChange(name, o, n);
     }
 
@@ -280,7 +284,7 @@ public abstract class JavaComponentInfo implements ComponentInfo {
     }
     
     
-    public final void setName(String value) {
+    public final void setName(@NullAllowed String value) {
         this.name = value;
     }
     
@@ -369,7 +373,7 @@ public abstract class JavaComponentInfo implements ComponentInfo {
     
     private class LazyProperties implements Runnable {
         
-        private volatile Reference<Property<?>[]> propertiesRef;
+        @NullAllowed private volatile Reference<Property<?>[]> propertiesRef;
         
         Property<?>[] getProperties() {
             Property<?>[] properties;
@@ -510,7 +514,7 @@ public abstract class JavaComponentInfo implements ComponentInfo {
         private JPDAThreadImpl t;
         private ThreadReference tawt;
         private JPDADebuggerImpl debugger;
-        private String value;
+        @NullAllowed private String value;
         private final Object valueLock = new Object();
         private final String valueCalculating = "calculating";
         private final RemoteServices.ServiceType sType;
@@ -579,6 +583,7 @@ public abstract class JavaComponentInfo implements ComponentInfo {
             }
         }
         
+        @CheckForNull
         private String getValueLazy(boolean[] isEditablePtr, Type[] typePtr) {
             Lock l = t.accessLock.writeLock();
             l.lock();
@@ -646,7 +651,8 @@ public abstract class JavaComponentInfo implements ComponentInfo {
             }
         }
         
-       private String setValueLazy(String val, String oldValue, Type type) {
+       @CheckForNull
+       private String setValueLazy(String val, @NullAllowed String oldValue, Type type) {
             Value v;
             VirtualMachine vm = type.virtualMachine();
             try {
@@ -867,10 +873,10 @@ public abstract class JavaComponentInfo implements ComponentInfo {
             
             private String className;
             private String methodName;
-            private String fileName;
+            @NullAllowed private String fileName;
             private int lineNumber;
             
-            public Frame(String className, String methodName, String fileName, int lineNumber) {
+            public Frame(String className, String methodName, @NullAllowed String fileName, int lineNumber) {
                 this.className = className;
                 this.methodName = methodName;
                 this.fileName = fileName;
@@ -927,6 +933,7 @@ public abstract class JavaComponentInfo implements ComponentInfo {
                 return methodName;
             }
 
+            @CheckForNull
             public String getFileName() {
                 return fileName;
             }
@@ -942,6 +949,7 @@ public abstract class JavaComponentInfo implements ComponentInfo {
         }
     }
     
+    @CheckForNull
     private static String escapeHTML(String message) {
         if (message == null) {
             return null;

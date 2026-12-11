@@ -19,6 +19,8 @@
 package org.netbeans.modules.javafx2.editor.completion.model;
 
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Represents fx:include instruction. Initially, the fx:include may be unresolved,
@@ -29,8 +31,8 @@ import java.net.URL;
  */
 public class FxInclude extends FxInstance implements HasResource {
     private String  sourcePath;
-    private URL  resolvedURL;
-    private FxNewInstance target;
+    @NullAllowed private URL  resolvedURL;
+    @NullAllowed private FxNewInstance target;
 
     public FxInclude(String sourcePath) {
         this.sourcePath = sourcePath;
@@ -45,6 +47,7 @@ public class FxInclude extends FxInstance implements HasResource {
         return sourcePath;
     }
 
+    @CheckForNull
     public URL getResolvedURL() {
         return resolvedURL;
     }

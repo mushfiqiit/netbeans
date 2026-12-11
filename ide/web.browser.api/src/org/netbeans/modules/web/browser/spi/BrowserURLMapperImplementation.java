@@ -20,6 +20,7 @@ package org.netbeans.modules.web.browser.spi;
 
 import java.net.URL;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.openide.filesystems.FileObject;
 
@@ -48,10 +49,10 @@ public interface BrowserURLMapperImplementation {
      * Description of mapping from server URL to browser URL.
      */
     public static final class BrowserURLMapper {
-        private String serverURLRoot;
+        @NullAllowed private String serverURLRoot;
         private String browserURLRoot;
 
-        public BrowserURLMapper(String serverURLRoot, String browserURLRoot) {
+        public BrowserURLMapper(@NullAllowed String serverURLRoot, String browserURLRoot) {
             this.serverURLRoot = serverURLRoot;
             this.browserURLRoot = browserURLRoot;
         }

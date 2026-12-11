@@ -20,6 +20,7 @@ package org.netbeans.modules.git.ui.commit;
 
 import java.awt.Dimension;
 import java.awt.Font;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.versioning.util.common.CommitMessageMouseAdapter;
 
 /**
@@ -27,8 +28,8 @@ import org.netbeans.modules.versioning.util.common.CommitMessageMouseAdapter;
  * @author Ondrej Vrabec
  */
 public class MessageAreaBuilder {
-    private String accessibleName;
-    private String accessibleDesc;
+    @NullAllowed private String accessibleName;
+    @NullAllowed private String accessibleDesc;
     private int numberOfChars;
     private int numberOfTitleChars;
 

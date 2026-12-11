@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.xml.text.dom;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.xml.text.api.dom.XMLSyntaxSupport;
 import java.util.Map;
 import java.util.HashMap;
@@ -47,7 +49,7 @@ import org.w3c.dom.Attr;
  */
 public abstract class Tag extends SyntaxNode implements org.w3c.dom.Element, TagElement {
     
-    protected NamedNodeMap domAttributes;
+    @NullAllowed protected NamedNodeMap domAttributes;
     
     protected String name;
     
@@ -121,6 +123,7 @@ public abstract class Tag extends SyntaxNode implements org.w3c.dom.Element, Tag
         return map;
     }
     
+    @CheckForNull
     private static Token skipAttributeValue(TokenSequence ts, char delim) {
         do { 
             Token t = ts.token();
@@ -253,6 +256,7 @@ public abstract class Tag extends SyntaxNode implements org.w3c.dom.Element, Tag
      * Returns previous sibling by locating pairing start tag
      * and asking it for previous non-start tag SyntaxNode.
      */
+    @CheckForNull
     public Node getPreviousSibling() {
         SyntaxNode prev = getStartTag();
         if (prev == null) return null;
@@ -268,6 +272,7 @@ public abstract class Tag extends SyntaxNode implements org.w3c.dom.Element, Tag
      * Returns next sibling by locating pairing end tag
      * and asking it for next non-end tag SyntaxNode.
      */
+    @CheckForNull
     public Node getNextSibling() {
         SyntaxNode next = getEndTag();
         if (next == null) return null;
@@ -279,20 +284,24 @@ public abstract class Tag extends SyntaxNode implements org.w3c.dom.Element, Tag
         }
     }
     
+    @CheckForNull
     public Node getFirstChild() {
         NodeList list = getChildNodes();
         if (list.getLength() == 0) return null;
         return getChildNodes().item(0);
     }
     
+    @CheckForNull
     public Node getLastChild() {
         NodeList list = getChildNodes();
         if (list.getLength() == 0) return null;
         return list.item(list.getLength());
     }
     
+    @CheckForNull
     public abstract Tag getStartTag();
     
+    @CheckForNull
     public abstract Tag getEndTag();
         
     // unsupported DOM level 2 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~    

@@ -26,6 +26,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.javascript.nodejs.util.NodeJsUtils;
 import org.openide.filesystems.FileUtil;
@@ -40,7 +41,7 @@ public final class NodeJsSourceRoots {
     private final Project project;
 
     // @GuardedBy("this")
-    private List<URL> sourceRoots = null;
+    @NullAllowed private List<URL> sourceRoots = null;
 
 
     public NodeJsSourceRoots(Project project) {

@@ -23,6 +23,8 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.BaseDocument;
 import org.netbeans.modules.csl.api.EditList;
 import org.netbeans.modules.csl.api.Hint;
@@ -104,7 +106,7 @@ public class AssignVariableSuggestion extends SuggestionRule {
         private final BaseDocument doc;
         private final List<Variable> variables;
         private final OffsetRange lineBounds;
-        private IntroduceFix fix;
+        @NullAllowed private IntroduceFix fix;
 
         IntroduceFixVisitor(BaseDocument doc, OffsetRange lineBounds) {
             this.doc = doc;
@@ -113,7 +115,7 @@ public class AssignVariableSuggestion extends SuggestionRule {
         }
 
         @Override
-        public void scan(ASTNode node) {
+        public void scan(@NullAllowed ASTNode node) {
             if (CancelSupport.getDefault().isCancelled()) {
                 return;
             }
@@ -179,6 +181,7 @@ public class AssignVariableSuggestion extends SuggestionRule {
         /**
          * @return or null
          */
+        @CheckForNull
         public IntroduceFix getIntroduceFix() {
             if (fix != null) {
                 fix.setVariables(variables);
@@ -242,7 +245,8 @@ public class AssignVariableSuggestion extends SuggestionRule {
 
         abstract String getVariableName();
 
-        String adjustName(String name) {
+        @CheckForNull
+        String adjustName(@NullAllowed String name) {
             if (name == null) {
                 return null;
             }
@@ -306,6 +310,7 @@ public class AssignVariableSuggestion extends SuggestionRule {
         }
     }
 
+    @CheckForNull
     private static String firstToLower(String name) {
         if (name.length() == 0) {
             return null;

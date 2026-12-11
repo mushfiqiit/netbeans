@@ -47,6 +47,7 @@ import javax.swing.UIManager;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.plaf.UIResource;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.project.PhpProject;
 import org.netbeans.modules.php.project.PhpVisibilityQuery;
 import org.netbeans.modules.php.project.ProjectPropertiesSupport;
@@ -270,7 +271,7 @@ public final class RunAsRemoteWeb extends RunAsPanel.InsidePanel {
         selectRemoteConnection(null);
     }
 
-    private void selectRemoteConnection(String remoteConnection) {
+    private void selectRemoteConnection(@NullAllowed String remoteConnection) {
         if (remoteConnection == null) {
             remoteConnection = getValue(PhpProjectProperties.REMOTE_CONNECTION);
         }

@@ -35,6 +35,8 @@ import java.util.List;
 import java.util.StringTokenizer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.parsing.api.Embedding;
@@ -55,7 +57,7 @@ public class WebUtils {
 
     private static final Logger LOGGER = Logger.getLogger(WebUtils.class.getName());
     static boolean UNIT_TESTING = false;
-    static FileObject WEB_ROOT;
+    @NullAllowed static FileObject WEB_ROOT;
 
     /**
      * Resolves the relative or absolute link from the base file
@@ -64,6 +66,7 @@ public class WebUtils {
      * @param importedFileName the link
      * @return
      */
+    @CheckForNull
     public static FileObject resolve(FileObject source, String importedFileName) {
         FileReference ref = resolveToReference(source, importedFileName);
         return ref == null ? null : ref.target();

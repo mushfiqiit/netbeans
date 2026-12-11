@@ -22,6 +22,7 @@ package org.netbeans.modules.php.project.api;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.PhpVersion;
 import org.netbeans.modules.php.project.PhpLanguagePropertiesAccessor;
 import org.netbeans.modules.php.project.PhpProject;
@@ -212,9 +213,9 @@ public final class PhpLanguageProperties {
         private final PhpProject project;
         private final PropertyChangeSupport propertyChangeSupport = new PropertyChangeSupport(this);
 
-        volatile Boolean shortTagsEnabled;
-        volatile Boolean aspTagsEnabled;
-        volatile PhpVersion phpVersion;
+        @NullAllowed volatile Boolean shortTagsEnabled;
+        @NullAllowed volatile Boolean aspTagsEnabled;
+        @NullAllowed volatile PhpVersion phpVersion;
 
 
         private ProjectOptions(PhpProject project) {

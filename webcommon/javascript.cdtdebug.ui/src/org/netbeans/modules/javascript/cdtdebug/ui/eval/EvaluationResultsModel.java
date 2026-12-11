@@ -21,6 +21,7 @@ package org.netbeans.modules.javascript.cdtdebug.ui.eval;
 
 import java.awt.Color;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.modules.javascript.cdtdebug.CDTDebuggerEngineProvider;
 import org.netbeans.modules.javascript.cdtdebug.ui.vars.models.VariablesModel;
@@ -165,6 +166,7 @@ public class EvaluationResultsModel extends VariablesModel {
         return super.getDisplayName(node);
     }
 
+    @CheckForNull
     @NbBundle.Messages("CTL_EvaluatorHistoryNodeDescr=Evaluation History")
     @Override
     public String getShortDescription(Object node) throws UnknownTypeException {

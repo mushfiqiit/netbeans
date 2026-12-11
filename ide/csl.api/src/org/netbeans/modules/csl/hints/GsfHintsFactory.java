@@ -22,6 +22,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.core.AbstractTaskFactory;
 import org.netbeans.modules.csl.core.Language;
 import org.netbeans.modules.csl.spi.ParserResult;
@@ -51,6 +52,7 @@ public class GsfHintsFactory extends AbstractTaskFactory {
         super(true); // XXX: Phase.RESOLVED, Priority.BELOW_NORMAL
     }
 
+    @CheckForNull
     @Override
     public Collection<? extends SchedulerTask> createTasks(Language l, Snapshot snapshot) {
         // avoid issue #230209, hint provider is useless without FileObject.

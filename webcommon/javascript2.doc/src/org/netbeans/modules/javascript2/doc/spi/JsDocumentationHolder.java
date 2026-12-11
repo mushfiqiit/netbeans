@@ -25,6 +25,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenHierarchy;
 import org.netbeans.api.lexer.TokenSequence;
@@ -180,6 +181,7 @@ public abstract class JsDocumentationHolder {
      * @param node of the javaScript code
      * @return documentation text if any {@code null} otherwise
      */
+    @CheckForNull
     public Documentation getDocumentation(Node node) {
         JsComment comment = getCommentForOffset(node.getStart(), getCommentBlocks());
         if (comment != null) {
@@ -272,6 +274,7 @@ public abstract class JsDocumentationHolder {
      * @param offset where to start searching for the doc comment block
      * @return documentation block
      */
+    @CheckForNull
     public JsComment getCommentForOffset(int offset, Map<Integer, ? extends JsComment> comments) {
         int endOffset = getEndOffsetOfAssociatedComment(offset);
         if (endOffset > 0) {

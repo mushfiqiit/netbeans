@@ -27,6 +27,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.spi.indexing.PathRecognizer;
 import org.openide.util.Lookup;
 import org.openide.util.LookupEvent;
@@ -132,7 +133,7 @@ public final class PathRecognizerRegistry {
 
     private static final Logger LOG = Logger.getLogger(PathRecognizerRegistry.class.getName());
     
-    private static PathRecognizerRegistry instance;
+    @NullAllowed private static PathRecognizerRegistry instance;
 
     private final Lookup.Result<? extends PathRecognizer> lookupResult;
     private final LookupListener tracker = new LookupListener() {
@@ -144,7 +145,7 @@ public final class PathRecognizerRegistry {
         }
     };
 
-    private Object [] cachedData;
+    @NullAllowed private Object [] cachedData;
 
     private PathRecognizerRegistry() {
         lookupResult = Lookup.getDefault().lookupResult(PathRecognizer.class);

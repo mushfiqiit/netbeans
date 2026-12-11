@@ -34,6 +34,7 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.lsp.CommandProvider;
 import org.openide.nodes.Node;
 import org.openide.util.Lookup;
@@ -152,6 +153,7 @@ public class NodePropertiesProvider implements CommandProvider {
         return props;
     }
 
+    @CheckForNull
     private Object getPropertyValue(Node.Property<?> prop) {
         try {
             return prop.getValue();

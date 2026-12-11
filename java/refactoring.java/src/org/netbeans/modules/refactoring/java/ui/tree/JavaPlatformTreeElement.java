@@ -21,6 +21,7 @@ package org.netbeans.modules.refactoring.java.ui.tree;
 
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.modules.refactoring.spi.ui.TreeElement;
 import org.openide.util.ImageUtilities;
@@ -45,6 +46,7 @@ public class JavaPlatformTreeElement implements TreeElement {
         displayName = platform.getDisplayName();
     }
 
+    @CheckForNull
     @Override
     public TreeElement getParent(boolean isLogical) {
         return null;

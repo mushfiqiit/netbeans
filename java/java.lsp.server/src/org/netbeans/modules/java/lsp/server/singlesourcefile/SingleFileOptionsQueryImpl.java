@@ -28,6 +28,8 @@ import java.util.Objects;
 import java.util.WeakHashMap;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.java.file.launcher.api.SourceLauncher;
@@ -46,6 +48,7 @@ public abstract class SingleFileOptionsQueryImpl implements SingleFileOptionsQue
     private final Map<Workspace, WorkspaceSettings> workspace2Settings = new WeakHashMap<>();
     private final Map<Workspace, Map<FileObject, ResultImpl>> workspace2Folder2Options = new WeakHashMap<>();
 
+    @CheckForNull
     @Override
     public Result optionsFor(FileObject file) {
         if (isSingleSourceFile(file)) {
@@ -100,6 +103,7 @@ public abstract class SingleFileOptionsQueryImpl implements SingleFileOptionsQue
                 getWorkspaceSettings(workspace)));
     }
 
+    @CheckForNull
     static FileObject findWorkspaceFolder(Workspace workspace, FileObject file) {
         for (FileObject workspaceFolder : workspace.getClientWorkspaceFolders()) {
             if (FileUtil.isParentOf(workspaceFolder, file) || workspaceFolder == file) {
@@ -180,18 +184,20 @@ public abstract class SingleFileOptionsQueryImpl implements SingleFileOptionsQue
 
         private final ChangeSupport cs = new ChangeSupport(this);
 
-        private String options;
-        private String workdirDirectory;
+        @NullAllowed private String options;
+        @NullAllowed private String workdirDirectory;
 
+        @CheckForNull
         public synchronized String getOptions() {
             return options;
         }
 
+        @CheckForNull
         public synchronized String getWorkDirectory() {
             return workdirDirectory;
         }
 
-        public boolean setOptions(String options, String workingDirectory) {
+        public boolean setOptions(String options, @NullAllowed String workingDirectory) {
             boolean modified = false;
             synchronized (this) {
                 if (!Objects.equals(this.options, options)) {
@@ -219,7 +225,7 @@ public abstract class SingleFileOptionsQueryImpl implements SingleFileOptionsQue
 
     }
 
-    public boolean setConfiguration(Workspace workspace, String vmOptions, String workDirectory) {
+    public boolean setConfiguration(Workspace workspace, String vmOptions, @NullAllowed String workDirectory) {
         return getWorkspaceSettings(workspace).setOptions(vmOptions, workDirectory);
     }
 

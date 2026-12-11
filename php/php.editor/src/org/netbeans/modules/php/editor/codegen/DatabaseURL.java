@@ -21,6 +21,8 @@ package org.netbeans.modules.php.editor.codegen;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -32,6 +34,7 @@ public abstract class DatabaseURL {
         MYSQL
     }
 
+    @CheckForNull
     public static DatabaseURL detect(String url) {
         MySQLURL mySQL = new MySQLURL(url);
         return mySQL.matches() ? mySQL : null;
@@ -41,18 +44,21 @@ public abstract class DatabaseURL {
 
     public abstract Server getServer();
 
+    @CheckForNull
     public abstract String getHost();
 
+    @CheckForNull
     public abstract String getPort();
 
+    @CheckForNull
     public abstract String getDatabase();
 
     private static final class MySQLURL extends DatabaseURL {
 
         private static final Pattern PATTERN = Pattern.compile("jdbc:mysql://([^/]+)(/(.*))?"); // NOI18N
         private final Matcher matcher;
-        private String host;
-        private String port;
+        @NullAllowed private String host;
+        @NullAllowed private String port;
 
         public MySQLURL(String url) {
             matcher = PATTERN.matcher(url);
@@ -82,16 +88,19 @@ public abstract class DatabaseURL {
             return Server.MYSQL;
         }
 
+        @CheckForNull
         @Override
         public String getHost() {
             return host;
         }
 
+        @CheckForNull
         @Override
         public String getPort() {
             return port;
         }
 
+        @CheckForNull
         @Override
         public String getDatabase() {
             String database = matcher.group(3);

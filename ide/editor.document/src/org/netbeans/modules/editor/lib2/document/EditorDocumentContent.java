@@ -27,6 +27,8 @@ import javax.swing.text.Document;
 import javax.swing.text.Position;
 import javax.swing.text.Segment;
 import javax.swing.undo.UndoableEdit;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.editor.util.CharSequenceUtilities;
 import org.netbeans.modules.editor.lib2.document.ContentEdit.InsertEdit;
 import org.netbeans.modules.editor.lib2.document.ContentEdit.RemoveEdit;
@@ -77,7 +79,7 @@ public final class EditorDocumentContent implements AbstractDocument.Content {
     private final MarkVector markVector;
     
     /** Vector holding backward-bias marks - it's null until at least one backward-bias mark gets created. */
-    private MarkVector bbMarkVector;
+    @NullAllowed private MarkVector bbMarkVector;
     
     public EditorDocumentContent() {
         // In compliance with AbstractDocument the content has one extra unmodifiable '\n' at the end
@@ -221,6 +223,7 @@ public final class EditorDocumentContent implements AbstractDocument.Content {
         }
     }
     
+    @CheckForNull
     public synchronized String consistencyError() {
         String err = charContent.consistencyError();
         if (err == null) {
@@ -287,7 +290,7 @@ public final class EditorDocumentContent implements AbstractDocument.Content {
 	}
     }
     
-    private void logMarkUpdates(StringBuilder sb, MarkVector.MarkUpdate[] updates, boolean bbMarks, boolean forRemove) {
+    private void logMarkUpdates(StringBuilder sb, @NullAllowed MarkVector.MarkUpdate[] updates, boolean bbMarks, boolean forRemove) {
         if (updates != null) {
             for (int i = 0; i < updates.length; i++) {
                 MarkVector.MarkUpdate update = updates[i];

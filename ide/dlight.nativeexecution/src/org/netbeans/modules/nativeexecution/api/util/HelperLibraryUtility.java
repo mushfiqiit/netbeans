@@ -26,6 +26,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.MissingResourceException;
 import java.util.concurrent.Future;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 import org.netbeans.modules.nativeexecution.api.HostInfo;
 import org.netbeans.modules.nativeexecution.api.util.ConnectionManager.CancellationException;
@@ -106,6 +107,7 @@ public class HelperLibraryUtility {
         return result;
     }
 
+    @CheckForNull
     public static String getLDPathEnvName(ExecutionEnvironment execEnv) {
         try {
             HostInfo hostInfo = HostInfoUtils.getHostInfo(execEnv);
@@ -145,6 +147,7 @@ public class HelperLibraryUtility {
         return buf.toString();
     }
 
+    @CheckForNull
     public static String getLDPreloadEnvName(ExecutionEnvironment execEnv) {
         try {
             HostInfo hostInfo = HostInfoUtils.getHostInfo(execEnv);
@@ -164,6 +167,7 @@ public class HelperLibraryUtility {
         return null;
     }
     
+    @CheckForNull
     public final String getLibraryName(final ExecutionEnvironment env) throws IOException {
         List<String> paths = getPaths(env);
         String name = null;

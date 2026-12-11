@@ -21,6 +21,8 @@ package org.netbeans.modules.j2ee.persistence.editor;
 
 import javax.swing.text.BadLocationException;
 import javax.xml.XMLConstants;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenSequence;
 import org.netbeans.api.xml.lexer.XMLTokenId;
@@ -38,7 +40,7 @@ public final class ContextUtilities {
     private ContextUtilities() {
     }
     
-    public static boolean isValueToken(Token<XMLTokenId> currentToken) {
+    public static boolean isValueToken(@NullAllowed Token<XMLTokenId> currentToken) {
         if(currentToken != null) {
             if (currentToken.id() == VALUE) {
                 return true;
@@ -68,6 +70,7 @@ public final class ContextUtilities {
         return false;
     }
     
+    @CheckForNull
     public static Token<XMLTokenId> getAttributeToken(DocumentContext context) {
         if(context.getCurrentToken() == null ) {
             return null;
@@ -103,6 +106,7 @@ public final class ContextUtilities {
         return null;
     }
     
+    @CheckForNull
     public static String getAttributeTokenImage(DocumentContext context) {
         Token<XMLTokenId> tok = getAttributeToken(context);
         if(tok != null) {
@@ -115,6 +119,7 @@ public final class ContextUtilities {
     /**
      * Returns the prefix from the element's tag.
      */
+    @CheckForNull
     public static String getPrefixFromTag(String tagName) {
         if(tagName == null) {
             return null;
@@ -129,6 +134,7 @@ public final class ContextUtilities {
     /**
      * Returns the local name from the element's tag.
      */
+    @CheckForNull
     public static String getLocalNameFromTag(String tagName) {
         if(tagName == null) {
             return null;
@@ -145,6 +151,7 @@ public final class ContextUtilities {
      * the namespace was declared as xmlns:po, the prefix 'po' will be returned.
      * Returns null for declaration that contains no prefix.
      */
+    @CheckForNull
     public static String getPrefixFromNamespaceDeclaration(String namespace) {
         if (!namespace.startsWith(XMLConstants.XMLNS_ATTRIBUTE)) {
             return null;
@@ -159,6 +166,7 @@ public final class ContextUtilities {
         return null;
     }
     
+    @CheckForNull
     public static String getPrefixFromNodeName(String nodeName) {
         int colonIndex = nodeName.indexOf(':');
         if (colonIndex <= 0) {
@@ -167,6 +175,7 @@ public final class ContextUtilities {
         return nodeName.substring(0, colonIndex);
     }
     
+    @CheckForNull
     public static SyntaxElement getRoot(SyntaxElement se) {
         SyntaxElement root = null;
         while( se != null) {

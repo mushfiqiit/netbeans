@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.git.ui.checkout;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.git.client.GitClientExceptionHandler;
 import java.io.File;
 import java.util.Collection;
@@ -150,7 +151,7 @@ public class RevertChangesAction extends SingleRepositoryAction {
         }
     }
 
-    public void revertFiles (File repository, final File[] files, final String revision, String progressName) {
+    public void revertFiles (@NullAllowed File repository, final File[] files, @NullAllowed final String revision, String progressName) {
         if (files.length == 0) {
             return;
         }

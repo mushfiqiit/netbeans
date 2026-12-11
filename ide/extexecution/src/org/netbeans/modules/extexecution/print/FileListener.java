@@ -20,6 +20,8 @@ package org.netbeans.modules.extexecution.print;
 
 import java.io.File;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.extexecution.print.LineConvertors.FileLocator;
 import org.netbeans.spi.extexecution.open.FileOpenHandler;
 import org.openide.filesystems.FileObject;
@@ -43,11 +45,11 @@ public class FileListener implements OutputListener {
 
     private final int lineno;
 
-    private final FileLocator fileLocator;
+    @NullAllowed private final FileLocator fileLocator;
 
     private final FileOpenHandler handler;
 
-    public FileListener(String file, int line, FileLocator fileLocator,
+    public FileListener(String file, int line, @NullAllowed FileLocator fileLocator,
             FileOpenHandler handler) {
 
         if (line < 0) {
@@ -71,6 +73,7 @@ public class FileListener implements OutputListener {
         }
     }
 
+    @CheckForNull
     private FileObject findFile(final String path) {
         if (fileLocator != null) {
             FileObject fo = fileLocator.find(path);

@@ -24,6 +24,8 @@ package org.netbeans.modules.j2ee.persistence.entitygenerator;
  * @author Christopher Webster
  */
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.dbschema.ColumnElement;
 import org.netbeans.modules.dbschema.util.SQLTypeUtil;
 
@@ -47,17 +49,17 @@ class DbSchemaEntityMember extends EntityMember {
     /**
      * The length (only applies to character types).
      */
-    private Integer length;
+    @NullAllowed private Integer length;
     
     /**
      * The precision (only applies to numeric types).
      */
-    private Integer precision;
+    @NullAllowed private Integer precision;
     
     /**
      * The precision (only applies to numeric types).
      */
-    private Integer scale;
+    @NullAllowed private Integer scale;
 
     /**
      * Column Element providing metadata
@@ -170,6 +172,7 @@ class DbSchemaEntityMember extends EntityMember {
      * @return the length, <code>null</code> if it is not a character type
      * field or there is no length.
      */
+    @CheckForNull
     @Override
     public Integer getLength() {
         return length;
@@ -181,6 +184,7 @@ class DbSchemaEntityMember extends EntityMember {
      * @return the precision, <code>null</code> if it is not a numeric type
      * field or there is no precision.
      */
+    @CheckForNull
     @Override
     public Integer getPrecision() {
         return precision;
@@ -192,6 +196,7 @@ class DbSchemaEntityMember extends EntityMember {
      * @return the scale, <code>null</code> if it is not a numeric type
      * field or there is no scale.
      */
+    @CheckForNull
     @Override
     public Integer getScale() {
         return scale;

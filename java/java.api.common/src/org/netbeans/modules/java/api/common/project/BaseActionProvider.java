@@ -93,12 +93,12 @@ public abstract class BaseActionProvider implements ActionProvider {
     private UpdateHelper updateHelper;
     //Property evaluator
     private final PropertyEvaluator evaluator;
-    private volatile String buildXMLName;
+    @NullAllowed private volatile String buildXMLName;
     private SourceRoots projectSourceRoots;
     private SourceRoots projectTestRoots;
 
     private boolean serverExecution = false;
-    private ActionProviderSupport.UserPropertiesPolicy userPropertiesPolicy;
+    @NullAllowed private ActionProviderSupport.UserPropertiesPolicy userPropertiesPolicy;
     private final List<? extends JavaActionProvider.AntTargetInvocationListener> listeners;
     private final AtomicReference<JavaActionProvider> delegate;
 
@@ -247,6 +247,7 @@ public abstract class BaseActionProvider implements ActionProvider {
                     getScanSensitiveActions().contains(command),
                     !Arrays.asList(getActionsDisabledForQuickRun()).contains(command)) {
 
+                @CheckForNull
                 @Override
                 public String[] getTargetNames(JavaActionProvider.Context context) {
                     final Properties p = new Properties();
@@ -277,6 +278,7 @@ public abstract class BaseActionProvider implements ActionProvider {
      * Compatibility
      *
      */
+    @CheckForNull
     public String[] getTargetNames(String command, Lookup context, Properties p) throws IllegalArgumentException {
         return getTargetNames(command, context, p, true);
     }
@@ -565,6 +567,7 @@ public abstract class BaseActionProvider implements ActionProvider {
      * Callback for accessing project private data.
      */
     public static interface Callback {
+        @CheckForNull
         ClassPath getProjectSourcesClassPath(String type);
         ClassPath findClassPath(FileObject file, String type);
     }
@@ -722,6 +725,7 @@ public abstract class BaseActionProvider implements ActionProvider {
             this.delegate = delegate;
         }
 
+        @CheckForNull
         @Override
         public String[] getTargetNames(JavaActionProvider.Context context) {
             final boolean justAnotherServerExecution = context.getProperty(PROPERTY_RUN_SINGLE_ON_SERVER) != null;
@@ -772,6 +776,7 @@ public abstract class BaseActionProvider implements ActionProvider {
             this.frame = new ThreadLocal<>();
         }
 
+        @CheckForNull
         @Override
         public String[] getTargetNames(JavaActionProvider.Context context) {
             final JavaActionProvider.Context enclosingContext = frame.get();
@@ -858,6 +863,7 @@ public abstract class BaseActionProvider implements ActionProvider {
             return JavaActionProvider.ScriptAction.Result.follow();
         }
 
+        @CheckForNull
         private String[] getTargetsForApplet(
                 @NonNull final FileObject file,
                 @NonNull final JavaActionProvider.Context context) {
@@ -910,6 +916,7 @@ public abstract class BaseActionProvider implements ActionProvider {
             return res;
         }
 
+        @CheckForNull
         private URL copyAppletHTML(FileObject file, String ext) {
             URL url = null;
             try {
@@ -946,6 +953,7 @@ public abstract class BaseActionProvider implements ActionProvider {
             return url;
         }
 
+        @CheckForNull
         private URL generateAppletHTML(FileObject file) {
             try {
                 String buildDirProp = evaluator.getProperty("build.dir"); //NOI18N

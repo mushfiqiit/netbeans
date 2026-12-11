@@ -29,6 +29,8 @@ import java.util.Set;
 import java.util.TreeMap;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.api.BuildPropertiesSupport;
 import org.netbeans.modules.gradle.spi.GradleFiles;
 import org.netbeans.modules.gradle.spi.ProjectInfoExtractor;
@@ -105,6 +107,7 @@ public class ExtensionPropertiesExtractor implements ProjectInfoExtractor {
             this.taskPropertyTypes = new TreeMap<>(taskPropertyTypes);
         }
 
+        @CheckForNull
         @Override
         public BuildPropertiesSupport.Property findProperty(BuildPropertiesSupport.Property base, String propertyPath) {
             Map<String, String> values;
@@ -162,6 +165,7 @@ public class ExtensionPropertiesExtractor implements ProjectInfoExtractor {
             }
         }
 
+        @CheckForNull
         @Override
         public Collection<String> keys(BuildPropertiesSupport.Property container) {
             if (container.getId() == null) {
@@ -176,6 +180,7 @@ public class ExtensionPropertiesExtractor implements ProjectInfoExtractor {
             return Stream.of(c.split(";;")).map(s -> s.replace("\\;", ";")).collect(Collectors.toList());
         }
 
+        @CheckForNull
         @Override
         public BuildPropertiesSupport.Property get(BuildPropertiesSupport.Property container, String key, String propertyPath) {
             if (container.getId() == null) {
@@ -203,6 +208,7 @@ public class ExtensionPropertiesExtractor implements ProjectInfoExtractor {
             return find(container.getScope(), k, values, types, itemType);
         }
 
+        @CheckForNull
         @Override
         public Iterator<BuildPropertiesSupport.Property> items(BuildPropertiesSupport.Property container, String property) {
             if (container.getId() == null) {
@@ -217,7 +223,7 @@ public class ExtensionPropertiesExtractor implements ProjectInfoExtractor {
             String itemType = types.getOrDefault(container.getId().toString() + "#itemType", "");
             return new Iterator<BuildPropertiesSupport.Property>() {
                 int index = 0;
-                String obj;
+                @NullAllowed String obj;
                 
                 @Override
                 public boolean hasNext() {
@@ -229,6 +235,7 @@ public class ExtensionPropertiesExtractor implements ProjectInfoExtractor {
                     return obj != null;
                 }
 
+                @CheckForNull
                 @Override
                 public BuildPropertiesSupport.Property next() {
                     if (!hasNext()) {
@@ -246,6 +253,7 @@ public class ExtensionPropertiesExtractor implements ProjectInfoExtractor {
             };
         }
         
+        @CheckForNull
         private BuildPropertiesSupport.Property find(String src, String propertyPath, Map<String, String> values, Map<String, String> types, String defType) {
             String t = types.get(propertyPath);
             String c = types.get(propertyPath + "#col");

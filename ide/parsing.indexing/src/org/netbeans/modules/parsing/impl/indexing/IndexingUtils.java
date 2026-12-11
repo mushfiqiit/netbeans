@@ -20,6 +20,7 @@ package org.netbeans.modules.parsing.impl.indexing;
 
 import java.util.Set;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Parameters;
 
 /**
@@ -58,7 +59,7 @@ public final class IndexingUtils {
         return !getIndexingState().isEmpty();        
     }
     //where
-    private static volatile IndexingStatus status;
+    @NullAllowed private static volatile IndexingStatus status;
 
     /**
      * Provides state of indexing

@@ -32,6 +32,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.table.JTableHeader;
 import javax.swing.table.TableColumn;
 import javax.swing.table.TableColumnModel;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.swing.etable.ETable;
 import org.openide.util.NbBundle;
 
@@ -111,6 +112,7 @@ public class BookmarksTable extends ETable {
         getInputMap().put(KeyStroke.getKeyStroke(KeyEvent.VK_DELETE, 0), "delete"); // NOI18N
     }
     
+    @CheckForNull
     private String getHeaderToolTipText(int columnIndex) {
         switch (columnIndex) {
             case BookmarksTableModel.NAME_COLUMN:

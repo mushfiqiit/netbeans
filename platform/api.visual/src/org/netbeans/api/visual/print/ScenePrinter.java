@@ -26,6 +26,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.model.ObjectScene;
 import org.netbeans.api.visual.widget.LayerWidget;
 import org.netbeans.api.visual.widget.Scene;
@@ -90,7 +91,7 @@ public final class ScenePrinter {
      * @param format Format used for printing Scene.
      * @param scaleStrategy Value representing the scaling strategy to use for the printing.
      */
-    public static void print(Scene scene, PageFormat format, ScaleStrategy scaleStrategy) {
+    public static void print(Scene scene, @NullAllowed PageFormat format, ScaleStrategy scaleStrategy) {
         print(scene, format, scaleStrategy, 1.0, 1.0, false, false, null, null);
     }
 
@@ -130,10 +131,10 @@ public final class ScenePrinter {
      * @param hiddenLayers Layer that are not to be printed. Might be used to
      * hide the background while printing.
      */
-    public static void print(Scene scene, PageFormat format, ScaleStrategy scaleStrategy,
+    public static void print(Scene scene, @NullAllowed PageFormat format, ScaleStrategy scaleStrategy,
             double scaleX, double scaleY,
             boolean selectedOnly, boolean visibleOnly,
-            Rectangle region, List<LayerWidget> hiddenLayers) {
+            @NullAllowed Rectangle region, @NullAllowed List<LayerWidget> hiddenLayers) {
 
         //quick return if the scene is null
         if (scene == null) return ;
@@ -231,7 +232,7 @@ public final class ScenePrinter {
 
     //this is necessary since we can print any generic scene. Meaning that we can't
     //simply do a getNodes.
-    private static List<Widget> getAllNodeWidgets(Widget widget, List<Widget> widgetList) {
+    private static List<Widget> getAllNodeWidgets(Widget widget, @NullAllowed List<Widget> widgetList) {
         if (widgetList == null) {
             widgetList = new ArrayList<Widget>();
         }

@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.css.prep.util;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.web.common.spi.CssPreprocessorImplementation;
 import org.netbeans.modules.web.common.spi.CssPreprocessorImplementationListener;
@@ -28,12 +29,12 @@ public abstract class BaseCssPreprocessor implements CssPreprocessorImplementati
 
 
     @Override
-    public void addCssPreprocessorListener(CssPreprocessorImplementationListener listener) {
+    public void addCssPreprocessorListener(@NullAllowed CssPreprocessorImplementationListener listener) {
         listenersSupport.addCssPreprocessorListener(listener);
     }
 
     @Override
-    public void removeCssPreprocessorListener(CssPreprocessorImplementationListener listener) {
+    public void removeCssPreprocessorListener(@NullAllowed CssPreprocessorImplementationListener listener) {
         listenersSupport.removeCssPreprocessorListener(listener);
     }
 

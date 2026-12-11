@@ -43,6 +43,8 @@ import java.util.WeakHashMap;
 import java.util.concurrent.Callable;
 import javax.lang.model.element.Modifier;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.JavaSource;
 import org.netbeans.api.java.source.Task;
@@ -67,7 +69,7 @@ import org.openide.util.NbBundle;
 public class PersistentSnippetsSupport  {
     private static final PersistentSnippets EMPTY = new PersistentSnippets() {
         @Override
-        public Collection<FileObject> getSavedClasses(String s) {
+        public Collection<FileObject> getSavedClasses(@NullAllowed String s) {
             return Collections.EMPTY_LIST;
         }
 
@@ -76,16 +78,19 @@ public class PersistentSnippetsSupport  {
             return false;
         }
 
+        @CheckForNull
         @Override
         public FileObject savedClassFolder(String name) {
             return null;
         }
 
+        @CheckForNull
         @Override
         public FileObject saveClass(String name, String description, InputStream contents) {
             return null;
         }
 
+        @CheckForNull
         @Override
         public String getDescription(FileObject saved) {
             return null;
@@ -118,7 +123,7 @@ public class PersistentSnippetsSupport  {
         this.delegate = delegate;
     }
     
-    private static StartupSnippetsTracker tracker;
+    @NullAllowed private static StartupSnippetsTracker tracker;
     
     private static void initialize() {
         synchronized (PersistentSnippetsSupport.class) {
@@ -193,6 +198,7 @@ public class PersistentSnippetsSupport  {
         }
     }
     
+    @CheckForNull
     private static Project findProject(Lookup context) {
         Project prj = context.lookup(Project.class);
         if (prj == null) {

@@ -19,6 +19,7 @@
 package org.netbeans.api.visual.graph.layout;
 
 import java.awt.*;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * @author David Kaspar
@@ -44,6 +45,6 @@ public interface GraphLayoutListener<N,E> {
      * @param previousPreferredLocation the previous preferred location
      * @param newPreferredLocation the new preferred location
      */
-    void nodeLocationChanged (UniversalGraph<N,E> graph, N node, Point previousPreferredLocation, Point newPreferredLocation);
+    void nodeLocationChanged (UniversalGraph<N,E> graph, N node, @NullAllowed Point previousPreferredLocation, Point newPreferredLocation);
 
 }

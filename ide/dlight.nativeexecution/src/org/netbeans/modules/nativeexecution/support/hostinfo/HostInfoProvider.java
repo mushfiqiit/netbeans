@@ -19,6 +19,7 @@
 package org.netbeans.modules.nativeexecution.support.hostinfo;
 
 import java.io.IOException;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 import org.netbeans.modules.nativeexecution.api.HostInfo;
 
@@ -26,5 +27,6 @@ public interface HostInfoProvider {
     // May return null if provider cannot provide info about requested execution
     // environment
 
+    @CheckForNull
     public HostInfo getHostInfo(ExecutionEnvironment execEnv) throws IOException, InterruptedException;
 }

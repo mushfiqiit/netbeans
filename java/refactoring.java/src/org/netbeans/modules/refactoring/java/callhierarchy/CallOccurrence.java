@@ -22,6 +22,8 @@ package org.netbeans.modules.refactoring.java.callhierarchy;
 import com.sun.source.tree.Tree;
 import com.sun.source.util.TreePath;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.TreePathHandle;
 import org.netbeans.api.java.source.TreeUtilities;
@@ -35,21 +37,24 @@ import org.openide.text.PositionBounds;
  */
 final class CallOccurrence implements CallDescriptor {
     
-    private String displayName;
-    private String htmlDisplayName;
+    @NullAllowed private String displayName;
+    @NullAllowed private String htmlDisplayName;
     private PositionBounds selectionBounds;
-    private TreePathHandle occurrence;
+    @NullAllowed private TreePathHandle occurrence;
 
+    @CheckForNull
     @Override
     public String getDisplayName() {
         return displayName;
     }
 
+    @CheckForNull
     @Override
     public String getHtmlDisplayName() {
         return htmlDisplayName;
     }
 
+    @CheckForNull
     @Override
     public Icon getIcon() {
         return null;
@@ -72,7 +77,7 @@ final class CallOccurrence implements CallDescriptor {
     }
 
     public static CallOccurrence createOccurrence(
-            CompilationInfo javac, TreePath selection, Call parent) {
+            CompilationInfo javac, TreePath selection, @NullAllowed Call parent) {
         WhereUsedElement wue = WhereUsedElement.create(javac, selection, false);
         CallOccurrence c = new CallOccurrence();
         if(JavaPluginUtils.isSyntheticPath(javac, selection)) {

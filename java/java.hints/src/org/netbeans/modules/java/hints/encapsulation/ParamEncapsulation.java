@@ -24,6 +24,7 @@ import com.sun.source.util.Trees;
 import javax.lang.model.element.Element;
 import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.ExecutableElement;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.editor.hints.ErrorDescription;
 import org.netbeans.spi.java.hints.ConstraintVariableType;
 import org.netbeans.spi.java.hints.ErrorDescriptionFactory;
@@ -54,6 +55,7 @@ public class ParamEncapsulation {
     private static final String A_FLOAT = "float[]";                    //NOI18N
     private static final String A_DOUBLE = "double[]";                  //NOI18N
 
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.encapsulation.ParamEncapsulation.collection", description = "#DESC_org.netbeans.modules.java.hints.encapsulation.ParamEncapsulation.collection", category="encapsulation",                                     //NOI18N
         suppressWarnings={"AssignmentToCollectionOrArrayFieldFromParameter"},   //NOI18N
         enabled=false,
@@ -76,6 +78,7 @@ public class ParamEncapsulation {
             "AssignmentToCollectionOrArrayFieldFromParameter"); //NOI18N
     }
 
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.encapsulation.ParamEncapsulation.array", description = "#DESC_org.netbeans.modules.java.hints.encapsulation.ParamEncapsulation.array", category="encapsulation",                                             //NOI18N
         suppressWarnings={"AssignmentToCollectionOrArrayFieldFromParameter"},   //NOI18N
         enabled=false,
@@ -134,6 +137,7 @@ public class ParamEncapsulation {
             "AssignmentToCollectionOrArrayFieldFromParameter"); //NOI18N
     }
 
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.encapsulation.ParamEncapsulation.date", description = "#DESC_org.netbeans.modules.java.hints.encapsulation.ParamEncapsulation.date", category="encapsulation",
         suppressWarnings={"AssignmentToDateFieldFromParameter"},
         enabled=false,
@@ -155,6 +159,7 @@ public class ParamEncapsulation {
             "AssignmentToDateFieldFromParameter"); //NOI18N
     }
 
+    @CheckForNull
     private static ErrorDescription create (final HintContext ctx,
         final String description, final String suppressWarnings) {
         assert ctx != null;

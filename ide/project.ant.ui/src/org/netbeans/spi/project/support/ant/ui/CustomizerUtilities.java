@@ -23,6 +23,7 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.libraries.Library;
@@ -98,12 +99,14 @@ public final class CustomizerUtilities {
          * 
          * @return value or null if the value is unknown/doesn't exist
          */
+        @CheckForNull
         String getProjectLicenseLocation();
         
         /**
          * value of pointing to the global license header in the IDE.
          * @return 
          */
+        @CheckForNull
         String getGlobalLicenseName();
         
         /**
@@ -112,6 +115,7 @@ public final class CustomizerUtilities {
          * @param path
          * @return FileObject instance if found, otherwise null
          */
+        @CheckForNull
         FileObject resolveProjectLocation(@NonNull String path);
         
         /**

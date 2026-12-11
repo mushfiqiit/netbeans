@@ -21,6 +21,7 @@ package org.netbeans.modules.javascript.nodejs.misc;
 import java.net.URI;
 import java.util.prefs.PreferenceChangeEvent;
 import java.util.prefs.PreferenceChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.queries.SharabilityQuery;
 import org.netbeans.modules.javascript.nodejs.file.PackageJson;
@@ -34,8 +35,8 @@ public final class SharabilityQueryImpl implements SharabilityQueryImplementatio
 
     private final PackageJson packageJson;
 
-    private volatile URI nodeModulesUri;
-    private volatile Boolean versioningIgnored;
+    @NullAllowed private volatile URI nodeModulesUri;
+    @NullAllowed private volatile Boolean versioningIgnored;
 
 
     private SharabilityQueryImpl(Project project) {

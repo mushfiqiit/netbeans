@@ -25,6 +25,8 @@ import javax.lang.model.type.DeclaredType;
 import javax.lang.model.type.PrimitiveType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.java.source.TypeMirrorHandle;
@@ -47,7 +49,7 @@ import static org.netbeans.modules.javafx2.editor.parser.processors.Bundle.*;
  */
 public class TypeResolver extends FxNodeVisitor.ModelTreeTraversal implements ModelBuilderStep {
     private BuildEnvironment    env;
-    private ImportProcessor importProcessor;
+    @NullAllowed private ImportProcessor importProcessor;
 
     public TypeResolver() {
     }
@@ -134,6 +136,7 @@ public class TypeResolver extends FxNodeVisitor.ModelTreeTraversal implements Mo
         super.visitInstance(decl);
     }
     
+    @CheckForNull
     @NbBundle.Messages({
         "# {0} - factory name",
         "# {1} - factory class name",
@@ -189,6 +192,7 @@ public class TypeResolver extends FxNodeVisitor.ModelTreeTraversal implements Mo
         return env.getBeanInfo(productType.getQualifiedName().toString());
     }
     
+    @CheckForNull
     @NbBundle.Messages({
         "# {0} - class name",
         "ERR_symbolNotExist=Class does not exist: {0}",
@@ -199,7 +203,7 @@ public class TypeResolver extends FxNodeVisitor.ModelTreeTraversal implements Mo
         "# {0} - the identifier",
         "ERR_invalidJavaIdentifier={0} is not a valid Java identifier"
     })
-    private ElementHandle<TypeElement> resolveClassname(String name, FxNode decl, int start) {
+    private ElementHandle<TypeElement> resolveClassname(String name, @NullAllowed FxNode decl, int start) {
         if (!FxXmlSymbols.isQualifiedIdentifier(name)) {
             env.addError(new ErrorMark(
                 start, name.length(),

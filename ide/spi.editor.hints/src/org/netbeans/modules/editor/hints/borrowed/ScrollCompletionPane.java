@@ -34,6 +34,8 @@ import javax.swing.event.ListSelectionListener;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.Keymap;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.settings.SimpleValueNames;
 import org.netbeans.editor.*;
@@ -74,7 +76,7 @@ public class ScrollCompletionPane extends JScrollPane {
     private JTextComponent component;
 
     private ListCompletionView view;
-    private JLabel topLabel;
+    @NullAllowed private JLabel topLabel;
 
     private Dimension minSize;
     private Dimension maxSize;
@@ -84,7 +86,7 @@ public class ScrollCompletionPane extends JScrollPane {
         this( component, fixes, title, listener, null );
     }
 
-    public ScrollCompletionPane(JTextComponent component, FixData fixes, String title, ListSelectionListener listener, Dimension maxSize ) {
+    public ScrollCompletionPane(JTextComponent component, FixData fixes, @NullAllowed String title, ListSelectionListener listener, @NullAllowed Dimension maxSize ) {
         this.component = component;
         
         // Compute size of the scrollbars
@@ -138,6 +140,7 @@ public class ScrollCompletionPane extends JScrollPane {
         setTitle(title);
     }
 
+    @CheckForNull
     public Fix getSelectedFix() {
         Object ret = view.getSelectedValue();
         return ret instanceof Fix ? (Fix) ret : null;
@@ -168,7 +171,7 @@ public class ScrollCompletionPane extends JScrollPane {
         }
     }
     
-    private void setTitle(String title) {
+    private void setTitle(@NullAllowed String title) {
         if (title == null) {
             if (topLabel != null) {
                 setColumnHeader(null);

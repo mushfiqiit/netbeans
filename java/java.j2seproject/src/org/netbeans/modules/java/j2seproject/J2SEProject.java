@@ -165,7 +165,7 @@ public final class J2SEProject implements Project {
     private final GeneratedFilesHelper genFilesHelper;
     private Lookup lookup;
     private final UpdateHelper updateHelper;
-    private MainClassUpdater mainClassUpdater;
+    @NullAllowed private MainClassUpdater mainClassUpdater;
     private SourceRoots sourceRoots;
     private SourceRoots testRoots;
     private final ClassPathProviderImpl cpProvider;
@@ -221,6 +221,7 @@ public final class J2SEProject implements Project {
                 return classPathProperty[0];
             }
 
+            @CheckForNull
             @Override
             public String getElementName(String classpathProperty) {
                 return null;
@@ -411,6 +412,7 @@ public final class J2SEProject implements Project {
         return this.testRoots;
     }
 
+    @CheckForNull
     File getTestClassesDirectory() {
         String testClassesDir = evaluator().getProperty(ProjectProperties.BUILD_TEST_CLASSES_DIR);
         if (testClassesDir == null) {
@@ -421,7 +423,7 @@ public final class J2SEProject implements Project {
 
     // Currently unused (but see #47230):
     /** Store configured project name. */
-    public void setName(final String name) {
+    public void setName(@NullAllowed final String name) {
         ProjectManager.mutex().writeAccess(new Mutex.Action<Void>() {
             @Override
             public Void run() {
@@ -663,6 +665,7 @@ public final class J2SEProject implements Project {
             setCoSEnabledAndXor();
         }
 
+        @CheckForNull
         private synchronized StatusImpl readFromCache(FileObject file) {
             Reference<StatusImpl> r = file2Status.get(file);
 
@@ -753,7 +756,7 @@ public final class J2SEProject implements Project {
             }
 
             @Override
-            public void stateChanged(ChangeEvent e) {
+            public void stateChanged(@NullAllowed ChangeEvent e) {
                 cs.fireChange();
             }
 

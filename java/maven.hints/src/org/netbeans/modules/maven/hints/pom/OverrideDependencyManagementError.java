@@ -27,6 +27,7 @@ import java.util.Map;
 import java.util.prefs.Preferences;
 import javax.swing.JComponent;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.editor.Utilities;
 import org.netbeans.modules.editor.NbEditorUtilities;
@@ -113,11 +114,13 @@ public class OverrideDependencyManagementError implements POMErrorFixProvider {
     }
 
 
+    @CheckForNull
     @Override
     public JComponent getCustomizer(Preferences preferences) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public String getSavedValue(JComponent customizer, String key) {
         return null;

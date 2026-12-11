@@ -22,6 +22,7 @@ package org.netbeans.modules.csl.editor.codetemplates;
 import java.util.Set;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.CodeCompletionHandler;
 import org.netbeans.lib.editor.codetemplates.api.CodeTemplate;
 import org.netbeans.lib.editor.codetemplates.spi.CodeTemplateFilter;
@@ -38,7 +39,7 @@ public class GsfCodeTemplateFilter implements CodeTemplateFilter {
     
     private int startOffset;
     private int endOffset;
-    private Set<String> templates;
+    @NullAllowed private Set<String> templates;
     
     private GsfCodeTemplateFilter(Document doc, int startOffset, int endOffset) {
         this.startOffset = startOffset;

@@ -25,6 +25,7 @@ import java.util.TreeMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.*;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.util.NbBundle;
 
 /**
@@ -66,6 +67,7 @@ public class EncodingHelper extends Object {
     * @return java encoding names ("UTF8", "ASCII", etc.) or null
     * if the stream is not markable or enoding cannot be detected.
     */
+    @CheckForNull
     public static String detectEncoding(InputStream in) throws IOException {
 
         if (! in.markSupported()) {            
@@ -102,6 +104,7 @@ public class EncodingHelper extends Object {
     /**
      * @return Java encoding family identifier or <tt>null</tt> for unrecognized
      */
+    @CheckForNull
     public static String autoDetectEncoding(byte[] buf) throws IOException {
         
 
@@ -176,6 +179,7 @@ public class EncodingHelper extends Object {
      * Look for encoding='' anyway stop at <tt>?></tt>
      * @return found encoding or null if none declared
      */
+    @CheckForNull
     public static String detectDeclaredEncoding(byte[] data, String baseEncoding) throws IOException {
 
         StringBuffer buf = new StringBuffer();
@@ -231,6 +235,7 @@ public class EncodingHelper extends Object {
     /**
      * Parse MIME content type for attributes. 
      */
+    @CheckForNull
     public static String parseMIMECharSet(String mime) {
         
         final String CHARSET = "charset";
@@ -281,6 +286,7 @@ public class EncodingHelper extends Object {
     * the document prolog is an encoding attribute.
     * @return java encoding names ("UTF8", "ASCII", etc.) or null if no guess
     */
+    @CheckForNull
     public static String detectEncoding(Document doc) throws IOException {
         if (doc == null) return null;
 

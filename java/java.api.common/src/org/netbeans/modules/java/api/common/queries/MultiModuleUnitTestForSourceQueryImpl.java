@@ -46,11 +46,13 @@ final class MultiModuleUnitTestForSourceQueryImpl implements MultipleRootsUnitTe
         this.testModules = testModules;
     }
 
+    @CheckForNull
     @Override
     public URL[] findUnitTests(FileObject source) {
         return map(source, sourceModules, testModules);
     }
 
+    @CheckForNull
     @Override
     public URL[] findSources(FileObject unitTest) {
         return map(unitTest, testModules, sourceModules);

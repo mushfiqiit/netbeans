@@ -47,7 +47,7 @@ public abstract class AnnotationCompletionTagProvider {
 
     private final String identifier;
     private final String name;
-    private final String description;
+    @NullAllowed private final String description;
 
 
     /**

@@ -20,6 +20,7 @@ package org.netbeans.modules.php.latte.completion;
 
 import java.util.Set;
 import javax.swing.ImageIcon;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.CompletionProposal;
 import org.netbeans.modules.csl.api.ElementHandle;
 import org.netbeans.modules.csl.api.ElementKind;
@@ -67,6 +68,7 @@ public abstract class LatteCompletionProposal implements CompletionProposal {
         return element.getName();
     }
 
+    @CheckForNull
     @Override
     public ImageIcon getIcon() {
         return null;
@@ -219,6 +221,7 @@ public abstract class LatteCompletionProposal implements CompletionProposal {
             return Bundle.IteratorRhs();
         }
 
+        @CheckForNull
         @Override
         public ImageIcon getIcon() {
             return null;

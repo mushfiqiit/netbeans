@@ -20,6 +20,7 @@
 package org.netbeans.modules.javascript2.debug.sources;
 
 import java.io.IOException;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  *
@@ -27,6 +28,7 @@ import java.io.IOException;
  */
 public interface SourceContent {
     
+    @CheckForNull
     public String getContent() throws IOException;
     
     public long getLength();

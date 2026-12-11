@@ -21,6 +21,7 @@ package org.netbeans.modules.debugger.ui.annotations;
 
 import javax.swing.text.AttributeSet;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Watch;
 import org.netbeans.spi.debugger.ui.PinWatchUISupport;
 import org.netbeans.spi.editor.highlighting.support.OffsetsBag;
@@ -50,7 +51,7 @@ public class DebuggerAnnotation extends Annotation implements Lookup.Provider {
 
     private final Line        line;
     private final String      type;
-    private Watch             watch;
+    @NullAllowed private Watch             watch;
 
     DebuggerAnnotation (String type, Line line) {
         this.type = type;

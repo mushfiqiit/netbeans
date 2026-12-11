@@ -20,6 +20,7 @@
 package org.netbeans.modules.search;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.filesystems.FileObject;
 
 /**
@@ -45,6 +46,7 @@ final class Item {
     
     /**
      */
+    @CheckForNull
     TextDetail getLocation() {
         if (detailIndex == -1) {
             return null;

@@ -22,6 +22,8 @@ import java.beans.BeanInfo;
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicBoolean;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.refactoring.api.Scope;
 import org.netbeans.modules.refactoring.spi.ui.ScopeProvider;
 import org.netbeans.modules.refactoring.spi.ui.ScopeReference;
@@ -41,9 +43,9 @@ import org.openide.util.NbBundle.Messages;
 @Messages(value = {"# {0} - Filename", "LBL_CurrentFile=Current File"})
 public final class CurrentFileScopeProvider extends ScopeProvider {
 
-    private Scope scope;
-    private Icon icon;
-    private String detail;
+    @NullAllowed private Scope scope;
+    @NullAllowed private Icon icon;
+    @NullAllowed private String detail;
 
     @Override
     public boolean initialize(Lookup context, AtomicBoolean cancel) {
@@ -64,16 +66,19 @@ public final class CurrentFileScopeProvider extends ScopeProvider {
         return true;
     }
 
+    @CheckForNull
     @Override
     public Scope getScope() {
         return scope;
     }
 
+    @CheckForNull
     @Override
     public Icon getIcon() {
         return icon != null ? icon : super.getIcon();
     }
 
+    @CheckForNull
     @Override
     public String getDetail() {
         return detail;

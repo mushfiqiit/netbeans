@@ -28,6 +28,7 @@ import javax.swing.LayoutStyle;
 import javax.swing.event.HyperlinkEvent;
 import javax.swing.event.HyperlinkEvent.EventType;
 import javax.swing.event.HyperlinkListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.autoupdate.ui.Utilities;
 import org.openide.util.NbBundle;
 
@@ -36,13 +37,13 @@ import org.openide.util.NbBundle;
  * @author  Jiri Rechtacek
  */
 public class OperationDescriptionPanel extends javax.swing.JPanel {
-    private String tpPrimaryTitleText;
+    @NullAllowed private String tpPrimaryTitleText;
     private String tpPrimaryPluginsText;
     private String tpDependingTitleText;
     private String tpDependingPluginsText;
-    private static String ACD_TEXT_HTML;
+    @NullAllowed private static String ACD_TEXT_HTML;
     /** Creates new form OperationDescriptionPanel */
-    public OperationDescriptionPanel (String primary, String primaryU, String depending, String dependingU, boolean hasRequired) {
+    public OperationDescriptionPanel (@NullAllowed String primary, String primaryU, String depending, String dependingU, boolean hasRequired) {
         assert EventQueue.isDispatchThread();
         this.tpPrimaryTitleText = primary;
         this.tpPrimaryPluginsText = primaryU;

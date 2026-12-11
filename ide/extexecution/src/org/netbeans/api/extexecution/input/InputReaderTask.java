@@ -148,7 +148,7 @@ public final class InputReaderTask implements Runnable, Cancellable {
             this.delegate = delegate;
         }
 
-        public int readInput(org.netbeans.api.extexecution.base.input.InputProcessor processor) throws IOException {
+        public int readInput(@NullAllowed org.netbeans.api.extexecution.base.input.InputProcessor processor) throws IOException {
             InputProcessor p = null;
             if (processor != null) {
                 if (processor instanceof BaseInputProcessor) {

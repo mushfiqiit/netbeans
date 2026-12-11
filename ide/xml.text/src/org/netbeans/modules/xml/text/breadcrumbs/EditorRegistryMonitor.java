@@ -23,6 +23,8 @@ import java.beans.PropertyChangeListener;
 import java.lang.ref.Reference;
 import java.lang.ref.WeakReference;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.lib.editor.util.swing.DocumentUtilities;
@@ -50,7 +52,7 @@ public final class EditorRegistryMonitor implements PropertyChangeListener, Runn
      * The Provider attaches (hard) caretListener to the editor, so it will
      * be GCed eventually with the editor.
      */
-    private Reference<BreadcrumbProvider>  currentProvider;
+    @NullAllowed private Reference<BreadcrumbProvider>  currentProvider;
     
     @Override
     public void propertyChange(PropertyChangeEvent evt) {
@@ -71,6 +73,7 @@ public final class EditorRegistryMonitor implements PropertyChangeListener, Runn
         p.update();
     }
     
+    @CheckForNull
     private DocumentModel findTextModel(JTextComponent comp) {
         String mime = DocumentUtilities.getMimeType(comp);
         MimePath mp = MimePath.parse(mime);
@@ -87,6 +90,7 @@ public final class EditorRegistryMonitor implements PropertyChangeListener, Runn
         }
     }
     
+    @CheckForNull
     private BreadcrumbProvider currentProvider() {
         Reference<BreadcrumbProvider> c = currentProvider;
         if (c == null) {

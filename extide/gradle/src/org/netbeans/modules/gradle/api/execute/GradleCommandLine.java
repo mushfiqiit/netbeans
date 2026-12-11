@@ -42,6 +42,8 @@ import java.util.function.Supplier;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.gradle.tooling.ConfigurableLauncher;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.NbBundle;
 import static org.netbeans.modules.gradle.api.execute.GradleCommandLine.Argument.Kind.*;
 import org.netbeans.modules.gradle.api.execute.GradleDistributionManager.GradleDistribution;
@@ -359,6 +361,7 @@ public final class GradleCommandLine implements Serializable {
 
     interface ArgumentParser<T extends Argument> {
 
+        @CheckForNull
         T parse(String arg, Iterator<String> args);
     }
 
@@ -373,6 +376,7 @@ public final class GradleCommandLine implements Serializable {
             }
         }
 
+        @CheckForNull
         public static FlagArgument of(Flag f) {
             return FLAG_ARGS.get(f);
         }
@@ -386,6 +390,7 @@ public final class GradleCommandLine implements Serializable {
             return Collections.singletonList(toString());
         }
 
+        @CheckForNull
         @Override
         public FlagArgument parse(String arg, Iterator<String> args) {
             return flag.flags.contains(arg) ? this : null;
@@ -494,6 +499,7 @@ public final class GradleCommandLine implements Serializable {
             this.prop = prop;
         }
 
+        @CheckForNull
         @Override
         public PropertyArgument parse(String arg, Iterator<String> args) {
             String keyValue = null;
@@ -587,6 +593,7 @@ public final class GradleCommandLine implements Serializable {
             this.param = param;
         }
 
+        @CheckForNull
         @Override
         public ParametricArgument parse(String arg, Iterator<String> args) {
             return param.flags.contains(arg) && args.hasNext() ? new ParametricArgument(param, args.next()) : null;
@@ -609,7 +616,7 @@ public final class GradleCommandLine implements Serializable {
     }
     //</editor-fold>
 
-    final GradleDistribution dist;
+    @NullAllowed final GradleDistribution dist;
     final Set<Argument> arguments = new LinkedHashSet<>();
     final Set<String> tasks = new LinkedHashSet<>();
 
@@ -623,7 +630,7 @@ public final class GradleCommandLine implements Serializable {
      * @param cmd the command line to copy
      * @since 2.23
      */
-    public GradleCommandLine(GradleDistribution dist, GradleCommandLine cmd) {
+    public GradleCommandLine(@NullAllowed GradleDistribution dist, GradleCommandLine cmd) {
         this.dist = dist;
         arguments.addAll(cmd.arguments);
         tasks.addAll(cmd.tasks);
@@ -647,7 +654,7 @@ public final class GradleCommandLine implements Serializable {
      * @param args the command line parameters
      * @since 2.23
      */
-    public GradleCommandLine(GradleDistribution dist, String... args) {
+    public GradleCommandLine(@NullAllowed GradleDistribution dist, String... args) {
         this.dist = dist;
         Iterator<String> it = Arrays.asList(args).iterator();
         while (it.hasNext()) {
@@ -792,6 +799,7 @@ public final class GradleCommandLine implements Serializable {
         arguments.add(new ParametricArgument(param, value));
     }
 
+    @CheckForNull
     public String getFirstParameter(Parameter param) {
         for (Argument arg : arguments) {
             if (arg instanceof ParametricArgument) {
@@ -918,6 +926,7 @@ public final class GradleCommandLine implements Serializable {
         return ret;
     }
 
+    @CheckForNull
     public String getProperty(Property type, String key) {
         for (Argument arg : arguments) {
             if (arg instanceof PropertyArgument) {
@@ -1012,7 +1021,7 @@ public final class GradleCommandLine implements Serializable {
         }
     }
 
-    static final void addGradleSettingJvmargs(File rootDir, List<String> jvmargs) {
+    static final void addGradleSettingJvmargs(@NullAllowed File rootDir, List<String> jvmargs) {
         List<File> propFiles = new ArrayList<>();
         propFiles.add(new File(GradleSettings.getDefault().getGradleUserHome(), GradleFiles.GRADLE_PROPERTIES_NAME));
 
@@ -1049,7 +1058,7 @@ public final class GradleCommandLine implements Serializable {
      * @param rootDir can be {@code null} if the project properties for JVM
      * arguments shall not be evaluated.
      */
-    public void configure(ConfigurableLauncher<?> launcher, File rootDir) {
+    public void configure(ConfigurableLauncher<?> launcher, @NullAllowed File rootDir) {
         List<String> jvmargs = getArgs(EnumSet.of(SYSTEM));
         addGradleSettingJvmargs(rootDir, jvmargs);
         launcher.setJvmArguments(jvmargs);

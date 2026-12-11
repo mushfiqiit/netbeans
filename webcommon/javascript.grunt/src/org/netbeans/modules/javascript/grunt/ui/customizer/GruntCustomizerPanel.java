@@ -27,6 +27,8 @@ import javax.swing.LayoutStyle;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.web.clientproject.api.util.StringUtilities;
 import org.openide.awt.Mnemonics;
@@ -39,10 +41,10 @@ class GruntCustomizerPanel extends JPanel {
     private final Project project;
     private final ChangeSupport changeSupport = new ChangeSupport(this);
 
-    private volatile String tasks = null;
+    @NullAllowed private volatile String tasks = null;
 
 
-    public GruntCustomizerPanel(Project project, String tasks) {
+    public GruntCustomizerPanel(Project project, @NullAllowed String tasks) {
         assert EventQueue.isDispatchThread();
         assert project != null;
         this.project = project;
@@ -66,14 +68,17 @@ class GruntCustomizerPanel extends JPanel {
         changeSupport.removeChangeListener(listener);
     }
 
+    @CheckForNull
     String getTaks() {
         return tasks;
     }
 
+    @CheckForNull
     String getErrorMessage() {
         return null;
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "# {0} - directory",
         "GruntCustomizerPanel.warning.dir.notExist=Directory \"{0}\" does not exist",

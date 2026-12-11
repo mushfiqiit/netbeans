@@ -32,6 +32,8 @@ import java.util.logging.Logger;
 import java.util.regex.Pattern;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocument;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.lexer.Language;
@@ -74,7 +76,7 @@ public final class FormatContext {
 
     private final Defaults.Provider provider;
 
-    private final FunctionNode root;
+    @NullAllowed private final FunctionNode root;
 
     private final FormatTokenStream stream;
 
@@ -92,7 +94,7 @@ public final class FormatContext {
 
     private final Deque<JsxElement> jsxPath = new ArrayDeque<>();
 
-    private LineWrap lastLineWrap;
+    @NullAllowed private LineWrap lastLineWrap;
 
     private int indentationLevel;
 
@@ -107,7 +109,7 @@ public final class FormatContext {
     private int tabCount;
 
     public FormatContext(Context context, Defaults.Provider provider,
-            Snapshot snapshot, Language<JsTokenId> language, FunctionNode root, FormatTokenStream stream) {
+            Snapshot snapshot, Language<JsTokenId> language, @NullAllowed FunctionNode root, FormatTokenStream stream) {
         this.context = context;
         this.snapshot = snapshot;
         this.languange = language;
@@ -244,7 +246,7 @@ public final class FormatContext {
         return !jsxIndents.isEmpty();
     }
 
-    public void updateJsxPath(char first, Character second) {
+    public void updateJsxPath(char first, @NullAllowed Character second) {
         assert isInsideJsx();
         switch (first) {
             case '<':
@@ -291,10 +293,11 @@ public final class FormatContext {
         return value == null ? 0 : value;
     }
 
-    public void setLastLineWrap(LineWrap lineWrap) {
+    public void setLastLineWrap(@NullAllowed LineWrap lineWrap) {
         this.lastLineWrap = lineWrap;
     }
 
+    @CheckForNull
     public LineWrap getLastLineWrap() {
         return lastLineWrap;
     }
@@ -541,6 +544,7 @@ public final class FormatContext {
         return context.document();
     }
 
+    @CheckForNull
     private LineDocument getLineDocument() {
         return LineDocumentUtils.as(context.document(), LineDocument.class);
     }
@@ -660,6 +664,7 @@ public final class FormatContext {
         }
     }
 
+    @CheckForNull
     private Integer getSuggestedIndentation(int offset) {
         LineDocument doc = getLineDocument();
         if (doc == null) {
@@ -693,7 +698,7 @@ public final class FormatContext {
     }
 
     // XXX copied from GsfUtilities
-    private static int setLineIndentation(LineDocument doc, int lineOffset,
+    private static int setLineIndentation(@NullAllowed LineDocument doc, int lineOffset,
             int newIndent, CodeStyle.Holder codeStyle) throws BadLocationException {
         if (doc == null) {
             return 0;

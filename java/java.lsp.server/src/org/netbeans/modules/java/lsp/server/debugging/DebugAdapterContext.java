@@ -34,6 +34,8 @@ import java.util.function.Supplier;
 
 import org.eclipse.lsp4j.debug.services.IDebugProtocolClient;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.lsp.server.LspSession;
 import org.netbeans.modules.java.lsp.server.debugging.breakpoints.BreakpointsManager;
 import org.netbeans.modules.java.lsp.server.debugging.launch.NbDebugSession;
@@ -54,12 +56,12 @@ public final class DebugAdapterContext {
     private final boolean debuggerPathsAreUri = true;
     private boolean supportsRunInTerminalRequest = false;
     private boolean isAttached = false;
-    private String[] sourcePaths;
+    @NullAllowed private String[] sourcePaths;
     private Charset debuggeeEncoding;
     private boolean isVmStopOnEntry = false;
     private boolean isDebugMode = true;
-    private InternalHandle processExecutorHandle;
-    private Supplier<Writer> inputSinkProvider;
+    @NullAllowed private InternalHandle processExecutorHandle;
+    @NullAllowed private Supplier<Writer> inputSinkProvider;
 
     private final AtomicInteger lastSourceReferenceId = new AtomicInteger(0);
     private final Map<Integer, Pair<URI, String>> sourcesById = new ConcurrentHashMap<>();
@@ -173,6 +175,7 @@ public final class DebugAdapterContext {
         }
     }
 
+    @CheckForNull
     public String getClientPath(String debuggerPath) {
         if (clientPathsAreUri == debuggerPathsAreUri) {
             return debuggerPath;
@@ -184,6 +187,7 @@ public final class DebugAdapterContext {
         }
     }
 
+    @CheckForNull
     public String getDebuggerPath(String clientPath) {
         if (clientPathsAreUri == debuggerPathsAreUri) {
             return clientPath;
@@ -195,6 +199,7 @@ public final class DebugAdapterContext {
         }
     }
 
+    @CheckForNull
     private static String toPath(String uri) {
         try {
             return Paths.get(new URI(uri)).toString();
@@ -203,6 +208,7 @@ public final class DebugAdapterContext {
         }
     }
 
+    @CheckForNull
     private static String toURI(String path) {
         try {
             return Paths.get(path).toUri().toString();
@@ -229,11 +235,12 @@ public final class DebugAdapterContext {
         this.isAttached = isAttached;
     }
 
+    @CheckForNull
     public String[] getSourcePaths() {
         return sourcePaths;
     }
 
-    public void setSourcePaths(String[] sourcePaths) {
+    public void setSourcePaths(@NullAllowed String[] sourcePaths) {
         this.sourcePaths = sourcePaths;
     }
 
@@ -246,6 +253,7 @@ public final class DebugAdapterContext {
         }
     }
 
+    @CheckForNull
     public String getSourceMimeType(int sourceReference) {
         Pair<URI, String> sourceInfo = sourcesById.get(sourceReference);
         if (sourceInfo != null) {
@@ -273,7 +281,7 @@ public final class DebugAdapterContext {
         return isVmStopOnEntry;
     }
 
-    public void setVmStopOnEntry(Boolean stopOnEntry) {
+    public void setVmStopOnEntry(@NullAllowed Boolean stopOnEntry) {
         if (stopOnEntry != null) {
             isVmStopOnEntry = stopOnEntry;
         }
@@ -303,6 +311,7 @@ public final class DebugAdapterContext {
         return this.breakpointManager;
     }
 
+    @CheckForNull
     public Writer getInputSink() {
         return inputSinkProvider == null ? null : inputSinkProvider.get();
     }

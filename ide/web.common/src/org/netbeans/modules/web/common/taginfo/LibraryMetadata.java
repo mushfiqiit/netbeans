@@ -27,6 +27,7 @@ import java.util.Map;
 import java.util.TreeMap;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
@@ -48,6 +49,7 @@ public class LibraryMetadata {
         }
     }
 
+    @CheckForNull
     public TagMetadata getTag(String tagName){
         return tagMap.get(tagName);
     }
@@ -112,6 +114,7 @@ public class LibraryMetadata {
         }
     }
 
+    @CheckForNull
     private static String parseMimeType(Element attrNode){
         NodeList mimeTypeLst = attrNode.getElementsByTagName("mimetype"); //NOI18N
 

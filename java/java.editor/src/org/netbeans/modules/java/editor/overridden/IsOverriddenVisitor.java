@@ -33,6 +33,7 @@ import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.ExecutableElement;
 import javax.lang.model.element.Modifier;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.java.source.support.CancellableTreePathScanner;
@@ -115,6 +116,6 @@ class IsOverriddenVisitor extends CancellableTreePathScanner<Void, Tree> {
         return null;
     }
     
-    private ElementHandle<TypeElement> currentClass;
+    @NullAllowed private ElementHandle<TypeElement> currentClass;
     
 }

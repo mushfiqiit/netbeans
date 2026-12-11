@@ -64,6 +64,7 @@ import org.codehaus.plexus.util.xml.Xpp3Dom;
 import org.codehaus.plexus.util.xml.pull.MXSerializer;
 import org.codehaus.plexus.util.xml.pull.XmlSerializer;
 import org.apache.maven.model.InputLocationTracker;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 @SuppressWarnings( "all")
 public class LocationAwareMavenXpp3Writer {
@@ -72,7 +73,7 @@ public class LocationAwareMavenXpp3Writer {
     private List<Location> locations;
 
 
-    public List<Location> write(StringWriter writer, Model model)
+    public List<Location> write(StringWriter writer, @NullAllowed Model model)
             throws java.io.IOException {
         locations = new ArrayList<Location>();
         XmlSerializer serializer = new MXSerializer();

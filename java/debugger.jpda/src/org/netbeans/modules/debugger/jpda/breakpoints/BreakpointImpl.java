@@ -50,6 +50,8 @@ import java.util.logging.Logger;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.jpda.InvalidExpressionException;
@@ -102,8 +104,8 @@ public abstract class BreakpointImpl implements ConditionedExecutor, PropertyCha
 
     private final JPDADebuggerImpl    debugger;
     private final JPDABreakpoint      breakpoint;
-    private final BreakpointsReader   reader;
-    private EvaluatorExpression compiledCondition;
+    @NullAllowed private final BreakpointsReader   reader;
+    @NullAllowed private EvaluatorExpression compiledCondition;
     private List<EventRequest>  requests = new LinkedList<EventRequest>();
     private int                 hitCountFilter = 0;
     private int                 customHitCount;
@@ -111,7 +113,7 @@ public abstract class BreakpointImpl implements ConditionedExecutor, PropertyCha
     private List<HitCountListener> hcListeners = new CopyOnWriteArrayList<HitCountListener>();
     private volatile int        breakCount = 0;
 
-    protected BreakpointImpl (JPDABreakpoint p, BreakpointsReader reader, JPDADebuggerImpl debugger, Session session) {
+    protected BreakpointImpl (JPDABreakpoint p, @NullAllowed BreakpointsReader reader, JPDADebuggerImpl debugger, Session session) {
         this.debugger = debugger;
         this.reader = reader;
         breakpoint = p;
@@ -168,7 +170,7 @@ public abstract class BreakpointImpl implements ConditionedExecutor, PropertyCha
         return true;
     }
     
-    protected final void setValidity(Breakpoint.VALIDITY validity, String reason) {
+    protected final void setValidity(Breakpoint.VALIDITY validity, @NullAllowed String reason) {
         if (breakpoint instanceof ChangeListener) {
             ((ChangeListener) breakpoint).stateChanged(new ValidityChangeEvent(validity, reason));
         }
@@ -353,11 +355,13 @@ public abstract class BreakpointImpl implements ConditionedExecutor, PropertyCha
     /** Called when a new event request needs to be created, e.g. after hit count
      * was met and hit count style is "greater than".
      */
+    @CheckForNull
     protected abstract EventRequest createEventRequest(EventRequest oldRequest) throws InternalExceptionWrapper, VMDisconnectedExceptionWrapper;
 
     private final Map<Event, Variable> processedReturnVariable = new HashMap<Event, Variable>();
     private final Map<Event, Throwable> conditionException = new HashMap<Event, Throwable>();
     
+    @CheckForNull
     private Boolean processCustomHitCount() {
         customHitCount++;
         fireHitCountChanged();
@@ -389,19 +393,19 @@ public abstract class BreakpointImpl implements ConditionedExecutor, PropertyCha
 
     boolean processCondition(
             Event event,
-            String condition,
+            @NullAllowed String condition,
             ThreadReference threadReference,
-            Value returnValue) {
+            @NullAllowed Value returnValue) {
         
         return processCondition(event, condition, threadReference, returnValue, null);
     }
 
     boolean processCondition(
             Event event,
-            String condition,
+            @NullAllowed String condition,
             ThreadReference threadReference,
-            Value returnValue,
-            ObjectReference contextValue) {
+            @NullAllowed Value returnValue,
+            @NullAllowed ObjectReference contextValue) {
 
         Boolean CHCprocessed = processCustomHitCount();
         if (CHCprocessed != null) {
@@ -485,9 +489,9 @@ public abstract class BreakpointImpl implements ConditionedExecutor, PropertyCha
 
     protected boolean perform (
         Event event,
-        ThreadReference threadReference,
-        ReferenceType referenceType,
-        Value value
+        @NullAllowed ThreadReference threadReference,
+        @NullAllowed ReferenceType referenceType,
+        @NullAllowed Value value
     ) {
         //S ystem.out.println("BreakpointImpl.perform");
         boolean resume;
@@ -561,7 +565,7 @@ public abstract class BreakpointImpl implements ConditionedExecutor, PropertyCha
         return resume; 
     }
     
-    private Variable createBreakpointVariable(Event event, Value value, ReferenceType referenceType)
+    private Variable createBreakpointVariable(Event event, @NullAllowed Value value, @NullAllowed ReferenceType referenceType)
                                               throws InternalExceptionWrapper,
                                                      VMDisconnectedExceptionWrapper,
                                                      ObjectCollectedExceptionWrapper {
@@ -781,7 +785,7 @@ public abstract class BreakpointImpl implements ConditionedExecutor, PropertyCha
         Event event,
         String condition,
         ThreadReference thread,
-        ObjectVariable contextVar
+        @NullAllowed ObjectVariable contextVar
     ) {
         try {
             try {
@@ -909,7 +913,7 @@ public abstract class BreakpointImpl implements ConditionedExecutor, PropertyCha
     private boolean evaluateConditionIn (
         String condExpr,
         CallStackFrame csf,
-        ObjectVariable contextVariable
+        @NullAllowed ObjectVariable contextVariable
         /*StackFrame frame,
         int frameDepth*/
     ) throws InvalidExpressionException {
@@ -1045,13 +1049,14 @@ public abstract class BreakpointImpl implements ConditionedExecutor, PropertyCha
     
     private static final class ValidityChangeEvent extends ChangeEvent {
         
-        private String reason;
+        @NullAllowed private String reason;
         
-        public ValidityChangeEvent(Breakpoint.VALIDITY validity, String reason) {
+        public ValidityChangeEvent(Breakpoint.VALIDITY validity, @NullAllowed String reason) {
             super(validity);
             this.reason = reason;
         }
         
+        @CheckForNull
         @Override
         public String toString() {
             return reason;

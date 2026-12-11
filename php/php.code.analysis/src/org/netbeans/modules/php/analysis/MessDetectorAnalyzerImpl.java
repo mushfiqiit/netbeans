@@ -204,6 +204,7 @@ public class MessDetectorAnalyzerImpl implements Analyzer {
         return messDetectorParams;
     }
 
+    @CheckForNull
     private List<String> getValidMessDetectorRuleSets() {
         List<String> messDetectorRuleSets = MessDetectorCustomizerPanel.getRuleSets(context.getSettings());
         if (messDetectorRuleSets == null) {

@@ -28,6 +28,7 @@ import java.util.Set;
 import javax.swing.Action;
 import javax.swing.KeyStroke;
 import javax.swing.text.TextAction;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.core.options.keymap.api.KeyStrokeUtils;
 import org.netbeans.core.options.keymap.api.ShortcutAction;
 import org.netbeans.core.options.keymap.api.ShortcutsFinder;
@@ -57,6 +58,7 @@ public class ShortcutsFinderImpl implements ShortcutsFinder {
         this.model = model;
     }
 
+    @CheckForNull
     @Override
     public ShortcutAction findActionForShortcut(String sc) {
         for (String c : model.getActionCategories()) {
@@ -87,6 +89,7 @@ public class ShortcutsFinderImpl implements ShortcutsFinder {
         return action != null && "run-macro".equals(action.getId()); // NOI18N
     }
 
+    @CheckForNull
     @Override
     public ShortcutAction findActionForId(String actionId) {
         if (model.isDuplicateId(actionId)) {
@@ -99,6 +102,7 @@ public class ShortcutsFinderImpl implements ShortcutsFinder {
         return ac;
     }
 
+    @CheckForNull
     protected ShortcutAction findActionForId (String actionId, String category, boolean delegate) {
         if (!category.isEmpty()) {
             throw new IllegalArgumentException();

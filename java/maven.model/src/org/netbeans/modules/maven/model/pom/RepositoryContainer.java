@@ -19,6 +19,7 @@
 package org.netbeans.modules.maven.model.pom;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  *
@@ -26,11 +27,13 @@ import java.util.List;
  */
 public interface RepositoryContainer {
 
+    @CheckForNull
     public List<Repository> getRepositories();
     public void addRepository(Repository repository);
     public void removeRepository(Repository repository);
 
 
+    @CheckForNull
     public List<Repository> getPluginRepositories();
     public void addPluginRepository(Repository pluginRepository);
     public void removePluginRepository(Repository pluginRepository);  

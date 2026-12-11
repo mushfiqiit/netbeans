@@ -20,6 +20,8 @@ package org.netbeans.modules.nativeexecution.support;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  */
@@ -28,8 +30,8 @@ public final class TerminalProfile {
     private List<String> arguments = new ArrayList<>();
     private List<String> searchPaths = new ArrayList<>();
     private List<String> validationCommands = new ArrayList<>();
-    private String id;
-    private String platforms;
+    @NullAllowed private String id;
+    @NullAllowed private String platforms;
 
     public TerminalProfile() {
     }
@@ -46,6 +48,7 @@ public final class TerminalProfile {
         return validationCommands;
     }
 
+    @CheckForNull
     public String getID() {
         return id;
     }

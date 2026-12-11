@@ -27,6 +27,7 @@ import java.util.List;
 import java.util.Map;
 import javax.swing.text.BadLocationException;
 import javax.xml.namespace.QName;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.xml.xam.ModelAccess;
 import org.w3c.dom.CDATASection;
 import org.w3c.dom.Comment;
@@ -54,6 +55,7 @@ public abstract class DocumentModelAccess extends ModelAccess {
      *  Returns the associated document model.
      *  Subclass should override.
      */
+    @CheckForNull
     public AbstractDocumentModel getModel() {
         return null;
     }
@@ -87,6 +89,7 @@ public abstract class DocumentModelAccess extends ModelAccess {
 
     public abstract int findPosition(org.w3c.dom.Node node);
     
+    @CheckForNull
     public abstract Element getContainingElement(int position);
     
     public abstract Element duplicate(Element element);
@@ -227,12 +230,16 @@ public abstract class DocumentModelAccess extends ModelAccess {
 
     public abstract void removeMergeEventHandler(PropertyChangeListener l);
     
+    @CheckForNull
     public abstract Node getOldEventNode(PropertyChangeEvent evt);
 
+    @CheckForNull
     public abstract Node getOldEventParentNode(PropertyChangeEvent evt);
     
+    @CheckForNull
     public abstract Node getNewEventNode(PropertyChangeEvent evt);
 
+    @CheckForNull
     public abstract Node getNewEventParentNode(PropertyChangeEvent evt);
     
     public String lookupNamespaceURI(Node node, List<? extends Node> pathToRoot) {

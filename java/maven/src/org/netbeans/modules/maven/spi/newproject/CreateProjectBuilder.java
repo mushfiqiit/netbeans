@@ -26,6 +26,7 @@ import java.util.List;
 import org.apache.maven.project.MavenProject;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
@@ -54,13 +55,13 @@ public class CreateProjectBuilder {
     private final String groupId;
     private final String artifactId;
     private final String version;
-    private String packageName;
+    @NullAllowed private String packageName;
     private String packaging = "jar";
     private boolean updateParent = true;
-    private MavenProject parentProject;
-    private PomOperationsHandle operations;
-    private AdditionalChangeHandle moreWork;
-    private ProgressHandle progressHandle;
+    @NullAllowed private MavenProject parentProject;
+    @NullAllowed private PomOperationsHandle operations;
+    @NullAllowed private AdditionalChangeHandle moreWork;
+    @NullAllowed private ProgressHandle progressHandle;
 
     public CreateProjectBuilder(File projectDir, String groupId, String artifactId, String version) {
         this.projectDirectory = projectDir;
@@ -74,7 +75,7 @@ public class CreateProjectBuilder {
         return this;
     }
     
-    public CreateProjectBuilder setPackageName(String packageName) {
+    public CreateProjectBuilder setPackageName(@NullAllowed String packageName) {
         this.packageName = packageName;
         return this;
     }
@@ -183,11 +184,11 @@ public class CreateProjectBuilder {
         private final String version;
         private final String artifactId;
         private final String groupId;
-        private final MavenProject parent;
+        @NullAllowed private final MavenProject parent;
         private final File projectDirectory;
-        private final String packageName;
+        @NullAllowed private final String packageName;
         
-        private Context(MavenProject parent, String groupId, String artifactId, String version, String packaging, File projectDirectory, String packageName) {
+        private Context(@NullAllowed MavenProject parent, String groupId, String artifactId, String version, String packaging, File projectDirectory, @NullAllowed String packageName) {
             this.parent = parent;
             this.groupId = groupId;
             this.artifactId = artifactId;

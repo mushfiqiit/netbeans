@@ -31,6 +31,8 @@ import javax.swing.text.Document;
 import javax.swing.text.Position;
 import javax.swing.text.Position.Bias;
 import javax.swing.text.View;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Part of view with highlights.
@@ -54,7 +56,7 @@ public final class HighlightsViewPart extends EditorView {
     /**
      * Use dedicated text layout since measurements may differ for a part of original text.
      */
-    private TextLayout partTextLayout; // 36 + 4 = 40 bytes
+    @NullAllowed private TextLayout partTextLayout; // 36 + 4 = 40 bytes
 
     public HighlightsViewPart(HighlightsView fullView, int shift, int length) {
         super(null);
@@ -116,6 +118,7 @@ public final class HighlightsViewPart extends EditorView {
         return fullView.getDocument();
     }
 
+    @CheckForNull
     @Override
     public AttributeSet getAttributes() {
         return fullView.getAttributes();

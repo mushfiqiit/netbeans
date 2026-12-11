@@ -27,6 +27,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.projectapi.SimpleFileOwnerQueryImplementation;
 import org.netbeans.spi.project.FileOwnerQueryImplementation;
 import org.openide.filesystems.FileObject;
@@ -68,7 +69,7 @@ public class FileOwnerQuery {
 
     /** Cache of all available FileOwnerQueryImplementation instances. */
     //@GuardedBy("FileOwnerQuery.class")
-    private static List<FileOwnerQueryImplementation> cache;
+    @NullAllowed private static List<FileOwnerQueryImplementation> cache;
     //@GuardedBy("FileOwnerQuery.class")
     private static long changeId;
     
@@ -200,7 +201,7 @@ public class FileOwnerQuery {
      *                                  project directory (it may however be an ancestor)
      * @see <a href="@org-netbeans-modules-project-ant@/org/netbeans/spi/project/support/ant/SourcesHelper.html"><code>SourcesHelper</code></a>
      */
-    public static void markExternalOwner(FileObject root, Project owner, int algorithm) throws IllegalArgumentException {
+    public static void markExternalOwner(FileObject root, @NullAllowed Project owner, int algorithm) throws IllegalArgumentException {
         if (LOG.isLoggable(Level.FINE)) {
             LOG.log(Level.FINE, "markExternalOwner({0}, {1}, {2})", new Object[] {root, owner, algorithm});
         }
@@ -239,7 +240,7 @@ public class FileOwnerQuery {
      *                                  project directory (it may however be an ancestor)
      * @see <a href="@org-netbeans-modules-project-ant@/org/netbeans/spi/project/support/ant/SourcesHelper.html"><code>SourcesHelper</code></a>
      */
-    public static void markExternalOwner(URI root, Project owner, int algorithm) throws IllegalArgumentException {
+    public static void markExternalOwner(URI root, @NullAllowed Project owner, int algorithm) throws IllegalArgumentException {
         if (LOG.isLoggable(Level.FINE)) {
             LOG.log(Level.FINE, "markExternalOwner({0}, {1}, {2})", new Object[] {root, owner, algorithm});
         }

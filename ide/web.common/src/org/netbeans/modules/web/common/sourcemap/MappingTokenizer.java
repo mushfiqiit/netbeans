@@ -20,6 +20,7 @@ package org.netbeans.modules.web.common.sourcemap;
 
 import java.util.Iterator;
 import java.util.StringTokenizer;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Parser of mappings of a source map.
@@ -28,14 +29,14 @@ import java.util.StringTokenizer;
  */
 class MappingTokenizer implements Iterable<Mapping> {
     /** Text representation of the mappings. */
-    private final String mappings;
+    @NullAllowed private final String mappings;
 
     /**
      * Creates a new {@code MappingTokenizer}.
      * 
      * @param mappings text representation of the mappings.
      */
-    MappingTokenizer(String mappings) {
+    MappingTokenizer(@NullAllowed String mappings) {
         this.mappings = mappings;
     }
 
@@ -65,7 +66,7 @@ class MappingTokenizer implements Iterable<Mapping> {
          * 
          * @param mappings text representation of the mappings.
          */
-        MappingIterator(String mappings) {
+        MappingIterator(@NullAllowed String mappings) {
              st = new StringTokenizer(mappings, ";,", true); // NOI18N
         }
 

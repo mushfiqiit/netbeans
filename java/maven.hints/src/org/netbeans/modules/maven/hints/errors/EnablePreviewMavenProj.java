@@ -27,6 +27,7 @@ import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.apache.maven.artifact.versioning.ComparableVersion;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.openide.filesystems.FileObject;
@@ -151,6 +152,7 @@ public class EnablePreviewMavenProj implements PreviewEnabler {
         protected static final String MAVEN_COMPILER_VERSION = "3.11.0"; // NOI18N
         protected static final String ARG = "arg";// NOI18N
 
+        @CheckForNull
         protected Pair<PluginContainer, Plugin> searchMavenCompilerPlugin(final Build build) {
             for (PluginContainer container : new PluginContainer[] {build.getPluginManagement(), build}) {
                 if (container == null) {

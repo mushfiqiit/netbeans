@@ -48,6 +48,7 @@ import javax.swing.JDialog;
 import javax.swing.JList;
 import javax.swing.JPanel;
 import javax.swing.ListCellRenderer;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.project.uiapi.CategoryModel;
@@ -147,10 +148,10 @@ public final class ProjectCustomizer {
      */
     public static Dialog createCustomizerDialog( Category[] categories,
                                                  CategoryComponentProvider componentProvider,
-                                                 String preselectedCategory,
+                                                 @NullAllowed String preselectedCategory,
                                                  @NonNull ActionListener okOptionListener,
                                                  @NullAllowed ActionListener storeListener,
-                                                 HelpCtx helpCtx ) {
+                                                 @NullAllowed HelpCtx helpCtx ) {
         Parameters.notNull("okOptionListener", okOptionListener);
         CustomizerPane innerPane = createCustomizerPane(categories, componentProvider, preselectedCategory);
         Dialog dialog = CustomizerDialog.createDialog(okOptionListener, storeListener, innerPane, helpCtx, categories, componentProvider);
@@ -182,9 +183,9 @@ public final class ProjectCustomizer {
      */
     public static Dialog createCustomizerDialog( String folderPath,
                                                  Lookup context,
-                                                 String preselectedCategory,
+                                                 @NullAllowed String preselectedCategory,
                                                  @NonNull ActionListener okOptionListener,
-                                                 HelpCtx helpCtx) {
+                                                 @NullAllowed HelpCtx helpCtx) {
         return createCustomizerDialog(folderPath, context, preselectedCategory, 
                                       okOptionListener, null, helpCtx);
     }
@@ -221,10 +222,10 @@ public final class ProjectCustomizer {
      */
     public static Dialog createCustomizerDialog( String folderPath,
                                                  Lookup context,
-                                                 String preselectedCategory,
+                                                 @NullAllowed String preselectedCategory,
                                                  @NonNull ActionListener okOptionListener,
                                                  @NullAllowed ActionListener storeListener,
-                                                 HelpCtx helpCtx) {
+                                                 @NullAllowed HelpCtx helpCtx) {
         FileObject root = FileUtil.getConfigFile(folderPath);
         if (root == null) {
             throw new IllegalArgumentException("The designated path " + folderPath + " doesn't exist. Cannot create customizer.");
@@ -243,7 +244,7 @@ public final class ProjectCustomizer {
      */
     private static CustomizerPane createCustomizerPane( Category[] categories,
                                                 CategoryComponentProvider componentProvider,
-                                                String preselectedCategory ) {
+                                                @NullAllowed String preselectedCategory ) {
         
         CategoryChangeSupport changeSupport = new CategoryChangeSupport();
         registerCategoryChangeSupport(changeSupport, categories);
@@ -284,6 +285,7 @@ public final class ProjectCustomizer {
          * @param category The Category
          * @return UI component for category customization
          */
+        @CheckForNull
         JComponent create( Category category );
         
     }
@@ -313,6 +315,7 @@ public final class ProjectCustomizer {
          * @return A category instance, can be null, in which case no category and no panels are created for given context.
          *   The instance is expected to have no subcategories.
          */
+        @CheckForNull
         Category createCategory( Lookup context );
 
         /**
@@ -324,6 +327,7 @@ public final class ProjectCustomizer {
          * @param context Lookup instance passed from project The content is up to the project type, please consult documentation
          * for the project type you want to integrate your panel into.
          */
+        @CheckForNull
         JComponent createComponent (Category category, Lookup context );
 
         /**
@@ -391,19 +395,19 @@ public final class ProjectCustomizer {
         
         private final String name;
         private final String displayName;
-        private final Image icon;
+        @NullAllowed private final Image icon;
         private final Category[] subcategories;
         private boolean valid;
-        private String errorMessage;
-        private ActionListener okListener;
-        private ActionListener storeListener;
-        private ActionListener closeListener;
+        @NullAllowed private String errorMessage;
+        @NullAllowed private ActionListener okListener;
+        @NullAllowed private ActionListener storeListener;
+        @NullAllowed private ActionListener closeListener;
         
         /** Private constructor. See the factory method.
          */
         private Category( String name,
                          String displayName,
-                         Image icon,
+                         @NullAllowed Image icon,
                          Category[] subcategories ) {
             
             this.name = name;
@@ -423,7 +427,7 @@ public final class ProjectCustomizer {
          */
         public static Category create( String name,
                                        String displayName,
-                                       Image icon,
+                                       @NullAllowed Image icon,
                                        Category... subcategories ) {
             return new Category( name, displayName, icon, subcategories );
         }
@@ -447,6 +451,7 @@ public final class ProjectCustomizer {
         /** Gets icon of given category.
          * @return Icon name of the category or null
          */
+        @CheckForNull
         public Image getIcon() {
             return this.icon;
         }
@@ -462,6 +467,7 @@ public final class ProjectCustomizer {
          * Returns an error message for this category.
          * @return the error message (could be null)
          */
+        @CheckForNull
         public String getErrorMessage() {
             return errorMessage;
         }
@@ -497,7 +503,7 @@ public final class ProjectCustomizer {
          *        passed. (similar to behaviour of {@link
          *        javax.swing.text.JTextComponent#setText(String)})
          */
-        public void setErrorMessage(String message) {
+        public void setErrorMessage(@NullAllowed String message) {
             if (message == null) {
                 message = "";
             }
@@ -515,7 +521,7 @@ public final class ProjectCustomizer {
          * @param okButtonListener ActionListener to notify 
          * @since org.netbeans.modules.projectuiapi/1 1.20
          */ 
-        public void setOkButtonListener(ActionListener okButtonListener) {
+        public void setOkButtonListener(@NullAllowed ActionListener okButtonListener) {
             okListener = okButtonListener;
         }
         
@@ -525,6 +531,7 @@ public final class ProjectCustomizer {
          * @return instance of ActionListener or null if not set.
          * @since org.netbeans.modules.projectuiapi/1 1.20
          */ 
+        @CheckForNull
         public ActionListener getOkButtonListener() {
             return okListener;
         }
@@ -536,7 +543,7 @@ public final class ProjectCustomizer {
          * @param listener ActionListener to notify 
          * @since org.netbeans.modules.projectuiapi/1 1.25
          */
-        public void setStoreListener(ActionListener listener) {
+        public void setStoreListener(@NullAllowed ActionListener listener) {
             storeListener = listener;
         }
         
@@ -546,6 +553,7 @@ public final class ProjectCustomizer {
          * @return instance of ActionListener or null if not set.
          * @since org.netbeans.modules.projectuiapi/1 1.25
          */
+        @CheckForNull
         public ActionListener getStoreListener() {
             return storeListener;
         }
@@ -566,6 +574,7 @@ public final class ProjectCustomizer {
          * @return instance of ActionListener or null if not set.
          * @since org.netbeans.modules.projectuiapi/1 1.65
          */
+        @CheckForNull
         public ActionListener getCloseListener() {
             return closeListener;
         }
@@ -580,7 +589,7 @@ public final class ProjectCustomizer {
         private final Lookup context;
         private final Map<ProjectCustomizer.Category,CompositeCategoryProvider> category2provider;
         private final DataFolder folder;
-        private final CompositeCategoryProvider selfProvider;
+        @NullAllowed private final CompositeCategoryProvider selfProvider;
 
         public DelegateCategoryProvider(DataFolder folder, Lookup context) {
             this(folder, context, new HashMap<ProjectCustomizer.Category,CompositeCategoryProvider>());
@@ -590,13 +599,14 @@ public final class ProjectCustomizer {
             this(folder, context, cat2Provider, null);
         }
         
-        private DelegateCategoryProvider(DataFolder folder, Lookup context, Map<ProjectCustomizer.Category,CompositeCategoryProvider> cat2Provider, CompositeCategoryProvider sProv) {
+        private DelegateCategoryProvider(DataFolder folder, Lookup context, Map<ProjectCustomizer.Category,CompositeCategoryProvider> cat2Provider, @NullAllowed CompositeCategoryProvider sProv) {
             this.context = context;
             this.folder = folder;
             category2provider = cat2Provider;
             selfProvider = sProv;
         }
 
+        @CheckForNull
         @Override
         public JComponent create(ProjectCustomizer.Category category) {
             CompositeCategoryProvider prov = category2provider.get(category);
@@ -689,6 +699,7 @@ public final class ProjectCustomizer {
         /**
          * provides component for folder category
          */
+        @CheckForNull
         @Override
         public JComponent createComponent(ProjectCustomizer.Category category, Lookup context) {
             if (selfProvider != null) {
@@ -724,7 +735,7 @@ public final class ProjectCustomizer {
      * @return A combo box model of all available character encodings
      * @since 1.42
      */
-    public static ComboBoxModel encodingModel(String initialCharset) {
+    public static ComboBoxModel encodingModel(@NullAllowed String initialCharset) {
         return new EncodingModel(initialCharset);
     }
 
@@ -747,7 +758,7 @@ public final class ProjectCustomizer {
 
     private static final class EncodingModel extends DefaultComboBoxModel {
 
-        EncodingModel(String originalEncoding) {
+        EncodingModel(@NullAllowed String originalEncoding) {
             Charset defEnc = null;
             if (originalEncoding != null) {
                 for (Charset c : Charset.availableCharsets().values()) {

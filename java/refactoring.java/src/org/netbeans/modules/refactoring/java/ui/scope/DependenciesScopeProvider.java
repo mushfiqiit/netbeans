@@ -23,6 +23,8 @@ import java.util.Set;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
 import java.util.concurrent.atomic.AtomicBoolean;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectInformation;
@@ -48,7 +50,7 @@ import static org.netbeans.modules.refactoring.java.ui.scope.Bundle.*;
 @ScopeReference(path = "org-netbeans-modules-refactoring-java-ui-WhereUsedPanel")
 public class DependenciesScopeProvider extends ScopeProvider {
 
-    private Scope scope;
+    @NullAllowed private Scope scope;
     private Problem problem;
 
     public DependenciesScopeProvider() {
@@ -89,6 +91,7 @@ public class DependenciesScopeProvider extends ScopeProvider {
         return true;
     }
 
+    @CheckForNull
     @Override
     public Scope getScope() {
         return scope;

@@ -24,6 +24,7 @@ import javax.swing.Action;
 import javax.swing.JMenuItem;
 import javax.swing.JRadioButtonMenuItem;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.modules.java.navigation.base.Filters;
 import org.openide.util.ImageUtilities;
@@ -53,7 +54,7 @@ public class NameActions {
         private static final String ICON = "org/netbeans/modules/java/navigation/resources/fqn.png";  //NOI18N
 
         private final Filters filters;
-        private JRadioButtonMenuItem menuItem;
+        @NullAllowed private JRadioButtonMenuItem menuItem;
 
         @NbBundle.Messages({
             "LBL_FullyQualifiedName=Fully Qualified Names"

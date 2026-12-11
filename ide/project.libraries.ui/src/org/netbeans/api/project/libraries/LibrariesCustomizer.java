@@ -22,6 +22,8 @@ package org.netbeans.api.project.libraries;
 import java.awt.Dialog;
 import javax.swing.border.EmptyBorder;
 import static org.netbeans.api.project.libraries.Bundle.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.project.libraries.ui.NewLibraryPanel;
 import org.netbeans.spi.project.libraries.LibraryImplementation;
 import org.netbeans.spi.project.libraries.LibraryStorageArea;
@@ -45,7 +47,7 @@ public final class LibrariesCustomizer {
      * @return true if user pressed OK and libraries were successfully modified
      */
     @Messages("TXT_LibrariesManager=Ant Library Manager")
-    public static boolean showCustomizer (Library activeLibrary, LibraryManager libraryManager) {
+    public static boolean showCustomizer (@NullAllowed Library activeLibrary, LibraryManager libraryManager) {
         org.netbeans.modules.project.libraries.ui.LibrariesCustomizer  customizer =
                 new org.netbeans.modules.project.libraries.ui.LibrariesCustomizer (
                         LibrariesSupport.getLibraryStorageArea(libraryManager));
@@ -73,7 +75,7 @@ public final class LibrariesCustomizer {
      * @param activeLibrary if not null the activeLibrary is selected in the opened customizer
      * @return true if user pressed OK and libraries were successfully modified
      */
-    public static boolean showCustomizer (Library activeLibrary) {
+    public static boolean showCustomizer (@NullAllowed Library activeLibrary) {
         return showCustomizer(activeLibrary, LibraryManager.getDefault());
     }
     
@@ -83,6 +85,7 @@ public final class LibrariesCustomizer {
      * @return created persisted library or null if user cancelled operation
      * @since org.netbeans.modules.project.libraries/1 1.16
      */
+    @CheckForNull
     @Messages("LibrariesCustomizer.createLibrary.title=Create New Library")
     public static Library showCreateNewLibraryCustomizer(LibraryManager manager) {                                             
         if (manager == null) {

@@ -26,6 +26,7 @@ import java.util.Collections;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.smarty.editor.completion.entries.CodeCompletionParamMetadata;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
@@ -126,6 +127,7 @@ public class CodeCompletionEntries {
         return help;
     }
 
+    @CheckForNull
     private static Collection<CodeCompletionParamMetadata> getParametersForFunction(NodeList attributesRoot) {
         Element parent = (Element) (attributesRoot.item(0));
         if (parent != null) {

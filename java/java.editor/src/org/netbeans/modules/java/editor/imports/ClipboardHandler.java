@@ -29,6 +29,8 @@ import com.sun.source.tree.Tree;
 import com.sun.source.tree.VariableTree;
 import com.sun.source.util.SourcePositions;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import java.awt.Dialog;
 import java.awt.datatransfer.Clipboard;
@@ -231,6 +233,7 @@ public class ClipboardHandler {
         d[0].setVisible(true);
     }
 
+    @CheckForNull
     private static Collection<? extends String> needsImports(JavaSource js, final int caret, final Map<String, String> simple2FQNs) {
         final List<String> unavailable = new ArrayList<String>();
 
@@ -277,7 +280,8 @@ public class ClipboardHandler {
         }
     }
     
-    private static Element fqn2element(final Elements elements, final String fqn) {
+    @CheckForNull
+    private static Element fqn2element(final Elements elements, @NullAllowed final String fqn) {
         if (fqn == null) {
             return null;
         }
@@ -361,6 +365,7 @@ public class ClipboardHandler {
             return delegate.canImport(comp, transferFlavors);
         }
 
+        @CheckForNull
         @Override
         protected Transferable createTransferable(JComponent c) {
             try {
@@ -486,7 +491,7 @@ public class ClipboardHandler {
                                         declaredInCopiedText.add(el);
                                     }
                                 }
-                                private Tree lastType;
+                                @NullAllowed private Tree lastType;
                                 @Override
                                 public Void visitVariable(VariableTree node, Void p) {
                                     handleDeclaration();
@@ -755,16 +760,16 @@ public class ClipboardHandler {
     private static final class WrappedTransferable implements Transferable {
 
         private final Transferable delegate;
-        private final ImportsWrapper importsData;
+        @NullAllowed private final ImportsWrapper importsData;
         private final boolean copiedFromString;
 
-        public WrappedTransferable(Transferable delegate, ImportsWrapper importsData, boolean copiedFromString) {
+        public WrappedTransferable(Transferable delegate, @NullAllowed ImportsWrapper importsData, boolean copiedFromString) {
             this.delegate = delegate;
             this.importsData = importsData;
             this.copiedFromString = copiedFromString;
         }
 
-        private DataFlavor[] transferDataFlavorsCache;
+        @NullAllowed private DataFlavor[] transferDataFlavorsCache;
 
         @Override
         public synchronized DataFlavor[] getTransferDataFlavors() {
@@ -788,6 +793,7 @@ public class ClipboardHandler {
                     || delegate.isDataFlavorSupported(flavor);
         }
 
+        @CheckForNull
         @Override
         public Object getTransferData(DataFlavor flavor) throws UnsupportedFlavorException, IOException {
             if (IMPORT_FLAVOR.equals(flavor)) return importsData;

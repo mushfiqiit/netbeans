@@ -39,6 +39,7 @@ import java.util.Set;
 import java.util.function.Consumer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Exceptions;
 import org.openide.util.RequestProcessor;
 
@@ -120,7 +121,7 @@ class NIOStreams {
     
     private static class InputData {
         Consumer<SocketChannel> closeCallback;
-        Input                   input;
+        @NullAllowed Input                   input;
     }
     
     /**
@@ -316,7 +317,7 @@ class NIOStreams {
         /**
          * The close callback. Will be called if a regular read() encounters EOF.
          */
-        private Consumer<SocketChannel> closeCallback;
+        @NullAllowed private Consumer<SocketChannel> closeCallback;
         private final SocketChannel channel;
         private final Selector  selector;
         private int   timeout = 0;

@@ -32,7 +32,7 @@ import org.openide.util.Parameters;
 
 public final class DefaultLibraryImplementation implements LibraryImplementation3 {
 
-    private String description;
+    @NullAllowed private String description;
 
     private Map<String,List<URL>> contents;
 
@@ -41,11 +41,11 @@ public final class DefaultLibraryImplementation implements LibraryImplementation
 
     private String libraryType;
 
-    private String localizingBundle;
+    @NullAllowed private String localizingBundle;
 
-    private String displayName;
+    @NullAllowed private String displayName;
 
-    private List<PropertyChangeListener> listeners;
+    @NullAllowed private List<PropertyChangeListener> listeners;
     
     private volatile Map<String,String> properties = Collections.<String,String>emptyMap();
 
@@ -115,25 +115,27 @@ public final class DefaultLibraryImplementation implements LibraryImplementation
         }
     }
 
+    @CheckForNull
     @Override
     public String getDescription () {
             return this.description;
     }
 
     @Override
-    public void setDescription (String text) {
+    public void setDescription (@NullAllowed String text) {
         String oldDesc = this.description;
         this.description = text;
         this.firePropertyChange (PROP_DESCRIPTION, oldDesc, this.description);
     }
 
+    @CheckForNull
     @Override
     public String getLocalizingBundle() {
         return this.localizingBundle;
     }
 
     @Override
-    public void setLocalizingBundle(String resourceName) {
+    public void setLocalizingBundle(@NullAllowed String resourceName) {
         this.localizingBundle = resourceName;
     }
 
@@ -186,7 +188,7 @@ public final class DefaultLibraryImplementation implements LibraryImplementation
         return hash;
     }
 
-    private void firePropertyChange (String propName, Object oldValue, Object newValue) {
+    private void firePropertyChange (String propName, @NullAllowed Object oldValue, @NullAllowed Object newValue) {
         List<PropertyChangeListener> ls;
         synchronized (this) {
             if (this.listeners == null)

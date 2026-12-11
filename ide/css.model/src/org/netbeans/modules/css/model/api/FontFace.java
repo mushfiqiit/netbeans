@@ -18,12 +18,15 @@
  */
 package org.netbeans.modules.css.model.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 /**
  *
  * @author marekfukala
  */
 public interface FontFace extends Element {
     
+    @CheckForNull
     public Declarations getDeclarations();
     
     public void setDeclarations(Declarations declarations);

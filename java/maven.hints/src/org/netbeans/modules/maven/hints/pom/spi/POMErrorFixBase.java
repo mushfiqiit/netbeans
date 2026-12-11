@@ -21,6 +21,7 @@ package org.netbeans.modules.maven.hints.pom.spi;
 
 import java.util.prefs.Preferences;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  *
@@ -36,6 +37,7 @@ public interface POMErrorFixBase {
      * @param node Preferences node the customizer should work on.
      * @return Component which will be shown in the options dialog.
      */
+    @CheckForNull
     JComponent getCustomizer(Preferences preferences);
 
     /**

@@ -29,6 +29,7 @@ import org.eclipse.lsp4j.jsonrpc.Launcher;
 import org.eclipse.lsp4j.jsonrpc.MessageConsumer;
 import org.eclipse.lsp4j.jsonrpc.MessageIssueException;
 import org.eclipse.lsp4j.jsonrpc.messages.Message;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.lsp.server.LspSession;
 import org.netbeans.modules.java.lsp.server.progress.OperationContext;
 
@@ -63,8 +64,8 @@ public final class Debugger {
     private static class ConsumeWithLookup implements MessageConsumer {
         private final MessageConsumer delegate;
         private final LspSession lspSession;
-        private OperationContext topContext;
-        private Lookup debugSessionLookup;
+        @NullAllowed private OperationContext topContext;
+        @NullAllowed private Lookup debugSessionLookup;
 
         public ConsumeWithLookup(MessageConsumer delegate, LspSession session) {
             this.delegate = delegate;

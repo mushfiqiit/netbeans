@@ -22,6 +22,8 @@ import java.util.Stack;
 import javax.swing.text.AbstractDocument;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenHierarchy;
 import org.netbeans.api.lexer.TokenSequence;
@@ -56,7 +58,7 @@ public class XMLBraceMatcher implements BracesMatcher {
     private int searchOffset;
     private javax.swing.text.Document document;
     private MatcherContext context;
-    private BracesMatcher defaultMatcher;
+    @NullAllowed private BracesMatcher defaultMatcher;
     
     public XMLBraceMatcher(MatcherContext context) {
         this(context.getDocument(), context.getSearchOffset());
@@ -83,6 +85,7 @@ public class XMLBraceMatcher implements BracesMatcher {
         return defaultMatcher.findOrigin();
     }
     
+    @CheckForNull
     public int[] doFindOrigin() throws InterruptedException, BadLocationException {
         AbstractDocument doc = (AbstractDocument)document;
         doc.readLock();
@@ -140,6 +143,7 @@ public class XMLBraceMatcher implements BracesMatcher {
         return null;
     }
             
+    @CheckForNull
     public int[] findMatches() throws InterruptedException, BadLocationException {
        
         if (MatcherContext.isTaskCanceled()) {
@@ -164,6 +168,7 @@ public class XMLBraceMatcher implements BracesMatcher {
         }
     }
     
+    @CheckForNull
     public int[] doFindMatches() throws InterruptedException, BadLocationException {
         AbstractDocument doc = (AbstractDocument)document;
         doc.readLock();
@@ -219,6 +224,7 @@ public class XMLBraceMatcher implements BracesMatcher {
      * 
      * @return starting tag Token
      */
+    @CheckForNull
     private Token atOffset(TokenSequence ts, int offset) {
         int diff = ts.move(offset);
         if (diff == 0 && (context == null || context.isSearchingBackward())) {
@@ -271,6 +277,7 @@ public class XMLBraceMatcher implements BracesMatcher {
      * 
      * For end tag such as "</tag>, return start position at '<' and end at '>'
      */
+    @CheckForNull
     private int[] findTagPosition(TokenSequence ts, boolean tagNameOnly) {
         //no brace matching for />
         if("/>".equals(ts.token().text().toString()))
@@ -303,6 +310,7 @@ public class XMLBraceMatcher implements BracesMatcher {
     /**
      * Match paired tokens such as PI_START/PI_END.
      */
+    @CheckForNull
     private int[] findMatchingPair(TokenSequence ts, XMLTokenId idToMatch, boolean isForward) {
         while(isForward?ts.moveNext():ts.movePrevious()) {
             Token t = ts.token();
@@ -319,6 +327,7 @@ public class XMLBraceMatcher implements BracesMatcher {
         return null;        
     }
     
+    @CheckForNull
     private int[] findMatchingTagForward(TokenSequence ts, String tagToMatch) {
         Stack<String> stack = new Stack<String>();
         while(ts.moveNext()) {
@@ -345,6 +354,7 @@ public class XMLBraceMatcher implements BracesMatcher {
         return null;
     }
     
+    @CheckForNull
     private int[] findMatchingTagBackward(TokenSequence ts, String tagToMatch) {
         int matchL = tagToMatch.length();
         int nesting = 1;
@@ -393,6 +403,7 @@ public class XMLBraceMatcher implements BracesMatcher {
      * For CDATA and XML comments, there is no start and end tokens differentiator.
      * XML lexer just gives us one token and we have to find the origin in there.
      */
+    @CheckForNull
     private int[] findGenericOrigin(TokenSequence ts, String startTag, String endTag) {
         Token token = ts.token();
         String text = token.text().toString();
@@ -419,6 +430,7 @@ public class XMLBraceMatcher implements BracesMatcher {
      * For CDATA and XML comments, there is no start and end tokens differentiator.
      * XML lexer just gives us one token and we have to find the origin in there.
      */
+    @CheckForNull
     private int[] findGenericMatch(TokenSequence ts, String startTag, String endTag) {
         Token token = ts.token();
         int offset = ts.offset();
@@ -443,6 +455,7 @@ public class XMLBraceMatcher implements BracesMatcher {
         return null;
     }
     
+    @CheckForNull
     private int[] findGenericMatchForward(TokenSequence ts, String endTag) {
         Token token = ts.token();
         int start = ts.offset() + token.length()-endTag.length();
@@ -461,6 +474,7 @@ public class XMLBraceMatcher implements BracesMatcher {
         return null;
     }
     
+    @CheckForNull
     private int[] findGenericMatchBackward(TokenSequence ts, String startTag) {
         Token token = ts.token();
         int start = ts.offset();

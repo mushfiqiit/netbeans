@@ -22,6 +22,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Watch;
 import org.netbeans.editor.ext.ToolTipSupport;
 import org.netbeans.modules.web.javascript.debugger.eval.Evaluator;
@@ -58,6 +60,7 @@ public class PinWatchValueProvider implements PinWatchUISupport.ValueProvider,
         return "org.netbeans.modules.javascript2.debug.PIN_VALUE_PROVIDER";     // NOI18N
     }
 
+    @CheckForNull
     @Override
     public String getValue(Watch watch) {
         ValueListeners vl;
@@ -71,6 +74,7 @@ public class PinWatchValueProvider implements PinWatchUISupport.ValueProvider,
         }
     }
 
+    @CheckForNull
     @Override
     public String getEditableValue(Watch watch) {
         ValueListeners vl;
@@ -84,6 +88,7 @@ public class PinWatchValueProvider implements PinWatchUISupport.ValueProvider,
         }
     }
 
+    @CheckForNull
     @Override
     public Action[] getHeadActions(Watch watch) {
         ValueListeners vl;
@@ -194,9 +199,9 @@ public class PinWatchValueProvider implements PinWatchUISupport.ValueProvider,
 
     private static final class ValueListeners {
 
-        volatile String valueString = null;
-        volatile VariablesModel.ScopedRemoteObject value = null;
-        volatile String valueOnlyString = null;
+        @NullAllowed volatile String valueString = null;
+        @NullAllowed volatile VariablesModel.ScopedRemoteObject value = null;
+        @NullAllowed volatile String valueOnlyString = null;
         volatile boolean hasChildren = false;
 
         ValueChangeListener listener;

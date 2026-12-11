@@ -46,6 +46,8 @@ import javax.swing.text.Caret;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.StyledDocument;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.api.lexer.LanguagePath;
 import org.netbeans.api.lexer.TokenHierarchy;
@@ -111,7 +113,7 @@ public final class EditorContextDispatcher {
      */
     public static final String PROP_EDITOR = "editor";  // NOI18N
     
-    private static EditorContextDispatcher context;
+    @NullAllowed private static EditorContextDispatcher context;
     
     /**
      * Get the default instance of EditorContextDispatcher.
@@ -134,22 +136,22 @@ public final class EditorContextDispatcher {
     private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
     private final Map<String, PropertyChangeSupport> pcsByMIMEType = new HashMap<String, PropertyChangeSupport>();
     
-    private String lastFiredMIMEType = null;
+    @NullAllowed private String lastFiredMIMEType = null;
     private Map<String, Reference<Object>> lastMIMETypeEvents = new HashMap<String, Reference<Object>>();
 
     private static final Reference<FileObject> NO_FILE = new WeakReference<FileObject>(null);
     private static final Reference<JTextComponent> NO_TEXT_COMPONENT = new WeakReference<JTextComponent>(null);
     private static final Reference<FileChangeListener> NO_FILE_CHANGE = new WeakReference<FileChangeListener>(null);
 
-    private String currentURL;
+    @NullAllowed private String currentURL;
     private Reference<FileObject> currentFile = NO_FILE;
-    private FileChangeListener currentFileChangeListener = null;
+    @NullAllowed private FileChangeListener currentFileChangeListener = null;
     private Reference<FileChangeListener> currentFileChangeListenerWeak = NO_FILE_CHANGE;
     private Reference<JTextComponent> currentTextComponent = NO_TEXT_COMPONENT;
     
     // Most recent in editor:
     private Reference<FileObject> mostRecentFileRef = NO_FILE;
-    private FileChangeListener mostRecentFileChangeListener = null;
+    @NullAllowed private FileChangeListener mostRecentFileChangeListener = null;
     private Reference<FileChangeListener> mostRecentFileChangeListenerWeak = NO_FILE_CHANGE;
     
     private EditorContextDispatcher() {
@@ -203,6 +205,7 @@ public final class EditorContextDispatcher {
      * @return The current {@link org.openide.cookies.EditorCookie} or
      *         <code>null</code> when there is no currently edited file.
      */
+    @CheckForNull
     private EditorCookie getCurrentEditorCookie() {
         JEditorPane editor = getCurrentEditor();
         if (editor != null) {
@@ -221,6 +224,7 @@ public final class EditorContextDispatcher {
      * @return The current {@link javax.swing.JEditorPane} or
      *         <code>null</code> when there is no currently edited file.
      */
+    @CheckForNull
     public synchronized JEditorPane getCurrentEditor() {
         JTextComponent ctc = currentTextComponent.get();
         if (ctc instanceof JEditorPane) {
@@ -254,6 +258,7 @@ public final class EditorContextDispatcher {
      * Get the line of the caret in the current editor.
      * @return the line or <code>null</code> when there is no current editor.
      */
+    @CheckForNull
     public Line getCurrentLine() {
         EditorCookie e = getCurrentEditorCookie ();
         if (e == null) return null;
@@ -389,6 +394,7 @@ public final class EditorContextDispatcher {
         return ""; // NOI18N
     }
     
+    @CheckForNull
     private EditorCookie getMostRecentEditorCookie() {
         JEditorPane editor = getMostRecentEditor();
         if (editor != null) {
@@ -440,6 +446,7 @@ public final class EditorContextDispatcher {
      * or a line of the caret in the editor, that was most recently active.
      * @return the line or <code>null</code> when there was no recent active editor.
      */
+    @CheckForNull
     public Line getMostRecentLine() {
         EditorCookie e = getMostRecentEditorCookie ();
         if (e == null) return null;
@@ -516,7 +523,7 @@ public final class EditorContextDispatcher {
         pcs.removePropertyChangeListener(l);
     }*/
     
-    private void firePropertyChange(PropertyChangeEvent evt, String preferredMIMEType) {
+    private void firePropertyChange(PropertyChangeEvent evt, @NullAllowed String preferredMIMEType) {
         //System.err.println("EditorContextDispatcher.firePropertyChange("+evt.getPropertyName()+", "+evt.getOldValue()+", "+evt.getNewValue()+")");
         pcs.firePropertyChange(evt);
         if (PROP_FILE.equals(evt.getPropertyName())) {
@@ -609,7 +616,7 @@ public final class EditorContextDispatcher {
 
     private class EditorLookupListener extends Object implements LookupListener {
         
-        private RequestProcessor.Task cctask;
+        @NullAllowed private RequestProcessor.Task cctask;
         private Class type;
         
         public EditorLookupListener(Class type) {
@@ -665,7 +672,7 @@ public final class EditorContextDispatcher {
             lookupChanged(doFire, null);
         }
         
-        private void lookupChanged(final boolean doFire, Collection<? extends FileObject> fos) {
+        private void lookupChanged(final boolean doFire, @NullAllowed Collection<? extends FileObject> fos) {
             //System.err.println("EditorContextDispatcher.resultChanged(), type = "+type+" in "+Thread.currentThread());
             if (type == FileObject.class) {
                 if (fos == null) {
@@ -779,7 +786,7 @@ public final class EditorContextDispatcher {
             }
         }
         
-        private void lazyRetrieveMIMETypeAndFire(final JTextComponent oldEditor, final JTextComponent newEditor, final FileObject f) {
+        private void lazyRetrieveMIMETypeAndFire(@NullAllowed final JTextComponent oldEditor, @NullAllowed final JTextComponent newEditor, final FileObject f) {
             refreshProcessor.post(new Runnable() {
                 @Override
                 public void run() {
@@ -813,7 +820,7 @@ public final class EditorContextDispatcher {
 
     }
     
-    private void reAttachFileChangeListener(FileObject oldFile, FileObject newFile, boolean current) {
+    private void reAttachFileChangeListener(@NullAllowed FileObject oldFile, @NullAllowed FileObject newFile, boolean current) {
         // Must be called in synchronized block
         assert Thread.holdsLock(EditorContextDispatcher.this);
         if (current) {
@@ -891,7 +898,7 @@ public final class EditorContextDispatcher {
         private enum AddRemove { ADD, REMOVE }
         private static final Queue<Work> work = new LinkedList<Work>();
         private static final RequestProcessor rp = new RequestProcessor(AddRemoveFileListenerInEQThread.class.getName(), 1, false, false);
-        private static Task t;
+        @NullAllowed private static Task t;
         private static final int TIMEOUT = 250; // Can spend 250ms in EQ at most
         
         public static void addFileChangeListener(FileObject fo, FileChangeListener l) {
@@ -971,13 +978,13 @@ public final class EditorContextDispatcher {
     private final class EventFirer implements Runnable {
         
         private final PropertyChangeEvent evt;
-        private final String MIMEType;
+        @NullAllowed private final String MIMEType;
         
-        public EventFirer(String propertyName, Object oldValue, Object newValue) {
+        public EventFirer(String propertyName, @NullAllowed Object oldValue, @NullAllowed Object newValue) {
             this(propertyName, oldValue, newValue, null);
         }
         
-        public EventFirer(String propertyName, Object oldValue, Object newValue, String MIMEType) {
+        public EventFirer(String propertyName, @NullAllowed Object oldValue, @NullAllowed Object newValue, @NullAllowed String MIMEType) {
             if (logger.isLoggable(Level.FINE)) {
                 logger.fine("EventFirer("+propertyName+", "+oldValue+", "+newValue+")");
             }

@@ -23,6 +23,8 @@ import java.util.Map;
 import javax.lang.model.element.AnnotationMirror;
 import javax.lang.model.element.AnnotationValue;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.j2ee.metadata.model.api.support.annotation.AnnotationModelHelper;
 import org.netbeans.modules.j2ee.metadata.model.api.support.annotation.JavaContextListener;
 import org.netbeans.modules.j2ee.metadata.model.api.support.annotation.PersistentObject;
@@ -36,12 +38,12 @@ public class MappedSuperclassImpl extends PersistentObject implements MappedSupe
     private final EntityMappingsImpl root;
 
     // persistent
-    private String class2;
+    @NullAllowed private String class2;
 
     // transient: set to null in javaContextLeft()
-    private IdClassImpl idClass;
-    private AttributesImpl attributes;
-    private String accessType;
+    @NullAllowed private IdClassImpl idClass;
+    @NullAllowed private AttributesImpl attributes;
+    @NullAllowed private String accessType;
 
     public MappedSuperclassImpl(AnnotationModelHelper helper, EntityMappingsImpl root, TypeElement typeElement) {
         super(helper, typeElement);
@@ -96,6 +98,7 @@ public class MappedSuperclassImpl extends PersistentObject implements MappedSupe
         throw new UnsupportedOperationException("This operation is not implemented yet."); // NOI18N
     }
 
+    @CheckForNull
     public String getClass2() {
         return class2;
     }
@@ -138,6 +141,7 @@ public class MappedSuperclassImpl extends PersistentObject implements MappedSupe
         throw new UnsupportedOperationException("This operation is not implemented yet."); // NOI18N
     }
 
+    @CheckForNull
     public IdClass getIdClass() {
         if (idClass == null) {
             TypeElement typeElement = getTypeElement();

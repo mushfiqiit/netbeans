@@ -25,6 +25,7 @@ import java.util.Iterator;
 import java.util.List;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.j2ee.persistence.provider.InvalidPersistenceXmlException;
 import org.netbeans.modules.j2ee.persistence.provider.ProviderUtil;
@@ -38,7 +39,7 @@ public class DBScriptWizardDescriptor implements WizardDescriptor.FinishablePane
     
     private DBScriptPanel.WizardPanel p;
     private List changeListeners = new ArrayList();
-    private WizardDescriptor wizardDescriptor;
+    @NullAllowed private WizardDescriptor wizardDescriptor;
     private Project project;
     
     @Override

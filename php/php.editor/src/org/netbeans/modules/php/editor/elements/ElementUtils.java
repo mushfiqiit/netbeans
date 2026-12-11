@@ -21,6 +21,7 @@ package org.netbeans.modules.php.editor.elements;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.editor.api.ElementQuery.Index;
 import org.netbeans.modules.php.editor.api.elements.FieldElement;
 import org.netbeans.modules.php.editor.api.elements.MethodElement;
@@ -53,7 +54,7 @@ public final class ElementUtils {
         return method.getName().equals("__toString"); // NOI18N
     }
 
-    public static String getToStringMagicMethodBody(TypeElement type, Index index) {
+    public static String getToStringMagicMethodBody(TypeElement type, @NullAllowed Index index) {
         StringBuilder sb = new StringBuilder();
         if (index != null) {
             List<FieldElement> allFields = new ArrayList<>(index.getAlllFields(type));

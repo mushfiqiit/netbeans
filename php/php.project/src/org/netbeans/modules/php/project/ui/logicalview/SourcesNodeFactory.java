@@ -25,6 +25,7 @@ import java.util.logging.Logger;
 import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.api.project.SourceGroup;
@@ -97,6 +98,7 @@ public class SourcesNodeFactory implements NodeFactory {
             changeSupport.fireChange();
         }
 
+        @CheckForNull
         private DataFolder getFolder(FileObject fileObject) {
             if (fileObject != null && fileObject.isValid()) {
                 try {
@@ -147,6 +149,7 @@ public class SourcesNodeFactory implements NodeFactory {
             changeSupport.removeChangeListener(l);
         }
 
+        @CheckForNull
         @Override
         public Node node(SourceGroup key) {
             Node node = null;

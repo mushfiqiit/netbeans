@@ -22,6 +22,7 @@ package org.netbeans.modules.docker.ui.node;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.core.ide.ServicesTabNodeRegistration;
 import org.netbeans.modules.docker.api.DockerSupport;
 import org.openide.nodes.AbstractNode;
@@ -33,7 +34,7 @@ public final class DockerNode extends AbstractNode {
 
     private static final String DOCKER_ICON = "org/netbeans/modules/docker/ui/resources/docker_root.png"; // NOI18N
 
-    private static DockerNode node;
+    @NullAllowed private static DockerNode node;
 
     private DockerNode(DockerChildFactory factory, String displayName, String shortDesc, String iconBase) {
         super(Children.create(factory, true));

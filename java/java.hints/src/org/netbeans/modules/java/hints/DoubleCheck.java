@@ -34,6 +34,8 @@ import com.sun.source.tree.Tree;
 import com.sun.source.tree.Tree.Kind;
 import com.sun.source.tree.VariableTree;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import java.util.Collections;
 import java.util.Iterator;
@@ -69,6 +71,7 @@ import org.openide.util.NbBundle;
 @Hint(displayName = "#DN_org.netbeans.modules.java.hints.DoubleCheck", description = "#DESC_org.netbeans.modules.java.hints.DoubleCheck", id="org.netbeans.modules.java.hints.DoubleCheck", category="thread", suppressWarnings="DoubleCheckedLocking")
 public class DoubleCheck {
 
+    @CheckForNull
     @TriggerTreeKind(Kind.SYNCHRONIZED)
     public static ErrorDescription run(HintContext ctx) {
         CompilationInfo compilationInfo = ctx.getInfo();
@@ -150,6 +153,7 @@ public class DoubleCheck {
         return ErrorDescriptionFactory.forName(ctx, ctx.getPath(), NbBundle.getMessage(DoubleCheck.class, "ERR_DoubleCheck"), fix2, fix);// NOI18N
     }
 
+    @CheckForNull
     private static TreePath findOuterIf(HintContext ctx, TreePath treePath) {
         while (!ctx.isCanceled()) {
             treePath = treePath.getParentPath();
@@ -201,6 +205,7 @@ public class DoubleCheck {
      * @param secondTP
      * @return 
      */
+    @CheckForNull
     private static TreePath sameIfAndValidate(CompilationInfo info, TreePath statementTP, TreePath secondTP, TreePath[] fieldRef) {
         StatementTree statement = (StatementTree) statementTP.getLeaf();
         
@@ -266,6 +271,7 @@ public class DoubleCheck {
         return null;
     }
     
+    @CheckForNull
     private static TreePath equalToNull(TreePath tp) {
         ExpressionTree t = (ExpressionTree) tp.getLeaf();
         if (t.getKind() == Kind.PARENTHESIZED) {
@@ -297,7 +303,7 @@ public class DoubleCheck {
         private final TreePathHandle  innerIfHandle;
         private final int         justVolatile;
         
-        private FlowResult flow;
+        @NullAllowed private FlowResult flow;
         
         public DoubleCheckJDK5Fix(TreePathHandle handle, TreePathHandle fieldAccessHandle, TreePathHandle fieldHandle, TreePathHandle innerIfHandle, 
                 int justVolatile) {
@@ -432,6 +438,7 @@ public class DoubleCheck {
         }
         
         
+        @CheckForNull
         @Override
         public Object visitIdentifier(IdentifierTree node, Object p) {
             if (ifEncountered) {
@@ -447,6 +454,7 @@ public class DoubleCheck {
             return super.visitIdentifier(node, p); //To change body of generated methods, choose Tools | Templates.
         }
 
+        @CheckForNull
         @Override
         public Object visitMemberSelect(MemberSelectTree node, Object p) {
             if (ifEncountered) {

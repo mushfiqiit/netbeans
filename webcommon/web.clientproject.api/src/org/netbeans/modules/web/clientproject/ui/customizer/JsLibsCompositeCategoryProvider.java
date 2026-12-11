@@ -20,6 +20,7 @@ package org.netbeans.modules.web.clientproject.ui.customizer;
 
 import javax.swing.JComponent;
 import javax.swing.JLabel;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.web.common.api.WebUtils;
 import org.netbeans.spi.project.ui.support.ProjectCustomizer;
@@ -42,6 +43,7 @@ public final class JsLibsCompositeCategoryProvider implements ProjectCustomizer.
         this.checkWebRoot = checkWebRoot;
     }
 
+    @CheckForNull
     @Override
     public ProjectCustomizer.Category createCategory(Lookup context) {
         // XXX

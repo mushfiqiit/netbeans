@@ -40,6 +40,8 @@ import java.util.WeakHashMap;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 import java.util.function.Function;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.jpda.JPDAThread;
 
 import org.netbeans.modules.debugger.jpda.JPDADebuggerImpl;
@@ -82,7 +84,7 @@ public final class ObjectTranslation {
      * @param o a node to be translated
      * @return a new translated node
      */
-    private Object createTranslation (Object o) {
+    private Object createTranslation (@NullAllowed Object o) {
         switch (translationID) {
             case THREAD_ID:
                 if (o instanceof ThreadReference) {
@@ -153,7 +155,7 @@ public final class ObjectTranslation {
      * @return translated object or <code>null</code> when the argument
      *         is not possible to translate.
      */
-    public Object translate (Mirror o) {
+    public Object translate (@NullAllowed Mirror o) {
         Object r = null;
         boolean create = false;
         synchronized (cache) {
@@ -189,6 +191,7 @@ public final class ObjectTranslation {
      * @return translated object or <code>null</code> when there is no existing
      *         translation.
      */
+    @CheckForNull
     public Object translateExisting(Mirror o) {
         Object r = null;
         synchronized (cache) {

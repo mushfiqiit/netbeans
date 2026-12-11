@@ -19,6 +19,8 @@
 package org.netbeans.modules.java.lsp.server.progress;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -28,18 +30,20 @@ import java.util.List;
  */
 public final class ModuleInfo {
     
-    private final String moduleName;
-    private final List<String> testRoots;
+    @NullAllowed private final String moduleName;
+    @NullAllowed private final List<String> testRoots;
 
-    public ModuleInfo(String moduleName, List<String> testRoots) {
+    public ModuleInfo(@NullAllowed String moduleName, @NullAllowed List<String> testRoots) {
         this.moduleName = moduleName;
         this.testRoots = testRoots;
     }
     
+    @CheckForNull
     public String getModuleName() {
         return moduleName;
     }
 
+    @CheckForNull
     public List<String> getTestRoots() {
         return testRoots;
     }

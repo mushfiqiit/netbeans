@@ -24,6 +24,8 @@ import java.util.Properties;
 import org.apache.tools.ant.module.api.AntProjectCookie;
 import org.apache.tools.ant.module.api.AntTargetExecutor;
 import org.apache.tools.ant.module.spi.AntEvent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.profiler.attach.spi.AbstractRemotePackExporter;
 import org.openide.filesystems.FileUtil;
 import org.openide.loaders.DataObject;
@@ -37,7 +39,7 @@ import org.openide.util.lookup.ServiceProvider;
  */
 @ServiceProvider(service=AbstractRemotePackExporter.class)
 public class AntRemotePackExporter extends AbstractRemotePackExporter {
-    private AntProjectCookie cookie;
+    @NullAllowed private AntProjectCookie cookie;
 
     @Override
     public String export(String exportPath, String hostOS, String jvm) throws IOException {
@@ -66,6 +68,7 @@ public class AntRemotePackExporter extends AbstractRemotePackExporter {
         return exportPath != null ? exportPath : System.getProperty("java.io.tmpdir");
     }
     
+    @CheckForNull
     private synchronized AntProjectCookie getCookie() throws IOException {
         if (cookie == null) {
             File antFile = InstalledFileLocator.getDefault().locate("remote-pack-defs/build.xml", "org-netbeans-lib-profiler", false); //NOI18N

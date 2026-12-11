@@ -323,6 +323,7 @@ public final class JavaSourceUtilImpl extends org.netbeans.modules.java.preproce
                                 mod;
                     }
 
+                    @CheckForNull
                     @Override
                     public TypeElement readClassFile() throws IOException {
                         cc.toPhase(JavaSource.Phase.ELEMENTS_RESOLVED);
@@ -429,6 +430,7 @@ public final class JavaSourceUtilImpl extends org.netbeans.modules.java.preproce
             return a.toUri().equals(b.toUri());
         }
         
+        @CheckForNull
         @Override
         public String inferBinaryName(Location location, JavaFileObject file) {
             if (hasLocation(location)) {
@@ -460,6 +462,7 @@ public final class JavaSourceUtilImpl extends org.netbeans.modules.java.preproce
             return false;
         }
         
+        @CheckForNull
         @Override
         public ClassLoader getClassLoader(Location location) {
             assertLocation(location, false);

@@ -25,6 +25,7 @@ import java.io.File;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.event.DocumentEvent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.git.client.GitClient;
 import org.netbeans.modules.versioning.spi.VCSContext;
 import javax.swing.event.DocumentListener;
@@ -121,6 +122,7 @@ public class InitAction implements ActionListener, HelpCtx.Provider {
         support.start(rp, rootToManage, NbBundle.getMessage(InitAction.class, "MSG_Init_Progress")); // NOI18N
     }
 
+    @CheckForNull
     private File selectRootToManage (VCSContext context) {
         File rootPath = getSuggestedRoot(context);
 
@@ -221,6 +223,7 @@ public class InitAction implements ActionListener, HelpCtx.Provider {
      * If these belong to a project, returns a common ancestor of all rootfiles and the project folder
      * @return
      */
+    @CheckForNull
     private File getSuggestedRoot (VCSContext context) {
         final File [] files = context.getRootFiles().toArray(new File[context.getRootFiles().size()]);
         if (files == null || files.length == 0) return null;
@@ -244,6 +247,7 @@ public class InitAction implements ActionListener, HelpCtx.Provider {
     }
     
 
+    @CheckForNull
     private File getCommonAncestor(File firstFile, File secondFile) {
         if (firstFile.equals(secondFile)) return firstFile;
 

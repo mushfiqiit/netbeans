@@ -18,6 +18,8 @@
  */
 package org.netbeans.api.editor.caret;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.editor.caret.CaretMoveHandler;
 import java.awt.Point;
 import java.util.ArrayList;
@@ -62,7 +64,7 @@ final class CaretTransaction {
      */
     private int modEndIndex;
     
-    private CaretItem[] addCaretItems;
+    @NullAllowed private CaretItem[] addCaretItems;
     
     private int affectedStartIndex = Integer.MAX_VALUE;
 
@@ -82,17 +84,17 @@ final class CaretTransaction {
     
     private boolean scrollToLastCaret;
     
-    private GapList<CaretItem> replaceItems;
+    @NullAllowed private GapList<CaretItem> replaceItems;
     
-    private GapList<CaretItem> replaceSortedItems;
+    @NullAllowed private GapList<CaretItem> replaceSortedItems;
     
     private GapList<CaretItem> extraRemovedItems;
     
-    private GapList<CaretItem> allRemovedItems;
+    @NullAllowed private GapList<CaretItem> allRemovedItems;
     
-    private List<Position> expandFoldPositions;
+    @NullAllowed private List<Position> expandFoldPositions;
     
-    private int[] indexes;
+    @NullAllowed private int[] indexes;
     
     private int indexesLength;
     
@@ -199,7 +201,7 @@ final class CaretTransaction {
         //caret.setDotCaret(offset, this, true);
     }
     
-    boolean setMagicCaretPosition(@NonNull CaretItem caretItem, Point p) {
+    boolean setMagicCaretPosition(@NonNull CaretItem caretItem, @NullAllowed Point p) {
         int index = findCaretItemIndex(origCaretItems, caretItem);
         if (index != -1) {
             caretItem.setMagicCaretPosition(p);
@@ -260,6 +262,7 @@ final class CaretTransaction {
         
     }
 
+    @CheckForNull
     GapList<CaretItem> getReplaceItems() {
         return replaceItems;
     }
@@ -288,7 +291,7 @@ final class CaretTransaction {
         return origin;
     }
 
-    void replaceCarets(RemoveType removeType, int offset, CaretItem[] addCaretItems) {
+    void replaceCarets(RemoveType removeType, int offset, @NullAllowed CaretItem[] addCaretItems) {
         int size = origCaretItems.size();
         switch (removeType) {
             case NO_REMOVE:
@@ -493,6 +496,7 @@ final class CaretTransaction {
         }
     }
     
+    @CheckForNull
     GapList<CaretItem> allRemovedItems() {
         int removeSize = modEndIndex - modIndex;
         int extraRemovedSize = (extraRemovedItems != null) ? extraRemovedItems.size() : 0;
@@ -510,6 +514,7 @@ final class CaretTransaction {
         return allRemovedItems;
     }
     
+    @CheckForNull
     List<Position> expandFoldPositions() {
         return expandFoldPositions;
     }
@@ -605,7 +610,7 @@ final class CaretTransaction {
     }
 
     static CaretItem[] asCaretItems(EditorCaret caret, @NonNull List<Position> dotAndSelectionStartPosPairs,
-            List<Position.Bias> dotAndMarkBiases)
+            @NullAllowed List<Position.Bias> dotAndMarkBiases)
     {
         int size = dotAndSelectionStartPosPairs.size();
         if ((size & 1) != 0) {

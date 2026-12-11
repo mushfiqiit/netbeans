@@ -21,6 +21,8 @@ package org.netbeans.editor;
 
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
 * Block of text created using two marks. These blocks can be chained.
@@ -174,7 +176,7 @@ public class MarkBlock {
     protected MarkBlock next;
 
     /** Previous block in the chain */
-    protected MarkBlock prev;
+    @NullAllowed protected MarkBlock prev;
 
     public Mark startMark;
 
@@ -366,6 +368,7 @@ public class MarkBlock {
         }
     }
 
+    @CheckForNull
     public final MarkBlock getPrev() {
         return prev;
     }

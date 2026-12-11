@@ -30,6 +30,7 @@ import javax.swing.JComponent;
 import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.UiUtils;
 import org.netbeans.modules.php.api.validation.ValidationResult;
 import org.netbeans.spi.options.OptionsPanelController;
@@ -51,9 +52,9 @@ public class AnalysisOptionsPanelController extends OptionsPanelController imple
     private final PropertyChangeSupport propertyChangeSupport = new PropertyChangeSupport(this);
 
     // @GuardedBy("EDT")
-    private AnalysisOptionsPanel analysisOptionsPanel = null;
+    @NullAllowed private AnalysisOptionsPanel analysisOptionsPanel = null;
     // @GuardedBy("EDT")
-    private List<AnalysisCategoryPanel> categoryPanels = null;
+    @NullAllowed private List<AnalysisCategoryPanel> categoryPanels = null;
     private volatile boolean changed = false;
 
 

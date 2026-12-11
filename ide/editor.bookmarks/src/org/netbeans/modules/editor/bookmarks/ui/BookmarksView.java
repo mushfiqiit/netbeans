@@ -53,6 +53,8 @@ import javax.swing.table.TableColumn;
 import javax.swing.table.TableColumnModel;
 import javax.swing.text.Document;
 import javax.swing.text.EditorKit;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.editor.EditorUI;
 import org.netbeans.editor.Utilities;
@@ -135,7 +137,7 @@ implements BookmarkManagerListener, PropertyChangeListener, ExplorerManager.Prov
     private transient JToggleButton bookmarksTableButton;
     private transient JToggleButton showPreviewButton;
 
-    private transient BookmarkInfo displayedBookmarkInfo;
+    @NullAllowed private transient BookmarkInfo displayedBookmarkInfo;
 
     private transient boolean initialTreeSelectionDone;
 
@@ -550,6 +552,7 @@ implements BookmarkManagerListener, PropertyChangeListener, ExplorerManager.Prov
         }
     }
 
+    @CheckForNull
     Node getTreeSelectedNode() {
         Node selectedNode = null;
         if (treeViewShowing) {
@@ -561,6 +564,7 @@ implements BookmarkManagerListener, PropertyChangeListener, ExplorerManager.Prov
         return selectedNode;
     }
 
+    @CheckForNull
     BookmarkInfo getTableSelectedBookmark() {
         BookmarksTable table = tableView.getTable();
         int selectedRowIndex = table.convertRowIndexToModel(table.getSelectedRow());

@@ -32,6 +32,7 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.api.editor.completion.Completion;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
@@ -104,10 +105,10 @@ public class JavaCompletionProvider implements CompletionProvider {
         private static final String EMPTY = ""; //NOI18N
         private static final String SKIP_ACCESSIBILITY_CHECK = "org.netbeans.modules.editor.java.JavaCompletionProvider.skipAccessibilityCheck"; //NOI18N
         
-        private List<JavaCompletionItem> results;
+        @NullAllowed private List<JavaCompletionItem> results;
         private boolean hasAdditionalItems;
         private MethodParamsTipPaintComponent toolTip;
-        private CompletionDocumentation documentation;
+        @NullAllowed private CompletionDocumentation documentation;
         private int anchorOffset;
         private int toolTipOffset;
 
@@ -115,9 +116,9 @@ public class JavaCompletionProvider implements CompletionProvider {
 
         private final int queryType;
         private int caretOffset;
-        private String filterPrefix;
+        @NullAllowed private String filterPrefix;
         
-        private ElementHandle element;
+        @NullAllowed private ElementHandle element;
         
         private JavaCompletionQuery(int queryType, int caretOffset) {
             this.queryType = queryType;
@@ -231,7 +232,7 @@ public class JavaCompletionProvider implements CompletionProvider {
                             JavaDocumentationTask<ElementJavadoc> task = JavaDocumentationTask.create(caretOffset, element, new JavaDocumentationTask.DocumentationFactory<ElementJavadoc>() {
 
                                 @Override
-                                public ElementJavadoc create(CompilationInfo compilationInfo, Element element, Callable<Boolean> cancel) {
+                                public ElementJavadoc create(CompilationInfo compilationInfo, Element element, @NullAllowed Callable<Boolean> cancel) {
                                     return ElementJavadoc.create(compilationInfo, element, cancel);
                                 }
                             }, new Callable<Boolean>() {

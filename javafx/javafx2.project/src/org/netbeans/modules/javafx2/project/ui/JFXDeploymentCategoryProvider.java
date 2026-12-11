@@ -24,6 +24,7 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.java.j2seproject.api.J2SEPropertyEvaluator;
 import org.netbeans.modules.javafx2.project.JFXProjectProperties;
@@ -45,6 +46,7 @@ public final class JFXDeploymentCategoryProvider implements ProjectCustomizer.Co
     
     private static final Map<String, JFXProjectProperties> projectProperties = new HashMap<String, JFXProjectProperties>();
        
+    @CheckForNull
     @Override
     public Category createCategory(Lookup context) {
         boolean deploymentEnabled = true;

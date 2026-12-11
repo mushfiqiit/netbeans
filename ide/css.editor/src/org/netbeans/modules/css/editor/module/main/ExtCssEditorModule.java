@@ -20,6 +20,8 @@ package org.netbeans.modules.css.editor.module.main;
 
 import java.util.Collection;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.editor.module.spi.CssEditorModule;
 import org.netbeans.modules.css.editor.module.spi.Utilities;
 import org.netbeans.modules.css.lib.api.CssModule;
@@ -32,7 +34,7 @@ import org.openide.filesystems.FileObject;
  */
 public abstract class ExtCssEditorModule extends CssEditorModule {
     
-    private Map<String,PropertyDefinition> propertyDescriptors;
+    @NullAllowed private Map<String,PropertyDefinition> propertyDescriptors;
      
     protected abstract String getPropertyDefinitionsResourcePath();
     
@@ -50,6 +52,7 @@ public abstract class ExtCssEditorModule extends CssEditorModule {
         return getProperties().keySet();
     }
 
+    @CheckForNull
     @Override
     public PropertyDefinition getPropertyDefinition(String propertyName) {
         //Note: the context param is ignored by the "standard" css editor modules.

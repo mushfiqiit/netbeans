@@ -36,7 +36,9 @@ import java.util.WeakHashMap;
 import java.util.prefs.AbstractPreferences;
 import java.util.prefs.BackingStoreException;
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.api.project.ProjectUtils;
@@ -328,6 +330,7 @@ public class AuxiliaryConfigBasedPreferencesProvider {
         return pref;
     }
     
+    @CheckForNull
     private Element findRelative(String path, boolean createIfMissing) {
         if (ac == null) {
             return null;
@@ -399,7 +402,7 @@ public class AuxiliaryConfigBasedPreferencesProvider {
 
         private final String path;
         
-        public AuxiliaryConfigBasedPreferences(AbstractPreferences parent, String name, String path) {
+        public AuxiliaryConfigBasedPreferences(@NullAllowed AbstractPreferences parent, String name, String path) {
             super(parent, name);
             this.path = path;
         }
@@ -414,6 +417,7 @@ public class AuxiliaryConfigBasedPreferencesProvider {
             }
         }
 
+        @CheckForNull
         @Override
         protected String getSpi(String key) {
             synchronized (AuxiliaryConfigBasedPreferencesProvider.this) {

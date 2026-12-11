@@ -37,6 +37,8 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.BiFunction;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Lookup;
 import org.openide.util.Lookup.Item;
 import org.openide.util.Lookup.Provider;
@@ -60,7 +62,7 @@ class ContextManager extends Object {
 
     private Map<Class,LSet> listeners;
     private Lookup lookup;
-    private LSet<Lookup.Provider> selectionAll;
+    @NullAllowed private LSet<Lookup.Provider> selectionAll;
     
     private ContextManager(Lookup lookup) {
         this.listeners = new HashMap<Class,LSet>();
@@ -213,6 +215,7 @@ class ContextManager extends Object {
     }
 
     // package private for tests only
+    @CheckForNull
     @SuppressWarnings("unchecked")
     <T> LSet<T> findLSet(Class<T> type) {
         synchronized (CACHE) {
@@ -242,7 +245,7 @@ class ContextManager extends Object {
             this.type = type;
         }
         
-        private Lookup lookup;
+        @NullAllowed private Lookup lookup;
         public Lookup getLookup() {
             if (lookup == null) {
                 lookup = new ProxyLookup(

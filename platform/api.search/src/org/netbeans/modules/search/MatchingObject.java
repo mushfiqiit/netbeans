@@ -41,6 +41,8 @@ import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.search.TextDetail.DetailNode;
 import org.openide.filesystems.FileChangeAdapter;
 import org.openide.filesystems.FileEvent;
@@ -96,7 +98,7 @@ public final class MatchingObject implements Comparable<MatchingObject>,
     /** */
     private int matchesCount = 0;
     /** */
-    private Node nodeDelegate = null;
+    @NullAllowed private Node nodeDelegate = null;
     /** */
     List<TextDetail> textDetails;
     
@@ -104,7 +106,7 @@ public final class MatchingObject implements Comparable<MatchingObject>,
      * charset used for full-text search of the object.
      * It is {@code null} if the object was not full-text searched.
      */
-    private Charset charset;
+    @NullAllowed private Charset charset;
     
     /**
      * holds information on whether the {@code object} is selected
@@ -130,12 +132,12 @@ public final class MatchingObject implements Comparable<MatchingObject>,
     /** */
     private boolean refreshed = false;
     /** */
-    private InvalidityStatus invalidityStatus = null;
+    @NullAllowed private InvalidityStatus invalidityStatus = null;
     /** */
     private StringBuilder text;
     private final PropertyChangeSupport changeSupport =
             new PropertyChangeSupport(this);
-    private FileListener fileListener;
+    @NullAllowed private FileListener fileListener;
     private final MatchSelectionListener matchSelectionListener =
             new MatchSelectionListener();
 
@@ -151,7 +153,7 @@ public final class MatchingObject implements Comparable<MatchingObject>,
      *             if the passed {@code object} is {@code null}
      */
     MatchingObject(ResultModel resultModel, FileObject fileObject,
-            Charset charset, List<TextDetail> textDetails) {
+            @NullAllowed Charset charset, List<TextDetail> textDetails) {
 
         if (resultModel == null) {
             throw new IllegalArgumentException("resultModel = null");   //NOI18N
@@ -372,6 +374,7 @@ public final class MatchingObject implements Comparable<MatchingObject>,
 
     /**
      */
+    @CheckForNull
     String getText() throws IOException {
          StringBuilder txt = text(false);
          return (txt != null)?  txt.toString() : null;
@@ -395,6 +398,7 @@ public final class MatchingObject implements Comparable<MatchingObject>,
      * object.
      * @see DetailNode
      */
+    @CheckForNull
     public Node[] getDetails() {
 
         if (textDetails == null) {
@@ -550,6 +554,7 @@ public final class MatchingObject implements Comparable<MatchingObject>,
     
     /**
      */
+    @CheckForNull
     InvalidityStatus checkValidity() {
         InvalidityStatus oldStatus = invalidityStatus;
         InvalidityStatus status = getFreshInvalidityStatus();
@@ -564,12 +569,14 @@ public final class MatchingObject implements Comparable<MatchingObject>,
         return status;
     }
 
+    @CheckForNull
     public InvalidityStatus getInvalidityStatus() {
         return invalidityStatus;
     }
     
     /**
      */
+    @CheckForNull
     String getInvalidityDescription() {
         String descr;
         
@@ -590,6 +597,7 @@ public final class MatchingObject implements Comparable<MatchingObject>,
      * @author  Tim Boudreau
      * @author  Marian Petras
      */
+    @CheckForNull
     private InvalidityStatus getFreshInvalidityStatus() {
         log(FINER, "getInvalidityStatus()");                            //NOI18N
         FileObject f = getFileObject();
@@ -666,6 +674,7 @@ public final class MatchingObject implements Comparable<MatchingObject>,
 
     /**
      */
+    @CheckForNull
     public InvalidityStatus replace() throws IOException {
         assert !EventQueue.isDispatchThread();
         assert isSelected();
@@ -842,6 +851,7 @@ public final class MatchingObject implements Comparable<MatchingObject>,
     }
 
     /** Return node delegate. */
+    @CheckForNull
     Node getNodeDelegate() {
         return nodeDelegate;
     }
@@ -920,15 +930,16 @@ public final class MatchingObject implements Comparable<MatchingObject>,
     public static class Def {
 
         private FileObject fileObject;
-        private Charset charset;
+        @NullAllowed private Charset charset;
         private List<TextDetail> textDetails;
 
-        public Def(FileObject fileObject, Charset charset, List<TextDetail> textDetails) {
+        public Def(FileObject fileObject, @NullAllowed Charset charset, List<TextDetail> textDetails) {
             this.fileObject = fileObject;
             this.charset = charset;
             this.textDetails = textDetails;
         }
 
+        @CheckForNull
         public Charset getCharset() {
             return charset;
         }

@@ -21,6 +21,7 @@ package org.netbeans.modules.maven.model.settings;
 import javax.xml.namespace.QName;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -54,9 +55,9 @@ public final class SettingsQName {
          * settings own namespace in version 1.1.0
          */
         NEW_110("http://maven.apache.org/SETTINGS/1.1.0");
-        private final String namespace;
+        @NullAllowed private final String namespace;
 
-        private Version(String namespace) {
+        private Version(@NullAllowed String namespace) {
             this.namespace = namespace;
         }
 

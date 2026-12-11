@@ -22,6 +22,7 @@ import java.util.Collection;
 import java.net.URL;
 import java.util.List;
 import java.util.function.Consumer;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.lsp.DiagnosticUtils;
 import org.openide.filesystems.FileObject;
@@ -38,12 +39,12 @@ public class Diagnostic {
     private final Position endPosition;
     private final String description;
     private final Severity severity;
-    private final String code;
-    private final LazyCodeActions actions;
-    private final URL codeDescription;
+    @NullAllowed private final String code;
+    @NullAllowed private final LazyCodeActions actions;
+    @NullAllowed private final URL codeDescription;
 
     private Diagnostic(Position startPosition, Position endPosition, String description,
-                       Severity severity, String code, URL codeDescription, LazyCodeActions actions) {
+                       Severity severity, @NullAllowed String code, @NullAllowed URL codeDescription, @NullAllowed LazyCodeActions actions) {
         this.startPosition = startPosition;
         this.endPosition = endPosition;
         this.description = description;
@@ -90,6 +91,7 @@ public class Diagnostic {
      * The code of the diagnostic.
      * @return the code of the diagnostic
      */
+    @CheckForNull
     public String getCode() {
         return code;
     }
@@ -98,6 +100,7 @@ public class Diagnostic {
      * The URL where the problem is described.
      * @return  URL with problem description
      */
+    @CheckForNull
     public URL getCodeDescription() {
         return this.codeDescription;
     }
@@ -106,6 +109,7 @@ public class Diagnostic {
      * The actions associated with the diagnostic.
      * @return the actions associated with the diagnostic
      */
+    @CheckForNull
     public LazyCodeActions getActions() {
         return actions;
     }
@@ -125,9 +129,9 @@ public class Diagnostic {
         private final Position endPosition;
         private final String description;
         private Severity severity;
-        private String code;
-        private URL codeDescription;
-        private LazyCodeActions actions;
+        @NullAllowed private String code;
+        @NullAllowed private URL codeDescription;
+        @NullAllowed private LazyCodeActions actions;
 
         private Builder(Position startPosition, Position endPosition, String description) {
             this.startPosition = startPosition;
@@ -164,7 +168,7 @@ public class Diagnostic {
          * @param code code of the diagnostic
          * @return this builder
          */
-        public Builder setCode(String code) {
+        public Builder setCode(@NullAllowed String code) {
             this.code = code;
             return this;
         }
@@ -226,7 +230,7 @@ public class Diagnostic {
         * @param files files whose diagnostics may have changed.
         * @param mimeType optional; mimetype selector for changed files.
         */
-       public void diagnosticChanged(Collection<FileObject> files, String mimeType);
+       public void diagnosticChanged(Collection<FileObject> files, @NullAllowed String mimeType);
    }  
    
     /**

@@ -20,6 +20,7 @@
 package org.netbeans.modules.java.project;
 
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.spi.java.queries.UnitTestForSourceQueryImplementation;
@@ -43,6 +44,7 @@ public class UnitTestForSourceQueryImpl implements UnitTestForSourceQueryImpleme
     public UnitTestForSourceQueryImpl() {
     }
     
+    @CheckForNull
     public URL findUnitTest(FileObject source) {
         Project project = FileOwnerQuery.getOwner(source);
         if (project != null) {
@@ -54,6 +56,7 @@ public class UnitTestForSourceQueryImpl implements UnitTestForSourceQueryImpleme
         return null;
     }
 
+    @CheckForNull
     public URL[] findUnitTests(FileObject source) {
         Project project = FileOwnerQuery.getOwner(source);
         if (project != null) {
@@ -65,6 +68,7 @@ public class UnitTestForSourceQueryImpl implements UnitTestForSourceQueryImpleme
         return null;
     }
 
+    @CheckForNull
     public URL findSource(FileObject unitTest) {
         Project project = FileOwnerQuery.getOwner(unitTest);
         if (project != null) {
@@ -76,6 +80,7 @@ public class UnitTestForSourceQueryImpl implements UnitTestForSourceQueryImpleme
         return null;
     }
 
+    @CheckForNull
     public URL[] findSources(FileObject unitTest) {
         Project project = FileOwnerQuery.getOwner(unitTest);
         if (project != null) {

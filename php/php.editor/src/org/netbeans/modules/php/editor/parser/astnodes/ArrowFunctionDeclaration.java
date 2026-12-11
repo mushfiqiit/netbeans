@@ -61,7 +61,7 @@ public class ArrowFunctionDeclaration extends Expression implements Attributed {
         this(start, end, formalParameters, returnType, expression, isReference, isStatic, Collections.emptyList());
     }
 
-    private ArrowFunctionDeclaration(int start, int end, List<FormalParameter> formalParameters, Expression returnType, Expression expression, boolean isReference, boolean isStatic, List<Attribute> attributes) {
+    private ArrowFunctionDeclaration(int start, int end, List<FormalParameter> formalParameters, @NullAllowed Expression returnType, Expression expression, boolean isReference, boolean isStatic, List<Attribute> attributes) {
         super(start, end);
         if (formalParameters == null) {
             throw new IllegalArgumentException();

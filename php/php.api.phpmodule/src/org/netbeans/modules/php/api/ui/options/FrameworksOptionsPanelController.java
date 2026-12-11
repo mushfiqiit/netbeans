@@ -28,6 +28,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.UiUtils;
 import org.netbeans.spi.options.AdvancedOption;
 import org.netbeans.spi.options.OptionsPanelController;
@@ -57,7 +59,7 @@ public final class FrameworksOptionsPanelController extends OptionsPanelControll
     // GuardedBy("EDT")
     private final Map<String, AdvancedOption> id2option = new HashMap<>(20);
 
-    private volatile FrameworksPanel panel;
+    @NullAllowed private volatile FrameworksPanel panel;
 
 
     @Override
@@ -97,6 +99,7 @@ public final class FrameworksOptionsPanelController extends OptionsPanelControll
         return panel.isChanged();
     }
 
+    @CheckForNull
     @Override
     public HelpCtx getHelpCtx() {
         if (panel == null) {

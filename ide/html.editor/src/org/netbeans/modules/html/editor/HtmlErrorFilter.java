@@ -21,6 +21,7 @@ package org.netbeans.modules.html.editor;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.editor.BaseDocument;
 import org.netbeans.modules.csl.api.HintSeverity;
 import org.netbeans.modules.csl.api.Rule;
@@ -66,6 +67,7 @@ public class HtmlErrorFilter implements ErrorFilter {
         htmlHintsManager = HintsProvider.HintsManager.getManagerForMimeType(HtmlKit.HTML_MIME_TYPE);
     }
     
+    @CheckForNull
     @Override
     public List<? extends Error> filter(ParserResult parserResult) {
         if(!(parserResult instanceof HtmlParserResult)) {
@@ -150,6 +152,7 @@ public class HtmlErrorFilter implements ErrorFilter {
     @ServiceProvider(service=ErrorFilter.Factory.class)
     public static class Factory implements ErrorFilter.Factory {
 
+        @CheckForNull
         @Override
         public ErrorFilter createErrorFilter(String featureName) {
             switch (featureName) {

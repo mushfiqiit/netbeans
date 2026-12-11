@@ -28,6 +28,7 @@ import com.sun.source.tree.ThrowTree;
 import com.sun.source.tree.Tree;
 import com.sun.source.tree.TryTree;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -83,6 +84,7 @@ public class TryCatchFinally {
     )
     public static final String OPT_REPORT_RETHROW = "reportFinallyRethrow"; // NOI18N
     
+    @CheckForNull
     @Hint(category = "bugs",
           displayName = "#DN_TryCatchFinally_finallyThrowsException", // NOI18N
           description = "#DESC_TryCatchFinally_finallyThrowsException", // NOI18N
@@ -184,6 +186,7 @@ public class TryCatchFinally {
         return errs;
     }
     
+    @CheckForNull
     @Hint(category = "bugs",
           displayName = "#DN_TryCatchFinally_finallyDiscardsException", // NOI18N
           description = "#DESC_TryCatchFinally_finallyDiscardsException", // NOI18N

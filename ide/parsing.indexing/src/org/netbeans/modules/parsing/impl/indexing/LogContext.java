@@ -27,6 +27,7 @@ import java.util.logging.Level;
 import java.util.logging.LogRecord;
 import java.util.logging.Logger;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
@@ -209,7 +210,7 @@ import org.openide.util.BaseUtilities;
     /**
      * The culprit indexer, or null if no single indexer seems responsible
      */
-    private String culpritIndexer;
+    @NullAllowed private String culpritIndexer;
     
     /**
      * Uses global per-indexer statistics to find the indexer, which consumes the most time. If the indexer consumes more
@@ -242,7 +243,7 @@ import org.openide.util.BaseUtilities;
    /**
      * if non-null, the repo thread is potentially blocked by some other thread
      */
-    private String blockingClass;
+    @NullAllowed private String blockingClass;
     
     private Map<String, String[]> threadTraces;
     
@@ -374,6 +375,7 @@ import org.openide.util.BaseUtilities;
 
     private volatile boolean updaterThreadAlive = false;
     
+    @CheckForNull
     private ScanCancelledException createException() {
         
         if (analyzeStacktraces() == 2) {
@@ -530,14 +532,14 @@ import org.openide.util.BaseUtilities;
     private final long timestamp;
     private long executed;
     private final EventType eventType;
-    private final String message;
+    @NullAllowed private final String message;
     private final StackTraceElement[] stackTrace;
-    private LogContext predecessor;
-    private final LogContext parent;
+    @NullAllowed private LogContext predecessor;
+    @NullAllowed private final LogContext parent;
     //@GuardedBy("this")
-    private Queue<LogContext> absorbed;
-    private String threadDump;
-    private String secondDump;
+    @NullAllowed private Queue<LogContext> absorbed;
+    @NullAllowed private String threadDump;
+    @NullAllowed private String secondDump;
     
     private Map<URL, Set<String>> reindexInitiators = Collections.emptyMap();
     private List<String> indexersAdded = Collections.emptyList();
@@ -577,7 +579,7 @@ import org.openide.util.BaseUtilities;
     /**
      * The scanned root, possibly null.
      */
-    private URL root;
+    @NullAllowed private URL root;
     
     /**
      * If frozen becomes true, LogContext stops updating data.
@@ -588,7 +590,7 @@ import org.openide.util.BaseUtilities;
     
     private long crawlerStart;
     
-    private Callable<byte[]> profileDataSource;
+    @NullAllowed private Callable<byte[]> profileDataSource;
     
     private class RootInfo {
         private URL     url;
@@ -597,12 +599,12 @@ import org.openide.util.BaseUtilities;
         private Map<String, Long>   rootIndexerTime = new HashMap<String, Long>();
         // indexer name and start time, to capture in statistics
         private long    indexerStartTime;
-        private String  indexerName;
+        @NullAllowed private String  indexerName;
         private int count;
         private long    crawlerTime;
         private int     resCount = -1;
         private int     allResCount = -1;
-        private LinkedList<Object> pastIndexers = null;
+        @NullAllowed private LinkedList<Object> pastIndexers = null;
         private long    crawlerStart = -1;
 
         public RootInfo(URL url, long startTime) {
@@ -883,7 +885,7 @@ import org.openide.util.BaseUtilities;
         return this;
     }
     
-    public LogContext addPaths(Collection<? extends ClassPath> paths) {
+    public LogContext addPaths(@NullAllowed Collection<? extends ClassPath> paths) {
         if (paths == null || paths.isEmpty()) {
             return this;
         }
@@ -1261,6 +1263,7 @@ import org.openide.util.BaseUtilities;
             }
         }
         
+        @CheckForNull
         private Pair<Integer, Integer> findHigherRate(long minTime, int minutes, int treshold) {
             int s = reportedEnd == -1 ? start : reportedEnd;
             int l = -1;

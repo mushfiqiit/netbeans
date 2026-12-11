@@ -22,6 +22,7 @@ package org.netbeans.modules.java.navigation;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.api.java.source.CancellableTask;
 import org.netbeans.api.java.source.CompilationInfo;
@@ -40,7 +41,7 @@ import org.openide.util.WeakListeners;
 @org.openide.util.lookup.ServiceProvider(service=org.netbeans.api.java.source.JavaSourceTaskFactory.class)
 public class CaretListeningFactory extends CaretAwareJavaSourceTaskFactory implements PropertyChangeListener {
     
-    private static CaretListeningFactory INSTANCE;
+    @NullAllowed private static CaretListeningFactory INSTANCE;
     
     public CaretListeningFactory() {
         super(Phase.RESOLVED, Priority.LOW, TaskIndexingMode.ALLOWED_DURING_SCAN);

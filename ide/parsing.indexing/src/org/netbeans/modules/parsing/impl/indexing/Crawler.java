@@ -161,7 +161,7 @@ abstract class Crawler {
     private final SuspendStatus suspendStatus;
 
     private List<Indexable> resources;
-    private List<Indexable> allResources;
+    @NullAllowed private List<Indexable> allResources;
     private List<Indexable> deleted;
     private boolean finished;
     private boolean changed;

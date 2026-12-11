@@ -20,6 +20,7 @@
 package org.netbeans.modules.web.common.api;
 
 import java.util.Map;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 
 /**
@@ -36,7 +37,7 @@ public class FileReferenceModification {
         this.absolutePathLink = absolutePathLink;
     }
 
-    public boolean rename(FileObject file, String newName) {
+    public boolean rename(FileObject file, @NullAllowed String newName) {
         if(items.get(file) == null) {
             return false;
         }

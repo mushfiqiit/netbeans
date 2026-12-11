@@ -23,6 +23,7 @@ import java.awt.Component;
 
 import javax.swing.event.ChangeListener;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.WizardDescriptor;
 import org.openide.util.ChangeSupport;
 import org.openide.util.HelpCtx;
@@ -34,7 +35,7 @@ import org.openide.util.NbBundle;
  */
 public class OutputWizardPanel implements WizardDescriptor.Panel, WizardDescriptor.FinishablePanel {
     
-    private WizardDescriptor wizardDescriptor;
+    @NullAllowed private WizardDescriptor wizardDescriptor;
     private final ChangeSupport cs = new ChangeSupport(this);
     private OutputPanel component;
     

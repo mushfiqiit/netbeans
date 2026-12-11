@@ -31,6 +31,8 @@ import java.util.List;
 import java.util.Set;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.nbjshell.JShellAccessor;
 import jdk.jshell.Snippet;
 import jdk.jshell.Snippet.SubKind;
@@ -56,7 +58,7 @@ public class SnippetClassGenerator implements Runnable {
     private final ShellSession shellSession;
     private final FileObject targetFolder;
     private final String    className;
-    private FileObject javaFile;
+    @NullAllowed private FileObject javaFile;
     private StringBuilder executableContent = new StringBuilder();
     private StringBuilder declarativeConent = new StringBuilder();
     private List<Snippet> liveSnippets;
@@ -67,7 +69,7 @@ public class SnippetClassGenerator implements Runnable {
     private Set<Snippet>  processed = new HashSet<>();
     private Set<Snippet>  declared = new HashSet<>();
     
-    private Throwable error;
+    @NullAllowed private Throwable error;
 
     public SnippetClassGenerator(Project project, ShellSession shellSession, FileObject targetFolder, String className) {
         this.project = project;
@@ -76,6 +78,7 @@ public class SnippetClassGenerator implements Runnable {
         this.className = className;
     }
     
+    @CheckForNull
     public Throwable getError() {
         return error;
     }
@@ -289,6 +292,7 @@ public class SnippetClassGenerator implements Runnable {
         }
     }
     
+    @CheckForNull
     public FileObject getJavaFile() {
         return javaFile;
     }

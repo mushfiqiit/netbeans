@@ -18,6 +18,8 @@
  */
 package org.netbeans.api.visual.model;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.action.*;
 import org.netbeans.api.visual.widget.Scene;
 import org.netbeans.api.visual.widget.Widget;
@@ -61,7 +63,7 @@ public class ObjectScene extends Scene {
     private Object hoveredObject = null;
 
     private WidgetAction selectAction = ActionFactory.createSelectAction (new ObjectSelectProvider (), true);
-    private WidgetAction objectHoverAction;
+    @NullAllowed private WidgetAction objectHoverAction;
 
     private Map<ObjectSceneEventType, List<ObjectSceneListener>> listeners = new java.util.EnumMap<ObjectSceneEventType, List<ObjectSceneListener>> (ObjectSceneEventType.class);
     private ObjectSceneEvent event = new ObjectSceneEvent (this);
@@ -308,7 +310,7 @@ public class ObjectScene extends Scene {
      * Sets a hovered object.
      * @param hoveredObject the hovered object; if null, then the scene does not have hovered object
      */
-    public final void setHoveredObject (Object hoveredObject) {
+    public final void setHoveredObject (@NullAllowed Object hoveredObject) {
         if (hoveredObject != null) {
             if (hoveredObject.equals (this.hoveredObject))
                 return;
@@ -361,7 +363,7 @@ public class ObjectScene extends Scene {
      * Sets a focused object.
      * @param focusedObject the focused object; if null, then the scene does not have focused object
      */
-    public final void setFocusedObject (Object focusedObject) {
+    public final void setFocusedObject (@NullAllowed Object focusedObject) {
         if (focusedObject != null) {
             if (focusedObject.equals (this.focusedObject))
                 return;
@@ -430,7 +432,7 @@ public class ObjectScene extends Scene {
      * @param object the object; must not be a Widget
      * @return the widget from the registered mapping; null if the object is non-visual or no mapping is registered
      */
-    public final Widget findWidget (Object object) {
+    public final Widget findWidget (@NullAllowed Object object) {
         assert ! (object instanceof Widget) : "Use findObject method for getting an object assigned to a specific Widget"; // NOI18N
         return object2widget.get (object);
     }
@@ -440,6 +442,7 @@ public class ObjectScene extends Scene {
      * @param object the object; must not be a Widget
      * @return the list of all widgets from the registered mapping; empty list if the object is non-visual; null if no mapping is registered
      */
+    @CheckForNull
     public final List<Widget> findWidgets (Object object) {
         assert ! (object instanceof Widget) : "Use findObject method for getting an object assigned to a specific Widget"; // NOI18N
         return object2widgets.get (object);
@@ -451,7 +454,7 @@ public class ObjectScene extends Scene {
      * @param widget the widget
      * @return the mapped object; null if no object is assigned to a widget or any of its parent widgets
      */
-    public final Object findObject (Widget widget) {
+    public final Object findObject (@NullAllowed Widget widget) {
         while (widget != null) {
             Object o = widget2object.get (widget);
             if (o != null)
@@ -468,6 +471,7 @@ public class ObjectScene extends Scene {
      *           the object must not be a Widget
      * @return the stored instance of the object
      */
+    @CheckForNull
     public final Object findStoredObject (Object object) {
         assert ! (object instanceof Widget) : "Use findObject method for getting an object assigned to a specific Widget"; // NOI18N
         return objects.get (object);
@@ -478,6 +482,7 @@ public class ObjectScene extends Scene {
      * @param object the object
      * @return the object-state of the specified object; null if the object is not registered
      */
+    @CheckForNull
     public final ObjectState getObjectState (Object object) {
         return objectStates.get (object);
     }
@@ -584,7 +589,7 @@ public class ObjectScene extends Scene {
 
     private class ObjectHoverProvider implements HoverProvider {
 
-        public void widgetHovered (Widget widget) {
+        public void widgetHovered (@NullAllowed Widget widget) {
             if (ObjectScene.this == widget)
                 widget = null;
             setHoveredObject (findObject (widget));

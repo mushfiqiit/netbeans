@@ -20,6 +20,7 @@ package org.netbeans.modules.php.apigen.ui.customizer;
 
 import javax.swing.JComponent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.apigen.ApiGenProvider;
 import org.netbeans.modules.php.spi.phpmodule.PhpModuleCustomizer;
@@ -71,12 +72,14 @@ public final class PhpModuleCustomizerImpl implements PhpModuleCustomizer {
         return panel.isValidData();
     }
 
+    @CheckForNull
     @Override
     public String getErrorMessage() {
         getComponent();
         return panel.getErrorMessage();
     }
 
+    @CheckForNull
     @Override
     public String getWarningMessage() {
         getComponent();

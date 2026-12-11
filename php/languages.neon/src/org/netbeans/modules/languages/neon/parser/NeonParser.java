@@ -21,6 +21,8 @@ package org.netbeans.modules.languages.neon.parser;
 import java.util.Collections;
 import java.util.List;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.spi.ParserResult;
 import org.netbeans.modules.parsing.api.Snapshot;
 import org.netbeans.modules.parsing.api.Task;
@@ -33,13 +35,14 @@ import org.netbeans.modules.parsing.spi.SourceModificationEvent;
  * @author Ondrej Brejla <obrejla@netbeans.org>
  */
 public class NeonParser extends Parser {
-    private NeonParserResult parserResult;
+    @NullAllowed private NeonParserResult parserResult;
 
     @Override
     public void parse(Snapshot snapshot, Task task, SourceModificationEvent event) throws ParseException {
         parserResult = new NeonParserResult(snapshot);
     }
 
+    @CheckForNull
     @Override
     public Result getResult(Task task) throws ParseException {
         return parserResult;

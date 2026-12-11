@@ -33,6 +33,7 @@ import java.util.logging.Logger;
 import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.parsers.SAXParserFactory;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.queries.FileEncodingQuery;
 import org.netbeans.modules.web.clientproject.api.jstesting.Coverage;
 import org.openide.filesystems.FileObject;
@@ -55,8 +56,8 @@ public final class CloverLogParser extends DefaultHandler {
     final List<Coverage.File> files = new ArrayList<>();
 
     private boolean inWrongPackage = false;
-    private String filePath;
-    private Coverage.FileMetrics fileMetrics;
+    @NullAllowed private String filePath;
+    @NullAllowed private Coverage.FileMetrics fileMetrics;
     private List<Coverage.Line> lines;
 
 

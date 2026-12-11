@@ -21,6 +21,7 @@ package org.netbeans.modules.html.editor.gsf;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.InstantRenamer;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.csl.spi.ParserResult;
@@ -40,7 +41,7 @@ class HtmlRenameHandler implements InstantRenamer {
     }
 
     @Override
-    public boolean isRenameAllowed(ParserResult info, int caretOffset, String[] explanationRetValue) {
+    public boolean isRenameAllowed(ParserResult info, int caretOffset, @NullAllowed String[] explanationRetValue) {
         int astCaretOffset = info.getSnapshot().getEmbeddedOffset(caretOffset);
         if (astCaretOffset == -1) {
             return false;

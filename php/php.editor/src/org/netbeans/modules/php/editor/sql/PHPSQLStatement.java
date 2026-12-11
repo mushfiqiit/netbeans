@@ -20,6 +20,7 @@ package org.netbeans.modules.php.editor.sql;
 
 import java.util.ArrayList;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.lexer.TokenSequence;
 import org.netbeans.modules.db.sql.editor.api.completion.SQLCompletion;
 import org.netbeans.modules.php.editor.lexer.LexUtilities;
@@ -127,6 +128,7 @@ final class PHPSQLStatement {
      * @param rawStatement
      * @return
      */
+    @CheckForNull
     @org.netbeans.api.annotations.common.SuppressWarnings({"SF_SWITCH_FALLTHROUGH"})
     private String generateSQLStatement(TokenSequence<PHPTokenId> seq, int caretOffset) {
         statementOffset = StringFinder.findStringBegin(seq, caretOffset);
@@ -281,6 +283,7 @@ final class PHPSQLStatement {
         }
     }
 
+    @CheckForNull
     private CodeBlockData getLastCodeBlock() {
         if (codeBlocks.size() > 0) {
             return codeBlocks.get(codeBlocks.size() - 1);
@@ -299,6 +302,7 @@ final class PHPSQLStatement {
 
     }
 
+    @CheckForNull
     private CodeBlockData getCodeBlockAtGeneratedOffset(int generatedOffset) {
         for (CodeBlockData codeBlock : codeBlocks) {
             if (codeBlock.generatedStart <= generatedOffset && codeBlock.generatedEnd >= generatedOffset) {
@@ -308,6 +312,7 @@ final class PHPSQLStatement {
         return null;
     }
 
+    @CheckForNull
     private CodeBlockData getCodeBlockAtSourceOffset(int sourceOffset) {
         for (CodeBlockData codeBlock : codeBlocks) {
             if (codeBlock.sourceStart <= sourceOffset && codeBlock.sourceEnd >= sourceOffset) {

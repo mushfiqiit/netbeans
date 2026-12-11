@@ -24,6 +24,8 @@ import java.io.IOException;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.TreeSet;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.modules.apisupport.project.ApisupportAntUtils;
@@ -38,8 +40,8 @@ import org.w3c.dom.Element;
 
 abstract class AbstractEntryWithSources extends AbstractEntry {
     
-    private LocalizedBundleInfo bundleInfo;
-    private Set<String> allPackageNames;
+    @NullAllowed private LocalizedBundleInfo bundleInfo;
+    @NullAllowed private Set<String> allPackageNames;
     private final String src;
     
     protected AbstractEntryWithSources(final String src) {
@@ -70,7 +72,7 @@ abstract class AbstractEntryWithSources extends AbstractEntry {
         return allPackageNames;
     }
 
-    private FileObject sourceFO;
+    @NullAllowed private FileObject sourceFO;
     private FileObject getSourceLocationFileObject() {
         if (sourceFO == null || ! sourceFO.isValid())
             sourceFO = FileUtil.toFileObject(getSourceLocation());
@@ -132,6 +134,7 @@ abstract class AbstractEntryWithSources extends AbstractEntry {
         return deps.toArray(new String[0]);
     }
 
+    @CheckForNull
     public String getSpecificationVersion() {
         FileObject source = getSourceLocationFileObject();
         if (source != null) {

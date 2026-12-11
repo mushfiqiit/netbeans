@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.css.model.impl;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.lib.api.Node;
 import org.netbeans.modules.css.model.api.AtRule;
 import org.netbeans.modules.css.model.api.BodyItem;
@@ -33,7 +35,7 @@ import org.netbeans.modules.css.model.api.Rule;
  */
 public class BodyItemI extends ModelElement implements BodyItem {
 
-    private Element element;
+    @NullAllowed private Element element;
 
     private final ModelElementListener elementListener = new ModelElementListener.Adapter() {
 
@@ -58,6 +60,7 @@ public class BodyItemI extends ModelElement implements BodyItem {
         initChildrenElements();
     }
     
+    @CheckForNull
     @Override
     public Element getElement() {
         return element;

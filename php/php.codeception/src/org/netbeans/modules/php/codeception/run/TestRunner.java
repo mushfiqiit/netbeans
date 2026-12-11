@@ -27,6 +27,7 @@ import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.codeception.commands.Codecept;
 import org.netbeans.modules.php.spi.testing.locate.Locations;
@@ -81,7 +82,7 @@ public final class TestRunner {
         return session;
     }
 
-    private void processCodeceptionError(Exception cause) throws TestRunException {
+    private void processCodeceptionError(@NullAllowed Exception cause) throws TestRunException {
         LOGGER.info(String.format("File %s not found or cannot be parsed. If there are no errors in Codeception output (verify in Output window), "
                 + "please report an issue (http://www.netbeans.org/issues/).", Codecept.XML_LOG));
         throw new TestRunException(cause);

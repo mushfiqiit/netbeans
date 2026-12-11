@@ -31,6 +31,7 @@ import java.util.Stack;
 import java.util.concurrent.Callable;
 import java.util.concurrent.atomic.AtomicBoolean;
 import javax.xml.parsers.ParserConfigurationException;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.project.libraries.LibraryImplementation;
@@ -89,7 +90,7 @@ public class LibraryDeclarationParser implements ContentHandler, EntityResolver 
     private final LibraryDeclarationConvertor parslet;
     private final LibraryDeclarationHandler handler;
     private Stack<Object[]> context;
-    private String expectedNS;
+    @NullAllowed private String expectedNS;
     private final AtomicBoolean used = new AtomicBoolean();
 
     /**
@@ -313,6 +314,7 @@ public class LibraryDeclarationParser implements ContentHandler, EntityResolver 
     
     /** Implementation of entity resolver. Points to the local DTD
      * for our public ID */
+    @CheckForNull
     @Override
     public InputSource resolveEntity (String publicId, String systemId)
     throws SAXException {

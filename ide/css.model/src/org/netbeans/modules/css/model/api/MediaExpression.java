@@ -18,12 +18,15 @@
  */
 package org.netbeans.modules.css.model.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 /**
  *
  * @author marekfukala
  */
 public interface MediaExpression extends Element {
     
+    @CheckForNull
     public MediaFeature getMediaFeature();
     
     public void setMediaFeature(MediaFeature mediaFeature);
@@ -31,6 +34,7 @@ public interface MediaExpression extends Element {
     /**
      * @since 1.20
      */
+    @CheckForNull
     public MediaFeatureValue getMediaFeatureValue();
     
     /**

@@ -21,6 +21,8 @@ package org.netbeans.api.java.source.ui;
 import com.sun.source.tree.*;
 import com.sun.source.util.SourcePositions;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import java.io.IOException;
 import java.util.concurrent.CompletableFuture;
@@ -304,7 +306,7 @@ public final class ElementOpen {
      *
      * @since 1.58
      */
-    public static CompletableFuture<Location> getLocation(final ClasspathInfo cpInfo, final ElementHandle<? extends Element> el, String resourceName) {
+    public static CompletableFuture<Location> getLocation(final ClasspathInfo cpInfo, final ElementHandle<? extends Element> el, @NullAllowed String resourceName) {
       return getLocation(cpInfo, el, resourceName, new String[0]);
     }
 
@@ -319,7 +321,7 @@ public final class ElementOpen {
      *
      * @since 1.67
      */
-    public static CompletableFuture<Location> getLocation(final ClasspathInfo cpInfo, final ElementHandle<? extends Element> el, String resourceName, String... names) {
+    public static CompletableFuture<Location> getLocation(final ClasspathInfo cpInfo, final ElementHandle<? extends Element> el, @NullAllowed String resourceName, String... names) {
         final CompletableFuture<Object[]> future = getFutureOpenInfo(cpInfo, el, resourceName, new AtomicBoolean(), true, names);
         return future.thenApply(openInfo -> {
             if (openInfo != null && openInfo[0] != null) {
@@ -386,7 +388,7 @@ public final class ElementOpen {
         return FileObjects.CLASS.equals(file.getExt()) || ClassParser.MIME_TYPE.equals(file.getMIMEType(ClassParser.MIME_TYPE));
     }
 
-    static CompletableFuture<Object[]> getFutureOpenInfo(final ClasspathInfo cpInfo, final ElementHandle<? extends Element> el, String resourceName, AtomicBoolean cancel, boolean acquire, String... names) {
+    static CompletableFuture<Object[]> getFutureOpenInfo(final ClasspathInfo cpInfo, final ElementHandle<? extends Element> el, @NullAllowed String resourceName, AtomicBoolean cancel, boolean acquire, String... names) {
         Object[] openInfo = getOpenInfo(cpInfo, el, names, cancel);
         if (openInfo != null) {
             return CompletableFuture.completedFuture(openInfo);
@@ -440,7 +442,7 @@ public final class ElementOpen {
         return CompletableFuture.completedFuture(generated != null ? getOpenInfo(generated, el, cancel) : null);
     }
 
-    static Object[] getOpenInfo(final ClasspathInfo cpInfo, final ElementHandle<? extends Element> el, String[] names, AtomicBoolean cancel) {
+    static Object[] getOpenInfo(final ClasspathInfo cpInfo, final ElementHandle<? extends Element> el, @NullAllowed String[] names, AtomicBoolean cancel) {
         FileObject fo = SourceUtils.getFile(el, cpInfo, names);
         if (fo != null && fo.isFolder()) {
             fo = fo.getFileObject("package-info.java"); // NOI18N
@@ -448,6 +450,7 @@ public final class ElementOpen {
         return fo != null ? getOpenInfo(fo, el, cancel) : null;
     }
 
+    @CheckForNull
     private static Object[] getOpenInfo(final FileObject fo, final ElementHandle<? extends Element> handle, AtomicBoolean cancel) {
         assert fo != null;
 
@@ -602,7 +605,7 @@ public final class ElementOpen {
     private static class FindDeclarationVisitor extends ErrorAwareTreePathScanner<Void, Void> {
 
         private Element element;
-        private Tree declTree;
+        @NullAllowed private Tree declTree;
         private CompilationInfo info;
 
         public FindDeclarationVisitor(Element element, CompilationInfo info) {

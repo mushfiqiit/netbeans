@@ -25,6 +25,7 @@ import com.sun.source.tree.Tree.Kind;
 import com.sun.source.util.TreePath;
 import java.util.Set;
 import javax.lang.model.element.Modifier;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.TreeMaker;
 import org.netbeans.api.java.source.TreePathHandle;
 import org.netbeans.api.java.source.WorkingCopy;
@@ -43,6 +44,7 @@ import org.openide.util.NbBundle;
 @Hint(displayName = "#DN_org.netbeans.modules.java.hints.finalize.FinalizeNotProtected", description = "#DESC_org.netbeans.modules.java.hints.finalize.FinalizeNotProtected", category="finalization",suppressWarnings={"FinalizeNotProtected"},enabled=false)    //NOI18N
 public class FinalizeNotProtected {
 
+    @CheckForNull
     @TriggerTreeKind(Kind.METHOD)
     public static ErrorDescription hint(final HintContext ctx) {
         assert ctx != null;

@@ -94,6 +94,7 @@ public class JsTestingProviderImpl implements JsTestingProviderImplementation {
         }
     }
 
+    @CheckForNull
     @Override
     public FileObject fromServer(Project project, URL serverUrl) {
         String serverU = WebUtils.urlToString(serverUrl);
@@ -132,6 +133,7 @@ public class JsTestingProviderImpl implements JsTestingProviderImplementation {
         return null;
     }
 
+    @CheckForNull
     @Override
     public URL toServer(Project project, FileObject projectFile) {
         String prefix = JsTestDriver.getServerURL();
@@ -184,11 +186,13 @@ public class JsTestingProviderImpl implements JsTestingProviderImplementation {
         // noop
     }
 
+    @CheckForNull
     @Override
     public NodeList<Node> createNodeList(Project project) {
         return null;
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "JsTestingProviderImpl.chooser.title=Select jsTestDriver.conf",
         "JsTestingProviderImpl.error.config=Cannot run tests, no jsTestDriver.conf provided.",

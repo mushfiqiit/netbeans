@@ -20,6 +20,8 @@
 package org.netbeans.modules.editor.lib2.highlighting;
 
 import javax.swing.text.AttributeSet;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Immutable single item for highlighting without a specified start (it's derived from end of previous item).
@@ -32,9 +34,9 @@ public class HighlightItem {
     private final int endOffset; // 8 + 4 = 12 bytes
 
     /** Attributes of highlight. Null for no highlight in the particular area. */
-    private final AttributeSet attrs; // 12 + 4 = 16 bytes
+    @NullAllowed private final AttributeSet attrs; // 12 + 4 = 16 bytes
 
-    public HighlightItem(int endOffset, AttributeSet attrs) {
+    public HighlightItem(int endOffset, @NullAllowed AttributeSet attrs) {
         this.endOffset = endOffset;
         this.attrs = attrs;
     }
@@ -57,6 +59,7 @@ public class HighlightItem {
      *
      * @return attributes or null if this area has no highlighting.
      */
+    @CheckForNull
     public AttributeSet getAttributes() {
         return attrs;
     }

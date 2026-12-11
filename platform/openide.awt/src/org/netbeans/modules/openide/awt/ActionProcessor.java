@@ -48,6 +48,8 @@ import javax.swing.Action;
 import javax.swing.JSeparator;
 import javax.swing.KeyStroke;
 import javax.tools.Diagnostic;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.awt.ActionID;
 import org.openide.awt.ActionReference;
 import org.openide.awt.ActionReferences;
@@ -76,7 +78,7 @@ public final class ActionProcessor extends LayerGeneratingProcessor {
     private static final String IDENTIFIER = "(?:\\p{javaJavaIdentifierStart}\\p{javaJavaIdentifierPart}*)"; // NOI18N
     private static final Pattern FQN = Pattern.compile(IDENTIFIER + "(?:[.]" + IDENTIFIER + ")*"); // NOI18N
     private static final String[] DEFAULT_COMPLETIONS = { "Menu", "Toolbars", "Shortcuts", "Loaders" }; // NOI18N
-    private Processor COMPLETIONS;
+    @NullAllowed private Processor COMPLETIONS;
 
     @Override
     public Set<String> getSupportedAnnotationTypes() {
@@ -357,7 +359,7 @@ public final class ActionProcessor extends LayerGeneratingProcessor {
     }
     
     private void processActionState(Element e, ActionState as, File f, TypeMirror selectType, boolean enable, 
-            TypeMirror actionType, TypeMirror objectType, TypeMirror eventListenerType, TypeMirror voidType) 
+            @NullAllowed TypeMirror actionType, @NullAllowed TypeMirror objectType, @NullAllowed TypeMirror eventListenerType, @NullAllowed TypeMirror voidType) 
         throws LayerGenerationException {
         String property = as.property();
         TypeMirror enabledType = null;
@@ -565,6 +567,7 @@ public final class ActionProcessor extends LayerGeneratingProcessor {
         }
     }
 
+    @CheckForNull
     private TypeMirror type(Class<?> type) {
         final TypeElement e = processingEnv.getElementUtils().getTypeElement(type.getCanonicalName());
         return e == null ? null : e.asType();
@@ -639,7 +642,7 @@ public final class ActionProcessor extends LayerGeneratingProcessor {
         }
     }
 
-    private boolean isAssignable(TypeMirror first, TypeMirror snd) {
+    private boolean isAssignable(TypeMirror first, @NullAllowed TypeMirror snd) {
         if (snd == null) {
             return false;
         } else {

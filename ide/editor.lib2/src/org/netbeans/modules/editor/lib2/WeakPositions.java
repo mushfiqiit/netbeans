@@ -26,6 +26,7 @@ import javax.swing.event.DocumentListener;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.editor.lib2.highlighting.OffsetGapList;
 import org.openide.util.WeakListeners;
 
@@ -106,6 +107,7 @@ public final class WeakPositions {
             // attribute's changed, ignore
         }
         
+        @CheckForNull
         private OffsetGapList<WeakPositions.WeakP> getOgl(DocumentEvent e) {
             Document doc = e.getDocument();
             return OGLS.get(doc);

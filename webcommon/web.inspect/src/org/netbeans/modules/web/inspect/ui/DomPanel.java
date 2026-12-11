@@ -43,6 +43,7 @@ import javax.swing.tree.DefaultTreeCellRenderer;
 import javax.swing.tree.TreeCellRenderer;
 import javax.swing.tree.TreeNode;
 import javax.swing.tree.TreePath;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.browser.api.BrowserFamilyId;
 import org.netbeans.modules.web.browser.api.WebBrowser;
 import org.netbeans.modules.web.browser.api.WebBrowsers;
@@ -149,14 +150,14 @@ public class DomPanel extends JPanel implements ExplorerManager.Provider {
             }
 
             // The last node we were hovering over.
-            private Object lastHover = null;
+            @NullAllowed private Object lastHover = null;
             
             /**
              * Processes the specified mouse event.
              * 
              * @param e mouse event to process.
              */
-            private void processEvent(MouseEvent e) {
+            private void processEvent(@NullAllowed MouseEvent e) {
                 Object hover = null;
                 if (e != null) {
                     JTree tree = (JTree)e.getSource();
@@ -399,7 +400,7 @@ public class DomPanel extends JPanel implements ExplorerManager.Provider {
      * @param documentNode node that should be shown in the panel (can be {@code null}).
      * @param url URL that corresponds to the given document node.
      */
-    private void update(Node documentNode, String url) {
+    private void update(@NullAllowed Node documentNode, @NullAllowed String url) {
         assert EventQueue.isDispatchThread();
 
         updatingView  = true;

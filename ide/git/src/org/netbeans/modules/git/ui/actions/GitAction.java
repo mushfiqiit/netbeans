@@ -24,6 +24,7 @@ import java.util.concurrent.Future;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.BaseProgressUtils;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ui.OpenProjects;
@@ -52,7 +53,7 @@ public abstract class GitAction extends NodeAction {
         this(null);
     }
 
-    protected GitAction (String iconResource) {
+    protected GitAction (@NullAllowed String iconResource) {
         if (iconResource == null) {
             setIcon(null);
             putValue("noIconInMenu", Boolean.TRUE); // NOI18N

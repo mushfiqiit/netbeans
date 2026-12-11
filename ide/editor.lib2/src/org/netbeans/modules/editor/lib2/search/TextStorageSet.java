@@ -19,6 +19,8 @@
 package org.netbeans.modules.editor.lib2.search;
 
 import java.util.HashMap;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.editor.util.CharSequenceUtilities;
 import org.netbeans.lib.editor.util.CharSubSequence;
 
@@ -38,18 +40,22 @@ public final class TextStorageSet {
         return textMap.put(text, text);
     }
 
+    @CheckForNull
     public CharSequence get(CharSequence text) {
         return get(text, 0, text.length());
     }
 
+    @CheckForNull
     public CharSequence get(CharSequence text, int startIndex, int endIndex) {
         return textMap.get(text, startIndex, endIndex);
     }
 
+    @CheckForNull
     public CharSequence remove(CharSequence text) {
         return remove(text, 0, text.length());
     }
 
+    @CheckForNull
     public CharSequence remove(CharSequence text, int startIndex, int endIndex) {
         return textMap.remove(text, startIndex, endIndex);
     }
@@ -64,7 +70,7 @@ public final class TextStorageSet {
 
     private static final class CharSequencesMap extends HashMap<CharSequence,CharSequence> implements CharSequence {
 
-        CharSequence compareText;
+        @NullAllowed CharSequence compareText;
 
         int compareIndex;
 
@@ -72,6 +78,7 @@ public final class TextStorageSet {
 
         static final long serialVersionUID = 0L;
 
+        @CheckForNull
         public CharSequence get(CharSequence text, int startIndex, int endIndex) {
             compareText = text;
             compareIndex = startIndex;
@@ -90,6 +97,7 @@ public final class TextStorageSet {
             return ret;
         }
 
+        @CheckForNull
         public CharSequence remove(CharSequence text, int startIndex, int endIndex) {
             compareText = text;
             compareIndex = startIndex;

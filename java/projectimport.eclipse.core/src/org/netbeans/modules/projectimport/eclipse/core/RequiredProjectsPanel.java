@@ -26,6 +26,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.swing.table.AbstractTableModel;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.DialogDescriptor;
 import org.openide.DialogDisplayer;
 
@@ -57,6 +58,7 @@ class RequiredProjectsPanel extends javax.swing.JPanel {
             return 2;
         }
 
+        @CheckForNull
         public Object getValueAt(int row, int column) {
             String key = rows.get(row);
             if (column == 0) {

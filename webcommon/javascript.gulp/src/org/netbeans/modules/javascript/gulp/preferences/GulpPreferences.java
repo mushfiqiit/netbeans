@@ -31,7 +31,7 @@ public final class GulpPreferences {
     private final Project project;
 
     // @GuardedBy("this")
-    private Preferences sharedPreferences;
+    @NullAllowed private Preferences sharedPreferences;
 
 
     public GulpPreferences(Project project) {

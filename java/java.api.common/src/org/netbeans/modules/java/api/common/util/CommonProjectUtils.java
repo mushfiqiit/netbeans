@@ -73,7 +73,7 @@ public final class CommonProjectUtils {
      * is broken
      */
     @CheckForNull
-    public static JavaPlatform getActivePlatform(final String activePlatformId) {
+    public static JavaPlatform getActivePlatform(@NullAllowed final String activePlatformId) {
         return getActivePlatform(activePlatformId, null);
     }
 
@@ -150,7 +150,7 @@ public final class CommonProjectUtils {
         return !SourceUtils.getMainClasses(fo).isEmpty();
     }
 
-    public static boolean isMainClass (final String className, ClassPath bootPath, ClassPath compilePath, ClassPath sourcePath) {
+    public static boolean isMainClass (final String className, ClassPath bootPath, ClassPath compilePath, @NullAllowed ClassPath sourcePath) {
         ClasspathInfo cpInfo = ClasspathInfo.create(bootPath, compilePath, sourcePath);
         return SourceUtils.isMainClass(className, cpInfo);
     }

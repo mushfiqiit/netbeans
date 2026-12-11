@@ -35,6 +35,7 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.StyledDocument;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.diff.Difference;
 import org.netbeans.editor.BaseDocument;
 import org.netbeans.modules.css.lib.api.CssParserResult;
@@ -96,7 +97,7 @@ public final class Model implements PropertyChangeListener {
     private Lookup MODEL_LOOKUP;
     private DocumentLookup documentLookup;
     
-    private ElementFactory ELEMENT_FACTORY; 
+    @NullAllowed private ElementFactory ELEMENT_FACTORY; 
 
     private boolean changesApplied;
     

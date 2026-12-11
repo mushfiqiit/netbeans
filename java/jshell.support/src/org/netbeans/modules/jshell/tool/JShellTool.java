@@ -60,6 +60,8 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.jshell.tool.IOContext.InputInterruptedException;
 import jdk.jshell.DeclarationSnippet;
 import jdk.jshell.Diag;
@@ -127,7 +129,7 @@ public class JShellTool implements MessageHandler {
     private static final int DBG_EVNT;
     private static final int DBG_FMGR;
     private static final int DBG_GEN;
-    private static final MethodHandle MH_SET_DEBUG_FLAGS;
+    @NullAllowed private static final MethodHandle MH_SET_DEBUG_FLAGS;
 
     static {
         int dbgCompaBuilder = -1;
@@ -222,7 +224,7 @@ public class JShellTool implements MessageHandler {
      */
     public JShellTool(InputStream cmdin, PrintStream cmdout, PrintStream cmderr,
             PrintStream console,
-            InputStream userin, PrintStream userout, PrintStream usererr,
+            @NullAllowed InputStream userin, PrintStream userout, PrintStream usererr,
             Preferences prefs, Map<String, String> envvars, Locale locale) {
         this.cmdin = cmdin;
         this.cmdout = cmdout;
@@ -241,26 +243,26 @@ public class JShellTool implements MessageHandler {
         this.locale = locale;
     }
 
-    private ResourceBundle versionRB = null;
-    private ResourceBundle outputRB  = null;
+    @NullAllowed private ResourceBundle versionRB = null;
+    @NullAllowed private ResourceBundle outputRB  = null;
 
     private IOContext input = null;
     private boolean regenerateOnDeath = true;
     private boolean live = false;
     private boolean feedbackInitialized = false;
-    private String commandLineFeedbackMode = null;
+    @NullAllowed private String commandLineFeedbackMode = null;
     private List<String> remoteVMOptions = new ArrayList<>();
     private List<String> compilerOptions = new ArrayList<>();
 
     SourceCodeAnalysis analysis;
     JShell state = null;
-    Subscription shutdownSubscription = null;
+    @NullAllowed Subscription shutdownSubscription = null;
 
     static final EditorSetting BUILT_IN_EDITOR = new EditorSetting(null, false);
 
     private boolean debug = false;
     public boolean testPrompt = false;
-    private String cmdlineClasspath = null;
+    @NullAllowed private String cmdlineClasspath = null;
     private String startup = null;
     private EditorSetting editor = BUILT_IN_EDITOR;
 
@@ -292,8 +294,8 @@ public class JShellTool implements MessageHandler {
             "void printf(String format, Object... args) { System.out.printf(format, args); }\n";
 
     // Tool id (tid) mapping: the three name spaces
-    NameSpace mainNamespace;
-    NameSpace startNamespace;
+    @NullAllowed NameSpace mainNamespace;
+    @NullAllowed NameSpace startNamespace;
     NameSpace errorNamespace;
 
     // Tool id (tid) mapping: the current name spaces
@@ -1407,6 +1409,7 @@ public class JShellTool implements MessageHandler {
         return commandCompletions.completionSuggestions(code, cursor, anchor);
     }
 
+    @CheckForNull
     public String commandDocumentation(String code, int cursor, boolean shortDescription) {
         code = code.substring(0, cursor);
         int space = code.indexOf(' ');
@@ -1480,6 +1483,7 @@ public class JShellTool implements MessageHandler {
 
     // Find which, if any, sub-command matches.
     // Return null on error
+    @CheckForNull
     String subCommand(String cmd, ArgTokenizer at, String[] subs) {
         at.allowedOptions("-retain");
         String sub = at.next();
@@ -1909,6 +1913,7 @@ public class JShellTool implements MessageHandler {
      * @param filters Filters to attempt
      * @return The non-empty filtered Stream, or null
      */
+    @CheckForNull
     @SafeVarargs
     private static <T extends Snippet> Stream<T> nonEmptyStream(Supplier<Stream<T>> supplier,
             SnippetPredicate<T>... filters) {
@@ -1948,6 +1953,7 @@ public class JShellTool implements MessageHandler {
      * string
      * @return a Stream of referenced snippets or null if no matches are found
      */
+    @CheckForNull
     private <T extends Snippet> Stream<T> argsOptionsToSnippets(Supplier<Stream<T>> snippetSupplier,
             Predicate<Snippet> defFilter, String rawargs, String cmd) {
         ArgTokenizer at = new ArgTokenizer(cmd, rawargs.trim());
@@ -1994,6 +2000,7 @@ public class JShellTool implements MessageHandler {
      * @return a Stream of referenced snippets or null if no matches to specific
      * arg
      */
+    @CheckForNull
     private <T extends Snippet> Stream<T> argsToSnippets(Supplier<Stream<T>> snippetSupplier,
             List<String> args) {
         Stream<T> result = null;
@@ -2019,6 +2026,7 @@ public class JShellTool implements MessageHandler {
         return result;
     }
 
+    @CheckForNull
     private <T extends Snippet> Stream<T> layeredSnippetSearch(Supplier<Stream<T>> snippetSupplier, String arg) {
         return nonEmptyStream(
                 // the stream supplier
@@ -2221,7 +2229,8 @@ public class JShellTool implements MessageHandler {
      * @param context printable non-natural language context for errors
      * @return contents of file as string
      */
-    String readFile(String filename, String context) {
+    @CheckForNull
+    String readFile(@NullAllowed String filename, String context) {
         if (filename != null) {
             try {
                 byte[] encoded = Files.readAllBytes(Paths.get(filename));
@@ -2730,11 +2739,11 @@ public class JShellTool implements MessageHandler {
             return sb.toString();
         }
 
-        private void custom(FormatCase fcase, String name) {
+        private void custom(FormatCase fcase, @NullAllowed String name) {
             custom(fcase, name, null);
         }
 
-        private void custom(FormatCase fcase, String name, String type) {
+        private void custom(FormatCase fcase, @NullAllowed String name, @NullAllowed String type) {
             String display = feedback.format(fcase, action, (update ? FormatWhen.UPDATE : FormatWhen.PRIMARY),
                     resolution, unrcnt, errcnt,
                     name, type, value, unresolved, errorLines);
@@ -2948,6 +2957,7 @@ class ScannerIOContext extends NonInteractiveIOContext {
         this.scannerIn = scannerIn;
     }
 
+    @CheckForNull
     @Override
     public String readLine(String prompt, String prefix) {
         if (scannerIn.hasNextLine()) {
@@ -2981,13 +2991,14 @@ class FileScannerIOContext extends ScannerIOContext {
 
 class ReloadIOContext extends NonInteractiveIOContext {
     private final Iterator<String> it;
-    private final PrintStream echoStream;
+    @NullAllowed private final PrintStream echoStream;
 
-    ReloadIOContext(Iterable<String> history, PrintStream echoStream) {
+    ReloadIOContext(Iterable<String> history, @NullAllowed PrintStream echoStream) {
         this.it = history.iterator();
         this.echoStream = echoStream;
     }
 
+    @CheckForNull
     @Override
     public String readLine(String prompt, String prefix) {
         String s = it.hasNext()

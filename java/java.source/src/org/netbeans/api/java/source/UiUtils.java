@@ -24,6 +24,8 @@ import com.sun.source.tree.MethodTree;
 import com.sun.source.tree.Tree;
 import com.sun.source.tree.VariableTree;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import com.sun.tools.javac.util.Context;
 import java.io.IOException;
@@ -72,7 +74,7 @@ public final class  UiUtils {
      *             of the <a href="@org-netbeans-modules-java-sourceui@">org.netbeans.modules.java.sourceui module</a>
      */
     @Deprecated
-    public static Icon getElementIcon( ElementKind elementKind, Collection<Modifier> modifiers ) {
+    public static Icon getElementIcon( ElementKind elementKind, @NullAllowed Collection<Modifier> modifiers ) {
         return Icons.getElementIcon(elementKind, modifiers);
     }
 
@@ -170,6 +172,7 @@ public final class  UiUtils {
      * @deprecated Use <a href="@org-netbeans-modules-java-sourceui@/org/netbeans/api/java/source/ui/ElementHeaders.html#getHeader(com.sun.source.util.TreePath,org.netbeans.api.java.source.CompilationInfo,java.lang.String)">org.netbeans.api.java.source.ui.ElementHeaders#getHeader(com.sun.source.util.TreePath, org.netbeans.api.java.source.CompilationInfo, java.lang.String)</a>
      *             of the <a href="@org-netbeans-modules-java-sourceui@">org.netbeans.modules.java.sourceui module</a>
      */
+    @CheckForNull
     @Deprecated
     public static String getHeader(TreePath treePath, CompilationInfo info, String formatString) {
         assert info != null;
@@ -216,6 +219,7 @@ public final class  UiUtils {
         return doOpen(fo, offset);
     }
     
+    @CheckForNull
     static Object[] getOpenInfo (final ClasspathInfo cpInfo, final Element el) {
         FileObject fo = SourceUtils.getFile(el, cpInfo);
         if (fo != null) {
@@ -226,6 +230,7 @@ public final class  UiUtils {
     }
 
     private static Logger log = Logger.getLogger(UiUtils.class.getName());
+    @CheckForNull
     static Object[] getOpenInfo(final FileObject fo, final ElementHandle<? extends Element> handle) {
         assert fo != null;
         
@@ -424,7 +429,7 @@ public final class  UiUtils {
     private static class FindDeclarationVisitor extends ErrorAwareTreePathScanner<Void, Void> {
         
         private Element element;
-        private Tree declTree;
+        @NullAllowed private Tree declTree;
         private CompilationInfo info;
         
         public FindDeclarationVisitor(Element element, CompilationInfo info) {

@@ -38,6 +38,8 @@ import javax.lang.model.element.TypeElement;
 import javax.lang.model.element.VariableElement;
 import javax.lang.model.util.ElementFilter;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.TreeMaker;
 import org.netbeans.api.java.source.TreePathHandle;
@@ -64,6 +66,7 @@ public class LoggerStringConcat {
 
     private static final Logger LOG = Logger.getLogger(LoggerStringConcat.class.getName());
 
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(value = "$logger.log($level, $message)", constraints = {
             @ConstraintVariableType(variable="$logger", type="java.util.logging.Logger"),
@@ -96,6 +99,7 @@ public class LoggerStringConcat {
 //        return compute(ctx, methodName);
 //    }
 
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(value = "$logger.severe($message)",
                         constraints = {
@@ -167,12 +171,13 @@ public class LoggerStringConcat {
         }
     }
 
+    @CheckForNull
     @Messages({
             "MSG_LoggerStringConcat_fix=Convert string concatenation to a message template",
             "MSG_LoggerStringConcat_fixLambda=Put string concatenation in lambda",
             "MSG_LoggerStringConcat=Inefficient use of string concatenation in logger",
     })
-    private static ErrorDescription compute(HintContext ctx, String methodName) {
+    private static ErrorDescription compute(HintContext ctx, @NullAllowed String methodName) {
         TreePath message = ctx.getVariables().get("$message");
         List<List<TreePath>> sorted = Utilities.splitStringConcatenationToElements(ctx.getInfo(), message);
 
@@ -332,6 +337,7 @@ public class LoggerStringConcat {
         wc.rewrite(invocation, nue);
     }
 
+    @CheckForNull
     private static VariableElement findConstant(CompilationInfo info, String logMethodName) {
         logMethodName = logMethodName.toUpperCase();
         
@@ -353,10 +359,10 @@ public class LoggerStringConcat {
     private static final class FixImpl extends JavaFix {
 
         private final String displayName;
-        private final String logMethodName; //only if != log
+        @NullAllowed private final String logMethodName; //only if != log
         private final TreePathHandle message;
 
-        public FixImpl(String displayName, String logMethodName, TreePathHandle invocation, TreePathHandle message) {
+        public FixImpl(String displayName, @NullAllowed String logMethodName, TreePathHandle invocation, TreePathHandle message) {
             super(invocation);
             this.displayName = displayName;
             this.logMethodName = logMethodName;

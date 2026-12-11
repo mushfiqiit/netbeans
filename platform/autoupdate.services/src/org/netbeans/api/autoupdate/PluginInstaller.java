@@ -22,7 +22,9 @@ import java.util.Collections;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.autoupdate.PluginInstallerImplementation;
 import org.openide.NotifyDescriptor;
 import org.openide.util.Lookup;
@@ -41,7 +43,7 @@ import org.openide.util.UserCancelException;
 public final class PluginInstaller {
     private static final Logger LOG = Logger.getLogger(PluginInstaller.class.getName());
     
-    private static PluginInstaller INSTANCE;
+    @NullAllowed private static PluginInstaller INSTANCE;
     
     public static PluginInstaller getDefault() {
         if (INSTANCE != null) {
@@ -64,8 +66,9 @@ public final class PluginInstaller {
      * @return null on success, {@link NotifyDescriptor#CANCEL_OPTION} if the operation is rejected (i.e. user cancel) or one of
      * "alternativeOptions".
      */
+    @CheckForNull
     public Object install(@NonNull String codenamebase, @NonNull String displayName,
-            Lookup context, @NonNull Object... alternativeOptions) {
+            @NullAllowed Lookup context, @NonNull Object... alternativeOptions) {
         try {
             return install(Collections.singleton(codenamebase), displayName, context, alternativeOptions);
         } catch (UserCancelException ex) {
@@ -86,6 +89,7 @@ public final class PluginInstaller {
      * @param codenamebase codename base of the module to install
      * @return null on success, {@link NotifyDescriptor#CANCEL_OPTION} if the operation is rejected (i.e. user cancel).
      */
+    @CheckForNull
     public Object install(@NonNull String codenamebase) {
         return install(codenamebase, null, null);
     }
@@ -115,7 +119,8 @@ public final class PluginInstaller {
      * @throws OperationException if the download or installation / enable operation fails.
      * @throws UserCancelException if the operation is rejected.
      */
-    public Object install(@NonNull Set<String> codenamebases, String displayName, Lookup context, Object... alternativeOptions) throws OperationException, UserCancelException {
+    @CheckForNull
+    public Object install(@NonNull Set<String> codenamebases, String displayName, @NullAllowed Lookup context, Object... alternativeOptions) throws OperationException, UserCancelException {
         PluginInstallerImplementation impl = Lookup.getDefault().lookup(PluginInstallerImplementation.class);
         if (impl == null) {
             throw new UserCancelException();

@@ -27,6 +27,8 @@ import java.util.List;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.spi.ParserResult;
 import org.netbeans.modules.parsing.api.ParserManager;
 import org.netbeans.modules.parsing.api.ResultIterator;
@@ -72,6 +74,7 @@ public class SymfonyEditorExtender extends EditorExtender {
         return Collections.emptyList();
     }
 
+    @CheckForNull
     private PhpClass getPhpClass(PhpBaseElement element) {
         String fqn = element.getFullyQualifiedName();
         if (fqn == null) {
@@ -109,12 +112,12 @@ public class SymfonyEditorExtender extends EditorExtender {
 
     private static final class SymfonyControllerVisitor extends DefaultVisitor {
         private final String actionName;
-        private final FileObject action;
+        @NullAllowed private final FileObject action;
         private final PHPParseResult actionParseResult;
         private final Set<PhpVariable> fields = new HashSet<>();
 
-        private String className = null;
-        private String methodName = null;
+        @NullAllowed private String className = null;
+        @NullAllowed private String methodName = null;
 
         public SymfonyControllerVisitor(FileObject view, PHPParseResult actionParseResult) {
             assert view != null;

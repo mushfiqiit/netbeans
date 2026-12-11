@@ -18,20 +18,25 @@
  */
 package org.netbeans.modules.css.model.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 /**
  *
  * @author marekfukala
  */
 public interface StyleSheet extends Element {
     
+    @CheckForNull
     public CharSet getCharSet();
     
     public void setCharSet(CharSet charSet);
     
+    @CheckForNull
     public Imports getImports();
     
     public void setImports(Imports imports);
     
+    @CheckForNull
     public Namespaces getNamespaces();
     
     public void setNamespaces(Namespaces namespaces);

@@ -21,6 +21,7 @@ package org.netbeans.modules.search.matcher;
 import java.io.InputStream;
 import java.util.Collection;
 import java.util.HashSet;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.search.SearchPattern;
 import org.netbeans.api.search.provider.SearchListener;
 import org.netbeans.modules.search.MatchingObject.Def;
@@ -82,6 +83,7 @@ public class DefaultMatcher extends AbstractMatcher {
         }
     }
 
+    @CheckForNull
     @Override
     public Def checkMeasuredInternal(FileObject file,
             SearchListener listener) {

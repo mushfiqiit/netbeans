@@ -19,6 +19,7 @@
 package org.netbeans.modules.project.dependency;
 
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 
 /**
@@ -43,14 +44,14 @@ import org.openide.filesystems.FileObject;
  * @author sdedic
  */
 public final class SourceLocation {
-    private final ArtifactSpec origin;
+    @NullAllowed private final ArtifactSpec origin;
     
     // PENDING: maybe URI would be more useful here - would not require to build LocalFileSystem for 
     // local repositories.
-    private final FileObject file;
+    @NullAllowed private final FileObject file;
     private final int startOffset;
     private final int endOffset;
-    private final Object impliedBy;
+    @NullAllowed private final Object impliedBy;
     
     /**
      * Creates SourceLocation for the specified file and offset range.
@@ -59,7 +60,7 @@ public final class SourceLocation {
      * @param endOffset end offset
      * @param impliedBy 
      */
-    public SourceLocation(FileObject file, int startOffset, int endOffset, Object impliedBy) {
+    public SourceLocation(@NullAllowed FileObject file, int startOffset, int endOffset, @NullAllowed Object impliedBy) {
         this(file, startOffset, endOffset, null, impliedBy);
     }
 
@@ -70,7 +71,7 @@ public final class SourceLocation {
      * @param endOffset
      * @param impliedBy 
      */
-    public SourceLocation(FileObject file, int startOffset, int endOffset, ArtifactSpec origin, Object impliedBy) {
+    public SourceLocation(@NullAllowed FileObject file, int startOffset, int endOffset, @NullAllowed ArtifactSpec origin, @NullAllowed Object impliedBy) {
         this.file = file;
         this.startOffset = startOffset;
         this.endOffset = endOffset;
@@ -118,6 +119,7 @@ public final class SourceLocation {
      * @return null if the Location is occupied by the queried construct directly, or
      * the project element that impled the queried construct.
      */
+    @CheckForNull
     public Object getImpliedBy() {
         return impliedBy;
     }
@@ -141,6 +143,7 @@ public final class SourceLocation {
      * locations inside the project itself.
      * @return artifact owning the source.
      */
+    @CheckForNull
     public ArtifactSpec getOrigin() {
         return origin;
     }

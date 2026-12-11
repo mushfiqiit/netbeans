@@ -32,6 +32,8 @@ import com.sun.source.tree.SwitchTree;
 import com.sun.source.tree.TryTree;
 import com.sun.source.tree.VariableTree;
 import com.sun.source.tree.WhileLoopTree;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import javax.lang.model.element.Element;
 import javax.lang.model.element.ElementKind;
@@ -44,58 +46,68 @@ import org.netbeans.api.java.source.CompilationInfo;
 public class LocalVarScanner extends ErrorAwareTreePathScanner<Boolean, Element> {
 
     private CompilationInfo info;
-    private String newName;
+    @NullAllowed private String newName;
     boolean result = false;
-    public LocalVarScanner(CompilationInfo workingCopy, String newName) {
+    public LocalVarScanner(CompilationInfo workingCopy, @NullAllowed String newName) {
         this.info = workingCopy;
         this.newName = newName;
     }
 
+    @CheckForNull
     @Override
     public Boolean visitLambdaExpression(LambdaExpressionTree node, Element p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Boolean visitClass(ClassTree node, Element p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Boolean visitBlock(BlockTree node, Element p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Boolean visitForLoop(ForLoopTree node, Element p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Boolean visitIf(IfTree node, Element p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Boolean visitWhileLoop(WhileLoopTree node, Element p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Boolean visitEnhancedForLoop(EnhancedForLoopTree node, Element p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Boolean visitSwitch(SwitchTree node, Element p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Boolean visitDoWhileLoop(DoWhileLoopTree node, Element p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Boolean visitTry(TryTree node, Element p) {
         return null;

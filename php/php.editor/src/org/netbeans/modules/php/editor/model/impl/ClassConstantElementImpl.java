@@ -19,6 +19,7 @@
 package org.netbeans.modules.php.editor.model.impl;
 
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.spi.indexing.support.IndexDocument;
 import org.netbeans.modules.php.editor.api.PhpElementKind;
 import org.netbeans.modules.php.editor.api.elements.TypeConstantElement;
@@ -32,8 +33,8 @@ import org.netbeans.modules.php.editor.model.nodes.ClassConstantDeclarationInfo;
 class ClassConstantElementImpl extends ModelElementImpl implements ClassConstantElement {
 
     private final String typeName;
-    private final String value;
-    private final String declaredType;
+    @NullAllowed private final String value;
+    @NullAllowed private final String declaredType;
 
     ClassConstantElementImpl(Scope inScope, TypeConstantElement indexedConstant) {
         super(inScope, indexedConstant, PhpElementKind.TYPE_CONSTANT);
@@ -78,6 +79,7 @@ class ClassConstantElementImpl extends ModelElementImpl implements ClassConstant
         return sb.toString();
     }
 
+    @CheckForNull
     @Override
     public String getValue() {
         return value;

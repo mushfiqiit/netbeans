@@ -21,6 +21,7 @@ package org.netbeans.modules.xml.spi.dom;
 
 import java.util.List;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.w3c.dom.*;
 
 /**
@@ -32,6 +33,7 @@ public final class NodeListImpl implements NodeList {
 
     public static final NodeList EMPTY = new NodeList() {
         public int getLength() { return 0; }
+        @CheckForNull
         public org.w3c.dom.Node item(int i) { return null; }
         public String toString() { return "NodeListImpl.EMPTY"; }
     };

@@ -32,6 +32,7 @@ import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.project.FileOwnerQuery;
@@ -447,7 +448,7 @@ public class ProjectClassPathModifier {
         private final Project project;
         private final String classPathType;       
         private final SourceGroup sg;
-        private final ProjectClassPathModifierImplementation pcmi;
+        @NullAllowed private final ProjectClassPathModifierImplementation pcmi;
         @SuppressWarnings("deprecation")        //NOI18N
         private final org.netbeans.spi.java.project.classpath.ProjectClassPathExtender pcpe;
         /** for error messages only */

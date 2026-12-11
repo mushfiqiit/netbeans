@@ -35,6 +35,8 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JToolBar;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.web.browser.spi.EnhancedBrowser;
 import org.netbeans.modules.web.common.api.UsageLogger;
@@ -66,7 +68,7 @@ public class WebKitPageModel extends PageModel {
     /** Entry point to WebKit debugging API. */
     WebKitDebugging webKit;
     /** Document node. */
-    private DOMNode documentNode;
+    @NullAllowed private DOMNode documentNode;
     /** Lock that guards the access to {@code documentNode} field. */
     private final Object DOCUMENT_NODE_LOCK = new Object();
     /** Nodes of the document (maps ID of the node to the node itself).*/
@@ -78,9 +80,9 @@ public class WebKitPageModel extends PageModel {
     /** Nodes matching the selected rule. */
     private List<? extends org.openide.nodes.Node> nodesMatchingSelectedRule = Collections.EMPTY_LIST;
     /** Selector of the selected rule. */
-    private String selectedSelector;
+    @NullAllowed private String selectedSelector;
     /** Selector of the highlighted rule. */
-    private String highlightedSelector;
+    @NullAllowed private String highlightedSelector;
     /** WebKit DOM domain listener. */
     private final DOM.Listener domListener;
     /** WebKit CSS domain listener. */
@@ -203,6 +205,7 @@ public class WebKitPageModel extends PageModel {
         cSSUpdater.stop();
     }
 
+    @CheckForNull
     @Override
     public org.openide.nodes.Node getDocumentNode() {
         assert !EventQueue.isDispatchThread();
@@ -228,6 +231,7 @@ public class WebKitPageModel extends PageModel {
         }
     }
 
+    @CheckForNull
     @Override
     public String getDocumentURL() {
         String documentURL = null;
@@ -271,6 +275,7 @@ public class WebKitPageModel extends PageModel {
             this.target = target;
         }
 
+        @CheckForNull
         @Override
         public Object invoke(Object proxy, Method method, final Object[] args) throws Throwable {
             Class[] parameters = method.getParameterTypes();        
@@ -299,6 +304,7 @@ public class WebKitPageModel extends PageModel {
          * @param args arguments of the method.
          * @return return value of the method.
          */
+        @CheckForNull
         Object invoke0(Method method, Object[] args) {
             Object result = null;
             try {
@@ -641,6 +647,7 @@ public class WebKitPageModel extends PageModel {
      * @param nodeId ID of the requested {@code DOMNode}.
      * @return {@code DOMNode} with the specified ID.
      */
+    @CheckForNull
     public DOMNode getNode(int nodeId) {
         return nodes.get(nodeId);
     }
@@ -720,7 +727,7 @@ public class WebKitPageModel extends PageModel {
     }
 
     @Override
-    public void setSelectedSelector(String selector) {
+    public void setSelectedSelector(@NullAllowed String selector) {
         synchronized (this) {
             selectedSelector = selector;
         }
@@ -728,6 +735,7 @@ public class WebKitPageModel extends PageModel {
         firePropertyChange(PROP_SELECTED_RULE, null, null);
     }
 
+    @CheckForNull
     @Override
     public String getSelectedSelector() {
         synchronized (this) {
@@ -749,7 +757,7 @@ public class WebKitPageModel extends PageModel {
     }
 
     @Override
-    public void setHighlightedSelector(String selector) {
+    public void setHighlightedSelector(@NullAllowed String selector) {
         synchronized (this) {
             highlightedSelector = selector;
         }
@@ -757,6 +765,7 @@ public class WebKitPageModel extends PageModel {
         firePropertyChange(PROP_HIGHLIGHTED_RULE, null, null);
     }
 
+    @CheckForNull
     @Override
     public String getHighlightedSelector() {
         synchronized (this) {
@@ -770,7 +779,7 @@ public class WebKitPageModel extends PageModel {
      * @param selector selector that should match the nodes.
      * @return nodes matching the specified selector.
      */
-    List<DOMNode> matchingNodes(String selector) {
+    List<DOMNode> matchingNodes(@NullAllowed String selector) {
         List<DOMNode> domNodes = Collections.EMPTY_LIST;
         if (selector != null) {
             selector = selector.replace(":hover", "." + CSSUtils.HOVER_CLASS); // NOI18N

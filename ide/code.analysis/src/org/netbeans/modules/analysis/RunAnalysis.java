@@ -88,7 +88,7 @@ public class RunAnalysis {
     @Messages({"BN_Inspect=Inspect",
                "BN_Cancel=Cancel",
                "TL_Inspect=Inspect"})
-    public static void showDialogAndRunAnalysis(final Lookup context, DialogState startingState) {
+    public static void showDialogAndRunAnalysis(final Lookup context, @NullAllowed DialogState startingState) {
         final ProgressHandle progress = ProgressHandle.createHandle("Analyzing...", null, null);
         final JButton runAnalysis = new JButton(Bundle.BN_Inspect());
         final RunAnalysisPanel rap = new RunAnalysisPanel(progress, context, runAnalysis, startingState);
@@ -168,7 +168,7 @@ public class RunAnalysis {
                         });
                     }
 
-                    private void doRunAnalyzer(AnalyzerFactory analyzer, Scope scope, ProgressHandle handle, int bucketStart, int bucketSize, final Map<AnalyzerFactory, List<ErrorDescription>> result, final Map<ErrorDescription, Project> errorsToProjects, Collection<MissingPlugin> missingPlugins, Collection<AnalysisProblem> additionalProblems) {
+                    private void doRunAnalyzer(AnalyzerFactory analyzer, @NullAllowed Scope scope, ProgressHandle handle, int bucketStart, int bucketSize, final Map<AnalyzerFactory, List<ErrorDescription>> result, final Map<ErrorDescription, Project> errorsToProjects, Collection<MissingPlugin> missingPlugins, Collection<AnalysisProblem> additionalProblems) {
                         List<ErrorDescription> current = new ArrayList<ErrorDescription>();                        
                         Preferences settings = configuration != null ? configuration.getPreferences().node(SPIAccessor.ACCESSOR.getAnalyzerId(analyzer)) : null;
                         Context context = SPIAccessor.ACCESSOR.createContext(scope, settings, singleWarningId, handle, bucketStart, bucketSize);

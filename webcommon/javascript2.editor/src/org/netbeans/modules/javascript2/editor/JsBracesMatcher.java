@@ -22,6 +22,8 @@ import java.util.List;
 import javax.swing.text.AbstractDocument;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.lexer.Language;
 import org.netbeans.api.lexer.TokenHierarchy;
@@ -56,7 +58,7 @@ public class JsBracesMatcher implements BracesMatcher {
     private char originChar;
     private char matchingChar;
     private boolean backward;
-    private List<TokenSequence<?>> sequences;
+    @NullAllowed private List<TokenSequence<?>> sequences;
     private boolean templateExp;
 
     public JsBracesMatcher(MatcherContext context, Language<JsTokenId> language) {
@@ -64,6 +66,7 @@ public class JsBracesMatcher implements BracesMatcher {
         this.language = language;
     }
 
+    @CheckForNull
     @Override
     public int [] findOrigin() throws InterruptedException, BadLocationException {
         ((AbstractDocument) context.getDocument()).readLock();
@@ -206,6 +209,7 @@ public class JsBracesMatcher implements BracesMatcher {
         return sequences;
     }
 
+    @CheckForNull
     private JsTokenId getTokenId(char ch) {
         for(int i = 0; i < PAIRS.length; i++) {
             if (PAIRS[i] == ch) {

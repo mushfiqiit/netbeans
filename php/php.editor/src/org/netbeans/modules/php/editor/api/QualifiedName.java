@@ -24,6 +24,7 @@ import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.editor.model.ClassScope;
 import org.netbeans.modules.php.editor.model.ModelUtils;
 import org.netbeans.modules.php.editor.model.NamespaceScope;
@@ -56,6 +57,7 @@ public final class QualifiedName {
     /**
      * @return prefix name or null
      */
+    @CheckForNull
     public static QualifiedName getPrefix(QualifiedName fullName, final QualifiedName suffix, boolean isOverlapingRequired) {
         return getRemainingName(fullName, suffix, true, isOverlapingRequired);
     }
@@ -63,6 +65,7 @@ public final class QualifiedName {
     /**
      * @return suffix name or null
      */
+    @CheckForNull
     public static QualifiedName getSuffix(QualifiedName fullName, final QualifiedName prefix, boolean isOverlapingRequired) {
         if (fullName.segments.size() >= prefix.segments.size()) {
             return getRemainingName(fullName, prefix, false, isOverlapingRequired);
@@ -70,6 +73,7 @@ public final class QualifiedName {
         return null;
     }
 
+    @CheckForNull
     private static QualifiedName getRemainingName(final QualifiedName fullName, final QualifiedName fragmentName, boolean prefixRequired, boolean isOverlapingRequired) {
         QualifiedName retval;
         List<String> fullSegments = new ArrayList<>(fullName.getSegments());
@@ -127,7 +131,7 @@ public final class QualifiedName {
     }
 
     @CheckForNull
-    public static QualifiedName create(Expression expression) {
+    public static QualifiedName create(@NullAllowed Expression expression) {
         Expression e;
         if (expression instanceof NullableType) {
             e = ((NullableType) expression).getType();
@@ -220,7 +224,7 @@ public final class QualifiedName {
         return new QualifiedName(false, Collections.singletonList(name));
     }
 
-    public static QualifiedName createFullyQualified(String name, String namespaceName) {
+    public static QualifiedName createFullyQualified(String name, @NullAllowed String namespaceName) {
         List<String> list = new ArrayList<>();
         if (name.startsWith("\\") || name.endsWith("\\")) { //NOI18N
             throw new IllegalArgumentException();

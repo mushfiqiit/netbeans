@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.j2ee.persistence.editor.completion;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.j2ee.persistence.editor.DocumentContext;
 import org.netbeans.modules.j2ee.persistence.editor.ContextUtilities;
 import java.util.HashMap;
@@ -183,12 +185,12 @@ public final class PUCompletionManager {
 
     
 
-    private void registerCompletor(String tagName, String attribName,
+    private void registerCompletor(String tagName, @NullAllowed String attribName,
             PUCompletor completor) {
         completors.put(createRegisteredName(tagName, attribName), completor);
     }
 
-    private static String createRegisteredName(String nodeName, String attributeName) {
+    private static String createRegisteredName(@NullAllowed String nodeName, @NullAllowed String attributeName) {
         StringBuilder builder = new StringBuilder();
         if (nodeName != null && nodeName.trim().length() > 0) {
             builder.append("/nodeName=");  // NOI18N
@@ -206,7 +208,8 @@ public final class PUCompletionManager {
         return builder.toString();
     }
 
-    private PUCompletor locateCompletor(String nodeName, String attributeName) {
+    @CheckForNull
+    private PUCompletor locateCompletor(@NullAllowed String nodeName, @NullAllowed String attributeName) {
         String key = createRegisteredName(nodeName, attributeName);
         if (completors.containsKey(key)) {
             return completors.get(key);

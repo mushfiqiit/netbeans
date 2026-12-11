@@ -131,6 +131,7 @@ public class GruntBuildToolSupport implements BuildTools.BuildToolSupport {
             return gruntTasks.getTasks() != null;
         }
 
+        @CheckForNull
         @Override
         public List<String> get() throws InterruptedException, ExecutionException {
             try {
@@ -141,6 +142,7 @@ public class GruntBuildToolSupport implements BuildTools.BuildToolSupport {
             return null;
         }
 
+        @CheckForNull
         @Override
         public List<String> get(final long timeout, final TimeUnit unit) throws InterruptedException, ExecutionException, TimeoutException {
             return gruntTasks.loadTasks(timeout, unit);

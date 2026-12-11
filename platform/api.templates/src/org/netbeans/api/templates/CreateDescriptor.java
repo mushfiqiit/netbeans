@@ -23,6 +23,7 @@ import java.util.Locale;
 import java.util.Map;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 import org.openide.util.Lookup;
 
@@ -73,6 +74,7 @@ public final class CreateDescriptor {
     /**
      * The originally specified name for the new file
      */
+    @NullAllowed
     @SuppressWarnings("PackageVisibleField")
     String                name;
     

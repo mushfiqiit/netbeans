@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.lsp.client.options;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.lsp.client.spi.ServerRestarter;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -47,6 +48,7 @@ public class GenericLanguageServer implements LanguageServerProvider {
     private final RequestProcessor WORKER = new RequestProcessor(GenericLanguageServer.class.getName(), Integer.MAX_VALUE, false, false);
     private static final long STARTUP_DELAY = 10000;
 
+    @CheckForNull
     @Override
     public LanguageServerDescription startServer(Lookup lookup) {
         MimeTypeInfo mti = lookup.lookup(MimeTypeInfo.class);

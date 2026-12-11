@@ -24,6 +24,7 @@ import java.beans.PropertyChangeListener;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.browser.api.Page;
 import org.netbeans.modules.web.browser.api.PageInspector;
 import org.netbeans.modules.web.inspect.webkit.WebKitPageModel;
@@ -48,7 +49,7 @@ public class KnockoutTCController implements PropertyChangeListener {
     /** Request processor used by this class. */
     private static final RequestProcessor RP = new RequestProcessor(KnockoutTCController.class.getName(), 5);
     /** Current {@code KnockoutChecker}. */
-    KnockoutChecker currentChecker;
+    @NullAllowed KnockoutChecker currentChecker;
 
     /**
      * Creates a new {@code KnockoutTCController}.
@@ -163,7 +164,7 @@ public class KnockoutTCController implements PropertyChangeListener {
         /** Page model associated with this checker. */
         private final WebKitPageModel pageModel;
         /** Task scheduled for the next check. */
-        private ScheduledFuture currentTask;
+        @NullAllowed private ScheduledFuture currentTask;
 
         /**
          * Creates a new {@code KnockoutChecker} for the specified page model.

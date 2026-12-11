@@ -21,6 +21,7 @@ package org.netbeans.modules.analysis.ui;
 import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.nodes.Node;
 
 /**
@@ -33,6 +34,7 @@ public class NextError extends AbstractErrorAction {
         super(comp);
     }
 
+    @CheckForNull
     @Override
     protected Node findSubsequentNode(Node from) {
         if (!isUseful(from)) {
@@ -64,6 +66,7 @@ public class NextError extends AbstractErrorAction {
         return null;
     }
 
+    @CheckForNull
     private Node findFirstUsableChild(Node parent) {
         List<Node> deeper = new LinkedList<>();
 

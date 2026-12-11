@@ -34,6 +34,8 @@ import javax.lang.model.type.TypeMirror;
 import javax.lang.model.type.TypeVariable;
 import javax.lang.model.util.ElementFilter;
 import javax.lang.model.util.Types;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.lexer.JavadocTokenId;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.lexer.Token;
@@ -47,14 +49,14 @@ import org.netbeans.api.lexer.TokenSequence;
  * @author Jan Pokorsky
  */
 public final class JavaReference {
-    CharSequence fqn;
-    CharSequence member;
-    CharSequence tag;
-    List<JavaReference> parameters;
+    @NullAllowed CharSequence fqn;
+    @NullAllowed CharSequence member;
+    @NullAllowed CharSequence tag;
+    @NullAllowed List<JavaReference> parameters;
     int begin = -1; // inclusive
     int end = -1; // exclusive
     private int tagEndPosition;
-    private String paramsText;
+    @NullAllowed private String paramsText;
 
     private JavaReference() {
     }
@@ -89,6 +91,7 @@ public final class JavaReference {
         return references;
     }
 
+    @CheckForNull
     public Element getReferencedElement(CompilationInfo javac, TypeElement scope) {
         if (!isReference()) {
             return null;
@@ -247,6 +250,7 @@ public final class JavaReference {
         }
     }
     
+    @CheckForNull
     private String parseParamString(CharSequence text) {
         int len = text.length();
         if (len == 0 || text.charAt(0) != '(') {
@@ -328,6 +332,7 @@ public final class JavaReference {
             typeId = new StringBuilder();
         }
 
+        @CheckForNull
         public String[] parseParameters() {
             if (parameters.equals("()")) { // NOI18N
 
@@ -420,6 +425,7 @@ public final class JavaReference {
         }
     }
     
+    @CheckForNull
     private ExecutableElement findExecutableMember(TypeElement clazz, String methodName, List<TypeMirror> paramTypes, Types types) {
         List<ExecutableElement> members = methodName.contentEquals(clazz.getSimpleName())
                 ? ElementFilter.constructorsIn(clazz.getEnclosedElements())
@@ -442,6 +448,7 @@ public final class JavaReference {
         return null;
     }
     
+    @CheckForNull
     private VariableElement findField(TypeElement clazz, String fieldName) {
         for (VariableElement field : ElementFilter.fieldsIn(clazz.getEnclosedElements())) {
             if (fieldName.contentEquals(field.getSimpleName())) {

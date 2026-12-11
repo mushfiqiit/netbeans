@@ -33,6 +33,7 @@ import java.util.logging.Logger;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.editor.codetemplates.spi.CodeTemplateInsertRequest;
 import org.netbeans.lib.editor.codetemplates.spi.CodeTemplateParameter;
 import org.netbeans.lib.editor.codetemplates.spi.CodeTemplateProcessor;
@@ -166,6 +167,7 @@ public class PHPCodeTemplateProcessor implements CodeTemplateProcessor {
         // No op.
     }
 
+    @CheckForNull
     private String getNextVariableType() {
         if (!initParsing()) {
             return null;
@@ -192,6 +194,7 @@ public class PHPCodeTemplateProcessor implements CodeTemplateProcessor {
         return null;
     }
 
+    @CheckForNull
     private String getProposedValue(CodeTemplateParameter param) {
         String def = null;
         boolean newVarName = false;
@@ -234,6 +237,7 @@ public class PHPCodeTemplateProcessor implements CodeTemplateProcessor {
         return null;
     }
 
+    @CheckForNull
     private String getNextVariableName() {
         if (!initParsing()) {
             return null;
@@ -258,7 +262,8 @@ public class PHPCodeTemplateProcessor implements CodeTemplateProcessor {
         return var != null ? var.getName().substring(1) : null;
     }
 
-    private String getPreviousVariable(String type) {
+    @CheckForNull
+    private String getPreviousVariable(@NullAllowed String type) {
         if (!initParsing()) {
             return null;
         }
@@ -290,7 +295,7 @@ public class PHPCodeTemplateProcessor implements CodeTemplateProcessor {
         return var != null ? var.getName() : null;
     }
 
-    private boolean hasType(VariableName variableName, int offset, String type) {
+    private boolean hasType(VariableName variableName, int offset, @NullAllowed String type) {
         if (type == null) {
             return true;
         }
@@ -308,7 +313,8 @@ public class PHPCodeTemplateProcessor implements CodeTemplateProcessor {
         return uniqueTypeNames;
     }
 
-    private String newVarName(final String proposed) {
+    @CheckForNull
+    private String newVarName(@NullAllowed final String proposed) {
         if (!initParsing()) {
             return null;
         }
@@ -375,6 +381,7 @@ public class PHPCodeTemplateProcessor implements CodeTemplateProcessor {
         return info != null;
     }
 
+    @CheckForNull
     private Collection<? extends VariableName> getDeclaredVariables(final int caretOffset) {
         if (!initParsing()) {
             return null;

@@ -39,6 +39,8 @@ import javax.swing.text.JTextComponent;
 import javax.swing.text.Position;
 import javax.swing.text.SimpleAttributeSet;
 import javax.swing.text.StyleConstants;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.caret.CaretInfo;
 import org.netbeans.api.editor.caret.EditorCaret;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
@@ -72,8 +74,8 @@ public abstract class CaretBasedBlockHighlighting implements HighlightsContainer
     
     private final MimePath mimePath;
     private final JTextComponent component;
-    private Caret caret;
-    private ChangeListener caretListener;
+    @NullAllowed private Caret caret;
+    @NullAllowed private ChangeListener caretListener;
     
     private final String coloringName;
     private final boolean extendsEOL;
@@ -83,7 +85,7 @@ public abstract class CaretBasedBlockHighlighting implements HighlightsContainer
     
     private AttributeSet attribs;
     
-    private LookupListener lookupListener;
+    @NullAllowed private LookupListener lookupListener;
 
     /** Creates a new instance of CaretSelectionLayer */
     protected CaretBasedBlockHighlighting(JTextComponent component, String coloringName, boolean extendsEOL, boolean extendsEmptyLine) {
@@ -119,6 +121,7 @@ public abstract class CaretBasedBlockHighlighting implements HighlightsContainer
         return component;
     }
     
+    @CheckForNull
     protected final Caret caret() {
         return caret;
     }
@@ -179,6 +182,7 @@ public abstract class CaretBasedBlockHighlighting implements HighlightsContainer
         updateLineInfo(true);
     }
 
+    @CheckForNull
     protected abstract PositionsBag getCurrentBlockPositions(Document document);
     
     // ------------------------------------------------
@@ -263,6 +267,7 @@ public abstract class CaretBasedBlockHighlighting implements HighlightsContainer
             super(component, FontColorNames.CARET_ROW_COLORING, true, false);
         }
         
+        @CheckForNull
         @Override
         protected PositionsBag getCurrentBlockPositions(Document document) {
             Caret caret = caret();
@@ -315,12 +320,13 @@ public abstract class CaretBasedBlockHighlighting implements HighlightsContainer
         
         private int hlChangeEndOffset;
         
-        private PositionsBag rectangularSelectionBag;
+        @NullAllowed private PositionsBag rectangularSelectionBag;
 
         public TextSelectionHighlighting(JTextComponent component) {
             super(component, FontColorNames.SELECTION_COLORING, true, true);
         }
     
+        @CheckForNull
         @Override
         protected PositionsBag getCurrentBlockPositions(Document document) {
             Caret caret = caret();

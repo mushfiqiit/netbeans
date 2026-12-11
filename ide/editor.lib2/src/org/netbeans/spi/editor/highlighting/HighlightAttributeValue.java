@@ -20,6 +20,8 @@ package org.netbeans.spi.editor.highlighting;
 
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Lazy evaluator for attribute values. It is up to each particular attribute
@@ -55,6 +57,7 @@ public interface HighlightAttributeValue<T> {
      * 
      * @return The value of the <code>attributeKey</code> attribute.
      */
-    T getValue(JTextComponent component, Document document, Object attributeKey, int startOffset, int endOffset);
+    @CheckForNull
+    T getValue(@NullAllowed JTextComponent component, Document document, Object attributeKey, int startOffset, int endOffset);
     
 }

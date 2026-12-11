@@ -20,6 +20,8 @@
 package org.netbeans.modules.project.ui.actions;
 
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.modules.project.ui.ProjectTab;
 import static org.netbeans.modules.project.ui.actions.Bundle.*;
@@ -63,7 +65,7 @@ public class SelectNodeAction extends LookupSensitiveAction implements ContextAw
         return new SelectNodeAction(SELECT_IN_FILES_ICON, LBL_SelectInFilesAction_MainMenuName(), ProjectTab.ID_PHYSICAL, null);
     }
     
-    private SelectNodeAction(String icon, String name, String findIn, Lookup lookup) {
+    private SelectNodeAction(String icon, String name, String findIn, @NullAllowed Lookup lookup) {
         super(null, lookup, new Class<?>[] {DataObject.class, FileObject.class});
         putValue("iconBase", icon);
         this.findIn = findIn;
@@ -83,6 +85,7 @@ public class SelectNodeAction extends LookupSensitiveAction implements ContextAw
         setEnabled( fo != null );        
     }
     
+    @CheckForNull
     private FileObject getFileFromLookup( Lookup context ) {
    
         FileObject fo = context.lookup(FileObject.class);     

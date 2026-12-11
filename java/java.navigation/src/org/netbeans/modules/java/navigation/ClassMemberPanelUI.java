@@ -511,6 +511,7 @@ public class ClassMemberPanelUI extends javax.swing.JPanel
     
     // Private methods ---------------------------------------------------------
    
+    @CheckForNull
     private ElementNode getRootNode() {
         
         Node n = manager.getRootContext();
@@ -546,6 +547,7 @@ public class ClassMemberPanelUI extends javax.swing.JPanel
         return manager;
     }
     
+    @CheckForNull
     private ElementJavadoc getJavaDocFor(
             @NonNull final ElementNode node,
             @NullAllowed final Callable<Boolean> cancel) {
@@ -574,8 +576,8 @@ public class ClassMemberPanelUI extends javax.swing.JPanel
     private static class JavaDocCalculator implements Task<CompilationController> {
 
         private final ElementHandle<? extends Element> handle;
-        private final Callable<Boolean> cancel;
-        private ElementJavadoc doc;
+        @NullAllowed private final Callable<Boolean> cancel;
+        @NullAllowed private ElementJavadoc doc;
         
         public JavaDocCalculator(
                 @NonNull final ElementHandle<? extends Element> handle,
@@ -615,6 +617,7 @@ public class ClassMemberPanelUI extends javax.swing.JPanel
             return tree;
         }
 
+        @CheckForNull
         @Override
         public String getToolTipText(@NonNull Node node) {
             ElementJavadoc doc = getDocumentation(node);
@@ -651,6 +654,7 @@ public class ClassMemberPanelUI extends javax.swing.JPanel
             return null;
         }
 
+        @CheckForNull
         @Override
         public Rectangle getToolTipSourceBounds(Point loc) {
             ElementNode root = getRootNode();
@@ -725,7 +729,7 @@ public class ClassMemberPanelUI extends javax.swing.JPanel
         }
 
         @Override
-        public void invokeUserAction(final MouseEvent me) {
+        public void invokeUserAction(@NullAllowed final MouseEvent me) {
             Mutex.EVENT.readAccess( new Runnable() {
                 @Override
                 public void run() {

@@ -31,6 +31,8 @@ import javax.swing.event.DocumentListener;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.editor.util.swing.BlockCompare;
 import org.netbeans.lib.editor.util.swing.DocumentListenerPriority;
 import org.netbeans.lib.editor.util.swing.DocumentUtilities;
@@ -75,7 +77,7 @@ public final class ViewUpdates implements DocumentListener, EditorViewFactoryLis
     /**
      * Rebuild region where character attributes changed (or null for no change).
      */
-    private OffsetRegion charRebuildRegion;
+    @NullAllowed private OffsetRegion charRebuildRegion;
     
     /**
      * Paragraph views rebuild region.
@@ -83,14 +85,14 @@ public final class ViewUpdates implements DocumentListener, EditorViewFactoryLis
      * and requires pViews rebuilding (compared to char-level rebuilding
      * which only invalidates PV's children).
      */
-    private OffsetRegion paragraphRebuildRegion;
+    @NullAllowed private OffsetRegion paragraphRebuildRegion;
     
     /**
      * Rebuild all paragraph views from scratch (without matching to original pViews).
      */
     private boolean rebuildAll;
     
-    private DocumentEvent incomingEvent;
+    @NullAllowed private DocumentEvent incomingEvent;
     
     private final RequestProcessor.Task rebuildRegionTask = rebuildRegionRP.create(new RebuildViews());
     
@@ -485,6 +487,7 @@ public final class ViewUpdates implements DocumentListener, EditorViewFactoryLis
         }
     }
 
+    @CheckForNull
     OffsetRegion fetchCharRebuildRegion() {
         synchronized (rebuildRegionsLock) {
             OffsetRegion region = charRebuildRegion;
@@ -499,6 +502,7 @@ public final class ViewUpdates implements DocumentListener, EditorViewFactoryLis
         }
     }
     
+    @CheckForNull
     OffsetRegion fetchParagraphRebuildRegion() {
         synchronized (rebuildRegionsLock) {
             OffsetRegion region = paragraphRebuildRegion;

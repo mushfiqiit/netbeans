@@ -22,6 +22,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.IOException;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.modules.editor.tools.storage.api.ToolPreferences;
@@ -46,6 +47,7 @@ class ProjectCustomizer implements CompositeCategoryProvider {
         this.customizersFolder = customizersFolder;
     }
     
+    @CheckForNull
     @Override
     public Category createCategory(Lookup context) {
         Project prj = context.lookup(Project.class);

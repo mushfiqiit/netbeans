@@ -20,6 +20,7 @@ package org.netbeans.modules.html.editor;
 
 import java.util.Collection;
 import java.util.Collections;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.modules.html.editor.api.gsf.HtmlExtension;
 import org.netbeans.modules.html.editor.api.gsf.HtmlParserResult;
@@ -32,7 +33,7 @@ import org.openide.util.Lookup;
  */
 public class HtmlExtensions {
     
-    public static HtmlExtension TEST_EXTENSION;
+    @NullAllowed public static HtmlExtension TEST_EXTENSION;
     
     public static Collection<? extends HtmlExtension> getRegisteredExtensions(String mimeType) {
         if(TEST_EXTENSION != null) {

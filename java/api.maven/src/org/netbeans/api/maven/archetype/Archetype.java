@@ -19,6 +19,7 @@
 
 package org.netbeans.api.maven.archetype;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 
 /**
@@ -127,6 +128,7 @@ public final class Archetype {
      * @return the description or <code>null</code> if none available
      * @since 1.0
      */
+    @CheckForNull
     public String getDescription() {
         return delegate.getDescription();
     }
@@ -157,6 +159,7 @@ public final class Archetype {
      * @return the repository or <code>null</code> if none available
      * @since 1.0
      */
+    @CheckForNull
     public String getRepository() {
         return delegate.getRepository();
     }

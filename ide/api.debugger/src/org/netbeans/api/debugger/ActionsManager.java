@@ -32,6 +32,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.debugger.registry.ContextAwareServicePath;
 import org.netbeans.spi.debugger.ActionsProvider;
 import org.netbeans.spi.debugger.ActionsProviderListener;
@@ -120,7 +122,7 @@ public final class ActionsManager {
     private boolean                 doiingDo = false;
     private boolean                 destroy = false;
     private volatile List<? extends ActionsProvider> aps;
-    private volatile PropertyChangeListener  providersChangeListener;
+    @NullAllowed private volatile PropertyChangeListener  providersChangeListener;
     
     /**
      * Create a new instance of ActionManager.
@@ -283,6 +285,7 @@ public final class ActionsManager {
         return ret;
     }
     
+    @CheckForNull
     private static String getPath(ActionsProvider ap) {
         if (ap instanceof ContextAwareServicePath) {
             String path = ((ContextAwareServicePath) ap).getServicePath();
@@ -588,7 +591,7 @@ public final class ActionsManager {
     }
 
     private boolean listerersLoaded = false;
-    private List<? extends LazyActionsManagerListener> lazyListeners;
+    @NullAllowed private List<? extends LazyActionsManagerListener> lazyListeners;
     
     private synchronized void initListeners () {
         if (listerersLoaded) {
@@ -681,6 +684,7 @@ public final class ActionsManager {
             return true;
         }
         
+        @CheckForNull
         private Cancellable getCancellable(Object action) {
             if (action instanceof Cancellable) {
                 return (Cancellable) action;

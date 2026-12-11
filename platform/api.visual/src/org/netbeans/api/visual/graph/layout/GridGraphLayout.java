@@ -18,6 +18,7 @@
  */
 package org.netbeans.api.visual.graph.layout;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.visual.widget.Widget;
 import org.netbeans.api.visual.model.ObjectScene;
 
@@ -224,6 +225,7 @@ public final class GridGraphLayout<N,E> extends GraphLayout<N,E> {
         return false;
     }
 
+    @CheckForNull
     private static <N> N findNodeWithMaxEdges (HashSet<N> unresolvedNodes, HashMap<N, Collection<N>> node2connected) {
         N bestNode = null;
         int bestCount = Integer.MIN_VALUE;

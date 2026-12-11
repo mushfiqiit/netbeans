@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.j2ee.persistence.jpqleditor.lexer;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Language;
 import org.netbeans.api.lexer.TokenId;
 
@@ -170,7 +172,7 @@ public enum JPQLTokenId implements TokenId {
     AT("@", "special"),
     WHITESPACE(null, "whitespace");
     private final String primaryCategory;
-    private  String text;
+    @NullAllowed private  String text;
 
     JPQLTokenId() {
         this(null, "keyword");
@@ -178,7 +180,7 @@ public enum JPQLTokenId implements TokenId {
     }
     
     JPQLTokenId(
-            String text,
+            @NullAllowed String text,
             String primaryCategory) {
         this.text = text;
         this.primaryCategory = primaryCategory;
@@ -189,6 +191,7 @@ public enum JPQLTokenId implements TokenId {
         return primaryCategory;
     }
     
+    @CheckForNull
     public String getText() {
         return text;
     }

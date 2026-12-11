@@ -39,6 +39,7 @@ import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.ElementFilter;
 import javax.lang.model.util.Types;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.TreeMaker;
@@ -62,6 +63,7 @@ import org.openide.util.NbBundle;
 @Hint(displayName = "#DN_org.netbeans.modules.java.hints.suggestions.ExpandEnhancedForLoop", description = "#DESC_org.netbeans.modules.java.hints.suggestions.ExpandEnhancedForLoop", category="suggestions", hintKind=Kind.ACTION)
 public class ExpandEnhancedForLoop {
 
+    @CheckForNull
     @TriggerPattern("for ($type $varName : $expression) { $stmts$; }")
     public static ErrorDescription run(HintContext ctx) {
         TreePath tp = ctx.getPath();
@@ -96,6 +98,7 @@ public class ExpandEnhancedForLoop {
         
     }
 
+    @CheckForNull
     public static ExecutableElement findIterable(CompilationInfo info) {
         TypeElement iterable = info.getElements().getTypeElement("java.lang.Iterable");
 

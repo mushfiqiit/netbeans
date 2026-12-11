@@ -45,7 +45,9 @@ import org.apache.maven.project.MavenProject;
 import org.apache.maven.project.ProjectBuildingException;
 import org.apache.maven.project.ProjectBuildingResult;
 import org.codehaus.plexus.component.repository.exception.ComponentLookupException;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.ProjectActionContext;
 import org.netbeans.modules.maven.M2AuxilaryConfigImpl;
 import org.netbeans.modules.maven.NbArtifactFixer;
@@ -158,7 +160,7 @@ public final class MavenProjectCache {
         return mp;
     }
     
-    public static MavenProject loadMavenProject(final File pomFile, ProjectActionContext context, RunConfig runConf) {
+    public static MavenProject loadMavenProject(final File pomFile, ProjectActionContext context, @NullAllowed RunConfig runConf) {
         if (context == null) {
             return getMavenProject(pomFile, true);
         } else {
@@ -180,7 +182,7 @@ public final class MavenProjectCache {
      * @param p project
      * @return timestamp, -1 if p is null, -2 if unknown
      */
-    public static long getLoadTimestamp(MavenProject p) {
+    public static long getLoadTimestamp(@NullAllowed MavenProject p) {
         if (p == null) {
             return -1;
         }
@@ -336,7 +338,7 @@ public final class MavenProjectCache {
         return newproject;
     }
     
-    private static @NonNull MavenProject loadOriginalMavenProject(final File pomFile, ProjectActionContext ctx, RunConfig runConf) {
+    private static @NonNull MavenProject loadOriginalMavenProject(final File pomFile, @NullAllowed ProjectActionContext ctx, @NullAllowed RunConfig runConf) {
         MavenEmbedder projectEmbedder = EmbedderFactory.getProjectEmbedder();
         MavenProject newproject = null;
         //TODO have independent from M2AuxiliaryConfigImpl
@@ -461,7 +463,7 @@ public final class MavenProjectCache {
      * @return fallback project
      * @throws AssertionError 
      */
-    public static MavenProject getFallbackProject(MavenExecutionResult result, File projectFile) throws AssertionError {
+    public static MavenProject getFallbackProject(@NullAllowed MavenExecutionResult result, File projectFile) throws AssertionError {
         MavenProject toReturn = getFallbackProject(projectFile);
         if (result == null) {
             return toReturn;
@@ -516,6 +518,7 @@ public final class MavenProjectCache {
         }
     }
     
+    @CheckForNull
     public static MavenProject getPartialProject(MavenProject prj) {
         Object o = prj.getContextValue(CONTEXT_PARTIAL_PROJECT);
         if (o instanceof MavenProject mavenProject) {

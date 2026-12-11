@@ -21,6 +21,7 @@ package org.netbeans.modules.javascript2.editor;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.InstantRenamer;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.csl.spi.ParserResult;
@@ -38,7 +39,7 @@ import org.netbeans.modules.javascript2.model.api.Model;
 public class JsInstantRenamer implements InstantRenamer {
 
     @Override
-    public boolean isRenameAllowed(ParserResult info, int caretOffset, String[] explanationRetValue) {
+    public boolean isRenameAllowed(ParserResult info, int caretOffset, @NullAllowed String[] explanationRetValue) {
         JsParserResult jsInfo = (JsParserResult)info;
         OccurrencesSupport os = new OccurrencesSupport(Model.getModel(jsInfo, false));
         Occurrence occurrence = os.getOccurrence(jsInfo.getSnapshot().getEmbeddedOffset(caretOffset));

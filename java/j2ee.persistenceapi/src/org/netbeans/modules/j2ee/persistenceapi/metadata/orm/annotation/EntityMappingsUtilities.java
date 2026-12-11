@@ -34,6 +34,7 @@ import javax.lang.model.type.DeclaredType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.ElementFilter;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.j2ee.metadata.model.api.support.annotation.AnnotationModelHelper;
 import org.netbeans.modules.j2ee.metadata.model.api.support.annotation.parser.AnnotationParser;
 import org.netbeans.modules.j2ee.metadata.model.api.support.annotation.parser.ArrayValueHandler;
@@ -153,6 +154,7 @@ public class EntityMappingsUtilities {
         return true;
     }
 
+    @CheckForNull
     public static String getterNameToPropertyName(String getterName) {
         // a getter name starts with "get" or "is" and
         // is longer than 3 or 2 characters, respectively
@@ -266,6 +268,7 @@ public class EntityMappingsUtilities {
         }
     }
 
+    @CheckForNull
     public static IdClassImpl getIdClass(AnnotationModelHelper helper, TypeElement typeElement) {
         Map<String, ? extends AnnotationMirror> annByType = helper.getAnnotationsByType(typeElement.getAnnotationMirrors());
         AnnotationMirror idClassAnn = annByType.get("jakarta.persistence.IdClass"); // NOI18N
@@ -282,6 +285,7 @@ public class EntityMappingsUtilities {
     }
 
     // not private because of unit tests
+    @CheckForNull
     static TypeElement getFirstTypeArgument(TypeMirror type) {
         if (TypeKind.DECLARED != type.getKind()) {
             return null;

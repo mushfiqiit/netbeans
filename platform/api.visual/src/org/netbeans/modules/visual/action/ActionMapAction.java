@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.visual.action;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.action.WidgetAction;
 import org.netbeans.api.visual.widget.Widget;
 
@@ -30,10 +31,10 @@ import java.awt.event.ActionListener;
  */
 public class ActionMapAction extends WidgetAction.Adapter {
 
-    private InputMap inputMap;
+    @NullAllowed private InputMap inputMap;
     private ActionMap actionMap;
 
-    public ActionMapAction (InputMap inputMap, ActionMap actionMap) {
+    public ActionMapAction (@NullAllowed InputMap inputMap, ActionMap actionMap) {
         this.inputMap = inputMap;
         this.actionMap = actionMap;
     }

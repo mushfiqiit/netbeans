@@ -22,6 +22,7 @@ package org.netbeans.modules.apisupport.project.ui.customizer;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import javax.swing.JPanel;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.spi.project.ui.support.ProjectCustomizer;
 import org.openide.util.HelpCtx;
@@ -61,6 +62,7 @@ public abstract class NbPropertyPanel extends JPanel implements
      */
     protected abstract void refresh();
     
+    @CheckForNull
     String getProperty(String key) {
         return props.getProperty(key);
     }

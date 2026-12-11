@@ -39,6 +39,8 @@ import javax.lang.model.type.*;
 import javax.lang.model.util.ElementFilter;
 import javax.lang.model.util.Types;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.NullUnknown;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.classpath.ClassPath.Entry;
@@ -113,6 +115,7 @@ public class RefactoringUtils {
         return result;
     }
 
+    @CheckForNull
     private static ExecutableElement getMethod(ExecutableElement method, TypeElement type, CompilationInfo info) {
         for (ExecutableElement met : ElementFilter.methodsIn(type.getEnclosedElements())) {
             if (info.getElements().overrides(method, met, type)) {
@@ -961,6 +964,7 @@ public class RefactoringUtils {
         return make.Modifiers(flags, oldMods.getAnnotations());
     }
 
+    @CheckForNull
     public static String variableClashes(String newName, TreePath tp, CompilationInfo info) {
         LocalVarScanner lookup = new LocalVarScanner(info, newName);
         TreePath scopeBlok = tp;
@@ -1031,7 +1035,7 @@ public class RefactoringUtils {
                 cs.getParameterNameSuffix());
     }
 
-    public static String getTestMethodName(String propertyName) {
+    public static String getTestMethodName(@NullAllowed String propertyName) {
 	return "test" + CodeStyleUtils.getCapitalizedName(propertyName); //NOI18N
     }
 

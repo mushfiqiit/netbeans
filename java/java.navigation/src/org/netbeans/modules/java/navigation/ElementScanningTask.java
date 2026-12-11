@@ -218,7 +218,7 @@ public class ElementScanningTask implements CancellableTask<CompilationInfo>{
         private final SourcePositions sourcePositions;
         private final AtomicBoolean canceled;
         private final Context ctx;
-        private CompilationUnitTree cu;
+        @NullAllowed private CompilationUnitTree cu;
 
         public PositionVisitor (
                 @NonNull final CompilationInfo info,
@@ -248,6 +248,7 @@ public class ElementScanningTask implements CancellableTask<CompilationInfo>{
             return super.visitClass(node, p);
         }
 
+        @CheckForNull
         @Override
         public Context visitMethod(MethodTree node, Void p) {
             Element e = this.trees.getElement(this.getCurrentPath());
@@ -258,6 +259,7 @@ public class ElementScanningTask implements CancellableTask<CompilationInfo>{
             return null;
         }
 
+        @CheckForNull
         @Override
         public Context visitVariable(VariableTree node, Void p) {
             Element e = this.trees.getElement(this.getCurrentPath());
@@ -286,6 +288,7 @@ public class ElementScanningTask implements CancellableTask<CompilationInfo>{
             return super.visitModule(node, p);
         }
 
+        @CheckForNull
         @Override
         public Context scan(Tree tree, Void p) {
             if (!canceled.get()) {
@@ -319,7 +322,8 @@ public class ElementScanningTask implements CancellableTask<CompilationInfo>{
         }
     }
     
-    private Description element2description(final Element e, final Element parent,
+    @CheckForNull
+    private Description element2description(final Element e, @NullAllowed final Element parent,
             final boolean isParentInherited, final CompilationInfo info,
             final Context ctx, boolean  fqn) {
         final ElementUtilities eu = info.getElementUtilities();
@@ -470,7 +474,7 @@ public class ElementScanningTask implements CancellableTask<CompilationInfo>{
     }
 
    /** Creates HTML display name of the Executable element */
-    private String createHtmlHeader(CompilationInfo info, ExecutableElement e, boolean isDeprecated,boolean isInherited, boolean fqn, TypeElement overridenFrom) {
+    private String createHtmlHeader(CompilationInfo info, ExecutableElement e, boolean isDeprecated,boolean isInherited, boolean fqn, @NullAllowed TypeElement overridenFrom) {
 
         StringBuilder sb = new StringBuilder();
         if ( isDeprecated ) {
@@ -687,6 +691,7 @@ public class ElementScanningTask implements CancellableTask<CompilationInfo>{
         return sb.toString();
     }
 
+    @CheckForNull
     private String printArg(CompilationInfo info, final TypeMirror tm, final boolean varArg, boolean fqn) {
         if (varArg) {
             if (tm.getKind() == TypeKind.ARRAY) {
@@ -701,6 +706,7 @@ public class ElementScanningTask implements CancellableTask<CompilationInfo>{
         return print(info, tm, fqn);
     }
 
+    @CheckForNull
     private String print(CompilationInfo info, TypeMirror tm, boolean fqn) {
         return Utils.escape(fqn ? info.getTypeUtilities().getTypeName(tm, TypeNameOptions.PRINT_FQN).toString()
                                 : info.getTypeUtilities().getTypeName(tm).toString());

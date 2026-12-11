@@ -29,6 +29,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
@@ -81,7 +82,7 @@ public final class TestRunner {
     private final Map<String, List<String>> browserErrors = new HashMap<>();
 
     private TestSession testSession;
-    private TestSuite testSuite;
+    @NullAllowed private TestSuite testSuite;
     private long testSuiteRuntime = 0;
     private boolean hasTests = false;
     private final ArrayList<String> logMessages = new ArrayList<>();
@@ -396,7 +397,7 @@ public final class TestRunner {
         addTestCase(name, status, runtime, null);
     }
 
-    private void addTestCase(String name, Status status, long runtime, Trouble trouble) {
+    private void addTestCase(String name, Status status, long runtime, @NullAllowed Trouble trouble) {
         Testcase testCase = new Testcase(name, "Karma", testSession); // NOI18N
         testCase.setStatus(status);
         testSuiteRuntime += runtime;
@@ -421,6 +422,7 @@ public final class TestRunner {
             projectDir = FileUtil.toFile(project.getProjectDirectory());
         }
 
+        @CheckForNull
         @Override
         public Pair<File, Integer> parseLocation(String callStack) {
             Matcher matcher = FILE_LINE_PATTERN.matcher(callStack);

@@ -29,8 +29,10 @@ import java.net.MalformedURLException;
 import java.net.URI;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.spi.project.support.ant.EditableProperties;
 import org.netbeans.spi.project.support.ant.PropertyUtils;
@@ -85,6 +87,7 @@ public class PlatformConvertor implements Environment.Provider, InstanceCookie.O
         return new PlatformConvertor();
     }
 
+    @CheckForNull
     @Override
     public Lookup getEnvironment(DataObject obj) {
         if (obj instanceof XMLDataObject) {
@@ -100,9 +103,9 @@ public class PlatformConvertor implements Environment.Provider, InstanceCookie.O
 
     private boolean defaultPlatform;
 
-    private Lookup  lookup;
+    @NullAllowed private Lookup  lookup;
 
-    private RequestProcessor.Task    saveTask;
+    @NullAllowed private RequestProcessor.Task    saveTask;
 
     private Reference<JavaPlatform>   refPlatform = new WeakReference<>(null);
 
@@ -148,6 +151,7 @@ public class PlatformConvertor implements Environment.Provider, InstanceCookie.O
         cookies.add(Node.class, this);
     }
 
+    @CheckForNull
     Lookup getLookup() {
         return lookup;
     }
@@ -308,7 +312,7 @@ public class PlatformConvertor implements Environment.Provider, InstanceCookie.O
         return antName;
     }
 
-    public static void generatePlatformProperties (JavaPlatform platform, String systemName, EditableProperties props) throws IOException {
+    public static void generatePlatformProperties (JavaPlatform platform, @NullAllowed String systemName, EditableProperties props) throws IOException {
         String homePropName = createName(systemName,"home");      //NOI18N
         String bootClassPathPropName = createName(systemName,"bootclasspath");    //NOI18N
         String compilerType= createName (systemName,"compiler");  //NOI18N
@@ -375,7 +379,7 @@ public class PlatformConvertor implements Environment.Provider, InstanceCookie.O
         }
     }
 
-    public static String createName (String platName, String propType) {
+    public static String createName (@NullAllowed String platName, String propType) {
         return "platforms." + platName + "." + propType;        //NOI18N
     }
 
@@ -649,16 +653,16 @@ public class PlatformConvertor implements Environment.Provider, InstanceCookie.O
 
     private static final class H extends org.xml.sax.helpers.DefaultHandler implements EntityResolver {
         Map<String,String> properties;
-        Map<String,String> sysProperties;
-        List<URL> sources;
-        List<URL> javadoc;
-        List<URL> installFolders;
-        String  name;
+        @NullAllowed Map<String,String> sysProperties;
+        @NullAllowed List<URL> sources;
+        @NullAllowed List<URL> javadoc;
+        @NullAllowed List<URL> installFolders;
+        @NullAllowed String  name;
         boolean isDefault;
 
-        private Map<String,String> propertyMap;
-        private StringBuffer buffer;
-        private List<URL> path;
+        @NullAllowed private Map<String,String> propertyMap;
+        @NullAllowed private StringBuffer buffer;
+        @NullAllowed private List<URL> path;
 
 
         @Override
@@ -749,6 +753,7 @@ public class PlatformConvertor implements Environment.Provider, InstanceCookie.O
             }
         }
 
+        @CheckForNull
         @Override
         public org.xml.sax.InputSource resolveEntity(String publicId, String systemId)
         throws SAXException {

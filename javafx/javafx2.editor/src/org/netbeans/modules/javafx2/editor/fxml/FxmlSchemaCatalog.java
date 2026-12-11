@@ -25,6 +25,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.javafx2.editor.JavaFXEditorUtils;
 import org.netbeans.modules.xml.catalog.spi.CatalogDescriptor2;
 import org.netbeans.modules.xml.catalog.spi.CatalogListener;
@@ -113,6 +114,7 @@ public class FxmlSchemaCatalog implements CatalogReader, CatalogDescriptor2, Ent
     @Override
     public void removePropertyChangeListener(PropertyChangeListener l) {}
 
+    @CheckForNull
     @Override
     public InputSource resolveEntity(String publicId, String systemId) throws SAXException, IOException {
         String resolved = null;

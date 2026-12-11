@@ -88,6 +88,7 @@ import org.eclipse.lsp4j.jsonrpc.messages.Either;
 import org.eclipse.lsp4j.services.LanguageClient;
 import org.eclipse.lsp4j.services.LanguageClientAware;
 import org.eclipse.lsp4j.services.WorkspaceService;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.ActionsManager;
@@ -811,7 +812,8 @@ public final class WorkspaceServiceImpl implements WorkspaceService, LanguageCli
         throw new UnsupportedOperationException("Command not supported: " + params.getCommand());
     }
     
-    private String firstModulePath(List<String> paths, String moduleName) {
+    @CheckForNull
+    private String firstModulePath(@NullAllowed List<String> paths, @NullAllowed String moduleName) {
         if (paths == null || paths.isEmpty()) {
             return null;
         } else if (paths.size() > 1) {
@@ -820,6 +822,7 @@ public final class WorkspaceServiceImpl implements WorkspaceService, LanguageCli
         return paths.iterator().next();
     }
     
+    @CheckForNull
     private static List<String> getModuleTestPaths(Project project) {        
         if (project == null) {
             return null;
@@ -865,6 +868,7 @@ public final class WorkspaceServiceImpl implements WorkspaceService, LanguageCli
             return server.asyncOpenSelectedProjects(files, false).thenCompose(this::processProjects);
         }
         
+        @CheckForNull
         LspProjectInfo fillProjectInfo(Project p) {
             if (p == null) {
                 return null;
@@ -1131,7 +1135,7 @@ public final class WorkspaceServiceImpl implements WorkspaceService, LanguageCli
                                             public void setHighlightText(String text) {
                                             }
 
-                                            private Map<ElementHandle<TypeElement>, List<String>> type2Idents;
+                                            @NullAllowed private Map<ElementHandle<TypeElement>, List<String>> type2Idents;
 
                                             @Override
                                             public void runRoot(FileObject root, ClassIndexImpl ci, Exec exec) throws IOException, InterruptedException {
@@ -1205,10 +1209,10 @@ public final class WorkspaceServiceImpl implements WorkspaceService, LanguageCli
                                         JavaSymbolProvider.doComputeSymbols(searchType, queryFin, symbolHandler, true, cancel);
                                         List<Pair<ElementHandle<TypeElement>, FileObject>> pairs = new ArrayList<>();
                                         JavaTypeProvider.ResultHandler<Pair<ElementHandle<TypeElement>, FileObject>> typeHandler = new JavaTypeProvider.ResultHandler<Pair<ElementHandle<TypeElement>, FileObject>>() {
-                                            private FileObject root;
+                                            @NullAllowed private FileObject root;
 
                                             @Override
-                                            public void setMessage(String msg) {
+                                            public void setMessage(@NullAllowed String msg) {
                                             }
 
                                             @Override
@@ -1220,7 +1224,7 @@ public final class WorkspaceServiceImpl implements WorkspaceService, LanguageCli
                                             }
 
                                             @Override
-                                            public void runRoot(FileObject root, JavaTypeProvider.ResultHandler.Exec exec) throws IOException, InterruptedException {
+                                            public void runRoot(@NullAllowed FileObject root, JavaTypeProvider.ResultHandler.Exec exec) throws IOException, InterruptedException {
                                                 this.root = root;
                                                 try {
                                                     exec.run();
@@ -1230,7 +1234,7 @@ public final class WorkspaceServiceImpl implements WorkspaceService, LanguageCli
                                             }
 
                                             @Override
-                                            public Pair<ElementHandle<TypeElement>, FileObject> create(JavaTypeProvider.CacheItem cacheItem, ElementHandle<TypeElement> handle, String simpleName, String relativePath) {
+                                            public Pair<ElementHandle<TypeElement>, FileObject> create(JavaTypeProvider.CacheItem cacheItem, ElementHandle<TypeElement> handle, @NullAllowed String simpleName, @NullAllowed String relativePath) {
                                                 return Pair.of(handle, this.root);
                                             }
 
@@ -1440,7 +1444,7 @@ public final class WorkspaceServiceImpl implements WorkspaceService, LanguageCli
         confManager.registerConfigChangeListener(fullAltConfigPrefix + "runConfig", getRunConfigChangeListener());
     }
 
-    void updateMavenUserSettingsPreferences(JsonPrimitive configuration) {
+    void updateMavenUserSettingsPreferences(@NullAllowed JsonPrimitive configuration) {
         String userSettingsPath = configuration != null ? configuration.getAsString().trim() : "";
         Preferences mavenPrefs = NbPreferences.root().node(MAVEN_PREFERENCES_NODE);
         String current = mavenPrefs.get(MAVEN_USER_SETTINGS_XML, null);
@@ -1456,7 +1460,7 @@ public final class WorkspaceServiceImpl implements WorkspaceService, LanguageCli
         }
     }
 
-    void updateJavaFormatPreferences(FileObject fo, JsonObject configuration) {
+    void updateJavaFormatPreferences(FileObject fo, @NullAllowed JsonObject configuration) {
         if (configuration != null && client.getNbCodeCapabilities().wantsJavaSupport()) {
             JsonElement pathElement = configuration.get("settingsPath");
             String path = pathElement != null && pathElement.isJsonPrimitive() ? pathElement.getAsString() : null;
@@ -1474,7 +1478,7 @@ public final class WorkspaceServiceImpl implements WorkspaceService, LanguageCli
         }
     }
 
-    void updateJavaImportPreferences(FileObject fo, JsonObject configuration) {
+    void updateJavaImportPreferences(FileObject fo, @NullAllowed JsonObject configuration) {
         Preferences prefs = CodeStylePreferences.get(fo, "text/x-java").getPreferences();
         if (prefs != null && configuration != null) {
             prefs.put("importGroupsOrder", String.join(";", gson.fromJson(configuration.get("groups"), String[].class)));

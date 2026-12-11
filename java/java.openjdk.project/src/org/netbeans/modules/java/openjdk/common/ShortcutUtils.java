@@ -32,6 +32,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 
 /**
@@ -41,7 +43,7 @@ import org.netbeans.api.project.Project;
 public class ShortcutUtils {
 
     private static final Logger LOG = Logger.getLogger(ShortcutUtils.class.getName());
-    private static ShortcutUtils INSTANCE;
+    @NullAllowed private static ShortcutUtils INSTANCE;
 
     public static synchronized ShortcutUtils getDefault() {
         if (INSTANCE == null) {
@@ -60,6 +62,7 @@ public class ShortcutUtils {
         } catch (IOException ex) {
             LOG.log(Level.FINE, null, ex);
             data = new ResourceBundle() {
+                @CheckForNull
                 @Override protected Object handleGetObject(String key) {
                     return null;
                 }

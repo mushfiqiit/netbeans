@@ -25,6 +25,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileUtil;
 
@@ -71,7 +72,7 @@ class PathLookup extends org.openide.util.Lookup {
 
         private final Class<T> clazz;
         private final Result<T> orig;
-        private Collection<Item<T>> items;
+        @NullAllowed private Collection<Item<T>> items;
         private final String path;
         private final LookupListener ll = new PathLookupListener();
         private final List<LookupListener> listeners = new ArrayList<LookupListener>();

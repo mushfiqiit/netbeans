@@ -22,6 +22,7 @@ import java.io.File;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileChangeAdapter;
 import org.openide.filesystems.FileChangeListener;
 import org.openide.filesystems.FileEvent;
@@ -47,7 +48,7 @@ public final class WatchedFile {
     private final ChangeSupport changeSupport = new ChangeSupport(this);
 
     // @GuardedBy("this")
-    private File file = null;
+    @NullAllowed private File file = null;
 
 
     private WatchedFile(String filename, FileObject directory) {

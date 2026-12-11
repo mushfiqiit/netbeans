@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.maven.model.settings;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 /**
  *
  * @author mkleint
@@ -46,6 +48,7 @@ public interface Mirror extends SettingsComponent {
      * only applicable in <code>SettingsQName.Version.NEW_110</code>
      * @return 
      */
+    @CheckForNull
     String getLayout();
     /**
      * only applicable in <code>SettingsQName.Version.NEW_110</code>, noop otherwise
@@ -56,6 +59,7 @@ public interface Mirror extends SettingsComponent {
      * only applicable in <code>SettingsQName.Version.NEW_110</code>
      * @return 
      */
+    @CheckForNull
     String getMirrorOfLayouts();
     /**
      * only applicable in <code>SettingsQName.Version.NEW_110</code>, noop otherwise 

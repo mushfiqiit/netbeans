@@ -19,6 +19,7 @@
 package org.netbeans.modules.jshell.env;
 
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.jshell.support.ShellSession;
 import org.netbeans.spi.java.queries.SourceLevelQueryImplementation2;
 import org.openide.filesystems.FileObject;
@@ -31,6 +32,7 @@ import org.openide.util.lookup.ServiceProvider;
  */
 @ServiceProvider(service = SourceLevelQueryImplementation2.class)
 public class SourceLevelProvider implements SourceLevelQueryImplementation2 {
+    @CheckForNull
     @Override
     public Result getSourceLevel(FileObject javaFile) {
         JShellEnvironment jshe = ShellRegistry.get().getOwnerEnvironment(javaFile);

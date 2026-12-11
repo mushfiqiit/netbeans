@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.debugger.jpda.js.vars;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.jpda.JPDADebugger;
 import org.netbeans.api.debugger.jpda.LocalVariable;
 import org.netbeans.api.debugger.jpda.Variable;
@@ -33,6 +34,7 @@ public class JSThis extends JSVariable {
         super(debugger, valueInfoDesc);
     }
     
+    @CheckForNull
     public static JSVariable create(JPDADebugger debugger, LocalVariable lv) {
         Variable valueInfoDesc = DebuggerSupport.getValueInfoDesc(debugger, "this", lv, false); // NOI18N
         if (valueInfoDesc == null) {

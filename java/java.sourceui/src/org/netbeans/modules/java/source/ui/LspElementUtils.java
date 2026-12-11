@@ -45,6 +45,8 @@ import javax.lang.model.element.VariableElement;
 import javax.lang.model.type.ArrayType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.source.ClasspathInfo;
 import org.netbeans.api.java.source.CompilationInfo;
@@ -66,8 +68,9 @@ import org.openide.util.NbBundle.Messages;
  */
 public class LspElementUtils {
     
-    public static StructureElement element2StructureElement(CompilationInfo info, Element el, TreePath elPath, ElementAcceptor childAcceptor,
-            boolean allowResources, boolean bypassOpen, FileObject parentFile) {
+    @CheckForNull
+    public static StructureElement element2StructureElement(CompilationInfo info, Element el, @NullAllowed TreePath elPath, ElementAcceptor childAcceptor,
+            boolean allowResources, boolean bypassOpen, @NullAllowed FileObject parentFile) {
         TreePath path = elPath != null ? elPath : info.getTrees().getPath(el);
         if (!allowResources) {
             if (path == null) {
@@ -144,10 +147,12 @@ public class LspElementUtils {
         return ci.getTrees().getPath(child);
     }
 
+    @CheckForNull
     public static StructureElement element2StructureElement(CompilationInfo info, Element el, ElementAcceptor childAcceptor) {
         return element2StructureElement(info, el, null, childAcceptor, false, false, null);
     }
     
+    @CheckForNull
     static FileObject findOwnerResource(CompilationInfo info, Element el) {
         ElementKind ek = el.getKind();
         if (ek == ElementKind.MODULE) {
@@ -321,6 +326,7 @@ public class LspElementUtils {
         return detail;
     }
     
+    @CheckForNull
     private static StructureProvider.Builder processOffsetInfo(Object[] info, StructureProvider.Builder builder) {
         if (info == null) {
             return builder;
@@ -384,6 +390,7 @@ public class LspElementUtils {
             info -> processOffsetInfo(info, builder));
     }
     
+    @CheckForNull
     private static FileObject setOffsets(CompilationInfo ci, Element original, TreePath originalPath, StructureProvider.Builder builder) {
         if (originalPath != null && originalPath.getCompilationUnit() == ci.getCompilationUnit()) {
             Object[] positions = new Object[] {null, -1, -1, -1, -1};

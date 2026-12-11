@@ -19,6 +19,7 @@
 package org.netbeans.api.html.lexer;
 
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * <b>NOT FOR PUBLIC USE!!!</b> Prototype - not final version!!! An API review will run, this is a public API.
@@ -34,6 +35,7 @@ public abstract class HtmlLexerPlugin {
     /**
      * "{{"
      */
+    @CheckForNull
     public String getOpenDelimiter() {
         return null;
     }
@@ -41,6 +43,7 @@ public abstract class HtmlLexerPlugin {
     /**
      * "}}"
      */
+    @CheckForNull
     public String getCloseDelimiter() {
         return null;
     }
@@ -48,6 +51,7 @@ public abstract class HtmlLexerPlugin {
     /**
      * "text/javascript"
      */
+    @CheckForNull
     public String getContentMimeType() {
         return null;
     }
@@ -63,7 +67,7 @@ public abstract class HtmlLexerPlugin {
      * @return mimetype of the lexer language or null if no embedding should be created.
      */
     @CheckForNull
-    public String createAttributeEmbedding(String elementName, String attributeName) {
+    public String createAttributeEmbedding(@NullAllowed String elementName, @NullAllowed String attributeName) {
         return null;
     }
 

@@ -21,6 +21,7 @@ package org.netbeans.modules.javascript2.jade.editor.lexer;
 import java.io.IOException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.spi.lexer.Lexer;
 import org.netbeans.spi.lexer.LexerRestartInfo;
@@ -48,6 +49,7 @@ public class JadeLexer implements Lexer<JadeTokenId> {
         }
     }
     
+    @CheckForNull
     @Override
     public Token<JadeTokenId> nextToken() {
         try {

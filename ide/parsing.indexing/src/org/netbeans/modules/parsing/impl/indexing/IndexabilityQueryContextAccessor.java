@@ -20,6 +20,7 @@ package org.netbeans.modules.parsing.impl.indexing;
 
 import java.net.URL;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.spi.indexing.IndexabilityQueryImplementation;
 import org.netbeans.modules.parsing.spi.indexing.IndexabilityQueryImplementation.IndexabilityQueryContext;
 import org.openide.util.Exceptions;
@@ -49,8 +50,8 @@ public abstract class IndexabilityQueryContextAccessor {
     }
 
     public abstract IndexabilityQueryContext createContext(
-            URL indexable,
-            String indexerName,
-            URL root
+            @NullAllowed URL indexable,
+            @NullAllowed String indexerName,
+            @NullAllowed URL root
     );
 }

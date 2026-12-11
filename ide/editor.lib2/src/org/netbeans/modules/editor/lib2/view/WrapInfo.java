@@ -28,6 +28,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.View;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.editor.util.ArrayUtilities;
 import org.netbeans.lib.editor.util.GapList;
 
@@ -54,7 +56,7 @@ final class WrapInfo extends GapList<WrapLine> {
     /**
      * Updater in case the update was not finished yet due to lazy operation.
      */
-    WrapInfoUpdater updater; // 28 + 4 = 32 bytes
+    @NullAllowed WrapInfoUpdater updater; // 28 + 4 = 32 bytes
 
     WrapInfo() {
         super(2);
@@ -153,6 +155,7 @@ final class WrapInfo extends GapList<WrapLine> {
         }
     }
 
+    @CheckForNull
     public String findIntegrityError(ParagraphView paragraphView) {
         String err = null;
         int lastOffset = paragraphView.getStartOffset();
@@ -231,7 +234,7 @@ final class WrapInfo extends GapList<WrapLine> {
         return "Invalid wrapLine["  + wrapLineIndex + "]:\n" + toString(pView); // NOI18N
     }
 
-    public String appendInfo(StringBuilder sb, ParagraphView paragraphView, int indent) { // Expected to not append append newline at end
+    public String appendInfo(StringBuilder sb, @NullAllowed ParagraphView paragraphView, int indent) { // Expected to not append append newline at end
         int wrapLineCount = size();
         int digitCount = ArrayUtilities.digitCount(wrapLineCount);
         for (int i = 0; i < wrapLineCount; i++) {
@@ -291,7 +294,7 @@ final class WrapInfo extends GapList<WrapLine> {
         return sb.toString();
     }
 
-    public String toString(ParagraphView paragraphView) {
+    public String toString(@NullAllowed ParagraphView paragraphView) {
         return appendInfo(new StringBuilder(200), paragraphView, 0);
     }
 

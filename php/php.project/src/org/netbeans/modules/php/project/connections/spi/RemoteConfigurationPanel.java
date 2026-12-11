@@ -21,6 +21,7 @@ package org.netbeans.modules.php.project.connections.spi;
 
 import javax.swing.JComponent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.project.connections.ConfigManager;
 
 /**
@@ -77,6 +78,7 @@ public interface RemoteConfigurationPanel {
      * @see #isValidConfiguration()
      * @see #getWarning()
      */
+    @CheckForNull
     String getError();
 
     /**
@@ -86,5 +88,6 @@ public interface RemoteConfigurationPanel {
      * @see #isValidConfiguration()
      * @see #getError()
      */
+    @CheckForNull
     String getWarning();
 }

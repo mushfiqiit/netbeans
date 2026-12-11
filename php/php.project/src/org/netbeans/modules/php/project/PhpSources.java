@@ -22,6 +22,7 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
@@ -52,7 +53,7 @@ public class PhpSources implements Sources, ChangeListener, PropertyChangeListen
     private final SourceRoots seleniumRoots;
 
     private boolean dirty;
-    private Sources delegate;
+    @NullAllowed private Sources delegate;
     private final ChangeSupport changeSupport = new ChangeSupport(this);
 
     public PhpSources(Project project, AntProjectHelper helper, PropertyEvaluator evaluator,

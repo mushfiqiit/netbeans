@@ -22,6 +22,7 @@ import java.net.URI;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * Change of project bookmarks.
@@ -62,6 +63,7 @@ public final class ProjectBookmarksChange {
         return released;
     }
 
+    @CheckForNull
     public FileBookmarksChange getFileBookmarksChange(URI relativeURI) {
         return fileBookmarksChanges.get(relativeURI);
     }

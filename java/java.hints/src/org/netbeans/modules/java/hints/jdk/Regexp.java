@@ -26,6 +26,7 @@ import com.sun.source.tree.MethodInvocationTree;
 import com.sun.source.tree.Tree;
 import com.sun.source.tree.Tree.Kind;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
@@ -52,6 +53,7 @@ import org.openide.util.NbBundle;
     "DESC_org.netbeans.modules.java.hints.jdk.Regexp=Warns about malformed regular expressions"})
 public class Regexp {
 
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(value = "java.util.regex.Pattern.compile($pattern)",
                 constraints = {

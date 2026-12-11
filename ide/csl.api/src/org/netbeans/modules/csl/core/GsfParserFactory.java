@@ -20,6 +20,7 @@
 package org.netbeans.modules.csl.core;
 
 import java.util.Collection;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.modules.parsing.api.Snapshot;
 import org.netbeans.modules.parsing.spi.Parser;
@@ -38,6 +39,7 @@ public final class GsfParserFactory extends ParserFactory {
         return new GsfParserFactory(mimeType);
     }
 
+    @CheckForNull
     public @Override Parser createParser(Collection<Snapshot> snapshots) {
         for(Snapshot s : snapshots) {
             MimePath p = MimePath.get(s.getMimeType());

@@ -34,6 +34,8 @@ import static org.netbeans.modules.java.nativeimage.debugger.displayer.Utils.fin
 import static org.netbeans.modules.java.nativeimage.debugger.displayer.Utils.getVarsByName;
 import static org.netbeans.modules.java.nativeimage.debugger.displayer.Utils.quoteJavaTypes;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.nativeimage.api.debug.EvaluateException;
 import org.netbeans.modules.nativeimage.api.debug.NIDebugger;
 import org.netbeans.modules.nativeimage.api.debug.NIFrame;
@@ -238,6 +240,7 @@ public final class JavaVariablesDisplayer implements VariableDisplayer {
         return children;
     }
 
+    @CheckForNull
     private static String getHash(NIVariable[] children) {
         for (NIVariable child : children) {
             if (HASH.equals(child.getName())) {
@@ -273,6 +276,7 @@ public final class JavaVariablesDisplayer implements VariableDisplayer {
         return name;
     }
 
+    @CheckForNull
     private String readArrayEE(NIVariable lengthVariable, int itemSize) {
         int length = Integer.parseInt(lengthVariable.getValue());
         String expressionPath = getExpressionPath(lengthVariable);
@@ -283,6 +287,7 @@ public final class JavaVariablesDisplayer implements VariableDisplayer {
         return null;
     }
 
+    @CheckForNull
     private String readArrayCE(String arrayPath, int length, int itemSize) {
         if (arrayPath != null && !arrayPath.isEmpty()) {
             String addressExpr = "&" + arrayPath;
@@ -366,9 +371,9 @@ public final class JavaVariablesDisplayer implements VariableDisplayer {
     private class StringVar extends AbstractVar {
 
         private final String type;
-        private final NIVariable[] children;
+        @NullAllowed private final NIVariable[] children;
 
-        StringVar(NIVariable var, String name, String path, String type, NIVariable[] children) {
+        StringVar(NIVariable var, String name, @NullAllowed String path, @NullAllowed String type, @NullAllowed NIVariable[] children) {
             super(var, name, path);
             this.type = type;
             this.children = children;
@@ -467,7 +472,7 @@ public final class JavaVariablesDisplayer implements VariableDisplayer {
             }
         }
 
-        private int parseCoder(NIVariable coderVar) {
+        private int parseCoder(@NullAllowed NIVariable coderVar) {
             int coder = -1;
             if (coderVar != null) {
                 String coderStr = coderVar.getValue();
@@ -706,7 +711,7 @@ public final class JavaVariablesDisplayer implements VariableDisplayer {
         private final int length;
         private final NIVariable array;
 
-        ArrayVar(NIVariable var, String name, String path, NIVariable lengthVariable, NIVariable array) {
+        ArrayVar(NIVariable var, String name, @NullAllowed String path, NIVariable lengthVariable, NIVariable array) {
             super(var, name, path);
             this.lengthVariable = lengthVariable;
             int arrayLength;
@@ -926,7 +931,7 @@ public final class JavaVariablesDisplayer implements VariableDisplayer {
 
         protected final NIVariable[] children;
 
-        ObjectVarEE(NIVariable var, String name, String path, NIVariable[] children) {
+        ObjectVarEE(NIVariable var, String name, @NullAllowed String path, NIVariable[] children) {
             super(var, name, path);
             if (children == null) {
                 throw new NullPointerException("Null children.");
@@ -993,9 +998,9 @@ public final class JavaVariablesDisplayer implements VariableDisplayer {
     private class ObjectVarCE extends ObjectVarEE {
 
         private final DynamicHub hub;
-        private NIVariable[] members;
+        @NullAllowed private NIVariable[] members;
 
-        ObjectVarCE(NIVariable var, String name, String path, NIVariable[] children, DynamicHub hub) {
+        ObjectVarCE(NIVariable var, String name, @NullAllowed String path, NIVariable[] children, DynamicHub hub) {
             super(var, name, path, children);
             this.hub = hub;
         }
@@ -1056,6 +1061,7 @@ public final class JavaVariablesDisplayer implements VariableDisplayer {
         return collected.toArray(new NIVariable[0]);
     }
 
+    @CheckForNull
     private NIVariable createInherited(NIVariable[] children) {
         if (children.length == 0) {
             return null;
@@ -1074,7 +1080,7 @@ public final class JavaVariablesDisplayer implements VariableDisplayer {
 
     private class Inherited extends AbstractVar {
 
-        private NIVariable[] members;
+        @NullAllowed private NIVariable[] members;
 
         @NbBundle.Messages({"# {0} - Name of class from which are the members inherited.", "LBL_Inherited=<Inherited from {0}>"})
         Inherited(NIVariable typeVar) {
@@ -1121,7 +1127,7 @@ public final class JavaVariablesDisplayer implements VariableDisplayer {
 
     private class Var extends AbstractVar {
 
-        Var(NIVariable var, String name, String path) {
+        Var(NIVariable var, String name, @NullAllowed String path) {
             super(var, name, path);
         }
 
@@ -1166,9 +1172,9 @@ public final class JavaVariablesDisplayer implements VariableDisplayer {
 
         protected final NIVariable var;
         protected final String varName;
-        protected final String varPath;
+        @NullAllowed protected final String varPath;
 
-        AbstractVar(NIVariable var, String varName, String varPath) {
+        AbstractVar(NIVariable var, String varName, @NullAllowed String varPath) {
             if (var == null) {
                 throw new NullPointerException("Null variable.");
             }

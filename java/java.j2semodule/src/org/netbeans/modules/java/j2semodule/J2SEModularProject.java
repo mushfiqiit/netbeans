@@ -28,6 +28,7 @@ import java.util.List;
 import java.util.concurrent.Callable;
 import java.util.logging.Logger;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
@@ -134,13 +135,13 @@ public final class J2SEModularProject implements Project {
     private final GeneratedFilesHelper genFilesHelper;
     private Lookup lookup;
     private final UpdateHelper updateHelper;
-    private SourceRoots sourceRoots;
-    private SourceRoots testRoots;
-    private ModuleRoots moduleRoots;
-    private ModuleRoots testModuleRoots;
+    @NullAllowed private SourceRoots sourceRoots;
+    @NullAllowed private SourceRoots testRoots;
+    @NullAllowed private ModuleRoots moduleRoots;
+    @NullAllowed private ModuleRoots testModuleRoots;
     private final MultiModuleClassPathProvider cpProvider;
     private final ClassPathModifier cpMod;
-    private MainClassUpdater mainClassUpdater;
+    @NullAllowed private MainClassUpdater mainClassUpdater;
     private AntBuildExtender buildExtender;
 
     /**
@@ -196,6 +197,7 @@ public final class J2SEModularProject implements Project {
                 return classPathProperty[0];
             }
 
+            @CheckForNull
             @Override
             public String getElementName(String classpathProperty) {
                 return null;
@@ -439,6 +441,7 @@ public final class J2SEModularProject implements Project {
         return this.testModuleRoots;
     }
 
+    @CheckForNull
     File getTestClassesDirectory() {
         String testClassesDir = evaluator().getProperty(ProjectProperties.BUILD_TEST_CLASSES_DIR);
         if (testClassesDir == null) {
@@ -449,7 +452,7 @@ public final class J2SEModularProject implements Project {
 
     // Currently unused (but see #47230):
     /** Store configured project name. */
-    public void setName(final String name) {
+    public void setName(@NullAllowed final String name) {
         ProjectManager.mutex().writeAccess(new Mutex.Action<Void>() {
             @Override
             public Void run() {

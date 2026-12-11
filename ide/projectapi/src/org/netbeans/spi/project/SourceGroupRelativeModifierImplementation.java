@@ -18,6 +18,7 @@
  */
 package org.netbeans.spi.project;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.SourceGroup;
 
 /**
@@ -48,5 +49,5 @@ public interface SourceGroupRelativeModifierImplementation {
      * @param projectPart identifies part of the project. The meaning depends on the "existingGroup"
      * @return modifier able to create folders, or {@code null}, if the specified project part does not exist
      */
-    public SourceGroupModifierImplementation    relativeTo(SourceGroup existingGroup, String... projectPart);
+    public SourceGroupModifierImplementation    relativeTo(@NullAllowed SourceGroup existingGroup, String... projectPart);
 }

@@ -29,6 +29,8 @@ import java.util.WeakHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.queries.FileBuiltQuery.Status;
 import org.netbeans.spi.queries.FileBuiltQueryImplementation;
 import org.openide.filesystems.FileObject;
@@ -53,6 +55,7 @@ final class CoSAwareFileBuiltQueryImpl implements FileBuiltQueryImplementation, 
         setCoSEnabledAndXor();
     }
 
+    @CheckForNull
     private synchronized StatusImpl readFromCache(FileObject file) {
         Reference<StatusImpl> r = file2Status.get(file);
         return r != null ? r.get() : null;
@@ -131,7 +134,7 @@ final class CoSAwareFileBuiltQueryImpl implements FileBuiltQueryImplementation, 
         }
 
         @Override
-        public void stateChanged(ChangeEvent e) {
+        public void stateChanged(@NullAllowed ChangeEvent e) {
             cs.fireChange();
         }
     }

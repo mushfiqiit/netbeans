@@ -28,6 +28,7 @@ import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.codehaus.plexus.component.configurator.expression.ExpressionEvaluationException;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
@@ -75,9 +76,9 @@ public class TestOutputListenerProvider implements OutputProcessor {
     private static final Logger LOG = Logger.getLogger(TestOutputListenerProvider.class.getName());
 
     
-    String outputDir;
+    @NullAllowed String outputDir;
     String runningTestClass;
-    private String delayedLine;
+    @NullAllowed private String delayedLine;
     
     /** Creates a new instance of TestOutputListenerProvider */
     public TestOutputListenerProvider() {
@@ -176,10 +177,10 @@ public class TestOutputListenerProvider implements OutputProcessor {
     
     private static class TestOutputListener implements OutputListener {
         private final String testname;
-        private final String outputDir;
+        @NullAllowed private final String outputDir;
         private final Pattern testNamePattern = Pattern.compile(".*\\((.*)\\).*<<< (?:FAILURE)?(?:ERROR)?!\\s*"); //NOI18N
         
-        public TestOutputListener(String test, String outDir) {
+        public TestOutputListener(String test, @NullAllowed String outDir) {
             testname = test;
             outputDir = outDir;
         }

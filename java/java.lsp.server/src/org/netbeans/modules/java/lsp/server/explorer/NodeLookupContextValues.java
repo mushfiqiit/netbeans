@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.java.lsp.server.explorer;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.java.lsp.server.explorer.api.TreeDataListener;
 import org.netbeans.modules.java.lsp.server.explorer.api.TreeItemData;
 import org.netbeans.modules.java.lsp.server.explorer.api.TreeDataProvider;
@@ -204,6 +205,7 @@ public class NodeLookupContextValues implements TreeDataProvider {
         return new NodeLookupContextValues(tokens, prefixes, watch);
     }
 
+    @CheckForNull
     @Override
     public TreeItemData createDecorations(Node n, boolean expanded) {
         String[] tokens = findContextValues(n);

@@ -38,7 +38,7 @@ public abstract class AbstractPathArchive implements Archive {
     protected final Path root;
     protected final String rootURI;
     protected final char separator;
-    private volatile Boolean multiRelease;
+    @NullAllowed private volatile Boolean multiRelease;
 
     protected AbstractPathArchive(
             @NonNull final Path root,

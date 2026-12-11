@@ -56,6 +56,8 @@ import javax.swing.event.TreeSelectionListener;
 import javax.swing.tree.DefaultMutableTreeNode;
 import javax.swing.tree.DefaultTreeModel;
 import javax.swing.tree.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.hints.providers.spi.HintMetadata;
 import org.netbeans.modules.java.hints.providers.spi.HintMetadata.Options;
 import org.netbeans.modules.java.hints.spiimpl.options.DepScanningSettings.DependencyTracking;
@@ -77,7 +79,7 @@ import org.openide.util.NbBundle;
 public class HintsPanelLogic implements MouseListener, KeyListener, TreeSelectionListener, ChangeListener, ActionListener, ItemListener {
 
     private Map<HintMetadata,ModifiedPreferences> changes = new HashMap<HintMetadata, ModifiedPreferences>();
-    private DependencyTracking depScn = null;
+    @NullAllowed private DependencyTracking depScn = null;
     
     private static final Map<Severity,Integer> severity2index;
     private static final Map<Integer,Severity> index2Severity;
@@ -123,7 +125,7 @@ public class HintsPanelLogic implements MouseListener, KeyListener, TreeSelectio
     private JComboBox configCombo;
 //    private String currentProfileId = HintsSettings.getCurrentProfileId();
     private JButton editScript;
-    private HintsSettings originalSettings;
+    @NullAllowed private HintsSettings originalSettings;
             WritableSettings writableSettings;
     private boolean direct;
     
@@ -140,7 +142,7 @@ public class HintsPanelLogic implements MouseListener, KeyListener, TreeSelectio
     void connect( final JTree errorTree, DefaultTreeModel errorTreeModel, JLabel severityLabel, JComboBox severityComboBox,
                   JCheckBox tasklistCheckBox, JPanel customizerPanel,
                   JEditorPane descriptionTextArea, final JComboBox configCombo, JButton editScript,
-                  HintsSettings settings, boolean direct) {
+                  @NullAllowed HintsSettings settings, boolean direct) {
         
         this.errorTree = errorTree;
         this.errorTreeModel = errorTreeModel;
@@ -192,7 +194,7 @@ public class HintsPanelLogic implements MouseListener, KeyListener, TreeSelectio
 //        return currentProfileId;
 //    }
 
-    synchronized void setOverlayPreferences(HintsSettings settings, boolean direct) {
+    synchronized void setOverlayPreferences(@NullAllowed HintsSettings settings, boolean direct) {
         applyChanges();
         this.originalSettings = settings != null ? settings : HintsSettings.getGlobalSettings();
         this.writableSettings = new WritableSettings(originalSettings, direct);
@@ -200,6 +202,7 @@ public class HintsPanelLogic implements MouseListener, KeyListener, TreeSelectio
         errorTree.repaint();
     }
     
+    @CheckForNull
     synchronized HintsSettings getOverlayPreferences() {
         return originalSettings;
     }
@@ -238,6 +241,7 @@ public class HintsPanelLogic implements MouseListener, KeyListener, TreeSelectio
         return depScn != null ? depScn : DepScanningSettings.getDependencyTracking();
     }
 
+    @CheckForNull
     static Object getUserObject( TreePath path ) {
         if( path == null )
             return null;
@@ -331,7 +335,7 @@ public class HintsPanelLogic implements MouseListener, KeyListener, TreeSelectio
     private boolean ignoreControlChanges;
     
     @Override
-    public void valueChanged(TreeSelectionEvent ex) {            
+    public void valueChanged(@NullAllowed TreeSelectionEvent ex) {            
         Object o = getUserObject(errorTree.getSelectionPath());
         
         editScript.setEnabled(false);
@@ -440,11 +444,11 @@ public class HintsPanelLogic implements MouseListener, KeyListener, TreeSelectio
    
     // Private methods ---------------------------------------------------------
 
-    private String wrapDescription( String description, HintMetadata hint ) {
+    private String wrapDescription( String description, @NullAllowed HintMetadata hint ) {
         return new StringBuffer( DESCRIPTION_HEADER ).append(description).append(getQueryWarning(hint)).append(DESCRIPTION_FOOTER).toString();        
     }
     
-    public static String getQueryWarning(HintMetadata hint) {
+    public static String getQueryWarning(@NullAllowed HintMetadata hint) {
         if (hint==null || !hint.options.contains(Options.QUERY)) {
             return "";
         }
@@ -603,6 +607,7 @@ public class HintsPanelLogic implements MouseListener, KeyListener, TreeSelectio
 
         }
         
+        @CheckForNull
         public String getSavedValue(String key) {
             return mapSaved.get(key);
         }
@@ -616,6 +621,7 @@ public class HintsPanelLogic implements MouseListener, KeyListener, TreeSelectio
             }
         }
 
+        @CheckForNull
         @Override
         protected String getSpi(String key) {
             return (String)map.get(key);                    
@@ -812,9 +818,9 @@ public class HintsPanelLogic implements MouseListener, KeyListener, TreeSelectio
         }
 
         private static final class ModifiedHint {
-            private Boolean enabledOverride;
-            private Severity severityOverride;
-            private ModifiedPreferences preferencesOverride;
+            @NullAllowed private Boolean enabledOverride;
+            @NullAllowed private Severity severityOverride;
+            @NullAllowed private ModifiedPreferences preferencesOverride;
         }
     }
 

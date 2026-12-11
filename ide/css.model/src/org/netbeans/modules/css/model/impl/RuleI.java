@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.css.model.impl;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.css.lib.api.Node;
 import org.netbeans.modules.css.model.api.Declarations;
 import org.netbeans.modules.css.model.api.Element;
@@ -65,6 +66,7 @@ public class RuleI extends ModelElement implements Rule {
         initChildrenElements();
     }
 
+    @CheckForNull
     @Override
     protected String getCustomElementID() {
         SelectorsGroup sGroup = getSelectorsGroup();

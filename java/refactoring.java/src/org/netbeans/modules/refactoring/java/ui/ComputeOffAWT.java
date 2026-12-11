@@ -21,6 +21,8 @@ package org.netbeans.modules.refactoring.java.ui;
 
 import java.io.IOException;
 import java.util.concurrent.atomic.AtomicBoolean;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.JavaSource;
@@ -35,6 +37,7 @@ import org.openide.util.Exceptions;
  */
 public class ComputeOffAWT {
 
+    @CheckForNull
     public static <T> T computeOffAWT(Worker<T> w, String featureName, final JavaSource source, Phase phase) {
         AtomicBoolean cancel = new AtomicBoolean();
         Compute<T> c = new Compute(cancel, source, phase, w);
@@ -50,7 +53,7 @@ public class ComputeOffAWT {
         private final JavaSource source;
         private final Phase phase;
         private final Worker<T> worker;
-        private       T result;
+        @NullAllowed private       T result;
 
         public Compute(AtomicBoolean cancel, JavaSource source, Phase phase, Worker<T> worker) {
             this.cancel = cancel;
@@ -85,6 +88,7 @@ public class ComputeOffAWT {
     }
     
     public static interface Worker<T> {
+        @CheckForNull
         T process(CompilationInfo info);
     }
 

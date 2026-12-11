@@ -25,6 +25,7 @@ import java.util.List;
 import javax.lang.model.element.AnnotationMirror;
 import javax.lang.model.element.AnnotationValue;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.j2ee.metadata.model.api.support.annotation.AnnotationModelHelper;
 import org.netbeans.modules.j2ee.metadata.model.api.support.annotation.parser.AnnotationParser;
 import org.netbeans.modules.j2ee.metadata.model.api.support.annotation.parser.ArrayValueHandler;
@@ -35,7 +36,7 @@ public class JoinTableImpl implements JoinTable {
 
     private final ParseResult parseResult;
 
-    public JoinTableImpl(final AnnotationModelHelper helper, AnnotationMirror annotation) {
+    public JoinTableImpl(final AnnotationModelHelper helper, @NullAllowed AnnotationMirror annotation) {
         AnnotationParser parser = AnnotationParser.create(helper);
         ArrayValueHandler joinColumnHandler = new ArrayValueHandler() {
             public Object handleArray(List<AnnotationValue> arrayMembers) {

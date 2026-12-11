@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.php.phing.options;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.executable.PhpExecutableValidator;
 import org.netbeans.modules.web.common.api.ValidationResult;
 import org.openide.util.NbBundle;
@@ -38,7 +39,7 @@ public final class PhingOptionsValidator {
     }
 
     @NbBundle.Messages("PhingOptionsValidator.phing.name=Phing")
-    public PhingOptionsValidator validatePhing(String phing) {
+    public PhingOptionsValidator validatePhing(@NullAllowed String phing) {
         String warning = PhpExecutableValidator.validateCommand(phing, Bundle.PhingOptionsValidator_phing_name());
         if (warning != null) {
             result.addWarning(new ValidationResult.Message(PHING_PATH, warning));

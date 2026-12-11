@@ -23,6 +23,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.Hint;
 import org.netbeans.modules.csl.api.HintFix;
 import org.netbeans.modules.csl.api.OffsetRange;
@@ -114,7 +115,7 @@ public class IncorrectStaticContextHintError extends HintErrorRule {
 
         private boolean isInTypeDeclaration = false;
         private boolean isInStaticMethod = false;
-        private ASTNode firstStaticClosure = null;
+        @NullAllowed private ASTNode firstStaticClosure = null;
         private final ArrayDeque<ASTNode> firstStaticClosureStack = new ArrayDeque<>();
         private final ArrayDeque<Boolean> isInStaticMethodStack = new ArrayDeque<>();
         private final Set<Variable> thisVariableInStaticContext = new HashSet<>();

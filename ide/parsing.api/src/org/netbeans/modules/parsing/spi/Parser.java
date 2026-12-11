@@ -20,6 +20,7 @@
 package org.netbeans.modules.parsing.spi;
 
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.api.ParserManager;
@@ -69,6 +70,7 @@ public abstract class Parser {
      * @param task              A task asking for parsing result.
      * @return                  Result of parsing or null.
      */
+    @CheckForNull
     public abstract Result getResult (
         Task                    task
     ) throws ParseException;

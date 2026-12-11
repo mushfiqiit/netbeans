@@ -22,6 +22,7 @@ import java.util.Collection;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.regex.Matcher;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.ElementKind;
 import org.netbeans.modules.csl.spi.GsfUtilities;
 import org.netbeans.modules.css.editor.Css3Utils;
@@ -63,11 +64,13 @@ public class CssWhereUsedQueryPlugin implements RefactoringPlugin {
         this.refactoring = refactoring;
     }
 
+    @CheckForNull
     @Override
     public Problem preCheck() {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Problem prepare(final RefactoringElementsBag elements) {
         if (cancelled) {
@@ -231,11 +234,13 @@ public class CssWhereUsedQueryPlugin implements RefactoringPlugin {
         }
     }
 
+    @CheckForNull
     @Override
     public Problem fastCheckParameters() {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         return null;

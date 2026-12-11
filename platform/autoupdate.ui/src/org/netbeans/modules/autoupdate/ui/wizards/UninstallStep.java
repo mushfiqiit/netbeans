@@ -29,6 +29,7 @@ import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.api.progress.ProgressHandleFactory;
 import org.openide.WizardDescriptor;
@@ -49,7 +50,7 @@ public class UninstallStep implements WizardDescriptor.FinishablePanel<WizardDes
     private PanelBodyContainer component;
     private UninstallUnitWizardModel model = null;
     private WizardDescriptor wd = null;
-    private Restarter restarter = null;
+    @NullAllowed private Restarter restarter = null;
     private final List<ChangeListener> listeners = new ArrayList<ChangeListener> ();
     
     private boolean wasStored = false;

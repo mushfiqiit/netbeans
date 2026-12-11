@@ -37,6 +37,8 @@ import javax.swing.text.Element;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.Segment;
 import javax.swing.text.View;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.editor.settings.FontColorNames;
 import org.netbeans.editor.Analyzer;
@@ -66,7 +68,7 @@ public final class DrawEngine {
     private static final Logger LOG = Logger.getLogger(DrawEngine.class.getName());
     
     /** Only one instance of draw-engine */
-    private static DrawEngine drawEngine;
+    @NullAllowed private static DrawEngine drawEngine;
     
     private static final char[] SPACE = new char[] { ' ' };
 
@@ -1069,7 +1071,7 @@ public final class DrawEngine {
      * 
      * @throws javax.swing.text.BadLocationException 
      */
-    public final void draw(View view, DrawGraphics drawGraphics, EditorUI editorUI, int startOffset, int endOffset,
+    public final void draw(@NullAllowed View view, DrawGraphics drawGraphics, EditorUI editorUI, int startOffset, int endOffset,
               int startX, int startY, int targetOffset) throws BadLocationException
     {
         if (LOG.isLoggable(Level.FINE)) {
@@ -1084,7 +1086,7 @@ public final class DrawEngine {
         }
     }
     
-    private final void drawInternal(View view, DrawGraphics drawGraphics, EditorUI editorUI, int startOffset, int endOffset,
+    private final void drawInternal(@NullAllowed View view, DrawGraphics drawGraphics, EditorUI editorUI, int startOffset, int endOffset,
               int startX, int startY, int targetOffset) throws BadLocationException
     {
         assert drawGraphics != null : "The parameter 'drawGraphics' is null."; //NOI18N
@@ -1202,18 +1204,18 @@ public final class DrawEngine {
         Color backColor;
 
         /** Current background color. */
-        Color underlineColor;
+        @NullAllowed Color underlineColor;
 
         /** Current background color. */
-        Color waveUnderlineColor;
+        @NullAllowed Color waveUnderlineColor;
 
         /** Color of the strike-through line or null. */
-        Color strikeThroughColor;
+        @NullAllowed Color strikeThroughColor;
 
-        Color topBorderLineColor;
-        Color rightBorderLineColor;
-        Color bottomBorderLineColor;
-        Color leftBorderLineColor;
+        @NullAllowed Color topBorderLineColor;
+        @NullAllowed Color rightBorderLineColor;
+        @NullAllowed Color bottomBorderLineColor;
+        @NullAllowed Color leftBorderLineColor;
         
         /** Current font. */
         Font font;
@@ -1265,13 +1267,13 @@ public final class DrawEngine {
         int targetOffset;
 
         /** Text of the document being used by drawing. */
-        Segment text;
+        @NullAllowed Segment text;
 
         /** Char array in the text segment. */
         char[] textArray;
 
         /** View being painted */
-        View view;
+        @NullAllowed View view;
 
         /** Component being painted */
         JTextComponent component;
@@ -1330,10 +1332,10 @@ public final class DrawEngine {
 
         int lineNumberWidth;
         int lineNumberDigitWidth;
-        Insets lineNumberMargin;
+        @NullAllowed Insets lineNumberMargin;
 
         /** Graphics object. It can be null when not drawing to the component. */
-        Graphics graphics;
+        @NullAllowed Graphics graphics;
 
         /** Whether line-numbers are visible and allowed by the draw-graphics. */
         boolean lineNumbering;
@@ -1376,7 +1378,7 @@ public final class DrawEngine {
         int drawMarkIndex;
 
         /** Current draw-mark */
-        DrawMark drawMark;
+        @NullAllowed DrawMark drawMark;
 
         /** Position of the current draw-mark */
         int drawMarkOffset;
@@ -1406,7 +1408,7 @@ public final class DrawEngine {
         int textLeftMarginWidth;
 
         boolean textLimitLineVisible;
-        Color textLimitLineColor;
+        @NullAllowed Color textLimitLineColor;
         int textLimitWidth;
         
         public Color getForeColor() {
@@ -1425,6 +1427,7 @@ public final class DrawEngine {
             this.backColor = backColor;
         }
 
+        @CheckForNull
         public Color getUnderlineColor() {
             return underlineColor;
         }
@@ -1433,6 +1436,7 @@ public final class DrawEngine {
             this.underlineColor = underlineColor;
         }
 
+        @CheckForNull
         public Color getWaveUnderlineColor() {
             return waveUnderlineColor;
         }
@@ -1441,6 +1445,7 @@ public final class DrawEngine {
             this.waveUnderlineColor = waveUnderlineColor;
         }
 
+        @CheckForNull
         public Color getStrikeThroughColor() {
             return strikeThroughColor;
         }
@@ -1449,6 +1454,7 @@ public final class DrawEngine {
             this.strikeThroughColor = strikeThroughColor;
         }
 
+        @CheckForNull
         public Color getTopBorderLineColor() {
             return topBorderLineColor;
         }
@@ -1457,6 +1463,7 @@ public final class DrawEngine {
             this.topBorderLineColor = topBorderLineColor;
         }
 
+        @CheckForNull
         public Color getRightBorderLineColor() {
             return rightBorderLineColor;
         }
@@ -1465,6 +1472,7 @@ public final class DrawEngine {
             this.rightBorderLineColor = rightBorderLineColor;
         }
 
+        @CheckForNull
         public Color getBottomBorderLineColor() {
             return bottomBorderLineColor;
         }
@@ -1473,6 +1481,7 @@ public final class DrawEngine {
             this.bottomBorderLineColor = bottomBorderLineColor;
         }
 
+        @CheckForNull
         public Color getLeftBorderLineColor() {
             return leftBorderLineColor;
         }
@@ -1517,10 +1526,12 @@ public final class DrawEngine {
             return bufferStartOffset;
         }
 
+        @CheckForNull
         public TokenID getTokenID() {
             return null; // XXX: return tokenID;
         }
 
+        @CheckForNull
         public TokenContextPath getTokenContextPath() {
             return null; // XXX: return tokenContextPath;
         }

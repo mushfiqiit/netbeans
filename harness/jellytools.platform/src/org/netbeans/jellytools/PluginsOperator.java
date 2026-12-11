@@ -22,6 +22,7 @@ import java.awt.Component;
 import java.awt.Container;
 import java.io.File;
 import javax.swing.JRadioButton;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.jellytools.actions.ActionNoBlock;
 import org.netbeans.jemmy.ComponentChooser;
 import org.netbeans.jemmy.JemmyException;
@@ -70,7 +71,7 @@ public class PluginsOperator extends NbDialogOperator {
     private static final String AVAILABLE_PLUGINS_LABEL = Bundle.getStringTrimmed(
             "org.netbeans.modules.autoupdate.ui.Bundle",
             "PluginManagerUI_UnitTab_Available_Title");
-    private JTabbedPaneOperator _tabbedPane;
+    @NullAllowed private JTabbedPaneOperator _tabbedPane;
 
     /** Waits for Plugins dialog and waits until initial refresh is finished. */
     public PluginsOperator() {

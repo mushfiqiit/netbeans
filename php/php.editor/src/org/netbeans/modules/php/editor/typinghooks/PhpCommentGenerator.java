@@ -28,6 +28,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
 import javax.swing.text.BadLocationException;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.BaseDocument;
 import org.netbeans.modules.csl.spi.ParserResult;
 import org.netbeans.modules.editor.indent.api.IndentUtils;
@@ -127,7 +128,7 @@ public final class PhpCommentGenerator {
         }
     }
 
-    private static void generateDocEntry(BaseDocument doc, StringBuilder toAdd, String text, int indent, String name, String type) {
+    private static void generateDocEntry(BaseDocument doc, StringBuilder toAdd, String text, int indent, @NullAllowed String name, String type) {
         toAdd.append("\n");
         toAdd.append(IndentUtils.createIndentString(doc, indent));
 
@@ -221,8 +222,8 @@ public final class PhpCommentGenerator {
         final Set<VariableName> declaredVariables = new HashSet<>();
         private boolean hasReturn;
         private final FunctionDeclaration decl;
-        private final FunctionScope fnc;
-        private Collection<? extends UseScope> declaredUses;
+        @NullAllowed private final FunctionScope fnc;
+        @NullAllowed private Collection<? extends UseScope> declaredUses;
 
         public ScannerImpl(ParserResult info, FunctionDeclaration decl) {
             if (info instanceof PHPParseResult) {
@@ -271,7 +272,7 @@ public final class PhpCommentGenerator {
 
 
         @Override
-        public void scan(ASTNode node) {
+        public void scan(@NullAllowed ASTNode node) {
             if (fnc != null) {
                 super.scan(node);
             }
@@ -489,7 +490,7 @@ public final class PhpCommentGenerator {
                                 DefaultVisitor visitor = new DefaultVisitor() {
 
                                     @Override
-                                    public void scan(ASTNode node) {
+                                    public void scan(@NullAllowed ASTNode node) {
                                         if (node != null) {
                                             Comment c = Utils.getCommentForNode(Utils.getRoot(parserResult), node);
 

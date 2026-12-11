@@ -22,6 +22,7 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashSet;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.visual.spi.CssStylesPanelProvider;
 import org.openide.filesystems.FileObject;
 import org.openide.util.Lookup;
@@ -77,7 +78,7 @@ public class DocumentViewPanelProvider implements CssStylesPanelProvider {
     }
 
     @Override
-    public boolean providesContentFor(FileObject file) {
+    public boolean providesContentFor(@NullAllowed FileObject file) {
         return (file != null) && MIME_TYPES.contains(file.getMIMEType());
     }
     

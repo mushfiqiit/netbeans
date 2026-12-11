@@ -21,6 +21,7 @@ package org.netbeans.modules.jshell.project;
 import java.io.IOException;
 import java.util.Collection;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.modules.jshell.env.JShellEnvironment;
@@ -150,6 +151,7 @@ public class LaunchedProjectOpener implements ShellLaunchListener {
         return INSTANCE;
     }
     
+    @CheckForNull
     public ShellAgent getProjectAgent(JShellEnvironment env) {
         if (!(env instanceof ProjectShellEnv)) {
             return null;

@@ -27,6 +27,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.Icon;
 import javax.swing.UIManager;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.modules.maven.api.FileUtilities;
 import org.netbeans.modules.maven.embedder.EmbedderFactory;
@@ -115,7 +116,7 @@ public class NodeUtils {
         }
         return ro;
     }
-    private static Reference<LocalFileSystem> repoFS;
+    @NullAllowed private static Reference<LocalFileSystem> repoFS;
 
     
     /**

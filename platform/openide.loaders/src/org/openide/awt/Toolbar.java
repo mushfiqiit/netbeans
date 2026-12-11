@@ -19,6 +19,8 @@
 
 package org.openide.awt;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.openide.loaders.AWTTask;
 import java.awt.Component;
 import java.awt.Insets;
@@ -72,7 +74,7 @@ public class Toolbar extends ToolbarWithOverflow /*implemented by patchsuperclas
     /** Used for lazy creation of Folder and DisplayName */
     private DataFolder backingFolder;
     /* FolderInstance that will track all the changes in backingFolder */
-    private Folder processor;
+    @NullAllowed private Folder processor;
 
     //needed to turn off the painting of toolbar button borders on ocean
     private static final boolean isMetalLaF =
@@ -119,7 +121,7 @@ public class Toolbar extends ToolbarWithOverflow /*implemented by patchsuperclas
         this (name, name, f);
     }
 
-    private JButton label;
+    @NullAllowed private JButton label;
     Toolbar(DataFolder folder) {
         super();
         backingFolder = folder;
@@ -139,6 +141,7 @@ public class Toolbar extends ToolbarWithOverflow /*implemented by patchsuperclas
     }
 
     /** Start tracking content of the underlaying folder if not doing so yet */
+    @CheckForNull
     final Folder waitFinished() {
         // check for too early call (from constructor and UI.setUp...)
         if (backingFolder == null) return null;
@@ -365,6 +368,7 @@ public class Toolbar extends ToolbarWithOverflow /*implemented by patchsuperclas
          * @param cookie an <code>InstanceCookie</code> to test
          * @return true if the cookie can provide accepted instances
          */
+        @CheckForNull
         @Override
         protected InstanceCookie acceptCookie (InstanceCookie cookie)
             throws IOException, ClassNotFoundException {
@@ -397,6 +401,7 @@ public class Toolbar extends ToolbarWithOverflow /*implemented by patchsuperclas
          * @param df a <code>DataFolder</code> to create the cookie for
          * @return a <code>Toolbar.Folder</code> for the specified folder
          */
+        @CheckForNull
         @Override
         protected InstanceCookie acceptFolder(DataFolder df) {
             return null; // PENDING new Toolbar.Folder(df);
@@ -494,12 +499,13 @@ public class Toolbar extends ToolbarWithOverflow /*implemented by patchsuperclas
         
     } // end of inner class Folder
 
-    private static Action emptyAction;
+    @NullAllowed private static Action emptyAction;
     
     private static void acceleratorBindingsWarmUp() {
         if( null == emptyAction ) {
             emptyAction = new Action() {
 
+                @CheckForNull
                 @Override
                 public Object getValue(String key) {
                     return null;
@@ -613,7 +619,7 @@ public class Toolbar extends ToolbarWithOverflow /*implemented by patchsuperclas
      * A button that provides a default icon when no text and no custom icon have been set.
      */
     private static class DefaultIconButton extends JButton {
-        private Icon unknownIcon;
+        @NullAllowed private Icon unknownIcon;
 
         @Override
         public Icon getIcon() {
@@ -632,7 +638,7 @@ public class Toolbar extends ToolbarWithOverflow /*implemented by patchsuperclas
      * A button that provides a default icon when no text and no custom icon have been set.
      */
     private static class DefaultIconToggleButton extends JToggleButton {
-        private Icon unknownIcon;
+        @NullAllowed private Icon unknownIcon;
 
         @Override
         public Icon getIcon() {

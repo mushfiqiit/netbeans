@@ -40,6 +40,7 @@ import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.parsers.SAXParserFactory;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.BaseDocument;
 import org.netbeans.modules.editor.indent.api.Reformat;
 import org.openide.DialogDisplayer;
@@ -224,7 +225,7 @@ public final class FileUtils {
      */
     @NbBundle.Messages("FileUtils.validateFile.file=File")
     @CheckForNull
-    public static String validateFile(String filePath, boolean writable) {
+    public static String validateFile(@NullAllowed String filePath, boolean writable) {
         return validateFile(Bundle.FileUtils_validateFile_file(), filePath, writable);
     }
 
@@ -252,7 +253,7 @@ public final class FileUtils {
         "FileUtils.validateFile.notWritable={0} is not writable."
     })
     @CheckForNull
-    public static String validateFile(String source, String filePath, boolean writable) {
+    public static String validateFile(String source, @NullAllowed String filePath, boolean writable) {
         if (!StringUtils.hasText(filePath)) {
             return Bundle.FileUtils_validateFile_missing(source);
         }
@@ -283,7 +284,7 @@ public final class FileUtils {
      */
     @NbBundle.Messages("FileUtils.validateDirectory.directory=Directory")
     @CheckForNull
-    public static String validateDirectory(String dirPath, boolean writable) {
+    public static String validateDirectory(@NullAllowed String dirPath, boolean writable) {
         return validateDirectory(Bundle.FileUtils_validateDirectory_directory(), dirPath, writable);
     }
 
@@ -311,7 +312,7 @@ public final class FileUtils {
         "FileUtils.validateDirectory.notWritable={0} is not writable."
     })
     @CheckForNull
-    public static String validateDirectory(String source, String dirPath, boolean writable) {
+    public static String validateDirectory(String source, @NullAllowed String dirPath, boolean writable) {
         if (!StringUtils.hasText(dirPath)) {
             return Bundle.FileUtils_validateDirectory_missing(source);
         }

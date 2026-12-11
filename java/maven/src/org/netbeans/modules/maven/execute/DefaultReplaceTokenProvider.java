@@ -102,6 +102,7 @@ public class DefaultReplaceTokenProvider implements ReplaceTokenProvider, Action
         return files.toArray(new FileObject[0]);
     }
 
+    @CheckForNull
     private static NestedClass extractNestedClassFromLookup(Lookup lookup) {
         NestedClass nestedClass = lookup.lookup(NestedClass.class);
         if (nestedClass != null) {
@@ -272,6 +273,7 @@ public class DefaultReplaceTokenProvider implements ReplaceTokenProvider, Action
         return replaceMap;
     }
     
+    @CheckForNull
     private List<Project> extractProjectsFromLookup(Lookup lookup) {
         ContainedProjectFilter projectFilter = lookup.lookup(ContainedProjectFilter.class);
         return projectFilter == null ? null : projectFilter.getProjectsToProcess();
@@ -400,6 +402,7 @@ public class DefaultReplaceTokenProvider implements ReplaceTokenProvider, Action
         return false;
     }
     
+    @CheckForNull
     @Override public String convert(String action, Lookup lookup) {
         if (SingleMethod.COMMAND_DEBUG_SINGLE_METHOD.equals(action)) {
             if (isIntegrationTestTarget(lookup)) {

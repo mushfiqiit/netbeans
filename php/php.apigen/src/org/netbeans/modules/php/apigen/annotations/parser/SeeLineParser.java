@@ -22,6 +22,7 @@ import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.php.api.util.StringUtils;
 import org.netbeans.modules.php.spi.annotation.AnnotationLineParser;
@@ -38,6 +39,7 @@ class SeeLineParser implements AnnotationLineParser {
     private static final String DELIMITER = " ";
     private static final char SCOPE_OPERATOR_PART = ':';
 
+    @CheckForNull
     @Override
     public AnnotationParsedLine parse(final String line) {
         AnnotationParsedLine result = null;

@@ -20,6 +20,7 @@ package org.netbeans.modules.php.dbgp.packets;
 
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * @author ads
@@ -29,7 +30,7 @@ public class PropertyGetCommand extends PropertyCommand {
     private static final String KEY_ARG = "-k "; // NOI18N
     private final PropertyChangeSupport changeSupport;
     static final String PROPERTY_GET = "property_get"; // NOI18N
-    private String myKey;
+    @NullAllowed private String myKey;
 
     public PropertyGetCommand(String transactionId) {
         this(PROPERTY_GET, transactionId);

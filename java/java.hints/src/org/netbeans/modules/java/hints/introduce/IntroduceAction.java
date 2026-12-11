@@ -37,6 +37,8 @@ import javax.swing.JMenuItem;
 import javax.swing.SwingUtilities;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.lexer.JavaTokenId;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.CompilationInfo;
@@ -109,6 +111,7 @@ public final class IntroduceAction extends HintAction {
         }
     }
     
+    @CheckForNull
     private String doPerformAction(final JavaSource js, JTextComponent pane, final int[] span) {
         final List<Candidate> candidates = new ArrayList<Candidate>();
         final AtomicBoolean cancel = new AtomicBoolean();
@@ -226,12 +229,12 @@ public final class IntroduceAction extends HintAction {
     }
 
     static final class Candidate {
-        final String displayName;
+        @NullAllowed final String displayName;
         final int start;
         final int end;
         final Fix fix;
 
-        Candidate(String displayName, int start, int end, Fix fix) {
+        Candidate(@NullAllowed String displayName, int start, int end, Fix fix) {
             this.displayName = displayName;
             this.start = start;
             this.end = end;

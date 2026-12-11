@@ -42,6 +42,7 @@ import javax.swing.text.JTextComponent;
 import javax.swing.text.Keymap;
 import javax.swing.text.html.HTMLDocument;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ui.ElementJavadoc;
 
 import org.netbeans.editor.*;
@@ -84,8 +85,8 @@ public class DocumentationScrollPane extends JScrollPane {
     private List<ElementJavadoc> history = new ArrayList<ElementJavadoc>(5);
     private int currentHistoryIndex = -1;
     //@GuardedBy("this")
-    protected ElementJavadoc currentDocumentation = null;
-    private Reference<FileObject> currentFile;
+    @NullAllowed protected ElementJavadoc currentDocumentation = null;
+    @NullAllowed private Reference<FileObject> currentFile;
     //@GuardedBy("this")
     private RequestProcessor.Task task;    
     
@@ -111,21 +112,21 @@ public class DocumentationScrollPane extends JScrollPane {
     }
     
     void setData(
-        final FileObject owner,
-        final ElementJavadoc doc) {
+        @NullAllowed final FileObject owner,
+        @NullAllowed final ElementJavadoc doc) {
         assert SwingUtilities.isEventDispatchThread();
         currentFile = owner == null ? null : new WeakReference<FileObject>(owner);
         setData(doc, true);
     }
 
-    void clearContent(final FileObject owner) {
+    void clearContent(@NullAllowed final FileObject owner) {
         assert SwingUtilities.isEventDispatchThread();
         if (owner != null && currentFile != null && owner.equals(currentFile.get())) {
             setData(null, true);
         }
     }
     
-    private void setData(ElementJavadoc doc, boolean clearHistory) {
+    private void setData(@NullAllowed ElementJavadoc doc, boolean clearHistory) {
         if ( doc == null || clearHistory ) {
             history = new ArrayList<ElementJavadoc>(5);
         }
@@ -213,7 +214,7 @@ public class DocumentationScrollPane extends JScrollPane {
         installKeybindings(view);
     }
     
-    private synchronized void setDocumentation(final ElementJavadoc doc) {
+    private synchronized void setDocumentation(@NullAllowed final ElementJavadoc doc) {
         currentDocumentation = doc;
         if( null != doc ) {
             if (task != null) {

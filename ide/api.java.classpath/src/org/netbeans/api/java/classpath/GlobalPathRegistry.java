@@ -39,7 +39,9 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.queries.SourceForBinaryQuery;
 import org.netbeans.modules.java.classpath.SPIAccessor;
 import org.netbeans.spi.java.classpath.ClassPathImplementation;
@@ -134,7 +136,7 @@ public final class GlobalPathRegistry {
     private final GlobalPathRegistryImplementation spi;
     private int resetCount;
     private final List<GlobalPathRegistryListener> listeners = new ArrayList<GlobalPathRegistryListener>();
-    private Set<FileObject> sourceRoots = null;
+    @NullAllowed private Set<FileObject> sourceRoots = null;
     private Set<SourceForBinaryQuery.Result> results = new HashSet<SourceForBinaryQuery.Result>();
     
     
@@ -356,6 +358,7 @@ public final class GlobalPathRegistry {
      * @param resource a resource path, e.g. <code>somepkg/Foo.java</code>
      * @return some file found with that path, or null
      */
+    @CheckForNull
     public FileObject findResource(String resource) {
         for (ClassPath cp : getPaths(ClassPath.SOURCE)) {
             FileObject f = cp.findResource(resource);

@@ -37,6 +37,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.db.explorer.ConnectionManager;
 import org.netbeans.api.db.explorer.DatabaseConnection;
 import org.netbeans.api.db.explorer.DatabaseException;
@@ -173,6 +174,7 @@ public class DBAddConnection implements CommandProvider {
             List<String> schemas = new ArrayList<>();
             Map<Item, String> item2Scheme = new IdentityHashMap<>();
             Callback inputCallback = new Callback() {
+                @CheckForNull
                 @Override
                 public NotifyDescriptor createInput(ComposedInput input, int number) {
                     switch (number) {
@@ -290,6 +292,7 @@ public class DBAddConnection implements CommandProvider {
         return null;
     }
 
+    @CheckForNull
     private static Item getSelectedItem(QuickPick pick) {
         for (Item i : pick.getItems()) {
             if (i.isSelected()) {

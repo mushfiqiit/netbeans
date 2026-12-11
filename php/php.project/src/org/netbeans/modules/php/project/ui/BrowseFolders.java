@@ -37,6 +37,8 @@ import javax.swing.JButton;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.tree.TreeSelectionModel;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.SourceGroup;
 import org.netbeans.modules.php.project.PhpVisibilityQuery;
 import org.openide.DialogDescriptor;
@@ -73,7 +75,7 @@ public class BrowseFolders extends JPanel implements ExplorerManager.Provider {
     private final Class<?> target;
     private final BeanTreeView btv;
 
-    BrowseFolders(PhpVisibilityQuery phpVisibilityQuery, SourceGroup[] folders, Class<?> target, String preselectedFileName) {
+    BrowseFolders(PhpVisibilityQuery phpVisibilityQuery, SourceGroup[] folders, Class<?> target, @NullAllowed String preselectedFileName) {
         assert phpVisibilityQuery != null;
 
         initComponents();
@@ -101,7 +103,7 @@ public class BrowseFolders extends JPanel implements ExplorerManager.Provider {
         return manager;
     }
 
-    private void expandSelection(String preselectedFileName) {
+    private void expandSelection(@NullAllowed String preselectedFileName) {
         Node root = manager.getRootContext();
         Children ch = root.getChildren();
         if (ch == Children.LEAF) {
@@ -189,7 +191,8 @@ public class BrowseFolders extends JPanel implements ExplorerManager.Provider {
     private javax.swing.JLabel jLabel1;
     // End of variables declaration//GEN-END:variables
 
-    public static FileObject showDialog(PhpVisibilityQuery phpVisibilityQuery, SourceGroup[] folders, Class<?> target, String preselectedFileName) {
+    @CheckForNull
+    public static FileObject showDialog(PhpVisibilityQuery phpVisibilityQuery, SourceGroup[] folders, Class<?> target, @NullAllowed String preselectedFileName) {
         BrowseFolders bf = new BrowseFolders(phpVisibilityQuery, folders, target, preselectedFileName);
 
         String title = target == DataFolder.class ? "LBL_SelectFolder" : "LBL_SelectFile"; // NOI18N
@@ -219,7 +222,8 @@ public class BrowseFolders extends JPanel implements ExplorerManager.Provider {
         return optionsListener.getResult();
     }
 
-    public static FileObject showDialog(PhpVisibilityQuery phpVisibilityQuery, FileObject[] folders, Class<?> target, String preselectedFileName) {
+    @CheckForNull
+    public static FileObject showDialog(PhpVisibilityQuery phpVisibilityQuery, FileObject[] folders, Class<?> target, @NullAllowed String preselectedFileName) {
         SourceGroup[] groups = new SourceGroup[folders.length];
         int i = 0;
         for (FileObject fo : folders) {
@@ -232,7 +236,7 @@ public class BrowseFolders extends JPanel implements ExplorerManager.Provider {
      */
     private final class SourceGroupsChildren extends Children.Keys<SourceGroupsChildren.Key> {
 
-        private final SourceGroup[] groups;
+        @NullAllowed private final SourceGroup[] groups;
         private final SourceGroup group;
         private final FileObject fo;
 
@@ -355,7 +359,7 @@ public class BrowseFolders extends JPanel implements ExplorerManager.Provider {
         private final BrowseFolders browsePanel;
         private final Class<?> target;
 
-        private FileObject result;
+        @NullAllowed private FileObject result;
 
         public OptionsListener(BrowseFolders browsePanel, Class<?> target) {
             this.browsePanel = browsePanel;
@@ -387,6 +391,7 @@ public class BrowseFolders extends JPanel implements ExplorerManager.Provider {
             }
         }
 
+        @CheckForNull
         public FileObject getResult() {
             return result;
         }
@@ -415,6 +420,7 @@ public class BrowseFolders extends JPanel implements ExplorerManager.Provider {
             return fo.getNameExt();
         }
 
+        @CheckForNull
         @Override
         public Icon getIcon(boolean opened) {
             return null;

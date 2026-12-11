@@ -39,6 +39,8 @@ import javax.lang.model.element.VariableElement;
 import javax.lang.model.type.ExecutableType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.TreePathHandle;
 import org.netbeans.api.java.source.TreeUtilities;
@@ -55,8 +57,8 @@ class IntroduceClass {
     
     private String snippetCode;
     private final int codeOffset;
-    private String methodBodyCode;
-    private String methodInvokeCode;
+    @NullAllowed private String methodBodyCode;
+    @NullAllowed private String methodInvokeCode;
     private long classGeneratePosition;
     private final boolean staticContext;
     
@@ -66,7 +68,7 @@ class IntroduceClass {
         this.staticContext = staticContext;
     }
     
-    boolean computeIntroduceMethod(TreePathHandle h, CompilationInfo info, TreePath treePath, Tree tree) {
+    boolean computeIntroduceMethod(TreePathHandle h, CompilationInfo info, TreePath treePath, @NullAllowed Tree tree) {
         TreePath block = treePath;//h.resolve(info);
         TreePath method = findMethod(block);
         if (method == null) {
@@ -194,6 +196,7 @@ class IntroduceClass {
         return elm;
     }
 
+    @CheckForNull
     String getMethodInvoke() {
         return methodInvokeCode;
     }
@@ -203,6 +206,7 @@ class IntroduceClass {
      * @param path start of the search
      * @return path to the nearest enclosing executable or {@code null} in case of error.
      */
+    @CheckForNull
     static TreePath findMethod(TreePath path) {
         while (path != null) {
             Tree leaf = path.getLeaf();

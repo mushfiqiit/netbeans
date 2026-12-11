@@ -27,6 +27,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.visual.graph.layout.orthogonalsupport.MGraph.Edge;
 import org.netbeans.modules.visual.graph.layout.orthogonalsupport.MGraph.Edge.Direction;
 import org.netbeans.modules.visual.graph.layout.orthogonalsupport.MGraph.Vertex;
@@ -297,7 +298,7 @@ public class DirectionalGraph<N, E> {
      * @param parentBar
      * @return
      */
-    private Bar createBar(Vertex<?> vertex, Bar parentBar) {
+    private Bar createBar(Vertex<?> vertex, @NullAllowed Bar parentBar) {
         Bar bar = barMap.get(vertex);
 
         if (bar == null) {

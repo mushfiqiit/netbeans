@@ -20,6 +20,7 @@
 package org.netbeans.modules.php.project.ui.actions.support;
 
 import java.io.File;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.FileUtils;
 import org.netbeans.modules.php.project.PhpProject;
 import org.netbeans.modules.php.project.ProjectPropertiesSupport;
@@ -94,7 +95,7 @@ class ConfigActionScript extends ConfigAction {
         createFileRunner(context).debug();
     }
 
-    private File getStartFile(Lookup context) {
+    private File getStartFile(@NullAllowed Lookup context) {
         FileObject file;
         if (context == null) {
             file = FileUtil.toFileObject(RunConfigScript.forProject(project).getIndexFile());
@@ -105,7 +106,7 @@ class ConfigActionScript extends ConfigAction {
         return FileUtil.toFile(file);
     }
 
-    private FileRunner createFileRunner(Lookup context) {
+    private FileRunner createFileRunner(@NullAllowed Lookup context) {
         RunConfigScript configScript = RunConfigScript.forProject(project);
         return new FileRunner(getStartFile(context))
                 .project(project)

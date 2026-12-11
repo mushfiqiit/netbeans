@@ -40,6 +40,8 @@ import java.util.logging.Logger;
 import javax.swing.JEditorPane;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.html.lexer.HTMLTokenId;
 import org.netbeans.api.lexer.TokenHierarchy;
@@ -64,7 +66,7 @@ public class HtmlExternalDropHandler extends ExternalDropHandler {
 
     private static final Logger LOG = Logger.getLogger(HtmlExternalDropHandler.class.getName());
 
-    private static DataFlavor uriListDataFlavor;
+    @NullAllowed private static DataFlavor uriListDataFlavor;
 
     private boolean containsLanguageAtOffset(final Document document, final int offset) {
         if (offset == -1) {
@@ -286,6 +288,7 @@ public class HtmlExternalDropHandler extends ExternalDropHandler {
         return true;
     }
     
+    @CheckForNull
     private String guessMimeFromFileExtension(FileObject file) {
         //XXX how to recognize off audio vs video?
         switch(file.getExt().toLowerCase(Locale.ENGLISH)) {
@@ -305,6 +308,7 @@ public class HtmlExternalDropHandler extends ExternalDropHandler {
         }
     }
 
+    @CheckForNull
     private JEditorPane findPane(Component component) {
         while (component != null) {
             if (component instanceof JEditorPane) {
@@ -316,6 +320,7 @@ public class HtmlExternalDropHandler extends ExternalDropHandler {
     }
 
     //copied from org.netbeans.modules.openfile.DefaultExternalDropHandler
+    @CheckForNull
     private List<File> getFileList(Transferable t) {
         try {
             if (t.isDataFlavorSupported(DataFlavor.javaFileListFlavor)) {

@@ -31,6 +31,7 @@ import java.util.logging.Logger;
 import javax.swing.Action;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.core.ide.ServicesTabNodeRegistration;
 import org.netbeans.api.server.ServerInstance;
 import org.netbeans.modules.server.ServerRegistry;
@@ -58,8 +59,8 @@ public final class RootNode extends AbstractNode {
 
     private static final Logger LOGGER = Logger.getLogger(RootNode.class.getName());
 
-    private static RootNode node;
-    private static RootNode cloudNode;
+    @NullAllowed private static RootNode node;
+    @NullAllowed private static RootNode cloudNode;
 
     private ServerRegistry registry;
 

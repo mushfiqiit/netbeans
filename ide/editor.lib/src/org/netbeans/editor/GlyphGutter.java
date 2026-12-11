@@ -64,6 +64,8 @@ import javax.swing.text.Document;
 import javax.swing.text.Element;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.View;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.settings.EditorStyleConstants;
@@ -104,13 +106,13 @@ public class GlyphGutter extends JComponent implements Annotations.AnnotationsLi
     private Icon gutterButton;
     
     /** Background color of the gutter */
-    private Color backgroundColor;
+    @NullAllowed private Color backgroundColor;
     
     /** Foreground color of the gutter. Used for drawing line numbers. */
-    private Color foreColor;
+    @NullAllowed private Color foreColor;
     
     /** Font used for drawing line numbers */
-    private Font font;
+    @NullAllowed private Font font;
     
     /** Flag whether the gutter was initialized or not. The painting is disabled till the
      * gutter is not initialized */
@@ -153,11 +155,11 @@ public class GlyphGutter extends JComponent implements Annotations.AnnotationsLi
     private int cachedCountOfAnnosForLine = -1;
 
     /** Property change listener on AnnotationTypes changes */
-    private PropertyChangeListener annoTypesListener;
-    private PropertyChangeListener editorUIListener;
-    private GutterMouseListener gutterMouseListener;
+    @NullAllowed private PropertyChangeListener annoTypesListener;
+    @NullAllowed private PropertyChangeListener editorUIListener;
+    @NullAllowed private GutterMouseListener gutterMouseListener;
 
-    private ColoringMap coloringMap;
+    @NullAllowed private ColoringMap coloringMap;
     private final PropertyChangeListener coloringMapListener = new PropertyChangeListener() {
         public @Override void propertyChange(PropertyChangeEvent evt) {
             if (evt.getPropertyName() == null || ColoringMap.PROP_COLORING_MAP.equals(evt.getPropertyName())) {
@@ -166,7 +168,7 @@ public class GlyphGutter extends JComponent implements Annotations.AnnotationsLi
         }
     };
     
-    private Preferences prefs = null;
+    @NullAllowed private Preferences prefs = null;
     private final PreferenceChangeListener prefsListener = new PreferenceChangeListener() {
         public @Override void preferenceChange(PreferenceChangeEvent evt) {
             EditorUI eui = editorUI;
@@ -637,7 +639,7 @@ public class GlyphGutter extends JComponent implements Annotations.AnnotationsLi
         });
     }
 
-    private Rectangle toRepaint = null;
+    @NullAllowed private Rectangle toRepaint = null;
     private final Object toRepaintLock = new Object();
     private static final int REPAINT_TASK_DELAY = 50;
     private final Task repaintTask = new RequestProcessor(GlyphGutter.class.getName(), 1, false, false).create(new Runnable() {
@@ -757,6 +759,7 @@ public class GlyphGutter extends JComponent implements Annotations.AnnotationsLi
 
     /** Get tooltip text for the mouse position */
     // TODO: does not work for asynchronous tooltip texts
+    @CheckForNull
     public @Override String getToolTipText (MouseEvent e) {
         if (editorUI == null)
             return null;
@@ -824,6 +827,7 @@ public class GlyphGutter extends JComponent implements Annotations.AnnotationsLi
         }
     }
 
+    @CheckForNull
     public @Override JComponent createSideBar(JTextComponent target) {
         EditorUI eui = Utilities.getEditorUI(target);
         if (eui == null){

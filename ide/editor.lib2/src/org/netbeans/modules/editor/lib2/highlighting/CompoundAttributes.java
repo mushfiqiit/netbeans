@@ -21,6 +21,8 @@ package org.netbeans.modules.editor.lib2.highlighting;
 import java.util.Enumeration;
 import javax.swing.text.AttributeSet;
 import javax.swing.text.SimpleAttributeSet;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.editor.util.ArrayUtilities;
 import org.netbeans.spi.editor.highlighting.HighlightsSequence;
 
@@ -165,7 +167,7 @@ public final class CompoundAttributes implements AttributeSet {
         
         private int hlEndOffset;
         
-        private AttributeSet hlAttrs;
+        @NullAllowed private AttributeSet hlAttrs;
         
         HiSequence(HighlightItem[] highlightItems, int shift, int startOffset, int endOffset) {
             this.highlightItems = highlightItems;
@@ -215,6 +217,7 @@ public final class CompoundAttributes implements AttributeSet {
             return hlEndOffset;
         }
 
+        @CheckForNull
         @Override
         public AttributeSet getAttributes() {
             return hlAttrs;

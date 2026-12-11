@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.css.model.impl;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.css.model.api.Element;
 import org.netbeans.modules.css.model.api.MediaBody;
 import org.netbeans.modules.css.model.api.Page;
@@ -31,10 +32,12 @@ import org.netbeans.modules.css.model.api.Rule;
  */
 public interface MediaBodyItem extends Element {
 
+    @CheckForNull
     public Rule getRule();
     
     public void setRule(Rule rule);
     
+    @CheckForNull
     public Page getPage();
     
     public void setPage(Page page);

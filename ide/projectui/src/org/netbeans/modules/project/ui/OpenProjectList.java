@@ -57,6 +57,7 @@ import java.util.logging.LogRecord;
 import java.util.logging.Logger;
 import java.util.prefs.Preferences;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
@@ -145,7 +146,7 @@ public final class OpenProjectList {
     static void log(Level l, String msg, Object... params) {
         LOGGER.log(l, msg, params);
     }
-    static void log(Level l, String msg, Throwable e) {
+    static void log(Level l, @NullAllowed String msg, Throwable e) {
         LOGGER.log(l, msg, e);
     }
 
@@ -325,8 +326,8 @@ public final class OpenProjectList {
         private int action;
         private final LinkedList<Project> toOpenProjects = new LinkedList<Project>();
         private List<Project> lazilyOpenedProjects;
-        private List<String> recentTemplates;
-        private Project lazyMainProject;
+        @NullAllowed private List<String> recentTemplates;
+        @NullAllowed private Project lazyMainProject;
         private Lookup.Result<FileObject> currentFiles;
         private int entered;
         private final Lock enteredGuard = new ReentrantLock();
@@ -574,7 +575,7 @@ public final class OpenProjectList {
                     }
                 }
             });
-        public @Override void resultChanged(LookupEvent ev) {
+        public @Override void resultChanged(@NullAllowed LookupEvent ev) {
             resChangedTask.schedule(50);
         }
 
@@ -663,7 +664,7 @@ public final class OpenProjectList {
         open(projects, false, openSubprojects, asynchronously, null);
     }
 
-    public void open(final Project[] projects, boolean prime, final boolean openSubprojects, final boolean asynchronously, final Project/*|null*/ mainProject) {
+    public void open(final Project[] projects, boolean prime, final boolean openSubprojects, final boolean asynchronously, @NullAllowed final Project/*|null*/ mainProject) {
         if (projects.length == 0) {
             //nothing to do:
             return ;
@@ -673,7 +674,7 @@ public final class OpenProjectList {
         
         if (asynchronously) {
             class Cancellation extends AtomicBoolean implements Cancellable {
-                Thread t;
+                @NullAllowed Thread t;
                 @Override public boolean cancel() {
                     if (t != null) {
                         t.interrupt();
@@ -716,7 +717,7 @@ public final class OpenProjectList {
         "# {0} - project display name", "OpenProjectList.finding_subprojects=Finding required projects of {0}",
         "# {0} - project path", "OpenProjectList.deleted_project={0} seems to have been deleted."
     })
-    public void open(Project[] projects, boolean prime, boolean openSubprojects, ProgressHandle handle, AtomicBoolean canceled) {
+    public void open(Project[] projects, boolean prime, boolean openSubprojects, @NullAllowed ProgressHandle handle, @NullAllowed AtomicBoolean canceled) {
         LOAD.waitFinished(0);
             
         List<Project> toHandle = new LinkedList<Project>();
@@ -926,7 +927,7 @@ public final class OpenProjectList {
         close(someProjects, notifyUI, act != null ? act.getName() : null);
     }
        
-    public void close( Project someProjects[], boolean notifyUI, String groupName ) {
+    public void close( Project someProjects[], boolean notifyUI, @NullAllowed String groupName ) {
         boolean doSave = false;
         if (!LOAD.closeBeforeOpen(someProjects)) {
             doSave = true;
@@ -1082,7 +1083,7 @@ public final class OpenProjectList {
         });
     }
 
-    public boolean isMainProject(final Project p) {
+    public boolean isMainProject(@NullAllowed final Project p) {
         return MUTEX.readAccess(new Mutex.Action<Boolean>() {
             public @Override Boolean run() {
                 if (mainProject != null && p != null && mainProject.getProjectDirectory().equals(p.getProjectDirectory())) {
@@ -1102,7 +1103,7 @@ public final class OpenProjectList {
         });
     }
     
-    public void setMainProject( Project project ) {
+    public void setMainProject( @NullAllowed Project project ) {
         LOGGER.log(Level.FINER, "Setting main project: {0}", project); // NOI18N
         logProjects("setMainProject(): openProjects == ", openProjects.toArray(new Project[0])); // NOI18N
         //called here to avoid wrapping projectManager.MUTEX within PrivateMutex.MUTEX
@@ -1267,6 +1268,7 @@ public final class OpenProjectList {
     }
         
     // Used from OpenProjectAction
+    @CheckForNull
     public static Project fileToProject( File projectDir ) {
         
         try {
@@ -1650,7 +1652,7 @@ public final class OpenProjectList {
             });
         }
         
-        public boolean remove(final Project p) {
+        public boolean remove(@NullAllowed final Project p) {
             return OpenProjectList.MUTEX.writeAccess(new Mutex.Action<Boolean>() {
                 public @Override Boolean run() {
             int index = getIndex( p );
@@ -1819,7 +1821,7 @@ public final class OpenProjectList {
             OpenProjectListSettings.getInstance().setRecentProjectsIcons(icons);
         }
         
-        private int getIndex( Project p ) {
+        private int getIndex( @NullAllowed Project p ) {
             if (p == null || p.getProjectDirectory() == null) {
                 return -1;
             }
@@ -1851,7 +1853,7 @@ public final class OpenProjectList {
         
         private class ProjectReference {
             
-            private WeakReference<Project> projectReference;
+            @NullAllowed private WeakReference<Project> projectReference;
             private final URL projectURL;
             
             public ProjectReference( URL url ) {                
@@ -1863,6 +1865,7 @@ public final class OpenProjectList {
                 projectURL = p.getProjectDirectory().toURL();
             }
             
+            @CheckForNull
             public Project getProject() {
                 
                 Project p = null; 
@@ -2051,6 +2054,7 @@ public final class OpenProjectList {
         }
     }
     
+    @CheckForNull
     private static LogRecord[] createRecord(String msg, Project[] projects) {
         if (projects.length == 0) {
             return null;
@@ -2083,6 +2087,7 @@ public final class OpenProjectList {
         return arr;
     }
 
+   @CheckForNull
    private static LogRecord[] createRecordMetrics (String msg, Project[] projects) {
         if (projects.length == 0) {
             return null;
@@ -2103,7 +2108,7 @@ public final class OpenProjectList {
         return arr;
     }
     
-    private static void log(LogRecord[] arr, String loggerName) {
+    private static void log(@NullAllowed LogRecord[] arr, String loggerName) {
         if (arr == null) {
             return;
         }

@@ -44,6 +44,7 @@ import javax.lang.model.type.TypeMirror;
 import javax.lang.model.type.TypeVariable;
 import javax.lang.model.type.WildcardType;
 import javax.lang.model.util.SimpleTypeVisitor6;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.CheckReturnValue;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
@@ -243,6 +244,7 @@ public final class TypeUtilities {
     };
 
     //from java.hints/src/org/netbeans/modules/java/hints/errors/Utilities.java:
+    @CheckForNull
     private static TypeMirror resolveCapturedType(CompilationInfo info, TypeMirror tm) {
         if (tm == null) {
             return tm;
@@ -272,7 +274,8 @@ public final class TypeUtilities {
      * Note: may return {@code null}, if an intersection type is encountered, to indicate a 
      * real type cannot be created.
      */
-    private static TypeMirror resolveCapturedTypeInt(CompilationInfo info, TypeMirror tm) {
+    @CheckForNull
+    private static TypeMirror resolveCapturedTypeInt(CompilationInfo info, @NullAllowed TypeMirror tm) {
         if (tm == null) return tm;
         
         TypeMirror orig = SourceUtils.resolveCapturedType(tm);

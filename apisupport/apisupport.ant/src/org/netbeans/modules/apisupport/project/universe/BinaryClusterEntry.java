@@ -22,6 +22,7 @@ package org.netbeans.modules.apisupport.project.universe;
 import java.io.File;
 import java.net.URL;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.api.ManifestManager;
 import org.openide.modules.Dependency;
 
@@ -35,9 +36,9 @@ final class BinaryClusterEntry  extends AbstractBinaryEntry {
 
     public BinaryClusterEntry(String cnb, File jar, File[] exts, File clusterDir,
             String releaseVersion, String specVersion, String[] providedTokens,
-            ManifestManager.PackageExport[] publicPackages, String[] friends,
+            ManifestManager.PackageExport[] publicPackages, @NullAllowed String[] friends,
             boolean deprecated, Set<Dependency> moduleDependencies,
-            URL[] sourceRoots, URL[] javadocRoots) {
+            @NullAllowed URL[] sourceRoots, @NullAllowed URL[] javadocRoots) {
         super(cnb, jar, exts, clusterDir, releaseVersion, specVersion, providedTokens,
                 publicPackages, friends, deprecated, moduleDependencies);
         this.javadocRoots = javadocRoots != null ? javadocRoots : new URL[0];

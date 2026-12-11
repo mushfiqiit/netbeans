@@ -25,6 +25,7 @@ import javax.annotation.processing.RoundEnvironment;
 import javax.annotation.processing.SupportedAnnotationTypes;
 import javax.lang.model.element.Element;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.parsing.spi.indexing.PathRecognizer;
 import org.netbeans.modules.parsing.spi.indexing.PathRecognizerRegistration;
 import org.openide.filesystems.annotations.LayerBuilder;
@@ -80,6 +81,7 @@ public class PathRecognizerRegistrationProcessor extends LayerGeneratingProcesso
         return true;
     }
 
+    @CheckForNull
     private static String processIds(String [] ids) {
         if (ids.length == 0) {
             return null;
@@ -106,6 +108,7 @@ public class PathRecognizerRegistrationProcessor extends LayerGeneratingProcesso
         }
     }
 
+    @CheckForNull
     private static String processMts(String [] mts) {
         if (mts == null || mts.length == 0) {
             return null;

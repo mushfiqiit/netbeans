@@ -26,6 +26,8 @@ import javax.swing.JComponent;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.windows.TopComponent;
 
 
@@ -35,7 +37,7 @@ import org.openide.windows.TopComponent;
  * @author Milos Kleint
  */
 final class MultiViewActionMap extends ActionMap {
-    private ActionMap delegate;
+    @NullAllowed private ActionMap delegate;
     private ActionMap topComponentMap;
     private TopComponent component;
     
@@ -56,6 +58,7 @@ final class MultiViewActionMap extends ActionMap {
         return keys ().length;
     }
 
+    @CheckForNull
     @Override
     public Action get(Object key) {
         // the multiview's action map first.. for stuff like the closewindow and clonewindow from TopComponent.initActionMap

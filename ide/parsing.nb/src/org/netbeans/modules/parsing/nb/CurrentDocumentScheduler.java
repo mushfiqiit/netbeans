@@ -22,6 +22,8 @@ package org.netbeans.modules.parsing.nb;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.api.Source;
 import org.netbeans.modules.parsing.spi.Scheduler;
 import org.netbeans.modules.parsing.spi.SchedulerEvent;
@@ -36,9 +38,9 @@ import org.openide.util.lookup.ServiceProvider;
 @ServiceProvider(service=Scheduler.class)
 public class CurrentDocumentScheduler extends CurrentEditorTaskScheduler {
     
-    private Document        currentDocument;
+    @NullAllowed private Document        currentDocument;
     
-    protected void setEditor (JTextComponent editor) {
+    protected void setEditor (@NullAllowed JTextComponent editor) {
         if (editor != null) {
             Document document = editor.getDocument ();
             if (currentDocument == document) return;
@@ -65,6 +67,7 @@ public class CurrentDocumentScheduler extends CurrentEditorTaskScheduler {
         return "CurrentDocumentScheduler";
     }
 
+    @CheckForNull
     @Override
     protected SchedulerEvent createSchedulerEvent (SourceModificationEvent event) {
         if (event.getModifiedSource () == getSource())

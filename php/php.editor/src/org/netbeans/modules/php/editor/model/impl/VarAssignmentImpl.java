@@ -19,6 +19,7 @@
 package org.netbeans.modules.php.editor.model.impl;
 
 import java.util.Map;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.php.editor.model.Scope;
 import org.netbeans.modules.php.editor.parser.astnodes.Assignment;
@@ -41,7 +42,7 @@ class VarAssignmentImpl extends AssignmentImpl<VariableNameImpl> {
         setConditionalBlock(conditionalBlock);
     }
 
-    VarAssignmentImpl(VariableNameImpl var, Scope scope, boolean conditionalBlock, OffsetRange scopeRange, OffsetRange nameRange, String typeName) {
+    VarAssignmentImpl(VariableNameImpl var, Scope scope, boolean conditionalBlock, OffsetRange scopeRange, OffsetRange nameRange, @NullAllowed String typeName) {
         super(var, scope, scopeRange, nameRange, typeName, var.isDeprecated());
         setConditionalBlock(conditionalBlock);
     }

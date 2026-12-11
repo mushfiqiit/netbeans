@@ -35,6 +35,8 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.modules.hudson.api.ConnectionBuilder;
 import org.netbeans.modules.hudson.api.HudsonChangeListener;
@@ -72,7 +74,7 @@ public final class HudsonInstanceImpl implements HudsonInstance, OpenableInBrows
     private BuilderConnector builderConnector;
     private Persistence persistence;
     
-    private HudsonVersion version;
+    @NullAllowed private HudsonVersion version;
     private boolean connected;
     private boolean forbidden;
     private boolean terminated;
@@ -83,7 +85,7 @@ public final class HudsonInstanceImpl implements HudsonInstance, OpenableInBrows
     private Collection<HudsonJob> jobs = new ArrayList<HudsonJob>();
     private Collection<HudsonFolder> folders = new ArrayList<HudsonFolder>();
     private Collection<HudsonView> views = new ArrayList<HudsonView>();
-    private HudsonView primaryView;
+    @NullAllowed private HudsonView primaryView;
     private final Collection<HudsonChangeListener> listeners = new ArrayList<HudsonChangeListener>();
     /**
      * Must be kept here, not in {@link HudsonJobImpl}, because that is transient
@@ -92,7 +94,7 @@ public final class HudsonInstanceImpl implements HudsonInstance, OpenableInBrows
     private final Map<String,Reference<RemoteFileSystem>> workspaces = new HashMap<String,Reference<RemoteFileSystem>>();
     private final Map<String,Reference<RemoteFileSystem>> artifacts = new HashMap<String,Reference<RemoteFileSystem>>();
     
-    private HudsonInstanceImpl(HudsonInstanceProperties properties, boolean interactive, BuilderConnector builderConnector, Persistence persistence) {
+    private HudsonInstanceImpl(HudsonInstanceProperties properties, boolean interactive, BuilderConnector builderConnector, @NullAllowed Persistence persistence) {
         this.builderConnector = builderConnector;
         this.properties = properties;
         this.persistence = persistence != null ? persistence : Persistence.persistent();
@@ -141,6 +143,7 @@ public final class HudsonInstanceImpl implements HudsonInstance, OpenableInBrows
         return properties.getPreferences();
     }
     
+    @CheckForNull
     public static HudsonInstanceImpl createHudsonInstance(String name, String url, BuilderConnector client, int sync) {
         HudsonInstanceProperties hudsonInstanceProperties =
                 new HudsonInstanceProperties(name, url,
@@ -161,7 +164,7 @@ public final class HudsonInstanceImpl implements HudsonInstance, OpenableInBrows
         return createHudsonInstance(properties, interactive, Persistence.persistent());
     }
 
-    public static HudsonInstanceImpl createHudsonInstance(HudsonInstanceProperties properties, boolean interactive, Persistence persistence) {
+    public static HudsonInstanceImpl createHudsonInstance(HudsonInstanceProperties properties, boolean interactive, @NullAllowed Persistence persistence) {
         HudsonConnector connector = new HudsonConnector(properties.get(HudsonInstanceConstants.INSTANCE_URL));
         HudsonInstanceImpl instance = new HudsonInstanceImpl(properties, interactive, connector, persistence);
 
@@ -207,6 +210,7 @@ public final class HudsonInstanceImpl implements HudsonInstance, OpenableInBrows
         synchronize(false);
     }
 
+    @CheckForNull
     @Override public HudsonVersion getVersion() {
         return version;
     }
@@ -281,7 +285,7 @@ public final class HudsonInstanceImpl implements HudsonInstance, OpenableInBrows
         return primaryView;
     }
     
-    synchronized void setViews(Collection<HudsonView> views, HudsonView primaryView) {
+    synchronized void setViews(Collection<HudsonView> views, @NullAllowed HudsonView primaryView) {
         this.views = views;
         this.primaryView = primaryView;
     }
@@ -456,6 +460,7 @@ public final class HudsonInstanceImpl implements HudsonInstance, OpenableInBrows
 
     /* access from HudsonJobImpl */ FileSystem getRemoteWorkspace(final HudsonJob job) {
         return getFileSystemFromCache(workspaces, job.getName(), new Callable<RemoteFileSystem>() {
+            @CheckForNull
             @Override public RemoteFileSystem call() throws Exception {
                 return builderConnector.getWorkspace(job);
             }
@@ -464,6 +469,7 @@ public final class HudsonInstanceImpl implements HudsonInstance, OpenableInBrows
 
     /* access from HudsonJobBuildImpl */ FileSystem getArtifacts(final HudsonJobBuild build) {
         return getFileSystemFromCache(artifacts, build.getJob().getName() + "/" + build.getNumber(), new Callable<RemoteFileSystem>() { // NOI18N
+            @CheckForNull
             @Override public RemoteFileSystem call() throws Exception {
                 return builderConnector.getArtifacts(build);
             }
@@ -474,6 +480,7 @@ public final class HudsonInstanceImpl implements HudsonInstance, OpenableInBrows
         return getFileSystemFromCache(artifacts, module.getBuild().getJob().getName() + "/" + // NOI18N
                 module.getBuild().getNumber() + "/" + module.getName(), // NOI18N
                 new Callable<RemoteFileSystem>() {
+            @CheckForNull
             @Override public RemoteFileSystem call() throws Exception {
                 return builderConnector.getArtifacts(module);
             }
@@ -567,6 +574,7 @@ public final class HudsonInstanceImpl implements HudsonInstance, OpenableInBrows
         return persistence;
     }
 
+    @CheckForNull
     @Override
     public List<String> getPreferredJobs() {
         String preferred = properties.get(INSTANCE_PREF_JOBS);
@@ -578,7 +586,7 @@ public final class HudsonInstanceImpl implements HudsonInstance, OpenableInBrows
     }
 
     @Override
-    public void setPreferredJobs(List<String> preferredJobs) {
+    public void setPreferredJobs(@NullAllowed List<String> preferredJobs) {
         if (preferredJobs == null) {
             properties.put(INSTANCE_PREF_JOBS, null);
         } else {

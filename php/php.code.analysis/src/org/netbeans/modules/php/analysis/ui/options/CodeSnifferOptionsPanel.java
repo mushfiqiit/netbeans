@@ -41,6 +41,7 @@ import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.analysis.commands.CodeSniffer;
 import org.netbeans.modules.php.analysis.options.AnalysisOptions;
 import org.netbeans.modules.php.analysis.options.AnalysisOptionsValidator;
@@ -101,7 +102,7 @@ public class CodeSnifferOptionsPanel extends AnalysisCategoryPanel {
         });
     }
 
-    void setStandards(final String selectedCodeSnifferStandard, String customCodeSnifferPath) {
+    void setStandards(@NullAllowed final String selectedCodeSnifferStandard, String customCodeSnifferPath) {
         codeSnifferStandardsModel.fetchStandards(codeSnifferStandardComboBox, customCodeSnifferPath, null);
         codeSnifferStandardsModel.setSelectedItem(selectedCodeSnifferStandard);
     }
@@ -110,7 +111,7 @@ public class CodeSnifferOptionsPanel extends AnalysisCategoryPanel {
         return codeSnifferTextField.getText();
     }
 
-    public void setCodeSnifferPath(String path) {
+    public void setCodeSnifferPath(@NullAllowed String path) {
         ignoreChanges = true;
         codeSnifferTextField.setText(path);
         ignoreChanges = false;
@@ -125,7 +126,7 @@ public class CodeSnifferOptionsPanel extends AnalysisCategoryPanel {
         return codeSnifferStandardsModel.getSelectedStandard();
     }
 
-    public void setCodeSnifferStandard(String standard) {
+    public void setCodeSnifferStandard(@NullAllowed String standard) {
         codeSnifferStandardsModel.setSelectedItem(standard);
     }
 

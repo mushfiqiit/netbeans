@@ -112,6 +112,7 @@ public final class Convertors {
             this.delegates = delegates;
         }
 
+        @CheckForNull
         @Override
         public R convert(P p) {
             for (Convertor<? super P, ? extends R> c : delegates) {

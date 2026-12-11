@@ -37,6 +37,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.db.explorer.ConnectionManager;
 import org.netbeans.api.db.explorer.DatabaseConnection;
 import org.netbeans.api.db.explorer.JDBCDriver;
@@ -134,6 +136,7 @@ public class Util {
     /*
      *  Recursively finds a JLabel that has labelText in comp
      */
+    @CheckForNull
     public static JLabel findLabel(JComponent comp, String labelText) {
         Vector allComponents = new Vector();
         getAllComponents(comp.getComponents(), allComponents);
@@ -154,6 +157,7 @@ public class Util {
      * Returns the SourceGroup of the passesd project which contains the
      * fully-qualified class name.
      */
+    @CheckForNull
     public static SourceGroup getClassSourceGroup(Project project, String fqClassName) {
         String classFile = fqClassName.replace('.', '/') + ".java"; // NOI18N
         SourceGroup[] sourceGroups = ProjectUtils.getSources(project).getSourceGroups(JavaProjectConstants.SOURCES_TYPE_JAVA);
@@ -200,6 +204,7 @@ public class Util {
         return Util.isSupportedJavaEEVersion(project) && providerSupplier != null && providerSupplier.supportsDefaultProvider();
     }
 
+    @CheckForNull
     public static Provider getDefaultProvider(Project project) {
         PersistenceProviderSupplier providerSupplier = project.getLookup().lookup(PersistenceProviderSupplier.class);
         if ((providerSupplier != null && providerSupplier.supportsDefaultProvider())) {
@@ -233,6 +238,7 @@ public class Util {
      * @param project
      * @return
      */
+    @CheckForNull
     public static Provider getPreferredProvider(Project project){
         //choose default/first provider
         ArrayList<Provider> providers = getProviders(project);
@@ -299,8 +305,9 @@ public class Util {
      * @return the created PersistenceUnit or null if nothing was created, for example
      * if wizard was cancelled.
      */
+    @CheckForNull
     public static PersistenceUnit buildPersistenceUnitUsingWizard(Project project,
-            String preselectedDB, TableGeneration tableGeneration) {
+            @NullAllowed String preselectedDB, TableGeneration tableGeneration) {
 
         boolean isContainerManaged = Util.isContainerManaged(project);
         PersistenceUnitWizardPanel panel;
@@ -422,8 +429,8 @@ public class Util {
      * @return the created PersistenceUnit or null if nothing was created, for example
      * if wizard was cancelled.
      */
-    public static PersistenceUnit buildPersistenceUnitUsingData(Project project, String puName,
-            String preselectedDB, TableGeneration tableGeneration, Provider provider) {
+    public static PersistenceUnit buildPersistenceUnitUsingData(Project project, @NullAllowed String puName,
+            @NullAllowed String preselectedDB, @NullAllowed TableGeneration tableGeneration, Provider provider) {
             return buildPersistenceUnitUsingData(project, puName, preselectedDB, tableGeneration, provider, null);
     }
     /**
@@ -438,8 +445,8 @@ public class Util {
      * @return the created PersistenceUnit or null if nothing was created, for example
      * if wizard was cancelled.
      */
-    public static PersistenceUnit buildPersistenceUnitUsingData(Project project, String puName,
-            String preselectedDB, TableGeneration tableGeneration, Provider provider, String puVersion) {
+    public static PersistenceUnit buildPersistenceUnitUsingData(Project project, @NullAllowed String puName,
+            @NullAllowed String preselectedDB, @NullAllowed TableGeneration tableGeneration, Provider provider, @NullAllowed String puVersion) {
 
         boolean isContainerManaged = Util.isContainerManaged(project);
 
@@ -594,7 +601,7 @@ public class Util {
      *
      */
     public static boolean createPersistenceUnitUsingWizard(Project project,
-            String preselectedDB, TableGeneration tableGeneration) throws InvalidPersistenceXmlException {
+            @NullAllowed String preselectedDB, TableGeneration tableGeneration) throws InvalidPersistenceXmlException {
 
         PersistenceUnit punit = buildPersistenceUnitUsingWizard(project, preselectedDB, tableGeneration);
         if (punit == null) {
@@ -641,7 +648,7 @@ public class Util {
      * @param pu
      * @since 1.55
      */
-    public static void addPersistenceUnitToProjectRoot(Project project, FileObject root, PersistenceUnit persistenceUnit) {
+    public static void addPersistenceUnitToProjectRoot(Project project, @NullAllowed FileObject root, PersistenceUnit persistenceUnit) {
         String providerClass = persistenceUnit.getProvider();
         boolean libAdded = false;
         Library lib = null;
@@ -705,7 +712,7 @@ public class Util {
      * project is not valid.
      *
      */
-    public static boolean createPersistenceUnitUsingWizard(Project project, String preselectedDB) throws InvalidPersistenceXmlException {
+    public static boolean createPersistenceUnitUsingWizard(Project project, @NullAllowed String preselectedDB) throws InvalidPersistenceXmlException {
         return createPersistenceUnitUsingWizard(project, preselectedDB, TableGeneration.CREATE);
     }
 
@@ -866,6 +873,7 @@ public class Util {
         }
     }
 
+    @CheckForNull
     public static String getPersistenceUnitAsString(Project project, String entity) throws IOException {
         String persistenceUnit = null;
         PersistenceScope persistenceScopes[] = PersistenceUtils.getPersistenceScopes(project);

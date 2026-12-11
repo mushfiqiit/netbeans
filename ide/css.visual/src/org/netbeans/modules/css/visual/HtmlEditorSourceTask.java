@@ -23,6 +23,7 @@ import java.util.Collections;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.lang.model.util.Elements;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.editor.mimelookup.MimeRegistrations;
 import org.netbeans.modules.html.editor.api.gsf.HtmlParserResult;
@@ -48,7 +49,7 @@ public final class HtmlEditorSourceTask extends ParserResultTask<HtmlParserResul
 
     private static final Logger LOGGER = Logger.getLogger(HtmlEditorSourceTask.class.getSimpleName());
     
-    private static HtmlSourceElementHandle activeElement;
+    @NullAllowed private static HtmlSourceElementHandle activeElement;
 
     @MimeRegistrations({
         @MimeRegistration(mimeType = "text/html", service = TaskFactory.class)

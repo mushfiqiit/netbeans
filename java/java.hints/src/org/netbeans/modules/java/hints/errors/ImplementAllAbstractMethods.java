@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.java.hints.errors;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.hints.friendapi.OverrideErrorMessage;
 import com.sun.source.tree.ClassTree;
 import com.sun.source.tree.CompilationUnitTree;
@@ -119,6 +121,7 @@ public final class ImplementAllAbstractMethods implements ErrorRule<Object>, Ove
         }
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "ERR_CannotOverrideAbstractMethods=Inherited abstract methods are not accessible and could not be implemented"
     })
@@ -153,6 +156,7 @@ public final class ImplementAllAbstractMethods implements ErrorRule<Object>, Ove
         return null;
     }
     
+    @CheckForNull
     public List<Fix> run(final CompilationInfo info, String diagnosticKey, final int offset, TreePath treePath, Data<Object> data) {
         TreePath path = deepTreePath(info, offset);
         if (path == null) {
@@ -294,7 +298,7 @@ public final class ImplementAllAbstractMethods implements ErrorRule<Object>, Ove
         protected WorkingCopy copy;
         
         private   int round;
-        private List<ElementHandle<? extends Element>> elementsToImplement;
+        @NullAllowed private List<ElementHandle<? extends Element>> elementsToImplement;
 
         protected ImplementFixBase(CompilationInfo info, TreePath p, TypeElement el, boolean displayUI) {
             this.source = info.getJavaSource();
@@ -310,6 +314,7 @@ public final class ImplementAllAbstractMethods implements ErrorRule<Object>, Ove
             this.displayUI = displayUI;
         }
 
+        @CheckForNull
         @Override
         public ChangeInfo implement() throws Exception {
             if (displayUI) {
@@ -596,8 +601,9 @@ public final class ImplementAllAbstractMethods implements ErrorRule<Object>, Ove
     }
     
     // copy from GeneratorUtils, need to change the processing a little.
+    @CheckForNull
     public static Map<? extends ExecutableElement, ? extends ExecutableElement> generateAllAbstractMethodImplementations(
-            WorkingCopy wc, TreePath path, List<ElementHandle<? extends Element>> toImplementHandles) {
+            WorkingCopy wc, TreePath path, @NullAllowed List<ElementHandle<? extends Element>> toImplementHandles) {
         assert TreeUtilities.CLASS_TREE_KINDS.contains(path.getLeaf().getKind()) || path.getLeaf().getKind().toString().equals(RECORD);
         TypeElement te = (TypeElement)wc.getTrees().getElement(path);
         if (te == null) {

@@ -32,6 +32,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.modules.java.api.common.ant.UpdateHelper;
@@ -249,7 +250,7 @@ public final class ModuleRoots extends SourceRoots {
     }
     
     @Override
-    public String getRootDisplayName(String rootName, String propName) {
+    public String getRootDisplayName(@NullAllowed String rootName, String propName) {
         if (rootName == null || rootName.length() == 0) {
             // if the prop is src.dir use the default name
             if (isTest() && "test.src.dir".equals(propName)) { //NOI18N
@@ -268,7 +269,7 @@ public final class ModuleRoots extends SourceRoots {
     }
 
     @Override
-    public String createInitialDisplayName(File sourceRoot) {
+    public String createInitialDisplayName(@NullAllowed File sourceRoot) {
         String rootName;
         if (sourceRoot != null) {
             String srPath = sourceRoot.getAbsolutePath();

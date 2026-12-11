@@ -20,6 +20,8 @@
 package org.netbeans.modules.web.inspect.webkit.knockout.unused;
 
 import java.awt.EventQueue;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.inspect.webkit.DOMNode;
 import org.netbeans.modules.web.inspect.webkit.WebKitPageModel;
 import org.netbeans.modules.web.webkit.debugging.api.WebKitDebugging;
@@ -39,9 +41,9 @@ public class UnusedBinding {
     /** Tag name of the owner of this binding. */
     private final String nodeTagName;
     /** ID of the owner of this binding. */
-    private final String nodeId;
+    @NullAllowed private final String nodeId;
     /** Classes (value if the {@code class} attribute) of the owner of this binding. */
-    private final String nodeClasses;
+    @NullAllowed private final String nodeClasses;
     /** Determines whether the node was removed from the document. */
     private final boolean nodeRemoved;
     /** Owning page. */
@@ -59,8 +61,8 @@ public class UnusedBinding {
      * @param nodeRemoved determines whether the node was removed from the document.
      * @param page owning page.
      */
-    public UnusedBinding(int id, String name, String nodeTagName, String nodeId,
-            String nodeClasses, boolean nodeRemoved, WebKitPageModel page) {
+    public UnusedBinding(int id, String name, @NullAllowed String nodeTagName, @NullAllowed String nodeId,
+            @NullAllowed String nodeClasses, boolean nodeRemoved, WebKitPageModel page) {
         this.id = id;
         this.name = name;
         this.nodeTagName = (nodeTagName == null) ? "" : nodeTagName; // NOI18N
@@ -132,6 +134,7 @@ public class UnusedBinding {
      * 
      * @return owning node (or {@code null} if the node cannot be found).
      */
+    @CheckForNull
     public DOMNode getNode() {
         assert !EventQueue.isDispatchThread();
         WebKitDebugging webKit = page.getWebKit();

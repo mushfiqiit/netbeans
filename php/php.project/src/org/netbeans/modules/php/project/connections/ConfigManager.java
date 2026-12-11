@@ -30,6 +30,8 @@ import java.util.TreeMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.StringUtils;
 import org.openide.util.ChangeSupport;
 import org.openide.util.NbBundle;
@@ -53,13 +55,13 @@ public final class ConfigManager {
     private final String[] propertyNames;
     private final ChangeSupport changeSupport;
 
-    private volatile String currentConfig;
+    @NullAllowed private volatile String currentConfig;
 
     public ConfigManager(ConfigProvider configProvider) {
         this(configProvider, null);
     }
 
-    public ConfigManager(ConfigProvider configProvider, String currentConfig) {
+    public ConfigManager(ConfigProvider configProvider, @NullAllowed String currentConfig) {
         this.configProvider = configProvider;
         changeSupport = new ChangeSupport(this);
         configs = createEmptyConfigs();
@@ -119,7 +121,7 @@ public final class ConfigManager {
         configs.putAll(configProvider.getConfigs());
     }
 
-    public synchronized boolean exists(String name) {
+    public synchronized boolean exists(@NullAllowed String name) {
         return configs.containsKey(name) && configs.get(name) != null;
     }
 
@@ -155,7 +157,7 @@ public final class ConfigManager {
         return new Configuration(name);
     }
 
-    public void markAsCurrentConfiguration(String currentConfig) {
+    public void markAsCurrentConfiguration(@NullAllowed String currentConfig) {
         synchronized (this) {
             assert configs.containsKey(currentConfig);
             this.currentConfig = currentConfig;
@@ -171,14 +173,17 @@ public final class ConfigManager {
         return configs.get(config);
     }
 
+    @CheckForNull
     public static String encode(String input) {
         return encodeDecode(input);
     }
 
+    @CheckForNull
     public static String decode(String input) {
         return encodeDecode(input);
     }
 
+    @CheckForNull
     private static String encodeDecode(String input) {
         if (input == null) {
             return null;
@@ -212,7 +217,7 @@ public final class ConfigManager {
             this(null);
         }
 
-        private Configuration(String name) {
+        private Configuration(@NullAllowed String name) {
             if (name != null && name.trim().length() == 0) {
                 name = null;
             }
@@ -281,7 +286,7 @@ public final class ConfigManager {
             putValue(propertyName, value);
         }
 
-        public void putValue(String propertyName, String value) {
+        public void putValue(String propertyName, @NullAllowed String value) {
             assert Arrays.asList(getPropertyNames()).contains(propertyName) : "Unknown property: " + propertyName;
             assert !isDeleted();
             synchronized (ConfigManager.this) {
@@ -300,6 +305,7 @@ public final class ConfigManager {
          * @return the error message for the configuration.
          * @see #setErrorMessage(java.lang.String)
          */
+        @CheckForNull
         public String getErrorMessage() {
             return configErrors.get(name);
         }
@@ -309,7 +315,7 @@ public final class ConfigManager {
          * Valid configuration can be set using <code>null</code>.
          * @param errorMessage the error message for the configuration or <code>null</code> to set the configuration as valid.
          */
-        public void setErrorMessage(String errorMessage) {
+        public void setErrorMessage(@NullAllowed String errorMessage) {
             configErrors.put(name, errorMessage);
         }
 

@@ -30,6 +30,7 @@ import java.util.logging.Logger;
 import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.parsers.SAXParser;
 import javax.xml.parsers.SAXParserFactory;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Exceptions;
 import org.xml.sax.Attributes;
 import org.xml.sax.SAXException;
@@ -72,11 +73,11 @@ public class PropertyNameDataLoader extends DefaultHandler {
         object, property, doc, template, notinterested;
     }
     
-    private String objectName;
+    @NullAllowed private String objectName;
     private String name;
-    private String type;
-    private String documentation;
-    private String template;
+    @NullAllowed private String type;
+    @NullAllowed private String documentation;
+    @NullAllowed private String template;
     private List<PropertyNameDataItem> items;
     
     private Tag inTag = Tag.notinterested;

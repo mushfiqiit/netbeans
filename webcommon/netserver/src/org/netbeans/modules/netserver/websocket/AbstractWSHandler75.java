@@ -26,6 +26,7 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.netserver.SocketFramework;
 
 
@@ -109,6 +110,7 @@ abstract class AbstractWSHandler75<T extends SocketFramework> extends AbstractWS
         return result;
     }
     
+    @CheckForNull
     protected byte[] readRequestContent(  int size ) throws IOException {
         ByteBuffer buffer = ByteBuffer.allocate(size);
         SocketChannel socketChannel = (SocketChannel) getKey().channel();

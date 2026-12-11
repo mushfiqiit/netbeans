@@ -25,6 +25,7 @@ import java.util.Objects;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript.nodejs.api.DebuggerOptions;
 import org.netbeans.modules.javascript.nodejs.options.NodeJsOptions;
 import org.netbeans.modules.javascript.nodejs.options.NodeJsOptionsValidator;
@@ -50,7 +51,7 @@ public final class NodeJsOptionsPanelController extends OptionsPanelController i
     private final PropertyChangeSupport propertyChangeSupport = new PropertyChangeSupport(this);
 
     // @GuardedBy("EDT")
-    private NodeJsOptionsPanel nodeJsOptionsPanel;
+    @NullAllowed private NodeJsOptionsPanel nodeJsOptionsPanel;
     private volatile boolean changed = false;
     private boolean firstOpening = true;
 

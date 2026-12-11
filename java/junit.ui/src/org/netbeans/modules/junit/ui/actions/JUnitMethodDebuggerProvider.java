@@ -19,6 +19,7 @@
 package org.netbeans.modules.junit.ui.actions;
 
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.gsf.testrunner.ui.api.TestMethodDebuggerProvider;
 import org.netbeans.spi.project.SingleMethod;
 import org.openide.nodes.Node;
@@ -36,6 +37,7 @@ public class JUnitMethodDebuggerProvider extends TestMethodDebuggerProvider {
         return TestSingleMethodSupport.isTestClass(activatedNode);
     }
     
+    @CheckForNull
     @Override
     public SingleMethod getTestMethod(Document doc, int cursor){
         return TestSingleMethodSupport.getTestMethod(doc, cursor);

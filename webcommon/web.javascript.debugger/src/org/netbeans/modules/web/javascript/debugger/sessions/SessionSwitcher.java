@@ -19,6 +19,7 @@
 package org.netbeans.modules.web.javascript.debugger.sessions;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.DebuggerManagerAdapter;
 import org.netbeans.api.debugger.LazyActionsManagerListener;
@@ -37,7 +38,7 @@ import org.netbeans.spi.debugger.ContextProvider;
 public class SessionSwitcher extends LazyActionsManagerListener implements Debugger.Listener {
     
     private Debugger d;
-    private Session s;
+    @NullAllowed private Session s;
     
     public SessionSwitcher(ContextProvider lookupProvider) {
         d = lookupProvider.lookupFirst(null, Debugger.class);

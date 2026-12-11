@@ -20,6 +20,7 @@ package org.netbeans.modules.php.apigen.annotations.parser;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.spi.annotation.AnnotationLineParser;
 import org.netbeans.modules.php.spi.annotation.AnnotationParsedLine;
 
@@ -45,6 +46,7 @@ public class ApiGenAnnotationLineParser implements AnnotationLineParser {
         return INSTANCE;
     }
 
+    @CheckForNull
     @Override
     public AnnotationParsedLine parse(String line) {
         AnnotationParsedLine result = null;

@@ -19,6 +19,7 @@
 package org.netbeans.modules.maven.model.settings;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 
 /**
@@ -34,5 +35,6 @@ public interface Configuration extends SettingsComponent {
     
     void setSimpleParameter(String parameter, String value);
 
+    @CheckForNull
     String getSimpleParameter(String parameter);
 }

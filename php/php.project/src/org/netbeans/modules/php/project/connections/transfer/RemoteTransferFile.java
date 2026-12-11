@@ -20,6 +20,7 @@ package org.netbeans.modules.php.project.connections.transfer;
 
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.project.connections.RemoteClientImplementation;
 import org.netbeans.modules.php.project.connections.common.RemoteUtils;
 import org.netbeans.modules.php.project.connections.spi.RemoteFile;
@@ -36,7 +37,7 @@ final class RemoteTransferFile extends TransferFile {
 
 
 
-    public RemoteTransferFile(RemoteClientImplementation remoteClient, RemoteFile file, TransferFile parent) {
+    public RemoteTransferFile(RemoteClientImplementation remoteClient, RemoteFile file, @NullAllowed TransferFile parent) {
         super(remoteClient, parent);
         this.file = file;
 

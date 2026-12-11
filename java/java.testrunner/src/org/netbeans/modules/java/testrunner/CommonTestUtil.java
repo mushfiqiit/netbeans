@@ -21,6 +21,7 @@ package org.netbeans.modules.java.testrunner;
 
 import java.net.URL;
 import java.util.*;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.queries.UnitTestForSourceQuery;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
@@ -176,6 +177,7 @@ public class CommonTestUtil {
      *          <code>SourceGroup</code> was found
      * @author  Marian Petras
      */
+    @CheckForNull
     public static SourceGroup findSourceGroupOwner(FileObject file) {
         final Project project = FileOwnerQuery.getOwner(file);
         return project == null ? null : findSourceGroupOwner(project, file);
@@ -193,6 +195,7 @@ public class CommonTestUtil {
      *          <code>SourceGroup</code> was found
      */
 
+    @CheckForNull
     public static SourceGroup findSourceGroupOwner(Project project, FileObject file) {        
         final SourceGroup[] sourceGroups
                 = new JavaUtils(project).getJavaSourceGroups();

@@ -26,6 +26,8 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.openide.filesystems.FileObject;
 
@@ -62,7 +64,7 @@ public abstract class JavaPlatform {
     public static final String PROP_SYSTEM_PROPERTIES = "systemProperties";  //NOI18N
 
     private Map<String,String> sysproperties = Collections.emptyMap();
-    private PropertyChangeSupport supp;
+    @NullAllowed private PropertyChangeSupport supp;
     
     /** Creates a new instance of JavaPlatform */
     protected JavaPlatform() {
@@ -131,6 +133,7 @@ public abstract class JavaPlatform {
      * Returns the vendor of the Java SDK
      * @return String
      */
+    @CheckForNull
     public abstract String getVendor ();
 
     /**
@@ -198,7 +201,7 @@ public abstract class JavaPlatform {
      * @param oldValue
      * @param newValue
      */
-    protected final void firePropertyChange(String propName, Object oldValue, Object newValue) {
+    protected final void firePropertyChange(String propName, @NullAllowed Object oldValue, Object newValue) {
         if (supp != null)
             supp.firePropertyChange(propName, oldValue, newValue);
     }

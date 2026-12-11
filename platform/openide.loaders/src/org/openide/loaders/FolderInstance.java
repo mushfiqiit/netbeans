@@ -27,6 +27,8 @@ import java.util.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.openide.loaders.AWTTask;
 import org.openide.filesystems.*;
 import org.openide.cookies.InstanceCookie;
@@ -115,7 +117,7 @@ public abstract class FolderInstance extends Task implements InstanceCookie { //
     /** Array of tasks that we have to check before we are ok. These are the tasks
      *  associated with children of the current folder.
      */
-    private volatile Task[] waitFor;
+    @NullAllowed private volatile Task[] waitFor;
 
     /** object for this cookie. Either the right instance of object or
     * an instance of IOException or ClassNotFoundException. By default 
@@ -136,7 +138,7 @@ public abstract class FolderInstance extends Task implements InstanceCookie { //
     /** A task that gets objects from InstanceCookie's and calls createInstance.
      *  Started immediately after the <code>recognizingTask</code> is finished.
      */
-    private volatile Task creationTask;
+    @NullAllowed private volatile Task creationTask;
     /** Sequence number for creationTask */
     private volatile int creationSequence;
     /** shall instances be precreated before postCreationTask is called? */
@@ -165,7 +167,7 @@ public abstract class FolderInstance extends Task implements InstanceCookie { //
      * @param container container
      * @param logName the name to use for logging purposes
      */
-    private FolderInstance (DataObject.Container container, String logName) {
+    private FolderInstance (DataObject.Container container, @NullAllowed String logName) {
         if (container instanceof DataFolder) {
             folder = (DataFolder)container;
             if (logName == null) {
@@ -382,6 +384,7 @@ public abstract class FolderInstance extends Task implements InstanceCookie { //
     * @return the cookie for the <code>DataObject</code> or <code>null</code>
     * if it should not be used
     */
+    @CheckForNull
     protected InstanceCookie acceptDataObject(DataObject dob) {
         int acceptType = -1;
         
@@ -458,6 +461,7 @@ public abstract class FolderInstance extends Task implements InstanceCookie { //
     * @exception IOException if an I/O error occurred calling a cookie method
     * @exception ClassNotFoundException if a class is not found in a call to a cookie method
     */
+    @CheckForNull
     protected InstanceCookie acceptCookie (InstanceCookie cookie)
     throws java.io.IOException, ClassNotFoundException {
         return cookie;
@@ -479,6 +483,7 @@ public abstract class FolderInstance extends Task implements InstanceCookie { //
     * @return the cookie for this folder or <code>null</code> if this folder should not
     *    be used
     */
+    @CheckForNull
     protected InstanceCookie acceptFolder (DataFolder df) {
         return acceptContainer (df);
     }
@@ -502,6 +507,7 @@ public abstract class FolderInstance extends Task implements InstanceCookie { //
      *
      * @since 1.11
      */
+    @CheckForNull
     protected InstanceCookie acceptContainer (DataObject.Container container) {
         return null;
     }
@@ -659,10 +665,10 @@ public abstract class FolderInstance extends Task implements InstanceCookie { //
     final void processObjects (final Collection<DataObject> arr) {
         class R extends Task {
             HoldInstance[] all;
-            Object[] instances;
+            @NullAllowed Object[] instances;
             int sequence;
-            Task postCreationTask;
-            RequestProcessor.Task instancesTask;
+            @NullAllowed Task postCreationTask;
+            @NullAllowed RequestProcessor.Task instancesTask;
 
             public void init() {
                 all = defaultProcessObjects(arr);
@@ -919,6 +925,7 @@ public abstract class FolderInstance extends Task implements InstanceCookie { //
     *    the runnable is run immediatelly
     * @since 1.5
     */
+    @CheckForNull
     protected Task postCreationTask (Runnable run) {
         return PROCESSOR.post (run);
     }
@@ -1056,11 +1063,11 @@ public abstract class FolderInstance extends Task implements InstanceCookie { //
     private class HoldInstance extends Object 
     implements InstanceCookie.Of, TaskListener {
         /** the data object -> source of this instance */
-        private final DataObject source;
+        @NullAllowed private final DataObject source;
         /** the cookie to delegate to */
         protected final InstanceCookie cookie;
 
-        public HoldInstance (DataObject source, InstanceCookie cookie) {
+        public HoldInstance (@NullAllowed DataObject source, @NullAllowed InstanceCookie cookie) {
             this.cookie = cookie;
             this.source = source;
 
@@ -1141,6 +1148,7 @@ public abstract class FolderInstance extends Task implements InstanceCookie { //
         
         /** Waits till the instance is ready.
          */
+        @CheckForNull
         public Task getTask () {
             if (cookie instanceof Task) {
                 // for example FolderInstance ;-) attach itself for changes

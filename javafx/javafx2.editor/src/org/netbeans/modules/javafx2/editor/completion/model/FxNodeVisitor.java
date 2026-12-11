@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.javafx2.editor.completion.model;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javafx2.editor.parser.NodeInfo;
 import java.util.Collection;
 import java.util.Comparator;
@@ -130,7 +131,7 @@ public abstract class FxNodeVisitor {
     }
     
     public static class ModelTraversal extends FxNodeVisitor {
-        protected void scan(FxNode node) {
+        protected void scan(@NullAllowed FxNode node) {
             if (node != null) {
                 node.accept(this);
             }

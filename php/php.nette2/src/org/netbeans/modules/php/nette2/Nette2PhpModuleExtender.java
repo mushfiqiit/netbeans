@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.php.nette2;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.nette2.utils.FileUtils;
 import java.io.File;
 import java.util.HashSet;
@@ -39,7 +41,7 @@ import org.openide.util.HelpCtx;
  */
 class Nette2PhpModuleExtender extends PhpModuleExtender {
     //@GuardedBy("this")
-    private NewNette2ProjectPanel netteProjectPanel;
+    @NullAllowed private NewNette2ProjectPanel netteProjectPanel;
 
     @Override
     public void addChangeListener(ChangeListener listener) {
@@ -56,6 +58,7 @@ class Nette2PhpModuleExtender extends PhpModuleExtender {
         return getPanel();
     }
 
+    @CheckForNull
     @Override
     public HelpCtx getHelp() {
         return null;
@@ -66,11 +69,13 @@ class Nette2PhpModuleExtender extends PhpModuleExtender {
         return getErrorMessage() == null;
     }
 
+    @CheckForNull
     @Override
     public String getErrorMessage() {
         return getPanel().getErrorMessage();
     }
 
+    @CheckForNull
     @Override
     public String getWarningMessage() {
         return null;

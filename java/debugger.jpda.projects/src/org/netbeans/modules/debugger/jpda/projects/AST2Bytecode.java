@@ -44,6 +44,7 @@ import javax.lang.model.type.TypeMirror;
 import javax.lang.model.type.UnionType;
 import javax.lang.model.util.Types;
 import javax.tools.Diagnostic;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.ElementUtilities;
 
@@ -63,6 +64,7 @@ class AST2Bytecode {
     private AST2Bytecode() {
     }
     
+    @CheckForNull
     static EditorContext.Operation[] matchSourceTree2Bytecode(
             CompilationUnitTree cu, CompilationController ci,
             List<Tree> treeNodes, ExpressionScanner.ExpressionsInfo info,
@@ -404,6 +406,7 @@ class AST2Bytecode {
         return operations.toArray(new EditorContext.Operation[] {});
     }
     
+    @CheckForNull
     private static TypeMirror getUnionType(Types types, List<? extends TypeMirror> tms) {
         int n = tms.size();
         List<TypeMirror>[] superTypes = new List[n];
@@ -435,6 +438,7 @@ class AST2Bytecode {
         return unionType;
     }
     
+    @CheckForNull
     private static TypeMirror findUnion(Types types, List<TypeMirror>[] sTypes) {
         for (TypeMirror tm : sTypes[0]) {
             if (isInTypes(types, tm, sTypes, 1)) {

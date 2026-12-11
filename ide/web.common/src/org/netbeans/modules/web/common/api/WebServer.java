@@ -42,6 +42,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.openide.filesystems.FileObject;
@@ -58,7 +60,7 @@ public final class WebServer {
     private final WeakHashMap<Project, Pair> deployedApps = new WeakHashMap<>();
     private boolean init = false;
     private Server server;
-    private static WebServer webServer;
+    @NullAllowed private static WebServer webServer;
     
     private WebServer() {
     }
@@ -139,6 +141,7 @@ public final class WebServer {
      * @param projectFile project's file to convert.
      * @return returns null if project is not currently served
      */
+    @CheckForNull
     public URL toServer(FileObject projectFile) {
         Project p = FileOwnerQuery.getOwner(projectFile);
         if (p != null) {
@@ -169,6 +172,7 @@ public final class WebServer {
      * @param serverURL server URL to convert.
      * @return project's source file corresponding to the given server URL.
      */
+    @CheckForNull
     public FileObject fromServer(URL serverURL) {
         String path;
         try {
@@ -179,6 +183,7 @@ public final class WebServer {
         return fromServer(path);
     }
 
+    @CheckForNull
     private FileObject fromServer(String serverURLPath) {
         Map.Entry<Project, Pair> rootEntry = null;
         for (Map.Entry<Project, Pair> entry : deployedApps.entrySet()) {
@@ -382,6 +387,7 @@ public final class WebServer {
             }
         }
 
+        @CheckForNull
         private String guessMimeTypeFromExtension(FileObject fo) {
             return mimeTypes.get(fo.getExt().toLowerCase());
         }

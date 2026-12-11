@@ -22,6 +22,7 @@ package org.netbeans.modules.web.javascript.debugger.breakpoints;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.Properties;
 import org.netbeans.modules.javascript2.debug.breakpoints.JSLineBreakpoint;
@@ -62,6 +63,7 @@ public class BreakpointsReader implements Properties.Reader {
         };
     }
 
+    @CheckForNull
     @Override
     public Object read( String typeID, Properties properties ) {
         if (typeID.equals(OLD_LINE_BP_CLASS_NAME)) {

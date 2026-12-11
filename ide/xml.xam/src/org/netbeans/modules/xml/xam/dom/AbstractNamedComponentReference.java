@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.xml.xam.dom;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.xml.xam.NamedReferenceable;
 import javax.xml.namespace.QName;
 import org.netbeans.modules.xml.xam.AbstractReference;
@@ -39,7 +40,7 @@ public abstract class AbstractNamedComponentReference<T extends NamedReferenceab
 
     protected String prefix;
     protected String localName;
-    protected QName qname;
+    @NullAllowed protected QName qname;
     
     /**
      * Constructor for writing.

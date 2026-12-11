@@ -35,6 +35,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextArea;
 import javax.swing.SwingConstants;
 import javax.swing.UIManager;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.project.ui.support.ProjectCustomizer;
 import org.openide.util.HelpCtx;
 import org.openide.util.ImageUtilities;
@@ -49,7 +50,7 @@ public class CustomizerPane extends JPanel
     
     public static final String HELP_CTX_PROPERTY = "helpCtxProperty";
     
-    private Component currentCustomizer;
+    @NullAllowed private Component currentCustomizer;
     private final JPanel errorPanel;
     private final JLabel errorIcon;
     private final JTextArea errorMessageValue;
@@ -294,7 +295,7 @@ public class CustomizerPane extends JPanel
         }
     }
 
-    private void setErrorMessage(String errMessage, boolean valid) {
+    private void setErrorMessage(@NullAllowed String errMessage, boolean valid) {
         customizerPanel.remove(errorPanel);
         if (errMessage != null && !errMessage.isBlank()) {
             errorIcon.setIcon(ImageUtilities.loadImageIcon(valid ? "org/netbeans/modules/dialogs/warning.gif" : "org/netbeans/modules/dialogs/error.gif", true));

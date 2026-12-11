@@ -46,6 +46,7 @@ import javax.swing.text.Document;
 import javax.swing.text.Element;
 import javax.swing.text.StyledDocument;
 import javax.swing.tree.TreePath;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.DialogDisplayer;
 import org.openide.ErrorManager;
 import org.openide.NotifyDescriptor;
@@ -98,21 +99,21 @@ public final class ContextView extends JPanel {
     /** */
     private ResultModel resultModel;
     /** */
-    private RequestProcessor.Task task = null;
+    @NullAllowed private RequestProcessor.Task task = null;
     /** */
-    private TextFetcher textFetcher = null;
+    @NullAllowed private TextFetcher textFetcher = null;
     /** */
-    private String displayedCard = null;
+    @NullAllowed private String displayedCard = null;
     /** */
-    private String msgNoFileSelected = null;
+    @NullAllowed private String msgNoFileSelected = null;
     /** */
-    private String msgMultipleFilesSelected = null;
+    @NullAllowed private String msgMultipleFilesSelected = null;
     /** the current MIME-type set for the {@link #editorPane} */
-    private String editorMimeType = null;
+    @NullAllowed private String editorMimeType = null;
     ExplorerManager explorerManager;
     
     /** */
-    private Boolean allApproved = null;
+    @NullAllowed private Boolean allApproved = null;
     /** Last selected option was to show big file. */
     private static boolean approveApplyToAllSelected = false;
     /** Apply to all big files was selected. */
@@ -430,15 +431,15 @@ public final class ContextView extends JPanel {
      */
     private class Displayer implements TextDisplayer, Runnable {
         
-        private TextDetail location;
+        @NullAllowed private TextDetail location;
         
         /**
          * @author  Tim Boudreau
          */
         @Override
-        public void setText(final String text,
+        public void setText(@NullAllowed final String text,
                             String mimeType,
-                            final TextDetail location) {
+                            @NullAllowed final TextDetail location) {
             assert EventQueue.isDispatchThread();
             
             if ("content/unknown".equals(mimeType)) {                   //NOI18N

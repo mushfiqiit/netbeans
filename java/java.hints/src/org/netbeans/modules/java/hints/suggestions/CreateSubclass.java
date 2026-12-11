@@ -48,6 +48,8 @@ import com.sun.source.tree.TypeParameterTree;
 import com.sun.source.util.SourcePositions;
 import com.sun.source.util.TreePath;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.source.ClasspathInfo;
@@ -92,6 +94,7 @@ import org.openide.util.lookup.Lookups;
 @Hint(displayName = "#DN_org.netbeans.modules.java.hints.suggestions.CreateSubclass", description = "#DESC_org.netbeans.modules.java.hints.suggestions.CreateSubclass", category = "suggestions", hintKind = Kind.ACTION, severity = Severity.HINT)
 public class CreateSubclass {
 
+    @CheckForNull
     @TriggerTreeKind({Tree.Kind.CLASS, Tree.Kind.INTERFACE})
     public static ErrorDescription check(HintContext context) {
         TreePath tp = context.getPath();
@@ -159,7 +162,7 @@ public class CreateSubclass {
     }
 
     //for tests:
-    static String[] overrideNameAndPackage;
+    @NullAllowed static String[] overrideNameAndPackage;
     
     private static final class CreateSubclassFix implements Fix, PropertyChangeListener {
 
@@ -169,7 +172,7 @@ public class CreateSubclass {
         private ElementHandle<TypeElement> superType;
         private boolean isAbstract;
         private boolean hasNonDefaultConstructor = false;
-        private FileObject target = null;
+        @NullAllowed private FileObject target = null;
 
         public CreateSubclassFix(CompilationInfo info, FileObject targetSourceRoot, String packageName, String simpleName, TypeElement typeElement) {
             this.targetSourceRoot = targetSourceRoot;
@@ -187,6 +190,7 @@ public class CreateSubclass {
         @Override
         public ChangeInfo implement() throws Exception {
             return IndexingManager.getDefault().runProtected(new Callable<ChangeInfo>() {
+                @CheckForNull
                 @Override public ChangeInfo call() throws Exception {
                 if (overrideNameAndPackage == null) {
                     final NameAndPackagePanel panel = new NameAndPackagePanel(targetSourceRoot, superType, simpleName, packageName);

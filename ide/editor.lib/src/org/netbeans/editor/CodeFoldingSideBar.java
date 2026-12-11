@@ -55,6 +55,8 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.View;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.editor.fold.Fold;
 import org.netbeans.api.editor.fold.FoldHierarchy;
@@ -96,20 +98,20 @@ public class CodeFoldingSideBar extends JComponent implements Accessible {
     /** This field should be treated as final. Subclasses are forbidden to change it. 
      * @deprecated Without any replacement.
      */
-    protected Color backColor;
+    @NullAllowed protected Color backColor;
     /** This field should be treated as final. Subclasses are forbidden to change it. 
      * @deprecated Without any replacement.
      */
-    protected Color foreColor;
+    @NullAllowed protected Color foreColor;
     /** This field should be treated as final. Subclasses are forbidden to change it. 
      * @deprecated Without any replacement.
      */
-    protected Font font;
+    @NullAllowed protected Font font;
     
     /** This field should be treated as final. Subclasses are forbidden to change it. */
     protected /*final*/ JTextComponent component;
-    private volatile AttributeSet attribs;
-    private Lookup.Result<? extends FontColorSettings> fcsLookupResult;
+    @NullAllowed private volatile AttributeSet attribs;
+    @NullAllowed private Lookup.Result<? extends FontColorSettings> fcsLookupResult;
     private final LookupListener fcsTracker = new LookupListener() {
         public void resultChanged(LookupEvent ev) {
             attribs = null;
@@ -156,7 +158,7 @@ public class CodeFoldingSideBar extends JComponent implements Accessible {
      * for mouse handler, which does not trigger painting (refresh) unless mouse 
      * leaves this region.
      */
-    private Rectangle   mouseBoundary;
+    @NullAllowed private Rectangle   mouseBoundary;
     
     /**
      * Y-end of the nearest fold that ends above the {@code #mousePoint field}. Undefined if mousePoint is null.
@@ -210,7 +212,7 @@ public class CodeFoldingSideBar extends JComponent implements Accessible {
      */
     private static final Stroke LINE_BOLD = new BasicStroke(2, BasicStroke.CAP_ROUND, BasicStroke.JOIN_MITER);
     
-    private final Preferences prefs;
+    @NullAllowed private final Preferences prefs;
     private final PreferenceChangeListener prefsListener = new PreferenceChangeListener() {
         public void preferenceChange(PreferenceChangeEvent evt) {
             String key = evt == null ? null : evt.getKey();
@@ -312,6 +314,7 @@ public class CodeFoldingSideBar extends JComponent implements Accessible {
      * @return The background color used for painting this component.
      * @deprecated Without any replacement.
      */
+    @CheckForNull
     protected Color getBackColor() {
         if (backColor == null) {
             updateColors();
@@ -324,6 +327,7 @@ public class CodeFoldingSideBar extends JComponent implements Accessible {
      * @return The foreground color used for painting this component.
      * @deprecated Without any replacement.
      */
+    @CheckForNull
     protected Color getForeColor() {
         if (foreColor == null) {
             updateColors();
@@ -336,6 +340,7 @@ public class CodeFoldingSideBar extends JComponent implements Accessible {
      * @return The font used for painting this component.
      * @deprecated Without any replacement.
      */
+    @CheckForNull
     protected Font getColoringFont() {
         if (font == null) {
             updateColors();
@@ -742,6 +747,7 @@ public class CodeFoldingSideBar extends JComponent implements Accessible {
         return true;
     }
     
+    @CheckForNull
     private Rectangle makeMouseBoundary(int y1, int y2) {
         if (!hasMousePoint()) {
             return null;
@@ -784,7 +790,7 @@ public class CodeFoldingSideBar extends JComponent implements Accessible {
         performAction(mark, false);
     }
     
-    private void performActionAt(Mark mark, int mouseY) throws BadLocationException {
+    private void performActionAt(@NullAllowed Mark mark, int mouseY) throws BadLocationException {
         if (mark != null) {
             return;
         }
@@ -1230,7 +1236,7 @@ public class CodeFoldingSideBar extends JComponent implements Accessible {
         }
         
         
-        void mergeWith(PaintInfo prevInfo) {
+        void mergeWith(@NullAllowed PaintInfo prevInfo) {
             if (prevInfo == null) {
                 return;
             }
@@ -1404,6 +1410,7 @@ public class CodeFoldingSideBar extends JComponent implements Accessible {
         // private implementation
         // --------------------------------------------------------------------
 
+        @CheckForNull
         private Mark getClickedMark(MouseEvent e){
             if (e == null || !SwingUtilities.isLeftMouseButton(e)) {
                 return null;

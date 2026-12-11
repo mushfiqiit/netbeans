@@ -90,6 +90,7 @@ final class MultiModuleSourceForBinaryQueryImpl implements SourceForBinaryQueryI
         this.testModules.addPropertyChangeListener(WeakListeners.propertyChange(this, this.testModules));
     }
 
+    @CheckForNull
     @Override
     public Result findSourceRoots2(@NonNull URL binaryRoot) {
         boolean archive = false;
@@ -125,6 +126,7 @@ final class MultiModuleSourceForBinaryQueryImpl implements SourceForBinaryQueryI
         return res;
     }
 
+    @CheckForNull
     @Override
     public SourceForBinaryQuery.Result findSourceRoots(URL binaryRoot) {
         return findSourceRoots2(binaryRoot);

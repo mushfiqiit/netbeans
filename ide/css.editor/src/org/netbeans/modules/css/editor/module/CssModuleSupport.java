@@ -34,6 +34,8 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.ColoringAttributes;
 import org.netbeans.modules.csl.api.CompletionProposal;
 import org.netbeans.modules.csl.api.DeclarationFinder.DeclarationLocation;
@@ -247,6 +249,7 @@ public class CssModuleSupport {
 
     }
 
+    @CheckForNull
     public static Pair<OffsetRange, FutureParamTask<DeclarationLocation, EditorFeatureContext>> getDeclarationLocation(final Document document, final int caretOffset, final FeatureCancel cancel) {
         final AtomicReference<Pair<OffsetRange, FutureParamTask<DeclarationLocation, EditorFeatureContext>>> result =
                 new AtomicReference<>();
@@ -308,6 +311,7 @@ public class CssModuleSupport {
      * @param context
      * @return 
      */
+    @CheckForNull
     public static CssEditorModule getModuleForInstantRename(EditorFeatureContext context) {
         Set<OffsetRange> all = new HashSet<>();
         //first module allowing to instant rename the context will win and do the rename
@@ -490,8 +494,9 @@ public class CssModuleSupport {
                 return sb.toString();
             }
 
+            @CheckForNull
             @Override
-            public URL resolveLink(FileObject context, PropertyDefinition property, String link) {
+            public URL resolveLink(@NullAllowed FileObject context, PropertyDefinition property, String link) {
                 for (HelpResolver resolver : getSortedHelpResolvers(context)) {
                     URL url = resolver.resolveLink(context, property, link);
                     if (url != null) {
@@ -509,7 +514,7 @@ public class CssModuleSupport {
 
     }
 
-    private static Collection<HelpResolver> getSortedHelpResolvers(FileObject file) {
+    private static Collection<HelpResolver> getSortedHelpResolvers(@NullAllowed FileObject file) {
         List<HelpResolver> list = new ArrayList<>();
         for (CssEditorModule module : getModules()) {
             Collection<HelpResolver> resolvers = module.getHelpResolvers(file);

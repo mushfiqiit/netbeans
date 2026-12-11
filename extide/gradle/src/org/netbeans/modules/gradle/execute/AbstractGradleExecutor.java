@@ -21,6 +21,7 @@ package org.netbeans.modules.gradle.execute;
 
 import java.awt.EventQueue;
 import java.awt.GraphicsEnvironment;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.api.GradleBaseProject;
 import org.netbeans.modules.gradle.api.execute.RunConfig;
 import org.netbeans.modules.gradle.api.execute.RunUtils;
@@ -55,7 +56,7 @@ public abstract class AbstractGradleExecutor extends OutputTabMaintainer<Abstrac
         ReRunAction rerun;
         ReRunAction rerunDebug;
         StopAction stop;
-        OptionsAction options;
+        @NullAllowed OptionsAction options;
 
         protected TabContext copy() {
             TabContext c = new TabContext();
@@ -69,7 +70,7 @@ public abstract class AbstractGradleExecutor extends OutputTabMaintainer<Abstrac
 
     private TabContext tabContext = new TabContext();
     protected ExecutorTask task;
-    protected GradleItem item;
+    @NullAllowed protected GradleItem item;
     protected RunConfig config;
     protected final Object taskSemaphore = new Object();
 

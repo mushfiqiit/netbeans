@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.apisupport.project.ui.customizer;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.universe.ClusterUtils;
 import java.io.File;
 import java.net.URL;
@@ -38,11 +40,11 @@ import org.netbeans.modules.apisupport.project.spi.NbModuleProvider;
 public final class ClusterInfo {
     private File clusterDir;
     private boolean isPlatformCluster;
-    private Project project;
+    @NullAllowed private Project project;
 
     private boolean enabled;
-    private URL[] sourceRoots;
-    private URL[] javadocRoots;
+    @NullAllowed private URL[] sourceRoots;
+    @NullAllowed private URL[] javadocRoots;
 
     @Override
     public boolean equals(Object obj) {
@@ -121,8 +123,8 @@ public final class ClusterInfo {
         this.clusterDir = clusterDir;
     }
 
-    public static ClusterInfo createFromCP(File evaluatedPath, Project prj, 
-            boolean isPlatformCluster, URL[] sourceRoots, URL[] javadocRoots, boolean enabled) {
+    public static ClusterInfo createFromCP(File evaluatedPath, @NullAllowed Project prj, 
+            boolean isPlatformCluster, @NullAllowed URL[] sourceRoots, @NullAllowed URL[] javadocRoots, boolean enabled) {
         ClusterInfo ret = new ClusterInfo(evaluatedPath);
         ret.isPlatformCluster = isPlatformCluster;
         ret.project = prj;
@@ -204,10 +206,12 @@ public final class ClusterInfo {
         return project;
     }
 
+    @CheckForNull
     public URL[] getSourceRoots() {
         return sourceRoots;
     }
 
+    @CheckForNull
     public URL[] getJavadocRoots() {
         return javadocRoots;
     }

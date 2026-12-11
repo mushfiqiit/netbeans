@@ -25,6 +25,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.DebuggerManagerAdapter;
@@ -45,7 +46,7 @@ import org.openide.text.Line;
 public class CallStackAnnotationListener extends DebuggerManagerAdapter
                                          implements PropertyChangeListener {
     
-    private ProjectContext pc;
+    @NullAllowed private ProjectContext pc;
     private final List<Annotation> annotations = new ArrayList<Annotation>();
     private final Map<Debugger, Debugger.Listener> debuggerListeners = new HashMap<>();
     
@@ -118,7 +119,7 @@ public class CallStackAnnotationListener extends DebuggerManagerAdapter
         }
     }
     
-    private void updateAnnotations(Debugger d, List<CallFrame> stackTrace) {
+    private void updateAnnotations(@NullAllowed Debugger d, List<CallFrame> stackTrace) {
         for (Annotation ann : annotations) {
             ann.detach();
         }

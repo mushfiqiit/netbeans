@@ -21,6 +21,7 @@ package org.netbeans.modules.git.ui.history;
 import java.awt.Color;
 import java.awt.Point;
 import java.awt.event.ActionEvent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.NbBundle;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
@@ -76,8 +77,8 @@ class SummaryView extends AbstractSummaryView {
         private List<Event> events = new ArrayList<>(10);
         private List<Event> dummyEvents;
         private final SearchHistoryPanel master;
-        private String complexRevision;
-        private final PropertyChangeListener list;
+        @NullAllowed private String complexRevision;
+        @NullAllowed private final PropertyChangeListener list;
         private Collection<AbstractSummaryView.LogEntry.RevisionHighlight> complexRevisionHighlights;
     
         public GitLogEntry (RepositoryRevision revision, SearchHistoryPanel master) {

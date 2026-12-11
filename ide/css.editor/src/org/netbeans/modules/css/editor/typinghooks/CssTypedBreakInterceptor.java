@@ -20,6 +20,7 @@ package org.netbeans.modules.css.editor.typinghooks;
 
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
@@ -37,7 +38,7 @@ public class CssTypedBreakInterceptor implements TypedBreakInterceptor {
 
     private static final String TWO_CURLY_BRACES_IMAGE = "{}"; //NOI18N
 
-    private Position[] reformat;
+    @NullAllowed private Position[] reformat;
 
     @Override
     public boolean beforeInsert(Context context) throws BadLocationException {

@@ -39,6 +39,7 @@ import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.api.project.ant.AntArtifact;
@@ -132,7 +133,7 @@ public final class AntProjectHelper {
 
     private static final Logger LOG = Logger.getLogger(AntProjectHelper.class.getName());
     
-    private static RequestProcessor RP;
+    @NullAllowed private static RequestProcessor RP;
     
     /**
      * Project base directory.
@@ -173,7 +174,7 @@ public final class AntProjectHelper {
      * Xerces' DOM is not thread-safe <em>even for reading<em> (#50198).
      */
     private final Set<String> modifiedMetadataPaths = new HashSet<String>();
-    private Throwable addedProjectXmlPath; // #155010
+    @NullAllowed private Throwable addedProjectXmlPath; // #155010
     
     /**
      * Registered listeners.
@@ -197,7 +198,7 @@ public final class AntProjectHelper {
     /**
      * Hook waiting to be called. See issue #57794.
      */
-    private Collection<? extends ProjectXmlSavedHook> pendingHook = null;
+    @NullAllowed private Collection<? extends ProjectXmlSavedHook> pendingHook = null;
     /**
      * Number of metadata files remaining to be written before {@link #pendingHook} can be called.
      * Javadoc for {@link ProjectXmlSavedHook} only guarantees that project.xml will be written,
@@ -283,6 +284,7 @@ public final class AntProjectHelper {
      * Try to load a config XML file from a named path.
      * If the file does not exist, return NONEXISTENT; or if there is any load error, return null.
      */
+    @CheckForNull
     private Document loadXml(String path) {
         assert ProjectManager.mutex().isReadAccess() || ProjectManager.mutex().isWriteAccess();
         assert Thread.holdsLock(modifiedMetadataPaths);
@@ -732,7 +734,7 @@ public final class AntProjectHelper {
      *             {@link #PROJECT_PROPERTIES_PATH} or {@link #PRIVATE_PROPERTIES_PATH}
      * @param props a set of properties to store, or null to delete any existing properties file there
      */
-    public void putProperties(@NonNull final String path, final EditableProperties props) {
+    public void putProperties(@NonNull final String path, @NullAllowed final EditableProperties props) {
         if (AntProjectHelper.PROJECT_XML_PATH.equals(path) || AntProjectHelper.PRIVATE_XML_PATH.equals(path)) {
             throw new IllegalArgumentException("Attempt to store properties from a project XML file"); // NOI18N
         }
@@ -1120,7 +1122,7 @@ public final class AntProjectHelper {
      * @since org.netbeans.modules.project.ant/1 1.25
      */
     public AntArtifact createSimpleAntArtifact(String type, String locationProperty, PropertyEvaluator eval, 
-            String targetName, String cleanTargetName, String buildScriptProperty) {
+            String targetName, String cleanTargetName, @NullAllowed String buildScriptProperty) {
         return new SimpleAntArtifact(this, type, locationProperty, eval, targetName, cleanTargetName, buildScriptProperty);
     }
     
@@ -1268,7 +1270,7 @@ public final class AntProjectHelper {
      * @param location project relative or absolute OS path or null
      * @since org.netbeans.modules.project.ant/1 1.18
      */
-    public void setLibrariesLocation(String location)
+    public void setLibrariesLocation(@NullAllowed String location)
     {
         ProjectLibraryProvider.setLibrariesLocation(this, location);
     }

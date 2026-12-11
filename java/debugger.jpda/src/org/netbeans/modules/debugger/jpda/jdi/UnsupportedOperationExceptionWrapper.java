@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.debugger.jpda.jdi;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 /**
  * Wrapper for UnsupportedOperationException JDI exception.
  * The calling code must count with this exception being thrown.
@@ -29,6 +31,7 @@ public final class UnsupportedOperationExceptionWrapper extends Exception {
         super(ex);
     }
 
+    @CheckForNull
     @Override
     public java.lang.UnsupportedOperationException getCause() {
         return (java.lang.UnsupportedOperationException) super.getCause();

@@ -20,6 +20,7 @@
 package org.netbeans.modules.maven.spi.actions;
 
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.maven.api.execute.RunConfig;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.maven.execute.ActionToGoalUtils;
@@ -59,6 +60,7 @@ public interface MavenActionsProvider {
      * @param actionName one of the ActionProvider constants
      * @return RunConfig or null, if action not supported
      */
+    @CheckForNull
     RunConfig createConfigForDefaultAction(String actionName, Project project, Lookup lookup);
 
     /**
@@ -66,6 +68,7 @@ public interface MavenActionsProvider {
      * happen.
      * @return
      */
+    @CheckForNull
     NetbeansActionMapping getMappingForAction(String actionName, Project project);
 
     /**

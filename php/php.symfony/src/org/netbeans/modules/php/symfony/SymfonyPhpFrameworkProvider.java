@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.php.symfony;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.api.framework.BadgeIcon;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.api.phpmodule.PhpModuleProperties;
@@ -70,6 +71,7 @@ public final class SymfonyPhpFrameworkProvider extends PhpFrameworkProvider {
      * Currently, it searches source dir and its subdirs (if <code>subdirs</code> equals {@code true}).
      * @return {@link FileObject} or {@code null} if not found
      */
+    @CheckForNull
     public static FileObject locate(PhpModule phpModule, String relativePath, boolean subdirs) {
         FileObject sourceDirectory = phpModule.getSourceDirectory();
         if (sourceDirectory == null) {
@@ -107,6 +109,7 @@ public final class SymfonyPhpFrameworkProvider extends PhpFrameworkProvider {
         return new ConfigurationFiles(phpModule);
     }
 
+    @CheckForNull
     @Override
     public PhpModuleExtender createPhpModuleExtender(PhpModule phpModule) {
 //        return new SymfonyPhpModuleExtender();
@@ -114,6 +117,7 @@ public final class SymfonyPhpFrameworkProvider extends PhpFrameworkProvider {
         return null;
     }
 
+    @CheckForNull
     @Override
     public PhpModuleCustomizerExtender createPhpModuleCustomizerExtender(PhpModule phpModule) {
         if (isInPhpModule(phpModule)) {

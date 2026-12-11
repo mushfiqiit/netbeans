@@ -23,6 +23,8 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import javax.xml.namespace.QName;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.model.settings.SettingsComponent;
 import org.netbeans.modules.maven.model.settings.SettingsComponentFactory;
 import org.netbeans.modules.maven.model.settings.SettingsExtensibilityElement;
@@ -114,6 +116,7 @@ public abstract class SettingsComponentImpl extends AbstractDocumentComponent<Se
      * @param qNameTypeAttributeValue
      * @return
      */
+    @CheckForNull
     protected QName getQName(String qNameTypeAttributeValue) {
         QName ret = null;
         if (qNameTypeAttributeValue != null) {
@@ -157,7 +160,7 @@ public abstract class SettingsComponentImpl extends AbstractDocumentComponent<Se
      * @return
      */
     @Override
-    public void setChildElementText(String propertyName, String text, QName qname) {
+    public void setChildElementText(String propertyName, @NullAllowed String text, QName qname) {
         List<SettingsExtensibilityElement> els = getChildren(SettingsExtensibilityElement.class);
         for (SettingsExtensibilityElement el : els) {
             if (el.getQName().equals(qname)) {

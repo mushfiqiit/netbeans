@@ -24,6 +24,7 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import org.apache.lucene.index.Term;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 
 /**
@@ -47,6 +48,7 @@ final class TermCollector {
         slot.add(term);
     }
     
+    @CheckForNull
     Set<Term> get(final int docId) {
         return doc2Terms.get(docId);
     }

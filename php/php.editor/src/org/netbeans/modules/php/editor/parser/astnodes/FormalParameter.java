@@ -21,6 +21,8 @@ package org.netbeans.modules.php.editor.parser.astnodes;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.editor.CodeUtils;
 
 /**
@@ -39,18 +41,18 @@ import org.netbeans.modules.php.editor.CodeUtils;
 public class FormalParameter extends ASTNode implements Attributed {
 
     private int modifier;
-    private Expression parameterType;
-    private Expression parameterName;
-    private Expression defaultValue;
-    private Block propertyHooks;
+    @NullAllowed private Expression parameterType;
+    @NullAllowed private Expression parameterName;
+    @NullAllowed private Expression defaultValue;
+    @NullAllowed private Block propertyHooks;
     private final List<Attribute> attributes = new ArrayList<>();
 
     // Use Builder instead
-    public FormalParameter(int start, int end, Integer modifier, Expression type, final Expression parameterName, Expression defaultValue) {
+    public FormalParameter(int start, int end, Integer modifier, Expression type, final Expression parameterName, @NullAllowed Expression defaultValue) {
         this(start, end, modifier == null ? 0 : modifier, type, parameterName, defaultValue, Collections.emptyList());
     }
 
-    public FormalParameter(int start, int end, Expression type, final Expression parameterName, Expression defaultValue) {
+    public FormalParameter(int start, int end, Expression type, final Expression parameterName, @NullAllowed Expression defaultValue) {
         this(start, end, 0, type, parameterName, defaultValue, Collections.emptyList());
     }
 
@@ -70,7 +72,7 @@ public class FormalParameter extends ASTNode implements Attributed {
         this(start, end, type, (Expression) parameterName, null);
     }
 
-    private FormalParameter(int start, int end, int modifier, Expression parameterType, Expression parameterName, Expression defaultValue, List<Attribute> attributes) {
+    private FormalParameter(int start, int end, int modifier, Expression parameterType, Expression parameterName, @NullAllowed Expression defaultValue, List<Attribute> attributes) {
         super(start, end);
         this.attributes.addAll(attributes);
         this.modifier = modifier;
@@ -163,6 +165,7 @@ public class FormalParameter extends ASTNode implements Attributed {
         return !attributes.isEmpty();
     }
 
+    @CheckForNull
     public Block getPropertyHooks() {
         return propertyHooks;
     }
@@ -194,10 +197,10 @@ public class FormalParameter extends ASTNode implements Attributed {
         private final int start;
         private final int end;
         private int modifier = 0;
-        private Expression parameterType = null;
-        private Expression parameterName = null;
-        private Expression defaultValue = null;
-        private Block propertyHooks = null;
+        @NullAllowed private Expression parameterType = null;
+        @NullAllowed private Expression parameterName = null;
+        @NullAllowed private Expression defaultValue = null;
+        @NullAllowed private Block propertyHooks = null;
         private List<Attribute> attributes = List.of();
 
         public Builder(int start, int end) {
@@ -225,7 +228,7 @@ public class FormalParameter extends ASTNode implements Attributed {
             return this;
         }
 
-        public Builder propertyHooks(Block propertyHooks) {
+        public Builder propertyHooks(@NullAllowed Block propertyHooks) {
             this.propertyHooks = propertyHooks;
             return this;
         }

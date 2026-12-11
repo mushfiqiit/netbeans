@@ -31,6 +31,7 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
@@ -59,7 +60,7 @@ public class DBScriptPanel extends javax.swing.JPanel {
     private static final String EXTENSION = "sql";//NOI18N
     private final ChangeSupport changeSupport = new ChangeSupport(this);
     private JTextComponent packageComboBoxEditor;
-    private Project project;
+    @NullAllowed private Project project;
     
     private DBScriptPanel() {
         
@@ -321,10 +322,10 @@ public class DBScriptPanel extends javax.swing.JPanel {
         
         private final ChangeSupport changeSupport = new ChangeSupport(this);
         private boolean componentInitialized;
-        private DBScriptPanel component;
+        @NullAllowed private DBScriptPanel component;
         private WizardDescriptor wizardDescriptor;
         private Project project;
-        private List<Provider> providers;
+        @NullAllowed private List<Provider> providers;
         private boolean deepVerify = true;
         
         public WizardPanel() {

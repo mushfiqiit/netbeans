@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.gradle.java.classpath;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.spi.GradleSettings;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
@@ -44,7 +45,7 @@ abstract class AbstractGradleScriptClassPath implements ClassPathImplementation 
     private final PropertyChangeSupport cs = new PropertyChangeSupport(this);
     private final PreferenceChangeListener prefListener;
     private final Preferences prefs = GradleSettings.getDefault().getPreferences();
-    private List<PathResourceImplementation> resources;
+    @NullAllowed private List<PathResourceImplementation> resources;
 
     File distDir;
 

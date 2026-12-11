@@ -21,6 +21,7 @@ package org.openide.windows;
 
 import java.awt.Color;
 import java.io.IOException;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.util.Lookup;
 
 /**
@@ -45,6 +46,7 @@ import org.openide.util.Lookup;
  */
 public abstract class IOColorLines {
 
+    @CheckForNull
     private static IOColorLines find(InputOutput io) {
         if (io instanceof Lookup.Provider) {
             Lookup.Provider p = (Lookup.Provider) io;

@@ -20,13 +20,15 @@ package org.netbeans.modules.java.lsp.server.protocol;
 
 import java.util.List;
 import org.eclipse.xtext.xbase.lib.Pure;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
  * @author sdedic
  */
 public class SaveDocumentRequestParams {
-    private List<String> documents;
+    @NullAllowed private List<String> documents;
 
     public SaveDocumentRequestParams() {
     }
@@ -35,6 +37,7 @@ public class SaveDocumentRequestParams {
         this.documents = documents;
     }
 
+    @CheckForNull
     @Pure
     public List<String> getDocuments() {
         return documents;

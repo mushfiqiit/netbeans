@@ -24,6 +24,7 @@ import java.beans.PropertyChangeListener;
 import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.api.queries.SharabilityQuery.Sharability;
 import org.netbeans.spi.project.support.ant.AntProjectHelper;
@@ -42,7 +43,7 @@ public class PhpSharabilityQuery implements SharabilityQueryImplementation2, Pro
     private final SourceRoots sources;
     private final SourceRoots tests;
     private final SourceRoots selenium;
-    private volatile SharabilityQueryImplementation2 delegate;
+    @NullAllowed private volatile SharabilityQueryImplementation2 delegate;
 
     private PhpSharabilityQuery(final AntProjectHelper helper, final PropertyEvaluator evaluator,
             final SourceRoots sources, final SourceRoots tests, final SourceRoots selenium) {

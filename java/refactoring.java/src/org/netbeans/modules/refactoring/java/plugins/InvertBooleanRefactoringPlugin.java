@@ -22,6 +22,7 @@ package org.netbeans.modules.refactoring.java.plugins;
 import com.sun.source.tree.*;
 import com.sun.source.tree.Tree.Kind;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -64,6 +65,7 @@ public class InvertBooleanRefactoringPlugin implements RefactoringPlugin { //ext
         this.invertBooleanRefactoring = invertBooleanRefactoring;
     }
     
+    @CheckForNull
     @Override
     @NbBundle.Messages({"ERR_InvertMethodPolymorphic=Cannot invert polymorphic method.",
         "ERR_InvertMethodInInterface=Cannot invert method from interface.",
@@ -123,6 +125,7 @@ public class InvertBooleanRefactoringPlugin implements RefactoringPlugin { //ext
     /**
      * Copy from JavaRefactoringPlugin.
      */
+    @CheckForNull
     private Problem createProblem(Problem result, boolean isFatal, String message) {
         Problem problem = new Problem(isFatal, message);
         return JavaPluginUtils.chainProblems(result, problem);
@@ -131,6 +134,7 @@ public class InvertBooleanRefactoringPlugin implements RefactoringPlugin { //ext
     /**
      * Copy from JavaRefactoringPlugin.
      */
+    @CheckForNull
     private Problem isElementAvail(TreePathHandle e, CompilationInfo info) {
         if (e==null) {
             //element is null or is not valid.
@@ -151,11 +155,13 @@ public class InvertBooleanRefactoringPlugin implements RefactoringPlugin { //ext
         }
     }
     
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Problem fastCheckParameters() {
         String name = invertBooleanRefactoring.getNewName();
@@ -209,6 +215,7 @@ public class InvertBooleanRefactoringPlugin implements RefactoringPlugin { //ext
             ";;";
 
 
+    @CheckForNull
     public final Problem prepare(RefactoringElementsBag refactoringElements) {
         cancel.set(false);
 //        TreePathHandle tph = refactoring.getRefactoringSource().lookup(TreePathHandle.class);

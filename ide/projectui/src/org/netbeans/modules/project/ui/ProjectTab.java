@@ -70,6 +70,8 @@ import javax.swing.tree.DefaultTreeModel;
 import javax.swing.tree.TreeModel;
 import javax.swing.tree.TreeNode;
 import javax.swing.tree.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
@@ -147,7 +149,7 @@ public class ProjectTab extends TopComponent
 
     private boolean synchronizeViews = false;
 
-    private FileObject objectToSelect;
+    @NullAllowed private FileObject objectToSelect;
     private boolean prompt;
     private Task selectionTask;
 
@@ -213,7 +215,7 @@ public class ProjectTab extends TopComponent
      * Update display to reflect {@link Group#getActiveGroup}.
      * @param group current group, or null
      */
-    public void setGroup(Group g) {
+    public void setGroup(@NullAllowed Group g) {
         if (id.equals(ID_LOGICAL)) {
             if (g != null) {
                 setName(NbBundle.getMessage(ProjectTab.class, "LBL_projectTabLogical_tc_with_group", g.getName())); // NOI18N
@@ -644,6 +646,7 @@ public class ProjectTab extends TopComponent
         selectionTask.schedule(NODE_SELECTION_DELAY);
     }
 
+    @CheckForNull
     Node findNode(FileObject object) {
         return ((ProjectsRootNode) manager.getRootContext()).findNode(object);
     }
@@ -1018,7 +1021,7 @@ public class ProjectTab extends TopComponent
         
         private JLabel actualProjectLabel;
         
-        private Node [] lastSelectedNodes;
+        @NullAllowed private Node [] lastSelectedNodes;
         
         public ActualSelectionProject(JPanel selectionsProjectPanel) {
             this.selectionsProjectPanel = selectionsProjectPanel;
@@ -1035,7 +1038,7 @@ public class ProjectTab extends TopComponent
             }
         }
         
-        private void performChange(Node [] selectedNodes) {
+        private void performChange(@NullAllowed Node [] selectedNodes) {
             String text = "";
             Node projectNode = null;
             if( selectedNodes != null && selectedNodes.length > 0 ) {
@@ -1077,7 +1080,7 @@ public class ProjectTab extends TopComponent
             }
         }
         
-        private void setSelectionLabelProperties( Node projectNode ) {
+        private void setSelectionLabelProperties( @NullAllowed Node projectNode ) {
             if ( projectNode != null ) {
                 this.actualProjectLabel.setIcon(ImageUtilities.image2Icon(projectNode.getIcon(BeanInfo.ICON_COLOR_16x16)));
             } else {

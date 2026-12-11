@@ -23,6 +23,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.ColoringAttributes;
 import org.netbeans.modules.csl.api.CompletionProposal;
 import org.netbeans.modules.csl.api.ElementKind;
@@ -84,7 +85,7 @@ public class MediaQueriesModule extends CssEditorModule {
         
     }
     
-    private static Collection<String> MEDIA_FEATURE_NAMES;
+    @NullAllowed private static Collection<String> MEDIA_FEATURE_NAMES;
     
     /* test */ static Collection<String> getMediaFeatures() {
         if(MEDIA_FEATURE_NAMES == null) {

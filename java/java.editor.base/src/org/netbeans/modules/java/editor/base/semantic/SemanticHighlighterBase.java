@@ -67,6 +67,8 @@ import javax.lang.model.element.Modifier;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.lexer.JavaTokenId;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.JavaParserResultTask;
@@ -284,7 +286,7 @@ public abstract class SemanticHighlighterBase extends JavaParserResultTask<Resul
         private final TokenList tl;
         private long memberSelectBypass = -1;        
         private final SourcePositions sourcePositions;
-        private ExecutableElement recursionDetector;
+        @NullAllowed private ExecutableElement recursionDetector;
         
         private DetectorVisitor(CompilationInfo info, Document doc, Settings settings, AtomicBoolean cancel) {
             super(cancel);
@@ -310,6 +312,7 @@ public abstract class SemanticHighlighterBase extends JavaParserResultTask<Resul
             tl.firstIdentifier(path, name, tree2Tokens);
         }
         
+        @CheckForNull
         private Token<?> firstIdentifierToken(String... names) {
             for (String name : names) {
                 Token<?> t = tl.firstIdentifier(getCurrentPath(), name);
@@ -400,6 +403,7 @@ public abstract class SemanticHighlighterBase extends JavaParserResultTask<Resul
             return c;
         }
         
+        @CheckForNull
         private Collection<ColoringAttributes> getVariableColoring(Element decl) {
             Collection<ColoringAttributes> c = new ArrayList<>();
             
@@ -439,7 +443,7 @@ public abstract class SemanticHighlighterBase extends JavaParserResultTask<Resul
         }
         
         @SuppressWarnings("AssignmentToMethodParameter")
-        private void handlePossibleIdentifier(TreePath expr, boolean declaration, Element decl) {
+        private void handlePossibleIdentifier(TreePath expr, boolean declaration, @NullAllowed Element decl) {
             if (Utilities.isKeyword(expr.getLeaf())) {
                 //ignore keywords:
                 return ;
@@ -526,7 +530,7 @@ public abstract class SemanticHighlighterBase extends JavaParserResultTask<Resul
             }
         }
         
-        private void addUse(Element decl, boolean declaration, TreePath t, Collection<ColoringAttributes> c) {
+        private void addUse(Element decl, boolean declaration, @NullAllowed TreePath t, Collection<ColoringAttributes> c) {
             type2Uses.computeIfAbsent(decl, k -> new ArrayList<>())
                      .add(new Use(declaration, t, c));
         }
@@ -1090,7 +1094,7 @@ public abstract class SemanticHighlighterBase extends JavaParserResultTask<Resul
             return super.scan(tree, p);
         }
 
-        private static final Modifier MODIFIER_VALUE; // TODO remove after valhalla javac
+        @NullAllowed private static final Modifier MODIFIER_VALUE; // TODO remove after valhalla javac
         static {
             Modifier mod;
             try {

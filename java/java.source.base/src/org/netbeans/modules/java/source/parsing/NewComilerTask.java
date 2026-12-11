@@ -23,6 +23,7 @@ import java.util.Collection;
 import java.util.LinkedList;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ClasspathInfo;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.modules.parsing.api.Embedding;
@@ -40,7 +41,7 @@ public final class NewComilerTask extends ClasspathInfoTask {
     private long timestamp;
     private final int position;
 
-    public NewComilerTask (final ClasspathInfo cpInfo, final int position, final CompilationController last, long timestamp) {
+    public NewComilerTask (@NullAllowed final ClasspathInfo cpInfo, final int position, final CompilationController last, long timestamp) {
         super (cpInfo);
         this.position = position;
         this.result = last;

@@ -25,6 +25,7 @@ import javax.swing.text.JTextComponent;
 import javax.swing.text.NavigationFilter;
 import javax.swing.text.Position;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Context for carets moving within {@link org.netbeans.spi.editor.caret.CaretMoveHandler}.
@@ -145,7 +146,7 @@ public final class CaretMoveContext {
      * @return false if passed caret is obsolete or invalid (e.g. a member of another {@link EditorCaret})
      *  or true otherwise.
      */
-    public boolean setMagicCaretPosition(@NonNull CaretInfo caret, Point p) {
+    public boolean setMagicCaretPosition(@NonNull CaretInfo caret, @NullAllowed Point p) {
         return transaction.setMagicCaretPosition(caret.getCaretItem(), p);
     }
 

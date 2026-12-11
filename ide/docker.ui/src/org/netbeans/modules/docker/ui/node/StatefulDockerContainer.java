@@ -23,6 +23,7 @@ import java.util.Objects;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.docker.api.DockerAction;
 import org.netbeans.modules.docker.api.DockerContainer;
 import org.netbeans.modules.docker.api.DockerContainerDetail;
@@ -161,6 +162,7 @@ public class StatefulDockerContainer implements Refreshable, Closeable {
         changeSupport.fireChange();
     }
 
+    @CheckForNull
     private static DockerContainer.Status getStatus(DockerEvent event) {
         DockerEvent.Status status = event.getStatus();
         switch (status) {

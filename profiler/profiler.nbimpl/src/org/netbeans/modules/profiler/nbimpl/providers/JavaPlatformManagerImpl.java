@@ -20,6 +20,7 @@ package org.netbeans.modules.profiler.nbimpl.providers;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.java.platform.JavaPlatformManager;
 import org.netbeans.api.java.platform.PlatformsCustomizer;
@@ -62,6 +63,7 @@ public class JavaPlatformManagerImpl extends JavaPlatformManagerProvider {
         return platforms;
     }
     
+    @CheckForNull
     public JavaPlatform getPlatformDelegate(JavaPlatformProvider jpp) {
         if (jpp instanceof JavaPlatformImpl) {
             return ((JavaPlatformImpl)jpp).getDelegate();

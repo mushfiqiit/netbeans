@@ -20,6 +20,8 @@ package org.netbeans.modules.refactoring.api;
 
 import java.util.Collection;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.refactoring.api.impl.APIAccessor;
 import org.netbeans.modules.refactoring.api.impl.SPIAccessor;
 import org.netbeans.modules.refactoring.spi.GuardedBlockHandler;
@@ -44,8 +46,9 @@ final class AccessorImpl extends APIAccessor {
         return refactoring.pluginsWithProgress!=null && !refactoring.pluginsWithProgress.isEmpty();
     }
 
+    @CheckForNull
     @Override
-    public Problem chainProblems(Problem p, Problem p1) {
+    public Problem chainProblems(@NullAllowed Problem p, @NullAllowed Problem p1) {
         return AbstractRefactoring.chainProblems(p, p1);
     }
     

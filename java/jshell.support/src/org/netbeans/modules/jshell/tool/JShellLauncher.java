@@ -28,6 +28,8 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.prefs.Preferences;
 import jdk.jshell.JShell;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.nbjshell.NbExecutionControl;
 import jdk.jshell.spi.ExecutionControl;
 import jdk.jshell.spi.ExecutionControlProvider;
@@ -41,7 +43,7 @@ import org.openide.util.NbBundle;
  */
 public class JShellLauncher extends JShellTool {
     private String prefix = "";     // NOI18N
-    private ExecutionControlProvider execGen;
+    @NullAllowed private ExecutionControlProvider execGen;
     private NbExecutionControl    shellExecControl;
 
     /**
@@ -54,7 +56,7 @@ public class JShellLauncher extends JShellTool {
      */
     public JShellLauncher(
             Preferences prefs,
-            PrintStream cmdout, PrintStream cmderr, InputStream userin, PrintStream userout, PrintStream usererr, ExecutionControlProvider execEnv) {
+            PrintStream cmdout, PrintStream cmderr, InputStream userin, PrintStream userout, PrintStream usererr, @NullAllowed ExecutionControlProvider execEnv) {
         super(
                 new ByteArrayInputStream(new byte[1]),
                 cmdout, cmderr, cmderr, userin, userout, usererr, 
@@ -121,10 +123,10 @@ public class JShellLauncher extends JShellTool {
     }
     
     private class IOContextImpl extends IOContext {
-        private String  str;
-        private String  promptAfter;
+        @NullAllowed private String  str;
+        @NullAllowed private String  promptAfter;
 
-        public IOContextImpl(String str) {
+        public IOContextImpl(@NullAllowed String str) {
             this.str = str;
         }
         
@@ -132,6 +134,7 @@ public class JShellLauncher extends JShellTool {
         public void close() throws IOException {
         }
 
+        @CheckForNull
         @Override
         public String readLine(String prompt, String prefix) throws IOException, InputInterruptedException {
             if (str == null) {
@@ -311,7 +314,7 @@ public class JShellLauncher extends JShellTool {
         hard(""); // newline
     }
 
-    private String classpath;
+    @NullAllowed private String classpath;
 
     public void setClasspath(String classpath) {
         this.classpath = classpath;

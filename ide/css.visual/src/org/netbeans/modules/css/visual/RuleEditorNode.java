@@ -46,6 +46,8 @@ import javax.swing.SwingUtilities;
 import javax.swing.table.TableCellRenderer;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.editor.BaseDocument;
 import org.netbeans.editor.Utilities;
@@ -92,8 +94,8 @@ public class RuleEditorNode extends AbstractNode {
     private static String COLOR_CODE_GRAY = "777777";
     private static String COLOR_CODE_RED = "ff7777";
     public static String NONE_PROPERTY_NAME = "<none>";
-    private String filterText;
-    private PropertySetsInfo propertySetsInfo;
+    @NullAllowed private String filterText;
+    @NullAllowed private PropertySetsInfo propertySetsInfo;
     private RuleEditorPanel panel;
     private Map<PropertyDefinition, PropertyDeclaration> addedDeclarations = new HashMap<>();
     private Rule lastRule;
@@ -135,7 +137,7 @@ public class RuleEditorNode extends AbstractNode {
     }
 
     //called by the RuleEditorPanel when user types into the filter text field
-    void setFilterText(String prefix) {
+    void setFilterText(@NullAllowed String prefix) {
         this.filterText = prefix;
         fireContextChanged(true); //recreate the property sets
     }
@@ -255,7 +257,8 @@ public class RuleEditorNode extends AbstractNode {
         }
     }
 
-    DeclarationProperty getDeclarationProperty(PropertyDeclaration declaration) {
+    @CheckForNull
+    DeclarationProperty getDeclarationProperty(@NullAllowed PropertyDeclaration declaration) {
         for (PropertyCategoryPropertySet set : getCachedPropertySetsInfo().getSets()) {
             DeclarationProperty declarationProperty = set.getDeclarationProperty(declaration);
             if (declarationProperty != null) {
@@ -571,7 +574,8 @@ public class RuleEditorNode extends AbstractNode {
             return declaration2PropertyMap.keySet();
         }
 
-        public DeclarationProperty getDeclarationProperty(PropertyDeclaration declaration) {
+        @CheckForNull
+        public DeclarationProperty getDeclarationProperty(@NullAllowed PropertyDeclaration declaration) {
             return declaration2PropertyMap.get(declaration);
         }
 
@@ -590,7 +594,7 @@ public class RuleEditorNode extends AbstractNode {
         return new PropertyDefinitionProperty(definition, createPropertyValueEditor(context, pmodel, null, false));
     }
 
-    private PropertyValuesEditor createPropertyValueEditor(FileObject context, PropertyDefinition pmodel, PropertyDeclaration declaration, boolean addNoneProperty) {
+    private PropertyValuesEditor createPropertyValueEditor(FileObject context, @NullAllowed PropertyDefinition pmodel, @NullAllowed PropertyDeclaration declaration, boolean addNoneProperty) {
         final Collection<UnitGrammarElement> unitElements = new ArrayList<>();
         final Collection<FixedTextGrammarElement> fixedElements = new ArrayList<>();
 
@@ -756,10 +760,10 @@ public class RuleEditorNode extends AbstractNode {
         private final PropertyEditor editor;
         private final boolean markAsModified;
         private PropertyDeclaration propertyDeclaration;
-        private DeclarationInfo info;
+        @NullAllowed private DeclarationInfo info;
         private String shortDescription;
-        private String valueSet;
-        private String locationPrefix;
+        @NullAllowed private String valueSet;
+        @NullAllowed private String locationPrefix;
 
         public DeclarationProperty(PropertyDeclaration declaration, String propertyName, String propertyDisplayName, boolean markAsModified, PropertyEditor editor) {
             super(propertyName,
@@ -1139,7 +1143,7 @@ public class RuleEditorNode extends AbstractNode {
     
     private class AddPropertyFD extends Property<String> {
 
-        private String valueSet;
+        @NullAllowed private String valueSet;
         
         public AddPropertyFD() {
             super(String.class);

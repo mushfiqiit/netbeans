@@ -19,6 +19,7 @@
 package org.netbeans.modules.javascript.nodejs.ui.wizard;
 
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.clientproject.api.util.StringUtilities;
 import org.openide.WizardDescriptor;
 import org.openide.util.HelpCtx;
@@ -27,7 +28,7 @@ public final class ExpressPanel implements WizardDescriptor.FinishablePanel<Wiza
 
     private volatile WizardDescriptor wizardDescriptor;
     // @GuardedBy("EDT") - not possible, wizard support calls store() method in EDT as well as in a background thread
-    private volatile ExpressPanelVisual expressPanelVisual;
+    @NullAllowed private volatile ExpressPanelVisual expressPanelVisual;
 
 
     @Override

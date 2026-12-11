@@ -33,6 +33,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.apache.maven.artifact.Artifact;
 import org.apache.maven.project.MavenProject;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.NbMavenProjectImpl;
 import org.netbeans.modules.maven.api.NbMavenProject;
 import org.netbeans.spi.java.classpath.ClassPathImplementation;
@@ -50,7 +52,7 @@ public abstract class AbstractProjectClassPathImpl implements ClassPathImplement
     private static final Logger LOGGER = Logger.getLogger(AbstractProjectClassPathImpl.class.getName());
 
     private final PropertyChangeSupport support = new PropertyChangeSupport(this);
-    private List<PathResourceImplementation> resources;
+    @NullAllowed private List<PathResourceImplementation> resources;
     private NbMavenProjectImpl project;
     
     protected AbstractProjectClassPathImpl(NbMavenProjectImpl proj) {
@@ -98,7 +100,7 @@ public abstract class AbstractProjectClassPathImpl implements ClassPathImplement
         return project;
     }
     
-    private boolean hasChanged(List<PathResourceImplementation> oldValues,
+    private boolean hasChanged(@NullAllowed List<PathResourceImplementation> oldValues,
                                List<PathResourceImplementation> newValues) {
         if (oldValues == null) {
             return (newValues != null);
@@ -134,7 +136,7 @@ public abstract class AbstractProjectClassPathImpl implements ClassPathImplement
         return project;
     }
 
-    protected final void firePropertyChange(String propName, Object oldValue, Object newValue) {
+    protected final void firePropertyChange(String propName, @NullAllowed Object oldValue, Object newValue) {
         support.firePropertyChange(propName, oldValue, newValue);
     }
     
@@ -161,7 +163,7 @@ public abstract class AbstractProjectClassPathImpl implements ClassPathImplement
         boolean includes(URL root, String resource);
     }
     
-    public static List<PathResourceImplementation> getPath(URI[] pieces, final Includer includer) {
+    public static List<PathResourceImplementation> getPath(URI[] pieces, @NullAllowed final Includer includer) {
         List<PathResourceImplementation> result = new ArrayList<>();
         for (URI piece : pieces) {
             try {
@@ -175,6 +177,7 @@ public abstract class AbstractProjectClassPathImpl implements ClassPathImplement
                         @Override public URL[] getRoots() {
                             return new URL[] {entry};
                         }
+                        @CheckForNull
                         @Override public ClassPathImplementation getContent() {
                             return null;
                         }

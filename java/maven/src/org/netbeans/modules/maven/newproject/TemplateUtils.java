@@ -27,6 +27,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectInformation;
@@ -128,7 +130,7 @@ public final class TemplateUtils {
     })
     public static List<FileObject> afterTemplateCreation(
         Map<Object, Object> additionalProperties, 
-        CreateDescriptor desc, List<FileObject> fos, FileObject fo) throws IOException {
+        CreateDescriptor desc, @NullAllowed List<FileObject> fos, FileObject fo) throws IOException {
         List<FileObject> pomDirs = new ArrayList<>();
         collectPomDirs(fo, pomDirs);
         if (fos != null) {
@@ -287,7 +289,7 @@ public final class TemplateUtils {
     @NbBundle.Messages({
         "MSG_NoArtifactId=No artifactId attribute specified for the Maven project"
     })
-    public static ProjectInfo createProjectInfo(String name, Map<String, Object> vals) throws IOException {
+    public static ProjectInfo createProjectInfo(@NullAllowed String name, Map<String, Object> vals) throws IOException {
         String artifact = (String)vals.getOrDefault(TemplateUtils.PARAM_ARTIFACT_ID, name);
         String group = (String)vals.get(TemplateUtils.PARAM_GROUP_ID);
         String version = (String)vals.getOrDefault(TemplateUtils.PARAM_VERSION, TemplateUtils.PARAM_VERSION_DEFAULT);
@@ -305,7 +307,8 @@ public final class TemplateUtils {
         return new ProjectInfo(group, artifact, version, pkg);
     }   
 
-    private static String findGroupId(String pkg, String name) {
+    @CheckForNull
+    private static String findGroupId(@NullAllowed String pkg, String name) {
         if (pkg != null && pkg.endsWith("." + name)) {
             return pkg.substring(0, pkg.length() - 1 - name.length());
         } else {

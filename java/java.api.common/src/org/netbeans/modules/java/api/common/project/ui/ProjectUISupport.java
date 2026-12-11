@@ -22,6 +22,7 @@ package org.netbeans.modules.java.api.common.project.ui;
 import java.awt.Window;
 import javax.swing.AbstractAction;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
@@ -65,6 +66,7 @@ public final class ProjectUISupport{
      * the node should not have Remove Classpath action
      * @return filter node
      */
+    @CheckForNull
     public static FilterNode createFilteredLibrariesNode(
             @NonNull Node original,
             @NullAllowed UpdateHelper helper,
@@ -107,7 +109,7 @@ public final class ProjectUISupport{
     /**
      * Create action which opens project properties on the given panel.
      */
-    public static AbstractAction createPreselectPropertiesAction(Project project, String nodeName, String panelName) {
+    public static AbstractAction createPreselectPropertiesAction(Project project, String nodeName, @NullAllowed String panelName) {
         return new PreselectPropertiesAction(project, nodeName, panelName);
     }
 

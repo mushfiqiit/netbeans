@@ -27,6 +27,8 @@ import javax.swing.text.View;
 import javax.swing.text.Element;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.BadLocationException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.editor.lib.drawing.DrawGraphics;
 
 /**
@@ -60,10 +62,10 @@ public abstract class BaseView extends View {
     protected int helperInd;
 
     /** JTextComponent hosting this view */
-    private JTextComponent component;
+    @NullAllowed private JTextComponent component;
 
     /** Border insets of this view. Can be null */
-    protected Insets insets;
+    @NullAllowed protected Insets insets;
 
     /** Start y coord. for this view */
     private int startY = -1;
@@ -144,6 +146,7 @@ public abstract class BaseView extends View {
     }
 
     /** Get insets of this view. */
+    @CheckForNull
     public Insets getInsets() {
         return insets;
     }

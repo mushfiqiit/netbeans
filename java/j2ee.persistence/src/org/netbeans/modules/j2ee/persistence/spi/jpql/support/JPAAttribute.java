@@ -25,6 +25,8 @@ import javax.lang.model.type.DeclaredType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import org.eclipse.persistence.jpa.jpql.tools.spi.IMappingType;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.j2ee.metadata.model.api.support.annotation.PersistentObject;
 import org.netbeans.modules.j2ee.persistence.api.metadata.orm.Basic;
 import org.netbeans.modules.j2ee.persistence.api.metadata.orm.Embedded;
@@ -46,9 +48,9 @@ public class JPAAttribute {
     private int mType = IMappingType.TRANSIENT;
     private String name;
     private PersistentObject parent;
-    private TypeElement typeElement;
-    private Class<?> cl;
-    private String typeName;
+    @NullAllowed private TypeElement typeElement;
+    @NullAllowed private Class<?> cl;
+    @NullAllowed private String typeName;
     
     public JPAAttribute(PersistentObject parent, ManyToMany attr){
         this.attr = attr;
@@ -121,6 +123,7 @@ public class JPAAttribute {
         return name;
     }
 
+    @CheckForNull
     public TypeElement getType() {
         if(typeElement==null){
             buildType();
@@ -128,6 +131,7 @@ public class JPAAttribute {
         return typeElement;
     }
     
+    @CheckForNull
     public String getTypeName(){
         if(typeName == null){
             buildType();
@@ -135,6 +139,7 @@ public class JPAAttribute {
         return typeName;
     }
     
+    @CheckForNull
     public Class<?> getClass1() {
         if(cl == null){
             buildType();

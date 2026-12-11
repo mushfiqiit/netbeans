@@ -25,6 +25,7 @@ import java.awt.event.ActionListener;
 import javax.swing.*;
 import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.StyleSheet;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.api.progress.ProgressHandleFactory;
 import org.netbeans.modules.autoupdate.ui.HTMLEditorKitEx;
@@ -37,8 +38,8 @@ import org.openide.util.RequestProcessor.Task;
  * @author  Jiri Rechtacek
  */
 public class PanelBodyContainer extends javax.swing.JPanel {
-    private String head = null;
-    private String message = null;
+    @NullAllowed private String head = null;
+    @NullAllowed private String message = null;
     private JScrollPane customPanel;
     private JPanel bodyPanel = null;
     private JComponent progressPanel = null;
@@ -46,7 +47,7 @@ public class PanelBodyContainer extends javax.swing.JPanel {
     private boolean isWaiting = false;
     
     /** Creates new form InstallPanelContainer */
-    public PanelBodyContainer (String heading, String msg, JPanel bodyPanel) {
+    public PanelBodyContainer (@NullAllowed String heading, @NullAllowed String msg, JPanel bodyPanel) {
         head = heading;
         message = msg;
         this.bodyPanel = bodyPanel;
@@ -260,7 +261,7 @@ public class PanelBodyContainer extends javax.swing.JPanel {
         }
     }
     
-    private void writeToHeader (String heading, String msg) {
+    private void writeToHeader (@NullAllowed String heading, @NullAllowed String msg) {
         tpPanelHeader.setText (null);
         tpPanelHeader.setText ("<br><b>" + heading + "</b> <br>" + msg); // NOI18N
     }

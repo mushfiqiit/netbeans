@@ -52,7 +52,7 @@ final class TemplateChooserPanel implements WizardDescriptor.Panel<WizardDescrip
     @NullAllowed
     private Project project;
     // private String[] recommendedTypes;
-    private WizardDescriptor wizard;
+    @NullAllowed private WizardDescriptor wizard;
     private final boolean includeTemplatesWithProjects;
 
     TemplateChooserPanel( @NullAllowed Project p /*, String recommendedTypes[] */,boolean includeTemplatesWithProjects ) {

@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.maven.api.output;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 
 /** Allows to plug in the capability to observe output tests (surefire).
@@ -32,6 +33,6 @@ public interface TestOutputObserver {
     * @param p project if known, null otherwise
     * 
     */
-   void processLine(String line, Project p);
+   void processLine(String line, @NullAllowed Project p);
 
 }

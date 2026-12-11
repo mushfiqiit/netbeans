@@ -23,6 +23,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.net.Socket;
 import java.net.URI;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.lsp.client.debugger.api.DAPConfiguration;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -289,7 +291,7 @@ public final class DAPDebugger implements IDebugProtocolClient {
     }
 
     @Override
-    public void terminated(TerminatedEventArguments args) {
+    public void terminated(@NullAllowed TerminatedEventArguments args) {
         initialized.complete(null);
         terminated.complete(null);
         WORKER.post(() -> { //TODO: what if something else is running in WORKER? And OK to coalescence all the below?
@@ -393,6 +395,7 @@ public final class DAPDebugger implements IDebugProtocolClient {
         });
     }
 
+    @CheckForNull
     public DAPFrame getCurrentFrame() {
         DAPThread currentThread = getCurrentThread();
 
@@ -403,6 +406,7 @@ public final class DAPDebugger implements IDebugProtocolClient {
         return currentThread.getCurrentFrame();
     }
 
+    @CheckForNull
     public Line getCurrentLine() {
         DAPThread currentThread = getCurrentThread();
 
@@ -473,7 +477,7 @@ public final class DAPDebugger implements IDebugProtocolClient {
         }
     }
 
-    private InputOutput console;
+    @NullAllowed private InputOutput console;
     private InputOutput getConsoleIO() {
         if (console == null) { //TODO: synchronization!!
             console = InputOutput.get(session.getName() + ": Debugger console", false);
@@ -481,7 +485,7 @@ public final class DAPDebugger implements IDebugProtocolClient {
         return console;
     }
 
-    private InputOutput debugeeIO;
+    @NullAllowed private InputOutput debugeeIO;
     private InputOutput getDebugeeIO() {
         //TODO: might be injected from the outside, presumably (for attach, although can we get here from attach?)
         if (debugeeIO == null) { //TODO: synchronization!!
@@ -504,6 +508,7 @@ public final class DAPDebugger implements IDebugProtocolClient {
 
     public static void startDebugger(DAPConfiguration config, Type type) throws Exception {
         SessionProvider sessionProvider = new SessionProvider () {
+            @CheckForNull
             @Override
             public String getSessionName () {
                 return DAPConfigurationAccessor.getInstance().getSessionName(config);
@@ -557,6 +562,7 @@ public final class DAPDebugger implements IDebugProtocolClient {
     public enum Type {LAUNCH, ATTACH}
 
     private static final URIPathConvertor DEFAULT_CONVERTOR = new URIPathConvertor() {
+        @CheckForNull
         @Override
         public String toPath(URI uri) {
             if ("file".equals(uri.getScheme())) {
@@ -573,6 +579,7 @@ public final class DAPDebugger implements IDebugProtocolClient {
     };
 
     interface URIPathConvertor {
+        @CheckForNull
         public String toPath(URI uri);
         public URI toURI(String path);
     }

@@ -19,6 +19,7 @@
 package org.netbeans.modules.php.dbgp.packets;
 
 import java.util.Locale;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * @author ads
@@ -58,6 +59,7 @@ public class FeatureGetCommand extends DbgpCommand {
             return super.toString().toLowerCase(Locale.US);
         }
 
+        @CheckForNull
         public Feature forString(String str) {
             Feature[] features = Feature.values();
             for (Feature feature : features) {

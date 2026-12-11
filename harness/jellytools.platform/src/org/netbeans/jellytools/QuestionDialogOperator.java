@@ -19,6 +19,7 @@
 
 package org.netbeans.jellytools;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.jellytools.NbDialogOperator;
 import org.netbeans.jemmy.operators.JLabelOperator;
 
@@ -30,7 +31,7 @@ import org.netbeans.jemmy.operators.JLabelOperator;
 public class QuestionDialogOperator extends NbDialogOperator {
 
     /** instance of JLabelOperator of question */
-    private JLabelOperator _lblQuestion;
+    @NullAllowed private JLabelOperator _lblQuestion;
 
 
     /** Waits until dialog with "Question" title is found.

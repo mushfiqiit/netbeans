@@ -26,6 +26,7 @@ import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import javax.swing.LayoutStyle.ComponentPlacement;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.DialogDescriptor;
 import org.openide.DialogDisplayer;
 import org.openide.NotifyDescriptor;
@@ -41,7 +42,7 @@ public final class PasswordPanel extends JPanel {
 
     private final String configurationName;
 
-    private PasswordPanel(String configurationName, Type type, String userName) {
+    private PasswordPanel(String configurationName, Type type, @NullAllowed String userName) {
         assert configurationName != null;
         assert type != null;
 

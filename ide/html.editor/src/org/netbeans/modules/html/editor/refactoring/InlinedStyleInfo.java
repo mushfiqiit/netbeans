@@ -21,22 +21,24 @@ package org.netbeans.modules.html.editor.refactoring;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.StringTokenizer;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.OffsetRange;
 
 public class InlinedStyleInfo {
 
     private String tag;
-    private String tagsClass;
-    private String tagsId;
-    private String attr;
-    private String inlinedCssValue;
+    @NullAllowed private String tagsClass;
+    @NullAllowed private String tagsId;
+    @NullAllowed private String attr;
+    @NullAllowed private String inlinedCssValue;
     private OffsetRange valueRange;
     private int attributeStartOffset; //<div style=|"color:red"/>
     private int classValueAppendOffset; // <div class="my|" />
 
-    public InlinedStyleInfo(String tag, String tagsClass, String tagId, String attr, 
+    public InlinedStyleInfo(String tag, @NullAllowed String tagsClass, @NullAllowed String tagId, @NullAllowed String attr, 
             int attributeStartOffset, int classValueAppendOffset, OffsetRange range,
-            String inlinedCssValue) {
+            @NullAllowed String inlinedCssValue) {
         this.tag = tag;
         this.tagsClass = tagsClass;
         this.tagsId = tagId;
@@ -51,6 +53,7 @@ public class InlinedStyleInfo {
         return true; //maybe implement later if nonquoted inlined styles are allowed???
     }
 
+    @CheckForNull
     public String getAttr() {
         return attr;
     }
@@ -71,14 +74,17 @@ public class InlinedStyleInfo {
         return tag;
     }
 
+    @CheckForNull
     public String getTagsClass() {
         return tagsClass;
     }
 
+    @CheckForNull
     public String getTagsId() {
         return tagsId;
     }
 
+    @CheckForNull
     public String getInlinedCssValue() {
         return inlinedCssValue;
     }

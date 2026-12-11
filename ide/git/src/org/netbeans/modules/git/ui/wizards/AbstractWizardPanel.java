@@ -25,6 +25,8 @@ import java.util.List;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.WizardDescriptor;
 import org.openide.WizardDescriptor.ValidatingPanel;
 import org.openide.WizardValidationException;
@@ -38,7 +40,7 @@ public abstract class AbstractWizardPanel implements ValidatingPanel<WizardDescr
     
     private final List<ChangeListener> listeners = new LinkedList<ChangeListener>();
     private boolean valid;
-    private Message errMessage;
+    @NullAllowed private Message errMessage;
 
     @Override
     public final Component getComponent () {
@@ -88,11 +90,12 @@ public abstract class AbstractWizardPanel implements ValidatingPanel<WizardDescr
         }
     }
     
+    @CheckForNull
     public Message getErrorMessage () {
         return this.errMessage;
     }
     
-    protected void setValid (boolean valid, Message message) {
+    protected void setValid (boolean valid, @NullAllowed Message message) {
         boolean oldValid = this.valid;
         Message oldMessage = this.errMessage;
         this.valid = valid;
@@ -131,7 +134,7 @@ public abstract class AbstractWizardPanel implements ValidatingPanel<WizardDescr
         }
 
         @Override
-        public boolean equals (Object obj) {
+        public boolean equals (@NullAllowed Object obj) {
             if (obj instanceof Message) {
                 Message other = (Message) obj;
                 return (msg == null && other.msg == null || msg != null && msg.equals(other.msg)) && info == other.info;

@@ -20,6 +20,7 @@
 package org.netbeans.modules.project.ui.groups;
 
 import java.io.PrintStream;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.sendopts.CommandException;
 import org.netbeans.spi.sendopts.Env;
 import org.openide.util.NbBundle.Messages;
@@ -29,6 +30,7 @@ import org.netbeans.spi.sendopts.Description;
 import org.netbeans.spi.sendopts.ArgsProcessor;
 
 public class GroupOptionProcessor implements ArgsProcessor {
+    @NullAllowed
     @Arg(longName="open-group")
     @Description(
         displayName="#GroupOptionProcessor.open.name",

@@ -44,6 +44,8 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.api.project.SourceGroup;
@@ -81,11 +83,11 @@ public class RunJarPanel extends javax.swing.JPanel implements HelpCtx.Provider 
     
     private ModelHandle2 handle;
     private NbMavenProjectImpl project;
-    private NetbeansActionMapping run;
-    private NetbeansActionMapping debug;
-    private NetbeansActionMapping profile;
+    @NullAllowed private NetbeansActionMapping run;
+    @NullAllowed private NetbeansActionMapping debug;
+    @NullAllowed private NetbeansActionMapping profile;
     private String oldMainClass;
-    private String oldParams;
+    @NullAllowed private String oldParams;
     private String oldVMParams;
     private String oldWorkDir;
     private DocumentListener docListener;
@@ -178,7 +180,8 @@ public class RunJarPanel extends javax.swing.JPanel implements HelpCtx.Provider 
     
     private MavenExecuteUtils.ExecutionEnvHelper execEnvHelper;
     
-    private NetbeansActionMapping getMapping(String action, ProjectConfiguration c) {
+    @CheckForNull
+    private NetbeansActionMapping getMapping(String action, @NullAllowed ProjectConfiguration c) {
         NetbeansActionMapping r = null;
         
         if (c != null) {

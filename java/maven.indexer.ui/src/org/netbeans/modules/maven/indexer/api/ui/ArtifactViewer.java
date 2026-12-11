@@ -23,6 +23,7 @@ import java.util.List;
 import java.util.logging.Logger;
 import org.apache.maven.artifact.Artifact;
 import org.apache.maven.artifact.repository.ArtifactRepository;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.core.api.multiview.MultiViewHandler;
 import org.netbeans.core.api.multiview.MultiViewPerspective;
 import org.netbeans.core.api.multiview.MultiViews;
@@ -60,7 +61,7 @@ public final class ArtifactViewer {
         showArtifactViewer(null, artifact, repos, panelHint);
     }
 
-    private static void showArtifactViewer(NBVersionInfo info, Artifact artifact, List<ArtifactRepository> repos, String panelHint) {
+    private static void showArtifactViewer(@NullAllowed NBVersionInfo info, Artifact artifact, List<ArtifactRepository> repos, String panelHint) {
         ArtifactViewerFactory fact = Lookup.getDefault().lookup(ArtifactViewerFactory.class);
         if (fact == null) {
             Logger.getLogger(ArtifactViewer.class.getName()).info("No implementation of ArtifactViewerFactory available.");

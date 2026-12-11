@@ -23,6 +23,8 @@ import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileUtil;
 import org.openide.util.Parameters;
@@ -38,9 +40,9 @@ public final class FileObjectIndexable implements IndexableImpl, FileObjectProvi
     private final FileObject root;
     private final String relativePath;
 
-    private Object url;
-    private String mimeType;
-    private FileObject file;
+    @NullAllowed private Object url;
+    @NullAllowed private String mimeType;
+    @NullAllowed private FileObject file;
 
     public FileObjectIndexable (FileObject root, FileObject file) {
         this(root, FileUtil.getRelativePath(root, file));
@@ -66,6 +68,7 @@ public final class FileObjectIndexable implements IndexableImpl, FileObjectProvi
         return relativePath;
     }
 
+    @CheckForNull
     @Override
     public URL getURL() {
         if (url == null) {
@@ -152,6 +155,7 @@ public final class FileObjectIndexable implements IndexableImpl, FileObjectProvi
         return "FileObjectIndexable@" + Integer.toHexString(System.identityHashCode(this)) + " [" + root.toURL() + "/" + getRelativePath() + "]"; //NOI18N
     }
 
+    @CheckForNull
     @Override
     public FileObject getFileObject() {
         if (file == null) {

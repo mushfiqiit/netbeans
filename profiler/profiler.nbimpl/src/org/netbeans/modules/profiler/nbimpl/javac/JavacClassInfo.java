@@ -19,6 +19,7 @@
 package org.netbeans.modules.profiler.nbimpl.javac;
 
 import com.sun.source.tree.ClassTree;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import java.io.IOException;
 import java.lang.ref.Reference;
@@ -60,7 +61,7 @@ public class JavacClassInfo extends SourceClassInfo {
     private ElementHandle<TypeElement> handle;
     private FileObject src;
     private ClasspathInfo cpInfo;
-    private Reference<JavaSource> sourceRef;
+    @NullAllowed private Reference<JavaSource> sourceRef;
 
     private JavacClassInfo(ElementHandle<TypeElement> eh) {
         super(getSimpleName(eh.getBinaryName()), eh.getBinaryName(), eh.getBinaryName().replace('.', '/')); // NOI18N

@@ -38,6 +38,8 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.db.explorer.ConnectionManager;
 import org.netbeans.api.db.explorer.DatabaseConnection;
 import org.netbeans.api.db.explorer.support.DatabaseExplorerUIs;
@@ -61,12 +63,13 @@ import org.openide.util.RequestProcessor.Task;
 public final class TableGeneratorPanel extends javax.swing.JPanel {
 
     private DialogDescriptor descriptor;
-    private DatabaseConnection databaseConnection;
-    private Connection conn;
+    @NullAllowed private DatabaseConnection databaseConnection;
+    @NullAllowed private Connection conn;
     private DatabaseMetaData dmd;
     private String newTable;
-    private String lastErrorMessage;
+    @NullAllowed private String lastErrorMessage;
 
+    @CheckForNull
     public static TableAndColumns selectTableAndColumns(String connVariable) {
         TableGeneratorPanel panel = new TableGeneratorPanel();
         DialogDescriptor desc = new DialogDescriptor(panel, NbBundle.getMessage(TableGeneratorPanel.class, "MSG_SelectTableAndColumns"));
@@ -112,7 +115,8 @@ public final class TableGeneratorPanel extends javax.swing.JPanel {
         updateErrorState();
     }
 
-    private String changeDatabaseConnection(DatabaseConnection newDBConn) {
+    @CheckForNull
+    private String changeDatabaseConnection(@NullAllowed DatabaseConnection newDBConn) {
         databaseConnection = null;
         conn = null;
         dmd = null;
@@ -166,6 +170,7 @@ public final class TableGeneratorPanel extends javax.swing.JPanel {
 
     private String extractTables(final List<? super String> tables, final DatabaseMetaData dmd, final String catalog, final String schema) {
         return doWithProgress(NbBundle.getMessage(TableGeneratorPanel.class, "MSG_ExtractingTables"), new Callable<String>() {
+            @CheckForNull
             @Override
             public String call() throws Exception {
                 try {
@@ -183,6 +188,7 @@ public final class TableGeneratorPanel extends javax.swing.JPanel {
         });
     }
 
+    @CheckForNull
     private String changeTable(final String newTable) {
         List<String> columns = new ArrayList<>();
         String errorMessage = extractColumns(newTable, columns);
@@ -199,6 +205,7 @@ public final class TableGeneratorPanel extends javax.swing.JPanel {
 
     private String extractColumns(final String table, final List<? super String> columns) {
         return doWithProgress(NbBundle.getMessage(TableGeneratorPanel.class, "MSG_ExtractingColumns"), new Callable<String>() {
+            @CheckForNull
             @Override
             public String call() {
                 try {

@@ -23,6 +23,7 @@ import java.util.EnumSet;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.api.lexer.InputAttributes;
 import org.netbeans.api.lexer.Language;
@@ -187,6 +188,7 @@ public enum HTMLTokenId implements TokenId {
             }
         }
 
+        @CheckForNull
         @SuppressWarnings("unchecked")
         @Override
         protected LanguageEmbedding embedding(

@@ -29,6 +29,8 @@ import java.util.Scanner;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.MatchResult;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.html.lexer.HTMLTokenId;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenHierarchy;
@@ -95,6 +97,7 @@ public final class JsEmbeddingProvider extends EmbeddingProvider {
             // no-op
         }
 
+        @CheckForNull
         @Override
         public Collection<? extends SchedulerTask> create(Snapshot snapshot) {
             //filter out transitive embedding creations like JSP -> HTML -> JavaScript
@@ -787,8 +790,8 @@ public final class JsEmbeddingProvider extends EmbeddingProvider {
         boolean in_javascript = false;
         boolean in_inlined_javascript = false;
         boolean opening_quotation_stripped = false;
-        Token<?> lastInlinedJavascriptToken = null;
-        Embedding lastInlinedJavscriptEmbedding = null;
+        @NullAllowed Token<?> lastInlinedJavascriptToken = null;
+        @NullAllowed Embedding lastInlinedJavscriptEmbedding = null;
     }
 
     protected static final class EmbeddingPosition {

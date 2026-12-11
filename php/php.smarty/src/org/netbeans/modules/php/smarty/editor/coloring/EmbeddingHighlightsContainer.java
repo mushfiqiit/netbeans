@@ -29,6 +29,8 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.SimpleAttributeSet;
 import javax.swing.text.StyleConstants;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.settings.AttributesUtilities;
@@ -62,7 +64,7 @@ public class EmbeddingHighlightsContainer extends AbstractHighlightsContainer im
 
     private final AttributeSet tplBackground;
     private final Document document;
-    private TokenHierarchy<? extends Document> hierarchy = null;
+    @NullAllowed private TokenHierarchy<? extends Document> hierarchy = null;
     private long version = 0;
 
     EmbeddingHighlightsContainer(Document document) {
@@ -115,6 +117,7 @@ public class EmbeddingHighlightsContainer extends AbstractHighlightsContainer im
     //  Private implementation
     // ----------------------------------------------------------------------
 
+    @CheckForNull
     private static Color getColoring(FontColorSettings fcs, String tokenName) {
         AttributeSet as = fcs.getTokenFontColors(tokenName);
         if (as != null) {
@@ -130,11 +133,11 @@ public class EmbeddingHighlightsContainer extends AbstractHighlightsContainer im
         private final int startOffsetBoundary;
         private final int endOffsetBoundary;
 
-        private List<TokenSequence<?>> tokenSequenceList = null;
+        @NullAllowed private List<TokenSequence<?>> tokenSequenceList = null;
         private int startOffset;
         private int endOffset;
         private int realEndOffset;
-        private AttributeSet attributeSet;
+        @NullAllowed private AttributeSet attributeSet;
         private boolean finished = false;
 
         private Highlights(long version, TokenHierarchy<? extends Document> scanner, int startOffset, int endOffset) {
@@ -248,6 +251,7 @@ public class EmbeddingHighlightsContainer extends AbstractHighlightsContainer im
             }
         }
 
+        @CheckForNull
         @Override
         public AttributeSet getAttributes() {
             synchronized (EmbeddingHighlightsContainer.this) {

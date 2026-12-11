@@ -20,6 +20,7 @@ package org.netbeans.modules.janitor;
 
 import java.beans.PropertyChangeListener;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.options.OptionsPanelController;
 import org.openide.util.HelpCtx;
 import org.openide.util.Lookup;
@@ -38,7 +39,7 @@ import org.openide.util.NbBundle;
 )
 public class JanitorOptionsController extends OptionsPanelController {
 
-    JanitorOptionsPanel panel;
+    @NullAllowed JanitorOptionsPanel panel;
 
     @Override
     public void update() {

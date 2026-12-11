@@ -18,6 +18,8 @@
  */
 package org.netbeans.api.visual.layout;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.widget.Widget;
 import org.netbeans.api.visual.graph.GraphScene;
 import org.netbeans.api.visual.graph.GraphPinScene;
@@ -128,7 +130,7 @@ public final class LayoutFactory {
      * @param gap the gap between widgets
      * @return the vertical flow layout
      */
-    public static Layout createVerticalFlowLayout (SerialAlignment alignment, int gap) {
+    public static Layout createVerticalFlowLayout (@NullAllowed SerialAlignment alignment, int gap) {
         return new FlowLayout (true, alignment != null ? alignment : SerialAlignment.JUSTIFY, gap);
     }
 
@@ -182,7 +184,7 @@ public final class LayoutFactory {
      * @param gap the gap between widgets
      * @return the horizontal flow layout
      */
-    public static Layout createHorizontalFlowLayout (SerialAlignment alignment, int gap) {
+    public static Layout createHorizontalFlowLayout (@NullAllowed SerialAlignment alignment, int gap) {
         return new FlowLayout (false, alignment != null ? alignment : SerialAlignment.JUSTIFY, gap);
     }
 
@@ -203,6 +205,7 @@ public final class LayoutFactory {
      * @param cardLayoutWidget the widget with card layout
      * @return the active widget
      */
+    @CheckForNull
     public static Widget getActiveCard (Widget cardLayoutWidget) {
         Layout layout = cardLayoutWidget.getLayout ();
         return layout instanceof CardLayout ? ((CardLayout) layout).getActiveChildWidget () : null;

@@ -30,6 +30,7 @@ import java.util.concurrent.Callable;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.StringUtils;
 import org.netbeans.modules.php.spi.testing.run.TestCase;
 import org.openide.util.Pair;
@@ -57,7 +58,7 @@ public final class TapParser {
 
     private TestCaseVo testCase = null;
     private int testCaseCount = 0;
-    private State state = null;
+    @NullAllowed private State state = null;
 
 
     public TapParser() {

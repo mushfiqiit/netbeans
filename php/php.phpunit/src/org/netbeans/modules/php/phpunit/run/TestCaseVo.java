@@ -22,6 +22,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.spi.testing.locate.Locations;
 import org.netbeans.modules.php.spi.testing.run.TestCase;
 import org.openide.filesystems.FileUtil;
@@ -37,7 +38,7 @@ public final class TestCaseVo {
     private static final String DIFF_SECTION_START = "@@ @@"; // NOI18N
 
     private final List<String> stacktrace = new ArrayList<>();
-    private final String className;
+    @NullAllowed private final String className;
     private final String name;
     private final String file;
     private final int line;
@@ -46,7 +47,7 @@ public final class TestCaseVo {
     private TestCase.Status status = TestCase.Status.PASSED;
 
 
-    public TestCaseVo(String className, String name, String file, int line, long time) {
+    public TestCaseVo(@NullAllowed String className, String name, String file, int line, long time) {
         assert name != null;
         this.className = className;
         this.name = name;
@@ -84,6 +85,7 @@ public final class TestCaseVo {
         return line;
     }
 
+    @CheckForNull
     public Locations.Line getLocation() {
         if (file == null) {
             return null;

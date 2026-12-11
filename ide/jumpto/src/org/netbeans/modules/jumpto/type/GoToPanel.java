@@ -76,7 +76,7 @@ public class GoToPanel extends javax.swing.JPanel {
     private boolean containsScrollPane;
     JLabel messageLabel;
     private Iterable<? extends TypeDescriptor> selectedTypes = List.of();
-    private String oldMessage;
+    @NullAllowed private String oldMessage;
     
     // Time when the serach stared (for debugging purposes)
     long time = -1;
@@ -390,6 +390,7 @@ public class GoToPanel extends javax.swing.JPanel {
     private javax.swing.JCheckBox prefereOpen;
     // End of variables declaration//GEN-END:variables
 
+    @CheckForNull
     private String getText() {
         try {
             String text = nameField.getDocument().getText(0, nameField.getDocument().getLength());
@@ -418,7 +419,7 @@ public class GoToPanel extends javax.swing.JPanel {
         }
     }
 
-    void setListPanelContent( String message ,boolean waitIcon ) {
+    void setListPanelContent( @NullAllowed String message ,boolean waitIcon ) {
         assert SwingUtilities.isEventDispatchThread();
         oldMessage = message;
         if (message == null) {            
@@ -582,7 +583,7 @@ public class GoToPanel extends javax.swing.JPanel {
                 @NonNull JList<TypeDescriptor> list,
                 @NonNull ButtonModel caseSensitive);
 
-        public boolean setListModel( GoToPanel panel, String text );
+        public boolean setListModel( GoToPanel panel, @NullAllowed String text );
 
         public void closeDialog();
 

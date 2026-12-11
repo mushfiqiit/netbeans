@@ -18,28 +18,34 @@
  */
 package org.netbeans.modules.php.editor.parser.astnodes;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  *
  * @author Ondrej Brejla <obrejla@netbeans.org>
  */
 public class YieldExpression extends Expression {
-    private final Expression key;
-    private final Expression value;
+    @NullAllowed private final Expression key;
+    @NullAllowed private final Expression value;
 
-    public YieldExpression(int start, int end, Expression key, Expression value) {
+    public YieldExpression(int start, int end, @NullAllowed Expression key, @NullAllowed Expression value) {
         super(start, end);
         this.key = key;
         this.value = value;
     }
 
-    public YieldExpression(int start, int end, Expression value) {
+    public YieldExpression(int start, int end, @NullAllowed Expression value) {
         this(start, end, null, value);
     }
 
+    @CheckForNull
     public Expression getKey() {
         return key;
     }
 
+    @CheckForNull
     public Expression getValue() {
         return value;
     }

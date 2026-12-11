@@ -55,6 +55,7 @@ import org.apache.maven.plugin.PluginResolutionException;
 import org.apache.maven.project.MavenProject;
 import org.apache.maven.project.ProjectBuildingException;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.queries.SourceForBinaryQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.maven.NbArtifactFixer;
@@ -103,7 +104,7 @@ public class MavenModelProblemsProvider implements ProjectProblemsProvider, Inte
     private ProblemReporterImpl problemReporter;
 
     // @GuardedBy(this)
-    private Pair<Collection<ProjectProblem>, Boolean> problemsCache = null;
+    @NullAllowed private Pair<Collection<ProjectProblem>, Boolean> problemsCache = null;
     // @GuardedBy(this)
     private boolean projectListenerSet;
 

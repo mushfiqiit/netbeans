@@ -30,6 +30,8 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * The ResourceTable is used to manage a widgets resource.  A ResourceTable 
@@ -64,7 +66,7 @@ public class ResourceTable
     private ArrayList < WeakReference < ResourceTable > > childrenTables = 
             new ArrayList<WeakReference < ResourceTable >>();
     
-    private ResourceTable parentTable = null;
+    @NullAllowed private ResourceTable parentTable = null;
 
     /**
      * Create a new resource table that has a parent.
@@ -100,6 +102,7 @@ public class ResourceTable
         firePropertyChange(PARENT_RESOURCE_TABLE, oldTable, parent);
     }
     
+    @CheckForNull
     public ResourceTable getParentTable()
     {
         return parentTable;
@@ -421,8 +424,8 @@ public class ResourceTable
      * @param propertyName The name of the property that was listened on.
      * @param listener The PropertyChangeListener to be removed.
      */
-    public void removePropertyChangeListener(String propertyName, 
-                                          PropertyChangeListener listener)
+    public void removePropertyChangeListener(@NullAllowed String propertyName, 
+                                          @NullAllowed PropertyChangeListener listener)
     {
         ArrayList < WeakReference <PropertyChangeListener> > propListeners = propertyListeners.get(propertyName);
         if(propListeners != null)
@@ -454,7 +457,7 @@ public class ResourceTable
      * @param oldValue
      * @param newValue
      */
-    private void firePropertyChange(String name, Object oldValue, Object newValue)
+    private void firePropertyChange(String name, @NullAllowed Object oldValue, @NullAllowed Object newValue)
     {
         
         PropertyChangeEvent event = new PropertyChangeEvent(this, name, oldValue, newValue);

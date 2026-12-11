@@ -22,6 +22,7 @@ package org.netbeans.modules.cordova.project;
 import java.io.IOException;
 import java.util.EnumSet;
 import javax.swing.JPanel;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.cordova.wizard.CordovaProjectExtender;
 import org.netbeans.modules.web.browser.api.WebBrowser;
@@ -40,7 +41,7 @@ public class CordovaBrowserImpl implements ClientProjectEnhancedBrowserImplement
     private Project project;
     private WebBrowser browser;
     private MobileConfigurationImpl config;
-    private ProjectConfigurationCustomizer customizer;
+    @NullAllowed private ProjectConfigurationCustomizer customizer;
 
     CordovaBrowserImpl(Project project, WebBrowser browser) {
         try {

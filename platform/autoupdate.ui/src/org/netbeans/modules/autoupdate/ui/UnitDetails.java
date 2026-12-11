@@ -27,6 +27,7 @@ import java.util.logging.Logger;
 import javax.swing.Action;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.UpdateElement;
 import org.netbeans.api.autoupdate.UpdateUnit;
 import org.openide.util.NbBundle;
@@ -40,7 +41,7 @@ import org.openide.xml.XMLUtil;
 public class UnitDetails extends DetailsPanel {
 
     private static final Logger err = Logger.getLogger("org.netbeans.modules.autoupdate.ui.UnitDetails");
-    private RequestProcessor.Task unitDetailsTask = null;
+    @NullAllowed private RequestProcessor.Task unitDetailsTask = null;
     static final RequestProcessor UNIT_DETAILS_PROCESSOR = new RequestProcessor("unit-details-processor", 1, true);
 
     /** Creates a new instance of UnitDetails */
@@ -48,11 +49,11 @@ public class UnitDetails extends DetailsPanel {
         getAccessibleContext().setAccessibleName(org.openide.util.NbBundle.getMessage(UnitTable.class, "ACN_UnitDetails")); // NOI18N
     }
 
-    public void setUnit(Unit u) {
+    public void setUnit(@NullAllowed Unit u) {
         setUnit(u, null);
     }
 
-    public void setUnit(final Unit u, Action action) {
+    public void setUnit(@NullAllowed final Unit u, @NullAllowed Action action) {
         if (unitDetailsTask != null && !unitDetailsTask.isFinished()) {
             unitDetailsTask.cancel();
         }

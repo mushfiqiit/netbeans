@@ -36,7 +36,9 @@ import java.util.jar.JarFile;
 import java.util.jar.Manifest;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.modules.Dependency;
 import org.openide.util.Utilities;
 
@@ -53,23 +55,23 @@ public final class ManifestManager {
 
     private static final Logger LOG = Logger.getLogger(ManifestManager.class.getName());
     
-    private String codeNameBase;
-    private String releaseVersion;
-    private String specificationVersion;
+    @NullAllowed private String codeNameBase;
+    @NullAllowed private String releaseVersion;
+    @NullAllowed private String specificationVersion;
     private String implementationVersion;
     private String[] provTokens;
-    private String provTokensString;
+    @NullAllowed private String provTokensString;
     private String[] requiredTokens;
     private String[] neededTokens;
     private String localizingBundle;
-    private String layer;
-    private String generatedLayer;
-    private String classPath;
+    @NullAllowed private String layer;
+    @NullAllowed private String generatedLayer;
+    @NullAllowed private String classPath;
     private PackageExport[] publicPackages;
-    private String[] friendNames;
-    private String moduleDependencies;
+    @NullAllowed private String[] friendNames;
+    @NullAllowed private String moduleDependencies;
     private boolean deprecated;
-    private Boolean autoUpdateShowInClient;
+    @NullAllowed private Boolean autoUpdateShowInClient;
     
     public static final String OPENIDE_MODULE = "OpenIDE-Module"; // NOI18N
     public static final String BUNDLE_SYMBOLIC_NAME = "Bundle-SymbolicName"; // NOI18N
@@ -103,11 +105,11 @@ public final class ManifestManager {
         this.neededTokens = new String[0];
     }
     
-    private ManifestManager(String cnb, String releaseVersion, String specVer,
-            String implVer, String provTokensString, String requiredTokens, String neededTokens,
+    private ManifestManager(@NullAllowed String cnb, @NullAllowed String releaseVersion, @NullAllowed String specVer,
+            String implVer, @NullAllowed String provTokensString, @NullAllowed String requiredTokens, String neededTokens,
             String locBundle, String layer, boolean withGeneratedLayer, String classPath,
-            PackageExport[] publicPackages, String[] friendNames,
-            boolean deprecated, Boolean autoUpdateShowInClient, String moduleDependencies) {
+            @NullAllowed PackageExport[] publicPackages, @NullAllowed String[] friendNames,
+            boolean deprecated, @NullAllowed Boolean autoUpdateShowInClient, String moduleDependencies) {
         this.codeNameBase = cnb;
         this.releaseVersion = releaseVersion;
         this.specificationVersion = specVer;
@@ -129,7 +131,7 @@ public final class ManifestManager {
         this.moduleDependencies = moduleDependencies;
     }
     
-    private String[] parseTokens(String tokens) {
+    private String[] parseTokens(@NullAllowed String tokens) {
         if (tokens == null) {
             return new String[0];
         }
@@ -499,6 +501,7 @@ public final class ManifestManager {
                 attr.getValue(OPENIDE_MODULE_MODULE_DEPENDENCIES));
     }
 
+    @CheckForNull
     private static String just3dots(String v) {
         if (v == null) {
             return null;
@@ -628,14 +631,17 @@ public final class ManifestManager {
         return localizingBundle;
     }
     
+    @CheckForNull
     public String getLayer() {
         return layer;
     }
 
+    @CheckForNull
     public String getGeneratedLayer() {
         return generatedLayer;
     }
     
+    @CheckForNull
     public String getClassPath() {
         return classPath;
     }
@@ -647,6 +653,7 @@ public final class ManifestManager {
         return publicPackages;
     }
     
+    @CheckForNull
     public String[] getFriends() {
         return friendNames;
     }

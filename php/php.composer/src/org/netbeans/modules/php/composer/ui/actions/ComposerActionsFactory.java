@@ -22,6 +22,7 @@ import java.awt.event.ActionEvent;
 import javax.swing.AbstractAction;
 import javax.swing.JMenu;
 import javax.swing.JMenuItem;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.awt.ActionID;
 import org.openide.awt.ActionReference;
 import org.openide.awt.ActionRegistration;
@@ -38,7 +39,7 @@ public final class ComposerActionsFactory extends AbstractAction implements Pres
 
     private static final long serialVersionUID = 54786435246576574L;
 
-    private JMenu composerActions = null;
+    @NullAllowed private JMenu composerActions = null;
 
 
     public ComposerActionsFactory() {

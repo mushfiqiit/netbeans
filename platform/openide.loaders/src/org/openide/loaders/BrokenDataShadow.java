@@ -36,6 +36,8 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.actions.CopyAction;
 import org.openide.actions.CutAction;
 import org.openide.actions.DeleteAction;
@@ -100,7 +102,7 @@ final class BrokenDataShadow extends MultiDataObject {
     }
         
     /** Map of <String(nameoffileobject), DataShadow> */
-    private static Map<String, Set<Reference<BrokenDataShadow>>> allDataShadows;
+    @NullAllowed private static Map<String, Set<Reference<BrokenDataShadow>>> allDataShadows;
     
     private static final long serialVersionUID = -3046981691235483810L;
     
@@ -131,6 +133,7 @@ final class BrokenDataShadow extends MultiDataObject {
     }
 
     /** @return all active DataShadows or null */
+    @CheckForNull
     private static synchronized List<BrokenDataShadow> getAllDataShadows() {
         if (allDataShadows == null || allDataShadows.isEmpty()) {
             return null;
@@ -310,10 +313,10 @@ final class BrokenDataShadow extends MultiDataObject {
     private static final class BrokenShadowNode extends DataNode {
         
         /** message to create name of node */
-        private static MessageFormat format;
+        @NullAllowed private static MessageFormat format;
         
         /** the sheet computed for this node or null */
-        private Sheet sheet;
+        @NullAllowed private Sheet sheet;
 
         private static final String ICON_NAME = "org/openide/loaders/brokenShadow.gif"; // NOI18N
 

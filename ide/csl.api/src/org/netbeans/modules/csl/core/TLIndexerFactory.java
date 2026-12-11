@@ -32,6 +32,8 @@ import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.logging.Logger;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.Error;
 import org.netbeans.modules.csl.api.Error.Badging;
 import org.netbeans.modules.csl.api.Severity;
@@ -354,12 +356,12 @@ public final class TLIndexerFactory extends EmbeddingIndexerFactory {
     private static class SimpleError {
         
         private String displayName;
-        private String description;
+        @NullAllowed private String description;
         private int startPosition;
         private Severity severity;
         private boolean isBadging;
 
-        public SimpleError(String displayName, String description, int startPosition, Severity severity, boolean isBadging) {
+        public SimpleError(String displayName, @NullAllowed String description, int startPosition, Severity severity, boolean isBadging) {
             this.displayName = displayName;
             this.description = description;
             this.startPosition = startPosition;
@@ -367,6 +369,7 @@ public final class TLIndexerFactory extends EmbeddingIndexerFactory {
             this.isBadging = isBadging;
         }
 
+        @CheckForNull
         public String getDescription() {
             return description;
         }

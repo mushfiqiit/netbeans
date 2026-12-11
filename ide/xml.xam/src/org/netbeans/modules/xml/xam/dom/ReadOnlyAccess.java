@@ -37,6 +37,8 @@ import javax.xml.namespace.QName;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.xml.xam.Model;
 import org.netbeans.modules.xml.xam.ModelSource;
 import org.netbeans.modules.xml.xam.spi.DocumentModelAccessProvider;
@@ -109,6 +111,7 @@ public class ReadOnlyAccess extends DocumentModelAccess {
         throw new UnsupportedOperationException("getXPath access not supported.");
     }
     
+    @CheckForNull
     @Override
     public String getXmlFragment(Element element) {
         String fragment = getXmlFragmentInclusive(element);
@@ -256,6 +259,7 @@ public class ReadOnlyAccess extends DocumentModelAccess {
         throw new UnsupportedOperationException("findNode access not supported.");
     }
 
+    @CheckForNull
     @Override
     public Element getContainingElement(int position) {
         try {
@@ -279,6 +283,7 @@ public class ReadOnlyAccess extends DocumentModelAccess {
         return s;
     }
     
+    @CheckForNull
     protected Element findElement(int position, String buf, Element base, int basePos) {
         if (basePos == position) {
             return base;
@@ -426,24 +431,28 @@ public class ReadOnlyAccess extends DocumentModelAccess {
         //NOT SUPPORTED
     }
 
+    @CheckForNull
     @Override
     public Node getOldEventParentNode(PropertyChangeEvent evt) {
         //NOT SUPPORTED
         return null;
     }
 
+    @CheckForNull
     @Override
     public Node getOldEventNode(PropertyChangeEvent evt) {
         //NOT SUPPORTED
         return null;
     }
 
+    @CheckForNull
     @Override
     public Node getNewEventParentNode(PropertyChangeEvent evt) {
         //NOT SUPPORTED
         return null;
     }
 
+    @CheckForNull
     @Override
     public Node getNewEventNode(PropertyChangeEvent evt) {
         //NOT SUPPORTED
@@ -456,7 +465,7 @@ public class ReadOnlyAccess extends DocumentModelAccess {
     }
     
     public static class Provider implements DocumentModelAccessProvider {
-        private static Provider instance;
+        @NullAllowed private static Provider instance;
         protected Provider() {
         }
         

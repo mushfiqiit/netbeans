@@ -93,7 +93,7 @@ class FunctionScopeImpl extends ScopeImpl implements FunctionScope, VariableName
     private final boolean isReturnIntersectionType;
 
     //new contructors
-    FunctionScopeImpl(Scope inScope, FunctionDeclarationInfo info, String returnType, boolean isDeprecated) {
+    FunctionScopeImpl(Scope inScope, FunctionDeclarationInfo info, @NullAllowed String returnType, boolean isDeprecated) {
         super(inScope, info, PhpModifiers.fromBitMask(PhpModifiers.PUBLIC), info.getOriginalNode().getBody(), isDeprecated);
         this.paremeters = info.getParameters();
         this.returnType = returnType;

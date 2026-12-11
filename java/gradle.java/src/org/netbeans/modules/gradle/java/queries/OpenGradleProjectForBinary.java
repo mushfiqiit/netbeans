@@ -24,6 +24,7 @@ import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.HashMap;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.queries.SourceForBinaryQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ui.OpenProjects;
@@ -44,6 +45,7 @@ import org.openide.util.lookup.ServiceProviders;
 })
 public class OpenGradleProjectForBinary implements SourceForBinaryQueryImplementation2 {
 
+    @CheckForNull
     @Override
     public Result findSourceRoots2(URL binaryRoot) {
         if ("jar".equals(binaryRoot.getProtocol())) {
@@ -67,6 +69,7 @@ public class OpenGradleProjectForBinary implements SourceForBinaryQueryImplement
         return null;
     }
 
+    @CheckForNull
     @Override
     public SourceForBinaryQuery.Result findSourceRoots(URL binaryRoot) {
         return findSourceRoots2(binaryRoot);

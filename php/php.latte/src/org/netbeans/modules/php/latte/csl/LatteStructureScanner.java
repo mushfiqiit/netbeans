@@ -21,6 +21,7 @@ package org.netbeans.modules.php.latte.csl;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.csl.api.StructureItem;
 import org.netbeans.modules.csl.api.StructureScanner;
@@ -42,6 +43,7 @@ public class LatteStructureScanner implements StructureScanner {
         return Collections.<String, List<OffsetRange>>emptyMap();
     }
 
+    @CheckForNull
     @Override
     public Configuration getConfiguration() {
         return null;

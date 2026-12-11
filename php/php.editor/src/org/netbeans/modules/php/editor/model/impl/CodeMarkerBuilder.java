@@ -23,6 +23,7 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Map.Entry;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.php.editor.model.MethodScope;
 import org.netbeans.modules.php.editor.model.ModelElement;
@@ -42,7 +43,7 @@ import org.netbeans.modules.php.editor.parser.astnodes.ReturnStatement;
  * @author Radek Matous
  */
 class CodeMarkerBuilder {
-    private ASTNodeInfo currentNodeInfo;
+    @NullAllowed private ASTNodeInfo currentNodeInfo;
     private Scope  currentScope;
     private Map<ASTNodeInfo<ReturnStatement>, Scope> returnStatements;
     private HashMap<MethodDeclarationInfo, Scope> methodDeclarations;

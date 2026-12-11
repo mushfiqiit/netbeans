@@ -26,6 +26,7 @@ import java.io.Reader;
 import java.io.Writer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.diff.Difference;
 import org.netbeans.api.diff.StreamSource;
 import org.netbeans.api.queries.FileEncodingQuery;
@@ -50,6 +51,7 @@ abstract class BaseStreamSource extends StreamSource {
         this.remote = remote;
     }
 
+    @CheckForNull
     protected abstract Reader createReaderInternal() throws IOException;
 
     @Override
@@ -71,6 +73,7 @@ abstract class BaseStreamSource extends StreamSource {
         return mimeType;
     }
 
+    @CheckForNull
     @Override
     public final Reader createReader() throws IOException {
         if (!mimeType.startsWith("text/")) { // NOI18N

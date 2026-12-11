@@ -33,6 +33,7 @@ import javax.swing.AbstractAction;
 import javax.swing.JButton;
 import javax.swing.event.HyperlinkEvent;
 import javax.swing.event.HyperlinkListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.refactoring.api.Problem;
 import org.netbeans.modules.refactoring.api.ProblemDetails;
 import org.netbeans.modules.refactoring.spi.ui.RefactoringUI;
@@ -48,7 +49,7 @@ public class ProblemComponent extends javax.swing.JPanel {
     private static final Logger LOGGER = Logger.getLogger(ProblemComponent.class.getName());
     
     private Problem problem;
-    private ProblemDetails details;
+    @NullAllowed private ProblemDetails details;
     private RefactoringUI ui;
     private static double buttonWidth;
     

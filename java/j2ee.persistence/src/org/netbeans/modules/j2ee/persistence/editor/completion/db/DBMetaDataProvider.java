@@ -31,6 +31,7 @@ import java.util.TreeMap;
 import java.util.WeakHashMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.db.explorer.DatabaseConnection;
 import org.netbeans.modules.db.api.explorer.MetaDataListener;
 
@@ -183,6 +184,7 @@ public class DBMetaDataProvider {
             tablesChanged(dbconn);
         }
 
+        @CheckForNull
         private Schema getSchema(DatabaseConnection dbconn) throws SQLException {
             Connection conn = dbconn.getJDBCConnection();
             if (conn == null) {

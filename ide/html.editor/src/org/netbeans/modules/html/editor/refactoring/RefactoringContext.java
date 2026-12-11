@@ -28,6 +28,7 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicReference;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.html.lexer.HTMLTokenId;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenHierarchy;
@@ -151,6 +152,7 @@ public class RefactoringContext {
         return model;
     }
 
+    @CheckForNull
     public OffsetRange getDocumentRange(OffsetRange astRange) {
         Snapshot snap = getModel().getSnapshot();
         int dfrom = snap.getOriginalOffset(astRange.getStart());
@@ -288,6 +290,7 @@ public class RefactoringContext {
         return toResolve;
     }
 
+    @CheckForNull
     private static String getElementNameByType(InlinedStyleInfo si, RefactoringElementType type) {
         String element;
         switch (type) {
@@ -323,6 +326,7 @@ public class RefactoringContext {
 
         }
 
+        @CheckForNull
         @Override
         public String getName() {
             return getElementNameByType(si, type);

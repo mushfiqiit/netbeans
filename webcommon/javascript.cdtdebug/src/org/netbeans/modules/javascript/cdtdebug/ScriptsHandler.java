@@ -54,7 +54,7 @@ public class ScriptsHandler {
 
     private final Map<String, CDTScript> scriptsById = new HashMap<>();
     private final Map<URL, CDTScript> scriptsByURL = new HashMap<>();
-    private final SourceMapsTranslator smt;
+    @NullAllowed private final SourceMapsTranslator smt;
     private final String remotePathPrefix;
     private final boolean doPathTranslation;
     private final String[] localPathPrefixes;
@@ -294,6 +294,7 @@ public class ScriptsHandler {
     }
 
 
+    @CheckForNull
     public String getLocalPath(@NonNull String serverPath) {
         if (!doPathTranslation) {
             return serverPath;
@@ -319,6 +320,7 @@ public class ScriptsHandler {
         return roots;
     }
 
+    @CheckForNull
     private static String toUrl(String path) {
         // Assume Windows path if not starts with slash
         if (! path.startsWith("/")) {
@@ -362,15 +364,16 @@ public class ScriptsHandler {
 
         private final CDTScript script;
         private final CDTDebugger dbg;
-        private String content;
+        @NullAllowed private String content;
         private final Object contentLock = new Object();
-        private String contentLoadError;
+        @NullAllowed private String contentLoadError;
 
         public ScriptContentLoader(CDTScript script, CDTDebugger dbg) {
             this.script = script;
             this.dbg = dbg;
         }
 
+        @CheckForNull
         @NbBundle.Messages({ "ERR_Interrupted=Interrupted",
                              "ERR_ScriptFailedToLoad=The script failed to load.",
                              "ERR_ScriptHasNoSource=The script has no source."})

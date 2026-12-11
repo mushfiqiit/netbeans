@@ -39,7 +39,7 @@ public final class SearchRoot {
 
     private List<SearchFilter> filters;
     private FileObject rootFile;
-    private URI rootUri;
+    @NullAllowed private URI rootUri;
     private static final List<SearchFilter> EMPTY_FILTER_LIST =
             Collections.emptyList();
     private static final Logger LOG = Logger.getLogger(
@@ -117,7 +117,7 @@ public final class SearchRoot {
         return rootUri;
     }
 
-    private FileObject createFakeFile(URI uri, Throwable t) {
+    private FileObject createFakeFile(@NullAllowed URI uri, @NullAllowed Throwable t) {
         LOG.log(Level.INFO, "Invalid URI: " + uri, t);                  //NOI18N
         return FileUtil.createMemoryFileSystem().getRoot();
     }

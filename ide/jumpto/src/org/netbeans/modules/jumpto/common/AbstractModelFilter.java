@@ -38,9 +38,9 @@ public abstract class AbstractModelFilter<T> implements Models.Filter<T> {
 
     private final ChangeSupport changeSupport;
     //GuardedBy("this")
-    private NameMatcher matcher;
+    @NullAllowed private NameMatcher matcher;
     //GuardedBy("this")
-    private String searchText;
+    @NullAllowed private String searchText;
 
     protected AbstractModelFilter() {
         this.changeSupport = new ChangeSupport(this);

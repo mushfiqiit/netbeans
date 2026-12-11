@@ -19,6 +19,7 @@
 package org.netbeans.modules.php.editor.api.elements;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.editor.api.PhpElementKind;
 
 /**
@@ -36,6 +37,7 @@ public interface FieldElement extends TypedInstanceElement, TypeMemberElement {
 
     boolean isIntersectionType();
 
+    @CheckForNull
     String getDeclaredType();
 
     /**

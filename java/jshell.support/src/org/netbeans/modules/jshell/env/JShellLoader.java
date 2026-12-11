@@ -19,6 +19,7 @@
 package org.netbeans.modules.jshell.env;
 
 import java.io.IOException;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.filesystems.FileObject;
 import org.openide.loaders.DataObject;
 import org.openide.loaders.DataObjectExistsException;
@@ -43,6 +44,7 @@ public final class JShellLoader extends UniFileLoader {
         setExtensions(extensions);
     }
 
+    @CheckForNull
     @Override
     protected FileObject findPrimaryFile(FileObject fo) {
         // console files reside exactly before the work root

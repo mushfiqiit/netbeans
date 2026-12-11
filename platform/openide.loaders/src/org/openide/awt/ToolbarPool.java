@@ -43,6 +43,8 @@ import javax.swing.JComponent.AccessibleJComponent;
 import javax.swing.JPanel;
 import javax.swing.JPopupMenu;
 import javax.swing.JRadioButtonMenuItem;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.openide.loaders.AWTTask;
 import org.netbeans.modules.openide.loaders.DataObjectAccessor;
 import org.openide.cookies.InstanceCookie;
@@ -59,7 +61,7 @@ import org.openide.util.TaskListener;
  */
 public final class ToolbarPool extends JComponent implements Accessible {
     /** Default ToolbarPool */
-    private static ToolbarPool defaultPool;
+    @NullAllowed private static ToolbarPool defaultPool;
 
     /** objects responsible for creation of the window */
     private Folder instance;
@@ -77,13 +79,13 @@ public final class ToolbarPool extends JComponent implements Accessible {
     private String name = ""; // NOI18N
 
     /** Center component */
-    private Component center;
+    @NullAllowed private Component center;
 
     /** Popup menu listener */
     private PopupListener listener;
 
     /** Accessible context */
-    private AccessibleContext toolbarAccessibleContext;
+    @NullAllowed private AccessibleContext toolbarAccessibleContext;
 
     /** Name of default toolbar configuration. */
     public static final String DEFAULT_CONFIGURATION = "Standard"; // NOI18N
@@ -91,7 +93,7 @@ public final class ToolbarPool extends JComponent implements Accessible {
     private static final ThreadLocal<Boolean> DONT_WAIT = new ThreadLocal<Boolean>();
     
     
-    private TPTaskListener taskListener;
+    @NullAllowed private TPTaskListener taskListener;
     
     /** Preferred icon size. 2 sizes are supported now: 16 and 24. */
     private int preferredIconSize = 24;
@@ -233,7 +235,7 @@ public final class ToolbarPool extends JComponent implements Accessible {
     }
 
     /** Uses new component as a cental one. */
-    private void revalidate (Component c) {
+    private void revalidate (@NullAllowed Component c) {
         if (c != center) {
             // exchange
             if (center != null) {
@@ -253,6 +255,7 @@ public final class ToolbarPool extends JComponent implements Accessible {
      * @param name a <code>String</code> that is to be a toolbar's name
      * @return a <code>Toolbar</code> to which this pool maps the name
      */
+    @CheckForNull
     public final Toolbar findToolbar (String name) {
         return toolbars.get (name);
     }
@@ -269,7 +272,7 @@ public final class ToolbarPool extends JComponent implements Accessible {
      * Switch to toolbar configuration by specific config name
      * @param n toolbar configuration name
      */
-    public final void setConfiguration (String n) {
+    public final void setConfiguration (@NullAllowed String n) {
         Boolean prev = DONT_WAIT.get();
         try {
             DONT_WAIT.set(true);
@@ -279,7 +282,7 @@ public final class ToolbarPool extends JComponent implements Accessible {
         }
     }
     
-    private void setConfigurationNow (String n) {
+    private void setConfigurationNow (@NullAllowed String n) {
         String old = name;
         
         // should be 'instance.waitFinished();' but some bug in isFinished ...
@@ -381,7 +384,7 @@ public final class ToolbarPool extends JComponent implements Accessible {
      * ToolbarPool.setConfiguration is called before instance is created.
      */
     private class TPTaskListener implements TaskListener {
-        private String conf;
+        @NullAllowed private String conf;
         
         TPTaskListener() {}
         
@@ -390,7 +393,7 @@ public final class ToolbarPool extends JComponent implements Accessible {
             conf = null;
         }
         
-        void setConfiguration(String conf) {
+        void setConfiguration(@NullAllowed String conf) {
             // #23619: Don't reset already pending configuration to be set.
             if(this.conf == null) {
                 this.conf = conf;
@@ -432,6 +435,7 @@ public final class ToolbarPool extends JComponent implements Accessible {
          * @param cookie the instance cookie to test
          * @return true if the cookie can provide <code>Configuration</code>
          */
+        @CheckForNull
         @Override
         protected InstanceCookie acceptCookie (InstanceCookie cookie)
             throws java.io.IOException, ClassNotFoundException {
@@ -452,6 +456,7 @@ public final class ToolbarPool extends JComponent implements Accessible {
          * @param df a <code>DataFolder</code> to create the cookie for
          * @return a <code>Toolbar.Folder</code> for the specified folder
          */
+        @CheckForNull
         @Override
         protected InstanceCookie acceptFolder (DataFolder df) {
             Toolbar res = new Toolbar(df);
@@ -560,6 +565,7 @@ public final class ToolbarPool extends JComponent implements Accessible {
         * component that can display the configuration.
         * @return representation component
         */
+        @CheckForNull
         public abstract Component activate ();
 
         /** Name of the configuration.
@@ -582,7 +588,7 @@ public final class ToolbarPool extends JComponent implements Accessible {
     private static final class ComponentConfiguration extends JPopupMenu
         implements Configuration, ActionListener {
 
-        private Component comp;
+        @NullAllowed private Component comp;
 
         ComponentConfiguration() {
         }
@@ -594,6 +600,7 @@ public final class ToolbarPool extends JComponent implements Accessible {
         }
 
         /** Simply returns the representation component */
+        @CheckForNull
         public Component activate () {
             return comp;
         }

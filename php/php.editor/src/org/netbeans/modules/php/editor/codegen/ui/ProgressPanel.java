@@ -32,6 +32,7 @@ import javax.swing.JDialog;
 import javax.swing.JPanel;
 import javax.swing.JRootPane;
 import javax.swing.KeyStroke;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.DialogDescriptor;
 import org.openide.DialogDisplayer;
 import org.openide.util.NbBundle;
@@ -45,7 +46,7 @@ public class ProgressPanel extends JPanel {
     // XXX copied from j2ee.core.utilities. No better way since the module
     // is in the Java cluster.
 
-    private Dialog dialog;
+    @NullAllowed private Dialog dialog;
 
     public ProgressPanel() {
         initComponents();

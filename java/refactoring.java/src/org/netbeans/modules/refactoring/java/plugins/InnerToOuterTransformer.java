@@ -27,6 +27,8 @@ import java.util.*;
 import javax.lang.model.element.*;
 import javax.lang.model.type.TypeMirror;
 import javax.tools.JavaFileObject;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.source.GeneratorUtilities;
 import org.netbeans.api.java.source.TreeUtilities;
@@ -68,6 +70,7 @@ public class InnerToOuterTransformer extends RefactoringVisitor {
         outer = wc.getElementUtilities().enclosingTypeElement(inner);
     }
 
+    @CheckForNull
     @Override
     public Tree visitIdentifier(IdentifierTree node, Element p) {
         if (JavaPluginUtils.isSyntheticPath(workingCopy, getCurrentPath())) {
@@ -377,8 +380,9 @@ public class InnerToOuterTransformer extends RefactoringVisitor {
         return result;
     }
     
-    private Problem problem;
+    @NullAllowed private Problem problem;
 
+    @CheckForNull
     public Problem getProblem() {
         return problem;
     }

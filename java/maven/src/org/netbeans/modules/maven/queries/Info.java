@@ -35,6 +35,7 @@ import org.apache.maven.project.MavenProject;
 import org.codehaus.plexus.component.configurator.expression.ExpressionEvaluationException;
 import org.codehaus.plexus.component.configurator.expression.ExpressionEvaluator;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectInformation;
 import org.netbeans.modules.maven.api.Constants;
@@ -73,7 +74,7 @@ public final class Info implements ProjectInformation, PropertyChangeListener {
     private final AtomicBoolean prefChangeListenerSet = new AtomicBoolean(false);
     
     private boolean displayNameRunning = false;
-    private String displayName;
+    @NullAllowed private String displayName;
 
     public Info(final Project project) {
         this.project = project;

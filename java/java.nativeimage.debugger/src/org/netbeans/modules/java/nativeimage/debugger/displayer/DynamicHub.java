@@ -49,6 +49,7 @@ final class DynamicHub {
         OBJECT,
         ARRAY;
 
+        @CheckForNull
         static HubType getFrom(int hubType) {
             if (hubType <= HUB_TYPE_INSTANCE) {
                 return OBJECT;

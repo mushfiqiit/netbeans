@@ -25,6 +25,7 @@ import javax.lang.model.element.ModuleElement;
 import javax.lang.model.element.TypeElement;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Parameters;
 
 /**
@@ -36,12 +37,12 @@ public final class TypesEvent extends EventObject {
 
     private final URL root;
     private final Iterable<? extends ElementHandle<TypeElement>> types;
-    private final ElementHandle<ModuleElement> module;
+    @NullAllowed private final ElementHandle<ModuleElement> module;
 
     TypesEvent (
             final ClassIndex source,
             final URL root,
-            final ElementHandle<ModuleElement> module,
+            @NullAllowed final ElementHandle<ModuleElement> module,
             final Iterable<? extends ElementHandle<TypeElement>> types) {
         super (source);
         Parameters.notNull("root", root);   //NOI18N

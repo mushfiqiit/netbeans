@@ -36,7 +36,9 @@ import java.util.Properties;
 import java.util.Queue;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.source.parsing.CachingArchiveProvider;
 import org.netbeans.modules.java.source.usages.ClassIndexImpl;
 import org.netbeans.modules.java.source.usages.ClassIndexManager;
@@ -71,9 +73,9 @@ public final class JavaIndex {
     //Single line cache for index properties
     private static final Object cacheLock = new Object();
     //@GuardedBy("cacheLock")
-    private static URL cacheRoot;
+    @NullAllowed private static URL cacheRoot;
     //@GuardedBy("cacheLock")
-    private static Reference<Properties> cacheValue;
+    @NullAllowed private static Reference<Properties> cacheValue;
     //@GuardedBy("cacheLock")
     private static final Queue<Pair<URL,Properties>> savePending = new ArrayDeque<>();
     
@@ -122,6 +124,7 @@ public final class JavaIndex {
         return aptSources;
     }
 
+    @CheckForNull
     public static URL getSourceRootForClassFolder(URL binaryRoot) {
         FileObject folder = URLMapper.findFileObject(binaryRoot);
         if (folder == null || !CLASSES.equals(folder.getName()))
@@ -138,11 +141,11 @@ public final class JavaIndex {
         return CacheFolder.getSourceRootForDataFolder(folder);
     }
 
-    public static boolean ensureAttributeValue(final URL root, final String attributeName, final String attributeValue) throws IOException {
+    public static boolean ensureAttributeValue(final URL root, final String attributeName, @NullAllowed final String attributeValue) throws IOException {
         return ensureAttributeValue(root, attributeName, attributeValue, false);
     }
 
-    public static boolean ensureAttributeValue(final URL root, final String attributeName, final String attributeValue, boolean checkOnly) throws IOException {
+    public static boolean ensureAttributeValue(final URL root, final String attributeName, @NullAllowed final String attributeValue, boolean checkOnly) throws IOException {
         Properties p = loadProperties(root);
         final String current = p.getProperty(attributeName);
         if (current == null) {
@@ -193,7 +196,7 @@ public final class JavaIndex {
         return true;
     }
 
-    public static void setAttribute(URL root, String attributeName, String attributeValue) throws IOException {
+    public static void setAttribute(URL root, String attributeName, @NullAllowed String attributeValue) throws IOException {
         boolean store;
         Properties p = loadProperties(root);
         if (attributeValue != null) {
@@ -206,7 +209,7 @@ public final class JavaIndex {
         }
     }
 
-    public static String getAttribute(URL root, String attributeName, String defaultValue) throws IOException {
+    public static String getAttribute(URL root, String attributeName, @NullAllowed String defaultValue) throws IOException {
         Properties p = loadProperties(root);
         return p.getProperty(attributeName, defaultValue);
     }

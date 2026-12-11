@@ -19,6 +19,8 @@
 package org.netbeans.modules.hudson.php.options;
 
 import java.io.File;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.FileUtils;
 import org.openide.util.NbBundle;
 
@@ -36,7 +38,8 @@ public final class HudsonOptionsValidator {
     private HudsonOptionsValidator() {
     }
 
-    public static String validate(String buildXml, String jobConfig, String phpUnitConfig) {
+    @CheckForNull
+    public static String validate(@NullAllowed String buildXml, @NullAllowed String jobConfig, @NullAllowed String phpUnitConfig) {
         String error = validateBuildXml(buildXml);
         if (error != null) {
             return error;
@@ -52,34 +55,38 @@ public final class HudsonOptionsValidator {
         return null;
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "HudsonOptionsValidator.error.buildXml.file=Build script",
         "HudsonOptionsValidator.error.buildXml.name=File 'build.xml' must be selected."
     })
-    public static String validateBuildXml(String buildXml) {
+    public static String validateBuildXml(@NullAllowed String buildXml) {
         return validateFile(Bundle.HudsonOptionsValidator_error_buildXml_file(), buildXml,
                 Bundle.HudsonOptionsValidator_error_buildXml_name(), BUILD_XML_NAME);
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "HudsonOptionsValidator.error.jobConfig.file=Job config",
         "HudsonOptionsValidator.error.jobConfig.name=File 'config.xml' must be selected."
     })
-    public static String validateJobConfig(String jobConfig) {
+    public static String validateJobConfig(@NullAllowed String jobConfig) {
         return validateFile(Bundle.HudsonOptionsValidator_error_jobConfig_file(), jobConfig,
                 Bundle.HudsonOptionsValidator_error_jobConfig_name(), JOB_CONFIG_NAME);
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "HudsonOptionsValidator.error.phpUnitConfig.file=PHPUnit config",
         "HudsonOptionsValidator.error.phpUnitConfig.name=File 'phpunit.xml' or 'phpunit.xml.dist' must be selected."
     })
-    public static String validatePhpUnitConfig(String phpUnitConfig) {
+    public static String validatePhpUnitConfig(@NullAllowed String phpUnitConfig) {
         return validateFile(Bundle.HudsonOptionsValidator_error_phpUnitConfig_file(), phpUnitConfig,
                 Bundle.HudsonOptionsValidator_error_phpUnitConfig_name(), PHP_UNIT_CONFIG_NAME, PHP_UNIT_CONFIG_DIST_NAME);
     }
 
-    private static String validateFile(String fileLabel, String filePath, String fileNameError, String... fileNames) {
+    @CheckForNull
+    private static String validateFile(String fileLabel, @NullAllowed String filePath, String fileNameError, String... fileNames) {
         String error = FileUtils.validateFile(fileLabel, filePath, false);
         if (error != null) {
             return error;

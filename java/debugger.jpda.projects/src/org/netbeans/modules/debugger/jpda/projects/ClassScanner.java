@@ -20,6 +20,7 @@
 package org.netbeans.modules.debugger.jpda.projects;
 
 import com.sun.source.tree.ClassTree;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import com.sun.source.util.Trees;
 import javax.lang.model.element.TypeElement;
@@ -35,9 +36,9 @@ class ClassScanner extends ErrorAwareTreePathScanner<TypeElement, Void> {
     private Trees trees;
     private Elements elements;
     private String binaryClassName;
-    private String[] classExcludeNames;
+    @NullAllowed private String[] classExcludeNames;
 
-    public ClassScanner(Trees trees, Elements elements, String binaryClassName, String[] classExcludeNames) {
+    public ClassScanner(Trees trees, Elements elements, String binaryClassName, @NullAllowed String[] classExcludeNames) {
         this.trees = trees;
         this.elements = elements;
         this.binaryClassName = binaryClassName;

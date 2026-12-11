@@ -24,6 +24,7 @@ import java.beans.PropertyChangeSupport;
 import java.io.File;
 import java.util.HashSet;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.versioning.util.Utils;
 
 /**
@@ -31,7 +32,7 @@ import org.netbeans.modules.versioning.util.Utils;
  * @author ondra
  */
 public class GitRepositories {
-    private static GitRepositories instance;
+    @NullAllowed private static GitRepositories instance;
     private final Set<File> repositories = new HashSet<>();
     private final Set<File> closed = new HashSet<>(5);
     private final PropertyChangeSupport support = new PropertyChangeSupport(this);

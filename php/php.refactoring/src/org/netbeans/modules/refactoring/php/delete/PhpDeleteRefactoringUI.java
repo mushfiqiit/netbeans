@@ -24,6 +24,7 @@ import java.util.Collection;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
 import org.netbeans.modules.refactoring.api.Problem;
 import org.netbeans.modules.refactoring.api.SafeDeleteRefactoring;
@@ -83,11 +84,13 @@ public class PhpDeleteRefactoringUI implements RefactoringUI, RefactoringUIBypas
         return panel;
     }
 
+    @CheckForNull
     @Override
     public Problem setParameters() {
         return refactoring.checkParameters();
     }
 
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         return refactoring.checkParameters();

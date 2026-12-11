@@ -35,6 +35,7 @@ import org.eclipse.lsp4j.FoldingRange;
 import org.eclipse.lsp4j.FoldingRangeRequestParams;
 import org.eclipse.lsp4j.Position;
 import org.eclipse.lsp4j.TextDocumentIdentifier;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.fold.Fold;
 import org.netbeans.api.editor.fold.FoldType;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
@@ -57,7 +58,7 @@ import org.openide.filesystems.FileObject;
 public class FoldManagerImpl implements FoldManager, BackgroundTask {
 
     private FoldOperation operation;
-    private FileObject file;
+    @NullAllowed private FileObject file;
 
     @Override
     public void init(FoldOperation operation) {

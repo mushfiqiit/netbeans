@@ -28,6 +28,7 @@ import java.util.SortedSet;
 import java.util.TreeMap;
 import java.util.TreeSet;
 import javax.xml.namespace.QName;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.maven.api.FileUtilities;
 import org.netbeans.modules.maven.api.ModelUtils;
@@ -59,7 +60,7 @@ public class PublicPackagesPanel extends javax.swing.JPanel implements SelectedI
     private final SelectedItemsTableModel tableModel;
     private final ModelHandle2 handle;
     private final Project project;
-    private ModelOperation<POMModel> operation;
+    @NullAllowed private ModelOperation<POMModel> operation;
 
     /** Creates new form PublicPackagesPanel */
     public PublicPackagesPanel(ModelHandle2 handle, Project prj) {

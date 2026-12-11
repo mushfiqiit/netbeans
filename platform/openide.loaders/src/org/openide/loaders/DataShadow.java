@@ -32,6 +32,8 @@ import java.text.MessageFormat;
 import java.util.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.*;
 import org.openide.nodes.*;
 import org.openide.nodes.Node.*;
@@ -54,17 +56,17 @@ public class DataShadow extends MultiDataObject implements DataObject.Container 
     /** original data object */
     private DataObject original;
     /** Listener attached to original DataObject. */
-    private OrigL origL = null;
+    @NullAllowed private OrigL origL = null;
     /** List of nodes created for the DataShadow. */
     private LinkedList<ShadowNode> nodes = new LinkedList<ShadowNode> ();
-    private DSLookup lookup;
+    @NullAllowed private DSLookup lookup;
 
     /** Extension name. */
     static final String SHADOW_EXTENSION = "shadow"; // NOI18N
     
     /** Map of all <FileObject, Set<DataShadow>>. Where the file object
      Is the original file */
-    private static Map<FileObject, Set<Reference<DataShadow>>> allDataShadows;
+    @NullAllowed private static Map<FileObject, Set<Reference<DataShadow>>> allDataShadows;
     
     private static Mutex MUTEX = new Mutex ();
 
@@ -95,6 +97,7 @@ public class DataShadow extends MultiDataObject implements DataObject.Container 
     }
 
     /** @return all active DataShadows or null */
+    @CheckForNull
     private static synchronized List<DataShadow> getAllDataShadows() {
         if (allDataShadows == null || allDataShadows.isEmpty()) {
             return null;
@@ -249,7 +252,7 @@ public class DataShadow extends MultiDataObject implements DataObject.Container 
     */
     public static DataShadow create (
         DataFolder folder,
-        final String name,
+        @NullAllowed final String name,
         final DataObject original
     ) throws IOException {
         return create (folder, name, original, SHADOW_EXTENSION);
@@ -264,7 +267,7 @@ public class DataShadow extends MultiDataObject implements DataObject.Container 
     */
     public static DataShadow create (
         DataFolder folder,
-        final String name,
+        @NullAllowed final String name,
         final DataObject original,
         final String ext
     ) throws IOException {
@@ -287,7 +290,7 @@ public class DataShadow extends MultiDataObject implements DataObject.Container 
      * @exception IOException on I/O error
      */
     private static FileObject writeOriginal (
-        final String name, final String ext, final FileObject trg, final DataObject obj
+        @NullAllowed final String name, final String ext, final FileObject trg, final DataObject obj
     ) throws IOException {
         try {
             return MUTEX.writeAccess (new Mutex.ExceptionAction<FileObject> () {
@@ -502,6 +505,7 @@ public class DataShadow extends MultiDataObject implements DataObject.Container 
         }
     }
     
+    @CheckForNull
     private FileObject checkOriginal (DataObject orig) throws IOException {
         if (orig == null)
             return null;
@@ -698,7 +702,7 @@ public class DataShadow extends MultiDataObject implements DataObject.Container 
     private static void updateShadowOriginal(DataShadow shadow) {
         class Updator implements Runnable {
             DataShadow sh;
-            FileObject primary;
+            @NullAllowed FileObject primary;
             
             public void run () {
                 DataObject newOrig;
@@ -768,9 +772,9 @@ public class DataShadow extends MultiDataObject implements DataObject.Container 
     /** Node for a shadow object. */
     protected static class ShadowNode extends FilterNode {
         /** message to create name of node */
-        private static MessageFormat format;
+        @NullAllowed private static MessageFormat format;
         /** message to create short description of node */
-        private static MessageFormat descriptionFormat;
+        @NullAllowed private static MessageFormat descriptionFormat;
         /** if true, the DataShadow name is used instead of original's name, 
          * affects DataShadows of filesystem roots only
          */
@@ -780,7 +784,7 @@ public class DataShadow extends MultiDataObject implements DataObject.Container 
         private DataShadow obj;
 
         /** the sheet computed for this node or null */
-        private Sheet sheet;
+        @NullAllowed private Sheet sheet;
         
         /** Create a shadowing node.
          * @param shadow the shadow
@@ -925,6 +929,7 @@ public class DataShadow extends MultiDataObject implements DataObject.Container 
                 return super.getOpenedIcon(type);
             }
         }
+        @CheckForNull
         private Image rootIcon(int type) {
             FileObject orig = obj.original.getPrimaryFile();
             if (orig.isRoot()) {
@@ -1183,7 +1188,7 @@ public class DataShadow extends MultiDataObject implements DataObject.Container 
     static final class DSWeakReference<T> extends WeakReference<T>
     implements Runnable {
         private int hash;
-        private FileObject original;
+        @NullAllowed private FileObject original;
         
         DSWeakReference(T o) {
             super(o, org.openide.util.Utilities.activeReferenceQueue());
@@ -1240,13 +1245,13 @@ public class DataShadow extends MultiDataObject implements DataObject.Container 
     }
 
     private static class CreateShadow implements FileSystem.AtomicAction {
-        private final String name;
+        @NullAllowed private final String name;
         private final String ext;
         private final FileObject fo;
         private final DataObject original;
         private DataShadow res;
 
-        CreateShadow(String name, String ext, FileObject fo, DataObject original) {
+        CreateShadow(@NullAllowed String name, String ext, FileObject fo, DataObject original) {
             this.name = name;
             this.ext = ext;
             this.fo = fo;

@@ -35,7 +35,9 @@ import java.util.logging.Logger;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.project.AuxiliaryConfiguration;
 import org.netbeans.spi.project.ui.ProjectProblemsProvider;
 import org.netbeans.spi.project.ui.ProjectProblemsProvider.ProjectProblem;
@@ -72,13 +74,13 @@ public class GradleAuxiliaryConfigImpl implements AuxiliaryConfiguration {
     private static final RequestProcessor RP = new RequestProcessor(GradleAuxiliaryConfigImpl.class);
     private static final int SAVING_DELAY = 100;
     private RequestProcessor.Task savingTask;
-    private Document scheduledDocument;
-    private Document cachedDoc;
+    @NullAllowed private Document scheduledDocument;
+    @NullAllowed private Document cachedDoc;
     private static final Document DELETED_FILE_DOCUMENT = XMLUtil.createDocument(AUX_CONFIG, null, null, null);
     private static final Document BROKEN_DOCUMENT = XMLUtil.createDocument(AUX_CONFIG, null, null, null);
     private final Object configIOLock = new Object();
     private final FileObject projectDirectory;
-    private ProblemProvider pp;
+    @NullAllowed private ProblemProvider pp;
     private final FileChangeAdapter fileChange;
     private final AtomicBoolean fileChangeSet = new AtomicBoolean(false);
     
@@ -164,6 +166,7 @@ public class GradleAuxiliaryConfigImpl implements AuxiliaryConfiguration {
     }
     
     
+    @CheckForNull
     public ProjectProblemsProvider getProblemProvider() {
         return pp;
     }
@@ -195,6 +198,7 @@ public class GradleAuxiliaryConfigImpl implements AuxiliaryConfiguration {
             return (Element) dummy.importNode(el, true);
         }
     }
+    @CheckForNull
     @Messages({
         "TXT_Problem_Broken_Config=Broken nb-configuration.xml file.",
         "# {0} - parser error message", 
@@ -464,12 +468,12 @@ public class GradleAuxiliaryConfigImpl implements AuxiliaryConfiguration {
     private class ProblemProvider implements ProjectProblemsProvider {
 
         private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
-        private ProjectProblem pp;
+        @NullAllowed private ProjectProblem pp;
 
         public ProblemProvider() {
         }
         
-        void setProblem(ProjectProblem pp) {
+        void setProblem(@NullAllowed ProjectProblem pp) {
             this.pp = pp;
             if (pp == null && this.pp == null) {
                 return; //ignore this case, dont' fire change..

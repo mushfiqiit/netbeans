@@ -39,6 +39,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
@@ -476,6 +477,7 @@ public class NewPhpProjectWizardIterator implements WizardDescriptor.ProgressIns
         settings.putProperty(RemoteConfirmationPanel.REMOTE_CLIENT, null);
     }
 
+    @CheckForNull
     private File getProjectDirectory() {
         Boolean isProjectDirUsed = (Boolean) descriptor.getProperty(ConfigureProjectPanel.IS_PROJECT_DIR_USED);
         if (isProjectDirUsed != null && isProjectDirUsed) {
@@ -505,7 +507,8 @@ public class NewPhpProjectWizardIterator implements WizardDescriptor.ProgressIns
         return url;
     }
 
-    private String getIndexFile(Map<PhpFrameworkProvider, PhpModuleExtender> frameworkProviders) {
+    @CheckForNull
+    private String getIndexFile(@NullAllowed Map<PhpFrameworkProvider, PhpModuleExtender> frameworkProviders) {
         if (frameworkProviders != null && !frameworkProviders.isEmpty()) {
             // no index for php framework
             return null;
@@ -518,6 +521,7 @@ public class NewPhpProjectWizardIterator implements WizardDescriptor.ProgressIns
         return indexName;
     }
 
+    @CheckForNull
     @org.netbeans.api.annotations.common.SuppressWarnings(value = "NP_BOOLEAN_RETURN_NULL", justification = "Null means that it is not set")
     private Boolean isCopyFiles() {
         PhpProjectProperties.RunAsType runAs = getRunAsType();
@@ -539,6 +543,7 @@ public class NewPhpProjectWizardIterator implements WizardDescriptor.ProgressIns
         return copyFiles;
     }
 
+    @CheckForNull
     private File getCopySrcTarget() {
         if (getRunAsType() == null) {
             return null;
@@ -559,6 +564,7 @@ public class NewPhpProjectWizardIterator implements WizardDescriptor.ProgressIns
         return (Boolean) descriptor.getProperty(RunConfigurationPanel.COPY_SRC_ON_OPEN);
     }
 
+    @CheckForNull
     private Integer getPort() {
         String port = (String) descriptor.getProperty(RunConfigurationPanel.PORT);
         if (port == null) {
@@ -673,6 +679,7 @@ public class NewPhpProjectWizardIterator implements WizardDescriptor.ProgressIns
         return phpModuleProperties;
     }
 
+    @CheckForNull
     private FileObject setIndexFile(PhpProjectGenerator.ProjectProperties createProperties, EditableProperties projectProperties,
             EditableProperties privateProperties, List<PhpModuleProperties> phpModuleProperties) {
         String indexFile = createProperties.getIndexFile();

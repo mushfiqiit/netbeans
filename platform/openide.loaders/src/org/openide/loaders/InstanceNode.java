@@ -29,6 +29,8 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.cookies.InstanceCookie;
 import org.openide.filesystems.*;
 import org.openide.nodes.*;
@@ -48,7 +50,7 @@ final class InstanceNode extends DataNode implements Runnable {
     private static final String XML_EXT = "settings"; //NOI18N
     
     /** listener for properties */
-    private PropL propertyChangeListener = null;
+    @NullAllowed private PropL propertyChangeListener = null;
     private PropertyChangeListener dobjListener;
     private boolean isSheetCreated = false;
     /** bean info is not used only if the file specifies 
@@ -206,6 +208,7 @@ final class InstanceNode extends DataNode implements Runnable {
     }
 
     private boolean brokenIcon;
+    @CheckForNull
     private Image initIcon (int type) {
         if (brokenIcon) {
             return null;
@@ -327,6 +330,7 @@ final class InstanceNode extends DataNode implements Runnable {
     
     /** Try to get display name of the bean.
      */
+    @CheckForNull
     private String getNameForBean() {
         try {
             InstanceCookie ic = ic();
@@ -360,6 +364,7 @@ final class InstanceNode extends DataNode implements Runnable {
     }
     
     /** try to find setter setName/setDisplayName, if none declared return null */
+    @CheckForNull
     private Method getDeclaredSetter() {
         Method nameSetter = null;
         try {
@@ -655,6 +660,7 @@ final class InstanceNode extends DataNode implements Runnable {
     }
     
     /* do not want CustomizeBean to be invoked on double-click */
+    @CheckForNull
     @Override
     public Action getPreferredAction() {
         return null;
@@ -958,8 +964,8 @@ final class InstanceNode extends DataNode implements Runnable {
     private static final class InstanceChildren extends Children.Keys implements PropertyChangeListener {
         java.lang.ref.WeakReference<PropertyChangeListener> dobjListener;
         InstanceDataObject dobj;
-        Object bean;
-        ContextL contextL = null;
+        @NullAllowed Object bean;
+        @NullAllowed ContextL contextL = null;
         
         public InstanceChildren(InstanceDataObject dobj) {
             this.dobj = dobj;
@@ -993,7 +999,7 @@ final class InstanceNode extends DataNode implements Runnable {
             setKeys (java.util.Collections.emptySet());
         }
         
-        public void propertyChange(PropertyChangeEvent evt) {
+        public void propertyChange(@NullAllowed PropertyChangeEvent evt) {
             if (evt != null && !evt.getPropertyName().equals(InstanceDataObject.PROP_COOKIE)) return;
             
             if (contextL != null && bean != null) {

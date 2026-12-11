@@ -57,6 +57,7 @@ import javax.swing.text.Position;
 import javax.swing.text.Style;
 import javax.swing.text.StyleConstants;
 import javax.swing.text.StyledDocument;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.git.Git;
 import org.netbeans.modules.git.ui.history.SearchHistoryAction;
 import org.netbeans.modules.versioning.util.VCSHyperlinkSupport;
@@ -90,8 +91,8 @@ class TooltipWindow implements AWTEventListener, MouseMotionListener, MouseListe
     /**
      * Currently showing popup
      */
-    private JWindow contentWindow;
-    private TooltipContentPanel cp;
+    @NullAllowed private JWindow contentWindow;
+    @NullAllowed private TooltipContentPanel cp;
 
     public TooltipWindow(AnnotationBar master, final AnnotateLine al) {
         this.annotateLine = al;
@@ -335,7 +336,7 @@ class TooltipWindow implements AWTEventListener, MouseMotionListener, MouseListe
         private final String revision;
         private final int docstart;
         private final int docend;
-        private Rectangle bounds;
+        @NullAllowed private Rectangle bounds;
         private final File repository;
         private final File root;
 

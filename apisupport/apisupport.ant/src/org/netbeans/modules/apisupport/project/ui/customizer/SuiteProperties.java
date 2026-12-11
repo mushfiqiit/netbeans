@@ -75,7 +75,7 @@ public final class SuiteProperties extends ModuleProperties {
     private static final String PLATFORM_PROPERTIES = "nbproject/platform.properties";
 
     private @NullAllowed NbPlatform activePlatform;
-    private JavaPlatform activeJavaPlatform;
+    @NullAllowed private JavaPlatform activeJavaPlatform;
     
     /** Project the current properties represents. */
     private SuiteProject project;
@@ -87,7 +87,7 @@ public final class SuiteProperties extends ModuleProperties {
     private Set<NbModuleProject> subModules;
     
     // models
-    private SuiteSubModulesListModel moduleListModel;
+    @NullAllowed private SuiteSubModulesListModel moduleListModel;
     
     /** disabled modules */
     private String[] disabledModules;
@@ -303,7 +303,7 @@ public final class SuiteProperties extends ModuleProperties {
         
         super.storeProperties();
     }
-    private static String representationOfCluster(String physicalName, NbPlatform platform) { // #73706
+    private static String representationOfCluster(String physicalName, @NullAllowed NbPlatform platform) { // #73706
         if (platform != null && platform.getHarnessVersion().compareTo(HarnessVersion.V65) >= 0) {
             return SingleModuleProperties.clusterBaseName(physicalName);
         } else {
@@ -411,7 +411,7 @@ public final class SuiteProperties extends ModuleProperties {
         ep.remove(ENABLED_CLUSTERS_PROPERTY);
     }
 
-    public void setPlatformProperty(String key, String value) {
+    public void setPlatformProperty(String key, @NullAllowed String value) {
         if (value != null) {
             platformProperties.put(key, value);
         } else {

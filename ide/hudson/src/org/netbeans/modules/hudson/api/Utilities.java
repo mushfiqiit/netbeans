@@ -30,6 +30,7 @@ import javax.swing.Icon;
 import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathExpressionException;
 import javax.xml.xpath.XPathFactory;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.hudson.Installer;
 import static org.netbeans.modules.hudson.api.HudsonJobBuild.Result.FAILURE;
 import static org.netbeans.modules.hudson.api.HudsonJobBuild.Result.SUCCESS;
@@ -48,7 +49,7 @@ public class Utilities {
 
     private Utilities() {}
     
-    public static boolean isSupportedVersion(HudsonVersion version) {
+    public static boolean isSupportedVersion(@NullAllowed HudsonVersion version) {
         // Check for null
         if (null == version)
             return false;

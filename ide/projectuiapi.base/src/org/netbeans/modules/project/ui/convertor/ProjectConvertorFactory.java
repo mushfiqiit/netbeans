@@ -151,7 +151,7 @@ public final class ProjectConvertorFactory implements ProjectFactory2 {
         private final ProjectConvertor.Result result;
         private final ThreadLocal<DynamicLookup> underConstruction;
         //@GuardedBy("this")
-        private DynamicLookup projectLkp;
+        @NullAllowed private DynamicLookup projectLkp;
 
         @SuppressWarnings("LeakingThisInConstructor")
         ConvertorProject(

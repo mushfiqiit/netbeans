@@ -19,6 +19,8 @@
 package org.netbeans.modules.maven.model.pom.impl;
 
 import java.util.ArrayList;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.model.pom.*;
 import org.netbeans.modules.maven.model.util.ModelImplUtils;
 import org.w3c.dom.Element;
@@ -78,6 +80,7 @@ public class ProfileImpl extends IdPOMComponentImpl implements Profile {
                 getClassesBefore(ORDER, BuildBase.class));
     }
 
+    @CheckForNull
     @Override
     public java.util.List<Repository> getRepositories() {
         ModelList<Repository> childs = getChild(RepositoryImpl.RepoList.class);
@@ -106,6 +109,7 @@ public class ProfileImpl extends IdPOMComponentImpl implements Profile {
         remove(repo, getModel().getPOMQNames().REPOSITORIES.getName(), RepositoryImpl.RepoList.class);
      }
 
+    @CheckForNull
     @Override
     public java.util.List<Repository> getPluginRepositories() {
         ModelList<Repository> childs = getChild(RepositoryImpl.PluginRepoList.class);
@@ -211,6 +215,7 @@ public class ProfileImpl extends IdPOMComponentImpl implements Profile {
                 getClassesBefore(ORDER, Properties.class));
     }
 
+    @CheckForNull
     @Override
     public java.util.List<String> getModules() {
         java.util.List<StringList> lists = getChildren(StringList.class);
@@ -255,8 +260,9 @@ public class ProfileImpl extends IdPOMComponentImpl implements Profile {
         }
     }
 
+    @CheckForNull
     @Override
-    public Dependency findDependencyById(String groupId, String artifactId, String classifier) {
+    public Dependency findDependencyById(String groupId, String artifactId, @NullAllowed String classifier) {
         assert groupId != null;
         assert artifactId != null;
         java.util.List<Dependency> deps = getDependencies();

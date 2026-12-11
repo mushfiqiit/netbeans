@@ -32,7 +32,7 @@ public final class GruntPreferences {
     private final Project project;
 
     // @GuardedBy("this")
-    private Preferences sharedPreferences;
+    @NullAllowed private Preferences sharedPreferences;
 
 
     public GruntPreferences(Project project) {

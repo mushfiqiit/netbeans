@@ -20,6 +20,7 @@ package org.netbeans.modules.javascript2.model;
 
 import java.util.Collection;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.Modifier;
 import org.netbeans.modules.javascript2.model.api.JsFunction;
 import org.netbeans.modules.javascript2.model.api.JsObject;
@@ -36,7 +37,7 @@ public class JsFunctionReference extends JsObjectReference implements JsFunction
     private final JsFunction original;
 
     public JsFunctionReference(JsObject parent, Identifier declarationName,
-            JsFunction original, boolean isDeclared, Set<Modifier> modifiers) {
+            JsFunction original, boolean isDeclared, @NullAllowed Set<Modifier> modifiers) {
         super(parent, declarationName, original, isDeclared, modifiers);
         this.original = original;
     }

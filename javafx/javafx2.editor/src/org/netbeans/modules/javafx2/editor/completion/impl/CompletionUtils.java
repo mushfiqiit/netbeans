@@ -23,6 +23,7 @@ import java.util.regex.Pattern;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javafx2.editor.JavaFXEditorUtils;
 import org.openide.text.NbDocument;
 import org.openide.util.Exceptions;
@@ -32,8 +33,8 @@ import org.openide.util.Exceptions;
  * @author sdedic
  */
 public class CompletionUtils {
-    private static String cachedPrefix = null;
-    private static Pattern cachedPattern = null;
+    @NullAllowed private static String cachedPrefix = null;
+    @NullAllowed private static Pattern cachedPattern = null;
     
     public static boolean startsWith(CharSequence theString, String prefix) {
         if (isCamelCasePrefix(prefix)) {

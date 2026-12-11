@@ -41,6 +41,7 @@ import org.jdom2.JDOMException;
 import org.jdom2.JDOMFactory;
 import org.jdom2.input.SAXBuilder;
 import org.jdom2.output.Format;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.api.project.ui.ProjectProblems;
@@ -98,7 +99,7 @@ public class CustomizerProviderImpl implements CustomizerProvider2 {
     public static final HelpCtx HELP_CTX = new HelpCtx("maven_settings");
     
     private final Project project;
-    private ModelHandle handle;
+    @NullAllowed private ModelHandle handle;
     private ModelHandle2 handle2;
     
     private static final String BROKEN_NBACTIONS = "BROKENNBACTIONS";  //NOI18N
@@ -113,7 +114,7 @@ public class CustomizerProviderImpl implements CustomizerProvider2 {
     }
     
     
-    public void showCustomizer( String preselectedCategory ) {
+    public void showCustomizer( @NullAllowed String preselectedCategory ) {
         showCustomizer( preselectedCategory, null );
     }
     
@@ -125,7 +126,7 @@ public class CustomizerProviderImpl implements CustomizerProvider2 {
                "TIT_Unloadable=Project unlodable"
     })
     @Override
-    public void showCustomizer( final String preselectedCategory, String preselectedSubCategory ) {
+    public void showCustomizer( @NullAllowed final String preselectedCategory, @NullAllowed String preselectedSubCategory ) {
         if (project.getLookup().lookup(NbMavenProject.class).isUnloadable()) {
             NotifyDescriptor.Confirmation nd = new NotifyDescriptor.Confirmation(TXT_Unloadable(), TIT_Unloadable());
             nd.setOptionType(NotifyDescriptor.YES_NO_OPTION);
@@ -409,7 +410,7 @@ public class CustomizerProviderImpl implements CustomizerProvider2 {
         "TXT_Problem_Broken_Actions=Broken nbactions.xml file.", 
         "# {0} - exception text",
         "DESC_Problem_Broken_Actions=Cannot parse the $project_basedir/nbactions.xml file. The information contained in the file will be ignored until fixed. This affects several features in the IDE that will not work properly as a result.\n\n Parsing exception:\n{0}"})
-    private static void writeNbActionsModel(final Project project, final FileObject pomDir, final ActionToGoalMapping mapping, final String path) throws IOException {
+    private static void writeNbActionsModel(@NullAllowed final Project project, final FileObject pomDir, final ActionToGoalMapping mapping, final String path) throws IOException {
         pomDir.getFileSystem().runAtomicAction(new FileSystem.AtomicAction() {
             @Override
             public void run() throws IOException {

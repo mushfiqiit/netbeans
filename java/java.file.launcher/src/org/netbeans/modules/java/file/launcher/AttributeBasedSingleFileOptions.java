@@ -20,6 +20,8 @@ package org.netbeans.modules.java.file.launcher;
 
 import java.net.URI;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.platform.JavaPlatformManager;
 import org.netbeans.modules.java.file.launcher.queries.MultiSourceRootProvider;
 import org.netbeans.modules.java.file.launcher.spi.SingleFileOptionsQueryImplementation;
@@ -40,6 +42,7 @@ public class AttributeBasedSingleFileOptions implements SingleFileOptionsQueryIm
 
     private static final RequestProcessor WORKER = new RequestProcessor(AttributeBasedSingleFileOptions.class.getName(), 1, false, false);
 
+    @CheckForNull
     @Override
     public Result optionsFor(FileObject file) {
         if (!SingleSourceFileUtil.isSupportedFile(file)) {
@@ -66,7 +69,7 @@ public class AttributeBasedSingleFileOptions implements SingleFileOptionsQueryIm
     private static final class ResultImpl implements Result {
 
         private final ChangeSupport cs;
-        private final FileObject root;
+        @NullAllowed private final FileObject root;
         private final FileObject source;
         private final FileChangeListener attributeChanges = new FileChangeAdapter() {
             @Override
@@ -84,7 +87,7 @@ public class AttributeBasedSingleFileOptions implements SingleFileOptionsQueryIm
             }
         };
 
-        ResultImpl(FileObject root, FileObject source) {
+        ResultImpl(@NullAllowed FileObject root, FileObject source) {
             this.cs = new ChangeSupport(this);
             this.root = root;
             this.source = source;

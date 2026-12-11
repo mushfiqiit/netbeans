@@ -23,6 +23,8 @@ import java.util.EnumSet;
 import java.util.prefs.Preferences;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.spi.framework.PhpModuleCustomizerExtender;
 import org.netbeans.modules.php.symfony.ui.customizer.SymfonyCustomizerPanel;
@@ -36,7 +38,7 @@ public class SymfonyPhpModuleCustomizerExtender extends PhpModuleCustomizerExten
     private final PhpModule phpModule;
     private final boolean originalState;
 
-    private SymfonyCustomizerPanel component;
+    @NullAllowed private SymfonyCustomizerPanel component;
 
     SymfonyPhpModuleCustomizerExtender(PhpModule phpModule) {
         this.phpModule = phpModule;
@@ -68,6 +70,7 @@ public class SymfonyPhpModuleCustomizerExtender extends PhpModuleCustomizerExten
         return getPanel();
     }
 
+    @CheckForNull
     @Override
     public HelpCtx getHelp() {
         return null;
@@ -79,12 +82,14 @@ public class SymfonyPhpModuleCustomizerExtender extends PhpModuleCustomizerExten
         return true;
     }
 
+    @CheckForNull
     @Override
     public String getErrorMessage() {
         // always valid
         return null;
     }
 
+    @CheckForNull
     @Override
     public EnumSet<Change> save(PhpModule phpModule) {
         boolean newState = getPanel().isIgnoreCacheDirectory();

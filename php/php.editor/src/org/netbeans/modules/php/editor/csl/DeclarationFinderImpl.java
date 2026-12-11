@@ -34,6 +34,7 @@ import java.util.logging.Logger;
 import java.util.regex.Pattern;
 import javax.swing.text.Document;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenHierarchy;
 import org.netbeans.api.lexer.TokenSequence;
@@ -133,7 +134,7 @@ public class DeclarationFinderImpl implements DeclarationFinder {
         return findDeclarationImpl(underCaret, info);
     }
 
-    private static DeclarationLocation findDeclarationImpl(Occurence underCaret, ParserResult info) {
+    private static DeclarationLocation findDeclarationImpl(@NullAllowed Occurence underCaret, ParserResult info) {
         DeclarationLocation location = DeclarationLocation.NONE;
         if (underCaret != null) {
             Collection<? extends PhpElement> gotoDeclarations = underCaret.gotoDeclarations();
@@ -177,8 +178,8 @@ public class DeclarationFinderImpl implements DeclarationFinder {
     }
 
     private static class ReferenceSpanCrate {
-        private Model model;
-        private TokenHierarchy<?> tokenHierarchy;
+        @NullAllowed private Model model;
+        @NullAllowed private TokenHierarchy<?> tokenHierarchy;
 
         /**
          *

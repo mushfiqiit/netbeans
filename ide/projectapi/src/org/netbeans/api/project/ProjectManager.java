@@ -27,6 +27,7 @@ import java.util.logging.Logger;
 import javax.swing.Icon;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.projectapi.SPIAccessor;
 import org.netbeans.modules.projectapi.SimpleFileOwnerQueryImplementation;
 import org.netbeans.spi.project.FileOwnerQueryImplementation;
@@ -295,11 +296,11 @@ public final class ProjectManager {
      *  @since org.netbeans.modules.projectapi 1.22
      */
     public static final class Result {
-        private final Icon icon;
-        private final String displayName;
+        @NullAllowed private final Icon icon;
+        @NullAllowed private final String displayName;
         private final String projectType;
 
-        public Result(Icon icon) {
+        public Result(@NullAllowed Icon icon) {
             this(null, null, icon);
         }
 
@@ -310,7 +311,7 @@ public final class ProjectManager {
          * @param icon an icon or null if not available
          * @since org.netbeans.modules.projectapi 1.60
          */
-        public Result(String displayName, String projectType, Icon icon) {
+        public Result(@NullAllowed String displayName, String projectType, @NullAllowed Icon icon) {
             this.icon = icon;
             this.displayName = displayName;
             this.projectType = projectType;
@@ -322,6 +323,7 @@ public final class ProjectManager {
           * @return a display name for the project or null if the display name cannot be found this way.
           * @since org.netbeans.modules.projectapi 1.60
           */
+        @CheckForNull
         public String getDisplayName() {
             return displayName;
         }
@@ -339,6 +341,7 @@ public final class ProjectManager {
          * Get the project icon.
          * @return project type icon for the result or null if the icon cannot be found this way.
          */
+        @CheckForNull
         public Icon getIcon() {
             return icon;
         }

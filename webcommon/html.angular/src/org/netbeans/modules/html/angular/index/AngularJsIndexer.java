@@ -28,6 +28,7 @@ import java.util.LinkedList;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript2.editor.spi.PostScanProvider;
@@ -132,6 +133,7 @@ public class AngularJsIndexer extends EmbeddingIndexer{
         map.remove(uri);
     }
     
+    @CheckForNull
     private static Collection<AngularJsController> getControllers(@NonNull final URI uri) {
         final Map<URI, Collection<AngularJsController>> map = controllers.get();
         if (map == null) {
@@ -140,6 +142,7 @@ public class AngularJsIndexer extends EmbeddingIndexer{
         return map.get(uri);
     }
     
+    @CheckForNull
     private static Map<String, AngularJsController.ModuleConfigRegistration> getTemplateControllers(@NonNull final URI uri) {
         final Map<URI, Map<String, AngularJsController.ModuleConfigRegistration>> map = templateControllers.get();
         if (map == null) {
@@ -218,6 +221,7 @@ public class AngularJsIndexer extends EmbeddingIndexer{
         
         private static final ThreadLocal<Collection<Runnable>> postScanTasks = new ThreadLocal<Collection<Runnable>>();
         
+        @CheckForNull
         @Override
         public EmbeddingIndexer createIndexer(Indexable indexable, Snapshot snapshot) {
              if (isIndexable(indexable, snapshot)) {

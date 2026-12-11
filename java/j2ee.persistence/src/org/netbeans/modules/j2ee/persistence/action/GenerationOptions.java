@@ -24,6 +24,8 @@ import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.Set;
 import javax.lang.model.element.Modifier;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.j2ee.persistence.dd.common.Persistence;
 
 /**
@@ -92,7 +94,7 @@ public final class GenerationOptions {
         /*
          * @return body for corresponding jpa version, default is 1.0
          */
-        public String getBody(String version) {
+        public String getBody(@NullAllowed String version) {
             if(version == null) {
                 return body;
             }
@@ -134,8 +136,8 @@ public final class GenerationOptions {
     private String returnType;
     private String parameterName;
     private String parameterType;
-    private String queryAttribute;
-    private String annotationType;
+    @NullAllowed private String queryAttribute;
+    @NullAllowed private String annotationType;
     private Set<Modifier> modifiers = EnumSet.of(Modifier.PUBLIC);
 
     /** Creates a new instance of GenerationOptions */
@@ -166,6 +168,7 @@ public final class GenerationOptions {
         this.parameterType = parameterType;
     }
 
+    @CheckForNull
     public String getQueryAttribute() {
         return queryAttribute;
     }
@@ -185,15 +188,18 @@ public final class GenerationOptions {
     }
 
 
+    @CheckForNull
     public String getCallLines(){
         return getCallLines(null, null);
     }
 
-    public String getCallLines(String emName, String ecName){
+    @CheckForNull
+    public String getCallLines(@NullAllowed String emName, String ecName){
         return getCallLines(emName, ecName, Persistence.VERSION_1_0);
     }
 
-    public String getCallLines(String emName, String ecName, String version){
+    @CheckForNull
+    public String getCallLines(@NullAllowed String emName, String ecName, @NullAllowed String version){
         return operation == null ? null : MessageFormat.format(operation.getBody(version), new Object[] {
             emName,
             getParameterName(),
@@ -220,6 +226,7 @@ public final class GenerationOptions {
         this.returnType = returnType;
     }
 
+    @CheckForNull
     public String getAnnotation() {
         return annotationType;
     }

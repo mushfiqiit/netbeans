@@ -20,6 +20,8 @@
 package org.netbeans.modules.autoupdate.updateprovider;
 
 import org.netbeans.Module;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.autoupdate.services.UpdateItemDeploymentImpl;
 import org.netbeans.modules.autoupdate.services.Utilities;
 import org.openide.modules.ModuleInfo;
@@ -31,20 +33,20 @@ import org.openide.modules.ModuleInfo;
 public class InstalledModuleItem extends ModuleItem {
     
     private String codeName;
-    private String specificationVersion;
+    @NullAllowed private String specificationVersion;
     private ModuleInfo info;
-    private String author;
-    private String source;
+    @NullAllowed private String author;
+    @NullAllowed private String source;
     private String installCluster;
-    private String installDate;
+    @NullAllowed private String installDate;
     
     public InstalledModuleItem (
             String codeName,
-            String specificationVersion,
+            @NullAllowed String specificationVersion,
             ModuleInfo info,
-            String author,
+            @NullAllowed String author,
             String installCluster,
-            String installTime) {
+            @NullAllowed String installTime) {
         this.codeName = codeName;
         this.specificationVersion = specificationVersion;
         this.info = info;
@@ -58,6 +60,7 @@ public class InstalledModuleItem extends ModuleItem {
         return codeName;
     }
     
+    @CheckForNull
     @Override
     public final String getSpecificationVersion () {
         return specificationVersion;
@@ -74,6 +77,7 @@ public class InstalledModuleItem extends ModuleItem {
         return source;
     }
     
+    @CheckForNull
     @Override
     public String getAuthor () {
         return author;
@@ -84,6 +88,7 @@ public class InstalledModuleItem extends ModuleItem {
         return info;
     }
     
+    @CheckForNull
     @Override
     public String getAgreement () {
         assert false : "Don't call getAgreement() on InstalledModuleItem " + info;
@@ -95,6 +100,7 @@ public class InstalledModuleItem extends ModuleItem {
         return 0;
     }
     
+    @CheckForNull
     @Override
     public String getDate () {
         return installDate;
@@ -116,6 +122,7 @@ public class InstalledModuleItem extends ModuleItem {
         return getModule () != null && getModule ().isEager ();
     }
     
+    @CheckForNull
     private Module getModule () {
         if (info instanceof Module) {
             return (Module)info;
@@ -128,6 +135,7 @@ public class InstalledModuleItem extends ModuleItem {
         // do nothing
     } 
    
+    @CheckForNull
     @Override
     public String getFragmentHost() {
         Object o = info.getAttribute("OpenIDE-Module-Fragment-Host"); // NOI18N

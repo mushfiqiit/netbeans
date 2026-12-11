@@ -29,6 +29,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import javax.lang.model.element.Element;
 import javax.lang.model.element.ElementKind;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.lexer.JavaTokenId;
 import org.netbeans.api.java.source.CancellableTask;
 import org.netbeans.api.java.source.CompilationInfo;
@@ -57,8 +59,8 @@ public class CaretListeningTask implements CancellableTask<CompilationInfo> {
     private FileObject fileObject;
     private final AtomicBoolean canceled;
     
-    private static ElementHandle<Element> lastEh;
-    private static ElementHandle<Element> lastEhForNavigator;
+    @NullAllowed private static ElementHandle<Element> lastEh;
+    @NullAllowed private static ElementHandle<Element> lastEhForNavigator;
     
     private static final Set<JavaTokenId> TOKENS_TO_SKIP = EnumSet.of(JavaTokenId.WHITESPACE, 
                                   JavaTokenId.BLOCK_COMMENT, 
@@ -228,7 +230,7 @@ public class CaretListeningTask implements CancellableTask<CompilationInfo> {
         
     }
         
-    private void setJavadoc(final FileObject owner, final ElementJavadoc javadoc) {
+    private void setJavadoc(@NullAllowed final FileObject owner, final ElementJavadoc javadoc) {
         SwingUtilities.invokeLater(new Runnable() {
             public void run() {
                 JavadocTopComponent javadocTopComponent = JavadocTopComponent.findInstance();
@@ -257,7 +259,7 @@ public class CaretListeningTask implements CancellableTask<CompilationInfo> {
     }
     
    
-    private void computeAndSetJavadoc(CompilationInfo compilationInfo, Element element) {        
+    private void computeAndSetJavadoc(CompilationInfo compilationInfo, @NullAllowed Element element) {        
         if (isCancelled()) {
             return;
         }
@@ -309,6 +311,7 @@ public class CaretListeningTask implements CancellableTask<CompilationInfo> {
         }
     }
 
+    @CheckForNull
     private static Pair<Element,TreePath> outerElement( CompilationInfo ci, TreePath tp ) {
         Pair<Element,TreePath> res = null;
         while (tp != null) {

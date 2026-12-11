@@ -21,6 +21,7 @@ package org.netbeans.modules.j2ee.persistence.wizard.fromdb;
 
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.j2ee.core.api.support.java.JavaIdentifiers;
 import org.openide.util.NbBundle;
 
@@ -145,6 +146,7 @@ public abstract class Table implements Comparable<Table> {
     /**
      * Returns the unique constaints defined on this table
      */
+    @CheckForNull
     public abstract Set<List<String>> getUniqueConstraints();
 
     /**

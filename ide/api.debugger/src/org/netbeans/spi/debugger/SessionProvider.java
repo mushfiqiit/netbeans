@@ -25,6 +25,8 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.Map;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.debugger.registry.ContextAwareServiceHandler;
 import org.netbeans.spi.debugger.ContextAwareSupport;
 
@@ -42,6 +44,7 @@ public abstract class SessionProvider {
      *
      * @return name of new session
      */
+    @CheckForNull
     public abstract String getSessionName ();
 
     /**
@@ -49,6 +52,7 @@ public abstract class SessionProvider {
      *
      * @return location of new session
      */
+    @CheckForNull
     public abstract String getLocationName ();
 
     /**
@@ -89,8 +93,8 @@ public abstract class SessionProvider {
     static class ContextAware extends SessionProvider implements ContextAwareService<SessionProvider> {
 
         private String serviceName;
-        private ContextProvider context;
-        private SessionProvider delegate;
+        @NullAllowed private ContextProvider context;
+        @NullAllowed private SessionProvider delegate;
 
         private ContextAware(String serviceName) {
             this.serviceName = serviceName;
@@ -116,11 +120,13 @@ public abstract class SessionProvider {
             }
         }
 
+        @CheckForNull
         @Override
         public String getSessionName() {
             return getDelegate().getSessionName();
         }
 
+        @CheckForNull
         @Override
         public String getLocationName() {
             return getDelegate().getLocationName();

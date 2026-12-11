@@ -20,6 +20,7 @@ package org.netbeans.modules.javafx2.project.ui;
 
 import java.util.Map;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.java.j2seproject.api.J2SECategoryExtensionProvider;
 import org.netbeans.modules.java.j2seproject.api.J2SEPropertyEvaluator;
@@ -40,6 +41,7 @@ public class JFXApplicationCategoryProvider implements J2SECategoryExtensionProv
         return ExtensibleCategory.APPLICATION;
     }
 
+    @CheckForNull
     @Override
     public JComponent createComponent(Project p, ConfigChangeListener listener) {
         boolean fxDisabled = false;

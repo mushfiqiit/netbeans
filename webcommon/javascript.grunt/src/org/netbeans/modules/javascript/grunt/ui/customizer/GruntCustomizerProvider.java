@@ -19,6 +19,8 @@
 package org.netbeans.modules.javascript.grunt.ui.customizer;
 
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.javascript.grunt.GruntBuildTool;
 import org.netbeans.modules.javascript.grunt.preferences.GruntPreferences;
@@ -33,6 +35,7 @@ public final class GruntCustomizerProvider implements ProjectCustomizer.Composit
     public static final String CUSTOMIZER_IDENT = "Grunt"; // NOI18N
 
 
+    @CheckForNull
     @NbBundle.Messages("GruntCustomizerProvider.name=Grunt")
     @Override
     public ProjectCustomizer.Category createCategory(Lookup context) {
@@ -108,6 +111,7 @@ public final class GruntCustomizerProvider implements ProjectCustomizer.Composit
             return Bundle.CustomizerSupportImpl_header();
         }
 
+        @CheckForNull
         @Override
         public String getTask(String commandId) {
             assert commandId != null;
@@ -115,7 +119,7 @@ public final class GruntCustomizerProvider implements ProjectCustomizer.Composit
         }
 
         @Override
-        public void setTask(String commandId, String task) {
+        public void setTask(String commandId, @NullAllowed String task) {
             assert commandId != null;
             preferences.setTask(commandId, task);
         }

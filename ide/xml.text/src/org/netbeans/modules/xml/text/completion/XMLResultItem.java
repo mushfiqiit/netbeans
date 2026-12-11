@@ -33,6 +33,8 @@ import javax.swing.Action;
 import javax.swing.text.*;
 import javax.swing.Icon;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.*;
 import javax.swing.JLabel;
 import javax.swing.UIManager;
@@ -68,7 +70,7 @@ class XMLResultItem implements CompletionItem {
     public final String displayText;
     private final String replacementText;
     // icon to be diplayed
-    public javax.swing.Icon icon;
+    @NullAllowed public javax.swing.Icon icon;
     public Color foreground;
     public Color background;
     public Color selectionForeground;
@@ -109,7 +111,7 @@ class XMLResultItem implements CompletionItem {
     /**
      * @param displayText text to display or null if replacementText is OK
      */
-    public XMLResultItem(int position, String replacementText, String displayText) {
+    public XMLResultItem(int position, String replacementText, @NullAllowed String displayText) {
         this.replacementText = replacementText;
         this.displayText = displayText != null ? displayText : replacementText;
         this.position = position;
@@ -123,6 +125,7 @@ class XMLResultItem implements CompletionItem {
     }
     
     
+    @CheckForNull
     protected Icon getIcon(){
         return icon;
     }
@@ -347,6 +350,7 @@ class XMLResultItem implements CompletionItem {
             public void cancel() {}
 
             
+            @CheckForNull
             private CompletionDocumentation create() {
                 String doc;
                 
@@ -372,14 +376,15 @@ class XMLResultItem implements CompletionItem {
      */
     private static class ExtDocum extends URLDocum implements CompletionDocumentation {
         private DescriptionSource src;
-        private String doc;
+        @NullAllowed private String doc;
 
-        ExtDocum(DescriptionSource src, String doc) {
+        ExtDocum(DescriptionSource src, @NullAllowed String doc) {
             super(src.getContentURL(), src.isExternal());
             this.src = src;
             this.doc = doc;
         }
 
+        @CheckForNull
         @Override
         public String getText() {
             if (doc == null) {
@@ -391,6 +396,7 @@ class XMLResultItem implements CompletionItem {
             return doc;
         }
 
+        @CheckForNull
         @Override
         public CompletionDocumentation resolveLink(String link) {
             try {
@@ -422,6 +428,7 @@ class XMLResultItem implements CompletionItem {
             }
         }
 
+        @CheckForNull
         @Override
         public Action getGotoSourceAction() {
             return null;
@@ -433,10 +440,10 @@ class XMLResultItem implements CompletionItem {
      * to open externally, the derived URLs do it as well.
      */
     private static class URLDocum implements CompletionDocumentation {
-        URL content;
+        @NullAllowed URL content;
         boolean external;
         
-        URLDocum(URL content, boolean external) {
+        URLDocum(@NullAllowed URL content, boolean external) {
             this.content = content;
             this.external = external;
         }
@@ -445,11 +452,13 @@ class XMLResultItem implements CompletionItem {
             this.external = external;
         }
 
+        @CheckForNull
         @Override
         public Action getGotoSourceAction() {
             return null;
         }
 
+        @CheckForNull
         @Override
         public String getText() {
             if (content == null) {
@@ -471,6 +480,7 @@ class XMLResultItem implements CompletionItem {
             return external ? content : null;
         }
 
+        @CheckForNull
         @Override
         public CompletionDocumentation resolveLink(String link) {
             if (content == null) {

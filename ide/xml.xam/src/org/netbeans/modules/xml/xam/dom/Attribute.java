@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.xml.xam.dom;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 /**
  * Attribute of a component.
  *
@@ -36,5 +38,6 @@ public interface Attribute {
     /**
      * If #getType return a container type, this returns type of its contained member.
      */
+    @CheckForNull
     Class getMemberType();
 }

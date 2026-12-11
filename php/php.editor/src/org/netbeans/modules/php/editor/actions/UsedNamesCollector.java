@@ -25,6 +25,7 @@ import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.csl.spi.support.CancelSupport;
 import org.netbeans.modules.php.editor.CodeUtils;
@@ -156,13 +157,13 @@ public class UsedNamesCollector {
         }
 
         @Override
-        public void scan(ASTNode node) {
+        public void scan(@NullAllowed ASTNode node) {
             if (isNodeForScan(node)) {
                 super.scan(node);
             }
         }
 
-        private boolean isNodeForScan(final ASTNode node) {
+        private boolean isNodeForScan(@NullAllowed final ASTNode node) {
             return node != null && isInNamespace(node) && !(node instanceof UseStatement);
         }
 

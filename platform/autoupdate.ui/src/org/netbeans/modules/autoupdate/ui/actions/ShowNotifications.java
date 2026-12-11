@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.autoupdate.ui.actions;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.autoupdate.UpdateUnitProvider;
 import java.awt.Color;
 import java.util.ArrayList;
@@ -62,6 +63,7 @@ public class ShowNotifications {
         }
     }
 
+    @CheckForNull
     private static String getMessage(UpdateUnitProvider p) {
         String desc = p.getDescription();
         if (desc != null) {

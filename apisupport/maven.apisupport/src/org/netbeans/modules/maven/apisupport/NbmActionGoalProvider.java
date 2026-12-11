@@ -27,6 +27,7 @@ import java.util.Set;
 import javax.swing.Action;
 import org.apache.maven.model.Build;
 import org.apache.maven.project.MavenProject;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.apisupport.project.spi.NbModuleProvider;
@@ -118,6 +119,7 @@ public class NbmActionGoalProvider implements MavenActionsProvider {
         return false;
     }
 
+    @CheckForNull
     @Messages({
         "NbmActionGoalProvider.target_platform_not_running=You can only reload a module while running the application.",
         "NbmActionGoalProvider.no_app_found=No single open nbm-application project found with a dependency on this module."
@@ -172,6 +174,7 @@ public class NbmActionGoalProvider implements MavenActionsProvider {
         return null;
     }
 
+    @CheckForNull
     public @Override NetbeansActionMapping getMappingForAction(String actionName,
             Project project) {
         if (RELOAD_TARGET.equals(actionName) && hasNbm(project)) {

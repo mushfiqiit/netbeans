@@ -24,6 +24,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.core.network.proxy.NetworkProxySettings;
 import static org.netbeans.core.network.proxy.gnome.GnomeNetworkProxy.executeCommand;
 
@@ -212,7 +213,7 @@ public class GconfNetworkProxy {
      * @param noProxyHostsString The value returned from gconftool-2.
      * @return Array of Strings of no proxy hosts.
      */
-    private static String[] getNoProxyHosts(String noProxyHostsString) {
+    private static String[] getNoProxyHosts(@NullAllowed String noProxyHostsString) {
         if (noProxyHostsString != null && !noProxyHostsString.isEmpty()) {
             if (noProxyHostsString.startsWith(SQ_BRACKET_LEFT)) {
                 noProxyHostsString = noProxyHostsString.substring(1);

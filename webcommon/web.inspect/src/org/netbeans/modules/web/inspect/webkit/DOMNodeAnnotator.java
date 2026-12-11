@@ -21,6 +21,7 @@ package org.netbeans.modules.web.inspect.webkit;
 import java.awt.Image;
 import java.util.HashMap;
 import java.util.Map;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.browser.api.Page;
 import org.netbeans.modules.web.browser.api.PageInspector;
 import org.netbeans.modules.web.webkit.debugging.api.dom.Node;
@@ -37,7 +38,7 @@ import org.openide.util.lookup.ServiceProvider;
 @ServiceProvider(service=NodeAnnotator.Impl.class)
 public class DOMNodeAnnotator implements NodeAnnotator.Impl {
     /** The default instance of this class. */
-    private static DOMNodeAnnotator INSTANCE;
+    @NullAllowed private static DOMNodeAnnotator INSTANCE;
     /** Maps node ID to an associated badge. */
     private final Map<Integer,Image> badges = new HashMap<Integer,Image>();
 

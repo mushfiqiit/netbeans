@@ -21,6 +21,7 @@ package org.netbeans.modules.php.editor.api.elements;
 
 import java.util.Collection;
 import java.util.Collections;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.editor.api.AliasedName;
 import org.netbeans.modules.php.editor.api.QualifiedName;
 
@@ -33,6 +34,7 @@ public final class AliasedClass extends AliasedType implements ClassElement {
         super(aliasedName, clz);
     }
 
+    @CheckForNull
     @Override
     public QualifiedName getSuperClassName() {
         return getClassElement().getSuperClassName();

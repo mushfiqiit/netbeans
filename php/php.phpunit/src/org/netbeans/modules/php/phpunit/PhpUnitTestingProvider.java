@@ -25,6 +25,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.api.editor.PhpType;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.phpunit.commands.PhpUnit;
@@ -136,6 +137,7 @@ public final class PhpUnitTestingProvider implements PhpTestingProvider {
         return true;
     }
 
+    @CheckForNull
     @Override
     public Locations.Line parseFileFromOutput(String line) {
         Pattern[] patterns = new Pattern[] {

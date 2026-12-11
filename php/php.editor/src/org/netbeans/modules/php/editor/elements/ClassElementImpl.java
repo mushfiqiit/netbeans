@@ -112,6 +112,7 @@ public final class ClassElementImpl extends TypeElementImpl implements ClassElem
         return retval;
     }
 
+    @CheckForNull
     private static ClassElement fromSignature(final NameKind query,
             final IndexQueryImpl indexScopeQuery, final Signature clsSignature) {
         Parameters.notNull("query", query);
@@ -342,14 +343,14 @@ public final class ClassElementImpl extends TypeElementImpl implements ClassElem
 
         final private QualifiedName qualifiedName;
         final private int offset;
-        private QualifiedName superClassName;
+        @NullAllowed private QualifiedName superClassName;
         private Collection<QualifiedName> possibleFQSuperClassNames = Collections.<QualifiedName>emptySet();
         private Set<QualifiedName> interfaceNames = Collections.<QualifiedName>emptySet();
         private Collection<QualifiedName> fqSuperInterfaces = Collections.<QualifiedName>emptySet();
         private int flags = PhpModifiers.NO_FLAGS;
         private Collection<QualifiedName> usedTraits = Collections.<QualifiedName>emptySet();
-        private String fileUrl = null;
-        private ElementQuery elementQuery = null;
+        @NullAllowed private String fileUrl = null;
+        @NullAllowed private ElementQuery elementQuery = null;
         private boolean isDeprecated = false;
         private Collection<QualifiedName> fqMixinClassNames = Collections.<QualifiedName>emptySet();
         private boolean isAttributeClass = false;
@@ -359,7 +360,7 @@ public final class ClassElementImpl extends TypeElementImpl implements ClassElem
             this.offset = offset;
         }
 
-        public Builder superClassName(QualifiedName superClsName) {
+        public Builder superClassName(@NullAllowed QualifiedName superClsName) {
             this.superClassName = superClsName;
             return this;
         }

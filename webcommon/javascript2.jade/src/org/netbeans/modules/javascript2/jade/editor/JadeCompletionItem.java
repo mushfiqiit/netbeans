@@ -21,6 +21,8 @@ package org.netbeans.modules.javascript2.jade.editor;
 import java.util.Collections;
 import java.util.Set;
 import javax.swing.ImageIcon;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.CompletionProposal;
 import org.netbeans.modules.csl.api.Documentation;
 import org.netbeans.modules.csl.api.ElementHandle;
@@ -95,6 +97,7 @@ public class JadeCompletionItem implements CompletionProposal {
         return formatter.getText();
     }
 
+    @CheckForNull
     @Override
     public String getRhsHtml(HtmlFormatter formatter) {
         return null;
@@ -105,6 +108,7 @@ public class JadeCompletionItem implements CompletionProposal {
         return element.getKind();
     }
 
+    @CheckForNull
     @Override
     public ImageIcon getIcon() {
         return null;
@@ -127,6 +131,7 @@ public class JadeCompletionItem implements CompletionProposal {
         return 200;
     }
 
+    @CheckForNull
     @Override
     public String getCustomInsertTemplate() {
         return null;
@@ -159,7 +164,7 @@ public class JadeCompletionItem implements CompletionProposal {
 //    }
     
     static class KeywordItem extends JadeCompletionItem {
-        private static  ImageIcon keywordIcon = null;
+        @NullAllowed private static  ImageIcon keywordIcon = null;
         private String keyword = null;
 
         public KeywordItem(String keyword, CompletionRequest request) {
@@ -185,6 +190,7 @@ public class JadeCompletionItem implements CompletionProposal {
             return ElementKind.KEYWORD;
         }
 
+        @CheckForNull
         @Override
         public String getRhsHtml(HtmlFormatter formatter) {
             return null;
@@ -241,6 +247,7 @@ public class JadeCompletionItem implements CompletionProposal {
         }
         
         
+        @CheckForNull
         @Override
         public FileObject getFileObject() {
             return null;
@@ -281,6 +288,7 @@ public class JadeCompletionItem implements CompletionProposal {
             return OffsetRange.NONE;
         }
         
+        @CheckForNull
         public Documentation getDocumentation() {
             return null;
         }
@@ -295,6 +303,7 @@ public class JadeCompletionItem implements CompletionProposal {
             this.tag = tag;
         }
 
+        @CheckForNull
         @Override
         public Documentation getDocumentation() {
             HelpItem help = tag.getHelp();
@@ -324,6 +333,7 @@ public class JadeCompletionItem implements CompletionProposal {
             this.attribute = attribute;
         }
 
+        @CheckForNull
         @Override
         public Documentation getDocumentation() {
             HelpItem help = attribute.getHelp();

@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.web.clientproject.browser;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.web.browser.api.WebBrowser;
 import org.netbeans.modules.web.clientproject.ClientSideProject;
@@ -36,6 +37,7 @@ public class ClientProjectEnhancedBrowserProviderImpl implements ClientProjectEn
         this.p = p;
     }
     
+    @CheckForNull
     @Override
     public ClientProjectEnhancedBrowserImplementation getEnhancedBrowser(WebBrowser webBrowser) {
         //is this necessary?

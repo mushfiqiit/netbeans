@@ -21,6 +21,7 @@ package org.netbeans.modules.html.editor.xhtml;
 import java.util.Collection;
 import java.util.EnumSet;
 import java.util.Map;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.html.lexer.HTMLTokenId;
 import org.netbeans.api.lexer.InputAttributes;
 import org.netbeans.api.lexer.Language;
@@ -43,7 +44,7 @@ public enum XhtmlElTokenId implements TokenId {
     EL("expression-language");
 
     private final String primaryCategory;
-    private static Language<? extends TokenId> EL_LANGUAGE;
+    @NullAllowed private static Language<? extends TokenId> EL_LANGUAGE;
 
     XhtmlElTokenId() {
         this(null);

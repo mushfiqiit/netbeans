@@ -24,6 +24,7 @@ import java.util.Collections;
 import java.util.List;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.php.editor.api.QualifiedName;
 import org.netbeans.modules.php.editor.model.Parameter;
@@ -36,8 +37,8 @@ import org.openide.util.Exceptions;
 public class ParameterImpl implements Parameter {
     private final String name;
     private final String defaultValue;
-    private final String declaredType;
-    private final String phpdocType;
+    @NullAllowed private final String declaredType;
+    @NullAllowed private final String phpdocType;
     private final List<QualifiedName> types;
     private final OffsetRange range;
     private final boolean isRawType;
@@ -58,8 +59,8 @@ public class ParameterImpl implements Parameter {
             boolean isUnionType,
             int modifier,
             boolean isIntersectionType,
-            String declaredType,
-            String phpdocType
+            @NullAllowed String declaredType,
+            @NullAllowed String phpdocType
     ) {
         this.name = name;
         this.defaultValue = defaultValue;

@@ -27,6 +27,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.function.Consumer;
 
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.extexecution.ExecutionDescriptor;
@@ -185,7 +186,7 @@ public final class NIDebugger {
      * @throws EvaluateException when evaluation fails
      * @since 0.1
      */
-    public NIVariable evaluate(String expression, String resultName, NIFrame frame) throws EvaluateException {
+    public NIVariable evaluate(String expression, @NullAllowed String resultName, NIFrame frame) throws EvaluateException {
         try {
             return provider.evaluateAsync(expression, resultName, frame).get();
         } catch (ExecutionException | InterruptedException ex) {

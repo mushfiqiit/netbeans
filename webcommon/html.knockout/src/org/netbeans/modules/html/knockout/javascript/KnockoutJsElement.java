@@ -20,6 +20,7 @@ package org.netbeans.modules.html.knockout.javascript;
 
 import java.util.Collections;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.ElementHandle;
 import org.netbeans.modules.csl.api.ElementKind;
 import org.netbeans.modules.csl.api.Modifier;
@@ -41,6 +42,7 @@ public class KnockoutJsElement implements ElementHandle {
         this.kind = kind;
     }
 
+    @CheckForNull
     @Override
     public FileObject getFileObject() {
         return null;

@@ -22,6 +22,7 @@ package org.netbeans.modules.gradle.api.execute;
 import java.util.Collections;
 import java.util.Set;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 
 /**
@@ -43,13 +44,13 @@ public final class RunConfig {
     final String action;
     final String displayName;
 
-    final GradleExecConfiguration execConfig;
+    @NullAllowed final GradleExecConfiguration execConfig;
 
     public RunConfig(Project project, String action, String displayName, Set<ExecFlag> execFlags, GradleCommandLine commandLine) {
         this(project, action, displayName, execFlags, commandLine, null);
     }
     
-    public RunConfig(Project project, String action, String displayName, Set<ExecFlag> execFlags, GradleCommandLine commandLine, GradleExecConfiguration execConfig) {
+    public RunConfig(Project project, String action, String displayName, Set<ExecFlag> execFlags, GradleCommandLine commandLine, @NullAllowed GradleExecConfiguration execConfig) {
         this.project = project;
         this.action = action;
         this.displayName = displayName;

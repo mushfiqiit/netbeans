@@ -29,6 +29,8 @@ import java.util.Map;
 import java.util.Properties;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.gradle.api.NbGradleProject;
 import org.netbeans.modules.gradle.spi.GradleFiles;
@@ -82,10 +84,12 @@ public class GradlePropertiesEditor {
         }
     }
     
+    @CheckForNull
     public FileObject getPropertyOrigin(String propName) {
         return ensureGetProperties().origins.get(propName);
     }
     
+    @CheckForNull
     public PropertiesEditor getEditorFor(String property) {
         FileObject fo = getPropertyOrigin(property);
         if (fo == null) {
@@ -95,7 +99,8 @@ public class GradlePropertiesEditor {
         }
     }
     
-    public PropertiesEditor getEditor(FileObject origin, GradleFiles.Kind kind) {
+    @CheckForNull
+    public PropertiesEditor getEditor(@NullAllowed FileObject origin, @NullAllowed GradleFiles.Kind kind) {
         GradleFiles gf = NbGradleProject.get(project).getGradleFiles();
         if (origin != null) {
             File f = FileUtil.toFile(origin);

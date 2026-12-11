@@ -30,6 +30,7 @@ import javax.lang.model.element.Element;
 import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.Modifier;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.TreePathHandle;
 import org.netbeans.api.java.source.WorkingCopy;
 import org.netbeans.spi.editor.hints.ErrorDescription;
@@ -48,6 +49,7 @@ import org.openide.util.NbBundle;
 @Hint(displayName = "#DN_org.netbeans.modules.java.hints.LoggerNotStaticFinal", description = "#DESC_org.netbeans.modules.java.hints.LoggerNotStaticFinal", category="logging", suppressWarnings={"NonConstantLogger"}) //NOI18N
 public class LoggerNotStaticFinal {
 
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(value="$mods$ java.util.logging.Logger $LOG;"), //NOI18N
         @TriggerPattern(value="$mods$ java.util.logging.Logger $LOG = $init;"), //NOI18N

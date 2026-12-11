@@ -30,6 +30,8 @@ import java.util.Map;
 import jdk.jshell.execution.Util;
 import jdk.jshell.spi.ExecutionControl;
 import jdk.jshell.spi.ExecutionEnv;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.awt.StatusDisplayer;
 import org.openide.util.NbBundle;
 
@@ -39,18 +41,20 @@ import org.openide.util.NbBundle;
  */
 abstract class AgentGenerator implements RemoteJShellAccessor, ShellLaunchListener {
     protected final ShellAgent agent;
-    protected final String targetSpec;
+    @NullAllowed protected final String targetSpec;
 
-    public AgentGenerator(ShellAgent agent, String targetSpec) {
+    public AgentGenerator(ShellAgent agent, @NullAllowed String targetSpec) {
         this.agent = agent;
         this.targetSpec = targetSpec;
     }
 
+    @CheckForNull
     @Override
     public String getTargetSpec() {
         return targetSpec;
     }
 
+    @CheckForNull
     @Override
     public JShellConnection getOpenedConnection() {
         return shellConnection;
@@ -102,7 +106,7 @@ abstract class AgentGenerator implements RemoteJShellAccessor, ShellLaunchListen
     
     protected abstract ExecutionControl createExecControl(ShellAgent agent, ObjectOutput out, ObjectInput in, JShellConnection c) throws Throwable;
     
-    private JShellConnection shellConnection;
+    @NullAllowed private JShellConnection shellConnection;
     private boolean closed;
 
     @NbBundle.Messages({

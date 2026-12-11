@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.apisupport.project.suite;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.spi.BrandingSupport;
 import java.io.File;
 import java.io.FileInputStream;
@@ -77,7 +79,7 @@ public class SuiteBrandingModel extends BrandingModel {
         return suiteProps.getPlatformProperty(BRANDING_TOKEN_PROPERTY) != null || suiteProps.getProperty(BRANDING_TOKEN_PROPERTY) != null;
     }
 
-    @Override public void setName(String name) {
+    @Override public void setName(@NullAllowed String name) {
         super.setName(name);
         if (isBrandingEnabled()) {
             suiteProps.setProperty(NAME_PROPERTY, "${" + BRANDING_TOKEN_PROPERTY + "}");
@@ -92,6 +94,7 @@ public class SuiteBrandingModel extends BrandingModel {
         return (text != null) ? text : "???"; // NOI18N
     }
 
+    @CheckForNull
     @Override protected String loadName() {
         String bt = suiteProps.getPlatformProperty(BRANDING_TOKEN_PROPERTY);
         return bt != null ? bt : suiteProps.getProperty(NAME_PROPERTY);
@@ -104,6 +107,7 @@ public class SuiteBrandingModel extends BrandingModel {
         }
     }
 
+    @CheckForNull
     @Override protected String loadTitle() {
         return suiteProps.getProperty(TITLE_PROPERTY);
     }

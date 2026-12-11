@@ -36,6 +36,8 @@ import javax.swing.table.AbstractTableModel;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.TableCellRenderer;
 import javax.swing.table.TableColumnModel;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.javascript.cdnjs.Library;
@@ -57,7 +59,7 @@ import org.openide.util.RequestProcessor;
  */
 public class SelectionPanel extends JPanel implements HelpCtx.Provider {
     /** Panel for searching CDNJS libraries. */
-    private SearchPanel searchPanel;
+    @NullAllowed private SearchPanel searchPanel;
     /** Selected libraries. */
     private final List<Library.Version> libraries;
     /** Model for a table of selected libraries. */
@@ -220,6 +222,7 @@ public class SelectionPanel extends JPanel implements HelpCtx.Provider {
      * @return selected version of a library or {@code null} if there
      * is no version selected for a given library.
      */
+    @CheckForNull
     private Library.Version findLibrary(String libraryName) {
         for (Library.Version existingVersion : libraries) {
             String existingLibraryName = existingVersion.getLibrary().getName();

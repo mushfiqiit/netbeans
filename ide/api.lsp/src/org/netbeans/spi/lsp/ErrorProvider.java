@@ -21,6 +21,8 @@ package org.netbeans.spi.lsp;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.lsp.Diagnostic;
 import org.openide.filesystems.FileObject;
@@ -50,7 +52,7 @@ public interface ErrorProvider {
         private final Kind errorKind;
         private final AtomicBoolean cancel = new AtomicBoolean();
         private final List<Runnable> cancelCallbacks = new ArrayList<>();
-        private final FileObject hintsConfigFile;
+        @NullAllowed private final FileObject hintsConfigFile;
 
         /**
          * Construct a new {@code Context}.
@@ -86,7 +88,7 @@ public interface ErrorProvider {
          * @since 1.25
          * 
          */
-        public Context(FileObject file, int offset, Kind errorKind, FileObject hintsConfigFile) {
+        public Context(FileObject file, int offset, Kind errorKind, @NullAllowed FileObject hintsConfigFile) {
             this.file = file;
             this.offset = offset;
             this.errorKind = errorKind;
@@ -102,6 +104,7 @@ public interface ErrorProvider {
          * @since 1.25
          * 
          */
+        @CheckForNull
         public FileObject getHintsConfigFile() {
             return hintsConfigFile;
         }

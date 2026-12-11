@@ -20,6 +20,8 @@ package org.netbeans.modules.html.angular.editor;
 
 import java.util.Set;
 import javax.swing.ImageIcon;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.CompletionProposal;
 import org.netbeans.modules.csl.api.ElementHandle;
 import org.netbeans.modules.csl.api.ElementKind;
@@ -35,7 +37,7 @@ import org.openide.util.ImageUtilities;
 public class AngularJsCompletionItem implements CompletionProposal {
 
     private static final String ANGULAR_NAME = "Angular Js";
-    private static ImageIcon angularIcon = null;
+    @NullAllowed private static ImageIcon angularIcon = null;
 
     private final int anchorOffset;
     private final ElementHandle element;
@@ -98,6 +100,7 @@ public class AngularJsCompletionItem implements CompletionProposal {
         return 20;
     }
 
+    @CheckForNull
     @Override
     public String getCustomInsertTemplate() {
         return null;
@@ -115,9 +118,9 @@ public class AngularJsCompletionItem implements CompletionProposal {
 
     public static class AngularFOCompletionItem extends AngularJsCompletionItem {
 
-        private final FileObject fo;
+        @NullAllowed private final FileObject fo;
 
-        public AngularFOCompletionItem(ElementHandle element, int anchorOffset, FileObject fo) {
+        public AngularFOCompletionItem(ElementHandle element, int anchorOffset, @NullAllowed FileObject fo) {
             super(element, anchorOffset);
             this.fo = fo;
         }

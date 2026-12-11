@@ -29,6 +29,7 @@ import java.util.Set;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.modules.java.j2seembedded.platform.ConnectionMethod;
 import org.netbeans.modules.java.j2seembedded.platform.RemotePlatform;
@@ -64,7 +65,7 @@ class RemotePlatformIt implements WizardDescriptor.InstantiatingIterator<WizardD
 
     private WizardDescriptor.Panel<WizardDescriptor>[] panels;
     private WizardDescriptor wizard;
-    private String[] names;
+    @NullAllowed private String[] names;
     private int index;
 
 

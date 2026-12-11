@@ -27,6 +27,7 @@ import java.util.List;
 import javax.swing.JCheckBox;
 import javax.swing.SwingUtilities;
 import org.apache.maven.project.MavenProject;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
@@ -66,7 +67,7 @@ import org.openide.util.RequestProcessor;
 public class RenameProjectPanel extends javax.swing.JPanel {
     private final NbMavenProjectImpl project;
     private ValidationGroup vg;
-    private NotificationLineSupport nls;
+    @NullAllowed private NotificationLineSupport nls;
 
     @Messages({
         "NAME_Folder=Folder Name", 
@@ -441,7 +442,7 @@ public class RenameProjectPanel extends javax.swing.JPanel {
         OpenProjects.getDefault().close(new Project[] {prj});
     }
 
-    private static void open(final Project prj, final boolean setAsMain) {
+    private static void open(@NullAllowed final Project prj, final boolean setAsMain) {
         OpenProjects.getDefault().open(new Project[] {prj}, false);
         if (setAsMain) {
             OpenProjects.getDefault().setMainProject(prj);

@@ -39,6 +39,7 @@ import javax.swing.UIManager;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript.grunt.exec.GruntExecutable;
 import org.netbeans.modules.javascript.grunt.util.FileUtils;
 import org.netbeans.spi.options.OptionsPanelController;
@@ -82,13 +83,13 @@ public class GruntOptionsPanel extends JPanel {
         changeSupport.removeChangeListener(listener);
     }
 
-    public void setError(String message) {
+    public void setError(@NullAllowed String message) {
         errorLabel.setText(" "); // NOI18N
         errorLabel.setForeground(UIManager.getColor("nb.errorForeground")); // NOI18N
         errorLabel.setText(message);
     }
 
-    public void setWarning(String message) {
+    public void setWarning(@NullAllowed String message) {
         errorLabel.setText(" "); // NOI18N
         errorLabel.setForeground(UIManager.getColor("nb.warningForeground")); // NOI18N
         errorLabel.setText(message);
@@ -98,7 +99,7 @@ public class GruntOptionsPanel extends JPanel {
         return gruntTextField.getText();
     }
 
-    public void setGrunt(String grunt) {
+    public void setGrunt(@NullAllowed String grunt) {
         gruntTextField.setText(grunt);
     }
 

@@ -167,7 +167,7 @@ public final class FileBuilder {
      * @param n the name
      * @return this FileBuilder instance
      */
-    public FileBuilder    name(String n) {
+    public FileBuilder    name(@NullAllowed String n) {
         descriptor.name = n;
         return this;
     }
@@ -296,9 +296,11 @@ public final class FileBuilder {
     
     private final CreateDescriptor descriptor;
     
+    @NullAllowed
     @SuppressWarnings("PackageVisibleField")
     Mode    defaultMode;
     
+    @NullAllowed
     @SuppressWarnings("PackageVisibleField")
     Format  format;
     

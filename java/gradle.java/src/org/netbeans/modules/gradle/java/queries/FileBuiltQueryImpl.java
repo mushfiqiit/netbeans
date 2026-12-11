@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.gradle.java.queries;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.api.NbGradleProject;
 import org.netbeans.modules.gradle.java.api.GradleJavaProject;
 import org.netbeans.modules.gradle.java.api.GradleJavaSourceSet;
@@ -89,6 +91,7 @@ public class FileBuiltQueryImpl extends ProjectOpenedHook implements FileBuiltQu
         };
     }
 
+    @CheckForNull
     @Override
     public FileBuiltQuery.Status getStatus(FileObject file) {
         if (!enabled.get()) return null;
@@ -149,7 +152,7 @@ public class FileBuiltQueryImpl extends ProjectOpenedHook implements FileBuiltQu
         private final DataObject source;
         private final Set<File> roots;
         private final String relClass;
-        private final String moduleName;
+        @NullAllowed private final String moduleName;
         private final PropertyChangeListener pcl  = new PropertyChangeListener() {
             @Override
             public void propertyChange(PropertyChangeEvent evt) {
@@ -183,7 +186,7 @@ public class FileBuiltQueryImpl extends ProjectOpenedHook implements FileBuiltQu
         };
         boolean status;
 
-        public StatusImpl(FileObject source, Set<File> roots, String relClass, String moduleName) throws DataObjectNotFoundException {
+        public StatusImpl(FileObject source, Set<File> roots, String relClass, @NullAllowed String moduleName) throws DataObjectNotFoundException {
             this.roots = roots;
             this.relClass = relClass;
             this.source = DataObject.find(source);

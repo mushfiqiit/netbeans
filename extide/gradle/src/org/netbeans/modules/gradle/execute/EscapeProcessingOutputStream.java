@@ -26,6 +26,7 @@ import java.util.Arrays;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.RequestProcessor;
 
 /**
@@ -41,7 +42,7 @@ public class EscapeProcessingOutputStream extends OutputStream {
     final AtomicBoolean closed = new AtomicBoolean();
     final ByteBuffer buffer = new ByteBuffer();
     final EscapeProcessor processor;
-    private ScheduledFuture<?> autoFlush;
+    @NullAllowed private ScheduledFuture<?> autoFlush;
     private final long autoFlushTimeout;
 
     public EscapeProcessingOutputStream(EscapeProcessor processor) {

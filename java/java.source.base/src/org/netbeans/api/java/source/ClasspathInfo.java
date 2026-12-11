@@ -102,16 +102,16 @@ public final class ClasspathInfo {
     private final ClassPathListener cpListener;
     private final boolean useModifiedFiles;
     private final boolean ignoreExcludes;
-    private final JavaFileFilterImplementation filter;
-    private final MemoryFileManager memoryFileManager;
+    @NullAllowed private final JavaFileFilterImplementation filter;
+    @NullAllowed private final MemoryFileManager memoryFileManager;
     private final ChangeSupport listenerList;
     private final FileManagerTransaction fmTx;
     private final ProcessorGenerated pgTx;
     private final Map<ClassPath,Function<URL,Collection<? extends URL>>> peerProviders;
-    private final Function<JavaFileManager.Location, JavaFileManager> jfmProvider;
+    @NullAllowed private final Function<JavaFileManager.Location, JavaFileManager> jfmProvider;
 
     //@GuardedBy("this")
-    private ClassIndex usagesQuery;
+    @NullAllowed private ClassIndex usagesQuery;
 
     /** Creates a new instance of ClasspathInfo (private use the factory methods) */
     private ClasspathInfo(final @NonNull ClassPath bootCp,
@@ -216,7 +216,7 @@ public final class ClasspathInfo {
     }
 
     @Override
-    public boolean equals(Object obj) {
+    public boolean equals(@NullAllowed Object obj) {
         if (this == obj) {
             return true;
         }
@@ -614,7 +614,7 @@ public final class ClasspathInfo {
     private static final class Peers implements Function<URL,Collection<? extends URL>>, PropertyChangeListener {        
 
         private final ClassPath base;
-        private volatile Map<URL,Collection<? extends URL>> cache;
+        @NullAllowed private volatile Map<URL,Collection<? extends URL>> cache;
         
         Peers(@NonNull final ClassPath base) {
             assert base != null;

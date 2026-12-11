@@ -37,6 +37,8 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.fold.Fold;
 import org.netbeans.api.editor.fold.FoldHierarchy;
 import org.netbeans.api.editor.fold.FoldType;
@@ -89,7 +91,7 @@ public abstract class ParsingFoldSupport extends TaskFactory implements FoldMana
         private final FileObject        file;
         private FileData                fileData;
         
-        private Updater                 updater;
+        @NullAllowed private Updater                 updater;
         private String                  mimeType;
         private RequestProcessor.Task   refreshTask = RP.create(new R());
         
@@ -102,6 +104,7 @@ public abstract class ParsingFoldSupport extends TaskFactory implements FoldMana
             return file;
         }
         
+        @CheckForNull
         protected Runnable runInEDT() {
             return null;
         }
@@ -213,6 +216,7 @@ public abstract class ParsingFoldSupport extends TaskFactory implements FoldMana
         }
     }
     
+    @CheckForNull
     private static FoldOperation getFoldOperation(FoldManager m) {
         if (!(m instanceof FM)) {
             return null;
@@ -222,14 +226,14 @@ public abstract class ParsingFoldSupport extends TaskFactory implements FoldMana
     }
     
     private static class Updater implements Runnable {
-        private Document          snapshotDoc;
+        @NullAllowed private Document          snapshotDoc;
         private FileData          fileData;
         private final int               initialStamp;
         private List<FoldInfo>          foldInfos = new ArrayList<>();
         private List<Integer>           anchors = new ArrayList<>();
-        private Iterator<FoldManager>   mgrsToUpdate;
-        private FoldOperation           oper;
-        private int[]                   caretPositions;
+        @NullAllowed private Iterator<FoldManager>   mgrsToUpdate;
+        @NullAllowed private FoldOperation           oper;
+        @NullAllowed private int[]                   caretPositions;
         
         public Updater(FileData fileData, Document doc) {
             this.fileData = fileData;
@@ -237,6 +241,7 @@ public abstract class ParsingFoldSupport extends TaskFactory implements FoldMana
             this.snapshotDoc = doc;
         }
         
+        @CheckForNull
         protected final FoldOperation getOperation() {
             return oper;
         }
@@ -415,6 +420,7 @@ public abstract class ParsingFoldSupport extends TaskFactory implements FoldMana
         return c.getDocument();
     }
     
+    @CheckForNull
     private static FileObject getFileObject(FoldHierarchy h) {
         JTextComponent c = h.getComponent();
         if (c == null) {
@@ -453,9 +459,9 @@ public abstract class ParsingFoldSupport extends TaskFactory implements FoldMana
     
     private final class FM implements FoldManager {
         private final FileManagerRegistrar reg;
-        private FoldOperation   operation;
-        private FileData  fileData;
-        private FoldProcessor   processor;
+        @NullAllowed private FoldOperation   operation;
+        @NullAllowed private FileData  fileData;
+        @NullAllowed private FoldProcessor   processor;
 
         public FM(FileManagerRegistrar reg) {
             this.reg = reg;
@@ -532,7 +538,7 @@ public abstract class ParsingFoldSupport extends TaskFactory implements FoldMana
     
     static class FileData {
         private Collection<Reference<FoldManager>>  managers = new ArrayList<>();
-        private Reference<FoldProcessor>            processor;
+        @NullAllowed private Reference<FoldProcessor>            processor;
         private AtomicInteger   stamp = new AtomicInteger();
         boolean first = true;
         
@@ -620,6 +626,7 @@ public abstract class ParsingFoldSupport extends TaskFactory implements FoldMana
             }
         }
         
+        @CheckForNull
         public FileData addFoldManager(FileObject f, FoldManager m) {
             if (f == null) {
                 return null;

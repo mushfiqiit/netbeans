@@ -20,13 +20,14 @@ package org.netbeans.modules.java.api.common.project.ui.customizer.vmo;
 
 import org.antlr.runtime.Token;
 import org.antlr.runtime.tree.CommonTree;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * @author Rastislav Komara
  */
 public class JavaVMOption<V extends OptionValue<?>> extends CommonTree implements Comparable<JavaVMOption<?>>{
     private String name;
-    private V value;
+    @NullAllowed private V value;
     /**
      * Indicated that this option should not be specified by user alone (e.g. classpath, bootclasspath)
      */

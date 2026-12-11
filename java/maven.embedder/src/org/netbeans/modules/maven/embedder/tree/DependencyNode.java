@@ -22,6 +22,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import org.apache.maven.artifact.Artifact;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * A node of the resolved dependency tree. Replaces the node type of the
@@ -48,7 +49,7 @@ public final class DependencyNode {
     private final int state;
     private final Artifact relatedArtifact;
     private final List<DependencyNode> children = new ArrayList<>();
-    private DependencyNode parent;
+    @NullAllowed private DependencyNode parent;
 
     /**
      * Creates an included node.
@@ -64,7 +65,7 @@ public final class DependencyNode {
      * @param state one of the state constants
      * @param relatedArtifact the artifact that won the conflict or duplicates this one; {@code null} for {@link #INCLUDED}
      */
-    public DependencyNode(Artifact artifact, int state, Artifact relatedArtifact) {
+    public DependencyNode(Artifact artifact, int state, @NullAllowed Artifact relatedArtifact) {
         this.artifact = artifact;
         this.state = state;
         this.relatedArtifact = relatedArtifact;

@@ -25,7 +25,9 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.Collection;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.io.InputOutputProvider;
 import org.openide.util.Lookup;
 import org.openide.util.Parameters;
@@ -85,6 +87,7 @@ public abstract class IOProvider {
      * Get default provider implementing openide.io SPI and bridge it to api.io
      * SPI.
      */
+    @CheckForNull
     private static InputOutputProvider<?,?,?,?> getBridgingDefault() {
         return getBridging("getDefault", //NOI18N
                 new Class<?>[0], new Object[0]);
@@ -95,6 +98,7 @@ public abstract class IOProvider {
      *
      * @param name Name of the provider.
      */
+    @CheckForNull
     private static InputOutputProvider<?,?,?,?> getBridging(String name) {
         return getBridging("get", //NOI18N
                 new Class<?>[]{String.class},
@@ -112,6 +116,7 @@ public abstract class IOProvider {
      * @return IOProvider bridged to InputOutputProvider returned from specified
      * getter's method, or null if not available or some problem occured.
      */
+    @CheckForNull
     private static InputOutputProvider<?,?,?,?> getBridging(String methodName,
             Class<?>[] paramTypes, Object[] params) {
 
@@ -276,8 +281,8 @@ public abstract class IOProvider {
         }
 
         @Override
-        public void print(Object io, PrintWriter writer, String text,
-                Hyperlink link, OutputColor color, boolean printLineEnd) {
+        public void print(Object io, PrintWriter writer, @NullAllowed String text,
+                @NullAllowed Hyperlink link, @NullAllowed OutputColor color, boolean printLineEnd) {
             writer.print(text);
             if (printLineEnd) {
                 writer.println();
@@ -330,13 +335,14 @@ public abstract class IOProvider {
                 boolean expanded) {
         }
 
+        @CheckForNull
         @Override
         public String getIODescription(Object io) {
             return null;
         }
 
         @Override
-        public void setIODescription(Object io, String description) {
+        public void setIODescription(Object io, @NullAllowed String description) {
         }
     }
 }

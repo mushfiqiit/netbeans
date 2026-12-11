@@ -348,7 +348,7 @@ public class FileObjects {
      * @return {@link JavaFileObject}, never returns null
      * @exception {@link IOException} may be thrown
      */
-    public static AbstractSourceFileObject sourceFileObject (final FileObject file, final FileObject root, JavaFileFilterImplementation filter, boolean renderNow) throws IOException {
+    public static AbstractSourceFileObject sourceFileObject (final FileObject file, final FileObject root, @NullAllowed JavaFileFilterImplementation filter, boolean renderNow) throws IOException {
         assert file != null;
         if (!file.isValid() || file.isVirtual()) {
             throw new InvalidFileException (file);
@@ -371,7 +371,7 @@ public class FileObjects {
      * @exception {@link IOException} may be thrown
      */
     public static AbstractSourceFileObject sourceFileObject (final FileObject file, final FileObject root,
-            final JavaFileFilterImplementation filter, final CharSequence content) throws IOException {
+            @NullAllowed final JavaFileFilterImplementation filter, final CharSequence content) throws IOException {
         assert file != null;
         if (!file.isValid() || file.isVirtual()) {
             throw new InvalidFileException (file);
@@ -502,7 +502,7 @@ public class FileObjects {
      * @return {@link JavaFileObject}, never returns null
      */
     public static PrefetchableJavaFileObject memoryFileObject(final CharSequence pkg, final CharSequence name,
-        final URI uri, final long lastModified, final CharSequence content) {
+        @NullAllowed final URI uri, final long lastModified, final CharSequence content) {
         Parameters.notNull("pkg", pkg);
         Parameters.notNull("name", name);
         Parameters.notNull("content", content);
@@ -976,7 +976,7 @@ public class FileObjects {
     }
 
     // <editor-fold defaultstate="collapsed" desc="Private helper methods">
-    private static CharSequence getCharContent(InputStream ins, Charset encoding, JavaFileFilterImplementation filter, long expectedLength, boolean ignoreEncodingErrors) throws IOException {
+    private static CharSequence getCharContent(InputStream ins, @NullAllowed Charset encoding, @NullAllowed JavaFileFilterImplementation filter, long expectedLength, boolean ignoreEncodingErrors) throws IOException {
         char[] result;
         Reader in;
 
@@ -1045,13 +1045,13 @@ public class FileObjects {
         protected final String pkgName;
         protected final String nameWithoutExt;
         protected final String ext;
-        protected final Charset encoding;
+        @NullAllowed protected final Charset encoding;
         protected final boolean caseSensitive;
 
         protected Base (
                 final String pkgName,
                 final String name,
-                final Charset encoding,
+                @NullAllowed final Charset encoding,
                 final boolean caseSensitive) {
             assert pkgName != null;
             assert name != null;
@@ -1075,11 +1075,13 @@ public class FileObjects {
                 (caseSensitive ? nameWithoutExt.equals(simplename) : nameWithoutExt.equalsIgnoreCase(simplename));
 	}
 
+        @CheckForNull
         @Override
         public NestingKind getNestingKind() {
             return null;
         }
 
+        @CheckForNull
         @Override
         public Modifier getAccessLevel() {
             return null;
@@ -1192,7 +1194,7 @@ public class FileObjects {
 
     public abstract static class PrefetchableBase extends Base implements PrefetchableJavaFileObject {
 
-        private volatile CharSequence data;
+        @NullAllowed private volatile CharSequence data;
 
         protected PrefetchableBase(
                 @NonNull final String pkgName,
@@ -1236,14 +1238,14 @@ public class FileObjects {
     public static class FileBase extends PrefetchableBase {
 
         protected final File f;
-        protected final JavaFileFilterImplementation filter;
-        private volatile URI uriCache;
+        @NullAllowed protected final JavaFileFilterImplementation filter;
+        @NullAllowed private volatile URI uriCache;
 
         protected FileBase (final File file,
                 final String pkgName,
                 final String name,
-                final JavaFileFilterImplementation filter,
-                final Charset encoding) {
+                @NullAllowed final JavaFileFilterImplementation filter,
+                @NullAllowed final Charset encoding) {
             super (pkgName, name, encoding, !BaseUtilities.isWindows());
             assert file != null;
             this.f = file;
@@ -1309,14 +1311,14 @@ public class FileObjects {
     public static class FileObjectBase extends PrefetchableBase {
 
         protected final FileObject f;
-        protected final JavaFileFilterImplementation filter;
-        private volatile URI uriCache;
+        @NullAllowed protected final JavaFileFilterImplementation filter;
+        @NullAllowed private volatile URI uriCache;
 
         protected FileObjectBase (final FileObject file,
                 final String pkgName,
                 final String name,
-                final JavaFileFilterImplementation filter,
-                final Charset encoding) {
+                @NullAllowed final JavaFileFilterImplementation filter,
+                @NullAllowed final Charset encoding) {
             super (pkgName, name, encoding, !BaseUtilities.isWindows());
             assert file != null;
             this.f = file;
@@ -1377,7 +1379,7 @@ public class FileObjects {
 
     private abstract static class PathBase extends Base {
 
-        private volatile URI uriCache;
+        @NullAllowed private volatile URI uriCache;
 
         protected PathBase(
                 @NonNull final String pkgName,
@@ -1445,7 +1447,7 @@ public class FileObjects {
     private static final class PathFileObject extends PathBase {
 
         private final Path path;
-        private final String rawUri;
+        @NullAllowed private final String rawUri;
 
         PathFileObject(
                 @NonNull final Path file,
@@ -1479,8 +1481,8 @@ public class FileObjects {
     @Trusted
     private static final class LazyPathFileObject extends PathBase {
         private final Path root;
-        private final String rootUri;
-        private volatile Path fileCache;
+        @NullAllowed private final String rootUri;
+        @NullAllowed private volatile Path fileCache;
 
         LazyPathFileObject(
                 @NonNull final String pkgName,
@@ -1542,7 +1544,7 @@ public class FileObjects {
     @Trusted
     private static final class NewFromTemplateFileObject extends FileBase {
 
-        public NewFromTemplateFileObject (File f, String packageName, String baseName, JavaFileFilterImplementation filter, Charset encoding) {
+        public NewFromTemplateFileObject (File f, String packageName, String baseName, @NullAllowed JavaFileFilterImplementation filter, Charset encoding) {
             super (f,packageName,baseName, filter, encoding);
         }
 
@@ -1875,11 +1877,11 @@ public class FileObjects {
 
         final long lastModified;
         final CharBuffer cb;
-        final URI uri;
+        @NullAllowed final URI uri;
         final boolean isVirtual;
 
         public MemoryFileObject(final String packageName, final String fileName,
-                final URI uri, final long lastModified, final CharBuffer cb ) {
+                @NullAllowed final URI uri, final long lastModified, final CharBuffer cb ) {
             super (packageName, fileName, UTF8_ENCODING, true);    //NOI18N
             this.cb = cb;
             this.lastModified = lastModified;

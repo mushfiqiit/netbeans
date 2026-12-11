@@ -25,6 +25,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.nativeexecution.api.util.Shell.ShellType;
 import org.netbeans.modules.nativeexecution.spi.support.NativeExecutionUserNotification;
 //import org.netbeans.modules.dlight.nativeexecution.ui.ShellValidationStatusPanel;
@@ -234,7 +235,7 @@ public final class ShellValidationSupport {
         private final List<String> warnings = new ArrayList<>();
         private final Shell shell;
 
-        private ShellValidationStatus(Shell shell, List<String> errors, List<String> warnings) {
+        private ShellValidationStatus(@NullAllowed Shell shell, List<String> errors, List<String> warnings) {
             if (errors != null) {
                 this.errors.addAll(errors);
             }

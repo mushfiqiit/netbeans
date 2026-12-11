@@ -33,6 +33,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.AbstractAction;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.BaseProgressUtils;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
@@ -70,9 +71,9 @@ public class RecentProjectsWidget implements DashboardWidget {
     private final Set<DashboardDisplayer.Panel> active;
     private final PropertyChangeListener projectsListener;
 
-    private final Action newProject;
-    private final Action openProject;
-    private final Action projectGroups;
+    @NullAllowed private final Action newProject;
+    @NullAllowed private final Action openProject;
+    @NullAllowed private final Action projectGroups;
 
     public RecentProjectsWidget() {
         elements = new ArrayList<>();

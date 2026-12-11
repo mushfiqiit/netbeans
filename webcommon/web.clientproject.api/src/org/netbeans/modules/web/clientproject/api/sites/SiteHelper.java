@@ -34,6 +34,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
@@ -143,7 +144,7 @@ public final class SiteHelper {
     }
 
     @NbBundle.Messages("SiteHelper.error.emptyZip=ZIP file with site template is either empty or its download failed.")
-    private static void unzipProjectTemplateFile(FileObject targetDir, InputStream source, String rootFolder, String... ignoredFiles) throws IOException {
+    private static void unzipProjectTemplateFile(FileObject targetDir, InputStream source, @NullAllowed String rootFolder, String... ignoredFiles) throws IOException {
         boolean firstItem = true;
         try (ZipInputStream str = new ZipInputStream(source)) {
             int stripLen = rootFolder != null ? rootFolder.length() : 0;
@@ -202,6 +203,7 @@ public final class SiteHelper {
         }
     }
 
+    @CheckForNull
     private static String getZipRootFolder(InputStream source) throws IOException {
         String folder = null;
         try (ZipInputStream str = new ZipInputStream(source)) {

@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.apisupport.project.ui.wizard;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.universe.NbPlatform;
 import org.openide.WizardDescriptor;
 
@@ -37,11 +39,11 @@ final class NewModuleProjectData {
     private boolean standalone = true; // standalone is default
     private boolean osgi;
     private String projectName;
-    private String projectLocation;
+    @NullAllowed private String projectLocation;
     private String projectFolder;
-    private String suiteRoot;
-    private String codeNameBase;
-    private String platformID;
+    @NullAllowed private String suiteRoot;
+    @NullAllowed private String codeNameBase;
+    @NullAllowed private String platformID;
     private String bundle;
     private String projectDisplayName;
     private int moduleCounter;
@@ -100,6 +102,7 @@ final class NewModuleProjectData {
         this.projectName = projectName;
     }
     
+    @CheckForNull
     String getProjectLocation() {
         return projectLocation;
     }
@@ -120,10 +123,11 @@ final class NewModuleProjectData {
         return suiteRoot;
     }
     
-    void setSuiteRoot(String suiteRoot) {
+    void setSuiteRoot(@NullAllowed String suiteRoot) {
         this.suiteRoot = suiteRoot;
     }
     
+    @CheckForNull
     String getCodeNameBase() {
         return codeNameBase;
     }
@@ -136,7 +140,7 @@ final class NewModuleProjectData {
         return platformID != null ? platformID : /* #174159 */NbPlatform.PLATFORM_ID_DEFAULT;
     }
     
-    void setPlatformID(String platformID) {
+    void setPlatformID(@NullAllowed String platformID) {
         this.platformID = platformID;
     }
     

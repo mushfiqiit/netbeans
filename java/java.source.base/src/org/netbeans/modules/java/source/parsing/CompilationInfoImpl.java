@@ -50,6 +50,7 @@ import javax.tools.Diagnostic;
 import javax.tools.Diagnostic.Kind;
 import javax.tools.DiagnosticListener;
 import javax.tools.JavaFileObject;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
@@ -77,17 +78,17 @@ public final class CompilationInfoImpl {
     private JavaSource.Phase phase = JavaSource.Phase.MODIFIED;
     private CompilationUnitTree compilationUnit;
 
-    private JavacTaskImpl javacTask;
+    @NullAllowed private JavacTaskImpl javacTask;
     private DiagnosticListener<JavaFileObject> diagnosticListener;
     private final ClasspathInfo cpInfo;
-    private Pair<DocPositionRegion,MethodTree> changedMethod;
+    @NullAllowed private Pair<DocPositionRegion,MethodTree> changedMethod;
     private final FileObject file;
     private final FileObject root;
     final AbstractSourceFileObject jfo;
     //@NotThreadSafe    //accessed under parser lock
-    private Snapshot snapshot;
-    private Reference<Snapshot> partialReparseLastGoodSnapshot;
-    private final JavacParser parser;
+    @NullAllowed private Snapshot snapshot;
+    @NullAllowed private Reference<Snapshot> partialReparseLastGoodSnapshot;
+    @NullAllowed private final JavacParser parser;
     private final boolean isClassFile;
     private final boolean isDetached;
     JavaSource.Phase parserCrashed = JavaSource.Phase.UP_TO_DATE;      //When javac throws an error, the moveToPhase sets this to the last safe phase
@@ -110,8 +111,8 @@ public final class CompilationInfoImpl {
      */
     public CompilationInfoImpl (final JavacParser parser,
                          final FileObject file,
-                         final FileObject root,
-                         final JavacTaskImpl javacTask,
+                         @NullAllowed final FileObject root,
+                         @NullAllowed final JavacTaskImpl javacTask,
                          final DiagnosticListener<JavaFileObject> diagnosticListener,
                          final Snapshot snapshot,
                          final boolean detached,
@@ -205,6 +206,7 @@ public final class CompilationInfoImpl {
         return this.snapshot;
     }
 
+    @CheckForNull
     public Snapshot getPartialReparseLastGoodSnapshot() {
         return partialReparseLastGoodSnapshot != null ? partialReparseLastGoodSnapshot.get()
                                                       : null;
@@ -222,6 +224,7 @@ public final class CompilationInfoImpl {
         return this.phase;
     }
     
+    @CheckForNull
     public Pair<DocPositionRegion,MethodTree> getChangedTree () {
         return this.changedMethod;
     }
@@ -330,6 +333,7 @@ public final class CompilationInfoImpl {
      * or null when the {@link CompilationInfoImpl} was created for no files.
      * @return {@link JavacParser} or null
      */
+    @CheckForNull
     public JavacParser getParser () {
         return this.parser;
     }
@@ -357,6 +361,7 @@ public final class CompilationInfoImpl {
      * exist or has no {@link EditorCookie}.
      * @throws java.io.IOException
      */
+    @CheckForNull
     public Document getDocument() {        
         if (this.file == null) {
             return null;
@@ -465,6 +470,7 @@ public final class CompilationInfoImpl {
         return Collections.emptyList();
     }
 
+    @CheckForNull
     public Object getCachedValue(Object key) {
         for (Map<Object, Object> c : userCache.values()) {
             Object res = c.get(key);
@@ -475,7 +481,7 @@ public final class CompilationInfoImpl {
         return null;
     }
 
-    public void putCachedValue(Object key, Object value, CacheClearPolicy clearPolicy) {
+    public void putCachedValue(Object key, @NullAllowed Object value, CacheClearPolicy clearPolicy) {
         for (Map<Object, Object> c : userCache.values()) {
             c.remove(key);
         }
@@ -582,8 +588,8 @@ public final class CompilationInfoImpl {
     public static class DiagnosticListenerImpl implements DiagnosticListener<JavaFileObject> {
         
         private final Map<JavaFileObject, Diagnostics> source2Errors;
-        private final FileObject root;
-        private final JavaFileObject jfo;
+        @NullAllowed private final FileObject root;
+        @NullAllowed private final JavaFileObject jfo;
         private final ClasspathInfo cpInfo;
         private volatile List<Diagnostic<? extends JavaFileObject>> partialReparseErrors;
         /**
@@ -618,7 +624,7 @@ public final class CompilationInfoImpl {
             }
         }
 
-        private Diagnostics getErrors(JavaFileObject file) {
+        private Diagnostics getErrors(@NullAllowed JavaFileObject file) {
             Diagnostics errors;
             if (isIncompleteClassPath()) {
                 if (root != null && JavaIndex.hasSourceCache(root.toURL(), false)) {
@@ -821,8 +827,8 @@ public final class CompilationInfoImpl {
         }
         
         private static final class Diagnostics extends TreeMap<Integer, Collection<DiagNode>> {
-            private DiagNode first;
-            private DiagNode last;
+            @NullAllowed private DiagNode first;
+            @NullAllowed private DiagNode last;
 
             public void add(int pos, Diagnostic<? extends JavaFileObject> diag) {
                 DiagNode node = new DiagNode(last, diag, null);
@@ -853,10 +859,10 @@ public final class CompilationInfoImpl {
         
         private static final class DiagNode {
             private Diagnostic<? extends JavaFileObject> diag;
-            private DiagNode next;
-            private DiagNode prev;
+            @NullAllowed private DiagNode next;
+            @NullAllowed private DiagNode prev;
 
-            private DiagNode(DiagNode prev, Diagnostic<? extends JavaFileObject> diag, DiagNode next) {
+            private DiagNode(@NullAllowed DiagNode prev, Diagnostic<? extends JavaFileObject> diag, @NullAllowed DiagNode next) {
                 this.diag = diag;
                 this.next = next;
                 this.prev = prev;

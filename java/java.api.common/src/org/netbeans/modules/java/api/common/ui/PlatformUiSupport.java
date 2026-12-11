@@ -80,7 +80,7 @@ public final class PlatformUiSupport {
      * @param activePlatform the active project's platform, can be <code>null</code>.
      * @return {@link ComboBoxModel}.
      */
-    public static ComboBoxModel createPlatformComboBoxModel(String activePlatform) {
+    public static ComboBoxModel createPlatformComboBoxModel(@NullAllowed String activePlatform) {
         return createPlatformComboBoxModel(activePlatform, null);
     }
 
@@ -93,7 +93,7 @@ public final class PlatformUiSupport {
      * @param filters project specific filter to filter-out platforms that are not usable in given context
      * @return {@link ComboBoxModel}.
      */
-    public static ComboBoxModel createPlatformComboBoxModel(String activePlatform, Collection<? extends PlatformFilter> filters) {
+    public static ComboBoxModel createPlatformComboBoxModel(@NullAllowed String activePlatform, @NullAllowed Collection<? extends PlatformFilter> filters) {
         return new PlatformComboBoxModel(activePlatform, null, null, filters);
     }
 
@@ -463,7 +463,7 @@ public final class PlatformUiSupport {
      * @see #createSourceLevelComboBoxModel(ComboBoxModel, String, String)
      */
     public static ComboBoxModel createSourceLevelComboBoxModel(ComboBoxModel platformComboBoxModel,
-            String initialSourceLevel, String initialTargetLevel, SpecificationVersion minimalSpecificationVersion) {
+            @NullAllowed String initialSourceLevel, @NullAllowed String initialTargetLevel, @NullAllowed SpecificationVersion minimalSpecificationVersion) {
         Parameters.notNull("platformComboBoxModel", platformComboBoxModel); // NOI18N
         return new SourceLevelComboBoxModel(platformComboBoxModel, initialSourceLevel, initialTargetLevel,
                 minimalSpecificationVersion);
@@ -479,7 +479,7 @@ public final class PlatformUiSupport {
      * @see #createSourceLevelComboBoxModel(ComboBoxModel, String, String, SpecificationVersion)
      */
     public static ComboBoxModel createSourceLevelComboBoxModel(ComboBoxModel platformComboBoxModel,
-            String initialSourceLevel, String initialTargetLevel) {
+            @NullAllowed String initialSourceLevel, @NullAllowed String initialTargetLevel) {
         Parameters.notNull("platformComboBoxModel", platformComboBoxModel); // NOI18N
 
         return new SourceLevelComboBoxModel(platformComboBoxModel, initialSourceLevel, initialTargetLevel, null);
@@ -529,9 +529,9 @@ public final class PlatformUiSupport {
      */
     private static final class PlatformKey implements Comparable<PlatformKey> {
 
-        private String name;
+        @NullAllowed private String name;
         private boolean equalsDefaultPlatformName;
-        private JavaPlatform platform;
+        @NullAllowed private JavaPlatform platform;
 
         /**
          * Create a PlatformKey for a broken platform.
@@ -693,13 +693,13 @@ public final class PlatformUiSupport {
         private static final long serialVersionUID = 1L;
 
         private final JavaPlatformManager pm;
-        private final Project project;
+        @NullAllowed private final Project project;
         private final PropertyEvaluator eval;
-        private PlatformKey[] platformNamesCache;
-        private String initialPlatform;
-        private PlatformKey selectedPlatform;
+        @NullAllowed private PlatformKey[] platformNamesCache;
+        @NullAllowed private String initialPlatform;
+        @NullAllowed private PlatformKey selectedPlatform;
         private boolean inUpdate;
-        private Collection<? extends PlatformFilter> filters;
+        @NullAllowed private Collection<? extends PlatformFilter> filters;
 
         public PlatformComboBoxModel(
                 @NullAllowed String initialPlatform,
@@ -728,6 +728,7 @@ public final class PlatformUiSupport {
             return platformNames[index];
         }
 
+        @CheckForNull
         @Override
         public Object getSelectedItem() {
             getPlatformNames(); // force setting of selectedPlatform if it is not already done
@@ -886,14 +887,14 @@ public final class PlatformUiSupport {
         private static final long serialVersionUID = 1L;
 
         private final ComboBoxModel platformComboBoxModel;
-        private final SpecificationVersion minimalSpecificationVersion;
+        @NullAllowed private final SpecificationVersion minimalSpecificationVersion;
         private SpecificationVersion selectedSourceLevel;
         private SpecificationVersion originalSourceLevel;
-        private SourceLevelKey[] sourceLevelCache;
+        @NullAllowed private SourceLevelKey[] sourceLevelCache;
         private PlatformKey activePlatform;
 
-        public SourceLevelComboBoxModel(ComboBoxModel platformComboBoxModel, String initialSourceLevel,
-                String initialTargetLevel, SpecificationVersion minimalSpecificationVersion) {
+        public SourceLevelComboBoxModel(ComboBoxModel platformComboBoxModel, @NullAllowed String initialSourceLevel,
+                @NullAllowed String initialTargetLevel, @NullAllowed SpecificationVersion minimalSpecificationVersion) {
             this.platformComboBoxModel = platformComboBoxModel;
             activePlatform = (PlatformKey) this.platformComboBoxModel.getSelectedItem();
             this.platformComboBoxModel.addListDataListener(this);
@@ -931,6 +932,7 @@ public final class PlatformUiSupport {
             return sLevels[index];
         }
 
+        @CheckForNull
         public Object getSelectedItem() {
             for (SourceLevelKey key : getSourceLevels()) {
                 if (key.getSourceLevel().equals(selectedSourceLevel)) {
@@ -1116,11 +1118,11 @@ public final class PlatformUiSupport {
     private static final class ProfileComboBoxModel extends AbstractListModel implements ComboBoxModel, ListDataListener {
 
         private final ComboBoxModel sourceLevelModel;
-        private final String initialProfileName;
-        private final SourceLevelQuery.Profile minimalProfile;
+        @NullAllowed private final String initialProfileName;
+        @NullAllowed private final SourceLevelQuery.Profile minimalProfile;
 
-        private List<Union2<SourceLevelQuery.Profile,String>> profiles;
-        private Union2<SourceLevelQuery.Profile,String> selectedItem;
+        @NullAllowed private List<Union2<SourceLevelQuery.Profile,String>> profiles;
+        @NullAllowed private Union2<SourceLevelQuery.Profile,String> selectedItem;
 
         ProfileComboBoxModel(
                 @NonNull final ComboBoxModel sourceLevelModel,
@@ -1260,6 +1262,7 @@ public final class PlatformUiSupport {
         return platformKey == null ? null : platformKey.platform;
     }
 
+    @CheckForNull
     private static JavaPlatform findPlatform(String displayName) {
         JavaPlatform[] platforms = JavaPlatformManager.getDefault().getPlatforms(
                 displayName, new Specification(CommonProjectUtils.J2SE_PLATFORM_TYPE));

@@ -20,6 +20,7 @@
 package org.netbeans.modules.java.source.query;
 
 import com.sun.source.tree.Tree;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.Comment;
 
 /**
@@ -38,7 +39,7 @@ public interface CommentHandler {
      * Returns the CommentSet associated with a tree, or null if the tree
      * does not have any comments.
      */
-    CommentSet getComments(Tree tree);
+    CommentSet getComments(@NullAllowed Tree tree);
     
     /**
      * Copies preceding and trailing comments from one tree to another,
@@ -50,5 +51,5 @@ public interface CommentHandler {
      * Add a preceding comment to a tree's comment set.  If a comment set
      * for the tree doesn't exist, one will be created.
      */
-    void addComment(Tree tree, Comment c);
+    void addComment(@NullAllowed Tree tree, Comment c);
 }

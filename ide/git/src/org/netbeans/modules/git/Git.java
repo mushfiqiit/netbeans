@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.git;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.git.client.GitProgressSupport;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
@@ -56,21 +58,21 @@ import org.openide.util.RequestProcessor;
  */
 public final class Git {
 
-    private static Git instance;
+    @NullAllowed private static Git instance;
     private Annotator annotator;
     private FilesystemInterceptor interceptor;
     public static final Logger LOG = Logger.getLogger("org.netbeans.modules.git"); //NOI18N
     public static final Logger STATUS_LOG = Logger.getLogger("org.netbeans.modules.git.status"); //NOI18N;
     private final PropertyChangeSupport support = new PropertyChangeSupport(this);
     private FileStatusCache fileStatusCache;
-    private HashMap<File, RequestProcessor> processorsToUrl;
+    @NullAllowed private HashMap<File, RequestProcessor> processorsToUrl;
     public static final String PROP_ANNOTATIONS_CHANGED = "annotationsChanged"; // NOI18N
     static final String PROP_VERSIONED_FILES_CHANGED = "versionedFilesChanged"; // NOI18N
 
     private RootsToFile rootsToFile;
     private GitVCS gitVCS;
-    private Result<? extends VCSHyperlinkProvider> hpResult;
-    private HistoryProvider historyProvider;
+    @NullAllowed private Result<? extends VCSHyperlinkProvider> hpResult;
+    @NullAllowed private HistoryProvider historyProvider;
     
     private Git () {}
 
@@ -186,11 +188,11 @@ public final class Git {
         return getClient(repository, null);
     }
 
-    public GitClient getClient (File repository, GitProgressSupport progressSupport) throws GitException {
+    public GitClient getClient (File repository, @NullAllowed GitProgressSupport progressSupport) throws GitException {
         return getClient(repository, progressSupport, true);
     }
     
-    public GitClient getClient (File repository, GitProgressSupport progressSupport, boolean handleAuthenticationIssues) throws GitException {
+    public GitClient getClient (File repository, @NullAllowed GitProgressSupport progressSupport, boolean handleAuthenticationIssues) throws GitException {
         GitClient client = new GitClient(singleInstanceRepositoryRoot(repository), progressSupport, handleAuthenticationIssues);
         client.setCallback(new CredentialsCallback());
         return client;
@@ -207,7 +209,7 @@ public final class Git {
     /**
      * @param  repositoryRoot  repository root or {@code null}
      */
-    public RequestProcessor getRequestProcessor (File repositoryRoot) {
+    public RequestProcessor getRequestProcessor (@NullAllowed File repositoryRoot) {
         if(processorsToUrl == null) {
             processorsToUrl = new HashMap<File, RequestProcessor>();
         }
@@ -352,6 +354,7 @@ public final class Git {
         return repository;
     }
     
+    @CheckForNull
     private File getKnownParent(File file) {
         File[] roots = knownRoots.toArray(new File[0]);
         File knownParent = null;

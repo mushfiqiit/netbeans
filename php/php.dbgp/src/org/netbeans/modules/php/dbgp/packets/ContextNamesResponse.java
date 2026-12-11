@@ -21,6 +21,7 @@ package org.netbeans.modules.php.dbgp.packets;
 import java.util.Collection;
 import java.util.LinkedList;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.dbgp.DebugSession;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
@@ -59,7 +60,7 @@ public class ContextNamesResponse extends DbgpResponse {
     }
 
     @Override
-    public void process(DebugSession session, DbgpCommand command) {
+    public void process(DebugSession session, @NullAllowed DbgpCommand command) {
         if (!(command instanceof ContextNamesCommand)) {
             return;
         }

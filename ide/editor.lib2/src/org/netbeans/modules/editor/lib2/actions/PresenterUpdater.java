@@ -40,6 +40,7 @@ import javax.swing.KeyStroke;
 import javax.swing.SwingUtilities;
 import javax.swing.text.EditorKit;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.editor.AbstractEditorAction;
 import org.openide.awt.Mnemonics;
 import org.openide.util.Utilities;
@@ -88,7 +89,7 @@ public final class PresenterUpdater implements PropertyChangeListener, ActionLis
      * Hold reference strongly but may be changed to weak reference in case
      * even actions of last activated text component are desired to be released.
      */
-    private Action contextAction;
+    @NullAllowed private Action contextAction;
 
     final AbstractButton presenter;
     
@@ -172,7 +173,7 @@ public final class PresenterUpdater implements PropertyChangeListener, ActionLis
         presenterActive = false;
     }
 
-    private void updatePresenter(String propName) {
+    private void updatePresenter(@NullAllowed String propName) {
         // For menu items do lazy update (only when they become visible (measured)
         // since they are being updated by an active component's action properties.
         if (!ON_MAC && type == MENU && !presenterActive) {
@@ -386,7 +387,7 @@ public final class PresenterUpdater implements PropertyChangeListener, ActionLis
         activeAction().actionPerformed(evt);
     }
 
-    public void setActiveAction(Action a) {
+    public void setActiveAction(@NullAllowed Action a) {
         if (a == action) { // In this case there is in fact no extra context
             a = null;
         }

@@ -34,6 +34,7 @@ import javax.swing.Timer;
 import javax.swing.UIManager;
 import javax.swing.border.Border;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.openide.util.ImageUtilities;
 
@@ -70,7 +71,7 @@ public class QuickSearchComboBar extends AbstractQuickSearchComboBar {
     /** Timer used for progress animation (see #143019).  */
     private final Timer animationTimer = new Timer(100, new ActionListener() {
 
-        ImageIcon icons[];
+        @NullAllowed ImageIcon icons[];
         int index = 0;
 
         public void actionPerformed(ActionEvent e) {
@@ -213,7 +214,7 @@ public class QuickSearchComboBar extends AbstractQuickSearchComboBar {
     }
 
     private final class DynamicWidthTA extends JTextArea {
-        private Dimension prefWidth;
+        @NullAllowed private Dimension prefWidth;
 
         @Override
         public Dimension getPreferredSize() {

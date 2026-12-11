@@ -54,6 +54,8 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.undo.CannotRedoException;
 import javax.swing.undo.CannotUndoException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.core.api.multiview.MultiViewPerspective;
@@ -93,14 +95,14 @@ public final class MultiViewPeer implements PropertyChangeListener {
         editorSettingsPreferences = p;
     }
 
-    private Lookup.Provider context;
-    private String mimeType;
+    @NullAllowed private Lookup.Provider context;
+    @NullAllowed private String mimeType;
     
     MultiViewModel model;
     TabsComponent tabs;
     SelectionListener selListener;
     CloseOperationHandler closeHandler;
-    transient MultiViewTopComponentLookup lookup;
+    @NullAllowed transient MultiViewTopComponentLookup lookup;
     TopComponent peer;
     private ActionRequestObserverFactory factory;
     private MultiViewActionMap delegatingMap;
@@ -110,7 +112,7 @@ public final class MultiViewPeer implements PropertyChangeListener {
     private DelegateUndoRedo delegateUndoRedo;
     private int splitOrientation = -1;
     private int initialSplitOrientation = -1;
-    private MultiViewDescription initialSplitDescription;
+    @NullAllowed private MultiViewDescription initialSplitDescription;
     
     MultiViewPeer(TopComponent pr, ActionRequestObserverFactory fact) {
         selListener = new SelectionListener();
@@ -160,7 +162,7 @@ public final class MultiViewPeer implements PropertyChangeListener {
         _setMultiViewDescriptions(descriptions, defaultDesc);
     }
     
-    private void _setMultiViewDescriptions(MultiViewDescription[] descriptions, MultiViewDescription defaultDesc) {
+    private void _setMultiViewDescriptions(MultiViewDescription[] descriptions, @NullAllowed MultiViewDescription defaultDesc) {
         Map<MultiViewDescription, MultiViewElement> createdElements = Collections.emptyMap();
         if (model != null) {
             model.removeElementSelectionListener(selListener);
@@ -766,6 +768,7 @@ public final class MultiViewPeer implements PropertyChangeListener {
     
 
     
+    @CheckForNull
     JEditorPane getEditorPane() {
         if (model != null) {
             MultiViewElement el = model.getActiveElement();
@@ -915,7 +918,7 @@ public final class MultiViewPeer implements PropertyChangeListener {
     }
     
     private class MVTCHandler implements MultiViewHandlerDelegate {
-        private MultiViewPerspective[] perspectives = null;
+        @NullAllowed private MultiViewPerspective[] perspectives = null;
         
         public MultiViewPerspective[] getDescriptions() {
             return model.getPerspectives();
@@ -1031,6 +1034,7 @@ public final class MultiViewPeer implements PropertyChangeListener {
             return delegate.getDisplayName();
         }
 
+        @CheckForNull
         @Override
         public Image getIcon() {
             return delegate.getIcon();

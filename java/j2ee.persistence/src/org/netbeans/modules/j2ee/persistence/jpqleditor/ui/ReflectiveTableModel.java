@@ -26,6 +26,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.table.AbstractTableModel;
 import static org.netbeans.modules.j2ee.persistence.jpqleditor.ui.Bundle.*;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.util.NbBundle;
 
 public class ReflectiveTableModel extends AbstractTableModel {
@@ -76,6 +77,7 @@ public class ReflectiveTableModel extends AbstractTableModel {
         return reflectionInfo.size();
     }
 
+    @CheckForNull
     @Override
     public Object getValueAt(int rowIndex, int columnIndex) {
         Object dataItem = data.get(rowIndex);

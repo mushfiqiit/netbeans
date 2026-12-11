@@ -31,6 +31,7 @@ import java.util.Set;
 import javax.swing.event.ChangeListener;
 import org.apache.maven.artifact.versioning.ComparableVersion;
 import org.codehaus.plexus.component.configurator.expression.ExpressionEvaluationException;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.queries.AnnotationProcessingQuery.Result;
 import org.netbeans.api.java.queries.AnnotationProcessingQuery.Trigger;
 import org.netbeans.api.project.Project;
@@ -65,10 +66,12 @@ public class MavenAnnotationProcessingQueryImpl implements AnnotationProcessingQ
                 }
                 return EnumSet.allOf(Trigger.class);
             }
+            @CheckForNull
             public @Override Iterable<? extends String> annotationProcessorsToRun() {
                 String[] procs = PluginPropertyUtils.getPluginPropertyList(prj, Constants.GROUP_APACHE_PLUGINS, Constants.PLUGIN_COMPILER, "annotationProcessors", "annotationProcessor", tests() ? "testCompile" : "compile");
                 return procs != null ? Arrays.asList(procs) : null;
             }
+            @CheckForNull
             public @Override URL sourceOutputDirectory() {
                 boolean tests = tests();
                 String generatedSourcesDirectory = PluginPropertyUtils.getPluginProperty(prj, Constants.GROUP_APACHE_PLUGINS, Constants.PLUGIN_COMPILER, "generatedSourcesDirectory", tests ? "testCompile" : "compile", null);

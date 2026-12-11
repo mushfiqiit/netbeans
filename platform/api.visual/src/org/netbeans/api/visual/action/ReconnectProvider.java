@@ -18,6 +18,7 @@
  */
 package org.netbeans.api.visual.action;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.widget.ConnectionWidget;
 import org.netbeans.api.visual.widget.Widget;
 import org.netbeans.api.visual.widget.Scene;
@@ -92,6 +93,6 @@ public interface ReconnectProvider {
      * @param replacementWidget the replacement widget
      * @param reconnectingSource if true, then source is being reconnected; if false, then target is being reconnected
      */
-    void reconnect (ConnectionWidget connectionWidget, Widget replacementWidget, boolean reconnectingSource);
+    void reconnect (ConnectionWidget connectionWidget, @NullAllowed Widget replacementWidget, boolean reconnectingSource);
 
 }

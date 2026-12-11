@@ -32,6 +32,8 @@ import java.util.LinkedList;
 import java.util.List;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.TokenHierarchy;
 import org.netbeans.api.lexer.TokenSequence;
 import org.netbeans.modules.csl.api.OffsetRange;
@@ -155,6 +157,7 @@ public class JsDocumentationCompleter {
         }
     }
 
+    @CheckForNull
     private static JsObject getWrapperScope(JsParserResult jsParserResult, JsObject jsObject, Node nearestNode, int offset) {
         JsObject result = null;
         if (jsObject instanceof JsFunction jsFunction) {
@@ -289,7 +292,7 @@ public class JsDocumentationCompleter {
         generateDocEntry(doc, toAdd, syntaxProvider.returnTagTemplate(), indent, null, returnString);
     }
 
-    private static void generateDocEntry(Document doc, StringBuilder toAdd, String template, int indent, String name, String type) {
+    private static void generateDocEntry(Document doc, StringBuilder toAdd, String template, int indent, @NullAllowed String name, @NullAllowed String type) {
         toAdd.append("\n"); //NOI18N
         toAdd.append(IndentUtils.createIndentString(doc, indent));
 
@@ -297,7 +300,7 @@ public class JsDocumentationCompleter {
         toAdd.append(getProcessedTemplate(template, name, type));
     }
 
-    private static String getProcessedTemplate(String template, String name, String type) {
+    private static String getProcessedTemplate(String template, @NullAllowed String name, @NullAllowed String type) {
         String finalTag = template;
         if (name != null) {
             finalTag = finalTag.replace(SyntaxProvider.NAME_PLACEHOLDER, name);
@@ -326,6 +329,7 @@ public class JsDocumentationCompleter {
      * @param offset offset where to start searching
      * @return {@code Node} which is the closest one
      */
+    @CheckForNull
     private static Node getNearestNode(JsParserResult parserResult, int offset) {
         FunctionNode root = parserResult.getRoot();
         NearestNodeVisitor offsetVisitor = new NearestNodeVisitor(offset);
@@ -333,6 +337,7 @@ public class JsDocumentationCompleter {
         return offsetVisitor.getNearestNode();
     }
 
+    @CheckForNull
     private static JsObject findJsObjectFunctionVariable(JsObject jsObject, int offset) {
         JsObject result = null;
         JsObject tmpObject = null;
@@ -360,7 +365,7 @@ public class JsDocumentationCompleter {
     private static class NearestNodeVisitor extends PathNodeVisitor {
 
         private final int offset;
-        private Node nearestNode = null;
+        @NullAllowed private Node nearestNode = null;
 
         public NearestNodeVisitor(int offset) {
             this.offset = offset;
@@ -372,6 +377,7 @@ public class JsDocumentationCompleter {
             }
         }
 
+        @CheckForNull
         public Node getNearestNode() {
             if (nearestNode instanceof AccessNode) {
                 FarestIdentNodeVisitor farestNV = new FarestIdentNodeVisitor();
@@ -422,7 +428,7 @@ public class JsDocumentationCompleter {
 
     private static class FarestIdentNodeVisitor extends PathNodeVisitor {
 
-        private Node farestNode;
+        @NullAllowed private Node farestNode;
         private final StringBuilder farestPath = new StringBuilder();
 
         @Override
@@ -438,6 +444,7 @@ public class JsDocumentationCompleter {
             return super.leaveIdentNode(identNode);
         }
 
+        @CheckForNull
         public Node getFarestNode() {
             return farestNode;
         }

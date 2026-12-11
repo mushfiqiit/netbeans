@@ -18,12 +18,15 @@
  */
 package org.netbeans.modules.css.model.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 /**
  *
  * @author marekfukala
  */
 public interface AtRule extends Element {
     
+    @CheckForNull
     public Element getElement();
         
     public void setElement(Element e);

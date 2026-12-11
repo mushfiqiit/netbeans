@@ -23,6 +23,7 @@ import java.util.Collection;
 import java.util.List;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.editor.lib2.highlighting.HighlightingSpiPackageAccessor;
 import org.netbeans.modules.editor.lib2.highlighting.HighlightsLayerAccessor;
 import org.openide.util.TopologicalSortException;
@@ -98,7 +99,7 @@ public final class HighlightsLayer {
 
     private HighlightsContainer container;
 
-    private HighlightsLayerAccessor accessor;
+    @NullAllowed private HighlightsLayerAccessor accessor;
     
     /**
      * Creates a new <code>HighlightsLayer</code> as a proxy to another

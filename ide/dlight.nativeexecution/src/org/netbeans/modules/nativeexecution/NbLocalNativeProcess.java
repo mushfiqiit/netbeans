@@ -19,6 +19,7 @@
 package org.netbeans.modules.nativeexecution;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.nativeexecution.api.util.WindowsSupport;
 
 /**
@@ -27,7 +28,7 @@ import org.netbeans.modules.nativeexecution.api.util.WindowsSupport;
  */
 public final class NbLocalNativeProcess extends NbNativeProcess {
 
-    private Process process = null;
+    @NullAllowed private Process process = null;
 
     public NbLocalNativeProcess(NativeProcessInfo info) {
         super(info);

@@ -43,6 +43,8 @@ import java.util.logging.Logger;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.api.project.ProjectManager.Result;
@@ -89,7 +91,7 @@ public final class AntBasedProjectFactorySingleton implements ProjectFactory2 {
     private static final Map<AntProjectHelper,Reference<Project>> helper2Project = new WeakHashMap<AntProjectHelper,Reference<Project>>();
     private static final Map<AntBasedProjectType,List<Reference<AntProjectHelper>>> type2Projects = new HashMap<AntBasedProjectType,List<Reference<AntProjectHelper>>>(); //for second part of #42738
     private static final Lookup.Result<AntBasedProjectType> antBasedProjectTypes;
-    private static Map<String,AntBasedProjectType> antBasedProjectTypesByType = null;
+    @NullAllowed private static Map<String,AntBasedProjectType> antBasedProjectTypesByType = null;
     static {
         antBasedProjectTypes = Lookup.getDefault().lookupResult(AntBasedProjectType.class);
         antBasedProjectTypes.addLookupListener(new LookupListener() {
@@ -127,6 +129,7 @@ public final class AntBasedProjectFactorySingleton implements ProjectFactory2 {
         }
     }
     
+    @CheckForNull
     private static synchronized AntBasedProjectType findAntBasedProjectType(String type) {
         if (antBasedProjectTypesByType == null) {
             antBasedProjectTypesByType = new HashMap<String,AntBasedProjectType>();
@@ -153,6 +156,7 @@ public final class AntBasedProjectFactorySingleton implements ProjectFactory2 {
         return projectXmlF.isFile();
     }
 
+    @CheckForNull
     public @Override Result isProject2(FileObject projectDirectory) {
         if (FileUtil.toFile(projectDirectory) == null) {
             return null;
@@ -194,6 +198,7 @@ public final class AntBasedProjectFactorySingleton implements ProjectFactory2 {
     }
 
     
+    @CheckForNull
     public @Override Project loadProject(FileObject projectDirectory, ProjectState state) throws IOException {
         if (FileUtil.toFile(projectDirectory) == null) {
             LOG.log(Level.FINER, "no disk dir {0}", projectDirectory);
@@ -300,6 +305,7 @@ public final class AntBasedProjectFactorySingleton implements ProjectFactory2 {
             LOG.fine(b.toString());
         }
     }
+    @CheckForNull
     private Document loadProjectXml(File projectDiskFile) throws IOException {
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
         byte[] data;
@@ -425,6 +431,7 @@ public final class AntBasedProjectFactorySingleton implements ProjectFactory2 {
      * @param project an Ant-based project
      * @return the corresponding Ant project helper object, or null if it is unknown
      */
+    @CheckForNull
     public static AntProjectHelper getHelperFor(Project p) {
         Reference<AntProjectHelper> helperRef;
         synchronized (helper2Project) {

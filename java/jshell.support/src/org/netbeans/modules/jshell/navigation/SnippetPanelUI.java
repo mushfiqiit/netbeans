@@ -21,6 +21,7 @@ package org.netbeans.modules.jshell.navigation;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyVetoException;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.jshell.env.JShellEnvironment;
 import org.netbeans.modules.jshell.model.SnippetHandle;
 import org.openide.explorer.ExplorerManager;
@@ -39,7 +40,7 @@ import org.openide.util.lookup.InstanceContent;
 final class SnippetPanelUI extends javax.swing.JPanel implements Lookup.Provider, ExplorerManager.Provider, PropertyChangeListener {
     private BeanTreeView    treeView;
     private ExplorerManager manager = new ExplorerManager();
-    private JShellEnvironment   env;
+    @NullAllowed private JShellEnvironment   env;
     private SnippetNodes    nodesFactory;
     private final InstanceContent selectedObjects = new InstanceContent();
     private final Lookup lkp =  new AbstractLookup(selectedObjects);

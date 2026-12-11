@@ -22,6 +22,8 @@ package org.netbeans.modules.git;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.git.GitException;
 import org.netbeans.libs.git.progress.ProgressMonitor;
 import org.netbeans.modules.git.client.GitClient;
@@ -34,7 +36,7 @@ import org.netbeans.modules.versioning.util.Utils;
  */
 public class VersionsCache {
 
-    private static VersionsCache instance;
+    @NullAllowed private static VersionsCache instance;
 
     /** Creates a new instance of VersionsCache */
     private VersionsCache() {
@@ -52,6 +54,7 @@ public class VersionsCache {
      *
      * @return null if the file does not exist in given revision
      */
+    @CheckForNull
     public File getFileRevision(File base, String revision, ProgressMonitor pm) throws IOException {
         if("-1".equals(revision)) return null; // NOI18N
 

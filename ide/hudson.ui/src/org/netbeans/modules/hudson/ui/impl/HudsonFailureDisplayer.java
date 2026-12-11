@@ -26,6 +26,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import javax.swing.AbstractAction;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.GlobalPathRegistry;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.gsf.testrunner.ui.api.CallstackFrameNode;
@@ -192,7 +193,7 @@ public class HudsonFailureDisplayer extends FailureDataDisplayerImpl {
         }
     }
 
-    void show(String lines, OutputWriter w) {
+    void show(@NullAllowed String lines, OutputWriter w) {
         if (lines == null) {
             return;
         }

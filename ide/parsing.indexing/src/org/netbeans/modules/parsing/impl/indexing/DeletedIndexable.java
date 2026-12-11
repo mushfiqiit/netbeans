@@ -23,6 +23,7 @@ import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.filesystems.FileObject;
 
 /**
@@ -49,6 +50,7 @@ public final class DeletedIndexable implements IndexableImpl, FileObjectProvider
         return relativePath;
     }
 
+    @CheckForNull
     @Override
     public URL getURL() {
         try {
@@ -74,6 +76,7 @@ public final class DeletedIndexable implements IndexableImpl, FileObjectProvider
         throw new UnsupportedOperationException("Mimetype related operations are not supported by DeletedIndexable"); //NOI18N
     }
 
+    @CheckForNull
     @Override
     public FileObject getFileObject() {
         return null;

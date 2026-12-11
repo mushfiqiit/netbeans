@@ -18,6 +18,8 @@
  */
 package org.netbeans.api.visual.action;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.widget.Widget;
 
 import java.awt.*;
@@ -30,15 +32,15 @@ import java.awt.*;
  */
 public final class ContiguousSelectEvent {
 
-    private final Widget previouslyChoosenWidget;
-    private final Point previouslyChoosenLocalLocation;
+    @NullAllowed private final Widget previouslyChoosenWidget;
+    @NullAllowed private final Point previouslyChoosenLocalLocation;
 
     private final Widget choosenWidget;
-    private final Point choosenLocalLocation;
+    @NullAllowed private final Point choosenLocalLocation;
 
     private final SelectionType selectionType;
 
-    private ContiguousSelectEvent (Widget previouslyChoosenWidget, Point previouslyChoosenLocalLocation, Widget choosenWidget, Point choosenLocalLocation, SelectionType selectionType) {
+    private ContiguousSelectEvent (@NullAllowed Widget previouslyChoosenWidget, @NullAllowed Point previouslyChoosenLocalLocation, Widget choosenWidget, @NullAllowed Point choosenLocalLocation, SelectionType selectionType) {
         this.previouslyChoosenWidget = previouslyChoosenWidget;
         this.previouslyChoosenLocalLocation = previouslyChoosenLocalLocation;
         this.choosenWidget = choosenWidget;
@@ -50,6 +52,7 @@ public final class ContiguousSelectEvent {
      * Returns a previously choosen widget.
      * @return the previously choosen widget
      */
+    @CheckForNull
     public Widget getPreviouslyChoosenWidget () {
         return previouslyChoosenWidget;
     }
@@ -58,6 +61,7 @@ public final class ContiguousSelectEvent {
      * Returns a local location of a previously choosen widget.
      * @return the local location of the previously choosen widget
      */
+    @CheckForNull
     public Point getPreviouslyChoosenLocalLocation () {
         return previouslyChoosenLocalLocation != null ? new Point (previouslyChoosenLocalLocation) : null;
     }
@@ -74,6 +78,7 @@ public final class ContiguousSelectEvent {
      * Returns a local location of a choosen widget.
      * @return the local location of the choosen widget
      */
+    @CheckForNull
     public Point getChoosenLocalLocation () {
         return choosenLocalLocation != null ?  new Point (choosenLocalLocation) : null;
     }
@@ -95,7 +100,7 @@ public final class ContiguousSelectEvent {
      * @param selectionType the selection type invoked by an user
      * @return the contiguous select event
      */
-    public static ContiguousSelectEvent create (Widget previousWidget, Point previousLocalLocation, Widget choosenWidget, Point choosenLocalLocation, SelectionType selectionType) {
+    public static ContiguousSelectEvent create (@NullAllowed Widget previousWidget, @NullAllowed Point previousLocalLocation, Widget choosenWidget, @NullAllowed Point choosenLocalLocation, SelectionType selectionType) {
         assert selectionType != null;
         return new ContiguousSelectEvent (previousWidget, previousLocalLocation, choosenWidget, choosenLocalLocation, selectionType);
     }

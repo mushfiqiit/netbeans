@@ -26,6 +26,7 @@ import java.util.Iterator;
 import java.util.List;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenHierarchy;
 import org.netbeans.api.lexer.TokenSequence;
@@ -330,7 +331,7 @@ public class ParameterInfoSupport {
         DefaultVisitor visitor = new DefaultVisitor() {
 
             @Override
-            public void scan(ASTNode node) {
+            public void scan(@NullAllowed ASTNode node) {
                 if (node != null) {
                     OffsetRange range = new OffsetRange(node.getStartOffset(), node.getEndOffset());
                     if (range.containsInclusive(caretOffset)) {

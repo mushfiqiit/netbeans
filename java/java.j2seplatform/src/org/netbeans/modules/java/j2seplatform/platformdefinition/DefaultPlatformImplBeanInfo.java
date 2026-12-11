@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.java.j2seplatform.platformdefinition;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.util.ImageUtilities;
 import org.openide.util.NbBundle;
 import org.openide.util.Utilities;
@@ -33,6 +34,7 @@ public class DefaultPlatformImplBeanInfo extends SimpleBeanInfo {
     public DefaultPlatformImplBeanInfo () {
     }
 
+    @CheckForNull
     public Image getIcon(int iconKind) {
         if ((iconKind == BeanInfo.ICON_COLOR_16x16) || (iconKind == BeanInfo.ICON_MONO_16x16)) {
             return ImageUtilities.loadImage("org/netbeans/modules/java/j2seplatform/resources/platform.gif"); // NOI18N

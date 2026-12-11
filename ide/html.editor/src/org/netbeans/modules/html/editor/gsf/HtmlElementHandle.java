@@ -22,6 +22,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.html.editor.lib.api.elements.Element;
 import org.netbeans.modules.html.editor.lib.api.elements.OpenTag;
 import org.netbeans.modules.html.editor.lib.api.elements.TreePath;
@@ -83,6 +84,7 @@ public class HtmlElementHandle implements ElementHandle {
         return name;
     }
 
+    @CheckForNull
     @Override
     public String getIn() {
         return null;
@@ -137,6 +139,7 @@ public class HtmlElementHandle implements ElementHandle {
         return elementPath;
     }
     
+    @CheckForNull
     public OpenTag resolve(ParserResult result) {
         if(!(result instanceof HtmlParserResult)) {
             return null;

@@ -18,6 +18,10 @@
  */
 package org.netbeans.libs.jstestdriver.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  *
  */
@@ -33,17 +37,17 @@ public interface TestListener {
 
             passed, failed, error, started
         }
-        private String result;
-        private String message;
-        private String stack;
-        private String log;
-        private String testCaseName;
-        private String testName;
+        @NullAllowed private String result;
+        @NullAllowed private String message;
+        @NullAllowed private String stack;
+        @NullAllowed private String log;
+        @NullAllowed private String testCaseName;
+        @NullAllowed private String testName;
         private long time;
         private BrowserInfo browserInfo;
 
-        public TestResult(BrowserInfo browser, String result, String message, String log,
-                          String testCaseName, String testName, long time, String stack) {
+        public TestResult(BrowserInfo browser, @NullAllowed String result, @NullAllowed String message, @NullAllowed String log,
+                          @NullAllowed String testCaseName, @NullAllowed String testName, long time, @NullAllowed String stack) {
             this.browserInfo = browser;
             this.result = result;
             this.message = message;
@@ -70,10 +74,12 @@ public interface TestListener {
             return log;
         }
 
+        @CheckForNull
         public String getTestCaseName() {
             return testCaseName;
         }
 
+        @CheckForNull
         public String getTestName() {
             return testName;
         }

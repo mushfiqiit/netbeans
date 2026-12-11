@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.visual.border;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.border.Border;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
@@ -32,7 +33,7 @@ public final class BevelBorder implements Border {
 
     private boolean raised;
     private Color color;
-    private ResourceTableListener listener = null;
+    @NullAllowed private ResourceTableListener listener = null;
 
     public BevelBorder (boolean raised, Color color) {
         this.raised = raised;

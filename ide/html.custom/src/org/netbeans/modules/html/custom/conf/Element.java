@@ -21,6 +21,8 @@ package org.netbeans.modules.html.custom.conf;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -30,11 +32,11 @@ public abstract class Element {
 
     private final String name, description, documentation, documentationURL;
     private final Collection<String> contextNames = new ArrayList<>();
-    private final Tag parent;
+    @NullAllowed private final Tag parent;
     private final boolean required;
 
     
-    public Element(String name, String description, String documentation, String documentationURL, Tag parent, boolean required, String... contexts) {
+    public Element(String name, @NullAllowed String description, @NullAllowed String documentation, @NullAllowed String documentationURL, @NullAllowed Tag parent, boolean required, String... contexts) {
         this.name = name;
         this.description = description;
         this.documentation = documentation;
@@ -65,6 +67,7 @@ public abstract class Element {
         return contextNames;
     }
 
+    @CheckForNull
     public Tag getParent() {
         return parent;
     }

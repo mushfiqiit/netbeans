@@ -23,6 +23,8 @@ import com.sun.jdi.ClassObjectReference;
 import com.sun.jdi.Field;
 import com.sun.jdi.ObjectReference;
 import com.sun.jdi.Value;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.jpda.ClassVariable;
 import org.netbeans.api.debugger.jpda.JPDAClassType;
 import org.netbeans.modules.debugger.jpda.JPDADebuggerImpl;
@@ -42,9 +44,9 @@ public class ClassFieldVariable extends ObjectFieldVariable implements ClassVari
     public ClassFieldVariable (
         JPDADebuggerImpl debugger,
         Field field,
-        String parentID,
-        String genericSignature,
-        ObjectReference objectReference
+        @NullAllowed String parentID,
+        @NullAllowed String genericSignature,
+        @NullAllowed ObjectReference objectReference
     ) {
         super (
             debugger,
@@ -61,8 +63,8 @@ public class ClassFieldVariable extends ObjectFieldVariable implements ClassVari
         //String className,
         Field field,
         String parentID,
-        String genericSignature,
-        ObjectReference objectReference
+        @NullAllowed String genericSignature,
+        @NullAllowed ObjectReference objectReference
     ) {
         super(debugger, value, field, parentID, genericSignature, objectReference);
     }
@@ -108,6 +110,7 @@ public class ClassFieldVariable extends ObjectFieldVariable implements ClassVari
     
     // other methods ...........................................................
 
+    @CheckForNull
     @Override
     public String toString () {
         try {

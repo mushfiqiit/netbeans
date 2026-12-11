@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.visual.layout;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.widget.Widget;
 import org.netbeans.api.visual.layout.Layout;
 
@@ -32,7 +34,7 @@ public final class CardLayout implements Layout {
     private static final Rectangle RECTANGLE_EMPTY = new Rectangle ();
 
     private Widget cardLayoutWidget;
-    private Widget activeChildWidget;
+    @NullAllowed private Widget activeChildWidget;
 
     public CardLayout (Widget cardLayoutWidget) {
         assert cardLayoutWidget != null;
@@ -40,6 +42,7 @@ public final class CardLayout implements Layout {
         cardLayoutWidget.setCheckClipping (true);
     }
 
+    @CheckForNull
     public Widget getActiveChildWidget () {
         return activeChildWidget;
     }

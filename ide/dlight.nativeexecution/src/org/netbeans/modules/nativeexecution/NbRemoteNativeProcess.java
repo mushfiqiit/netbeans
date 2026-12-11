@@ -20,6 +20,7 @@ package org.netbeans.modules.nativeexecution;
 
 import com.jcraft.jsch.JSchException;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Exceptions;
 
 /**
@@ -28,7 +29,7 @@ import org.openide.util.Exceptions;
  */
 public final class NbRemoteNativeProcess extends NbNativeProcess {
 
-    private JschSupport.ChannelStreams streams = null;
+    @NullAllowed private JschSupport.ChannelStreams streams = null;
 
     public NbRemoteNativeProcess(NativeProcessInfo info) {
         super(info);

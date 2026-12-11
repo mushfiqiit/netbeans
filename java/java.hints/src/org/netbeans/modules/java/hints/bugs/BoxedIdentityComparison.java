@@ -27,6 +27,7 @@ import java.util.Collections;
 import javax.lang.model.SourceVersion;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.TreeMaker;
 import org.netbeans.api.java.source.TreePathHandle;
 import org.netbeans.spi.editor.hints.ErrorDescription;
@@ -61,6 +62,7 @@ import static org.netbeans.modules.java.hints.bugs.Bundle.*;
 )
 public class BoxedIdentityComparison {
     
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(value = "$x == $y", constraints = @ConstraintVariableType(variable = "$x", type = "java.lang.Integer")),
         @TriggerPattern(value = "$x == $y", constraints = @ConstraintVariableType(variable = "$x", type = "java.lang.Byte")),

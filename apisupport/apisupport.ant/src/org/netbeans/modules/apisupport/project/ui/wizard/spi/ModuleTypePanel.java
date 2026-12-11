@@ -21,6 +21,8 @@ package org.netbeans.modules.apisupport.project.ui.wizard.spi;
 import java.beans.PropertyChangeEvent;
 import java.io.File;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.ui.wizard.TypeChooserPanelImpl;
 import org.netbeans.modules.apisupport.project.universe.NbPlatform;
 import org.openide.WizardDescriptor;
@@ -196,6 +198,7 @@ public class ModuleTypePanel{
      * @param wizard Wizard descriptor 
      * @return suite root directory
      */
+    @CheckForNull
     public static String getSuiteRoot(WizardDescriptor wizard){
         Object value = wizard.getProperty(SUITE_ROOT);
         return extractString(value, null);
@@ -207,6 +210,7 @@ public class ModuleTypePanel{
      * @param wizard Wizard descriptor 
      * @return platform id
      */
+    @CheckForNull
     public static String getActivePlatformId(WizardDescriptor wizard){
         Object value = wizard.getProperty(ACTIVE_PLATFORM_ID);
         return extractString(value, null);
@@ -227,7 +231,8 @@ public class ModuleTypePanel{
         return defaultValue;
     }
     
-    private static String extractString(Object value, String defaultValue){
+    @CheckForNull
+    private static String extractString(Object value, @NullAllowed String defaultValue){
         if (value instanceof String){
             return (String)value;
         }

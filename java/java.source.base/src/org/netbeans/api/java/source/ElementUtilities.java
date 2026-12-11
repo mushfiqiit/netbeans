@@ -158,13 +158,14 @@ public final class ElementUtilities {
      * 
      * The outermost TypeElement which indirectly encloses this element.
      */
-    public TypeElement outermostTypeElement(Element element) {
+    public TypeElement outermostTypeElement(@NullAllowed Element element) {
         return delegate.outermostTypeElement(element);
     }
     
     /**
      * Returns the implementation of a method in class origin; null if none exists.
      */
+    @CheckForNull
     public Element getImplementationOf(ExecutableElement method, TypeElement origin) {
         return delegate.getImplementationOf(method, origin);
     }
@@ -203,7 +204,7 @@ public final class ElementUtilities {
      * @return the binary name, see Java Language Specification 13.1
      * @throws IllegalArgumentException when the element is not a javac element
      */
-    public static String getBinaryName (TypeElement element) throws IllegalArgumentException {
+    public static String getBinaryName (@NullAllowed TypeElement element) throws IllegalArgumentException {
         if (element instanceof Symbol.TypeSymbol) {
             return ((Symbol.TypeSymbol)element).flatName().toString();
         }
@@ -222,7 +223,7 @@ public final class ElementUtilities {
      * @return all members in the type
      * @see Elements#getAllMembers
      */
-    public Iterable<? extends Element> getMembers(TypeMirror type, ElementAcceptor acceptor) {
+    public Iterable<? extends Element> getMembers(TypeMirror type, @NullAllowed ElementAcceptor acceptor) {
         List<Element> membersList = new ArrayList<>();
         Map<String, List<Element>> membersMap = new HashMap<>();
         if (type != null) {
@@ -395,7 +396,7 @@ public final class ElementUtilities {
      * @param list is used to collect elements in encounter order
      * @param map is only used for fast isHidden() checks later
      */
-    private static <E extends Element> void addIfNotHidden(E element, List<E> list, Map<String, List<E>> map, Elements elements, Types types) {
+    private static <E extends Element> void addIfNotHidden(E element, @NullAllowed List<E> list, Map<String, List<E>> map, Elements elements, Types types) {
         String name = element.getSimpleName().toString();
         List<E> namedMembers = map.get(name);
         if (namedMembers != null) {
@@ -525,7 +526,7 @@ public final class ElementUtilities {
         return membersList;
     }
 
-    private static final Object ORDINARY_SCOPE_TYPE;
+    @NullAllowed private static final Object ORDINARY_SCOPE_TYPE;
     private static final Logger LOG = Logger.getLogger(ElementUtilities.class.getName());
 
     static {
@@ -587,7 +588,7 @@ public final class ElementUtilities {
      *
      * @since 0.136
      */
-    public CharSequence getElementName(Element el, boolean fqn) {
+    public CharSequence getElementName(@NullAllowed Element el, boolean fqn) {
         if (el == null || el.asType().getKind() == TypeKind.NONE) {
             return ""; //NOI18N
         }
@@ -673,6 +674,7 @@ public final class ElementUtilities {
      * Returns the parent method which the specified method overrides, or null
      * if the method does not override a parent class method.
      */
+    @CheckForNull
     public ExecutableElement getOverriddenMethod(ExecutableElement method) {
         return delegate.getOverriddenMethod(method);
     }        
@@ -1234,6 +1236,7 @@ public final class ElementUtilities {
         return undef;
     }
     
+    @CheckForNull
     private DeclaredType findCommonSubtype(DeclaredType type1, DeclaredType type2, Env<AttrContext> env) {
         List<DeclaredType> subtypes1 = getSubtypes(type1, env);
         List<DeclaredType> subtypes2 = getSubtypes(type2, env);
@@ -1250,6 +1253,7 @@ public final class ElementUtilities {
         return null;
     }
     
+    @CheckForNull
     private List<DeclaredType> getSubtypes(DeclaredType baseType, Env<AttrContext> env) {
         LinkedList<DeclaredType> subtypes = new LinkedList<>();
         HashSet<TypeElement> elems = new HashSet<>();

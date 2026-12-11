@@ -22,6 +22,7 @@ import com.sun.jna.Library;
 import com.sun.jna.Native;
 import com.sun.jna.Pointer;
 import com.sun.jna.Structure;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 public interface Glib extends Library {
 
@@ -34,6 +35,6 @@ public interface Glib extends Library {
 
         public int domain;
         public int code;
-        public String message;
+        @NullAllowed public String message;
     }
 }

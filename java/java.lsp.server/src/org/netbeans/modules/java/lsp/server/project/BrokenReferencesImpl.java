@@ -23,6 +23,7 @@ import java.util.WeakHashMap;
 import java.util.concurrent.CompletableFuture;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.spi.project.ui.ProjectProblemsImplementation;
@@ -152,6 +153,7 @@ public class BrokenReferencesImpl implements ProjectProblemsImplementation, Proj
     }
     
     /* tests only */
+    @CheckForNull
     ProjectAlertPresenter getPresenter(Project p) {
         synchronized (this) {
             return presenters.get(p);

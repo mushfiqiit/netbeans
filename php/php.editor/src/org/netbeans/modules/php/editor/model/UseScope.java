@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.php.editor.model;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.editor.api.AliasedName;
 
 /**
@@ -42,7 +43,9 @@ public interface UseScope extends Scope {
         }
 
     }
+    @CheckForNull
     AliasedName getAliasedName();
+    @CheckForNull
     UseAliasElement getAliasElement();
     Type getType();
     boolean isPartOfGroupUse();

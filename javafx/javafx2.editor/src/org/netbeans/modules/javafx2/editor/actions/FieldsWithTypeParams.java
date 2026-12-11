@@ -20,6 +20,7 @@ package org.netbeans.modules.javafx2.editor.actions;
 
 import java.util.HashMap;
 import java.util.Map;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 public class FieldsWithTypeParams {
 
@@ -39,5 +40,5 @@ public class FieldsWithTypeParams {
 
     }
 
-    private NestedTypeParam<?, ?, Map<?, ?>> field;
+    @NullAllowed private NestedTypeParam<?, ?, Map<?, ?>> field;
 }

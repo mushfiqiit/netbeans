@@ -23,6 +23,7 @@ import javax.swing.event.ChangeListener;
 import javax.swing.text.Document;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.api.Source;
 import org.netbeans.modules.parsing.impl.ParserEventForward;
 import org.netbeans.modules.parsing.impl.SourceAccessor;
@@ -58,8 +59,8 @@ public abstract class SourceEnvironment {
     private static int immediateReparseDelay = IMMEDIATE_REPARSE_DELAY;
 
     private final SourceControl sourceControl;
-    private FileChangeListener fileChangeListener;
-    private ChangeListener parserListener;
+    @NullAllowed private FileChangeListener fileChangeListener;
+    @NullAllowed private ChangeListener parserListener;
 
     /**
      * Initialized a new SourceEnvironment.

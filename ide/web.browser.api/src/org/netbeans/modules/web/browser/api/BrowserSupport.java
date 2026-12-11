@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.web.browser.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.common.api.DependentFileQuery;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
@@ -43,16 +45,16 @@ import org.openide.util.lookup.Lookups;
  */
 public final class BrowserSupport {
     
-    private WebBrowserPane pane;
+    @NullAllowed private WebBrowserPane pane;
     
-    private URL currentURL;
+    @NullAllowed private URL currentURL;
     private WebBrowser browser;
-    private PropertyChangeListener listener;
+    @NullAllowed private PropertyChangeListener listener;
     private FileObject file;
 
     private static BrowserSupport INSTANCE = create();
     
-    private static BrowserSupport INSTANCE_EMBEDDED;
+    @NullAllowed private static BrowserSupport INSTANCE_EMBEDDED;
     
     /**
      * Returns instance of BrowserSupport which shares WebBrowserPane
@@ -87,10 +89,11 @@ public final class BrowserSupport {
     /**
      * Creates a new instance of BrowserSupport for given browser.
      */
-    public static BrowserSupport create(WebBrowser browser) {
+    public static BrowserSupport create(@NullAllowed WebBrowser browser) {
         return new BrowserSupport(browser);
     }
     
+    @CheckForNull
     public static BrowserSupport getDefaultEmbedded() {
         if (INSTANCE_EMBEDDED == null) {
             WebBrowser browser = WebBrowsers.getInstance().getEmbedded();
@@ -109,7 +112,7 @@ public final class BrowserSupport {
         this(null);
     }
     
-    private BrowserSupport(WebBrowser browser) {
+    private BrowserSupport(@NullAllowed WebBrowser browser) {
         this.browser = browser;
     }
     
@@ -241,6 +244,7 @@ public final class BrowserSupport {
      * any change in this FileObject should be reflected in browser and URL
      * should be refreshed in browser.
      */
+    @CheckForNull
     public URL getBrowserURL(FileObject fo, boolean checkDependentFiles) {
         Project project = FileOwnerQuery.getOwner(fo);
         if (file == null || currentURL == null) {

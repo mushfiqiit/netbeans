@@ -27,6 +27,7 @@ import javax.lang.model.element.*;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.ElementFilter;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.source.*;
 import org.netbeans.api.java.source.ClasspathInfo.PathKind;
@@ -80,6 +81,7 @@ public class MoveMembersRefactoringPlugin extends JavaRefactoringPlugin {
         this.properties = moveRefactoring.getContext().lookup(JavaMoveMembersProperties.class);
     }
 
+    @CheckForNull
     @Override
     protected JavaSource getJavaSource(Phase p) {
         TreePathHandle source;
@@ -117,6 +119,7 @@ public class MoveMembersRefactoringPlugin extends JavaRefactoringPlugin {
         return cpInfo;
     }
 
+    @CheckForNull
     @Override
     protected Problem preCheck(CompilationController info) throws IOException {
         info.toPhase(JavaSource.Phase.RESOLVED);
@@ -145,6 +148,7 @@ public class MoveMembersRefactoringPlugin extends JavaRefactoringPlugin {
         return preCheckProblem;
     }
 
+    @CheckForNull
     @Override
     protected Problem checkParameters(CompilationController javac) throws IOException {
         javac.toPhase(JavaSource.Phase.RESOLVED);
@@ -155,6 +159,7 @@ public class MoveMembersRefactoringPlugin extends JavaRefactoringPlugin {
         return null;
     }
 
+    @CheckForNull
     @Override
     protected Problem fastCheckParameters(CompilationController javac) throws IOException {
         javac.toPhase(JavaSource.Phase.RESOLVED);
@@ -318,6 +323,7 @@ public class MoveMembersRefactoringPlugin extends JavaRefactoringPlugin {
         return set;
     }
 
+    @CheckForNull
     @Override
     public Problem prepare(RefactoringElementsBag refactoringElements) {
         fireProgressListenerStart(AbstractRefactoring.PREPARE, -1);
@@ -334,6 +340,7 @@ public class MoveMembersRefactoringPlugin extends JavaRefactoringPlugin {
         return prob != null ? prob : JavaPluginUtils.chainProblems(transformer.getProblem(), p);
     }
 
+    @CheckForNull
     @SuppressWarnings("CollectionContainsUrl")
     private Problem checkProjectDeps(FileObject sourceFile, FileObject targetFile) {
         Set<FileObject> sourceRoots = new HashSet<FileObject>();
@@ -373,6 +380,7 @@ public class MoveMembersRefactoringPlugin extends JavaRefactoringPlugin {
         return null;
     }
 
+    @CheckForNull
     private Problem compareMethodSignatures(ExecutableElement method, ExecutableElement exMethod, Element targetElement, CompilationInfo javac) {
         Problem p = null;
         if (!exMethod.equals(method)) {

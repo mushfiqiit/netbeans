@@ -34,6 +34,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.gototest.TestOppositesLocator;
 import org.netbeans.api.gototest.TestOppositesLocator.Location;
 import org.netbeans.api.gototest.TestOppositesLocator.LocatorResult;
@@ -193,6 +194,7 @@ public class GotoOppositeAction extends CallableSystemAction {
         }
     }
     
+    @CheckForNull
     private FileObject getApplicableFileObject(int[] caretPosHolder) {
         if (!EventQueue.isDispatchThread()) {
             // Unsafe to ask for an editor pane from a random thread.

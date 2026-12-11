@@ -28,6 +28,7 @@ import java.io.InputStream;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.concurrent.ExecutionException;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 import org.netbeans.modules.nativeexecution.api.HostInfo;
 import org.netbeans.modules.nativeexecution.api.HostInfo.OSFamily;
@@ -123,6 +124,7 @@ import org.netbeans.modules.nativeexecution.api.util.ProcessUtils.ExitStatus;
         return Result.DIFFERS;
     }
 
+    @CheckForNull
     private String getLocalChecksum(File file) throws NoSuchAlgorithmException, FileNotFoundException, IOException {
         if (file != null && file.exists()) {
             MessageDigest md5 = MessageDigest.getInstance("MD5"); // NOI18N

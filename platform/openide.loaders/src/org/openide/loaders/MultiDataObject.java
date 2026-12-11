@@ -29,6 +29,8 @@ import java.util.logging.*;
 import javax.swing.event.*;
 import org.netbeans.api.actions.Editable;
 import org.netbeans.api.actions.Openable;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.templates.FileBuilder;
 import org.openide.cookies.CloseCookie;
 import org.openide.cookies.EditorCookie;
@@ -59,13 +61,13 @@ public class MultiDataObject extends DataObject {
     private static final RequestProcessor firingProcessor =
 		new RequestProcessor( "MDO PropertyChange processor");
     /** map of changes to be delivered later */
-    private Map<String,PropertyChangeEvent> later;
+    @NullAllowed private Map<String,PropertyChangeEvent> later;
     
     /** A RequestProceccor used for waiting for finishing refresh */
     private static final RequestProcessor delayProcessor =
 		new RequestProcessor( "MDO Firing delayer");
     /** a task waiting for the FolderList task to finish scanning of the folder */
-    private RequestProcessor.Task delayedPropFilesTask;
+    @NullAllowed private RequestProcessor.Task delayedPropFilesTask;
     /** lock used in firePropFilesAfterFinishing */
     private static final Object delayedPropFilesLock = new Object();
     /** logging of operations in multidataobject */
@@ -75,10 +77,10 @@ public class MultiDataObject extends DataObject {
     private Entry primary;
 
     /** Map of secondary entries and its files. (FileObject, Entry) */
-    private HashMap<FileObject,Entry> secondary;
+    @NullAllowed private HashMap<FileObject,Entry> secondary;
 
     /** array of cookies for this object */
-    private CookieSet cookieSet;
+    @NullAllowed private CookieSet cookieSet;
 
     /** flag when to call checkFiles(this) */
     boolean checked = false;
@@ -255,6 +257,7 @@ public class MultiDataObject extends DataObject {
     /** Finds FolderList object for the primary file's parent folder
      * @return FolderList object or <code>null</code>
      */
+    @CheckForNull
     private FolderList getFolderList() {
         FileObject parent = primary.file.getParent();
         if (parent != null) {
@@ -371,6 +374,7 @@ public class MultiDataObject extends DataObject {
     * @return the entry associated with the file object, or <code>null</code> if there is no
     *    such entry
     */
+    @CheckForNull
     public final Entry findSecondaryEntry (FileObject fo) {
         Entry e;
         synchronized ( synchObjectSecondary() ) {
@@ -678,6 +682,7 @@ public class MultiDataObject extends DataObject {
      * @return Map of template attributes from this data object, or null if this
      * data object does not represent a template.
      */
+    @CheckForNull
     private Map<String, Object> getTemplateAttrs() {
         if (isTemplate()) {
             Map<String, Object> map = new HashMap<String, Object>();
@@ -714,7 +719,7 @@ public class MultiDataObject extends DataObject {
      * @see #getTemplateAttrs()
      * @throws IOException
      */
-    private void setTemplateAttrs(Map<String, Object> attrs)
+    private void setTemplateAttrs(@NullAllowed Map<String, Object> attrs)
             throws IOException {
         if (attrs != null && isTemplate()) {
             FileObject fo = getPrimaryFile();
@@ -949,6 +954,7 @@ public class MultiDataObject extends DataObject {
         return getCookieSet(true);
     }
 
+    @CheckForNull
     final CookieSet getCookieSet(boolean create) {
         synchronized (cookieSetLock) {
             if (cookieSet != null) return cookieSet;
@@ -1041,7 +1047,7 @@ public class MultiDataObject extends DataObject {
     /** Fires property change but in event thread.
     */
     private void firePropertyChangeLater (
-        final String name, final Object oldV, final Object newV
+        final String name, @NullAllowed final Object oldV, final Object newV
     ) {
         synchronized (firingProcessor) {
             if (later == null) {
@@ -1103,7 +1109,7 @@ public class MultiDataObject extends DataObject {
         checked = true;
     }
 
-    private ChangeAndBefore chLis;
+    @NullAllowed private ChangeAndBefore chLis;
 
     final ChangeAndBefore getChangeListener() {
         if (chLis == null) {
@@ -1252,7 +1258,7 @@ public class MultiDataObject extends DataObject {
         /** This factory is used for creating new clones of the holding lock for internal
         * use of this DataObject. It factory is null it means that the file entry is not
         */
-        private transient WeakReference<FileLock> lock;
+        @NullAllowed private transient WeakReference<FileLock> lock;
 
         @SuppressWarnings("deprecation")
         protected Entry (FileObject file) {
@@ -1343,6 +1349,7 @@ public class MultiDataObject extends DataObject {
         * @return the moved <code>FileObject</code> or <code>null</code> if it has been deleted
         * @exception IOException when the operation fails
         */
+        @CheckForNull
         public abstract FileObject move (FileObject f, String suffix) throws IOException;
 
         /** Called when the entry is to be deleted.
@@ -1490,7 +1497,7 @@ public class MultiDataObject extends DataObject {
         /** file object of the entry */
         private FileObject file;
         /** entry to be used during read */
-        private transient Entry entry;
+        @NullAllowed private transient Entry entry;
 
         public EntryReplace (FileObject fo) {
             file = fo;
@@ -1521,6 +1528,7 @@ public class MultiDataObject extends DataObject {
             }
         }
 
+        @CheckForNull
         public Object readResolve () {
             return entry;
         }

@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.php.dbgp.packets;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.dbgp.DebugSession;
 import org.w3c.dom.Node;
 
@@ -33,18 +35,20 @@ public class StatusResponse extends DbgpResponse {
         super(node);
     }
 
+    @CheckForNull
     public Status getStatus() {
         String status = getAttribute(getNode(), STATUS);
         return Status.forString(status);
     }
 
+    @CheckForNull
     public Reason getReason() {
         String reason = getAttribute(getNode(), REASON);
         return Reason.forString(reason);
     }
 
     @Override
-    public void process(DebugSession dbgSession, DbgpCommand command) {
+    public void process(DebugSession dbgSession, @NullAllowed DbgpCommand command) {
         Status status = getStatus();
         Reason reason = getReason();
         if (status != null && reason != null) {

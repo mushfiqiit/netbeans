@@ -21,6 +21,7 @@ package org.netbeans.modules.hudson.impl;
 
 import java.util.Collection;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.hudson.api.HudsonChangeListener;
 import org.netbeans.modules.hudson.api.HudsonFolder;
 import org.netbeans.modules.hudson.api.HudsonInstance;
@@ -35,7 +36,7 @@ public class HudsonFolderImpl implements HudsonFolder, OpenableInBrowser, Hudson
     private final ChangeSupport cs = new ChangeSupport(this);
     private final HudsonInstanceImpl instance;
     private final String name, url;
-    private BuilderConnector.InstanceData children;
+    @NullAllowed private BuilderConnector.InstanceData children;
     private Collection<HudsonJob> jobs;
     private Collection<HudsonFolder> folders;
 

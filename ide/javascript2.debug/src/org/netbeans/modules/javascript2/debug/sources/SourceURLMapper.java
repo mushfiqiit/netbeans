@@ -33,6 +33,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileStateInvalidException;
 import org.openide.filesystems.FileSystem;
@@ -50,6 +51,7 @@ public final class SourceURLMapper extends URLMapper {
     
     private static final Map<Long,Reference<FileSystem>> filesystems = new HashMap<>(); // i.e. a sparse array by id
     
+    @CheckForNull
     public @Override URL getURL(FileObject fo, int type) {
         if (type != URLMapper.INTERNAL) {
             return null;
@@ -87,6 +89,7 @@ public final class SourceURLMapper extends URLMapper {
     }
     
     private static final Pattern HOST = Pattern.compile("fs(\\d+)"); // NOI18N
+    @CheckForNull
     static FileObject find(URL url) {
         if (!SourceFilesCache.URL_PROTOCOL.equals(url.getProtocol())) {
             return null;

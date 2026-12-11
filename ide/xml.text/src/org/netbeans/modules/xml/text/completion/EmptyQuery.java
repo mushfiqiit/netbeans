@@ -21,6 +21,7 @@ package org.netbeans.modules.xml.text.completion;
 
 import java.util.Enumeration;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.w3c.dom.*;
 
 import org.netbeans.modules.xml.api.model.*;
@@ -63,10 +64,12 @@ public class EmptyQuery implements GrammarQuery {
         return false;
     }
     
+    @CheckForNull
     public GrammarResult queryDefault(HintContext virtualNodeCtx) {
         return null;
     }
     
+    @CheckForNull
     public java.awt.Component getCustomizer(HintContext ctx) {
         return null;
     }
@@ -75,6 +78,7 @@ public class EmptyQuery implements GrammarQuery {
         return false;
     }
 
+    @CheckForNull
     public org.openide.nodes.Node.Property[] getProperties(HintContext ctx) {
         return null;
     }

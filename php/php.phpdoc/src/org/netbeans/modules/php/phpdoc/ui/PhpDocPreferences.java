@@ -46,6 +46,7 @@ public final class PhpDocPreferences {
         getPreferences(phpModule).putBoolean(PHPDOC_ENABLED, enabled);
     }
 
+    @CheckForNull
     public static String getPhpDocTarget(PhpModule phpModule, boolean showPanel) {
         Preferences preferences = getPreferences(phpModule);
         String phpDocTarget = preferences.get(PHPDOC_TARGET, null);

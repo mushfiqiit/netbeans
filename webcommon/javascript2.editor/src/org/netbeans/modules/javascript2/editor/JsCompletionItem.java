@@ -32,6 +32,7 @@ import java.util.Map;
 import java.util.Set;
 import javax.swing.ImageIcon;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenSequence;
 import org.netbeans.modules.csl.api.CodeCompletionContext;
@@ -138,6 +139,7 @@ public class JsCompletionItem implements CompletionProposal {
         }
     }
 
+    @CheckForNull
     @Messages("JsCompletionItem.lbl.js.platform=JS Platform")
     @Override
     public String getRhsHtml(HtmlFormatter formatter) {
@@ -173,6 +175,7 @@ public class JsCompletionItem implements CompletionProposal {
         return element.getKind();
     }
 
+    @CheckForNull
     @Override
     public ImageIcon getIcon() {
         return null;
@@ -220,6 +223,7 @@ public class JsCompletionItem implements CompletionProposal {
         return order;
     }
 
+    @CheckForNull
     @Override
     public String getCustomInsertTemplate() {
         return null;
@@ -243,16 +247,16 @@ public class JsCompletionItem implements CompletionProposal {
         public JsParserResult result;
         public ParserResult info;
         public String prefix;
-        public CompletionContext completionContext;
+        @NullAllowed public CompletionContext completionContext;
         public boolean addHtmlTagAttributes;
         public CancelSupport cancelSupport;
         public Collection<String> fqnTypes = new LinkedHashSet<>();
     }
 
-    private static ImageIcon priviligedIcon = null;
-    private static ImageIcon publicGenerator = null;
-    private static ImageIcon privateGenerator = null;
-    private static ImageIcon priviligedGenerator = null;
+    @NullAllowed private static ImageIcon priviligedIcon = null;
+    @NullAllowed private static ImageIcon publicGenerator = null;
+    @NullAllowed private static ImageIcon privateGenerator = null;
+    @NullAllowed private static ImageIcon priviligedGenerator = null;
 
     public static class JsFunctionCompletionItem extends JsCompletionItem {
 
@@ -333,6 +337,7 @@ public class JsCompletionItem implements CompletionProposal {
             return template.toString();
         }
 
+        @CheckForNull
         @Override
         public ImageIcon getIcon() {
             if (getModifiers().contains(Modifier.PROTECTED)) {
@@ -403,6 +408,7 @@ public class JsCompletionItem implements CompletionProposal {
             super(element, request, resolvedReturnTypes, parametersTypes);
         }
 
+        @CheckForNull
         @Override
         public ImageIcon getIcon() {
             if (getModifiers().contains(Modifier.PUBLIC)) {
@@ -427,7 +433,7 @@ public class JsCompletionItem implements CompletionProposal {
     }
 
     public static class JsCallbackCompletionItem extends JsCompletionItem {
-        private static ImageIcon callbackIcon = null;
+        @NullAllowed private static ImageIcon callbackIcon = null;
         private final IndexedElement.FunctionIndexedElement function;
 
         public JsCallbackCompletionItem(IndexedElement.FunctionIndexedElement element, CompletionRequest request) {
@@ -528,7 +534,7 @@ public class JsCompletionItem implements CompletionProposal {
 
     static class KeywordItem extends JsCompletionItem {
 
-        private static  ImageIcon keywordIcon = null;
+        @NullAllowed private static  ImageIcon keywordIcon = null;
 
         private final String keyword;
 
@@ -558,6 +564,7 @@ public class JsCompletionItem implements CompletionProposal {
             return ElementKind.KEYWORD;
         }
 
+        @CheckForNull
         @Override
         public String getRhsHtml(HtmlFormatter formatter) {
             JsVersion since = description.getVersion();
@@ -661,6 +668,7 @@ public class JsCompletionItem implements CompletionProposal {
             return formatter.getText();
         }
 
+        @CheckForNull
         @Override
         public String getCustomInsertTemplate() {
             if (request.completionContext == CompletionContext.OBJECT_PROPERTY_NAME) {
@@ -851,6 +859,7 @@ public class JsCompletionItem implements CompletionProposal {
         }
 
 
+        @CheckForNull
         @Override
         public FileObject getFileObject() {
             return null;

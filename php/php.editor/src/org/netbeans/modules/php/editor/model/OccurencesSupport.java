@@ -20,6 +20,7 @@
 package org.netbeans.modules.php.editor.model;
 
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.editor.model.impl.ModelVisitor;
 
 /**
@@ -28,8 +29,8 @@ import org.netbeans.modules.php.editor.model.impl.ModelVisitor;
  */
 public final class OccurencesSupport {
     private ModelVisitor modelVisitor;
-    private Occurence occurence;
-    private CodeMarker codeMarker;
+    @NullAllowed private Occurence occurence;
+    @NullAllowed private CodeMarker codeMarker;
     int offset;
 
     OccurencesSupport(ModelVisitor modelVisitor, int offset) {

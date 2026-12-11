@@ -23,6 +23,7 @@ import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import java.util.Set;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.editor.document.EditorMimeTypesImplementation;
 import org.openide.util.Lookup;
 import org.openide.util.Parameters;
@@ -41,7 +42,7 @@ public final class EditorMimeTypes {
     public static final String PROP_SUPPORTED_MIME_TYPES = "supportedMimeTypes";    //NOI18N
 
     //@GuardedBy("EditorMimeTypes.class")
-    private static EditorMimeTypes instance;
+    @NullAllowed private static EditorMimeTypes instance;
 
     private final EditorMimeTypesImplementation impl;
     private final PropertyChangeSupport listeners;

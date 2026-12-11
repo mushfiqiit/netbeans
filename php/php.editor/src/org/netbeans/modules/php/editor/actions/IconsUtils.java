@@ -20,6 +20,7 @@ package org.netbeans.modules.php.editor.actions;
 
 import java.util.Collection;
 import javax.swing.ImageIcon;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.Modifier;
 import org.netbeans.modules.php.editor.api.PhpElementKind;
 import org.openide.util.ImageUtilities;
@@ -39,7 +40,7 @@ public final class IconsUtils {
     private IconsUtils() {
     }
 
-    public static ImageIcon getElementIcon(PhpElementKind elementKind, Collection<Modifier> modifiers) {
+    public static ImageIcon getElementIcon(PhpElementKind elementKind, @NullAllowed Collection<Modifier> modifiers) {
         return switch (elementKind) {
             case CLASS -> loadClassIcon();
             case IFACE -> loadInterfaceIcon();

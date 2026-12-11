@@ -20,7 +20,9 @@ package org.netbeans.modules.html.angular.model;
 
 import java.util.HashMap;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.html.angular.AngularDoc;
 import org.netbeans.modules.html.editor.lib.api.elements.Attribute;
 import static org.netbeans.modules.html.angular.model.DirectiveType.*;
@@ -145,7 +147,8 @@ public enum Directive {
      * 
      * @param attributeName
      */
-    public static Directive getDirective(String attributeName) {
+    @CheckForNull
+    public static Directive getDirective(@NullAllowed String attributeName) {
         return NAMES2DIRECTIVES.get(attributeName);
     }
     

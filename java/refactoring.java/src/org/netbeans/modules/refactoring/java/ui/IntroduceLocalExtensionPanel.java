@@ -30,6 +30,8 @@ import javax.swing.*;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.java.source.CancellableTask;
 import org.netbeans.api.java.source.CompilationController;
@@ -62,7 +64,7 @@ public class IntroduceLocalExtensionPanel extends javax.swing.JPanel implements 
     private final Icon icon;
     private final String startPackage;
     private Project project;
-    private SourceGroup[] groups;
+    @NullAllowed private SourceGroup[] groups;
     private final TreePathHandle tph;
     private String newName;
     private boolean initialized = false;
@@ -97,6 +99,7 @@ public class IntroduceLocalExtensionPanel extends javax.swing.JPanel implements 
         return packageName;
     }
     
+    @CheckForNull
     public FileObject getRootFolder() {
         SourceGroup sourceGroup = (SourceGroup) rootComboBox.getSelectedItem();
         return sourceGroup != null ? sourceGroup.getRootFolder() : null;

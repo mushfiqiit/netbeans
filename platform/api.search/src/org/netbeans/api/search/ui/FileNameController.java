@@ -32,6 +32,7 @@ import javax.swing.JComboBox;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.search.RegexpUtil;
 import org.netbeans.api.search.SearchScopeOptions;
 import org.netbeans.modules.search.FindDialogMemory;
@@ -166,8 +167,8 @@ public final class FileNameController extends ComponentController<JComboBox> {
 
         private final JTextComponent txtComp;
         private final Document doc;
-        private Color foregroundColor;
-        private String infoText;
+        @NullAllowed private Color foregroundColor;
+        @NullAllowed private String infoText;
         private boolean infoDisplayed;
         private final Logger watcherLogger =
                 Logger.getLogger(this.getClass().getName());

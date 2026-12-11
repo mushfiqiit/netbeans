@@ -39,6 +39,7 @@ import javax.lang.model.type.TypeMirror;
 import javax.lang.model.type.TypeVariable;
 import javax.lang.model.type.WildcardType;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.java.source.ui.ElementIcons;
@@ -161,7 +162,7 @@ public class ElementNode extends AbstractNode {
             return new Description("<root>", null, null, subs, null, false, false); // NOI18N
         }
         
-        public static Description create(CompilationInfo info, Element element, List<Description> subs, boolean isSelectable, boolean isSelected ) {
+        public static Description create(CompilationInfo info, Element element, @NullAllowed List<Description> subs, boolean isSelectable, boolean isSelected ) {
             boolean deprecated = info.getElements().isDeprecated(element);
             String htmlHeader = null;
             switch (element.getKind()) {
@@ -191,7 +192,7 @@ public class ElementNode extends AbstractNode {
         }
 
         private Description(String name, ElementHandle<? extends Element> elementHandle,
-                Set<Modifier> modifiers, List<Description> subs, String htmlHeader,
+                Set<Modifier> modifiers, @NullAllowed List<Description> subs, String htmlHeader,
                 boolean isSelectable, boolean isSelected ) {
             this.name = name;
             this.elementHandle = elementHandle;

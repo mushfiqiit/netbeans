@@ -24,6 +24,7 @@ import java.beans.PropertyChangeSupport;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.UiUtils;
 import org.netbeans.modules.php.api.validation.ValidationResult;
 import org.netbeans.modules.php.nette.tester.options.TesterOptions;
@@ -47,7 +48,7 @@ public class TesterOptionsPanelController extends OptionsPanelController impleme
     private final PropertyChangeSupport propertyChangeSupport = new PropertyChangeSupport(this);
 
     // @GuardedBy("EDT")
-    private TesterOptionsPanel testerOptionsPanel = null;
+    @NullAllowed private TesterOptionsPanel testerOptionsPanel = null;
     private volatile boolean changed = false;
     private boolean firstOpening = true;
 

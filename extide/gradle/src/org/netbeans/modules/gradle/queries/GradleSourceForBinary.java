@@ -25,6 +25,7 @@ import java.net.URL;
 import java.util.HashMap;
 import java.util.Map;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.queries.SourceForBinaryQuery;
 import org.netbeans.modules.gradle.api.execute.GradleDistributionManager;
 import org.netbeans.modules.gradle.spi.GradleSettings;
@@ -53,6 +54,7 @@ public class GradleSourceForBinary implements SourceForBinaryQueryImplementation
     public GradleSourceForBinary() {
     }
 
+    @CheckForNull
     @Override
     public Result findSourceRoots2(URL binaryRoot) {
         Res ret = cache.get(binaryRoot);
@@ -88,6 +90,7 @@ public class GradleSourceForBinary implements SourceForBinaryQueryImplementation
         return ret;
     }
 
+    @CheckForNull
     @Override
     public SourceForBinaryQuery.Result findSourceRoots(URL binaryRoot) {
         return findSourceRoots2(binaryRoot);

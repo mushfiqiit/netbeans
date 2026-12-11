@@ -23,6 +23,7 @@ import com.sun.source.tree.IdentifierTree;
 import com.sun.source.tree.MethodTree;
 import com.sun.source.tree.Tree;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.editor.hints.ErrorDescription;
 import org.netbeans.spi.java.hints.ConstraintVariableType;
 import org.netbeans.spi.java.hints.ErrorDescriptionFactory;
@@ -40,6 +41,7 @@ import org.openide.util.NbBundle;
 @Hint(displayName = "#DN_org.netbeans.modules.java.hints.finalize.CallFinalize", description = "#DESC_org.netbeans.modules.java.hints.finalize.CallFinalize", category="finalization",suppressWarnings={"FinalizeCalledExplicitly"}, options=Options.QUERY)    //NOI18N
 public class CallFinalize {
 
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(value="$ins.finalize()",    //NOI18N
             constraints={

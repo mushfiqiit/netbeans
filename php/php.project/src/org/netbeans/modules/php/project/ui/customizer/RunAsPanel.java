@@ -33,6 +33,7 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.project.connections.ConfigManager;
 import org.netbeans.modules.php.project.connections.ConfigManager.Configuration;
 import org.netbeans.modules.php.project.ui.customizer.PhpProjectProperties.RunAsType;
@@ -148,11 +149,11 @@ public final class RunAsPanel extends JPanel {
             return configuration.getValue(propertyName);
         }
 
-        protected final void putValue(Configuration configuration, String propertyName, String value) {
+        protected final void putValue(Configuration configuration, String propertyName, @NullAllowed String value) {
             configuration.putValue(propertyName, value);
         }
 
-        protected final void putValue(String propertyName, String value) {
+        protected final void putValue(String propertyName, @NullAllowed String value) {
             value = value != null ? value.trim() : ""; // NOI18N
 
             if (!currentCfg().isDefault() && value.equals(getDefaultValue(propertyName))) {

@@ -20,6 +20,8 @@
 package org.netbeans.modules.php.api.framework.ui.commands;
 
 import java.awt.event.ItemEvent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.spi.framework.commands.FrameworkCommandSupport;
 import java.awt.Color;
 import java.awt.Component;
@@ -79,7 +81,7 @@ public final class FrameworkCommandChooser extends JPanel {
     private static boolean debug;
 
     /** Preselect lastly used task for more convenience. */
-    private static FrameworkCommand lastTask;
+    @NullAllowed private static FrameworkCommand lastTask;
 
     private static boolean keepOpened = false;
 
@@ -274,7 +276,7 @@ public final class FrameworkCommandChooser extends JPanel {
         }
     }
 
-    void updateHelp(String help) {
+    void updateHelp(@NullAllowed String help) {
         assert SwingUtilities.isEventDispatchThread() : "must be run in EDT";
         if (help != null) {
             if (help.startsWith("<html>")) { // NOI18N
@@ -805,12 +807,13 @@ public final class FrameworkCommandChooser extends JPanel {
     private static class ParameterContainer {
 
         private final Set<String> params = new HashSet<>();
-        private String lastSelected;
+        @NullAllowed private String lastSelected;
 
         public void addParam(String param) {
             params.add(param);
         }
 
+        @CheckForNull
         public String getLastSelected() {
             return lastSelected;
         }

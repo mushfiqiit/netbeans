@@ -31,6 +31,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.editor.mimelookup.MimeRegistrations;
 import org.netbeans.api.html.lexer.HTMLTokenId;
@@ -332,6 +333,7 @@ public class KOHtmlExtension extends HtmlExtension {
         return OffsetRange.NONE;
     }
 
+    @CheckForNull
     @Override
     public DeclarationFinder.DeclarationLocation findDeclaration(ParserResult info, int caretOffset) {
         FileObject fo = info.getSnapshot().getSource().getFileObject();
@@ -501,6 +503,7 @@ public class KOHtmlExtension extends HtmlExtension {
             return true;
         }
 
+        @CheckForNull
         @Override
         public HelpItem getHelp() {
             return null;

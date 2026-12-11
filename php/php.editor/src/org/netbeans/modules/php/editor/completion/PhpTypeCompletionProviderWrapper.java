@@ -20,6 +20,7 @@ package org.netbeans.modules.php.editor.completion;
 
 import java.util.HashSet;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.editor.CodeUtils;
 import org.netbeans.modules.php.editor.api.ElementQuery;
 import org.netbeans.modules.php.editor.api.ElementQueryFactory;
@@ -46,7 +47,7 @@ public final class PhpTypeCompletionProviderWrapper implements CompletionProvide
     public static final class PhpTypeCompletionProvider implements CompletionProvider {
         private static final PhpTypeCompletionProvider INSTANCE = new PhpTypeCompletionProvider();
         //@GuardedBy("this")
-        private Set<TypeElement> cachedElements;
+        @NullAllowed private Set<TypeElement> cachedElements;
 
         private PhpTypeCompletionProvider() {
         }

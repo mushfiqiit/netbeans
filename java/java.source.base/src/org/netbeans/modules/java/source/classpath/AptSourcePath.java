@@ -23,7 +23,9 @@ import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import java.net.URL;
 import java.util.*;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.queries.AnnotationProcessingQuery;
 import org.netbeans.modules.java.source.indexing.APTUtils;
@@ -44,7 +46,7 @@ public final class AptSourcePath implements ClassPathImplementation, PropertyCha
     private final Function<List<ClassPath.Entry>,List<PathResourceImplementation>> fnc;
     private final PropertyChangeSupport pcSupport;
     //@GuardedBy("this")
-    private List<PathResourceImplementation> resources;
+    @NullAllowed private List<PathResourceImplementation> resources;
     //@GuardedBy("this")
     private long eventId;
 
@@ -219,6 +221,7 @@ public final class AptSourcePath implements ClassPathImplementation, PropertyCha
             return cache;
         }
 
+        @CheckForNull
         @Override
         public ClassPathImplementation getContent() {
             return null;

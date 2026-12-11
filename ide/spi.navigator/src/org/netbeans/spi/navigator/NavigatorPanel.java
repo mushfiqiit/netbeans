@@ -49,6 +49,7 @@ public interface NavigatorPanel {
      * 
      * @return String description of the view.
      */
+    @CheckForNull
     public String getDisplayHint ();
     
     /** JComponent representation of this view. System will ask
@@ -101,6 +102,7 @@ public interface NavigatorPanel {
      *   
      * @return Lookup instance or null
      */
+    @CheckForNull
     public Lookup getLookup ();
 
     /**

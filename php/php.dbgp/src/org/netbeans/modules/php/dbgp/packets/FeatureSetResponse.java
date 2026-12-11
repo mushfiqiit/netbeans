@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.php.dbgp.packets;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.dbgp.DebugSession;
 import org.netbeans.modules.php.dbgp.breakpoints.BreakpointModel;
 import org.w3c.dom.Node;
@@ -44,7 +45,7 @@ public class FeatureSetResponse extends DbgpResponse {
     }
 
     @Override
-    public void process(DebugSession session, DbgpCommand command) {
+    public void process(DebugSession session, @NullAllowed DbgpCommand command) {
         if (command instanceof FeatureSetCommand) {
             String feature = ((FeatureSetCommand) command).getFeature();
             if (feature.equals(FeatureGetCommand.Feature.BREAKPOINT_DETAILS.toString())) {

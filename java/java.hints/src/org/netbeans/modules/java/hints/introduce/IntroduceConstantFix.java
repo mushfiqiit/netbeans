@@ -30,6 +30,7 @@ import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.Modifier;
 import javax.lang.model.type.TypeKind;
 import javax.swing.JButton;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CodeStyle;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.ModificationResult;
@@ -49,6 +50,7 @@ import org.openide.util.NbBundle;
  */
 public class IntroduceConstantFix extends IntroduceFieldFix {
 
+    @CheckForNull
     static TreePath findAcceptableConstantTarget(CompilationInfo info, TreePath from) {
         boolean compileTimeConstant = info.getTreeUtilities().isCompileTimeConstantExpression(from);
         while (from != null) {
@@ -85,6 +87,7 @@ public class IntroduceConstantFix extends IntroduceFieldFix {
      * @param cancel cancel flag
      * @return
      */
+    @CheckForNull
     static IntroduceFieldFix createConstant(TreePath resolved, CompilationInfo info, TreePath value, String guessedName, int numDuplicates, int offset, boolean variableRewrite, AtomicBoolean cancel) {
         CodeStyle cs = CodeStyle.getDefault(info.getFileObject());
         boolean isConstant = checkConstantExpression(info, value);
@@ -112,6 +115,7 @@ public class IntroduceConstantFix extends IntroduceFieldFix {
 
     static boolean checkConstantExpression(final CompilationInfo info, TreePath path) {
         InstanceRefFinder finder = new InstanceRefFinder(info, path) {
+            @CheckForNull
             @Override
             public Object visitIdentifier(IdentifierTree node, Object p) {
                 Element el = info.getTrees().getElement(getCurrentPath());
@@ -160,6 +164,7 @@ public class IntroduceConstantFix extends IntroduceFieldFix {
                 IntroduceFieldPanel.CONSTANT, "introduceField", btnOk);
     }
 
+    @CheckForNull
     @Override
     protected TreePath findTargetClass(WorkingCopy copy, TreePath resolved) {
         return findAcceptableConstantTarget(copy, resolved);

@@ -30,6 +30,8 @@ import javax.swing.JFrame;
 import javax.swing.JTabbedPane;
 import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Lookup;
 import org.openide.util.Parameters;
 
@@ -59,7 +61,7 @@ public final class IOContainer {
         return new IOContainer(provider);
     }
 
-    private static IOContainer defaultIOContainer;
+    @NullAllowed private static IOContainer defaultIOContainer;
     /**
      * Gets the default container according to a generic {@link Provider}.
      * <p>
@@ -152,6 +154,7 @@ public final class IOContainer {
      * Gets currently selected component in parent container
      * @return selected tab
      */
+    @CheckForNull
     public JComponent getSelected() {
         log("getSelected()");
         return provider.getSelected();
@@ -257,6 +260,7 @@ public final class IOContainer {
          * Currently selected io component should be returned
          * @return currently selected io component or null
          */
+        @CheckForNull
         JComponent getSelected();
 
         /**

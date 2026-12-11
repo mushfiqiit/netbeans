@@ -23,6 +23,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.LinkedList;
 import javax.swing.text.BadLocationException;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenHierarchy;
 import org.netbeans.api.lexer.TokenSequence;
@@ -203,7 +204,7 @@ public class CssIndentTask implements IndentTask, Lookup.Provider {
         }
     }
 
-    private static boolean isStringInterpolation(Token lastToken) {
+    private static boolean isStringInterpolation(@NullAllowed Token lastToken) {
         return lastToken != null && (lastToken.id() == CssTokenId.AT_SIGN || lastToken.id() == CssTokenId.HASH_SYMBOL);
     }
 

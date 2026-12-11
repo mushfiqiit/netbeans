@@ -28,6 +28,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ui.OpenProjects;
 import org.netbeans.modules.hudson.api.HudsonChangeAdapter;
@@ -183,6 +184,7 @@ public class OpenProjectstHudsonManagerAgent extends HudsonManagerAgent {
         }
     }
 
+    @CheckForNull
     private List<Project> getProviders(HudsonInstance instance) {
         return instanceProviders.get(instance);
     }

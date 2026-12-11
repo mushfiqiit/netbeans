@@ -22,6 +22,7 @@ package org.netbeans.modules.debugger.ui.registry;
 import java.beans.PropertyEditor;
 import java.util.Map;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.debugger.ContextAwareService;
 import org.netbeans.spi.debugger.ContextAwareSupport;
 import org.netbeans.spi.debugger.ContextProvider;
@@ -34,8 +35,8 @@ import org.netbeans.spi.viewmodel.ColumnModel;
 public class ColumnModelContextAware extends ColumnModel implements ContextAwareService<ColumnModel> {
 
     private String serviceName;
-    private ContextProvider context;
-    private ColumnModel delegate;
+    @NullAllowed private ContextProvider context;
+    @NullAllowed private ColumnModel delegate;
 
     private ColumnModelContextAware(String serviceName) {
         this.serviceName = serviceName;

@@ -29,6 +29,8 @@ import java.io.IOException;
 import javax.swing.AbstractButton;
 import javax.swing.JLabel;
 import javax.swing.UIManager;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.search.BasicSearchProvider;
 import org.openide.awt.Mnemonics;
 import org.openide.util.NbBundle;
@@ -40,7 +42,7 @@ import org.openide.xml.XMLUtil;
  */
 public class UiUtils {
 
-    private static Color ERROR_COLOR = null;
+    @NullAllowed private static Color ERROR_COLOR = null;
     public static final String HTML_LINK_PREFIX =
             "<html><u><a href=\"#\">";                                  //NOI18N
     public static final String HTML_LINK_SUFFIX = "</a></u></html>";    //NOI18N
@@ -58,6 +60,7 @@ public class UiUtils {
             return false;
         }
 
+        @CheckForNull
         @Override
         public Object getTransferData(DataFlavor flavor)
                 throws UnsupportedFlavorException, IOException {
@@ -104,6 +107,7 @@ public class UiUtils {
     /**
      * Escape HTML special characters in string.
      */
+    @CheckForNull
     public static String escapeHtml(String s) {
         if (s == null) {
             return null;

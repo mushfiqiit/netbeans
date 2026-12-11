@@ -29,6 +29,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.logging.Level;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 import org.netbeans.modules.nativeexecution.api.HostInfo.OSFamily;
 import org.netbeans.modules.nativeexecution.api.pty.Pty;
@@ -43,7 +44,7 @@ import org.netbeans.modules.nativeexecution.pty.PtyUtility;
  */
 public final class PtyNativeProcess extends AbstractNativeProcess {
 
-    private AbstractNativeProcess delegate = null;
+    @NullAllowed private AbstractNativeProcess delegate = null;
 
     public PtyNativeProcess(final NativeProcessInfo info) {
         super(new NativeProcessInfo(info, true));

@@ -21,6 +21,7 @@ package org.netbeans.modules.maven.hints.pom.spi;
 
 import java.util.List;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.maven.model.pom.POMModel;
 import org.netbeans.spi.editor.hints.ErrorDescription;
@@ -37,6 +38,7 @@ public interface POMErrorFixProvider extends POMErrorFixBase {
      * @param prj can be null
      * @return
      */
+    @CheckForNull
     List<ErrorDescription> getErrorsForDocument(POMModel model, Project prj);
     
     /**
@@ -47,6 +49,7 @@ public interface POMErrorFixProvider extends POMErrorFixBase {
      * @param key the key for which the saved value is needed
      * @return the saved value or null
      */
+    @CheckForNull
     public String getSavedValue(JComponent customizer, String key);
     
     /**

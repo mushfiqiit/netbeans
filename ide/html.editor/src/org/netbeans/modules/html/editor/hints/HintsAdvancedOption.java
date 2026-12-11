@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.html.editor.hints;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.HintsProvider.HintsManager;
 import org.netbeans.modules.html.editor.api.HtmlKit;
 import org.netbeans.spi.options.AdvancedOption;
@@ -26,7 +27,7 @@ import org.openide.util.NbBundle;
 
 public final class HintsAdvancedOption extends AdvancedOption {
 
-    private OptionsPanelController panelController;
+    @NullAllowed private OptionsPanelController panelController;
 
     @Override
     public String getDisplayName() {

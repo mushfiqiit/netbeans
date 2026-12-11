@@ -20,6 +20,7 @@ package org.netbeans.modules.javafx2.project.ui;
 
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.DialogDescriptor;
 
 /**
@@ -55,7 +56,7 @@ public class JFXRequestRuntimePanel extends javax.swing.JPanel implements Docume
         return textFieldRT.getText();
     }
     
-    public void setInputText(String text) {
+    public void setInputText(@NullAllowed String text) {
         textFieldRT.setText(text);
     }
 

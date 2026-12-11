@@ -25,6 +25,8 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Properties;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Exceptions;
 import org.openide.util.Lookup;
 import org.openide.util.Pair;
@@ -38,6 +40,7 @@ public class PropertiesReader {
     /**
      * natural ordering of the items in the collection!
      */
+    @CheckForNull
     public static Collection<Pair<String, String>> parseBundle(String name) {
         ClassLoader loader = getLoader();
         String sname = name.replace('.', '/');
@@ -151,7 +154,7 @@ public class PropertiesReader {
         char[] lineBuf = new char[1024];
         int inLimit = 0;
         int inOff = 0;
-        InputStream inStream;
+        @NullAllowed InputStream inStream;
         Reader reader;
 
         int readLine() throws IOException {

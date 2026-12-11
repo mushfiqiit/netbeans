@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
@@ -198,6 +199,7 @@ abstract class AbstractJUnitTestCreatorProvider extends TestCreatorProvider {
      * @return String message describing the problem found or null, if the
      *         selection is ok
      */
+    @CheckForNull
     private static String checkNodesValidity(FileObject[] files) {
 
         Project project = getProject(files);
@@ -223,6 +225,7 @@ abstract class AbstractJUnitTestCreatorProvider extends TestCreatorProvider {
      *          represented by the given nodes;
      *          or {@code null} if no {@code FileObject} was found;
      */
+    @CheckForNull
     private static FileObject[] getFileObjectsFromNodes(final Node[] nodes){
         FileObject[] fileObjects = new FileObject[nodes.length];
         List<FileObject> fileObjectsList = null;
@@ -283,6 +286,7 @@ abstract class AbstractJUnitTestCreatorProvider extends TestCreatorProvider {
      * @param file the FileObject whose packagename to get
      * @return package name of the file or null if it cannot be retrieved
      */
+    @CheckForNull
     private static String getPackage(Project project, FileObject file) {
         SourceGroup srcGrp = JUnitTestUtil.findSourceGroupOwner(project, file);
         if (srcGrp!= null) {
@@ -308,6 +312,7 @@ abstract class AbstractJUnitTestCreatorProvider extends TestCreatorProvider {
      * If the nodes belong to different projects or some of the nodes doesn't
      * have a project, return null.
      */
+    @CheckForNull
     private static Project getProject(FileObject[] files) {
         Project project = null;
         for (int i = 0 ; i < files.length; i++) {
@@ -330,6 +335,7 @@ abstract class AbstractJUnitTestCreatorProvider extends TestCreatorProvider {
      * @return  the grabbed <code>FileObject</code>,
      *          or <code>null</code> in case of failure
      */
+    @CheckForNull
     private static FileObject getTestFileObject(final Node node) {
         final FileObject fo = UICommonUtils.getFileObjectFromNode(node);
         if (fo == null) {

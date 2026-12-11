@@ -21,6 +21,7 @@ package org.netbeans.modules.lsp.client.bindings.refactoring.tree;
 
 import java.util.Map;
 import java.util.WeakHashMap;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.SourceGroup;
 import org.netbeans.modules.refactoring.spi.ui.TreeElement;
@@ -36,6 +37,7 @@ public class TreeElementFactoryImpl implements TreeElementFactoryImplementation 
 
     private final Map<Object, TreeElement> map = new WeakHashMap<>();
 
+    @CheckForNull
     @Override
     public TreeElement getTreeElement(Object o) {
         TreeElement result;

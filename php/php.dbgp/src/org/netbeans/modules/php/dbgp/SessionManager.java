@@ -21,6 +21,8 @@ package org.netbeans.modules.php.dbgp;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.Callable;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerInfo;
@@ -124,6 +126,7 @@ public class SessionManager {
         }
     }
 
+    @CheckForNull
     public static SessionId getSessionId(Project project) {
         Session[] sessions = DebuggerManager.getDebuggerManager().getSessions();
         for (Session session : sessions) {
@@ -142,7 +145,7 @@ public class SessionManager {
         return Collections.singletonList(getSession(id));
     }
 
-    public DebugSession getSession(SessionId id) {
+    public DebugSession getSession(@NullAllowed SessionId id) {
         return (id != null) ? ConversionUtils.toDebugSession(id) : null;
     }
 
@@ -162,6 +165,7 @@ public class SessionManager {
         }
     }
 
+    @CheckForNull
     private Session getPhpSession() {
         DebuggerManager manager = DebuggerManager.getDebuggerManager();
         Session currentSession = manager.getCurrentSession();
@@ -169,6 +173,7 @@ public class SessionManager {
         return retval != null ? retval : getPhpSession(manager.getSessions());
     }
 
+    @CheckForNull
     private Session getPhpSession(Session[] sessions) {
         for (Session session : sessions) {
             SessionId sessionId = session.lookupFirst(null, SessionId.class);

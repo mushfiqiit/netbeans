@@ -22,6 +22,7 @@ import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import javax.swing.JComponent;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.options.OptionsPanelController;
 import org.netbeans.modules.options.java.api.JavaOptions;
 import org.openide.util.HelpCtx;
@@ -36,7 +37,7 @@ import org.openide.util.Lookup;
 @org.openide.util.NbBundle.Messages({"AdvancedOption_DisplayName_GlobalSettings=Source Launcher", "AdvancedOption_Keywords_GlobalSettings=single source"})
 public final class GlobalSettingsOptionsPanelController extends OptionsPanelController {
 
-    private GlobalSettingsPanel panel;
+    @NullAllowed private GlobalSettingsPanel panel;
     private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
     private boolean changed;
 

@@ -25,6 +25,7 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.hudson.api.HudsonInstance;
 import org.netbeans.modules.hudson.api.HudsonJob;
 import org.netbeans.modules.hudson.api.HudsonJob.Color;
@@ -81,7 +82,7 @@ public class ProblemNotificationController {
         }
     }
 
-    private void removeFormerNotifications(HudsonJob job, ProblemNotification except) {
+    private void removeFormerNotifications(HudsonJob job, @NullAllowed ProblemNotification except) {
         Iterator<ProblemNotification> i = notifications.iterator();
         while (i.hasNext()) {
             ProblemNotification former = i.next();

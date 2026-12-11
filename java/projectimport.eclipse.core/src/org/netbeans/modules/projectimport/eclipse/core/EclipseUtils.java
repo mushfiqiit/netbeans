@@ -26,6 +26,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Map;
 import java.util.Properties;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileUtil;
 import org.openide.util.Exceptions;
 import org.openide.util.NbCollections;
@@ -62,7 +63,7 @@ public class EclipseUtils {
      * Returns whether there is a valid workspace in the given
      * <code>workspaceDir</code>.
      */
-    public static boolean isRegularWorkSpace(File workspaceDir) {
+    public static boolean isRegularWorkSpace(@NullAllowed File workspaceDir) {
         assert workspaceDir == null || workspaceDir.equals(FileUtil.normalizeFile(workspaceDir)) : "#137407 problem: " + workspaceDir + " vs. " + FileUtil.normalizeFile(workspaceDir); //NOI18N
         return workspaceDir != null
                 && FileUtil.toFileObject(workspaceDir) != null
@@ -127,7 +128,7 @@ public class EclipseUtils {
         return new String[]{v.substring(1, i), v.substring(i)};
     }        
 
-    public static void tryLoad(Properties p, File base, String path) {
+    public static void tryLoad(Properties p, @NullAllowed File base, String path) {
         if (base == null) {
             return;
         }

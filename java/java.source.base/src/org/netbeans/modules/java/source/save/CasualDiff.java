@@ -26,6 +26,7 @@ import com.sun.source.tree.Tree.Kind;
 import com.sun.source.util.DocSourcePositions;
 import com.sun.source.util.SourcePositions;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.support.ErrorAwareTreeScanner;
 import com.sun.tools.javac.api.JavacTrees;
 import com.sun.tools.javac.code.*;
@@ -217,7 +218,7 @@ public class CasualDiff {
      */
     private Map<Integer, Integer> blockSequenceMap = new LinkedHashMap<>();
 
-    private Iterator<Integer>    boundaries;
+    @NullAllowed private Iterator<Integer>    boundaries;
     private int nextBlockBoundary = -1;
 
     protected CasualDiff(Context context, DiffContext diffContext, TreeUtilities treeUtilities, Map<Tree, ?> tree2Tag, Map<Tree, DocCommentTree> tree2Doc, Map<?, int[]> tag2Span, Set<Tree> oldTrees) {
@@ -540,7 +541,7 @@ public class CasualDiff {
         return td.checkDiffs(DiffUtilities.diff(originalText, resultSrc, start));
     }
 
-    public int endPos(JCTree t) {
+    public int endPos(@NullAllowed JCTree t) {
         // compensate for FieldGroupTree, see issue #237574
         if (t instanceof FieldGroupTree) {
             FieldGroupTree fgt = (FieldGroupTree)t;
@@ -577,7 +578,7 @@ public class CasualDiff {
         return endPos(trees.get(trees.size()-1));
     }
     
-    private int checkLocalPointer(JCTree oldT, JCTree newT, int localPointer) {
+    private int checkLocalPointer(JCTree oldT, @NullAllowed JCTree newT, int localPointer) {
         // diagnostics for defect #226498: log the tres iff the localPointer is bad
         if (localPointer < 0 || localPointer > origText.length()) {
             LOG.warning("Invalid localPointer (" + localPointer + "), see defect #226498 and report the log to the issue");
@@ -681,7 +682,7 @@ public class CasualDiff {
         NOCHANGE;
     }
 
-    private ChangeKind getChangeKind(Tree oldT, Tree newT) {
+    private ChangeKind getChangeKind(@NullAllowed Tree oldT, @NullAllowed Tree newT) {
         if (oldT == newT) {
             return ChangeKind.NOCHANGE;
         }
@@ -956,8 +957,8 @@ public class CasualDiff {
     }
 
     // TODO: should be here printer.enclClassName be used?
-    private Name origClassName = null;
-    private Name newClassName = null;
+    @NullAllowed private Name origClassName = null;
+    @NullAllowed private Name newClassName = null;
 
     protected int diffClassDef(JCClassDecl oldT, JCClassDecl newT, int[] bounds) {
         int localPointer = bounds[0];
@@ -2841,7 +2842,7 @@ public class CasualDiff {
 
     protected int diffSelect(JCFieldAccess oldT, JCFieldAccess newT,
             int[] bounds,
-            com.sun.tools.javac.util.List<JCExpression> oldTypePar,
+            @NullAllowed com.sun.tools.javac.util.List<JCExpression> oldTypePar,
             com.sun.tools.javac.util.List<JCExpression> newTypePar)
     {
         int localPointer = bounds[0];
@@ -4538,6 +4539,7 @@ public class CasualDiff {
                 localPointer);
     }
     
+    @CheckForNull
     private DocCommentTree getDocComment(JCTree t, boolean old) {
         if (t instanceof FieldGroupTree) {
             FieldGroupTree fgt = (FieldGroupTree)t;
@@ -4659,7 +4661,7 @@ public class CasualDiff {
     
     // refactor it! make it better
     private int diffCommentLists(int oldTreeStartPos, List<Comment> oldList,
-            List<Comment> newList, DocCommentTree oldDoc, DocCommentTree newDoc, boolean trailing, boolean preceding, boolean inner,
+            List<Comment> newList, @NullAllowed DocCommentTree oldDoc, @NullAllowed DocCommentTree newDoc, boolean trailing, boolean preceding, boolean inner,
             boolean doNotDeleteIfMissing,
             int localPointer) {
         Comment javadoc = null;
@@ -4751,7 +4753,7 @@ public class CasualDiff {
         return localPointer;
     }
     
-    private int diffDocTree(DCDocComment doc, DCTree oldT, DCTree newT, int[] elementBounds) {
+    private int diffDocTree(DCDocComment doc, DCTree oldT, @NullAllowed DCTree newT, int[] elementBounds) {
         if (oldT == null && newT != null) {
             throw new IllegalArgumentException("Null is not allowed in parameters.");
         }
@@ -5404,6 +5406,7 @@ public class CasualDiff {
         return localPointer;
     }
 
+    @CheckForNull
     private Comment safeNext(Iterator<Comment> iter) {
         return iter.hasNext() ? iter.next() : null;
     }
@@ -5480,7 +5483,7 @@ public class CasualDiff {
         return doc.comment.getSourcePos(length-1);
     }
 
-    private static int getOldPos(JCTree oldT) {
+    private static int getOldPos(@NullAllowed JCTree oldT) {
         return TreeInfo.getStartPos(oldT);
     }
     
@@ -5509,7 +5512,7 @@ public class CasualDiff {
      * @param  newT  tree to replace the original tree
      * @return position in original source
      */
-    protected int diffTree(JCTree oldT, JCTree newT, int[] elementBounds) {
+    protected int diffTree(JCTree oldT, @NullAllowed JCTree newT, int[] elementBounds) {
         return checkLocalPointer(oldT, newT, diffTree(oldT, newT, null, elementBounds));
     }
     
@@ -5525,7 +5528,7 @@ public class CasualDiff {
         return diffTree(oldT, newT, parent, elementBounds);
     }
 
-    protected int diffTree(JCTree oldT, JCTree newT, JCTree parent /*used only for modifiers*/, int[] elementBounds) {
+    protected int diffTree(JCTree oldT, @NullAllowed JCTree newT, JCTree parent /*used only for modifiers*/, int[] elementBounds) {
         TreePath savePath = currentPath;
         Object t = tree2Tag.get(newT);
         // on 1st entry, currentPath is already set to point to oldT
@@ -5606,9 +5609,9 @@ public class CasualDiff {
      */
     private boolean innerCommentsProcessed;
     
-    private JCTree parent;
+    @NullAllowed private JCTree parent;
 
-    protected int diffTreeImpl(JCTree oldT, JCTree newT, JCTree parent /*used only for modifiers*/, int[] elementBounds) {
+    protected int diffTreeImpl(JCTree oldT, @NullAllowed JCTree newT, JCTree parent /*used only for modifiers*/, int[] elementBounds) {
         boolean saveInnerComments = this.innerCommentsProcessed;
         JCTree saveParent = this.parent;
         this.parent = parent;
@@ -5618,7 +5621,7 @@ public class CasualDiff {
         return ret;
     }
     
-    private int diffTreeImpl0(JCTree oldT, JCTree newT, JCTree parent /*used only for modifiers*/, int[] elementBounds) {
+    private int diffTreeImpl0(JCTree oldT, @NullAllowed JCTree newT, JCTree parent /*used only for modifiers*/, int[] elementBounds) {
         innerCommentsProcessed = false;
         if (oldT == null && newT != null)
             throw new IllegalArgumentException("Null is not allowed in parameters.");
@@ -6258,7 +6261,7 @@ public class CasualDiff {
         };
     }
 
-    private int[] getBounds(JCTree tree) {
+    private int[] getBounds(@NullAllowed JCTree tree) {
         return new int[] { getOldPos(tree), endPos(tree) };
     }
     
@@ -6408,10 +6411,10 @@ public class CasualDiff {
         public DiffTypes type;
         int pos;
         int endOffset;
-        protected JCTree oldTree;
-        protected JCTree newTree;
-        protected Comment oldComment;
-        protected Comment newComment;
+        @NullAllowed protected JCTree oldTree;
+        @NullAllowed protected JCTree newTree;
+        @NullAllowed protected Comment oldComment;
+        @NullAllowed protected Comment newComment;
         private String text;
         boolean trailing;
 
@@ -6423,7 +6426,7 @@ public class CasualDiff {
             return new Diff(DiffTypes.DELETE, startOffset, endOffset, null);
         }
 
-        Diff(DiffTypes type, int pos, int endOffset, String text) {
+        Diff(DiffTypes type, int pos, int endOffset, @NullAllowed String text) {
             this.type = type;
             this.pos = pos;
             this.endOffset = endOffset;
@@ -6441,10 +6444,12 @@ public class CasualDiff {
             this.trailing = trailing;
         }
 
+        @CheckForNull
         public JCTree getOld() {
             return oldTree;
         }
 
+        @CheckForNull
         public JCTree getNew() {
             return newTree;
         }
@@ -6460,10 +6465,12 @@ public class CasualDiff {
         public String getText() {
             return text;
         }
+        @CheckForNull
         public Comment getOldComment() {
             return oldComment;
         }
 
+        @CheckForNull
         public Comment getNewComment() {
             return newComment;
         }
@@ -6515,7 +6522,7 @@ public class CasualDiff {
             return sb.toString();
         }
 
-        private void addDiffString(StringBuffer sb, Object o1, Object o2) {
+        private void addDiffString(StringBuffer sb, @NullAllowed Object o1, @NullAllowed Object o2) {
             if (o1 != null) {
                 sb.append("< ");
                 sb.append(o1.toString());

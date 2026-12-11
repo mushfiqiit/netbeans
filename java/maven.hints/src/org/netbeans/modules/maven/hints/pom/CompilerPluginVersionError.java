@@ -24,6 +24,7 @@ import java.util.prefs.Preferences;
 import javax.swing.JComponent;
 import javax.swing.text.Document;
 import org.apache.maven.artifact.versioning.ComparableVersion;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.editor.NbEditorUtilities;
 import org.netbeans.modules.maven.api.Constants;
@@ -121,11 +122,13 @@ public class CompilerPluginVersionError implements POMErrorFixProvider {
                         Severity.ERROR, Bundle.DESC_ModulesNotSupported(), Collections.singletonList(new UpdatePluginVersion(model)), baseDocument, line.getLineNumber() + 1));
     }
 
+    @CheckForNull
     @Override
     public JComponent getCustomizer(Preferences preferences) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public String getSavedValue(JComponent customCustomizer, String key) {
         return null;

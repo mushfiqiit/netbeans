@@ -43,6 +43,7 @@ import javax.lang.model.element.Modifier;
 import javax.lang.model.element.NestingKind;
 import javax.tools.JavaFileObject;
 import javax.tools.ToolProvider;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.platform.JavaPlatform;
@@ -80,6 +81,7 @@ public class DefaultSourceLevelQueryImpl implements SourceLevelQueryImplementati
         this.modCache = new AtomicReference<>();
     }
 
+    @CheckForNull
     public String getSourceLevel(final FileObject javaFile) {
         assert javaFile != null : "javaFile has to be non null";   //NOI18N
         String ext = javaFile.getExt();
@@ -234,6 +236,7 @@ public class DefaultSourceLevelQueryImpl implements SourceLevelQueryImplementati
             return NestingKind.TOP_LEVEL;
         }
 
+        @CheckForNull
         @Override
         public Modifier getAccessLevel() {
             return null;

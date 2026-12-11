@@ -30,6 +30,7 @@ import javax.swing.text.Caret;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.editor.BaseAction;
 import org.netbeans.modules.csl.core.Language;
 import org.netbeans.modules.csl.core.LanguageRegistry;
@@ -79,6 +80,7 @@ public final class SelectCodeElementAction extends BaseAction {
         }
     }
         
+    @CheckForNull
     public String getShortDescription(){
         String name = (String)getValue(Action.NAME);
         if (name == null) return null;
@@ -183,6 +185,7 @@ public final class SelectCodeElementAction extends BaseAction {
             selectionInfos = initSelectionPath(target, (ParserResult)parserResult);
         }
         
+        @CheckForNull
         private KeystrokeHandler getBracketCompletion(Document doc, int offset) {
             List<Language> list = LanguageRegistry.getInstance().getEmbeddedLanguages(doc, offset);
             for (Language l : list) {

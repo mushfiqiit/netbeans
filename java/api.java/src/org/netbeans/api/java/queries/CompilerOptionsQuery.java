@@ -23,6 +23,7 @@ import java.util.Collections;
 import java.util.List;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.java.queries.CompilerOptionsQueryImplementation;
 import org.openide.filesystems.FileObject;
 import org.openide.util.ChangeSupport;
@@ -80,7 +81,7 @@ public final class CompilerOptionsQuery {
         private final List<? extends CompilerOptionsQueryImplementation.Result> results;
         private final ChangeSupport listeners;
         //@GuaredeBy("this")
-        private ChangeListener changeListener;
+        @NullAllowed private ChangeListener changeListener;
 
         Result (@NonNull final List<? extends CompilerOptionsQueryImplementation.Result> results) {
             Parameters.notNull("results", results);

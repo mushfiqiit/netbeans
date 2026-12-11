@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.xml.xam.spi;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.xml.xam.Component;
 import org.netbeans.modules.xml.xam.Model;
 import org.netbeans.modules.xml.xam.spi.Validation.ValidationType;
@@ -50,6 +52,7 @@ public interface Validator {
      * @param model model to validate.
      * @param validation reference to the validation context.
      */
+    @CheckForNull
     ValidationResult validate(Model model, Validation validation, ValidationType validationType);
     
     public enum ResultType {
@@ -59,11 +62,11 @@ public interface Validator {
     public class ResultItem {
         private Validator validator;
         private ResultType type;
-        private Component component;
+        @NullAllowed private Component component;
         private String description;
         private int lineNumber;
         private int columnNumber;
-        private Model model;
+        @NullAllowed private Model model;
         
         /**
          * Constructor to create an instance of ResultItem
@@ -90,7 +93,7 @@ public interface Validator {
         }    
         
         private ResultItem(Validator validator, ResultType type,
-          String desc, Component component, int lineNumber, int columnNumber, Model model)
+          String desc, @NullAllowed Component component, int lineNumber, int columnNumber, @NullAllowed Model model)
         {
           this.validator = validator;
           this.type = type;
@@ -130,6 +133,7 @@ public interface Validator {
          * use line/column numbers.
          * Either getComponents() or getLineNumber/getColumnNumber() will be valid.
          */
+        @CheckForNull
         public Component getComponents() {
             return component;
         }
@@ -170,6 +174,7 @@ public interface Validator {
          * Model on which this ResultItem was reported on.
          * @return Model
          */
+        @CheckForNull
         public Model getModel() {
             return model;
         }

@@ -44,6 +44,7 @@ import org.eclipse.lsp4j.CodeActionKind;
 import org.eclipse.lsp4j.CodeActionParams;
 import org.eclipse.lsp4j.ShowDocumentParams;
 import org.eclipse.lsp4j.jsonrpc.messages.Either;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.java.queries.UnitTestForSourceQuery;
@@ -235,6 +236,7 @@ public final class TestClassGenerator extends CodeActionsProvider {
         return false;
     }
 
+    @CheckForNull
     private static Map<Object, List<String>> getValidCombinations(CompilationInfo info) {
 	List<String> testingFrameworks = getTestingFrameworks(info.getFileObject());
 	if (testingFrameworks.isEmpty()) {
@@ -307,6 +309,7 @@ public final class TestClassGenerator extends CodeActionsProvider {
 	return selectedFramework.equals(testngFramework) ? "NG" : "";
     }
 
+    @CheckForNull
     private static String getTargetFolderUri(Object selectedLocation) throws URISyntaxException {
 	if (selectedLocation == null) {
 	    return null;
@@ -321,6 +324,7 @@ public final class TestClassGenerator extends CodeActionsProvider {
 	return Utils.toUri((FileObject) selectedLocation);
     }
 
+    @CheckForNull
     private static FileObject getTargetFolder(String uri) throws MalformedURLException {
         FileObject targetFolder = Utils.fromUri(uri);
         if (targetFolder == null) {
@@ -347,6 +351,7 @@ public final class TestClassGenerator extends CodeActionsProvider {
 	return ((FileObject) selectedLocation).getPath();
     }
 
+    @CheckForNull
     private static SourceGroup findSourceGroupOwner(FileObject file) {
         final Project project = FileOwnerQuery.getOwner(file);
         if (project != null) {

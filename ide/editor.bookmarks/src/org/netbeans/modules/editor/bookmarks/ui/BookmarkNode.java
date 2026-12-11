@@ -23,6 +23,7 @@ import java.awt.event.ActionEvent;
 import java.io.IOException;
 import javax.swing.AbstractAction;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.editor.bookmarks.BookmarkInfo;
 import org.netbeans.modules.editor.bookmarks.BookmarkUtils;
 import org.openide.actions.DeleteAction;
@@ -54,7 +55,7 @@ public class BookmarkNode extends AbstractNode {
     
     private final BookmarkInfo bookmarkInfo;
     
-    private static Image bookmarkIcon;
+    @NullAllowed private static Image bookmarkIcon;
 
     public BookmarkNode(BookmarkInfo bookmarkInfo) {
         super(Children.LEAF);

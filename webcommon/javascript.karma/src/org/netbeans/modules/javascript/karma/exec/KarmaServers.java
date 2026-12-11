@@ -231,7 +231,7 @@ public final class KarmaServers {
 
         private final int port;
 
-        private volatile KarmaServer server;
+        @NullAllowed private volatile KarmaServer server;
 
 
         public KarmaServerInfo() {
@@ -247,7 +247,7 @@ public final class KarmaServers {
             return server;
         }
 
-        public void setServer(KarmaServer karmaServer) {
+        public void setServer(@NullAllowed KarmaServer karmaServer) {
             this.server = karmaServer;
         }
 

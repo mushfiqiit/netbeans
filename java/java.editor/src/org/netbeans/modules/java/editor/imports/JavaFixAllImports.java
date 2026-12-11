@@ -24,6 +24,8 @@ import com.sun.source.tree.ImportTree;
 import com.sun.source.tree.MemberSelectTree;
 import com.sun.source.tree.Tree.Kind;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import java.awt.Dialog;
 import java.awt.Toolkit;
@@ -184,6 +186,7 @@ public class JavaFixAllImports {
             imports = new ArrayList<TreePathHandle>();
         }
 
+        @CheckForNull
         @Override
         public Object visitImport(ImportTree node, Object d) {
             if (node.getQualifiedIdentifier().getKind() == Kind.MEMBER_SELECT) {
@@ -443,8 +446,8 @@ public class JavaFixAllImports {
     public static final class CandidateDescription {
         public final String displayName;
         public final Icon icon;
-        public final ElementHandle<Element> toImport;
-        public CandidateDescription(String displayName, Icon icon, ElementHandle<Element> toImport) {
+        @NullAllowed public final ElementHandle<Element> toImport;
+        public CandidateDescription(String displayName, Icon icon, @NullAllowed ElementHandle<Element> toImport) {
             this.displayName = displayName;
             this.icon = icon;
             this.toImport = toImport;

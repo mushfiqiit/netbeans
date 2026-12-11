@@ -20,6 +20,7 @@ package org.netbeans.modules.extexecution.base;
 
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.extexecution.base.ProcessParameters;
 
 /**
@@ -56,6 +57,6 @@ public abstract class ProcessParametersAccessor {
     }
 
     public abstract ProcessParameters createProcessParameters(String executable,
-            String workingDirectory, List<String> arguments, boolean redirectErrorStream,
+            @NullAllowed String workingDirectory, List<String> arguments, boolean redirectErrorStream,
             Map<String, String> environmentVariables);
 }

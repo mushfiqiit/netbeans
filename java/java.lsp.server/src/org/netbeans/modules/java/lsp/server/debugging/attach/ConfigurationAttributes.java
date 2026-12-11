@@ -25,6 +25,7 @@ import com.sun.jdi.connect.ListeningConnector;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.lsp.server.Utils;
 import org.netbeans.modules.java.lsp.server.protocol.NbCodeClientCapabilities;
 
@@ -65,7 +66,7 @@ final class ConfigurationAttributes {
                         "DESC_HostName=Name or IP address of the host machine to connect to",
                         "DESC_Port=Port number to connect to",
                         "DESC_ShMem=Shared memory transport address at which the target VM is listening"})
-    ConfigurationAttributes(NbCodeClientCapabilities capa, Connector ac) {
+    ConfigurationAttributes(@NullAllowed NbCodeClientCapabilities capa, Connector ac) {
         this.ac = ac;
         String connectorName = ac.name();
         this.id = connectorName;
@@ -133,7 +134,7 @@ final class ConfigurationAttributes {
         return attributes;
     }
 
-    private static String getArgumentOrDefault(Connector.Argument arg, String def) {
+    private static String getArgumentOrDefault(@NullAllowed Connector.Argument arg, String def) {
         if (arg != null) {
             String value = arg.value();
             if (!value.isEmpty()) {

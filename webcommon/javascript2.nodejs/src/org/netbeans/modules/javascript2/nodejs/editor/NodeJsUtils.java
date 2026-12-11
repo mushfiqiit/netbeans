@@ -28,6 +28,8 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.StyledDocument;
 import org.json.simple.JSONObject;
 import org.json.simple.JSONValue;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.cookies.EditorCookie;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileUtil;
@@ -61,7 +63,7 @@ public class NodeJsUtils {
     public static final String PROTOTYPE = "prototype"; //NOI18N
 
     private static final String NODEJS_ICON_PATH = "org/netbeans/modules/javascript2/nodejs/resources/nodeJs16.png"; //NOI18N
-    private static ImageIcon NODEJS_ICON = null;
+    @NullAllowed private static ImageIcon NODEJS_ICON = null;
     
     public static ImageIcon getNodeJsIcon () {
         if (NODEJS_ICON == null) {
@@ -69,6 +71,7 @@ public class NodeJsUtils {
         }
         return NODEJS_ICON;
     }
+    @CheckForNull
     public static FileObject findModuleFile(FileObject fromModule, String modulePath) {
         if (modulePath == null || modulePath.isEmpty()) {
             // do nothing in such case
@@ -107,6 +110,7 @@ public class NodeJsUtils {
         return null;
     }
 
+    @CheckForNull
     private static FileObject findModuleAsFile(final FileObject fromModule, final String module) {
         FileObject parentFO = fromModule.isFolder() ? fromModule : fromModule.getParent();
         if (parentFO != null) {
@@ -130,6 +134,7 @@ public class NodeJsUtils {
         return null;
     }
 
+    @CheckForNull
     private static FileObject findModuleAsFolder(final FileObject fromModule, final String module) {
         FileObject parentFO = fromModule.isFolder() ? fromModule : fromModule.getParent();
         if (parentFO == null) {
@@ -162,6 +167,7 @@ public class NodeJsUtils {
         return null;
     }
 
+    @CheckForNull
     private static FileObject findNodeModule(final FileObject fromModule, final String module) {
         FileObject runtimeModule = getRuntimeModuleFile(fromModule, module);
         if (runtimeModule != null) {
@@ -186,6 +192,7 @@ public class NodeJsUtils {
         return null;
     }
 
+    @CheckForNull
     private static FileObject getRuntimeModuleFile(final FileObject fromModule, final String module) {
         FileObject runtime = NodeJsDataProvider.getDefault(fromModule).getFolderWithRuntimeSources();
         FileObject result = null;
@@ -195,6 +202,7 @@ public class NodeJsUtils {
         return result;
     }
     
+    @CheckForNull
     private static String getValueOfMain(final FileObject file) {
         String content = loadFileContent(file);
         String value = null;
@@ -210,6 +218,7 @@ public class NodeJsUtils {
         return value;
     }
 
+    @CheckForNull
     public static String loadFileContent(final FileObject file) {
         Reader r = null;
         try {

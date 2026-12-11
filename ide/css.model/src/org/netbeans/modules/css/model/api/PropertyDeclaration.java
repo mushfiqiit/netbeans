@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.css.model.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.css.lib.api.properties.ResolvedProperty;
 
 /**
@@ -34,6 +35,7 @@ public interface PropertyDeclaration extends Element {
     
     public void setPropertyValue(PropertyValue propertyValue);
     
+    @CheckForNull
     public Prio getPrio();
     
     public void setPrio(Prio prio);

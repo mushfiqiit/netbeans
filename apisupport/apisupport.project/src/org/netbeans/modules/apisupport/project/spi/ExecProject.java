@@ -19,6 +19,7 @@
 package org.netbeans.modules.apisupport.project.spi;
 
 import java.io.IOException;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.util.Task;
 
 /** Abstraction over executing a project.
@@ -33,5 +34,6 @@ public interface ExecProject {
      * @return task that will finish as soon as execution is over
      * @throws IOException if the launch fails
      */
+    @CheckForNull
     public Task execute(String... args) throws IOException;
 }

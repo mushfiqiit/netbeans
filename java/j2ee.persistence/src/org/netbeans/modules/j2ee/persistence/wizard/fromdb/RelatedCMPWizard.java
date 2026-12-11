@@ -28,6 +28,7 @@ import java.util.logging.Logger;
 import javax.swing.JComponent;
 import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.classpath.JavaClassPathConstants;
 import org.netbeans.api.progress.aggregate.AggregateProgressFactory;
@@ -317,6 +318,7 @@ public class RelatedCMPWizard implements TemplateWizard.Iterator {
                 SourceGroups.getFolderForPackage(helper.getLocation(), helper.getPackageName())));
     }
     
+    @CheckForNull
     private String getDefaultPersistenceUnitName(FileObject root) {
         ClassPath cp = ClassPath.getClassPath(root, JavaClassPathConstants.MODULE_SOURCE_PATH);
         if (cp != null) {

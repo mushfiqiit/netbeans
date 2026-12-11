@@ -32,6 +32,7 @@ import javax.swing.JComboBox;
 import javax.swing.JPanel;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.openide.DialogDisplayer;
 import org.openide.NotifyDescriptor;
@@ -187,13 +188,14 @@ public final class CodeceptRunParametersPanel extends JPanel {
         private final Set<String> params = new HashSet<>();
 
         // @GuardedBy("EDT")
-        private String lastSelected;
+        @NullAllowed private String lastSelected;
 
 
         public void addParam(String param) {
             params.add(param);
         }
 
+        @CheckForNull
         public String getLastSelected() {
             assert EventQueue.isDispatchThread();
             return lastSelected;

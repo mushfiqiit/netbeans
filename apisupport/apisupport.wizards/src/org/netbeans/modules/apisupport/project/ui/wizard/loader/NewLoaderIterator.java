@@ -35,6 +35,8 @@ import java.util.StringTokenizer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.templates.TemplateRegistration;
 import org.netbeans.modules.apisupport.project.api.UIUtil;
 import org.netbeans.modules.apisupport.project.spi.NbModuleProvider;
@@ -67,7 +69,7 @@ import org.openide.xml.XMLUtil;
 @Messages("template_loader=File Type")
 public final class NewLoaderIterator extends BasicWizardIterator {
     
-    private NewLoaderIterator.DataModel data;
+    @NullAllowed private NewLoaderIterator.DataModel data;
     
     public Set instantiate() throws IOException {
         CreatedModifiedFiles cmf = data.getCreatedModifiedFiles();
@@ -91,12 +93,12 @@ public final class NewLoaderIterator extends BasicWizardIterator {
     
     static final class DataModel extends BasicWizardIterator.BasicDataModel {
         
-        private String prefix;
-        private File iconPath;
-        private String mimeType;
+        @NullAllowed private String prefix;
+        @NullAllowed private File iconPath;
+        @NullAllowed private String mimeType;
         private boolean extensionBased = true;
-        private String extension;
-        private String namespace;
+        @NullAllowed private String extension;
+        @NullAllowed private String namespace;
         private boolean useMultiview;
         
         private CreatedModifiedFiles files;
@@ -113,6 +115,7 @@ public final class NewLoaderIterator extends BasicWizardIterator {
             this.files = files;
         }
         
+        @CheckForNull
         public String getPrefix() {
             return prefix;
         }
@@ -121,14 +124,16 @@ public final class NewLoaderIterator extends BasicWizardIterator {
             this.prefix = prefix;
         }
         
+        @CheckForNull
         public File getIconPath() {
             return iconPath;
         }
         
-        public void setIconPath(File iconPath) {
+        public void setIconPath(@NullAllowed File iconPath) {
             this.iconPath = iconPath;
         }
         
+        @CheckForNull
         public String getMimeType() {
             return mimeType;
         }
@@ -169,11 +174,12 @@ public final class NewLoaderIterator extends BasicWizardIterator {
             this.useMultiview = useMultiview;
         }
         
+        @CheckForNull
         public String getExtension() {
             return extension;
         }
         
-        public void setExtension(String extension) {
+        public void setExtension(@NullAllowed String extension) {
             this.extension = extension;
         }
         
@@ -181,7 +187,7 @@ public final class NewLoaderIterator extends BasicWizardIterator {
             return namespace;
         }
         
-        public void setNamespace(String namespace) {
+        public void setNamespace(@NullAllowed String namespace) {
             this.namespace = namespace;
         }
         
@@ -474,7 +480,7 @@ public final class NewLoaderIterator extends BasicWizardIterator {
         model.setCreatedModifiedFiles(fileChanges);
     }
     
-    private static String formatExtensions(boolean isExtensionBased, String ext, String mime) {
+    private static String formatExtensions(boolean isExtensionBased, @NullAllowed String ext, @NullAllowed String mime) {
         if (!isExtensionBased) {
             return "";
         }
@@ -491,7 +497,7 @@ public final class NewLoaderIterator extends BasicWizardIterator {
         return buff.toString();
     }
 
-    private static String formatToList(String ext) {
+    private static String formatToList(@NullAllowed String ext) {
         StringBuilder buff = new StringBuilder();
         buff.append("{ ");
         StringTokenizer tokens = new StringTokenizer(ext, " ,"); // NOI18N
@@ -505,7 +511,7 @@ public final class NewLoaderIterator extends BasicWizardIterator {
         return buff.toString();
     }
 
-    private static String getFirstExtension(String ext) {
+    private static String getFirstExtension(@NullAllowed String ext) {
         StringTokenizer tokens = new StringTokenizer(ext," ,"); // NOI18N
         String element = "someextension"; // NOI18N
         if (tokens.hasMoreTokens()) {
@@ -517,7 +523,7 @@ public final class NewLoaderIterator extends BasicWizardIterator {
         return element;
     }
     
-    private static String formatNameSpace(boolean isExtensionBased, String namespace, String mime) {
+    private static String formatNameSpace(boolean isExtensionBased, String namespace, @NullAllowed String mime) {
         if (isExtensionBased) {
             return "";
         }
@@ -535,7 +541,7 @@ public final class NewLoaderIterator extends BasicWizardIterator {
         return buff.toString();
     }
     
-    private static String formatImageSnippet(String path) {
+    private static String formatImageSnippet(@NullAllowed String path) {
         if (path == null) {
             return "return super.getIcon(type); // TODO add a custom icon here: ImageUtilities.loadImage(..., true)\n"; //NOI18N
         }

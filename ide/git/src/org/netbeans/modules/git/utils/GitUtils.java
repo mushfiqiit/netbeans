@@ -56,6 +56,7 @@ import javax.swing.JPanel;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.queries.SharabilityQuery;
 import org.netbeans.libs.git.GitBranch;
 import org.netbeans.libs.git.GitException;
@@ -248,11 +249,12 @@ public final class GitUtils {
      * @param errorLabel if not null a warning dialog will also be displayed.
      * @return 
      */
+    @CheckForNull
     @NbBundle.Messages({
         "# {0} - branch name", "MSG_Err.noTrackedBranch=No tracked remote branch specified for local {0}",
         "# {0} - branch name", "MSG_Err.trackedBranchLocal=Tracked branch {0} is not a remote branch"
     })
-    public static GitBranch getTrackedBranch (RepositoryInfo info, String errorLabel) {
+    public static GitBranch getTrackedBranch (RepositoryInfo info, @NullAllowed String errorLabel) {
         GitBranch activeBranch = info.getActiveBranch();
         if (activeBranch == null) {
             return null;
@@ -287,6 +289,7 @@ public final class GitUtils {
     // cached not sharable files and folders
     private static final Map<File, Set<String>> notSharable = Collections.synchronizedMap(new HashMap<File, Set<String>>(5));
 
+    @CheckForNull
     public static String parseRemoteHeadFromFetch (String fetchRefSpec) {
         if (fetchRefSpec.startsWith("+")) { //NOI18N
             fetchRefSpec = fetchRefSpec.substring(1);
@@ -423,6 +426,7 @@ public final class GitUtils {
      * Returns the repository and its roots. May open a selection dialog if
      * there is more than one repository in the provided context.
      */
+    @CheckForNull
     public static HashMap.SimpleImmutableEntry<File, File[]> getActionRoots(VCSContext ctx) {
         Set<File> rootsSet = ctx.getRootFiles();
         Map<File, List<File>> map = new HashMap<File, List<File>>();
@@ -559,7 +563,7 @@ public final class GitUtils {
      * @return File [] array of activated files
      * @param nodes or null (then taken from windowsystem, it may be wrong on editor tabs #66700).
      */
-    public static VCSContext getCurrentContext(Node[] nodes) {
+    public static VCSContext getCurrentContext(@NullAllowed Node[] nodes) {
         if (nodes == null) {
             nodes = TopComponent.getRegistry().getActivatedNodes();
         }
@@ -993,7 +997,7 @@ public final class GitUtils {
                 original == null ? Collections.<String>emptyList() : original.getPushRefSpecs());
     }
     
-    private static boolean equal (GitURI uri, String uriString, String otherUriString) {
+    private static boolean equal (@NullAllowed GitURI uri, String uriString, String otherUriString) {
         if (uri != null) {
             try {
                 GitURI otherUri = new GitURI(otherUriString);

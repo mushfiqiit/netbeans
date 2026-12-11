@@ -21,6 +21,8 @@ package org.netbeans.modules.refactoring.php;
 import java.io.IOException;
 import java.lang.ref.WeakReference;
 import javax.swing.text.StyledDocument;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.spi.support.ModificationResult;
 import org.netbeans.modules.csl.spi.support.ModificationResult.Difference;
 import org.netbeans.modules.refactoring.spi.SimpleRefactoringElementImplementation;
@@ -45,7 +47,7 @@ public class DiffElement extends SimpleRefactoringElementImplementation {
     private FileObject parentFile;
     private Difference diff;
     private ModificationResult modification;
-    private WeakReference<String> newFileContent;
+    @NullAllowed private WeakReference<String> newFileContent;
 
     public DiffElement(Difference diff, PositionBounds bounds, FileObject parentFile, ModificationResult modification) {
         this.bounds = bounds;
@@ -95,6 +97,7 @@ public class DiffElement extends SimpleRefactoringElementImplementation {
         return parentFile;
     }
 
+    @CheckForNull
     @Override
     protected String getNewFileContent() {
         String result;

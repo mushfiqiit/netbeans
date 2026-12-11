@@ -33,6 +33,7 @@ import org.apache.maven.index.updater.ResourceFetcher;
 import org.apache.maven.wagon.events.TransferEvent;
 import org.apache.maven.wagon.events.TransferListener;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.modules.maven.indexer.api.RepositoryInfo;
 import org.openide.util.Cancellable;
@@ -46,7 +47,7 @@ public class RemoteIndexTransferListener implements TransferListener, Cancellabl
     private final RepositoryInfo info;
     private long lastunit;/*last work unit*/
     private long units;
-    private ResourceFetcher fetcher;
+    @NullAllowed private ResourceFetcher fetcher;
 
     private final AtomicBoolean canceled = new AtomicBoolean();
     private final AtomicBoolean unpacking = new AtomicBoolean();

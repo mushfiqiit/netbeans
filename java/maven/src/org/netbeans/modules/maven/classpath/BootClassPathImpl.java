@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import org.apache.maven.artifact.Artifact;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.platform.JavaPlatform;
@@ -112,6 +113,7 @@ public final class BootClassPathImpl extends AbstractBootPathImpl {
         return toRet;
     }
 
+    @CheckForNull
     private PathResourceImplementation createFxCPImpl(JavaPlatform pat) {
         for (FileObject fo : pat.getInstallFolders()) {
             FileObject jdk8 = fo.getFileObject("jre/lib/ext/jfxrt.jar"); // NOI18N

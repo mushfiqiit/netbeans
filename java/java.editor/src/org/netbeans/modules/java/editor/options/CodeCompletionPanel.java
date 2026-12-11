@@ -29,6 +29,7 @@ import javax.swing.JComponent;
 import javax.swing.JList;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.options.editor.spi.PreferencesCustomizer;
 import org.openide.util.HelpCtx;
 
@@ -65,7 +66,7 @@ public class CodeCompletionPanel extends javax.swing.JPanel implements DocumentL
     private final Preferences preferences;
 
     // null if a new entry is to be created, otherwise the entry to be replaced
-    private volatile String javaExcluderEditing;
+    @NullAllowed private volatile String javaExcluderEditing;
     private final Map<String, Object> id2Saved = new HashMap<String, Object>();
 
     /** Creates new form FmtTabsIndents */
@@ -609,7 +610,7 @@ public class CodeCompletionPanel extends javax.swing.JPanel implements DocumentL
     private static class CodeCompletionPreferencesCustomizer implements PreferencesCustomizer {
 
         private final Preferences preferences;
-        private CodeCompletionPanel component;
+        @NullAllowed private CodeCompletionPanel component;
 
         private CodeCompletionPreferencesCustomizer(Preferences p) {
             preferences = p;

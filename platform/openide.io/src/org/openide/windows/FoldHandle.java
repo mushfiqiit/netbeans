@@ -22,6 +22,7 @@ package org.openide.windows;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.windows.IOFolding.FoldHandleDefinition;
 
 /**
@@ -35,7 +36,7 @@ public final class FoldHandle {
 
     private final FoldHandleDefinition definition;
     private static final Logger LOG = Logger.getLogger(FoldHandle.class.getName());
-    private FoldHandle currentChild;
+    @NullAllowed private FoldHandle currentChild;
     private boolean finished = false;
 
     FoldHandle(FoldHandleDefinition definition) {

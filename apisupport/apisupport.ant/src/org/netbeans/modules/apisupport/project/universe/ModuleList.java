@@ -44,6 +44,7 @@ import java.util.logging.Logger;
 import java.util.regex.Pattern;
 import javax.xml.xpath.XPathExpression;
 import javax.xml.xpath.XPathFactory;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
@@ -177,7 +178,7 @@ public final class ModuleList {
      *        default(active) platform from module's properties will be used
      * @return a module list
      */
-    public static ModuleList getModuleList(final File basedir, final File customNbDestDir) throws IOException {
+    public static ModuleList getModuleList(final File basedir, @NullAllowed final File customNbDestDir) throws IOException {
         return runProtected(binaryLists, new Mutex.ExceptionAction<ModuleList>() { // #69971
                 public ModuleList run() throws IOException {
         timeSpentInXmlParsing = 0L;
@@ -328,6 +329,7 @@ public final class ModuleList {
         }
     }
     private static final Map<File,File> netbeansOrgDestDirs = new HashMap<File,File>();
+    @CheckForNull
     private static File checkForNetBeansOrgDestDir(File properties) {
         if (properties.isFile()) {
             try {
@@ -356,7 +358,7 @@ public final class ModuleList {
     }
 
     private static void scanJars(
-        File dir, ClusterInfo ci, @NullAllowed File nbDestDir, File cluster,
+        File dir, @NullAllowed ClusterInfo ci, @NullAllowed File nbDestDir, File cluster,
         Map<String, ModuleEntry> entries, boolean registerEntry,
         File... jars
     ) throws IOException {
@@ -457,7 +459,7 @@ public final class ModuleList {
         EXCLUDED_DIR_NAMES.add("org"); // NOI18N
     }
     private static void doScanNetBeansOrgSources(Map<String,ModuleEntry> entries, File dir, int depth,
-            File root, File nbdestdir, String pathPrefix, Set<File> knownProjects) {
+            File root, File nbdestdir, @NullAllowed String pathPrefix, Set<File> knownProjects) {
         if (depth == 1) {
             LOG.log(Level.INFO, "exhaustive scan of {0}", dir);
         }
@@ -506,7 +508,7 @@ public final class ModuleList {
      * @throws java.io.IOException
      */
     static void scanPossibleProject(File basedir, Map<String,ModuleEntry> entries,
-            NbModuleType type, File root, File nbdestdir, String path) throws IOException {
+            NbModuleType type, File root, @NullAllowed File nbdestdir, String path) throws IOException {
         LOG.log(Level.FINE, "scanning {0}", basedir);
         // TODO C.P many args can be extracted from metadata, just like cnb, separate methods for suite comp., standalone and NB.org
         directoriesChecked++;
@@ -667,7 +669,7 @@ public final class ModuleList {
     }
     
     public static ModuleList findOrCreateModuleListFromSuite(
-            File root, File customNbDestDir) throws IOException {
+            File root, @NullAllowed File customNbDestDir) throws IOException {
         PropertyEvaluator eval = parseSuiteProperties(root);
         File nbdestdir = resolveNbDestDir(root, customNbDestDir, eval);
 
@@ -733,7 +735,7 @@ public final class ModuleList {
         }
     }
     
-    private static File resolveNbDestDir(File root, File customNbDestDir, PropertyEvaluator eval) throws IOException {
+    private static File resolveNbDestDir(File root, @NullAllowed File customNbDestDir, PropertyEvaluator eval) throws IOException {
         File nbdestdir;
         if (customNbDestDir == null) {
             String nbdestdirS = eval.getProperty(NETBEANS_DEST_DIR);
@@ -755,7 +757,7 @@ public final class ModuleList {
     }
 
     private static ModuleList findOrCreateModuleListFromSuiteWithoutBinaries(
-            File root, File customNbDestDir) throws IOException {
+            File root, @NullAllowed File customNbDestDir) throws IOException {
         PropertyEvaluator eval = parseSuiteProperties(root);
         File nbdestdir = resolveNbDestDir(root, customNbDestDir, eval);
         return findOrCreateModuleListFromSuiteWithoutBinaries(root, nbdestdir, eval);
@@ -809,7 +811,7 @@ public final class ModuleList {
     }
     
     private static ModuleList findOrCreateModuleListFromStandaloneModule(
-            File basedir, File customNbDestDir) throws IOException {
+            File basedir, @NullAllowed File customNbDestDir) throws IOException {
         PropertyEvaluator eval = parseProperties(basedir, null, NbModuleType.STANDALONE, "irrelevant"); // NOI18N
         File nbdestdir = resolveNbDestDir(basedir, customNbDestDir, eval);
         synchronized (sourceLists) {
@@ -898,7 +900,7 @@ public final class ModuleList {
      * @return List of modules in the cluster
      * @throws java.io.IOException
      */
-    private static ModuleList findOrCreateModuleListFromCluster(final File cluster, final File nbDestDir, final ClusterInfo ci) throws IOException {
+    private static ModuleList findOrCreateModuleListFromCluster(final File cluster, @NullAllowed final File nbDestDir, @NullAllowed final ClusterInfo ci) throws IOException {
         synchronized (binaryLists) {    // no need to lock ProjectManager.mutex()
             ModuleList list = binaryLists.get(cluster);
             if (list == null) {
@@ -918,7 +920,7 @@ public final class ModuleList {
      * @param ci Cluster info, passed when scanning external cluster, may be <tt>null</tt>
      * @throws java.io.IOException
      */
-    public static ModuleList scanCluster(File cluster, @NullAllowed File nbDestDir, boolean registerEntry, ClusterInfo ci) throws IOException {
+    public static ModuleList scanCluster(File cluster, @NullAllowed File nbDestDir, boolean registerEntry, @NullAllowed ClusterInfo ci) throws IOException {
         Map<String, ModuleEntry> entries = new HashMap<String, ModuleEntry>();
         for (String moduleDir : MODULE_DIRS) {
             File dir = new File(cluster, moduleDir.replace('/', File.separatorChar));
@@ -1010,6 +1012,7 @@ public final class ModuleList {
      * @param basedir a putative project base directory
      * @return its primary configuration data (if there is an NBM project here), else null
      */
+    @CheckForNull
     static Element parseData(File basedir) throws IOException {
         File projectXml = new File(basedir, PROJECT_XML);
         // #61579: tboudreau claims File.exists is much cheaper on some systems
@@ -1147,7 +1150,7 @@ public final class ModuleList {
      * for NB.org modules. If there is not such a
      * cached list yet, the method is just no-op.
      */
-    public static void refreshModuleListForRoot(File rootDir) {
+    public static void refreshModuleListForRoot(@NullAllowed File rootDir) {
         synchronized (sourceLists) {
             sourceLists.remove(rootDir);    // XXX knownEntries ?
         }
@@ -1173,6 +1176,7 @@ public final class ModuleList {
     /**
      * Find the root of netbeans.org sources starting from a project basedir.
      */
+    @CheckForNull
     public static File findNetBeansOrg(File basedir) {
         File f = basedir;
         // Check for post-Hg layout:
@@ -1374,6 +1378,7 @@ public final class ModuleList {
      * @param codeNameBase code name base of the module
      * @return the matching module, or null if there is none such
      */
+    @CheckForNull
     public ModuleEntry getEntry(String codeNameBase) {
         if (codeNameBase == null)
             return null;

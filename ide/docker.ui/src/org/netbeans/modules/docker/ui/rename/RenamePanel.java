@@ -21,6 +21,7 @@ package org.netbeans.modules.docker.ui.rename;
 import javax.swing.JButton;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.docker.ui.UiUtils;
 import org.netbeans.modules.docker.ui.Validations;
 import org.openide.NotificationLineSupport;
@@ -34,7 +35,7 @@ public class RenamePanel extends javax.swing.JPanel {
 
     private final JButton actionButton;
 
-    private NotificationLineSupport messageLine;
+    @NullAllowed private NotificationLineSupport messageLine;
 
     /**
      * Creates new form RenamePanel

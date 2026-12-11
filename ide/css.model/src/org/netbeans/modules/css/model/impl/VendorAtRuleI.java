@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.css.model.impl;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.lib.api.Node;
 import org.netbeans.modules.css.model.api.Element;
 import org.netbeans.modules.css.model.api.GenericAtRule;
@@ -32,7 +33,7 @@ import org.netbeans.modules.css.model.api.WebkitKeyframes;
  */
 public class VendorAtRuleI extends ModelElement implements VendorAtRule {
 
-    private Element element;
+    @NullAllowed private Element element;
 
     private final ModelElementListener elementListener = new ModelElementListener.Adapter() {
 

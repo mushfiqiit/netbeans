@@ -24,6 +24,7 @@ import java.net.URL;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashSet;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.web.common.api.DependentFileQuery;
 import org.netbeans.modules.web.common.api.ServerURLMapping;
@@ -95,6 +96,7 @@ public class Utilities {
      * by the given {@code PageModel} or {@code null} when such {@code FileObject}
      * cannot be found.
      */
+    @CheckForNull
     static FileObject inspectedFileObject(PageModel page) {
         FileObject fob = null;
         Project project = page.getProject();
@@ -165,6 +167,7 @@ public class Utilities {
      * 
      * @return file selected in the editor.
      */
+    @CheckForNull
     private static FileObject selectedEditorFile() {
         WindowManager manager = WindowManager.getDefault();
         TopComponent.Registry registry = manager.getRegistry();

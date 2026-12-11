@@ -36,6 +36,8 @@ import java.util.Set;
 import java.util.concurrent.locks.Lock;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.ActionsManager;
 import org.netbeans.api.debugger.Properties;
 import org.netbeans.api.debugger.jpda.CallStackFrame;
@@ -81,7 +83,7 @@ public class StepIntoNextMethod implements Executor, PropertyChangeListener {
     private static final Logger smartLogger = Logger.getLogger("org.netbeans.modules.debugger.jpda.smartstepping"); // NOI18N
     private static final Logger logger = Logger.getLogger("org.netbeans.modules.debugger.jpda.jdievents"); // NOI18N
 
-    private volatile StepRequest stepIntoRequest;
+    @NullAllowed private volatile StepRequest stepIntoRequest;
     private String position;
     private int depth;
     private final JPDADebuggerImpl debugger;
@@ -117,7 +119,7 @@ public class StepIntoNextMethod implements Executor, PropertyChangeListener {
         runAction(null, doResume, null, null, null);
     }
 
-    void runAction(Object action, boolean doResume, Lock lock,
+    void runAction(@NullAllowed Object action, boolean doResume, @NullAllowed Lock lock,
                    Boolean isSteppingFromFilteredLocation,
                    Boolean isSteppingFromCompoundFilteredLocation) {
         smartLogger.finer("STEP INTO NEXT METHOD.");
@@ -431,8 +433,9 @@ public class StepIntoNextMethod implements Executor, PropertyChangeListener {
     }
 
 
-    private StepActionProvider stepActionProvider;
+    @NullAllowed private StepActionProvider stepActionProvider;
 
+    @CheckForNull
     private StepActionProvider getStepActionProvider () {
         if (stepActionProvider == null) {
             List l = contextProvider.lookup (null, ActionsProvider.class);
@@ -454,10 +457,12 @@ public class StepIntoNextMethod implements Executor, PropertyChangeListener {
         smartLogger.finer("removing all patterns, all step requests.");
     }
 
+    @CheckForNull
     private StepRequest setStepRequest (int step) {
         return setStepRequest(step, StepRequest.STEP_LINE);
     }
     
+    @CheckForNull
     private StepRequest setStepRequest (int step, int stepSize) {
         StepRequest enabledStepRequest = null;
         if (step == StepRequest.STEP_INTO) {
@@ -504,7 +509,8 @@ public class StepIntoNextMethod implements Executor, PropertyChangeListener {
         return setStepRequest(step, StepRequest.STEP_LINE, resumeThreadPtr);
     }
     
-    private StepRequest setStepRequest (int step, int stepSize, JPDAThreadImpl[] resumeThreadPtr) {
+    @CheckForNull
+    private StepRequest setStepRequest (int step, int stepSize, @NullAllowed JPDAThreadImpl[] resumeThreadPtr) {
         JPDAThreadImpl thread = (JPDAThreadImpl) getDebuggerImpl().getCurrentThread();
         ThreadReference tr = thread.getThreadReference ();
         removeStepRequests (tr);
@@ -579,7 +585,7 @@ public class StepIntoNextMethod implements Executor, PropertyChangeListener {
         return compoundSmartSteppingListener;
     }
 
-    private void addPatternsToRequest (String[] patterns, StepRequest stepRequest) throws InternalExceptionWrapper, VMDisconnectedExceptionWrapper {
+    private void addPatternsToRequest (String[] patterns, @NullAllowed StepRequest stepRequest) throws InternalExceptionWrapper, VMDisconnectedExceptionWrapper {
         if (stepRequest == null) return;
         int i, k = patterns.length;
         for (i = 0; i < k; i++) {

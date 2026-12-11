@@ -24,6 +24,7 @@ import com.sun.jdi.PrimitiveValue;
 import com.sun.jdi.Value;
 import com.sun.jdi.VoidValue;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.jpda.ReturnVariable;
 
 import org.netbeans.modules.debugger.jpda.JPDADebuggerImpl;
@@ -55,7 +56,7 @@ public class ReturnVariableImpl extends AbstractObjectVariable implements Return
         this.methodName = methodName;
     }
     
-    static String getStringValue(Value v) {
+    static String getStringValue(@NullAllowed Value v) {
         if (v == null) {
             return "null";
         }

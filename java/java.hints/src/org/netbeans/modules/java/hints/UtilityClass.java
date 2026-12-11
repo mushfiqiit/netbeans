@@ -38,6 +38,7 @@ import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.ElementFilter;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.TreePathHandle;
 import org.netbeans.api.java.source.TreeUtilities;
@@ -57,6 +58,7 @@ import org.openide.util.NbBundle;
  */
 public class UtilityClass {
     
+    @CheckForNull
     @Hint(id="org.netbeans.modules.java.hints.UtilityClass_1", displayName="#MSG_UtilityClass", description="#HINT_UtilityClass", category="api", enabled=false, severity=Severity.VERIFIER, suppressWarnings="UtilityClassWithoutPrivateConstructor")
     @TriggerTreeKind(Kind.CLASS)
     public static ErrorDescription utilityClass(HintContext ctx) {
@@ -83,6 +85,7 @@ public class UtilityClass {
                                                ).toEditorFix());
     }
     
+    @CheckForNull
     @Hint(id="org.netbeans.modules.java.hints.UtilityClass_2", displayName="#MSG_PublicConstructor", description="#HINT_PublicConstructor", category="api", enabled=false, severity=Severity.HINT, suppressWarnings="UtilityClassWithPublicConstructor")
     @TriggerTreeKind(Kind.METHOD)
     public static ErrorDescription constructor(HintContext ctx) {

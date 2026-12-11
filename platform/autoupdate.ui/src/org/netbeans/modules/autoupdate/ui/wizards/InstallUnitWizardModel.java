@@ -22,6 +22,8 @@ package org.netbeans.modules.autoupdate.ui.wizards;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.InstallSupport.Installer;
 import org.netbeans.api.autoupdate.OperationContainer.OperationInfo;
 import org.netbeans.api.autoupdate.*;
@@ -35,16 +37,16 @@ import org.openide.util.Exceptions;
  * @author Jiri Rechtacek
  */
 public class InstallUnitWizardModel extends OperationWizardModel {
-    private Installer installer = null;
+    @NullAllowed private Installer installer = null;
     private OperationType doOperation;
     private static Set<String> approvedLicences = new HashSet<String> ();
-    private OperationContainer<InstallSupport> updateContainer = null;
+    @NullAllowed private OperationContainer<InstallSupport> updateContainer = null;
     private OperationContainer<OperationSupport> customContainer = Containers.forCustomInstall ();
-    private PluginManagerUI manager;
+    @NullAllowed private PluginManagerUI manager;
     private boolean allLicensesTouched = false;
     
     /** Creates a new instance of InstallUnitWizardModel */
-    public InstallUnitWizardModel (OperationType doOperation, OperationContainer<InstallSupport> updateContainer) {
+    public InstallUnitWizardModel (OperationType doOperation, @NullAllowed OperationContainer<InstallSupport> updateContainer) {
         this.doOperation = doOperation;
         this.updateContainer = updateContainer;
     }
@@ -137,6 +139,7 @@ public class InstallUnitWizardModel extends OperationWizardModel {
         installer = i;
     }
     
+    @CheckForNull
     public Installer getInstaller () {
         return installer;
     }
@@ -177,6 +180,7 @@ public class InstallUnitWizardModel extends OperationWizardModel {
         }
     }
     
+    @CheckForNull
     public PluginManagerUI getPluginManager () {
         return manager;
     }

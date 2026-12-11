@@ -19,6 +19,7 @@
 package org.netbeans.modules.debugger.jpda.visual.spi;
 
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.debugger.jpda.visual.ui.ScreenshotComponent;
 
 /**
@@ -40,6 +41,7 @@ public final class ScreenshotUIManager {
      * Get an active opened remote screenshot.
      * @return The active screenshot or <code>null</code>.
      */
+    @CheckForNull
     public static ScreenshotUIManager getActive() {
         ScreenshotComponent activeComponent = ScreenshotComponent.getActive();
         if (activeComponent != null) {
@@ -81,6 +83,7 @@ public final class ScreenshotUIManager {
      * Get the component selected in the screenshot or <code>null</code>.
      * @return the component or <code>null</code>
      */
+    @CheckForNull
     public ComponentInfo getSelectedComponent() {
         if (sc == null) return null;
         return sc.getSelectedComponent();

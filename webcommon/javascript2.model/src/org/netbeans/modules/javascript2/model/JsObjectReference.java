@@ -22,7 +22,9 @@ import java.util.Collection;
 import java.util.EnumSet;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.Documentation;
 import org.netbeans.modules.csl.api.ElementKind;
 import org.netbeans.modules.csl.api.Modifier;
@@ -41,10 +43,10 @@ public class JsObjectReference extends JsObjectImpl implements JsReference {
 
     private final JsObject original;
 
-    private final Set<Modifier> modifiers;
+    @NullAllowed private final Set<Modifier> modifiers;
 
     public JsObjectReference(JsObject parent, Identifier declarationName,
-            @NonNull JsObject original, boolean isDeclared, Set<Modifier> modifiers) {
+            @NonNull JsObject original, boolean isDeclared, @NullAllowed Set<Modifier> modifiers) {
         super(parent, declarationName, declarationName.getOffsetRange(), isDeclared,
                 modifiers == null ? EnumSet.noneOf(Modifier.class) : modifiers, original.getMimeType(), original.getSourceLabel());
         this.original = original;
@@ -112,6 +114,7 @@ public class JsObjectReference extends JsObjectImpl implements JsReference {
         // do nothing
     }
 
+    @CheckForNull
     @Override
     public Documentation getDocumentation() {
         return original.getDocumentation();

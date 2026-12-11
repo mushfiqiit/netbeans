@@ -29,6 +29,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.Breakpoint.VALIDITY;
 import org.netbeans.api.debugger.DebuggerManager;
@@ -155,11 +156,11 @@ public final class BreakpointAnnotationProvider extends DebuggerManagerAdapter i
 
     private final class AnnotationRefresh implements Runnable {
 
-        private final DAPLineBreakpoint b;
+        @NullAllowed private final DAPLineBreakpoint b;
         private final boolean remove;
         private final boolean add;
 
-        public AnnotationRefresh(DAPLineBreakpoint b, boolean remove, boolean add) {
+        public AnnotationRefresh(@NullAllowed DAPLineBreakpoint b, boolean remove, boolean add) {
             this.b = b;
             this.remove = remove;
             this.add = add;

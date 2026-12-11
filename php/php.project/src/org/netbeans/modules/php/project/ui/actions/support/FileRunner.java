@@ -30,6 +30,8 @@ import java.util.concurrent.ExecutionException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.extexecution.ExecutionDescriptor;
 import org.netbeans.api.extexecution.print.LineConvertor;
 import org.netbeans.api.extexecution.print.LineConvertors;
@@ -63,10 +65,10 @@ public final class FileRunner {
 
     final File file;
 
-    volatile PhpProject project;
+    @NullAllowed volatile PhpProject project;
     volatile String command;
-    volatile String phpArgs;
-    volatile String fileArgs;
+    @NullAllowed volatile String phpArgs;
+    @NullAllowed volatile String fileArgs;
     volatile String workDir;
     volatile boolean debug = false;
 
@@ -85,12 +87,12 @@ public final class FileRunner {
         return this;
     }
 
-    public FileRunner phpArgs(String phpArgs) {
+    public FileRunner phpArgs(@NullAllowed String phpArgs) {
         this.phpArgs = phpArgs;
         return this;
     }
 
-    public FileRunner fileArgs(String fileArgs) {
+    public FileRunner fileArgs(@NullAllowed String fileArgs) {
         this.fileArgs = fileArgs;
         return this;
     }
@@ -163,7 +165,7 @@ public final class FileRunner {
         return params;
     }
 
-    ExecutionDescriptor getDescriptor(Runnable postExecution) {
+    ExecutionDescriptor getDescriptor(@NullAllowed Runnable postExecution) {
         ExecutionDescriptor descriptor = PhpExecutable.DEFAULT_EXECUTION_DESCRIPTOR
                 .charset(Charset.forName(getEncoding()))
                 .controllable(true)
@@ -180,6 +182,7 @@ public final class FileRunner {
         return descriptor;
     }
 
+    @CheckForNull
     private Runnable getPostExecution(PhpExecutable executable) {
         // open in browser or editor?
         if (getRedirectToFile()) {
@@ -201,6 +204,7 @@ public final class FileRunner {
         return getPhpOptions().isOpenResultInBrowser() || getPhpOptions().isOpenResultInEditor();
     }
 
+    @CheckForNull
     File createTempFile() {
         try {
             File tmpFile = Files.createTempFile(file.getName(), ".html").toFile(); // NOI18N

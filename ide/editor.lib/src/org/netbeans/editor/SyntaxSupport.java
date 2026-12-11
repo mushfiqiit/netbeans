@@ -22,6 +22,8 @@ package org.netbeans.editor;
 import java.util.HashMap;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Segment;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
 * Support methods for syntax analyzes
@@ -36,7 +38,7 @@ public class SyntaxSupport {
 
     private static final int MATCH_ARRAY_CACHE_SIZE = 3;
 
-    private HashMap supMap;
+    @NullAllowed private HashMap supMap;
 
     /** Document to work with */
     private BaseDocument doc;
@@ -449,6 +451,7 @@ public class SyntaxSupport {
      * @return token-item around the offset or right at the offset. Null
      *  is returned if offset is equal to document length.
      */
+    @CheckForNull
     public TokenItem getTokenChain(int offset) throws BadLocationException {
         // null for end of document
         if (doc.getLength() <= offset) {

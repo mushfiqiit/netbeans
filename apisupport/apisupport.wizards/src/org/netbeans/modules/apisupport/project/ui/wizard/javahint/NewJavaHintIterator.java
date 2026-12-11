@@ -22,6 +22,8 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.templates.TemplateRegistration;
 import org.netbeans.modules.apisupport.project.api.UIUtil;
@@ -180,7 +182,7 @@ public class NewJavaHintIterator extends BasicWizardIterator {
         model.setCreatedModifiedFiles(cmf);
     }
 
-    private static String replaceLineBreaksWithHTMLLineBreaks(String text) {
+    private static String replaceLineBreaksWithHTMLLineBreaks(@NullAllowed String text) {
         String result = null != text ? text : ""; // NOI18N
         result = result.trim().replaceAll("(\r?\n|\r)(?=.)", "<br/>\" +\n\""); // NOI18N
         return result;
@@ -194,11 +196,11 @@ public class NewJavaHintIterator extends BasicWizardIterator {
 
         private CreatedModifiedFiles files;
         private String className;
-        private String displayName;
-        private String descriptor;
-        private String warningMessage;
+        @NullAllowed private String displayName;
+        @NullAllowed private String descriptor;
+        @NullAllowed private String warningMessage;
         private boolean doFix;
-        private String fixText;
+        @NullAllowed private String fixText;
         private String codeNameBase;
 
         DataModel(WizardDescriptor wiz) {
@@ -221,6 +223,7 @@ public class NewJavaHintIterator extends BasicWizardIterator {
             this.className = className;
         }
 
+        @CheckForNull
         public String getDescription() {
             return descriptor;
         }
@@ -229,6 +232,7 @@ public class NewJavaHintIterator extends BasicWizardIterator {
             this.descriptor = descriptor;
         }
 
+        @CheckForNull
         public String getDisplayName() {
             return displayName;
         }
@@ -253,6 +257,7 @@ public class NewJavaHintIterator extends BasicWizardIterator {
             this.doFix = doFix;
         }
 
+        @CheckForNull
         public String getFixText() {
             return fixText;
         }
@@ -261,6 +266,7 @@ public class NewJavaHintIterator extends BasicWizardIterator {
             this.fixText = fixText;
         }
 
+        @CheckForNull
         public String getWarningMessage() {
             return warningMessage;
         }

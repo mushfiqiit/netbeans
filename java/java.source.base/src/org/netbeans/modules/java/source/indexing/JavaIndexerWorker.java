@@ -60,7 +60,7 @@ public final class JavaIndexerWorker {
             DEFAULT_PROC_COUNT);
     /*test - never change it during IDE run*/
     static int BUFFER_SIZE = Integer.getInteger("SourcePrefetcher.buffer.size", DEFAULT_BUFFER_SIZE); //NOI18N
-    /*test*/ static Boolean TEST_DO_PREFETCH;
+    /*test*/ @NullAllowed static Boolean TEST_DO_PREFETCH;
 
     private static final RequestProcessor RP = new RequestProcessor(
         JavaIndexerWorker.class.getName(),
@@ -239,7 +239,7 @@ public final class JavaIndexerWorker {
         //@NotThreadSafe
         private int count;
         //@NotThreadSafe
-        private CompileTuple active;
+        @NullAllowed private CompileTuple active;
         private volatile boolean closed;
 
 
@@ -285,6 +285,7 @@ public final class JavaIndexerWorker {
             return count > 0;
         }
 
+        @CheckForNull
         @Override
         public CompileTuple next() {
             ensureNotClosed();

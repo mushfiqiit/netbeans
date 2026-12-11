@@ -20,6 +20,7 @@
 package org.netbeans.modules.gradle.newproject;
 
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.WizardDescriptor;
 import org.openide.util.HelpCtx;
 
@@ -29,7 +30,7 @@ public class SubProjectPanel implements WizardDescriptor.Panel<WizardDescriptor>
      * The visual component that displays this panel. If you need to access the
      * component from this class, just use getComponent().
      */
-    private SubProjectPanelVisual component;
+    @NullAllowed private SubProjectPanelVisual component;
 
     // Get the visual component for the panel. In this template, the component
     // is kept separate. This can be more efficient: if the wizard is created

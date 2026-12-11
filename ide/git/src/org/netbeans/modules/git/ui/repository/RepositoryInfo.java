@@ -45,6 +45,8 @@ import org.eclipse.jgit.errors.ConfigInvalidException;
 import org.eclipse.jgit.lib.ConfigConstants;
 import org.eclipse.jgit.storage.file.FileBasedConfig;
 import org.eclipse.jgit.util.FS;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.git.GitBranch;
 import org.netbeans.libs.git.GitException;
 import org.netbeans.libs.git.GitRemoteConfig;
@@ -114,7 +116,7 @@ public class RepositoryInfo {
     private GitRepositoryState repositoryState;
     private final String name;
     private static final Set<String> logged = Collections.synchronizedSet(new HashSet<String>());
-    private NBGitConfig nbConfig;
+    @NullAllowed private NBGitConfig nbConfig;
     private static final String NETBEANS_CONFIG_FILE = "nbconfig"; //NOI18N
     private PushMode pushMode = PushMode.ASK;
     private TrackingInfo trackingInfo;
@@ -272,7 +274,7 @@ public class RepositoryInfo {
         return getNetbeansConfig(rootRef.get());
     }
 
-    private NBGitConfig getNetbeansConfig (File root) {
+    private NBGitConfig getNetbeansConfig (@NullAllowed File root) {
         if (root == null) {
             return null;
         }
@@ -562,7 +564,7 @@ public class RepositoryInfo {
         return getPushMode(rootRef.get());
     }
 
-    private PushMode getPushMode (File root) {
+    private PushMode getPushMode (@NullAllowed File root) {
         if (root == null) {
             return pushMode;
         }
@@ -637,6 +639,7 @@ public class RepositoryInfo {
             }
         }
 
+        @CheckForNull
         private RepositoryInfo getNextRepositoryInfo () {
             RepositoryInfo info = null;
             synchronized (repositoriesToRefresh) {

@@ -39,6 +39,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenSequence;
@@ -205,7 +206,7 @@ public final class Model {
         }
     }
 
-    private void processWithObject(JsWith with, Index jsIndex, List<String> outerExpression) {
+    private void processWithObject(JsWith with, Index jsIndex, @NullAllowed List<String> outerExpression) {
         Collection<TypeUsage> withTypes = with.getTypes();
         withTypes.clear();
         Collection<TypeUsage> resolveTypeFromExpression = new ArrayList<>();
@@ -506,6 +507,7 @@ public final class Model {
      * @param offset the variable is defined in the context (or higher) of this offset
      * @return
      */
+    @CheckForNull
     public JsObject findVariable(final String name, final int offset) {
         if (name == null || name.isEmpty()) {
             return null;
@@ -636,7 +638,7 @@ public final class Model {
 
     private static JsObject readObject(JsObject parent, String firstLine, int indent,
             BufferedReader reader, StringBuilder pushback, boolean parameter,
-            String sourceLabel, Documentation defaultDoc) throws IOException {
+            @NullAllowed String sourceLabel, @NullAllowed Documentation defaultDoc) throws IOException {
 
         JsObject object = readObject(parent, firstLine, parameter, sourceLabel);
 
@@ -718,7 +720,7 @@ public final class Model {
         return object;
     }
 
-    private static JsObject readObject(JsObject parent, String line, boolean parameter, String sourceLabel) throws IOException {
+    private static JsObject readObject(JsObject parent, String line, boolean parameter, @NullAllowed String sourceLabel) throws IOException {
         Matcher m = OBJECT_PATTERN.matcher(line);
         if (!m.matches()) {
             throw new IOException("Malformed line: " + line);

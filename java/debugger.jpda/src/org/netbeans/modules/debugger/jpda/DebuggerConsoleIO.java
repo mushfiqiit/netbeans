@@ -23,6 +23,7 @@ import java.lang.ref.Reference;
 import java.lang.ref.WeakReference;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.jpda.JPDADebugger;
 import org.netbeans.api.io.InputOutput;
 import org.netbeans.modules.debugger.jpda.console.DebuggerOutput;
@@ -47,11 +48,11 @@ public final class DebuggerConsoleIO {
         return output.getIOManager().getIO();
     }
     
-    public void println(String text, Line line) {
+    public void println(String text, @NullAllowed Line line) {
         output.getIOManager().println(text, line);
     }
     
-    public void println(String text, Line line, boolean important) {
+    public void println(String text, @NullAllowed Line line, boolean important) {
         output.getIOManager().println(text, line, important);
     }
 

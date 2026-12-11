@@ -29,6 +29,7 @@ import static org.netbeans.modules.gradle.newproject.ProjectAttributesPanelVisua
 import static org.netbeans.modules.gradle.spi.newproject.BaseGradleWizardIterator.PROP_NAME;
 import static org.netbeans.modules.gradle.spi.newproject.BaseGradleWizardIterator.PROP_PACKAGE_BASE;
 import static org.netbeans.modules.gradle.spi.newproject.GradleInitWizard.*;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.project.ui.support.CommonProjectActions;
 import org.netbeans.spi.project.ui.support.ProjectChooser;
 import org.openide.WizardDescriptor;
@@ -344,7 +345,7 @@ public class GradleInitPanelVisual extends javax.swing.JPanel {
 
     // Change the package name upon the project name till it's not directly edited
     private boolean packageNameChanged = false;
-    private String packageSuffix;
+    @NullAllowed private String packageSuffix;
     private final DocumentListener fieldUpdater = new DocumentListener() {
         @Override
         public void insertUpdate(DocumentEvent e) {

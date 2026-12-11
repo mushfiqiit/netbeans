@@ -23,6 +23,7 @@ package org.netbeans.modules.maven.grammar.catalog;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.modules.xml.catalog.spi.*;
 import org.openide.util.ImageUtilities;
@@ -176,6 +177,7 @@ public class MavenCatalog implements CatalogReader, CatalogDescriptor2, org.xml.
      * @param systemId systemId for resolved entity
      * @return InputSource for publicId/systemId 
      */    
+    @CheckForNull
     @Override
     public org.xml.sax.InputSource resolveEntity(String publicId, String systemId) throws org.xml.sax.SAXException, java.io.IOException {
         if (POM_4_0_0.equals(systemId) || POM_ALT_4_0_0.equals(systemId)) {

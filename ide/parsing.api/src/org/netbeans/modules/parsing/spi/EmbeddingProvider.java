@@ -24,6 +24,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.parsing.api.Embedding;
 import org.netbeans.modules.parsing.api.Snapshot;
 
@@ -47,6 +48,7 @@ public abstract class EmbeddingProvider extends SchedulerTask {
      * 
      * @return              {@link Scheduler} for this SchedulerTask.
      */
+    @CheckForNull
     public final Class<? extends Scheduler> getSchedulerClass () {
         return null;
     }

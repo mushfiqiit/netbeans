@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.apisupport.project.ui.customizer;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.apisupport.project.ModuleDependency;
 import java.io.File;
 import java.io.IOException;
@@ -520,6 +521,7 @@ public final class SuiteUtils {
      * which should contain an instance of {@link SuiteProvider} in its lookup.
      * @return either suite directory or <code>null</code>
      */
+    @CheckForNull
     public static File getSuiteDirectory(final Project project) {
         File suiteDir = null;
         SuiteProvider sp = project.getLookup().lookup(SuiteProvider.class);
@@ -533,6 +535,7 @@ public final class SuiteUtils {
      * Returns {@link #getSuiteDirectory}'s absolute path.
      * @return path or <code>null</code>
      */
+    @CheckForNull
     public static String getSuiteDirectoryPath(final Project project) {
         File suiteDir = getSuiteDirectory(project);
         return suiteDir != null ? suiteDir.getAbsolutePath() : null;

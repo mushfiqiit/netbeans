@@ -47,6 +47,8 @@ import javax.swing.tree.DefaultMutableTreeNode;
 import javax.swing.tree.DefaultTreeModel;
 import javax.swing.tree.TreePath;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.hints.pom.spi.Configuration;
 import org.openide.filesystems.FileObject;
 import org.openide.util.Exceptions;
@@ -187,6 +189,7 @@ class HintsPanelLogic implements MouseListener, KeyListener, TreeSelectionListen
     
     
     
+    @CheckForNull
     static Object getUserObject( TreePath path ) {
         if( path == null )
             return null;
@@ -267,7 +270,7 @@ class HintsPanelLogic implements MouseListener, KeyListener, TreeSelectionListen
     // TreeSelectionListener implementation ------------------------------------
     
     @Override
-    public void valueChanged(TreeSelectionEvent ex) {            
+    public void valueChanged(@NullAllowed TreeSelectionEvent ex) {            
         Object o = getUserObject(errorTree.getSelectionPath());
         
         if ( o instanceof POMErrorFixBase ) {
@@ -449,6 +452,7 @@ class HintsPanelLogic implements MouseListener, KeyListener, TreeSelectionListen
             map.put(key, value);            
         }
 
+        @CheckForNull
         @Override
         protected String getSpi(String key) {
             return (String)map.get(key);                    

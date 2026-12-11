@@ -41,6 +41,7 @@ import javax.swing.text.JTextComponent;
 import javax.swing.text.Keymap;
 import javax.swing.text.html.HTMLDocument;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.*;
 import org.netbeans.editor.ext.ExtKit;
 //import org.netbeans.spi.editor.completion.CompletionDocumentation;
@@ -114,7 +115,7 @@ public class DocumentationScrollPane extends JScrollPane {
         setFocusable(true);
     }
     
-    public @Override void setPreferredSize(Dimension preferredSize) {
+    public @Override void setPreferredSize(@NullAllowed Dimension preferredSize) {
         if (preferredSize == null) {
             preferredSize = documentationPreferredSize;
         }

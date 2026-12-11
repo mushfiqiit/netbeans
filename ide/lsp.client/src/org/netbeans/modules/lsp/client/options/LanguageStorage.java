@@ -33,6 +33,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 import javax.swing.event.ChangeEvent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.lsp.client.debugger.api.RegisterDAPBreakpoints;
 import org.eclipse.tm4e.core.internal.grammar.raw.RawGrammarReader;
 import org.eclipse.tm4e.core.registry.IGrammarSource;
@@ -277,15 +278,15 @@ public class LanguageStorage {
 
     public static class LanguageDescription {
 
-        public String id;
+        @NullAllowed public String id;
         public String extensions;
         public String syntaxGrammar;
-        public String languageServer;
-        public String name;
-        public String icon;
+        @NullAllowed public String languageServer;
+        @NullAllowed public String name;
+        @NullAllowed public String icon;
         public String mimeType;
         public boolean debugger;
-        public String languageId;
+        @NullAllowed public String languageId;
 
         public LanguageDescription() {
             this.id = null;
@@ -299,7 +300,7 @@ public class LanguageStorage {
             this.languageId = null;
         }
 
-        public LanguageDescription(String id, String extensions, String syntaxGrammar, String languageServer, String name, String icon, boolean debugger, String languageId) {
+        public LanguageDescription(@NullAllowed String id, String extensions, String syntaxGrammar, String languageServer, String name, String icon, boolean debugger, String languageId) {
             this.id = id;
             this.extensions = extensions;
             this.syntaxGrammar = syntaxGrammar;

@@ -39,6 +39,8 @@ import javax.swing.event.ChangeListener;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.api.java.source.JavaSource;
 import org.netbeans.modules.java.source.JavaSourceSupportAccessor;
@@ -57,7 +59,7 @@ class OpenedEditors implements PropertyChangeListener {
     private Map<JTextComponent, DataObject> visibleEditors2Files = new WeakHashMap<JTextComponent, DataObject>();
     private List<ChangeListener> listeners = new ArrayList<ChangeListener>();
 
-    private static OpenedEditors DEFAULT;
+    @NullAllowed private static OpenedEditors DEFAULT;
 
     private OpenedEditors() {
         EditorRegistry.addPropertyChangeListener(new PropertyChangeListener() {
@@ -181,6 +183,7 @@ class OpenedEditors implements PropertyChangeListener {
         return (DataObject) source;
     }
 
+    @CheckForNull
     static FileObject getFileObject(JTextComponent pane) {
         DataObject od = getDataObject(pane);
         

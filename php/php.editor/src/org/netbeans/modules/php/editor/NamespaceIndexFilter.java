@@ -21,6 +21,7 @@ package org.netbeans.modules.php.editor;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.ElementHandle;
 import org.netbeans.modules.php.editor.api.QualifiedName;
 import org.netbeans.modules.php.editor.api.QualifiedNameKind;
@@ -35,9 +36,9 @@ public class NamespaceIndexFilter<T extends ElementHandle> {
 
     private final String requestPrefix;
     private final QualifiedName prefix;
-    private QualifiedNameKind kind;
-    private String namespaceName;
-    private String name;
+    @NullAllowed private QualifiedNameKind kind;
+    @NullAllowed private String namespaceName;
+    @NullAllowed private String name;
     private int segmentSize;
 
     public NamespaceIndexFilter(String requestPrefix) {

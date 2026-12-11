@@ -39,6 +39,7 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.lexer.JavaTokenId;
 import org.netbeans.api.lexer.InputAttributes;
 import org.netbeans.api.lexer.TokenHierarchy;
@@ -78,6 +79,7 @@ public class ModuleDescription {
 
     private static final Map<URI, ModuleRepository> jdkRoot2Repository = new HashMap<>();
 
+    @CheckForNull
     public static ModuleRepository getModules(FileObject project) throws Exception {
         Pair<FileObject, Pair<Boolean, Boolean>> jdkRootAndType = findJDKRoot(project);
 
@@ -119,10 +121,12 @@ public class ModuleDescription {
         return repository;
     }
 
+    @CheckForNull
     public static synchronized ModuleRepository getModuleRepository(URI forURI) {
         return jdkRoot2Repository.get(forURI);
     }
 
+    @CheckForNull
     private static Pair<FileObject, Pair<Boolean, Boolean>> findJDKRoot(FileObject projectDirectory) {
         if (BuildUtils.getFileObject(projectDirectory, "../../../open/src/java.base/share/classes/module-info.java") != null && 
             BuildUtils.getFileObject(projectDirectory, "../../../open/src/java.base/share/classes/module-info.java") != null &&
@@ -246,6 +250,7 @@ public class ModuleDescription {
         return result;
     }
 
+    @CheckForNull
     private static FileObject getModuleInfo(FileObject project) {
         for (FileObject c : project.getChildren()) {
             FileObject moduleInfo = BuildUtils.getFileObject(c, "classes/module-info.java");
@@ -259,6 +264,7 @@ public class ModuleDescription {
     private static final Pattern MODULE = Pattern.compile("module\\s+(?<modulename>([a-zA-Z0-9]+\\.)*[a-zA-Z0-9]+)");
     private static final Pattern REQUIRES = Pattern.compile("requires\\s+(?<flags>(transitive\\s+|public\\s+|static\\s+)*)(?<dependency>([a-zA-Z0-9]+\\.)*[a-zA-Z0-9]+)\\s*;");
     private static final Pattern EXPORTS = Pattern.compile("exports\\s+([^;]*?\\\\s+)?(?<package>([a-zA-Z0-9]+\\.)*[a-zA-Z0-9]+)(\\s+to\\s+(?<to>([a-zA-Z0-9]+\\.)*[a-zA-Z0-9]+(\\s*,\\s*([a-zA-Z0-9]+\\.)*[a-zA-Z0-9]+)*))?\\s*;");
+    @CheckForNull
     private static ModuleDescription parseModuleInfo(FileObject f) throws IOException {
         try (Reader r = new InputStreamReader(f.getInputStream())) {
             ModuleDescription desc = parseModuleInfo(r);
@@ -270,6 +276,7 @@ public class ModuleDescription {
         }
     }
 
+    @CheckForNull
     static ModuleDescription parseModuleInfo(Reader r) throws IOException {
         TokenHierarchy<Reader> th = TokenHierarchy.create(r,
                                                           JavaTokenId.language(),
@@ -356,6 +363,7 @@ public class ModuleDescription {
             return root;
         }
 
+        @CheckForNull
         public ModuleDescription findModule(String moduleName) {
             for (ModuleDescription md : modules) {
                 if (md.name.equals(moduleName))
@@ -365,6 +373,7 @@ public class ModuleDescription {
             return null;
         }
 
+        @CheckForNull
         public FileObject findModuleRoot(String moduleName) {
             if (consolidatedRepository) {
                 FileObject module;

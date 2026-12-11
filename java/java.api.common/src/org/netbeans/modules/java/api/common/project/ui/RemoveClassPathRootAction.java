@@ -23,6 +23,7 @@ package org.netbeans.modules.java.api.common.project.ui;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.HashSet;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.nodes.Node;
 import org.openide.util.NbBundle;
 import org.openide.util.HelpCtx;
@@ -73,6 +74,7 @@ final class RemoveClassPathRootAction extends NodeAction {
          *
          * @return the changed project or null if no project has been changed.
          */
+        @CheckForNull
         public abstract Project remove ();
         
         /**

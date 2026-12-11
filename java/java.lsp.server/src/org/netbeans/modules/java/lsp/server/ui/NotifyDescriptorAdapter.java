@@ -45,6 +45,7 @@ import org.eclipse.lsp4j.MessageActionItem;
 import org.eclipse.lsp4j.MessageType;
 import org.eclipse.lsp4j.ShowMessageRequestParams;
 import org.eclipse.lsp4j.jsonrpc.messages.Either;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.java.lsp.server.Utils;
 import org.netbeans.modules.java.lsp.server.input.InputBoxStep;
 import org.netbeans.modules.java.lsp.server.input.InputCallbackParams;
@@ -142,6 +143,7 @@ class NotifyDescriptorAdapter {
                        .trim();
     }
     
+    @CheckForNull
     public String getAccessibleDescription(Object o) {
         if (!(o instanceof Accessible)) {
             return null;
@@ -154,6 +156,7 @@ class NotifyDescriptorAdapter {
         return ac.getAccessibleName();
     }
     
+    @CheckForNull
     private ShowMessageRequestParams createShowMessageRequest() {
         if (this.request != null) {
             return request;
@@ -177,6 +180,7 @@ class NotifyDescriptorAdapter {
         return this.request = request;
     }
     
+    @CheckForNull
     public Object actionToOption(MessageActionItem item) {
         return item2Option.get(item);
     }
@@ -190,6 +194,7 @@ class NotifyDescriptorAdapter {
         text2Option.put(item.getTitle(), option);
     }
     
+    @CheckForNull
     @NbBundle.Messages({
         "OPTION_Yes=Yes",
         "OPTION_No=No",
@@ -271,6 +276,7 @@ class NotifyDescriptorAdapter {
                 () -> "Unhandled option " + o + " for descriptor: " + descriptor);
     }
     
+    @CheckForNull
     private String addButtonItem(JButton button) {
         if (!button.isVisible()) {
             return null;
@@ -283,6 +289,7 @@ class NotifyDescriptorAdapter {
         return t;
     }
     
+    @CheckForNull
     private String addIconItem(Icon icon) {
         if (icon instanceof AccessibleIcon) {
             return ((AccessibleIcon)icon).getAccessibleIconDescription();
@@ -513,6 +520,7 @@ class NotifyDescriptorAdapter {
         }
     }
     
+    @CheckForNull
     MessageActionItem handleClientException(Throwable t) {
         // TBD
         return null;

@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.apisupport.project.ui.wizard.common;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.api.BasicWizardPanel;
 import org.netbeans.modules.apisupport.project.api.BasicVisualPanel;
 import java.awt.Component;
@@ -97,6 +99,7 @@ public abstract class BasicWizardIterator implements WizardDescriptor.Asynchrono
          */
         protected abstract void readFromDataModel();
         
+        @CheckForNull
         protected abstract HelpCtx getHelp();
         
     }
@@ -106,7 +109,7 @@ public abstract class BasicWizardIterator implements WizardDescriptor.Asynchrono
         
         private Project project;
         private NbModuleProvider module;
-        private SourceGroup sourceRootGroup;
+        @NullAllowed private SourceGroup sourceRootGroup;
         private String packageName;
         
         /** Creates a new instance of NewFileDescriptorData */
@@ -154,6 +157,7 @@ public abstract class BasicWizardIterator implements WizardDescriptor.Asynchrono
             this.packageName = packageName;
         }
         
+        @CheckForNull
         public SourceGroup getSourceRootGroup() {
             if (sourceRootGroup == null) {
                 FileObject tempSrcRoot = getModuleInfo().getSourceDirectory();
@@ -267,7 +271,7 @@ public abstract class BasicWizardIterator implements WizardDescriptor.Asynchrono
     }
     
     // mkleint: copied from the NewJavaFileWizardIterator.. there must be something painfully wrong..
-    private static String[] createSteps(String[] before, BasicWizardIterator.Panel[] panels) {
+    private static String[] createSteps(@NullAllowed String[] before, BasicWizardIterator.Panel[] panels) {
         assert panels != null;
         // hack to use the steps set before this panel processed
         int diff = 0;
@@ -340,6 +344,7 @@ public abstract class BasicWizardIterator implements WizardDescriptor.Asynchrono
         return set;
     }
     
+    @CheckForNull
     private static BaseDocument getDocument(final FileObject fo) throws DataObjectNotFoundException, IOException {
         BaseDocument doc = null;
         DataObject dObj = DataObject.find(fo);
@@ -432,6 +437,7 @@ public abstract class BasicWizardIterator implements WizardDescriptor.Asynchrono
             }
         }
         
+        @CheckForNull
         public @Override HelpCtx getHelp() {
             return getPanel().getHelp();
         }

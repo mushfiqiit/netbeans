@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.xml.text.dom;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.xml.spi.dom.*;
 import org.w3c.dom.DOMException;
 
@@ -30,10 +31,12 @@ public class Document extends AbstractNode implements org.w3c.dom.Document {
         syntax = element;
     }
 
+    @CheckForNull
     public org.w3c.dom.Attr createAttribute(String str) throws org.w3c.dom.DOMException {
         return null;
     }
 
+    @CheckForNull
     public org.w3c.dom.Element getElementById(String str) {
         return null;
     }
@@ -42,6 +45,7 @@ public class Document extends AbstractNode implements org.w3c.dom.Document {
         throw new UOException();
     }
     
+    @CheckForNull
     public org.w3c.dom.Element createElement(String str) throws org.w3c.dom.DOMException {
         return null;
     }
@@ -58,6 +62,7 @@ public class Document extends AbstractNode implements org.w3c.dom.Document {
         throw new UOException();
     }
     
+    @CheckForNull
     public org.w3c.dom.DocumentFragment createDocumentFragment() {
         return null;
     }
@@ -70,6 +75,7 @@ public class Document extends AbstractNode implements org.w3c.dom.Document {
         throw new UOException();
     }
     
+    @CheckForNull
     public org.w3c.dom.Attr createAttributeNS(String str, String str1) throws org.w3c.dom.DOMException {
         return null;
     }
@@ -82,6 +88,7 @@ public class Document extends AbstractNode implements org.w3c.dom.Document {
         throw new UOException();
     }
     
+    @CheckForNull
     public org.w3c.dom.ProcessingInstruction createProcessingInstruction(String str, String str1) throws org.w3c.dom.DOMException {
         return null;
     }
@@ -90,10 +97,12 @@ public class Document extends AbstractNode implements org.w3c.dom.Document {
         return NodeListImpl.EMPTY;  //???
     }
     
+    @CheckForNull
     public org.w3c.dom.Element getDocumentElement() {
         return null;  //!!! parse for it
     }
     
+    @CheckForNull
     public org.w3c.dom.DocumentType getDoctype() {
 //        try {
             //SyntaxElement e = syntax.support.getElementChain(0);
@@ -104,10 +113,12 @@ public class Document extends AbstractNode implements org.w3c.dom.Document {
 //        }
     }
     
+    @CheckForNull
     public org.w3c.dom.CDATASection createCDATASection(String str) throws org.w3c.dom.DOMException {
         return null;
     }
     
+    @CheckForNull
     public org.w3c.dom.EntityReference createEntityReference(String str) throws org.w3c.dom.DOMException {
         return null;
     }
@@ -124,6 +135,7 @@ public class Document extends AbstractNode implements org.w3c.dom.Document {
         throw new ROException();
     }
     
+    @CheckForNull
     public org.w3c.dom.Text createTextNode(String str) {
         return null;
     }
@@ -132,6 +144,7 @@ public class Document extends AbstractNode implements org.w3c.dom.Document {
         throw new UOException();
     }
     
+    @CheckForNull
     public org.w3c.dom.Comment createComment(String str) {
         return null;
     }

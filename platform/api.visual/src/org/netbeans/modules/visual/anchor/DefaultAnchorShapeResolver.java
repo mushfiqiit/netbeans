@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.visual.anchor;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.anchor.AnchorShapeFactory.ConnectionEnd;
 import org.netbeans.api.visual.anchor.AnchorShapeLocationResolver;
 import java.awt.Point;
@@ -33,7 +35,7 @@ public class DefaultAnchorShapeResolver implements AnchorShapeLocationResolver
 {
     private ConnectionWidget connection = null;
     private ConnectionEnd attachedEnd = ConnectionEnd.SOURCE;
-    private Widget attachedWidget = null;
+    @NullAllowed private Widget attachedWidget = null;
     
     public DefaultAnchorShapeResolver(ConnectionWidget connection,
                                       ConnectionEnd attachedTo)
@@ -43,7 +45,7 @@ public class DefaultAnchorShapeResolver implements AnchorShapeLocationResolver
     
     public DefaultAnchorShapeResolver(ConnectionWidget connection,
                                       ConnectionEnd attachedTo,
-                                      Widget attachedWidget)
+                                      @NullAllowed Widget attachedWidget)
     {
         this.connection = connection;
         this.attachedEnd = attachedTo;
@@ -78,6 +80,7 @@ public class DefaultAnchorShapeResolver implements AnchorShapeLocationResolver
         return retVal;
     }
 
+    @CheckForNull
     public Widget getAttachedWidget()
     {
         return attachedWidget;
@@ -159,6 +162,7 @@ public class DefaultAnchorShapeResolver implements AnchorShapeLocationResolver
         return retVal;
     }
     
+    @CheckForNull
     private Rectangle getSourceBounds()
     {
         Widget source = connection.getSourceAnchor().getRelatedWidget();
@@ -173,6 +177,7 @@ public class DefaultAnchorShapeResolver implements AnchorShapeLocationResolver
         return null;
     }
 
+    @CheckForNull
     private Rectangle getTargetBounds()
     {
         Widget target = connection.getTargetAnchor().getRelatedWidget();

@@ -18,13 +18,15 @@
  */
 package org.netbeans.modules.css.model.api;
 
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  *
  * @author marekfukala
  */
 public interface ElementListener {
     
-    public void elementChanged(Event event);
+    public void elementChanged(@NullAllowed Event event);
     
     public static interface Event {
         

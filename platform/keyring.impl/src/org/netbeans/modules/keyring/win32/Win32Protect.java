@@ -30,6 +30,7 @@ import java.util.Arrays;
 import java.util.concurrent.Callable;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.keyring.utils.Utils;
 import org.netbeans.modules.keyring.spi.EncryptionProvider;
 import org.openide.util.Utilities;
@@ -114,7 +115,7 @@ public class Win32Protect implements EncryptionProvider {
         /** @see <a href="http://msdn.microsoft.com/en-us/library/aa380261(VS.85,printer).aspx">Reference</a> */
         boolean CryptProtectData(
                 CryptIntegerBlob pDataIn,
-                WString szDataDescr,
+                @NullAllowed WString szDataDescr,
                 CryptIntegerBlob pOptionalEntropy,
                 Pointer pvReserved,
                 Pointer pPromptStruct,
@@ -124,7 +125,7 @@ public class Win32Protect implements EncryptionProvider {
         /** @see <a href="http://msdn.microsoft.com/en-us/library/aa380882(VS.85,printer).aspx">Reference</a> */
         boolean CryptUnprotectData(
                 CryptIntegerBlob pDataIn,
-                WString[] ppszDataDescr,
+                @NullAllowed WString[] ppszDataDescr,
                 CryptIntegerBlob pOptionalEntropy,
                 Pointer pvReserved,
                 Pointer pPromptStruct,

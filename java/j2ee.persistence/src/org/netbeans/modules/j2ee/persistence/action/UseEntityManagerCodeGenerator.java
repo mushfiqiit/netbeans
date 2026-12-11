@@ -30,6 +30,7 @@ import javax.lang.model.element.Element;
 import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.TypeElement;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.JavaSource;
@@ -81,6 +82,7 @@ public class UseEntityManagerCodeGenerator implements CodeGenerator {
 
     }
 
+    @CheckForNull
     static UseEntityManagerCodeGenerator createUseEntityManagerCodeGenerator(JTextComponent component, CompilationController cc, Element el) throws IOException {
         if (el.getKind() != ElementKind.CLASS) {
             return null;
@@ -152,10 +154,12 @@ public class UseEntityManagerCodeGenerator implements CodeGenerator {
         return entityMgrRes != null;
     }
     
+    @CheckForNull
     public static TreePath getPathElementOfKind(Tree.Kind kind, TreePath path) {
         return getPathElementOfKind(EnumSet.of(kind), path);
     }
 
+    @CheckForNull
     public static TreePath getPathElementOfKind(Set<Tree.Kind> kinds, TreePath path) {
         while (path != null) {
             if (kinds.contains(path.getLeaf().getKind())) {

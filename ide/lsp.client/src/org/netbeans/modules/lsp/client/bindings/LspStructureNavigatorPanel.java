@@ -23,6 +23,7 @@ import java.util.logging.Level;
 import javax.swing.Action;
 import javax.swing.text.StyledDocument;
 import org.netbeans.api.actions.Openable;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.lsp.StructureElement;
 import org.netbeans.spi.lsp.StructureProvider;
@@ -49,7 +50,7 @@ import org.openide.util.lookup.InstanceContent;
 final class LspStructureNavigatorPanel extends AbstractNavigatorPanel<StructureElement> {
     static final LspStructureNavigatorPanel INSTANCE = new LspStructureNavigatorPanel();
     private static final RequestProcessor BACKGROUND = new RequestProcessor(LspStructureNavigatorPanel.class);
-    private RequestProcessor.Task reparseTask;
+    @NullAllowed private RequestProcessor.Task reparseTask;
 
     @Override
     void addBackgroundTask(FileObject fo) {

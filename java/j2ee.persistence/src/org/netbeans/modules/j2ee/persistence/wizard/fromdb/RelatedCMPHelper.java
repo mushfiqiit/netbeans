@@ -20,6 +20,8 @@
 package org.netbeans.modules.j2ee.persistence.wizard.fromdb;
 
 import java.util.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.db.explorer.DatabaseConnection;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.j2ee.persistence.dd.common.PersistenceUnit;
@@ -42,14 +44,14 @@ import org.netbeans.modules.j2ee.persistence.entitygenerator.EntityRelation.Fetc
 public class RelatedCMPHelper {
 
     private final Project project;
-    private final FileObject configFilesFolder;
+    @NullAllowed private final FileObject configFilesFolder;
     private final PersistenceGenerator persistenceGen;
     private final DBSchemaFileList dbschemaFileList;
     
-    private SchemaElement schemaElement;
-    private DatabaseConnection dbconn;
-    private FileObject dbschemaFile;
-    private String datasourceName;
+    @NullAllowed private SchemaElement schemaElement;
+    @NullAllowed private DatabaseConnection dbconn;
+    @NullAllowed private FileObject dbschemaFile;
+    @NullAllowed private String datasourceName;
 
     private TableClosure tableClosure;
     private SelectedTables selectedTables;
@@ -69,9 +71,9 @@ public class RelatedCMPHelper {
 
     private DbSchemaEjbGenerator generator;
     
-    private TableSource tableSource;
+    @NullAllowed private TableSource tableSource;
     
-    private PersistenceUnit persistenceUnit;
+    @NullAllowed private PersistenceUnit persistenceUnit;
 
     private boolean createPU = false;
 
@@ -89,7 +91,7 @@ public class RelatedCMPHelper {
     private boolean regenTablesAttrs = false;
     private CollectionType collectionType = CollectionType.COLLECTION;
     
-    public RelatedCMPHelper(Project project, FileObject configFilesFolder, PersistenceGenerator persistenceGen) {
+    public RelatedCMPHelper(Project project, @NullAllowed FileObject configFilesFolder, PersistenceGenerator persistenceGen) {
         this.project = project;
         this.configFilesFolder = configFilesFolder;
         this.persistenceGen = persistenceGen;
@@ -102,6 +104,7 @@ public class RelatedCMPHelper {
         return project;
     }
     
+    @CheckForNull
     FileObject getConfigFilesFolder() {
         return configFilesFolder;
     }
@@ -146,7 +149,7 @@ public class RelatedCMPHelper {
      *         which was used to retrieve <code>dbconn</code> or null if the connection 
      *         was not retrieved from a data source.
      */
-    public void setTableSource(SchemaElement schemaElement, DatabaseConnection dbconn, String datasourceName) {
+    public void setTableSource(@NullAllowed SchemaElement schemaElement, @NullAllowed DatabaseConnection dbconn, @NullAllowed String datasourceName) {
         this.schemaElement = schemaElement;
         this.dbconn = dbconn;
         this.dbschemaFile = null;
@@ -161,7 +164,7 @@ public class RelatedCMPHelper {
      * @param  schemaElement the SchemaElement instance containing the database tables.
      * @param  dbschemaFile the dbschema file which was used to retrieve <code>schemaElement</code>.
      */
-    public void setTableSource(SchemaElement schemaElement, FileObject dbschemaFile) {
+    public void setTableSource(@NullAllowed SchemaElement schemaElement, @NullAllowed FileObject dbschemaFile) {
         this.schemaElement = schemaElement;
         this.dbconn = null;
         this.dbschemaFile = dbschemaFile;
@@ -188,14 +191,17 @@ public class RelatedCMPHelper {
         }
     }
     
+    @CheckForNull
     public SchemaElement getSchemaElement() {
         return schemaElement;
     }
     
+    @CheckForNull
     public DatabaseConnection getDatabaseConnection(){
         return dbconn;
     }
     
+    @CheckForNull
     public FileObject getDBSchemaFile() {
         return dbschemaFile;
     }
@@ -381,8 +387,8 @@ public class RelatedCMPHelper {
     
     private static final class GenerateTablesImpl implements GeneratedTables {
         
-        private String catalog; // for all the tables
-        private String schema; // for all the tables
+        @NullAllowed private String catalog; // for all the tables
+        @NullAllowed private String schema; // for all the tables
         private final Set<String> tableNames = new HashSet<>();
         private final Map<String, FileObject> rootFolders = new HashMap<>();
         private final Map<String, String> packageNames = new HashMap<>();
@@ -397,7 +403,7 @@ public class RelatedCMPHelper {
         
         private void addTable(String catalogName, String schemaName, String tableName, 
                 FileObject rootFolder, String packageName, String className, UpdateType updateType,
-                Set<List<String>> uniqueConstraints) {
+                @NullAllowed Set<List<String>> uniqueConstraints) {
             tableNames.add(tableName);
             catalog = catalogName;
             schema = schemaName;
@@ -408,11 +414,13 @@ public class RelatedCMPHelper {
             allUniqueConstraints.put(tableName, uniqueConstraints);
         }
         
+        @CheckForNull
         @Override
         public String getCatalog() {
             return catalog;
         }
          
+        @CheckForNull
         @Override
         public String getSchema() {
             return schema;
@@ -438,6 +446,7 @@ public class RelatedCMPHelper {
             return updateTypes.get(tableName);
         }
 
+        @CheckForNull
         @Override
         public Set<List<String>> getUniqueConstraints(String tableName) {
             return this.allUniqueConstraints.get(tableName);

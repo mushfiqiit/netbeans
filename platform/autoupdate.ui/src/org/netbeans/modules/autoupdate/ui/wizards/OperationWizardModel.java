@@ -35,6 +35,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JButton;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.InstallSupport;
 import org.netbeans.api.autoupdate.OperationContainer;
 import org.netbeans.api.autoupdate.OperationContainer.OperationInfo;
@@ -56,10 +58,10 @@ import org.openide.util.NbBundle;
  * @author Jiri Rechtacek
  */
 public abstract class OperationWizardModel {
-    private Set<UpdateElement> primaryElements;
-    private Set<UpdateElement> requiredElements = null;
-    private Set<UpdateElement> customHandledElements = null;
-    private Set<UpdateElement> allElements = null;
+    @NullAllowed private Set<UpdateElement> primaryElements;
+    @NullAllowed private Set<UpdateElement> requiredElements = null;
+    @NullAllowed private Set<UpdateElement> customHandledElements = null;
+    @NullAllowed private Set<UpdateElement> allElements = null;
     private HashMap<UpdateElement, Collection<UpdateElement>> required2primary = new HashMap<UpdateElement, Collection<UpdateElement>> ();
     private JButton originalCancel = null;
     private JButton originalNext = null;
@@ -68,9 +70,9 @@ public abstract class OperationWizardModel {
     static Dimension PREFFERED_DIMENSION = new Dimension (530, 400);
     private static int MAX_TO_REPORT = 3;
     static String MORE_BROKEN_PLUGINS = "OperationWizardModel_MoreBrokenPlugins"; // NOI18N
-    private TreeMap<String, Set<UpdateElement>> dep2plugins = null;
+    @NullAllowed private TreeMap<String, Set<UpdateElement>> dep2plugins = null;
     abstract OperationType getOperation ();
-    private Callable<OperationContainer>    refreshCallable;
+    @NullAllowed private Callable<OperationContainer>    refreshCallable;
     private Set<String> missingModules = new HashSet<>();
     
     /**
@@ -85,6 +87,7 @@ public abstract class OperationWizardModel {
      * 
      * @return install container or {@code null}
      */
+    @CheckForNull
     OperationContainer getInstallContainer() {
         return null;
     }

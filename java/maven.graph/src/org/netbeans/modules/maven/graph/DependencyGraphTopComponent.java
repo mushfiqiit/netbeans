@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.maven.graph;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.graph.DependencyGraphScene;
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -197,7 +199,7 @@ public class DependencyGraphTopComponent extends TopComponent implements LookupL
     private Lookup.Result<POMModel> result3;
 
     private DependencyGraphScene<MavenDependencyNode> scene;
-    private MultiViewElementCallback callback;
+    @NullAllowed private MultiViewElementCallback callback;
     final JScrollPane pane = new JScrollPane();
     
     private Timer timer = new Timer(500, new ActionListener() {
@@ -205,7 +207,7 @@ public class DependencyGraphTopComponent extends TopComponent implements LookupL
             checkFindValue();
         }
     });
-    private JToolBar toolbar;
+    @NullAllowed private JToolBar toolbar;
     
     @Messages({
         "LBL_Scope_All=All",
@@ -578,6 +580,7 @@ public class DependencyGraphTopComponent extends TopComponent implements LookupL
                     };
                     
                     DependencyGraphScene.PaintingProvider<MavenDependencyNode> pp = new DependencyGraphScene.PaintingProvider<MavenDependencyNode>() {
+                        @CheckForNull
                         @Override
                         public Icon getIcon(MavenDependencyNode node) {
                             return DependencyGraphTopComponent.this.getIcon(node);
@@ -593,11 +596,13 @@ public class DependencyGraphTopComponent extends TopComponent implements LookupL
                             return true;
                         }
 
+                        @CheckForNull
                         @Override
                         public Color getColor(MavenDependencyNode node) {
                             return node.getScopeColor();
                         }
 
+                        @CheckForNull
                         @Override
                         public Stroke getStroke(MavenDependencyNode source, MavenDependencyNode target) {
                             return null;
@@ -751,6 +756,7 @@ public class DependencyGraphTopComponent extends TopComponent implements LookupL
         pane.setViewportView(vView);
     }
     
+    @CheckForNull
     public Icon getIcon(MavenDependencyNode n) {
         return projectIcons.get(n.getArtifact());
     }

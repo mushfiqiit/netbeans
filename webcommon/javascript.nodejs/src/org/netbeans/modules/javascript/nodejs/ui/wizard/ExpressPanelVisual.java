@@ -32,6 +32,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.LayoutStyle;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.options.OptionsDisplayer;
 import org.netbeans.modules.javascript.nodejs.options.NodeJsOptions;
 import org.netbeans.modules.javascript.nodejs.options.NodeJsOptionsValidator;
@@ -76,6 +77,7 @@ public final class ExpressPanelVisual extends JPanel implements PreferenceChange
         return lessCheckBox.isSelected();
     }
 
+    @CheckForNull
     String getErrorMessage() {
         if (!isExpressEnabled()) {
             return null;

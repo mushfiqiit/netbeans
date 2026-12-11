@@ -174,14 +174,14 @@ public final class NbMavenProjectImpl implements Project {
     
     private Reference<MavenProject> project;
     private boolean hardReferencingMavenProject = false; //only should be true when project is open.
-    private MavenProject hardRefProject;
+    @NullAllowed private MavenProject hardRefProject;
     
     private ProblemReporterImpl problemReporter;
     private final @NonNull NbMavenProject watcher;
     private final M2ConfigProvider configProvider;
     private final @NonNull MavenProjectPropsImpl auxprops;
     private ProjectProfileHandlerImpl profileHandler;
-    private CopyResourcesOnSave copyResourcesOnSave;
+    @NullAllowed private CopyResourcesOnSave copyResourcesOnSave;
     private final Object COPYRESOURCES_LOCK = new Object();
     @org.netbeans.api.annotations.common.SuppressWarnings("MS_SHOULD_BE_FINAL")
     public static WatcherAccessor ACCESSOR = null;
@@ -198,8 +198,8 @@ public final class NbMavenProjectImpl implements Project {
     }
 
     //#224012
-    private ProjectOpenedHookImpl hookImpl;
-    private Exception ex;
+    @NullAllowed private ProjectOpenedHookImpl hookImpl;
+    @NullAllowed private Exception ex;
     private final Object LOCK_224012 = new Object();
     boolean setIssue224012(ProjectOpenedHookImpl hook, Exception exception) {
         synchronized (LOCK_224012) {
@@ -218,7 +218,7 @@ public final class NbMavenProjectImpl implements Project {
 
     
     private final Object MODEL_LOCK = new Object();
-    private Model model;
+    @NullAllowed private Model model;
     public Model getRawModel() throws ModelBuildingException {
         synchronized(MODEL_LOCK) {
             if(model == null) {
@@ -299,6 +299,7 @@ public final class NbMavenProjectImpl implements Project {
         return MavenProjectCache.getLoadTimestamp(this.project.get());
     }
     
+    @CheckForNull
     public String getHintJavaPlatform() {
         String hint = getAuxProps().get(Constants.HINT_JDK_PLATFORM, true);
         if (hint == null) {
@@ -315,7 +316,7 @@ public final class NbMavenProjectImpl implements Project {
      * @return
      */
     //TODO revisit usage, eventually should be only reuse MavenProjectCache
-    public @NonNull MavenProject loadMavenProject(MavenEmbedder embedder, List<String> activeProfiles, Properties properties) {
+    public @NonNull MavenProject loadMavenProject(MavenEmbedder embedder, List<String> activeProfiles, @NullAllowed Properties properties) {
         ProjectActionContext.Builder b = ProjectActionContext.newBuilder(this).
                 withProfiles(activeProfiles);
         if (properties != null) {
@@ -374,6 +375,7 @@ public final class NbMavenProjectImpl implements Project {
      * @return null or the parent mavenproject
      */
     
+    @CheckForNull
     public MavenProject loadParentOf(MavenEmbedder embedder, MavenProject project) throws ProjectBuildingException {
 
         MavenProject parent = null;
@@ -610,10 +612,10 @@ public final class NbMavenProjectImpl implements Project {
      * Task, that will be returned if the reload is blocked. Needed as an existing available reload task instance is finished before it is scheduled again.
      */
     // @GuardedBy(this)
-    private RequestProcessor.Task reloadCompletionTask;
+    @NullAllowed private RequestProcessor.Task reloadCompletionTask;
     
     // @GuardedBy(this)
-    private RequestProcessor.Task operationCompletionTask;
+    @NullAllowed private RequestProcessor.Task operationCompletionTask;
         
     // tests only !
     synchronized Pair<List<RequestProcessor.Task>, RequestProcessor.Task> reloadBlockingState() {
@@ -1214,7 +1216,7 @@ public final class NbMavenProjectImpl implements Project {
             return partialComponentsOrder(componentSet, null); // NOI18N
         }
         
-        private List<String> partialComponentsOrder(Collection<String> componentSet, String subdir) {
+        private List<String> partialComponentsOrder(Collection<String> componentSet, @NullAllowed String subdir) {
             List<FileObject> fos = new ArrayList<>();
             String r = "Projects/org-netbeans-modules-maven";
             if (subdir != null) {
@@ -1379,10 +1381,10 @@ public final class NbMavenProjectImpl implements Project {
 
         
         private final FileProvider fileProvider;
-        private List<File> filesToWatch;
+        @NullAllowed private List<File> filesToWatch;
         private long lastTime = 0;
         
-        private Map<File, Long> lastMods;
+        @NullAllowed private Map<File, Long> lastMods;
         
         /** Relative file paths to watch. */
         Updater(FileProvider toWatch) {

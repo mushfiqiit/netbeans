@@ -22,6 +22,7 @@ import java.util.Map;
 import java.util.prefs.Preferences;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.document.EditorDocumentUtils;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.mimelookup.MimePath;
@@ -69,6 +70,7 @@ public class Antlr3CompletionProvider implements CompletionProvider {
         //TODO: This is a Lexer based pretty dumb implementation. Only offer
         //      prefix if the cursor is at the end of a start of token/lexer rule.
         //      Shall be replaced with a better approach.
+        @CheckForNull
         private String getPrefix(Document doc, int caretOffset, boolean upToOffset) {
             String ret = null;
             TokenHierarchy<?> tokenHierarchy = TokenHierarchy.get(doc);

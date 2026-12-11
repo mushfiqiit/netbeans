@@ -36,6 +36,8 @@ import javax.lang.model.util.Elements;
 import javax.swing.JComponent;
 import javax.swing.JEditorPane;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.CompilationInfo.CacheClearPolicy;
 import org.netbeans.modules.java.editor.rename.InstantRenamePerformer;
@@ -75,6 +77,7 @@ public class HideField extends AbstractHint {
         return EnumSet.of(Kind.VARIABLE);
     }
 
+    @CheckForNull
     protected List<Fix> computeFixes(CompilationInfo compilationInfo, TreePath treePath, int[] bounds) {
         stop = false;
         
@@ -174,7 +177,7 @@ public class HideField extends AbstractHint {
 
     private static final Object KEY_MEMBERS_CACHE = new Object();
 
-    protected static synchronized Iterable<? extends Element> getAllMembers(CompilationInfo info, TypeElement clazz) {
+    protected static synchronized Iterable<? extends Element> getAllMembers(CompilationInfo info, @NullAllowed TypeElement clazz) {
         var map = (Map<TypeElement, Iterable<? extends Element>>) info.getCachedValue(KEY_MEMBERS_CACHE);
 
         if (map == null) {
@@ -193,6 +196,7 @@ public class HideField extends AbstractHint {
                                        : NbBundle.getMessage(DoubleCheck.class, "MSG_FixHiddenFiledText"); // NOI18N
         }
         
+        @CheckForNull
         @Override
         public ChangeInfo implement() throws IOException {
             SwingUtilities.invokeLater(this);

@@ -32,6 +32,7 @@ import javax.swing.ListCellRenderer;
 import javax.swing.ListSelectionModel;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.modules.web.javascript.debugger.breakpoints.EventsBreakpoint;
@@ -326,6 +327,7 @@ public class EventsBreakpointCustomizer extends javax.swing.JPanel implements Co
             actionList.repaint();
         }
         
+        @CheckForNull
         private String getSelectedText(JList list, MouseEvent e) {
             int index = list.locationToIndex(e.getPoint());
             if (index >= 0) {

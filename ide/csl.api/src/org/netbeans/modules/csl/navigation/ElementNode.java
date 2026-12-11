@@ -34,6 +34,8 @@ import java.util.Set;
 import javax.swing.Action;
 import javax.swing.Icon;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.BaseDocument;
 import org.netbeans.modules.csl.api.ElementHandle;
 import org.netbeans.modules.csl.api.ElementKind;
@@ -73,9 +75,9 @@ import org.openide.util.lookup.Lookups;
 public class ElementNode extends AbstractNode {
 
     
-    private static Node WAIT_NODE;
+    @NullAllowed private static Node WAIT_NODE;
     
-    private OpenAction openAction;
+    @NullAllowed private OpenAction openAction;
     private StructureItem description;
     private ClassMemberPanelUI ui;
     private final FileObject fileObject; // For the root description
@@ -189,6 +191,7 @@ public class ElementNode extends AbstractNode {
         }
     }
 
+    @CheckForNull
     public ElementNode getMimeRootNodeForOffset(ParserResult info, int offset) {
         if (getDescription().getPosition() > offset) {
             return null;
@@ -203,6 +206,7 @@ public class ElementNode extends AbstractNode {
         return getMimeRootNodeForOffset(doc, offset);
     }
     
+    @CheckForNull
     ElementNode getMimeRootNodeForOffset(BaseDocument doc, int offset) {
         List<Language> languages = LanguageRegistry.getInstance().getEmbeddedLanguages(doc, offset);
 
@@ -231,6 +235,7 @@ public class ElementNode extends AbstractNode {
         return getNodeForOffset(offset);
     }
     
+    @CheckForNull
     public ElementNode getNodeForOffset(int offset) {
         if (getDescription().getPosition() > offset) {
             return null;
@@ -358,7 +363,7 @@ public class ElementNode extends AbstractNode {
     private static final class ElementChildren extends Children.Keys<StructureItem> {
         private ClassMemberPanelUI ui;
         private FileObject fileObject;
-        private StructureItem   parent;
+        @NullAllowed private StructureItem   parent;
         
         @Override
         protected void addNotify() {
@@ -402,11 +407,11 @@ public class ElementNode extends AbstractNode {
         //FileObject fileObject; // For the root description
         
         String name;
-        ElementHandle elementHandle;
-        ElementKind kind;
-        Set<Modifier> modifiers;        
-        List<Description> subs; 
-        String htmlHeader;
+        @NullAllowed ElementHandle elementHandle;
+        @NullAllowed ElementKind kind;
+        @NullAllowed Set<Modifier> modifiers;        
+        @NullAllowed List<Description> subs; 
+        @NullAllowed String htmlHeader;
         long pos;
         
         Description( ClassMemberPanelUI ui ) {

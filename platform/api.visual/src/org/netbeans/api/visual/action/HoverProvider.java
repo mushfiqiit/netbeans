@@ -18,6 +18,7 @@
  */
 package org.netbeans.api.visual.action;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.widget.Widget;
 
 /**
@@ -31,6 +32,6 @@ public interface HoverProvider {
      * Called to notify that a specified widget is hovered.
      * @param widget the hovered widget
      */
-    void widgetHovered (Widget widget);
+    void widgetHovered (@NullAllowed Widget widget);
 
 }

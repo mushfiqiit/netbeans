@@ -35,6 +35,8 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.DefaultEditorKit;
 import javax.swing.text.DefaultHighlighter;
 import javax.swing.text.Highlighter;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.search.SearchHistory;
 import org.netbeans.api.search.SearchPattern;
 import org.netbeans.modules.search.ui.FormLayoutHelper;
@@ -69,11 +71,11 @@ public abstract class PatternSandbox extends JPanel
     protected JTextPane textPane;
     private JButton btnApply;
     private JButton btnCancel;
-    private JScrollPane textScrollPane;
+    @NullAllowed private JScrollPane textScrollPane;
     protected Highlighter highlighter;
-    protected Highlighter.HighlightPainter painter;
+    @NullAllowed protected Highlighter.HighlightPainter painter;
     protected BasicSearchCriteria searchCriteria;
-    private Color cboxPatternForegroundStd = null;
+    @NullAllowed private Color cboxPatternForegroundStd = null;
     private static final Color errorColor = chooseErrorColor();
 
     /**
@@ -417,6 +419,7 @@ public abstract class PatternSandbox extends JPanel
      * should correspond to current state of pattern combo box and associated
      * options.
      */
+    @CheckForNull
     protected abstract Pattern getPatternForHighlighting(String patternExpr);
 
     /**
@@ -447,7 +450,7 @@ public abstract class PatternSandbox extends JPanel
         private JCheckBox chkMatchCase;
         private String regexp;
         private boolean matchCase;
-        private LineEnding lineEnding = null;
+        @NullAllowed private LineEnding lineEnding = null;
 
         public TextPatternSandbox(String regexp, boolean matchCase) {
             this.regexp = regexp;
@@ -699,7 +702,7 @@ public abstract class PatternSandbox extends JPanel
     public static class PathPatternSandbox extends PatternSandbox {
 
         protected boolean pathRegexp;
-        protected String value;
+        @NullAllowed protected String value;
 
         public PathPatternSandbox(String value) {
             this.value = value;
@@ -754,6 +757,7 @@ public abstract class PatternSandbox extends JPanel
             FindDialogMemory.getDefault().setPathSandboxContent(c);
         }
 
+        @CheckForNull
         @Override
         protected Pattern getPatternForHighlighting(String patternExpr) {
             searchCriteria.setFileNamePattern(patternExpr);

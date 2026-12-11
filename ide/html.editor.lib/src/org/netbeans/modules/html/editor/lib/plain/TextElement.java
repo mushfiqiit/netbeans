@@ -20,6 +20,7 @@ package org.netbeans.modules.html.editor.lib.plain;
 
 import java.util.Collection;
 import java.util.Collections;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.html.editor.lib.api.ProblemDescription;
 import org.netbeans.modules.html.editor.lib.api.elements.Element;
 import org.netbeans.modules.html.editor.lib.api.elements.ElementType;
@@ -67,6 +68,7 @@ public class TextElement implements Element {
         return Collections.emptyList();
     }
 
+    @CheckForNull
     @Override
     public Node parent() {
         return null;

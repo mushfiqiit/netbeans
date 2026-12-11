@@ -28,6 +28,7 @@ import javax.swing.JLabel;
 import javax.swing.table.JTableHeader;
 import javax.swing.tree.TreePath;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.jellytools.actions.Action;
 import org.netbeans.jellytools.actions.OptionsViewAction;
 import org.netbeans.jellytools.properties.PropertySheetOperator;
@@ -312,7 +313,7 @@ public class OptionsOperator extends NbDialogOperator {
                                                  1);
     }
     
-    private Component sourceInternal;
+    @NullAllowed private Component sourceInternal;
     
     /** Returns component.
      * @return component.

@@ -18,6 +18,10 @@
  */
 package org.netbeans.modules.java.hints;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * A helper stop-processing error. Should be thrown from visitors to stop tree traversal if the result is already known.
  * The value can be used to pass the result to the caller.
@@ -25,7 +29,7 @@ package org.netbeans.modules.java.hints;
  * @author sdedic
  */
 public class StopProcessing extends Error {
-    private final Object value;
+    @NullAllowed private final Object value;
     
     public <T> StopProcessing() {
         value = null;
@@ -35,6 +39,7 @@ public class StopProcessing extends Error {
         this.value = v;
     }
 
+    @CheckForNull
     public <T> T getValue() {
         return (T)value;
     }

@@ -34,6 +34,7 @@ import javax.lang.model.util.ElementFilter;
 import javax.swing.JButton;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.java.source.JavaSource;
@@ -169,6 +170,7 @@ public class AddJavaFXPropertyCodeGenerator implements CodeGenerator {
         }
     }
     
+    @CheckForNull
     public static TreePath getPathElementOfKind(Set<Tree.Kind> kinds, TreePath path) {
         while (path != null) {
             if (kinds.contains(path.getLeaf().getKind())) {

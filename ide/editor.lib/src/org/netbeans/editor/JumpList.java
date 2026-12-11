@@ -27,6 +27,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.BadLocationException;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.NavigationHistory;
 import org.openide.modules.PatchedPublic;
 import org.openide.util.WeakListeners;
@@ -280,6 +281,7 @@ public final class JumpList {
          * @return The component or <code>null</code> if this entry is not valid
          *   anymore.
          */
+        @CheckForNull
         public JTextComponent getComponent() {
             return null;
         }

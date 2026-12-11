@@ -46,6 +46,8 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.DebuggerManagerAdapter;
@@ -72,7 +74,7 @@ public class CodeEvaluatorUI extends TopComponent implements HelpCtx.Provider,
     private static final String PROP_RESULT_CHANGED = "resultChanged"; // NOI18N
 
     private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
-    private static WeakReference<CodeEvaluatorUI> instanceRef;
+    @NullAllowed private static WeakReference<CodeEvaluatorUI> instanceRef;
 
     private JEditorPane codePane;
     // Text of the code pane, which is updated in AWT and can be read in any thread.
@@ -198,7 +200,7 @@ public class CodeEvaluatorUI extends TopComponent implements HelpCtx.Provider,
         return button;
     }
 
-    private RequestProcessor.Task setupContextTask;
+    @NullAllowed private RequestProcessor.Task setupContextTask;
 
     private void setupContext() {
         if (setupContextTask == null) {
@@ -753,6 +755,7 @@ public class CodeEvaluatorUI extends TopComponent implements HelpCtx.Provider,
             }
         }
 
+        @CheckForNull
         protected String getTabActionCommand(ActionEvent e) {
             return null;
         }

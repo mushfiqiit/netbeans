@@ -41,6 +41,7 @@ import javax.swing.JRadioButtonMenuItem;
 import javax.swing.JToggleButton;
 import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.ActiveBreakpoints;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.DebuggerEngine;
@@ -114,7 +115,7 @@ public class BreakpointsViewButtons {
         
         private final Reference<JToggleButton> buttonRef;
         //private DebuggerEngine currentEngine;
-        private volatile ActiveBreakpoints ab;
+        @NullAllowed private volatile ActiveBreakpoints ab;
         //private String name;
         
         public BreakpointsActivator(JToggleButton button) {

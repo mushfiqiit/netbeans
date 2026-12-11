@@ -78,11 +78,11 @@ public final class RunPhingTargetAction extends AbstractAction implements Contex
         this(null);
     }
 
-    private RunPhingTargetAction(Project project) {
+    private RunPhingTargetAction(@NullAllowed Project project) {
         this(project, null);
     }
 
-    private RunPhingTargetAction(Project project, FileObject buildXml) {
+    private RunPhingTargetAction(@NullAllowed Project project, @NullAllowed FileObject buildXml) {
         this.project = project;
         this.buildXml = buildXml;
         setEnabled(project != null);
@@ -287,6 +287,7 @@ public final class RunPhingTargetAction extends AbstractAction implements Contex
             return phingTargets.getTargets() != null;
         }
 
+        @CheckForNull
         @Override
         public List<String> get() throws InterruptedException, ExecutionException {
             try {
@@ -297,6 +298,7 @@ public final class RunPhingTargetAction extends AbstractAction implements Contex
             return null;
         }
 
+        @CheckForNull
         @Override
         public List<String> get(final long timeout, final TimeUnit unit) throws InterruptedException, ExecutionException, TimeoutException {
             return phingTargets.loadTargets(timeout, unit);

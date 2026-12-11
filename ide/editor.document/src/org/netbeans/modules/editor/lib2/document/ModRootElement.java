@@ -27,6 +27,7 @@ import javax.swing.undo.AbstractUndoableEdit;
 import javax.swing.undo.CannotRedoException;
 import javax.swing.undo.CannotUndoException;
 import javax.swing.undo.UndoableEdit;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.editor.util.ArrayUtilities;
 import org.netbeans.lib.editor.util.GapList;
 import org.netbeans.lib.editor.util.swing.DocumentUtilities;
@@ -82,7 +83,7 @@ public final class ModRootElement extends AbstractRootElement<ModElement> implem
      * Reset modifications and start new accounting.
      * @param compoundEdit compound edit to add the resulting edit to. When null no adding is done.
      */
-    public void resetMods(UndoableEdit compoundEdit) {
+    public void resetMods(@NullAllowed UndoableEdit compoundEdit) {
         ResetModsEdit edit = new ResetModsEdit();
         if (compoundEdit != null) {
             compoundEdit.addEdit(edit);

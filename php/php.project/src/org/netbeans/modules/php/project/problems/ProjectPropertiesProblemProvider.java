@@ -28,6 +28,7 @@ import java.util.Enumeration;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.validation.ValidationResult;
 import org.netbeans.modules.php.project.PhpProject;
 import org.netbeans.modules.php.project.PhpProjectValidator;
@@ -247,7 +248,8 @@ public final class ProjectPropertiesProblemProvider implements ProjectProblemsPr
                 new CustomizerProblemResolver(project, CompositePanelProviderImpl.PHP_INCLUDE_PATH, includePathProperty));
     }
 
-    private File getInvalidDirectory(FileObject directory, String propertyName) {
+    @CheckForNull
+    private File getInvalidDirectory(@NullAllowed FileObject directory, String propertyName) {
         assert isWatchedProperty(propertyName) : "Property '" + propertyName + "' should be watched for changes";
         if (directory != null) {
             if (directory.isValid()) {
@@ -271,6 +273,7 @@ public final class ProjectPropertiesProblemProvider implements ProjectProblemsPr
     }
 
     // XXX put somewhere and use everywhere (copied to more places)
+    @CheckForNull
     private File getWebRoot() {
         if (PhpProjectValidator.isFatallyBroken(project)) {
             return null;

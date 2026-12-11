@@ -23,6 +23,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.jshell.support.ShellSession;
 import org.netbeans.modules.parsing.api.ResultIterator;
 import org.netbeans.modules.parsing.api.Snapshot;
@@ -89,8 +91,9 @@ public final class ConsoleContents extends Parser.Result {
         return (ConsoleContents)r;
     }
     
-    private ConsoleSection input;
+    @NullAllowed private ConsoleSection input;
     
+    @CheckForNull
     public ConsoleSection getInputSection() {
         if (input == null) {
             input = consoleSnapshot.parseInputSection(getSnapshot().getText());

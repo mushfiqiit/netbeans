@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.gradle.java.classpath;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.java.spi.support.JavaToolchainSupport;
 import java.io.File;
 import java.net.URL;
@@ -40,12 +41,12 @@ public final class BootClassPathImpl extends AbstractSourceSetClassPathImpl {
 
     final boolean modulesOnly;
 
-    public BootClassPathImpl(Project proj, String group) {
+    public BootClassPathImpl(Project proj, @NullAllowed String group) {
         this(proj, group, false);
     }
 
     @SuppressWarnings("LeakingThisInConstructor")
-    public BootClassPathImpl(Project proj, String group, boolean modulesOnly) {
+    public BootClassPathImpl(Project proj, @NullAllowed String group, boolean modulesOnly) {
         super(proj, group);
         this.modulesOnly = modulesOnly;
     }

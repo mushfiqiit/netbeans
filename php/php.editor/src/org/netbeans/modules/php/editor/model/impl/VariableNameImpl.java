@@ -26,6 +26,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.parsing.spi.indexing.support.IndexDocument;
 import org.netbeans.modules.php.editor.CodeUtils;
@@ -87,11 +89,12 @@ class VariableNameImpl extends ScopeImpl implements VariableName {
         return retval;
     }
 
-    VarAssignmentImpl createAssignment(final Scope scope, final boolean conditionalBlock, final OffsetRange blockRange, final OffsetRange nameRange, final String typeName) {
+    VarAssignmentImpl createAssignment(final Scope scope, final boolean conditionalBlock, final OffsetRange blockRange, final OffsetRange nameRange, @NullAllowed final String typeName) {
         VarAssignmentImpl retval = new VarAssignmentImpl(this, scope, conditionalBlock, blockRange, nameRange, typeName);
         return retval;
     }
 
+    @CheckForNull
     @Override
     public FileObject getRealFileObject() {
         return (indexedElement != null) ? indexedElement.getFileObject() : null;
@@ -149,13 +152,16 @@ class VariableNameImpl extends ScopeImpl implements VariableName {
         });
         return new ArrayList<>(values);
     }
+    @CheckForNull
     AssignmentImpl findVarAssignment(int offset) {
         return findAssignment(offset, true, null);
     }
+    @CheckForNull
     AssignmentImpl findFieldAssignment(int offset, FieldElement expectedField) {
         return findAssignment(offset, false, expectedField);
     }
 
+    @CheckForNull
     String findFieldType(int offset, String fldName) {
         String retval = null;
         int retvalOffset = -1;
@@ -192,7 +198,8 @@ class VariableNameImpl extends ScopeImpl implements VariableName {
         return retval;
     }
 
-    AssignmentImpl findAssignment(int offset, boolean varAssignment, FieldElement expectedField) {
+    @CheckForNull
+    AssignmentImpl findAssignment(int offset, boolean varAssignment, @NullAllowed FieldElement expectedField) {
         AssignmentImpl retval = null;
         Collection<? extends AssignmentImpl> assignments = varAssignment
                 ? getVarAssignments() : getFieldAssignments();
@@ -501,13 +508,13 @@ class VariableNameImpl extends ScopeImpl implements VariableName {
     }
 
     private final class LazyFieldAssignment {
-        private final String typeName;
+        @NullAllowed private final String typeName;
         private final String fldName;
         private final OffsetRange range;
         private final int startOffset;
         private final Scope scope;
 
-        private LazyFieldAssignment(String typeName, String fldName, OffsetRange range, int startOffset, Scope scope) {
+        private LazyFieldAssignment(@NullAllowed String typeName, @NullAllowed String fldName, OffsetRange range, int startOffset, Scope scope) {
             this.typeName = typeName;
             this.fldName = fldName;
             this.range = range;

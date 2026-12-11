@@ -32,6 +32,8 @@ import java.nio.channels.SocketChannel;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Session;
 import org.netbeans.api.project.Project;
 import org.openide.util.Exceptions;
@@ -83,7 +85,7 @@ public final class JShellConnection implements AutoCloseable {
     /**
      * The associated debugger session, is launched in debugger.
      */
-    private final Session debuggerSession;
+    @NullAllowed private final Session debuggerSession;
 
     private final ShellAgent      theAgent;
     
@@ -97,7 +99,7 @@ public final class JShellConnection implements AutoCloseable {
     /**
      * Identification of the remote agent.
      */
-    private final ObjectReference  agentHandle;
+    @NullAllowed private final ObjectReference  agentHandle;
     
     public Project          getProject() {
         return project;
@@ -136,6 +138,7 @@ public final class JShellConnection implements AutoCloseable {
      * debugger is no available
      * @return agent reference or null.
      */
+    @CheckForNull
     public ObjectReference getAgentHandle() {
         return agentHandle;
     }
@@ -259,10 +262,12 @@ public final class JShellConnection implements AutoCloseable {
         return closed;
     }
     
+    @CheckForNull
     public Session getDebuggerSession() {
         return getMachineAgent().getDebuggerSession();
     }
     
+    @CheckForNull
     public VirtualMachine getVirtualMachine() {
         return getMachineAgent().getDebuggerMachine();
     }

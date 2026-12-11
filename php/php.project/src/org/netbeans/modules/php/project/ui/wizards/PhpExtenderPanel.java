@@ -26,6 +26,7 @@ import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.spi.phpmodule.PhpModuleExtender;
 import org.openide.WizardDescriptor;
 import org.openide.util.HelpCtx;
@@ -43,7 +44,7 @@ public class PhpExtenderPanel implements WizardDescriptor.Panel<WizardDescriptor
     private volatile WizardDescriptor descriptor = null;
 
     // @GuardedBy("EDT")
-    private JComponent component;
+    @NullAllowed private JComponent component;
 
 
     @org.netbeans.api.annotations.common.SuppressWarnings(value = "EI_EXPOSE_REP2", justification = "Intentional") // NOI18N

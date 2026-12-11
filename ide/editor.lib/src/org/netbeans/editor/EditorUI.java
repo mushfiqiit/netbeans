@@ -57,6 +57,8 @@ import javax.swing.text.View;
 import javax.swing.plaf.TextUI;
 import javax.swing.text.*;
 import javax.swing.undo.UndoManager;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorUtilities;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.mimelookup.MimePath;
@@ -130,9 +132,9 @@ public class EditorUI implements ChangeListener, PropertyChangeListener, MouseLi
     /** Component this extended UI is related to. */
     private JTextComponent component;
 
-    private JComponent extComponent;
+    @NullAllowed private JComponent extComponent;
     
-    private JToolBar toolBarComponent;
+    @NullAllowed private JToolBar toolBarComponent;
 
     /** Property change support for firing property changes */
     PropertyChangeSupport propertyChangeSupport = new PropertyChangeSupport(this);
@@ -141,7 +143,7 @@ public class EditorUI implements ChangeListener, PropertyChangeListener, MouseLi
     private BaseDocument printDoc;
 
     /** Map holding the [name, coloring] pairs */
-    private ColoringMap coloringMap;
+    @NullAllowed private ColoringMap coloringMap;
 
     /** Character (or better line) height. Particular view can use a different
     * character height however most views will probably use this one.
@@ -214,18 +216,18 @@ public class EditorUI implements ChangeListener, PropertyChangeListener, MouseLi
 
     int textLimitWidth;
 
-    private Abbrev abbrev;
+    @NullAllowed private Abbrev abbrev;
 
-    private WordMatch wordMatch;
+    @NullAllowed private WordMatch wordMatch;
 
-    private Object componentLock;
+    @NullAllowed private Object componentLock;
 
     /** Status bar */
-    StatusBar statusBar;
+    @NullAllowed StatusBar statusBar;
 
-    private FocusAdapter focusL;
+    @NullAllowed private FocusAdapter focusL;
 
-    Map<?, ?> renderingHints;
+    @NullAllowed Map<?, ?> renderingHints;
 
     /** Glyph gutter used for drawing of annotation glyph icons. */
     private GlyphGutter glyphGutter = null;
@@ -236,7 +238,7 @@ public class EditorUI implements ChangeListener, PropertyChangeListener, MouseLi
     private boolean disableLineNumbers = true;
 
     /** Left right corner of the JScrollPane */
-    private JPanel glyphCorner;
+    @NullAllowed private JPanel glyphCorner;
     
     private boolean popupMenuEnabled;
 
@@ -246,12 +248,12 @@ public class EditorUI implements ChangeListener, PropertyChangeListener, MouseLi
     /** init paste action #39678 */
     private static boolean isPasteActionInited = false;
 
-    private Preferences prefs = null;
+    @NullAllowed private Preferences prefs = null;
     private final Listener listener = new Listener();
-    private PreferenceChangeListener weakPrefsListener = null;
+    @NullAllowed private PreferenceChangeListener weakPrefsListener = null;
 
     private final DrawLayerList drawLayerList = new DrawLayerList();
-    private StickyWindowSupport stickyWindowSupport;
+    @NullAllowed private StickyWindowSupport stickyWindowSupport;
 
     /** Construct extended UI for the use with a text component */
     public EditorUI() {
@@ -473,14 +475,14 @@ public class EditorUI implements ChangeListener, PropertyChangeListener, MouseLi
         propertyChangeSupport.removePropertyChangeListener(propertyName, l);
     }
 
-    protected final void firePropertyChange(String propertyName, Object oldValue, Object newValue) {
+    protected final void firePropertyChange(String propertyName, @NullAllowed Object oldValue, @NullAllowed Object newValue) {
         propertyChangeSupport.firePropertyChange(propertyName, oldValue, newValue);
     }
 
-    protected void settingsChangeImpl(String settingName) {
+    protected void settingsChangeImpl(@NullAllowed String settingName) {
     }
     
-    public @Override void stateChanged(ChangeEvent evt) {
+    public @Override void stateChanged(@NullAllowed ChangeEvent evt) {
         doStateChange(false);
     }
     
@@ -573,7 +575,7 @@ public class EditorUI implements ChangeListener, PropertyChangeListener, MouseLi
         );
     }
 
-    protected void modelChanged(BaseDocument oldDoc, BaseDocument newDoc) {
+    protected void modelChanged(@NullAllowed BaseDocument oldDoc, @NullAllowed BaseDocument newDoc) {
         if (newDoc != null) {
             coloringMap = ColoringMap.get(Utilities.getMimeType(newDoc));
             listener.preferenceChange(null);
@@ -897,6 +899,7 @@ public class EditorUI implements ChangeListener, PropertyChangeListener, MouseLi
         return (component != null) ? Utilities.getDocument(component) : printDoc;
     }
 
+    @CheckForNull
     private Class getKitClass() {
         return (component != null) ? Utilities.getKitClass(component)
                : ((printDoc != null) ? printDoc.getKitClass() : null);
@@ -906,7 +909,7 @@ public class EditorUI implements ChangeListener, PropertyChangeListener, MouseLi
         return props.get(key);
     }
 
-    public void putProperty(Object key, Object value) {
+    public void putProperty(Object key, @NullAllowed Object value) {
         Object oldValue;
         if (value != null) {
             oldValue = props.put(key, value);
@@ -942,6 +945,7 @@ public class EditorUI implements ChangeListener, PropertyChangeListener, MouseLi
     /**
      * Get the toolbar component appropriate for this editor.
      */
+    @CheckForNull
     public JToolBar getToolBarComponent() {
         if (toolBarComponent == null) {
             if (component != null) {
@@ -957,6 +961,7 @@ public class EditorUI implements ChangeListener, PropertyChangeListener, MouseLi
      * @return non-null toolbar component or null if there is no appropriate
      *  toolbar component for this editor.
      */
+    @CheckForNull
     protected JToolBar createToolBarComponent() {
        return null; 
     }
@@ -1087,6 +1092,7 @@ public class EditorUI implements ChangeListener, PropertyChangeListener, MouseLi
     }
 
     /** Is the parent of some editor component a viewport */
+    @CheckForNull
     private JViewport getParentViewport() {
         Component pc = component.getParent();
         if (pc instanceof JLayeredPane) {
@@ -1096,6 +1102,7 @@ public class EditorUI implements ChangeListener, PropertyChangeListener, MouseLi
     }
 
     /** Finds the frame - parent of editor component */
+    @CheckForNull
     public static Frame getParentFrame(Component c) {
         do {
             c = c.getParent();
@@ -1215,7 +1222,7 @@ public class EditorUI implements ChangeListener, PropertyChangeListener, MouseLi
     /** Get position of the component extent. The (x, y) are set to (0, 0) if there's
     * no viewport or (-x, -y) if there's one.
     */
-    public Rectangle getExtentBounds(Rectangle r) {
+    public Rectangle getExtentBounds(@NullAllowed Rectangle r) {
         if (r == null) {
             r = new Rectangle();
         }
@@ -1510,7 +1517,7 @@ public class EditorUI implements ChangeListener, PropertyChangeListener, MouseLi
      * @deprecated
      */
     @Deprecated
-    public void caretSetDot(int offset, Rectangle scrollRect, int scrollPolicy) {
+    public void caretSetDot(int offset, @NullAllowed Rectangle scrollRect, int scrollPolicy) {
         if (component != null) {
             Caret caret = component.getCaret();
             if (caret instanceof BaseCaret) {
@@ -1619,7 +1626,7 @@ public class EditorUI implements ChangeListener, PropertyChangeListener, MouseLi
 
     private class Listener implements PreferenceChangeListener {
 
-        public @Override void preferenceChange(PreferenceChangeEvent evt) {
+        public @Override void preferenceChange(@NullAllowed PreferenceChangeEvent evt) {
             // ignore events that come after uninstalling the EditorUI from a component
             if (prefs == null) {
                 disableLineNumbers = false;
@@ -1755,9 +1762,9 @@ public class EditorUI implements ChangeListener, PropertyChangeListener, MouseLi
     // Popup menus and tooltip support (moved here from ExtEditorUI)
     // -----------------------------------------------------------------------
     
-    private ToolTipSupport toolTipSupport;
+    @NullAllowed private ToolTipSupport toolTipSupport;
 
-    private JPopupMenu popupMenu;
+    @NullAllowed private JPopupMenu popupMenu;
 
     private PopupManager popupManager;
 
@@ -1824,6 +1831,7 @@ public class EditorUI implements ChangeListener, PropertyChangeListener, MouseLi
         }
     }
 
+    @CheckForNull
     public JPopupMenu getPopupMenu() {
         return popupMenu;
     }
@@ -1883,6 +1891,7 @@ public class EditorUI implements ChangeListener, PropertyChangeListener, MouseLi
             return eui.defaultSpaceWidth;
         }
 
+        @CheckForNull
         @Override
         public Map<?, ?> getRenderingHints(EditorUI eui) {
             return eui.renderingHints;

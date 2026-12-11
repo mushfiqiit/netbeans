@@ -29,6 +29,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.api.Util;
 import org.openide.ErrorManager;
 import org.openide.util.Utilities;
@@ -41,9 +43,9 @@ import org.openide.util.Utilities;
 public final class SourceRootsSupport implements SourceRootsProvider {
 
     private URL[] sourceRoots;
-    private SourceRootsProvider delegate;
+    @NullAllowed private SourceRootsProvider delegate;
     private PropertyChangeSupport pcs;
-    private List<ModuleList> listsForSources;
+    @NullAllowed private List<ModuleList> listsForSources;
 
     /**
      * Constructs <tt>SourceRootsSupport</tt> object.
@@ -54,7 +56,7 @@ public final class SourceRootsSupport implements SourceRootsProvider {
      * @param sourceRoots Initial source roots.
      * @param delegate The delegate for routing calls. May be <tt>null</tt>.
      */
-    public SourceRootsSupport(URL[] sourceRoots, SourceRootsProvider delegate) {
+    public SourceRootsSupport(URL[] sourceRoots, @NullAllowed SourceRootsProvider delegate) {
         if (sourceRoots == null)
             throw new NullPointerException("sourceRoots must not be null.");
         this.sourceRoots = sourceRoots;
@@ -72,6 +74,7 @@ public final class SourceRootsSupport implements SourceRootsProvider {
         }
     }
 
+    @CheckForNull
     public URL[] getDefaultSourceRoots() {
         if (delegate == null)
             return null;

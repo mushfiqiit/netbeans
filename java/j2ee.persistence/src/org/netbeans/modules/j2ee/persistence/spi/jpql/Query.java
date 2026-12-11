@@ -20,6 +20,8 @@ package org.netbeans.modules.j2ee.persistence.spi.jpql;
 
 import org.eclipse.persistence.jpa.jpql.tools.spi.IManagedTypeProvider;
 import org.eclipse.persistence.jpa.jpql.tools.spi.IQuery;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.j2ee.persistence.api.metadata.orm.NamedQuery;
 
 /**
@@ -30,11 +32,11 @@ public class Query implements IQuery{
 
     private String queryStr;
     private IManagedTypeProvider provider;
-    private NamedQuery query;
+    @NullAllowed private NamedQuery query;
     
     
     
-    public Query(NamedQuery query, String queryStr, IManagedTypeProvider provider){
+    public Query(@NullAllowed NamedQuery query, String queryStr, IManagedTypeProvider provider){
         this.queryStr = queryStr;
         this.provider = provider;
         this.query = query;
@@ -53,6 +55,7 @@ public class Query implements IQuery{
         return provider;
     }
     
+    @CheckForNull
     public NamedQuery getNamedQuery(){
         return query;
     }

@@ -21,6 +21,7 @@ package org.netbeans.modules.css.prep;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.editor.mimelookup.MimeRegistrations;
 import org.netbeans.api.project.FileOwnerQuery;
@@ -40,6 +41,7 @@ public class CPOnSaveHook implements OnSaveTask.Factory {
     private static final RequestProcessor RP = new RequestProcessor(CPOnSaveHook.class);
     private static final Logger LOG = Logger.getLogger(CPOnSaveHook.class.getSimpleName());
     
+    @CheckForNull
     @Override
     public OnSaveTask createTask(OnSaveTask.Context context) {
         Document doc = context.getDocument();

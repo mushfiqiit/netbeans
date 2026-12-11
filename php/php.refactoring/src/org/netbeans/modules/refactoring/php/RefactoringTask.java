@@ -28,6 +28,7 @@ import java.util.logging.Logger;
 import javax.swing.JOptionPane;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.api.ParserManager;
 import org.netbeans.modules.parsing.api.ResultIterator;
 import org.netbeans.modules.parsing.api.Source;
@@ -74,7 +75,7 @@ public abstract class RefactoringTask extends UserTask implements Runnable {
         private final Source source;
         private final UserTask userTask;
         private volatile boolean cancelled;
-        private volatile Future<Void> future;
+        @NullAllowed private volatile Future<Void> future;
 
         private ParsingTask(Source source, UserTask userTask) {
             this.source = source;
@@ -105,7 +106,7 @@ public abstract class RefactoringTask extends UserTask implements Runnable {
     abstract static class NodeToFileTask extends RefactoringTask {
 
         private final Node node;
-        private FileObject fileObject;
+        @NullAllowed private FileObject fileObject;
 
         public NodeToFileTask(Node node) {
             this.node = node;

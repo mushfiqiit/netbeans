@@ -58,6 +58,7 @@ public final class PhpProjectConvertor implements ProjectConvertor {
     private static final String PROJECT_ICON = "org/netbeans/modules/php/composer/ui/resources/phpConvertorProject.png"; // NOI18N
 
 
+    @CheckForNull
     @Override
     public Result isProject(FileObject projectDirectory) {
         assert projectDirectory != null;

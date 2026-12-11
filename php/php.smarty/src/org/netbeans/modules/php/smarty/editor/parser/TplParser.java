@@ -27,6 +27,8 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Stack;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.LanguagePath;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenHierarchy;
@@ -50,7 +52,7 @@ import org.openide.util.NbBundle;
  */
 public class TplParser extends Parser {
 
-    private TplParserResult result;
+    @NullAllowed private TplParserResult result;
 
     @Override
     public void parse(Snapshot snapshot, Task task, SourceModificationEvent sme) throws ParseException {
@@ -161,6 +163,7 @@ public class TplParser extends Parser {
 
     }
 
+    @CheckForNull
     @Override
     public Result getResult(Task task) throws ParseException {
         return result;
@@ -211,7 +214,7 @@ public class TplParser extends Parser {
 
         private String function = null;
         private OffsetRange offsetRange = new OffsetRange(0, 0);
-        private String text;
+        @NullAllowed private String text;
 
         private TplParserResult.Section toParserResultSection() {
             return new TplParserResult.Section(function, offsetRange, text);

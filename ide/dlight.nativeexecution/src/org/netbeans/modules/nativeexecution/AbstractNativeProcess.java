@@ -37,6 +37,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 import org.netbeans.modules.nativeexecution.api.HostInfo;
 import org.netbeans.modules.nativeexecution.api.NativeProcess;
@@ -80,9 +82,9 @@ public abstract class AbstractNativeProcess extends NativeProcess implements ExP
     private volatile boolean isInterrupted;
     private final AtomicBoolean cancelledFlag = new AtomicBoolean(false);
     private Future<ProcessInfoProvider> infoProviderSearchTask;
-    private volatile Future<Integer> waitTask = null;
+    @NullAllowed private volatile Future<Integer> waitTask = null;
     private final Object resultLock = new Object();
-    private Integer result = null;
+    @NullAllowed private Integer result = null;
     private InputStream inputStream;
     private InputStream errorStream;
     private OutputStream outputStream;
@@ -175,6 +177,7 @@ public abstract class AbstractNativeProcess extends NativeProcess implements ExP
         return this;
     }
     
+    @CheckForNull
     protected String getProcessInfo(String key) {
         return processInfo.get(key);
     }
@@ -429,6 +432,7 @@ public abstract class AbstractNativeProcess extends NativeProcess implements ExP
         }
     }
 
+    @CheckForNull
     @Override
     public ProcessStatusEx getExitStatusEx() {
         exitValue();
@@ -517,6 +521,7 @@ public abstract class AbstractNativeProcess extends NativeProcess implements ExP
         }
     }
 
+    @CheckForNull
     @Override
     public String getTTY() {
         return getProcessInfo("TTY"); // NOI18N
@@ -575,6 +580,7 @@ public abstract class AbstractNativeProcess extends NativeProcess implements ExP
     private void findInfoProvider() {
         Callable<ProcessInfoProvider> callable = new Callable<ProcessInfoProvider>() {
 
+            @CheckForNull
             @Override
             public ProcessInfoProvider call() throws Exception {
                 final Collection<? extends ProcessInfoProviderFactory> factories =
@@ -596,6 +602,7 @@ public abstract class AbstractNativeProcess extends NativeProcess implements ExP
                 "get info provider for process " + pid); // NOI18N
     }
 
+    @CheckForNull
     String getCharset() {
         Charset charset = info.getCharset();
         if (charset != null) {

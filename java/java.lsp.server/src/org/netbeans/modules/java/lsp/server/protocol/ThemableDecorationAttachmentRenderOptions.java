@@ -22,6 +22,8 @@ import java.net.URI;
 import java.util.Objects;
 import org.eclipse.lsp4j.jsonrpc.messages.Either;
 import org.eclipse.xtext.xbase.lib.util.ToStringBuilder;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -29,19 +31,20 @@ import org.eclipse.xtext.xbase.lib.util.ToStringBuilder;
  */
 public final class ThemableDecorationAttachmentRenderOptions {
 
-    private Either<String, ThemeColor> backgroundColor;
-    private String border;
-    private Either<String, ThemeColor> borderColor;
-    private Either<String, ThemeColor> color;
-    private Either<String, URI> contentIconPath;
-    private String contentText;
-    private String fontStyle;
-    private String fontWeight;
-    private String height;
-    private String margin;
-    private String textDecoration;
-    private String width;
+    @NullAllowed private Either<String, ThemeColor> backgroundColor;
+    @NullAllowed private String border;
+    @NullAllowed private Either<String, ThemeColor> borderColor;
+    @NullAllowed private Either<String, ThemeColor> color;
+    @NullAllowed private Either<String, URI> contentIconPath;
+    @NullAllowed private String contentText;
+    @NullAllowed private String fontStyle;
+    @NullAllowed private String fontWeight;
+    @NullAllowed private String height;
+    @NullAllowed private String margin;
+    @NullAllowed private String textDecoration;
+    @NullAllowed private String width;
 
+    @CheckForNull
     public Either<String, ThemeColor> getBackgroundColor() {
         return backgroundColor;
     }
@@ -50,6 +53,7 @@ public final class ThemableDecorationAttachmentRenderOptions {
         this.backgroundColor = backgroundColor;
     }
 
+    @CheckForNull
     public String getBorder() {
         return border;
     }
@@ -58,6 +62,7 @@ public final class ThemableDecorationAttachmentRenderOptions {
         this.border = border;
     }
 
+    @CheckForNull
     public Either<String, ThemeColor> getBorderColor() {
         return borderColor;
     }
@@ -66,6 +71,7 @@ public final class ThemableDecorationAttachmentRenderOptions {
         this.borderColor = borderColor;
     }
 
+    @CheckForNull
     public Either<String, ThemeColor> getColor() {
         return color;
     }
@@ -74,6 +80,7 @@ public final class ThemableDecorationAttachmentRenderOptions {
         this.color = color;
     }
 
+    @CheckForNull
     public Either<String, URI> getContentIconPath() {
         return contentIconPath;
     }
@@ -82,6 +89,7 @@ public final class ThemableDecorationAttachmentRenderOptions {
         this.contentIconPath = contentIconPath;
     }
 
+    @CheckForNull
     public String getContentText() {
         return contentText;
     }
@@ -90,6 +98,7 @@ public final class ThemableDecorationAttachmentRenderOptions {
         this.contentText = contentText;
     }
 
+    @CheckForNull
     public String getFontStyle() {
         return fontStyle;
     }
@@ -98,6 +107,7 @@ public final class ThemableDecorationAttachmentRenderOptions {
         this.fontStyle = fontStyle;
     }
 
+    @CheckForNull
     public String getFontWeight() {
         return fontWeight;
     }
@@ -106,6 +116,7 @@ public final class ThemableDecorationAttachmentRenderOptions {
         this.fontWeight = fontWeight;
     }
 
+    @CheckForNull
     public String getHeight() {
         return height;
     }
@@ -114,6 +125,7 @@ public final class ThemableDecorationAttachmentRenderOptions {
         this.height = height;
     }
 
+    @CheckForNull
     public String getMargin() {
         return margin;
     }
@@ -122,6 +134,7 @@ public final class ThemableDecorationAttachmentRenderOptions {
         this.margin = margin;
     }
 
+    @CheckForNull
     public String getTextDecoration() {
         return textDecoration;
     }
@@ -130,6 +143,7 @@ public final class ThemableDecorationAttachmentRenderOptions {
         this.textDecoration = textDecoration;
     }
 
+    @CheckForNull
     public String getWidth() {
         return width;
     }

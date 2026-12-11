@@ -30,6 +30,7 @@ import javax.swing.JPanel;
 import javax.swing.LayoutStyle.ComponentPlacement;
 import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.project.connections.transfer.TransferFile;
 import org.netbeans.modules.php.project.connections.ui.transfer.TransferFilesChooser;
 import org.netbeans.modules.php.project.connections.ui.transfer.TransferFilesChooserPanel;
@@ -51,7 +52,7 @@ public final class RemoteConfirmationPanelVisual extends JPanel {
     private final ChangeSupport changeSupport = new ChangeSupport(this);
     private final TransferFilesChangeListener transferFilesChangeListener;
 
-    private volatile TransferFilesChooserPanel transferPanel;
+    @NullAllowed private volatile TransferFilesChooserPanel transferPanel;
     private State state = null;
 
     public RemoteConfirmationPanelVisual(RemoteConfirmationPanel wizardPanel, WizardDescriptor descriptor) {

@@ -27,7 +27,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.queries.SourceForBinaryQuery;
 import org.netbeans.api.java.queries.SourceJavadocAttacher.AttachmentListener;
 import org.netbeans.spi.java.queries.SourceJavadocAttacherImplementation;
@@ -125,6 +127,7 @@ public class DefaultSourceJavadocAttacher implements SourceJavadocAttacherImplem
         return true;
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "TXT_Title=Browse ZIP/Folder",
         "TXT_Javadoc=Library Javadoc (folder, ZIP or JAR file)",
@@ -171,5 +174,5 @@ public class DefaultSourceJavadocAttacher implements SourceJavadocAttacherImplem
         return result;
     }
 
-    private static File currentFolder;
+    @NullAllowed private static File currentFolder;
 }

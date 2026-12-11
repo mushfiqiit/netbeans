@@ -39,6 +39,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.classpath.GlobalPathRegistry;
 import org.netbeans.api.java.classpath.JavaClassPathConstants;
@@ -121,6 +123,7 @@ public class MultiSourceRootProvider implements ClassPathProvider {
         return false;
     }
 
+    @CheckForNull
     @Override
     public ClassPath findClassPath(FileObject file, String type) {
         if (SYNCHRONOUS_UPDATES) {
@@ -144,6 +147,7 @@ public class MultiSourceRootProvider implements ClassPathProvider {
         return null;
     }
 
+    @CheckForNull
     private ClassPath getSourcePath(FileObject file) {
         if (!SingleSourceFileUtil.isSupportedFile(file)) return null;
         synchronized (this) {
@@ -205,6 +209,7 @@ public class MultiSourceRootProvider implements ClassPathProvider {
         }
     }
 
+    @CheckForNull
     private synchronized FileObject getSourceRootImpl(FileObject file) {
         for (FileObject root : root2SourceCP.keySet()) {
             if (root.equals(file) || FileUtil.isParentOf(root, file)) {
@@ -215,6 +220,7 @@ public class MultiSourceRootProvider implements ClassPathProvider {
         return null;
     }
 
+    @CheckForNull
     public FileObject getSourceRoot(FileObject file) {
         FileObject root = getSourceRootImpl(file);
 
@@ -242,6 +248,7 @@ public class MultiSourceRootProvider implements ClassPathProvider {
         }
     }
 
+    @CheckForNull
     private ClassPath getBootPath(FileObject file) {
         if (isSourceLauncher(file)) {
             return JavaPlatformManager.getDefault()
@@ -268,6 +275,7 @@ public class MultiSourceRootProvider implements ClassPathProvider {
         JavaTokenId.LBRACE
     );
 
+    @CheckForNull
     static String findPackage(String fileContext) {
         TokenHierarchy<String> th = TokenHierarchy.create(fileContext, true, JavaTokenId.language(), IGNORED_TOKENS, null);
         TokenSequence<JavaTokenId> ts = th.tokenSequence(JavaTokenId.language());
@@ -289,6 +297,7 @@ public class MultiSourceRootProvider implements ClassPathProvider {
         return null;
     }
 
+    @CheckForNull
     private ClassPath attributeBasedPath(FileObject file, Map<FileObject, ClassPath> file2ClassPath, String... optionKeys) {
         if (!isSourceLauncher(file)) {
             return null;
@@ -314,7 +323,7 @@ public class MultiSourceRootProvider implements ClassPathProvider {
         private final Set<String> directoriesWithListener = new HashSet<>();
         private final ParsedFileOptions delegate;
         private final Set<String> optionKeys;
-        private Set<URL> currentURLs;
+        @NullAllowed private Set<URL> currentURLs;
         private List<? extends PathResourceImplementation> delegates = Collections.emptyList();
 
         public AttributeBasedClassPathImplementation(ParsedFileOptions delegate, String... optionKeys) {
@@ -519,6 +528,7 @@ public class MultiSourceRootProvider implements ClassPathProvider {
             return roots;
         }
 
+        @CheckForNull
         @Override
         public ClassPathImplementation getContent() {
             return null;

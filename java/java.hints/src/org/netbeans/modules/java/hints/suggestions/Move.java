@@ -35,6 +35,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import javax.lang.model.element.Modifier;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.GeneratorUtilities;
 import org.netbeans.api.java.source.TreeMaker;
@@ -59,6 +60,7 @@ import org.openide.util.NbBundle;
                     "FIX_moveInitialization=Move initializer to constructor(s)"})
 public class Move {
     
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.suggestions.Move.moveInitialization",
             description = "#DESC_org.netbeans.modules.java.hints.suggestions.Move.moveInitialization",
             category="suggestions", hintKind=Hint.Kind.ACTION, severity=Severity.HINT)

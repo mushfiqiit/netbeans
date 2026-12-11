@@ -43,6 +43,7 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.git.GitException;
 import org.netbeans.libs.git.GitObjectType;
 import org.netbeans.libs.git.GitTag;
@@ -71,8 +72,8 @@ class ManageTags implements ListSelectionListener, ActionListener {
     private final RevisionInfoPanelController revisionInfoController;
     private final ManageTagsPanel panel;
     private final RevisionInfoPanel revisionInfoPanel;
-    private Dialog dialog;
-    private QuickSearch quickSearch;
+    @NullAllowed private Dialog dialog;
+    @NullAllowed private QuickSearch quickSearch;
 
     public ManageTags (File repository, Map<String, GitTag> tags, String preselectedTag) {
         this.repository = repository;
@@ -137,7 +138,7 @@ class ManageTags implements ListSelectionListener, ActionListener {
         }
     }
 
-    private void updateTagInfo (GitTag selectedTag) {
+    private void updateTagInfo (@NullAllowed GitTag selectedTag) {
         if (selectedTag != null) {
             panel.txtTagName.setText(selectedTag.getTagName());
             if (selectedTag.isLightWeight()) {
@@ -171,7 +172,7 @@ class ManageTags implements ListSelectionListener, ActionListener {
         panel.txtTagName.setText(NbBundle.getMessage(ManageTags.class, "MSG_ManageTags.noTagSelected")); //NOI18N
     }
 
-    private void initTags (String preselectedTag) {
+    private void initTags (@NullAllowed String preselectedTag) {
         DefaultListModel model = new DefaultListModel();
         GitTag selected = null;
         GitTag[] tagArray = tags.values().toArray(new GitTag[tags.values().size()]);

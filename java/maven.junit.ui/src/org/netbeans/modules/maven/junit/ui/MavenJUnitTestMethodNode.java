@@ -25,6 +25,7 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.extexecution.print.LineConvertors;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
@@ -157,6 +158,7 @@ public class MavenJUnitTestMethodNode extends JUnitTestMethodNode {
         return actions.toArray(new Action[0]);
     }
 
+    @CheckForNull
     public FileObject getTestcaseFileObject() {
         LineConvertors.FileLocator fileLocator = getProject().getLookup().lookup(LineConvertors.FileLocator.class);
         if(fileLocator == null) {

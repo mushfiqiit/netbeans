@@ -26,6 +26,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.modules.apisupport.project.NbModuleProject;
@@ -44,7 +45,7 @@ import org.openide.util.ChangeSupport;
  */
 final class SuiteSubprojectProviderImpl implements SubprojectProvider {
     
-    private Set<NbModuleProject> projects;
+    @NullAllowed private Set<NbModuleProject> projects;
     private final AntProjectHelper helper;
     private final PropertyEvaluator eval;
     

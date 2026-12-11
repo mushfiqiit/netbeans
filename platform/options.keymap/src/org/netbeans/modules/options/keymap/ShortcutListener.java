@@ -24,6 +24,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import javax.swing.JTextField;
 import javax.swing.KeyStroke;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.core.options.keymap.api.KeyStrokeUtils;
 import org.openide.util.Exceptions;
 import org.openide.util.Utilities;
@@ -63,7 +64,7 @@ public class ShortcutListener implements KeyListener {
         e.consume();
     }
     
-    private static final Method keyEvent_getExtendedKeyCode;
+    @NullAllowed private static final Method keyEvent_getExtendedKeyCode;
     
     static {
         Class eventClass = KeyEvent.class;

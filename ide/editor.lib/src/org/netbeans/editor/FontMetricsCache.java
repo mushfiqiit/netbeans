@@ -26,6 +26,7 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.font.LineMetrics;
 import java.util.HashMap;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /** Static cache that holds the font metrics for the fonts.
 * This can generally speed up drawing if the metrics are not cached
@@ -60,7 +61,7 @@ public class FontMetricsCache {
     * @param g graphics that is used to retrieve the metrics in case it's
     *   not yet in the cache.
     */
-    public static synchronized FontMetrics getFontMetrics(Font f, Graphics g) {
+    public static synchronized FontMetrics getFontMetrics(@NullAllowed Font f, Graphics g) {
         Object fm = font2FM.get(f);
         if (fm == null) {
             fm = g.getFontMetrics(f);
@@ -153,7 +154,7 @@ public class FontMetricsCache {
             this.font = font;
         }
 
-        private synchronized void initSpaceWidth(Graphics g, Component c) {
+        private synchronized void initSpaceWidth(@NullAllowed Graphics g, Component c) {
             FontMetrics fm = (g != null) ? getFontMetrics(font, g) : getFontMetrics(font, c);
             spaceWidth = fm.stringWidth(" "); // NOI18N
             if (spaceWidth <= 0) {

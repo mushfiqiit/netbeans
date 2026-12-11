@@ -33,6 +33,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenHierarchy;
 import org.netbeans.api.lexer.TokenSequence;
@@ -61,7 +63,7 @@ public class LatteCompletionHandler implements CodeCompletionHandler2 {
     private static final Collection<Character> AUTOPOPUP_STOP_CHARS = new TreeSet<>(
             Arrays.asList('=', ';', '+', '-', '*', '%', '(', ')', '[', ']', '{', '}', '?', ' ', '\t', '\n'));
     private static final Logger LOGGER = Logger.getLogger(LatteCompletionHandler.class.getName());
-    private static URL documentationUrl = null;
+    @NullAllowed private static URL documentationUrl = null;
     static {
         try {
             documentationUrl = new URL("http://doc.nette.org/"); //NOI18N
@@ -242,6 +244,7 @@ public class LatteCompletionHandler implements CodeCompletionHandler2 {
         return new DefaultCompletionResult(completionProposals, false);
     }
 
+    @CheckForNull
     @Override
     public Documentation documentElement(ParserResult info, ElementHandle element, Callable<Boolean> cancel) {
         Documentation result = null;
@@ -251,11 +254,13 @@ public class LatteCompletionHandler implements CodeCompletionHandler2 {
         return result;
     }
 
+    @CheckForNull
     @Override
     public String document(ParserResult info, ElementHandle element) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public ElementHandle resolveLink(String link, ElementHandle originalHandle) {
         return null;
@@ -287,18 +292,20 @@ public class LatteCompletionHandler implements CodeCompletionHandler2 {
         return result;
     }
 
+    @CheckForNull
     @Override
-    public String resolveTemplateVariable(String variable, ParserResult info, int caretOffset, String name, Map parameters) {
+    public String resolveTemplateVariable(String variable, ParserResult info, int caretOffset, String name, @NullAllowed Map parameters) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Set<String> getApplicableTemplates(Document doc, int selectionBegin, int selectionEnd) {
         return null;
     }
 
     @Override
-    public ParameterInfo parameters(ParserResult info, int caretOffset, CompletionProposal proposal) {
+    public ParameterInfo parameters(ParserResult info, int caretOffset, @NullAllowed CompletionProposal proposal) {
         return ParameterInfo.NONE;
     }
 

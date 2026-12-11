@@ -47,6 +47,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenSequence;
 import org.netbeans.modules.csl.api.Hint;
@@ -133,20 +134,20 @@ public class JsConventionRule extends JsAstRule {
 
     private static class ConventionVisitor extends PathNodeVisitor {
 
-        private final Rule betterConditionRule;
+        @NullAllowed private final Rule betterConditionRule;
         private final Rule missingSemicolon;
-        private final Rule duplicatePropertyName;
-        private final Rule assignmentInCondition;
-        private final Rule objectTrailingComma;
-        private final Rule arrayTrailingComma;
+        @NullAllowed private final Rule duplicatePropertyName;
+        @NullAllowed private final Rule assignmentInCondition;
+        @NullAllowed private final Rule objectTrailingComma;
+        @NullAllowed private final Rule arrayTrailingComma;
 
         private List<Hint> hints;
 
         private JsRuleContext context;
 
-        public ConventionVisitor(Rule betterCondition, Rule missingSemicolon,
-                Rule duplicatePropertyName, Rule assignmentInCondition,
-                Rule objectTrailingComma, Rule arrayTrailingComma) {
+        public ConventionVisitor(@NullAllowed Rule betterCondition, Rule missingSemicolon,
+                @NullAllowed Rule duplicatePropertyName, @NullAllowed Rule assignmentInCondition,
+                @NullAllowed Rule objectTrailingComma, @NullAllowed Rule arrayTrailingComma) {
             this.betterConditionRule = betterCondition;
             this.missingSemicolon = missingSemicolon;
             this.duplicatePropertyName = duplicatePropertyName;

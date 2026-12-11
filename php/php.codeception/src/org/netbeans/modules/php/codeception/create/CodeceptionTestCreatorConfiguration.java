@@ -24,6 +24,8 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.SourceGroup;
 import org.netbeans.modules.gsf.testrunner.ui.spi.TestCreatorConfiguration;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
@@ -42,7 +44,7 @@ public final class CodeceptionTestCreatorConfiguration extends TestCreatorConfig
     // @GuardedBy("EDT")
     private CodeceptionCreateTestPanel panel;
     // @GuardedBy("this")
-    private List<String> suites;
+    @NullAllowed private List<String> suites;
 
 
     CodeceptionTestCreatorConfiguration(FileObject[] activatedFileObjects) {
@@ -70,6 +72,7 @@ public final class CodeceptionTestCreatorConfiguration extends TestCreatorConfig
         return getErrorMessage() == null;
     }
 
+    @CheckForNull
     @NbBundle.Messages("CodeceptionTestCreatorConfiguration.error.suites.none=No test suites available in project.")
     @Override
     public String getErrorMessage() {

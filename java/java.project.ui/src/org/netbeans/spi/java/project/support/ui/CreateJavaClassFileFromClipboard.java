@@ -40,6 +40,7 @@ import javax.tools.JavaCompiler;
 import javax.tools.JavaFileObject;
 import javax.tools.SimpleJavaFileObject;
 import javax.tools.ToolProvider;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.openide.DialogDescriptor;
 import org.openide.DialogDisplayer;
@@ -125,6 +126,7 @@ public class CreateJavaClassFileFromClipboard extends PasteType {
         return t;
     }
 
+    @CheckForNull
     private ClassContent extractPackageAndClassName(String copiedData) {
         JavaCompiler compiler = ToolProvider.getSystemJavaCompiler();
 
@@ -172,6 +174,7 @@ public class CreateJavaClassFileFromClipboard extends PasteType {
         return new StringBuilder(copiedCode).delete((int) packageStartOffset, (int) packageEndOffset).toString();
     }
 
+    @CheckForNull
     private String getPackageNameFromFile(File fileName) {
         String packageLocation = null;
         try {

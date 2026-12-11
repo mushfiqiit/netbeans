@@ -32,6 +32,7 @@ import java.util.logging.Logger;
 import java.util.stream.Collectors;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.spi.indexing.IndexabilityQueryImplementation;
 import org.netbeans.modules.parsing.spi.indexing.IndexabilityQueryImplementation.IndexabilityQueryContext;
 import org.openide.filesystems.FileObject;
@@ -79,7 +80,7 @@ final class IndexabilityQuery {
         return false;
     }
 
-    public boolean preventIndexing (String indexerName, URL indexable, URL rootUrl)  {
+    public boolean preventIndexing (String indexerName, @NullAllowed URL indexable, @NullAllowed URL rootUrl)  {
         IndexabilityQueryContext iqc = CONTEXT_CREATOR.createContext(indexable, indexerName, rootUrl);
         for (IndexabilityQueryImplementation iqi : getIqiInstances()) {
             if (iqi.preventIndexing(iqc)) {
@@ -157,7 +158,7 @@ final class IndexabilityQuery {
     }
 
     @SuppressWarnings("AssignmentToCollectionOrArrayFieldFromParameter")
-    private synchronized void setupChangeListeners(final List<IndexabilityQueryImplementation> oldVqiInstances, final List<IndexabilityQueryImplementation> newVqiInstances) {
+    private synchronized void setupChangeListeners(@NullAllowed final List<IndexabilityQueryImplementation> oldVqiInstances, final List<IndexabilityQueryImplementation> newVqiInstances) {
         if (oldVqiInstances != null) {
             Set<IndexabilityQueryImplementation> removed = new HashSet<>(oldVqiInstances);
             removed.removeAll(newVqiInstances);

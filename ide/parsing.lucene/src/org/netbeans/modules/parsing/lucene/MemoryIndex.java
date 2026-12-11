@@ -61,9 +61,9 @@ public class MemoryIndex implements Index {
     private final Analyzer analyzer;
     private final ReentrantReadWriteLock lock;
     //@GuardedBy("this")
-    private ByteBuffersDirectory dir;
+    @NullAllowed private ByteBuffersDirectory dir;
     //@GuardedBy("this")
-    private IndexReader cachedReader;
+    @NullAllowed private IndexReader cachedReader;
     
     
     private MemoryIndex(@NonNull final Analyzer analyzer) {

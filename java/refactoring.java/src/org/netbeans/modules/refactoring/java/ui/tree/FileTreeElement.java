@@ -24,6 +24,7 @@ import java.net.URISyntaxException;
 import java.net.URL;
 import javax.swing.Icon;
 import org.netbeans.api.actions.Openable;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.java.platform.JavaPlatformManager;
 import org.netbeans.api.project.FileOwnerQuery;
@@ -51,6 +52,7 @@ public class FileTreeElement implements TreeElement, Openable {
         this.fo = fo;
     }
 
+    @CheckForNull
     @Override
     public TreeElement getParent(boolean isLogical) {
         if (isLogical) {
@@ -107,6 +109,7 @@ public class FileTreeElement implements TreeElement, Openable {
         }
     }
 
+    @CheckForNull
     @Override
     public Icon getIcon() {
         try {

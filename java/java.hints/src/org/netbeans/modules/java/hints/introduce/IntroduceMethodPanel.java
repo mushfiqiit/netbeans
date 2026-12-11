@@ -32,6 +32,7 @@ import javax.swing.JComponent;
 import javax.swing.JTextField;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.NotificationLineSupport;
 import org.openide.util.NbBundle;
 import org.openide.util.NbPreferences;
@@ -139,7 +140,7 @@ public class IntroduceMethodPanel extends CommonMembersPanel implements ChangeLi
         }
 
         @Override
-        protected boolean updateUI(MemberSearchResult result) {
+        protected boolean updateUI(@NullAllowed MemberSearchResult result) {
             if (result == null) {
                 notifier.clearMessages();
                 return true;
@@ -461,9 +462,9 @@ public class IntroduceMethodPanel extends CommonMembersPanel implements ChangeLi
     }
 
     //For tests:
-    private String methodNameTest;
-    private Set<Modifier> accessTest;
-    private Boolean replaceOtherTest;
+    @NullAllowed private String methodNameTest;
+    @NullAllowed private Set<Modifier> accessTest;
+    @NullAllowed private Boolean replaceOtherTest;
     
     void setAccess(Set<Modifier> access) {
         this.accessTest = access;

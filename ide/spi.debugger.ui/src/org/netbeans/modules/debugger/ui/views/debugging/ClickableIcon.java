@@ -27,6 +27,8 @@ import java.awt.event.MouseListener;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.SwingConstants;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Session;
 import org.netbeans.spi.debugger.ui.DebuggingView.DVThread;
 import org.openide.util.Exceptions;
@@ -56,7 +58,7 @@ class ClickableIcon extends JLabel implements MouseListener {
     private int state;
     private boolean isThreadSupended;
     private DVThread dvThread;
-    private DebugTreeView tree;
+    @NullAllowed private DebugTreeView tree;
     
     ClickableIcon(ImageIcon normalR, ImageIcon focusedR, ImageIcon pressedR,
             ImageIcon normalS, ImageIcon focusedS, ImageIcon pressedS, DVThread dvThread, DebugTreeView tree) {
@@ -117,6 +119,7 @@ class ClickableIcon extends JLabel implements MouseListener {
         }
     }
     
+    @CheckForNull
     private ImageIcon computeIcon() {
         ImageIcon icon = null;
         switch(state) {

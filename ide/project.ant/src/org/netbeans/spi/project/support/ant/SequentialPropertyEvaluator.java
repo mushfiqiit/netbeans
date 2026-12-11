@@ -33,6 +33,8 @@ import java.util.Map;
 import java.util.Set;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.ProjectManager;
 import org.openide.util.BaseUtilities;
 import org.openide.util.Mutex;
@@ -55,7 +57,7 @@ import org.openide.util.WeakListeners;
  */
 final class SequentialPropertyEvaluator implements PropertyEvaluator, ChangeListener {
 
-    private final PropertyProvider preprovider;
+    @NullAllowed private final PropertyProvider preprovider;
     private final PropertyProvider[] providers;
     private Map<String,String> predefs;
     private List<Map<String,String>> orderedDefs;
@@ -66,7 +68,7 @@ final class SequentialPropertyEvaluator implements PropertyEvaluator, ChangeList
      * @param preprovider an initial context (may be null)
      * @param providers a sequential list of property groups
      */
-    public SequentialPropertyEvaluator(final PropertyProvider preprovider, final PropertyProvider... providers) {
+    public SequentialPropertyEvaluator(@NullAllowed final PropertyProvider preprovider, final PropertyProvider... providers) {
         this.preprovider = preprovider;
         this.providers = providers;
         ProjectManager.mutex().readAccess(new Mutex.Action<Void>() {
@@ -93,6 +95,7 @@ final class SequentialPropertyEvaluator implements PropertyEvaluator, ChangeList
     public String getProperty(final String prop) {
         return ProjectManager.mutex().readAccess(new Mutex.Action<String>() {
 
+            @CheckForNull
             public String run() {
                 if (defs == null) {
                     return null;

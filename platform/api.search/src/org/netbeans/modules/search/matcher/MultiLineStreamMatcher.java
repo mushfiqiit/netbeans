@@ -30,6 +30,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.queries.FileEncodingQuery;
 import org.netbeans.api.search.SearchPattern;
 import org.netbeans.api.search.provider.SearchListener;
@@ -71,6 +72,7 @@ public class MultiLineStreamMatcher extends AbstractMatcher {
         this.pattern = TextRegexpUtil.makeTextPattern(searchPattern);
     }
 
+    @CheckForNull
     @Override
     public Def checkMeasuredInternal(FileObject fo, SearchListener listener) {
 
@@ -137,6 +139,7 @@ public class MultiLineStreamMatcher extends AbstractMatcher {
      *
      * @return MatchingObject instance, or null if this file does not match.
      */
+    @CheckForNull
     private ArrayList<TextDetail> getTextDetailsML(BufferedCharSequence bcs,
             FileObject fo,
             SearchPattern sp)

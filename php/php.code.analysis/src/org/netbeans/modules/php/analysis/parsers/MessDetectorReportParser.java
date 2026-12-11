@@ -30,6 +30,7 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.analysis.results.Result;
 import org.netbeans.modules.php.api.util.FileUtils;
 import org.xml.sax.Attributes;
@@ -48,9 +49,9 @@ public final class MessDetectorReportParser extends DefaultHandler {
     private final List<Result> results = new ArrayList<>();
     private final XMLReader xmlReader;
 
-    private Result currentResult = null;
-    private String currentFile = null;
-    private StringBuilder description = null;
+    @NullAllowed private Result currentResult = null;
+    @NullAllowed private String currentFile = null;
+    @NullAllowed private StringBuilder description = null;
 
 
     private MessDetectorReportParser() throws SAXException {

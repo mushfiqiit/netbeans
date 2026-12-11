@@ -26,6 +26,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.openide.util.Lookup;
 
@@ -38,7 +40,7 @@ public abstract class KitsTracker {
     private static final Logger LOG = Logger.getLogger(KitsTracker.class.getName());
     private static final Set<String> ALREADY_LOGGED = Collections.synchronizedSet(new HashSet<String>(10));
     
-    private static KitsTracker instance = null;
+    @NullAllowed private static KitsTracker instance = null;
     
     /**
      * Gets the <code>KitsTracker</code> singleton instance.
@@ -70,6 +72,7 @@ public abstract class KitsTracker {
                         }
                     }
 
+                    @CheckForNull
                     @Override
                     public Class<?> findKitClass(String mimeType) {
                         return null;
@@ -96,6 +99,7 @@ public abstract class KitsTracker {
         return instance;
     }
     
+    @CheckForNull
     public static String getGenericPartOfCompoundMimeType(String mimeType) {
         int plusIdx = mimeType.lastIndexOf('+'); //NOI18N
         if (plusIdx != -1 && plusIdx < mimeType.length() - 1) {
@@ -132,6 +136,7 @@ public abstract class KitsTracker {
      */
     public abstract String findMimeType(Class kitClass);
 
+    @CheckForNull
     public abstract Class findKitClass(String mimeType);
     
     /**
@@ -152,7 +157,7 @@ public abstract class KitsTracker {
         PCS.removePropertyChangeListener(l);
     }
 
-    protected final void firePropertyChange(String name, Object oldValue, Object newValue) {
+    protected final void firePropertyChange(@NullAllowed String name, Object oldValue, Object newValue) {
         PCS.firePropertyChange(name, oldValue, newValue);
     }
     

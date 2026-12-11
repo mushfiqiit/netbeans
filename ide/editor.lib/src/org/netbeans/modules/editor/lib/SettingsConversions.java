@@ -31,6 +31,8 @@ import java.util.WeakHashMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.editor.Acceptor;
 import org.openide.util.Lookup;
@@ -61,6 +63,7 @@ public final class SettingsConversions {
     }
 
     /** Converts textual representation of Insets */
+    @CheckForNull
     public static Insets parseInsets(String s) {
         StringTokenizer st = new StringTokenizer(s, ","); //NOI18N
 
@@ -93,6 +96,7 @@ public final class SettingsConversions {
         return sb.toString();
     }
 
+    @CheckForNull
     public static Dimension parseDimension(String s) {
         StringTokenizer st = new StringTokenizer(s, ","); // NOI18N
 
@@ -132,6 +136,7 @@ public final class SettingsConversions {
     }
     
     /** Converts a String to an integer and returns the specified opaque Color. */
+    @CheckForNull
     public static Color parseColor(String s) {
         try {
             return Color.decode(s);
@@ -142,7 +147,7 @@ public final class SettingsConversions {
     }
     
     // duplicated in org.netbeans.lib.editor.codetemplates.AbbrevDetection
-    public static Object callFactory(Preferences prefs, MimePath mimePath, String settingName, Object defaultValue) {
+    public static Object callFactory(Preferences prefs, MimePath mimePath, String settingName, @NullAllowed Object defaultValue) {
         String factoryRef = prefs.get(settingName, null);
         
         if (factoryRef != null) {

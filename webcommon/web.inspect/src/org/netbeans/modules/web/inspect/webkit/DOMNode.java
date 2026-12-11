@@ -28,6 +28,7 @@ import java.util.StringTokenizer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.web.inspect.actions.Resource;
 import org.netbeans.modules.web.inspect.webkit.actions.GoToNodeSourceAction;
@@ -57,7 +58,7 @@ public class DOMNode extends AbstractNode {
     /** WebKit node represented by this node. */
     private Node node;
     /** Property sets of the node. */
-    private PropertySet[] propertySets;
+    @NullAllowed private PropertySet[] propertySets;
     /** Determines whether nodeId should be appended to display name. */
     private final boolean nodeIdInDisplayName = Boolean.getBoolean("org.netbeans.modules.web.inspect.nodeIdInDisplayName"); // NOI18N
     /** Page model this node belongs to. */
@@ -129,7 +130,7 @@ public class DOMNode extends AbstractNode {
      * @param nodeClasses node classes (value of {@code class} attribute).
      * @return selector for the node.
      */
-    public static String selector(String nodeId, String nodeClasses) {
+    public static String selector(@NullAllowed String nodeId, @NullAllowed String nodeClasses) {
         StringBuilder selector = new StringBuilder();
         if (nodeId != null) {
             selector.append('#').append(nodeId);
@@ -268,7 +269,7 @@ public class DOMNode extends AbstractNode {
     /**
      * Forces update of the children/sub-nodes.
      */
-    void updateChildren(Node node, Node childToRefresh) {
+    void updateChildren(Node node, @NullAllowed Node childToRefresh) {
         DOMNode.this.node = node;
         boolean shouldBeLeaf = shouldBeLeaf(node);
         if (shouldBeLeaf != isLeaf()) {
@@ -359,7 +360,7 @@ public class DOMNode extends AbstractNode {
          * @param node parent node of this children object.
          * @param childToRefresh child that may need refresh.
          */
-        void updateKeys(Node node, Node childToRefresh) {
+        void updateKeys(Node node, @NullAllowed Node childToRefresh) {
             List<Integer> keys = new ArrayList<Integer>();
             List<Node> subNodes = node.getChildren();
             if (subNodes != null) {

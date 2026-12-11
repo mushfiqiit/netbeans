@@ -30,6 +30,7 @@ import java.util.Map.Entry;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.modules.java.source.matching.CopyFinder;
 import org.netbeans.modules.java.source.matching.CopyFinder.Cancel;
@@ -55,11 +56,11 @@ public class Matcher implements Cancellable {
     }
 
     private final CompilationInfo info;
-    private       AtomicBoolean givenCancel;
+    @NullAllowed private       AtomicBoolean givenCancel;
     private final AtomicBoolean privateCancel = new AtomicBoolean();
     private       TreePath root;
     private Set<Options> options = EnumSet.noneOf(Options.class);
-    private Map<String, TreePath> variables;
+    @NullAllowed private Map<String, TreePath> variables;
     private Map<String, Collection<? extends TreePath>> multiVariables;
     private Map<String, String> variables2Names;
 

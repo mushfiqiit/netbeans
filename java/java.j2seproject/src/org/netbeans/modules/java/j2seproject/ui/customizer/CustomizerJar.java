@@ -45,6 +45,7 @@ import javax.swing.event.ChangeListener;
 import javax.swing.event.ListDataEvent;
 import javax.swing.event.ListDataListener;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.java.api.common.ui.PlatformUiSupport;
 import org.netbeans.modules.java.j2seproject.J2SEProject;
@@ -365,7 +366,7 @@ public class CustomizerJar extends JPanel implements HelpCtx.Provider {
         private final List<ActionListener> actionListeners;
         private final List<ItemListener> itemListeners;
         private final ChangeSupport changeListeners;
-        private Boolean override;
+        @NullAllowed private Boolean override;
 
         ButtonModelDecorator(@NonNull final ButtonModel delegate) {
             this.delegate = delegate;
@@ -396,7 +397,7 @@ public class CustomizerJar extends JPanel implements HelpCtx.Provider {
             this.delegate.addChangeListener((e) -> changeListeners.fireChange());
         }
 
-        void setOverride(Boolean value) {
+        void setOverride(@NullAllowed Boolean value) {
             this.override = value;
         }
 

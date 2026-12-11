@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.visual.router;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.anchor.Anchor;
 
 import java.awt.*;
@@ -89,7 +90,7 @@ final class OrthogonalSearchRouterRegion extends Rectangle {
         }
     }
 
-    public int compareImportant (Rectangle collisionToCheck, Rectangle currentMostImportant) {
+    public int compareImportant (Rectangle collisionToCheck, @NullAllowed Rectangle currentMostImportant) {
         // return: <0 if important, 0 if the same, >0 if not important
         if (! intersectsZero (collisionToCheck))
             return Integer.MAX_VALUE;

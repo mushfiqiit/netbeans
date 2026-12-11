@@ -28,6 +28,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.AncestorEvent;
 import javax.swing.event.AncestorListener;
 import static org.netbeans.modules.maven.api.customizer.support.Bundle.*;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.NbBundle.Messages;
 import org.openide.util.Utilities;
 
@@ -83,13 +84,13 @@ public abstract class ComboBoxUpdater<T> implements ActionListener, AncestorList
     }
 
     @Override
-    public void ancestorAdded(AncestorEvent event) {
+    public void ancestorAdded(@NullAllowed AncestorEvent event) {
         setComboValue(getValue(), getDefaultValue(), component);
         component.addActionListener(this);
     }
 
     @Override
-    public void ancestorRemoved(AncestorEvent event) {
+    public void ancestorRemoved(@NullAllowed AncestorEvent event) {
         component.removeActionListener(this);
     }
 

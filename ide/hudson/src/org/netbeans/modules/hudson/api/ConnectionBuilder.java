@@ -51,6 +51,7 @@ import javax.net.ssl.SSLContext;
 import javax.net.ssl.SSLSession;
 import javax.net.ssl.TrustManager;
 import javax.net.ssl.X509TrustManager;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.SuppressWarnings;
 import org.netbeans.modules.hudson.spi.ConnectionAuthenticator;
 import org.openide.util.Exceptions;
@@ -83,10 +84,10 @@ public final class ConnectionBuilder {
 
     private static final Map</*URL*/String,/*[field,crumb]*/String[]> crumbs = Collections.synchronizedMap(new HashMap<String,String[]>()); // #193008
 
-    private URL home;
+    @NullAllowed private URL home;
     private URL url;
     private final Map<String,String> requestHeaders = new LinkedHashMap<String,String>();
-    private byte[] postData;
+    @NullAllowed private byte[] postData;
     private int timeout;
     private boolean auth = true;
     private boolean followRedirects = true;
@@ -112,7 +113,7 @@ public final class ConnectionBuilder {
      * @param url location to open
      * @return this builder
      */
-    public ConnectionBuilder url(String url) throws MalformedURLException {
+    public ConnectionBuilder url(@NullAllowed String url) throws MalformedURLException {
         return url(new URL(url));
     }
 
@@ -133,7 +134,7 @@ public final class ConnectionBuilder {
      * @param url the base URL of the Hudson instance
      * @return this builder
      */
-    public ConnectionBuilder homeURL(String url) throws MalformedURLException {
+    public ConnectionBuilder homeURL(@NullAllowed String url) throws MalformedURLException {
         this.home = new URL(url);
         return this;
     }

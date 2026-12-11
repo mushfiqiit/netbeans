@@ -50,6 +50,7 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.jpda.JPDADebugger;
@@ -435,6 +436,7 @@ public class RemoteFXScreenshot {
     } 
 
     
+    @CheckForNull
     private static ReferenceType getType(VirtualMachine vm, ThreadReference tr, String name) {
         List<ReferenceType> classList = VirtualMachineWrapper.classesByName0(vm, name);
         if (!classList.isEmpty()) {
@@ -598,6 +600,7 @@ public class RemoteFXScreenshot {
             return actions.toArray(new Action[] {});
         }
         
+        @CheckForNull
         @Override
         public ComponentInfo findAt(int x, int y) {
             Rectangle bounds = getWindowBounds();

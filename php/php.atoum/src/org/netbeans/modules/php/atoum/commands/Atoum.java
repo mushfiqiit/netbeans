@@ -28,6 +28,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Pattern;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.extexecution.ExecutionDescriptor;
 import org.netbeans.api.extexecution.base.input.InputProcessor;
 import org.netbeans.api.extexecution.base.input.InputProcessors;
@@ -404,7 +405,7 @@ public final class Atoum {
         private final StringBuilder buffer = new StringBuilder();
 
         private String testSuiteName = null;
-        private TestSuite testSuite = null;
+        @NullAllowed private TestSuite testSuite = null;
         private long currentMillis = currentMillis();
         private long testSuiteTime = 0;
 
@@ -482,7 +483,8 @@ public final class Atoum {
             }
         }
 
-        private FileObject getFileObject(String path) {
+        @CheckForNull
+        private FileObject getFileObject(@NullAllowed String path) {
             if (path == null) {
                 return null;
             }

@@ -20,6 +20,8 @@ package org.netbeans.modules.javascript2.editor;
 
 import java.util.HashMap;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript2.lexer.api.JsTokenId;
 
 /**
@@ -100,13 +102,13 @@ public class JsKeywords {
 
         private final CompletionType type;
 
-        private final JsVersion version;
+        @NullAllowed private final JsVersion version;
 
         private CompletionDescription(CompletionType type) {
             this(type, null);
         }
 
-        private CompletionDescription(CompletionType type, JsVersion version) {
+        private CompletionDescription(CompletionType type, @NullAllowed JsVersion version) {
             this.type = type;
             this.version = version;
         }
@@ -115,6 +117,7 @@ public class JsKeywords {
             return type;
         }
 
+        @CheckForNull
         public JsVersion getVersion() {
             return version;
         }

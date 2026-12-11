@@ -22,6 +22,8 @@ package org.netbeans.modules.java.source.util;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Parameters;
 
 /** 
@@ -77,7 +79,7 @@ public final class Iterators {
         
         private final Iterator<T> it;
         private final Comparable<? super T> c;
-        private T nextValue;
+        @NullAllowed private T nextValue;
         
         public FilterIterator (final Iterator<T> it, final Comparable<? super T> c) {
             this.it = it;
@@ -98,6 +100,7 @@ public final class Iterators {
             return false;
         }
 
+        @CheckForNull
         public T next() {
             if (!hasNext()) {
                 throw new NoSuchElementException ();

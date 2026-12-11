@@ -60,7 +60,7 @@ public class Keyring {
 
     private static final Logger LOG = Logger.getLogger("org.netbeans.modules.keyring");
 
-    private static KeyringProvider PROVIDER;
+    @NullAllowed private static KeyringProvider PROVIDER;
     private static synchronized KeyringProvider provider() {
         if (PROVIDER == null) {
             for (KeyringProvider p : Lookup.getDefault().lookupAll(KeyringProvider.class)) {
@@ -77,6 +77,7 @@ public class Keyring {
         return PROVIDER;
     }
 
+    @CheckForNull
     private static synchronized char[] readImpl(String key) {
         LOG.log(Level.FINEST, "reading: {0}", key);
         return provider().read(key);
@@ -100,6 +101,7 @@ public class Keyring {
 
         try {
             final Future<char[]> result = KEYRING_ACCESS.submit(new Callable<char[]>() {
+                @CheckForNull
                 @Override
                 public char[] call() throws Exception {
                     return Keyring.readImpl(key);
@@ -197,6 +199,7 @@ public class Keyring {
         }
         // prefer byte[] to make passwords less readable in heap dumps:
         private final Map<String,byte[]> passwords = new HashMap<String,byte[]>();
+        @CheckForNull
         public @Override char[] read(String key) {
             byte[] pwd = passwords.get(key);
             return pwd != null ? bytes2Chars(pwd) : null;

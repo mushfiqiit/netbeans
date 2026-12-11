@@ -24,6 +24,7 @@ import javax.swing.JButton;
 import javax.swing.JPasswordField;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.docker.api.Credentials;
 import org.netbeans.modules.docker.ui.UiUtils;
 import org.openide.NotificationLineSupport;
@@ -44,7 +45,7 @@ public class CredentialsPanel extends javax.swing.JPanel {
 
     private final Set<String> registries;
 
-    private NotificationLineSupport messageLine;
+    @NullAllowed private NotificationLineSupport messageLine;
 
     /**
      * Creates new form CredentialsDetailPanel

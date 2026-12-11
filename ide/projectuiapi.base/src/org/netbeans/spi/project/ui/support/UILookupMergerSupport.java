@@ -31,6 +31,7 @@ import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.Set;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.project.uiapi.ProjectOpenedTrampoline;
 import org.netbeans.spi.project.LookupMerger;
 import org.netbeans.spi.project.ui.PrivilegedTemplates;
@@ -244,7 +245,7 @@ public final class UILookupMergerSupport {
         private final Lookup lkp;
         private final PropertyChangeSupport support;
         //@GuardedBy("this")
-        private Iterable<? extends Reference<ProjectProblemsProvider>> providers;
+        @NullAllowed private Iterable<? extends Reference<ProjectProblemsProvider>> providers;
 
 
         ProjectProblemsProviderImpl(@NonNull final Lookup lkp) {

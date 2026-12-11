@@ -24,6 +24,8 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.html.lexer.HTMLTokenId;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenSequence;
@@ -65,10 +67,10 @@ public class ElementsParser implements Iterator<Element> {
     private int start;
     private boolean openTag = true;
     private String tagName;
-    private TokenInfo attrib;
+    @NullAllowed private TokenInfo attrib;
     private List<TokenInfo> attr_keys;
     private List<List<TokenInfo>> attr_values;
-    private Element current;
+    @NullAllowed private Element current;
     private boolean eof;
     private AtomicReference<Element> lastFoundElement;
     private String root_element, doctype_public_id, doctype_file, doctype_name;
@@ -120,6 +122,7 @@ public class ElementsParser implements Iterator<Element> {
         return lastFoundElement.get() != null;
     }
 
+    @CheckForNull
     @Override
     public Element next() {
         if (!hasNext()) {
@@ -173,7 +176,7 @@ public class ElementsParser implements Iterator<Element> {
         tag(emptyTag, null);
     }
 
-    private void tag(boolean emptyTag, ProblemDescription problem) {
+    private void tag(boolean emptyTag, @NullAllowed ProblemDescription problem) {
         List<Attribute> attributes = new ArrayList<>(1); //use small initial capacity since typically there are one or two attribs (if any)
         for (int i = 0; i < attr_keys.size(); i++) {
             TokenInfo key = attr_keys.get(i);
@@ -340,6 +343,7 @@ public class ElementsParser implements Iterator<Element> {
         }
     }
 
+    @CheckForNull
     private Element findNextElement() {
         Element element = null;
         //parse tokens until a syntaxelement is found
@@ -349,6 +353,7 @@ public class ElementsParser implements Iterator<Element> {
         return element;
     }
 
+    @CheckForNull
     private Element processNextToken() {
         current = null;
 

@@ -29,6 +29,7 @@ import java.util.logging.Logger;
 import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.parsers.SAXParser;
 import javax.xml.parsers.SAXParserFactory;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript2.types.api.DeclarationScope;
 import org.netbeans.modules.javascript2.model.api.JsFunction;
 import org.netbeans.modules.javascript2.model.api.JsObject;
@@ -172,7 +173,7 @@ public class SelectorsLoader extends DefaultHandler {
 
     private static class Signature {
         List<Argument> arguments;
-        String fromVersion;
+        @NullAllowed String fromVersion;
 
         public Signature() {
             this.arguments = new ArrayList<Argument>();
@@ -182,10 +183,10 @@ public class SelectorsLoader extends DefaultHandler {
     }
     
     private static class Argument {
-        final String name;
+        @NullAllowed final String name;
         final String description;
 
-        public Argument(String name, String type, String description) {
+        public Argument(@NullAllowed String name, @NullAllowed String type, String description) {
             this.name = name;
             this.description = description;
         }    
@@ -199,19 +200,19 @@ public class SelectorsLoader extends DefaultHandler {
         
         private StringBuilder documentation;
         private boolean inTag;
-        private String interestedInTypeTag;
-        private String elementName;
-        private String elementNameWithPrefix;
+        @NullAllowed private String interestedInTypeTag;
+        @NullAllowed private String elementName;
+        @NullAllowed private String elementNameWithPrefix;
         private File file;
         private List<Tag> tagPath;
         
-        private String sample;
-        private String returns;
-        private String description;
+        @NullAllowed private String sample;
+        @NullAllowed private String returns;
+        @NullAllowed private String description;
         private List<String> notes;
-        private String longDescription;
-        private String argName;
-        private String argType;
+        @NullAllowed private String longDescription;
+        @NullAllowed private String argName;
+        @NullAllowed private String argType;
         private List<Signature> signatures;
         
         public DocumentationBuilder(File file) {
@@ -539,7 +540,7 @@ public class SelectorsLoader extends DefaultHandler {
         boolean isProperty;
         private String name;
         private String returns;
-        private String added;
+        @NullAllowed private String added;
         // Todo the parametrs has to be js objects to assign type
         private final List<String> params;
         

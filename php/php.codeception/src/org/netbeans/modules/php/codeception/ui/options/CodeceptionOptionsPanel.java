@@ -39,6 +39,7 @@ import javax.swing.UIManager;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.FileUtils;
 import org.netbeans.modules.php.api.util.UiUtils;
 import org.netbeans.modules.php.codeception.commands.Codecept;
@@ -89,7 +90,7 @@ final class CodeceptionOptionsPanel extends JPanel {
         return codeceptionTextField.getText();
     }
 
-    public void setCodeception(String codeception) {
+    public void setCodeception(@NullAllowed String codeception) {
         codeceptionTextField.setText(codeception);
     }
 

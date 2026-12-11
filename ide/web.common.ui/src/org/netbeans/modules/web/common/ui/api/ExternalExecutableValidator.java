@@ -47,6 +47,7 @@ public final class ExternalExecutableValidator {
      * @param executableName the name of the executable (e.g. "Doctrine script"), can be {@code null} (in such case, "File" is used)
      * @return error if it is not valid, {@code null} otherwise
      */
+    @CheckForNull
     public static String validateCommand(@NullAllowed String command, @NullAllowed String executableName) {
         String executable = null;
         if (command != null) {
@@ -60,7 +61,7 @@ public final class ExternalExecutableValidator {
 
     @NbBundle.Messages("ExternalExecutableValidator.validateFile.file=File")
     @CheckForNull
-    private static String validateFile(String filePath, boolean writable) {
+    private static String validateFile(@NullAllowed String filePath, boolean writable) {
         return validateFile(Bundle.ExternalExecutableValidator_validateFile_file(), filePath, writable);
     }
 
@@ -77,7 +78,7 @@ public final class ExternalExecutableValidator {
         "ExternalExecutableValidator.validateFile.notWritable={0} is not writable."
     })
     @CheckForNull
-    private static String validateFile(String source, String filePath, boolean writable) {
+    private static String validateFile(String source, @NullAllowed String filePath, boolean writable) {
         if (filePath == null
                 || filePath.trim().isEmpty()) {
             return Bundle.ExternalExecutableValidator_validateFile_missing(source);

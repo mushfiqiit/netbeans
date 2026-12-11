@@ -19,6 +19,8 @@
 package org.netbeans.modules.languages.env.parser;
 
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.api.Snapshot;
 import org.netbeans.modules.parsing.api.Task;
 import org.netbeans.modules.parsing.spi.ParseException;
@@ -26,13 +28,14 @@ import org.netbeans.modules.parsing.spi.SourceModificationEvent;
 
 public class EnvParser extends org.netbeans.modules.parsing.spi.Parser {
 
-    private EnvParserResult lastResult;
+    @NullAllowed private EnvParserResult lastResult;
     
     @Override
     public void parse(Snapshot snapshot, Task task, SourceModificationEvent event) throws ParseException {
         lastResult = new EnvParserResult(snapshot).get();
     }
 
+    @CheckForNull
     @Override
     public Result getResult(Task task) throws ParseException {
         return lastResult;

@@ -31,6 +31,7 @@ import javax.swing.JTextField;
 import javax.swing.LayoutStyle.ComponentPlacement;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.api.util.FileUtils;
 import org.netbeans.modules.php.phpdoc.PhpDocumentorProvider;
@@ -79,6 +80,7 @@ public final class BrowseFolderPanel extends JPanel {
         });
     }
 
+    @CheckForNull
     public static String open(PhpModule phpModule) {
         String info = NbBundle.getMessage(BrowseFolderPanel.class, "LBL_SelectDocFolder", phpModule.getDisplayName());
         BrowseFolderPanel panel = new BrowseFolderPanel(info, phpModule);

@@ -26,6 +26,8 @@ import java.util.HashMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.queries.SourceForBinaryQuery;
 import org.netbeans.modules.apisupport.project.NbModuleProject;
 import org.netbeans.modules.apisupport.project.universe.TestEntry;
@@ -41,7 +43,7 @@ import org.w3c.dom.Element;
 public final class SourceForBinaryImpl implements SourceForBinaryQueryImplementation {
     
     private final NbModuleProject project;
-    private URL classesUrl;
+    @NullAllowed private URL classesUrl;
     private final Map<String,URL> testClassesUrl = new HashMap<String,URL>();
     private Map<URL,SourceForBinaryQuery.Result> cache = new HashMap<URL,SourceForBinaryQuery.Result>();
 
@@ -49,6 +51,7 @@ public final class SourceForBinaryImpl implements SourceForBinaryQueryImplementa
         this.project = project;
     }
     
+    @CheckForNull
     public SourceForBinaryQuery.Result findSourceRoots(URL binaryRoot) {
         //System.err.println("findSourceRoot: " + binaryRoot);
         SourceForBinaryQuery.Result res = cache.get(binaryRoot);
@@ -152,6 +155,7 @@ public final class SourceForBinaryImpl implements SourceForBinaryQueryImplementa
         return classesUrl;
     }
     
+    @CheckForNull
     private URL getTestClassesUrl(String testType) {
         if (!testClassesUrl.containsKey(testType) && project.supportedTestTypes().contains(testType)) {
             File testClassesDir = project.getTestClassesDirectory(testType);
@@ -165,7 +169,7 @@ public final class SourceForBinaryImpl implements SourceForBinaryQueryImplementa
                
         private FileObject[] res;
         
-        public Result(FileObject res, File other) {
+        public Result(FileObject res, @NullAllowed File other) {
             assert res != null;
             FileObject otherFO = other != null ? FileUtil.toFileObject(other) : null;
             if (otherFO != null) {

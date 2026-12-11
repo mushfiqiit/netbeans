@@ -30,6 +30,8 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.text.Document;
 import javax.swing.text.StyledDocument;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.Properties;
 import org.netbeans.modules.php.api.util.FileUtils;
@@ -65,7 +67,7 @@ public class DbgpLineBreakpointCustomizerPanel extends JPanel implements Control
         return createLineBreakpoint(currentLine);
     }
 
-    private static LineBreakpoint createLineBreakpoint(Line line) {
+    private static LineBreakpoint createLineBreakpoint(@NullAllowed Line line) {
         if (line != null) {
             return new LineBreakpoint(line);
         }
@@ -77,7 +79,7 @@ public class DbgpLineBreakpointCustomizerPanel extends JPanel implements Control
         createBreakpoint = true;
     }
 
-    public DbgpLineBreakpointCustomizerPanel(Line line) {
+    public DbgpLineBreakpointCustomizerPanel(@NullAllowed Line line) {
         this(createLineBreakpoint(line), true);
         createBreakpoint = true;
     }
@@ -132,7 +134,7 @@ public class DbgpLineBreakpointCustomizerPanel extends JPanel implements Control
         });
     }
 
-    private void updateComponents(FileObject fileObject, int lineNumber, String condition) {
+    private void updateComponents(FileObject fileObject, int lineNumber, @NullAllowed String condition) {
         assert SwingUtilities.isEventDispatchThread();
         if (fileObject != null) {
             File file = FileUtil.toFile(fileObject);
@@ -346,7 +348,7 @@ public class DbgpLineBreakpointCustomizerPanel extends JPanel implements Control
     private class CustomizerController implements Controller {
 
         private final PropertyChangeSupport propertyChangeSupport = new PropertyChangeSupport(this);
-        private String errorMessage;
+        @NullAllowed private String errorMessage;
         private volatile boolean valid;
 
         @Override
@@ -392,7 +394,7 @@ public class DbgpLineBreakpointCustomizerPanel extends JPanel implements Control
             return true;
         }
 
-        private void setCondition(LineBreakpoint lb, String condition) {
+        private void setCondition(LineBreakpoint lb, @NullAllowed String condition) {
             if (condition != null && !condition.isEmpty()) {
                 lb.setCondition(condition);
                 saveCondition(condition);
@@ -490,7 +492,7 @@ public class DbgpLineBreakpointCustomizerPanel extends JPanel implements Control
             propertyChangeSupport.removePropertyChangeListener(l);
         }
 
-        void setErrorMessage(String message) {
+        void setErrorMessage(@NullAllowed String message) {
             errorMessage = message;
             propertyChangeSupport.firePropertyChange(NotifyDescriptor.PROP_ERROR_NOTIFICATION, null, message);
         }
@@ -500,6 +502,7 @@ public class DbgpLineBreakpointCustomizerPanel extends JPanel implements Control
             propertyChangeSupport.firePropertyChange(PROP_VALID, !valid, valid);
         }
 
+        @CheckForNull
         String getErrorMessage() {
             return errorMessage;
         }

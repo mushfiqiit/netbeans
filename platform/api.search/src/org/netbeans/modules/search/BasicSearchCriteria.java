@@ -24,6 +24,8 @@ import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.search.RegexpUtil;
 import org.netbeans.api.search.SearchPattern;
 import org.netbeans.api.search.SearchPattern.MatchType;
@@ -45,19 +47,19 @@ public final class BasicSearchCriteria {
     private SearchPattern searchPattern = SearchPattern.create(null, false,
             false, false);
     private SearchScopeOptions searcherOptions = SearchScopeOptions.create();
-    private String replaceExpr;
-    private String replaceString;
+    @NullAllowed private String replaceExpr;
+    @NullAllowed private String replaceString;
     private boolean preserveCase;
     private boolean textPatternSpecified = false;
     private boolean fileNamePatternSpecified = false;
     private boolean textPatternValid = false;
     private boolean replacePatternValid = false;
     private boolean fileNamePatternValid = false;
-    private Pattern textPattern;
-    private Pattern fileNamePattern;
+    @NullAllowed private Pattern textPattern;
+    @NullAllowed private Pattern fileNamePattern;
     private boolean useIgnoreList = false;
     private boolean criteriaUsable = false;
-    private ChangeListener usabilityChangeListener;
+    @NullAllowed private ChangeListener usabilityChangeListener;
     /**
      * Holds a {@code DataObject} that will be used to create a {@code TextDetail}.
      * It should be set to {@code null} immediately after all {@code TextDetail}s
@@ -66,7 +68,7 @@ public final class BasicSearchCriteria {
      * @see #findDataObject(org.openide.filesystems.FileObject)
      * @see #freeDataObject()
      */
-    private DataObject dataObject;
+    @NullAllowed private DataObject dataObject;
 
     BasicSearchCriteria() {
         if (LOG.isLoggable(FINER)) {
@@ -324,6 +326,7 @@ public final class BasicSearchCriteria {
      * @return {@code Pattern} object, or {@code null} if no pattern has been
      * specified
      */
+    @CheckForNull
     Pattern getFileNamePattern() {
         if (!fileNamePatternValid || !fileNamePatternSpecified) {
             return null;
@@ -376,6 +379,7 @@ public final class BasicSearchCriteria {
      * @return replace string, or {@code null} if no replace string has been
      * specified
      */
+    @CheckForNull
     String getReplaceString() {
         if ((replaceString == null) && (replaceExpr != null)) {
             String[] sGroups =
@@ -402,7 +406,7 @@ public final class BasicSearchCriteria {
      * @param replaceExpr string to replace matches with, or {@code null} if no
      * replacing should be performed
      */
-    void setReplaceExpr(String replaceExpr) {
+    void setReplaceExpr(@NullAllowed String replaceExpr) {
         this.replaceExpr = replaceExpr;
         this.replaceString = null;
         this.replacePatternValid = validateReplacePattern();

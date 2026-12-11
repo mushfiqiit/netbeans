@@ -25,6 +25,7 @@ import java.util.Map;
 import java.util.Set;
 import javax.swing.text.Document;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.modules.csl.api.ColoringAttributes;
 import org.netbeans.modules.csl.api.DeclarationFinder.DeclarationLocation;
@@ -231,18 +232,18 @@ public class HtmlExtension {
         private String preText;
         private String itemText;
         private Element currentNode;
-        private String attributeName; //for attribute value completion
+        @NullAllowed private String attributeName; //for attribute value completion
         private boolean valueQuoted;
 
         public CompletionContext(HtmlParserResult result, int originalOffset, int astoffset, int ccItemStartOffset, String preText, String itemText) {
             this(result, originalOffset, astoffset, ccItemStartOffset, preText, itemText, null);
         }
 
-        public CompletionContext(HtmlParserResult result, int originalOffset, int astoffset, int ccItemStartOffset, String preText, String itemText, Element currentNode) {
+        public CompletionContext(HtmlParserResult result, int originalOffset, int astoffset, int ccItemStartOffset, String preText, String itemText, @NullAllowed Element currentNode) {
             this(result, originalOffset, astoffset, ccItemStartOffset, preText, itemText, currentNode, null, false);
         }
 
-        public CompletionContext(HtmlParserResult result, int originalOffset, int astoffset, int ccItemStartOffset, String preText, String itemText, Element currentNode, String attributeName, boolean valueQuoted) {
+        public CompletionContext(HtmlParserResult result, int originalOffset, int astoffset, int ccItemStartOffset, String preText, String itemText, Element currentNode, @NullAllowed String attributeName, boolean valueQuoted) {
             this.result = result;
             this.originalOffset = originalOffset;
             this.astoffset = astoffset;

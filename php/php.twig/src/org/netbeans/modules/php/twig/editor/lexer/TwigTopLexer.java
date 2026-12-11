@@ -22,6 +22,7 @@ package org.netbeans.modules.php.twig.editor.lexer;
 import java.io.IOException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.spi.lexer.Lexer;
 import org.netbeans.spi.lexer.LexerRestartInfo;
@@ -38,6 +39,7 @@ public class TwigTopLexer implements Lexer<TwigTopTokenId> {
         tokenFactory = info.tokenFactory();
     }
 
+    @CheckForNull
     @Override
     public Token<TwigTopTokenId> nextToken() {
         try {

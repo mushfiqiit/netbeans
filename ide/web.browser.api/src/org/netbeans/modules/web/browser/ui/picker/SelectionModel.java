@@ -23,6 +23,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.util.ChangeSupport;
 
 /**
@@ -56,6 +57,7 @@ final class SelectionModel {
         }
     }
 
+    @CheckForNull
     public ListItem getSelectedItem() {
         synchronized( lists ) {
             for( SelectionList sl : lists ) {

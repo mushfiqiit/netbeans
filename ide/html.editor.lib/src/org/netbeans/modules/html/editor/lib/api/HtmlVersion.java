@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.html.editor.lib.api;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.html.editor.lib.dtd.DTD;
 import org.openide.util.NbBundle;
 
@@ -97,7 +98,7 @@ public enum HtmlVersion {
     private static final String HTML5_DOCTYPE = "<!DOCTYPE html>"; //NOI18N
     private static final String XHTML5_DOCTYPE = HTML5_DOCTYPE;
 
-    public static HtmlVersion find(String publicId, String namespace) {
+    public static HtmlVersion find(@NullAllowed String publicId, @NullAllowed String namespace) {
         if(publicId == null) {
             //x/html5
             return XHTML5.getDefaultNamespace().equals(namespace) ? XHTML5 : HTML5;
@@ -114,7 +115,7 @@ public enum HtmlVersion {
     /** The default html version. */
     private static final HtmlVersion DEFAULT_HTML_VERSION = HTML5;
     private static final HtmlVersion DEFAULT_XHTML_VERSION = XHTML5;
-    public static HtmlVersion DEFAULT_VERSION_UNIT_TESTS_OVERRIDE = null;
+    @NullAllowed public static HtmlVersion DEFAULT_VERSION_UNIT_TESTS_OVERRIDE = null;
     
     public static HtmlVersion getDefaultVersion() {
         return DEFAULT_VERSION_UNIT_TESTS_OVERRIDE != null ? DEFAULT_VERSION_UNIT_TESTS_OVERRIDE : DEFAULT_HTML_VERSION;
@@ -127,15 +128,15 @@ public enum HtmlVersion {
 
     private final String displayName;
     private final String publicID, systemID;
-    private final String fallbackPublicID;
+    @NullAllowed private final String fallbackPublicID;
     private final String defaultNamespace;
     private boolean isXhtml;
 
-    private HtmlVersion(String displayName, String publicID, String systemID) {
+    private HtmlVersion(String displayName, @NullAllowed String publicID, String systemID) {
         this(displayName, publicID, systemID, null, null, false);
     }
 
-    private HtmlVersion(String displayName, String publicID, String systemID, String fallbackPublicID, String defaultNamespace, boolean isXhtml) {
+    private HtmlVersion(String displayName, @NullAllowed String publicID, String systemID, @NullAllowed String fallbackPublicID, String defaultNamespace, boolean isXhtml) {
         this.publicID = publicID;
         this.systemID = systemID;
         this.defaultNamespace = defaultNamespace;

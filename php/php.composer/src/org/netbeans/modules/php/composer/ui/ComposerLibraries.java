@@ -29,6 +29,7 @@ import java.util.Objects;
 import java.util.logging.Logger;
 import javax.swing.Action;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
@@ -81,7 +82,7 @@ public final class ComposerLibraries {
         private final ChangeSupport changeSupport = new ChangeSupport(this);
 
         // @GuardedBy("thread")
-        private Node composerLibrariesNode;
+        @NullAllowed private Node composerLibrariesNode;
 
 
         ComposerLibrariesNodeList(Project project) {
@@ -256,7 +257,7 @@ public final class ComposerLibraries {
             "ComposerLibrariesChildren.na=n/a",
         })
         private List<ComposerLibraryInfo> getKeys(java.util.Map<String, String> dependencies, java.util.Map<String, String> packages,
-                String badge, String libraryType) {
+                @NullAllowed String badge, String libraryType) {
             if (dependencies.isEmpty()) {
                 return Collections.emptyList();
             }
@@ -284,7 +285,7 @@ public final class ComposerLibraries {
             return keys;
         }
 
-        private Image geIcon(String badge) {
+        private Image geIcon(@NullAllowed String badge) {
             Image icon = icons.get(badge);
             if (icon == null) {
                 icon = ImageUtilities.loadImage(LIBRARIES_ICON);

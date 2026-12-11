@@ -27,6 +27,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.api.search.provider.SearchInfo;
 import org.netbeans.api.search.provider.SearchInfoUtils;
@@ -83,6 +84,7 @@ final class SearchScopeNodeSelection extends SearchScopeDefinition
                                    "SearchScopeNameSelectedNodes");     //NOI18N
     }
 
+    @CheckForNull
     @Override
     public String getAdditionalInfo() {
         final Node[] nodes = getNodes();
@@ -187,6 +189,7 @@ final class SearchScopeNodeSelection extends SearchScopeDefinition
 
     /**
      */
+    @CheckForNull
     private static SearchInfo getSearchInfo(Node node) {
         return SearchInfoHelper.getSearchInfoForNode(node);
     }
@@ -315,6 +318,7 @@ final class SearchScopeNodeSelection extends SearchScopeDefinition
         notifyListeners();
     }
 
+    @CheckForNull
     @Override
     public Icon getIcon() {
         Node[] nodes = getNodes();

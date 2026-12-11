@@ -18,6 +18,8 @@
  */
 package org.netbeans.api.visual.anchor;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.visual.util.GeomUtil;
 import org.netbeans.api.visual.widget.ConnectionWidget;
 import org.netbeans.api.visual.widget.Widget;
@@ -51,14 +53,14 @@ public abstract class Anchor implements Widget.Dependency {
     }
 
     private boolean attachedToWidget;
-    private Widget relatedWidget;
+    @NullAllowed private Widget relatedWidget;
     private ArrayList<Entry> entries = new ArrayList<Entry> ();
 
     /**
      * Creates an anchor that is related to a widget.
      * @param relatedWidget the related widget; if null then the anchor is not related to any widget
      */
-    protected Anchor (Widget relatedWidget) {
+    protected Anchor (@NullAllowed Widget relatedWidget) {
         this.relatedWidget = relatedWidget;
     }
 
@@ -226,7 +228,7 @@ public abstract class Anchor implements Widget.Dependency {
      */
     public final class Result {
 
-        private Point anchorSceneLocation;
+        @NullAllowed private Point anchorSceneLocation;
         private EnumSet<Anchor.Direction> directions;
 
         /**
@@ -252,6 +254,7 @@ public abstract class Anchor implements Widget.Dependency {
          * Returns a scene location of an anchor.
          * @return the scene location
          */
+        @CheckForNull
         public Point getAnchorSceneLocation () {
             return anchorSceneLocation;
         }

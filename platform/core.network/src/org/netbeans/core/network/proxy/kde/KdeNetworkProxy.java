@@ -35,6 +35,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.core.network.proxy.NetworkProxyResolver;
 import org.netbeans.core.network.proxy.NetworkProxySettings;
 
@@ -213,7 +214,7 @@ public class KdeNetworkProxy implements NetworkProxyResolver {
      * @param noProxyHostsString No proxy host in one string separated by comma.
      * @return Array of Strings of no proxy hosts.
      */
-    private static String[] getNoProxyHosts(String noProxyHostsString) {
+    private static String[] getNoProxyHosts(@NullAllowed String noProxyHostsString) {
         if (noProxyHostsString != null && !noProxyHostsString.isEmpty()) {
             return noProxyHostsString.split(COMMA);
         }

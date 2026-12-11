@@ -23,6 +23,7 @@ import javax.swing.ImageIcon;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.BaseDocument;
 import org.openide.util.NbBundle;
 import static org.netbeans.modules.javafx2.editor.completion.impl.Bundle.*;
@@ -80,7 +81,7 @@ final class FxInstructionItem extends AbstractCompletionItem {
         super.doSubstituteText(c, d, text);
     }
     
-    private static ImageIcon ICON;
+    @NullAllowed private static ImageIcon ICON;
 
     @Override
     protected ImageIcon getIcon() {

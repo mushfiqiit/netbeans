@@ -23,6 +23,7 @@ import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 import javax.swing.JTree;
 import javax.swing.tree.TreePath;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.jellytools.Bundle;
 import org.netbeans.jellytools.JellyVersion;
 import org.netbeans.jellytools.actions.Action;
@@ -62,7 +63,7 @@ public class Node {
     /**
      * Comparator used for this node instance.
      */
-    private Operator.StringComparator comparator;
+    @NullAllowed private Operator.StringComparator comparator;
 
     static {
         // Checks if you run on correct jemmy version. Writes message to jemmy log if not.

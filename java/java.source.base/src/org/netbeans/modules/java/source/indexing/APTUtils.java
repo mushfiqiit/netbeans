@@ -125,8 +125,8 @@ public class APTUtils implements ChangeListener, PropertyChangeListener {
     private static final RequestProcessor RP = new RequestProcessor(APTUtils.class);
     private static final RequestProcessor ROOT_CHANGE_RP = new RequestProcessor(APTUtils.class);
     private final FileObject root;
-    private volatile ClassPath bootPath;
-    private volatile ClassPath compilePath;
+    @NullAllowed private volatile ClassPath bootPath;
+    @NullAllowed private volatile ClassPath compilePath;
     private final AtomicReference<ClassPath> processorPath;
     private final AtomicReference<ClassPath> processorModulePath;
     private final AnnotationProcessingQuery.Result aptOptions;
@@ -134,7 +134,7 @@ public class APTUtils implements ChangeListener, PropertyChangeListener {
     private final CompilerOptionsQuery.Result compilerOptions;
     private final RequestProcessor.Task slidingRefresh;
     private final UsedRoots usedRoots;
-    private volatile ClassLoaderRef classLoaderCache;
+    @NullAllowed private volatile ClassLoaderRef classLoaderCache;
 
     private APTUtils(@NonNull final FileObject root) {
         this.root = root;
@@ -308,7 +308,7 @@ public class APTUtils implements ChangeListener, PropertyChangeListener {
     }
 
     @Override
-    public void stateChanged(ChangeEvent e) {
+    public void stateChanged(@NullAllowed ChangeEvent e) {
         if (verifyAttributes(root, true)) {
             slidingRefresh.schedule(SLIDING_WINDOW);
         }
@@ -698,7 +698,8 @@ public class APTUtils implements ChangeListener, PropertyChangeListener {
         return b.toString();
     }
 
-    private static String encodeToStirng(Iterable<? extends String> strings) {
+    @CheckForNull
+    private static String encodeToStirng(@NullAllowed Iterable<? extends String> strings) {
         if (strings == null)
             return null;
         StringBuilder sb = new StringBuilder();
@@ -785,6 +786,7 @@ public class APTUtils implements ChangeListener, PropertyChangeListener {
             LOG.log(Level.FINER, "ClassLoader for root {0} created.", new Object[]{rootPath});  //NOI18N
         }
 
+        @CheckForNull
         public ClassLoader get(final FileObject root) {
             final long curTimeStamp = getTimeStamp(root);
             return curTimeStamp == timeStamp ? get() : null;
@@ -813,7 +815,7 @@ public class APTUtils implements ChangeListener, PropertyChangeListener {
         private final URL root;
         private final RequestProcessor.Task saveTask;
         //@GuardedBy("this")
-        private LongHashMap<File> used;
+        @NullAllowed private LongHashMap<File> used;
 
         UsedRoots(@NonNull final URL root) {
             this.root = root;
@@ -1042,7 +1044,7 @@ public class APTUtils implements ChangeListener, PropertyChangeListener {
             "# {3} - javac version",
             "ERR_ProcessorException=An annotation processor failed on embedded javac {3}. Try updating to a newer version.\n    class: {0}\n    location: {1}\n{2}"
         })
-        private void reportError(ProcessingEnvironment processingEnv, Throwable t, Element targetEl) {
+        private void reportError(ProcessingEnvironment processingEnv, Throwable t, @NullAllowed Element targetEl) {
             StringWriter exception = new StringWriter();
             try (PrintWriter pw = new PrintWriter(exception)) {
                 t.printStackTrace(pw);

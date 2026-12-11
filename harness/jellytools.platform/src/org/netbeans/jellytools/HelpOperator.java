@@ -23,6 +23,7 @@ import java.awt.Component;
 import java.awt.Dialog;
 import java.awt.Frame;
 import java.awt.Window;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.jellytools.actions.HelpAction;
 import org.netbeans.jemmy.ComponentChooser;
 import org.netbeans.jemmy.TestOut;
@@ -65,16 +66,16 @@ public class HelpOperator extends WindowOperator {
 
     private static final HelpAction helpAction = new HelpAction();
     
-    private JButtonOperator _btBack;
-    private JButtonOperator _btNext;
-    private JButtonOperator _btPrint;
-    private JButtonOperator _btPageSetup;
-    private JSplitPaneOperator _splpHelpSplitPane;
-    private JTabbedPaneOperator _tbpHelpTabPane;
-    private JTreeOperator _treeContents;
-    private JTreeOperator _treeSearch;
-    private JTextFieldOperator _txtSearchFind;
-    private JEditorPaneOperator _txtContentViewer;
+    @NullAllowed private JButtonOperator _btBack;
+    @NullAllowed private JButtonOperator _btNext;
+    @NullAllowed private JButtonOperator _btPrint;
+    @NullAllowed private JButtonOperator _btPageSetup;
+    @NullAllowed private JSplitPaneOperator _splpHelpSplitPane;
+    @NullAllowed private JTabbedPaneOperator _tbpHelpTabPane;
+    @NullAllowed private JTreeOperator _treeContents;
+    @NullAllowed private JTreeOperator _treeSearch;
+    @NullAllowed private JTextFieldOperator _txtSearchFind;
+    @NullAllowed private JEditorPaneOperator _txtContentViewer;
 
     /** Returns title of help window. The help window can be either JFrame
      * or JDialog.
@@ -305,7 +306,7 @@ public class HelpOperator extends WindowOperator {
      */
     private static final class HelpWindowChooser implements ComponentChooser {
         
-        private String title;
+        @NullAllowed private String title;
         
         public HelpWindowChooser() {
         }

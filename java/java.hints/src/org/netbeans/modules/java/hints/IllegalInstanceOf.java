@@ -34,6 +34,7 @@ import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.DeclaredType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.modules.java.hints.spi.AbstractHint;
 import org.netbeans.spi.editor.hints.ErrorDescription;
@@ -54,6 +55,7 @@ public class IllegalInstanceOf extends AbstractHint {
         return EnumSet.of(Kind.INSTANCE_OF);
     }
 
+    @CheckForNull
     public List<ErrorDescription> run(CompilationInfo info, TreePath treePath) {
         if (treePath.getLeaf().getKind() != Kind.INSTANCE_OF) {
             return null;

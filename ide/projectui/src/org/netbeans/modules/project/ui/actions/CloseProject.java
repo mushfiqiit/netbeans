@@ -21,6 +21,7 @@ package org.netbeans.modules.project.ui.actions;
 
 import java.awt.EventQueue;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.project.ui.OpenProjectList;
 import org.openide.util.Lookup;
@@ -39,7 +40,7 @@ public class CloseProject extends ProjectAction {
         this( null );        
     }
     
-    public CloseProject( Lookup context ) {
+    public CloseProject( @NullAllowed Lookup context ) {
         super( (String)null, namePattern, namePatternPopup, null, context );        
         refresh(getLookup(), true);
     }

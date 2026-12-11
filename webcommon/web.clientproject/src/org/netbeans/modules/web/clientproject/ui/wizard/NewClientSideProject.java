@@ -23,6 +23,7 @@ import javax.swing.JPanel;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.web.clientproject.util.ClientSideProjectUtilities;
 import org.netbeans.modules.web.clientproject.api.util.ValidationUtilities;
 import org.netbeans.spi.project.ui.support.ProjectChooser;
@@ -93,6 +94,7 @@ public class NewClientSideProject extends JPanel {
         changeSupport.removeChangeListener(listener);
     }
 
+    @CheckForNull
     public String getErrorMessage() {
         String error = validateProjectName();
         if (error != null) {
@@ -105,6 +107,7 @@ public class NewClientSideProject extends JPanel {
         return null;
     }
 
+    @CheckForNull
     @NbBundle.Messages("ClientSideProject.error.name.missing=Project name must be provided.")
     private String validateProjectName() {
         String projectName = getProjectName();
@@ -114,6 +117,7 @@ public class NewClientSideProject extends JPanel {
         return null;
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "ClientSideProject.error.location.invalid=Project location is not a valid path.",
         "ClientSideProject.error.location.alreadyProject=Project folder is already NetBeans project (maybe only in memory).",

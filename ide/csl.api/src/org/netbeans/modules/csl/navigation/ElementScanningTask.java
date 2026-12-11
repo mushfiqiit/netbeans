@@ -31,6 +31,7 @@ import java.util.WeakHashMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.ImageIcon;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.modules.csl.api.StructureScanner;
@@ -100,6 +101,7 @@ public abstract class ElementScanningTask extends IndexingAwareParserResultTask<
     }
     
     // not synchronized as the Task invocation itself is synced by parsing API
+    @CheckForNull
     public static List<? extends StructureItem> findCachedStructure(Snapshot s, Parser.Result r) {
         if (!(r instanceof ParserResult)) {
             return null;
@@ -123,6 +125,7 @@ public abstract class ElementScanningTask extends IndexingAwareParserResultTask<
         lastResults.put(r.getSnapshot(), new WeakReference(new ResultStructure(r, structure)));
     }
 
+    @CheckForNull
     protected final StructureItem computeStructureRoot(Source source) {
         //System.out.println("The task is running" + info.getFileObject().getNameExt() + "=====================================" ) ;
 
@@ -300,6 +303,7 @@ public abstract class ElementScanningTask extends IndexingAwareParserResultTask<
             return Long.MAX_VALUE;
         }
 
+        @CheckForNull
         public ImageIcon getCustomIcon() {
             return null;
         }
@@ -419,6 +423,7 @@ public abstract class ElementScanningTask extends IndexingAwareParserResultTask<
             return to;
         }
 
+        @CheckForNull
         public ImageIcon getCustomIcon() {
             String iconBase = language.getIconBase();
             return iconBase == null ? null : ImageUtilities.loadImageIcon(iconBase, false);

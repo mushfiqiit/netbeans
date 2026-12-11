@@ -20,6 +20,7 @@
 package org.netbeans.modules.php.project.classpath;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.project.api.PhpSourcePath.FileType;
 import org.openide.filesystems.FileObject;
 
@@ -49,5 +50,6 @@ public interface PhpSourcePathImplementation {
      * @param fileName a file name or a relative path delimited by '/'.
      * @return resolved file path or <code>null</code> if the given file is not found.
      */
+    @CheckForNull
     FileObject resolveFile(FileObject directory, String fileName);
 }

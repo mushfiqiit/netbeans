@@ -44,6 +44,7 @@ import jdk.jshell.MethodSnippet;
 import jdk.jshell.Snippet;
 import jdk.jshell.SnippetEvent;
 import jdk.jshell.VarSnippet;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ui.ElementIcons;
@@ -220,10 +221,10 @@ public class SnippetNodes extends Children.Keys implements ShellListener, Consum
         update();
     }
     
-    private JShell state;
+    @NullAllowed private JShell state;
     private NR sub;
     
-    private synchronized void attachTo(JShell shell) {
+    private synchronized void attachTo(@NullAllowed JShell shell) {
         if (shell == state) {
             return;
         }
@@ -277,6 +278,7 @@ public class SnippetNodes extends Children.Keys implements ShellListener, Consum
         }
     }   
     
+    @CheckForNull
     public Node getNodeFor(SnippetHandle h) {
         Node[] keeAlive = getNodes(); // force initialization
         return factory.findNode(h);
@@ -318,7 +320,7 @@ public class SnippetNodes extends Children.Keys implements ShellListener, Consum
         private final JShellEnvironment env;
         private final ElementKind       nodeKind;
         private final SnippetHandle     snipHandle;
-        private ImageIcon       icon;
+        @NullAllowed private ImageIcon       icon;
         private String htmlDisplayName;
 
         public N(JShellEnvironment env, SnippetHandle handle) {
@@ -404,7 +406,7 @@ public class SnippetNodes extends Children.Keys implements ShellListener, Consum
             return snipHandle.getSection() != null;
         }
         
-        private OpenAction openAction;
+        @NullAllowed private OpenAction openAction;
         
         private OpenAction getOpenAction() {
             if (openAction == null) {
@@ -493,6 +495,7 @@ public class SnippetNodes extends Children.Keys implements ShellListener, Consum
             }
         }
         
+        @CheckForNull
         public N findNode(SnippetHandle h) {
             N n;
             synchronized (this) {

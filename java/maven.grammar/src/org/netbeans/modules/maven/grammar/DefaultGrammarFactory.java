@@ -20,6 +20,7 @@ package org.netbeans.modules.maven.grammar;
 
 import java.io.File;
 import java.net.URI;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.maven.api.FileUtilities;
@@ -38,6 +39,7 @@ import org.openide.util.Utilities;
 @org.openide.util.lookup.ServiceProvider(service=org.netbeans.modules.maven.grammar.GrammarFactory.class)
 public class DefaultGrammarFactory extends GrammarFactory {
 
+    @CheckForNull
     @Override
     public GrammarQuery isSupported(GrammarEnvironment env) {
         FileObject fo = env.getFileObject();

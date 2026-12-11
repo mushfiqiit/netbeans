@@ -31,6 +31,8 @@ import java.util.Map;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.git.GitBranch;
 import org.netbeans.libs.git.GitURI;
 import org.netbeans.modules.git.Git;
@@ -50,10 +52,10 @@ class CloneWizard  implements ChangeListener {
     private PanelsIterator wizardIterator;
     private WizardDescriptor wizardDescriptor;
     private final String forPath;
-    private final PasswordAuthentication pa;
+    @NullAllowed private final PasswordAuthentication pa;
     static final List<String> ALL_BRANCHES = new ArrayList<>();
 
-    public CloneWizard (PasswordAuthentication pa, String forPath) { 
+    public CloneWizard (@NullAllowed PasswordAuthentication pa, String forPath) { 
         this.forPath = forPath;
         this.pa = pa;
     }
@@ -98,7 +100,7 @@ class CloneWizard  implements ChangeListener {
         return finished;
     }
 
-    private void setErrorMessage (AbstractWizardPanel.Message msg) {
+    private void setErrorMessage (@NullAllowed AbstractWizardPanel.Message msg) {
         if (wizardDescriptor != null) {
             if (msg == null) {
                 wizardDescriptor.putProperty(WizardDescriptor.PROP_INFO_MESSAGE, null); // NOI18N
@@ -145,6 +147,7 @@ class CloneWizard  implements ChangeListener {
         }
     }
 
+    @CheckForNull
     GitBranch getBranch() {
         if (wizardIterator.current() == wizardIterator.cloneDestinationStep) {
             return wizardIterator.cloneDestinationStep.getBranch();

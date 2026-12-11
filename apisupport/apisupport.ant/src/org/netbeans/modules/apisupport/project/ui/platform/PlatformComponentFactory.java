@@ -41,6 +41,8 @@ import javax.swing.ListSelectionModel;
 import javax.swing.MutableComboBoxModel;
 import javax.swing.UIManager;
 import javax.swing.plaf.UIResource;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ui.OpenProjects;
 import org.netbeans.modules.apisupport.project.ui.customizer.SuiteUtils;
@@ -179,7 +181,7 @@ public final class PlatformComponentFactory {
     public static class NbPlatformListModel extends AbstractListModel
             implements ComboBoxModel {
         
-        private static NbPlatform[] getSortedPlatforms(NbPlatform extra) {
+        private static NbPlatform[] getSortedPlatforms(@NullAllowed NbPlatform extra) {
             Set<NbPlatform> _platforms = NbPlatform.getPlatforms();
             if (extra != null) {
                 _platforms.add(extra);
@@ -199,7 +201,7 @@ public final class PlatformComponentFactory {
         }
         
         private NbPlatform[] nbPlafs;
-        private Object selectedPlaf;
+        @NullAllowed private Object selectedPlaf;
         
         public NbPlatformListModel() {
             nbPlafs = getSortedPlatforms(null);
@@ -217,6 +219,7 @@ public final class PlatformComponentFactory {
             return nbPlafs.length;
         }
         
+        @CheckForNull
         public Object getElementAt(int index) {
             return index < nbPlafs.length ? nbPlafs[index] : null;
         }
@@ -229,6 +232,7 @@ public final class PlatformComponentFactory {
             }
         }
         
+        @CheckForNull
         public Object getSelectedItem() {
             return selectedPlaf;
         }
@@ -244,6 +248,7 @@ public final class PlatformComponentFactory {
             }
         }
         
+        @CheckForNull
         NbPlatform addPlatform(String id, String destdir, String label) {
             try {
                 NbPlatform def = NbPlatform.getDefaultPlatform();
@@ -283,7 +288,7 @@ public final class PlatformComponentFactory {
             implements MutableComboBoxModel {
         
         private Set<String> suites = new TreeSet<String>(Collator.getInstance());
-        private String selectedSuite;
+        @NullAllowed private String selectedSuite;
         
         SuiteListModel(Set<String> suites) {
             this.suites.addAll(suites);
@@ -299,6 +304,7 @@ public final class PlatformComponentFactory {
             }
         }
         
+        @CheckForNull
         public Object getSelectedItem() {
             return selectedSuite;
         }

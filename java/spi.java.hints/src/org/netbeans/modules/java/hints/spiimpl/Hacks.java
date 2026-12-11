@@ -107,6 +107,7 @@ public class Hacks {
         }
     }
 
+    @CheckForNull
     public static VariableElement attributeThis(CompilationInfo info, TreePath tp) {
         //XXX:
         while (tp != null) {

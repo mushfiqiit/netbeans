@@ -20,12 +20,13 @@ package org.netbeans.modules.autoupdate.services;
 
 import java.util.Objects;
 import java.util.zip.Checksum;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 public class MessageChecksumValidator implements MessageValidator {
 
     private final Checksum checksum;
     private final long expectedValue;
-    private Long digestValue;
+    @NullAllowed private Long digestValue;
 
     public MessageChecksumValidator(Checksum checksum, long expectedValue) {
         Objects.requireNonNull(checksum, "messageDigenst must not be NULL");

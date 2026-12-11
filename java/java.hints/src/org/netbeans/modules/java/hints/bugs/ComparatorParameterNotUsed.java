@@ -23,6 +23,7 @@ import com.sun.source.tree.MethodTree;
 import com.sun.source.tree.Tree;
 import com.sun.source.tree.VariableTree;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import java.text.Collator;
 import java.util.ArrayList;
@@ -66,6 +67,7 @@ public class ComparatorParameterNotUsed extends ErrorAwareTreePathScanner {
         this.unusedVars = unusedVars;
     }
 
+    @CheckForNull
     @Hint(
         displayName = "#DN_ComparatorParameterNotUsed",
         description = "#DESC_ComparatorParameterNotUsed",

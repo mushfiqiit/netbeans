@@ -26,6 +26,7 @@ import java.util.Collections;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.Properties;
 import org.netbeans.api.project.Project;
@@ -62,6 +63,7 @@ public class JSBreakpointReader implements Properties.Reader {
         };
     }
 
+    @CheckForNull
     @Override
     public Object read(String className, Properties properties) {
         JSLineBreakpoint b = null;

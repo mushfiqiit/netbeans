@@ -20,6 +20,7 @@ package org.netbeans.modules.html.editor.refactoring;
 
 import java.util.Arrays;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.css.refactoring.api.CssRefactoringExtraInfo;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
 import org.netbeans.modules.refactoring.api.Problem;
@@ -72,6 +73,7 @@ public class WhereUsedUI implements RefactoringUI {
         return panel;
     }
 
+    @CheckForNull
     @Override
     public Problem setParameters() {
         this.info.setRefactorAll(panel.isFindAllOccurances());
@@ -79,6 +81,7 @@ public class WhereUsedUI implements RefactoringUI {
 	return query.checkParameters();
     }
 
+    @CheckForNull
     @Override
     public Problem checkParameters() {
 	return query.fastCheckParameters();
@@ -94,6 +97,7 @@ public class WhereUsedUI implements RefactoringUI {
 	return this.query;
     }
 
+    @CheckForNull
     @Override
     public HelpCtx getHelpCtx() {
 	return null;

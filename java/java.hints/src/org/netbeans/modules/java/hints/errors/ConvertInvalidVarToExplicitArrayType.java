@@ -32,6 +32,7 @@ import com.sun.source.util.Trees;
 import javax.lang.model.type.DeclaredType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.JavaSource;
 import org.netbeans.api.java.source.TreeMaker;
@@ -66,6 +67,7 @@ public class ConvertInvalidVarToExplicitArrayType implements ErrorRule<Void> {
         return CODES;
     }
 
+    @CheckForNull
     @Override
     public List<Fix> run(CompilationInfo compilationInfo, String diagnosticKey, int offset, TreePath treePath, Data<Void> data) {
 

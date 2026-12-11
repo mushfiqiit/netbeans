@@ -18,6 +18,10 @@
  */
 package org.netbeans.modules.javafx2.editor.completion.model;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  *
  * @author sdedic
@@ -26,14 +30,15 @@ public final class FxInstanceCopy extends FxInstance {
     /**
      * ID of the blueprint
      */
-    private String  blueprintId;
+    @NullAllowed private String  blueprintId;
     
-    private FxInstance blueprint;
+    @NullAllowed private FxInstance blueprint;
 
-    FxInstanceCopy(String blueprintId) {
+    FxInstanceCopy(@NullAllowed String blueprintId) {
         this.blueprintId = blueprintId;
     }
 
+    @CheckForNull
     public String getBlueprintId() {
         return blueprintId;
     }
@@ -48,6 +53,7 @@ public final class FxInstanceCopy extends FxInstance {
         v.visitCopy(this);
     }
 
+    @CheckForNull
     public FxInstance getBlueprint() {
         return blueprint;
     }

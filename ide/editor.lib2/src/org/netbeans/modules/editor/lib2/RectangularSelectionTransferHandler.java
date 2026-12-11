@@ -39,6 +39,8 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.editor.util.swing.DocumentUtilities;
 import org.openide.util.Exceptions;
 import org.openide.util.NbBundle;
@@ -98,6 +100,7 @@ public class RectangularSelectionTransferHandler extends TransferHandler {
         return delegate.canImport(comp, transferFlavors);
     }
 
+    @CheckForNull
     @Override
     protected Transferable createTransferable(JComponent c) {
         try {
@@ -317,7 +320,7 @@ public class RectangularSelectionTransferHandler extends TransferHandler {
 
         private final RectangularSelectionData rectangularSelectionData;
 
-        private DataFlavor[] transferDataFlavorsCache;
+        @NullAllowed private DataFlavor[] transferDataFlavorsCache;
 
         public WrappedTransferable(Transferable delegate, RectangularSelectionData rectangularSelectionData) {
             this.delegate = delegate;

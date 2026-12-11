@@ -38,6 +38,7 @@ import javax.swing.Action;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
@@ -89,7 +90,7 @@ public final class FrameworkConfigFilesNodeFactory implements NodeFactory {
         final ChangeSupport changeSupport = new ChangeSupport(this);
 
         // @GuardedBy("thread")
-        private Node configFilesNode;
+        @NullAllowed private Node configFilesNode;
 
 
         ConfigFilesNodeList(PhpProject project) {

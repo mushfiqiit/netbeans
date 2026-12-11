@@ -18,6 +18,8 @@
  */
 package org.netbeans.spi.editor.hints.projects.support;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.editor.hints.projects.PerProjectHintsPanel;
 import java.awt.BorderLayout;
 import java.awt.Component;
@@ -48,9 +50,9 @@ class ProjectHintSettingPanel extends javax.swing.JPanel {
     private final PerProjectHintsPanel panel;
     private final JComponent panelUI;
     private final Standard projectSettings;
-    private       String settingsFileLocation;
+    @NullAllowed private       String settingsFileLocation;
     private       MimeType2Preferences perProjectPreferences;
-    private       ToolPreferences toolPreferences;
+    @NullAllowed private       ToolPreferences toolPreferences;
     
     public ProjectHintSettingPanel(final Standard projectSettings, String customizersFolderLocation) {
         this.projectSettings = projectSettings;
@@ -99,6 +101,7 @@ class ProjectHintSettingPanel extends javax.swing.JPanel {
         }
     }
     
+    @CheckForNull
     public ToolPreferences commit() {
         projectSettings.setUseProjectSettings(useProjectSettings.isSelected());
         if (projectSettings.hasLocation())

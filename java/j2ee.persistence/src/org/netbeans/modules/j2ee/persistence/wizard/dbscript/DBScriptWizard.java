@@ -21,6 +21,7 @@ package org.netbeans.modules.j2ee.persistence.wizard.dbscript;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.j2ee.persistence.provider.ProviderUtil;
 import java.util.Collections;
 import java.util.HashMap;
@@ -52,7 +53,7 @@ public final class DBScriptWizard implements WizardDescriptor.ProgressInstantiat
 
     private WizardDescriptor.Panel[] panels;
     private int index = 0;
-    private WizardDescriptor.Panel ejbPanel;
+    @NullAllowed private WizardDescriptor.Panel ejbPanel;
     private WizardDescriptor wiz;
     private static final String EXTENSION = "sql";//NOI18N
     private static final Logger LOGGER = Logger.getLogger(DBScriptWizard.class.getName());

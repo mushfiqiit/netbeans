@@ -23,6 +23,7 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.Stack;
 import org.apache.maven.artifact.Artifact;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.embedder.tree.DependencyNode;
 import org.netbeans.modules.maven.embedder.tree.DependencyNodeVisitor;
 
@@ -31,7 +32,7 @@ import org.netbeans.modules.maven.embedder.tree.DependencyNodeVisitor;
  * @author mkleint
  */
 public class DependencyExcludeNodeVisitor implements DependencyNodeVisitor {
-    private DependencyNode root;
+    @NullAllowed private DependencyNode root;
     private Set<DependencyNode> directs;
     private Stack<DependencyNode> path;
     private Set<Stack<DependencyNode>> allPaths;

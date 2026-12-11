@@ -20,6 +20,8 @@
 package org.netbeans.modules.editor.lib.drawing;
 
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.EditorUI;
 import org.netbeans.editor.InvalidMarkException;
 
@@ -30,13 +32,13 @@ public final class ChainDrawMark extends DrawMark {
     protected ChainDrawMark next;
 
     /** Previous mark in chain */
-    protected ChainDrawMark prev;
+    @NullAllowed protected ChainDrawMark prev;
 
     public ChainDrawMark(String layerName, EditorUI editorUI) {
         this(layerName, editorUI, Position.Bias.Forward);
     }
 
-    public ChainDrawMark(String layerName, EditorUI editorUI, Position.Bias bias) {
+    public ChainDrawMark(@NullAllowed String layerName, @NullAllowed EditorUI editorUI, Position.Bias bias) {
         super(layerName, editorUI, bias);
     }
 
@@ -56,6 +58,7 @@ public final class ChainDrawMark extends DrawMark {
         }
     }
 
+    @CheckForNull
     public final ChainDrawMark getPrev() {
         return prev;
     }

@@ -26,6 +26,7 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.java.platform.JavaPlatformManager;
 import org.netbeans.api.java.platform.Specification;
@@ -51,10 +52,10 @@ public abstract class AbstractBootPathImpl implements ClassPathImplementation, P
     private boolean activePlatformValid = true;
     //lock for this class and EndorsedCPI
     final Object LOCK = new Object();
-    private JavaPlatformManager platformManager;
+    @NullAllowed private JavaPlatformManager platformManager;
     
-    private List<? extends PathResourceImplementation> resourcesCache;
-    protected String lastHintValue = null;
+    @NullAllowed private List<? extends PathResourceImplementation> resourcesCache;
+    @NullAllowed protected String lastHintValue = null;
 
     public AbstractBootPathImpl(NbMavenProjectImpl project) {
         this.project = project;
@@ -90,7 +91,7 @@ public abstract class AbstractBootPathImpl implements ClassPathImplementation, P
      * @return active {@link JavaPlatform} or null if the project's platform
      * is broken
      */
-    public static JavaPlatform getActivePlatform(final String activePlatformId) {
+    public static JavaPlatform getActivePlatform(@NullAllowed final String activePlatformId) {
         final JavaPlatformManager pm = JavaPlatformManager.getDefault();
         if (activePlatformId == null) {
             return pm.getDefaultPlatform();

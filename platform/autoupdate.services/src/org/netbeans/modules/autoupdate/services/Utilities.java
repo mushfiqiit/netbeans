@@ -47,6 +47,8 @@ import java.util.prefs.Preferences;
 import java.util.regex.Pattern;
 import org.netbeans.Module;
 import org.netbeans.ModuleManager;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.UpdateElement;
 import org.netbeans.api.autoupdate.UpdateManager;
 import org.netbeans.api.autoupdate.UpdateUnit;
@@ -101,7 +103,7 @@ public class Utilities {
     private static final String USER_KS_KEY = "userKS";
     private static final String USER_KS_FILE_NAME = "user.ks";
     private static final String KS_USER_PASSWORD = "open4user";
-    private static Lookup.Result<KeyStoreProvider> keyStoreLookupResult;
+    @NullAllowed private static Lookup.Result<KeyStoreProvider> keyStoreLookupResult;
     private static Map<TrustLevel,List<KeyStore>> keystoreCache = Collections.synchronizedMap(new HashMap<>());
     private static final Logger err = Logger.getLogger(Utilities.class.getName ());
 
@@ -310,6 +312,7 @@ public class Utilities {
      * @throws SecurityException if JAR was tampered with or if the certificate
      *         chains are not consistent
      */
+    @CheckForNull
     public static Collection<CodeSigner> getNbmCertificates (File nbmFile) throws IOException, SecurityException {
         Set<CodeSigner> certs = null;
 
@@ -538,6 +541,7 @@ public class Utilities {
         return InstalledFileLocator.getDefault ().locate (fileNameToFind, m.getCodeNameBase (), false);
     }
     
+    @CheckForNull
     public static String readSourceFromUpdateTracking (ModuleInfo m) {
         String res = null;
         File ut = locateUpdateTracking (m);
@@ -556,6 +560,7 @@ public class Utilities {
         return res;
     }
     
+    @CheckForNull
     public static Date readInstallTimeFromUpdateTracking (ModuleInfo m) {
         Date res = null;
         String time = null;
@@ -616,11 +621,13 @@ public class Utilities {
         }
     }
 
+    @CheckForNull
     static Module toModule(UpdateUnit uUnit) {
         return getModuleInstance(uUnit.getCodeName(), null); // XXX
     }
     
-    public static Module toModule(String codeNameBase) {
+    @CheckForNull
+    public static Module toModule(@NullAllowed String codeNameBase) {
         ModuleInfo mi = ModuleCache.getInstance().find(codeNameBase);
         if (mi instanceof Module) {
             return (Module)mi;
@@ -628,7 +635,7 @@ public class Utilities {
         return null;
     }
     
-    public static Module toModule(String codeNameBase, SpecificationVersion specificationVersion) {
+    public static Module toModule(String codeNameBase, @NullAllowed SpecificationVersion specificationVersion) {
         return getModuleInstance(codeNameBase, specificationVersion);
     }
     
@@ -750,7 +757,7 @@ public class Utilities {
         return retval;
     }
     
-    private static Reference<Map<ModuleInfo, Set<UpdateElement>>> cachedInfo2RequestedReference = null;            
+    @NullAllowed private static Reference<Map<ModuleInfo, Set<UpdateElement>>> cachedInfo2RequestedReference = null;            
     
     private static Set<UpdateElement> handleBackwardCompatability4ModuleInfo (ModuleInfo mi, Set<ModuleInfo> forInstall, Set<Dependency> brokenDependencies, boolean aggressive) {
         if (cachedInfo2RequestedReference != null && cachedInfo2RequestedReference.get() != null) {
@@ -837,8 +844,8 @@ public class Utilities {
     }
     
     
-    private static Reference<Set<ModuleInfo>> cachedInfosReference = null;            
-    private static Reference<Set<UpdateElement>> cachedResultReference = null;
+    @NullAllowed private static Reference<Set<ModuleInfo>> cachedInfosReference = null;            
+    @NullAllowed private static Reference<Set<UpdateElement>> cachedResultReference = null;
     
     private static Set<UpdateElement> handleBackwardCompatability (Set<ModuleInfo> forInstall, Set<Dependency> brokenDependencies, boolean aggressive) {
         if (cachedInfosReference != null) {
@@ -885,7 +892,7 @@ public class Utilities {
             Set<Dependency> brokenDependencies,
             UpdateElement el,
             boolean agressive,
-            Collection<UpdateElement> recommended,
+            @NullAllowed Collection<UpdateElement> recommended,
             boolean avoidRecommended) {
         Set<Dependency> res = new HashSet<Dependency> ();
         AutomaticDependencies.Report rep = AutomaticDependencies.getDefault().refineDependenciesAndReport(el.getCodeName(), original);
@@ -1141,7 +1148,8 @@ public class Utilities {
         return infos;
     }
     
-    private static Module getModuleInstance(String codeNameBase, SpecificationVersion specificationVersion) {
+    @CheckForNull
+    private static Module getModuleInstance(String codeNameBase, @NullAllowed SpecificationVersion specificationVersion) {
         ModuleInfo mi = ModuleCache.getInstance().find(codeNameBase);
         if (mi instanceof Module) {
             Module m = (Module)mi;
@@ -1173,7 +1181,7 @@ public class Utilities {
         return ((ModuleUpdateElementImpl) impl).getModuleInfo ();
     }
     
-    private static String productVersion = null;
+    @NullAllowed private static String productVersion = null;
     
     public static String getProductVersion () {
         if (productVersion == null) {
@@ -1183,6 +1191,7 @@ public class Utilities {
         return productVersion;
     }
     
+    @CheckForNull
     private static Node getModuleConfiguration (File moduleUpdateTracking) {
         Document document;
         InputStream is;
@@ -1206,6 +1215,7 @@ public class Utilities {
         return getModuleElement (document.getDocumentElement ());
     }
     
+    @CheckForNull
     private static Node getModuleElement (Element element) {
         Node lastElement = null;
         assert UpdateTracking.ELEMENT_MODULE.equals (element.getTagName ()) : "The root element is: " + UpdateTracking.ELEMENT_MODULE + " but was: " + element.getTagName ();
@@ -1219,6 +1229,7 @@ public class Utilities {
         return lastElement;
     }
     
+    @CheckForNull
     private static Node getModuleLastVersion (Node version) {
         Node attrLast = version.getAttributes ().getNamedItem (UpdateTracking.ATTR_LAST);
         assert attrLast != null : "ELEMENT_VERSION must contain ATTR_LAST attribute.";
@@ -1464,6 +1475,7 @@ public class Utilities {
         }
     }
     
+    @CheckForNull
     public static KeyStore loadKeyStore () {
         String fileName = getPreferences ().get (USER_KS_KEY, null);
         if (fileName == null) {
@@ -1577,7 +1589,7 @@ public class Utilities {
         storeKeyStore (ks);
     }
 
-    public static void writeFirstClassModule(String moduleCodeName) {
+    public static void writeFirstClassModule(@NullAllowed String moduleCodeName) {
         if (moduleCodeName == null) {
             getPreferences().put(PLUGIN_MANAGER_FIRST_CLASS_MODULES, "");
             return ;

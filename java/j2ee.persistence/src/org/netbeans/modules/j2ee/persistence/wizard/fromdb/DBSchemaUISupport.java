@@ -26,6 +26,8 @@ import javax.swing.ComboBoxModel;
 import javax.swing.DefaultListCellRenderer;
 import javax.swing.JComboBox;
 import javax.swing.JList;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 import org.openide.util.NbBundle;
 
@@ -54,7 +56,7 @@ public class DBSchemaUISupport {
     private static final class DBSchemaModel extends AbstractListModel implements ComboBoxModel {
 
         private final DBSchemaFileList dbschemaFileList;
-        private Object selectedItem;
+        @NullAllowed private Object selectedItem;
 
         public DBSchemaModel(DBSchemaFileList dbschemaFileList) {
             this.dbschemaFileList = dbschemaFileList;
@@ -83,6 +85,7 @@ public class DBSchemaUISupport {
             return dbschemaCount > 0 ? dbschemaCount : 1;
         }
 
+        @CheckForNull
         @Override
         public Object getSelectedItem() {
             return !dbschemaFileList.getFileList().isEmpty() ? selectedItem : NbBundle.getMessage(DBSchemaUISupport.class, "LBL_NoSchemas");

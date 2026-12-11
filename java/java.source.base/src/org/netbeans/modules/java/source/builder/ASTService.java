@@ -27,6 +27,8 @@ import com.sun.tools.javac.code.*;
 import com.sun.tools.javac.tree.JCTree;
 import com.sun.tools.javac.tree.JCTree.*;
 import com.sun.tools.javac.util.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 
 /**
@@ -55,10 +57,12 @@ public final class ASTService {
      * tree type doesn't have an associated element, or if the reference
      * is not resolved.
      */
+    @CheckForNull
     public Element getElement(Tree tree) {
         return getElementImpl(tree);
     }
 
+    @CheckForNull
     public static Element getElementImpl(Tree tree) {
         if (tree == null)
             return null;
@@ -99,7 +103,7 @@ public final class ASTService {
      * @see org.netbeans.api.java.source.TreeMaker
      * @see #clone
      */
-    public void setElement(Tree tree, Element element) {
+    public void setElement(Tree tree, @NullAllowed Element element) {
         switch (((JCTree)tree).getTag()) {
             case TOPLEVEL:
                 ((JCCompilationUnit)tree).packge = (Symbol.PackageSymbol)element;

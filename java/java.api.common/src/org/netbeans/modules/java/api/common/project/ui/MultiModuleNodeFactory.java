@@ -116,10 +116,10 @@ import org.openide.util.lookup.ProxyLookup;
 public final class MultiModuleNodeFactory implements NodeFactory {
     private static final Logger LOG = Logger.getLogger(MultiModuleNodeFactory.class.getName());
     private static final RequestProcessor RP = new RequestProcessor(MultiModuleNodeFactory.class);
-    private final MultiModule sourceModules;
-    private final MultiModule testModules;
+    @NullAllowed private final MultiModule sourceModules;
+    @NullAllowed private final MultiModule testModules;
     private final ProcessorGeneratedSources procGenSrc;
-    private final LibrariesSupport libsSupport;
+    @NullAllowed private final LibrariesSupport libsSupport;
 
     private MultiModuleNodeFactory(
             @NullAllowed final MultiModule sourceModules,
@@ -150,9 +150,9 @@ public final class MultiModuleNodeFactory implements NodeFactory {
         private final UpdateHelper helper;
         private final PropertyEvaluator eval;
         private final ReferenceHelper refHelper;
-        private LibrariesSupport.Builder libSupport;
-        private MultiModule mods;
-        private MultiModule testMods;
+        @NullAllowed private LibrariesSupport.Builder libSupport;
+        @NullAllowed private MultiModule mods;
+        @NullAllowed private MultiModule testMods;
         private String procGenSourcesProp;
 
         private Builder(
@@ -285,9 +285,9 @@ public final class MultiModuleNodeFactory implements NodeFactory {
     private static final class Nodes implements NodeList<ModuleKey>, PropertyChangeListener {
         private final Project project;
         private final ProcessorGeneratedSources procGenSrc;
-        private final MultiModule sourceModules;
-        private final MultiModule testModules;
-        private final LibrariesSupport libsSupport;
+        @NullAllowed private final MultiModule sourceModules;
+        @NullAllowed private final MultiModule testModules;
+        @NullAllowed private final LibrariesSupport libsSupport;
         private final ChangeSupport listeners;
 
         Nodes(
@@ -362,11 +362,11 @@ public final class MultiModuleNodeFactory implements NodeFactory {
 
     private static final class ModuleKey {
         private final Project project;
-        private final MultiModule sourceModules;
-        private final MultiModule testModules;
+        @NullAllowed private final MultiModule sourceModules;
+        @NullAllowed private final MultiModule testModules;
         private final String moduleName;
         private final ProcessorGeneratedSources procGenSrc;
-        private final LibrariesSupport libsSupport;
+        @NullAllowed private final LibrariesSupport libsSupport;
 
         ModuleKey(
                 @NonNull final Project project,
@@ -437,21 +437,21 @@ public final class MultiModuleNodeFactory implements NodeFactory {
         @StaticResource
         private static final String ICON = "org/netbeans/modules/java/api/common/project/ui/resources/module.png";
         private final Project prj;
-        private final MultiModule modules;
-        private final MultiModule testModules;
+        @NullAllowed private final MultiModule modules;
+        @NullAllowed private final MultiModule testModules;
         private final String moduleName;
         private final RequestProcessor.Task annotationChangeTask;
         //@GuardedBy("this")
-        private ClassPath srcModPath;
+        @NullAllowed private ClassPath srcModPath;
         //@GuardedBy("this")
-        private ClassPath testModPath;
+        @NullAllowed private ClassPath testModPath;
         //@GuardedBy("this")
         private Set<? extends File> fosListensOn;
         //@GuardedBy("this")
-        private Collection<? extends FileObject> fosCache;
+        @NullAllowed private Collection<? extends FileObject> fosCache;
         //@GuardedBy("this")
         private Collection<? extends Pair<FileSystem,FileStatusListener>> fsListensOn;
-        private Action[] actions;
+        @NullAllowed private Action[] actions;
         private volatile boolean iconChanged;
         private volatile boolean nameChanged;
 
@@ -890,6 +890,7 @@ public final class MultiModuleNodeFactory implements NodeFactory {
             ModulePathFinder() {
             }
 
+            @CheckForNull
             @Override
             public Node findPath(Node root, Object target) {
                 for(Node node : root.getChildren().getNodes(true)) {
@@ -911,10 +912,10 @@ public final class MultiModuleNodeFactory implements NodeFactory {
         private final Project project;
         private final Sources sources;
         private final MultiModuleGroupQuery groupQuery;
-        private final MultiModule srcModule;
-        private final MultiModule testModule;
+        @NullAllowed private final MultiModule srcModule;
+        @NullAllowed private final MultiModule testModule;
         private final ProcessorGeneratedSources procGenSrc;
-        private final LibrariesSupport libsSupport;
+        @NullAllowed private final LibrariesSupport libsSupport;
         private final RequestProcessor.Task refresh;
         private final AtomicReference<ClassPath> srcPath;
         private final AtomicReference<ClassPath> testPath;
@@ -1292,7 +1293,7 @@ public final class MultiModuleNodeFactory implements NodeFactory {
     }
 
     private static class SimpleLabelNode extends FilterNode {
-        public SimpleLabelNode(Node original, String dispName) {
+        public SimpleLabelNode(Node original, @NullAllowed String dispName) {
             super(original);
             if (dispName != null) {
                 disableDelegation(DELEGATE_GET_DISPLAY_NAME | DELEGATE_SET_DISPLAY_NAME);
@@ -1305,7 +1306,7 @@ public final class MultiModuleNodeFactory implements NodeFactory {
         @StaticResource
         private static final String TEST_BADGE = "org/netbeans/modules/java/api/common/project/ui/resources/test-badge.png";
 
-        TestRootNode(@NonNull final Node original, String dispName) {
+        TestRootNode(@NonNull final Node original, @NullAllowed String dispName) {
             super(original, dispName);
         }
 
@@ -1354,7 +1355,7 @@ public final class MultiModuleNodeFactory implements NodeFactory {
         private final AtomicBoolean listensOnFs;
         private final PropertyChangeSupport listeners;
         //@GuardedBy("this")
-        private Map<String,SourceGroup> cache;
+        @NullAllowed private Map<String,SourceGroup> cache;
 
         ProcessorGeneratedSources(
                 @NonNull final UpdateHelper helper,
@@ -1478,6 +1479,7 @@ public final class MultiModuleNodeFactory implements NodeFactory {
                         getName());
             }
 
+            @CheckForNull
             @Override
             public Icon getIcon(boolean opened) {
                 return null;

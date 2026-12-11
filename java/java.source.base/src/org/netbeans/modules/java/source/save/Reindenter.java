@@ -45,6 +45,8 @@ import com.sun.source.tree.TypeParameterTree;
 import com.sun.source.tree.VariableTree;
 import com.sun.source.tree.WhileLoopTree;
 import com.sun.source.util.SourcePositions;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreeScanner;
 import com.sun.tools.javac.api.JavacTaskImpl;
 import com.sun.tools.javac.api.JavacTool;
@@ -99,8 +101,8 @@ public class Reindenter implements IndentTask {
     private CodeStyle cs;
     private TokenSequence<JavaTokenId> ts;
     private String text;
-    private CompilationUnitTree cut;
-    private Tree parsedTree;
+    @NullAllowed private CompilationUnitTree cut;
+    @NullAllowed private Tree parsedTree;
     private SourcePositions sp;
     private Map<Integer, Integer> newIndents;
     private int currentEmbeddingStartOffset;
@@ -825,7 +827,7 @@ public class Reindenter implements IndentTask {
         return currentIndent;
     }
 
-    private int getSwitchIndent(int startOffset, int endOffset, JavaTokenId nextTokenId, int lastPos, int currentIndent) throws BadLocationException {
+    private int getSwitchIndent(int startOffset, int endOffset, @NullAllowed JavaTokenId nextTokenId, int lastPos, int currentIndent) throws BadLocationException {
         LinkedList<? extends Tree> path = getPath(startOffset);
         Tree last = path.getFirst();
         TokenSequence<JavaTokenId> token = findFirstNonWhitespaceToken(startOffset, endOffset);
@@ -906,7 +908,7 @@ public class Reindenter implements IndentTask {
         return currentIndent;
     }
 
-    private int getRecordIndent(int startOffset, int endOffset, JavaTokenId nextTokenId, int lastPos, int currentIndent) throws BadLocationException {
+    private int getRecordIndent(int startOffset, int endOffset, @NullAllowed JavaTokenId nextTokenId, int lastPos, int currentIndent) throws BadLocationException {
         LinkedList<? extends Tree> path = getPath(startOffset);
         Tree last = path.getFirst();
         TokenSequence<JavaTokenId> token = findFirstNonWhitespaceToken(startOffset, endOffset);
@@ -1004,11 +1006,11 @@ public class Reindenter implements IndentTask {
         return currentIndent;
     }
 
-    private int getStartPosition(Tree last) {
+    private int getStartPosition(@NullAllowed Tree last) {
         return (int) sp.getStartPosition(last);
     }
 
-    private int getEndPosition(Tree last) {
+    private int getEndPosition(@NullAllowed Tree last) {
         int result = (int) sp.getEndPosition(last);
 
         if (result == -1) {
@@ -1038,7 +1040,7 @@ public class Reindenter implements IndentTask {
         new ErrorAwareTreeScanner<Void, Void>() {
 
             @Override
-            public Void scan(Tree node, Void p) {
+            public Void scan(@NullAllowed Tree node, Void p) {
                 if (node != null) {
                     if (getStartPosition(node) < offset && getEndPosition(node) >= offset) {
                         super.scan(node, p);
@@ -1118,6 +1120,7 @@ public class Reindenter implements IndentTask {
         return null;
     }
 
+    @CheckForNull
     private TokenSequence<JavaTokenId> findFirstTokenOccurrence(int startOffset, int endOffset, JavaTokenId token) {
         if (startOffset == endOffset) {
             return null;

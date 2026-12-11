@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.php.atoum.options;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.validation.ValidationResult;
 import org.netbeans.modules.php.atoum.util.AtoumUtils;
 
@@ -26,7 +27,7 @@ public class AtoumOptionsValidator {
     private final ValidationResult result = new ValidationResult();
 
 
-    public AtoumOptionsValidator validate(String atoumPath) {
+    public AtoumOptionsValidator validate(@NullAllowed String atoumPath) {
         validateAtoumPath(atoumPath);
         return this;
     }
@@ -35,7 +36,7 @@ public class AtoumOptionsValidator {
         return result;
     }
 
-    private void validateAtoumPath(String atoumPath) {
+    private void validateAtoumPath(@NullAllowed String atoumPath) {
         String warning = AtoumUtils.validateAtoumPath(atoumPath);
         if (warning != null) {
             result.addWarning(new ValidationResult.Message("atoum.path", warning)); // NOI18N

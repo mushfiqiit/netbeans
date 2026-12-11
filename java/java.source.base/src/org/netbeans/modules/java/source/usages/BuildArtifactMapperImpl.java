@@ -47,6 +47,7 @@ import java.util.regex.Pattern;
 
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 
@@ -154,6 +155,7 @@ public class BuildArtifactMapperImpl {
         }
     }
     
+    @CheckForNull
     @SuppressWarnings("deprecation")
     public static Boolean ensureBuilt(URL sourceRoot, Object context, boolean copyResources, boolean keepResourceUpToDate) throws IOException {
         final CompileOnSaveAction a = CompileOnSaveActionQuery.getAction(sourceRoot);
@@ -168,6 +170,7 @@ public class BuildArtifactMapperImpl {
         return null;
     }
     
+    @CheckForNull
     @SuppressWarnings("deprecation")
     public static Boolean clean(URL sourceRoot) throws IOException {
         final CompileOnSaveAction a = CompileOnSaveActionQuery.getAction(sourceRoot);
@@ -404,6 +407,7 @@ public class BuildArtifactMapperImpl {
      *         just <samp>.</samp> in case the paths are the same
      * @throws IllegalArgumentException if the basedir is known to be a file and not a directory
      */
+    @CheckForNull
     public static String relativizeFile(File basedir, File file) {
         if (basedir.isFile()) {
             throw new IllegalArgumentException("Cannot relative w.r.t. a data file " + basedir); // NOI18N
@@ -455,6 +459,7 @@ public class BuildArtifactMapperImpl {
         private final ThreadLocal<Boolean> recursive = new ThreadLocal<Boolean>();
         private final Map<FileObject, Reference<Status>> file2Status = new WeakHashMap<FileObject, Reference<Status>>();
 
+        @CheckForNull
         public Status getStatus(FileObject file) {
             Reference<Status> statusRef;
 
@@ -586,7 +591,7 @@ public class BuildArtifactMapperImpl {
         private final URL root;
         private final ChangeSupport cs;
         //@GuardedBy("file2Listener")
-        private FileChangeListenerImpl listenerDelegate;
+        @NullAllowed private FileChangeListenerImpl listenerDelegate;
         
         DefaultCompileOnSaveAction(@NonNull final URL root) {
             this.root = root;
@@ -607,6 +612,7 @@ public class BuildArtifactMapperImpl {
             return isUpdateResources(CompileOnSaveAction.Context.getTarget(root));
         }
 
+        @CheckForNull
         @Override
         public Boolean performAction(@NonNull final Context ctx) throws IOException {
             assert root.equals(ctx.getSourceRoot());
@@ -652,6 +658,7 @@ public class BuildArtifactMapperImpl {
             cs.fireChange();
         }                
         
+        @CheckForNull
         private Boolean performClean(@NonNull final Context ctx) throws IOException {
             final File targetFolder = ctx.getTarget();
 
@@ -679,6 +686,7 @@ public class BuildArtifactMapperImpl {
             return null;
         }
         
+        @CheckForNull
         private Boolean performSync(@NonNull final Context ctx) throws IOException {
             final URL sourceRoot = ctx.getSourceRoot();
             final URL targetFolderURL = ctx.getTargetURL();
@@ -773,6 +781,7 @@ public class BuildArtifactMapperImpl {
             return true;
         }
         
+        @CheckForNull
         private Boolean performUpdate(@NonNull final Context ctx) throws IOException {
             final Iterable<? extends File> deleted = ctx.getDeleted();
             final Iterable<? extends File> updated = ctx.getUpdated();

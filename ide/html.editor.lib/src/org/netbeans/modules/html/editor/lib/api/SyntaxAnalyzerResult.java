@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.html.editor.lib.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.html.editor.lib.api.foreign.UndeclaredContentResolver;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicReference;
@@ -58,19 +60,19 @@ public class SyntaxAnalyzerResult {
      * special namespace which can be used for obtaining a parse tree of tags
      * with undeclared namespace.
      */
-    private AtomicReference<Declaration> declaration;
-    private HtmlVersion detectedHtmlVersion;
-    private HtmlParseResult htmlParseResult;
+    @NullAllowed private AtomicReference<Declaration> declaration;
+    @NullAllowed private HtmlVersion detectedHtmlVersion;
+    @NullAllowed private HtmlParseResult htmlParseResult;
     //ns URI to AstNode map
-    private Map<String, ParseResult> embeddedCodeParseResults;
+    @NullAllowed private Map<String, ParseResult> embeddedCodeParseResults;
     //ns URI to PREFIX map
-    private Map<String, Collection<String>> namespaces;
-    private ParseResult undeclaredEmbeddedCodeParseResult;
-    private Set<String> allPrefixes;
+    @NullAllowed private Map<String, Collection<String>> namespaces;
+    @NullAllowed private ParseResult undeclaredEmbeddedCodeParseResult;
+    @NullAllowed private Set<String> allPrefixes;
     private UndeclaredContentResolver resolver;
     private HtmlSource source;
-    private ElementsParserCache elementsParserCache;
-    private MaskedAreas maskedAreas;
+    @NullAllowed private ElementsParserCache elementsParserCache;
+    @NullAllowed private MaskedAreas maskedAreas;
     
     private static final UndeclaredContentResolver EMPTY_RESOLVER = new EmptyUndeclaredContentResolver();
 
@@ -144,6 +146,7 @@ public class SyntaxAnalyzerResult {
      * namespace declaration
      *
      */
+    @CheckForNull
     public synchronized HtmlVersion getDetectedHtmlVersion() {
         if (detectedHtmlVersion == null) {
             detectedHtmlVersion = detectHtmlVersion();
@@ -157,6 +160,7 @@ public class SyntaxAnalyzerResult {
         return getHtmlTagDefaultNamespace() != null || "text/xhtml".equals(mimeType);
     }
 
+    @CheckForNull
     private HtmlVersion detectHtmlVersion() {
         Declaration doctypeDeclaration = getDoctypeDeclaration();
         if (doctypeDeclaration == null) {
@@ -508,6 +512,7 @@ public class SyntaxAnalyzerResult {
 
     }
 
+    @CheckForNull
     public String getPublicID() {
         Declaration decl = getDoctypeDeclaration();
         if (decl == null) {
@@ -588,6 +593,7 @@ public class SyntaxAnalyzerResult {
         return all;
     }
 
+    @CheckForNull
     public String getHtmlTagDefaultNamespace() {
         log("getHtmlTagDefaultNamespace()...");
         long start = System.currentTimeMillis();
@@ -777,7 +783,7 @@ public class SyntaxAnalyzerResult {
 
         private Iterator<Element> source;
         private ElementFilter filter;
-        private Element next;
+        @NullAllowed private Element next;
 
         public FilteredIterator(Iterator<Element> source, ElementFilter filter) {
             this.source = source;
@@ -800,6 +806,7 @@ public class SyntaxAnalyzerResult {
             return false;
         }
 
+        @CheckForNull
         @Override
         public Element next() {
             return next;

@@ -50,7 +50,9 @@ import org.apache.maven.project.ProjectBuildingException;
 import org.apache.maven.project.ProjectBuildingRequest;
 import org.apache.maven.project.ProjectBuildingResult;
 import org.eclipse.aether.RepositorySystemSession.CloseableSession;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.modules.maven.api.ModelUtils;
@@ -177,9 +179,9 @@ public final class PomModelUtils {
      */
     private static class M2S implements ModelSource2, Source {
         private final File pomFile;
-        private final Document doc;
+        @NullAllowed private final Document doc;
 
-        public M2S(File pomFile, Document doc) {
+        public M2S(File pomFile, @NullAllowed Document doc) {
             this.pomFile = pomFile;
             this.doc = doc;
         }
@@ -311,6 +313,7 @@ public final class PomModelUtils {
     /**
      * Returns the first child component with the given name or null.
      */
+    @CheckForNull
     static POMComponent getFirstChild(POMComponent parent, String name) {
         for (POMComponent child : parent.getChildren()) {
             if (name.equals(child.getPeer().getNodeName())) {
@@ -320,9 +323,10 @@ public final class PomModelUtils {
         return null;
     }
         
-    /*tests*/ static ComparableVersion activeMavenVersion = null;
-    private static File lastHome = null;
+    /*tests*/ @NullAllowed static ComparableVersion activeMavenVersion = null;
+    @NullAllowed private static File lastHome = null;
     
+    @CheckForNull
     static ComparableVersion getActiveMavenVersion() {
         File home = EmbedderFactory.getMavenHome();
         if (home != null && !home.equals(lastHome)) {

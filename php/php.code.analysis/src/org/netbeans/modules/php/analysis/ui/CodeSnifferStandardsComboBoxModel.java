@@ -51,7 +51,7 @@ public final class CodeSnifferStandardsComboBoxModel extends AbstractListModel<S
     // @GuardedBy("EDT")
     private final List<String> standards = new ArrayList<>();
 
-    volatile String selectedStandard = null;
+    @NullAllowed volatile String selectedStandard = null;
 
 
     public CodeSnifferStandardsComboBoxModel() {
@@ -72,7 +72,7 @@ public final class CodeSnifferStandardsComboBoxModel extends AbstractListModel<S
     }
 
     @Override
-    public void setSelectedItem(final Object anItem) {
+    public void setSelectedItem(@NullAllowed final Object anItem) {
         if (anItem == null) {
             return;
         }

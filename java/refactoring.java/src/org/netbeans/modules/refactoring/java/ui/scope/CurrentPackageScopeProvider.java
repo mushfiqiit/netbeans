@@ -22,6 +22,8 @@ import com.sun.source.tree.ExpressionTree;
 import com.sun.source.util.TreePath;
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicBoolean;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.fileinfo.NonRecursiveFolder;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.source.TreePathHandle;
@@ -41,8 +43,8 @@ import org.openide.util.NbBundle.Messages;
 @ScopeReference(path="org-netbeans-modules-refactoring-java-ui-WhereUsedPanel")
 public final class CurrentPackageScopeProvider extends ScopeProvider {
 
-    private String detail;
-    private Scope scope;
+    @NullAllowed private String detail;
+    @NullAllowed private Scope scope;
 
     @Override
     public boolean initialize(Lookup context, AtomicBoolean cancel) {
@@ -89,11 +91,13 @@ public final class CurrentPackageScopeProvider extends ScopeProvider {
         return false;
     }
 
+    @CheckForNull
     @Override
     public Scope getScope() {
         return scope;
     }
 
+    @CheckForNull
     @Override
     public String getDetail() {
         return detail;

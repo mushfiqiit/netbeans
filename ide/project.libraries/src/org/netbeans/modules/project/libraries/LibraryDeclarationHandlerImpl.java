@@ -28,6 +28,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.project.libraries.LibraryImplementation;
 import org.netbeans.spi.project.libraries.LibraryTypeProvider;
 import org.netbeans.spi.project.libraries.support.LibrariesSupport;
@@ -44,28 +46,28 @@ import org.xml.sax.SAXParseException;
 public class LibraryDeclarationHandlerImpl implements LibraryDeclarationHandler {
 
 
-    private LibraryImplementation library;
-    private String libraryType;
-    private String libraryDescription;
+    @NullAllowed private LibraryImplementation library;
+    @NullAllowed private String libraryType;
+    @NullAllowed private String libraryDescription;
     private String libraryName;
-    private String localizingBundle;
-    private String displayName;
+    @NullAllowed private String localizingBundle;
+    @NullAllowed private String displayName;
     private final Map<String,List<URL>> contentTypes = new HashMap<String,List<URL>>();
     private final Map<String,String> properties = new HashMap<String, String>();
 
     // last volume
     private List<URL> cpEntries;
     //last volume type
-    private String contentType;
+    @NullAllowed private String contentType;
     //parsing volume?
     private State state = State.LIB;
     //Used flag preventing from being reused
     private final AtomicBoolean used = new AtomicBoolean();
     
     //Propery name - valid in State.PROPERTY
-    private String propName;
+    @NullAllowed private String propName;
     //Propery value - valid in State.PROPERTY
-    private String propValue;
+    @NullAllowed private String propValue;
 
     @Override
     public void startDocument() {
@@ -164,7 +166,7 @@ public class LibraryDeclarationHandlerImpl implements LibraryDeclarationHandler 
     }
 
     @Override
-    public void handle_resource(URL data, final Attributes meta) throws SAXException {
+    public void handle_resource(@NullAllowed URL data, final Attributes meta) throws SAXException {
         if (data != null) {
             cpEntries.add(data);
         }
@@ -180,17 +182,17 @@ public class LibraryDeclarationHandlerImpl implements LibraryDeclarationHandler 
     }
 
     @Override
-    public void handle_description (final String data, final Attributes meta) throws SAXException {
+    public void handle_description (@NullAllowed final String data, final Attributes meta) throws SAXException {
         libraryDescription = data;
     }
 
     @Override
-    public void handle_localizingBundle (final String data, final Attributes meta) throws SAXException {
+    public void handle_localizingBundle (@NullAllowed final String data, final Attributes meta) throws SAXException {
         this.localizingBundle = data;
     }
 
     @Override
-    public void handle_displayName (String data, Attributes meta) throws SAXException {
+    public void handle_displayName (@NullAllowed String data, Attributes meta) throws SAXException {
         this.displayName = data;
     }
 
@@ -198,6 +200,7 @@ public class LibraryDeclarationHandlerImpl implements LibraryDeclarationHandler 
         this.library = library;
     }
 
+    @CheckForNull
     public LibraryImplementation getLibrary () {
         return this.library;
     }
@@ -228,7 +231,7 @@ public class LibraryDeclarationHandlerImpl implements LibraryDeclarationHandler 
     }
 
     @Override
-    public void handle_value(String data, Attributes meta) throws SAXException {
+    public void handle_value(@NullAllowed String data, Attributes meta) throws SAXException {
         this.propValue = data;
     }
 

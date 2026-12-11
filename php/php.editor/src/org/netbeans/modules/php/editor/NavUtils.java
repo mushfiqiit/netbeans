@@ -25,6 +25,8 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.spi.ParserResult;
 import org.netbeans.modules.php.editor.parser.api.Utils;
 import org.netbeans.modules.php.editor.parser.astnodes.ASTNode;
@@ -62,7 +64,7 @@ public final class NavUtils {
             new DefaultVisitor() {
                 private final ArrayDeque<ASTNode> s = new ArrayDeque<>();
                 @Override
-                public void scan(ASTNode node) {
+                public void scan(@NullAllowed ASTNode node) {
                     if (node == null) {
                         return;
                     }
@@ -97,6 +99,7 @@ public final class NavUtils {
         return value.substring(1, value.length() - 1);
     }
 
+    @CheckForNull
     public static FileObject resolveInclude(ParserResult info, Include include) {
         Expression e = include.getExpression();
 
@@ -118,6 +121,7 @@ public final class NavUtils {
         return null;
     }
 
+    @CheckForNull
     private static FileObject resolveRelativeFile(ParserResult info, String name) {
         while (true) {
             FileObject result;
@@ -143,6 +147,7 @@ public final class NavUtils {
         }
     }
 
+    @CheckForNull
     public static FileObject getFile(Document doc) {
         Object o = doc.getProperty(Document.StreamDescriptionProperty);
 

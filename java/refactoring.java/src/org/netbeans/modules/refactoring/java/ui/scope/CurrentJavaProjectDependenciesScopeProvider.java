@@ -22,6 +22,8 @@ import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicBoolean;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
@@ -52,10 +54,10 @@ import static org.netbeans.modules.refactoring.java.ui.scope.Bundle.*;
 "certain limitations. <a href=\"http://wiki.netbeans.org/Find_Usages_in_Compiled_Dependencies\">Find out more.</a>"})
 public final class CurrentJavaProjectDependenciesScopeProvider extends ScopeProvider {
     
-    private String detail;
-    private Scope scope;
+    @NullAllowed private String detail;
+    @NullAllowed private Scope scope;
     private Problem problem;
-    private Icon icon;
+    @NullAllowed private Icon icon;
 
     public CurrentJavaProjectDependenciesScopeProvider() {
         problem = new Problem(false, WRN_COMPILED());
@@ -105,16 +107,19 @@ public final class CurrentJavaProjectDependenciesScopeProvider extends ScopeProv
         return true;
     }
 
+    @CheckForNull
     @Override
     public String getDetail() {
         return detail;
     }
 
+    @CheckForNull
     @Override
     public Icon getIcon() {
         return icon;
     }
 
+    @CheckForNull
     @Override
     public Scope getScope() {
         return scope;

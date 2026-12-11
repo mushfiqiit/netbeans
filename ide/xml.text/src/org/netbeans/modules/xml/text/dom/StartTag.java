@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.xml.text.dom;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.xml.text.api.dom.XMLSyntaxSupport;
 import java.util.*;
 
@@ -60,6 +61,7 @@ public class StartTag extends Tag {
         return this;
     }
     
+    @CheckForNull
     public Tag getEndTag() {
         
         SyntaxNode next = findNext();

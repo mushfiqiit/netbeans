@@ -20,6 +20,8 @@
 package org.netbeans.modules.java.testrunner;
 
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.spi.project.ActionProvider;
@@ -38,7 +40,8 @@ public final class OutputUtils {
     private OutputUtils() {
     }
 
-    public static JavaPlatform getActivePlatform(final String activePlatformId) {
+    @CheckForNull
+    public static JavaPlatform getActivePlatform(@NullAllowed final String activePlatformId) {
         final JavaPlatformManager pm = JavaPlatformManager.getDefault();
         if (activePlatformId == null) {
             return pm.getDefaultPlatform();
@@ -66,6 +69,7 @@ public final class OutputUtils {
      * @see ActionProvider
      * @see FileOwnerQuery#getOwner(org.openide.filesystems.FileObject)
      */
+    @CheckForNull
     public static ActionProvider getActionProvider(FileObject fileObject) {
         Project owner = FileOwnerQuery.getOwner(fileObject);
         if(owner == null) { // #183586

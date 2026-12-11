@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.csl.core;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.GsfLanguage;
 import org.netbeans.modules.editor.NbEditorDocument;
 
@@ -29,7 +30,7 @@ import org.netbeans.modules.editor.NbEditorDocument;
  */
 public class GsfDocument extends NbEditorDocument {
 
-    private GsfLanguage language = null;
+    @NullAllowed private GsfLanguage language = null;
     
     public GsfDocument(String mimeType) {
         super(mimeType);

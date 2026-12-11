@@ -60,6 +60,8 @@ import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.Session;
@@ -121,12 +123,12 @@ public class LineBreakpointImpl extends ClassBasedBreakpoint {
     private int[]               lambdaIndex;
     private int                 lineNumberForUpdate = -1;
     private final Object        lineLock = new Object();
-    private BreakpointsReader   reader;
+    @NullAllowed private BreakpointsReader   reader;
     
     
     LineBreakpointImpl (
         LineBreakpoint breakpoint, 
-        BreakpointsReader reader,
+        @NullAllowed BreakpointsReader reader,
         JPDADebuggerImpl debugger,
         Session session,
         SourceRootsCache sourceRootsCache
@@ -854,6 +856,7 @@ public class LineBreakpointImpl extends ClassBasedBreakpoint {
         return result[0];
     }
 
+    @CheckForNull
     private static LineBreakpoint findBreakpoint (String url, int lineNumber) {
         Breakpoint[] breakpoints = DebuggerManager.getDebuggerManager().getBreakpoints();
         for (int i = 0; i < breakpoints.length; i++) {
@@ -869,6 +872,7 @@ public class LineBreakpointImpl extends ClassBasedBreakpoint {
         return null;
     }
 
+    @CheckForNull
     private JPDAClassType getPreferredClassType(LineBreakpoint breakpoint) {
         try {
             Method getPreferredClassTypeMethod = breakpoint.getClass().getMethod("getPreferredClassType");

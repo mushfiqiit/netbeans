@@ -21,6 +21,7 @@ package org.netbeans.modules.parsing.nb;
 
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.parsing.api.ParserManager;
 import org.netbeans.modules.parsing.api.Source;
 import org.netbeans.modules.parsing.spi.Scheduler;
@@ -80,6 +81,7 @@ public class SelectedNodesScheduler extends Scheduler {
         return "SelectedNodesScheduller"; //NOI18N
     }
 
+    @CheckForNull
     @Override
     protected SchedulerEvent createSchedulerEvent (SourceModificationEvent event) {
         if (event.getModifiedSource () == getSource())

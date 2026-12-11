@@ -34,6 +34,8 @@ import javax.swing.tree.DefaultMutableTreeNode;
 import javax.swing.tree.DefaultTreeModel;
 import javax.swing.tree.TreeNode;
 import org.apache.maven.artifact.Artifact;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.embedder.tree.DependencyNode;
 import org.netbeans.modules.maven.embedder.tree.DependencyNodeVisitor;
 import org.netbeans.api.project.libraries.LibraryManager;
@@ -60,9 +62,9 @@ import org.openide.util.NbBundle.Messages;
  */
 public class CreateLibraryPanel extends javax.swing.JPanel {
     private DependencyNode rootnode;
-    private NotificationLineSupport line;
-    private DialogDescriptor dd;
-    private ValidationGroup vg;
+    @NullAllowed private NotificationLineSupport line;
+    @NullAllowed private DialogDescriptor dd;
+    @NullAllowed private ValidationGroup vg;
 
     @Messages("NAME_Library=Library Name")
     CreateLibraryPanel(DependencyNode root) {
@@ -248,6 +250,7 @@ public class CreateLibraryPanel extends javax.swing.JPanel {
         return cbJavadocSource.isSelected();
     }
 
+    @CheckForNull
     String getCopyDirectory() {
         if (!cbCopy.isSelected()) {
             return null;
@@ -304,7 +307,7 @@ public class CreateLibraryPanel extends javax.swing.JPanel {
     private static class Visitor implements DependencyNodeVisitor {
 
         private DefaultMutableTreeNode rootNode;
-        private DependencyNode root;
+        @NullAllowed private DependencyNode root;
         private Stack<DependencyNode> path;
         private Icon icn = ImageUtilities.loadImageIcon("org/netbeans/modules/maven/TransitiveDependencyIcon.png", true); //NOI18N
         private Icon icn2 = ImageUtilities.loadImageIcon("org/netbeans/modules/maven/DependencyIcon.png", true); //NOI18N

@@ -27,6 +27,7 @@ import org.apache.maven.settings.Settings;
 import org.codehaus.plexus.component.configurator.expression.ExpressionEvaluationException;
 import org.codehaus.plexus.component.configurator.expression.ExpressionEvaluator;
 import org.codehaus.plexus.util.introspection.ReflectionValueExtractor;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * a stripped down version of plugin parameter expression evaluator
@@ -89,6 +90,7 @@ public class NBPluginParameterExpressionEvaluator
     }
 
 
+    @CheckForNull
     @Override
     public Object evaluate( String expr )
         throws ExpressionEvaluationException

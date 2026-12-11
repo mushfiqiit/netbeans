@@ -23,6 +23,7 @@ import javax.swing.event.ChangeListener;
 import org.eclipse.lsp4j.Position;
 import org.eclipse.lsp4j.RenameParams;
 import org.eclipse.lsp4j.TextDocumentIdentifier;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.lsp.client.LSPBindings;
 import org.netbeans.modules.lsp.client.Utils;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
@@ -93,6 +94,7 @@ public class RenameRefactoringUIImpl implements RefactoringUI {
         };
     }
 
+    @CheckForNull
     @Override
     public Problem setParameters() {
         params.setTextDocument(new TextDocumentIdentifier(Utils.toURI(file)));
@@ -101,6 +103,7 @@ public class RenameRefactoringUIImpl implements RefactoringUI {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         return null;

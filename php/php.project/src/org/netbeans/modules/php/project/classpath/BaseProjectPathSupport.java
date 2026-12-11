@@ -23,6 +23,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.project.support.ant.AntProjectHelper;
 import org.netbeans.spi.project.support.ant.PropertyEvaluator;
 import org.netbeans.spi.project.support.ant.PropertyUtils;
@@ -60,7 +61,7 @@ public abstract class BaseProjectPathSupport extends BasePathSupport {
         return itemsList(propertyValues).iterator();
     }
 
-    public List<Item> itemsList(String propertyValue) {
+    public List<Item> itemsList(@NullAllowed String propertyValue) {
         return itemsList(PropertyUtils.tokenizePath(propertyValue == null ? "" : propertyValue)); // NOI18N
     }
 

@@ -355,7 +355,7 @@ public final class DefaultProjectOperationsImplementation {
         renameProject(project, null);
     }
     
-    public static void renameProject(final Project project, final String nueName) {
+    public static void renameProject(final Project project, @NullAllowed final String nueName) {
         final ProgressHandle handle = ProgressHandle.createHandle(NbBundle.getMessage(DefaultProjectOperationsImplementation.class, "LBL_Rename_Project_Handle"));
         final DefaultProjectRenamePanel panel = new DefaultProjectRenamePanel(handle, project, nueName);
 
@@ -619,7 +619,7 @@ public final class DefaultProjectOperationsImplementation {
         return component;
     }
     
-    private static void showConfirmationDialog(final JComponent panel, Project project, String caption, String confirmButton, String cancelButton, boolean doSetMessageType, final Executor executor) {
+    private static void showConfirmationDialog(final JComponent panel, Project project, String caption, String confirmButton, @NullAllowed String cancelButton, boolean doSetMessageType, final Executor executor) {
         final JButton confirm = new JButton();
         Mnemonics.setLocalizedText(confirm, NbBundle.getMessage(DefaultProjectOperationsImplementation.class, "LBL_" + confirmButton));
         final JButton cancel  = new JButton(cancelButton == null ?
@@ -721,7 +721,7 @@ public final class DefaultProjectOperationsImplementation {
         return computeError(location, projectNameText, null, pureRename);
     }
     
-    static @CheckForNull String computeError(@NullAllowed File location, String projectNameText, String projectFolderText, boolean pureRename) {
+    static @CheckForNull String computeError(@NullAllowed File location, String projectNameText, @NullAllowed String projectFolderText, boolean pureRename) {
         if (projectNameText.length() == 0) {
             return NbBundle.getMessage(DefaultProjectOperationsImplementation.class, "ERR_Project_Name_Must_Entered");
         }
@@ -776,6 +776,7 @@ public final class DefaultProjectOperationsImplementation {
         return s.matches("(^\\s.*)|(.*\\s$)");                          //NOI18N
     }
 
+    @CheckForNull
     private static String checkFileOrFolderName(File f) {
         String n = f.getName();
         if (hasTrailingWhiteSpace(n)) {
@@ -796,7 +797,7 @@ public final class DefaultProjectOperationsImplementation {
         OpenProjects.getDefault().close(new Project[] {prj});
     }
     
-    private static void open(final Project prj, final boolean setAsMain) {
+    private static void open(@NullAllowed final Project prj, final boolean setAsMain) {
         OpenProjects.getDefault().open(new Project[] {prj}, false);
         if (setAsMain) {
             OpenProjects.getDefault().setMainProject(prj);

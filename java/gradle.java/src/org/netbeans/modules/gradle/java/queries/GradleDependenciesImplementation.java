@@ -38,6 +38,8 @@ import java.util.concurrent.ExecutionException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.modules.gradle.api.GradleBaseProject;
@@ -76,8 +78,9 @@ public class GradleDependenciesImplementation implements ProjectDependenciesImpl
         nbgp = NbGradleProject.get(project);
     }
     
-    private GradleScopes scopes;
+    @NullAllowed private GradleScopes scopes;
     
+    @CheckForNull
     String toGradleConfigName(Scope s) {
         GradleScope gs = toGradleScope(s);
         if (gs != null) {
@@ -98,6 +101,7 @@ public class GradleDependenciesImplementation implements ProjectDependenciesImpl
         return new HashSet<>(gradleScopes().scopes());
     }
     
+    @CheckForNull
     GradleScope toGradleScope(Scope s) {
         GradleScope gs = gradleScopes().toGradleScope(s);
         if (gs != null) {
@@ -149,8 +153,8 @@ public class GradleDependenciesImplementation implements ProjectDependenciesImpl
         final GradleBaseProject base;
         
         boolean acceptUnresolved;
-        GradleConfiguration cfg;
-        Scope scope;
+        @NullAllowed GradleConfiguration cfg;
+        @NullAllowed Scope scope;
         List<Dependency> problems = new ArrayList<>();
         int counter = 0;
         
@@ -321,6 +325,7 @@ public class GradleDependenciesImplementation implements ProjectDependenciesImpl
             return new GradleDependencyResult(project, scopes, root);
         }
         
+        @CheckForNull
         ArtifactSpec createProjectArtifact(GradleDependencyResult.Info info, String projectId, List<Dependency> children) {
             ArtifactSpec spec = null;
             String gav = base.findProjectGav(projectId);
@@ -346,6 +351,7 @@ public class GradleDependenciesImplementation implements ProjectDependenciesImpl
             return spec;
         }
         
+        @CheckForNull
         Dependency createDependency(GradleDependency dep, List<Dependency> children) {
             GradleDependencyResult.Info info = new GradleDependencyResult.Info(cfg, dep);
             if (dep instanceof GradleDependency.UnresolvedDependency) {

@@ -34,6 +34,7 @@ import javax.swing.SwingConstants;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.clientproject.ClientSideProject;
 import org.netbeans.modules.web.clientproject.validation.ProjectFoldersValidator;
 import org.netbeans.modules.web.common.api.ValidationResult;
@@ -134,7 +135,7 @@ public class SourcesPanel extends JPanel implements HelpCtx.Provider {
         uiProperties.setEncoding(getEncoding().name());
     }
 
-    private void setSiteRootFolder(String siteRoot) {
+    private void setSiteRootFolder(@NullAllowed String siteRoot) {
         setSiteRootFolder(siteRoot, true);
     }
 
@@ -142,12 +143,12 @@ public class SourcesPanel extends JPanel implements HelpCtx.Provider {
         "SourcesPanel.siteRoot.info.empty=Empty value means project directory",
         "SourcesPanel.siteRoot.info.none=Site Root folder will not be used",
     })
-    private void setSiteRootFolder(String siteRoot, boolean validate) {
+    private void setSiteRootFolder(@NullAllowed String siteRoot, boolean validate) {
         setFolder(siteRoot, siteRootFolderTextField, siteRootFolderRemoveButton, validate);
         siteRootFolderInfoLabel.setText(siteRoot != null ? Bundle.SourcesPanel_siteRoot_info_empty() : Bundle.SourcesPanel_siteRoot_info_none());
     }
 
-    private void setSourceFolder(String sources) {
+    private void setSourceFolder(@NullAllowed String sources) {
         setSourceFolder(sources, true);
     }
 
@@ -155,32 +156,32 @@ public class SourcesPanel extends JPanel implements HelpCtx.Provider {
         "SourcesPanel.sources.info.empty=Empty value means project directory",
         "SourcesPanel.sources.info.none=Source folder will not be used",
     })
-    private void setSourceFolder(String sources, boolean validate) {
+    private void setSourceFolder(@NullAllowed String sources, boolean validate) {
         setFolder(sources, sourceFolderTextField, sourceFolderRemoveButton, validate);
         sourceFolderInfoLabel.setText(sources != null ? Bundle.SourcesPanel_sources_info_empty() : Bundle.SourcesPanel_sources_info_none());
     }
 
-    private void setTestFolder(String tests) {
+    private void setTestFolder(@NullAllowed String tests) {
         setTestFolder(tests, true);
     }
 
     @NbBundle.Messages("SourcesPanel.tests.info=Empty value means no Unit Tests folder")
-    private void setTestFolder(String tests, boolean validate) {
+    private void setTestFolder(@NullAllowed String tests, boolean validate) {
         setFolder(tests, testFolderTextField, testFolderRemoveButton, validate);
         testFolderInfoLabel.setText(Bundle.SourcesPanel_tests_info());
     }
 
-    private void setTestSeleniumFolder(String tests) {
+    private void setTestSeleniumFolder(@NullAllowed String tests) {
         setTestSeleniumFolder(tests, true);
     }
 
     @NbBundle.Messages("SourcesPanel.tests.selenium.info=Empty value means no Selenium Tests folder")
-    private void setTestSeleniumFolder(String tests, boolean validate) {
+    private void setTestSeleniumFolder(@NullAllowed String tests, boolean validate) {
         setFolder(tests, testSeleniumFolderTextField, testSeleniumFolderRemoveButton, validate);
         testSeleniumFolderInfoLabel.setText(Bundle.SourcesPanel_tests_selenium_info());
     }
 
-    private void setFolder(String folder, JTextField textField, JButton removeButton, boolean validate) {
+    private void setFolder(@NullAllowed String folder, JTextField textField, JButton removeButton, boolean validate) {
         textField.setText(folder);
         textField.setEnabled(folder != null);
         removeButton.setEnabled(folder != null);
@@ -213,10 +214,12 @@ public class SourcesPanel extends JPanel implements HelpCtx.Provider {
         return FileUtil.toFile(project.getProjectDirectory());
     }
 
+    @CheckForNull
     private File getTestFolder() {
         return resolveFile(testFolderTextField.getText(), false);
     }
 
+    @CheckForNull
     private File getTestSeleniumFolder() {
         return resolveFile(testSeleniumFolderTextField.getText(), false);
     }
@@ -225,6 +228,7 @@ public class SourcesPanel extends JPanel implements HelpCtx.Provider {
         return (Charset) encodingComboBox.getSelectedItem();
     }
 
+    @CheckForNull
     private File resolveFile(String path, boolean emptyIsProject) {
         if (path == null) {
             return null;
@@ -236,7 +240,8 @@ public class SourcesPanel extends JPanel implements HelpCtx.Provider {
         return FileUtil.normalizeFile(project.getProjectHelper().resolveFile(path));
     }
 
-    private String browseFolder(String title, File currentPath) {
+    @CheckForNull
+    private String browseFolder(String title, @NullAllowed File currentPath) {
         File workDir = currentPath;
         if (workDir == null || !workDir.exists()) {
             workDir = FileUtil.toFile(project.getProjectDirectory());
@@ -259,7 +264,8 @@ public class SourcesPanel extends JPanel implements HelpCtx.Provider {
         return beautifyPath(filePath);
     }
 
-    private String beautifyPath(String path) {
+    @CheckForNull
+    private String beautifyPath(@NullAllowed String path) {
         if (path == null) {
             return null;
         } else if (path.equals(".")) { // NOI18N

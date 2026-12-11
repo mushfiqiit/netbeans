@@ -20,6 +20,7 @@
 package org.netbeans.modules.csl.core;
 
 import java.util.Collection;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.parsing.api.Snapshot;
 import org.netbeans.modules.parsing.spi.SchedulerTask;
 import org.netbeans.modules.parsing.spi.TaskFactory;
@@ -30,6 +31,7 @@ import org.netbeans.modules.parsing.spi.TaskFactory;
  */
 public abstract class AbstractTaskFactory extends TaskFactory {
 
+    @CheckForNull
     @Override
     public final Collection<? extends SchedulerTask> create(Snapshot snapshot) {
         String mimeType = snapshot.getMimeType();
@@ -57,6 +59,7 @@ public abstract class AbstractTaskFactory extends TaskFactory {
      * 
      * @return The set of tasks or <code>null</code>.
      */
+    @CheckForNull
     protected abstract Collection<? extends SchedulerTask> createTasks(Language language, Snapshot snapshot);
 
     /**

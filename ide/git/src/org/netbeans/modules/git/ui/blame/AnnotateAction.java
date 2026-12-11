@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.git.ui.blame;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.versioning.spi.VCSContext;
 
 import javax.swing.*;
@@ -108,7 +110,7 @@ public class AnnotateAction extends GitAction {
         }
     }
 
-    public void showAnnotations (JEditorPane currentPane, final File file, final String revision) {
+    public void showAnnotations (JEditorPane currentPane, @NullAllowed final File file, @NullAllowed final String revision) {
         if (currentPane == null || file == null) {
             return;
         }
@@ -172,6 +174,7 @@ public class AnnotateAction extends GitAction {
      * @return active editor pane or null if selected node
      * does not have any or more nodes selected.
      */
+    @CheckForNull
     private JEditorPane activatedEditorPane(Node[] nodes) {
         final EditorCookie ec = activatedEditorCookie(nodes);
         if (ec != null) {
@@ -185,6 +188,7 @@ public class AnnotateAction extends GitAction {
         return null;
     }
 
+    @CheckForNull
     private EditorCookie activatedEditorCookie(Node[] nodes) {
         if (nodes == null) {
             nodes = WindowManager.getDefault().getRegistry().getActivatedNodes();
@@ -196,6 +200,7 @@ public class AnnotateAction extends GitAction {
         return null;
     }
 
+    @CheckForNull
     private File activatedFile (Node[] nodes) {
         if (nodes.length == 1) {
             Node node = nodes[0];

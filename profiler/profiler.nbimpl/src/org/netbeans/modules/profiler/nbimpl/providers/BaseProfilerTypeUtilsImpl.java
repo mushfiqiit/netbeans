@@ -21,6 +21,7 @@ package org.netbeans.modules.profiler.nbimpl.providers;
 import java.util.*;
 import java.util.logging.Logger;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.ClassIndex;
 import org.netbeans.api.java.source.ClassIndex.NameKind;
 import org.netbeans.api.java.source.ClasspathInfo;
@@ -64,6 +65,7 @@ public abstract class BaseProfilerTypeUtilsImpl extends ProfilerTypeUtilsProvide
         return pkgs;
     }
 
+    @CheckForNull
     @Override
     public final SourceClassInfo resolveClass(final String className) {
         final ClasspathInfo cpInfo = getClasspathInfo();
@@ -92,6 +94,7 @@ public abstract class BaseProfilerTypeUtilsImpl extends ProfilerTypeUtilsProvide
         return clzs;
     }
     
+    @CheckForNull
     protected abstract ClasspathInfo getClasspathInfo();
     protected abstract ClasspathInfo getClasspathInfo(boolean subprojects, boolean source, boolean deps);
     

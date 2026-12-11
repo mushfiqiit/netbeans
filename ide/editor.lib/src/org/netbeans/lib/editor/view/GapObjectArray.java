@@ -19,6 +19,8 @@
 
 package org.netbeans.lib.editor.view;
 
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * Implementation of {@link ObjectArray} that
  * contains a gap which helps to speed up inserts/removals
@@ -169,7 +171,7 @@ class GapObjectArray {
         remove(index, count, null);
     }
     
-    public void remove(int index, int count, RemoveUpdater removeUpdater) {
+    public void remove(int index, int count, @NullAllowed RemoveUpdater removeUpdater) {
         rangeCheck(index, count);
 
         if (count == 0) {

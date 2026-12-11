@@ -170,7 +170,7 @@ public final class TreeMaker {
      * @param type the array type.
      * @see com.sun.source.tree.ArrayTypeTree
      */
-    public ArrayTypeTree ArrayType(Tree type) {
+    public ArrayTypeTree ArrayType(@NullAllowed Tree type) {
         return delegate.ArrayType(type);
     }
     
@@ -192,7 +192,7 @@ public final class TreeMaker {
      * @param expression the expression to assign to the variable.
      * @see com.sun.source.tree.AssignmentTree
      */
-    public AssignmentTree Assignment(ExpressionTree variable, ExpressionTree expression) {
+    public AssignmentTree Assignment(@NullAllowed ExpressionTree variable, ExpressionTree expression) {
         return delegate.Assignment(variable, expression);
     }
 
@@ -228,7 +228,7 @@ public final class TreeMaker {
      * @param label the label to break to, or null if there is no label.
      * @see com.sun.source.tree.BreakTree
      */
-    public BreakTree Break(CharSequence label) {
+    public BreakTree Break(@NullAllowed CharSequence label) {
         return delegate.Break(label);
     }
     
@@ -239,7 +239,7 @@ public final class TreeMaker {
      * @param statements the list of statements.
      * @see com.sun.source.tree.CaseTree
      */
-    public CaseTree Case(ExpressionTree expression, List<? extends StatementTree> statements) {
+    public CaseTree Case(@NullAllowed ExpressionTree expression, List<? extends StatementTree> statements) {
         return delegate.Case(expression, statements);
     }
     
@@ -388,7 +388,7 @@ public final class TreeMaker {
     public ClassTree Class(ModifiersTree modifiers,
               CharSequence simpleName,
               List<? extends TypeParameterTree> typeParameters,
-              Tree extendsClause,
+              @NullAllowed Tree extendsClause,
               List<? extends Tree> implementsClauses,
               List<? extends Tree> permitsClauses,
               List<? extends Tree> memberDecls) {
@@ -487,7 +487,7 @@ public final class TreeMaker {
      * @param sourceFile         the source file associated with this compilation unit.
      * @see com.sun.source.tree.CompilationUnitTree
      */
-    public CompilationUnitTree CompilationUnit(ExpressionTree packageName,
+    public CompilationUnitTree CompilationUnit(@NullAllowed ExpressionTree packageName,
                                                List<? extends ImportTree> imports,
                                                List<? extends Tree> typeDeclarations,
                                                JavaFileObject sourceFile) {
@@ -506,7 +506,7 @@ public final class TreeMaker {
      * @since 0.66
      */
     public CompilationUnitTree CompilationUnit(List<? extends AnnotationTree> packageAnnotations,
-                                        ExpressionTree packageName,
+                                        @NullAllowed ExpressionTree packageName,
                                         List<? extends ImportTree> imports,
                                         List<? extends Tree> typeDeclarations,
                                         JavaFileObject sourceFile) {
@@ -540,7 +540,7 @@ public final class TreeMaker {
      */
     public CompilationUnitTree CompilationUnit(FileObject sourceRoot,
                                         String path,
-                                        List<? extends ImportTree> imports,
+                                        @NullAllowed List<? extends ImportTree> imports,
                                         List<? extends Tree> typeDeclarations) {
         String[] nameComponent = FileObjects.getFolderAndBaseName(path,'/');        //NOI18N
         JavaFileObject sourceFile = FileObjects.templateFileObject(sourceRoot, nameComponent[0], nameComponent[1]);
@@ -764,7 +764,7 @@ public final class TreeMaker {
      * @see com.sun.source.tree.IdentifierTree
      * @see javax.lang.model.element.Element
      */
-    public IdentifierTree Identifier(Element element) {
+    public IdentifierTree Identifier(@NullAllowed Element element) {
         return delegate.Identifier(element);
     }
      
@@ -778,7 +778,7 @@ public final class TreeMaker {
      *                      statement.
      * @see com.sun.source.tree.IfTree
      */
-    public IfTree If(ExpressionTree condition, StatementTree thenStatement, StatementTree elseStatement) {
+    public IfTree If(@NullAllowed ExpressionTree condition, @NullAllowed StatementTree thenStatement, @NullAllowed StatementTree elseStatement) {
         return delegate.If(condition, thenStatement, elseStatement);
     }
     
@@ -846,7 +846,7 @@ public final class TreeMaker {
      * @throws IllegalArgumentException for illegal literal values.
      * @see com.sun.source.tree.LiteralTree
      */
-    public LiteralTree Literal(Object value) {
+    public LiteralTree Literal(@NullAllowed Object value) {
         return delegate.Literal(value);
     }
     
@@ -920,12 +920,12 @@ public final class TreeMaker {
      */
     public MethodTree Method(ModifiersTree modifiers,
                       CharSequence name,
-                      Tree returnType,
+                      @NullAllowed Tree returnType,
                       List<? extends TypeParameterTree> typeParameters,
                       List<? extends VariableTree> parameters,
                       List<? extends ExpressionTree> throwsList,
-                      BlockTree body,
-                      ExpressionTree defaultValue) {
+                      @NullAllowed BlockTree body,
+                      @NullAllowed ExpressionTree defaultValue) {
         return Method(modifiers, name, returnType, typeParameters, parameters, throwsList, body, defaultValue, false);
     }
     
@@ -945,12 +945,12 @@ public final class TreeMaker {
      */
     public MethodTree Method(ModifiersTree modifiers,
                       CharSequence name,
-                      Tree returnType,
+                      @NullAllowed Tree returnType,
                       List<? extends TypeParameterTree> typeParameters,
                       List<? extends VariableTree> parameters,
                       List<? extends ExpressionTree> throwsList,
-                      BlockTree body,
-                      ExpressionTree defaultValue,
+                      @NullAllowed BlockTree body,
+                      @NullAllowed ExpressionTree defaultValue,
                       boolean isVarArg) {
         return delegate.Method(modifiers, name, returnType, typeParameters, parameters, throwsList, body, defaultValue, isVarArg);
     }
@@ -1039,9 +1039,9 @@ public final class TreeMaker {
      * @param initializers the list of initializer statements, or an empty list.
      * @see com.sun.source.tree.NewArrayTree
      */
-    public NewArrayTree NewArray(Tree elemtype, 
+    public NewArrayTree NewArray(@NullAllowed Tree elemtype, 
                           List<? extends ExpressionTree> dimensions,
-                          List<? extends ExpressionTree> initializers) {
+                          @NullAllowed List<? extends ExpressionTree> initializers) {
         return delegate.NewArray(elemtype, dimensions, initializers);
     }
 
@@ -1055,7 +1055,7 @@ public final class TreeMaker {
      * @param classBody           the class definition, or null if there is no definition.
      * @see com.sun.source.tree.NewClassTree
      */
-    public NewClassTree NewClass(ExpressionTree enclosingExpression, 
+    public NewClassTree NewClass(@NullAllowed ExpressionTree enclosingExpression, 
                           List<? extends ExpressionTree> typeArguments,
                           ExpressionTree identifier,
                           List<? extends ExpressionTree> arguments,
@@ -1163,7 +1163,7 @@ public final class TreeMaker {
      * @param expression the expression to be returned.
      * @see com.sun.source.tree.ReturnTree
      */
-    public ReturnTree Return(ExpressionTree expression) {
+    public ReturnTree Return(@NullAllowed ExpressionTree expression) {
         return delegate.Return(expression);
     }
     
@@ -1232,7 +1232,7 @@ public final class TreeMaker {
      */
     public TryTree Try(BlockTree tryBlock, 
                 List<? extends CatchTree> catches, 
-                BlockTree finallyBlock) {
+                @NullAllowed BlockTree finallyBlock) {
         return Try(Collections.<Tree>emptyList(), tryBlock, catches, finallyBlock);
     }
 
@@ -1250,7 +1250,7 @@ public final class TreeMaker {
     public TryTree Try(List<? extends Tree> resources,
                 BlockTree tryBlock,
                 List<? extends CatchTree> catches,
-                BlockTree finallyBlock) {
+                @NullAllowed BlockTree finallyBlock) {
         return delegate.Try(resources, tryBlock, catches, finallyBlock);
     }
     
@@ -1351,8 +1351,8 @@ public final class TreeMaker {
      */
     public VariableTree Variable(ModifiersTree modifiers,
                           CharSequence name,
-                          Tree type,
-                          ExpressionTree initializer) {
+                          @NullAllowed Tree type,
+                          @NullAllowed ExpressionTree initializer) {
         return delegate.Variable(modifiers, name, type, initializer);
     }
     
@@ -1406,7 +1406,7 @@ public final class TreeMaker {
      * @since 19
      */
     //TODO: overload without VariableTree?
-    public DeconstructionPatternTree RecordPattern(ExpressionTree deconstructor, List<PatternTree> nested, VariableTree vt) {
+    public DeconstructionPatternTree RecordPattern(ExpressionTree deconstructor, List<PatternTree> nested, @NullAllowed VariableTree vt) {
         return delegate.DeconstructionPattern(deconstructor, nested);
     }
 
@@ -1418,7 +1418,7 @@ public final class TreeMaker {
      * @see com.sun.source.tree.VariableTree
      * @see javax.lang.model.element.VariableElement
      */
-    public VariableTree Variable(VariableElement variable, ExpressionTree initializer) {
+    public VariableTree Variable(VariableElement variable, @NullAllowed ExpressionTree initializer) {
         return delegate.Variable(variable, initializer);
     }
     
@@ -1440,7 +1440,7 @@ public final class TreeMaker {
      * @param type the type (class, interface or enum) of this wildcard.
      * @see com.sun.source.tree.WildcardTree
      */
-    public WildcardTree Wildcard(Kind kind, Tree type) {
+    public WildcardTree Wildcard(Kind kind, @NullAllowed Tree type) {
         return delegate.Wildcard(kind, type);
     }
     
@@ -1719,7 +1719,7 @@ public final class TreeMaker {
      * @param   member   element to be appended to members list.
      * @return  class tree with modified members.
      */
-    public ClassTree addClassMember(ClassTree clazz, Tree member) {
+    public ClassTree addClassMember(ClassTree clazz, @NullAllowed Tree member) {
         return delegate.addClassMember(clazz, member);
     }
     
@@ -1735,7 +1735,7 @@ public final class TreeMaker {
      * @throws    IndexOutOfBoundsException if the index is out of range
      *		  (index &lt; 0 || index &gt; size()).
      */
-    public ClassTree insertClassMember(ClassTree clazz, int index, Tree member) {
+    public ClassTree insertClassMember(ClassTree clazz, int index, @NullAllowed Tree member) {
         return delegate.insertClassMember(clazz, index, member);
     }
     
@@ -2456,7 +2456,7 @@ public final class TreeMaker {
      * @param  annotation  element to be appended to annotations list.
      * @return modifiers tree with modified annotations.
      */
-    public ModifiersTree addModifiersAnnotation(ModifiersTree modifiers, AnnotationTree annotation) {
+    public ModifiersTree addModifiersAnnotation(ModifiersTree modifiers, @NullAllowed AnnotationTree annotation) {
         return delegate.addModifiersAnnotation(modifiers, annotation);
     }
     
@@ -2485,7 +2485,7 @@ public final class TreeMaker {
      * @param   annotation    element to be removed from this list, if present.
      * @return  modifiers tree with modified annotations.
      */
-    public ModifiersTree removeModifiersAnnotation(ModifiersTree modifiers, AnnotationTree annotation) {
+    public ModifiersTree removeModifiersAnnotation(ModifiersTree modifiers, @NullAllowed AnnotationTree annotation) {
         return delegate.removeModifiersAnnotation(modifiers, annotation);
     }
     
@@ -3225,7 +3225,7 @@ public final class TreeMaker {
      * @param extendz  new extends identifier or member select.
      * @return         node's copy with new extends clause
      */
-    public ClassTree setExtends(final ClassTree node, final ExpressionTree extendz) {
+    public ClassTree setExtends(final ClassTree node, @NullAllowed final ExpressionTree extendz) {
         @SuppressWarnings("unchecked")
         ClassTree result = Class(
                 node.getModifiers(),
@@ -3317,7 +3317,7 @@ public final class TreeMaker {
      *
      * @throws IllegalStateException if the method is called outside the runModificationTask
      */
-    public void addComment(Tree tree, Comment comment, boolean preceding) throws IllegalStateException {
+    public void addComment(@NullAllowed Tree tree, Comment comment, boolean preceding) throws IllegalStateException {
         insertComment(tree, comment, -1, preceding);
     }
     
@@ -3330,7 +3330,7 @@ public final class TreeMaker {
      *
      * @throws IllegalStateException if the method is called outside the runModificationTask
      */
-    public void insertComment(Tree tree, Comment comment, int index, boolean preceding) throws IllegalStateException {
+    public void insertComment(@NullAllowed Tree tree, Comment comment, int index, boolean preceding) throws IllegalStateException {
         if (handler == null) {
             throw new IllegalStateException("Cannot modify comments outside runModificationTask.");
         }
@@ -3546,12 +3546,12 @@ public final class TreeMaker {
      */
     public MethodTree Method(ModifiersTree modifiers,
                       CharSequence name,
-                      Tree returnType,
+                      @NullAllowed Tree returnType,
                       List<? extends TypeParameterTree> typeParameters,
                       List<? extends VariableTree> parameters,
                       List<? extends ExpressionTree> throwsList,
                       String bodyText,
-                      ExpressionTree defaultValue) 
+                      @NullAllowed ExpressionTree defaultValue) 
     {
         SourcePositions[] positions = new SourcePositions[1];
         StatementTree body = bodyText != null ? copy.getTreeUtilities().parseStatement(bodyText, positions) : null;

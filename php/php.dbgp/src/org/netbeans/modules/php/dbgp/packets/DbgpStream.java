@@ -23,6 +23,7 @@ import java.util.Base64;
 import java.util.Locale;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.dbgp.DebugSession;
 import org.openide.util.NbBundle;
 import org.openide.windows.IOProvider;
@@ -51,7 +52,7 @@ public class DbgpStream extends DbgpMessage {
 
     @Override
     @NbBundle.Messages("LBL_PhpDebuggerConsole=PHP Debugger Console")
-    public void process(DebugSession session, DbgpCommand command) {
+    public void process(DebugSession session, @NullAllowed DbgpCommand command) {
         byte[] buffer;
         try {
             buffer = Base64.getDecoder().decode(getNodeValue(getNode()));

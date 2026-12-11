@@ -26,6 +26,7 @@ import java.util.Arrays;
 import java.util.LinkedList;
 import javax.swing.Icon;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ui.OpenProjects;
 import org.netbeans.modules.project.ui.OpenProjectList;
@@ -51,20 +52,20 @@ import static org.netbeans.modules.project.ui.OpenProjectList.PROPERTY_OPEN_PROJ
  */
 public class MainProjectAction extends LookupSensitiveAction implements PropertyChangeListener {
 
-    private String command;
-    private ProjectActionPerformer performer;
+    @NullAllowed private String command;
+    @NullAllowed private ProjectActionPerformer performer;
     private String name;
 
-    public MainProjectAction(ProjectActionPerformer performer, String name, Icon icon) {
+    public MainProjectAction(ProjectActionPerformer performer, String name, @NullAllowed Icon icon) {
         this(null, performer, name, icon, null);
     }
 
-    public MainProjectAction(String command, String name, Icon icon) {
+    public MainProjectAction(String command, String name, @NullAllowed Icon icon) {
         this(command, null, name, icon, null);
     }
 
     @SuppressWarnings("LeakingThisInConstructor")
-    MainProjectAction(String command, ProjectActionPerformer performer, String name, Icon icon, Lookup lookup) {
+    MainProjectAction(@NullAllowed String command, @NullAllowed ProjectActionPerformer performer, String name, @NullAllowed Icon icon, Lookup lookup) {
         super(icon, lookup, new Class<?>[] {Project.class, DataObject.class});
         this.command = command;
         this.performer = performer;
@@ -148,7 +149,7 @@ public class MainProjectAction extends LookupSensitiveAction implements Property
         }
     }
 
-    private Project[] selection(Project mainProject, Lookup context) {
+    private Project[] selection(Project mainProject, @NullAllowed Lookup context) {
         if (mainProject != null) {
             return new Project[] {mainProject};
         }
@@ -169,7 +170,7 @@ public class MainProjectAction extends LookupSensitiveAction implements Property
         return new Project[0];
     }
 
-    private void refreshView(final Lookup context, boolean immediate) {
+    private void refreshView(@NullAllowed final Lookup context, boolean immediate) {
         Runnable r= new Runnable() {
             public @Override void run() {
 

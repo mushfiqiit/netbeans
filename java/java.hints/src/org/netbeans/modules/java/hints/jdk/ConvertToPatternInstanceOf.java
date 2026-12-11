@@ -37,6 +37,7 @@ import java.util.stream.Collectors;
 import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.Modifier;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CodeStyle;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.TreePathHandle;
@@ -68,6 +69,7 @@ import org.openide.util.NbBundle;
         minSourceVersion = "14")
 public class ConvertToPatternInstanceOf {
     
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(value="if ($expr instanceof $typeI) { $statements$;} else $else$;"),
     })

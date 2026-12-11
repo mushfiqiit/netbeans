@@ -19,14 +19,18 @@
 
 package org.netbeans.modules.parsing.impl.indexing;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * Marker exception for the Error Reporter to recognize a 'scan cancelled' type of report.
  * @author sdedic
  */
 public class ScanCancelledException extends Exception {
-    private String location;
+    @NullAllowed private String location;
     
-    public ScanCancelledException(String message, String location, StackTraceElement[] stack) {
+    public ScanCancelledException(String message, @NullAllowed String location, StackTraceElement[] stack) {
         super(message);
         setStackTrace(stack);
         this.location = location;
@@ -38,6 +42,7 @@ public class ScanCancelledException extends Exception {
         this.location = location;
     }
     
+    @CheckForNull
     public String getLocation() {
         return location;
     }

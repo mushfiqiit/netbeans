@@ -23,6 +23,7 @@ import com.sun.source.tree.Tree;
 import com.sun.source.tree.TypeCastTree;
 import com.sun.source.util.TreePath;
 import java.util.EnumSet;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.TreeMaker;
 import org.netbeans.api.java.source.TreePathHandle;
 import org.netbeans.api.java.source.WorkingCopy;
@@ -56,6 +57,7 @@ import static org.netbeans.modules.java.hints.bugs.Bundle.*;
     "FIX_MathRandomCastInt=Cast whole expression that contains Math.random()"
 })
 public class MathRandomCast {
+    @CheckForNull
     @TriggerPatterns(value = {
         @TriggerPattern(value = "(int)java.lang.Math.random()"),
         @TriggerPattern(value = "(int)java.lang.StrictMath.random()"),

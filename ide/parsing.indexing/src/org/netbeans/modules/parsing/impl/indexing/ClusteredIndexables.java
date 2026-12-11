@@ -44,6 +44,7 @@ import org.apache.lucene.document.Field;
 import org.apache.lucene.document.FieldType;
 import org.apache.lucene.index.IndexOptions;
 import org.apache.lucene.index.IndexableFieldType;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.impl.indexing.lucene.DocumentBasedIndexManager;
@@ -178,7 +179,7 @@ public final class ClusteredIndexables {
     private final List<Indexable> indexables;
     private final BitSet sorted;
     private final Map<String, BitSet> mimeTypeClusters = new HashMap<String, BitSet>();
-    private IndexedIterator<Indexable> currentIt;
+    @NullAllowed private IndexedIterator<Indexable> currentIt;
 
 
     @NonNull
@@ -327,18 +328,18 @@ public final class ClusteredIndexables {
                     }
                 };
       
-        private ClusteredIndexables deleteIndexables;
-        private ClusteredIndexables indexIndexables;
+        @NullAllowed private ClusteredIndexables deleteIndexables;
+        @NullAllowed private ClusteredIndexables indexIndexables;
         private BitSet deleteFromDeleted;
         private BitSet deleteFromIndex;
-        private DocumentStore toAdd;
+        @NullAllowed private DocumentStore toAdd;
         private List<String> toDeleteOutOfOrder;
-        private Reference<Collection[]> dataRef;
+        @NullAllowed private Reference<Collection[]> dataRef;
 
-        private volatile Pair<Long,StackTraceElement[]> attachDeleteStackTrace;
-        private volatile Pair<Long,StackTraceElement[]> attachIndexStackTrace;
-        private volatile Pair<Long,StackTraceElement[]> detachDeleteStackTrace;
-        private volatile Pair<Long,StackTraceElement[]> detachIndexStackTrace;
+        @NullAllowed private volatile Pair<Long,StackTraceElement[]> attachDeleteStackTrace;
+        @NullAllowed private volatile Pair<Long,StackTraceElement[]> attachIndexStackTrace;
+        @NullAllowed private volatile Pair<Long,StackTraceElement[]> detachDeleteStackTrace;
+        @NullAllowed private volatile Pair<Long,StackTraceElement[]> detachIndexStackTrace;
 
         private DocumentIndexCacheImpl() {}
 
@@ -445,6 +446,7 @@ public final class ClusteredIndexables {
             return ADD_CONVERTOR;
         }
 
+        @CheckForNull
         @Override
         public Convertor<Document, IndexDocument> createQueryConvertor() {
             return null;
@@ -563,15 +565,15 @@ public final class ClusteredIndexables {
     private static class RemovedCollection extends AbstractCollection<String> {
         
         private final List<? extends String> outOfOrder;
-        private final ClusteredIndexables deleteIndexables;
+        @NullAllowed private final ClusteredIndexables deleteIndexables;
         private final BitSet deleteFromDeleted;
-        private final ClusteredIndexables indexIndexables;
+        @NullAllowed private final ClusteredIndexables indexIndexables;
         private final BitSet deleteFromIndex;
 
-        private final Pair<Long,StackTraceElement[]> attachDeleteStackTrace;
-        private final Pair<Long,StackTraceElement[]> attachIndexStackTrace;
-        private final Pair<Long, StackTraceElement[]> detachDeleteStackTrace;
-        private final Pair<Long, StackTraceElement[]> detachIndexStackTrace;
+        @NullAllowed private final Pair<Long,StackTraceElement[]> attachDeleteStackTrace;
+        @NullAllowed private final Pair<Long,StackTraceElement[]> attachIndexStackTrace;
+        @NullAllowed private final Pair<Long, StackTraceElement[]> detachDeleteStackTrace;
+        @NullAllowed private final Pair<Long, StackTraceElement[]> detachIndexStackTrace;
         
         RemovedCollection(
             @NonNull final List<? extends String> outOfOrder,
@@ -631,12 +633,12 @@ public final class ClusteredIndexables {
             private final BitSet deleteFromIndex;
             private int state;
             private int index;
-            private String current;
+            @NullAllowed private String current;
 
-            private final Pair<Long,StackTraceElement[]> attachDeleteStackTrace;
-            private final Pair<Long,StackTraceElement[]> attachIndexStackTrace;
-            private final Pair<Long, StackTraceElement[]> detachDeleteStackTrace;
-            private final Pair<Long, StackTraceElement[]> detachIndexStackTrace;
+            @NullAllowed private final Pair<Long,StackTraceElement[]> attachDeleteStackTrace;
+            @NullAllowed private final Pair<Long,StackTraceElement[]> attachIndexStackTrace;
+            @NullAllowed private final Pair<Long, StackTraceElement[]> detachDeleteStackTrace;
+            @NullAllowed private final Pair<Long, StackTraceElement[]> detachIndexStackTrace;
 
             It(
                 @NonNull final Iterator<? extends String> outOfOrderIt,
@@ -725,6 +727,7 @@ public final class ClusteredIndexables {
                 }
             }
 
+            @CheckForNull
             @Override
             public String next() {
                 if (!hasNext()) {
@@ -878,7 +881,7 @@ public final class ClusteredIndexables {
         private int docsPointer;
         private int dataPointer;
         private int size;
-        private MemIndexDocument overflowDocument;
+        @NullAllowed private MemIndexDocument overflowDocument;
 
 
         DocumentStore(final long dataCacheSize) {

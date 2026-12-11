@@ -46,6 +46,8 @@ import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.table.AbstractTableModel;
 import javax.swing.table.DefaultTableCellRenderer;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectInformation;
@@ -89,7 +91,7 @@ public class SourceFoldersPanel extends JPanel implements HelpCtx.Provider, List
     ));
     private SourcesModel sourceFoldersModel;
     private SourcesModel testFoldersModel;
-    private ChangeListener listener;
+    @NullAllowed private ChangeListener listener;
     private boolean isWizard;
     private ProjectModel model;
 
@@ -154,7 +156,7 @@ public class SourceFoldersPanel extends JPanel implements HelpCtx.Provider, List
         downTestFolder.setEnabled(last > -1 && last < testFoldersModel.getRowCount()-1);
     }
     
-    private void updateSourceLevelCombo(String sourceLevelValue) {
+    private void updateSourceLevelCombo(@NullAllowed String sourceLevelValue) {
         sourceLevel.setSelectedItem(sourceLevelValue);
     }
     
@@ -844,7 +846,7 @@ private void includesExcludesButtonActionPerformed(java.awt.event.ActionEvent ev
     private javax.swing.JButton upTestFolder;
     // End of variables declaration//GEN-END:variables
 
-    public void setModel(ProjectModel model, AntProjectHelper projectHelper) {
+    public void setModel(ProjectModel model, @NullAllowed AntProjectHelper projectHelper) {
         this.model = model;
         updateSourceLevelCombo(model.getSourceLevel());
         updateEncodingCombo();
@@ -969,6 +971,7 @@ private void includesExcludesButtonActionPerformed(java.awt.event.ActionEvent ev
             return count;
         }
         
+        @CheckForNull
         public Object getValueAt(int rowIndex, int columnIndex) {
             if (columnIndex == 0) {
                 String loc = getItem(rowIndex, tests).location;

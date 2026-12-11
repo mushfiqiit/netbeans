@@ -155,6 +155,7 @@ class  AssignmentImpl<Container extends ModelElementImpl>  extends ScopeImpl {
      * name, otherwise {@code false}
      * @return the type name
      */
+    @CheckForNull
     String typeNameFromUnion(boolean withoutNullableTypePrefix) {
         if (withoutNullableTypePrefix) {
             return CodeUtils.removeNullableTypePrefix(typeNameFromUnion());

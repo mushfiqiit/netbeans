@@ -18,6 +18,7 @@
  */
 
 package org.netbeans.modules.maven.nodes;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.maven.spi.nodes.AbstractMavenNodeList;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
@@ -96,6 +97,7 @@ public class OtherRootNodeFactory implements NodeFactory {
             return list;
         }
         
+        @CheckForNull
         @Override
         public Node node(String key) {
             if (KEY_OTHER.equals(key)) {

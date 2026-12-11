@@ -19,6 +19,7 @@
 package org.netbeans.modules.nativeexecution.api.util;
 
 import java.io.IOException;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.nativeexecution.api.HostInfo;
 import org.netbeans.modules.nativeexecution.support.*;
 import java.io.FileNotFoundException;
@@ -79,6 +80,7 @@ public final class ExternalTerminalProvider {
      *
      * @see #getSupportedTerminalIDs()
      */
+    @CheckForNull
     public static ExternalTerminal getTerminal(ExecutionEnvironment execEnv, String id) {
         synchronized (hash) {
             ExternalTerminal.TermEnvPair key = new ExternalTerminal.TermEnvPair(execEnv, id);

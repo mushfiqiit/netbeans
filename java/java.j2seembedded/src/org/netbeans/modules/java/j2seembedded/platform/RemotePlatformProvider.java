@@ -35,7 +35,9 @@ import java.util.Map;
 import java.util.TreeSet;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.spi.project.support.ant.EditableProperties;
@@ -84,7 +86,7 @@ public final class RemotePlatformProvider implements Lookup.Provider, InstanceCo
     private final RequestProcessor.Task task;
     private final Lookup lkp;
     //@GuardedBy("this")
-    private Reference<RemotePlatform> platformRef;
+    @NullAllowed private Reference<RemotePlatform> platformRef;
     
     private RemotePlatformProvider(@NonNull final XMLDataObject store) {
         Parameters.notNull("store", store); //NOI18N
@@ -340,7 +342,7 @@ public final class RemotePlatformProvider implements Lookup.Provider, InstanceCo
         Map<String,String> sysProperties = Collections.<String,String>emptyMap();
         String  name;
 
-        private Map<String,String> active;
+        @NullAllowed private Map<String,String> active;
 
 
         @Override
@@ -388,6 +390,7 @@ public final class RemotePlatformProvider implements Lookup.Provider, InstanceCo
             }
         }        
         
+        @CheckForNull
         @Override
         public InputSource resolveEntity(String publicId, String systemId) throws SAXException {
             if (REMOTE_PLATFORM_DTD_ID.equals (publicId)) {

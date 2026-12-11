@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.web.clientproject.sites;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.clientproject.api.sites.SiteHelper;
 import java.awt.EventQueue;
 import java.io.File;
@@ -128,7 +130,7 @@ public class SiteZip implements SiteTemplateImplementation {
     }
 
     @Override
-    public void apply(FileObject projectDir, ProjectProperties projectProperties, ProgressHandle handle) throws IOException {
+    public void apply(FileObject projectDir, ProjectProperties projectProperties, @NullAllowed ProgressHandle handle) throws IOException {
         assert !EventQueue.isDispatchThread();
         if (!isPrepared()) {
             // not correctly prepared, user has to know about it already
@@ -206,7 +208,7 @@ public class SiteZip implements SiteTemplateImplementation {
 
         private SiteZipPanel panel = new SiteZipPanel(this);
         private ChangeSupport sup = new ChangeSupport(this);
-        private String error = ""; //NOI18N
+        @NullAllowed private String error = ""; //NOI18N
 
         public void addChangeListener(ChangeListener listener) {
             sup.addChangeListener(listener);
@@ -245,10 +247,12 @@ public class SiteZip implements SiteTemplateImplementation {
             return true;
         }
 
+        @CheckForNull
         public String getErrorMessage() {
             return error;
         }
 
+        @CheckForNull
         public String getWarningMessage() {
             return null;
         }

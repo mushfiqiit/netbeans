@@ -25,6 +25,7 @@ import com.sun.jna.platform.win32.WinNT.HRESULT;
 import com.sun.jna.ptr.PointerByReference;
 import com.sun.jna.win32.StdCallLibrary;
 import com.sun.jna.win32.W32APIOptions;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 public interface Shlwapi extends StdCallLibrary {
     Shlwapi INSTANCE = Native.load("Shlwapi", Shlwapi.class, W32APIOptions.DEFAULT_OPTIONS);
@@ -194,5 +195,5 @@ public interface Shlwapi extends StdCallLibrary {
      * required size, in characters, of the buffer.</p>
      * @return
      */
-    HRESULT AssocQueryString(int flags, int str, String pszAssoc, String pszExtra, Pointer pszout, WinDef.DWORDByReference pcchOut);
+    HRESULT AssocQueryString(int flags, int str, String pszAssoc, @NullAllowed String pszExtra, @NullAllowed Pointer pszout, WinDef.DWORDByReference pcchOut);
 }

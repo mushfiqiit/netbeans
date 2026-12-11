@@ -76,6 +76,7 @@ import javax.lang.model.type.TypeVariable;
 import javax.lang.model.util.ElementFilter;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.TreeUtilities;
@@ -89,6 +90,7 @@ public final class CreateElementUtilities {
 
     private CreateElementUtilities() {}
 
+    @CheckForNull
     public static List<? extends TypeMirror> resolveType(Set<ElementKind> types, CompilationInfo info, TreePath currentPath, Tree unresolved, int offset, TypeMirror[] typeParameterBound, int[] numTypeParameters) {
         switch (currentPath.getLeaf().getKind()) {
             case METHOD:
@@ -241,6 +243,7 @@ public final class CreateElementUtilities {
         }
     }
     
+    @CheckForNull
     private static List<? extends TypeMirror> computeBinaryOperator(Set<ElementKind> types, CompilationInfo info, TreePath parent, Tree error, int offset) {
         BinaryTree bt = (BinaryTree) parent.getLeaf();
         TreePath typeToResolve = null;
@@ -272,6 +275,7 @@ public final class CreateElementUtilities {
         return null;
     }
     
+    @CheckForNull
     private static List<? extends TypeMirror> computeMethod(Set<ElementKind> types, CompilationInfo info, TreePath parent, TypeMirror[] typeParameterBound, Tree error, int offset) {
         //class or field:
         //check the error is in the body:
@@ -366,6 +370,7 @@ public final class CreateElementUtilities {
         return result[0];
     }
     
+    @CheckForNull
     private static List<? extends TypeMirror> computeMemberSelect(Set<ElementKind> types, CompilationInfo info, TreePath parent, Tree error, int offset) {
         //class or field:
         MemberSelectTree ms = (MemberSelectTree) parent.getLeaf();
@@ -387,6 +392,7 @@ public final class CreateElementUtilities {
      * @param iterable tested {@link TreePath}
      * @return generic type of an {@link Iterable} or {@link ArrayType} at a TreePath
      */
+    @CheckForNull
     public static TypeMirror getIterableGenericType(CompilationInfo info, TreePath iterable) {
         TypeElement iterableElement = info.getElements().getTypeElement("java.lang.Iterable"); //NOI18N
         if (iterableElement == null) {
@@ -423,6 +429,7 @@ public final class CreateElementUtilities {
         return JavaPluginUtils.resolveCapturedType(info, designedType);
     }
     
+    @CheckForNull
     private static List<? extends TypeMirror> computeAssignment(Set<ElementKind> types, CompilationInfo info, TreePath parent, Tree error, int offset) {
         AssignmentTree at = (AssignmentTree) parent.getLeaf();
         TypeMirror     type = null;
@@ -460,6 +467,7 @@ public final class CreateElementUtilities {
         return Collections.singletonList(type);
     }
     
+    @CheckForNull
     private static List<? extends TypeMirror> computeEnhancedForLoop(Set<ElementKind> types, CompilationInfo info, TreePath parent, Tree error, int offset) {
         EnhancedForLoopTree efl = (EnhancedForLoopTree) parent.getLeaf();
         
@@ -492,6 +500,7 @@ public final class CreateElementUtilities {
         return Collections.singletonList(info.getTypes().getDeclaredType(iterable, argument));
     }
     
+    @CheckForNull
     private static List<? extends TypeMirror> computeArrayAccess(Set<ElementKind> types, CompilationInfo info, TreePath parent, Tree error, int offset) {
         ArrayAccessTree aat = (ArrayAccessTree) parent.getLeaf();
         
@@ -536,6 +545,7 @@ public final class CreateElementUtilities {
         return null;
     }
     
+    @CheckForNull
     private static List<? extends TypeMirror> computeVariableDeclaration(Set<ElementKind> types, CompilationInfo info, TreePath parent, Tree error, int offset) {
         VariableTree vt = (VariableTree) parent.getLeaf();
         
@@ -565,6 +575,7 @@ public final class CreateElementUtilities {
         }
     }
     
+    @CheckForNull
     private static List<? extends TypeMirror> computeAssert(Set<ElementKind> types, CompilationInfo info, TreePath parent, Tree error, int offset) {
         AssertTree at = (AssertTree) parent.getLeaf();
         
@@ -584,6 +595,7 @@ public final class CreateElementUtilities {
         return null;
     }
     
+    @CheckForNull
     private static List<? extends TypeMirror> computeParenthesis(Set<ElementKind> types, CompilationInfo info, TreePath parent, Tree error, int offset) {
         ParenthesizedTree pt = (ParenthesizedTree) parent.getLeaf();
         
@@ -601,6 +613,7 @@ public final class CreateElementUtilities {
         return upperTypes;
     }
     
+    @CheckForNull
     private static List<? extends TypeMirror> computeConditionalExpression(Set<ElementKind> types, CompilationInfo info, TreePath parent, Tree error, int offset) {
         ConditionalExpressionTree cet = (ConditionalExpressionTree) parent.getLeaf();
         
@@ -623,6 +636,7 @@ public final class CreateElementUtilities {
         return null;
     }
     
+    @CheckForNull
     private static List<? extends TypeMirror> computePrimitiveType(Set<ElementKind> types, CompilationInfo info, Tree expression, Tree error, TypeKind kind) {
         if (expression == error) {
             types.add(ElementKind.PARAMETER);
@@ -635,6 +649,7 @@ public final class CreateElementUtilities {
         return null;
     }
     
+    @CheckForNull
     private static List<? extends TypeMirror> computeReferenceType(Set<ElementKind> types, CompilationInfo info, Tree expression, Tree error, String type) {
         if (expression == error) {
             types.add(ElementKind.PARAMETER);
@@ -647,6 +662,7 @@ public final class CreateElementUtilities {
         return null;
     }
     
+    @CheckForNull
     private static List<? extends TypeMirror> computeImport(Set<ElementKind> types, CompilationInfo info, TreePath parent, Tree error, int offset) {
         ImportTree tree = (ImportTree) parent.getLeaf();
 
@@ -662,6 +678,7 @@ public final class CreateElementUtilities {
         return null;
     }
 
+    @CheckForNull
     private static List<? extends TypeMirror> computeUnary(Set<ElementKind> types, CompilationInfo info, TreePath parent, Tree error, int offset) {
         UnaryTree tree = (UnaryTree) parent.getLeaf();
         
@@ -688,6 +705,7 @@ public final class CreateElementUtilities {
         return null;
     }
     
+    @CheckForNull
     private static List<? extends TypeMirror> computeReturn(Set<ElementKind> types, CompilationInfo info, TreePath parent, Tree error, int offset) {
         ReturnTree rt = (ReturnTree) parent.getLeaf();
         
@@ -714,6 +732,7 @@ public final class CreateElementUtilities {
         return null;
     }
     
+    @CheckForNull
     private static List<? extends TypeMirror> computeTypeParameter(Set<ElementKind> types, CompilationInfo info, TreePath parent, Tree error, int offset) {
         TypeParameterTree tpt = (TypeParameterTree) parent.getLeaf();
         
@@ -727,6 +746,7 @@ public final class CreateElementUtilities {
         return null;
     }
     
+    @CheckForNull
     private static List<? extends TypeMirror> computeParametrizedType(Set<ElementKind> types, CompilationInfo info, TreePath parent, Tree error, int offset, TypeMirror[] typeParameterBound, int[] numTypeParameters) {
         ParameterizedTypeTree ptt = (ParameterizedTypeTree) parent.getLeaf();
         
@@ -776,6 +796,7 @@ public final class CreateElementUtilities {
         return null;
     }
     
+    @CheckForNull
     private static List<? extends TypeMirror> computeClass(Set<ElementKind> types, CompilationInfo info, TreePath parent, Tree error, int offset) {
         ClassTree ct = (ClassTree) parent.getLeaf();
         
@@ -796,6 +817,7 @@ public final class CreateElementUtilities {
         return null;
     }
     
+    @CheckForNull
     private static List<? extends TypeMirror> computeNewArray(Set<ElementKind> types, CompilationInfo info, TreePath parent, Tree error, int offset) {
         NewArrayTree nat = (NewArrayTree) parent.getLeaf();
         
@@ -835,6 +857,7 @@ public final class CreateElementUtilities {
         return null;
     }
     
+    @CheckForNull
     private static List<? extends TypeMirror> computeMethodInvocation(Set<ElementKind> types, CompilationInfo info, TreePath parent, Tree error, int offset) {
         MethodInvocationTree nat = (MethodInvocationTree) parent.getLeaf();
         boolean errorInRealArguments = false;
@@ -1003,6 +1026,7 @@ public final class CreateElementUtilities {
         return result;
     }
     
+    @CheckForNull
     private static List<? extends TypeMirror> computeNewClass(Set<ElementKind> types, CompilationInfo info, TreePath parent, Tree error, int offset) {
         NewClassTree nct = (NewClassTree) parent.getLeaf();
         boolean errorInRealArguments = false;
@@ -1048,6 +1072,7 @@ public final class CreateElementUtilities {
     
     private static final Set<Kind> STOP_LOOKING_FOR_METHOD = EnumSet.of(Kind.METHOD, Kind.ANNOTATION_TYPE, Kind.CLASS, Kind.ENUM, Kind.INTERFACE, Kind.COMPILATION_UNIT);
             
+    @CheckForNull
     private static TreePath findMethod(TreePath tp) {
         while (!STOP_LOOKING_FOR_METHOD.contains(tp.getLeaf().getKind())) {
             tp = tp.getParentPath();

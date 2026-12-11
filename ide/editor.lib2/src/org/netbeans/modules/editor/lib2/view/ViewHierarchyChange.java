@@ -20,6 +20,8 @@ package org.netbeans.modules.editor.lib2.view;
 
 import java.util.logging.Level;
 import javax.swing.event.DocumentEvent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Info about change in view hierarchy as basis for ViewHierarchyEvent.
@@ -28,7 +30,7 @@ import javax.swing.event.DocumentEvent;
  */
 public final class ViewHierarchyChange {
     
-    DocumentEvent documentEvent;
+    @NullAllowed DocumentEvent documentEvent;
     
     int changeStartOffset;
     
@@ -94,6 +96,7 @@ public final class ViewHierarchyChange {
     }
 
     
+    @CheckForNull
     public DocumentEvent documentEvent() {
         return documentEvent;
     }

@@ -28,6 +28,7 @@ import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.debugger.registry.ContextAwareServiceHandler;
 import org.openide.util.Exceptions;
 import org.openide.util.Lookup;
@@ -56,7 +57,7 @@ public final class ContextAwareSupport {
      * @return The instance of the service with the given context.
      * @since 1.16
      */
-    public static Object createInstance(String service, ContextProvider context) {
+    public static Object createInstance(String service, @NullAllowed ContextProvider context) {
         try {
             ClassLoader cl = org.openide.util.Lookup.getDefault().lookup(ClassLoader.class);
             String method = null;

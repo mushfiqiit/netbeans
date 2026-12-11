@@ -20,6 +20,7 @@ package org.netbeans.modules.maven.options;
 
 import java.util.Map;
 import org.apache.maven.artifact.versioning.ComparableVersion;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.api.Constants;
 import org.netbeans.modules.maven.indexer.api.NBVersionInfo;
 import org.netbeans.modules.maven.indexer.api.RepositoryQueries;
@@ -87,7 +88,7 @@ public final class MavenVersionSettings {
     }
 
     // non blocking query, might not succeed if index not available
-    private static String queryLatestKnownArtifactVersion(String gid, String aid, String min) {
+    private static String queryLatestKnownArtifactVersion(String gid, String aid, @NullAllowed String min) {
         RepositoryQueries.Result<NBVersionInfo> query = RepositoryQueries.getVersionsResult(gid, aid, null);
         // TODO don't upgrade to maven 4 plugins for now - we should take the active mvn version into account for a proper fix
         boolean onlyMaven3 = Constants.GROUP_APACHE_PLUGINS.equals(gid);

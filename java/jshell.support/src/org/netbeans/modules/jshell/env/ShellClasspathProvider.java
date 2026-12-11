@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.jshell.env;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.classpath.JavaClassPathConstants;
 import org.netbeans.api.java.source.ClasspathInfo;
@@ -34,6 +35,7 @@ import org.openide.util.lookup.ServiceProvider;
 @ServiceProvider(service = ClassPathProvider.class, position=1200)
 public class ShellClasspathProvider implements ClassPathProvider {
 
+    @CheckForNull
     @Override
     public ClassPath findClassPath(FileObject file, String type) {
         JShellEnvironment jshe = ShellRegistry.get().getOwnerEnvironment(file);

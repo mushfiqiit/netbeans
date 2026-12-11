@@ -26,6 +26,8 @@ import java.util.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.event.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.openide.loaders.DataNodeUtils;
 import org.openide.filesystems.FileAttributeEvent;
 import org.openide.filesystems.FileChangeListener;
@@ -56,12 +58,12 @@ implements PropertyChangeListener, ChangeListener, FileChangeListener {
     /** file change listener */
     private FileChangeListener fcListener;
     /** change listener */
-    private ChangeListener changeListener;
+    @NullAllowed private ChangeListener changeListener;
     /** logging, if needed */
     @SuppressWarnings("NonConstantLogger")
     private final Logger err;
     /** last refresh task */
-    private volatile Collection<FolderChildrenPair> pairs;
+    @NullAllowed private volatile Collection<FolderChildrenPair> pairs;
     private volatile Task refTask = Task.EMPTY;
     private static final boolean DELAYED_CREATION_ENABLED;
     static {
@@ -147,8 +149,8 @@ implements PropertyChangeListener, ChangeListener, FileChangeListener {
     private void refreshChildren(RefreshMode operation) {
         class R implements Runnable {
             List<FolderChildrenPair> positioned = null;
-            RefreshMode op;
-            Task prevTask = null;
+            @NullAllowed RefreshMode op;
+            @NullAllowed Task prevTask = null;
             @Override
             public void run() {
                 if (prevTask != null) {
@@ -236,6 +238,7 @@ implements PropertyChangeListener, ChangeListener, FileChangeListener {
         return ret == null ? null : new Node[] { ret };
     }
     
+    @CheckForNull
     final Node createNode(FolderChildrenPair pair) {
         DataObject obj;
         long time = System.currentTimeMillis();
@@ -505,7 +508,7 @@ implements PropertyChangeListener, ChangeListener, FileChangeListener {
     private final class DelayedNode extends FilterNode implements Runnable {
         final FolderChildrenPair pair;
         /** @GuardedBy("this") */
-        private RequestProcessor.Task task;
+        @NullAllowed private RequestProcessor.Task task;
 
         public DelayedNode(FolderChildrenPair pair) {
             this(pair, new DelayedLkp(new InstanceContent()));
@@ -581,6 +584,7 @@ implements PropertyChangeListener, ChangeListener, FileChangeListener {
             }
         }
         
+        @CheckForNull
         public DataObject convert(DelayedNode obj) {
             final FolderChildrenPair pair = obj.pair;
             if (EventQueue.isDispatchThread()) {

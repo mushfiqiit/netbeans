@@ -23,6 +23,8 @@ import java.util.Collections;
 import java.util.Set;
 import java.util.prefs.Preferences;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.BaseDocument;
 import org.netbeans.modules.csl.api.Hint;
 import org.netbeans.modules.csl.api.HintSeverity;
@@ -35,7 +37,7 @@ import org.netbeans.modules.csl.api.RuleContext;
  */
 public abstract class HintRule implements CaretSensitiveRule, InvokableRule<Hint> {
     private int caretOffset = -1;
-    private OffsetRange lineBounds;
+    @NullAllowed private OffsetRange lineBounds;
 
     @Override
     public void setCaretOffset(int caretOffset) {
@@ -65,6 +67,7 @@ public abstract class HintRule implements CaretSensitiveRule, InvokableRule<Hint
         return true;
     }
 
+    @CheckForNull
     @Override
     public JComponent getCustomizer(Preferences node) {
         return null;

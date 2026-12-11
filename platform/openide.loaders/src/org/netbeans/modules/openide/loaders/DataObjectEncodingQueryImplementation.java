@@ -22,6 +22,7 @@ import java.nio.charset.Charset;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.spi.queries.FileEncodingQueryImplementation;
 import org.openide.filesystems.FileObject;
@@ -62,6 +63,7 @@ public class DataObjectEncodingQueryImplementation extends FileEncodingQueryImpl
      * - If map contains TRUE value for the given MimeType then get FEQ from the DataObject lookup.
      * - If map not contains given MimeType then add it to the map with value TRUE if FEQ is found in the DataObject lookup
      */
+    @CheckForNull
     @Override
     public Charset getEncoding(FileObject file) {
         assert file != null;

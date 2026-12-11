@@ -41,6 +41,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.Icon;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
@@ -108,15 +110,15 @@ public final class SourcesHelper {
     private class SourceRoot extends Root {
 
         private final String displayName;
-        private final Icon icon;
-        private final Icon openedIcon;
-        private final String includes;
-        private final String excludes;
-        private final String hint;
+        @NullAllowed private final Icon icon;
+        @NullAllowed private final Icon openedIcon;
+        @NullAllowed private final String includes;
+        @NullAllowed private final String excludes;
+        @NullAllowed private final String hint;
         private boolean removed;    // just for sanity checking
-        private final String[] projectParts;
+        @NullAllowed private final String[] projectParts;
         
-        public SourceRoot(String location, String includes, String excludes, String hint, String displayName, Icon icon, Icon openedIcon, String[] parts) {
+        public SourceRoot(String location, @NullAllowed String includes, @NullAllowed String excludes, @NullAllowed String hint, String displayName, @NullAllowed Icon icon, @NullAllowed Icon openedIcon, @NullAllowed String[] parts) {
             super(location);
             this.displayName = displayName;
             this.icon = icon;
@@ -133,6 +135,7 @@ public final class SourcesHelper {
             return new Group(loc);
         }
 
+        @CheckForNull
         public String getHint() {
             return hint;
         }
@@ -169,6 +172,7 @@ public final class SourcesHelper {
                 return displayName;
             }
 
+            @CheckForNull
             public Icon getIcon(boolean opened) {
                 return opened ? icon : openedIcon;
             }
@@ -237,7 +241,8 @@ public final class SourcesHelper {
 
         }
 
-        private String evalForMatcher(String raw) {
+        @CheckForNull
+        private String evalForMatcher(@NullAllowed String raw) {
             if (raw == null) {
                 return null;
             }
@@ -252,7 +257,7 @@ public final class SourcesHelper {
             return patterns;
         }
 
-        private PathMatcher matcher;
+        @NullAllowed private PathMatcher matcher;
         private PathMatcher computeIncludeExcludePatterns() {
             synchronized (this) {
                 if (matcher != null) {
@@ -296,7 +301,7 @@ public final class SourcesHelper {
     
     private final class TypedSourceRoot extends SourceRoot {
         private final String type;
-        public TypedSourceRoot(String type, String hint, String location, String includes, String excludes, String displayName, Icon icon, Icon openedIcon, String[] parts) {
+        public TypedSourceRoot(String type, @NullAllowed String hint, String location, @NullAllowed String includes, @NullAllowed String excludes, String displayName, @NullAllowed Icon icon, @NullAllowed Icon openedIcon, @NullAllowed String[] parts) {
             super(location, includes, excludes, hint, displayName, icon, openedIcon, parts);
             this.type = type;
         }
@@ -306,7 +311,7 @@ public final class SourcesHelper {
     }
     
     private final AntProjectHelper aph;
-    private final Project project;
+    @NullAllowed private final Project project;
     private final PropertyEvaluator evaluator;
     private final List<SourceRoot> principalSourceRoots = new ArrayList<SourceRoot>();
     private final List<Root> nonSourceRoots = new ArrayList<Root>();
@@ -320,8 +325,8 @@ public final class SourcesHelper {
      * roots might have changed. Hold the actual files (not e.g. URLs); see
      * {@link #registerExternalRoots} for the reason why.
      */
-    private Set<FileObject> lastRegisteredRoots;
-    private PropertyChangeListener propChangeL;
+    @NullAllowed private Set<FileObject> lastRegisteredRoots;
+    @NullAllowed private PropertyChangeListener propChangeL;
     
     /**
      * Create the helper object, initially configured to recognize only sources
@@ -371,13 +376,13 @@ public final class SourcesHelper {
     public final class SourceRootConfig {
         private String location;
         private String displayName;
-        private Icon icon;
-        private Icon openedIcon;
-        private String includes;
-        private String excludes;
-        private String type;
-        private String hint;
-        private String[] parts;
+        @NullAllowed private Icon icon;
+        @NullAllowed private Icon openedIcon;
+        @NullAllowed private String includes;
+        @NullAllowed private String excludes;
+        @NullAllowed private String type;
+        @NullAllowed private String hint;
+        @NullAllowed private String[] parts;
 
         private SourceRootConfig(String location) {
             this.location = location;
@@ -465,7 +470,7 @@ public final class SourcesHelper {
          * @param value
          * @return <code>this</code>
          */
-        public SourceRootConfig icon(Icon value) {
+        public SourceRootConfig icon(@NullAllowed Icon value) {
             icon = value;
             return this;
         }
@@ -598,7 +603,7 @@ public final class SourcesHelper {
      * @deprecated Use {@link #sourceRoot(String location)} and {@link SourceRootConfig} instead.
      */
     @Deprecated
-    public void addPrincipalSourceRoot(String location, String includes, String excludes, String displayName, Icon icon, Icon openedIcon) throws IllegalStateException {
+    public void addPrincipalSourceRoot(String location, @NullAllowed String includes, @NullAllowed String excludes, String displayName, @NullAllowed Icon icon, Icon openedIcon) throws IllegalStateException {
         SourceRootConfig cfg = sourceRoot(location).displayName(displayName).icon(icon).openedIcon(openedIcon);
         if (includes != null)
             cfg.includes(includes);
@@ -694,7 +699,7 @@ public final class SourcesHelper {
      * @deprecated Use {@link #sourceRoot(String location)} and {@link SourceRootConfig} instead.
      */
     @Deprecated
-    public void addTypedSourceRoot(String location, String includes, String excludes, String type, String displayName, Icon icon, Icon openedIcon) throws IllegalStateException {
+    public void addTypedSourceRoot(String location, @NullAllowed String includes, @NullAllowed String excludes, String type, String displayName, @NullAllowed Icon icon, Icon openedIcon) throws IllegalStateException {
         SourceRootConfig cfg = sourceRoot(location).type(type).displayName(displayName).icon(icon).openedIcon(openedIcon);
         if (includes != null)
             cfg.includes(includes);
@@ -1108,10 +1113,10 @@ public final class SourcesHelper {
     }
     
     private static final class Key implements Function<SourceRoot, Integer> {
-        private SourceRoot  root;
+        @NullAllowed private SourceRoot  root;
         private String[]    parts;
         
-        public Key(SourceRoot root, String[] parts) {
+        public Key(@NullAllowed SourceRoot root, String[] parts) {
             this.root = root;
             this.parts = parts;
         }
@@ -1144,16 +1149,17 @@ public final class SourcesHelper {
     }
     
     private class SourceGroupModifierImpl implements SourceGroupModifierImplementation, SourceGroupRelativeModifierImplementation {
-        private final Function<SourceRoot, Integer>  similarity;
+        @NullAllowed private final Function<SourceRoot, Integer>  similarity;
 
         public SourceGroupModifierImpl() {
             this(null);
         }
         
-        public SourceGroupModifierImpl(Function<SourceRoot, Integer> similarity) {
+        public SourceGroupModifierImpl(@NullAllowed Function<SourceRoot, Integer> similarity) {
             this.similarity = similarity;
         }
         
+        @CheckForNull
         public SourceGroup createSourceGroup(String type, String hint) {
             SourceRoot root = findRoot(type, hint, similarity);
             if (root == null)
@@ -1185,7 +1191,8 @@ public final class SourcesHelper {
             return findRoot(type, hint, similarity) != null;
         }
         
-        private SourceRoot findRoot(String type, String hint, Function<SourceRoot, Integer> similarity) {
+        @CheckForNull
+        private SourceRoot findRoot(String type, String hint, @NullAllowed Function<SourceRoot, Integer> similarity) {
             int maxSimilarity = -1;
             SourceRoot candidate = null;
             
@@ -1225,7 +1232,7 @@ public final class SourcesHelper {
             return candidate;
         }
 
-        public SourceGroupModifierImplementation relativeTo(SourceGroup existingGroup, String... projectPart) {
+        public SourceGroupModifierImplementation relativeTo(@NullAllowed SourceGroup existingGroup, String... projectPart) {
             SourceRoot origin = null;
             if (existingGroup != null) {
                 FileObject fo = existingGroup.getRootFolder();

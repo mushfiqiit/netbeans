@@ -20,6 +20,7 @@
 package org.netbeans.modules.php.editor.parser;
 
 import java.util.ArrayList;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.editor.CodeUtils;
 import org.netbeans.modules.php.editor.model.impl.Type;
 import org.netbeans.modules.php.editor.parser.astnodes.PHPDocNode;
@@ -44,6 +45,7 @@ public class PHPVarCommentParser {
 
     private static final String PHPDOCTAG = "@" + PHPDocTag.Type.VAR.name().toLowerCase(); //NOI18N
 
+    @CheckForNull
     PHPVarComment parse(final int startOffset, final int endOffset, final String comment) {
         boolean isPHPDoc = comment.startsWith("/**"); // NOI18N
         int variableIndex = isPHPDoc ? 2 : 1;

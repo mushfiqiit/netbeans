@@ -55,6 +55,8 @@ import javax.lang.model.type.DeclaredType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.Elements;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.source.builder.ASTService;
 import org.netbeans.modules.java.source.builder.QualIdentTree;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
@@ -101,7 +103,7 @@ public class ElementOverlay {
     private final Map<String, Set<Modifier>> classes = new HashMap<String, Set<Modifier>>();
     private final Map<String, Element> elementCache = new HashMap<String, Element>();
 
-    public List<Element> getEnclosedElements(ASTService ast, Elements elements, String parent, ModuleElement modle) {
+    public List<Element> getEnclosedElements(ASTService ast, Elements elements, String parent, @NullAllowed ModuleElement modle) {
         List<Element> result = new LinkedList<Element>();
         List<String> enclosed = class2Enclosed.get(parent);
 
@@ -136,7 +138,8 @@ public class ElementOverlay {
         return result;
     }
 
-    private Element createElement(ASTService ast, Elements elements, String name, Element original, ModuleElement modle) {
+    @CheckForNull
+    private Element createElement(ASTService ast, Elements elements, String name, @NullAllowed Element original, @NullAllowed ModuleElement modle) {
         Element el = elementCache.get(name);
 
         if (el == null) {
@@ -179,15 +182,18 @@ public class ElementOverlay {
         return e;
     }
 
+    @CheckForNull
     public Element resolve(ASTService ast, Elements elements, String what) {
         return resolve(ast, elements, what, null);
     }
     
-    public Element resolve(ASTService ast, Elements elements, String what, ModuleElement modle) {
+    @CheckForNull
+    public Element resolve(ASTService ast, Elements elements, String what, @NullAllowed ModuleElement modle) {
         return resolve(ast, elements, what, null, modle);
     }
 
-    public Element resolve(ASTService ast, Elements elements, String what, Element original, ModuleElement modle) {
+    @CheckForNull
+    public Element resolve(ASTService ast, Elements elements, String what, @NullAllowed Element original, @NullAllowed ModuleElement modle) {
         Element result = original;
         
         if (classes.containsKey(what)) {
@@ -211,7 +217,7 @@ public class ElementOverlay {
         return result;
     }
 
-    public void registerClass(String parent, String clazz, ClassTree tree, boolean modified) {
+    public void registerClass(@NullAllowed String parent, @NullAllowed String clazz, ClassTree tree, boolean modified) {
         if (clazz == null) return;
         
         Element myself = ASTService.getElementImpl(tree);
@@ -291,7 +297,7 @@ public class ElementOverlay {
         return superFQNs;
     }
 
-    public void registerPackage(String currentPackage) {
+    public void registerPackage(@NullAllowed String currentPackage) {
         packages.add(currentPackage);
     }
 
@@ -317,6 +323,7 @@ public class ElementOverlay {
         return result;
     }
 
+    @CheckForNull
     private String fqnFor(Tree t) {
         Element el = ASTService.getElementImpl(t);
 
@@ -352,7 +359,8 @@ public class ElementOverlay {
         }
     }
 
-    public Element wrap(ASTService ast, Elements elements, Element original) {
+    @CheckForNull
+    public Element wrap(ASTService ast, Elements elements, @NullAllowed Element original) {
         if (original == null) return null;
 
         if (original.getKind().isClass() || original.getKind().isInterface()) {
@@ -389,7 +397,7 @@ public class ElementOverlay {
                this.packages.size();
     }
 
-    public Collection<? extends Element> getAllVisibleThrough(ASTService ast, Elements elements, String what, ClassTree tree, Element currentPackage, ModuleElement modle) {
+    public Collection<? extends Element> getAllVisibleThrough(ASTService ast, Elements elements, @NullAllowed String what, ClassTree tree, @NullAllowed Element currentPackage, ModuleElement modle) {
         Collection<Element> result = new ArrayList<Element>();
         Element current = what != null ? resolve(ast, elements, what, modle) : null;
 
@@ -414,7 +422,7 @@ public class ElementOverlay {
         return result;
     }
 
-    private Collection<? extends Element> getAllMembers(ASTService ast, Elements elements, Element el, Element currentPackage, boolean inherited) {
+    private Collection<? extends Element> getAllMembers(ASTService ast, Elements elements, Element el, @NullAllowed Element currentPackage, boolean inherited) {
         List<Element> result = new ArrayList<Element>();
 
         el.getEnclosedElements()
@@ -435,6 +443,7 @@ public class ElementOverlay {
         return result;
     }
 
+    @CheckForNull
     private Element resolvedPackageOf(ASTService ast, Elements elements, Element el) {
         ModuleElement modle = moduleOf(elements, el);
         PackageElement pack = packageOf(el);
@@ -442,6 +451,7 @@ public class ElementOverlay {
         return resolve(ast, elements, pack.getQualifiedName().toString(), modle);
     }
 
+    @CheckForNull
     public PackageElement unnamedPackage(ASTService ast, Elements elements, ModuleElement modle) {
         return (PackageElement) resolve(ast, elements, "", modle);
     }
@@ -452,6 +462,7 @@ public class ElementOverlay {
         return (PackageElement) el;
     }
 
+    @CheckForNull
     public ModuleElement moduleOf(Elements elements, Element el) {
         if (el instanceof TypeElementWrapper)
             return moduleOf(elements, ((TypeElementWrapper) el).delegateTo);
@@ -473,11 +484,11 @@ public class ElementOverlay {
         private final Name simpleName;
         private final Name fqn;
         private final String fqnString;
-        private final Element parent;
+        @NullAllowed private final Element parent;
         private final Set<Modifier> mods;
-        private final ModuleElement modle;
+        @NullAllowed private final ModuleElement modle;
 
-        public FakeTypeElement(ASTService ast, Elements elements, Name simpleName, Name fqn, String fqnString, Element parent, Set<Modifier> mods, ModuleElement modle) {
+        public FakeTypeElement(ASTService ast, Elements elements, Name simpleName, Name fqn, String fqnString, @NullAllowed Element parent, Set<Modifier> mods, @NullAllowed ModuleElement modle) {
             this.ast = ast;
             this.elements = elements;
             this.simpleName = simpleName;
@@ -553,6 +564,7 @@ public class ElementOverlay {
             return simpleName;
         }
 
+        @CheckForNull
         @Override
         public Element getEnclosingElement() {
             return parent;
@@ -642,6 +654,7 @@ public class ElementOverlay {
             return delegateTo.getSimpleName();
         }
 
+        @CheckForNull
         @Override
         public Element getEnclosingElement() {
             return ElementOverlay.this.resolve(ast, elements, ((QualifiedNameable/*XXX*/) delegateTo.getEnclosingElement()).getQualifiedName().toString(), moduleOf(elements, delegateTo));
@@ -661,9 +674,9 @@ public class ElementOverlay {
         private final Name fqn;
         private final String fqnString;
         private final Name simpleName;
-        private final ModuleElement modle;
+        @NullAllowed private final ModuleElement modle;
 
-        public FakePackageElement(ASTService ast, Elements elements, Name fqn, String fqnString, Name simpleName, ModuleElement modle) {
+        public FakePackageElement(ASTService ast, Elements elements, Name fqn, String fqnString, Name simpleName, @NullAllowed ModuleElement modle) {
             this.ast = ast;
             this.elements = elements;
             this.fqn = fqn;
@@ -792,6 +805,7 @@ public class ElementOverlay {
             return delegateTo.getSimpleName();
         }
 
+        @CheckForNull
         @Override
         public Element getEnclosingElement() {
             return null;
@@ -842,12 +856,13 @@ public class ElementOverlay {
                 fqn.delete(dot, fqn.length());
             }
         }
+        @CheckForNull
         public String getFQN() {
             if (anonymousCounter > 0) return null;
             return fqn.toString();
         }
 
-        public void setPackageNameTree(ExpressionTree packageNameTree) {
+        public void setPackageNameTree(@NullAllowed ExpressionTree packageNameTree) {
             fqn.delete(0, fqn.length());
             if (packageNameTree != null) {
                 fqn.append(packageNameTree.toString()); //XXX: should not use toString
@@ -861,16 +876,20 @@ public class ElementOverlay {
     public static class RunFirstFactory implements RefactoringPluginFactory {
         @Override public RefactoringPlugin createInstance(AbstractRefactoring refactoring) {
             return new RefactoringPlugin() {
+                @CheckForNull
                 @Override public Problem preCheck() { return null; }
+                @CheckForNull
                 @Override
                 public Problem checkParameters() { return null; }
 
+                @CheckForNull
                 @Override
                 public Problem fastCheckParameters() { return null; }
 
                 @Override
                 public void cancelRequest() { endTransaction(); }
 
+                @CheckForNull
                 @Override
                 public Problem prepare(RefactoringElementsBag refactoringElements) {
                     beginTransaction();
@@ -884,16 +903,20 @@ public class ElementOverlay {
     public static class RunLastFactory implements RefactoringPluginFactory {
         @Override public RefactoringPlugin createInstance(AbstractRefactoring refactoring) {
             return new RefactoringPlugin() {
+                @CheckForNull
                 @Override public Problem preCheck() { return null; }
+                @CheckForNull
                 @Override
                 public Problem checkParameters() { return null; }
 
+                @CheckForNull
                 @Override
                 public Problem fastCheckParameters() { return null; }
 
                 @Override
                 public void cancelRequest() { endTransaction(); }
 
+                @CheckForNull
                 @Override
                 public Problem prepare(RefactoringElementsBag refactoringElements) {
                     endTransaction();

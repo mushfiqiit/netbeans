@@ -27,6 +27,8 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.LogRecord;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.project.FileOwnerQuery;
@@ -60,6 +62,7 @@ public class PersistenceUtils {
     private static final Logger USG_LOGGER = Logger.getLogger("org.netbeans.ui.metrics.j2ee.persistence"); // NOI18N
     private static final Logger LOG = Logger.getLogger(PersistenceUtils.class.getName());
 
+    @CheckForNull
     public static EntityMappings getEntityMappings(FileObject documentFO) {
         Project project = FileOwnerQuery.getOwner(documentFO);
         if (project == null) {
@@ -187,7 +190,7 @@ public class PersistenceUtils {
      * @throws NullPointerException if <code>project</code> was null.
      * @since 1.55
      */
-    public static PersistenceScope[] getPersistenceScopes(Project project, FileObject fo) {
+    public static PersistenceScope[] getPersistenceScopes(Project project, @NullAllowed FileObject fo) {
         if (project == null) {
             throw new NullPointerException("The project parameter cannot be null"); // NOI18N
         }
@@ -205,6 +208,7 @@ public class PersistenceUtils {
      * @param project
      * @return
      */
+    @CheckForNull
     public static String getJPAVersion(Project target)
     {
         String version=null;
@@ -231,6 +235,7 @@ public class PersistenceUtils {
         return version;
     }
 
+    @CheckForNull
     public static String getJPAVersion(Library lib) {
         List<URL> roots=lib.getContent("classpath");
         ClassPath cp = ClassPathSupport.createClassPath(roots.toArray(new URL[0]));
@@ -260,7 +265,7 @@ public class PersistenceUtils {
      * @param message message key
      * @param params message parameters, may be <code>null</code>
      */
-    public static void logUsage(Class srcClass, String message, Object[] params) {
+    public static void logUsage(Class srcClass, String message, @NullAllowed Object[] params) {
         Parameters.notNull("message", message);
 
         LogRecord logRecord = new LogRecord(Level.INFO, message);

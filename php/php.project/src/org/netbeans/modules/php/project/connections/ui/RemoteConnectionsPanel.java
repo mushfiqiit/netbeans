@@ -46,6 +46,8 @@ import javax.swing.event.DocumentListener;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.plaf.UIResource;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.options.OptionsDisplayer;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.modules.php.api.util.StringUtils;
@@ -121,7 +123,7 @@ public final class RemoteConnectionsPanel extends JPanel implements ChangeListen
         configListModel.setElements(configurations);
     }
 
-    public boolean open(final RemoteConfiguration remoteConfiguration) {
+    public boolean open(@NullAllowed final RemoteConfiguration remoteConfiguration) {
         testConnectionTask = RP.create(new Runnable() {
             @Override
             public void run() {
@@ -333,7 +335,7 @@ public final class RemoteConnectionsPanel extends JPanel implements ChangeListen
         configurationPanelHolder.repaint();
     }
 
-    private void setConfigurationName(String name) {
+    private void setConfigurationName(@NullAllowed String name) {
         nameTextField.setText(name);
         nameTextField.setEditable(name != null);
     }
@@ -383,17 +385,19 @@ public final class RemoteConnectionsPanel extends JPanel implements ChangeListen
         setWarning(null);
     }
 
+    @CheckForNull
     private String getError() {
         assert EventQueue.isDispatchThread();
         return configurationPanel.getError();
     }
 
+    @CheckForNull
     private String getWarning() {
         assert EventQueue.isDispatchThread();
         return configurationPanel.getWarning();
     }
 
-    private void setError(String msg) {
+    private void setError(@NullAllowed String msg) {
         assert descriptor != null;
         assert notificationLineSupport != null;
 
@@ -663,7 +667,7 @@ public final class RemoteConnectionsPanel extends JPanel implements ChangeListen
     }
 
     @Override
-    public void stateChanged(ChangeEvent e) {
+    public void stateChanged(@NullAllowed ChangeEvent e) {
         Configuration cfg = getSelectedConfiguration();
         if (cfg != null) {
             // no config selected
@@ -786,6 +790,7 @@ public final class RemoteConnectionsPanel extends JPanel implements ChangeListen
             }
         }
 
+        @CheckForNull
         public Configuration getElement(String configName) {
             assert configName != null;
             for (Configuration configuration : data) {
@@ -818,11 +823,13 @@ public final class RemoteConnectionsPanel extends JPanel implements ChangeListen
             return true;
         }
 
+        @CheckForNull
         @Override
         public String getError() {
             return null;
         }
 
+        @CheckForNull
         @Override
         public String getWarning() {
             return null;

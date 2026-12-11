@@ -25,6 +25,8 @@ import java.util.HashSet;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.spi.BrandingSupport;
 import org.netbeans.modules.apisupport.project.universe.ModuleEntry;
 import org.netbeans.modules.apisupport.project.universe.ModuleList;
@@ -34,7 +36,7 @@ import org.netbeans.spi.project.support.ant.PropertyUtils;
 class SuiteBrandingSupport extends BrandingSupport {
 
     private final SuiteProject project;
-    private NbPlatform platform;
+    @NullAllowed private NbPlatform platform;
 
     SuiteBrandingSupport(SuiteProject project, String brandingPath, Locale locale) throws IOException {
         super(project, brandingPath);
@@ -46,6 +48,7 @@ class SuiteBrandingSupport extends BrandingSupport {
         return project.getPlatform(true);
     }
 
+    @CheckForNull
     @Override protected BrandableModule findBrandableModule(String moduleCodeNameBase) {
         NbPlatform p = getActivePlatform();
         if (p == null) {
@@ -68,6 +71,7 @@ class SuiteBrandingSupport extends BrandingSupport {
         return jars;
     }
 
+    @CheckForNull
     @Override protected Set<BrandableModule> loadModules() {
         NbPlatform newPlatform = getActivePlatform();
         if (newPlatform == null) {

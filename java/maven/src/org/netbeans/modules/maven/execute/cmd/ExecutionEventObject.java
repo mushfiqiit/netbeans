@@ -26,6 +26,7 @@ import org.apache.maven.execution.ExecutionEvent;
 import org.json.simple.JSONObject;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.windows.FoldHandle;
 import org.openide.windows.IOFolding;
 import org.openide.windows.IOPosition;
@@ -89,13 +90,13 @@ public class ExecutionEventObject {
 
     public static class Tree {
         private final ExecutionEventObject startEvent;
-        private ExecutionEventObject endEvent;
+        @NullAllowed private ExecutionEventObject endEvent;
         private ExecutionEventObject.Tree parentNode;
         private final List<ExecutionEventObject.Tree> childrenNodes = new ArrayList<ExecutionEventObject.Tree>();
-        private IOPosition.Position startOffset;
-        private IOPosition.Position endOffset;
-        private FoldHandle foldHandle;
-        private FoldHandle innerOutputFoldHandle;
+        @NullAllowed private IOPosition.Position startOffset;
+        @NullAllowed private IOPosition.Position endOffset;
+        @NullAllowed private FoldHandle foldHandle;
+        @NullAllowed private FoldHandle innerOutputFoldHandle;
 
         public Tree(ExecutionEventObject current, ExecutionEventObject.Tree parent) {
             this.startEvent = current;

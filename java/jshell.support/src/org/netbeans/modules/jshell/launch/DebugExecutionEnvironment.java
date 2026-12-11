@@ -32,6 +32,8 @@ import java.io.ObjectInput;
 import java.io.ObjectOutput;
 import java.io.OutputStream;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.nbjshell.LaunchJDIAgent;
 import org.netbeans.lib.nbjshell.NbExecutionControl;
 import org.netbeans.lib.nbjshell.RemoteJShellService;
@@ -51,13 +53,14 @@ public class DebugExecutionEnvironment extends LaunchJDIAgent implements RemoteJ
     private boolean closed;
     final ShellAgent agent;
 
-    public DebugExecutionEnvironment(ShellAgent agent, ObjectOutput out, ObjectInput in, VirtualMachine vm, JShellConnection c) {
+    public DebugExecutionEnvironment(ShellAgent agent, ObjectOutput out, ObjectInput in, @NullAllowed VirtualMachine vm, JShellConnection c) {
         super(out, in, vm);
         this.agent = agent;
         ShellLaunchManager.getInstance().addLaunchListener(this);
         this.shellConnection = c;
     }
 
+    @CheckForNull
     @Override
     public String getTargetSpec() {
         return null;
@@ -166,6 +169,7 @@ public class DebugExecutionEnvironment extends LaunchJDIAgent implements RemoteJ
         requestShutdown();
     }
 
+    @CheckForNull
     protected ObjectReference getAgentObjectReference() {
         return shellConnection.getAgentHandle();
     }

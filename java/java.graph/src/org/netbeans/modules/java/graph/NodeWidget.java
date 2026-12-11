@@ -30,6 +30,7 @@ import javax.swing.Icon;
 import javax.swing.Timer;
 import javax.swing.UIManager;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.api.visual.action.ActionFactory;
 import org.netbeans.api.visual.action.SelectProvider;
@@ -101,14 +102,14 @@ class NodeWidget<I extends GraphNodeImplementation> extends Widget implements Ac
     private Color origForeground;
 
     private String tooltipText;
-    private final WidgetAction fixConflictAction;
+    @NullAllowed private final WidgetAction fixConflictAction;
     private final WidgetAction sceneHoverActionAction; 
     
     // for use from FruchtermanReingoldLayout
     public double locX, locY, dispX, dispY; 
     private boolean fixed; 
     
-    NodeWidget(@NonNull DependencyGraphScene scene, GraphNode<I> node, final Action fixConflictAction, final WidgetAction sceneHoverActionAction) {        
+    NodeWidget(@NonNull DependencyGraphScene scene, GraphNode<I> node, @NullAllowed final Action fixConflictAction, final WidgetAction sceneHoverActionAction) {        
         super(scene);
         Parameters.notNull("node", node);
         if(fixConflictAction != null) {
@@ -204,7 +205,7 @@ class NodeWidget<I extends GraphNodeImplementation> extends Widget implements Ac
         return (DependencyGraphScene)getScene();
     }
 
-    public void highlightText(String searchTerm) {
+    public void highlightText(@NullAllowed String searchTerm) {
         if (searchTerm != null && node.getName().contains(searchTerm)) {
             isHighlighted = true;
             nodeW.setOpaque(true);
@@ -294,7 +295,7 @@ class NodeWidget<I extends GraphNodeImplementation> extends Widget implements Ac
     }
 
     @Messages("ACT_FixVersionConflict=Fix Version Conflict...")
-    private void initContent (DependencyGraphScene scene, GraphNodeImplementation impl, Icon icon) {
+    private void initContent (DependencyGraphScene scene, GraphNodeImplementation impl, @NullAllowed Icon icon) {
         contentW = new LevelOfDetailsWidget(scene, 0.05, 0.1, Double.MAX_VALUE, Double.MAX_VALUE);
         contentW.setBorder(BorderFactory.createLineBorder(10));
         contentW.setLayout(LayoutFactory.createVerticalFlowLayout(LayoutFactory.SerialAlignment.JUSTIFY, 1));

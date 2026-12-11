@@ -34,6 +34,8 @@ import javax.swing.event.ChangeListener;
 import org.apache.maven.artifact.versioning.DefaultArtifactVersion;
 import org.codehaus.plexus.component.configurator.expression.ExpressionEvaluator;
 import org.codehaus.plexus.util.xml.Xpp3Dom;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.queries.SourceLevelQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.maven.NbMavenProjectImpl;
@@ -80,6 +82,7 @@ public class MavenSourceLevelImpl implements SourceLevelQueryImplementation2 {
         project = proj;
     }
     
+    @CheckForNull
     private String getSourceLevelString(FileObject javaFile) {
         File file = FileUtil.toFile(javaFile);
         if (file == null) {
@@ -230,6 +233,7 @@ public class MavenSourceLevelImpl implements SourceLevelQueryImplementation2 {
     
     private static class ConfigBuilder implements PluginPropertyUtils.ConfigurationBuilder<String> {
 
+        @CheckForNull
         @Override
         public String build(Xpp3Dom configRoot, ExpressionEvaluator eval) {
             if (configRoot != null) {
@@ -251,8 +255,8 @@ public class MavenSourceLevelImpl implements SourceLevelQueryImplementation2 {
         private final FileObject javaFile;
         private final ChangeSupport cs = new ChangeSupport(this);
         private final PropertyChangeListener pcl = WeakListeners.propertyChange(this, project.getLookup().lookup(NbMavenProject.class));
-        private String cachedLevel = null;
-        private SourceLevelQuery.Profile cachedProfile;
+        @NullAllowed private String cachedLevel = null;
+        @NullAllowed private SourceLevelQuery.Profile cachedProfile;
         private final Object CACHE_LOCK = new Object();
         
         ResultImpl(FileObject javaFile) {
@@ -260,6 +264,7 @@ public class MavenSourceLevelImpl implements SourceLevelQueryImplementation2 {
             project.getLookup().lookup(NbMavenProject.class).addPropertyChangeListener(pcl);
         }
 
+        @CheckForNull
         @Override public String getSourceLevel() {
             synchronized (CACHE_LOCK) {
                 if (cachedLevel == null) {

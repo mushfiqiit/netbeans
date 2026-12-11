@@ -19,6 +19,8 @@
 
 package org.openide.awt;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.openide.loaders.AWTTask;
 import java.awt.Component;
 import java.awt.EventQueue;
@@ -122,7 +124,7 @@ public class MenuBar extends JMenuBar implements Externalizable {
      * @param folder The folder from which to create the content of the menubar.
      * If the parameter is null, default menu folder is obtained.
      */
-    public MenuBar(DataFolder folder) {
+    public MenuBar(@NullAllowed DataFolder folder) {
         this();
         DataFolder theFolder = folder;
         if (theFolder == null) {
@@ -276,8 +278,8 @@ public class MenuBar extends JMenuBar implements Externalizable {
      */
     private final class MenuBarFolder extends FolderInstance {
         /** List of the components this FolderInstance manages. */
-        private ArrayList<Component> managed;
-        private List<Object> instances;
+        @NullAllowed private ArrayList<Component> managed;
+        @NullAllowed private List<Object> instances;
 
         /** Creates a new menubar folder on the specified <code>DataFolder</code>.
          * @param folder a <code>DataFolder</code> to work with
@@ -302,7 +304,7 @@ public class MenuBar extends JMenuBar implements Externalizable {
         }
 
         /** Adds the component to the MenuBar after the last added one */
-        private void addComponent (Component c) {
+        private void addComponent (@NullAllowed Component c) {
             if (c == null) {
                 c = createNoComponent();
             }
@@ -312,7 +314,7 @@ public class MenuBar extends JMenuBar implements Externalizable {
             }
         }
 
-        private void addComponent (Component c, int index) {
+        private void addComponent (@NullAllowed Component c, int index) {
             if (c == null) {
                 c = createNoComponent();
             }
@@ -365,6 +367,7 @@ public class MenuBar extends JMenuBar implements Externalizable {
          * @param cookie the instance cookie to test
          * @return true if the cookie is accepted.
          */
+        @CheckForNull
         protected @Override InstanceCookie acceptCookie(InstanceCookie cookie)
                 throws IOException, ClassNotFoundException {
             Class cls = cookie.instanceClass();
@@ -452,6 +455,7 @@ public class MenuBar extends JMenuBar implements Externalizable {
             return mb;
         }
 
+        @CheckForNull
         private Component convertToComponent(final Object obj) {
             Component retVal = null;
             if (obj instanceof Component) {
@@ -793,6 +797,7 @@ public class MenuBar extends JMenuBar implements Externalizable {
              * @param cookie an <code>InstanceCookie</code> to test
              * @return true if the cookie can provide accepted instances
              */
+    	    @CheckForNull
     	    protected @Override InstanceCookie acceptCookie(InstanceCookie cookie)
     	    throws IOException, ClassNotFoundException {
 		// [pnejedly] Don't try to optimize this by InstanceCookie.Of

@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import javax.swing.text.JTextComponent;
 import javax.swing.KeyStroke;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
 * Extension of JTextComponent.KeyBinding to hold several successive keystrokes.
@@ -53,7 +54,7 @@ public class MultiKeyBinding extends JTextComponent.KeyBinding
     * @param actionName action that will be invoked. Action is resolved
     *    from name by calling kit.getActions() after the kit is constructed
     */
-    public MultiKeyBinding(KeyStroke[] keys, String actionName) {
+    public MultiKeyBinding(KeyStroke[] keys, @NullAllowed String actionName) {
         super(null, actionName);
         this.keys = keys;
     }

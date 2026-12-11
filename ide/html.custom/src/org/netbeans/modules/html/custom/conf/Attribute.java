@@ -18,23 +18,28 @@
  */
 package org.netbeans.modules.html.custom.conf;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  *
  * @author marek
  */
 public class Attribute extends Element {
 
-    private final String type;
+    @NullAllowed private final String type;
 
     public Attribute(String name) {
         this(name, null, null, null, null, null, false);
     }
 
-    public Attribute(String name, String type, String description, String documentation, String documentationURL, Tag parent, boolean required, String... contexts) {
+    public Attribute(String name, @NullAllowed String type, @NullAllowed String description, @NullAllowed String documentation, @NullAllowed String documentationURL, @NullAllowed Tag parent, boolean required, String... contexts) {
         super(name, description, documentation, documentationURL, parent, required, contexts);
         this.type = type;
     }
 
+    @CheckForNull
     public String getType() {
         return type;
     }

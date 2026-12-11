@@ -21,6 +21,7 @@ package org.netbeans.modules.php.project.ui.testrunner;
 
 import java.awt.event.ActionEvent;
 import javax.swing.AbstractAction;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.api.util.FileUtils;
 import org.netbeans.modules.php.spi.testing.locate.Locations;
 import org.openide.filesystems.FileUtil;
@@ -56,6 +57,7 @@ public class JumpToCallStackAction extends AbstractAction {
     //~ Inner classes
 
     public interface Callback {
+        @CheckForNull
         Locations.Line parseLocation(String callStack);
     }
 

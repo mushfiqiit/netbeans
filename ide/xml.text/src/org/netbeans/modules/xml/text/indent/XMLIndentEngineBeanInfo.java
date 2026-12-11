@@ -21,6 +21,7 @@ package org.netbeans.modules.xml.text.indent;
 import java.beans.BeanDescriptor;
 import java.util.MissingResourceException;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.editor.FormatterIndentEngineBeanInfo;
 import org.netbeans.modules.editor.NbEditorUtilities;
 import org.openide.util.NbBundle;
@@ -32,7 +33,7 @@ import org.openide.util.NbBundle;
 public class XMLIndentEngineBeanInfo extends FormatterIndentEngineBeanInfo {
 
     /** */
-    private BeanDescriptor beanDescriptor;
+    @NullAllowed private BeanDescriptor beanDescriptor;
 
 
     //

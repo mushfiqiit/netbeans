@@ -29,6 +29,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java_cup.runtime.Symbol;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.csl.spi.GsfUtilities;
 import org.netbeans.modules.csl.spi.ParserResult;
@@ -63,7 +65,7 @@ public class GSFPHPParser extends Parser implements PropertyChangeListener {
     private final ChangeSupport changeSupport = new ChangeSupport(this);
     private boolean shortTags = true;
     private boolean aspTags = false;
-    private ParserResult result = null;
+    @NullAllowed private ParserResult result = null;
     private boolean projectPropertiesListenerAdded = false;
 
     // it's for testing
@@ -77,13 +79,14 @@ public class GSFPHPParser extends Parser implements PropertyChangeListener {
         LOGGER.log(Level.INFO, "Parsing of big PHP files enabled: {0} (max size: {1})", new Object[] {PARSE_BIG_FILES, BIG_FILE_SIZE});
     }
 
+    @CheckForNull
     @Override
     public Result getResult(Task task) throws ParseException {
         return result;
     }
 
     @Override
-    public void cancel(CancelReason reason, SourceModificationEvent event) {
+    public void cancel(CancelReason reason, @NullAllowed SourceModificationEvent event) {
         super.cancel(reason, event);
         LOGGER.log(Level.FINE, "ParserTask cancel: {0}", reason.name());
     }
@@ -166,7 +169,7 @@ public class GSFPHPParser extends Parser implements PropertyChangeListener {
         }
     }
 
-    protected PHPParseResult parseBuffer(final Context context, final Sanitize sanitizing, PHP5ErrorHandler errorHandler) throws Exception {
+    protected PHPParseResult parseBuffer(final Context context, final Sanitize sanitizing, @NullAllowed PHP5ErrorHandler errorHandler) throws Exception {
         boolean sanitizedSource = false;
         if (errorHandler == null) {
             errorHandler = new PHP5ErrorHandlerImpl(context);
@@ -904,7 +907,7 @@ public class GSFPHPParser extends Parser implements PropertyChangeListener {
         private final Snapshot snapshot;
         private final int caretOffset;
         private SourceHolder sourceHolder;
-        private SanitizedPart sanitizedPart;
+        @NullAllowed private SanitizedPart sanitizedPart;
 
         public Context(Snapshot snapshot, int caretOffset) {
             this.snapshot = snapshot;
@@ -937,6 +940,7 @@ public class GSFPHPParser extends Parser implements PropertyChangeListener {
             this.sanitizedPart = sanitizedPart;
         }
 
+        @CheckForNull
         public SanitizedPart getSanitizedPart() {
             return sanitizedPart;
         }

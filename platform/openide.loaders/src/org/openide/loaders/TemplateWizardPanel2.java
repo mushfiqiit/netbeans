@@ -20,6 +20,7 @@
 package org.openide.loaders;
 
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.WizardDescriptor;
 import org.openide.util.HelpCtx;
 
@@ -28,11 +29,11 @@ import org.openide.util.HelpCtx;
  * @author Jiri Rechtacek
  */
 final class TemplateWizardPanel2 implements WizardDescriptor.FinishablePanel<WizardDescriptor> {
-    private TemplateWizard2 templateWizard2UI;
+    @NullAllowed private TemplateWizard2 templateWizard2UI;
     /** listener to changes in the wizard */
-    private ChangeListener listener;
+    @NullAllowed private ChangeListener listener;
 
-    private WizardDescriptor settings;
+    @NullAllowed private WizardDescriptor settings;
 
     private TemplateWizard2 getPanelUI () {
         if (templateWizard2UI == null) {

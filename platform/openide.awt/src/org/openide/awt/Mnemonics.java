@@ -23,6 +23,7 @@ package org.openide.awt;
 
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Utilities;
 import java.util.MissingResourceException;
 import java.util.ResourceBundle;
@@ -49,7 +50,7 @@ public final class Mnemonics extends Object {
      * @param item AbstractButton/JLabel
      * @param text new label
      */
-    private static void setLocalizedText2(Object item, String text) {
+    private static void setLocalizedText2(Object item, @NullAllowed String text) {
         // #17664. Handle null text also.
         // & in HTML should be ignored
         if (text == null) { // NOI18N
@@ -117,7 +118,7 @@ public final class Mnemonics extends Object {
      * @param item a button whose text will be changed
      * @param text new label
      */
-    public static void setLocalizedText(AbstractButton item, String text) {
+    public static void setLocalizedText(AbstractButton item, @NullAllowed String text) {
         setLocalizedText2(item, text);
     }
 
@@ -127,7 +128,7 @@ public final class Mnemonics extends Object {
      * @param item a label whose text will be set
      * @param text new label
      */
-    public static void setLocalizedText(JLabel item, String text) {
+    public static void setLocalizedText(JLabel item, @NullAllowed String text) {
         setLocalizedText2(item, text);
     }
 
@@ -255,7 +256,7 @@ public final class Mnemonics extends Object {
      * @param item AbstractButton/JLabel
      * @param text the text to set
      */
-    private static void setText(Object item, String text) {
+    private static void setText(Object item, @NullAllowed String text) {
         if (item instanceof AbstractButton) {
             AbstractButton b = (AbstractButton) item;
             b.putClientProperty(PROP_TEXT, text);

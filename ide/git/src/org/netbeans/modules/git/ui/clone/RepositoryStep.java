@@ -20,6 +20,8 @@
 package org.netbeans.modules.git.ui.clone;
 
 import java.awt.EventQueue;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.git.ui.repository.remote.RemoteRepository;
 import javax.swing.event.ChangeEvent;
 import org.netbeans.modules.git.client.GitClient;
@@ -55,17 +57,17 @@ import org.openide.util.RequestProcessor;
 public class RepositoryStep extends AbstractWizardPanel implements ChangeListener, AsynchronousValidatingPanel<WizardDescriptor>,
         WizardDescriptor.FinishablePanel<WizardDescriptor>, DocumentListener {
 
-    private RepositoryStepProgressSupport support;
-    private Map<String, GitBranch> branches;
+    @NullAllowed private RepositoryStepProgressSupport support;
+    @NullAllowed private Map<String, GitBranch> branches;
     
-    private Map<String, GitBranch> remoteBranches;
+    @NullAllowed private Map<String, GitBranch> remoteBranches;
     private final RepositoryStepPanel panel;
     private final RemoteRepository repository;
     private boolean destinationValid = true;
     private boolean validatingFinish;
     private final CloneWizard wiz;
 
-    public RepositoryStep (CloneWizard wiz, PasswordAuthentication pa, String forPath) {
+    public RepositoryStep (CloneWizard wiz, @NullAllowed PasswordAuthentication pa, String forPath) {
         this.wiz = wiz;
         repository = new RemoteRepository(pa, forPath);
         repository.addChangeListener(this);
@@ -155,6 +157,7 @@ public class RepositoryStep extends AbstractWizardPanel implements ChangeListene
         return valid;
     }
 
+    @CheckForNull
     private Message validateNoEmptyDestination () throws MissingResourceException {
         String parent = panel.txtDestination.getText();
         if (parent.trim().isEmpty()) {
@@ -205,6 +208,7 @@ public class RepositoryStep extends AbstractWizardPanel implements ChangeListene
         }
     }
 
+    @CheckForNull
     public Map<String, GitBranch> getRemoteBranches () {
         return remoteBranches;
     }
@@ -285,7 +289,7 @@ public class RepositoryStep extends AbstractWizardPanel implements ChangeListene
     })
     private class RepositoryStepProgressSupport extends WizardStepProgressSupport {
         private final GitURI uri;
-        private Message message;
+        @NullAllowed private Message message;
 
         public RepositoryStepProgressSupport(JPanel panel, GitURI uri) {
             super(panel, true);

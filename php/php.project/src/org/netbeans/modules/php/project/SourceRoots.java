@@ -31,6 +31,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicLong;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.modules.php.api.util.StringUtils;
 import org.netbeans.spi.project.support.ant.AntProjectHelper;
@@ -65,7 +66,7 @@ public final class SourceRoots {
     private final UpdateHelper helper;
     private final PropertyEvaluator evaluator;
     private final String displayName;
-    private final String propertyNumericPrefix;
+    @NullAllowed private final String propertyNumericPrefix;
     private final PropertyChangeSupport support;
     private final ProjectMetadataListener listener;
     private final boolean tests;
@@ -73,13 +74,13 @@ public final class SourceRoots {
     private final AtomicLong firedChanges = new AtomicLong();
 
     // @GuardedBy("this")
-    private List<FileObject> sourceRoots;
+    @NullAllowed private List<FileObject> sourceRoots;
     // @GuardedBy("this")
-    private List<URL> sourceRootUrls;
+    @NullAllowed private List<URL> sourceRootUrls;
     // @GuardedBy("this")
-    private List<String> sourceRootProperties;
+    @NullAllowed private List<String> sourceRootProperties;
     // @GuardedBy("this")
-    private List<String> pureSourceRootNames;
+    @NullAllowed private List<String> pureSourceRootNames;
 
 
     private SourceRoots(Builder builder) {
@@ -319,7 +320,7 @@ public final class SourceRoots {
         return tests;
     }
 
-    private void resetCache(String propName) {
+    private void resetCache(@NullAllowed String propName) {
         boolean fire = false;
         synchronized (this) {
             assert Thread.holdsLock(this);
@@ -437,8 +438,8 @@ public final class SourceRoots {
         final PropertyEvaluator evaluator;
         final String displayName;
 
-        List<String> properties;
-        String propertyNumericPrefix;
+        @NullAllowed List<String> properties;
+        @NullAllowed String propertyNumericPrefix;
         boolean tests;
 
 

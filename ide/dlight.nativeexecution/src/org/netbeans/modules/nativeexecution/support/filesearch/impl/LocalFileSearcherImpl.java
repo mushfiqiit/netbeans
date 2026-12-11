@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.nativeexecution.api.util.ConnectionManager.CancellationException;
 import java.util.logging.Level;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
@@ -42,6 +43,7 @@ public final class LocalFileSearcherImpl implements FileSearcher {
 
     private static final java.util.logging.Logger log = Logger.getInstance();
 
+    @CheckForNull
     @Override
     public final String searchFile(FileSearchParams fileSearchParams) {
         final ExecutionEnvironment execEnv = fileSearchParams.getExecEnv();

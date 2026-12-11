@@ -55,6 +55,7 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.TableCellRenderer;
 import javax.swing.table.TableColumn;
 import javax.swing.table.TableColumnModel;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.UpdateUnitProvider;
 import org.netbeans.api.options.OptionsDisplayer;
 import static org.netbeans.modules.autoupdate.ui.Bundle.*;
@@ -79,7 +80,7 @@ public class SettingsTab extends javax.swing.JPanel {
     private Action removeAction;
     private Action editAction;    
     private Action addAction;   
-    private Listener listener;
+    @NullAllowed private Listener listener;
     private PluginManagerUI manager;
     private boolean refreshModel;
     
@@ -197,7 +198,7 @@ public class SettingsTab extends javax.swing.JPanel {
         doLazyRefresh (null);
     }
     
-    public void doLazyRefresh (final Runnable postTask) {
+    public void doLazyRefresh (@NullAllowed final Runnable postTask) {
         if (needRefresh ()) {
             Utilities.startAsWorkerThread (new Runnable () {
                 @Override
@@ -416,9 +417,9 @@ private void bProxyActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:
             modelOrSelectionChanged();
         }
         
-        private StringBuffer detailsText;
+        @NullAllowed private StringBuffer detailsText;
         private boolean sbEnabled;
-        private String detailsTitle;
+        @NullAllowed private String detailsTitle;
 
         private synchronized void prepareContent() {
             assert ! SwingUtilities.isEventDispatchThread() : "Invoke SettingsTab.prepareContent out of AWT only";

@@ -27,6 +27,7 @@ import com.sun.source.tree.MethodTree;
 import com.sun.source.tree.Tree;
 import com.sun.source.tree.Tree.Kind;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import com.sun.tools.javac.code.Symbol;
 import java.util.HashMap;
@@ -49,7 +50,7 @@ import org.netbeans.api.annotations.common.NonNull;
  */
 class TranslateIdentifier extends ErrorAwareTreePathScanner<Void, Void>{
     
-    public static <T extends Tree> T importFQNs(WorkingCopy copy, T tree) {
+    public static <T extends Tree> T importFQNs(WorkingCopy copy, @NullAllowed T tree) {
         if (tree == null) return null;
         
         TranslateIdentifier ti = new TranslateIdentifier(copy);

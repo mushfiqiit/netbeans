@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.web.javascript.debugger;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerEngine.Destructor;
 
@@ -27,8 +29,9 @@ import org.netbeans.api.debugger.DebuggerEngine.Destructor;
  */
 public class EngineDestructorProvider {
     
-    private DebuggerEngine.Destructor destructor;
+    @NullAllowed private DebuggerEngine.Destructor destructor;
 
+    @CheckForNull
     public Destructor getDestructor() {
         return destructor;
     }

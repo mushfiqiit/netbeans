@@ -60,7 +60,7 @@ public final class InstallerExecutable {
     private final String installerPath;
 
     // @GuardedBy("this")
-    private File workDir = null;
+    @NullAllowed private File workDir = null;
 
 
     InstallerExecutable(String installerPath, @NullAllowed PhpModule phpModule) {

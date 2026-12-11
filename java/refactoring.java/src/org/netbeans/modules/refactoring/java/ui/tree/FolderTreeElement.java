@@ -25,6 +25,7 @@ import java.util.List;
 import java.util.logging.Logger;
 import javax.lang.model.element.ElementKind;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.java.source.ui.ElementIcons;
@@ -47,6 +48,7 @@ public final class FolderTreeElement implements TreeElement {
     }
         
     
+    @CheckForNull
     @Override
     public TreeElement getParent(boolean isLogical) {
         if (isLogical) {
@@ -101,6 +103,7 @@ public final class FolderTreeElement implements TreeElement {
         }
     }
 
+    @CheckForNull
     static SourceGroup getSourceGroup(FileObject file) {
         Project prj = FileOwnerQuery.getOwner(file);
         if (prj == null) {
@@ -129,6 +132,7 @@ public final class FolderTreeElement implements TreeElement {
         return null;
     }
     
+    @CheckForNull
     private static SourceGroup getJavaSourceGroup(FileObject file) {
         Project prj = FileOwnerQuery.getOwner(file);
         if (prj == null) {

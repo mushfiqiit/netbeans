@@ -43,6 +43,8 @@ import javax.swing.Timer;
 import javax.swing.UIManager;
 import javax.swing.event.ListDataEvent;
 import javax.swing.event.ListDataListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.quicksearch.ProviderModel.Category;
 import org.netbeans.modules.quicksearch.recent.RecentSearches;
 import org.netbeans.modules.quicksearch.ResultsModel.ItemResult;
@@ -80,8 +82,8 @@ public class QuickSearchPopup extends javax.swing.JPanel
     private int customWidth = -1;
     private int longestText = -1;
     private boolean canResize = false;
-    private Task evalTask;
-    private Task saveTask;
+    @NullAllowed private Task evalTask;
+    @NullAllowed private Task saveTask;
     private static final RequestProcessor RP = new RequestProcessor(QuickSearchPopup.class);
     private static final RequestProcessor evaluatorRP = new RequestProcessor(QuickSearchPopup.class + ".evaluator"); //NOI18N
     private static final Logger LOG = Logger.getLogger(QuickSearchPopup.class.getName());
@@ -568,6 +570,7 @@ private void jList1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:even
         return shouldBeVisible;
     }
 
+    @CheckForNull
     private String getHintText () {
         Category temp = CommandEvaluator.getTemporaryCat();
         if (temp != null) {

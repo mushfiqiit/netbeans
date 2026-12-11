@@ -45,6 +45,8 @@ import javax.lang.model.element.TypeElement;
 import javax.swing.SwingUtilities;
 import javax.swing.text.JTextComponent;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.Task;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.CompilationInfo;
@@ -132,7 +134,7 @@ public class ImplementOverrideMethodGenerator implements CodeGenerator {
     /**
      * For testing purposes only
      */
-    static BiFunction<CompilationInfo, TypeElement, List<ElementHandle<? extends Element>>> testOverrideMethodsSelection = null;
+    @NullAllowed static BiFunction<CompilationInfo, TypeElement, List<ElementHandle<? extends Element>>> testOverrideMethodsSelection = null;
     
     /**
      * Returns callback which fills the list of elements to implement. The callback will execute in Swing thread upon query to the {@link Future#get()}.
@@ -140,6 +142,7 @@ public class ImplementOverrideMethodGenerator implements CodeGenerator {
      * @param typeElement
      * @return 
      */
+    @CheckForNull
     public static Future< List<ElementHandle<? extends Element>> > selectMethodsToImplement(final CompilationInfo controller, final TypeElement typeElement) {
         final ElementNode.Description root = getImplementDescriptions(controller, typeElement);
         if (root == null) {
@@ -147,7 +150,7 @@ public class ImplementOverrideMethodGenerator implements CodeGenerator {
         }
         return new RunnableFuture< List<ElementHandle<? extends Element>> >() {
             private boolean cancelled;
-            private  List<ElementHandle<? extends Element>>  result = NOT_READY;
+            @NullAllowed private  List<ElementHandle<? extends Element>>  result = NOT_READY;
             
             @Override
             public synchronized boolean cancel(boolean mayInterruptIfRunning) {
@@ -165,6 +168,7 @@ public class ImplementOverrideMethodGenerator implements CodeGenerator {
                 return cancelled || result != NOT_READY;
             }
 
+            @CheckForNull
             @Override
             public  List<ElementHandle<? extends Element>>  get() throws InterruptedException, ExecutionException {
                 boolean ok = true;
@@ -205,6 +209,7 @@ public class ImplementOverrideMethodGenerator implements CodeGenerator {
                 }
             }
 
+            @CheckForNull
             @Override
             public  List<ElementHandle<? extends Element>>  get(long timeout, TimeUnit unit) throws InterruptedException, ExecutionException, TimeoutException {
                 return get(); // sorry, no timeout
@@ -212,6 +217,7 @@ public class ImplementOverrideMethodGenerator implements CodeGenerator {
         };
     }
     
+    @CheckForNull
     private static ElementNode.Description getImplementDescriptions(CompilationInfo controller, TypeElement typeElement) {
         ElementUtilities eu = controller.getElementUtilities();
         Map<Element, List<ElementNode.Description>> map = new LinkedHashMap<>();
@@ -249,6 +255,7 @@ public class ImplementOverrideMethodGenerator implements CodeGenerator {
         return org.openide.util.NbBundle.getMessage(ImplementOverrideMethodGenerator.class, isImplement ? "LBL_implement_method" : "LBL_override_method"); //NOI18N
     }
     
+    @CheckForNull
     private static List<ElementHandle<? extends Element>> displaySelectionDialog(ElementNode.Description root, boolean isImplement) {
         final ImplementOverridePanel panel = new ImplementOverridePanel(root, isImplement);
         final DialogDescriptor dialogDescriptor = GeneratorUtils.createDialogDescriptor(panel, 

@@ -21,6 +21,8 @@ package org.netbeans.modules.gradle.execute;
 
 import java.util.List;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.api.execute.ActionMapping;
 import org.netbeans.modules.gradle.api.execute.GradleExecConfiguration;
 import org.netbeans.modules.gradle.spi.actions.ProjectActionMappingProvider;
@@ -59,7 +61,7 @@ public interface ConfigurableActionProvider {
      * @param action the action name
      * @return the action mapping for the action or {@code null} if none found
      */
-    ProjectActionMappingProvider findActionProvider(String configurationId);
+    ProjectActionMappingProvider findActionProvider(@NullAllowed String configurationId);
     
     /**
      * Returns a default mapping for the configuration
@@ -67,5 +69,6 @@ public interface ConfigurableActionProvider {
      * @param action
      * @return 
      */
+    @CheckForNull
     ActionMapping findDefaultMapping(String configurationId, String action);
 }

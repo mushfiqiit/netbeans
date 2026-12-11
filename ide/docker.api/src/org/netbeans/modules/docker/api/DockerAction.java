@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.docker.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.docker.StreamItem;
 import org.netbeans.modules.docker.ConnectionListener;
 import org.netbeans.modules.docker.DockerRemoteException;
@@ -115,7 +116,7 @@ public class DockerAction {
     static {
         DockerActionAccessor.setDefault(new DockerActionAccessor() {
             @Override
-            public void events(DockerAction action, Long since, DockerEvent.Listener listener, ConnectionListener connectionListener) throws DockerException {
+            public void events(DockerAction action, @NullAllowed Long since, DockerEvent.Listener listener, ConnectionListener connectionListener) throws DockerException {
                 action.events(since, listener, connectionListener);
             }
         });
@@ -688,6 +689,7 @@ public class DockerAction {
         final CancelHandler handler = new CancelHandler();
         Callable<DockerImage> callable = new Callable<DockerImage>() {
 
+            @CheckForNull
             @Override
             public DockerImage call() throws Exception {
                 assert !SwingUtilities.isEventDispatchThread() : "Remote access invoked from EDT";
@@ -912,6 +914,7 @@ public class DockerAction {
                 assert !(is instanceof ChunkedInputStream);
                 LOGGER.log(Level.INFO, "Empty logs");
                 fetcher = new StreamItem.Fetcher() {
+                    @CheckForNull
                     @Override
                     public StreamItem fetch() {
                         return null;
@@ -1037,7 +1040,7 @@ public class DockerAction {
     }
 
     // this call is BLOCKING
-    private void events(Long since, DockerEvent.Listener listener, ConnectionListener connectionListener) throws DockerException {
+    private void events(@NullAllowed Long since, DockerEvent.Listener listener, ConnectionListener connectionListener) throws DockerException {
         assert !SwingUtilities.isEventDispatchThread() : "Remote access invoked from EDT";
 
         try {
@@ -1185,6 +1188,7 @@ public class DockerAction {
         }
     }
 
+    @CheckForNull
     private Object doDeleteRequest(@NonNull String action, boolean output, Set<Integer> okCodes) throws DockerException {
         assert !SwingUtilities.isEventDispatchThread() : "Remote access invoked from EDT";
 
@@ -1230,6 +1234,7 @@ public class DockerAction {
         }
     }
 
+    @CheckForNull
     private StatusEvent parseStatusEvent(JSONObject o) {
         boolean error = false;
         String id = (String) o.get("id");
@@ -1299,7 +1304,7 @@ public class DockerAction {
         return new URL(url);
     }
 
-    private static JSONObject createAuthObject(Credentials credentials) {
+    private static JSONObject createAuthObject(@NullAllowed Credentials credentials) {
         JSONObject value = new JSONObject();
         if (credentials == null) {
             value.put("auth", ""); // NOI18N
@@ -1314,6 +1319,7 @@ public class DockerAction {
         return value;
     }
 
+    @CheckForNull
     private static String getAuthenticationFailure(StatusEvent e) {
         if (!e.isError()) {
             return null;
@@ -1338,6 +1344,7 @@ public class DockerAction {
         return new DockerRemoteException(code, message);
     }
 
+    @CheckForNull
     private static String readEventObject(Reader is) throws IOException {
         StringWriter sw = new StringWriter();
         int b;
@@ -1363,7 +1370,7 @@ public class DockerAction {
         return null;
     }
 
-    private static void closeEndpoint(Endpoint s) {
+    private static void closeEndpoint(@NullAllowed Endpoint s) {
         if (s != null) {
             try {
                 s.close();
@@ -1405,6 +1412,7 @@ public class DockerAction {
             this.is = is;
         }
 
+        @CheckForNull
         @Override
         public StreamItem fetch() {
             try {
@@ -1443,6 +1451,7 @@ public class DockerAction {
             return is;
         }
 
+        @CheckForNull
         @Override
         public InputStream getStdErr() {
             return null;
@@ -1466,7 +1475,7 @@ public class DockerAction {
 
     private static class CancelHandler {
 
-        private Endpoint endpoint;
+        @NullAllowed private Endpoint endpoint;
 
         private boolean cancelled;
 

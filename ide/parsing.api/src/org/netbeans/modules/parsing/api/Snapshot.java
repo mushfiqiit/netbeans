@@ -25,6 +25,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.Document;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.api.lexer.InputAttributes;
 import org.netbeans.api.lexer.Language;
@@ -84,7 +85,7 @@ public final class Snapshot {
     @NonNull
     static Snapshot create(
         CharSequence        text,
-        int []              lineStartOffsets,
+        @NullAllowed int []              lineStartOffsets,
         Source              source,
         MimePath            mimePath,
         int[][]             currentToOriginal,

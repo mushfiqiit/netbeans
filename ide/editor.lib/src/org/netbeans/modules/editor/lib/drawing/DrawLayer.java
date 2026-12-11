@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.editor.lib.drawing;
 
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /** Draw layer applies changes to draw context during painting process.
 * Each extended UI has its own set of layers.
 * It can currently include changes to font bold and italic attributes,
@@ -100,7 +102,7 @@ package org.netbeans.modules.editor.lib.drawing;
     * @param mark draw-mark at the fragment-offset or null if called
     * because of the next-activity-change-offset.
     */
-    public boolean isActive(DrawContext ctx, DrawMark mark);
+    public boolean isActive(DrawContext ctx, @NullAllowed DrawMark mark);
 
     /** Update draw context by setting colors, fonts and possibly other draw
     * properties.

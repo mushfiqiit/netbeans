@@ -24,6 +24,7 @@ import java.nio.charset.Charset;
 import java.util.Base64;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.Session;
 import org.netbeans.modules.php.dbgp.DebugSession;
@@ -93,6 +94,7 @@ public abstract class DbgpCommand {
 
     public abstract boolean wantAcknowledgment();
 
+    @CheckForNull
     protected String getData() {
         return null;
     }

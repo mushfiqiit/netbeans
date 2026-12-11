@@ -46,6 +46,8 @@ import javax.script.Bindings;
 import javax.script.ScriptContext;
 import javax.script.ScriptEngine;
 import javax.script.ScriptException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.queries.FileEncodingQuery;
 import org.netbeans.modules.templates.ScriptingCreateFromTemplateHandler;
 import org.openide.filesystems.FileLock;
@@ -71,13 +73,14 @@ final class CreateFromTemplateImpl {
     
     private List<CreateFromTemplateDecorator> decorators;
     
-    private CreateFromTemplateHandler handler;
+    @NullAllowed private CreateFromTemplateHandler handler;
     
     private CreateFromTemplateImpl(FileBuilder builder) {
         this.builder = builder;
         this.desc = builder.getDescriptor();
     }
     
+    @CheckForNull
     static List<FileObject> build(FileBuilder flb) throws IOException {
         CreateFromTemplateImpl impl = new CreateFromTemplateImpl(flb);
         AtomicReference<List<FileObject>> fos = new AtomicReference<>();
@@ -137,6 +140,7 @@ final class CreateFromTemplateImpl {
         return initialFiles;
     }
     
+    @CheckForNull
     List<FileObject> build(List<FileObject> initialFiles) throws IOException {
         // side effects: replaces the map in CreateDescriptor
         try {

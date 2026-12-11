@@ -37,6 +37,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.locks.Condition;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.logging.Level;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 import org.netbeans.modules.nativeexecution.api.util.PasswordManager;
 import org.netbeans.modules.nativeexecution.api.util.RemoteStatistics;
@@ -166,6 +167,7 @@ public final class JSchChannelsSupport {
         connect();
     }
 
+    @CheckForNull
     private Session findFreeSession() {
         for (Entry<Session, AtomicInteger> entry : sessions.entrySet()) {
             Session s = entry.getKey();
@@ -195,6 +197,7 @@ public final class JSchChannelsSupport {
         }
     }
 
+    @CheckForNull
     private Session startNewSession(boolean acquireChannel) throws JSchException, InterruptedException {
         Session newSession = null;
         final AtomicBoolean cancelled = new AtomicBoolean(false);
@@ -343,6 +346,7 @@ public final class JSchChannelsSupport {
         }
     }
 
+    @CheckForNull
     public String getServerVersion() {
         for (Session s : sessions.keySet()) {
             if (s.isConnected()) {
@@ -389,6 +393,7 @@ public final class JSchChannelsSupport {
         }
     }
 
+    @CheckForNull
     public String getConfig(String key) {
         for (Session s : sessions.keySet()) {
             if (s.isConnected()) {

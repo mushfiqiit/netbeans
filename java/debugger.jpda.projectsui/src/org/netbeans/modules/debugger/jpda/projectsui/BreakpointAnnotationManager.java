@@ -20,6 +20,7 @@
 package org.netbeans.modules.debugger.jpda.projectsui;
 
 import java.beans.PropertyChangeEvent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerManager;
@@ -40,8 +41,8 @@ import org.netbeans.spi.debugger.DebuggerServiceRegistration;
 @DebuggerServiceRegistration(types=LazyDebuggerManagerListener.class)
 public class BreakpointAnnotationManager extends DebuggerManagerAdapter {
     
-    private volatile JPDADebugger currentDebugger = null;
-    private BreakpointAnnotationProvider bap;
+    @NullAllowed private volatile JPDADebugger currentDebugger = null;
+    @NullAllowed private BreakpointAnnotationProvider bap;
     
     private BreakpointAnnotationProvider getAnnotationProvider() {
         if (bap == null) {

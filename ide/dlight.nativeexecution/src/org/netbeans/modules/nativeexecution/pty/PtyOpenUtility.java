@@ -20,6 +20,7 @@ package org.netbeans.modules.nativeexecution.pty;
 
 import java.io.IOException;
 import java.io.InputStream;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.nativeexecution.api.util.HelperUtility;
 import org.openide.util.Exceptions;
 
@@ -39,6 +40,7 @@ final class PtyOpenUtility extends HelperUtility {
         return instance;
     }
 
+    @CheckForNull
     PtyInfo readSatelliteOutput(InputStream input) {
         int pid = -1;
         String tty = null;

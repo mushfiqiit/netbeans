@@ -36,6 +36,8 @@ import javax.swing.text.AbstractDocument;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.api.editor.completion.Completion;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
@@ -101,6 +103,7 @@ public class GsfCompletionProvider implements CompletionProvider {
 //        }
 //    }
 
+    @CheckForNull
     private static Language getCompletableLanguage(Document doc, int offset) {
         BaseDocument baseDoc = (BaseDocument)doc;
         List<Language> list = LanguageRegistry.getInstance().getEmbeddedLanguages(baseDoc, offset);
@@ -113,6 +116,7 @@ public class GsfCompletionProvider implements CompletionProvider {
         return null;
     }
     
+    @CheckForNull
     public static CodeCompletionHandler getCompletable(Document doc, int offset) {
         Language l = getCompletableLanguage(doc, offset);
         if (l != null) {
@@ -122,6 +126,7 @@ public class GsfCompletionProvider implements CompletionProvider {
         return null;
     }
 
+    @CheckForNull
     public static CodeCompletionHandler getCompletable(ParserResult result) {
         Language l = LanguageRegistry.getInstance().getLanguageByMimeType(result.getSnapshot().getMimeType());
         if(l != null) {
@@ -214,7 +219,7 @@ public class GsfCompletionProvider implements CompletionProvider {
         return null;
     }
 
-    static CompletionTask createDocTask(ElementHandle element, ParserResult info) { // TODO - use ComObjectHandle ??
+    static CompletionTask createDocTask(ElementHandle element, @NullAllowed ParserResult info) { // TODO - use ComObjectHandle ??
         JavaCompletionQuery query = new JavaCompletionQuery(DOCUMENTATION_QUERY_TYPE, -1);
         query.element = element;
 
@@ -223,16 +228,16 @@ public class GsfCompletionProvider implements CompletionProvider {
     }
 
     static final class JavaCompletionQuery extends AsyncCompletionQuery {
-        private Collection<CompletionItem> results;
-        private JToolTip toolTip;
-        private CompletionDocumentation documentation;
+        @NullAllowed private Collection<CompletionItem> results;
+        @NullAllowed private JToolTip toolTip;
+        @NullAllowed private CompletionDocumentation documentation;
         private int anchorOffset;
         //private int toolTipOffset;
         private JTextComponent component;
         private int queryType;
         private int caretOffset;
-        private String filterPrefix;
-        private ElementHandle element;
+        @NullAllowed private String filterPrefix;
+        @NullAllowed private ElementHandle element;
         private boolean isTruncated;
         private boolean isFilterable;
         //private Source source;
@@ -572,6 +577,7 @@ public class GsfCompletionProvider implements CompletionProvider {
             }
         }
 
+        @CheckForNull
         CompletionDocumentation getDocumentation() {
             return documentation;
         }
@@ -629,7 +635,7 @@ public class GsfCompletionProvider implements CompletionProvider {
             }
         }
 
-        private boolean isJavaIdentifierPart(Language language, String text) {
+        private boolean isJavaIdentifierPart(@NullAllowed Language language, String text) {
             GsfLanguage gsfLanguage = language != null ? language.getGsfLanguage() : null;
             for (int i = 0; i < text.length(); i++) {
                 char c = text.charAt(i);
@@ -723,12 +729,12 @@ public class GsfCompletionProvider implements CompletionProvider {
         
         private class Env {
             private int offset;
-            private String prefix;
+            @NullAllowed private String prefix;
             private ParserResult controller;
-            private CodeCompletionHandler completable;
+            @NullAllowed private CodeCompletionHandler completable;
             private boolean autoCompleting;
 
-            private Env(int offset, String prefix, ParserResult controller, CodeCompletionHandler completable) {
+            private Env(int offset, @NullAllowed String prefix, ParserResult controller, @NullAllowed CodeCompletionHandler completable) {
                 this.offset = offset;
                 this.prefix = prefix;
                 this.controller = controller;
@@ -755,6 +761,7 @@ public class GsfCompletionProvider implements CompletionProvider {
                 return controller;
             }
             
+            @CheckForNull
             public CodeCompletionHandler getCompletable() {
                 return completable;
             }

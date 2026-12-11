@@ -20,6 +20,7 @@
 package org.netbeans.editor;
 
 import java.util.HashMap;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /** This singleton class is an editor state encapsulation object. Every part
  * of the editor could store its state-holder here and it will be automatically
@@ -46,6 +47,7 @@ public class EditorState {
     }
   
     /** Retrieve the object specified by the key. */
+    @CheckForNull
     public static Object get( Object key ) {
         return state.get( key );
     }

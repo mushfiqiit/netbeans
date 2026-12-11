@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.javascript2.jquery.editor;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript2.jquery.PropertyNameDataItem;
 import java.util.Collections;
 import java.util.Set;
@@ -54,7 +56,7 @@ public abstract class JQueryCompletionItem implements CompletionProposal {
         return new CssCompletionItem(element, anchorOffset, surround);
     }
 
-    static CompletionProposal createJQueryItem(String name, int anchorOffset, String surround, String codeTemplate) {
+    static CompletionProposal createJQueryItem(String name, int anchorOffset, String surround, @NullAllowed String codeTemplate) {
         ElementHandle element = new SimpleElement(name, ElementKind.CALL);
         return new JQuerySimpleItem(element, anchorOffset, surround, codeTemplate);
     }
@@ -99,6 +101,7 @@ public abstract class JQueryCompletionItem implements CompletionProposal {
         return element.getKind();
     }
 
+    @CheckForNull
     @Override
     public ImageIcon getIcon() {
         return null;
@@ -119,6 +122,7 @@ public abstract class JQueryCompletionItem implements CompletionProposal {
         return 20;
     }
 
+    @CheckForNull
     @Override
     public String getCustomInsertTemplate() {
         return null;
@@ -150,11 +154,13 @@ public abstract class JQueryCompletionItem implements CompletionProposal {
             return formatter.getText();
         }
 
+        @CheckForNull
         @Override
         public String getRhsHtml(HtmlFormatter formatter) {
             return null;
         }
 
+        @CheckForNull
         @Override
         public String getCustomInsertTemplate() {
             if (surround.isEmpty()) {
@@ -167,7 +173,7 @@ public abstract class JQueryCompletionItem implements CompletionProposal {
     
     public static class CssCompletionItem extends HTMLTagCompletionItem {
         
-        private static ImageIcon cssIcon = null;
+        @NullAllowed private static ImageIcon cssIcon = null;
         
         public CssCompletionItem(ElementHandle element, int anchorOffset, String surround) {
             super(element, anchorOffset, surround);
@@ -190,6 +196,7 @@ public abstract class JQueryCompletionItem implements CompletionProposal {
             return name;
         }
         
+        @CheckForNull
         @Override
         public String getCustomInsertTemplate() {
             ElementHandle handle = getElement();
@@ -203,14 +210,14 @@ public abstract class JQueryCompletionItem implements CompletionProposal {
     
     public static class JQuerySimpleItem extends HTMLTagCompletionItem {
         
-        private static ImageIcon jQIcon = null;
+        @NullAllowed private static ImageIcon jQIcon = null;
         private final String template;
         
         public JQuerySimpleItem(ElementHandle element, int anchorOffset, String surround) {
             this(element, anchorOffset, surround, null);
         }
         
-        public JQuerySimpleItem(ElementHandle element, int anchorOffset, String surround, String template) {
+        public JQuerySimpleItem(ElementHandle element, int anchorOffset, String surround, @NullAllowed String template) {
             super(element, anchorOffset, surround);
             this.template = (template != null && !template.isEmpty() ? ":" + template : element.getName() + "${cursor}");
         }
@@ -307,6 +314,7 @@ public abstract class JQueryCompletionItem implements CompletionProposal {
             return element.getKind();
         }
 
+        @CheckForNull
         @Override
         public ImageIcon getIcon() {
             return null;
@@ -354,6 +362,7 @@ public abstract class JQueryCompletionItem implements CompletionProposal {
         }
         
         
+        @CheckForNull
         @Override
         public FileObject getFileObject() {
             return null;
@@ -397,13 +406,14 @@ public abstract class JQueryCompletionItem implements CompletionProposal {
     
     public static class DocSimpleElement extends SimpleElement {
         
-        private final String documentation;
+        @NullAllowed private final String documentation;
         
-        public DocSimpleElement(String name, String documentation, ElementKind kind) {
+        public DocSimpleElement(String name, @NullAllowed String documentation, ElementKind kind) {
             super(name, kind);
             this.documentation = documentation;
         }
 
+        @CheckForNull
         public String getDocumentation() {
             return documentation;
         }

@@ -30,6 +30,8 @@ import java.util.WeakHashMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.queries.FileBuiltQuery;
 import org.netbeans.modules.project.spi.intern.ProjectIDEServices;
 import org.netbeans.modules.project.spi.intern.ProjectIDEServicesImplementation;
@@ -99,6 +101,7 @@ final class GlobFileBuiltQuery implements FileBuiltQueryImplementation {
         // evaluated path prefixes & suffixes
     }
     
+    @CheckForNull
     public @Override synchronized FileBuiltQuery.Status getStatus(FileObject file) {
         Reference<StatusImpl> r = statuses.get(file);
         if (r == NONE) {
@@ -179,6 +182,7 @@ final class GlobFileBuiltQuery implements FileBuiltQueryImplementation {
         return null;
     }
     
+    @CheckForNull
     private StatusImpl createStatus(FileObject file) {
         File target = findTarget(file);
         if (target != null) {
@@ -194,7 +198,7 @@ final class GlobFileBuiltQuery implements FileBuiltQueryImplementation {
     private final class StatusImpl implements FileBuiltQuery.Status, PropertyChangeListener/*<DataObject>*/, FileChangeListener, Runnable {
         
         private final ChangeSupport cs = new ChangeSupport(this);
-        private Boolean built = null;
+        @NullAllowed private Boolean built = null;
         private final ProjectIDEServicesImplementation.FileBuiltQuerySource source;
         private File target;
         private final FileChangeListener targetListener;

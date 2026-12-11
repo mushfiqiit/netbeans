@@ -84,7 +84,7 @@ public class ExpressExecutable {
         return createExecutable(NodeJsOptions.getInstance().getExpress(), project);
     }
 
-    private static ExpressExecutable createExecutable(String express, Project project) {
+    private static ExpressExecutable createExecutable(String express, @NullAllowed Project project) {
         if (Utilities.isMac()) {
             return new ExpressExecutable.MacExpressExecutable(express, project);
         }
@@ -185,7 +185,7 @@ public class ExpressExecutable {
         private static final String BASH_COMMAND = "/bin/bash -lc"; // NOI18N
 
 
-        MacExpressExecutable(String expressPath, Project project) {
+        MacExpressExecutable(String expressPath, @NullAllowed Project project) {
             super(expressPath, project);
         }
 

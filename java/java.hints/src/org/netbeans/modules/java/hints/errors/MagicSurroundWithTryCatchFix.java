@@ -59,6 +59,8 @@ import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.ElementFilter;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.ElementHandle;
@@ -88,10 +90,10 @@ final class MagicSurroundWithTryCatchFix extends JavaFix {
     private final TreePathHandle tph;
     private List<TypeMirrorHandle> thandles;
     private int offset;
-    private ElementHandle<ExecutableElement> method;
+    @NullAllowed private ElementHandle<ExecutableElement> method;
     List<String> fqns;
     
-    public MagicSurroundWithTryCatchFix(TreePathHandle tph, List<TypeMirrorHandle> thandles, int offset, ElementHandle<ExecutableElement> method, List<String> fqns) {
+    public MagicSurroundWithTryCatchFix(TreePathHandle tph, List<TypeMirrorHandle> thandles, int offset, @NullAllowed ElementHandle<ExecutableElement> method, List<String> fqns) {
         super(tph);
         this.tph = tph;
         this.thandles = thandles;
@@ -166,6 +168,7 @@ final class MagicSurroundWithTryCatchFix extends JavaFix {
         }
     }
     
+    @CheckForNull
     static TreePath enclosingTry(TreePath from) {
         TreePath tryPath = from;
         while (tryPath != null
@@ -364,6 +367,7 @@ final class MagicSurroundWithTryCatchFix extends JavaFix {
     }
 
     
+    @CheckForNull
     private static StatementTree createExceptionsStatement(CompilationInfo info, TreeMaker make, String name) {
         if (!ErrorFixesFakeHint.isUseExceptions(ErrorFixesFakeHint.getPreferences(info.getFileObject(), FixKind.SURROUND_WITH_TRY_CATCH))) {
             return null;
@@ -378,6 +382,7 @@ final class MagicSurroundWithTryCatchFix extends JavaFix {
         return make.ExpressionStatement(make.MethodInvocation(Collections.<ExpressionTree>emptyList(), make.MemberSelect(make.QualIdent(exceptions), "printStackTrace"), Arrays.asList(make.Identifier(name))));
     }
 
+    @CheckForNull
     private static StatementTree createLogStatement(CompilationInfo info, TreeMaker make, TreePath statement, String name) {
         boolean isSystemLogger = false;
         if (ErrorFixesFakeHint.isUseSystemLogger(ErrorFixesFakeHint.getPreferences(info.getFileObject(), FixKind.SURROUND_WITH_TRY_CATCH))
@@ -462,6 +467,7 @@ final class MagicSurroundWithTryCatchFix extends JavaFix {
         return make.ExpressionStatement(make.MethodInvocation(Collections.<ExpressionTree>emptyList(), make.MemberSelect(etExpression, "log"), Arrays.asList(levelExpression, nullMsgArg, make.Identifier(name))));
     }
     
+    @CheckForNull
     private static StatementTree createRethrowAsRuntimeExceptionStatement(WorkingCopy info, TreeMaker make, String name) {
         if (!ErrorFixesFakeHint.isRethrowAsRuntimeException(ErrorFixesFakeHint.getPreferences(info.getFileObject(), FixKind.SURROUND_WITH_TRY_CATCH))) {
             return null;
@@ -481,6 +487,7 @@ final class MagicSurroundWithTryCatchFix extends JavaFix {
         return result;
     }
 
+    @CheckForNull
     private static StatementTree createRethrow(WorkingCopy info, TreeMaker make, String name) {
         if (!ErrorFixesFakeHint.isRethrow(ErrorFixesFakeHint.getPreferences(info.getFileObject(), FixKind.SURROUND_WITH_TRY_CATCH))) {
             return null;
@@ -493,6 +500,7 @@ final class MagicSurroundWithTryCatchFix extends JavaFix {
         return result;
     }
 
+    @CheckForNull
     private static StatementTree createPrintStackTraceStatement(CompilationInfo info, TreeMaker make, String name) {
         if (!ErrorFixesFakeHint.isPrintStackTrace(ErrorFixesFakeHint.getPreferences(info.getFileObject(), FixKind.SURROUND_WITH_TRY_CATCH))) {
             return null;

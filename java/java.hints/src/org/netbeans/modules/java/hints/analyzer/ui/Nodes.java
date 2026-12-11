@@ -32,6 +32,7 @@ import java.util.logging.Logger;
 import javax.swing.Action;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
@@ -165,6 +166,7 @@ public class Nodes {
         return new Wrapper(view, fileNodes, errors2Fixes);
     }
     
+    @CheckForNull
     private static Node locateChild(Node parent, LogicalViewProvider lvp, FileObject file) {
         if (lvp != null) {
             return lvp.findPath(parent, file);

@@ -27,6 +27,7 @@ import com.sun.source.tree.Scope;
 import com.sun.source.tree.Tree;
 import com.sun.source.util.SourcePositions;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import com.sun.source.util.Trees;
 import java.io.IOException;
@@ -98,7 +99,7 @@ class PreferredCCParser {
                                      new SessionsListenerRemoval()));
     }
     
-    private CompilationController getPreferredCompilationController(FileObject fo, JavaSource js) throws IOException {
+    private CompilationController getPreferredCompilationController(@NullAllowed FileObject fo, JavaSource js) throws IOException {
         final CompilationController preferredCI;
         if (fo != null) {
             if (JavaSource.forFileObject(fo) == null) {
@@ -133,6 +134,7 @@ class PreferredCCParser {
         return preferredCI;
     }
 
+    @CheckForNull
     public Operation[] getOperations(String url, final int lineNumber,
                                      final EditorContext.BytecodeProvider bytecodeProvider,
                                      final ASTOperationCreationDelegate opCreationDelegate) {
@@ -177,6 +179,7 @@ class PreferredCCParser {
             try {
                 final CompilationController ci = getPreferredCompilationController(file, js);
                 result[0] = runGuarded(ci, new Callable<EditorContext.Operation[]>() {
+                    @CheckForNull
                     @Override
                     public EditorContext.Operation[] call() throws Exception {
                         if (ci == null || !toPhase(ci, JavaSource.Phase.RESOLVED, LOG)) {
@@ -202,6 +205,7 @@ class PreferredCCParser {
         return (EditorContext.Operation[])result[0];
     }
 
+    @CheckForNull
     public MethodArgument[] getArguments(String url,
                                          final EditorContext.Operation operation,
                                          final ASTOperationCreationDelegate opCreationDelegate) {
@@ -239,6 +243,7 @@ class PreferredCCParser {
                     return null;
                 }
                 args[0] = runGuarded(ci, new Callable<EditorContext.MethodArgument[]>() {
+                    @CheckForNull
                     @Override
                     public EditorContext.MethodArgument[] call() throws Exception {
                         return EditorContextSupport.computeMethodArguments(ci, operation, opCreationDelegate);
@@ -252,6 +257,7 @@ class PreferredCCParser {
         return args[0];
     }
     
+    @CheckForNull
     public MethodArgument[] getArguments(String url,
                                          final int methodLineNumber,
                                          final ASTOperationCreationDelegate opCreationDelegate) {
@@ -290,6 +296,7 @@ class PreferredCCParser {
             try {
                 final CompilationController ci = getPreferredCompilationController(file, js);
                 args[0] = runGuarded(ci, new Callable<EditorContext.MethodArgument[]>() {
+                    @CheckForNull
                     @Override
                     public EditorContext.MethodArgument[] call() throws Exception {
                         if (ci == null || !toPhase(ci, JavaSource.Phase.RESOLVED, LOG)) {
@@ -317,6 +324,7 @@ class PreferredCCParser {
      *
      * @return list of imports for given source url
      */
+    @CheckForNull
     public String[] getImports(String url) {
         final FileObject file;
         try {
@@ -401,6 +409,7 @@ class PreferredCCParser {
      *
      * @return the visitor value or <code>null</code>.
      */
+    @CheckForNull
     @NbBundle.Messages("MSG_NoParseNoEval=Can not evaluate expression - parsing failed.")
     public <R,D> R interpretOrCompileCode(final Expression<Object> expression,
                                           final String url, final int line,
@@ -526,9 +535,9 @@ class PreferredCCParser {
         private final int line;
         private final String expression;
         private final D context;
-        private TreePath treePath;
-        private Tree tree;
-        private Trees trees;
+        @NullAllowed private TreePath treePath;
+        @NullAllowed private Tree tree;
+        @NullAllowed private Trees trees;
         private int codeOffset;
 
         public ParseExpressionTask(String expression, int line, D context) {
@@ -537,7 +546,7 @@ class PreferredCCParser {
             this.context = context;
         }
         
-        boolean parse(FileObject fo, JavaSource js, CompilationController ci) throws IOException {
+        boolean parse(@NullAllowed FileObject fo, JavaSource js, CompilationController ci) throws IOException {
             if (fo != null && SourceUtils.isScanInProgress()) {
                 try {
                     final FileObject file = fo;
@@ -639,10 +648,12 @@ class PreferredCCParser {
             return treePath;
         }
 
+        @CheckForNull
         public Tree getTree() {
             return tree;
         }
         
+        @CheckForNull
         public Trees getTrees() {
             return trees;
         }
@@ -652,12 +663,12 @@ class PreferredCCParser {
         }
     }
 
-    private static boolean isErroneous(Tree tree) {
+    private static boolean isErroneous(@NullAllowed Tree tree) {
 
         class TreeChecker extends ErrorAwareTreePathScanner<Boolean,Void> {
 
             @Override
-            public Boolean scan(Tree tree, Void p) {
+            public Boolean scan(@NullAllowed Tree tree, Void p) {
                 if (tree == null) {
                     return Boolean.FALSE;
                 }

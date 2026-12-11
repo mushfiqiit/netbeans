@@ -24,6 +24,8 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 
 /**
@@ -52,12 +54,12 @@ public final class TextLayoutCache {
     /**
      * Most recently used entry.
      */
-    private Entry head;
+    @NullAllowed private Entry head;
 
     /**
      * Least recently used entry.
      */
-    private Entry tail;
+    @NullAllowed private Entry tail;
     
     private int capacity = DEFAULT_CAPACITY;
 
@@ -160,6 +162,7 @@ public final class TextLayoutCache {
         }
     }
     
+    @CheckForNull
     String findIntegrityError() {
         Entry entry = head;
         if (head != null) {
@@ -255,7 +258,7 @@ public final class TextLayoutCache {
             return "Entry@" + System.identityHashCode(this);
         }
         
-        private static String toString(Entry entry) {
+        private static String toString(@NullAllowed Entry entry) {
             return (entry != null) ? entry.toStringShort() : "null";
         }
         

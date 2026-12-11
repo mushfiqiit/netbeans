@@ -79,7 +79,7 @@ public class JFXProjectProblems implements ProjectProblemsProvider, PropertyChan
     private final Project prj;
     private final J2SEPropertyEvaluator eval;
     private final J2SEProjectPlatform platformSetter;
-    private JFXPlatformUpdater updater;
+    @NullAllowed private JFXPlatformUpdater updater;
 
     public JFXProjectProblems(final Lookup lkp) {
         this.updater = null;
@@ -216,7 +216,7 @@ public class JFXProjectProblems implements ProjectProblemsProvider, PropertyChan
 
         private final Project project;
         private final String type;
-        private final BrokenReferencesSupport.PlatformUpdatedCallBack hook;
+        @NullAllowed private final BrokenReferencesSupport.PlatformUpdatedCallBack hook;
         private final J2SEProjectPlatform platformSetter;
 
         NonFXPlatformResolver(

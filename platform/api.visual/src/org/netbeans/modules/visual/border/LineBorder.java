@@ -19,6 +19,7 @@
 package org.netbeans.modules.visual.border;
 
 import java.beans.PropertyChangeEvent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.widget.Widget;
 import org.netbeans.modules.visual.util.RenderUtil;
 import org.netbeans.api.visual.border.Border;
@@ -33,8 +34,8 @@ import org.netbeans.api.visual.widget.ResourceTable;
 public final class LineBorder implements Border {
 
     private Insets insets;
-    private Color color;
-    private ResourceTableListener listener = null;
+    @NullAllowed private Color color;
+    @NullAllowed private ResourceTableListener listener = null;
 
     public LineBorder (int top, int left, int bottom, int right, Color color) {
         insets = new Insets (top, left, bottom, right);

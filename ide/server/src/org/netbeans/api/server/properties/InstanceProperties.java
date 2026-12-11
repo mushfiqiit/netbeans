@@ -19,6 +19,10 @@
 
 package org.netbeans.api.server.properties;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * The set of properties to persist. Every property set is persisted unless
  * the whole object is not removed by the {@link #remove()} call.
@@ -30,7 +34,7 @@ package org.netbeans.api.server.properties;
  */
 public abstract class InstanceProperties {
 
-    private final String id;
+    @NullAllowed private final String id;
 
     /**
      * Creates the new InstanceProperties.
@@ -38,7 +42,7 @@ public abstract class InstanceProperties {
      * @param id id of the properties, unique in the scope of the namespace
      * @see InstancePropertiesManager
      */
-    public InstanceProperties(String id) {
+    public InstanceProperties(@NullAllowed String id) {
         this.id = id;
     }
 
@@ -54,6 +58,7 @@ public abstract class InstanceProperties {
      * @see InstancePropertiesManager
      * @see InstancePropertiesManager#createProperties(String)
      */
+    @CheckForNull
     public final String getId() {
         return id;
     }
@@ -67,7 +72,7 @@ public abstract class InstanceProperties {
      * @param def default value
      * @return the value of the property or defined default value
      */
-    public abstract String getString(String key, String def);
+    public abstract String getString(String key, @NullAllowed String def);
 
     /**
      * Associates the specified value with the specified property. This

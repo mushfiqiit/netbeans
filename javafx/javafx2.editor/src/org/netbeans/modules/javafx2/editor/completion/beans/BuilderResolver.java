@@ -19,6 +19,7 @@
 package org.netbeans.modules.javafx2.editor.completion.beans;
 
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.modules.parsing.api.Source;
 import org.openide.filesystems.FileObject;
@@ -33,5 +34,5 @@ public interface BuilderResolver {
      * @param beanClassName fully qualified name of the bean class
      * @return fully qualified name of the builder class, or {@code null}
      */
-    public @CheckForNull String findBuilderClass(CompilationInfo cinfo, Source source, String beanClassName);
+    public @CheckForNull String findBuilderClass(CompilationInfo cinfo, @NullAllowed Source source, String beanClassName);
 }

@@ -112,12 +112,12 @@ public class BasicSearchProvider extends SearchProvider {
             extends BasicSearchProvider.Presenter {
 
         BasicSearchForm form = null;
-        private String scopeId;
+        @NullAllowed private String scopeId;
         private BasicSearchCriteria explicitCriteria;
         private SearchScopeDefinition[] extraSearchScopes;
         private boolean wasUsableAlready = false;
 
-        public BasicSearchPresenter(boolean replacing, String scopeId,
+        public BasicSearchPresenter(boolean replacing, @NullAllowed String scopeId,
                 BasicSearchCriteria explicitCriteria,
                 SearchScopeDefinition... extraSearchScopes) {
             this(replacing, scopeId, explicitCriteria,
@@ -125,7 +125,7 @@ public class BasicSearchProvider extends SearchProvider {
                     extraSearchScopes);
         }
 
-        public BasicSearchPresenter(boolean replacing, String scopeId,
+        public BasicSearchPresenter(boolean replacing, @NullAllowed String scopeId,
                 BasicSearchCriteria explicitCriteria,
                 BasicSearchProvider provider,
                 SearchScopeDefinition... extraSearchScopes) {
@@ -146,7 +146,7 @@ public class BasicSearchProvider extends SearchProvider {
             return form;
         }
 
-        private String chooseSearchScope(String preferredscopeId) {
+        private String chooseSearchScope(@NullAllowed String preferredscopeId) {
             return preferredscopeId == null
                     ? FindDialogMemory.getDefault().getScopeTypeId()
                     : preferredscopeId;
@@ -236,7 +236,7 @@ public class BasicSearchProvider extends SearchProvider {
 
     private static class IgnoreListFilter extends SearchFilterDefinition {
 
-        private IgnoreListManager ignoreListManager;
+        @NullAllowed private IgnoreListManager ignoreListManager;
 
         @Override
         public boolean searchFile(FileObject file)
@@ -310,9 +310,9 @@ public class BasicSearchProvider extends SearchProvider {
      * Create basic search criteria instance for passed arguments.
      */
     private static BasicSearchCriteria createCriteria(
-            SearchScopeOptions searchScopeOptions, Boolean useIgnoreList,
-            SearchPattern searchPattern, Boolean preserveCase,
-            boolean replacing, String replaceString) {
+            SearchScopeOptions searchScopeOptions, @NullAllowed Boolean useIgnoreList,
+            SearchPattern searchPattern, @NullAllowed Boolean preserveCase,
+            boolean replacing, @NullAllowed String replaceString) {
         BasicSearchCriteria bsc = new BasicSearchCriteria();
         bsc.setFileNamePattern(searchScopeOptions.getPattern());
         bsc.setFileNameRegexp(searchScopeOptions.isRegexp());
@@ -339,7 +339,7 @@ public class BasicSearchProvider extends SearchProvider {
      * Find best available search scope.
      */
     private static SearchScopeDefinition findBestSearchScope(
-            String preferredscopeId) throws IllegalStateException {
+            @NullAllowed String preferredscopeId) throws IllegalStateException {
         SearchScopeList ssl = new SearchScopeList();
         SearchScopeDefinition bestScope = null;
         for (SearchScopeDefinition ssd : ssl.getSeachScopeDefinitions()) {

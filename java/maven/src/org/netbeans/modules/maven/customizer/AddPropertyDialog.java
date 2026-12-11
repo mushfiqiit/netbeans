@@ -37,6 +37,8 @@ import javax.swing.ListSelectionModel;
 import javax.swing.text.html.HTMLEditorKit;
 import org.apache.maven.artifact.versioning.DefaultArtifactVersion;
 import org.apache.maven.model.Plugin;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.NbMavenProjectImpl;
 import org.netbeans.modules.maven.indexer.api.PluginIndexManager;
 import org.netbeans.modules.maven.options.MavenSettings;
@@ -101,6 +103,7 @@ public class AddPropertyDialog extends javax.swing.JPanel implements ExplorerMan
         return okbutton;
     }
 
+    @CheckForNull
     String getSelectedExpression() {
         Node[] nds = getExplorerManager().getSelectedNodes();
         if (nds.length == 1) {
@@ -259,7 +262,7 @@ public class AddPropertyDialog extends javax.swing.JPanel implements ExplorerMan
     }
 
 
-    private void addPluginNode(String groupId, String artifactId, String version, String mojo, Children.Array rootChilds) {
+    private void addPluginNode(@NullAllowed String groupId, @NullAllowed String artifactId, @NullAllowed String version, @NullAllowed String mojo, Children.Array rootChilds) {
         if (version == null || groupId == null || artifactId == null) {
             return;
         }
@@ -288,6 +291,7 @@ public class AddPropertyDialog extends javax.swing.JPanel implements ExplorerMan
     }
 
 
+    @CheckForNull
     private String findVersion(String groupId, String artifactId) {
         String key = groupId + ":" + artifactId;
         List<Plugin> plugins = new ArrayList<Plugin>();

@@ -30,11 +30,11 @@ import org.openide.util.Parameters;
 public abstract class PhpBaseElement {
 
     private final String name;
-    private final String fullyQualifiedName;
-    private FileObject file;
+    @NullAllowed private final String fullyQualifiedName;
+    @NullAllowed private FileObject file;
     private final int offset;
-    private final String description;
-    private final PhpType type;
+    @NullAllowed private final String description;
+    @NullAllowed private final PhpType type;
 
 
     protected PhpBaseElement(@NonNull String name, @NullAllowed PhpType type) {
@@ -109,7 +109,7 @@ public abstract class PhpBaseElement {
     /**
      * @param file the file to set
      */
-    public void setFile(FileObject file) {
+    public void setFile(@NullAllowed FileObject file) {
         this.file = file;
     }
 

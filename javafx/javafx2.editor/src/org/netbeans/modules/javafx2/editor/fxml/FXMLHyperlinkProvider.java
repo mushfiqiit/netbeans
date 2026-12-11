@@ -62,6 +62,7 @@ public class FXMLHyperlinkProvider implements HyperlinkProviderExt {
         return getHyperlinkSpan(doc, offset, type) != null;
     }
 
+    @CheckForNull
     @Override
     public int[] getHyperlinkSpan(Document doc, int offset, HyperlinkType type) {
         return getIdentifierSpan(doc, offset);
@@ -78,11 +79,13 @@ public class FXMLHyperlinkProvider implements HyperlinkProviderExt {
     }
 
     // TODO
+    @CheckForNull
     @Override
     public String getTooltipText(Document doc, int offset, HyperlinkType type) {
         return null;
     }
 
+    @CheckForNull
     private EditCookie getEditorCookie(Document doc, int offset) {
         TokenHierarchy<?> th = TokenHierarchy.get(doc);
 
@@ -166,6 +169,7 @@ public class FXMLHyperlinkProvider implements HyperlinkProviderExt {
         return fo;
     }
 
+    @CheckForNull
     public static int[] getIdentifierSpan(Document doc, int offset) {
         FileObject fo = getFileObject(doc);
         if (fo == null) {

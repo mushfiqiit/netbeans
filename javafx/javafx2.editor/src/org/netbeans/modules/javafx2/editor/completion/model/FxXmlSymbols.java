@@ -21,6 +21,7 @@ package org.netbeans.modules.javafx2.editor.completion.model;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.StringTokenizer;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.util.Utilities;
 
 /**
@@ -121,6 +122,7 @@ public final class FxXmlSymbols {
      * @param s
      * @return event name or {@code null}.
      */
+    @CheckForNull
     public static String getEventHandlerName(CharSequence s) {
        if (s.length() < 3) {
            return null;
@@ -155,6 +157,7 @@ public final class FxXmlSymbols {
         return allIdentifiers ? -1 : -2;
     }
     
+    @CheckForNull
     public CharSequence[] splitPackageAndName(CharSequence qn) {
         for (int i = qn.length() - 1 ; i > 0; i--) {
             if (qn.charAt(i) == '.') {

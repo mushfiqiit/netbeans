@@ -41,6 +41,7 @@ import javax.swing.UIManager;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.FileUtils;
 import org.netbeans.modules.php.api.util.UiUtils;
 import org.netbeans.modules.php.phing.exec.PhingExecutable;
@@ -86,13 +87,13 @@ public class PhingOptionsPanel extends JPanel {
         changeSupport.removeChangeListener(listener);
     }
 
-    public void setError(String message) {
+    public void setError(@NullAllowed String message) {
         errorLabel.setText(" "); // NOI18N
         errorLabel.setForeground(UIManager.getColor("nb.errorForeground")); // NOI18N
         errorLabel.setText(message);
     }
 
-    public void setWarning(String message) {
+    public void setWarning(@NullAllowed String message) {
         errorLabel.setText(" "); // NOI18N
         errorLabel.setForeground(UIManager.getColor("nb.warningForeground")); // NOI18N
         errorLabel.setText(message);
@@ -102,7 +103,7 @@ public class PhingOptionsPanel extends JPanel {
         return phingTextField.getText();
     }
 
-    public void setPhing(String phing) {
+    public void setPhing(@NullAllowed String phing) {
         phingTextField.setText(phing);
     }
 

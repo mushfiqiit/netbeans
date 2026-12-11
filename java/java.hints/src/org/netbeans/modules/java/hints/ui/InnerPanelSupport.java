@@ -43,6 +43,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.table.TableCellRenderer;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Generic help utilitie for Panel Swing UI.
@@ -190,8 +191,8 @@ public class InnerPanelSupport {
         private final CellRendererPane rendererPane = new CellRendererPane();
         private int currentRow = -1;
         private int currentCol = -1;
-        private Popup currentPopup;
-        private RenderedImage popupContents;
+        @NullAllowed private Popup currentPopup;
+        @NullAllowed private RenderedImage popupContents;
 
         private CellExtensionSupport(JTable listClasses) {
             this.listClasses = listClasses;

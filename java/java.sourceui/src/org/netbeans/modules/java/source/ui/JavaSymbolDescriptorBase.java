@@ -45,12 +45,12 @@ import org.openide.util.Exceptions;
 abstract class JavaSymbolDescriptorBase extends SymbolDescriptor {
 
     private final ElementHandle<TypeElement> owner;
-    private final ProjectInformation projectInformation;
+    @NullAllowed private final ProjectInformation projectInformation;
     private final FileObject root;
     private final ClassIndexImpl ci;
-    private volatile FileObject cachedFo;
-    private volatile String cachedPath;
-    private volatile String ownerName;
+    @NullAllowed private volatile FileObject cachedFo;
+    @NullAllowed private volatile String cachedPath;
+    @NullAllowed private volatile String ownerName;
 
     JavaSymbolDescriptorBase(
         @NonNull final ElementHandle<TypeElement> owner,

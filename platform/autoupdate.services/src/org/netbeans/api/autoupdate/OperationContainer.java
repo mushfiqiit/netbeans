@@ -25,6 +25,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.autoupdate.services.OperationContainerImpl;
 import org.openide.modules.ModuleInfo;
 
@@ -414,7 +415,7 @@ public final class OperationContainer<Support> {
     
     final OperationContainerImpl<Support> impl;
     private final Support support;
-    private Boolean upToDate = null;
+    @NullAllowed private Boolean upToDate = null;
     
     @Override
     public String toString() {

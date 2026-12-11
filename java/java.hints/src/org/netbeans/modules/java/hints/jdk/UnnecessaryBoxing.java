@@ -49,6 +49,8 @@ import javax.lang.model.type.ExecutableType;
 import javax.lang.model.type.PrimitiveType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.TreeMaker;
 import org.netbeans.api.java.source.TreePathHandle;
@@ -96,6 +98,7 @@ public class UnnecessaryBoxing {
     )
     static final String PREFER_CAST_TO_BOXING = "boxing.prefer.cast"; // NOI18N
     
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(value = "new java.lang.Byte($v)"),
         @TriggerPattern(value = "new java.lang.Character($v)"),
@@ -223,6 +226,7 @@ public class UnnecessaryBoxing {
         return false;
     }
     
+    @CheckForNull
     private static Boolean checkTwoArguments(CompilationInfo ci, TreePath expr, Tree other, Tree prev) {
         if (other == null || prev == null) {
             return null;
@@ -517,9 +521,9 @@ public class UnnecessaryBoxing {
     private static class RemoveBoxingFix extends JavaFix {
         final TreePathHandle valHandle;
         final String msg;
-        final TypeKind primitiveKind;
+        @NullAllowed final TypeKind primitiveKind;
 
-        public RemoveBoxingFix(TreePathHandle valHandle, String msg, TreePathHandle handle, TypeKind primitiveKind) {
+        public RemoveBoxingFix(TreePathHandle valHandle, String msg, TreePathHandle handle, @NullAllowed TypeKind primitiveKind) {
             super(handle);
             this.valHandle = valHandle;
             this.msg = msg;

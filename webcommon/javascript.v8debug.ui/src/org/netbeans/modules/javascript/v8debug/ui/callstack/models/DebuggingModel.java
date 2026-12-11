@@ -22,6 +22,8 @@ package org.netbeans.modules.javascript.v8debug.ui.callstack.models;
 import java.awt.datatransfer.Transferable;
 import java.io.IOException;
 import java.lang.ref.WeakReference;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.lib.v8debug.V8Frame;
 import org.netbeans.lib.v8debug.V8Script;
@@ -198,6 +200,7 @@ public class DebuggingModel extends ViewModelSupport implements TreeModel, Exten
         throw new UnknownTypeException(node);
     }
     
+    @CheckForNull
     static String getScriptName(CallFrame cf) {
         V8Script script = cf.getScript();
         if (script != null) {
@@ -255,7 +258,7 @@ public class DebuggingModel extends ViewModelSupport implements TreeModel, Exten
         }
 
         @Override
-        public void notifyCurrentFrame(CallFrame cf) {
+        public void notifyCurrentFrame(@NullAllowed CallFrame cf) {
             CallFrame last = lastCurrentFrame.get();
             if (last != null) {
                 fireChangeEvent(new ModelEvent.NodeChanged(DebuggingModel.this, last));

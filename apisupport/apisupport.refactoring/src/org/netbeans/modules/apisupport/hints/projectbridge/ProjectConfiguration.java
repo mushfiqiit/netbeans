@@ -28,6 +28,7 @@ import java.net.URI;
 import java.util.prefs.Preferences;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.modules.editor.tools.storage.api.ToolPreferences;
@@ -122,6 +123,7 @@ public class ProjectConfiguration {
     @Registration(projectType="org-netbeans-modules-apisupport-project", position=2000)
     public static class ProjectCustomizer implements CompositeCategoryProvider {
 
+        @CheckForNull
         @Override
         public Category createCategory(Lookup context) {
             Project prj = context.lookup(Project.class);
@@ -131,6 +133,7 @@ public class ProjectConfiguration {
             return Category.create("editor.hints", Bundle.CAP_Hints(), null);
         }
 
+        @CheckForNull
         @Override
         @Messages("LBL_ConfigureInSuite=Configure in Module Suite")
         public JComponent createComponent(Category category, Lookup context) {
@@ -195,6 +198,7 @@ public class ProjectConfiguration {
 
     }
     
+    @CheckForNull
     private static Project suiteProject(Project prj) {
         try {
             FileObject suiteProperties = prj.getProjectDirectory().getFileObject("nbproject/suite.properties");

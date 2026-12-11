@@ -18,6 +18,10 @@
  */
 package org.netbeans.modules.php.editor.parser.astnodes;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * Represent a break statement
  * <pre>e.g.<pre> break;
@@ -25,13 +29,13 @@ package org.netbeans.modules.php.editor.parser.astnodes;
  */
 public class BreakStatement extends Statement {
 
-    private Expression expression;
+    @NullAllowed private Expression expression;
 
     public BreakStatement(int start, int end) {
         this(start, end, null);
     }
 
-    public BreakStatement(int start, int end, Expression expr) {
+    public BreakStatement(int start, int end, @NullAllowed Expression expr) {
         super(start, end);
         this.expression = expr;
 //        if (expr != null) expr.setParent(this);
@@ -42,6 +46,7 @@ public class BreakStatement extends Statement {
      *
      * @return the expression node
      */
+    @CheckForNull
     public Expression getExpression() {
         return expression;
     }

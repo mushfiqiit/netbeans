@@ -23,6 +23,8 @@ import java.util.Collection;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.InputAttributes;
 import org.netbeans.api.lexer.Language;
 import org.netbeans.api.lexer.LanguagePath;
@@ -44,14 +46,15 @@ public enum PHPTopTokenId implements TokenId {
     T_PHP_OPEN_DELIMITER (null, "php_delimiter"),
     T_PHP_CLOSE_DELIMITER (null, "php_delimiter");
 
-    private final String fixedText;
+    @NullAllowed private final String fixedText;
     private final String primaryCategory;
 
-    PHPTopTokenId(String fixedText, String primaryCategory) {
+    PHPTopTokenId(@NullAllowed String fixedText, String primaryCategory) {
         this.fixedText = fixedText;
         this.primaryCategory = primaryCategory;
     }
 
+    @CheckForNull
     public String fixedText() {
         return fixedText;
     }

@@ -190,6 +190,7 @@ public class PluginPropertyUtils {
      *
      * @since 2.102
      */
+    @CheckForNull
     public static <T> T getPluginPropertyBuildable(@NonNull MavenProject prj, @NonNull String groupId, @NonNull String artifactId, 
             @NullAllowed String goal, @NonNull ConfigurationBuilder<T> builder) {
         return getPluginPropertyImpl(prj, groupId, artifactId, builder, goal, null);
@@ -202,6 +203,7 @@ public class PluginPropertyUtils {
      * @since 2.70
      */
     public static interface ConfigurationBuilder<T> {
+        @CheckForNull
         T build(Xpp3Dom configRoot, ExpressionEvaluator eval);
     }
     
@@ -220,6 +222,7 @@ public class PluginPropertyUtils {
 
     
     private static interface ExternalDefaultBuilder<T> {
+        @CheckForNull
         T externalValue(MavenProject prj);
     }
 
@@ -316,6 +319,7 @@ public class PluginPropertyUtils {
     static @NonNull ConfigurationBuilder<String> simpleProperty(final @NonNull String property) {
         return new ConfigurationBuilder<String>() {
 
+            @CheckForNull
             @Override
             public String build(Xpp3Dom configRoot, ExpressionEvaluator eval) {
                 if (configRoot != null) {
@@ -335,6 +339,7 @@ public class PluginPropertyUtils {
     
     static @NonNull ExternalDefaultBuilder<String> simpleDefaultProperty(final @NullAllowed String expressionProperty) {
         return new ExternalDefaultBuilder<String>() {
+            @CheckForNull
             @Override
             public String externalValue(MavenProject prj) {
                 if (expressionProperty == null) {
@@ -351,6 +356,7 @@ public class PluginPropertyUtils {
     
     static @NonNull ConfigurationBuilder<String[]> listProperty(final @NonNull String multiProperty, final @NonNull String singleProperty) {
         return new ConfigurationBuilder<String[]>() {
+            @CheckForNull
             @Override
             public String[] build(Xpp3Dom conf, ExpressionEvaluator eval) {
                 if (conf != null) {
@@ -373,6 +379,7 @@ public class PluginPropertyUtils {
     
     static @NonNull ConfigurationBuilder<Properties> propertiesBuilder(final @NonNull String propertyParameter) {
         return new ConfigurationBuilder<Properties>() {
+            @CheckForNull
             @Override
             public Properties build(Xpp3Dom conf, ExpressionEvaluator eval) {
                 if (conf != null) {
@@ -623,15 +630,16 @@ public class PluginPropertyUtils {
         private static final String PROP_SCOPE = "scope"; // NOI18N
         
         private final String multiPropertyName;
-        private final String filterType;
+        @NullAllowed private final String filterType;
         private final DependencyManagement dependencyManagement;
 
-        public DependencyListBuilder(DependencyManagement dependencyManagement, String multiPropertyName, String filterType) {
+        public DependencyListBuilder(DependencyManagement dependencyManagement, String multiPropertyName, @NullAllowed String filterType) {
             this.dependencyManagement = dependencyManagement;
             this.multiPropertyName = multiPropertyName;
             this.filterType = filterType;
         }
 
+        @CheckForNull
         @Override
         public List<Dependency> build(Xpp3Dom configRoot, ExpressionEvaluator eval) {
             if (configRoot == null) {
@@ -711,11 +719,11 @@ public class PluginPropertyUtils {
         private final String pluginGroupId;
         private final String pluginArtifactId;
         private final String pathProperty;
-        private final String pathItemName;
+        @NullAllowed private final String pathItemName;
 
-        private String goal;
-        private String artifactType;
-        private String defaultScope;
+        @NullAllowed private String goal;
+        @NullAllowed private String artifactType;
+        @NullAllowed private String defaultScope;
 
         /**
          * Creates a query instance with mandatory parameters
@@ -774,6 +782,7 @@ public class PluginPropertyUtils {
             return pluginArtifactId;
         }
 
+        @CheckForNull
         public String getGoal() {
             return goal;
         }
@@ -785,15 +794,18 @@ public class PluginPropertyUtils {
         /**
          * Returns null.
          */
+        @CheckForNull
         @Deprecated
         public String getPathItemName() {
             return pathItemName;
         }
 
+        @CheckForNull
         public String getArtifactType() {
             return artifactType;
         }
 
+        @CheckForNull
         public String getDefaultScope() {
             return defaultScope;
         }

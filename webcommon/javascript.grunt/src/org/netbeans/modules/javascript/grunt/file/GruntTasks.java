@@ -49,7 +49,7 @@ public final class GruntTasks implements ChangeListener {
     private final ChangeSupport changeSupport = new ChangeSupport(this);
     final FileChangeListener nodeModulesListener = new NodeModulesListener();
 
-    private volatile List<String> tasks;
+    @NullAllowed private volatile List<String> tasks;
 
 
     private GruntTasks(Project project, Gruntfile gruntfile) {
@@ -83,6 +83,7 @@ public final class GruntTasks implements ChangeListener {
         return tasksRef == null ? null : Collections.unmodifiableList(tasksRef);
     }
 
+    @CheckForNull
     public List<String> loadTasks(@NullAllowed Long timeout, @NullAllowed TimeUnit unit) throws ExecutionException, TimeoutException {
         List<String> tasksRef = tasks;
         if (tasksRef != null) {

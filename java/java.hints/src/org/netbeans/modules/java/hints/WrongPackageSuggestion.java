@@ -25,6 +25,7 @@ import com.sun.source.tree.MemberSelectTree;
 import com.sun.source.tree.Tree;
 import com.sun.source.tree.Tree.Kind;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.support.ErrorAwareTreeScanner;
 import java.io.File;
 import java.io.IOException;
@@ -74,6 +75,7 @@ public class WrongPackageSuggestion extends AbstractHint {
         return EnumSet.of(Kind.COMPILATION_UNIT, Kind.PACKAGE);
     }
 
+    @CheckForNull
     public List<ErrorDescription> run(CompilationInfo info, TreePath treePath) {
         Tree t = treePath.getLeaf();
         
@@ -165,6 +167,7 @@ public class WrongPackageSuggestion extends AbstractHint {
         return NbBundle.getMessage(WrongPackageSuggestion.class, "DESC_WrongPackage");
     }
     
+    @CheckForNull
     public Preferences getPreferences() {
         return null;
     }
@@ -194,6 +197,7 @@ public class WrongPackageSuggestion extends AbstractHint {
             return NbBundle.getMessage(WrongPackageSuggestion.class, "FIX_WrongPackageMove");
         }
         
+        @CheckForNull
         public ChangeInfo implement() {
             try {
                 String path = packageName.replace('.', '/');
@@ -243,6 +247,7 @@ public class WrongPackageSuggestion extends AbstractHint {
             return NbBundle.getMessage(WrongPackageSuggestion.class, "FIX_WrongPackageFix", packageName.length() == 0 ? 0 : 1, packageName);
         }
         
+        @CheckForNull
         public ChangeInfo implement() throws IOException {
             JavaSource js = JavaSource.forFileObject(file);
             

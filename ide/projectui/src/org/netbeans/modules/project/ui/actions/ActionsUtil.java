@@ -30,6 +30,7 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.spi.project.ActionProvider;
@@ -55,7 +56,7 @@ class ActionsUtil {
      * is one project with the command disabled it will return empty array.
      */
     @NonNull
-    public static Project[] getProjectsFromLookup( Lookup lookup, String command ) {    
+    public static Project[] getProjectsFromLookup( Lookup lookup, @NullAllowed String command ) {    
         // First find out whether there is a project directly in the Lookup
         Set<Project> result = new LinkedHashSet<Project>(); // XXX or use OpenProjectList.projectByDisplayName?
         for (Project p : lookup.lookupAll(Project.class)) {
@@ -204,7 +205,7 @@ class ActionsUtil {
      * or first object (e.g. Project or file) or null if the number is == 0
      * {2} whats the type of the name 0 == normal, 1 == menu, 2 == popup
      */  
-    public static String formatName( String namePattern, int numberOfObjects, Object firstObjectName ) {
+    public static String formatName( String namePattern, int numberOfObjects, @NullAllowed Object firstObjectName ) {
         
         MessageFormat mf = null;
         

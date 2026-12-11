@@ -20,6 +20,7 @@ package org.netbeans.modules.java.lsp.server.progress;
 
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.progress.spi.InternalHandle;
 import org.netbeans.modules.progress.spi.ProgressEvent;
 import org.netbeans.modules.progress.spi.ProgressUIWorkerWithModel;
@@ -32,7 +33,7 @@ import org.netbeans.modules.progress.spi.TaskModel;
 public class LspProgressUIWorker implements ProgressUIWorkerWithModel{
     private static final Logger LOG = Logger.getLogger(LspProgressUIWorker.class.getName());
     
-    private TaskModel taskModel;
+    @NullAllowed private TaskModel taskModel;
     
     public LspProgressUIWorker() {
     }

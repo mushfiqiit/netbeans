@@ -35,6 +35,8 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.platform.InstallerRegistry;
 import org.netbeans.spi.java.platform.CustomPlatformInstall;
 import org.netbeans.spi.java.platform.GeneralPlatformInstall;
@@ -164,7 +166,7 @@ class SelectorPanel extends javax.swing.JPanel implements ItemListener {
     public static class Panel implements WizardDescriptor.Panel<WizardDescriptor> {
         
         private final ChangeSupport cs = new ChangeSupport(this);
-        private SelectorPanel component;
+        @NullAllowed private SelectorPanel component;
         
         public synchronized void removeChangeListener(ChangeListener l) {
             cs.removeChangeListener(l);
@@ -196,6 +198,7 @@ class SelectorPanel extends javax.swing.JPanel implements ItemListener {
             return this.component;
         }
         
+        @CheckForNull
         public GeneralPlatformInstall getInstaller () {
             SelectorPanel c = getComponent ();
             ButtonModel bm = c.group.getSelection();
@@ -205,6 +208,7 @@ class SelectorPanel extends javax.swing.JPanel implements ItemListener {
             return null;
         }
         
+        @CheckForNull
         public TemplateWizard.InstantiatingIterator getInstallerIterator () {
             GeneralPlatformInstall platformInstall = getInstaller ();
             if (platformInstall instanceof CustomPlatformInstall) {

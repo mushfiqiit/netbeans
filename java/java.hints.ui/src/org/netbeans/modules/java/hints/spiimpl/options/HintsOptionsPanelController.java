@@ -23,6 +23,7 @@ import java.beans.PropertyChangeSupport;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.hints.spiimpl.RulesManager;
 import org.netbeans.modules.java.hints.providers.spi.HintMetadata;
 import org.netbeans.modules.java.hints.spiimpl.refactoring.Utilities.ClassPathBasedHintWrapper;
@@ -35,7 +36,7 @@ import org.openide.util.Lookup;
 //XXX: not finished!
 public final class HintsOptionsPanelController extends OptionsPanelController {
     
-    private HintsSettings settings;
+    @NullAllowed private HintsSettings settings;
     private HintsPanel panel;
     
     private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);

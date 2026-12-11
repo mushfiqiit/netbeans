@@ -48,6 +48,7 @@ import javax.swing.event.DocumentListener;
 import javax.swing.tree.DefaultTreeCellRenderer;
 import javax.swing.tree.TreeCellRenderer;
 import javax.swing.tree.TreePath;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.inspect.PageInspectorImpl;
 import org.netbeans.modules.web.inspect.PageModel;
 import org.netbeans.modules.web.inspect.ui.FakeRootNode;
@@ -208,7 +209,7 @@ public class CSSStylesDocumentPanel extends JPanel implements ExplorerManager.Pr
      * @param keepSelection if {@code true} then an attempt to keep the current
      * selection is made, otherwise the selection is cleared.
      */
-    final void updateContent(final WebKitPageModel pageModel, final boolean keepSelection) {
+    final void updateContent(@NullAllowed final WebKitPageModel pageModel, final boolean keepSelection) {
         RP.post(new Runnable() {
             @Override
             public void run() {
@@ -263,7 +264,7 @@ public class CSSStylesDocumentPanel extends JPanel implements ExplorerManager.Pr
 
 
     // The last node we were hovering over.
-    Object lastHover = null;
+    @NullAllowed Object lastHover = null;
 
     /**
      * Creates a mouse listener for the tree view.
@@ -297,7 +298,7 @@ public class CSSStylesDocumentPanel extends JPanel implements ExplorerManager.Pr
              *
              * @param e mouse event to process.
              */
-            private void processEvent(MouseEvent e) {
+            private void processEvent(@NullAllowed MouseEvent e) {
                 Object hover = null;
                 if (e != null) {
                     JTree tree = (JTree)e.getSource();

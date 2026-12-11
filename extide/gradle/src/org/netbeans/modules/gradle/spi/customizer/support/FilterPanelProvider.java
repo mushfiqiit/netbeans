@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.gradle.spi.customizer.support;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.gradle.api.GradleBaseProject;
 import javax.swing.JComponent;
 import org.netbeans.api.project.Project;
@@ -44,6 +45,7 @@ public final class FilterPanelProvider implements ProjectCustomizer.CompositeCat
         this.plugin = plugin;
     }
 
+    @CheckForNull
     @Override
     public ProjectCustomizer.Category createCategory(Lookup context) {
         Project project = context.lookup(Project.class);
@@ -52,6 +54,7 @@ public final class FilterPanelProvider implements ProjectCustomizer.CompositeCat
         return gbp.getPlugins().contains(plugin) || ROOT_PROJECT.equals(plugin) ? original.createCategory(context) : null;
     }
 
+    @CheckForNull
     @Override
     public JComponent createComponent(ProjectCustomizer.Category category, Lookup context) {
         return original.createComponent(category, context);

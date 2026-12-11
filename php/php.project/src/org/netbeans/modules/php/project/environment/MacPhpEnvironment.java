@@ -23,6 +23,7 @@ import java.io.File;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.NbBundle;
 
 /**
@@ -38,7 +39,7 @@ final class MacPhpEnvironment extends PhpEnvironment {
     }
 
     @Override
-    protected List<DocumentRoot> getDocumentRoots(String projectName) {
+    protected List<DocumentRoot> getDocumentRoots(@NullAllowed String projectName) {
         return MAMP.getDocumentRoots(projectName);
     }
 
@@ -61,7 +62,7 @@ final class MacPhpEnvironment extends PhpEnvironment {
     private static final class MampPhpEnvironment extends PhpEnvironment {
 
         @Override
-        protected List<DocumentRoot> getDocumentRoots(String projectName) {
+        protected List<DocumentRoot> getDocumentRoots(@NullAllowed String projectName) {
             File mamp = new File("/Applications/MAMP/htdocs"); // NOI18N
             if (mamp.isDirectory()) {
                 String documentRoot = getFolderName(mamp, projectName);

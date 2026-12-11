@@ -20,6 +20,8 @@ package org.netbeans.modules.javafx2.editor.completion.impl;
 
 import javax.swing.ImageIcon;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.ImageUtilities;
 import org.openide.util.NbBundle;
 
@@ -32,7 +34,7 @@ import static org.netbeans.modules.javafx2.editor.completion.impl.Bundle.*;
  */
 final class EventCompletionItem extends AbstractCompletionItem {
     private static final String ICON_RESOURCE = "org/netbeans/modules/javafx2/editor/resources/event.png"; // NOI18N
-    private static ImageIcon ICON;
+    @NullAllowed private static ImageIcon ICON;
     
     /**
      * type in a printable form
@@ -90,6 +92,7 @@ final class EventCompletionItem extends AbstractCompletionItem {
         return 2 + super.getSubstituteText().length();
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "# {0} - event type name",
         "FMT_eventType=<i>{0}</i>"

@@ -28,6 +28,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import javax.swing.AbstractAction;
 import javax.swing.Action;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.nodes.AbstractNode;
 import org.openide.nodes.Children;
 import org.openide.nodes.Node;
@@ -40,7 +41,7 @@ import org.openide.util.lookup.Lookups;
  * @author Jan Pokorsky
  */
 final class CallNode extends AbstractNode {
-    private String htmlDisplayName;
+    @NullAllowed private String htmlDisplayName;
     
     private CallNode() {
         super(Children.LEAF);
@@ -94,7 +95,7 @@ final class CallNode extends AbstractNode {
         return node;
     }
     
-    public static Node createRoot(CallHierarchyModel model) {
+    public static Node createRoot(@NullAllowed CallHierarchyModel model) {
         Call root = null;
         if (model != null) {
             root = model.getRoot();

@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.j2ee.persistence.api.metadata.orm;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 public interface Attributes {
 
     public void setId(int index, Id value);
@@ -39,6 +41,7 @@ public interface Attributes {
     
     public void setEmbeddedId(EmbeddedId value);
     
+    @CheckForNull
     public EmbeddedId getEmbeddedId();
     
     public EmbeddedId newEmbeddedId();

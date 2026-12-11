@@ -24,6 +24,7 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.lsp.HyperlinkLocation;
@@ -58,6 +59,7 @@ public final class JavaHyperlinkProvider implements HyperlinkProviderExt {
         return getHyperlinkSpan(doc, offset, type) != null;
     }
 
+    @CheckForNull
     @Override
     public int[] getHyperlinkSpan(Document doc, int offset, HyperlinkType type) {
         return GoToSupport.getIdentifierOrLambdaArrowSpan(doc, offset, null);
@@ -79,6 +81,7 @@ public final class JavaHyperlinkProvider implements HyperlinkProviderExt {
         }
     }
 
+    @CheckForNull
     @Override
     public String getTooltipText(Document doc, int offset, HyperlinkType type) {
         return GoToSupport.getGoToElementTooltip(doc, offset, false, type);

@@ -38,6 +38,7 @@ import org.eclipse.lsp4j.Command;
 import org.eclipse.lsp4j.Position;
 import org.eclipse.xtext.xbase.lib.Pure;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.modules.java.lsp.server.Utils;
@@ -73,11 +74,11 @@ public abstract class CodeActionsProvider {
         return CompletableFuture.completedFuture(false);
     }
 
-    protected CodeAction createCodeAction(NbCodeLanguageClient client, String name, String kind, Object data, String command, Object... commandArgs) {
+    protected CodeAction createCodeAction(NbCodeLanguageClient client, String name, String kind, @NullAllowed Object data, @NullAllowed String command, Object... commandArgs) {
         return createCodeAction(client, name, kind, data, command, Arrays.asList(commandArgs));
     }
 
-    protected CodeAction createCodeAction(NbCodeLanguageClient client, String name, String kind, Object data, String command, List<Object> commandArgs) {
+    protected CodeAction createCodeAction(NbCodeLanguageClient client, String name, @NullAllowed String kind, @NullAllowed Object data, @NullAllowed String command, @NullAllowed List<Object> commandArgs) {
         CodeAction action = new CodeAction(name);
         action.setKind(kind);
         if (command != null) {

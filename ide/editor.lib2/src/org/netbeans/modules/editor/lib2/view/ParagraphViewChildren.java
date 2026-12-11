@@ -34,6 +34,7 @@ import javax.swing.text.Document;
 import javax.swing.text.Position.Bias;
 import javax.swing.text.TabableView;
 import javax.swing.text.View;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.lib.editor.util.CharSequenceUtilities;
 import org.netbeans.lib.editor.util.swing.DocumentUtilities;
 
@@ -520,6 +521,7 @@ final class ParagraphViewChildren extends ViewChildren<EditorView> {
         return offset;
     }
 
+    @CheckForNull
     public String getToolTipTextChecked(ParagraphView pView, double x, double y, Shape pAlloc) {
         IndexAndAlloc indexAndAlloc = findIndexAndAlloc(pView, x, y, pAlloc);
         String toolTipText = (indexAndAlloc != null)
@@ -528,6 +530,7 @@ final class ParagraphViewChildren extends ViewChildren<EditorView> {
         return toolTipText;
     }
 
+    @CheckForNull
     public JComponent getToolTip(ParagraphView pView, double x, double y, Shape pAlloc) {
         IndexAndAlloc indexAndAlloc = findIndexAndAlloc(pView, x, y, pAlloc);
         JComponent toolTip = (indexAndAlloc != null)
@@ -801,12 +804,14 @@ final class ParagraphViewChildren extends ViewChildren<EditorView> {
         }
     }
     
+    @CheckForNull
     @Override
     protected String findIntegrityError(EditorView parent) {
         String err = super.findIntegrityError(parent);
         return err;
     }
 
+    @CheckForNull
     @Override
     protected String checkSpanIntegrity(double span, EditorView view) {
         String err = null;

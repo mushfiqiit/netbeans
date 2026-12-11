@@ -34,6 +34,7 @@ import javax.swing.text.Keymap;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.TextAction;
 import javax.swing.text.BadLocationException;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorActionRegistration;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.editor.BaseKit;
@@ -339,7 +340,7 @@ public class ExtKit extends BaseKit {
             }
         }
         
-        protected final void debugPopupMenuItem(JMenuItem item, Action action) {
+        protected final void debugPopupMenuItem(@NullAllowed JMenuItem item, Action action) {
             if (debugPopupMenu) {
                 StringBuilder sb = new StringBuilder("POPUP: "); // NOI18N
                 if (item != null) {
@@ -770,13 +771,13 @@ public class ExtKit extends BaseKit {
 
         static final long serialVersionUID =-1422954906554289179L;
 
-        private ToggleCommentAction delegateAction;
+        @NullAllowed private ToggleCommentAction delegateAction;
 
         private CommentAction() {
             this(null);
         }
         
-        public CommentAction(String lineCommentString) {
+        public CommentAction(@NullAllowed String lineCommentString) {
             super(commentAction);
             this.delegateAction = lineCommentString != null ? new ToggleCommentAction(lineCommentString) : null;
             putValue(BaseAction.ICON_RESOURCE_PROPERTY,
@@ -817,13 +818,13 @@ public class ExtKit extends BaseKit {
 
         static final long serialVersionUID =-7005758666529862034L;
 
-        private ToggleCommentAction delegateAction;
+        @NullAllowed private ToggleCommentAction delegateAction;
 
         private UncommentAction() {
             this(null);
         }
         
-        public UncommentAction(String lineCommentString) {
+        public UncommentAction(@NullAllowed String lineCommentString) {
             super(uncommentAction);
             this.delegateAction = lineCommentString != null ? new ToggleCommentAction(lineCommentString) : null;
             putValue(BaseAction.ICON_RESOURCE_PROPERTY,
@@ -885,7 +886,7 @@ public class ExtKit extends BaseKit {
             commentUncomment(evt, target, null);
         }
         
-        private void commentUncomment(ActionEvent evt, final JTextComponent target, final Boolean forceComment) {
+        private void commentUncomment(ActionEvent evt, final JTextComponent target, @NullAllowed final Boolean forceComment) {
             if (target != null) {
                 if (!target.isEditable() || !target.isEnabled()) {
                     target.getToolkit().beep();

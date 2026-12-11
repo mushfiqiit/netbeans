@@ -27,6 +27,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.StyledDocument;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.model.api.Model;
 import org.netbeans.modules.web.common.api.LexerUtils;
 import org.netbeans.modules.web.common.sourcemap.Mapping;
@@ -371,7 +373,7 @@ public class CSSUtils {
      * and this information was used successfully to open the source file,
      * returns {@code false} otherwise.
      */
-    public static boolean goToSourceBySourceMap(FileObject cssFile, Model sourceModel, String styleSheetText, int offset) {
+    public static boolean goToSourceBySourceMap(FileObject cssFile, Model sourceModel, @NullAllowed String styleSheetText, int offset) {
         if (styleSheetText != null) {
             String sourceMapPath = sourceMapPath(styleSheetText);
             if (sourceMapPath != null) {
@@ -433,6 +435,7 @@ public class CSSUtils {
      * @return path to the source map or {@code null} if there is no source
      * map information in the given text.
      */
+    @CheckForNull
     public static String sourceMapPath(String cssText) {
         String result = null;
         if (cssText != null) {

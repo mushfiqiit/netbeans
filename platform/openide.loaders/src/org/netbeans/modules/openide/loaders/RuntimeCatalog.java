@@ -23,6 +23,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.HashMap;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.loaders.XMLDataObject;
 import org.openide.util.lookup.ServiceProvider;
 import org.openide.util.lookup.ServiceProviders;
@@ -47,12 +49,13 @@ import org.xml.sax.SAXException;
 public final class RuntimeCatalog extends EntityCatalog {
 
     // table mapping public IDs to (local) URIs
-    private Map<String,String> id2uri;
+    @NullAllowed private Map<String,String> id2uri;
     
     // tables mapping public IDs to resources and classloaders
-    private Map<String,String> id2resource;
-    private Map<String,ClassLoader> id2loader;
+    @NullAllowed private Map<String,String> id2resource;
+    @NullAllowed private Map<String,ClassLoader> id2loader;
     
+    @CheckForNull
     public @Override InputSource resolveEntity(String name, String systemId) throws IOException, SAXException {
         
         InputSource retval;
@@ -98,6 +101,7 @@ public final class RuntimeCatalog extends EntityCatalog {
     }
     
     // maps the public ID to an alternate URI, if one is registered
+    @CheckForNull
     private String name2uri(String publicId) {
         
         if (publicId == null || id2uri == null) {
@@ -108,6 +112,7 @@ public final class RuntimeCatalog extends EntityCatalog {
     
     
     // return the resource as a stream
+    @CheckForNull
     private InputStream mapResource(String publicId) {
         if (publicId == null || id2resource == null) {
             return null;

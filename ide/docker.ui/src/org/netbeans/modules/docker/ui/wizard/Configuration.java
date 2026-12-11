@@ -20,6 +20,8 @@ package org.netbeans.modules.docker.ui.wizard;
 
 import java.io.File;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -39,9 +41,10 @@ public interface Configuration {
 
     void setSocketSelected(boolean socketSelected);
 
+    @CheckForNull
     File getSocket();
 
-    void setSocket(File socket);
+    void setSocket(@NullAllowed File socket);
 
     String getUrl();
 
@@ -49,7 +52,7 @@ public interface Configuration {
 
     String getCertPath();
 
-    void setCertPath(String path);
+    void setCertPath(@NullAllowed String path);
 
     void setInputEnabled(boolean enabled);
 

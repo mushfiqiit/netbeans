@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.git.ui.blame;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.*;
 import org.netbeans.editor.Utilities;
 import org.netbeans.libs.git.GitException;
@@ -101,7 +103,7 @@ final class AnnotationBar extends JComponent implements Accessible, PropertyChan
     /**
      * Caret of the target text component.
      */
-    private Caret caret;
+    @NullAllowed private Caret caret;
 
     /**
      * Caret batch timer launched on receiving
@@ -123,7 +125,7 @@ final class AnnotationBar extends JComponent implements Accessible, PropertyChan
      * @thread it is accesed from multiple threads all mutations
      * and iterations must be under elementAnnotations lock,
      */
-    private Map<Element, AnnotateLine> elementAnnotations;
+    @NullAllowed private Map<Element, AnnotateLine> elementAnnotations;
 
     /**
      * Represents text that should be displayed in
@@ -138,22 +140,22 @@ final class AnnotationBar extends JComponent implements Accessible, PropertyChan
     /**
      * Most recent status message.
      */
-    private String recentStatusMessage;
+    @NullAllowed private String recentStatusMessage;
     
     /**
      * Revision associated with caret line.
      */
-    private String recentRevision;
+    @NullAllowed private String recentRevision;
     
     /**
      * Request processor to create threads that may be cancelled.
      */
-    static RequestProcessor requestProcessor = null;
+    @NullAllowed static RequestProcessor requestProcessor = null;
     
     /**
      * Latest annotation comment fetching task launched.
      */
-    private RequestProcessor.Task latestAnnotationTask = null;
+    @NullAllowed private RequestProcessor.Task latestAnnotationTask = null;
 
     /**
      * Repository root of annotated file
@@ -163,7 +165,7 @@ final class AnnotationBar extends JComponent implements Accessible, PropertyChan
     /*
      * Holds parent/previous revisions for each line revision
      */
-    private Map<String, String> previousRevisions;
+    @NullAllowed private Map<String, String> previousRevisions;
     /**
      * This is not null when the displayed annotations do not belong directly to the displayed file but to another.
      * This can happen e.g. when showing annotations for file in a certain past revision - the displayed file is in fact a temporary file.
@@ -173,15 +175,15 @@ final class AnnotationBar extends JComponent implements Accessible, PropertyChan
      * This is not null when the displayed annotations do not belong directly to the displayed file but to another.
      * This can happen e.g. when showing annotations for file in a certain past revision - the displayed file is in fact a temporary file.
      */
-    private FileObject referencedFileObject;
+    @NullAllowed private FileObject referencedFileObject;
     static final Logger LOG = Logger.getLogger(AnnotationBar.class.getName());
-    private String annotatedRevision;
+    @NullAllowed private String annotatedRevision;
     private static final DateFormat dateFormat = new SimpleDateFormat("YYYY-MM-dd");
     
     /**
      * Rendering hints for annotations sidebar inherited from editor settings.
      */
-    private final Map renderingHints;
+    @NullAllowed private final Map renderingHints;
     
     @NbBundle.Messages({
         "LBL_Blame.menu.show.commitId=Revision",
@@ -402,6 +404,7 @@ final class AnnotationBar extends JComponent implements Accessible, PropertyChan
         return result;
     }
 
+    @CheckForNull
     FileObject getCurrentFileObject () {
         FileObject result = referencedFileObject;
         if (result == null) {
@@ -419,7 +422,7 @@ final class AnnotationBar extends JComponent implements Accessible, PropertyChan
         return doc;
     }
 
-    private MouseListener mouseListener;
+    @NullAllowed private MouseListener mouseListener;
     /**
      * Registers "close" popup menu, tooltip manager // NOI18N
      * and repaint on documet change manager.
@@ -726,7 +729,7 @@ final class AnnotationBar extends JComponent implements Accessible, PropertyChan
         return showMenu;
     }
 
-    void setAnnotatedRevision (String revision) {
+    void setAnnotatedRevision (@NullAllowed String revision) {
         this.annotatedRevision = revision;
     }
 
@@ -743,18 +746,18 @@ final class AnnotationBar extends JComponent implements Accessible, PropertyChan
      */
     private class PreviousRevisionInvoker extends GitProgressSupport.NoOutputLogging {
         private final GitRevisionInfo revisionPerLine;
-        private String parent;
+        @NullAllowed private String parent;
         private boolean inAWT;
         private Runnable runnable;
         private boolean progressNameSet;
         private final File originalFile;
 
-        private PreviousRevisionInvoker (File originalFile, GitRevisionInfo revisionPerLine) {
+        private PreviousRevisionInvoker (@NullAllowed File originalFile, GitRevisionInfo revisionPerLine) {
             this.revisionPerLine = revisionPerLine;
             this.originalFile = originalFile;
         }
 
-        public void runWithRevision (RequestProcessor rp, Runnable runnable, boolean inAWT, String progressName) {
+        public void runWithRevision (RequestProcessor rp, Runnable runnable, boolean inAWT, @NullAllowed String progressName) {
             this.runnable = runnable;
             this.inAWT = inAWT;
             this.progressNameSet = progressName != null;
@@ -779,6 +782,7 @@ final class AnnotationBar extends JComponent implements Accessible, PropertyChan
             }
         }
 
+        @CheckForNull
         private String getParentRevision (File file, GitRevisionInfo revision) {
             String key = getKeyFor(file, revisionPerLine.getRevision());
             parent = getPreviousRevisions().get(key);
@@ -1082,6 +1086,7 @@ final class AnnotationBar extends JComponent implements Accessible, PropertyChan
     /**
      * Presents commit message as tooltips.
      */
+    @CheckForNull
     @Override
     public String getToolTipText (MouseEvent e) {
         if (editorUI == null)

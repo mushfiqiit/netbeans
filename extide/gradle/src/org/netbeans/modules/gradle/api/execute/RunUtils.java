@@ -20,6 +20,8 @@
 package org.netbeans.modules.gradle.api.execute;
 
 import java.io.File;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.api.GradleBaseProject;
 import org.netbeans.modules.gradle.api.NbGradleProject;
 import org.netbeans.modules.gradle.execute.GradleDaemonExecutor;
@@ -103,6 +105,7 @@ public final class RunUtils {
     private RunUtils() {}
     private static final Map<RunConfig, GradleExecutor> GRADLE_TASKS = new WeakHashMap<>();
 
+    @CheckForNull
     public static FileObject extractFileObjectfromLookup(Lookup lookup) {
         FileObject[] fos = extractFileObjectsfromLookup(lookup);
         return fos.length > 0 ? fos[0] : null;
@@ -142,7 +145,7 @@ public final class RunUtils {
      *        can be {@code null} for no message.
      * @return The Gradle Execution task
      */
-    public static ExecutorTask executeGradle(RunConfig config, String initialOutput) {
+    public static ExecutorTask executeGradle(RunConfig config, @NullAllowed String initialOutput) {
         LifecycleManager.getDefault().saveAll();
         
         if (config.getExecConfig() == null) {
@@ -195,7 +198,7 @@ public final class RunUtils {
      * @since 2.13
      */
     public static RunConfig createRunConfig(Project project, String action, String displayName, Lookup context, 
-            GradleExecConfiguration cfg, Set<ExecFlag> flags, String... args) {
+            @NullAllowed GradleExecConfiguration cfg, Set<ExecFlag> flags, String... args) {
         if (cfg == null) {
             cfg = ProjectConfigurationSupport.getEffectiveConfiguration(project, context);
         }
@@ -234,7 +237,7 @@ public final class RunUtils {
      * @return action mapping instance, or {@code null}, if the action is not defined for the project or is disabled.
      * @since 2.28
      */
-    public static ActionMapping findActionMapping(Project project, String action, GradleExecConfiguration cfg) {
+    public static ActionMapping findActionMapping(Project project, String action, @NullAllowed GradleExecConfiguration cfg) {
         return ActionToTaskUtils.getActiveMapping(action, project, cfg);
     }
 
@@ -323,7 +326,7 @@ public final class RunUtils {
 
     }
 
-    private static ExecutorTask executeGradleImpl(String runtimeName, final GradleExecutor exec, String initialOutput) {
+    private static ExecutorTask executeGradleImpl(String runtimeName, final GradleExecutor exec, @NullAllowed String initialOutput) {
         InputOutput io = exec.getInputOutput();
         ExecutorTask task = ExecutionEngine.getDefault().execute(runtimeName, exec,
                 new ProxyNonSelectableInputOutput(io));
@@ -438,6 +441,7 @@ public final class RunUtils {
      * <li>{@code null} to trust the project, but not mark it as trusted.
      * </ul>
      */
+    @CheckForNull
     @Messages({
         "ProjectTrustDlg.TITLE=Not a Trusted Project",
         "# {0} = Project name",
@@ -542,6 +546,7 @@ public final class RunUtils {
         "TrustOnce", "PermanentTrust", "RunAlways"
     );
     
+    @CheckForNull
     public static GradleCommandLine getDefaultCommandLine(Project project) {
         String args = NbGradleProject.getPreferences(project, true).get(PROP_DEFAULT_CLI, null);
         return args != null ? new GradleCommandLine(args) : null;

@@ -24,6 +24,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JEditorPane;
 import javax.swing.text.StyledDocument;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.cookies.EditorCookie;
 import org.openide.loaders.DataObject;
 import org.openide.nodes.Node;
@@ -39,6 +40,7 @@ import org.openide.windows.TopComponent;
 */
 public class Utils {
 
+    @CheckForNull
     public static String getIdentifier () {
         EditorCookie e = getCurrentEditorCookie ();
         if (e == null) return null;
@@ -51,6 +53,7 @@ public class Utils {
         );
     }
     
+    @CheckForNull
     private static String getIdentifier (
         StyledDocument doc, 
         JEditorPane ep, 
@@ -106,6 +109,7 @@ public class Utils {
      *
      * @return current editor component instance
      */
+    @CheckForNull
     private static JEditorPane getCurrentEditor (EditorCookie e) {
         JEditorPane[] op = e.getOpenedPanes ();
         if ((op == null) || (op.length < 1)) return null;
@@ -117,6 +121,7 @@ public class Utils {
      *
      * @return current editor component instance
      */
+    @CheckForNull
     private static EditorCookie getCurrentEditorCookie () {
         Node[] nodes = TopComponent.getRegistry ().getActivatedNodes ();
         if ((nodes == null) || (nodes.length != 1)) return null;

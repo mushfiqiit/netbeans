@@ -20,6 +20,7 @@ package org.netbeans.modules.web.clientproject.ant;
 
 import java.beans.PropertyChangeListener;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.web.clientproject.env.Values;
 
 final class PropertyEvaluatorImpl implements Values {
@@ -29,16 +30,19 @@ final class PropertyEvaluatorImpl implements Values {
         this.delegate = d;
     }
 
+    @CheckForNull
     @Override
     public String getProperty(String prop) {
         return delegate.getProperty(prop);
     }
 
+    @CheckForNull
     @Override
     public String evaluate(String text) {
         return delegate.evaluate(text);
     }
 
+    @CheckForNull
     @Override
     public Map<String, String> getProperties() {
         return delegate.getProperties();

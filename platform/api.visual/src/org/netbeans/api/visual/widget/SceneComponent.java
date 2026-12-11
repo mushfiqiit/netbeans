@@ -18,6 +18,8 @@
  */
 package org.netbeans.api.visual.widget;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.action.WidgetAction;
 
 import javax.swing.*;
@@ -38,8 +40,8 @@ import org.openide.util.NbBundle;
 final class SceneComponent extends JComponent implements Accessible, MouseListener, MouseMotionListener, KeyListener, MouseWheelListener,FocusListener, DropTargetListener {
 
     private Scene scene;
-    private Widget lockedWidget;
-    private WidgetAction lockedAction;
+    @NullAllowed private Widget lockedWidget;
+    @NullAllowed private WidgetAction lockedAction;
     private long eventIDcounter = 0;
     private AccessibleJComponent accessible = new AccessibleSceneComponent ();
 
@@ -278,7 +280,7 @@ final class SceneComponent extends JComponent implements Accessible, MouseListen
         return state;
     }
 
-    private WidgetAction.State processLocationOperator (Operator operator, String tool, Widget widget, WidgetAction.WidgetLocationEvent event) {
+    private WidgetAction.State processLocationOperator (Operator operator, @NullAllowed String tool, Widget widget, WidgetAction.WidgetLocationEvent event) {
         if (! widget.isVisible ()  ||  ! widget.isEnabled ())
             return WidgetAction.State.REJECTED;
 
@@ -346,7 +348,7 @@ final class SceneComponent extends JComponent implements Accessible, MouseListen
         return state;
     }
 
-    private WidgetAction.State processOperator (Operator operator, String tool, Widget widget, WidgetAction.WidgetEvent event) {
+    private WidgetAction.State processOperator (Operator operator, @NullAllowed String tool, Widget widget, WidgetAction.WidgetEvent event) {
         if (! widget.isVisible ()  ||  ! widget.isEnabled ())
             return WidgetAction.State.REJECTED;
 
@@ -376,7 +378,7 @@ final class SceneComponent extends JComponent implements Accessible, MouseListen
         return WidgetAction.State.REJECTED;
     }
 
-    private WidgetAction.State processSingleOperator (Operator operator, String tool, Widget widget, WidgetAction.WidgetEvent event) {
+    private WidgetAction.State processSingleOperator (Operator operator, @NullAllowed String tool, Widget widget, WidgetAction.WidgetEvent event) {
         WidgetAction.State state;
 
         state = operator.operate (widget.getActions (), widget, event);
@@ -393,7 +395,7 @@ final class SceneComponent extends JComponent implements Accessible, MouseListen
         return WidgetAction.State.REJECTED;
     }
 
-    private WidgetAction.State processParentOperator (Operator operator, String tool, Widget widget, WidgetAction.WidgetKeyEvent event) {
+    private WidgetAction.State processParentOperator (Operator operator, @NullAllowed String tool, Widget widget, WidgetAction.WidgetKeyEvent event) {
         while (widget != null) {
             WidgetAction.State state;
 
@@ -414,6 +416,7 @@ final class SceneComponent extends JComponent implements Accessible, MouseListen
         return WidgetAction.State.REJECTED;
     }
 
+    @CheckForNull
     private Widget resolveTopMostDisabledWidget (Widget widget) {
         Widget disabledWidget = null;
         Widget tempWidget = widget;
@@ -451,7 +454,7 @@ final class SceneComponent extends JComponent implements Accessible, MouseListen
         return state;
     }
 
-    private WidgetAction.State processKeyOperator (Operator operator, String tool, Scene scene, WidgetAction.WidgetKeyEvent event) {
+    private WidgetAction.State processKeyOperator (Operator operator, @NullAllowed String tool, Scene scene, WidgetAction.WidgetKeyEvent event) {
         Widget focusedWidget = scene.getFocusedWidget ();
         WidgetAction.State state;
         Widget disabledWidget;
@@ -632,11 +635,11 @@ final class SceneComponent extends JComponent implements Accessible, MouseListen
 
     private static final class MouseContext {
 
-        private String toolTipText;
-        private Cursor cursor;
+        @NullAllowed private String toolTipText;
+        @NullAllowed private Cursor cursor;
 //        private AccessibleContext accessibleContext;
 
-        public boolean update (Widget widget, Point localLocation) {
+        public boolean update (Widget widget, @NullAllowed Point localLocation) {
             if (cursor == null  &&  localLocation != null)
                 cursor = widget.getCursorAt (localLocation);
             if (toolTipText == null)
@@ -658,6 +661,7 @@ final class SceneComponent extends JComponent implements Accessible, MouseListen
             return 1;
         }
 
+        @CheckForNull
         @Override
         public Accessible getAccessibleChild (int i) {
             return i == 0 ? scene : null;

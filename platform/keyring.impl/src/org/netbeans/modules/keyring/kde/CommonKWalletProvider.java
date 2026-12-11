@@ -25,6 +25,7 @@ import java.io.InputStreamReader;
 import java.util.Arrays;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.keyring.impl.KeyringSupport;
 import org.netbeans.spi.keyring.KeyringProvider;
 
@@ -66,6 +67,7 @@ class CommonKWalletProvider implements KeyringProvider{
         return false;
     };
 
+    @CheckForNull
     @Override
     public char[] read(String key){
         if (updateHandler()){

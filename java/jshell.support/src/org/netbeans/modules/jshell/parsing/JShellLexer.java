@@ -24,6 +24,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.lexer.PartType;
 import org.netbeans.modules.jshell.model.JShellToken;
 import org.netbeans.api.lexer.Token;
@@ -165,6 +166,7 @@ public class JShellLexer implements Lexer<JShellToken>, TokenPropertyProvider<JS
         }
     }
     
+    @CheckForNull
     private Token<JShellToken> promptOrDefault(boolean continuation) {
         int c = input.read();
         if (c != '>') {
@@ -247,10 +249,12 @@ public class JShellLexer implements Lexer<JShellToken>, TokenPropertyProvider<JS
         return blockToken(JShellToken.MESSAGE_TEXT);
     }
     
+    @CheckForNull
     private Token<JShellToken> eoln(JShellToken id) {
         return eoln(id, S.INITIAL);
     }
     
+    @CheckForNull
     private Token<JShellToken> eoln(JShellToken id, S nextState) {
         int c;
         
@@ -309,6 +313,7 @@ public class JShellLexer implements Lexer<JShellToken>, TokenPropertyProvider<JS
         return -1;
     }
     
+    @CheckForNull
     private Token<JShellToken> commandOrJava() {
         int c;
         
@@ -368,6 +373,7 @@ public class JShellLexer implements Lexer<JShellToken>, TokenPropertyProvider<JS
         return blockToken(JShellToken.COMMAND);
     }
     
+    @CheckForNull
     private Token<JShellToken> possibleNumberPrompt() {
         int c;
         c = input.read();
@@ -388,6 +394,7 @@ public class JShellLexer implements Lexer<JShellToken>, TokenPropertyProvider<JS
         return null;
     }
     
+    @CheckForNull
     private Token<JShellToken> createContinuationTokenForState(S s) {
         switch (s) {
             case INITIAL:
@@ -406,6 +413,7 @@ public class JShellLexer implements Lexer<JShellToken>, TokenPropertyProvider<JS
         return null;
     }
 
+    @CheckForNull
     @Override
     public Token<JShellToken> nextToken() {
         Token<JShellToken> token = null;
@@ -465,6 +473,7 @@ public class JShellLexer implements Lexer<JShellToken>, TokenPropertyProvider<JS
         }
     }
     
+    @CheckForNull
     private Token<JShellToken>  commandLine() {
         int c = input.read();
         if (c == LexerInput.EOF) {

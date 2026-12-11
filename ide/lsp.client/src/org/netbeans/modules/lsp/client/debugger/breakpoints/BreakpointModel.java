@@ -22,6 +22,7 @@ package org.netbeans.modules.lsp.client.debugger.breakpoints;
 import java.io.File;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.modules.lsp.client.debugger.DAPDebugger;
@@ -145,6 +146,7 @@ public final class BreakpointModel implements NodeModel {
         }
     }
 
+    @CheckForNull
     private static DAPDebugger getDebugger () {
         DebuggerEngine engine = DebuggerManager.getDebuggerManager ().
             getCurrentEngine ();

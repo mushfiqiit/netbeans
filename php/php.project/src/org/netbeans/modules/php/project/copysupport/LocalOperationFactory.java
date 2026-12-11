@@ -24,6 +24,7 @@ import java.util.Enumeration;
 import java.util.concurrent.Callable;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.api.util.FileUtils;
 import org.netbeans.modules.php.project.PhpProject;
 import org.netbeans.modules.php.project.ProjectPropertiesSupport;
@@ -111,6 +112,7 @@ final class LocalOperationFactory extends FileOperationFactory {
         return LOGGER;
     }
 
+    @CheckForNull
     @Override
     protected Callable<Boolean> createInitHandlerInternal(final FileObject source) {
         LOGGER.log(Level.FINE, "Creating INIT handler for {0} (project {1})", new Object[] {getPath(source), project.getName()});
@@ -139,6 +141,7 @@ final class LocalOperationFactory extends FileOperationFactory {
         assert source.isFolder();
         LOGGER.log(Level.FINE, "Creating COPY FOLDER handler for {0} (project {1})", new Object[] {getPath(source), project.getName()});
         return new Callable<Boolean>() {
+            @CheckForNull
             @Override
             public Boolean call() throws Exception {
                 LOGGER.log(Level.FINE, "Running COPY FOLDER handler for {0} (project {1})", new Object[]{getPath(source), project.getName()});
@@ -188,6 +191,7 @@ final class LocalOperationFactory extends FileOperationFactory {
         assert source.isData();
         LOGGER.log(Level.FINE, "Creating COPY FILE handler for {0} (project {1})", new Object[] {getPath(source), project.getName()});
         return new Callable<Boolean>() {
+            @CheckForNull
             @Override
             public Boolean call() throws Exception {
                 LOGGER.log(Level.FINE, "Running COPY FILE handler for {0} (project {1})", new Object[] {getPath(source), project.getName()});
@@ -205,6 +209,7 @@ final class LocalOperationFactory extends FileOperationFactory {
     protected Callable<Boolean> createRenameHandlerInternal(final FileObject source, final String oldName, FileRenameEvent fileRenameEvent) {
         LOGGER.log(Level.FINE, "Creating RENAME handler for {0} (project {1})", new Object[] {getPath(source), project.getName()});
         return new Callable<Boolean>() {
+            @CheckForNull
             @Override
             public Boolean call() throws Exception {
                 LOGGER.log(Level.FINE, "Running RENAME handler for {0} (project {1})", new Object[] {getPath(source), project.getName()});
@@ -248,6 +253,7 @@ final class LocalOperationFactory extends FileOperationFactory {
     protected Callable<Boolean> createDeleteHandlerInternal(final FileObject source, FileEvent fileEvent) {
         LOGGER.log(Level.FINE, "Creating DELETE handler for {0} (project {1})", new Object[] {getPath(source), project.getName()});
         return new Callable<Boolean>() {
+            @CheckForNull
             @Override
             public Boolean call() throws Exception {
                 LOGGER.log(Level.FINE, "Running DELETE handler for {0} (project {1})", new Object[] {getPath(source), project.getName()});
@@ -269,10 +275,12 @@ final class LocalOperationFactory extends FileOperationFactory {
         return Pair.of(getSources(), getTargetRoot());
     }
 
+    @CheckForNull
     private File getTarget(FileObject source) {
         return getTarget(source, true);
     }
 
+    @CheckForNull
     private File getTarget(FileObject source, boolean deepCheck) {
         LOGGER.log(Level.FINE, "Getting target for {0} (project {1}, deep check: {2})", new Object[] {getPath(source), project.getName(), deepCheck});
         Pair<FileObject, File> cfgPair = getConfigPair();

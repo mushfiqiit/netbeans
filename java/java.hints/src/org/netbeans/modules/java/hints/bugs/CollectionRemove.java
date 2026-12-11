@@ -41,6 +41,7 @@ import javax.lang.model.type.TypeMirror;
 import javax.lang.model.type.TypeVariable;
 import javax.lang.model.type.WildcardType;
 import javax.lang.model.util.ElementFilter;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.modules.editor.java.Utilities;
 import org.netbeans.spi.editor.hints.ErrorDescription;
@@ -68,6 +69,7 @@ public class CollectionRemove {
     @BooleanOption(displayName = "#LBL_org.netbeans.modules.java.hints.bugs.CollectionRemove.WARN_FOR_CASTABLE_KEY", tooltip = "#TP_org.netbeans.modules.java.hints.bugs.CollectionRemove.WARN_FOR_CASTABLE_KEY", defaultValue=WARN_FOR_CASTABLE_DEFAULT)
     static final String  WARN_FOR_CASTABLE_KEY = "warn-for-castable";
   
+    @CheckForNull
     @TriggerPattern(value="$col.remove($obj)",
                     constraints={@ConstraintVariableType(variable="$col",
                                              type="java.util.Collection"),
@@ -78,6 +80,7 @@ public class CollectionRemove {
         return run(ctx, "java.util.Collection.remove(java.lang.Object)", "java.util.Collection.add(java.lang.Object)", 0, 0);
     }
 
+    @CheckForNull
     @TriggerPattern(value="$col.contains($obj)",
                     constraints={@ConstraintVariableType(variable="$col",
                                              type="java.util.Collection"),
@@ -88,6 +91,7 @@ public class CollectionRemove {
         return run(ctx, "java.util.Collection.contains(java.lang.Object)", "java.util.Collection.add(java.lang.Object)", 0, 0);
     }
 
+    @CheckForNull
     @TriggerPattern(value="$map.remove($obj)",
                     constraints={@ConstraintVariableType(variable="$map",
                                              type="java.util.Map"),
@@ -98,6 +102,7 @@ public class CollectionRemove {
         return run(ctx, "java.util.Map.remove(java.lang.Object)", "java.util.Map.put(java.lang.Object, java.lang.Object)", 0, 0);
     }
 
+    @CheckForNull
     @TriggerPattern(value="$map.get($obj)",
                     constraints={@ConstraintVariableType(variable="$map",
                                              type="java.util.Map"),
@@ -108,6 +113,7 @@ public class CollectionRemove {
         return run(ctx, "java.util.Map.get(java.lang.Object)", "java.util.Map.put(java.lang.Object, java.lang.Object)", 0, 0);
     }
 
+    @CheckForNull
     @TriggerPattern(value="$map.containsKey($obj)",
                     constraints={@ConstraintVariableType(variable="$map",
                                              type="java.util.Map"),
@@ -118,6 +124,7 @@ public class CollectionRemove {
         return run(ctx, "java.util.Map.containsKey(java.lang.Object)", "java.util.Map.put(java.lang.Object, java.lang.Object)", 0, 0);
     }
 
+    @CheckForNull
     @TriggerPattern(value="$map.containsValue($obj)",
                     constraints={@ConstraintVariableType(variable="$map",
                                              type="java.util.Map"),
@@ -128,6 +135,7 @@ public class CollectionRemove {
         return run(ctx, "java.util.Map.containsValue(java.lang.Object)", "java.util.Map.put(java.lang.Object, java.lang.Object)", 0, 1);
     }
     
+    @CheckForNull
     private static List<ErrorDescription> run(HintContext ctx, String checkMethod, String checkAgainst, int... parameterMapping) {
         MethodInvocationTree mit = (MethodInvocationTree) ctx.getPath().getLeaf();
         ExpressionTree select = mit.getMethodSelect();
@@ -246,10 +254,12 @@ public class CollectionRemove {
         return info.getTypeUtilities().isCastable(type1, type2);
     }
 
+    @CheckForNull
     private static ExecutableElement resolveMethod(CompilationInfo info, String name) {
         return (ExecutableElement) info.getElementUtilities().findElement(name);
     }
 
+    @CheckForNull
     private static ExecutableElement findEnclosingMethod(CompilationInfo info, TreePath path) {
         while (path != null && path.getLeaf().getKind() != Kind.CLASS && path.getLeaf().getKind() != Kind.METHOD) {
             path = path.getParentPath();

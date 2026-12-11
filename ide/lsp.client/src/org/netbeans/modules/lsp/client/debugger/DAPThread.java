@@ -25,6 +25,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.spi.debugger.ui.DebuggingView.DVSupport;
 import org.netbeans.spi.debugger.ui.DebuggingView.DVThread;
@@ -91,6 +92,7 @@ public final class DAPThread implements DVThread {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 
+    @CheckForNull
     @Override
     public List<DVThread> getLockerThreads() {
         return null; //TODO
@@ -101,6 +103,7 @@ public final class DAPThread implements DVThread {
         //TODO
     }
 
+    @CheckForNull
     @Override
     public Breakpoint getCurrentBreakpoint() {
         return null; //TODO
@@ -155,10 +158,12 @@ public final class DAPThread implements DVThread {
         return status;
     }
 
+    @CheckForNull
     public String getDetails() {
         return null;
     }
 
+    @CheckForNull
     public DAPFrame getCurrentFrame() {
         return currentFrame.get();
     }
@@ -169,6 +174,7 @@ public final class DAPThread implements DVThread {
         pcs.firePropertyChange(PROP_CURRENT_FRAME, null, getCurrentFrame());
     }
 
+    @CheckForNull
     public Line getCurrentLine() {
         DAPFrame frame = currentFrame.get();
 

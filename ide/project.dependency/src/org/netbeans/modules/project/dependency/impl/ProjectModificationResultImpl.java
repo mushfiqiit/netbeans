@@ -32,6 +32,8 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lsp.ResourceOperation;
 import org.netbeans.api.lsp.TextDocumentEdit;
 import org.netbeans.api.lsp.TextEdit;
@@ -55,8 +57,8 @@ public class ProjectModificationResultImpl {
     
     private Set<FileObject> toSave = new LinkedHashSet<>();
     private List<ModificationResult>    customModifications = new ArrayList<>();
-    private List<Union2<TextDocumentEdit, ResourceOperation>> edits;
-    private ModificationResult combinedResult;
+    @NullAllowed private List<Union2<TextDocumentEdit, ResourceOperation>> edits;
+    @NullAllowed private ModificationResult combinedResult;
     Map<FileObject, ResourceOperation.CreateFile> createFiles = new HashMap<>();
     Map<FileObject, TextDocumentEdit> fileModifications = new LinkedHashMap<>();
 
@@ -64,6 +66,7 @@ public class ProjectModificationResultImpl {
         this.project = project;
     }
     
+    @CheckForNull
     public TextDocumentEdit getFileEdit(FileObject file) {
         return fileModifications.get(file);
     }
@@ -113,6 +116,7 @@ public class ProjectModificationResultImpl {
      * @param s
      * @return 
      */
+    @CheckForNull
     static FileObject fromString(String s) {
         // attempt to parse as URL; if it succeds, 
         URL asURL;
@@ -265,6 +269,7 @@ public class ProjectModificationResultImpl {
         return customModifications;
     }
 
+    @CheckForNull
     public ModificationResult getCustomEdit() {
         if (customModifications.isEmpty()) {
             return null;

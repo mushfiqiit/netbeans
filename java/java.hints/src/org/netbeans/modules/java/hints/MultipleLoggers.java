@@ -34,6 +34,7 @@ import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.ElementFilter;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.editor.hints.ErrorDescription;
 import org.netbeans.spi.java.hints.ErrorDescriptionFactory;
 import org.netbeans.spi.java.hints.Hint;
@@ -52,6 +53,7 @@ public final class MultipleLoggers {
     public MultipleLoggers() {
     }
 
+    @CheckForNull
     @TriggerTreeKind({Tree.Kind.ANNOTATION_TYPE, Tree.Kind.CLASS, Tree.Kind.ENUM, Tree.Kind.INTERFACE})
     public static Iterable<ErrorDescription> checkMultipleLoggers(HintContext ctx) {
         Element cls = ctx.getInfo().getTrees().getElement(ctx.getPath());

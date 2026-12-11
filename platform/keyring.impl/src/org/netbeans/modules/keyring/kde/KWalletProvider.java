@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.keyring.kde;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.keyring.KeyringProvider;
 import org.openide.util.lookup.ServiceProvider;
 
@@ -28,7 +30,7 @@ public class KWalletProvider implements KeyringProvider {
     private static final String KWALLET_VERSION = "netbeans.keyring.kwallet.version"; // NOI18N
     private static final String PATH_VERSION = "netbeans.keyring.kwallet.path.version"; // NOI18N
 
-    private KeyringProvider keyringProvider = null;
+    @NullAllowed private KeyringProvider keyringProvider = null;
 
 
     @Override
@@ -36,6 +38,7 @@ public class KWalletProvider implements KeyringProvider {
         return getKeyringProvider().enabled();
     }
 
+    @CheckForNull
     @Override
     public char[] read(String key) {
         return getKeyringProvider().read(key);

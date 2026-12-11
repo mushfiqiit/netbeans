@@ -22,6 +22,8 @@ import java.util.Collection;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.html.lexer.HTMLTokenId;
 import org.netbeans.api.lexer.InputAttributes;
 import org.netbeans.api.lexer.Language;
@@ -178,14 +180,15 @@ public enum PHPTokenId implements TokenId {
     PHP_READONLY(null, "keyword"), // NOI18N NETBEANS-5599 PHP 8.1
     ;
 
-    private final String fixedText;
+    @NullAllowed private final String fixedText;
     private final String primaryCategory;
 
-    PHPTokenId(String fixedText, String primaryCategory) {
+    PHPTokenId(@NullAllowed String fixedText, String primaryCategory) {
         this.fixedText = fixedText;
         this.primaryCategory = primaryCategory;
     }
 
+    @CheckForNull
     public String fixedText() {
         return fixedText;
     }

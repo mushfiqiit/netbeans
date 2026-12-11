@@ -31,6 +31,7 @@ import javax.swing.JPanel;
 import javax.swing.filechooser.FileFilter;
 
 import javax.swing.table.TableModel;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javawebstart.ui.customizer.JWSProjectProperties.PropertiesTableModel;
 import org.openide.filesystems.FileUtil;
 import org.openide.util.HelpCtx;
@@ -48,7 +49,7 @@ import org.openide.DialogDisplayer;
 public class JWSCustomizerPanel extends JPanel implements HelpCtx.Provider {
 
     private JWSProjectProperties jwsProps;
-    private File lastImageFolder = null;
+    @NullAllowed private File lastImageFolder = null;
 
     private static String extResColumnNames[];
     private static String appletParamsColumnNames[];

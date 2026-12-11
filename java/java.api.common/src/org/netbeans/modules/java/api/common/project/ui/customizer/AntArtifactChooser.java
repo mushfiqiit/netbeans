@@ -35,6 +35,8 @@ import java.util.prefs.Preferences;
 import javax.swing.DefaultListModel;
 import javax.swing.JFileChooser;
 import javax.swing.JPanel;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
@@ -135,6 +137,7 @@ final class AntArtifactChooser extends JPanel implements PropertyChangeListener 
         }
     }
     
+    @CheckForNull
     private Project getProject( File projectDir ) {
         
         if (projectDir == null) { // #46744
@@ -159,7 +162,7 @@ final class AntArtifactChooser extends JPanel implements PropertyChangeListener 
      * Set up GUI fields according to the requested project.
      * @param project a subproject, or null
      */
-    private void populateAccessory( Project project ) {
+    private void populateAccessory( @NullAllowed Project project ) {
         
         DefaultListModel model = (DefaultListModel)jListArtifacts.getModel();
         model.clear();
@@ -196,7 +199,8 @@ final class AntArtifactChooser extends JPanel implements PropertyChangeListener 
     /** Shows dialog with the artifact chooser 
      * @return null if canceled selected jars if some jars selected
      */
-    static AntArtifactItem[] showDialog( String[] artifactTypes, Project master, Component parent ) {
+    @CheckForNull
+    static AntArtifactItem[] showDialog( String[] artifactTypes, Project master, @NullAllowed Component parent ) {
         
         JFileChooser chooser = ProjectChooser.projectChooser();
         chooser.setDialogTitle( NbBundle.getMessage( AntArtifactChooser.class, "LBL_AACH_Title" ) ); // NOI18N
@@ -280,7 +284,7 @@ final class AntArtifactChooser extends JPanel implements PropertyChangeListener 
         return NbPreferences.forModule(AntArtifactChooser.class);
     }
     
-    private static File getLastUsedArtifactFolder (final File defaultValue) {
+    private static File getLastUsedArtifactFolder (@NullAllowed final File defaultValue) {
         String val = getPreferences().get(LAST_USED_ARTIFACT_FOLDER, null);
         if (val != null) {
             return FileUtil.normalizeFile(new File (val));

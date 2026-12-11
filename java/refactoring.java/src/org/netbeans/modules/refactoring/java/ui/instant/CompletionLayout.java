@@ -45,6 +45,8 @@ import javax.swing.JPanel;
 import javax.swing.KeyStroke;
 import javax.swing.SwingConstants;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.refactoring.api.Problem;
 
 /**
@@ -68,12 +70,12 @@ public final class CompletionLayout implements ItemListener {
      */
     static final int POPUP_VERTICAL_GAP = 1;
 
-    private Reference<JTextComponent> editorComponentRef;
+    @NullAllowed private Reference<JTextComponent> editorComponentRef;
 
     private final CompletionPopup completionPopup;
     private final DocPopup docPopup;
 //    private final TipPopup tipPopup;
-    private Problem problem;
+    @NullAllowed private Problem problem;
     
     private LinkedList<CompletionLayoutPopup> visiblePopups;
     private final PropertyChangeListener listener;
@@ -99,6 +101,7 @@ public final class CompletionLayout implements ItemListener {
 	    : null;
     }
 
+    @CheckForNull
     public Problem getProblem() {
         return problem;
     }
@@ -293,10 +296,10 @@ public final class CompletionLayout implements ItemListener {
     
     private static final class CompletionPopup extends CompletionLayoutPopup {
         
-        private JPanel completionScrollPane;
-        private JComponent contentPane;
+        @NullAllowed private JPanel completionScrollPane;
+        @NullAllowed private JComponent contentPane;
         
-        public void show(List<InstantOption> options, int anchorOffset, String shortcutHint, Problem problem, ItemListener itemListener) {
+        public void show(List<InstantOption> options, int anchorOffset, String shortcutHint, @NullAllowed Problem problem, ItemListener itemListener) {
 	    JTextComponent editorComponent = getEditorComponent();
 	    if (editorComponent == null) {
 		return;

@@ -34,6 +34,8 @@ import javax.swing.JButton;
 import javax.swing.ListCellRenderer;
 import javax.swing.KeyStroke;
 import java.util.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.awt.Mnemonics;
 import org.openide.util.NbBundle;
 
@@ -291,7 +293,7 @@ public class MacroSavePanel extends javax.swing.JPanel {
                               new JButton(), // NOI18N
                               new JButton(bundle.getString("MSP_cancel"))}; // NOI18N
 
-        KeyStroke[] retVal = null;
+        @NullAllowed KeyStroke[] retVal = null;
 
 
         KeySequenceRequester() {
@@ -334,6 +336,7 @@ public class MacroSavePanel extends javax.swing.JPanel {
 
         }
 
+        @CheckForNull
         KeyStroke[] getKeySequence() {
             dial.pack();
             panel.requestFocus();
@@ -344,6 +347,7 @@ public class MacroSavePanel extends javax.swing.JPanel {
         /** Check whether this KeyStroke is already bounded to this macro or not.
          * Disallow to duplicate the KeyStroke.
          */
+        @CheckForNull
         String isAlreadyBounded( KeyStroke[] seq ) {
             if( seq.length == 0 ) return null; // NOI18N   not valid sequence, but don't alert user
 
@@ -356,6 +360,7 @@ public class MacroSavePanel extends javax.swing.JPanel {
             return null;  // no colliding sequence
         }
 
+        @CheckForNull
         String getCollisionString( KeyStroke[] seq ) {
 //            if( seq.length == 0 ) return null; // NOI18N   not valid sequence, but don't alert user
 //

@@ -35,6 +35,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Pattern;
 import javax.lang.model.SourceVersion;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.modules.java.j2seplatform.spi.J2SEPlatformDefaultJavadoc;
@@ -77,6 +78,7 @@ public final class J2SEPlatformDefaultJavadocImpl implements J2SEPlatformDefault
         return Collections.emptyList();
     }
 
+    @CheckForNull
     private static String computeJavaDocURL(String version) {
         switch (version) {
             case "1.0": // NOI18N

@@ -22,6 +22,7 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.TokenHierarchy;
 import org.netbeans.api.lexer.TokenSequence;
 import org.netbeans.editor.BaseDocument;
@@ -45,7 +46,7 @@ public class JadeFormatter implements Formatter {
     }
 
     @Override
-    public void reformat(Context context, ParserResult compilationInfo) {
+    public void reformat(Context context, @NullAllowed ParserResult compilationInfo) {
         // leave formatting as is
     }
 

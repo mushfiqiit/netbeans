@@ -27,6 +27,7 @@ import java.util.List;
 import org.eclipse.persistence.jpa.jpql.tools.spi.IType;
 import org.eclipse.persistence.jpa.jpql.tools.spi.ITypeDeclaration;
 import org.eclipse.persistence.jpa.jpql.tools.spi.ITypeRepository;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * TODO: rewrite
@@ -41,12 +42,12 @@ public class TypeDeclaration implements ITypeDeclaration {
     /**
      * The actual type that contains the generics, if any is present.
      */
-    private Object genericType;
+    @NullAllowed private Object genericType;
     /**
      * The cached {@link ITypeDeclaration ITypeDeclarations} representing the generics of the {@link
      * Type}.
      */
-    private ITypeDeclaration[] genericTypes;
+    @NullAllowed private ITypeDeclaration[] genericTypes;
     /**
      * The external form of the Java type.
      */
@@ -68,7 +69,7 @@ public class TypeDeclaration implements ITypeDeclaration {
      */
     TypeDeclaration(ITypeRepository typeRepository,
             IType type,
-            Object genericType,
+            @NullAllowed Object genericType,
             boolean array) {
         this.type = type;
         this.array = array;
@@ -76,7 +77,7 @@ public class TypeDeclaration implements ITypeDeclaration {
         this.typeRepository = typeRepository;
     }
     
-    TypeDeclaration(IType type, ITypeDeclaration[] genericTypes, int dimensionality){
+    TypeDeclaration(IType type, @NullAllowed ITypeDeclaration[] genericTypes, int dimensionality){
         this.type = type;
         this.genericTypes = genericTypes;
         this.dimensionality = dimensionality;

@@ -45,6 +45,8 @@ import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.type.TypeVariable;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.Task;
 import org.netbeans.api.java.source.ClasspathInfo;
 import org.netbeans.api.java.source.CompilationInfo;
@@ -71,7 +73,7 @@ public final class CreateMethodFix extends ModificationResultBasedFix implements
     
     private FileObject targetFile;
     private ElementHandle<TypeElement> target;
-    private TypeMirrorHandle returnType;
+    @NullAllowed private TypeMirrorHandle returnType;
     private List<TypeMirrorHandle> argumentTypes;
     private List<String> argumentNames;
     private final List<TypeMirrorHandle> typeParameterTypes;
@@ -83,7 +85,7 @@ public final class CreateMethodFix extends ModificationResultBasedFix implements
     private String inFQN;
     private String methodDisplayName;
     
-    public CreateMethodFix(CompilationInfo info, String name, Set<Modifier> modifiers, TypeElement target, TypeMirror returnType, List<? extends TypeMirror> argumentTypes, List<String> argumentNames, List<? extends TypeMirror> typeParameterTypes, List<String> typeParameterNames, FileObject targetFile) {
+    public CreateMethodFix(CompilationInfo info, String name, Set<Modifier> modifiers, TypeElement target, @NullAllowed TypeMirror returnType, List<? extends TypeMirror> argumentTypes, List<String> argumentNames, List<? extends TypeMirror> typeParameterTypes, List<String> typeParameterNames, FileObject targetFile) {
         this.name = name;
         this.inFQN = Utilities.target2String(target);
         this.cpInfo = info.getClasspathInfo();
@@ -149,6 +151,7 @@ public final class CreateMethodFix extends ModificationResultBasedFix implements
     // tag used for selection
     final String methodBodyTag = "mbody"; //NOI18N
     
+    @CheckForNull
     @Override
     public ChangeInfo implement() throws IOException {
         ModificationResult diff = getModificationResult();
@@ -291,7 +294,7 @@ public final class CreateMethodFix extends ModificationResultBasedFix implements
     }
     
     //XXX should be moved into the GeneratorUtils:
-    private static BlockTree createDefaultMethodBody(WorkingCopy wc, TreePath targetTree, TypeMirror returnType, String name) {
+    private static BlockTree createDefaultMethodBody(WorkingCopy wc, TreePath targetTree, @NullAllowed TypeMirror returnType, String name) {
         TreeUtilities tu = wc.getTreeUtilities();
         TypeElement targetClazz = (TypeElement)wc.getTrees().getElement(targetTree);
         StatementTree st = tu.parseStatement("{class ${abstract " + (returnType != null ? returnType.toString() : "void") + " " + ("<init>".equals(name) ? targetClazz.getSimpleName() : name) + "();}}", new SourcePositions[1]); //NOI18N

@@ -21,6 +21,7 @@ package org.netbeans.modules.debugger.ui.actions;
 
 import java.awt.event.ActionEvent;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.HelpCtx;
 import org.openide.util.actions.SystemAction;
 
@@ -31,7 +32,7 @@ import org.openide.util.actions.SystemAction;
  */
 public class BreakpointToggleActionToggleNew extends SystemAction {
 
-    private Action action;
+    @NullAllowed private Action action;
     
     public BreakpointToggleActionToggleNew() {
         setEnabled(true);

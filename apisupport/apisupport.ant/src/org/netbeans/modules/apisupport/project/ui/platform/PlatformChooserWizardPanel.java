@@ -20,6 +20,7 @@
 package org.netbeans.modules.apisupport.project.ui.platform;
 
 import java.awt.Component;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.api.BasicWizardPanel;
 import org.netbeans.modules.apisupport.project.universe.NbPlatform;
 import org.openide.WizardDescriptor;
@@ -36,7 +37,7 @@ final class PlatformChooserWizardPanel extends BasicWizardPanel implements Wizar
     /** Representing visual component for this step. */
     private PlatformChooserVisualPanel visualPanel;
     
-    public PlatformChooserWizardPanel(WizardDescriptor settings) {
+    public PlatformChooserWizardPanel(@NullAllowed WizardDescriptor settings) {
         super(settings);
     }
     

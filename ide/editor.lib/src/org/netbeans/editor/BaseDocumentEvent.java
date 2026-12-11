@@ -29,6 +29,8 @@ import javax.swing.text.Element;
 import javax.swing.undo.CannotRedoException;
 import javax.swing.undo.CannotUndoException;
 import javax.swing.undo.UndoableEdit;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.editor.lib2.document.ContentEdit;
 
 /**
@@ -43,14 +45,14 @@ public class BaseDocumentEvent extends AbstractDocument.DefaultDocumentEvent {
     private static final boolean debugUndo
             = Boolean.getBoolean("netbeans.debug.editor.document.undo");
 
-    private ContentEdit modifyUndoEdit;
+    @NullAllowed private ContentEdit modifyUndoEdit;
     
-    private FixLineSyntaxState fixLineSyntaxState;
+    @NullAllowed private FixLineSyntaxState fixLineSyntaxState;
 
     /** Previous event in the chain of the events that were
     * connected together to be undone/redone at once.
     */
-    private UndoableEdit previous;
+    @NullAllowed private UndoableEdit previous;
 
     private boolean inUndo;
 
@@ -77,11 +79,11 @@ public class BaseDocumentEvent extends AbstractDocument.DefaultDocumentEvent {
 
     private boolean inProgress2;
 
-    private Hashtable changeLookup2;
+    @NullAllowed private Hashtable changeLookup2;
     
     private int lfCount = -1;
 
-    private AttributeSet attribs = null;
+    @NullAllowed private AttributeSet attribs = null;
     
     static final long serialVersionUID =-7624299835780414963L;
 
@@ -100,7 +102,7 @@ public class BaseDocumentEvent extends AbstractDocument.DefaultDocumentEvent {
         inProgress2 = true;
     }
 
-    /* package */ void attachChangeAttribs(AttributeSet attribs) {
+    /* package */ void attachChangeAttribs(@NullAllowed AttributeSet attribs) {
         this.attribs = attribs;
     }
     
@@ -113,6 +115,7 @@ public class BaseDocumentEvent extends AbstractDocument.DefaultDocumentEvent {
      *   change or <code>null</code>.
      * @since 1.17
      */
+    @CheckForNull
     public final AttributeSet getChangeAttributes() {
         return attribs;
     }
@@ -127,6 +130,7 @@ public class BaseDocumentEvent extends AbstractDocument.DefaultDocumentEvent {
         return null;
     }
 
+    @CheckForNull
     private ContentEdit getModifyUndoEdit() {
         if (getType() == DocumentEvent.EventType.CHANGE) {
             throw new IllegalStateException("Cannot be called for CHANGE events."); // NOI18N
@@ -157,6 +161,7 @@ public class BaseDocumentEvent extends AbstractDocument.DefaultDocumentEvent {
     * modification event itself.
      * @deprecated
     */
+    @CheckForNull
     @Deprecated
     public char[] getChars() {
         String text = getText();
@@ -542,6 +547,7 @@ public class BaseDocumentEvent extends AbstractDocument.DefaultDocumentEvent {
         // End super of end()
     }
 
+    @CheckForNull
     public @Override DocumentEvent.ElementChange getChange(Element elem) {
         // Super of getChange()
         if (changeLookup2 != null) {

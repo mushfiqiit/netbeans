@@ -20,6 +20,7 @@
 package org.netbeans.modules.git.ui.commit;
 
 import java.awt.EventQueue;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.libs.git.GitRevisionInfo;
 import org.netbeans.modules.versioning.util.common.VCSCommitOptions;
 import org.netbeans.modules.versioning.util.common.VCSCommitTable;
@@ -148,6 +149,7 @@ public class CommitAction extends SingleRepositoryAction {
         });
     }
 
+    @CheckForNull
     private GitUser identifyUser (File repository) {
         GitUser user = null;
         GitClient client = null;
@@ -164,6 +166,7 @@ public class CommitAction extends SingleRepositoryAction {
         return user;
     }
 
+    @CheckForNull
     private String getMergeCommitMessage (File repository, GitRepositoryState state) {
         String message = null;
         if (EnumSet.of(GitRepositoryState.MERGING, GitRepositoryState.MERGING_RESOLVED,

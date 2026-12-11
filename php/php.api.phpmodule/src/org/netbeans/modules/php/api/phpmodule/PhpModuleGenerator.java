@@ -68,11 +68,11 @@ public interface PhpModuleGenerator {
      */
     public static final class CreateProperties {
 
-        private volatile String name;
-        private volatile File sourcesDirectory;
-        private volatile File projectDirectory;
-        private volatile PhpVersion phpVersion;
-        private volatile Charset charset;
+        @NullAllowed private volatile String name;
+        @NullAllowed private volatile File sourcesDirectory;
+        @NullAllowed private volatile File projectDirectory;
+        @NullAllowed private volatile PhpVersion phpVersion;
+        @NullAllowed private volatile Charset charset;
         private volatile boolean autoconfigured;
 
 

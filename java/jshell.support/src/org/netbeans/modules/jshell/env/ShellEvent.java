@@ -22,6 +22,7 @@ import java.util.EventObject;
 import jdk.jshell.JShell;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.jshell.support.ShellSession;
 
 /**
@@ -31,10 +32,10 @@ import org.netbeans.modules.jshell.support.ShellSession;
  */
 public final class ShellEvent extends EventObject {
     private ShellSession    session;
-    private ShellSession    replacedSession;
-    private ShellStatus     status;
+    @NullAllowed private ShellSession    replacedSession;
+    @NullAllowed private ShellStatus     status;
     private boolean         remote;
-    private JShell          engine;
+    @NullAllowed private JShell          engine;
     
     ShellEvent(JShellEnvironment source) {
         super(source);

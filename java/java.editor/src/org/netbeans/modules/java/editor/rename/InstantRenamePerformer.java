@@ -25,6 +25,8 @@ import com.sun.source.tree.StatementTree;
 import com.sun.source.tree.Tree;
 import com.sun.source.tree.Tree.Kind;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 
 import java.awt.Color;
@@ -135,19 +137,19 @@ public class InstantRenamePerformer implements DocumentListener, KeyListener {
     private SyncDocumentRegion region;
     private int span;
     private Document doc;
-    private JTextComponent target;
+    @NullAllowed private JTextComponent target;
     
-    private AttributeSet attribs = null;
-    private AttributeSet attribsLeft = null;
-    private AttributeSet attribsRight = null;
-    private AttributeSet attribsMiddle = null;
-    private AttributeSet attribsAll = null;
+    @NullAllowed private AttributeSet attribs = null;
+    @NullAllowed private AttributeSet attribsLeft = null;
+    @NullAllowed private AttributeSet attribsRight = null;
+    @NullAllowed private AttributeSet attribsMiddle = null;
+    @NullAllowed private AttributeSet attribsAll = null;
 
-    private AttributeSet attribsSlave = null;
-    private AttributeSet attribsSlaveLeft = null;
-    private AttributeSet attribsSlaveRight = null;
-    private AttributeSet attribsSlaveMiddle = null;
-    private AttributeSet attribsSlaveAll = null;
+    @NullAllowed private AttributeSet attribsSlave = null;
+    @NullAllowed private AttributeSet attribsSlaveLeft = null;
+    @NullAllowed private AttributeSet attribsSlaveRight = null;
+    @NullAllowed private AttributeSet attribsSlaveMiddle = null;
+    @NullAllowed private AttributeSet attribsSlaveAll = null;
     
     /** Creates a new instance of InstantRenamePerformer */
     private InstantRenamePerformer(JTextComponent target, Set<Token> highlights, int caretOffset) throws BadLocationException {
@@ -225,6 +227,7 @@ public class InstantRenamePerformer implements DocumentListener, KeyListener {
             final boolean[] wasResolved = new boolean[1];
 
             Set<Token> changePoints = ComputeOffAWT.computeOffAWT(new Worker<Set<Token>>() {
+                @CheckForNull
                 @Override
                 public Set<Token> process(CompilationInfo info) {
                     try {
@@ -264,6 +267,7 @@ public class InstantRenamePerformer implements DocumentListener, KeyListener {
         InstantRenamePerformer.performInstantRename(target, changePoints, caret);
     }
     
+    @CheckForNull
     static Set<Token> computeChangePoints(final CompilationInfo info, final int caret, final boolean[] wasResolved) throws IOException {
         final Document doc = info.getDocument();
         
@@ -881,16 +885,19 @@ public class InstantRenamePerformer implements DocumentListener, KeyListener {
 
         private static final class RefactoringPluginImpl implements RefactoringPlugin {
 
+            @CheckForNull
             @Override
             public Problem preCheck() {
                 return null;
             }
 
+            @CheckForNull
             @Override
             public Problem checkParameters() {
                 return null;
             }
 
+            @CheckForNull
             @Override
             public Problem fastCheckParameters() {
                 return null;
@@ -899,6 +906,7 @@ public class InstantRenamePerformer implements DocumentListener, KeyListener {
             @Override
             public void cancelRequest() {}
 
+            @CheckForNull
             @Override
             public Problem prepare(RefactoringElementsBag refactoringElements) {
                 refactoringElements.getSession().addProgressListener(new ProgressListener() {

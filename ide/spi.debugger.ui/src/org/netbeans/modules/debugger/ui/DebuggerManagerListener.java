@@ -45,6 +45,8 @@ import javax.swing.AbstractButton;
 import javax.swing.Action;
 import javax.swing.SwingUtilities;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.DebuggerManagerAdapter;
@@ -81,7 +83,7 @@ public class DebuggerManagerListener extends DebuggerManagerAdapter {
     private final Map<DebuggerEngine, List<? extends Component>> usedToolbarButtons = new HashMap<DebuggerEngine, List<? extends Component>>();
     private final Map<Component, Dimension> toolbarButtonsPrefferedSize = new HashMap<Component, Dimension>();
     private final Map<Mode, Reference<TopComponent>> lastSelectedTopComponents = new WeakHashMap<Mode, Reference<TopComponent>>();
-    private ToolbarContainerListener toolbarContainerListener;
+    @NullAllowed private ToolbarContainerListener toolbarContainerListener;
     private static final RequestProcessor RP = new RequestProcessor("Debugger Engine Setup", 1);        // NOI18N
 
     private static final List<ComponentInfo> OPENED_COMPONENTS = new LinkedList<ComponentInfo>();
@@ -297,6 +299,7 @@ public class DebuggerManagerListener extends DebuggerManagerAdapter {
         }
     }
 
+    @CheckForNull
     private DebuggerAction getDebuggerAction(Component c) {
         if (c instanceof AbstractButton) {
             Action a = ((AbstractButton) c).getAction();
@@ -848,6 +851,7 @@ public class DebuggerManagerListener extends DebuggerManagerAdapter {
             this.componentRef = new WeakReference<Component>(c);
         }
         
+        @CheckForNull
         public Component getComponent() {
             return componentRef.get();
         }

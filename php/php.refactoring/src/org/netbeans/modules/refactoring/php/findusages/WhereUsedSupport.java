@@ -31,6 +31,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.ElementKind;
 import org.netbeans.modules.csl.api.Modifier;
 import org.netbeans.modules.csl.api.OffsetRange;
@@ -76,14 +78,14 @@ import org.openide.util.Exceptions;
 })
 public final class WhereUsedSupport {
 
-    private ASTNode node;
-    private FileObject fo;
+    @NullAllowed private ASTNode node;
+    @NullAllowed private FileObject fo;
     private int offset;
     private PhpElementKind kind;
     private final Set<ModelElement> declarations;
     private ModelElement modelElement;
     private Results results;
-    private Set<Modifier> modifier;
+    @NullAllowed private Set<Modifier> modifier;
     private FindUsageSupport usageSupport;
     private ElementQuery.Index idx;
 
@@ -92,7 +94,7 @@ public final class WhereUsedSupport {
         this.node = node;
     }
 
-    private WhereUsedSupport(ElementQuery.Index idx, Set<ModelElement> declarations, int offset, FileObject fo) {
+    private WhereUsedSupport(ElementQuery.Index idx, Set<ModelElement> declarations, int offset, @NullAllowed FileObject fo) {
         this.fo = fo;
         this.declarations = declarations;
         this.offset = offset;
@@ -111,6 +113,7 @@ public final class WhereUsedSupport {
         return modelElement.getName();
     }
 
+    @CheckForNull
     public ASTNode getASTNode() {
         return node;
     }
@@ -180,6 +183,7 @@ public final class WhereUsedSupport {
         }
     }
 
+    @CheckForNull
     private static Occurence findOccurence(final Model model, final int offset) {
         Occurence result = model.getOccurencesSupport(offset).getOccurence();
         if (result == null) {
@@ -188,6 +192,7 @@ public final class WhereUsedSupport {
         return result;
     }
 
+    @CheckForNull
     public static WhereUsedSupport getInstance(final PHPParseResult info, final int offset) {
         Model model = ModelFactory.getModel(info);
         final Occurence occurence = findOccurence(model, offset);
@@ -226,7 +231,7 @@ public final class WhereUsedSupport {
         return null;
     }
 
-    public static WhereUsedSupport getInstance(final Set<ModelElement> declarations, final Index indexQuery, final FileObject fileObject, final int offset) {
+    public static WhereUsedSupport getInstance(final Set<ModelElement> declarations, final Index indexQuery, @NullAllowed final FileObject fileObject, final int offset) {
         final ModelElement declaration = ModelUtils.getFirst(declarations);
         return (declaration != null && declarations.size() > 0) ? new WhereUsedSupport(indexQuery, declarations, offset, fileObject) : null;
     }

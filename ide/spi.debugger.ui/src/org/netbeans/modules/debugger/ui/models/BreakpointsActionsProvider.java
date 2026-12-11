@@ -32,6 +32,7 @@ import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.KeyStroke;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.modules.debugger.ui.actions.AddBreakpointAction;
@@ -527,6 +528,7 @@ public class BreakpointsActionsProvider implements NodeActionsProvider {
             return bps.toArray(new Breakpoint[] {});
         }
 
+        @CheckForNull
         private String findCommonBpGroup(Breakpoint[] bps) {
             String g = null;
             for (Breakpoint bp : bps) {

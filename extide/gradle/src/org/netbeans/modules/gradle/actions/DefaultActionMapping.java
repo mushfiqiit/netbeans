@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.gradle.actions;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.api.execute.ActionMapping;
 import java.util.Collections;
 import java.util.Objects;
@@ -31,9 +32,9 @@ import java.util.Set;
 public class DefaultActionMapping implements ActionMapping {
 
     String name;
-    String displayName;
-    String args;
-    String reloadArgs;
+    @NullAllowed String displayName;
+    @NullAllowed String args;
+    @NullAllowed String reloadArgs;
     ReloadRule reloadRule = ReloadRule.DEFAULT;
     
     Set<String> withPlugins = Collections.<String>emptySet();

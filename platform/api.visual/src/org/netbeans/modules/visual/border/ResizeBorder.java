@@ -20,6 +20,7 @@ package org.netbeans.modules.visual.border;
 
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.widget.ResourceTable;
 import org.netbeans.api.visual.widget.Widget;
 import org.netbeans.modules.visual.util.GeomUtil;
@@ -36,9 +37,9 @@ public final class ResizeBorder implements Border {
     private static final BasicStroke STROKE = new BasicStroke (1.0f, BasicStroke.JOIN_BEVEL, BasicStroke.CAP_BUTT, 5.0f, new float[] { 6.0f, 3.0f }, 0.0f);
 
     private int thickness;
-    private Color color;
+    @NullAllowed private Color color;
     private boolean outer;
-    private ResourceTableListener listener = null;
+    @NullAllowed private ResourceTableListener listener = null;
 
     public ResizeBorder (int thickness, Color color, boolean outer) {
         this.thickness = thickness;

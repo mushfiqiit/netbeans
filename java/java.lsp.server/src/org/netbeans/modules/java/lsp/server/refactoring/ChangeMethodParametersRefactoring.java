@@ -45,6 +45,7 @@ import org.eclipse.lsp4j.CodeActionKind;
 import org.eclipse.lsp4j.CodeActionParams;
 import org.eclipse.lsp4j.MessageParams;
 import org.eclipse.lsp4j.MessageType;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.htmlui.HTMLDialog;
 import org.netbeans.api.java.lexer.JavaTokenId;
 import org.netbeans.api.java.source.ClasspathInfo;
@@ -356,7 +357,7 @@ public final class ChangeMethodParametersRefactoring extends CodeRefactoring {
         @Property(name = "name", type = String.class)
     })
     static final class ParamControl {
-        private ChangeParametersRefactoring.ParameterInfo info;
+        @NullAllowed private ChangeParametersRefactoring.ParameterInfo info;
 
         @ModelOperation
         void assignInfo(ParameterUI model, ChangeParametersRefactoring.ParameterInfo info) {
@@ -373,13 +374,13 @@ public final class ChangeMethodParametersRefactoring extends CodeRefactoring {
         PUBLIC("public"), PROTECTED("protected"), PACKAGE_PRIVATE("", "package private"), PRIVATE("private");
 
         final String javaName;
-        final String humanName;
+        @NullAllowed final String humanName;
 
         Modifier(String javaName) {
             this(javaName, null);
         }
 
-        Modifier(String javaName, String humanName) {
+        Modifier(String javaName, @NullAllowed String humanName) {
             this.javaName = javaName;
             this.humanName = humanName;
         }

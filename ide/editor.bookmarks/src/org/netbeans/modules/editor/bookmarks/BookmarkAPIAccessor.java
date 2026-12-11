@@ -19,6 +19,7 @@
 package org.netbeans.modules.editor.bookmarks;
 
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.lib.editor.bookmarks.api.Bookmark;
 
 /**
@@ -41,6 +42,7 @@ public abstract class BookmarkAPIAccessor {
     
     public abstract BookmarkInfo getInfo(Bookmark b);
 
+    @CheckForNull
     public abstract Bookmark getBookmark(Document doc, BookmarkInfo b);
 
 }

@@ -27,6 +27,7 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.Map;
 import java.util.logging.Level;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 
 /**
@@ -99,6 +100,7 @@ class WebSocketHandler76 extends WebSocketHandler75 implements WebSocketChanelHa
         getWebSocketPoint().send(response , getKey() );
     }
 
+    @CheckForNull
     private byte[] createResponseContent(SelectionKey key,  byte[] lastEightBytes ) {
         Map<String, String> headers = getWebSocketPoint().getContext(key).getHeaders();
         String key1 = headers.get(Utils.KEY1);
@@ -106,6 +108,7 @@ class WebSocketHandler76 extends WebSocketHandler75 implements WebSocketChanelHa
         return Utils.produceChallenge76(key1, key2, lastEightBytes);
     }
 
+    @CheckForNull
     private byte[] readRequestContent(  ) throws IOException {
         byte[] content = getWebSocketPoint().getContext( getKey()).getContent();
         boolean red = false;

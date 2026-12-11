@@ -25,6 +25,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.api.GradleDependency;
 import org.netbeans.modules.project.dependency.ArtifactSpec;
 import org.netbeans.modules.project.dependency.Dependency;
@@ -70,7 +72,7 @@ public class TextDependencyScanner {
     /**
      * The current dependency being built / added to.
      */
-    private DependencyText dep;
+    @NullAllowed private DependencyText dep;
     
     /**
      * Start of the token scanned by {@link #nextToken}
@@ -81,12 +83,12 @@ public class TextDependencyScanner {
      * Token text scanned by {@link #nextToken}. For quoted Strings, the 
      * value is unquoted and unescaped.
      */
-    private String tokenText;
+    @NullAllowed private String tokenText;
     
     /**
      * Token type of the last token read by {@link #nextToken}.
      */
-    private Token tokenType;
+    @NullAllowed private Token tokenType;
     
     /**
      * Position of the last newline encountered in the whitespaces preceding
@@ -299,7 +301,7 @@ public class TextDependencyScanner {
         return -1;
     }
     
-    private void scanDepdendencyContainer(String container) {
+    private void scanDepdendencyContainer(@NullAllowed String container) {
         int c;
         int braceLevel = 0;
         int kPos = -1;
@@ -662,6 +664,7 @@ public class TextDependencyScanner {
         return d.getScope().name().equals(t.configuration);
     }
     
+    @CheckForNull
     private DependencyText findDependency(Dependency d) {
         String projectName = null;
         String gav = null;

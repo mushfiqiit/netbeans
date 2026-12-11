@@ -21,6 +21,7 @@ package org.netbeans.modules.php.smarty.editor.lexer;
 import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.lexer.InputAttributes;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.modules.php.smarty.editor.utlis.LexerUtils;
@@ -241,6 +242,7 @@ public class TplLexer implements Lexer<TplTokenId> {
         return new CompoundState(lexerState, argValue, endingTag, keyword);
     }
 
+    @CheckForNull
     public Token<TplTokenId> nextToken() {
         int actChar;
 

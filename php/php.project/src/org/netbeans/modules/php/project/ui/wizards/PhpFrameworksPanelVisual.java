@@ -50,6 +50,8 @@ import javax.swing.event.TableModelListener;
 import javax.swing.table.AbstractTableModel;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.TableCellRenderer;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.spi.framework.PhpFrameworkProvider;
 import org.netbeans.modules.php.spi.framework.PhpModuleExtender;
 import org.openide.WizardDescriptor;
@@ -124,6 +126,7 @@ public class PhpFrameworksPanelVisual extends JPanel implements HelpCtx.Provider
         return selectedExtenders;
     }
 
+    @CheckForNull
     public PhpModuleExtender getSelectedVisibleExtender() {
         int selectedRow = frameworksTable.getSelectedRow();
         if (selectedRow == -1) {
@@ -310,7 +313,7 @@ public class PhpFrameworksPanelVisual extends JPanel implements HelpCtx.Provider
 
         private final FrameworksTableModel model;
 
-        private TableCellRenderer booleanRenderer;
+        @NullAllowed private TableCellRenderer booleanRenderer;
 
         private FrameworksTableCellRenderer(FrameworksTableModel model) {
             this.model = model;

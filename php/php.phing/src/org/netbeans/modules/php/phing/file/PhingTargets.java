@@ -46,7 +46,7 @@ public final class PhingTargets implements ChangeListener {
     private final Project project;
     private final BuildXml buildXml;
 
-    private volatile List<String> targets;
+    @NullAllowed private volatile List<String> targets;
 
 
     private PhingTargets(Project project, BuildXml buildXml) {
@@ -71,6 +71,7 @@ public final class PhingTargets implements ChangeListener {
         return targetsRef == null ? null : Collections.unmodifiableList(targetsRef);
     }
 
+    @CheckForNull
     public List<String> loadTargets(@NullAllowed Long timeout, @NullAllowed TimeUnit unit) throws ExecutionException, TimeoutException {
         List<String> targetsRef = targets;
         if (targetsRef != null) {

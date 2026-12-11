@@ -23,6 +23,8 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.graph.GraphScene;
 import org.netbeans.api.visual.graph.layout.UniversalGraph;
 
@@ -118,7 +120,7 @@ public class MixedGraph<N, E> {
      *
      *
      */
-    private Vertex<N> getVertex(N node) {
+    private Vertex<N> getVertex(@NullAllowed N node) {
         Vertex<N> vertex = vertexMap.get(node);
 
         if (vertex == null) {
@@ -149,13 +151,13 @@ public class MixedGraph<N, E> {
      */
     public static class Vertex<N> {
 
-        private N node;
+        @NullAllowed private N node;
         private ArrayList<Vertex<?>> upperNeighbors;
         private ArrayList<Vertex<?>> lowerNeighbors;
         private ArrayList<Vertex<?>> neighbors;
-        private Object vertexData;
+        @NullAllowed private Object vertexData;
 
-        public Vertex(N node) {
+        public Vertex(@NullAllowed N node) {
             this.node = node;
             neighbors = new ArrayList<>();
         }
@@ -200,6 +202,7 @@ public class MixedGraph<N, E> {
             return neighbors;
         }
 
+        @CheckForNull
         public N getNodeDesignElement() {
             return node;
         }
@@ -212,6 +215,7 @@ public class MixedGraph<N, E> {
             this.vertexData = data;
         }
 
+        @CheckForNull
         public Object getVertexData() {
             return vertexData;
         }

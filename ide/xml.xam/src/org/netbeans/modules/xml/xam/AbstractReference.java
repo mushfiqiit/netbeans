@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.xml.xam;
 
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * Represents reference to a component.  On writing, this indirection help serialize
  * the referenced component as an attribute string value.  On reading, the referenced
@@ -32,7 +34,7 @@ package org.netbeans.modules.xml.xam;
  */
 public abstract class AbstractReference<T extends Referenceable> implements Reference<T> {
 
-    private T referenced;
+    @NullAllowed private T referenced;
     private Class<T> classType;
     private AbstractComponent parent;
     protected String refString;
@@ -77,7 +79,7 @@ public abstract class AbstractReference<T extends Referenceable> implements Refe
     /**
      * Accessor method for referenced.
      */
-    protected void setReferenced(T referenced) {
+    protected void setReferenced(@NullAllowed T referenced) {
         this.referenced = referenced;
     }
 

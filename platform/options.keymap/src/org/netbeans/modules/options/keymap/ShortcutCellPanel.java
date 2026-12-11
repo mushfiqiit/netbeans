@@ -44,6 +44,8 @@ import javax.swing.UIDefaults;
 import javax.swing.UIManager;
 import javax.swing.plaf.ColorUIResource;
 import javax.swing.plaf.UIResource;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Utilities;
 
 /**
@@ -52,7 +54,7 @@ import org.openide.util.Utilities;
  */
 public class ShortcutCellPanel extends javax.swing.JPanel implements Comparable, Popupable {
     
-    private Popup popup;
+    @NullAllowed private Popup popup;
     private final SpecialkeyPanel specialkeyList;
 
     PopupFactory factory = PopupFactory.getSharedInstance();
@@ -279,6 +281,7 @@ public class ShortcutCellPanel extends javax.swing.JPanel implements Comparable,
         return this.toString().compareTo(o.toString());
     }
 
+    @CheckForNull
     public Popup getPopup() {
         return popup;
     }

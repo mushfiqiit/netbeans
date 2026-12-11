@@ -131,6 +131,7 @@ public class GulpBuildToolSupport implements BuildTools.BuildToolSupport {
             return gulpTasks.getTasks() != null;
         }
 
+        @CheckForNull
         @Override
         public List<String> get() throws InterruptedException, ExecutionException {
             try {
@@ -141,6 +142,7 @@ public class GulpBuildToolSupport implements BuildTools.BuildToolSupport {
             return null;
         }
 
+        @CheckForNull
         @Override
         public List<String> get(final long timeout, final TimeUnit unit) throws InterruptedException, ExecutionException, TimeoutException {
             return gulpTasks.loadTasks(timeout, unit);

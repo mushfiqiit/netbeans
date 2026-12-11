@@ -45,6 +45,7 @@ public final class ServerMapping {
     private static final String ABSOLUTE_PREFIX = "absolute"; // NOI18N
 
 
+    @CheckForNull
     public FileObject fromServer(Project project, URL serverUrl) {
         String serverUrlString = WebUtils.urlToString(serverUrl);
         // try absolute first
@@ -83,6 +84,7 @@ public final class ServerMapping {
         return null;
     }
 
+    @CheckForNull
     public URL toServer(Project project, FileObject projectFile) {
         String serverUrl = KarmaServers.getInstance().getServerUrl(project, null);
         if (serverUrl == null) {

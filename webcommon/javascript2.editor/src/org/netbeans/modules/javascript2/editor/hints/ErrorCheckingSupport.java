@@ -25,6 +25,7 @@ import java.util.prefs.Preferences;
 import javax.swing.SwingUtilities;
 import javax.swing.text.Document;
 import javax.swing.text.StyledDocument;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.modules.csl.api.HintFix;
 import org.netbeans.modules.editor.NbEditorDocument;
@@ -98,6 +99,7 @@ public final class ErrorCheckingSupport {
         }
     }
     
+    @CheckForNull
     private static String getWebPageMetadataMime(Parser.Result info) {
         String mime = WebPageMetadata.getContentMimeType(info, false);
         if (mime != null) {

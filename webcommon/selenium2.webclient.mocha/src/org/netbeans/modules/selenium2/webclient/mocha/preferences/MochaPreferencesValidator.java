@@ -20,6 +20,7 @@ package org.netbeans.modules.selenium2.webclient.mocha.preferences;
 
 import java.io.File;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.common.api.ValidationResult;
 import org.netbeans.modules.web.common.ui.api.ExternalExecutableValidator;
 import org.openide.util.NbBundle;
@@ -38,7 +39,7 @@ public class MochaPreferencesValidator {
     }
 
     @NbBundle.Messages("MochaPreferencesValidator.mocha.name=Mocha")
-    public MochaPreferencesValidator validateMochaInstallFolder(String mochaInstallFolder) {
+    public MochaPreferencesValidator validateMochaInstallFolder(@NullAllowed String mochaInstallFolder) {
         String warning = validateMochaExec(Bundle.MochaPreferencesValidator_mocha_name(), mochaInstallFolder, false);
         if (warning != null) {
             result.addWarning(new ValidationResult.Message("path", warning)); // NOI18N
@@ -59,7 +60,7 @@ public class MochaPreferencesValidator {
         "ExternalExecutableValidator.validateFile.notWritable={0} is not writable."
     })
     @CheckForNull
-    private static String validateMochaExec(String source, String filePath, boolean writable) {
+    private static String validateMochaExec(String source, @NullAllowed String filePath, boolean writable) {
         if (filePath == null
                 || filePath.trim().isEmpty()) {
             return Bundle.ExternalExecutableValidator_validateFile_missing(source);

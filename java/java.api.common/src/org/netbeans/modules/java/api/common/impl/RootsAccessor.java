@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.java.api.common.impl;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.modules.java.api.common.Roots;
 import org.openide.util.Exceptions;
@@ -53,8 +54,10 @@ public abstract class RootsAccessor {
 
     public abstract boolean supportIncludes(Roots roots);
 
+    @CheckForNull
     public abstract String getType(Roots roots);
 
+    @CheckForNull
     public abstract String getHint(Roots roots);
 
     public abstract String[] getRootPathProperties(Roots roots);

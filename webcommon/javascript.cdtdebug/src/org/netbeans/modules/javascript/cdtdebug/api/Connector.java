@@ -51,9 +51,9 @@ public final class Connector {
      */
     public static final class Properties {
 
-        private final String hostName;
+        @NullAllowed private final String hostName;
         private final int port;
-        private final String targetIdentifier;
+        @NullAllowed private final String targetIdentifier;
         private final List<String> localPaths;
         private final List<String> serverPaths;
         private final Collection<String> localPathExclusionFilters;

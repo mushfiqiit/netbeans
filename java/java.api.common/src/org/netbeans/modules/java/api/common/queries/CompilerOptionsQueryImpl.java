@@ -26,6 +26,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.java.queries.CompilerOptionsQueryImplementation;
 import org.netbeans.spi.project.support.ant.PropertyEvaluator;
 import org.openide.filesystems.FileObject;
@@ -71,7 +72,7 @@ final class CompilerOptionsQueryImpl implements CompilerOptionsQueryImplementati
         private final PropertyEvaluator eval;
         private final String additionalCompilerOptionsProperty;
         private final ChangeSupport listeners;
-        private volatile List<String> cache;
+        @NullAllowed private volatile List<String> cache;
 
         ResultImpl(
                 @NonNull final PropertyEvaluator eval,

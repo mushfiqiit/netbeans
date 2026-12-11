@@ -19,6 +19,7 @@
 package org.netbeans.modules.editor.hints.settings.friend;
 
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.filesystems.FileObject;
 
 /**
@@ -28,6 +29,7 @@ import org.openide.filesystems.FileObject;
 public interface FileHintPreferencesProvider {
     
     //TODO: change listener - requires Result?
+    @CheckForNull
     public Preferences getFilePreferences(FileObject file, String mimeType);
     public boolean openFilePreferences(FileObject file, String mimeType, String hintId);
 

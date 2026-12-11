@@ -29,6 +29,7 @@ import java.util.StringTokenizer;
 import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Utility to match Ant-style file patterns with extended glob syntax.
@@ -98,7 +99,7 @@ public final class PathMatcher {
      * @param excludes a list of paths to not match, or null
      * @param base a base directory to scan for known include roots (see {@link #findIncludedRoots}), or null if unknown
      */
-    public PathMatcher(String includes, String excludes, File base) {
+    public PathMatcher(@NullAllowed String includes, @NullAllowed String excludes, @NullAllowed File base) {
         this.includes = includes;
         this.excludes = excludes;
         includePattern = computePattern(includes);
@@ -107,7 +108,7 @@ public final class PathMatcher {
         knownIncludes = computeKnownIncludes();
     }
 
-    private Pattern computePattern(String patterns) {
+    private Pattern computePattern(@NullAllowed String patterns) {
         if (patterns == null) {
             return null;
         }

@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.visual.widget;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.action.WidgetAction;
 import org.netbeans.api.visual.widget.Scene;
 import org.netbeans.api.visual.widget.Widget;
@@ -44,7 +45,7 @@ public class BirdViewWindow extends JWindow implements MouseMotionListener {
 
     private boolean shown = false;
     private double zoomFactor = 3.0;
-    private Point scenePoint;
+    @NullAllowed private Point scenePoint;
 
     private WidgetAction action = new SceneTrackAction ();
     private ViewAncestorListener ancestorListener = new ViewAncestorListener ();
@@ -106,7 +107,7 @@ public class BirdViewWindow extends JWindow implements MouseMotionListener {
         }
     }
 
-    private void updateForViewPoint (Point viewPoint) {
+    private void updateForViewPoint (@NullAllowed Point viewPoint) {
         JComponent view = scene.getView ();
         if (! shown  ||  viewPoint == null  ||  ! view.getVisibleRect ().contains (viewPoint)) {
             scenePoint = null;

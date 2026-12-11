@@ -20,6 +20,8 @@
 package org.netbeans.modules.project.libraries;
 
 import java.net.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.xml.sax.*;
 
 /**
@@ -30,7 +32,8 @@ import org.xml.sax.*;
 public class LibraryDeclarationConvertorImpl implements LibraryDeclarationConvertor {
 
 
-    public URL parseResource(final String data) throws SAXException {
+    @CheckForNull
+    public URL parseResource(@NullAllowed final String data) throws SAXException {
         try {
             if (data == null) {
                 return null;

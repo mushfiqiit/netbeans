@@ -18,6 +18,7 @@
  */
 package org.netbeans.api.visual.border;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.visual.border.ResizeBorder;
 import org.netbeans.modules.visual.border.SwingBorder;
 
@@ -46,6 +47,7 @@ public final class BorderSupport {
      * @return Swing border if possible; otherwise null
      * @since 2.6
      */
+    @CheckForNull
     public static javax.swing.border.Border getSwingBorder (Border border) {
         return border instanceof SwingBorder ? ((SwingBorder) border).getSwingBorder () : null;
     }

@@ -61,8 +61,8 @@ public interface ImportantFilesImplementation {
     final class FileInfo {
 
         private final FileObject file;
-        private final String displayName;
-        private final String description;
+        @NullAllowed private final String displayName;
+        @NullAllowed private final String description;
 
 
         /**

@@ -22,6 +22,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.api.execute.GradleDistributionManager;
 import org.netbeans.modules.gradle.newproject.GradleInitPanel;
 import org.netbeans.modules.gradle.spi.GradleSettings;
@@ -112,10 +113,10 @@ public final class GradleInitWizard {
     private final String type;
     private final String title;
 
-    private Integer preferredJavaVersion;
-    private TestFramework preferredTestFramework;
-    private List<Integer> javaVersions;
-    private List<TestFramework> testFrameworks;
+    @NullAllowed private Integer preferredJavaVersion;
+    @NullAllowed private TestFramework preferredTestFramework;
+    @NullAllowed private List<Integer> javaVersions;
+    @NullAllowed private List<TestFramework> testFrameworks;
     private List<String> important = List.of();
 
     private GradleInitWizard(String type, String title) {

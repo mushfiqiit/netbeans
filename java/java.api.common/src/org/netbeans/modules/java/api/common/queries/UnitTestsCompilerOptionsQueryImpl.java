@@ -116,9 +116,9 @@ final class UnitTestsCompilerOptionsQueryImpl implements CompilerOptionsQueryImp
         private final ThreadLocal<boolean[]> reenter;
         private final Collection</*@GuardedBy("this")*/File> moduleInfoListeners ;
         //@GuardedBy("this")
-        private List<String> cache;
+        @NullAllowed private List<String> cache;
         //@GuardedBy("this")
-        private SourceLevelQuery.Result sourceLevel;
+        @NullAllowed private SourceLevelQuery.Result sourceLevel;
         //@GuardedBy("this")
         private boolean listensOnRoots;
 
@@ -281,6 +281,7 @@ final class UnitTestsCompilerOptionsQueryImpl implements CompilerOptionsQueryImp
             cs.fireChange();
         }
 
+        @CheckForNull
         private static FileObject findModuleInfo(
                 @NonNull final SourceRoots roots,
                 @NonNull final Collection<? super File> rootCollector,

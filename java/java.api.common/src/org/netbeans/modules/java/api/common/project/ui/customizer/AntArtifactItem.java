@@ -20,6 +20,8 @@ package org.netbeans.modules.java.api.common.project.ui.customizer;
 
 import java.awt.Component;
 import java.net.URI;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ant.AntArtifact;
 
@@ -39,7 +41,8 @@ public final class AntArtifactItem {
         this.artifactURI = artifactURI;
     }
 
-    public static AntArtifactItem[] showAntArtifactItemChooser( String[] artifactTypes, Project master, Component parent ) {
+    @CheckForNull
+    public static AntArtifactItem[] showAntArtifactItemChooser( String[] artifactTypes, Project master, @NullAllowed Component parent ) {
         return AntArtifactChooser.showDialog(artifactTypes, master, parent);
     }
 

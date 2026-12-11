@@ -36,6 +36,8 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.InstallSupport;
 import org.netbeans.api.autoupdate.OperationContainer;
 import org.netbeans.api.autoupdate.OperationException;
@@ -93,13 +95,14 @@ public class ModuleInstallerSupport  {
 
     private Object[] fullClosingOptions;
     private JButton tryAgain;
-    private JButton proxySettings;
+    @NullAllowed private JButton proxySettings;
 
     public ModuleInstallerSupport(Object... alternativeOptions) {
         this.closingOptions = alternativeOptions.clone();
     }
 
-    public Object installPlugins(final String displayName, Set<String> cnbs) throws OperationException {
+    @CheckForNull
+    public Object installPlugins(@NullAllowed final String displayName, Set<String> cnbs) throws OperationException {
         Collection<UpdateUnit> units = findModules(cnbs);
         if (units == null) {
             final String searchMessage = displayName != null
@@ -245,6 +248,7 @@ public class ModuleInstallerSupport  {
         return null;
     }
 
+    @CheckForNull
     private Collection<UpdateUnit> findModules(Set<String> cnbs) {
         List<UpdateUnit> ret = new ArrayList<UpdateUnit>(cnbs.size());
         for (UpdateUnit unit : UpdateManager.getDefault().getUpdateUnits(UpdateManager.TYPE.MODULE)) {
@@ -282,7 +286,8 @@ public class ModuleInstallerSupport  {
         fullClosingOptions[fullClosingOptions.length - 1] = NotifyDescriptor.CANCEL_OPTION;
     }
 
-    private Object showNoDownloadDialog(String displayName, Set<String> cnbs) throws OperationException {
+    @CheckForNull
+    private Object showNoDownloadDialog(@NullAllowed String displayName, Set<String> cnbs) throws OperationException {
         DialogDescriptor networkProblem;
         if (displayName != null) {
             networkProblem = new DialogDescriptor(

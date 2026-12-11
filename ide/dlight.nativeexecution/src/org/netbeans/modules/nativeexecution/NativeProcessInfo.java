@@ -27,6 +27,8 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 import org.netbeans.modules.nativeexecution.api.NativeProcess;
 import org.netbeans.modules.nativeexecution.api.pty.Pty;
@@ -49,17 +51,17 @@ public final class NativeProcessInfo {
     private final MacroMap environment;
     private final List<String> arguments = new ArrayList<>();
     private final CopyOnWriteArrayList<ChangeListener> listeners = new CopyOnWriteArrayList<>();
-    private String executable;
-    private String commandLine;
-    private String workingDirectory;
+    @NullAllowed private String executable;
+    @NullAllowed private String commandLine;
+    @NullAllowed private String workingDirectory;
     private boolean unbuffer;
     private boolean redirectError;
     private boolean x11forwarding;
     private boolean suspend;
-    private Pty pty = null;
+    @NullAllowed private Pty pty = null;
     private boolean runInPty;
     private boolean expandMacros = true;
-    private Charset charset;
+    @NullAllowed private Charset charset;
     private boolean statusEx;
 
     public NativeProcessInfo(ExecutionEnvironment execEnv) {
@@ -108,12 +110,12 @@ public final class NativeProcessInfo {
         this.redirectError = redirectError;
     }
 
-    public void setExecutable(String executable) {
+    public void setExecutable(@NullAllowed String executable) {
         this.executable = executable;
     }
 
     @Deprecated
-    public void setCommandLine(String commandLine) {
+    public void setCommandLine(@NullAllowed String commandLine) {
         if (isWindows && commandLine != null) {
             // Until we use java ProcessBuilder on Windows,
             // we cannot pass a single line to it [IZ#170748]
@@ -262,6 +264,7 @@ public final class NativeProcessInfo {
         this.statusEx = getStatus;
     }
 
+    @CheckForNull
     public String getCommandLineForShell() {
         if (commandLine == null && executable == null) {
             return null;
@@ -344,6 +347,7 @@ public final class NativeProcessInfo {
         return new LinkedList<>(listeners);
     }
 
+    @CheckForNull
     public String getWorkingDirectory(boolean expandMacros) {
         String result = workingDirectory;
         if (expandMacros && macroExpander != null) {
@@ -365,6 +369,7 @@ public final class NativeProcessInfo {
         runInPty = (pty != null);
     }
 
+    @CheckForNull
     public Pty getPty() {
         return pty;
     }
@@ -394,10 +399,11 @@ public final class NativeProcessInfo {
         this.expandMacros = expandMacros;
     }
 
-    public void setCharset(Charset charset) {
+    public void setCharset(@NullAllowed Charset charset) {
         this.charset = charset;
     }
 
+    @CheckForNull
     public Charset getCharset() {
         return charset;
     }

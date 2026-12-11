@@ -23,6 +23,8 @@ import java.beans.PropertyChangeListener;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.classpath.JavaClassPathConstants;
 import org.netbeans.api.java.project.JavaProjectConstants;
@@ -85,7 +87,7 @@ public class J2SEPersistenceProvider implements PersistenceLocationProvider, Per
             }
         }
     };
-    private ClassPath projectSourcesClassPath;
+    @NullAllowed private ClassPath projectSourcesClassPath;
 
     public J2SEPersistenceProvider(J2SEProject project, ClassPathProviderImpl cpProvider) {
         this.project = project;
@@ -95,6 +97,7 @@ public class J2SEPersistenceProvider implements PersistenceLocationProvider, Per
         sourcesChanged();
     }
 
+    @CheckForNull
     @Override
     public FileObject getLocation() {
         return getMetaInfFolder();
@@ -120,6 +123,7 @@ public class J2SEPersistenceProvider implements PersistenceLocationProvider, Per
         return metaInf;
     }
 
+    @CheckForNull
     @Override
     public PersistenceScope findPersistenceScope(FileObject fo) {
         Project proj = FileOwnerQuery.getOwner(fo);
@@ -130,6 +134,7 @@ public class J2SEPersistenceProvider implements PersistenceLocationProvider, Per
         return null;
     }
 
+    @CheckForNull
     @Override
     public EntityClassScope findEntityClassScope(FileObject fo) {
         Project proj = FileOwnerQuery.getOwner(fo);
@@ -145,6 +150,7 @@ public class J2SEPersistenceProvider implements PersistenceLocationProvider, Per
         return scopesHelper.getPersistenceScopes();
     }
 
+    @CheckForNull
     private FileObject getFirstSourceRoot() {
         for (URL url : project.getSourceRoots().getRootURLs()) {
             FileObject fo = URLMapper.findFileObject(url);
@@ -155,6 +161,7 @@ public class J2SEPersistenceProvider implements PersistenceLocationProvider, Per
         return null;
     }
 
+    @CheckForNull
     private FileObject getMetaInfFolder() {
         for (URL url : project.getSourceRoots().getRootURLs()) {
             FileObject fo = URLMapper.findFileObject(url);
@@ -168,6 +175,7 @@ public class J2SEPersistenceProvider implements PersistenceLocationProvider, Per
         return null;
     }
 
+    @CheckForNull
     private PersistenceScope getPersistenceScope() {
         FileObject persistenceXml = persistenceScope.getPersistenceXml();
         if (persistenceXml != null && persistenceXml.isValid()) {
@@ -239,6 +247,7 @@ public class J2SEPersistenceProvider implements PersistenceLocationProvider, Per
      */
     private final class ScopeImpl implements PersistenceScopeImplementation, EntityClassScopeImplementation {
 
+        @CheckForNull
         @Override
         public FileObject getPersistenceXml() {
             FileObject location = getLocation();

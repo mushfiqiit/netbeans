@@ -37,6 +37,7 @@ import javax.lang.model.element.TypeElement;
 
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.api.java.classpath.ClassPath;
@@ -69,19 +70,19 @@ public final class JavaParsingContext {
 
     private final Context ctx;
     private final boolean rootNotNeeded;    
-    private final ClasspathInfo cpInfo;
-    private final ClassIndexImpl uq;
-    private SourceLevelQuery.Result sourceLevel;
+    @NullAllowed private final ClasspathInfo cpInfo;
+    @NullAllowed private final ClassIndexImpl uq;
+    @NullAllowed private SourceLevelQuery.Result sourceLevel;
     private boolean sourceLevelInitialized;
-    private JavaFileFilterImplementation filter;
+    @NullAllowed private JavaFileFilterImplementation filter;
     private boolean filterInitialized;
-    private Charset encoding;
+    @NullAllowed private Charset encoding;
     private boolean encodingInitialized;    
-    private SourceAnalyzerFactory.StorableAnalyzer sa;
-    private CheckSums checkSums;
-    private FQN2Files fqn2Files;    
-    private Iterable<? extends JavaIndexerPlugin> pluginsCache;
-    private ProcessorGenerated processorGenerated;
+    @NullAllowed private SourceAnalyzerFactory.StorableAnalyzer sa;
+    @NullAllowed private CheckSums checkSums;
+    @NullAllowed private FQN2Files fqn2Files;    
+    @NullAllowed private Iterable<? extends JavaIndexerPlugin> pluginsCache;
+    @NullAllowed private ProcessorGenerated processorGenerated;
 
     JavaParsingContext(final Context context, final boolean allowNonExistentRoot) throws IOException {
         ctx = context;
@@ -136,7 +137,7 @@ public final class JavaParsingContext {
         }
     }
 
-    public JavaParsingContext(final Context context, final ClassPath bootPath, final ClassPath moduleBootPath, final ClassPath compilePath, final ClassPath moduleCompilePath, final ClassPath moduleClassPath, final ClassPath sourcePath, final ClassPath moduleSourcePath,
+    public JavaParsingContext(final Context context, final ClassPath bootPath, final ClassPath moduleBootPath, final ClassPath compilePath, final ClassPath moduleCompilePath, final ClassPath moduleClassPath, final ClassPath sourcePath, @NullAllowed final ClassPath moduleSourcePath,
             final Collection<? extends CompileTuple> virtualSources) throws IOException {
         ctx = context;
         rootNotNeeded = false;
@@ -328,6 +329,7 @@ public final class JavaParsingContext {
             JavaSourceAccessor.getINSTANCE().createElementUtilities(jt));
     }
 
+    @CheckForNull
     private SourceLevelQuery.Result initSourceLevel() {
         if (!sourceLevelInitialized) {
             sourceLevel = rootNotNeeded ? null : SourceLevelQuery.getSourceLevel2(ctx.getRoot());

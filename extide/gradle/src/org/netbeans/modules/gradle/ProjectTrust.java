@@ -35,6 +35,7 @@ import java.util.logging.Logger;
 import java.util.prefs.Preferences;
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.openide.util.NbPreferences;
 
@@ -54,7 +55,7 @@ public class ProjectTrust {
 
     private static final String HMAC_SHA256  = "HmacSHA256"; //NOI18N
 
-    private static ProjectTrust instance;
+    @NullAllowed private static ProjectTrust instance;
 
     private final Key key;
     final Preferences projectTrust;
@@ -101,7 +102,7 @@ public class ProjectTrust {
      * @param project of the trust check.
      * @return true if the given project is trusted.
      */
-    public boolean isTrustedPermanently(Project project) {
+    public boolean isTrustedPermanently(@NullAllowed Project project) {
         String pathId = getPathId(project);
         String projectId = projectTrust.get(pathId, null);
         if (projectId == null) {
@@ -126,7 +127,7 @@ public class ProjectTrust {
      * 
      * @param project the project to trust.
      */
-    public void trustProject(Project project, boolean permanently) {
+    public void trustProject(@NullAllowed Project project, boolean permanently) {
         String pathId = getPathId(project);
         synchronized (this) {
             temporaryTrustedIds.add(pathId);
@@ -150,7 +151,7 @@ public class ProjectTrust {
      * 
      * @param project the project to trust.
      */
-    public void trustProject(Project project) {
+    public void trustProject(@NullAllowed Project project) {
         trustProject(project, true);
     }
 
@@ -191,7 +192,7 @@ public class ProjectTrust {
      * @param project the project to calculate the source of trust from.
      * @return the Path to the trusted directory of the project
      */
-    protected Path getProjectTrustPath(Project project) {
+    protected Path getProjectTrustPath(@NullAllowed Project project) {
         if (project instanceof NbGradleProjectImpl) {
             return ((NbGradleProjectImpl) project).getGradleFiles().getRootDir().toPath();
         }
@@ -206,7 +207,7 @@ public class ProjectTrust {
      * @param project the project to return the trust file path for.
      * @return the Path of the directory to place the trust files in.
      */
-    protected Path getProjectTrustFilePath(Project project) {
+    protected Path getProjectTrustFilePath(@NullAllowed Project project) {
         if (project instanceof NbGradleProjectImpl) {
             Path root = getProjectTrustPath(project);
             return root == null ? null : root.resolve(".gradle/nb-cache/trust"); //NOI18N
@@ -222,7 +223,7 @@ public class ProjectTrust {
      * @param project the project to calculate the trust file for.
      * @return the Path to the trust file.
      */
-    Path getProjectTrustFile(Project project) {
+    Path getProjectTrustFile(@NullAllowed Project project) {
         String pathId = getPathId(project);
         Path trustFilePath = getProjectTrustFilePath(project);
         return trustFilePath.resolve(pathId);
@@ -236,7 +237,7 @@ public class ProjectTrust {
      * @param project the project to get the trusted path from.
      * @return the unique ID of the project trust path.
      */
-    String getPathId(Project project) {
+    String getPathId(@NullAllowed Project project) {
         Path path = getProjectTrustPath(project);
         path = path.normalize().toAbsolutePath();
         return hmacSha256(path.toString().getBytes(StandardCharsets.UTF_8));

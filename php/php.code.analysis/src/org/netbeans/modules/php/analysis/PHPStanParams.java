@@ -18,18 +18,22 @@
  */
 package org.netbeans.modules.php.analysis;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 
 public final class PHPStanParams {
 
-    private String level;
-    private FileObject configuration;
-    private String memoryLimit;
+    @NullAllowed private String level;
+    @NullAllowed private FileObject configuration;
+    @NullAllowed private String memoryLimit;
 
+    @CheckForNull
     public String getLevel() {
         return level;
     }
 
+    @CheckForNull
     public FileObject getConfiguration() {
         return configuration;
     }
@@ -39,11 +43,12 @@ public final class PHPStanParams {
         return this;
     }
 
-    public PHPStanParams setConfiguration(FileObject configuration) {
+    public PHPStanParams setConfiguration(@NullAllowed FileObject configuration) {
         this.configuration = configuration;
         return this;
     }
 
+    @CheckForNull
     public String getMemoryLimit() {
         return memoryLimit;
     }

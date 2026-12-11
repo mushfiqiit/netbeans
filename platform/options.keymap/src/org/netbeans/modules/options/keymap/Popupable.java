@@ -20,6 +20,7 @@
 package org.netbeans.modules.options.keymap;
 
 import javax.swing.Popup;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * All parent components having a popup
@@ -32,6 +33,7 @@ public interface Popupable {
     /**
      * @return popup of this parent component
      */
+    @CheckForNull
     public Popup getPopup();
     
     public void hidePopup();

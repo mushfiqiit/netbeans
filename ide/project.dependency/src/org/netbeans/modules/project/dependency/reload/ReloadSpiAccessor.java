@@ -19,6 +19,7 @@
 package org.netbeans.modules.project.dependency.reload;
 
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.project.dependency.spi.ProjectReloadImplementation.LoadContext;
 import org.netbeans.modules.project.dependency.spi.ProjectReloadImplementation.ProjectStateData;
 import org.netbeans.modules.project.dependency.reload.Reloader.LoadContextImpl;
@@ -52,6 +53,6 @@ public abstract class ReloadSpiAccessor {
     public abstract void removeProjectStateListener(ProjectStateData data, ProjectStateListener l);
     public abstract void release(ProjectStateData data);
     public abstract LoadContext createLoadContext(LoadContextImpl impl);
-    public abstract void clear(LoadContext ctx);
+    public abstract void clear(@NullAllowed LoadContext ctx);
     public abstract Set<Class> getInconsistencies(ProjectStateData data);
 }

@@ -19,6 +19,8 @@
 package org.netbeans.modules.php.project.runconfigs;
 
 import java.io.File;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.modules.php.api.util.StringUtils;
 import org.netbeans.modules.php.project.PhpProject;
@@ -33,9 +35,9 @@ import org.openide.util.Mutex;
 public final class RunConfigScript extends BaseRunConfig<RunConfigScript> {
 
     private boolean useDefaultInterpreter;
-    private String interpreter;
-    private String options;
-    private String workDir;
+    @NullAllowed private String interpreter;
+    @NullAllowed private String options;
+    @NullAllowed private String workDir;
 
 
     private RunConfigScript() {
@@ -103,16 +105,17 @@ public final class RunConfigScript extends BaseRunConfig<RunConfigScript> {
         return interpreter;
     }
 
-    public RunConfigScript setInterpreter(String interpreter) {
+    public RunConfigScript setInterpreter(@NullAllowed String interpreter) {
         this.interpreter = interpreter;
         return this;
     }
 
+    @CheckForNull
     public String getOptions() {
         return options;
     }
 
-    public RunConfigScript setOptions(String options) {
+    public RunConfigScript setOptions(@NullAllowed String options) {
         this.options = options;
         return this;
     }
@@ -130,7 +133,7 @@ public final class RunConfigScript extends BaseRunConfig<RunConfigScript> {
         return workDir;
     }
 
-    public RunConfigScript setWorkDir(String workDir) {
+    public RunConfigScript setWorkDir(@NullAllowed String workDir) {
         this.workDir = workDir;
         return this;
     }

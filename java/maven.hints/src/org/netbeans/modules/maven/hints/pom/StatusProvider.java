@@ -55,7 +55,7 @@ public final class StatusProvider implements UpToDateStatusProviderFactory {
     static class StatusProviderImpl extends UpToDateStatusProvider {
         private final Document document;
         private @NullAllowed POMModel model;
-        private Project project;
+        @NullAllowed private Project project;
         
         StatusProviderImpl(Document doc) {
             this.document = doc;

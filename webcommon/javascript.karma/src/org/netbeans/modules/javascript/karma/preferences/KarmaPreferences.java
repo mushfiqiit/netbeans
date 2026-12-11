@@ -25,6 +25,7 @@ import java.util.concurrent.ConcurrentMap;
 import java.util.prefs.PreferenceChangeListener;
 import java.util.prefs.Preferences;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.modules.javascript.karma.util.KarmaUtils;
@@ -103,7 +104,7 @@ public final class KarmaPreferences {
         return null;
     }
 
-    public static void setDebugBrowserId(Project project, String browserId) {
+    public static void setDebugBrowserId(Project project, @NullAllowed String browserId) {
         getPreferences(project).put(DEBUG_BROWSER_ID, browserId);
     }
 
@@ -168,6 +169,7 @@ public final class KarmaPreferences {
         return path;
     }
 
+    @CheckForNull
     private static String resolvePath(Project project, String filePath) {
         if (!StringUtils.hasText(filePath)) {
             return null;

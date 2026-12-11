@@ -34,6 +34,8 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.InstallSupport;
 import org.netbeans.api.autoupdate.OperationContainer;
 import org.netbeans.api.autoupdate.OperationContainer.OperationInfo;
@@ -67,12 +69,12 @@ import org.openide.windows.WindowManager;
  * @author Jiri Rechtacek
  */
 public class AutoupdateCheckScheduler {
-    private static RequestProcessor.Task regularlyCheck = null;    
+    @NullAllowed private static RequestProcessor.Task regularlyCheck = null;    
     private static final RequestProcessor REGULARLY_CHECK_TIMER = 
         new RequestProcessor("auto-checker-reqularly-timer", 1, true); // NOI18N
     private static final Logger err = Logger.getLogger (AutoupdateCheckScheduler.class.getName ());
     
-    private static Notification updatesNotification = null;
+    @NullAllowed private static Notification updatesNotification = null;
 
     private AutoupdateCheckScheduler () {
     }
@@ -121,7 +123,7 @@ public class AutoupdateCheckScheduler {
         });
     }
     
-    private static Runnable getRefresher (final UpdateUnitProvider p, final Collection<String> problems, final ProgressHandle progress) {
+    private static Runnable getRefresher (final UpdateUnitProvider p, final Collection<String> problems, @NullAllowed final ProgressHandle progress) {
         return new Runnable () {
             @Override
             public void run () {
@@ -177,7 +179,7 @@ public class AutoupdateCheckScheduler {
         Installer.RP.post (doCheckAvailableUpdates, delay);
     }
 
-    public static Collection<UpdateElement> checkUpdateElements(OperationType type, Collection<String> problems,
+    public static Collection<UpdateElement> checkUpdateElements(OperationType type, @NullAllowed Collection<String> problems,
             boolean forceReload, Collection<UpdateElement> visibleUpdateElement) {
         // check
         err.log (Level.FINEST, "Check UpdateElements for " + type);
@@ -334,7 +336,7 @@ public class AutoupdateCheckScheduler {
      * @param progress
      * @return collection of strings with description of problems in update process
      */
-    private static Collection<String> refreshUpdateCenters (ProgressHandle progress) {
+    private static Collection<String> refreshUpdateCenters (@NullAllowed ProgressHandle progress) {
         final long startTime = System.currentTimeMillis ();
         Collection<String> problems = new HashSet<String> ();
         assert ! SwingUtilities.isEventDispatchThread () : "Cannot run refreshProviders in EQ!";
@@ -406,6 +408,7 @@ public class AutoupdateCheckScheduler {
         }
     }
     
+    @CheckForNull
     private static RequestProcessor.Task getReqularlyTimerTask () {
         if (regularlyCheck == null) {
             // only for ordinary periods
@@ -488,7 +491,7 @@ public class AutoupdateCheckScheduler {
         }
     }
     
-    public static void notifyAvailable (final Collection<LazyUnit> units, final OperationType type) {
+    public static void notifyAvailable (@NullAllowed final Collection<LazyUnit> units, final OperationType type) {
 
         if (units == null || units.isEmpty ()) {
             if (updatesNotification != null) {

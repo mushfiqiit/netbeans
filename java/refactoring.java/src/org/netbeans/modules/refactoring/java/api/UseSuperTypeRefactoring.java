@@ -25,6 +25,8 @@ import java.util.TreeSet;
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.Types;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.JavaSource.Phase;
 import org.netbeans.api.java.source.*;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
@@ -42,7 +44,7 @@ public final class UseSuperTypeRefactoring extends AbstractRefactoring{
     
     //Forced to create an array since the ComboBoxModel (for the panel)
     //takes only a vector or an array.
-    private ElementHandle<TypeElement>[] candidateSuperTypes;
+    @NullAllowed private ElementHandle<TypeElement>[] candidateSuperTypes;
     
     /**
      * Creates a new instance of UseSuperTypeRefactoring
@@ -83,6 +85,7 @@ public final class UseSuperTypeRefactoring extends AbstractRefactoring{
      * Returns the possible SuperTypes that could be used for the initial Type
      * @return The list of possible SuperTypes for the current type
      */
+    @CheckForNull
     public ElementHandle<TypeElement>[] getCandidateSuperTypes(){
         return candidateSuperTypes;
     }

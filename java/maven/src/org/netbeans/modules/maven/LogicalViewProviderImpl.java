@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.StringTokenizer;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.project.FileOwnerQuery;
@@ -79,6 +80,7 @@ public class LogicalViewProviderImpl implements LogicalViewProvider {
     /**
      * TODO this is probably good for the Select in Project view action..
      */
+    @CheckForNull
     @Override
     public Node findPath(Node node, Object target) {
         NbMavenProjectImpl prj = node.getLookup().lookup(NbMavenProjectImpl.class );
@@ -144,6 +146,7 @@ public class LogicalViewProviderImpl implements LogicalViewProvider {
         return false;
     }
 
+    @CheckForNull
     private Node findNodeByFileDataObject(Node node, FileObject fo) {
         FileObject xfo = node.getLookup().lookup(FileObject.class);
         if (xfo == null) {

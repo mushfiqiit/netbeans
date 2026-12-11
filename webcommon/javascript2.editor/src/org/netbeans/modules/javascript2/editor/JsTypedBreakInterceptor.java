@@ -24,6 +24,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.EditorDocumentUtils;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.editor.mimelookup.MimePath;
@@ -71,7 +72,7 @@ public class JsTypedBreakInterceptor implements TypedBreakInterceptor {
 
     private final boolean multiLineLiterals;
 
-    private CommentGenerator commentGenerator = null;
+    @NullAllowed private CommentGenerator commentGenerator = null;
 
     public JsTypedBreakInterceptor(Language<JsTokenId> language, boolean comments, boolean multiLineLiterals) {
         this(language, (doc) -> comments, multiLineLiterals);

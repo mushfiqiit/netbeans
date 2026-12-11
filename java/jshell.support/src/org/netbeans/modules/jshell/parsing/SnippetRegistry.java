@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.jshell.parsing;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.jshell.model.*;
 import java.io.IOException;
 import java.io.OutputStream;
@@ -119,7 +121,7 @@ public final class SnippetRegistry {
     
     private final ShellAccessBridge    shellExecutor;
     
-    private SnippetRegistry currentDelegate;
+    @NullAllowed private SnippetRegistry currentDelegate;
     
     public SnippetRegistry(JShell state, ShellAccessBridge shellExecutor, FileObject persistentRoot, FileObject transientRoot, 
             SnippetRegistry previousRegistry) {
@@ -178,7 +180,7 @@ public final class SnippetRegistry {
      * @param sectionOffset snippet's offset within section
      * @return offset <b>after</b> snippet's text.
      */
-    public SnippetHandle installSnippet(Snippet s, ConsoleSection section, int sectionOffset, boolean nontransient) {
+    public SnippetHandle installSnippet(Snippet s, @NullAllowed ConsoleSection section, int sectionOffset, boolean nontransient) {
         SnippetWrapping wrap = wrap(s); //JShellAccessor.snippetWrap(state, s);
         SnippetHandle handle = null;
         synchronized (this) {
@@ -241,6 +243,7 @@ public final class SnippetRegistry {
         return handle;
     }
     
+    @CheckForNull
     private SnippetHandle replaceSnippetHandle(Key sk, SnippetWrapping wrap, SnippetHandle replaced, boolean nonTransient) {
         SnippetHandle handle = ModelAccessor.INSTANCE.createHandle(
             this, 
@@ -296,9 +299,11 @@ public final class SnippetRegistry {
         }
     }
     
+    @CheckForNull
     private SnippetWrapping wrap(String input) {
         try {
             return shellExecutor.execute(new Callable<SnippetWrapping>() {
+                @CheckForNull
                 @Override
                 public SnippetWrapping call() throws Exception {
                     return JShellAccessor.wrapInput(state, input);
@@ -316,6 +321,7 @@ public final class SnippetRegistry {
         transientHandles.clear();
     }
     
+    @CheckForNull
     public synchronized SnippetHandle getHandle(Snippet snip) {
         return snippets.get(snip);
     }
@@ -353,6 +359,7 @@ public final class SnippetRegistry {
      * @param editedSnippetIndex
      * @return 
      */
+    @CheckForNull
     public FileObject   snippetFile(SnippetHandle snippet, int editedSnippetIndex) {
         // delegate to the most current registry, so that the counter does not become ambiguous.
         if (currentDelegate != null) {
@@ -409,7 +416,8 @@ public final class SnippetRegistry {
        return f;
     }
     
-    private FileObject createSnippetFile(SnippetHandle info, String resName) {
+    @CheckForNull
+    private FileObject createSnippetFile(SnippetHandle info, @NullAllowed String resName) {
         boolean transientFile = info.isTransient();
         FileObject pkg;
         try {
@@ -561,7 +569,7 @@ public final class SnippetRegistry {
     public class TransientWrapping implements SnippetWrapping {
         private final SnippetWrapping original;
         private final List<SnippetHandle>   precedings;
-        private String cachedCode;
+        @NullAllowed private String cachedCode;
         private int importsLen;
         private String className;
 

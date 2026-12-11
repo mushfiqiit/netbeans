@@ -30,6 +30,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lsp.ResourceModificationException;
 import org.netbeans.api.lsp.ResourceOperation;
 import org.netbeans.api.lsp.TextDocumentEdit;
@@ -67,7 +68,7 @@ public class DefaultApplyEditsImplementation implements ApplyEditsImplementation
         final Set<String> saved = new LinkedHashSet<>();
         final Set<String> processed = new LinkedHashSet<>();
         
-        WorkspaceEdit currentEdit;
+        @NullAllowed WorkspaceEdit currentEdit;
         int currentIndex = -1;
         
         public Worker(List<WorkspaceEdit> edits, boolean doSave) {

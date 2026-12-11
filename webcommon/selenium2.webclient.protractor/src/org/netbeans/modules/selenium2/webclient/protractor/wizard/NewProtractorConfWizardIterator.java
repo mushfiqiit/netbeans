@@ -22,6 +22,7 @@ import java.io.IOException;
 import java.util.Collections;
 import java.util.Set;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.api.project.SourceGroup;
@@ -49,7 +50,7 @@ import org.openide.util.NbBundle;
 public class NewProtractorConfWizardIterator implements WizardDescriptor.InstantiatingIterator<WizardDescriptor> {
 
     private WizardDescriptor wizard;
-    private WizardDescriptor.Panel<WizardDescriptor> wizardPanel;
+    @NullAllowed private WizardDescriptor.Panel<WizardDescriptor> wizardPanel;
 
 
     @Override

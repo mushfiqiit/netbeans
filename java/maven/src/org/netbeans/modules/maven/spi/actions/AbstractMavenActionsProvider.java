@@ -20,6 +20,8 @@ package org.netbeans.modules.maven.spi.actions;
 
 
 import java.io.File;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.api.execute.RunConfig;
 import java.io.IOException;
 import java.io.InputStream;
@@ -72,7 +74,7 @@ import org.openide.util.NbBundle;
 public abstract class AbstractMavenActionsProvider implements MavenActionsProvider {
     private static final Logger LOG = Logger.getLogger(AbstractMavenActionsProvider.class.getName());
 
-    protected ActionToGoalMapping originalMappings;
+    @NullAllowed protected ActionToGoalMapping originalMappings;
     protected NetbeansBuildActionXpp3Reader reader = new NetbeansBuildActionXpp3Reader();
     private final NetbeansBuildActionXpp3Writer writer = new NetbeansBuildActionXpp3Writer();
 
@@ -255,9 +257,10 @@ public abstract class AbstractMavenActionsProvider implements MavenActionsProvid
      * content of the input stream shall be the xml with action definitions
      * @return 
      */
+    @CheckForNull
     protected abstract InputStream getActionDefinitionStream();
 
-    private RunConfig mapGoalsToAction(Project project, String actionName, Map<String, String> replaceMap, FileObject selectedFile, Lookup lookup) {
+    private RunConfig mapGoalsToAction(Project project, String actionName, Map<String, String> replaceMap, @NullAllowed FileObject selectedFile, Lookup lookup) {
         try {
             boolean[] fallback = { false };
             NetbeansActionMapping action;
@@ -282,6 +285,7 @@ public abstract class AbstractMavenActionsProvider implements MavenActionsProvid
         return null;
     }
 
+    @CheckForNull
     private NetbeansActionMapping findMapAction(Map<String, String> replaceMap, Project project, String actionName) throws XmlPullParserException, IOException {
         // TODO need some caching really badly here..
         Reader read = performDynamicSubstitutions(replaceMap, getRawMappingsAsString());
@@ -389,9 +393,9 @@ public abstract class AbstractMavenActionsProvider implements MavenActionsProvid
          * Project's config provider, lazy initialized to avoid Lookup calls inside
          * constructor called from within beforeLookup.
          */
-        private M2ConfigProvider cfg;
+        @NullAllowed private M2ConfigProvider cfg;
         
-        private ResourceBundle resourceBundle;
+        @NullAllowed private ResourceBundle resourceBundle;
         
         ResourceConfigAwareProvider(Project prj, URL resource) {
             this.resource = resource;

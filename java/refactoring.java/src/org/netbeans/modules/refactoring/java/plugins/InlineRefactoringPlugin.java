@@ -20,6 +20,8 @@ package org.netbeans.modules.refactoring.java.plugins;
 
 import com.sun.source.tree.*;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreeScanner;
 import com.sun.source.util.Trees;
 import java.io.IOException;
@@ -56,6 +58,7 @@ public class InlineRefactoringPlugin extends JavaRefactoringPlugin {
         this.treePathHandle = refactoring.getRefactoringSource().lookup(TreePathHandle.class);
     }
 
+    @CheckForNull
     @Override
     protected JavaSource getJavaSource(Phase p) {
         if (treePathHandle == null) {
@@ -79,6 +82,7 @@ public class InlineRefactoringPlugin extends JavaRefactoringPlugin {
         return cpInfo;
     }
 
+    @CheckForNull
     @Override
     public Problem prepare(RefactoringElementsBag refactoringElements) {
         if (treePathHandle == null) {
@@ -173,6 +177,7 @@ public class InlineRefactoringPlugin extends JavaRefactoringPlugin {
         allMethods.add(ElementHandle.create(e));
     }
 
+    @CheckForNull
     @Override
     protected Problem checkParameters(CompilationController javac) throws IOException {
         javac.toPhase(JavaSource.Phase.RESOLVED);
@@ -180,6 +185,7 @@ public class InlineRefactoringPlugin extends JavaRefactoringPlugin {
         return problem;
     }
 
+    @CheckForNull
     @Override
     @NbBundle.Messages({
         "ERR_InlineWrongType=Cannot refactor this type of element: {0}.",
@@ -327,7 +333,7 @@ public class InlineRefactoringPlugin extends JavaRefactoringPlugin {
 //        private boolean accessorRightProblem = false;
         private boolean qualIdentProblem = false;
         private final CompilationController workingCopy;
-        private final Modifier access;
+        @NullAllowed private final Modifier access;
         private final Element element;
 
         public InlineMethodVisitor(CompilationController workingCopy, Element element) {
@@ -396,6 +402,7 @@ public class InlineRefactoringPlugin extends JavaRefactoringPlugin {
 //            return hasProblem;
 //        }
 
+        @CheckForNull
         private Modifier getAccessSpecifier(Set<Modifier> modifiers) {
             Modifier mod = null;
             for (Modifier modifier : modifiers) {

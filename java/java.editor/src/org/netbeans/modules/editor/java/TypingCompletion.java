@@ -25,6 +25,7 @@ import java.util.prefs.Preferences;
 import javax.lang.model.SourceVersion;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
@@ -835,6 +836,7 @@ class TypingCompletion {
         }
     }
     
+    @CheckForNull
     private static JavaTokenId matching(JavaTokenId id) {
         switch (id) {
             case LPAREN:
@@ -918,6 +920,7 @@ class TypingCompletion {
         return null;
     }
 
+    @CheckForNull
     private static FileObject getFileObject(BaseDocument doc) {
         return doc != null ? NbEditorUtilities.getFileObject(doc) : null;
     }

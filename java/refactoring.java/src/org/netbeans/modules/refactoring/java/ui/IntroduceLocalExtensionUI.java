@@ -23,6 +23,8 @@ import javax.lang.model.element.Element;
 import javax.lang.model.element.TypeElement;
 import javax.swing.Icon;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.fileinfo.NonRecursiveFolder;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.source.CompilationInfo;
@@ -48,7 +50,7 @@ public final class IntroduceLocalExtensionUI implements RefactoringUI {
 
     private TreePathHandle type;
     private IntroduceLocalExtensionRefactoring refactoring;
-    private IntroduceLocalExtensionPanel panel;
+    @NullAllowed private IntroduceLocalExtensionPanel panel;
     private final String htmlHeader;
     private final Icon icon;
     private final String newName;
@@ -93,6 +95,7 @@ public final class IntroduceLocalExtensionUI implements RefactoringUI {
         return panel;
     }
 
+    @CheckForNull
     private Problem setParameters(boolean checkOnly) {
         if (panel==null) {
             return null;
@@ -110,11 +113,13 @@ public final class IntroduceLocalExtensionUI implements RefactoringUI {
         }
     }
     
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         return setParameters(true);
     }
     
+    @CheckForNull
     @Override
     public Problem setParameters() {
         return setParameters(false);
@@ -145,6 +150,7 @@ public final class IntroduceLocalExtensionUI implements RefactoringUI {
     }
     
     public static class IntroduceLocalExtensionUIFactory implements JavaRefactoringUIFactory {
+        @CheckForNull
         @Override
         public RefactoringUI create(CompilationInfo info, TreePathHandle[] handles, FileObject[] files, NonRecursiveFolder[] packages) {
             assert handles.length == 1;

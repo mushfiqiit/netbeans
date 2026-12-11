@@ -20,6 +20,7 @@
 package org.netbeans.jellytools;
 
 import java.awt.Component;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.jellytools.actions.FavoritesAction;
 import org.netbeans.jemmy.ComponentChooser;
 import org.netbeans.jemmy.operators.JTreeOperator;
@@ -49,7 +50,7 @@ public class FavoritesOperator extends TopComponentOperator {
                                             "Favorites");
     private static final FavoritesAction viewAction = new FavoritesAction();
     
-    private JTreeOperator _tree;
+    @NullAllowed private JTreeOperator _tree;
     
     /** Search for Favorites TopComponent within all IDE. */
     public FavoritesOperator() {

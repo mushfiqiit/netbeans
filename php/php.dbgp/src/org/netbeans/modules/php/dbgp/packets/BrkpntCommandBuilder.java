@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.php.dbgp.packets;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.dbgp.SessionId;
 import org.netbeans.modules.php.dbgp.breakpoints.ExceptionBreakpoint;
 import org.netbeans.modules.php.dbgp.breakpoints.FunctionBreakpoint;
@@ -39,7 +41,8 @@ public final class BrkpntCommandBuilder {
         return buildLineBreakpoint(id, transactionId, localFile, lineNumber, null);
     }
 
-    public static BrkpntSetCommand buildLineBreakpoint(SessionId id, String transactionId, FileObject localFile, int lineNumber, String condition) {
+    @CheckForNull
+    public static BrkpntSetCommand buildLineBreakpoint(SessionId id, String transactionId, FileObject localFile, int lineNumber, @NullAllowed String condition) {
         if (localFile == null) {
             // #251806
             return null;
@@ -56,6 +59,7 @@ public final class BrkpntCommandBuilder {
         return command;
     }
 
+    @CheckForNull
     public static BrkpntSetCommand buildLineBreakpoint(SessionId id, String transactionId, LineBreakpoint breakpoint) {
         Line line = breakpoint.getLine();
         FileObject fileObject = line.getLookup().lookup(FileObject.class);

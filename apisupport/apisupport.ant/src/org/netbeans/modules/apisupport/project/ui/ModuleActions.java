@@ -225,10 +225,12 @@ public final class ModuleActions implements ActionProvider, ExecProject {
     private static final String SUBST = "Test.java"; // NOI18N
     private static final String SUBSTNG = "NGTest.java"; // NOI18N
     
+    @CheckForNull
     private FileObject[] findSources(Lookup context) {
         return findSources(context, false, true);
     }
     
+    @CheckForNull
     private FileObject[] findSources(Lookup context, boolean findInPackages, boolean strict) {
         FileObject srcDir = project.getSourceDirectory();
         if (srcDir != null) {
@@ -245,7 +247,7 @@ public final class ModuleActions implements ActionProvider, ExecProject {
         final @NonNull String testType;
         private final @NonNull FileObject sourceDirectory;
         final @NullAllowed String method;
-        TestSources(@NonNull FileObject[] sources, @NonNull String testType, @NonNull FileObject sourceDirectory, String method) {
+        TestSources(@NonNull FileObject[] sources, @NonNull String testType, @NonNull FileObject sourceDirectory, @NullAllowed String method) {
             this.sources = sources;
             this.testType = testType;
             this.sourceDirectory = sourceDirectory;
@@ -313,6 +315,7 @@ public final class ModuleActions implements ActionProvider, ExecProject {
         return null;
     }
 
+    @CheckForNull
     private String getMainClass(Lookup context) {
         FileObject[] files = ActionUtils.findSelectedFiles(context, null, ".java", true); // NOI18N
         if (files.length == 1) {
@@ -330,6 +333,7 @@ public final class ModuleActions implements ActionProvider, ExecProject {
     
     /** Find tests corresponding to selected sources.
      */
+    @CheckForNull
     TestSources findTestSourcesForSources(Lookup context) {
         String testType = "unit"; // NOI18N
         FileObject[] sourceFiles = findSources(context);

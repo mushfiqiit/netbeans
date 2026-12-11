@@ -19,6 +19,7 @@
 package org.netbeans.modules.docker.ui;
 
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.docker.api.DockerName;
 import org.openide.util.NbBundle;
 import org.openide.util.Parameters;
@@ -43,6 +44,7 @@ public final class Validations {
         super();
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "MSG_ErrorContainerShort=Name length must be at least 2 characters.",
         "# {0} - error token",
@@ -66,6 +68,7 @@ public final class Validations {
 
     // this is based on 1.6.2/remote 1.18
     // FIXME should we version it
+    @CheckForNull
     @NbBundle.Messages({
         "MSG_ErrorSchema=Repository must not contain schema definition.",
         "MSG_ErrorRepositoryEmpty=Repository name can't be empty.",
@@ -132,6 +135,7 @@ public final class Validations {
         return null;
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "# {0} - error token",
         "MSG_ErrorTagCharacter=Only [A-Za-z0-9_.-] allowed in tag ({0}).",

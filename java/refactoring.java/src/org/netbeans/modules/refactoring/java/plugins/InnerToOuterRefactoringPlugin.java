@@ -32,6 +32,7 @@ import javax.lang.model.element.PackageElement;
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.element.VariableElement;
 import javax.lang.model.util.ElementFilter;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.*;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
 import org.netbeans.modules.refactoring.api.Problem;
@@ -63,6 +64,7 @@ public class InnerToOuterRefactoringPlugin extends JavaRefactoringPlugin {
         this.treePathHandle = refactoring.getRefactoringSource().lookup(TreePathHandle.class);
     }
 
+    @CheckForNull
     @Override
     protected JavaSource getJavaSource(Phase p) {
         switch (p) {
@@ -74,6 +76,7 @@ public class InnerToOuterRefactoringPlugin extends JavaRefactoringPlugin {
         }
     }
     
+    @CheckForNull
     @Override
     protected Problem preCheck(CompilationController info) throws IOException {
         // fire operation start on the registered progress listeners (4 steps)
@@ -125,11 +128,13 @@ public class InnerToOuterRefactoringPlugin extends JavaRefactoringPlugin {
         return preCheckProblem;
     }
 
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         return null;
     }
 
+    @CheckForNull
     @Override
     @NbBundle.Messages(
             "ERR_InnerToOuter_ClassNameClash=Inner class named <b>{0}</b> already exists in the target class.")
@@ -188,6 +193,7 @@ public class InnerToOuterRefactoringPlugin extends JavaRefactoringPlugin {
         return problem;
     }
 
+    @CheckForNull
     @Override
     public Problem fastCheckParameters() {
         Problem result = null;
@@ -233,6 +239,7 @@ public class InnerToOuterRefactoringPlugin extends JavaRefactoringPlugin {
         return set;
     }
     
+    @CheckForNull
     @Override
     public Problem prepare(RefactoringElementsBag refactoringElements) {
         Set<FileObject> a = getRelevantFiles();

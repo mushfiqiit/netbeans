@@ -31,6 +31,7 @@ import java.util.stream.Collectors;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.SwingUtilities;
 import org.apache.maven.repository.RepositorySystem;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.aggregate.AggregateProgressHandle;
 import org.netbeans.modules.maven.api.MavenValidators;
 import org.netbeans.modules.maven.api.archetype.Archetype;
@@ -76,7 +77,7 @@ public class NbmWizardPanelVisual extends javax.swing.JPanel {
 
     boolean isApp = false;
     private boolean isLoaded = false;
-    private AggregateProgressHandle handle;
+    @NullAllowed private AggregateProgressHandle handle;
     private final Object HANDLE_LOCK = new Object();
 
     @SuppressWarnings("unchecked") // SIMPLEVALIDATION-48

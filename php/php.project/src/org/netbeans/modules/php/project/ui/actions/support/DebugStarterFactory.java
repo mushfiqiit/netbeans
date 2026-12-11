@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.php.project.ui.actions.support;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.spi.executable.DebugStarter;
 import org.openide.util.Lookup;
 import org.openide.util.Union2;
@@ -33,6 +34,7 @@ public final class DebugStarterFactory {
     private DebugStarterFactory() {
     }
 
+    @CheckForNull
     public static DebugStarter getInstance() {
         boolean init;
         synchronized (DebugStarterFactory.class) {

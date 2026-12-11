@@ -23,6 +23,7 @@ import com.sun.jna.Native;
 import com.sun.jna.Pointer;
 import com.sun.jna.Structure;
 import com.sun.jna.Structure.FieldOrder;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -37,9 +38,9 @@ public interface WindowsNetworkProxyLibrary extends Library {
         public static class ByReference extends ProxyConfig implements Structure.ByReference { }
 
         public boolean autoDetect;
-        public Pointer pacFile;
-        public Pointer proxy;
-        public Pointer proxyBypass;
+        @NullAllowed public Pointer pacFile;
+        @NullAllowed public Pointer proxy;
+        @NullAllowed public Pointer proxyBypass;
     }
 
     public boolean WinHttpGetIEProxyConfigForCurrentUser(

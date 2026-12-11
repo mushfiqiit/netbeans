@@ -25,6 +25,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import javax.swing.text.AbstractDocument;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.html.lexer.HTMLTokenId;
 import org.netbeans.api.lexer.Language;
 import org.netbeans.api.lexer.Token;
@@ -70,6 +71,7 @@ public class HtmlBracesMatching implements BracesMatcher, BracesMatcherFactory {
         this.context = context;
     }
 
+    @CheckForNull
     @Override
     public int[] findOrigin() throws InterruptedException, BadLocationException {
         int searchOffset = context.getSearchOffset();
@@ -156,6 +158,7 @@ public class HtmlBracesMatching implements BracesMatcher, BracesMatcherFactory {
         return t.id() == HTMLTokenId.TAG_CLOSE_SYMBOL || t.id() == HTMLTokenId.TAG_OPEN_SYMBOL || t.id() == HTMLTokenId.TAG_OPEN || t.id() == HTMLTokenId.TAG_CLOSE || t.id() == HTMLTokenId.WS || t.id() == HTMLTokenId.ARGUMENT || t.id() == HTMLTokenId.VALUE || t.id() == HTMLTokenId.VALUE_CSS || t.id() == HTMLTokenId.VALUE_JAVASCRIPT || t.id() == HTMLTokenId.OPERATOR || t.id() == HTMLTokenId.EOL;
     }
 
+    @CheckForNull
     @Override
     public int[] findMatches() throws InterruptedException, BadLocationException {
         if (!testMode && MatcherContext.isTaskCanceled()) {

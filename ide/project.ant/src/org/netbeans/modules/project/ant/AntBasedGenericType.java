@@ -24,6 +24,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.Map;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.project.spi.intern.ProjectIDEServices;
 import org.netbeans.spi.project.support.ant.AntBasedProjectType;
@@ -42,7 +43,7 @@ final class AntBasedGenericType implements AntBasedProjectType {
     private final String iconResource;
     private final String type;
     private final String className;
-    private final String methodName;
+    @NullAllowed private final String methodName;
     private final String[] configNames;
     private final String[] configNamespaces;
 

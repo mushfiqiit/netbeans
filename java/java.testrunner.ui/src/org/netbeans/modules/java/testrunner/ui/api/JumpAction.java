@@ -22,6 +22,7 @@ package org.netbeans.modules.java.testrunner.ui.api;
 import java.awt.event.ActionEvent;
 import javax.swing.AbstractAction;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gsf.testrunner.ui.api.CallstackFrameNode;
 import org.netbeans.modules.gsf.testrunner.ui.api.TestMethodNode;
 import org.netbeans.modules.gsf.testrunner.ui.api.TestsuiteNode;
@@ -44,7 +45,7 @@ public class JumpAction extends AbstractAction {
     private final String testingFramework;
 
     /** Creates a new instance of JumpAction */
-    public JumpAction(Node node, String callstackFrameInfo, String projectType, String testingFramework) {
+    public JumpAction(Node node, @NullAllowed String callstackFrameInfo, String projectType, String testingFramework) {
         this.node = node;
         this.callstackFrameInfo = callstackFrameInfo;
         this.projectType = projectType;

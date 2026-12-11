@@ -47,6 +47,8 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.AtomicLockDocument;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.editor.settings.SimpleValueNames;
@@ -452,7 +454,7 @@ public class FmtOptions {
         private final String id;
         protected final JPanel panel;
         private final List<JComponent> components = new LinkedList<>();
-        private JEditorPane previewPane;
+        @NullAllowed private JEditorPane previewPane;
 
         protected final Defaults.Provider provider;
 
@@ -796,6 +798,7 @@ public class FmtOptions {
             return null;
         }
 
+        @CheckForNull
         private static ComboItem whichItem(String value, ComboBoxModel model) {
 
             for (int i = 0; i < model.getSize(); i++) {
@@ -838,6 +841,7 @@ public class FmtOptions {
             map.put(key, value);
         }
 
+        @CheckForNull
         @Override
         protected String getSpi(String key) {
             return (String)map.get(key);
@@ -895,6 +899,7 @@ public class FmtOptions {
             throw new UnsupportedOperationException("Not supported yet.");
         }
 
+        @CheckForNull
         @Override
         protected String getSpi(String key) {
             for(Preferences p : delegates) {

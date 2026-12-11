@@ -83,6 +83,7 @@ public class SourceFileObject extends AbstractSourceFileObject implements Docume
         }
     }            
     
+    @CheckForNull
     @Override
     protected final Long isDirty() {
         final FileObject file = getHandle().resolveFileObject(false);
@@ -137,6 +138,7 @@ public class SourceFileObject extends AbstractSourceFileObject implements Docume
         return content;
     }
 
+    @CheckForNull
     @Override
     public StyledDocument getDocument() {
         final FileObject file = getHandle().resolveFileObject(false);

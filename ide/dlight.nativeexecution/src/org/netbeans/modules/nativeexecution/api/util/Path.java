@@ -22,6 +22,8 @@ package org.netbeans.modules.nativeexecution.api.util;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.StringTokenizer;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Utilities;
 
 /**
@@ -32,7 +34,7 @@ import org.openide.util.Utilities;
 public final class Path {
     
     private static ArrayList<String> list = new ArrayList<>();
-    private static String pathName = null;
+    @NullAllowed private static String pathName = null;
     
     static {
         String path = System.getenv("PATH"); // NOI18N
@@ -111,6 +113,7 @@ public final class Path {
         return pathName;
     }
     
+    @CheckForNull
     public static String findCommand(String cmd) {
         File file;
         String cmd2 = null;

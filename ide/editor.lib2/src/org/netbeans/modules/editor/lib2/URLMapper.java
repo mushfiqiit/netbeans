@@ -22,6 +22,8 @@ package org.netbeans.modules.editor.lib2;
 import java.net.URL;
 import java.util.Collection;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Lookup;
 
 /**
@@ -30,6 +32,7 @@ import org.openide.util.Lookup;
  */
 public abstract class URLMapper {
 
+    @CheckForNull
     public static JTextComponent findTextComponenet(URL url) {
         synchronized (LOCK) {
             Collection<? extends URLMapper> mappers = getMappers();
@@ -43,6 +46,7 @@ public abstract class URLMapper {
         }
     }
     
+    @CheckForNull
     public static URL findUrl(JTextComponent component) {
         synchronized (LOCK) {
             Collection<? extends URLMapper> mappers = getMappers();
@@ -72,7 +76,7 @@ public abstract class URLMapper {
     // ----------------------------------------------
     
     private static final String LOCK = new String("URLMapper.LOCK"); //NOI18N
-    private static Lookup.Result<URLMapper> mappers = null;
+    @NullAllowed private static Lookup.Result<URLMapper> mappers = null;
     
     private static Collection<? extends URLMapper> getMappers() {
         if (mappers == null) {

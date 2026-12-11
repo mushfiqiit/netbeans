@@ -25,6 +25,7 @@ import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.cordova.platforms.api.ProcessUtilities;
 import org.openide.filesystems.FileObject;
@@ -36,7 +37,7 @@ import org.openide.util.Utilities;
  */
 public class CordovaPlatform {
     
-    private static CordovaPlatform instance;
+    @NullAllowed private static CordovaPlatform instance;
     
     private static String CORDOVA_SDK_ROOT_PREF = "cordova.home";//NOI18N
 

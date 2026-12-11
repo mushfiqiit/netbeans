@@ -20,6 +20,7 @@
 package org.netbeans.core.options.keymap.api;
 
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * Objects implementing this interface serve as providers for storing
@@ -33,6 +34,7 @@ public interface ShortcutsFinder {
      * @param shortcuts 
      * @return the shortcut
      */
+    @CheckForNull
     ShortcutAction findActionForShortcut(String shortcuts);
     
     /**
@@ -42,6 +44,7 @@ public interface ShortcutsFinder {
      * @return the shortcut
      */
     
+    @CheckForNull
     ShortcutAction findActionForId(String id);
     /**
      * This method will show the shortcut selection dialog to the user.

@@ -43,7 +43,9 @@ import java.util.concurrent.TimeUnit;
 import java.util.function.Function;
 import java.util.logging.Logger;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.classpath.GlobalPathRegistry;
 import org.netbeans.api.java.classpath.JavaClassPathConstants;
@@ -115,7 +117,7 @@ final class Classpaths implements ClassPathProvider, AntProjectListener, Propert
     private static final int WILDCARD_REFRESH_DELAY = 500;
 
     //for tests only:
-    static CountDownLatch TESTING_LATCH = null;
+    @NullAllowed static CountDownLatch TESTING_LATCH = null;
     
     private final AntProjectHelper helper;
     private final PropertyEvaluator evaluator;
@@ -138,7 +140,7 @@ final class Classpaths implements ClassPathProvider, AntProjectListener, Propert
      * Map from classpath types to sets of classpaths we last registered to GlobalPathRegistry.
      */
     //@GuardedBy(this)
-    private Map<String,Set<ClassPath>> registeredClasspaths = null;
+    @NullAllowed private Map<String,Set<ClassPath>> registeredClasspaths = null;
 
     public Classpaths(
             @NonNull final AntProjectHelper helper,
@@ -163,6 +165,7 @@ final class Classpaths implements ClassPathProvider, AntProjectListener, Propert
         });
     }
 
+    @CheckForNull
     private synchronized ClassPath findClassPathImpl(FileObject file, String type) {
         if (TESTING_LATCH != null) {
             //only for tests:
@@ -370,6 +373,7 @@ final class Classpaths implements ClassPathProvider, AntProjectListener, Propert
         return findPackageRoots(helper, evaluator, findPackageRootNames(compilationUnitEl));
     }
     
+    @CheckForNull
     private ClassPath getPath(Element compilationUnitEl, List<FileObject> packageRoots, String type) {
         if (type.equals(ClassPath.SOURCE) || type.equals(ClassPath.COMPILE) ||
                 type.equals(ClassPath.EXECUTE) || type.equals(ClassPath.BOOT) ||
@@ -652,6 +656,7 @@ final class Classpaths implements ClassPathProvider, AntProjectListener, Propert
             initRoots(initialCompilationUnit);
         }
         
+        @CheckForNull
         private Element findCompilationUnit() {
             Element java = aux.getConfigurationFragment(JavaProjectNature.EL_JAVA, JavaProjectNature.NS_JAVA_LASTEST, true);
             if (java == null) {
@@ -672,7 +677,7 @@ final class Classpaths implements ClassPathProvider, AntProjectListener, Propert
         /**
          * Initialize list of URL roots.
          */
-        private boolean initRoots(Element compilationUnitEl) {
+        private boolean initRoots(@NullAllowed Element compilationUnitEl) {
             List<URL> oldRoots = roots;
             // Directories backing any wildcard entries encountered while (re)computing
             // the roots; SOURCE paths never use wildcards so the set stays empty there.
@@ -841,6 +846,7 @@ final class Classpaths implements ClassPathProvider, AntProjectListener, Propert
         public void removePropertyChangeListener(PropertyChangeListener listener) {
             pcs.removePropertyChangeListener(listener);
         }
+        @CheckForNull
         public ClassPathImplementation getContent() {
             return null;
         }

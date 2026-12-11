@@ -22,6 +22,7 @@ package org.netbeans.modules.apisupport.project.ui.wizard.moduleinstall;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.ui.wizard.common.CreatedModifiedFiles;
 import org.netbeans.modules.apisupport.project.spi.NbModuleProvider;
 import org.netbeans.modules.apisupport.project.ui.wizard.common.BasicWizardIterator;
@@ -39,7 +40,7 @@ final class DataModel extends BasicWizardIterator.BasicDataModel {
     static final String IMPORT_PACKAGE = "Import-Package"; // NOI18N
     private static final String INSTALLER_CLASS_NAME = "Installer"; // NOI18N
     
-    private CreatedModifiedFiles cmf;
+    @NullAllowed private CreatedModifiedFiles cmf;
     
     DataModel(final WizardDescriptor wiz) {
         super(wiz);

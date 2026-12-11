@@ -21,6 +21,7 @@ package org.netbeans.modules.css.prep.editor.model;
 import java.util.ArrayList;
 import java.util.Collection;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.openide.filesystems.FileObject;
 
@@ -35,9 +36,9 @@ public class CPElement {
 
     private CPElementHandle handle;
     private OffsetRange range; 
-    private OffsetRange scope;
+    @NullAllowed private OffsetRange scope;
 
-    public CPElement(CPElementHandle handle, OffsetRange range, OffsetRange scope) {
+    public CPElement(CPElementHandle handle, OffsetRange range, @NullAllowed OffsetRange scope) {
         this.handle = handle;
         this.range = range;
         this.scope = scope;

@@ -40,6 +40,8 @@ import javax.swing.ListCellRenderer;
 import javax.swing.SwingUtilities;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.css.indexing.api.CssIndex;
@@ -194,6 +196,7 @@ public class ModifyElementRulesPanel extends javax.swing.JPanel {
         return clzName;
     }
     
+    @CheckForNull
     public String[] getNewClasses() {
         if(clzName == null) {
             return null;
@@ -296,7 +299,7 @@ public class ModifyElementRulesPanel extends javax.swing.JPanel {
 
     }
 
-    private void append(StringBuilder sb, String type, String value, String surroundingTag, boolean elementExistsInSS) {
+    private void append(StringBuilder sb, String type, String value, @NullAllowed String surroundingTag, boolean elementExistsInSS) {
         if (!elementExistsInSS) {
             sb.append("<font color=\"55bb55\">");
         }

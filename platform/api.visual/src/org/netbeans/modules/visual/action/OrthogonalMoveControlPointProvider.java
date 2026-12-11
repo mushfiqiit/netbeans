@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.visual.action;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.visual.action.MoveControlPointProvider;
 import org.netbeans.api.visual.widget.ConnectionWidget;
 
@@ -29,6 +30,7 @@ import java.util.ArrayList;
  */
 public final class OrthogonalMoveControlPointProvider implements MoveControlPointProvider {
 
+    @CheckForNull
     public java.util.List<Point> locationSuggested (ConnectionWidget connectionWidget, int index, Point suggestedLocation) {
         java.util.List<Point> controlPoints = connectionWidget.getControlPoints ();
         int last = controlPoints.size () - 1;

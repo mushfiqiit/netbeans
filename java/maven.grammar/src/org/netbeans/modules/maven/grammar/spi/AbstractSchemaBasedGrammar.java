@@ -31,6 +31,8 @@ import java.util.Vector;
 import javax.swing.Icon;
 import org.apache.maven.project.MavenProject;
 import org.jdom2.Content;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.api.NbMavenProject;
 import org.jdom2.Document;
 import org.jdom2.filter.ElementFilter;
@@ -58,7 +60,7 @@ import org.w3c.dom.Text;
  * @author mkleint
  */
 public abstract class AbstractSchemaBasedGrammar implements GrammarQuery {
-    Document schemaDoc;
+    @NullAllowed Document schemaDoc;
 
     private GrammarEnvironment environment;
     /** Creates a new instance of NewClass */
@@ -78,6 +80,7 @@ public abstract class AbstractSchemaBasedGrammar implements GrammarQuery {
         return environment;
     }
     
+    @CheckForNull
     protected final MavenProject getMavenProject() {
         Project proj = FileOwnerQuery.getOwner(environment.getFileObject());
         if (proj != null) {
@@ -100,7 +103,7 @@ public abstract class AbstractSchemaBasedGrammar implements GrammarQuery {
      * @param path is slash separated path string
      * @return the actual completion nodes or empty list
      */
-    protected List<GrammarResult> getDynamicCompletion(String path, HintContext hintCtx, org.jdom2.Element lowestParent) {
+    protected List<GrammarResult> getDynamicCompletion(String path, HintContext hintCtx, @NullAllowed org.jdom2.Element lowestParent) {
         return Collections.<GrammarResult>emptyList();
     }
 
@@ -109,11 +112,13 @@ public abstract class AbstractSchemaBasedGrammar implements GrammarQuery {
      * @param path is slash separated path string
      * @return null, if no such offering exists or the actual completion nodes..
      */
-    protected Enumeration<GrammarResult> getDynamicValueCompletion(String path, HintContext virtualTextCtx, org.jdom2.Element el) {
+    @CheckForNull
+    protected Enumeration<GrammarResult> getDynamicValueCompletion(String path, HintContext virtualTextCtx, @NullAllowed org.jdom2.Element el) {
         return null;
     }
     
     
+    @CheckForNull
     protected final org.jdom2.Element findElement(org.jdom2.Element parent, String name) {
         @SuppressWarnings("unchecked")
         List<org.jdom2.Element> childs = parent.getChildren("element", parent.getNamespace()); //NOI18N
@@ -136,6 +141,7 @@ public abstract class AbstractSchemaBasedGrammar implements GrammarQuery {
     }
 
     
+    @CheckForNull
     protected final org.jdom2.Element findTypeContent(final String type, org.jdom2.Element docRoot) {
         List<Content> lst = docRoot.getContent();
         for (Content c : lst) {
@@ -162,6 +168,7 @@ public abstract class AbstractSchemaBasedGrammar implements GrammarQuery {
         }
     }
     
+    @CheckForNull
     @Override
     public Component getCustomizer(HintContext nodeCtx) {
         return null;
@@ -226,6 +233,7 @@ public abstract class AbstractSchemaBasedGrammar implements GrammarQuery {
      * @param parentNodeCtx context for which default is queried
      * @return default value or <code>null</code>
      */
+    @CheckForNull
     @Override
     public GrammarResult queryDefault(HintContext parentNodeCtx) {
         return null;
@@ -376,9 +384,10 @@ public abstract class AbstractSchemaBasedGrammar implements GrammarQuery {
     }
     
     protected abstract static class AbstractResultNode extends AbstractNode implements GrammarResult {
-        private String desc;
-        private Icon icon;
+        @NullAllowed private String desc;
+        @NullAllowed private Icon icon;
         
+        @CheckForNull
         @Override
         public Icon getIcon(int kind) {
             return icon;
@@ -391,6 +400,7 @@ public abstract class AbstractSchemaBasedGrammar implements GrammarQuery {
         /**
          * @output provide additional information simplifiing decision
          */
+        @CheckForNull
         @Override
         public String getDescription() {
             return desc;
@@ -522,7 +532,7 @@ public abstract class AbstractSchemaBasedGrammar implements GrammarQuery {
      
     protected static class ExpressionValueTextElement extends AbstractSchemaBasedGrammar.MyTextElement {
         private final int delLen;
-        private final String suffix;
+        @NullAllowed private final String suffix;
         
         public ExpressionValueTextElement(String pr, String propPrefix, String suffix) {
             super(pr, propPrefix);

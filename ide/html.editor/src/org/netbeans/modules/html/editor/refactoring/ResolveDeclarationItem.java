@@ -20,6 +20,8 @@
 package org.netbeans.modules.html.editor.refactoring;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -27,8 +29,9 @@ import java.util.List;
  */
 public abstract class ResolveDeclarationItem {
 
-    private DeclarationItem resolvedTarget;
+    @NullAllowed private DeclarationItem resolvedTarget;
 
+    @CheckForNull
     public abstract String getName();
 
     public abstract List<DeclarationItem> getPossibleDeclarations();
@@ -37,6 +40,7 @@ public abstract class ResolveDeclarationItem {
         this.resolvedTarget = resolvedTarget;
     }
     
+    @CheckForNull
     public DeclarationItem getResolvedTarget() {
         if(resolvedTarget == null) {
             //by default

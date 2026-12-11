@@ -19,16 +19,18 @@
 
 package org.netbeans.modules.j2ee.persistenceapi.metadata.orm.annotation;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.j2ee.persistence.api.metadata.orm.*;
 
 public class IdImpl implements Id {
 
     private final String name;
-    private final GeneratedValue generatedValue;
+    @NullAllowed private final GeneratedValue generatedValue;
     private final Column column;
     private final String temporal;
 
-    public IdImpl(String name, GeneratedValue generatedValue, Column column, String temporal) {
+    public IdImpl(String name, @NullAllowed GeneratedValue generatedValue, Column column, @NullAllowed String temporal) {
         this.name = name;
         this.generatedValue = generatedValue;
         this.column = column;
@@ -59,6 +61,7 @@ public class IdImpl implements Id {
         throw new UnsupportedOperationException("This operation is not implemented yet."); // NOI18N
     }
 
+    @CheckForNull
     public GeneratedValue getGeneratedValue() {
         return generatedValue;
     }

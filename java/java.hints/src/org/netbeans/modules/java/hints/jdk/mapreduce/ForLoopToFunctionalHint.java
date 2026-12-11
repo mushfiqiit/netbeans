@@ -26,6 +26,8 @@ import com.sun.source.tree.EnhancedForLoopTree;
 import com.sun.source.tree.StatementTree;
 import com.sun.source.tree.Tree;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.spi.editor.hints.ErrorDescription;
 import org.netbeans.spi.editor.hints.Fix;
@@ -46,6 +48,7 @@ public class ForLoopToFunctionalHint {
 
     static boolean DISABLE_CHECK_FOR_STREAM = false;
     
+    @CheckForNull
     @TriggerTreeKind(Tree.Kind.ENHANCED_FOR_LOOP)
     @Messages("ERR_ForLoopToFunctionalHint=Can use functional operations")
     public static ErrorDescription computeWarning(HintContext ctx) {
@@ -72,7 +75,7 @@ public class ForLoopToFunctionalHint {
 
     private static final class FixImpl extends JavaFix {
 
-        public FixImpl(CompilationInfo info, TreePath tp, PreconditionsChecker pc) {
+        public FixImpl(CompilationInfo info, TreePath tp, @NullAllowed PreconditionsChecker pc) {
             super(info, tp);
             this.pc = pc;
 
@@ -83,8 +86,8 @@ public class ForLoopToFunctionalHint {
         protected String getText() {
             return Bundle.FIX_ForLoopToFunctionalHint();
         }
-        private PreconditionsChecker pc;
-        private Refactorer refactorer;
+        @NullAllowed private PreconditionsChecker pc;
+        @NullAllowed private Refactorer refactorer;
 
         @Override
         protected void performRewrite(TransformationContext ctx) {

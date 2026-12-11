@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.nativeexecution.spi.support;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.nativeexecution.api.util.Shell;
 import org.openide.util.Lookup;
 
@@ -27,7 +28,7 @@ import org.openide.util.Lookup;
  */
 public abstract class NativeExecutionUserNotification {
 
-    private static NativeExecutionUserNotification INSTANCE = null;
+    @NullAllowed private static NativeExecutionUserNotification INSTANCE = null;
 
     public static enum Descriptor {
         WARNING,

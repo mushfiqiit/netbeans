@@ -18,6 +18,7 @@
  */
 package org.netbeans.api.visual.vmd;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.anchor.Anchor;
 import org.netbeans.api.visual.layout.LayoutFactory;
 import org.netbeans.api.visual.model.ObjectState;
@@ -40,7 +41,7 @@ public class VMDPinWidget extends Widget {
 
     private LabelWidget nameWidget;
     private VMDGlyphSetWidget glyphsWidget;
-    private VMDNodeAnchor anchor;
+    @NullAllowed private VMDNodeAnchor anchor;
 
     /**
      * Creates a pin widget.

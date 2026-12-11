@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.maven.model.pom;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 
 /**
  *
@@ -33,6 +35,7 @@ public interface RepositoryPolicy extends POMComponent {
 //    </xs:all>
 //  </xs:complexType-->
 
+    @CheckForNull
     Boolean isEnabled();
     void setEnabled(Boolean enabled);
 

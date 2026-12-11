@@ -24,6 +24,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 import javax.swing.ImageIcon;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.CompletionProposal;
 import org.netbeans.modules.csl.api.ElementKind;
 import org.netbeans.modules.csl.api.HtmlFormatter;
@@ -60,6 +61,7 @@ public abstract class DefaultCompletionProposal implements CompletionProposal {
     }
 
 
+    @CheckForNull
     public ImageIcon getIcon() {
         return null;
     }
@@ -97,6 +99,7 @@ public abstract class DefaultCompletionProposal implements CompletionProposal {
         return formatter.getText();
     }
 
+    @CheckForNull
     public String getRhsHtml(HtmlFormatter formatter) {
         return null;
     }
@@ -138,6 +141,7 @@ public abstract class DefaultCompletionProposal implements CompletionProposal {
      *
      * @return A list of insert parameters
      */
+    @CheckForNull
     public List<String> getInsertParams() {
         return null;
     }

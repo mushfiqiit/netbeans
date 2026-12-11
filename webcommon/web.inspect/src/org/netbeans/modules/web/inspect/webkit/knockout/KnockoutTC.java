@@ -24,6 +24,7 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.lang.ref.Reference;
 import java.lang.ref.WeakReference;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.inspect.PageInspectorImpl;
 import org.netbeans.modules.web.inspect.PageModel;
 import org.netbeans.modules.web.inspect.webkit.WebKitPageModel;
@@ -65,7 +66,7 @@ public final class KnockoutTC extends TopComponent {
     /** TopComponent ID. */
     public static final String ID = "KnockoutTC"; // NOI18N
     /** Panel shown in this {@code TopComponent}. */
-    private KnockoutPanel currentPanel;
+    @NullAllowed private KnockoutPanel currentPanel;
 
     /**
      * Creates a new {@code KnockoutTC}.
@@ -120,8 +121,8 @@ public final class KnockoutTC extends TopComponent {
         update();
     }
 
-    private Reference<PageModel> lastKnockoutPageModel;
-    private String lastKnockoutVersion;
+    @NullAllowed private Reference<PageModel> lastKnockoutPageModel;
+    @NullAllowed private String lastKnockoutVersion;
 
     /**
      * Invoked when page knockout is found in the specified page model.

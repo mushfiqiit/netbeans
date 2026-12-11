@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.j2ee.persistence.provider;
 
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * Thrown to indicate that a persistence.xml file is not valid, e.g.
  * it could not be recognized correctly.
@@ -45,7 +47,7 @@ public class InvalidPersistenceXmlException extends Exception{
      * @parameter message the detail message for the exception
      * @parameter path the path to the invalid persistence.xml file
      */
-    public InvalidPersistenceXmlException(String message, String path) {
+    public InvalidPersistenceXmlException(@NullAllowed String message, String path) {
         super(message);
         this.path = path;
     }

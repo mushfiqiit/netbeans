@@ -26,6 +26,8 @@ import java.util.LinkedList;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.FileUtils;
 import org.xml.sax.Attributes;
 import org.xml.sax.InputSource;
@@ -271,11 +273,13 @@ public final class CodeceptionLogParser extends DefaultHandler {
         return attributes.getValue("name"); // NOI18N
     }
 
+    @CheckForNull
     private String getFile(Attributes attributes) {
         return getFile(attributes, null);
     }
 
-    private String getFile(Attributes attributes, String defaultFile) {
+    @CheckForNull
+    private String getFile(Attributes attributes, @NullAllowed String defaultFile) {
         String f = attributes.getValue("file"); // NOI18N
         if (f != null) {
             return f;

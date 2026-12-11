@@ -24,6 +24,7 @@ import java.beans.PropertyChangeSupport;
 import java.io.IOException;
 import java.util.Collection;
 import java.util.Collections;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.project.ui.customizer.CompositePanelProviderImpl;
 import org.netbeans.modules.php.project.ui.customizer.PhpProjectProperties;
 import org.netbeans.modules.php.project.util.PhpProjectUtils;
@@ -54,6 +55,7 @@ public final class ProjectBrowserProviderImpl implements ProjectBrowserProvider,
         return WebBrowsers.getInstance().getAll(false, true, true);
     }
 
+    @CheckForNull
     @Override
     public WebBrowser getActiveBrowser() {
         String browserId = project.getEvaluator().getProperty(PhpProjectProperties.BROWSER_ID);

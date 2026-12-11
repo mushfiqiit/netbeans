@@ -18,6 +18,7 @@
  */
 package org.netbeans.spi.java.hints;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.editor.hints.Severity;
 
 /** Severity of hint
@@ -33,6 +34,7 @@ public enum HintSeverity {
     WARNING,
     CURRENT_LINE_WARNING;
 
+    @CheckForNull
     public Severity toEditorSeverity() {
         return switch (this) {
             case ERROR -> Severity.ERROR;

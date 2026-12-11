@@ -235,7 +235,7 @@ public class GulpExecutable {
         private static final String BASH_COMMAND = "/bin/bash -lc"; // NOI18N
 
 
-        MacGulpExecutable(String gulpPath, Project project, File workDir) {
+        MacGulpExecutable(String gulpPath, Project project, @NullAllowed File workDir) {
             super(gulpPath, project, workDir);
         }
 
@@ -298,9 +298,9 @@ public class GulpExecutable {
         private final Future<Integer> task;
         private final GulpTasksLineProcessor processor;
 
-        private volatile Integer result;
+        @NullAllowed private volatile Integer result;
         // @GuardedBy("this")
-        private List<String> gulpTasks = null;
+        @NullAllowed private List<String> gulpTasks = null;
 
 
         TaskList(GulpExecutable gulp, Future<Integer> task, GulpTasksLineProcessor processor) {

@@ -38,6 +38,8 @@ import javax.tools.JavaFileManager;
 import javax.tools.JavaFileObject;
 import javax.tools.StandardJavaFileManager;
 import javax.tools.StandardLocation;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.source.ClasspathInfo;
 import org.netbeans.modules.java.source.usages.ClasspathInfoAccessor;
@@ -55,7 +57,7 @@ import org.openide.filesystems.FileUtil;
  * @author sdedic
  */
 final class SwitchingJavaFileManger implements StandardJavaFileManager, ChangeListener {
-    private volatile JavaFileManager   delegate;
+    @NullAllowed private volatile JavaFileManager   delegate;
     private final PathFactory pathFactory = Paths::get;
     private final ClasspathInfo   cpInfo;
     private volatile ThreadLocal<JavaFileManager>    localDelegate = new ThreadLocal<>();
@@ -173,6 +175,7 @@ final class SwitchingJavaFileManger implements StandardJavaFileManager, ChangeLi
         return delegate().getLocationForModule(location, moduleName);
     }
 
+    @CheckForNull
     @Override
     public Location getLocationForModule(Location location, JavaFileObject fo) throws IOException {
         if ("string".equals(fo.toUri().getScheme())) {
@@ -233,6 +236,7 @@ final class SwitchingJavaFileManger implements StandardJavaFileManager, ChangeLi
         throw new UnsupportedOperationException("Unsupported");
     }
 
+    @CheckForNull
     @Override
     public Iterable<? extends File> getLocation(Location location) {
         org.openide.filesystems.FileObject[] roots;

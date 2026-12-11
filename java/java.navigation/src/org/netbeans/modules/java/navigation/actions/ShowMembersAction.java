@@ -24,6 +24,7 @@ import javax.swing.AbstractAction;
 import javax.swing.Action;
 import javax.swing.SwingUtilities;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.JavaSource;
@@ -118,6 +119,7 @@ public class ShowMembersAction extends AbstractAction {
     }
 
 
+    @CheckForNull
     private JavaSource getContext() {
         FileObject fo = Utilities.actionsGlobalContext().lookup(FileObject.class);
         if (fo == null) {

@@ -22,6 +22,8 @@ package org.netbeans.modules.debugger.jpda.jsui.vars.models;
 import java.beans.Customizer;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.jpda.JPDADebugger;
 import org.netbeans.api.debugger.jpda.JPDAWatch;
 import org.netbeans.api.debugger.jpda.ObjectVariable;
@@ -35,7 +37,7 @@ final class JSWatchVar implements PropertyChangeListener {
     
     private final JPDADebugger debugger;
     private final JPDAWatch watch;
-    private JSVariable jsVar;
+    @NullAllowed private JSVariable jsVar;
     private boolean hasJSVar;
     
     JSWatchVar(JPDADebugger debugger, JPDAWatch watch) {
@@ -53,6 +55,7 @@ final class JSWatchVar implements PropertyChangeListener {
         return watch;
     }
     
+    @CheckForNull
     synchronized JSVariable getJSVar() {
         if (!hasJSVar && jsVar == null) {
             jsVar = JSVariable.createIfScriptObject(debugger, (ObjectVariable) watch, watch.getExpression());
@@ -61,6 +64,7 @@ final class JSWatchVar implements PropertyChangeListener {
         return jsVar;
     }
     
+    @CheckForNull
     JSVariable getJSVarIfExists() {
         return jsVar;
     }

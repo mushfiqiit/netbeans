@@ -20,6 +20,7 @@ package org.netbeans.modules.javascript2.editor.formatter;
 
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenSequence;
 import org.netbeans.modules.javascript2.lexer.api.JsTokenId;
@@ -41,32 +42,39 @@ final class TokenUtils {
         this.formatFinish = formatFinish;
     }
 
-    public FormatToken getNextToken(int offset, JsTokenId expected) {
+    @CheckForNull
+    public FormatToken getNextToken(int offset, @NullAllowed JsTokenId expected) {
         return getToken(offset, expected, false, false, null);
     }
 
+    @CheckForNull
     public FormatToken getNextToken(int offset, JsTokenId expected, int stop) {
         return getToken(offset, expected, false, false, stop);
     }
 
+    @CheckForNull
     public FormatToken getNextToken(int offset, JsTokenId expected, boolean startFallback) {
         return getToken(offset, expected, false, startFallback, null);
     }
 
-    public FormatToken getPreviousToken(int offset, JsTokenId expected) {
+    @CheckForNull
+    public FormatToken getPreviousToken(int offset, @NullAllowed JsTokenId expected) {
         return getPreviousToken(offset, expected, false);
     }
 
-    public FormatToken getPreviousToken(int offset, JsTokenId expected, int stop) {
+    @CheckForNull
+    public FormatToken getPreviousToken(int offset, @NullAllowed JsTokenId expected, int stop) {
         return getToken(offset, expected, true, false, stop);
     }
 
-    public FormatToken getPreviousToken(int offset, JsTokenId expected, boolean startFallback) {
+    @CheckForNull
+    public FormatToken getPreviousToken(int offset, @NullAllowed JsTokenId expected, boolean startFallback) {
         return getToken(offset, expected, true, startFallback, null);
     }
 
-    private FormatToken getToken(int offset, JsTokenId expected, boolean backward,
-            boolean startFallback, Integer stopMark) {
+    @CheckForNull
+    private FormatToken getToken(int offset, @NullAllowed JsTokenId expected, boolean backward,
+            boolean startFallback, @NullAllowed Integer stopMark) {
 
         ts.move(offset);
 
@@ -94,6 +102,7 @@ final class TokenUtils {
         return null;
     }
 
+    @CheckForNull
     public Token<? extends JsTokenId> getPreviousNonEmptyToken(int offset) {
         ts.move(offset);
 
@@ -114,6 +123,7 @@ final class TokenUtils {
         return ret;
     }
 
+    @CheckForNull
     public Token<? extends JsTokenId> getNextNonEmptyToken(int offset) {
         ts.move(offset);
 
@@ -134,7 +144,8 @@ final class TokenUtils {
         return ret;
     }
 
-    public FormatToken getPreviousNonWhiteToken(int offset, int stop, JsTokenId expected, boolean startFallback) {
+    @CheckForNull
+    public FormatToken getPreviousNonWhiteToken(int offset, int stop, @NullAllowed JsTokenId expected, boolean startFallback) {
         assert stop <= offset;
         FormatToken ret = getPreviousToken(offset, expected, startFallback);
         if (startFallback && ret != null && ret.getKind() == FormatToken.Kind.SOURCE_START) {

@@ -18,12 +18,13 @@
  */
 package org.netbeans.modules.web.javascript.debugger.breakpoints;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Breakpoint;
 
 
 public abstract class AbstractBreakpoint extends Breakpoint {
     
-    private String myId;
+    @NullAllowed private String myId;
     private boolean isEnabled;
     
     protected AbstractBreakpoint() {

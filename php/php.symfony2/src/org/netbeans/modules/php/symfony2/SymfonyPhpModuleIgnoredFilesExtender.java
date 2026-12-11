@@ -21,6 +21,7 @@ package org.netbeans.modules.php.symfony2;
 import java.io.File;
 import java.util.Collections;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.spi.framework.PhpModuleIgnoredFilesExtender;
 import org.netbeans.modules.php.symfony2.preferences.SymfonyPreferences;
@@ -31,7 +32,7 @@ import org.netbeans.modules.php.symfony2.preferences.SymfonyPreferences;
 public class SymfonyPhpModuleIgnoredFilesExtender extends PhpModuleIgnoredFilesExtender {
 
     private final PhpModule phpModule;
-    private final File cache;
+    @NullAllowed private final File cache;
 
 
     public SymfonyPhpModuleIgnoredFilesExtender(PhpModule phpModule) {

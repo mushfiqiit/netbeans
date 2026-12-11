@@ -23,6 +23,8 @@ import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.lib.chrome_devtools_protocol.debugger.CallFrame;
 import org.netbeans.modules.javascript.cdtdebug.CDTDebugger;
@@ -85,6 +87,7 @@ public class JSThread implements DebuggingView.DVThread {
     public void resumeBlockingThreads() {
     }
 
+    @CheckForNull
     @Override
     public Breakpoint getCurrentBreakpoint() {
         return dbg.getBreakpointsHandler().getActiveBreakpoint();
@@ -115,7 +118,7 @@ public class JSThread implements DebuggingView.DVThread {
         }
 
         @Override
-        public void notifyCurrentFrame(CallFrame cf) {
+        public void notifyCurrentFrame(@NullAllowed CallFrame cf) {
         }
 
         @Override
@@ -123,7 +126,7 @@ public class JSThread implements DebuggingView.DVThread {
         }
 
         @Override
-        public void notifyActiveBreakpoint(JSLineBreakpoint activeBreakpoint) {
+        public void notifyActiveBreakpoint(@NullAllowed JSLineBreakpoint activeBreakpoint) {
             pchs.firePropertyChange(DebuggingView.DVThread.PROP_BREAKPOINT, null, activeBreakpoint);
         }
 

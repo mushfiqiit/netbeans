@@ -24,6 +24,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.JTextComponent;
 import static org.netbeans.modules.maven.codegen.Bundle.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.xml.xam.Component;
 import org.netbeans.modules.xml.xam.Model;
 import org.netbeans.modules.xml.xam.dom.AbstractDocumentModel;
@@ -93,6 +95,7 @@ public abstract class AbstractGenerator<T extends AbstractDocumentModel<? extend
     }
             
     protected static interface ChildrenListProvider<C extends DocumentComponent> {
+        @CheckForNull
         List<C> get();
     }
     
@@ -100,7 +103,7 @@ public abstract class AbstractGenerator<T extends AbstractDocumentModel<? extend
         return addAtPosition(null, parentTagName, childrenListProvider, newChild);
     }
     
-    protected <C extends DocumentComponent> boolean addAtPosition(DocumentComponent componentAtCarret, String parentTagName, ChildrenListProvider<C> childrenListProvider, C newChild) {
+    protected <C extends DocumentComponent> boolean addAtPosition(@NullAllowed DocumentComponent componentAtCarret, String parentTagName, ChildrenListProvider<C> childrenListProvider, C newChild) {
         int pos = component.getCaretPosition();        
         if (componentAtCarret == null) {
             componentAtCarret = model.findComponent(pos);

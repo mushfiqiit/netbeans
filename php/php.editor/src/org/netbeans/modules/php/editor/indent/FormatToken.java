@@ -18,6 +18,10 @@
  */
 package org.netbeans.modules.php.editor.indent;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  *
  * @author Petr Pisl
@@ -204,13 +208,13 @@ public class FormatToken {
     private Kind id;
     private boolean whitespace;
     private boolean breakable;
-    private String oldText;
+    @NullAllowed private String oldText;
 
     public FormatToken(Kind id, int offset) {
         this(id, offset, null);
     }
 
-    public FormatToken(Kind id, int offset, String oldText) {
+    public FormatToken(Kind id, int offset, @NullAllowed String oldText) {
         this.offset = offset;
         this.id = id;
         this.oldText = oldText;
@@ -330,7 +334,7 @@ public class FormatToken {
         /**
          * Keeps previous instance in the group.
          */
-        private AssignmentAnchorToken previous;
+        @NullAllowed private AssignmentAnchorToken previous;
         private final boolean multilined;
         private final Type type;
 
@@ -364,6 +368,7 @@ public class FormatToken {
             this.maxLength = maxLength;
         }
 
+        @CheckForNull
         public AssignmentAnchorToken getPrevious() {
             return previous;
         }
@@ -391,13 +396,14 @@ public class FormatToken {
 
     public static class UnbreakableSequenceToken extends FormatToken {
 
-        private AnchorToken anchor;
+        @NullAllowed private AnchorToken anchor;
 
-        public UnbreakableSequenceToken(int offset, AnchorToken anchor, Kind start) {
+        public UnbreakableSequenceToken(int offset, @NullAllowed AnchorToken anchor, Kind start) {
             super(start, offset);
             this.anchor = anchor;
         }
 
+        @CheckForNull
         public AnchorToken getAnchor() {
             return anchor;
         }

@@ -19,6 +19,7 @@
 package org.netbeans.modules.javafx2.project.ui;
 
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.java.j2seproject.api.J2SEPropertyEvaluator;
 import org.netbeans.modules.javafx2.project.JFXProjectProperties;
@@ -37,6 +38,7 @@ public final class JFXRunCategoryProvider implements ProjectCustomizer.Composite
 
     private static final String CAT_RUN = "Run"; // NOI18N
     
+    @CheckForNull
     @Override
     public Category createCategory(Lookup context) {
         boolean fxProjectEnabled = true;

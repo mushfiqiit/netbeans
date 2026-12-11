@@ -39,6 +39,7 @@ import java.util.logging.Logger;
 import javax.swing.UIManager;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.server.ServerInstance;
 import org.netbeans.modules.server.ServerRegistry;
 import org.netbeans.modules.server.ui.wizard.AddServerInstanceWizard;
@@ -75,13 +76,13 @@ public class ServerManagerPanel extends javax.swing.JPanel implements PropertyCh
     private static final Dimension MINIMUM_SIZE = new Dimension(750, 450);
 
     //private ServerCategoriesChildren children;
-    private ServersChildren children;
-    private ExplorerManager manager;
-    private final ServerInstance initialInstance;
+    @NullAllowed private ServersChildren children;
+    @NullAllowed private ExplorerManager manager;
+    @NullAllowed private final ServerInstance initialInstance;
     private final ServerRegistry registry;
 
     /** Creates new form PlatformsCustomizer */
-    public ServerManagerPanel(ServerInstance initialInstance, ServerRegistry registry) {
+    public ServerManagerPanel(@NullAllowed ServerInstance initialInstance, ServerRegistry registry) {
         this.registry = registry;
         initComponents();
         if (registry.isCloud()) {
@@ -319,7 +320,7 @@ public class ServerManagerPanel extends javax.swing.JPanel implements PropertyCh
             return this.children;
         }
 
-        private void selectServer(Node aNode) {
+        private void selectServer(@NullAllowed Node aNode) {
             clientPanel.removeAll();
 
             ServerInstance serverInstance = null;
@@ -380,13 +381,13 @@ public class ServerManagerPanel extends javax.swing.JPanel implements PropertyCh
         container.add(component);
     }
 
-    private void expandServers(ServerInstance servInst) {
+    private void expandServers(@NullAllowed ServerInstance servInst) {
         ExplorerManager mgr = this.getExplorerManager();
         Node node = mgr.getRootContext();
         expandAllNodes(serversView, node, mgr, servInst);
     }
 
-    private static void expandAllNodes(BeanTreeView btv, Node node, ExplorerManager mgr, ServerInstance servInst) {
+    private static void expandAllNodes(BeanTreeView btv, Node node, ExplorerManager mgr, @NullAllowed ServerInstance servInst) {
         Children ch = node.getChildren();
 
         // preselect node for the specified server instance

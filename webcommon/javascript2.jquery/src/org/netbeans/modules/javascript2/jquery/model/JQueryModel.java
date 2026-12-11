@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.javascript2.jquery.model;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript2.jquery.SelectorsLoader;
 import org.netbeans.modules.javascript2.jquery.editor.JQueryCodeCompletion;
 import java.io.File;
@@ -52,11 +54,12 @@ public class JQueryModel {
     @org.netbeans.api.annotations.common.SuppressWarnings("MS_SHOULD_BE_FINAL")
     public static boolean skipInTest = false;
 
-    private static JsObject jQuery = null;
-    private static JsObject rjQuery = null;
-    private static JsFunction globalObject = null;
+    @NullAllowed private static JsObject jQuery = null;
+    @NullAllowed private static JsObject rjQuery = null;
+    @NullAllowed private static JsFunction globalObject = null;
     
     // XXX this should be synchronized I guess
+    @CheckForNull
     public static JsObject getGlobalObject(ModelElementFactory modelElementFactory) {
         if (skipInTest) {
             return null;
@@ -223,6 +226,7 @@ public class JQueryModel {
             return delegate.hasExactName();
         }
 
+        @CheckForNull
         @Override
         public Documentation getDocumentation() {
             return delegate.getDocumentation();
@@ -256,6 +260,7 @@ public class JQueryModel {
             return delegate.isDeclared();
         }
 
+        @CheckForNull
         @Override
         public String getSourceLabel() {
             return delegate.getSourceLabel();
@@ -266,11 +271,13 @@ public class JQueryModel {
             return delegate.isPlatform();
         }
 
+        @CheckForNull
         @Override
         public FileObject getFileObject() {
             return delegate.getFileObject();
         }
 
+        @CheckForNull
         @Override
         public String getMimeType() {
             return delegate.getMimeType();
@@ -281,6 +288,7 @@ public class JQueryModel {
             return delegate.getName();
         }
 
+        @CheckForNull
         @Override
         public String getIn() {
             return delegate.getIn();

@@ -38,6 +38,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.queries.FileEncodingQuery;
 import org.netbeans.api.search.SearchPattern;
 import org.netbeans.api.search.provider.SearchListener;
@@ -67,7 +69,7 @@ public class FastMatcher extends AbstractMatcher {
             FastMatcher.class.getName());
     private SearchPattern searchPattern;
     private Pattern pattern;
-    private DefaultMatcher defaultMatcher = null;
+    @NullAllowed private DefaultMatcher defaultMatcher = null;
     private static final Pattern linePattern =
             Pattern.compile("(.*)(\\r\\n|\\n|\\r)");                    //NOI18N
     private boolean trivial;
@@ -94,6 +96,7 @@ public class FastMatcher extends AbstractMatcher {
         }
     }
 
+    @CheckForNull
     @Override
     public Def checkMeasuredInternal(FileObject file,
             SearchListener listener) {
@@ -144,6 +147,7 @@ public class FastMatcher extends AbstractMatcher {
      * @param cb Character buffer.
      * @param fo File object.
      */
+    @CheckForNull
     private List<TextDetail> matchWholeFile(CharSequence cb, FileObject fo)
             throws DataObjectNotFoundException {
 
@@ -176,6 +180,7 @@ public class FastMatcher extends AbstractMatcher {
     /**
      * Perform pattern matching in individual lines of the file.
      */
+    @CheckForNull
     private List<TextDetail> matchLines(CharSequence cs, FileObject fo)
             throws DataObjectNotFoundException, IOException {
 
@@ -250,7 +255,7 @@ public class FastMatcher extends AbstractMatcher {
     /**
      * Create a TextDetail instance for match found in matchLines.
      */
-    private TextDetail createLineMatchTextDetail(DataObject dataObject,
+    private TextDetail createLineMatchTextDetail(@NullAllowed DataObject dataObject,
             int lineNumber, Matcher textMatcher, String text, int lineStart) {
         TextDetail textDetail = new TextDetail(dataObject,
                 searchPattern);
@@ -268,6 +273,7 @@ public class FastMatcher extends AbstractMatcher {
     /**
      * Check file content using Java NIO API.
      */
+    @CheckForNull
     private Def checkSmall(FileObject fo, File file,
             SearchListener listener) {
 
@@ -315,6 +321,7 @@ public class FastMatcher extends AbstractMatcher {
         }
     }
 
+    @CheckForNull
     private Def checkBig(FileObject fileObject, File file,
             SearchListener listener) {
 
@@ -776,6 +783,7 @@ public class FastMatcher extends AbstractMatcher {
          * @return Object with line info, or null if no more lines exit.
          * @throws IOException
          */
+        @CheckForNull
         LineInfo readNext() throws IOException {
 
             int ch;

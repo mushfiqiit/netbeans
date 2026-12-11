@@ -31,6 +31,8 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import org.apache.maven.model.Plugin;
 import org.codehaus.plexus.util.xml.Xpp3Dom;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
@@ -63,9 +65,9 @@ public class RunJarPrereqChecker implements PrerequisitesChecker {
 
     private static final String[] MAIN_CLASS_PROPERTIES = {"mainClass", "exec.mainClass", "project.mainClass", "project.mainclass"}; // NOI18N
 
-    private String mainClass;
+    @NullAllowed private String mainClass;
     
-    private static String testedMainClass;
+    @NullAllowed private static String testedMainClass;
     
     /**
      * For testing purposes only
@@ -124,6 +126,7 @@ public class RunJarPrereqChecker implements PrerequisitesChecker {
         return true;
     }
 
+    @CheckForNull
     private static String findMainClass(RunConfig config) {
         // Read main class from the manifest property:
         String mainClass = getConfiguration(config, "maven-jar-plugin", "archive", "manifest", "mainClass"); // NOI18N
@@ -146,6 +149,7 @@ public class RunJarPrereqChecker implements PrerequisitesChecker {
         return null;
     }
 
+    @CheckForNull
     private static Plugin findPlugin(RunConfig config, String name) {
         List<Plugin> plugins = config.getMavenProject().getBuild().getPlugins();
         for (Plugin p : plugins) {
@@ -156,6 +160,7 @@ public class RunJarPrereqChecker implements PrerequisitesChecker {
         return null;
     }
 
+    @CheckForNull
     private static String getConfiguration(RunConfig config, String pluginId, String... configs) {
         Plugin plugin = findPlugin(config, pluginId);
         if (plugin != null) {
@@ -176,6 +181,7 @@ public class RunJarPrereqChecker implements PrerequisitesChecker {
         return null;
     }
 
+    @CheckForNull
     @Messages({
         "LBL_ChooseMainClass_Title=Select Main Class for Execution",
         "LBL_ChooseMainClass_OK=Select Main Class"
@@ -232,7 +238,7 @@ public class RunJarPrereqChecker implements PrerequisitesChecker {
         return null;
     }
 
-    static void writeMapping(String actionName, Project project, String clazz) {
+    static void writeMapping(String actionName, Project project, @NullAllowed String clazz) {
         try {
             M2ConfigProvider usr = project.getLookup().lookup(M2ConfigProvider.class);
             NetbeansActionMapping mapp = ModelHandle2.getMapping(actionName, project, usr.getActiveConfiguration());

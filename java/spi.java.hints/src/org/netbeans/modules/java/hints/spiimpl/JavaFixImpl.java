@@ -28,6 +28,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.JavaSource;
 import org.netbeans.api.java.source.JavaSource.Phase;
@@ -62,6 +64,7 @@ public class JavaFixImpl implements Fix {
         return Accessor.INSTANCE.getText(jf);
     }
 
+    @CheckForNull
     @Override
     public ChangeInfo implement() throws Exception {
         FileObject file = Accessor.INSTANCE.getFile(jf);
@@ -127,7 +130,8 @@ public class JavaFixImpl implements Fix {
 
         public abstract String getText(JavaFix jf);
         public abstract String getSortText(JavaFix jf);
-        public abstract ChangeInfo process(JavaFix jf, WorkingCopy wc, boolean canShowUI, Map<FileObject, byte[]> resourceContent, Collection<? super RefactoringElementImplementation> fileChanges) throws Exception;
+        @CheckForNull
+        public abstract ChangeInfo process(JavaFix jf, WorkingCopy wc, boolean canShowUI, @NullAllowed Map<FileObject, byte[]> resourceContent, Collection<? super RefactoringElementImplementation> fileChanges) throws Exception;
         public abstract FileObject getFile(JavaFix jf);
         public abstract Map<String, String> getOptions(JavaFix jf);
         public abstract Fix rewriteFix(CompilationInfo info, String displayName, TreePath what, final String to, Map<String, TreePath> parameters, Map<String, Collection<? extends TreePath>> parametersMulti, final Map<String, String> parameterNames, Map<String, TypeMirror> constraints, Map<String, String> options, String... imports);
@@ -135,6 +139,7 @@ public class JavaFixImpl implements Fix {
         public abstract List<Fix> createSuppressWarnings(CompilationInfo compilationInfo, TreePath treePath, String... keys);
         public abstract List<Fix> resolveDefaultFixes(HintContext ctx, Fix... provided);
         public abstract void setChangeInfoConvertor(JavaFix jf, Function<ModificationResult, ChangeInfo> modResult2ChangeInfo);
+        @CheckForNull
         public abstract Function<ModificationResult, ChangeInfo> getChangeInfoConvertor(JavaFix jf);
     }
 }

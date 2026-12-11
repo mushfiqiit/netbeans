@@ -25,6 +25,7 @@ import java.util.logging.Logger;
 import javax.swing.AbstractAction;
 import javax.swing.Action;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.editor.Utilities;
 import org.netbeans.modules.php.twig.editor.gsf.TwigLanguage;
@@ -41,7 +42,7 @@ import org.openide.util.datatransfer.ExTransferable;
 public class TwigPaletteFactory {
 
     private static final String TWIG_PALETTE_FOLDER = "Palettes/Twig"; // NOI18N
-    private static PaletteController controller = null;
+    @NullAllowed private static PaletteController controller = null;
 
     @MimeRegistration(mimeType = TwigLanguage.TWIG_MIME_TYPE, service = PaletteController.class)
     public static PaletteController createPalette() throws IOException {

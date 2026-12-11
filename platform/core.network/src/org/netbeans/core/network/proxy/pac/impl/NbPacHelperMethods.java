@@ -28,6 +28,7 @@ import java.util.concurrent.TimeoutException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.core.network.utils.IpAddressUtils;
 import org.netbeans.core.network.utils.IpAddressUtils.IpTypePreference;
 import org.netbeans.core.network.utils.LocalAddressUtils;
@@ -109,6 +110,7 @@ public class NbPacHelperMethods extends PacHelperMethods {
         }
     }
 
+    @CheckForNull
     @Override
     public String dnsResolve(String host) {
         try {

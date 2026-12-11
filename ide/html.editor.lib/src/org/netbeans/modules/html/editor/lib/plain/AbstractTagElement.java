@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.html.editor.lib.plain;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.util.CharSequences;
 
 /**
@@ -40,6 +41,7 @@ public abstract class AbstractTagElement extends AbstractElement {
         return source().subSequence(nameOffset, nameOffset + nameLen );
     }
 
+    @CheckForNull
     public CharSequence namespacePrefix() {
         int colonIndex = CharSequences.indexOf(name(), ":");
         return colonIndex == -1 ? null : name().subSequence(0, colonIndex);

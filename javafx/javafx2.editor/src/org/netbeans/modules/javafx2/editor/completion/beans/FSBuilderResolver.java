@@ -19,6 +19,8 @@
 package org.netbeans.modules.javafx2.editor.completion.beans;
 
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.modules.parsing.api.Source;
 import org.openide.filesystems.FileObject;
@@ -40,8 +42,9 @@ public final class FSBuilderResolver implements BuilderResolver {
         return new FSBuilderResolver((Map<String, String>)mapping);
     }
     
+    @CheckForNull
     @Override
-    public String findBuilderClass(CompilationInfo cinfo, Source source, String beanClassName) {
+    public String findBuilderClass(CompilationInfo cinfo, @NullAllowed Source source, String beanClassName) {
         return mapping.get(beanClassName);
     }
 }

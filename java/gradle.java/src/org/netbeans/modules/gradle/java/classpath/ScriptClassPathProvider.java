@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.Enumeration;
 import java.util.HashMap;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.platform.JavaPlatformManager;
 import org.netbeans.modules.gradle.api.GradleProjects;
@@ -54,6 +55,7 @@ public class ScriptClassPathProvider implements ClassPathProvider {
 
     HashMap<FileObject, ClassPath> cache = new HashMap<>();
 
+    @CheckForNull
     @Override
     public ClassPath findClassPath(FileObject fo, String type) {
         if ("classpath/html5".equals(type)) {

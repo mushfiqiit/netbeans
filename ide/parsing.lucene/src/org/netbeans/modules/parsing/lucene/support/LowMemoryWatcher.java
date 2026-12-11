@@ -26,6 +26,7 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.lucene.CacheCleaner;
 import org.openide.util.Exceptions;
 
@@ -44,7 +45,7 @@ public final class LowMemoryWatcher {
 
 
     //@GuardedBy("LowMemoryWatcher.class")
-    private static LowMemoryWatcher instance;
+    @NullAllowed private static LowMemoryWatcher instance;
 
     private final Callable<Boolean> strategy;
     private final AtomicBoolean testEnforcesLowMemory = new AtomicBoolean();

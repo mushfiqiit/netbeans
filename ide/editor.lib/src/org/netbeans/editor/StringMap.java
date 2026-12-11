@@ -21,6 +21,8 @@ package org.netbeans.editor;
 
 import java.util.Map;
 import java.util.HashMap;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /** Support for comparing part of char array
 * to hash map with strings as keys.
@@ -31,7 +33,7 @@ import java.util.HashMap;
 
 public class StringMap extends java.util.HashMap {
 
-    char[] testChars;
+    @NullAllowed char[] testChars;
 
     int testOffset;
 
@@ -54,6 +56,7 @@ public class StringMap extends java.util.HashMap {
         super(t);
     }
 
+    @CheckForNull
     public Object get(char[] chars, int offset, int len) {
         testChars = chars;
         testOffset = offset;
@@ -72,6 +75,7 @@ public class StringMap extends java.util.HashMap {
         return b;
     }
 
+    @CheckForNull
     public Object remove(char[] chars, int offset, int len) {
         testChars = chars;
         testOffset = offset;

@@ -33,6 +33,8 @@ import java.util.Map;
 import java.util.Properties;
 import java.util.Set;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.projectimport.eclipse.core.ClassPathContainerResolver;
@@ -57,15 +59,15 @@ public final class ProjectImportModel {
     private File projectLocation;
     private JavaPlatform platform;
     private List<Project> alreadyImportedProjects;
-    private List<WizardDescriptor.Panel<WizardDescriptor>> extraWizardPanels;
+    @NullAllowed private List<WizardDescriptor.Panel<WizardDescriptor>> extraWizardPanels;
 
-    public ProjectImportModel(EclipseProject project, File projectLocation, JavaPlatform platform, 
+    public ProjectImportModel(EclipseProject project, File projectLocation, @NullAllowed JavaPlatform platform, 
             List<Project> alreadyImportedProjects) {
         this(project, projectLocation, platform, alreadyImportedProjects, null);
     }
     
-    public ProjectImportModel(EclipseProject project, File projectLocation, JavaPlatform platform, 
-            List<Project> alreadyImportedProjects, List<WizardDescriptor.Panel<WizardDescriptor>> extraWizardPanels) {
+    public ProjectImportModel(EclipseProject project, File projectLocation, @NullAllowed JavaPlatform platform, 
+            List<Project> alreadyImportedProjects, @NullAllowed List<WizardDescriptor.Panel<WizardDescriptor>> extraWizardPanels) {
         Parameters.notNull("project", project); // NOI18N
         this.project = project;
         assert projectLocation == null || projectLocation.equals(FileUtil.normalizeFile(projectLocation));
@@ -75,6 +77,7 @@ public final class ProjectImportModel {
         this.extraWizardPanels = extraWizardPanels;
     }
 
+    @CheckForNull
     public Facets getFacets() {
         return project.getFacets();
     }
@@ -87,6 +90,7 @@ public final class ProjectImportModel {
         return project.getDirectory();
     }
 
+    @CheckForNull
     public File getEclipseWorkspaceFolder() {
         Workspace workspace = project.getWorkspace();
         return workspace != null ? workspace.getDirectory() : null;
@@ -220,11 +224,12 @@ public final class ProjectImportModel {
         return platform;
     }
     
-    /*public*/ String getEclipseVersion() {
+    /*public*/ @CheckForNull String getEclipseVersion() {
         // TODO: could be useful for client to fork their import of needed
         return null;
     }
 
+    @CheckForNull
     public DotClassPathEntry getOutput() {
         return project.getOutput();
     }
@@ -365,6 +370,7 @@ public final class ProjectImportModel {
      * During project update the value is null.
      * @return
      */
+    @CheckForNull
     public List<WizardDescriptor.Panel<WizardDescriptor>> getExtraWizardPanels() {
         return extraWizardPanels;
     }

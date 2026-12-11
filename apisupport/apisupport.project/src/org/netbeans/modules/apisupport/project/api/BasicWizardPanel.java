@@ -22,6 +22,8 @@ package org.netbeans.modules.apisupport.project.api;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.WizardDescriptor;
 import org.openide.util.ChangeSupport;
 import org.openide.util.HelpCtx;
@@ -34,11 +36,11 @@ import org.openide.util.HelpCtx;
 public abstract class BasicWizardPanel implements WizardDescriptor.Panel<WizardDescriptor>, PropertyChangeListener {
     
     private boolean valid = true;
-    private WizardDescriptor settings;
+    @NullAllowed private WizardDescriptor settings;
     
     private final ChangeSupport changeSupport = new ChangeSupport(this);
     
-    protected BasicWizardPanel(WizardDescriptor settings) {
+    protected BasicWizardPanel(@NullAllowed WizardDescriptor settings) {
         this.settings = settings;
     }
     
@@ -62,6 +64,7 @@ public abstract class BasicWizardPanel implements WizardDescriptor.Panel<WizardD
         changeSupport.fireChange();
     }
     
+    @CheckForNull
     public HelpCtx getHelp() {
         return null;
     }

@@ -20,6 +20,8 @@ package org.netbeans.modules.refactoring.java.plugins;
 
 import com.sun.source.tree.*;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreeScanner;
 import java.io.File;
 import java.io.IOException;
@@ -52,20 +54,20 @@ import org.openide.util.Utilities;
  */
 public class MoveClassTransformer extends RefactoringVisitor {
 
-    private Problem problem;
+    @NullAllowed private Problem problem;
     private final ElementHandle<TypeElement> elementHandle;
     private final URL targetURL;
     private boolean inMovingClass;
     private String targetPackageName;
     private String targetFqn;
     private boolean moveToDefaulPackageProblem = false;
-    private String originalPackage;
+    @NullAllowed private String originalPackage;
     private Map<Tree, Tree> original2Translated;
     private Set<ImportTree> importToRemove;
     private boolean isThisFileReferencingOldPackage = false;
-    private final ElementHandle<TypeElement> targetHandle;
-    private final FileObject targetFile;
-    private final FileObject sourceFile;
+    @NullAllowed private final ElementHandle<TypeElement> targetHandle;
+    @NullAllowed private final FileObject targetFile;
+    @NullAllowed private final FileObject sourceFile;
     private boolean deleteFile;
 
     public MoveClassTransformer(TreePathHandle elementHandle, URL targetURL) {
@@ -73,15 +75,15 @@ public class MoveClassTransformer extends RefactoringVisitor {
         this.targetPackageName = RefactoringUtils.getPackageName(targetURL);
     }
     
-    public MoveClassTransformer(TreePathHandle elementHandle, ElementHandle<TypeElement> targetHandle, FileObject targetFile, FileObject sourceFile) {
+    public MoveClassTransformer(TreePathHandle elementHandle, @NullAllowed ElementHandle<TypeElement> targetHandle, @NullAllowed FileObject targetFile, @NullAllowed FileObject sourceFile) {
         this(elementHandle.getElementHandle(), null, targetHandle, targetFile, sourceFile);
     }
     
-    public MoveClassTransformer(ElementHandle<TypeElement> elementHandle, ElementHandle<TypeElement> targetHandle, FileObject targetFile, FileObject sourceFile) {
+    public MoveClassTransformer(ElementHandle<TypeElement> elementHandle, @NullAllowed ElementHandle<TypeElement> targetHandle, @NullAllowed FileObject targetFile, FileObject sourceFile) {
         this(elementHandle, null, targetHandle, targetFile, sourceFile);
     }
     
-    private MoveClassTransformer(ElementHandle<TypeElement> elementHandle, URL targetURL, ElementHandle<TypeElement> targetHandle, FileObject targetFile, FileObject sourceFile) {
+    private MoveClassTransformer(@NullAllowed ElementHandle<TypeElement> elementHandle, @NullAllowed URL targetURL, @NullAllowed ElementHandle<TypeElement> targetHandle, @NullAllowed FileObject targetFile, @NullAllowed FileObject sourceFile) {
         this.elementHandle = elementHandle;
         this.targetURL = targetURL;
         this.targetHandle = targetHandle;
@@ -89,6 +91,7 @@ public class MoveClassTransformer extends RefactoringVisitor {
         this.sourceFile = sourceFile;
     }
 
+    @CheckForNull
     Problem getProblem() {
         return problem;
     }
@@ -409,7 +412,7 @@ public class MoveClassTransformer extends RefactoringVisitor {
         return isElementMoving(outermostTypeElement);
     }
 
-    private PackageElement getPackageOf(Element el) {
+    private PackageElement getPackageOf(@NullAllowed Element el) {
         return workingCopy.getElements().getPackageOf(el);
     }
 

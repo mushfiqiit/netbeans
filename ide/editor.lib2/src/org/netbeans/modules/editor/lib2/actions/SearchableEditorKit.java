@@ -21,6 +21,7 @@ package org.netbeans.modules.editor.lib2.actions;
 
 import javax.swing.Action;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * This interface should be implemented by editor kits that hold their actions
@@ -36,6 +37,7 @@ public interface SearchableEditorKit {
      * @param actionName non-null action's name.
      * @return action's instance or null if an action with the given name does not exist.
      */
+    @CheckForNull
     Action getAction(String actionName);
 
     /**

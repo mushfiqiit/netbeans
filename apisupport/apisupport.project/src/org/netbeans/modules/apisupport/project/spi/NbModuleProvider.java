@@ -23,6 +23,7 @@ import java.io.File;
 import java.io.IOException;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.api.LayerHandle;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileSystem;
@@ -59,12 +60,14 @@ public interface NbModuleProvider {
      * @return relative path to test sources..
      * @since 1.56
      */
+    @CheckForNull
     String getTestSourceDirectoryPath();
     /**
      * relative path to the directory which contains/is to contain resources, META-INF/services folder or layer file for example
      * @param inTests 
      * @return relative path from project root to resource root.
      */
+    @CheckForNull
     String getResourceDirectoryPath(boolean inTests);
 
     /**
@@ -159,11 +162,11 @@ public interface NbModuleProvider {
      */
     public static final class ModuleDependency {
         private final String codeNameBase;
-        private final String releaseVersion;
-        private final SpecificationVersion version;
+        @NullAllowed private final String releaseVersion;
+        @NullAllowed private final SpecificationVersion version;
         private final boolean useInCompiler;
         private boolean testDependency;
-        private final String clusterName;
+        @NullAllowed private final String clusterName;
 
         public ModuleDependency(String codeNameBase, String releaseVersion, SpecificationVersion version, boolean useInCompiler) {
             this.testDependency = false;
@@ -174,7 +177,7 @@ public interface NbModuleProvider {
             this.clusterName = null;
         }
 
-        public ModuleDependency(String codeNameBase, String releaseVersion, SpecificationVersion version, boolean useInCompiler, String clusterName) {
+        public ModuleDependency(String codeNameBase, @NullAllowed String releaseVersion, @NullAllowed SpecificationVersion version, boolean useInCompiler, @NullAllowed String clusterName) {
             this.testDependency = false;
             this.codeNameBase = codeNameBase;
             this.releaseVersion = releaseVersion;
@@ -187,10 +190,12 @@ public interface NbModuleProvider {
             return codeNameBase;
         }
 
+        @CheckForNull
         public String getReleaseVersion() {
             return releaseVersion;
         }
 
+        @CheckForNull
         public SpecificationVersion getVersion() {
             return version;
         }
@@ -207,6 +212,7 @@ public interface NbModuleProvider {
             this.testDependency = isTestDependency;
         }
 
+        @CheckForNull
         public String getClusterName() {
             return clusterName;
         }

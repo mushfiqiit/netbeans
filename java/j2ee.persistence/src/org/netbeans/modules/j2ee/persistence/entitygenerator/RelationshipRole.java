@@ -18,6 +18,10 @@
  */
 package org.netbeans.modules.j2ee.persistence.entitygenerator;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * Abstract information about role in a relationship between 2 entity classes
  * (either CMP or Java Persistence API).
@@ -28,7 +32,7 @@ public class RelationshipRole {
     
     private String roleName;
     // The Java package the entity is in. Need to remember it - see issue 139804
-    private String entityPkgName; 
+    @NullAllowed private String entityPkgName; 
     private String entityName;
     private String fieldName;
     private boolean many;
@@ -75,6 +79,7 @@ public class RelationshipRole {
         this.roleName = roleName;
     }
 
+    @CheckForNull
     public String getEntityPkgName() {
         return entityPkgName;
     }

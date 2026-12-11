@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.jshell.support;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.filesystems.FileObject;
 
 /**
@@ -34,6 +35,7 @@ public interface SnippetStorage {
      * the project; possibly project root.
      * @return 
      */
+    @CheckForNull
     public FileObject   getStorageFolder(boolean createIfMissing);
     
     /**

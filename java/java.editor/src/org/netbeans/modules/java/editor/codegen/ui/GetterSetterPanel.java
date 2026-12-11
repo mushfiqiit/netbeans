@@ -26,6 +26,7 @@ import java.util.List;
 import javax.lang.model.element.Element;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.modules.java.editor.codegen.GeneratorUtils;
 import org.netbeans.modules.java.editor.codegen.GetterSetterGenerator;
@@ -41,7 +42,7 @@ public class GetterSetterPanel extends JPanel implements PropertyChangeListener 
     
     private ElementSelectorPanel elementSelector;
     private HashSet<ElementHandle<? extends Element>> thisFields;
-    private RequestProcessor.Task currentTask;
+    @NullAllowed private RequestProcessor.Task currentTask;
     private final RequestProcessor RP = new RequestProcessor(GetterSetterPanel.class);
     
     

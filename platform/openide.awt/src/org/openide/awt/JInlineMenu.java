@@ -18,6 +18,7 @@
  */
 package org.openide.awt;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.ImageUtilities;
 import org.openide.util.Utilities;
 
@@ -63,7 +64,7 @@ public class JInlineMenu extends JMenuItem implements DynamicMenuContent {
     boolean upToDate;
 
     /** private List of the items previously added to the parent menu */
-    private List addedItems;
+    @NullAllowed private List addedItems;
 
     /**
     * Creates new JInlineMenu.

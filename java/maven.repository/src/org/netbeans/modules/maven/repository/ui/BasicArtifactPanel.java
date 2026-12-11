@@ -45,6 +45,7 @@ import javax.swing.UIManager;
 import org.apache.maven.artifact.Artifact;
 import org.apache.maven.artifact.versioning.ArtifactVersion;
 import org.apache.maven.artifact.versioning.DefaultArtifactVersion;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.core.spi.multiview.CloseOperationState;
 import org.netbeans.core.spi.multiview.MultiViewElement;
 import org.netbeans.core.spi.multiview.MultiViewElementCallback;
@@ -73,7 +74,7 @@ public class BasicArtifactPanel extends TopComponent implements MultiViewElement
     
     private boolean renderType = false;
     
-    private JToolBar toolbar;
+    @NullAllowed private JToolBar toolbar;
 
     /** Creates new form BasicArtifactPanel */
     public BasicArtifactPanel(Lookup lookup) {

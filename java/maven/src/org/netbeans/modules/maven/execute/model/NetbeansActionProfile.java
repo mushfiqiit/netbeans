@@ -18,6 +18,10 @@
  */
 package org.netbeans.modules.maven.execute.model;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  *
  * @author Jaroslav Tulach &lt;jtulach@netbeans.org&gt;
@@ -26,14 +30,14 @@ public class NetbeansActionProfile {
     /**
      * Field actions.
      */
-    private java.util.List<NetbeansActionMapping> actions;
+    @NullAllowed private java.util.List<NetbeansActionMapping> actions;
     private String id;
     
     /**
      * Display name, mainly for profiles shipped with the code. No reason to
      * have in user custom profiles named by the users. 
      */
-    private String displayName;
+    @NullAllowed private String displayName;
 
       //-----------/
      //- Methods -/
@@ -97,6 +101,7 @@ public class NetbeansActionProfile {
      * @return display name, or {@code null}
      * @since 2.148
      */
+    @CheckForNull
     public String getDisplayName() {
         return displayName;
     }

@@ -28,6 +28,7 @@ import javax.lang.model.element.Element;
 import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.TypeElement;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.fileinfo.NonRecursiveFolder;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.TreePathHandle;
@@ -106,12 +107,14 @@ public class PullUpRefactoringUI implements RefactoringUI, JavaRefactoringUIFact
         return panel;
     }
 
+    @CheckForNull
     @Override
     public Problem setParameters() {
         captureParameters();
         return refactoring.checkParameters();
     }
     
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         captureParameters();
@@ -281,6 +284,7 @@ public class PullUpRefactoringUI implements RefactoringUI, JavaRefactoringUIFact
 //        value.add(member);
 //    }
 
+    @CheckForNull
     @Override
     public RefactoringUI create(CompilationInfo info, TreePathHandle[] handles, FileObject[] files, NonRecursiveFolder[] packages) {
         assert handles.length == 1;
@@ -295,6 +299,7 @@ public class PullUpRefactoringUI implements RefactoringUI, JavaRefactoringUIFact
         return new PullUpRefactoringUI();
     }
     
+    @CheckForNull
     static TreePathHandle findSelectedClassMemberDeclaration(TreePathHandle path, final CompilationInfo info) {
         TreePath resolved = path.resolve(info);
         TreePath selected = findSelectedClassMemberDeclaration(resolved ,info);
@@ -306,6 +311,7 @@ public class PullUpRefactoringUI implements RefactoringUI, JavaRefactoringUIFact
         return path;
     }
 
+    @CheckForNull
     private static TreePath findSelectedClassMemberDeclaration(final TreePath path, final CompilationInfo javac) {
         TreePath currentPath = path;
         TreePath selection = null;

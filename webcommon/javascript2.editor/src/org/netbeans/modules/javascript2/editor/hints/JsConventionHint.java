@@ -22,6 +22,7 @@ import java.util.Collections;
 import java.util.Set;
 import java.util.prefs.Preferences;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.HintSeverity;
 import org.netbeans.modules.csl.api.Rule;
 import org.netbeans.modules.csl.api.RuleContext;
@@ -54,6 +55,7 @@ public abstract class JsConventionHint implements Rule.AstRule {
         return true;
     }
 
+    @CheckForNull
     @Override
     public JComponent getCustomizer(Preferences node) {
         return null;

@@ -23,6 +23,7 @@ import java.io.File;
 import java.net.URL;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.api.output.OutputProcessor;
 import org.netbeans.modules.maven.api.output.OutputVisitor;
 import org.openide.awt.HtmlBrowser;
@@ -42,7 +43,7 @@ public class JavadocOutputProcessor implements OutputProcessor {
         "mojo-execute#javadoc:javadoc" //NOI18N
     };
     private Pattern index;
-    private String path;
+    @NullAllowed private String path;
     
     /** Creates a new instance of JavadocOutputProcessor */
     public JavadocOutputProcessor() {

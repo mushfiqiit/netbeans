@@ -29,6 +29,8 @@ import javax.swing.text.Position;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.event.DocumentEvent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.modules.editor.lib.drawing.DrawContext;
 import org.netbeans.modules.editor.lib.drawing.DrawEngine;
@@ -236,6 +238,7 @@ public class LeafView extends BaseView {
     }
 
     /** Gets the n-th child view.  */
+    @CheckForNull
     public @Override final View getView(int n) {
         return null;
     }
@@ -481,7 +484,7 @@ public class LeafView extends BaseView {
 
     static final class ModelToViewDG extends DrawGraphics.SimpleDG {
 
-        Rectangle r;
+        @NullAllowed Rectangle r;
 
         public @Override boolean targetOffsetReached(int pos, char ch, int x,
                                            int charWidth, DrawContext ctx) {

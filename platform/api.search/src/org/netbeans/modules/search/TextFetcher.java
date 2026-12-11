@@ -22,6 +22,8 @@ package org.netbeans.modules.search;
 import java.awt.EventQueue;
 import java.io.IOException;
 import java.nio.channels.ClosedByInterruptException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 import org.openide.util.RequestProcessor;
 
@@ -38,14 +40,14 @@ final class TextFetcher implements Runnable {
     private final RequestProcessor.Task task;
     
     /** */
-    private TextDetail location;                    //accessed only from the event DT
+    @NullAllowed private TextDetail location;                    //accessed only from the event DT
     /** */
     private boolean done = false;              //accessed only from the event DT
     /** */
     private boolean cancelled = false;         //accessed only from the event DT
     
     /** */
-    private volatile String text = null;
+    @NullAllowed private volatile String text = null;
     
     /**
      */
@@ -149,12 +151,13 @@ final class TextFetcher implements Runnable {
         return result;
     }
 
-    private synchronized void setLocation(TextDetail location) {
+    private synchronized void setLocation(@NullAllowed TextDetail location) {
         assert EventQueue.isDispatchThread();
         
         this.location = location;
     }
 
+    @CheckForNull
     private synchronized TextDetail getLocation() {
         assert EventQueue.isDispatchThread();
         

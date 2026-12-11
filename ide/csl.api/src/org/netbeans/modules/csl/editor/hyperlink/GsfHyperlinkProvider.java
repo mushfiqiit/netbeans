@@ -22,6 +22,7 @@ import java.util.EnumSet;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.lsp.HyperlinkLocation;
 
 import org.netbeans.lib.editor.hyperlink.spi.HyperlinkProviderExt;
@@ -51,6 +52,7 @@ public final class GsfHyperlinkProvider implements HyperlinkProviderExt {
         return getHyperlinkSpan(doc, offset, type) != null;
     }
 
+    @CheckForNull
     public int[] getHyperlinkSpan(Document doc, int offset, HyperlinkType type) {
         return GoToSupport.getIdentifierSpan(doc, offset);
     }
@@ -59,6 +61,7 @@ public final class GsfHyperlinkProvider implements HyperlinkProviderExt {
         GoToSupport.performGoTo(doc, offset);
     }
 
+    @CheckForNull
     public String getTooltipText(Document doc, int offset, HyperlinkType type) {
         return GoToSupport.getGoToElementTooltip(doc, offset);
     }

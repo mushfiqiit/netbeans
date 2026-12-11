@@ -28,6 +28,8 @@ import java.util.concurrent.CancellationException;
 //import javax.swing.JComponent;
 //import javax.swing.JOptionPane;
 //import javax.swing.JTextArea;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 import org.netbeans.modules.nativeexecution.api.util.PasswordManager;
 import org.netbeans.modules.nativeexecution.spi.support.NativeExecutionUserNotification;
@@ -44,7 +46,7 @@ public final class RemoteUserInfo implements UserInfo, UIKeyboardInteractive {
     private final ExecutionEnvironment env;
   //  private volatile Component parentWindow = null;
     private final boolean allowInterraction;
-    private char[] secret = null;
+    @NullAllowed private char[] secret = null;
 
     public RemoteUserInfo(ExecutionEnvironment env, boolean allowToAskForPassword) {
         this.env = env;
@@ -58,16 +60,19 @@ public final class RemoteUserInfo implements UserInfo, UIKeyboardInteractive {
 //        parent = parentWindow;
     }
 
+    @CheckForNull
     @Override
     public String getPassphrase() {
         return getSecret();
     }
 
+    @CheckForNull
     @Override
     public String getPassword() {
         return getSecret();
     }
 
+    @CheckForNull
     public String getSecret() {
         String result = null;
         synchronized (lock) {
@@ -283,6 +288,7 @@ public final class RemoteUserInfo implements UserInfo, UIKeyboardInteractive {
         NativeExecutionUserNotification.getDefault().showInfoNotification(titleAndBriefMessage, titleAndBriefMessage, message);        
     }
 
+    @CheckForNull
     @Override
     public String[] promptKeyboardInteractive(String destination,
             String name,

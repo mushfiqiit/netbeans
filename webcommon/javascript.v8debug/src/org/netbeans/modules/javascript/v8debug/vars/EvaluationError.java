@@ -19,13 +19,15 @@
 
 package org.netbeans.modules.javascript.v8debug.vars;
 
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  *
  * @author Martin Entlicher
  */
 public class EvaluationError extends Exception {
     
-    public EvaluationError(String errMsg) {
+    public EvaluationError(@NullAllowed String errMsg) {
         super(errMsg);
     }
 }

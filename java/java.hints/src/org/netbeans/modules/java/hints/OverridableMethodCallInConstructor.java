@@ -35,6 +35,7 @@ import javax.lang.model.element.Element;
 import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.Modifier;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.modules.java.hints.errors.Utilities;
 import org.netbeans.spi.java.hints.Hint;
@@ -56,6 +57,7 @@ public class OverridableMethodCallInConstructor {
     public OverridableMethodCallInConstructor() {
     }
 
+    @CheckForNull
     @TriggerTreeKind(Tree.Kind.METHOD_INVOCATION)
     public static ErrorDescription hint(HintContext ctx) {
         MethodInvocationTree mit = (MethodInvocationTree) ctx.getPath().getLeaf();

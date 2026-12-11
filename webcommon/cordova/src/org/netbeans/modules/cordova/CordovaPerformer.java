@@ -30,6 +30,7 @@ import java.util.prefs.Preferences;
 import javax.swing.JButton;
 import javax.swing.SwingUtilities;
 import org.apache.tools.ant.module.api.support.ActionUtils;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectInformation;
 import org.netbeans.api.project.ProjectUtils;
@@ -126,6 +127,7 @@ public class CordovaPerformer implements BuildPerformer {
         return perform(target, project, true);
     }
     
+    @CheckForNull
     private ExecutorTask perform(final String target, final Project project, final boolean checkOtherScripts) {    
         if ((target.startsWith("build") || target.startsWith("sim"))
                 && ClientProjectUtilities.getStartFile(project) == null) {

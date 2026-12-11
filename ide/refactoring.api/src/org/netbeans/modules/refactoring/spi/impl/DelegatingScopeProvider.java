@@ -21,6 +21,8 @@ package org.netbeans.modules.refactoring.spi.impl;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.refactoring.api.Problem;
 import org.netbeans.modules.refactoring.api.Scope;
 import org.netbeans.modules.refactoring.spi.ui.ScopeProvider;
@@ -31,10 +33,10 @@ public class DelegatingScopeProvider extends ScopeProvider implements Delegating
 
     private final Map<?, ?> map;
     private final String id;
-    private final String displayName;
+    @NullAllowed private final String displayName;
     private final int position;
-    private Icon icon;
-    private ScopeProvider delegate;
+    @NullAllowed private Icon icon;
+    @NullAllowed private ScopeProvider delegate;
 
     public static DelegatingScopeProvider create(Map<?, ?> map) {
         return new DelegatingScopeProvider(map);
@@ -58,6 +60,7 @@ public class DelegatingScopeProvider extends ScopeProvider implements Delegating
         position = (Integer) map.get("position"); //NOI18N
     }
 
+    @CheckForNull
     public ScopeProvider getDelegate() {
         if (delegate == null) {
             assert map != null;
@@ -72,18 +75,21 @@ public class DelegatingScopeProvider extends ScopeProvider implements Delegating
         return d != null ? d.initialize(context, cancel) : null;
     }
 
+    @CheckForNull
     @Override
     public Scope getScope() {
         ScopeProvider d = getDelegate();
         return d != null ? d.getScope() : null;
     }
 
+    @CheckForNull
     @Override
     public Problem getProblem() {
         ScopeProvider d = getDelegate();
         return d != null ? d.getProblem(): null;
     }
     
+    @CheckForNull
     @Override
     public Icon getIcon() {
         Icon delegateIcon = null;
@@ -94,6 +100,7 @@ public class DelegatingScopeProvider extends ScopeProvider implements Delegating
         return delegateIcon == null? icon : delegateIcon;
     }
 
+    @CheckForNull
     @Override
     public String getDisplayName() {
         String detail = null;

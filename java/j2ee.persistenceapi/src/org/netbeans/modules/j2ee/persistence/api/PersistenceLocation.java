@@ -20,6 +20,8 @@
 package org.netbeans.modules.j2ee.persistence.api;
 
 import java.io.IOException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.j2ee.persistence.spi.PersistenceLocationProvider;
 import org.openide.filesystems.FileObject;
@@ -42,6 +44,7 @@ public final class PersistenceLocation {
      * @return the persistence location or null if the project does not have
      *         a persistence location or the location does not exist.
      */
+    @CheckForNull
     public static FileObject getLocation(Project project) {
         PersistenceLocationProvider provider = project.getLookup().lookup(PersistenceLocationProvider.class);
         if (provider != null) {
@@ -60,6 +63,7 @@ public final class PersistenceLocation {
      *         the given FileObject.
      * @since 1.37
      */
+    @CheckForNull
     public static FileObject getLocation(Project project, FileObject fo) {
         PersistenceLocationProvider provider = project.getLookup().lookup(PersistenceLocationProvider.class);
         if (provider != null) {
@@ -79,6 +83,7 @@ public final class PersistenceLocation {
      *         or the project did not have an implementation of
      *         PersistenceLocationProvider in its lookup.
      */
+    @CheckForNull
     public static FileObject createLocation(Project project) throws IOException {
         PersistenceLocationProvider provider = project.getLookup().lookup(PersistenceLocationProvider.class);
         if (provider != null) {
@@ -100,7 +105,8 @@ public final class PersistenceLocation {
      *         PersistenceLocationProvider in its lookup.
      * @since 1.37
      */
-    public static FileObject createLocation(Project project, FileObject fo) throws IOException {
+    @CheckForNull
+    public static FileObject createLocation(Project project, @NullAllowed FileObject fo) throws IOException {
         PersistenceLocationProvider provider = project.getLookup().lookup(PersistenceLocationProvider.class);
         if (provider != null) {
             return provider.createLocation(fo);

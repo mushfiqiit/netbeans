@@ -19,9 +19,11 @@
 
 package org.netbeans.modules.javascript.cdtdebug.vars;
 
+import org.netbeans.api.annotations.common.NullAllowed;
+
 public class EvaluationError extends Exception {
 
-    public EvaluationError(String errMsg) {
+    public EvaluationError(@NullAllowed String errMsg) {
         super(errMsg);
     }
 }

@@ -26,6 +26,8 @@ import javax.lang.model.element.*;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.Types;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.source.*;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
@@ -72,6 +74,7 @@ public final class ExtractInterfaceRefactoringPlugin extends JavaRefactoringPlug
         this.refactoring = refactoring;
     }
 
+    @CheckForNull
     @Override
     public Problem fastCheckParameters() {
         Problem result = null;
@@ -96,6 +99,7 @@ public final class ExtractInterfaceRefactoringPlugin extends JavaRefactoringPlug
         return super.fastCheckParameters();
     }
 
+    @CheckForNull
     @Override
     protected Problem fastCheckParameters(CompilationController javac) throws IOException {
         Problem result = null;
@@ -108,6 +112,7 @@ public final class ExtractInterfaceRefactoringPlugin extends JavaRefactoringPlug
         return super.fastCheckParameters(javac);
     }
 
+    @CheckForNull
     @Override
     public Problem prepare(RefactoringElementsBag bag) {
         FileObject primFile = refactoring.getSourceType().getFileObject();
@@ -119,11 +124,13 @@ public final class ExtractInterfaceRefactoringPlugin extends JavaRefactoringPlug
         return null;
     }
     
+    @CheckForNull
     @Override
     protected JavaSource getJavaSource(Phase p) {
         return JavaSource.forFileObject(refactoring.getSourceType().getFileObject());
     }
     
+    @CheckForNull
     @Override
     protected Problem preCheck(CompilationController javac) throws IOException {
         // fire operation start on the registered progress listeners (1 step)
@@ -166,6 +173,7 @@ public final class ExtractInterfaceRefactoringPlugin extends JavaRefactoringPlug
         }
     }
     
+    @CheckForNull
     @Override
     protected Problem checkParameters(CompilationController javac) throws IOException {
         if (refactoring.getMethods().isEmpty() && refactoring.getFields().isEmpty() && refactoring.getImplements().isEmpty()) {
@@ -418,7 +426,7 @@ public final class ExtractInterfaceRefactoringPlugin extends JavaRefactoringPlug
             return result;
         }
         
-        private List<Tree> getImplements2Remove(CompilationInfo javac, List<TypeMirrorHandle<TypeMirror>> members, TypeElement clazz) {
+        private List<Tree> getImplements2Remove(CompilationInfo javac, List<TypeMirrorHandle<TypeMirror>> members, @NullAllowed TypeElement clazz) {
             if (members.isEmpty()) {
                 return Collections.<Tree>emptyList();
             }

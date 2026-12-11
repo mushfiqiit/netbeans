@@ -35,6 +35,7 @@ import javax.lang.model.SourceVersion;
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.java.hints.ArithmeticUtilities;
 import org.netbeans.modules.java.hints.errors.Utilities;
 import org.netbeans.modules.java.hints.suggestions.IfToSwitchSupport;
@@ -99,6 +100,7 @@ public class ConvertToStringSwitch {
         "$constant == $var"
     };
     
+    @CheckForNull
     @TriggerPattern(value="if ($cond) $body; else $else;")
     public static List<ErrorDescription> hint(final HintContext ctx) {
         if (ctx.getPath().getParentPath().getLeaf().getKind() == Kind.IF) {
@@ -117,6 +119,7 @@ public class ConvertToStringSwitch {
         IfToSwitchSupport eval = new IfToSwitchSupport(ctx) {
             private boolean [] varConst = new boolean[1];
             
+            @CheckForNull
             @Override
             protected Object evalConstant(TreePath path) {
                 TypeMirror m = ci.getTrees().getTypeMirror(path);
@@ -130,6 +133,7 @@ public class ConvertToStringSwitch {
             }
             
             
+            @CheckForNull
             @Override
             protected TreePath matchesChainedItem(TreePath test, TreePath variable) {
                 varConst[0] = false;
@@ -143,6 +147,7 @@ public class ConvertToStringSwitch {
                 return p;
             }
 
+            @CheckForNull
             @Override
             protected TreePath matches(TreePath test, boolean initial) {
                 int cnt =  -1;
@@ -211,6 +216,7 @@ public class ConvertToStringSwitch {
         return Collections.singletonList(ed);
     }
 
+    @CheckForNull
     private static TreePath isStringComparison(HintContext ctx, TreePath tp, boolean[] varConst, TreePath var) {
         Tree leaf = tp.getLeaf();
 

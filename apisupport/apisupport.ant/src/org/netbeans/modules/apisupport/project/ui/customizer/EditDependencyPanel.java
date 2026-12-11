@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.apisupport.project.ui.customizer;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.ModuleDependency;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -49,7 +50,7 @@ public final class EditDependencyPanel extends JPanel {
     private final DefaultListModel packagesModel = new DefaultListModel();
     
     /** Creates new form EditDependencyPanel */
-    public EditDependencyPanel(final ModuleDependency dep, final NbPlatform platform) {
+    public EditDependencyPanel(final ModuleDependency dep, @NullAllowed final NbPlatform platform) {
         this.origDep = dep;
         this.pp = origDep.getModuleEntry().getPublicPackages();
         initComponents();

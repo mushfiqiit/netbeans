@@ -23,6 +23,8 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.util.HashMap;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.php.project.api.PhpAnnotations;
 import org.netbeans.modules.php.spi.annotation.AnnotationLineParser;
@@ -54,6 +56,7 @@ public final class CustomTypeAnnnotationLineParser implements AnnotationLinePars
         });
     }
 
+    @CheckForNull
     @Override
     public AnnotationParsedLine parse(String line) {
         AnnotationParsedLine result = null;
@@ -63,7 +66,8 @@ public final class CustomTypeAnnnotationLineParser implements AnnotationLinePars
         return result;
     }
 
-    private AnnotationParsedLine parseLine(String line, AnnotationParsedLine result) {
+    @CheckForNull
+    private AnnotationParsedLine parseLine(String line, @NullAllowed AnnotationParsedLine result) {
         String[] wsSeparatedLine = line.split("[\t ]", 2); //NOI18N
         if (wsSeparatedLine.length > 0) {
             String annotationPart = wsSeparatedLine[0];

@@ -25,6 +25,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.Map;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.debugger.registry.ContextAwareServiceHandler;
 import org.netbeans.spi.debugger.ContextAwareSupport;
@@ -97,8 +98,8 @@ public abstract class DebuggerEngineProvider {
     static class ContextAware extends DebuggerEngineProvider implements ContextAwareService<DebuggerEngineProvider> {
 
         private String serviceName;
-        private ContextProvider context;
-        private DebuggerEngineProvider delegate;
+        @NullAllowed private ContextProvider context;
+        @NullAllowed private DebuggerEngineProvider delegate;
 
         private ContextAware(String serviceName) {
             this.serviceName = serviceName;

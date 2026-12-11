@@ -21,6 +21,7 @@ package org.netbeans.modules.javascript.bower.ui.actions;
 import java.awt.event.ActionEvent;
 import javax.swing.AbstractAction;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.javascript.bower.exec.BowerExecutable;
@@ -54,14 +55,14 @@ public final class BowerInstallAction extends AbstractAction implements ContextA
 
     private static final RequestProcessor RP = new RequestProcessor(BowerInstallAction.class);
 
-    private final Project project;
+    @NullAllowed private final Project project;
 
 
     public BowerInstallAction() {
         this(null);
     }
 
-    public BowerInstallAction(Project project) {
+    public BowerInstallAction(@NullAllowed Project project) {
         this.project = project;
         setEnabled(project != null);
         putValue(DynamicMenuContent.HIDE_WHEN_DISABLED, true);

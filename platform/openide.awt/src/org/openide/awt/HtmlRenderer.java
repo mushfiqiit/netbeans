@@ -42,6 +42,8 @@ import javax.swing.ListCellRenderer;
 import javax.swing.UIManager;
 import javax.swing.table.TableCellRenderer;
 import javax.swing.tree.TreeCellRenderer;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Utilities;
 
 /**
@@ -222,7 +224,7 @@ public final class HtmlRenderer {
 
     /** Cache for strings which have produced errors, so we don't post an
      * error message more than once */
-    private static Set<String> badStrings = null;
+    @NullAllowed private static Set<String> badStrings = null;
 
     private static Logger LOG = Logger.getLogger(HtmlRenderer.class.getName());
 
@@ -511,7 +513,7 @@ public final class HtmlRenderer {
     /** Implementation of HTML rendering */
     static double _renderHTML(
         String s, int pos, Graphics g, int x, int y, int w, int h, Font f, Color defaultColor, int style, boolean paint,
-        Color background
+        @NullAllowed Color background
     ) {
         return _renderHTML( s, pos, g, x, y, w, h, f, defaultColor, style, paint, background, false );
     }
@@ -519,7 +521,7 @@ public final class HtmlRenderer {
     /** Implementation of HTML rendering */
     static double _renderHTML(
         String s, int pos, Graphics g, int x, int y, int w, int h, Font f, Color defaultColor, int style, boolean paint,
-        Color background, boolean forcedForeground
+        @NullAllowed Color background, boolean forcedForeground
     ) {
         //        System.err.println ("rhs: " + y + " " + s);
         if (f == null) {
@@ -1188,6 +1190,7 @@ public final class HtmlRenderer {
     }
 
     /** Parse a font color tag and return an appropriate java.awt.Color instance */
+    @CheckForNull
     private static Color findColor(final char[] ch, final int pos, final int tagEnd) {
         int colorPos = pos;
         boolean useUIManager = false;
@@ -1444,7 +1447,7 @@ public final class HtmlRenderer {
          *
          * @param icon An icon or null
          */
-        void setIcon(Icon icon);
+        void setIcon(@NullAllowed Icon icon);
 
         /** Clear any stale data from previous use by other components,
          * clearing the icon, text, disabled state and other customizations, returning the component

@@ -38,6 +38,7 @@ import org.apache.maven.MavenExecutionException;
 import org.apache.maven.artifact.Artifact;
 import org.apache.maven.project.MavenProject;
 import org.codehaus.plexus.PlexusContainerException;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.maven.NbMavenProjectImpl;
 import org.netbeans.modules.maven.api.Constants;
@@ -383,6 +384,7 @@ public class MavenDependenciesImplementation implements ProjectDependenciesImple
         }
 
 
+        @CheckForNull
         private Dependency convert2(boolean root, org.netbeans.modules.maven.embedder.tree.DependencyNode n, Set<ArtifactSpec> visited) {
             List<Dependency> ch = new ArrayList<>();
             

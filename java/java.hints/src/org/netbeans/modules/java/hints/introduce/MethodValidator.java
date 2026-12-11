@@ -36,6 +36,7 @@ import javax.lang.model.type.DeclaredType;
 import javax.lang.model.type.ExecutableType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.ElementHandle;
@@ -56,8 +57,8 @@ import org.netbeans.modules.parsing.spi.ParseException;
  * @author sdedic
  */
 final class MethodValidator implements MemberValidator {
-    private TreePathHandle          target;
-    private String                              name;
+    @NullAllowed private TreePathHandle          target;
+    @NullAllowed private String                              name;
     private final Source  theSource;
     private final List<TreePathHandle> parameters;
     private final TypeMirrorHandle     returnType;
@@ -92,13 +93,13 @@ final class MethodValidator implements MemberValidator {
         private final String name;
         private MemberSearchResult result;
         private CompilationInfo cinfo;
-        private Scope initialScope;
+        @NullAllowed private Scope initialScope;
         
-        private TypeElement target;
-        private DeclaredType targetType;
+        @NullAllowed private TypeElement target;
+        @NullAllowed private DeclaredType targetType;
         private List<TypeMirror> paramTypes;
         private Collection<Element> erasures = new HashSet<>();
-        private TypeMirror returnType;
+        @NullAllowed private TypeMirror returnType;
         
         public SearchWorker(TreePathHandle type, String name) {
             this.targetHandle = type;

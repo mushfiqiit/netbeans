@@ -18,6 +18,7 @@
  */
 package org.netbeans.spi.project;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 
 /**
@@ -37,5 +38,6 @@ public interface RootProjectProvider {
      * 
      * @return the farthest known parent or self.
      */
+    @CheckForNull
     Project getRootProject();
 }

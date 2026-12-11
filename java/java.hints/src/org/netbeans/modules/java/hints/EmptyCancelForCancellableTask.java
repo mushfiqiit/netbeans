@@ -36,6 +36,7 @@ import javax.lang.model.type.DeclaredType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.ElementFilter;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.modules.java.hints.spi.AbstractHint;
 import org.netbeans.spi.editor.hints.ErrorDescription;
@@ -67,6 +68,7 @@ public class EmptyCancelForCancellableTask extends AbstractHint {
             )
     );
     
+    @CheckForNull
     public List<ErrorDescription> run(CompilationInfo compilationInfo, TreePath treePath) {
         Element e = compilationInfo.getTrees().getElement(treePath);
         

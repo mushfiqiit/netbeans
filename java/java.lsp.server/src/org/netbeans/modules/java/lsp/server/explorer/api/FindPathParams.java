@@ -20,13 +20,15 @@ package org.netbeans.modules.java.lsp.server.explorer.api;
 
 import java.net.URI;
 import org.eclipse.xtext.xbase.lib.Pure;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
  * @author sdedic
  */
 public class FindPathParams {
-    private Object  selectData;
+    @NullAllowed private Object  selectData;
     private int     rootNodeId;
 
     public FindPathParams(int rootNodeId, Object selectData) {
@@ -37,6 +39,7 @@ public class FindPathParams {
     public FindPathParams() {
     }
 
+    @CheckForNull
     @Pure
     public Object getSelectData() {
         return selectData;

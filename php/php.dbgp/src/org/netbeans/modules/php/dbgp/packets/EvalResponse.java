@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.php.dbgp.packets;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.dbgp.DebugSession;
 import org.netbeans.modules.php.dbgp.DebugSession.IDESessionBridge;
 import org.netbeans.modules.php.dbgp.SessionManager;
@@ -37,6 +39,7 @@ public class EvalResponse extends DbgpResponse {
         return getBoolean(getNode(), PropertySetResponse.SUCCESS);
     }
 
+    @CheckForNull
     public Property getProperty() {
         Node node = getChild(getNode(), Property.PROPERTY);
         if (node == null) {
@@ -47,7 +50,7 @@ public class EvalResponse extends DbgpResponse {
     }
 
     @Override
-    public void process(DebugSession session, DbgpCommand command) {
+    public void process(DebugSession session, @NullAllowed DbgpCommand command) {
         if (!(command instanceof EvalCommand)) {
             return;
         }

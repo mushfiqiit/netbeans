@@ -83,9 +83,9 @@ public class ElementNode extends AbstractNode implements Iterable<ElementNode> {
 
 
     private static final String ACTION_FOLDER = "Navigator/Actions/Members/text/x-java";  //NOI18N
-    private static Node WAIT_NODE;
+    @NullAllowed private static Node WAIT_NODE;
 
-    private OpenAction openAction;
+    @NullAllowed private OpenAction openAction;
     private Description description;
            
     /** Creates a new instance of TreeNode */
@@ -108,6 +108,7 @@ public class ElementNode extends AbstractNode implements Iterable<ElementNode> {
         return getIcon(type);
     }
                    
+    @CheckForNull
     @Override
     public java.lang.String getDisplayName() {
         if (description.name != null) {
@@ -355,6 +356,7 @@ public class ElementNode extends AbstractNode implements Iterable<ElementNode> {
     };
 
     private static final Convertor<Description, DataObject> ConvertDescription2DataObject = new InstanceContent.Convertor<Description, DataObject>(){
+        @CheckForNull
         public DataObject convert(Description d) {
             try {
                 final FileObject fo = d.getFileObject();
@@ -401,7 +403,7 @@ public class ElementNode extends AbstractNode implements Iterable<ElementNode> {
         public static final Comparator<Description> POSITION_COMPARATOR = 
             new DescriptionComparator(false);    
 
-        private final Union2<ElementHandle<?>,TreePathHandle> handle;
+        @NullAllowed private final Union2<ElementHandle<?>,TreePathHandle> handle;
         final ClassMemberPanelUI ui;
         final String name;
         final ElementKind kind;

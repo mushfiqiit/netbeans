@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.j2ee.persistence.spi;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.j2ee.persistence.api.EntityClassScope;
 import org.openide.filesystems.FileObject;
 
@@ -37,5 +38,6 @@ public interface EntityClassScopeProvider {
      * @return a entity class scope or null if there was no entity class
      *         scope for the given file.
      */
+    @CheckForNull
     public EntityClassScope findEntityClassScope(FileObject fo);
 }

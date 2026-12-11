@@ -32,6 +32,7 @@ import javax.swing.JPanel;
 import javax.swing.JTree;
 import javax.swing.tree.MutableTreeNode;
 import javax.swing.tree.TreeSelectionModel;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.editor.codegen.CGSGenerator;
 import org.netbeans.modules.php.editor.codegen.CGSInfo;
 import org.netbeans.modules.php.editor.codegen.ComboBoxModelElement;
@@ -43,7 +44,7 @@ import org.netbeans.modules.php.editor.codegen.Property;
  */
 public class ConstructorPanel extends JPanel {
 
-    protected final String className;
+    @NullAllowed protected final String className;
     protected final List<? extends Property> properties;
     protected final CGSInfo cgsInfo;
 

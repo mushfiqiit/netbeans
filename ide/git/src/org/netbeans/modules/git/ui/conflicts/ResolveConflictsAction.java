@@ -20,6 +20,7 @@
 package org.netbeans.modules.git.ui.conflicts;
 
 import java.io.File;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.git.ui.actions.*;
 import java.util.EnumSet;
 import org.netbeans.modules.git.FileInformation.Status;
@@ -60,6 +61,7 @@ public class ResolveConflictsAction extends MultipleRepositoryAction {
         return Git.getInstance().getFileStatusCache().containsFiles(context, EnumSet.of(Status.IN_CONFLICT), false);
     }
 
+    @CheckForNull
     @Override
     protected Task performAction (File repository, File[] roots, VCSContext context) {
         final File[] files = Git.getInstance().getFileStatusCache().listFiles(roots, EnumSet.of(Status.IN_CONFLICT));

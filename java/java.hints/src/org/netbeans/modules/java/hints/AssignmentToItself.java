@@ -20,6 +20,7 @@ package org.netbeans.modules.java.hints;
 
 import com.sun.source.util.TreePath;
 import java.io.IOException;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.Task;
 import org.netbeans.api.java.source.JavaSource;
 import org.netbeans.api.java.source.WorkingCopy;
@@ -83,6 +84,7 @@ public class AssignmentToItself {
             throw new UnsupportedOperationException("Not supported yet."); // NOI18N
         }
 
+        @CheckForNull
         public ChangeInfo implement() throws Exception {
             JavaSource js = JavaSource.forFileObject(file);
             try {

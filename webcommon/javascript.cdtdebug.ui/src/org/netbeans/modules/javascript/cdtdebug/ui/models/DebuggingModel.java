@@ -25,6 +25,8 @@ import java.lang.ref.WeakReference;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.chrome_devtools_protocol.debugger.CallFrame;
 import org.netbeans.modules.javascript.cdtdebug.CDTDebugger;
 import org.netbeans.modules.javascript.cdtdebug.CDTDebuggerSessionProvider;
@@ -188,6 +190,7 @@ public class DebuggingModel extends ViewModelSupport implements TreeModel, Exten
         throw new UnknownTypeException(node);
     }
 
+    @CheckForNull
     static String getScriptName(ScriptsHandler scriptsHandler, CallFrame cf) {
         CDTScript script = scriptsHandler.getScript(cf.getLocation().getScriptId());
         if (script != null) {
@@ -253,7 +256,7 @@ public class DebuggingModel extends ViewModelSupport implements TreeModel, Exten
         }
 
         @Override
-        public void notifyCurrentFrame(CallFrame cf) {
+        public void notifyCurrentFrame(@NullAllowed CallFrame cf) {
             CallFrame last = lastCurrentFrame.get();
             if (last != null) {
                 fireChangeEvent(new ModelEvent.NodeChanged(DebuggingModel.this, last));

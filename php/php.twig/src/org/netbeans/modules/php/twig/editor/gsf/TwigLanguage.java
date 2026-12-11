@@ -21,6 +21,7 @@
  */
 package org.netbeans.modules.php.twig.editor.gsf;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.lexer.Language;
 import org.netbeans.modules.csl.api.CodeCompletionHandler;
 import org.netbeans.modules.csl.api.Formatter;
@@ -44,6 +45,7 @@ public class TwigLanguage extends DefaultLanguageConfig {
     public TwigLanguage() {
     }
 
+    @CheckForNull
     @Override
     public CommentHandler getCommentHandler() {
         return null;

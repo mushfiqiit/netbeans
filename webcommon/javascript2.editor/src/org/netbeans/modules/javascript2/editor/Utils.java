@@ -161,7 +161,7 @@ public class Utils {
 
     private static final class Request {
         private static final Request ALL = new Request(null);
-        final FileObject root;
+        @NullAllowed final FileObject root;
 
         private Request(@NullAllowed FileObject root) {
             this.root = root;

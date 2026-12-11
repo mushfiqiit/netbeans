@@ -18,6 +18,8 @@
  */
 package org.openide.awt;
 
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * An implementation of a toggle toolbar button.
  * @deprecated This class was a workaround for JDK 1.2 era Windows Look and
@@ -36,7 +38,7 @@ public class ToolbarToggleButton extends javax.swing.JToggleButton {
         super(icon);
     }
 
-    public ToolbarToggleButton(javax.swing.Icon icon, boolean selected) {
+    public ToolbarToggleButton(@NullAllowed javax.swing.Icon icon, boolean selected) {
         super(icon, selected);
     }
 }

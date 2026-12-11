@@ -32,6 +32,8 @@ import javax.swing.SwingUtilities;
 import javax.swing.Action;
 import javax.swing.text.Caret;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.editor.BaseDocument;
@@ -55,7 +57,7 @@ public class GotoDialogSupport implements ActionListener {
     
     private JButton[] gotoButtons;
     private GotoDialogPanel gotoPanel;
-    private static Dialog gotoDialog;
+    @NullAllowed private static Dialog gotoDialog;
     
     public GotoDialogSupport() {
         ResourceBundle bundle = NbBundle.getBundle(org.netbeans.editor.BaseKit.class);
@@ -88,6 +90,7 @@ public class GotoDialogSupport implements ActionListener {
         
     }
     
+    @CheckForNull
     protected synchronized Dialog createGotoDialog() {
         if( gotoDialog == null ) {
             gotoDialog = DialogSupport.createDialog(

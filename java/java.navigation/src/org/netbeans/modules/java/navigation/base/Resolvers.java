@@ -86,6 +86,7 @@ public class Resolvers {
             this.fo = getFileForJavaSource(js);
         }
 
+        @CheckForNull
         @Override
         public Pair<URI,ElementHandle<TypeElement>> call() throws Exception {
             final List<ElementHandle<TypeElement>> ret = new ArrayList<ElementHandle<TypeElement>>(1);
@@ -140,6 +141,7 @@ public class Resolvers {
             this.dot = dot;
         }
 
+        @CheckForNull
         @Override
         public Pair<URI,ElementHandle<TypeElement>> call() throws Exception {
             final List<ElementHandle<TypeElement>> ret = new ArrayList<ElementHandle<TypeElement>>();

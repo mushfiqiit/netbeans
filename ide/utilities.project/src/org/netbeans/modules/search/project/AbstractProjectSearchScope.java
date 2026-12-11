@@ -23,6 +23,7 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.api.project.SourceGroup;
@@ -46,7 +47,7 @@ abstract class AbstractProjectSearchScope extends SearchScopeDefinition
                                           implements PropertyChangeListener {
     
     private final String interestingProperty;
-    private PropertyChangeListener openProjectsWeakListener;
+    @NullAllowed private PropertyChangeListener openProjectsWeakListener;
 
     protected AbstractProjectSearchScope(String interestingProperty) {
         super();

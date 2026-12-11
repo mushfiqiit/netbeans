@@ -43,6 +43,8 @@ import org.apache.commons.net.ftp.FTPFile;
 import org.apache.commons.net.ftp.FTPHTTPClient;
 import org.apache.commons.net.ftp.FTPReply;
 import org.apache.commons.net.ftp.FTPSClient;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.StringUtils;
 import org.netbeans.modules.php.project.connections.RemoteException;
 import org.netbeans.modules.php.project.connections.common.PasswordPanel;
@@ -72,19 +74,19 @@ public class FtpClient implements RemoteClient {
     };
 
     private final FtpConfiguration configuration;
-    private final InputOutput io;
+    @NullAllowed private final InputOutput io;
     // @GuardedBy(this)
     private final FTPClient ftpClient;
-    private final ProtocolCommandListener protocolCommandListener;
+    @NullAllowed private final ProtocolCommandListener protocolCommandListener;
     private final int keepAliveInterval;
     private final RequestProcessor.Task keepAliveTask;
     private final AtomicInteger keepAliveCounter = new AtomicInteger();
 
     // @GuardedBy(this) - timestamp diff in seconds
-    private Long timestampDiff = null;
+    @NullAllowed private Long timestampDiff = null;
 
 
-    public FtpClient(FtpConfiguration configuration, InputOutput io) {
+    public FtpClient(FtpConfiguration configuration, @NullAllowed InputOutput io) {
         assert configuration != null;
         this.configuration = configuration;
         this.io = io;
@@ -309,6 +311,7 @@ public class FtpClient implements RemoteClient {
         return reply.trim();
     }
 
+    @CheckForNull
     @Override
     public synchronized String getNegativeReplyString() {
         int replyCode = ftpClient.getReplyCode();
@@ -412,6 +415,7 @@ public class FtpClient implements RemoteClient {
         return result;
     }
 
+    @CheckForNull
     @Override
     public synchronized RemoteFile listFile(String absolutePath) throws RemoteException {
         assert absolutePath.startsWith(TransferFile.REMOTE_PATH_SEPARATOR) : "Not absolute path give but: " + absolutePath;
@@ -518,6 +522,7 @@ public class FtpClient implements RemoteClient {
         }
     }
 
+    @CheckForNull
     private synchronized FTPFile getFile(String path) throws IOException {
         assert path != null && path.trim().length() > 0;
 
@@ -530,7 +535,7 @@ public class FtpClient implements RemoteClient {
         return null;
     }
 
-    private int getPermissions(FTPFile file) {
+    private int getPermissions(@NullAllowed FTPFile file) {
         // see #listFiles(PathInfo)
         if (file == null) {
             return -1;

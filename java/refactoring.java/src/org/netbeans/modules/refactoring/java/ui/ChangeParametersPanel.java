@@ -39,6 +39,8 @@ import javax.swing.*;
 import javax.swing.event.*;
 import javax.swing.table.*;
 import javax.swing.text.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.DialogBinding;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.java.source.*;
@@ -71,13 +73,13 @@ public class ChangeParametersPanel extends JPanel implements CustomRefactoringPa
     private static final String OVERLOADMETHOD = "overloadmethod.changeParameters"; // NOI18N
 
     TreePathHandle refactoredObj;
-    private int[] parameterSpan;
+    @NullAllowed private int[] parameterSpan;
     ParamTableModel model;
     private ChangeListener parent;
     private TableTabAction tableTabAction;
     private TableTabAction tableShiftTabAction;
     
-    private static Action editAction = null;
+    @NullAllowed private static Action editAction = null;
     private Action returnTypeAction;
     
     @NbBundle.Messages({
@@ -91,7 +93,7 @@ public class ChangeParametersPanel extends JPanel implements CustomRefactoringPa
         "private", // NOI18N
         Bundle.LBL_ModifierNoChange(),
     };
-    private ParameterInfo[] preConfiguration;
+    @NullAllowed private ParameterInfo[] preConfiguration;
     private final ReturnTypeDocListener returnTypeDocListener;
     private final MethodNameDocListener methodNameDocListener;
     private final JComponent[] singleLineEditor;
@@ -123,7 +125,7 @@ public class ChangeParametersPanel extends JPanel implements CustomRefactoringPa
     private static final String ACTION_INLINE_EDITOR = "invokeInlineEditor";  //NOI18N
 
     /** Creates new form ChangeMethodSignature */
-    public ChangeParametersPanel(TreePathHandle refactoredObj, ChangeListener parent, ParameterInfo[] preConfiguration, CodeStyle cs) {
+    public ChangeParametersPanel(TreePathHandle refactoredObj, ChangeListener parent, @NullAllowed ParameterInfo[] preConfiguration, CodeStyle cs) {
         returnTypeDocListener = new ReturnTypeDocListener();
         methodNameDocListener = new MethodNameDocListener();
         this.refactoredObj = refactoredObj;
@@ -268,6 +270,7 @@ public class ChangeParametersPanel extends JPanel implements CustomRefactoringPa
         return model;
     }
     
+    @CheckForNull
     protected Set<Modifier> getModifier() {
         Set<Modifier> modifiers = EnumSet.noneOf(Modifier.class);
 //        modifiers.remove(Modifier.PRIVATE);
@@ -301,10 +304,12 @@ public class ChangeParametersPanel extends JPanel implements CustomRefactoringPa
         GENERATE
     }
     
+    @CheckForNull
     protected String getMethodName() {
         return methodNameChanged? methodNameText.getText() : null;
     }
     
+    @CheckForNull
     protected String getReturnType() {
         return returnTypeChanged? ((JEditorPane)singleLineEditor[1]).getText() : null;
     }
@@ -855,7 +860,7 @@ public class ChangeParametersPanel extends JPanel implements CustomRefactoringPa
 
     private Set<Modifier> modifiers = EnumSet.noneOf(Modifier.class);
     private List<String> typeParameters = new LinkedList<String>();
-    private Modifier currentModifier = null;
+    @NullAllowed private Modifier currentModifier = null;
     
     private void setModifier(Set<Modifier> mods) {
         modifiers.clear();
@@ -1101,7 +1106,7 @@ public class ChangeParametersPanel extends JPanel implements CustomRefactoringPa
 
         private static final String NO_ACTION = "no-action"; //NOI18N
         private final TableCellEditor original;
-        private JEditorPane editorPane;
+        @NullAllowed private JEditorPane editorPane;
         private int startOffset;
 
         public ParamEditor(TableCellEditor original) {

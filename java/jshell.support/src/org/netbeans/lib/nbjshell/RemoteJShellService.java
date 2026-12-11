@@ -19,6 +19,7 @@
 package org.netbeans.lib.nbjshell;
 
 import jdk.jshell.spi.ExecutionControl;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * Carries out non-agent tasks for the JShell. Its actual implementation
@@ -41,9 +42,11 @@ public interface RemoteJShellService extends ExecutionControl {
      */
     public void closeStreams();
 
+    @CheckForNull
     public String getTargetSpec();
 
     public void suppressClasspathChanges(boolean b);
     
+    @CheckForNull
     public ExecutionControlException getBrokenException();
 }

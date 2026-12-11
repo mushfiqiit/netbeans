@@ -20,6 +20,7 @@ package org.netbeans.modules.gsf.testrunner.ui;
 
 import java.util.prefs.Preferences;
 import javax.swing.JSplitPane;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.NbPreferences;
 
 /**
@@ -49,7 +50,7 @@ public final class TestRunnerSettings {
         return NbPreferences.forModule(TestRunnerSettings.class);
     }
 
-    public DividerSettings getDividerSettings(Integer orientation) {
+    public DividerSettings getDividerSettings(@NullAllowed Integer orientation) {
         if (orientation == null) {
             orientation = getResultsSplitPaneOrientation();
         }

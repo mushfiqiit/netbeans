@@ -105,8 +105,8 @@ public final class Models {
     private static final class ListListModel<T> extends AbstractListModel implements ChangeListener, DescriptorChangeListener<T> {
 
         private final List<T> list;
-        private final Filter<? super T> filter;
-        private final Factory<? extends T, Pair<? extends T, ? extends T>> attrCopier;
+        @NullAllowed private final Filter<? super T> filter;
+        @NullAllowed private final Factory<? extends T, Pair<? extends T, ? extends T>> attrCopier;
         private List<T> included;
 
         /** Creates a new instance of IteratorList */
@@ -348,9 +348,9 @@ public final class Models {
 
     private static final class MutableListModelImpl<T> extends AbstractListModel<T> implements MutableListModel<T>, ChangeListener, DescriptorChangeListener<T> {
 
-        private final Comparator<T> comparator;
-        private final Filter<T> filter;
-        private final Factory<? extends T, Pair<? extends T, ? extends T>> attrCopier;
+        @NullAllowed private final Comparator<T> comparator;
+        @NullAllowed private final Filter<T> filter;
+        @NullAllowed private final Factory<? extends T, Pair<? extends T, ? extends T>> attrCopier;
         private List<T> items;
         private List<T> included;
 

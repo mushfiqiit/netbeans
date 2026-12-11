@@ -50,6 +50,8 @@ import javax.swing.JList;
 import javax.swing.KeyStroke;
 import javax.swing.ListCellRenderer;
 import javax.swing.plaf.UIResource;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectInformation;
 import org.netbeans.api.project.ProjectUtils;
@@ -105,6 +107,7 @@ public class WizardUtils {
         return sb.toString();
     }
 
+    @CheckForNull
     public static KeyStroke stringToKeyStroke(String keyStroke) {
         int modifiers = 0;
         if (keyStroke.startsWith("Ctrl+")) { // NOI18N
@@ -136,6 +139,7 @@ public class WizardUtils {
      * (like Alt+A B). Returns null if text is not parsable, and empty array
      * for empty string.
      */
+    @CheckForNull
     public static KeyStroke[] stringToKeyStrokes(String keyStrokes) {
         String delim = " "; // NOI18N
         if (keyStrokes.length() == 0) {
@@ -181,7 +185,7 @@ public class WizardUtils {
      * @return warning or empty <code>String</code>
      */
     @Messages("MSG_WrongIconSize=Incorrect icon size: {0}x{1} but expected {2}x{3}.")
-    public static String getIconDimensionWarning(File icon, int expectedWidth, int expectedHeight) {
+    public static String getIconDimensionWarning(@NullAllowed File icon, int expectedWidth, int expectedHeight) {
         Dimension real = new Dimension(getIconDimension(icon));
         if (real.height == expectedHeight && real.width == expectedWidth) {
             return "";
@@ -213,7 +217,7 @@ public class WizardUtils {
      * @param expectedHeight expected height
      * @return true if icon corresponds to expected dimension
      */
-    public static boolean isValidIcon(final File icon, int expectedWidth, int expectedHeight) {
+    public static boolean isValidIcon(@NullAllowed final File icon, int expectedWidth, int expectedHeight) {
         Dimension iconDimension = getIconDimension(icon);
         return (expectedWidth == iconDimension.getWidth() &&
                 expectedHeight == iconDimension.getHeight());
@@ -223,7 +227,7 @@ public class WizardUtils {
      * @param icon file representing icon
      * @return width and height of icon encapsulated into {@link java.awt.Dimension}
      */
-    public static Dimension getIconDimension(final File icon) {
+    public static Dimension getIconDimension(@NullAllowed final File icon) {
         try {
             ImageIcon imc = new ImageIcon(Utilities.toURI(icon).toURL());
             return new Dimension(imc.getIconWidth(), imc.getIconHeight());
@@ -255,7 +259,7 @@ public class WizardUtils {
      * When null srcRoot is passed, combo box is disabled and shows a warning message (#143392).
      */
     @Messages("MSG_Missing_Source_Root=Missing source root in project")
-    public static JComboBox createPackageComboBox(SourceGroup srcRoot) {
+    public static JComboBox createPackageComboBox(@NullAllowed SourceGroup srcRoot) {
         JComboBox packagesComboBox;
         if (srcRoot != null) {
             packagesComboBox = new JComboBox(PackageView.createListView(srcRoot));
@@ -354,7 +358,7 @@ public class WizardUtils {
 
     public static class LayerItemPresenter implements Comparable<LayerItemPresenter> {
 
-        private String displayName;
+        @NullAllowed private String displayName;
         private final FileObject item;
         private final FileObject root;
         private final boolean contentType;
@@ -426,6 +430,7 @@ public class WizardUtils {
      * <code>null</code> for empty String or user's custom non-string items.
      * Also see {@link Util#isValidSFSPath(String)}.
      */
+    @CheckForNull
     public static String getSFSPath(final JComboBox lpCombo, final String supposedRoot) {
         Object editorItem = lpCombo.getEditor().getItem();
         String path = null;
@@ -497,6 +502,7 @@ public class WizardUtils {
     /**
      * Searches LayerItemPresenter combobox by the item's display name.
      */
+    @CheckForNull
     private static String searchLIPCategoryCombo(final JComboBox lpCombo, final String displayName) {
         String path = null;
         for (int i = 0; i < lpCombo.getItemCount(); i++) {

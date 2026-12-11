@@ -28,6 +28,8 @@ import java.util.List;
 import org.apache.maven.model.Dependency;
 import org.apache.maven.project.MavenProject;
 import org.jdom2.Element;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.grammar.spi.AbstractSchemaBasedGrammar;
 import org.netbeans.modules.xml.api.model.GrammarEnvironment;
 import org.netbeans.modules.xml.api.model.GrammarResult;
@@ -52,8 +54,9 @@ public class MavenAssemblyGrammar extends AbstractSchemaBasedGrammar {
         return getClass().getResourceAsStream("/org/netbeans/modules/maven/grammar/assembly-1.0.0.xsd"); //NOI18N
     }
     
+    @CheckForNull
     @Override
-    protected Enumeration<GrammarResult> getDynamicValueCompletion(String path, HintContext virtualTextCtx, Element element) {
+    protected Enumeration<GrammarResult> getDynamicValueCompletion(String path, HintContext virtualTextCtx, @NullAllowed Element element) {
         if ("/assembly/dependencySets/dependencySet/includes/include".equals(path) || //NOI18N
             "/assembly/dependencySets/dependencySet/excludes/exclude".equals(path)) { //NOI18N
             //TODO could be nice to filter out the dependencies that are already being used..

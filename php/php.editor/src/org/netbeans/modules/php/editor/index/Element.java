@@ -20,6 +20,7 @@
 package org.netbeans.modules.php.editor.index;
 
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.ElementHandle;
 import org.netbeans.modules.csl.api.Modifier;
 
@@ -32,6 +33,7 @@ public interface Element extends ElementHandle {
     @Override
     String getName();
 
+    @CheckForNull
     @Override
     String getIn();
 

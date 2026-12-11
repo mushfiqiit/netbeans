@@ -53,6 +53,8 @@ import com.sun.source.tree.WhileLoopTree;
 import com.sun.source.util.SourcePositions;
 import com.sun.source.util.TreePath;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorActionNames;
 import org.netbeans.api.editor.EditorActionRegistration;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
@@ -112,7 +114,7 @@ public class RemoveSurroundingCodeAction extends BaseAction implements LookupLis
     }
 
     @Override
-    public void resultChanged(LookupEvent ev) {
+    public void resultChanged(@NullAllowed LookupEvent ev) {
         FontColorSettings fcs = result.allInstances().iterator().next();
         synchronized(this) {
             if (fcs!=null) {
@@ -412,6 +414,7 @@ public class RemoveSurroundingCodeAction extends BaseAction implements LookupLis
             return bag;
         }
         
+        @CheckForNull
         private List<Comment> getTrailingComments(TreeUtilities tu, Tree tree) {
             return tree.getKind() == Tree.Kind.BLOCK ? tu.getComments(tree, false) : null;
         }

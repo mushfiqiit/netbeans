@@ -22,6 +22,7 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.io.Writer;
 import java.util.Locale;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.io.InputOutputProvider;
 
 /**
@@ -69,13 +70,13 @@ public abstract class OutputWriter extends PrintWriter {
 
     public abstract void print(String s, Hyperlink link, OutputColor color);
 
-    public abstract void print(String s, Hyperlink link);
+    public abstract void print(String s, @NullAllowed Hyperlink link);
 
     public abstract void print(String s, OutputColor color);
 
     public abstract void println(String s, Hyperlink link, OutputColor color);
 
-    public abstract void println(String s, Hyperlink link);
+    public abstract void println(String s, @NullAllowed Hyperlink link);
 
     public abstract void println(String s, OutputColor color);
 
@@ -112,7 +113,7 @@ public abstract class OutputWriter extends PrintWriter {
         }
 
         @Override
-        public void print(String s, Hyperlink link) {
+        public void print(String s, @NullAllowed Hyperlink link) {
             provider.print(io, writer, s, link, null, false);
         }
 
@@ -127,7 +128,7 @@ public abstract class OutputWriter extends PrintWriter {
         }
 
         @Override
-        public void println(String s, Hyperlink link) {
+        public void println(String s, @NullAllowed Hyperlink link) {
             provider.print(io, writer, s, link, null, true);
         }
 

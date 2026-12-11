@@ -22,6 +22,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.SortedSet;
 import java.util.TreeSet;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.project.AuxiliaryConfiguration;
 import org.openide.filesystems.FileObject;
 import org.w3c.dom.DOMException;
@@ -46,6 +47,7 @@ public final class ConfigurationPersistenceUtils {
     
     private ConfigurationPersistenceUtils() {}
     
+    @CheckForNull
     public static String readActiveConfigurationName(AuxiliaryConfiguration config) throws DOMException {
         String active = null;
         Element el = config.getConfigurationFragment(ROOT, NAMESPACE, false);

@@ -50,6 +50,7 @@ import javax.lang.model.element.Name;
 import org.apache.maven.artifact.Artifact;
 import org.apache.maven.model.Dependency;
 import org.apache.maven.project.MavenProject;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.lexer.JavaTokenId;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.SourceUtils;
@@ -365,6 +366,7 @@ public class SearchClassDependencyInRepo implements ErrorRule<Void> {
 
     }
     
+    @CheckForNull
     private Artifact getArtifact(NbMavenProject mavProj, List<NBVersionInfo> nbvis, boolean isTestSource) {
         MavenProject mp = mavProj.getMavenProject();
         List<Artifact> arts = new LinkedList<Artifact>(isTestSource ? mp.getTestArtifacts() : mp.getCompileArtifacts());
@@ -385,6 +387,7 @@ public class SearchClassDependencyInRepo implements ErrorRule<Void> {
     
     //copyed from ImportClass
 
+    @CheckForNull
     private static Token findUnresolvedElementToken(CompilationInfo info, int offset) throws IOException {
         TokenHierarchy<?> th = info.getTokenHierarchy();
         TokenSequence<JavaTokenId> ts = th.tokenSequence(JavaTokenId.language());
@@ -461,6 +464,7 @@ public class SearchClassDependencyInRepo implements ErrorRule<Void> {
 
         }
 
+        @CheckForNull
         @Override
         public ChangeInfo implement() throws Exception {
             ModelUtils.addDependency(mavProj.getProjectDirectory().getFileObject("pom.xml"), nbvi.getGroupId(), nbvi.getArtifactId(),
@@ -487,6 +491,7 @@ public class SearchClassDependencyInRepo implements ErrorRule<Void> {
 
         }
 
+        @CheckForNull
         @Override
         @Messages("LBL_Search_Repo=Search In Maven Repositories ")
         public ChangeInfo implement() throws Exception {
@@ -542,6 +547,7 @@ public class SearchClassDependencyInRepo implements ErrorRule<Void> {
             return LBL_Add_Fix(moduleName);
         }
 
+        @CheckForNull
         @Override
         public ChangeInfo implement() {
             ModuleInfoUtils.addRequires(prj, Arrays.asList(artifact));

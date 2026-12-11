@@ -19,6 +19,7 @@
 package org.netbeans.spi.java.queries;
 
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.queries.SourceForBinaryQuery;
 
 // XXX add a listener to changes in result
@@ -81,6 +82,7 @@ public interface SourceForBinaryQueryImplementation {
      * @param binaryRoot the class path root of Java class files
      * @return a result object encapsulating the answer or null if the binaryRoot is not recognized
      */
+    @CheckForNull
     public SourceForBinaryQuery.Result findSourceRoots(URL binaryRoot);
     
 }

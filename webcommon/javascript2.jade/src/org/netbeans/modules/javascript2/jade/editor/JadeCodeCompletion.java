@@ -31,6 +31,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenHierarchy;
 import org.netbeans.api.lexer.TokenSequence;
@@ -108,16 +110,19 @@ public class JadeCodeCompletion implements CodeCompletionHandler2 {
         return CodeCompletionResult.NONE;
     }
 
+    @CheckForNull
     @Override
     public String document(ParserResult info, ElementHandle element) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public ElementHandle resolveLink(String link, ElementHandle originalHandle) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public String getPrefix(ParserResult info, int caretOffset, boolean upToOffset) {
         String prefix = null;
@@ -170,21 +175,24 @@ public class JadeCodeCompletion implements CodeCompletionHandler2 {
         return QueryType.NONE;
     }
 
+    @CheckForNull
     @Override
-    public String resolveTemplateVariable(String variable, ParserResult info, int caretOffset, String name, Map parameters) {
+    public String resolveTemplateVariable(String variable, ParserResult info, int caretOffset, String name, @NullAllowed Map parameters) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Set<String> getApplicableTemplates(Document doc, int selectionBegin, int selectionEnd) {
         return null;
     }
 
     @Override
-    public ParameterInfo parameters(ParserResult info, int caretOffset, CompletionProposal proposal) {
+    public ParameterInfo parameters(ParserResult info, int caretOffset, @NullAllowed CompletionProposal proposal) {
         return ParameterInfo.NONE;
     }
     
+    @CheckForNull
     @Override
     public Documentation documentElement(ParserResult info, ElementHandle element, Callable<Boolean> cancel) {
         if (element != null) {
@@ -317,6 +325,7 @@ public class JadeCodeCompletion implements CodeCompletionHandler2 {
                 : theString.toLowerCase().startsWith(prefix.toLowerCase());
     }
 
+    @CheckForNull
     private String findTag(JadeCompletionItem.CompletionRequest request) {
         TokenHierarchy<?> th = request.parserResult.getSnapshot().getTokenHierarchy();
         if (th == null) {

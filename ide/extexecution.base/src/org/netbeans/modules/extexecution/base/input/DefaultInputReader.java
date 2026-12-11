@@ -24,6 +24,7 @@ import java.io.IOException;
 import java.io.Reader;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.extexecution.base.input.InputProcessor;
 import org.netbeans.api.extexecution.base.input.InputReader;
 
@@ -55,7 +56,7 @@ public class DefaultInputReader implements InputReader {
     }
 
     @Override
-    public int readInput(InputProcessor inputProcessor) throws IOException {
+    public int readInput(@NullAllowed InputProcessor inputProcessor) throws IOException {
         if (closed) {
             throw new IllegalStateException("Already closed reader");
         }

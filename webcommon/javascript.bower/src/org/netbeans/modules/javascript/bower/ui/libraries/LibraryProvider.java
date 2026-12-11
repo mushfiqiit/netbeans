@@ -30,6 +30,8 @@ import java.util.Set;
 import java.util.WeakHashMap;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.javascript.bower.exec.BowerExecutable;
 import org.openide.util.RequestProcessor;
@@ -58,7 +60,7 @@ public class LibraryProvider {
     /** Request processor used by this class. */
     private static final RequestProcessor RP = new RequestProcessor(LibraryProvider.class.getName(), 3);
     /** Project for which the libraries should be provided. */
-    private final Project project;
+    @NullAllowed private final Project project;
     /** Cache of the search results. It maps the search term to the search result. */
     private final Map<String,WeakReference<Library[]>> searchCache =
             Collections.synchronizedMap(new HashMap<String,WeakReference<Library[]>>());
@@ -73,7 +75,7 @@ public class LibraryProvider {
      * 
      * @param project project for which the libraries should be provided.
      */
-    private LibraryProvider(Project project) {
+    private LibraryProvider(@NullAllowed Project project) {
         this.project = project;
     }
 
@@ -83,7 +85,7 @@ public class LibraryProvider {
      * @param project project for which the library provider should be returned.
      * @return library provider for the given project.
      */
-    public static synchronized LibraryProvider forProject(Project project) {
+    public static synchronized LibraryProvider forProject(@NullAllowed Project project) {
         LibraryProvider provider = providers.get(project);
         if (provider == null) {
             provider = new LibraryProvider(project);
@@ -124,6 +126,7 @@ public class LibraryProvider {
      * 
      * @param searchTerm search term.
      */
+    @CheckForNull
     public Library[] findLibraries(String searchTerm) {
         WeakReference<Library[]> reference = searchCache.get(searchTerm);
         Library[] result = null;
@@ -265,7 +268,7 @@ public class LibraryProvider {
      * @param searchTerm search term.
      * @param libraries libraries matching the search term.
      */
-    void updateCache(String searchTerm, Library[] libraries) {
+    void updateCache(String searchTerm, @NullAllowed Library[] libraries) {
         if (libraries != null) {
             WeakReference<Library[]> reference = new WeakReference<>(libraries);
             searchCache.put(searchTerm, reference);

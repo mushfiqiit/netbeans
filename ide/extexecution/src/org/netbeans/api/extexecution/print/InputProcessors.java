@@ -95,7 +95,7 @@ public final class InputProcessors {
 
         private final OutputWriter out;
 
-        private final LineConvertor convertor;
+        @NullAllowed private final LineConvertor convertor;
 
         private final boolean resetEnabled;
 
@@ -103,7 +103,7 @@ public final class InputProcessors {
 
         private boolean closed;
 
-        public PrintingInputProcessor(OutputWriter out, LineConvertor convertor,
+        public PrintingInputProcessor(OutputWriter out, @NullAllowed LineConvertor convertor,
                 boolean resetEnabled) {
 
             assert out != null;

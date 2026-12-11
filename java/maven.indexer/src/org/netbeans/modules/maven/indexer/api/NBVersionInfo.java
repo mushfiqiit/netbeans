@@ -23,6 +23,7 @@ package org.netbeans.modules.maven.indexer.api;
 
 import org.apache.maven.artifact.versioning.ComparableVersion;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -34,9 +35,9 @@ public final class NBVersionInfo implements Comparable<NBVersionInfo> {
     private final String artifactId;
     private final String version;
     private final ComparableVersion comparableVersion;
-    private final String type;
-    private final String packaging;
-    private final String projectName;
+    @NullAllowed private final String type;
+    @NullAllowed private final String packaging;
+    @NullAllowed private final String projectName;
     private final String classifier;
     private final String projectDescription;
     private final String repoId;
@@ -50,8 +51,8 @@ public final class NBVersionInfo implements Comparable<NBVersionInfo> {
     private boolean javadocExists;
     private boolean signatureExists;
 
-    public NBVersionInfo(String repoId,String groupId, String artifactId, String version,
-            String type, String packaging, String projectName,String desc,String classifier) {
+    public NBVersionInfo(@NullAllowed String repoId,String groupId, String artifactId, String version,
+            @NullAllowed String type, @NullAllowed String packaging, @NullAllowed String projectName,String desc,String classifier) {
         this.repoId = repoId;
         this.groupId = groupId;
         this.artifactId = artifactId;
@@ -113,10 +114,12 @@ public final class NBVersionInfo implements Comparable<NBVersionInfo> {
         return version;
     }
 
+    @CheckForNull
     public String getType() {
         return type;
     }
 
+    @CheckForNull
     public String getPackaging() {
         return packaging;
     }

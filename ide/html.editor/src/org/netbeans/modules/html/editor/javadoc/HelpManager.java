@@ -33,6 +33,8 @@ import java.util.Locale;
 import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.parsers.SAXParser;
 import javax.xml.parsers.SAXParserFactory;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.ErrorManager;
 import org.openide.filesystems.FileUtil;
 import org.openide.modules.InstalledFileLocator;
@@ -44,12 +46,12 @@ import org.xml.sax.SAXException;
  */
 public class HelpManager {
     
-    private static HelpManager manager = null;
+    @NullAllowed private static HelpManager manager = null;
     
-    private Hashtable helpMap;
+    @NullAllowed private Hashtable helpMap;
     private long lastChange;
-    private String helpZipURL;
-    private URL lastURL;
+    @NullAllowed private String helpZipURL;
+    @NullAllowed private URL lastURL;
     
     /**  HelpManager a new instance of HelpManager */
     private HelpManager() {
@@ -156,11 +158,13 @@ public class HelpManager {
         return newURL;
     }
     
+    @CheckForNull
     public String getHelp(String key){
         if (key == null) return null;
         return getHelp(findHelpItem(key));
     }
     
+    @CheckForNull
     public String getHelp(TagHelpItem helpItem){
         URL url = getHelpURL(helpItem);
         if (url == null)
@@ -208,6 +212,7 @@ public class HelpManager {
         }
         return head;
     }*/
+    @CheckForNull
     public String getHelpText(URL url){
         if (url == null )
             return null;
@@ -231,10 +236,12 @@ public class HelpManager {
         }
     }
     
+    @CheckForNull
     public URL getHelpURL(String key){
         return getHelpURL(findHelpItem(key));
     }
     
+    @CheckForNull
     public URL getHelpURLForLink(String link) {
         URL url = null;
         
@@ -251,7 +258,8 @@ public class HelpManager {
         return url;
     }
     
-    public URL getHelpURL(TagHelpItem helpItem){
+    @CheckForNull
+    public URL getHelpURL(@NullAllowed TagHelpItem helpItem){
         URL url = null;
         
         if(helpItem != null){
@@ -268,6 +276,7 @@ public class HelpManager {
     }
     
     
+    @CheckForNull
     public TagHelpItem findHelpItem(String key){
         if (key == null) return null;
         init();
@@ -285,6 +294,7 @@ public class HelpManager {
         return null;
     }
     
+    @CheckForNull
     public String getHelpText(URL url, String anchor) {
         String pattern = "<a name=\"" + anchor + "\"";
         String text = getHelpText(url);
@@ -313,6 +323,7 @@ public class HelpManager {
         return textAfterAnchor == null ? null : "<html><body>" + (prestack < 0 ? "<pre>" : "") + textAfterAnchor.toString();
     }
         
+    @CheckForNull
     public String getAnchorText(URL url) {
         String link = url.toExternalForm();
         if(link.indexOf('#') != -1) return link.substring(link.indexOf('#') + 1);

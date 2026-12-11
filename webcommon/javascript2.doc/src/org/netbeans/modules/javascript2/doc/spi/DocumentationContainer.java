@@ -19,6 +19,7 @@
 package org.netbeans.modules.javascript2.doc.spi;
 
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript2.doc.JsDocumentationResolver;
 import org.netbeans.modules.javascript2.doc.api.JsDocumentationSupport;
 import org.netbeans.modules.javascript2.types.spi.ParserResult;
@@ -29,7 +30,7 @@ import org.netbeans.modules.javascript2.types.spi.ParserResult;
  */
 public final class DocumentationContainer {
 
-    private JsDocumentationHolder holder;
+    @NullAllowed private JsDocumentationHolder holder;
 
     @NonNull
     public JsDocumentationHolder getHolder(ParserResult info) {

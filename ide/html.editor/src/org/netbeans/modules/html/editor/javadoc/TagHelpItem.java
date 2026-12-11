@@ -19,18 +19,22 @@
 
 package org.netbeans.modules.html.editor.javadoc;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  *
  * @author Petr Pisl
  */
 public class TagHelpItem implements HelpItem {
 
-    private String identical;
+    @NullAllowed private String identical;
 
     /**
      * Holds value of property startText.
      */
-    private String startText;
+    @NullAllowed private String startText;
 
     /**
      * Holds value of property startTextOffset.
@@ -40,7 +44,7 @@ public class TagHelpItem implements HelpItem {
     /**
      * Holds value of property endText.
      */
-    private String endText;
+    @NullAllowed private String endText;
 
     /**
      * Holds value of property endTextOffset.
@@ -50,17 +54,17 @@ public class TagHelpItem implements HelpItem {
     /**
      * Holds value of property textBefore.
      */
-    private String textBefore;
+    @NullAllowed private String textBefore;
 
     /**
      * Holds value of property textAfter.
      */
-    private String textAfter;
+    @NullAllowed private String textAfter;
 
     /**
      * Holds value of property file.
      */
-    private String file;
+    @NullAllowed private String file;
 
     /**
      * Holds value of property name.
@@ -96,7 +100,7 @@ public class TagHelpItem implements HelpItem {
     public TagHelpItem(String name, String file, 
                        String startText, int startOffset, 
                        String endText, int endOffset,
-                       String textBefore, String textAfter){
+                       @NullAllowed String textBefore, String textAfter){
         this.name = name;
         this.file = file;
         this.startText = startText;
@@ -119,6 +123,7 @@ public class TagHelpItem implements HelpItem {
      * Getter for property identical.
      * @return Value of property identical.
      */
+    @CheckForNull
     public String getIdentical() {
         return this.identical;
     }
@@ -146,6 +151,7 @@ public class TagHelpItem implements HelpItem {
      * Getter for property endText.
      * @return Value of property endText.
      */
+    @CheckForNull
     public String getEndText() {
 
         return this.endText;
@@ -173,6 +179,7 @@ public class TagHelpItem implements HelpItem {
      * Getter for property textAfter.
      * @return Value of property textAfter.
      */
+    @CheckForNull
     public String getTextAfter() {
 
         return this.textAfter;
@@ -186,6 +193,7 @@ public class TagHelpItem implements HelpItem {
      * Getter for property file.
      * @return Value of property file.
      */
+    @CheckForNull
     public String getFile() {
 
         return this.file;

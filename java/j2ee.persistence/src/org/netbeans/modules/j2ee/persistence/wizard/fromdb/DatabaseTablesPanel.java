@@ -43,6 +43,8 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.db.explorer.ConnectionManager;
 import org.netbeans.api.db.explorer.DatabaseConnection;
 import org.netbeans.api.db.explorer.JDBCDriver;
@@ -89,10 +91,10 @@ public class DatabaseTablesPanel extends javax.swing.JPanel implements AncestorL
 
     private PersistenceGenerator persistenceGen;
 
-    private SchemaElement sourceSchemaElement;
-    private DatabaseConnection dbconn;
-    private FileObject dbschemaFile;
-    private String datasourceName;
+    @NullAllowed private SchemaElement sourceSchemaElement;
+    @NullAllowed private DatabaseConnection dbconn;
+    @NullAllowed private FileObject dbschemaFile;
+    @NullAllowed private String datasourceName;
     private TableClosure tableClosure;
 
     private boolean sourceSchemaUpdateEnabled;
@@ -101,8 +103,8 @@ public class DatabaseTablesPanel extends javax.swing.JPanel implements AncestorL
     private ChangeListener changeListener = null;
     private ServerStatusProvider2 serverStatusProvider;
     private DBSchemaFileList dbschemaFileList;
-    private TableSource tableSource;
-    private FileObject targetFolder;
+    @NullAllowed private TableSource tableSource;
+    @NullAllowed private FileObject targetFolder;
 
     private String[] filterComboTxts = {
         org.openide.util.NbBundle.getMessage(DatabaseTablesPanel.class, "LBL_FILTERCOMBOBOX_ALL"),//NOI18N
@@ -219,7 +221,7 @@ public class DatabaseTablesPanel extends javax.swing.JPanel implements AncestorL
     /**
      * Selects the default table source (cf. issue 74113).
      */
-    private void selectDefaultTableSource(TableSource tableSource, boolean withDatasources, Project project, FileObject targetFolder) {
+    private void selectDefaultTableSource(@NullAllowed TableSource tableSource, boolean withDatasources, Project project, @NullAllowed FileObject targetFolder) {
         if (tableSource == null) {
             // the wizard is invoked for the first time for this project
             // the first schema file found (in this package, if possible)
@@ -454,18 +456,22 @@ public class DatabaseTablesPanel extends javax.swing.JPanel implements AncestorL
         return true;
     }
 
+    @CheckForNull
     public SchemaElement getSourceSchemaElement() {
         return sourceSchemaElement;
     }
 
+    @CheckForNull
     public DatabaseConnection getDatabaseConnection() {
         return dbconn;
     }
 
+    @CheckForNull
     public FileObject getDBSchemaFile() {
         return dbschemaFile;
     }
 
+    @CheckForNull
     public String getDatasourceName() {
         return datasourceName;
     }
@@ -1093,7 +1099,7 @@ public class DatabaseTablesPanel extends javax.swing.JPanel implements AncestorL
 
         private final ChangeSupport changeSupport = new ChangeSupport(this);
 
-        private DatabaseTablesPanel component;
+        @NullAllowed private DatabaseTablesPanel component;
         private boolean componentInitialized;
 
         private WizardDescriptor wizardDescriptor;
@@ -1101,9 +1107,9 @@ public class DatabaseTablesPanel extends javax.swing.JPanel implements AncestorL
 
         boolean waitingForScan;
         
-        private String title;
+        @NullAllowed private String title;
         
-        public WizardPanel(String wizardTitle) {
+        public WizardPanel(@NullAllowed String wizardTitle) {
             title = wizardTitle;
         }
 

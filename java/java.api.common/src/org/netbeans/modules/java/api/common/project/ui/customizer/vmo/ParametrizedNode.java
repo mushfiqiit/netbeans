@@ -19,12 +19,13 @@
 package org.netbeans.modules.java.api.common.project.ui.customizer.vmo;
 
 import org.antlr.runtime.Token;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * @author Rastislav Komara
  */
 public class ParametrizedNode extends JavaVMOption<OptionValue.SimpleString> {
-    private String delimiter;
+    @NullAllowed private String delimiter;
 
     public ParametrizedNode(Token token, int splitIndex) {
         super(token);

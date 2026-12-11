@@ -25,6 +25,7 @@ import java.net.InetAddress;
 import java.net.URL;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.core.HtmlBrowserComponent;
 import org.netbeans.modules.web.browser.api.WebBrowser;
 import org.netbeans.modules.web.browser.api.WebBrowsers;
@@ -144,6 +145,7 @@ public class DeveloperHtmlBrowserComponent extends HtmlBrowserComponent {
         }
 
 
+        @CheckForNull
         private Object readResolve ()
         throws java.io.ObjectStreamException {
             // return singleton instance

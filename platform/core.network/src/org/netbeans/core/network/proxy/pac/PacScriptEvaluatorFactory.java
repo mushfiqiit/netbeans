@@ -13,6 +13,8 @@
  */
 package org.netbeans.core.network.proxy.pac;
 
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * Creates PAC Script evaluator.
  * 
@@ -40,7 +42,7 @@ public interface PacScriptEvaluatorFactory {
      * @return
      * @throws PacParsingException if the source code cannot be parsed
      */
-    public PacScriptEvaluator createPacScriptEvaluator(String pacSource) throws PacParsingException;
+    public PacScriptEvaluator createPacScriptEvaluator(@NullAllowed String pacSource) throws PacParsingException;
     
     /**
      * Gets a no-op PAC evaluator, meaning one which always returns {@code Proxy.NO_PROXY}

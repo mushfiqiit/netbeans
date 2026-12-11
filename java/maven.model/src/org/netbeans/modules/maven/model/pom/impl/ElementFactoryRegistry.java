@@ -26,6 +26,8 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.xml.namespace.QName;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.model.pom.spi.ElementFactory;
 import org.netbeans.modules.xml.xam.dom.AbstractDocumentModel;
 import org.openide.util.Lookup;
@@ -39,7 +41,7 @@ import org.openide.util.lookup.Lookups;
  */
 public class ElementFactoryRegistry {
     
-    private static ElementFactoryRegistry registry = null;
+    @NullAllowed private static ElementFactoryRegistry registry = null;
     private Map<QName, ElementFactory> factories = null;
     
     private ElementFactoryRegistry() {
@@ -83,13 +85,14 @@ public class ElementFactoryRegistry {
         resetQNameCache();
     }
     
+    @CheckForNull
     public ElementFactory get(QName type) {
         return factories.get(type);
     }
     
-    private Set<Class> knownEmbeddedModelTypes = null;
-    private Set<QName> knownQNames = null;
-    private Set<String> knownNames = null;
+    @NullAllowed private Set<Class> knownEmbeddedModelTypes = null;
+    @NullAllowed private Set<QName> knownQNames = null;
+    @NullAllowed private Set<String> knownNames = null;
     
     public void resetQNameCache() {
         knownEmbeddedModelTypes = null;

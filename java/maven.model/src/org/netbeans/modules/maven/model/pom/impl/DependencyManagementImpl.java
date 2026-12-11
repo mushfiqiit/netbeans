@@ -19,6 +19,8 @@
 package org.netbeans.modules.maven.model.pom.impl;
 
 import java.util.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.w3c.dom.Element;
 import org.netbeans.modules.maven.model.pom.*;	
 import org.netbeans.modules.maven.model.pom.POMComponentVisitor;	
@@ -67,8 +69,9 @@ public class DependencyManagementImpl extends POMComponentImpl implements Depend
         remove(dep, getModel().getPOMQNames().DEPENDENCIES.getName(), DependencyImpl.List.class);
     }
 
+    @CheckForNull
     @Override
-    public Dependency findDependencyById(String groupId, String artifactId, String classifier) {
+    public Dependency findDependencyById(String groupId, String artifactId, @NullAllowed String classifier) {
         assert groupId != null;
         assert artifactId != null;
         List<Dependency> deps = getDependencies();

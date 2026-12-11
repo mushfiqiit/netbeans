@@ -29,7 +29,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.spi.java.classpath.ClassPathFactory;
 import org.netbeans.spi.java.classpath.ClassPathImplementation;
@@ -76,6 +78,7 @@ final class ClassPathProviderMerger implements LookupMerger<ClassPathProvider> {
             this.lookup = lookup;
         }
 
+        @CheckForNull
         public ClassPath findClassPath(FileObject file, String type) {
             synchronized (cpCache) {
                 Map<String, ClassPath> cptype = cpCache.get(file);
@@ -111,8 +114,8 @@ final class ClassPathProviderMerger implements LookupMerger<ClassPathProvider> {
     class ProxyClassPathImplementation implements FlaggedClassPathImplementation {
 
         private ProxyFilteringCPI[] classPaths;
-        private List<PathResourceImplementation> resourcesCache;
-        private Set<ClassPath.Flag> flagsCache;
+        @NullAllowed private List<PathResourceImplementation> resourcesCache;
+        @NullAllowed private Set<ClassPath.Flag> flagsCache;
         private ArrayList<PropertyChangeListener> listeners;
         private LookupListener lookupList;
         private PropertyChangeListener flagsListener;
@@ -293,6 +296,7 @@ final class ClassPathProviderMerger implements LookupMerger<ClassPathProvider> {
             return urls.toArray(new URL[0]);
         }
 
+        @CheckForNull
         public ClassPathImplementation getContent() {
             return null;
         }

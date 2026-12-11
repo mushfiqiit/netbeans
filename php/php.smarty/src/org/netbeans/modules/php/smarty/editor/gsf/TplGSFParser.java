@@ -21,6 +21,8 @@ package org.netbeans.modules.php.smarty.editor.gsf;
 import java.util.Collections;
 import java.util.List;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.Error;
 import org.netbeans.modules.csl.spi.ParserResult;
 import org.netbeans.modules.parsing.api.Snapshot;
@@ -37,20 +39,21 @@ import org.netbeans.modules.parsing.spi.SourceModificationEvent;
  */
 public class TplGSFParser extends Parser {
 
-    private Result fakeResult;
+    @NullAllowed private Result fakeResult;
 
     @Override
     public void parse(Snapshot snapshot, Task task, SourceModificationEvent event) throws ParseException {
         fakeResult = new TplFakeParserResult(snapshot);
     }
 
+    @CheckForNull
     @Override
     public Result getResult(Task task) throws ParseException {
         return fakeResult;
     }
 
     @Override
-    public void cancel(CancelReason reason, SourceModificationEvent event) {
+    public void cancel(CancelReason reason, @NullAllowed SourceModificationEvent event) {
         //do nothing
     }
 

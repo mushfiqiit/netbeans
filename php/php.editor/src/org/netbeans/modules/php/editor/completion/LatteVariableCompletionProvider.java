@@ -26,6 +26,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.api.ParserManager;
 import org.netbeans.modules.parsing.api.ResultIterator;
 import org.netbeans.modules.parsing.api.Source;
@@ -205,7 +206,7 @@ public class LatteVariableCompletionProvider implements CompletionProvider {
             return result;
         }
 
-        private static boolean existsTemplateTypeAndDispatcherTypeMatches(TypeScope dispatcherType, List<TypeScope> templateTypes) {
+        private static boolean existsTemplateTypeAndDispatcherTypeMatches(@NullAllowed TypeScope dispatcherType, List<TypeScope> templateTypes) {
             return templateTypes != null && dispatcherType != null && isOfType(dispatcherType, templateTypes);
         }
 

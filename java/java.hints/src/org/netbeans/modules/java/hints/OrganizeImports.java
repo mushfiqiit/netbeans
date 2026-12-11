@@ -51,6 +51,8 @@ import com.sun.source.tree.Tree.Kind;
 import com.sun.source.tree.VariableTree;
 import com.sun.source.util.SourcePositions;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import com.sun.source.util.Trees;
 import com.sun.tools.javac.code.Symbol;
@@ -96,6 +98,7 @@ public class OrganizeImports {
     
     private static final String ERROR_CODE = "compiler.err.expected"; // NOI18N
 
+    @CheckForNull
     @TriggerTreeKind(Kind.COMPILATION_UNIT)
     public static ErrorDescription checkImports(final HintContext context) {
         Source source = context.getInfo().getSnapshot().getSource();
@@ -143,7 +146,7 @@ public class OrganizeImports {
      * @param isBulkMode called from batch processing
      * @throws IllegalStateException 
      */
-    public static void doOrganizeImports(WorkingCopy copy, Set<Element> addImports, boolean isBulkMode) throws IllegalStateException {
+    public static void doOrganizeImports(WorkingCopy copy, @NullAllowed Set<Element> addImports, boolean isBulkMode) throws IllegalStateException {
         CompilationUnitTree cu = copy.getCompilationUnit();
         List<? extends ImportTree> imports = cu.getImports();
         if (imports.isEmpty()) {
@@ -341,6 +344,7 @@ public class OrganizeImports {
                 }
             }
 
+            @CheckForNull
             private Element global(Element element, Set<Element> stars, Set<Element> modules) {
                 for (Symbol sym : ((JCCompilationUnit)cut).namedImportScope.getSymbolsByName((Name)element.getSimpleName())) {
                     if (element == sym || element.asType().getKind() == TypeKind.ERROR && element.getKind() == sym.getKind())

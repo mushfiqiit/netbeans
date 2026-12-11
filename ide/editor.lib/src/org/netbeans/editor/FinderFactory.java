@@ -19,6 +19,7 @@
 
 package org.netbeans.editor;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.editor.lib.WcwdithUtil;
 
 /**
@@ -153,7 +154,7 @@ public class FinderFactory {
         int tabSize;
 
         /** Extended UI to get character widths */
-        EditorUI editorUI;
+        @NullAllowed EditorUI editorUI;
 
         /** Set visual column that this finder will try to reach */
         public void setVisCol(int visCol) {

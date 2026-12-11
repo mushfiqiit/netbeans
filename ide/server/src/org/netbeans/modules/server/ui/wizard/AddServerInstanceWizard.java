@@ -35,6 +35,8 @@ import javax.swing.Action;
 import javax.swing.JComponent;
 import javax.swing.JRadioButton;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.server.ServerInstance;
 import org.netbeans.modules.server.ServerRegistry;
 import org.netbeans.spi.server.ServerWizardProvider;
@@ -70,7 +72,7 @@ public class AddServerInstanceWizard extends WizardDescriptor {
 
     private AddServerInstanceWizardIterator iterator;
 
-    private ServerWizardPanel chooser;
+    @NullAllowed private ServerWizardPanel chooser;
 
     private static final Logger LOGGER = Logger.getLogger(AddServerInstanceWizard.class.getName()); // NOI18N
     
@@ -101,14 +103,17 @@ public class AddServerInstanceWizard extends WizardDescriptor {
         this.iterator = iterator;
     }
     
+    @CheckForNull
     public static ServerInstance showAddServerInstanceWizard() {
         return showAddServerInstanceWizard(ServerRegistry.getInstance());
     }
 
+    @CheckForNull
     public static ServerInstance showAddCloudInstanceWizard() {
         return showAddServerInstanceWizard(ServerRegistry.getCloudInstance());
     }
 
+    @CheckForNull
     private static ServerInstance showAddServerInstanceWizard(ServerRegistry registry) {
         Collection<? extends ServerWizardProvider> providers = Lookups.forPath(
                 registry.getPath()).lookupAll(ServerWizardProvider.class);
@@ -296,7 +301,7 @@ public class AddServerInstanceWizard extends WizardDescriptor {
 
         private final Map<ServerWizardProvider, InstantiatingIterator> iterators = new HashMap<ServerWizardProvider, InstantiatingIterator>();
 
-        private WizardDescriptor.InstantiatingIterator iterator;
+        @NullAllowed private WizardDescriptor.InstantiatingIterator iterator;
 
         private AddServerInstanceWizard wd;
 
@@ -387,6 +392,7 @@ public class AddServerInstanceWizard extends WizardDescriptor {
             }
         }
 
+        @CheckForNull
         private WizardDescriptor.InstantiatingIterator getServerIterator() {
             ServerWizardProvider server = getSelectedWizard();
             if (server == null) {

@@ -36,6 +36,8 @@ import javax.swing.JList;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.navigator.NavigatorDisplayer;
 import org.netbeans.spi.navigator.NavigatorPanel;
 import org.netbeans.spi.navigator.NavigatorPanelWithToolbar;
@@ -59,21 +61,21 @@ import org.openide.windows.WindowManager;
 public final class NavigatorTC extends TopComponent implements NavigatorDisplayer {
     
     /** singleton instance */
-    private static NavigatorTC instance;
+    @NullAllowed private static NavigatorTC instance;
     
     /** Currently active panel in navigator (or null if empty) */
-    private NavigatorPanel selectedPanel;
+    @NullAllowed private NavigatorPanel selectedPanel;
     /** A list of panels currently available (or null if empty) */
     private List<? extends NavigatorPanel> panels;
     /** Controller, controls behaviour and reacts to user actions */
-    private NavigatorController controller;
+    @NullAllowed private NavigatorController controller;
     /** label signalizing no available providers */
     private final JLabel notAvailLbl = new JLabel(
             NbBundle.getMessage(NavigatorTC.class, "MSG_NotAvailable")); //NOI18N
     /** Listener for the panel selector combobox */
     private ActionListener panelSelectionListener;
     /** Testing purposes - component representing selected panel toolbar */
-    private JComponent toolbarComponent;
+    @NullAllowed private JComponent toolbarComponent;
 
     /** Creates new NavigatorTC, singleton */
     private NavigatorTC() {
@@ -335,6 +337,7 @@ public final class NavigatorTC extends TopComponent implements NavigatorDisplaye
     /**
      * For testing
      */
+    @CheckForNull
     JComponent getToolbar() {
         return toolbarComponent;
     }

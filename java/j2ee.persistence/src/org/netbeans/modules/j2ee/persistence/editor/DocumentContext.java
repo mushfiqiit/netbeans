@@ -27,6 +27,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.xml.lexer.XMLTokenId;
 import org.netbeans.modules.xml.text.api.dom.SyntaxElement;
@@ -50,13 +52,13 @@ public class DocumentContext {
     private Token<XMLTokenId> token;
     private int tokenOffset;
     private boolean valid = false;
-    private SyntaxElement docRoot;
-    private String defaultNamespace;
+    @NullAllowed private SyntaxElement docRoot;
+    @NullAllowed private String defaultNamespace;
     private HashMap<String, String> declaredNamespaces = new HashMap<>();
-    private String schemaLocation;
-    private String noNamespaceSchemaLocation;
+    @NullAllowed private String schemaLocation;
+    @NullAllowed private String noNamespaceSchemaLocation;
     private final String VERSION = "version";//NOI18N
-    private String persistenceVersion = null;
+    @NullAllowed private String persistenceVersion = null;
 
     DocumentContext(Document document) {
         this.document = document;
@@ -93,6 +95,7 @@ public class DocumentContext {
         return this.valid;
     }
 
+    @CheckForNull
     public Token<XMLTokenId> getCurrentToken() {
         if (isValid()) {
             return token;
@@ -105,6 +108,7 @@ public class DocumentContext {
         return tokenOffset;
     }
 
+    @CheckForNull
     public String getCurrentTokenImage() {
         if (isValid()) {
             return token.text().toString();
@@ -121,14 +125,17 @@ public class DocumentContext {
         return this.document;
     }
 
+    @CheckForNull
     public String lookupNamespacePrefix(String prefix) {
         return declaredNamespaces.get(prefix);
     }
     
+    @CheckForNull
     public String getVersion() {
         return persistenceVersion;
     }
     
+    @CheckForNull
     public String getNamespacePrefix(String namespace) {
         for(Entry<String, String> entry : declaredNamespaces.entrySet()) {
             if(entry.getValue().equals(namespace)) {
@@ -143,6 +150,7 @@ public class DocumentContext {
         return declaredNamespaces.values();
     }
 
+    @CheckForNull
     public SyntaxElement getDocRoot() {
         return docRoot;
     }
@@ -193,10 +201,12 @@ public class DocumentContext {
         }
     }
     
+    @CheckForNull
     public String getNoNamespaceSchemaLocation() {
         return noNamespaceSchemaLocation;
     }
 
+    @CheckForNull
     public String getSchemaLocation() {
         return schemaLocation;
     }

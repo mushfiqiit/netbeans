@@ -45,6 +45,8 @@ import javax.lang.model.element.ExecutableElement;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.Types;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.support.CancellableTreePathScanner;
 
@@ -57,13 +59,14 @@ public class MethodExitDetector extends CancellableTreePathScanner<Boolean, Stac
     public MethodExitDetector() {}
     
     private CompilationInfo info;
-    private Document doc;
-    private List<int[]> highlights;
+    @NullAllowed private Document doc;
+    @NullAllowed private List<int[]> highlights;
     private boolean doExitPoints;
-    private Collection<TypeMirror> exceptions;
+    @NullAllowed private Collection<TypeMirror> exceptions;
     private Stack<Map<TypeMirror, List<Tree>>> exceptions2HighlightsStack;
     
-    public List<int[]> process(CompilationInfo info, Document document, TreePath methoddeclorblock, Collection<Tree> excs) {
+    @CheckForNull
+    public List<int[]> process(CompilationInfo info, Document document, TreePath methoddeclorblock, @NullAllowed Collection<Tree> excs) {
         this.info = info;
         this.doc  = document;
         this.highlights = new ArrayList<>();
@@ -208,6 +211,7 @@ public class MethodExitDetector extends CancellableTreePathScanner<Boolean, Stac
         exceptions2HighlightsStack.push(result);
     }
     
+    @CheckForNull
     @Override
     public Boolean visitTry(TryTree tree, Stack<Tree> d) {
         exceptions2HighlightsStack.push(null);
@@ -244,6 +248,7 @@ public class MethodExitDetector extends CancellableTreePathScanner<Boolean, Stac
         return Boolean.TRUE;
     }
     
+    @CheckForNull
     @Override
     public Boolean visitCatch(CatchTree tree, Stack<Tree> d) {
         TypeMirror type1 = info.getTrees().getTypeMirror(new TreePath(new TreePath(getCurrentPath(), tree.getParameter()), tree.getParameter().getType()));
@@ -269,6 +274,7 @@ public class MethodExitDetector extends CancellableTreePathScanner<Boolean, Stac
         return scan(tree.getBlock(), d);
     }
     
+    @CheckForNull
     @Override
     public Boolean visitMethodInvocation(MethodInvocationTree tree, Stack<Tree> d) {
         Element el = info.getTrees().getElement(new TreePath(getCurrentPath(), tree.getMethodSelect()));
@@ -297,6 +303,7 @@ public class MethodExitDetector extends CancellableTreePathScanner<Boolean, Stac
         return Boolean.TRUE;
     }
     
+    @CheckForNull
     @Override
     public Boolean visitNewClass(NewClassTree tree, Stack<Tree> d) {
         Element el = info.getTrees().getElement(getCurrentPath());
@@ -310,6 +317,7 @@ public class MethodExitDetector extends CancellableTreePathScanner<Boolean, Stac
         return null;
     }
     
+    @CheckForNull
     @Override
     public Boolean visitMethod(MethodTree node, Stack<Tree> p) {
         scan(node.getModifiers(), p);
@@ -320,6 +328,7 @@ public class MethodExitDetector extends CancellableTreePathScanner<Boolean, Stac
         return scan(node.getBody(), p);
     }
     
+    @CheckForNull
     @Override
     public Boolean visitIf(IfTree node, Stack<Tree> p) {
         scan(node.getCondition(), p);
@@ -332,11 +341,13 @@ public class MethodExitDetector extends CancellableTreePathScanner<Boolean, Stac
         return null;
     }
 
+    @CheckForNull
     @Override
     public Boolean visitClass(ClassTree node, Stack<Tree> p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Boolean visitLambdaExpression(LambdaExpressionTree node, Stack<Tree> p) {
         return null;

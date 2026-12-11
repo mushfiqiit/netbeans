@@ -20,6 +20,7 @@ package org.netbeans.modules.php.editor.verification;
 
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenHierarchy;
 import org.netbeans.api.lexer.TokenSequence;
@@ -122,7 +123,7 @@ public class UnnecessaryClosingDelimiterHint extends HintRule {
         private static final String CLOSING_TAG = "?>"; //NOI18N
         private final int closeTagOffset;
         private final boolean startsWithOpenTagWithEcho;
-        private Token<PHPTokenId> inlineHtmlTag;
+        @NullAllowed private Token<PHPTokenId> inlineHtmlTag;
 
         private CloseTagWrapperImpl(int closeTagOffset, boolean startsWithOpenTagWithEcho) {
             this.closeTagOffset = closeTagOffset;

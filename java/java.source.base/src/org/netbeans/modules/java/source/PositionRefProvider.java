@@ -23,6 +23,7 @@ import java.io.IOException;
 
 import javax.swing.text.Position;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.filesystems.FileObject;
 import org.openide.util.Lookup;
 
@@ -40,6 +41,7 @@ public abstract class PositionRefProvider {
     }
     
     public interface Factory {
+        @CheckForNull
         PositionRefProvider create(FileObject fo) throws IOException;
     }
 }

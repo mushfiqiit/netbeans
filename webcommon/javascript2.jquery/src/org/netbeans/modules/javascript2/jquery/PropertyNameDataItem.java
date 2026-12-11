@@ -18,6 +18,10 @@
  */
 package org.netbeans.modules.javascript2.jquery;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  *
  * @author Petr Pisl
@@ -25,11 +29,11 @@ package org.netbeans.modules.javascript2.jquery;
 public class PropertyNameDataItem {
     
     private final String name;
-    private final String type;
-    private final String documentation;
-    private final String template;
+    @NullAllowed private final String type;
+    @NullAllowed private final String documentation;
+    @NullAllowed private final String template;
 
-    public PropertyNameDataItem(String name, String type, String documentation, String template) {
+    public PropertyNameDataItem(String name, @NullAllowed String type, @NullAllowed String documentation, @NullAllowed String template) {
         this.name = name;
         this.type = type;
         this.documentation = documentation;
@@ -40,14 +44,17 @@ public class PropertyNameDataItem {
         return name;
     }
 
+    @CheckForNull
     public String getType() {
         return type;
     }
 
+    @CheckForNull
     public String getDocumentation() {
         return documentation;
     }
 
+    @CheckForNull
     public String getTemplate() {
         return template;
     }

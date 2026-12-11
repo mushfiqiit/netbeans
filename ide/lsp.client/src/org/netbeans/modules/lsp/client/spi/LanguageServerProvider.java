@@ -85,14 +85,14 @@ public interface LanguageServerProvider {
             return new LanguageServerDescription(null, null, null, server, Lookup.EMPTY);
         }
 
-        private final InputStream in;
+        @NullAllowed private final InputStream in;
         private final OutputStream out;
-        private final Process process;
-        private final LanguageServer server;
+        @NullAllowed private final Process process;
+        @NullAllowed private final LanguageServer server;
         private final Lookup lookup;
-        private LSPBindings bindings;
+        @NullAllowed private LSPBindings bindings;
 
-        private LanguageServerDescription(InputStream in, OutputStream out, Process process, LanguageServer server, Lookup lookup) {
+        private LanguageServerDescription(@NullAllowed InputStream in, OutputStream out, @NullAllowed Process process, @NullAllowed LanguageServer server, Lookup lookup) {
             this.in = in;
             this.out = out;
             this.process = process;
@@ -102,6 +102,7 @@ public interface LanguageServerProvider {
 
         static {
             LanguageServerProviderAccessor.setINSTANCE(new LanguageServerProviderAccessor() {
+                @CheckForNull
                 @Override
                 public InputStream getInputStream(LanguageServerDescription desc) {
                     return desc.in;
@@ -112,16 +113,19 @@ public interface LanguageServerProvider {
                     return desc.out;
                 }
 
+                @CheckForNull
                 @Override
                 public Process getProcess(LanguageServerDescription desc) {
                     return desc.process;
                 }
 
+                @CheckForNull
                 @Override
                 public LanguageServer getServer(LanguageServerDescription desc) {
                     return desc.server;
                 }
 
+                @CheckForNull
                 @Override
                 public LSPBindings getBindings(LanguageServerDescription desc) {
                     return desc.bindings;

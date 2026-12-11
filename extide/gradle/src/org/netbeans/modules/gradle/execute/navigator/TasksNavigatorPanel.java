@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.gradle.execute.navigator;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.GradleDataObject;
 import java.util.Collection;
 import javax.swing.JComponent;
@@ -40,9 +42,9 @@ import org.openide.util.NbBundle;
 })
 public class TasksNavigatorPanel implements NavigatorPanel {
 
-    private TasksPanel component;
+    @NullAllowed private TasksPanel component;
 
-    protected Lookup.Result<DataObject> selection;
+    @NullAllowed protected Lookup.Result<DataObject> selection;
 
     protected final LookupListener selectionListener = new LookupListener() {
         @Override
@@ -93,6 +95,7 @@ public class TasksNavigatorPanel implements NavigatorPanel {
         getNavigatorUI().release();
     }
 
+    @CheckForNull
     @Override
     public Lookup getLookup() {
         return null;

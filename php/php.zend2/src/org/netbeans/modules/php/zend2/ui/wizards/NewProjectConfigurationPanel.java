@@ -30,6 +30,7 @@ import javax.swing.JPanel;
 import javax.swing.LayoutStyle.ComponentPlacement;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.options.OptionsDisplayer;
 import org.netbeans.modules.php.api.validation.ValidationResult;
 import org.netbeans.modules.php.zend2.options.Zend2Options;
@@ -76,6 +77,7 @@ public class NewProjectConfigurationPanel extends JPanel implements ChangeListen
         changeSupport.removeChangeListener(listener);
     }
 
+    @CheckForNull
     public String getErrorMessage() {
         ValidationResult validationResult = new OptionsValidator()
                 .validate(Zend2Options.getInstance().getSkeleton())
@@ -86,6 +88,7 @@ public class NewProjectConfigurationPanel extends JPanel implements ChangeListen
         return null;
     }
 
+    @CheckForNull
     public String getWarningMessage() {
         ValidationResult validationResult = new OptionsValidator()
                 .validate(Zend2Options.getInstance().getSkeleton())

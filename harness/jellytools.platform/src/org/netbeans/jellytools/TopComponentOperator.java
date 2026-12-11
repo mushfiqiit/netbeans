@@ -25,6 +25,8 @@ import java.awt.Rectangle;
 import java.io.IOException;
 import javax.swing.JComponent;
 import org.netbeans.api.actions.Savable;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.jemmy.QueueTool;
 import org.netbeans.jemmy.TestOut;
 import org.netbeans.jellytools.actions.AttachWindowAction;
@@ -106,7 +108,7 @@ public class TopComponentOperator extends JComponentOperator {
      * @param topComponentName name of TopComponent (it used to be label of tab)
      * @param index index of TopComponent to be find
      */
-    public TopComponentOperator(ContainerOperator contOper, String topComponentName, int index) {
+    public TopComponentOperator(ContainerOperator contOper, @NullAllowed String topComponentName, int index) {
         super(waitTopComponent(contOper, topComponentName, index, null));
         copyEnvironment(contOper);
         makeComponentVisible();
@@ -143,7 +145,7 @@ public class TopComponentOperator extends JComponentOperator {
      * @param topComponentName name of TopComponent (it used to be label of tab)
      * @param index index of TopComponent to be find
      */
-    public TopComponentOperator(String topComponentName, int index) {
+    public TopComponentOperator(@NullAllowed String topComponentName, int index) {
         this(waitTopComponent(topComponentName, index));
 
     }
@@ -152,7 +154,7 @@ public class TopComponentOperator extends JComponentOperator {
      * It is activated by default.
      * @param topComponentName name of TopComponent (it used to be label of tab)
      */
-    public TopComponentOperator(String topComponentName) {
+    public TopComponentOperator(@NullAllowed String topComponentName) {
         this(topComponentName, 0);
     }
 
@@ -381,7 +383,7 @@ public class TopComponentOperator extends JComponentOperator {
      * @param subchooser ComponentChooser to determine exact TopComponent
      * @return TopComponent instance or null if noone matching criteria was found
      */
-    protected static JComponent findTopComponent(final ContainerOperator cont, final String name, final int index, final ComponentChooser subchooser) {
+    protected static JComponent findTopComponent(@NullAllowed final ContainerOperator cont, final String name, final int index, @NullAllowed final ComponentChooser subchooser) {
         // run in dispatch thread
         return (JComponent) new QueueTool().invokeSmoothly(new QueueTool.QueueAction("findTopComponent") {    // NOI18N
 
@@ -437,7 +439,8 @@ public class TopComponentOperator extends JComponentOperator {
      * @param subchooser ComponentChooser to check if matches
      * @return given TopComponent or appropriate sub component
      */
-    private static JComponent checkSubchooser(TopComponent c, ComponentChooser subchooser) {
+    @CheckForNull
+    private static JComponent checkSubchooser(TopComponent c, @NullAllowed ComponentChooser subchooser) {
         if (subchooser == null) {
             return c;
         } else {
@@ -482,7 +485,7 @@ public class TopComponentOperator extends JComponentOperator {
         return false;
     }
 
-    private static boolean isUnder(ContainerOperator cont, Component c) {
+    private static boolean isUnder(@NullAllowed ContainerOperator cont, Component c) {
         if (cont == null) {
             return true;
         }
@@ -501,7 +504,7 @@ public class TopComponentOperator extends JComponentOperator {
      * @return TopComponent instance or throws JemmyException if not found
      * @see #findTopComponent
      */
-    protected static JComponent waitTopComponent(final String name, final int index) {
+    protected static JComponent waitTopComponent(@NullAllowed final String name, final int index) {
         return waitTopComponent(null, name, index, null);
     }
 
@@ -515,7 +518,7 @@ public class TopComponentOperator extends JComponentOperator {
      * @return TopComponent instance or throws JemmyException if not found
      * @see #findTopComponent
      */
-    protected static JComponent waitTopComponent(final ContainerOperator cont, final String name, final int index, final ComponentChooser subchooser) {
+    protected static JComponent waitTopComponent(@NullAllowed final ContainerOperator cont, @NullAllowed final String name, final int index, @NullAllowed final ComponentChooser subchooser) {
         try {
             Waiter waiter = new Waiter(new Waitable() {
 

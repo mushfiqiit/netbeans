@@ -38,6 +38,7 @@ import java.util.logging.Logger;
 import javax.tools.FileObject;
 import javax.tools.JavaFileManager;
 import javax.tools.JavaFileObject;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
@@ -57,8 +58,8 @@ public class CachingFileManager implements JavaFileManager, PropertyChangeListen
 
     private final CachingArchiveProvider provider;
     private final boolean cacheFile;
-    private final JavaFileFilterImplementation filter;
-    private final Source sourceLevel;
+    @NullAllowed private final JavaFileFilterImplementation filter;
+    @NullAllowed private final Source sourceLevel;
     private final boolean ignoreExcludes;
     private final ClassPath cp;
     private final boolean allowOutput;
@@ -115,17 +116,20 @@ public class CachingFileManager implements JavaFileManager, PropertyChangeListen
         return listImpl(l, this.cp.entries(), packageName, kinds, recursive);
     }
 
+    @CheckForNull
     @Override
     public javax.tools.FileObject getFileForInput( Location l, String pkgName, String relativeName ) {
         return getFileForInputImpl(this.cp.entries(), pkgName, relativeName);
     }
 
+    @CheckForNull
     @Override
     public JavaFileObject getJavaFileForInput (Location l, String className, JavaFileObject.Kind kind) {
         return getJavaFileForInputImpl(this.cp.entries(), className, kind);
     }
 
 
+    @CheckForNull
     @Override
     public javax.tools.FileObject getFileForOutput( Location l, String pkgName, String relativeName, javax.tools.FileObject sibling ) 
         throws IOException, UnsupportedOperationException, IllegalArgumentException {
@@ -172,6 +176,7 @@ public class CachingFileManager implements JavaFileManager, PropertyChangeListen
         return true;
     }
     
+    @CheckForNull
     @Override
     public ClassLoader getClassLoader (final Location l) {
         return null;
@@ -216,11 +221,13 @@ public class CachingFileManager implements JavaFileManager, PropertyChangeListen
         return Collections.emptyList();
     }
 
+    @CheckForNull
     @Override
     public Location getLocationForModule(Location location, String moduleName) throws IOException {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Location getLocationForModule(Location location, JavaFileObject fo) throws IOException {
         return null;
@@ -296,6 +303,7 @@ public class CachingFileManager implements JavaFileManager, PropertyChangeListen
         return Iterators.chained(idxs);
     }
 
+    @CheckForNull
     protected final JavaFileObject getJavaFileForInputImpl(
             final Collection<? extends ClassPath.Entry> roots,
             final String className,
@@ -342,6 +350,7 @@ public class CachingFileManager implements JavaFileManager, PropertyChangeListen
         return null;
     }
 
+    @CheckForNull
     protected final javax.tools.JavaFileObject getFileForInputImpl(
             final Collection<? extends ClassPath.Entry> roots,
             final String pkgName,

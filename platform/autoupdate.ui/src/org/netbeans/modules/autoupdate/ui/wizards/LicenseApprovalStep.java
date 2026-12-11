@@ -30,6 +30,7 @@ import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.OperationException;
 import org.netbeans.modules.autoupdate.ui.Utilities;
 import org.netbeans.modules.autoupdate.ui.actions.AutoupdateCheckScheduler;
@@ -48,11 +49,11 @@ class LicenseApprovalStep implements WizardDescriptor.FinishablePanel<WizardDesc
     private PanelBodyContainer component;
     private InstallUnitWizardModel model = null;
     private boolean isApproved = false;
-    private WizardDescriptor wd;
+    @NullAllowed private WizardDescriptor wd;
     private final List<ChangeListener> listeners = new ArrayList<ChangeListener> ();
     private static final String HEAD = "LicenseApprovalPanel_Header_Head";
     private static final String CONTENT = "LicenseApprovalPanel_Header_Content";
-    private RequestProcessor.Task lazyLoadingTask = null;
+    @NullAllowed private RequestProcessor.Task lazyLoadingTask = null;
     
     /** Creates a new instance of OperationDescriptionStep */
     public LicenseApprovalStep (InstallUnitWizardModel model) {

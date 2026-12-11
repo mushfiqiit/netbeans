@@ -52,6 +52,7 @@ import javax.swing.event.CellEditorListener;
 import javax.swing.event.ChangeEvent;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.api.project.FileOwnerQuery;
@@ -114,7 +115,7 @@ public final class SourceRootsUi {
                                              JButton removeButton,
                                              JButton upButton,
                                              JButton downButton,
-                                             CellEditor rootsListEditor,
+                                             @NullAllowed CellEditor rootsListEditor,
                                              boolean emptyTableIsValid) {
         
         EditMediator em = new EditMediator( master,
@@ -210,7 +211,7 @@ public final class SourceRootsUi {
         private final SourceRoots sourceRoots;
         private final Set<File> ownedFolders;
         private DefaultTableModel rootsModel;
-        private EditMediator relatedEditMediator;
+        @NullAllowed private EditMediator relatedEditMediator;
         
         private boolean emptyTableIsValid;
         
@@ -293,7 +294,7 @@ public final class SourceRootsUi {
         
         /** Handles changes in the selection
          */        
-        public void valueChanged( ListSelectionEvent e ) {
+        public void valueChanged( @NullAllowed ListSelectionEvent e ) {
             
             int[] si = rootsList.getSelectedRows();
             

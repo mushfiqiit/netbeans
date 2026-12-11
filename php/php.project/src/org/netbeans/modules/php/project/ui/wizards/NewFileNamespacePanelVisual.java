@@ -35,6 +35,8 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.LayoutStyle;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.StringUtils;
 import org.openide.awt.Mnemonics;
 import org.openide.util.ChangeSupport;
@@ -120,6 +122,7 @@ public class NewFileNamespacePanelVisual extends JPanel {
         changeSupport.removeChangeListener(listener);
     }
 
+    @CheckForNull
     @NbBundle.Messages("NewFileNamespacePanelVisual.error.namespace.invalid=Namespace is not valid.")
     public static String validateNamespace(String namespace) {
         assert namespace != null;
@@ -186,7 +189,7 @@ public class NewFileNamespacePanelVisual extends JPanel {
 
         private final List<String> namespaces = new CopyOnWriteArrayList<>();
 
-        private volatile String selectedNamespace = null;
+        @NullAllowed private volatile String selectedNamespace = null;
 
 
         @Override
@@ -205,6 +208,7 @@ public class NewFileNamespacePanelVisual extends JPanel {
             fireContentsChanged();
         }
 
+        @CheckForNull
         @Override
         public String getSelectedItem() {
             return selectedNamespace;

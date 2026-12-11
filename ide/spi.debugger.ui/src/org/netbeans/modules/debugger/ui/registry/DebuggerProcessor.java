@@ -34,6 +34,7 @@ import javax.lang.model.type.DeclaredType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.ElementFilter;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.debugger.ContextProvider;
 
 import org.netbeans.spi.debugger.ui.AttachType;
@@ -153,7 +154,7 @@ public class DebuggerProcessor extends LayerGeneratingProcessor {
           write();
     }
 
-    private void handleProviderRegistrationDisplayName(Element e, Class providerClass, String displayName, String path, int position) throws IllegalArgumentException, LayerGenerationException {
+    private void handleProviderRegistrationDisplayName(Element e, Class providerClass, String displayName, @NullAllowed String path, int position) throws IllegalArgumentException, LayerGenerationException {
         String className = instantiableClassOrMethod(e);
         if (!isClassOf(e, providerClass)) {
             throw new IllegalArgumentException("Annotated element "+e+" is not an instance of " + providerClass);

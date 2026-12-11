@@ -23,6 +23,7 @@ import com.sun.source.util.TreePath;
 import java.text.MessageFormat;
 import java.util.Map;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.java.hints.Hint;
 import org.netbeans.spi.java.hints.TriggerPattern;
 import org.netbeans.spi.java.hints.TriggerPatterns;
@@ -40,6 +41,7 @@ import org.openide.util.NbBundle;
 @Hint(displayName = "#DN_org.netbeans.modules.java.hints.IncompatibleMask", description = "#DESC_org.netbeans.modules.java.hints.IncompatibleMask", category="bitwise_operations", suppressWarnings="IncompatibleBitwiseMaskOperation", options=Options.QUERY)
 public class IncompatibleMask {
 
+    @CheckForNull
     @TriggerPatterns ({
         @TriggerPattern (value="($a & $b) == $c"),
         @TriggerPattern (value="$c == ($a & $b)")
@@ -72,6 +74,7 @@ public class IncompatibleMask {
         return null;
     }
 
+    @CheckForNull
     @TriggerPatterns ({
         @TriggerPattern (value="($a | $b) == $c"),
         @TriggerPattern (value="$c == ($a | $b)")
@@ -104,6 +107,7 @@ public class IncompatibleMask {
         return null;
     }
 
+    @CheckForNull
     static Long getConstant (
         TreePath                tp,
         HintContext             ctx

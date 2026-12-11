@@ -20,6 +20,7 @@
 package org.netbeans.modules.java.graph;
 
 import java.util.Stack;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -28,15 +29,15 @@ import java.util.Stack;
 class SearchVisitor implements GraphNodeVisitor {
     private final DependencyGraphScene scene;
     private final Stack<GraphNodeImplementation> path;
-    private GraphNodeImplementation root;
-    private String searchTerm;
+    @NullAllowed private GraphNodeImplementation root;
+    @NullAllowed private String searchTerm;
 
     SearchVisitor(DependencyGraphScene scene) {
         this.scene = scene;
         path = new Stack<>();
     }
 
-    public void setSearchString(String search) {
+    public void setSearchString(@NullAllowed String search) {
         searchTerm = search;
     }
 

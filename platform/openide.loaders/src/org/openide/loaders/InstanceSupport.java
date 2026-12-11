@@ -22,6 +22,8 @@ package org.openide.loaders;
 
 import java.io.*;
 import java.lang.reflect.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.cookies.InstanceCookie;
 import org.openide.filesystems.FileObject;
 import org.openide.util.*;
@@ -35,13 +37,13 @@ public class InstanceSupport extends Object implements InstanceCookie.Of {
     private final MultiDataObject.Entry entry;
 
     /** throw exception during loading of the class */
-    private Throwable clazzException;
+    @NullAllowed private Throwable clazzException;
 
     /** the class of the instance */
-    private Class<?> clazz;
+    @NullAllowed private Class<?> clazz;
 
     /** the class is bean */
-    private Boolean bean;
+    @NullAllowed private Boolean bean;
 
     /** New support for given entry. The file is taken from the
     * entry and is updated if the entry moves or renames itself.
@@ -95,7 +97,7 @@ public class InstanceSupport extends Object implements InstanceCookie.Of {
         return instanceClass(null);
     }
     
-    final Class<?> instanceClass(ClassLoader cl)
+    final Class<?> instanceClass(@NullAllowed ClassLoader cl)
     throws java.io.IOException, ClassNotFoundException {
         if (clazzException != null) {
             if (clazzException instanceof IOException ioe)
@@ -338,6 +340,7 @@ public class InstanceSupport extends Object implements InstanceCookie.Of {
      *
      * @deprecated use org.openide.util.HelpCtx.findHelp (Object)
     */
+    @CheckForNull
     @Deprecated
     public static HelpCtx findHelp (InstanceCookie instance) {
         try {
@@ -417,7 +420,7 @@ public class InstanceSupport extends Object implements InstanceCookie.Of {
     }
     
     /** the variable for access to SharedClassObject$WriteReplace */
-    private static Class<?> writeRepl;
+    @NullAllowed private static Class<?> writeRepl;
     static {
         try {
             writeRepl = Class.forName ("org.openide.util.SharedClassObject$WriteReplace"); // NOI18N
@@ -431,7 +434,7 @@ public class InstanceSupport extends Object implements InstanceCookie.Of {
     * @return the class for the name
     * @exception ClassNotFoundException if the class cannot be found
     */
-    private Class<?> findClass(String name, ClassLoader customLoader) throws ClassNotFoundException {
+    private Class<?> findClass(String name, @NullAllowed ClassLoader customLoader) throws ClassNotFoundException {
         ClassLoader loader = null;
         try {
             Class<?> c;

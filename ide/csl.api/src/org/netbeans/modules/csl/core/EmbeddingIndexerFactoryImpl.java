@@ -22,6 +22,8 @@ package org.netbeans.modules.csl.core;
 import java.io.IOException;
 import java.net.URL;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.api.Snapshot;
 import org.netbeans.modules.parsing.spi.Parser.Result;
 import org.netbeans.modules.parsing.spi.indexing.Context;
@@ -53,6 +55,7 @@ public final class EmbeddingIndexerFactoryImpl extends EmbeddingIndexerFactory {
         getFactory().scanFinished(context);
     }
     
+    @CheckForNull
     @Override
     public EmbeddingIndexer createIndexer(Indexable indexable, Snapshot snapshot) {
         return getFactory().createIndexer(indexable, snapshot);
@@ -149,7 +152,7 @@ public final class EmbeddingIndexerFactoryImpl extends EmbeddingIndexerFactory {
     };
 
     private final String mimeType;
-    private EmbeddingIndexerFactory realFactory;
+    @NullAllowed private EmbeddingIndexerFactory realFactory;
 
     private EmbeddingIndexerFactoryImpl(String mimeType) {
         this.mimeType = mimeType;

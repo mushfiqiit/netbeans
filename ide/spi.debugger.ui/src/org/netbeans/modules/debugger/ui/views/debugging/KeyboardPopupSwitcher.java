@@ -42,6 +42,7 @@ import javax.swing.JDialog;
 import javax.swing.KeyStroke;
 import javax.swing.SwingUtilities;
 import javax.swing.Timer;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.awt.StatusDisplayer;
 import org.openide.util.Utilities;
 import org.openide.windows.WindowManager;
@@ -75,10 +76,10 @@ public final class KeyboardPopupSwitcher implements WindowFocusListener {
      * Invoke popup after a specified time. Can be interrupter if an user
      * releases <code>triggerKey</code> key in that time.
      */
-    private static Timer invokerTimer;
+    @NullAllowed private static Timer invokerTimer;
 
     // [TODO]
-    private static AWTListener awtListener;
+    @NullAllowed private static AWTListener awtListener;
     
     /**
      * Safely indicating whether a <code>invokerTimer</code> is running or not.

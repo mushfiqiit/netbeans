@@ -47,6 +47,7 @@ import com.sun.source.tree.Tree;
 import com.sun.source.tree.TypeParameterTree;
 import com.sun.source.tree.VariableTree;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.GeneratorUtilities;
 import org.netbeans.api.java.source.JavaSource.Phase;
 import org.netbeans.api.java.source.TreeMaker;
@@ -432,7 +433,7 @@ public class FmtCodeGeneration extends javax.swing.JPanel implements Runnable, L
         insertionPointComboBox.setSelectedItem(toSelect);
     }
     
-    private ComboBoxModel ipModel;
+    @NullAllowed private ComboBoxModel ipModel;
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JCheckBox addOverrideAnnortationCheckBox;
@@ -560,7 +561,7 @@ public class FmtCodeGeneration extends javax.swing.JPanel implements Runnable, L
 
         private static class Visibility {
             
-            private String kind;
+            @NullAllowed private String kind;
 
             @Override
             public String toString() {

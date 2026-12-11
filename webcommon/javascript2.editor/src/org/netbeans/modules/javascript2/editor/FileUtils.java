@@ -29,6 +29,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.csl.api.CompletionProposal;
@@ -49,6 +50,7 @@ public class FileUtils {
 
     private static final Logger LOG = Logger.getLogger(FileUtils.class.getName());
 
+    @CheckForNull
     public static FileObject findFileObject(final FileObject fromFO, final String path, boolean filesOnly) {
         FileObject parent = fromFO.getParent();
         FileObject targetFO;

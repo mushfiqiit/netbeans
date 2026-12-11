@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.java.source.parsing;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ClasspathInfo;
 import org.netbeans.modules.parsing.api.UserTask;
 
@@ -30,7 +31,7 @@ public abstract class ClasspathInfoTask extends UserTask implements ClasspathInf
     
     private final ClasspathInfo cpInfo;
     
-    protected ClasspathInfoTask (final ClasspathInfo cpInfo) {
+    protected ClasspathInfoTask (@NullAllowed final ClasspathInfo cpInfo) {
         this.cpInfo = cpInfo;
     }
 

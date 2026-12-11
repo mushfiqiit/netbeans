@@ -27,6 +27,8 @@ import javax.swing.event.ChangeListener;
 import javax.swing.text.Document;
 import javax.swing.undo.CannotRedoException;
 import javax.swing.undo.CannotUndoException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.AtomicLockDocument;
 import org.netbeans.api.editor.document.AtomicLockEvent;
 import org.netbeans.api.editor.document.AtomicLockListener;
@@ -64,9 +66,9 @@ public final class UndoManager {
     private boolean wasRedo = false;
     private boolean transactionStart;
     private IdentityHashMap<LinkedList, String> descriptionMap;
-    private String description;
-    private ProgressListener progress;
-    private static UndoManager instance;
+    @NullAllowed private String description;
+    @NullAllowed private ProgressListener progress;
+    @NullAllowed private static UndoManager instance;
     
     public boolean autoConfirm = false;
     
@@ -130,7 +132,7 @@ public final class UndoManager {
      * Getter for undo description.
      * @return
      */
-    public String getUndoDescription(RefactoringSession refactoringSession) {
+    public String getUndoDescription(@NullAllowed RefactoringSession refactoringSession) {
         if(refactoringSession == null) {
             refactoringSession = getLastUndo();
         }
@@ -146,7 +148,7 @@ public final class UndoManager {
      * Getter for Redo description.
      * @return
      */
-    public String getRedoDescription(RefactoringSession refactoringSession) {
+    public String getRedoDescription(@NullAllowed RefactoringSession refactoringSession) {
         if(refactoringSession == null) {
             refactoringSession = getLastUndo();
         }
@@ -168,7 +170,7 @@ public final class UndoManager {
     /**
      * called to mark end of transaction
      */
-    public void transactionEnded(boolean fail, RefactoringSession session) {
+    public void transactionEnded(boolean fail, @NullAllowed RefactoringSession session) {
         description = null;
         if (fail && !undoList.isEmpty()) {
             //XXX todo 
@@ -194,7 +196,7 @@ public final class UndoManager {
      * @param session refactoring session
      * @param doc reference document.
      */
-    void undo(RefactoringSession session, Document doc) {
+    void undo(@NullAllowed RefactoringSession session, Document doc) {
         if (!DocumentUtilities.isWriteLocked(doc)) {
             undo(session);
         } else {
@@ -231,7 +233,7 @@ public final class UndoManager {
     /**
      * undo last transaction
      */
-    public void undo(RefactoringSession refactoringSession) {
+    public void undo(@NullAllowed RefactoringSession refactoringSession) {
         if(refactoringSession == null) {
             refactoringSession = getLastUndo();
         }
@@ -305,7 +307,7 @@ public final class UndoManager {
     /**
      * redo last undo
      */
-    public void redo(RefactoringSession refactoringSession) {
+    public void redo(@NullAllowed RefactoringSession refactoringSession) {
         //System.out.println("************* Starting REDO");
         if(refactoringSession == null) {
             refactoringSession = getLastRedo();
@@ -388,7 +390,7 @@ public final class UndoManager {
     /**
      * add new item to undo/redo list
      */
-    private void addItem(UndoItem item, RefactoringSession session) {
+    private void addItem(UndoItem item, @NullAllowed RefactoringSession session) {
         if (wasUndo) {
             LinkedList<UndoItem> redo = redoList.get(session);
             redo.addFirst(item);
@@ -406,7 +408,7 @@ public final class UndoManager {
         }
     }
 
-    public boolean isUndoAvailable(RefactoringSession session) {
+    public boolean isUndoAvailable(@NullAllowed RefactoringSession session) {
         return undoList.containsKey(session);
     }
 
@@ -463,6 +465,7 @@ public final class UndoManager {
         progress.stop(new ProgressEvent(this, ProgressEvent.STOP));
     }
 
+    @CheckForNull
     private RefactoringSession getLastUndo() {
         RefactoringSession session = null;
         if(!undoList.isEmpty()) {
@@ -474,6 +477,7 @@ public final class UndoManager {
         return session;
     }
 
+    @CheckForNull
     private RefactoringSession getLastRedo() {
         RefactoringSession session = null;
         if(!redoList.isEmpty()) {

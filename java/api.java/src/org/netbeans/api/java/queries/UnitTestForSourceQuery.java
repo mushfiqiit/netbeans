@@ -20,6 +20,7 @@
 package org.netbeans.api.java.queries;
 
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.java.queries.MultipleRootsUnitTestForSourceQueryImplementation;
 import org.openide.filesystems.FileObject;
 import org.openide.util.Lookup;
@@ -53,6 +54,7 @@ public class UnitTestForSourceQuery {
      *     when the mapping from source to unit test is not known.
      * @deprecated Use {@link #findUnitTests} instead.
      */
+    @CheckForNull
     @Deprecated
     public static URL findUnitTest(FileObject source) {
         URL[] result = findUnitTests (source);
@@ -97,6 +99,7 @@ public class UnitTestForSourceQuery {
      *     when the mapping from unit test to source is not known.
      * @deprecated Use {@link #findSources} instead.
      */
+    @CheckForNull
     @Deprecated
     public static URL findSource(FileObject unitTest) {
         URL[] result =  findSources (unitTest);

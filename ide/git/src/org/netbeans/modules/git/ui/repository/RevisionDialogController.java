@@ -43,6 +43,7 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.git.GitBranch;
 import org.netbeans.modules.git.Git;
 import org.netbeans.modules.git.client.GitProgressSupport;
@@ -65,11 +66,11 @@ public class RevisionDialogController implements ActionListener, DocumentListene
     private boolean internally;
     private final File[] roots;
     private String revisionString;
-    private String mergingInto;
-    private Revision revisionInfo;
+    @NullAllowed private String mergingInto;
+    @NullAllowed private Revision revisionInfo;
     private DefaultListModel<Object> branchModel;
 
-    public RevisionDialogController (File repository, File[] roots, String initialRevision) {
+    public RevisionDialogController (File repository, File[] roots, @NullAllowed String initialRevision) {
         this(repository, roots);
         panel.revisionField.setText(initialRevision);
         panel.revisionField.setCaretPosition(panel.revisionField.getText().length());
@@ -84,7 +85,7 @@ public class RevisionDialogController implements ActionListener, DocumentListene
      * @param branches if this is an empty map, branches will be loaded in background
      * @param defaultBranchName branch you want to select by default or <code>null</code> to preselect the current branch
      */
-    public RevisionDialogController (File repository, File[] roots, Map<String, GitBranch> branches, String defaultBranchName) {
+    public RevisionDialogController (File repository, File[] roots, Map<String, GitBranch> branches, @NullAllowed String defaultBranchName) {
         this(repository, roots);
         hideFields(new JComponent[] { panel.lblRevision, panel.revisionField, panel.btnSelectRevision });
         setModel(branches, defaultBranchName);
@@ -196,7 +197,7 @@ public class RevisionDialogController implements ActionListener, DocumentListene
     public void changedUpdate (DocumentEvent e) {
     }
 
-    private void setValid (boolean flag, Revision revision) {
+    private void setValid (boolean flag, @NullAllowed Revision revision) {
         boolean oldValue = valid;
         valid = flag;
         revisionInfo = revision;
@@ -233,7 +234,7 @@ public class RevisionDialogController implements ActionListener, DocumentListene
     @NbBundle.Messages({
         "MSG_RevisionDialog.noBranches=No Branches"
     })
-    private void setModel (Map<String, GitBranch> branches, String toSelectBranchName) {
+    private void setModel (Map<String, GitBranch> branches, @NullAllowed String toSelectBranchName) {
         if (branches.isEmpty()) {
             loadBranches(toSelectBranchName);
             return;
@@ -316,7 +317,7 @@ public class RevisionDialogController implements ActionListener, DocumentListene
     @NbBundle.Messages({
         "RevisionDialogController.loadingBranches=Loading Branches..."
     })
-    private void loadBranches (final String defaultBranch) {
+    private void loadBranches (@NullAllowed final String defaultBranch) {
         DefaultListModel model = new DefaultListModel();
         model.addElement(Bundle.RevisionDialogController_loadingBranches());
         panel.lstBranches.setModel(model);

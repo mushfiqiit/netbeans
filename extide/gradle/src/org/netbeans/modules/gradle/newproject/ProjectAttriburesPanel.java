@@ -21,14 +21,15 @@ package org.netbeans.modules.gradle.newproject;
 
 import java.awt.Component;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.WizardDescriptor;
 import org.openide.util.HelpCtx;
 
 public class ProjectAttriburesPanel implements WizardDescriptor.Panel<WizardDescriptor> {
 
-    WizardDescriptor.Panel<WizardDescriptor> bottomPanel;
+    @NullAllowed WizardDescriptor.Panel<WizardDescriptor> bottomPanel;
 
-    public ProjectAttriburesPanel(WizardDescriptor.Panel<WizardDescriptor> bottomPanel) {
+    public ProjectAttriburesPanel(@NullAllowed WizardDescriptor.Panel<WizardDescriptor> bottomPanel) {
         this.bottomPanel = bottomPanel;
     }
 
@@ -41,7 +42,7 @@ public class ProjectAttriburesPanel implements WizardDescriptor.Panel<WizardDesc
      * The visual component that displays this panel. If you need to access the
      * component from this class, just use getComponent().
      */
-    private ProjectAttributesPanelVisual component;
+    @NullAllowed private ProjectAttributesPanelVisual component;
 
     // Get the visual component for the panel. In this template, the component
     // is kept separate. This can be more efficient: if the wizard is created

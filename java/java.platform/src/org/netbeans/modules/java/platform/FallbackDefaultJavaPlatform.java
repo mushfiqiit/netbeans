@@ -64,10 +64,10 @@ public final class FallbackDefaultJavaPlatform extends JavaPlatform {
         JAVADOC_URLS = Collections.unmodifiableMap(m);
     }
 
-    private static FallbackDefaultJavaPlatform instance;
+    @NullAllowed private static FallbackDefaultJavaPlatform instance;
 
-    private volatile List<URL> javadoc;
-    private volatile ClassPath src;
+    @NullAllowed private volatile List<URL> javadoc;
+    @NullAllowed private volatile ClassPath src;
 
     private FallbackDefaultJavaPlatform() {
         setSystemProperties(NbCollections.checkedMapByFilter(System.getProperties(), String.class, String.class, false));
@@ -83,6 +83,7 @@ public final class FallbackDefaultJavaPlatform extends JavaPlatform {
         return Collections.singletonMap("platform.ant.name", "default_platform");
     }
 
+    @CheckForNull
     private static ClassPath sysProp2CP(String propname) {
         String sbcp = System.getProperty(propname);
         if (sbcp == null) {

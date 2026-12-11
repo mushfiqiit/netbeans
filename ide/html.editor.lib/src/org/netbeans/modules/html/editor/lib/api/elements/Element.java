@@ -19,6 +19,7 @@
 package org.netbeans.modules.html.editor.lib.api.elements;
 
 import java.util.Collection;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.html.editor.lib.api.ProblemDescription;
 
 /**
@@ -40,6 +41,7 @@ public interface Element {
     public Collection<ProblemDescription> problems();
     
     //doesn't make much sense for the plain view, but for the sake of simplicity lets put it here
+    @CheckForNull
     public Node parent();
     
 }

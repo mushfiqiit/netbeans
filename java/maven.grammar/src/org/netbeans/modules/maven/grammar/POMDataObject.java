@@ -22,6 +22,7 @@ package org.netbeans.modules.maven.grammar;
 import java.io.IOException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.core.api.multiview.MultiViews;
 import org.netbeans.core.spi.multiview.MultiViewElement;
@@ -102,7 +103,7 @@ public class POMDataObject extends MultiDataObject {
 
     private class POMDataEditor extends DataEditorSupport implements EditorCookie.Observable, OpenCookie, EditCookie, PrintCookie, CloseCookie {
 
-        private String cachedTitleSuffix = null;
+        @NullAllowed private String cachedTitleSuffix = null;
         private final Object TITLE_LOCK = new Object();
         private final SaveCookie save = new SaveCookie() {
             public @Override void save() throws IOException {

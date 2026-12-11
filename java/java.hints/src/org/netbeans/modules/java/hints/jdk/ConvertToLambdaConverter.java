@@ -31,6 +31,7 @@ import com.sun.source.tree.Scope;
 import com.sun.source.tree.Tree;
 import com.sun.source.tree.VariableTree;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import com.sun.source.util.Trees;
 import java.util.Collection;
@@ -100,6 +101,7 @@ public class ConvertToLambdaConverter {
         return copy.getTreeMaker().TypeCast(nct.getIdentifier(), tree);
     }
     
+    @CheckForNull
     public static Tree newClassToConstructorReference(WorkingCopy copy, Tree tree, TreePath contextPath, List<? extends VariableTree> passedParameters, boolean addTypeCast) {
         NewClassTree nct = (NewClassTree)tree;
         if (passedParameters.size() != nct.getArguments().size()) {
@@ -115,6 +117,7 @@ public class ConvertToLambdaConverter {
                 contextPath, addTypeCast);
     }
 
+    @CheckForNull
     public static Tree methodInvocationToMemberReference(WorkingCopy copy, Tree tree, TreePath contextPath, List<? extends VariableTree> passedParameters, boolean addTypeCast) {
         if (tree.getKind() != Tree.Kind.METHOD_INVOCATION)
             return null;
@@ -173,6 +176,7 @@ public class ConvertToLambdaConverter {
         }
     }
 
+    @CheckForNull
     private LambdaExpressionTree getLambdaTreeFromAnonymous(NewClassTree newClassTree, WorkingCopy copy) {
 
         TreeMaker make = copy.getTreeMaker();
@@ -191,6 +195,7 @@ public class ConvertToLambdaConverter {
         return (MethodTree) classTree.getMembers().get(1);
     }
 
+    @CheckForNull
     private Tree getLambdaBody(MethodTree methodTree, WorkingCopy copy) {
         if (methodTree.getBody() == null) {
             return null;

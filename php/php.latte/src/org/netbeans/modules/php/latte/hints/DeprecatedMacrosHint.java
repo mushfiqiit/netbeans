@@ -20,6 +20,7 @@ package org.netbeans.modules.php.latte.hints;
 
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenSequence;
 import org.netbeans.editor.BaseDocument;
@@ -93,6 +94,7 @@ public abstract class DeprecatedMacrosHint extends HintRule {
 
     protected abstract boolean isDeprecatedToken(Token<LatteMarkupTokenId> token);
 
+    @CheckForNull
     protected abstract String getReplaceText();
 
     public static final class WidgetMacroHint extends DeprecatedMacrosHint {
@@ -155,6 +157,7 @@ public abstract class DeprecatedMacrosHint extends HintRule {
             return token != null && LatteMarkupTokenId.T_MACRO_START.equals(token.id()) && DEPRECATED_MACRO.equals(token.text().toString().trim());
         }
 
+        @CheckForNull
         @Override
         protected String getReplaceText() {
             return null;

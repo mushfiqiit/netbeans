@@ -292,7 +292,7 @@ public final class ClientSideProjectUtilities {
         }
     }
 
-    public static void logUsage(Class<? extends Object> srcClass, String message, Object[] params) {
+    public static void logUsage(Class<? extends Object> srcClass, String message, @NullAllowed Object[] params) {
         Parameters.notNull("message", message); // NOI18N
 
         LogRecord logRecord = new LogRecord(Level.INFO, message);
@@ -305,7 +305,7 @@ public final class ClientSideProjectUtilities {
         USG_LOGGER.log(logRecord);
     }
 
-    public static void logUsageProjectCreate(boolean existing, @NullAllowed SiteTemplateImplementation siteTemplate, Boolean siteRootUnderProjectDir,
+    public static void logUsageProjectCreate(boolean existing, @NullAllowed SiteTemplateImplementation siteTemplate, @NullAllowed Boolean siteRootUnderProjectDir,
             boolean isJsLibraryProject, @NullAllowed String platformProvider, boolean autoconfigured) {
         logUsage(ClientSideProjectUtilities.class, "USG_PROJECT_HTML5_CREATE", new Object[] { // NOI18N
             existing ? "EXISTING" : "NEW", // NOI18N

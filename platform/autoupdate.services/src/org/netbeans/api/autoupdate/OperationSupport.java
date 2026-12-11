@@ -19,6 +19,7 @@
 
 package org.netbeans.api.autoupdate;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.modules.autoupdate.services.OperationContainerImpl;
 import org.netbeans.modules.autoupdate.services.OperationSupportImpl;
@@ -69,7 +70,7 @@ public final class OperationSupport {
      * @throws org.netbeans.api.autoupdate.OperationException
      * @see OperationException
      */
-    public void doRestart(Restarter restarter, ProgressHandle progress) throws OperationException {
+    public void doRestart(@NullAllowed Restarter restarter, @NullAllowed ProgressHandle progress) throws OperationException {
         getImpl (container.impl.getType ()).doRestart (restarter, progress);
     }
 

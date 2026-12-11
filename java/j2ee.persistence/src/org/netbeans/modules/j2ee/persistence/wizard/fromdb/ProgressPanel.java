@@ -22,6 +22,7 @@ import java.awt.BorderLayout;
 import java.awt.Dialog;
 import java.awt.Dimension;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.DialogDescriptor;
 import org.openide.DialogDisplayer;
 
@@ -34,7 +35,7 @@ import org.openide.DialogDisplayer;
  */
 public class ProgressPanel extends javax.swing.JPanel {
     
-    private Dialog dialog;
+    @NullAllowed private Dialog dialog;
     
     /** Creates new form ProgressPanel */
     public ProgressPanel() {

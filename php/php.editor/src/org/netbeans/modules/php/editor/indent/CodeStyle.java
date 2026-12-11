@@ -21,6 +21,7 @@ package org.netbeans.modules.php.editor.indent;
 
 import java.util.prefs.Preferences;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.editor.indent.spi.CodeStylePreferences;
 import static org.netbeans.modules.php.editor.indent.FmtOptions.*;
 
@@ -50,7 +51,7 @@ public final class CodeStyle {
         return new CodeStyle(prefs);
     }
 
-    public static CodeStyle get(Document doc) {
+    public static CodeStyle get(@NullAllowed Document doc) {
         return new CodeStyle(CodeStylePreferences.get(doc).getPreferences());
     }
 

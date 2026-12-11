@@ -25,6 +25,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.FileUtils;
 import org.netbeans.modules.php.api.util.StringUtils;
 import org.openide.util.NbBundle.Messages;
@@ -44,9 +45,9 @@ public final class SymfonyCommandsXmlParser extends DefaultHandler {
     private final XMLReader xmlReader;
     private final List<SymfonyCommandVO> commands;
 
-    private String currentCommand = null;
+    @NullAllowed private String currentCommand = null;
     private List<StringBuilder> currentUsages = null;
-    private String currentDescription = null;
+    @NullAllowed private String currentDescription = null;
     private StringBuilder currentHelp = null;
     private Content content = Content.NONE;
 

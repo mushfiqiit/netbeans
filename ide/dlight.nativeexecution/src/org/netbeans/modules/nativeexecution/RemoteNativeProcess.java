@@ -19,6 +19,7 @@
 package org.netbeans.modules.nativeexecution;
 
 import com.jcraft.jsch.JSchException;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.nativeexecution.JschSupport.ChannelParams;
 import org.netbeans.modules.nativeexecution.JschSupport.ChannelStreams;
 import org.netbeans.modules.nativeexecution.api.util.MacroMap;
@@ -29,7 +30,7 @@ import org.openide.util.Exceptions;
 public final class RemoteNativeProcess extends AbstractNativeProcess {
 
     private static final int startupErrorExitValue = 184;
-    private ChannelStreams streams = null;
+    @NullAllowed private ChannelStreams streams = null;
 
     public RemoteNativeProcess(NativeProcessInfo info) {
         super(info);

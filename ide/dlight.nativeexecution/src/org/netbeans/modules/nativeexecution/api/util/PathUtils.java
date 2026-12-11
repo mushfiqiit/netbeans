@@ -23,6 +23,7 @@ import java.io.File;
 import java.io.IOException;
 import java.text.ParseException;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 import org.netbeans.modules.nativeexecution.api.HostInfo;
 import org.netbeans.modules.nativeexecution.api.NativeProcessBuilder;
@@ -40,6 +41,7 @@ public class PathUtils {
     private PathUtils() {
     }
 
+    @CheckForNull
     public static String getPathFromSymlink(String path, ExecutionEnvironment execEnv) {
         NativeProcessBuilder npb = NativeProcessBuilder.newProcessBuilder(execEnv);
         npb.setExecutable("/bin/ls").setArguments("-l", path).redirectError(); // NOI18N
@@ -55,6 +57,7 @@ public class PathUtils {
         return null;
     }
     
+    @CheckForNull
     public static String expandPath(String text, ExecutionEnvironment env) throws IOException, ConnectionManager.CancellationException, ParseException {
         HostInfo hostInfo = HostInfoUtils.getHostInfo(env);
         
@@ -74,6 +77,7 @@ public class PathUtils {
     }
 
 
+    @CheckForNull
     public static String getExePath(long pid, ExecutionEnvironment execEnv) {
         if (pid > 0) {
             String procdir = "/proc/" + Long.toString(pid); // NOI18N
@@ -91,14 +95,17 @@ public class PathUtils {
         return null;
     }
     
+    @CheckForNull
     private static String getExePath_(long pid, ExecutionEnvironment execEnv) {
         return run_("exepath.sh", pid, execEnv);//NOI18N
     }
     
+    @CheckForNull
     private static String getCwdPath_(long pid, ExecutionEnvironment execEnv) {  
         return run_("cwdpath.sh", pid, execEnv);//NOI18N
     }
     
+    @CheckForNull
     private static String run_(String scriptName, long pid, ExecutionEnvironment execEnv) {
         try {
             InstalledFileLocator fl = InstalledFileLocator.getDefault();//InstalledFileLocatorProvider.getDefault();
@@ -121,6 +128,7 @@ public class PathUtils {
         return null;
     }
     
+    @CheckForNull
     public static String getCwdPath(long pid, ExecutionEnvironment execEnv) {
         if (pid > 0) {
             String procdir = "/proc/" + Long.toString(pid); // NOI18N

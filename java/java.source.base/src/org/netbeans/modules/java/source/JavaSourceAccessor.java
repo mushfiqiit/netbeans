@@ -28,7 +28,9 @@ import java.util.Map;
 import java.util.Set;
 import javax.swing.text.Position;
 import javax.tools.JavaFileObject;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.source.CancellableTask;
 import org.netbeans.api.java.source.ClassIndex;
@@ -173,7 +175,7 @@ public abstract class JavaSourceAccessor {
     /**
      * Expert: Private API for indentation engine only!
      */
-    public abstract CompilationController createCompilationController (Source s, ClasspathInfo cpInfo) throws IOException, ParseException;    
+    public abstract CompilationController createCompilationController (@NullAllowed Source s, @NullAllowed ClasspathInfo cpInfo) throws IOException, ParseException;    
     
     public abstract long createTaggedCompilationController (FileObject f, int pos, long currentTag, Object[] out) throws IOException;
     public abstract long createTaggedCompilationController (JavaSource js, long currentTag, Object[] out) throws IOException;
@@ -216,7 +218,7 @@ public abstract class JavaSourceAccessor {
 	return Utilities.holdsParserLock();
     }
 
-    public abstract Difference createDifference(Kind kind, Position startPos, Position endPos, String oldText, String newText, String description, Source src);
+    public abstract Difference createDifference(Kind kind, Position startPos, Position endPos, @NullAllowed String oldText, @NullAllowed String newText, @NullAllowed String description, @NullAllowed Source src);
     public abstract Difference createNewFileDifference(JavaFileObject fileObject, String text);
     public abstract ModificationResult createModificationResult(Map<FileObject, List<Difference>> diffs, Map<?, int[]> tag2Span);
     public abstract ElementUtilities createElementUtilities(@NonNull JavacTaskImpl jt);
@@ -249,6 +251,7 @@ public abstract class JavaSourceAccessor {
             return this.priority;
         }
 
+        @CheckForNull
         @Override
         public Class<? extends Scheduler> getSchedulerClass() {
             return null;

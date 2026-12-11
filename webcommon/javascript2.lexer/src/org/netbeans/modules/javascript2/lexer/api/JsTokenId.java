@@ -22,6 +22,8 @@ import java.util.Collection;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.html.lexer.HTMLTokenId;
 import org.netbeans.api.lexer.InputAttributes;
 import org.netbeans.api.lexer.Language;
@@ -213,7 +215,7 @@ public enum JsTokenId implements TokenId {
     public static final String JSHINTRC_JSON_MIME_TYPE = "text/jshintrc+x-json"; // NOI18N
     private static final String JSON_MIME_TYPE_END = "x-json";  //NOI18N
     
-    private final String fixedText;
+    @NullAllowed private final String fixedText;
 
     private final String primaryCategory;
     
@@ -221,11 +223,12 @@ public enum JsTokenId implements TokenId {
         return (mimeType != null && mimeType.endsWith(JSON_MIME_TYPE_END));
     }
 
-    JsTokenId(String fixedText, String primaryCategory) {
+    JsTokenId(@NullAllowed String fixedText, String primaryCategory) {
         this.fixedText = fixedText;
         this.primaryCategory = primaryCategory;
     }
 
+    @CheckForNull
     public String fixedText() {
         return fixedText;
     }

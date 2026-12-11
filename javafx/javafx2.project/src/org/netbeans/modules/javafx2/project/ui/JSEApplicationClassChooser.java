@@ -47,7 +47,9 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.java.source.SourceUtils;
@@ -83,13 +85,13 @@ public class JSEApplicationClassChooser extends javax.swing.JPanel implements Ac
 
     private final PropertyEvaluator evaluator;
     private final Project project;
-    private ChangeListener changeListener;
+    @NullAllowed private ChangeListener changeListener;
     private final boolean isFXinSwing;
     
     private SourceGroupSupport support;
 //    private DialogDescriptor desc = null;
     private boolean ignoreRootCombo;
-    private RequestProcessor.Task updatePackagesTask;
+    @NullAllowed private RequestProcessor.Task updatePackagesTask;
     private static final ComboBoxModel WAIT_MODEL = SourceGroupSupport.getWaitModel();
 
     /** Creates new form JFXApplicationClassChooser */
@@ -599,6 +601,7 @@ public class JSEApplicationClassChooser extends javax.swing.JPanel implements Ac
      *
      * @return name of class or null if no class is selected
      */    
+    @CheckForNull
     public String getSelectedExistingClass () {
         Object sel = listAppClasses.getSelectedValue();
         if(sel == null) {
@@ -615,6 +618,7 @@ public class JSEApplicationClassChooser extends javax.swing.JPanel implements Ac
         return text.length() == 0 ? null : text;
     }
 
+    @CheckForNull
     public FileObject getLocationFolder() {
         final Object selectedItem  = comboBoxSourceRoot.getSelectedItem();
         return (selectedItem instanceof SourceGroupSupport.SourceGroupProxy) ? ((SourceGroupSupport.SourceGroupProxy)selectedItem).getRootFolder() : null;
@@ -642,6 +646,7 @@ public class JSEApplicationClassChooser extends javax.swing.JPanel implements Ac
     /**
      * Returns error message or null if no error occurred
      */
+    @CheckForNull
     String isNewClassValid() {
         if(!radioButtonNewClass.isSelected()) {
             return null;

@@ -21,6 +21,7 @@ package org.netbeans.modules.php.analysis.options;
 import java.util.List;
 import java.util.prefs.Preferences;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.analysis.commands.CodeSniffer;
 import org.netbeans.modules.php.analysis.commands.CodingStandardsFixer;
 import org.netbeans.modules.php.analysis.commands.MessDetector;
@@ -104,7 +105,7 @@ public final class AnalysisOptions {
         return getPreferences().get(CODE_SNIFFER_STANDARD, null);
     }
 
-    public void setCodeSnifferStandard(String standard) {
+    public void setCodeSnifferStandard(@NullAllowed String standard) {
         // avoid NPE, can happen if invalid code sniffer is selected
         if (standard == null) {
             standard = ""; // NOI18N
@@ -194,7 +195,7 @@ public final class AnalysisOptions {
         return getPreferences().get(CODING_STANDARDS_FIXER_LEVEL, null);
     }
 
-    public void setCodingStandardsFixerLevel(String level) {
+    public void setCodingStandardsFixerLevel(@NullAllowed String level) {
         if (level == null) {
             level = ""; // NOI18N
         }
@@ -206,7 +207,7 @@ public final class AnalysisOptions {
         return getPreferences().get(CODING_STANDARDS_FIXER_CONFIG, null);
     }
 
-    public void setCodingStandardsFixerConfig(String config) {
+    public void setCodingStandardsFixerConfig(@NullAllowed String config) {
         if (config == null) {
             config = ""; // NOI18N
         }

@@ -24,6 +24,8 @@ import java.beans.PropertyChangeListener;
 import java.util.logging.Level;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.modules.editor.NbEditorUtilities;
 
@@ -43,15 +45,15 @@ import org.openide.util.lookup.ServiceProvider;
 @ServiceProvider(service=Scheduler.class)
 public class GsfFoldScheduler extends Scheduler {
     
-    private JTextComponent  currentEditor;
-    private Document        currentDocument;
+    @NullAllowed private JTextComponent  currentEditor;
+    @NullAllowed private Document        currentDocument;
 
     public GsfFoldScheduler() {
         setEditor (EditorRegistry.focusedComponent ());
         EditorRegistry.addPropertyChangeListener (new AListener ());
     }
 
-    protected void setEditor (JTextComponent editor) {
+    protected void setEditor (@NullAllowed JTextComponent editor) {
         if (editor != null) {
             Document document = editor.getDocument ();
             if (currentDocument == document) return;
@@ -99,6 +101,7 @@ public class GsfFoldScheduler extends Scheduler {
         return this.getClass().getSimpleName();
     }
 
+    @CheckForNull
     @Override
     protected SchedulerEvent createSchedulerEvent (SourceModificationEvent event) {
         if (event.getModifiedSource () == getSource())

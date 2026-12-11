@@ -25,6 +25,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.gradle.api.NbGradleProject;
 import org.netbeans.modules.gradle.java.api.GradleJavaProject;
@@ -63,6 +64,7 @@ public final class GradleCompilerOptionsQuery implements CompilerOptionsQueryImp
         NbGradleProject.addPropertyChangeListener(project, WeakListeners.propertyChange(listener, NbGradleProject.get(project)));
     }
 
+    @CheckForNull
     @Override
     public Result getOptions(FileObject file) {
         File f = FileUtil.toFile(file);

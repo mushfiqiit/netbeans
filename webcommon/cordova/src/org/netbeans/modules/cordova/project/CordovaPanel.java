@@ -21,6 +21,7 @@ package org.netbeans.modules.cordova.project;
 import java.io.IOException;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.cordova.CordovaPerformer;
 import org.netbeans.modules.cordova.platforms.api.PlatformManager;
 import org.netbeans.modules.cordova.platforms.spi.MobilePlatform;
@@ -34,14 +35,14 @@ import org.openide.util.NbBundle;
  */
 public class CordovaPanel extends javax.swing.JPanel {
 
-    private CordovaTemplate.CordovaExtender ext;
+    @NullAllowed private CordovaTemplate.CordovaExtender ext;
     
     public static String PROP_EXT_ENABLED = "PROP_EXT_ENABLED";//NOI18N
 
     /**
      * Creates new form CordovaPanel
      */
-    public CordovaPanel(CordovaTemplate.CordovaExtender ext) {
+    public CordovaPanel(@NullAllowed CordovaTemplate.CordovaExtender ext) {
         this.ext = ext;
         setName(NbBundle.getMessage(CordovaPanel.class, "LBL_CordovaSetup"));//NOI18N
         initComponents();

@@ -22,6 +22,7 @@ import java.io.IOException;
 import java.nio.channels.SelectionKey;
 import java.nio.charset.Charset;
 import java.util.logging.Level;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 
 /**
@@ -108,6 +109,7 @@ class WebSocketHandler7 extends AbstractWSHandler7<WebSocketServerImpl> {
         return true;
     }
     
+    @CheckForNull
     private String createAcceptKey(SelectionKey key ){
         String originalKey = getWebSocketPoint().getContext(key).getHeaders().get(Utils.KEY);
         if ( originalKey == null ){

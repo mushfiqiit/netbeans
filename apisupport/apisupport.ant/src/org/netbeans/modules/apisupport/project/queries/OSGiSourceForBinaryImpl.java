@@ -27,6 +27,7 @@ import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.queries.SourceForBinaryQuery.Result;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.apisupport.project.NbModuleProject;
@@ -49,6 +50,7 @@ public class OSGiSourceForBinaryImpl implements SourceForBinaryQueryImplementati
         this.suite = suite;
     }
 
+    @CheckForNull
     public @Override Result findSourceRoots(URL binaryRoot) {
         Matcher m = Pattern.compile("jar:file:.+/build/osgi/([^/-]+)-[^/]+[.]jar!/").matcher(binaryRoot.toString());
         if (m.matches()) {

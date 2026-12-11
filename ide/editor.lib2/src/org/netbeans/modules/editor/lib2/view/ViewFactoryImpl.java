@@ -27,6 +27,7 @@ import javax.swing.text.LabelView;
 import javax.swing.text.StyleConstants;
 import javax.swing.text.View;
 import javax.swing.text.ViewFactory;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * Implementation of Swing {@link ViewFactory}.
@@ -42,6 +43,7 @@ public final class ViewFactoryImpl implements ViewFactory {
         // Singleton only
     }
 
+    @CheckForNull
     public View create(Element elem) {
         String kind = elem.getName();
         if (kind != null) {

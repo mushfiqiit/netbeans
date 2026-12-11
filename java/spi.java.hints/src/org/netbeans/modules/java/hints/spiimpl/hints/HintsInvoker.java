@@ -27,6 +27,7 @@ import javax.lang.model.element.Element;
 import javax.lang.model.element.ExecutableElement;
 import javax.lang.model.element.TypeElement;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.CancellableTreePathScanner;
 import org.netbeans.editor.GuardedDocument;
 import org.netbeans.editor.MarkBlock;
@@ -128,6 +129,7 @@ public class HintsInvoker {
         return computeHints(info, new TreePath(info.getCompilationUnit()));
     }
 
+    @CheckForNull
     private List<ErrorDescription> computeHints(CompilationInfo info, TreePath startAt) {
         List<HintDescription> descs = new LinkedList<>();
         Map<HintMetadata, ? extends Collection<? extends HintDescription>> allHints = RulesManager.getInstance().readHints(info, null, cancel);
@@ -225,6 +227,7 @@ public class HintsInvoker {
         }
     }
 
+    @CheckForNull
     private Map<HintDescription, List<ErrorDescription>> computeHintsImpl(CompilationInfo info,
                                         TreePath startAt,
                                         Map<Class<?>, List<HintDescription>> triggerKind2Hints,
@@ -288,6 +291,7 @@ public class HintsInvoker {
         return errors;
     }
 
+    @CheckForNull
     private Map<HintDescription, List<ErrorDescription>> computeHintsInSpan(CompilationInfo info,
                                         Map<Class<?>, List<HintDescription>> triggerKind2Hints,
                                         Collection<? super MessageImpl> problems) {
@@ -362,6 +366,7 @@ public class HintsInvoker {
         return errors;
     }
 
+    @CheckForNull
     private Map<HintDescription, List<ErrorDescription>> computeSuggestions(CompilationInfo info,
                                         TreePath workOn,
                                         boolean up,
@@ -456,6 +461,7 @@ public class HintsInvoker {
         return errors;
     }
 
+    @CheckForNull
     public Map<HintDescription, List<ErrorDescription>> doComputeHints(CompilationInfo info, Map<String, Collection<TreePath>> occurringPatterns, Map<String, List<PatternDescription>> patterns, Map<PatternDescription, List<HintDescription>> patternHints) throws IllegalStateException {
         return doComputeHints(info, occurringPatterns, patterns, patternHints, new LinkedList<>());
     }
@@ -494,6 +500,7 @@ public class HintsInvoker {
         return patternTests;
     }
 
+    @CheckForNull
     private Map<HintDescription, List<ErrorDescription>> doComputeHints(CompilationInfo info, Map<String, Collection<TreePath>> occurringPatterns, Map<String, List<PatternDescription>> patterns, Map<PatternDescription, List<HintDescription>> patternHints, Collection<? super MessageImpl> problems) throws IllegalStateException {
         Map<HintDescription, List<ErrorDescription>> errors = new HashMap<>();
 
@@ -563,7 +570,7 @@ public class HintsInvoker {
 
         private final Deque<Set<String>> suppresWarnings = new ArrayDeque<>();
         private final CompilationInfo info;
-        private final ProcessingEnvironment env;
+        @NullAllowed private final ProcessingEnvironment env;
         private final Map<Kind, List<HintDescription>> hints;
         
         public ScannerImpl(CompilationInfo info, AtomicBoolean cancel, Map<Kind, List<HintDescription>> hints) {
@@ -573,7 +580,7 @@ public class HintsInvoker {
             this.hints = hints;
         }
 
-        private void runAndAdd(TreePath path, List<HintDescription> rules, Map<HintDescription, List<ErrorDescription>> d) {
+        private void runAndAdd(TreePath path, @NullAllowed List<HintDescription> rules, Map<HintDescription, List<ErrorDescription>> d) {
             if (rules != null) {
                 boolean guarded = isInGuarded(info, path);
                 OUTER: for (HintDescription hd : rules) {
@@ -722,6 +729,7 @@ public class HintsInvoker {
         return false;
     }
 
+    @CheckForNull
     private Collection<? extends ErrorDescription> runHint(HintDescription hd, HintContext ctx) {
         long start = System.nanoTime();
 
@@ -745,7 +753,8 @@ public class HintsInvoker {
         }
     }
 
-    private static List<ErrorDescription> join(Map<?, ? extends List<? extends ErrorDescription>> errors) {
+    @CheckForNull
+    private static List<ErrorDescription> join(@NullAllowed Map<?, ? extends List<? extends ErrorDescription>> errors) {
         if (errors == null) return null;
         
         List<ErrorDescription> result = new LinkedList<>();

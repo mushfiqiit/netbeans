@@ -24,6 +24,7 @@ import java.awt.event.KeyEvent;
 import java.util.LinkedHashSet;
 import java.util.Set;
 import javax.swing.KeyStroke;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.core.options.keymap.api.KeyStrokeUtils;
 import org.openide.util.Utilities;
 
@@ -100,7 +101,7 @@ public class ShortcutProvider {
         KeyEvent.VK_RIGHT
     };
 
-    private static LinkedHashSet<String> shortcutSet;
+    @NullAllowed private static LinkedHashSet<String> shortcutSet;
 
     public static Set<String> getSet() {
         if (shortcutSet == null) {

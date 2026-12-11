@@ -22,6 +22,8 @@ package org.netbeans.jellytools.util;
 import java.io.*;
 import java.net.MalformedURLException;
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.jellytools.JellyTestCase;
 import org.netbeans.jemmy.JemmyException;
 import org.openide.filesystems.*;
@@ -148,7 +150,7 @@ public class FolderContext {
      * @throws IOException if the Data Object cannot be created
      * @return DataObject
      */
-    public DataObject createDataObject(String spec, final String content) throws IOException {
+    public DataObject createDataObject(String spec, @NullAllowed final String content) throws IOException {
         File file = new File(spec);
         final String path = file.getParent();
         final String name = file.getName();
@@ -196,6 +198,7 @@ public class FolderContext {
      * @return Data Object or 'null' if the Data Object does not exist
      * @param spec Data Object's path
      */
+    @CheckForNull
     public DataObject getDataObject(String spec) {
         DataObject dto = null;
         FileObject fo = getFileObject(spec);

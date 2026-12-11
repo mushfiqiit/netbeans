@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.html.editor.lib.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.html.editor.lib.api.elements.Node;
 import org.netbeans.modules.parsing.spi.Parser;
 import org.openide.filesystems.FileObject;
@@ -43,6 +44,7 @@ public interface SourceElementHandle {
      * @param result 
      * @return instance of {@link Node} or null if the source handle cannot be resolved.
      */
+    @CheckForNull
     public Node resolve(Parser.Result result);
     
 }

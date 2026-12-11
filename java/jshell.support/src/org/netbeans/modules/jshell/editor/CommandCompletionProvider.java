@@ -34,6 +34,8 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 import jdk.jshell.SourceCodeAnalysis;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.completion.Completion;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.editor.mimelookup.MimeRegistrations;
@@ -80,6 +82,7 @@ public class CommandCompletionProvider implements CompletionProvider{
     private static final String ICON_FILE = "org/netbeans/modules/jshell/resources/file.png"; // NOI18N
     private static final String ICON_FOLDER = "org/netbeans/modules/jshell/resources/folder.png"; // NOI18N
 
+    @CheckForNull
     @Override
     public CompletionTask createTask(int queryType, JTextComponent component) {
         int a = isFirstJavaLine(component);
@@ -285,7 +288,7 @@ public class CommandCompletionProvider implements CompletionProvider{
     private static class FileCompletionItem extends ToolCompletionItem {
         private final Path basePath;
         private final String fileResource;
-        private ImageIcon icon;
+        @NullAllowed private ImageIcon icon;
         
         public FileCompletionItem(String insertText, int insertAt, int delete, ShellSession session, String fileResource, Path basePath) {
             super(insertText, insertAt, delete, session, false);

@@ -22,6 +22,7 @@ package org.netbeans.modules.php.project.ui.actions;
 import java.util.Collections;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.modules.php.project.PhpProject;
 import org.netbeans.modules.php.project.ProjectPropertiesSupport;
@@ -104,13 +105,13 @@ public class DownloadCommand extends RemoteCommand implements Displayable {
     }
 
     private static void download(RemoteClient remoteClient, InputOutput remoteLog, String projectName,
-            boolean showDownloadDialog, FileObject sources, FileObject[] filesToDownload, Set<TransferFile> transferFilesToDownload, PhpProject project) {
+            boolean showDownloadDialog, FileObject sources, FileObject[] filesToDownload, @NullAllowed Set<TransferFile> transferFilesToDownload, PhpProject project) {
 
         Set<TransferFile> forDownload = prepareDownload(transferFilesToDownload, sources, filesToDownload, project, projectName, showDownloadDialog, remoteClient);
         download(forDownload, project, projectName, sources, filesToDownload, remoteLog, remoteClient);
     }
 
-    private static Set<TransferFile> prepareDownload(Set<TransferFile> transferFilesToDownload, FileObject sources, FileObject[] filesToDownload,
+    private static Set<TransferFile> prepareDownload(@NullAllowed Set<TransferFile> transferFilesToDownload, FileObject sources, FileObject[] filesToDownload,
             PhpProject project, String projectName, boolean showDownloadDialog, RemoteClient remoteClient) {
         Set<TransferFile> forDownload = Collections.emptySet();
         ProgressHandle progressHandle = ProgressHandle.createHandle(

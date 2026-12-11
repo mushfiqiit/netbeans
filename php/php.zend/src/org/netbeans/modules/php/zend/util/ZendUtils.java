@@ -21,6 +21,8 @@ package org.netbeans.modules.php.zend.util;
 
 import java.io.File;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.editor.PhpClass;
 import org.netbeans.modules.php.api.editor.PhpBaseElement;
 import org.netbeans.spi.project.support.ant.PropertyUtils;
@@ -74,6 +76,7 @@ public final class ZendUtils {
         return fo.isData() && fo.getName().endsWith(CONTROLLER_FILE_SUFIX) && fo.getParent().getNameExt().equals(DIR_CONTROLLERS);
     }
 
+    @CheckForNull
     public static FileObject getAction(FileObject view) {
         File parent = FileUtil.toFile(view).getParentFile();
         File action = PropertyUtils.resolveFile(parent, String.format(FILE_CONTROLLER_RELATIVE, getControllerName(parent.getName())));
@@ -83,6 +86,7 @@ public final class ZendUtils {
         return null;
     }
 
+    @CheckForNull
     public static FileObject getView(FileObject fo, PhpBaseElement phpElement) {
         FileObject view = null;
         if (phpElement instanceof PhpClass.Method) {
@@ -91,7 +95,8 @@ public final class ZendUtils {
         return view;
     }
 
-    private static FileObject getView(FileObject fo, String viewName) {
+    @CheckForNull
+    private static FileObject getView(FileObject fo, @NullAllowed String viewName) {
         File parent = FileUtil.toFile(fo).getParentFile();
         File view = PropertyUtils.resolveFile(parent, String.format(FILE_VIEW_RELATIVE, getViewFolderName(fo.getName()), viewName));
         if (view.isFile()) {
@@ -100,6 +105,7 @@ public final class ZendUtils {
         return null;
     }
 
+    @CheckForNull
     static String getViewName(String actionName) {
         if (!actionName.endsWith(CONTROLLER_METHOD_SUFIX)) {
             return null;

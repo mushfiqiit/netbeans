@@ -22,6 +22,7 @@ package org.netbeans.modules.javascript.cdtdebug.ui.attach;
 import java.lang.ref.Reference;
 import java.lang.ref.WeakReference;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.debugger.ui.AttachType;
 import org.netbeans.spi.debugger.ui.Controller;
 import org.openide.util.NbBundle;
@@ -39,6 +40,7 @@ public class CDTAttachType extends AttachType {
         return ac;
     }
 
+    @CheckForNull
     @Override
     public Controller getController() {
         AttachCustomizer panel = customizerRef.get();

@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.java.classpath;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.spi.java.classpath.ClassPathImplementation;
@@ -52,6 +53,7 @@ public abstract class ClassPathAccessor {
 
     public abstract ClassPath createClassPath(ClassPathImplementation spiClasspath);
 
+    @CheckForNull
     public abstract ClassPathImplementation getClassPathImpl (ClassPath cp);
 
 }

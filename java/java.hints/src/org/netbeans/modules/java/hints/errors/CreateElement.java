@@ -61,6 +61,8 @@ import javax.lang.model.type.ExecutableType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.type.TypeVariable;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.java.queries.UnitTestForSourceQuery;
 import org.netbeans.api.java.source.ClasspathInfo.PathKind;
@@ -111,6 +113,7 @@ public final class CreateElement implements ErrorRule<Void> {
     }
     public static final String CAST_KEY = "compiler.err.prob.found.req";
 
+    @CheckForNull
     public List<Fix> run(CompilationInfo info, String diagnosticKey, int offset, TreePath treePath, Data<Void> data) {
         try {
             return analyze(info, diagnosticKey, offset);
@@ -127,7 +130,7 @@ public final class CreateElement implements ErrorRule<Void> {
         return analyze(info, null, offset);
     }
     
-    static List<Fix> analyze(CompilationInfo info, String diagnosticKey, int offset) throws IOException {
+    static List<Fix> analyze(CompilationInfo info, @NullAllowed String diagnosticKey, int offset) throws IOException {
         List<Fix> result = analyzeImpl(info, diagnosticKey, offset);
         
         if (CAST_KEY.equals(diagnosticKey)) {
@@ -145,7 +148,7 @@ public final class CreateElement implements ErrorRule<Void> {
         return result;
     }
     
-    private static List<Fix> analyzeImpl(CompilationInfo info, String diagnosticKey, int offset) throws IOException {
+    private static List<Fix> analyzeImpl(CompilationInfo info, @NullAllowed String diagnosticKey, int offset) throws IOException {
         if ("compiler.err.invalid.mref".equals(diagnosticKey)) {
             return computeMissingMemberRefFixes(info, offset);
         }
@@ -568,7 +571,7 @@ public final class CreateElement implements ErrorRule<Void> {
         return Collections.<Fix>emptyList();
     }
 
-    private static List<Fix> prepareCreateMethodFix(CompilationInfo info, TreePath invocation, Set<Modifier> modifiers, TypeElement target, String simpleName, List<? extends ExpressionTree> arguments, List<? extends TypeMirror> returnTypes) {
+    private static List<Fix> prepareCreateMethodFix(CompilationInfo info, TreePath invocation, Set<Modifier> modifiers, TypeElement target, String simpleName, List<? extends ExpressionTree> arguments, @NullAllowed List<? extends TypeMirror> returnTypes) {
         //return type:
         //XXX: should reasonably consider all the found type candidates, not only the one:
         TypeMirror returnType = returnTypes != null ? Utilities.resolveTypeForDeclaration(info, returnTypes.get(0)) : null;
@@ -668,6 +671,7 @@ public final class CreateElement implements ErrorRule<Void> {
         return list;
     }
     
+    @CheckForNull
     private static Boolean isInTestSources(FileObject fileObject) {
         Project p = FileOwnerQuery.getOwner(fileObject);
         if (null == p) {
@@ -682,7 +686,7 @@ public final class CreateElement implements ErrorRule<Void> {
         return isInTestSources;
     }
     
-    private static List<Fix> prepareCreateOuterClassFix(CompilationInfo info, TreePath invocation, Element source, Set<Modifier> modifiers, String simpleName, List<? extends ExpressionTree> realArguments, TypeMirror superType, ElementKind kind, int numTypeParameters) {
+    private static List<Fix> prepareCreateOuterClassFix(CompilationInfo info, @NullAllowed TreePath invocation, @NullAllowed Element source, Set<Modifier> modifiers, String simpleName, List<? extends ExpressionTree> realArguments, @NullAllowed TypeMirror superType, ElementKind kind, int numTypeParameters) {
         Pair<List<? extends TypeMirror>, List<String>> formalArguments = invocation != null ? Utilities.resolveArguments(info, invocation, realArguments, null) : Pair.<List<? extends TypeMirror>, List<String>>of(null, null);
         
         if (formalArguments == null) {
@@ -724,7 +728,7 @@ public final class CreateElement implements ErrorRule<Void> {
         return fixes;
     }
 
-    private static List<Fix> prepareCreateInnerClassFix(CompilationInfo info, TreePath invocation, TypeElement target, Set<Modifier> modifiers, String simpleName, List<? extends ExpressionTree> realArguments, TypeMirror superType, ElementKind kind, int numTypeParameters) {
+    private static List<Fix> prepareCreateInnerClassFix(CompilationInfo info, @NullAllowed TreePath invocation, TypeElement target, Set<Modifier> modifiers, String simpleName, List<? extends ExpressionTree> realArguments, @NullAllowed TypeMirror superType, ElementKind kind, int numTypeParameters) {
         Pair<List<? extends TypeMirror>, List<String>> formalArguments = invocation != null ? Utilities.resolveArguments(info, invocation, realArguments, target) : Pair.<List<? extends TypeMirror>, List<String>>of(null, null);
 
         if (formalArguments == null) {
@@ -744,6 +748,7 @@ public final class CreateElement implements ErrorRule<Void> {
         return Collections.<Fix>singletonList(fix);
     }
 
+    @CheckForNull
     private static ElementKind getClassType(Set<ElementKind> types) {
         if (types.contains(ElementKind.CLASS))
             return ElementKind.CLASS;

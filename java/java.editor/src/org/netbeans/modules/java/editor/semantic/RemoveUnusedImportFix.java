@@ -29,6 +29,8 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.logging.Logger;
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.Task;
 import org.netbeans.api.java.source.JavaSource;
 import org.netbeans.api.java.source.JavaSource.Phase;
@@ -52,7 +54,7 @@ public class RemoveUnusedImportFix implements Fix  {
     
     public static final String IS_ENABLED_KEY = "Enabled";
     private static final String SEVERITY_KEY = "Severity";
-    private static Preferences preferences;
+    @NullAllowed private static Preferences preferences;
     
     public static RemoveUnusedImportFix create(FileObject file, TreePathHandle importToRemove) {
         return new RemoveUnusedImportFix(file, Collections.singletonList(importToRemove), "FIX_Remove_Unused_Import");
@@ -76,6 +78,7 @@ public class RemoveUnusedImportFix implements Fix  {
         return NbBundle.getMessage(RemoveUnusedImportFix.class, bundleKey);
     }
 
+    @CheckForNull
     public ChangeInfo implement() {
         JavaSource js = JavaSource.forFileObject(file);
 

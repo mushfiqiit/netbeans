@@ -686,6 +686,7 @@ final class WhiteListImplementationBuilder {
             return entry.pos;
         }
 
+        @CheckForNull
         @Override
         public Integer getName(@NonNull final String name) {
             assert name != null;
@@ -721,7 +722,7 @@ final class WhiteListImplementationBuilder {
         private static class Entry {
             private int pos;
             private int length;
-            private Entry next;
+            @NullAllowed private Entry next;
 
             private Entry(
                 final int pos,

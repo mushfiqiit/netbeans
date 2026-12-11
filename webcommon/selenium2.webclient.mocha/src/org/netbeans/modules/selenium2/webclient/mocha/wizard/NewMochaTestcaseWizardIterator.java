@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Set;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.SourceGroup;
@@ -53,7 +54,7 @@ import org.openide.util.NbBundle;
 public class NewMochaTestcaseWizardIterator implements WizardDescriptor.InstantiatingIterator {
 
     private final ChangeSupport changeSupport = new ChangeSupport(this);
-    private transient WizardDescriptor.Panel panel;
+    @NullAllowed private transient WizardDescriptor.Panel panel;
     private transient WizardDescriptor wiz;
 
     @Override

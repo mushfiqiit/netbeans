@@ -38,6 +38,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.jpda.InvalidExpressionException;
 import org.netbeans.api.debugger.jpda.JPDAThread;
 import org.netbeans.api.debugger.jpda.ObjectVariable;
@@ -70,11 +72,11 @@ public class InvocationExceptionTranslated extends Exception {
     private JPDADebuggerImpl debugger;
     private JPDAThreadImpl preferredThread;
     
-    private String invocationMessage;
-    private String message;
-    private String localizedMessage;
-    private Throwable cause;
-    private StackTraceElement[] stackTrace;
+    @NullAllowed private String invocationMessage;
+    @NullAllowed private String message;
+    @NullAllowed private String localizedMessage;
+    @NullAllowed private Throwable cause;
+    @NullAllowed private StackTraceElement[] stackTrace;
     private final Throwable createdAt;
 
     public InvocationExceptionTranslated(InvocationException iex, JPDADebuggerImpl debugger) {
@@ -85,7 +87,7 @@ public class InvocationExceptionTranslated extends Exception {
         this(null, (ObjectReference) ((JDIVariable) exception).getJDIValue(), debugger);
     }
 
-    private InvocationExceptionTranslated(String invocationMessage, ObjectReference exeption, JPDADebuggerImpl debugger) {
+    private InvocationExceptionTranslated(@NullAllowed String invocationMessage, ObjectReference exeption, JPDADebuggerImpl debugger) {
         super(InvocationException.class.getName(), null);
         this.invocationMessage = invocationMessage;
         this.exeption = exeption;
@@ -122,6 +124,7 @@ public class InvocationExceptionTranslated extends Exception {
         return this;
     }
     
+    @CheckForNull
     @Override
     public synchronized String getMessage() {
         if (message == null) {
@@ -202,6 +205,7 @@ public class InvocationExceptionTranslated extends Exception {
         }
     }
     
+    @CheckForNull
     private String getMessageFromField() throws InternalExceptionWrapper,
                                                 VMDisconnectedExceptionWrapper,
                                                 ObjectCollectedExceptionWrapper,
@@ -225,7 +229,7 @@ public class InvocationExceptionTranslated extends Exception {
         return null;
     }
     
-    static String printVM(VirtualMachine vm) {
+    static String printVM(@NullAllowed VirtualMachine vm) {
         if (vm == null) {
             return "null";
         }
@@ -252,6 +256,7 @@ public class InvocationExceptionTranslated extends Exception {
         return vm.toString() + " #"+sequenceNumber+"["+vm.name()+", "+vm.description()+", "+vm.version()+"\nTargetVM="+target+"]";
     }
 
+    @CheckForNull
     @Override
     public String getLocalizedMessage() {
         if (localizedMessage == null) {
@@ -326,11 +331,13 @@ public class InvocationExceptionTranslated extends Exception {
     
     
     
+    @CheckForNull
     public String getOriginalLocalizedMessage() {
         getLocalizedMessage();
         return localizedMessage;
     }
 
+    @CheckForNull
     @Override
     public synchronized Throwable getCause() {
         if (cause == null) {
@@ -658,6 +665,7 @@ public class InvocationExceptionTranslated extends Exception {
     }
 
     
+    @CheckForNull
     @Override
     public String toString() {
         String s;

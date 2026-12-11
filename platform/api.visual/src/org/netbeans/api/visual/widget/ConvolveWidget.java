@@ -18,6 +18,7 @@
  */
 package org.netbeans.api.visual.widget;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.border.BorderFactory;
 
 import java.awt.image.ConvolveOp;
@@ -40,7 +41,7 @@ public class ConvolveWidget extends Widget {
     private static final Color TRANSPARENT = new Color (0, 0, 0, 0);
 
     private ConvolveOp convolveOp;
-    private BufferedImage image;
+    @NullAllowed private BufferedImage image;
     private Graphics2D imageGraphics;
 
     /**

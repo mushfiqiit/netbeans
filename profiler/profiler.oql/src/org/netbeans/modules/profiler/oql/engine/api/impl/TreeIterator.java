@@ -24,6 +24,7 @@ import java.util.Iterator;
 import java.util.NoSuchElementException;
 import java.util.Set;
 import java.util.Stack;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Provides an iterator over instances of <I> using instances of <T> for traversal
@@ -33,8 +34,8 @@ public abstract class TreeIterator<I, T> implements Iterator<I> {
     private Stack<T> toInspect = new Stack<T>();
     private Set<T> inspected = new HashSet<T>();
 
-    private T popped = null;
-    private Iterator<I> inspecting = null;
+    @NullAllowed private T popped = null;
+    @NullAllowed private Iterator<I> inspecting = null;
 
     public TreeIterator(T root) {
         toInspect.push(root);

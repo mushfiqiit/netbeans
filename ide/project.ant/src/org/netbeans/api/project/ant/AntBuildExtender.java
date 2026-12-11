@@ -38,6 +38,8 @@ import java.util.logging.Logger;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.api.project.ProjectUtils;
@@ -83,7 +85,7 @@ public final class AntBuildExtender {
     
     private HashMap<String, Extension> extensions;
     private AntBuildExtenderImplementation implementation;
-    private ReferenceHelper refHelper;
+    @NullAllowed private ReferenceHelper refHelper;
     
     public static final String ANT_CUSTOMTASKS_LIBS_PROPNAME = "ant.customtasks.libs";
     
@@ -112,6 +114,7 @@ public final class AntBuildExtender {
         return targets;
     }
     
+    @CheckForNull
     private String assertMessage(FileObject extensionXml) {
         try {
             return "Extension file:" + extensionXml.asText() + " is owned by " + FileOwnerQuery.getOwner(extensionXml) +
@@ -170,6 +173,7 @@ public final class AntBuildExtender {
      * @param id identification token
      * @return Extention with the given id or null if not found.
      */
+    @CheckForNull
     public synchronized Extension getExtension(String id) {
         if (extensions == null) {
             readProjectMetadata();

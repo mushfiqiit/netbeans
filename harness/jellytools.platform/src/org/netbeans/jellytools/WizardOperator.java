@@ -20,6 +20,7 @@ package org.netbeans.jellytools;
 
 import java.lang.reflect.Field;
 import javax.swing.JDialog;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.jemmy.*;
 import org.netbeans.jemmy.operators.JButtonOperator;
 import org.netbeans.jemmy.operators.JListOperator;
@@ -33,10 +34,10 @@ import org.netbeans.jemmy.operators.JListOperator;
  * stepsWaitSelectedValue(String)). */
 public class WizardOperator extends NbDialogOperator {
     
-    private JButtonOperator _btNext;
-    private JButtonOperator _btBack;
-    private JButtonOperator _btFinish;
-    private JListOperator _lstSteps;
+    @NullAllowed private JButtonOperator _btNext;
+    @NullAllowed private JButtonOperator _btBack;
+    @NullAllowed private JButtonOperator _btFinish;
+    @NullAllowed private JListOperator _lstSteps;
 
     private static int WAIT_TIME = 60000;
     

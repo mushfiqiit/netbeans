@@ -20,6 +20,8 @@ package org.netbeans.modules.css.prep.editor.model;
 
 import java.util.HashMap;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -70,7 +72,7 @@ public enum CPElementType {
      */
     MIXIN_USAGE("mx_usg");
     
-    private static Map<String, CPElementType> CODES_TO_ELEMENTS;
+    @NullAllowed private static Map<String, CPElementType> CODES_TO_ELEMENTS;
     
     private String indexCode;
 
@@ -91,6 +93,7 @@ public enum CPElementType {
         return false;
     }
     
+    @CheckForNull
     public static CPElementType forIndexCode(String indexCode) {
         if(CODES_TO_ELEMENTS == null) {
             CODES_TO_ELEMENTS = new HashMap<>();

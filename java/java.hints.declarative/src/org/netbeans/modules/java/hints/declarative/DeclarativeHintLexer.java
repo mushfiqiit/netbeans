@@ -25,6 +25,8 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.spi.lexer.Lexer;
 import org.netbeans.spi.lexer.LexerInput;
@@ -190,6 +192,7 @@ class DeclarativeHintLexer implements Lexer<DeclarativeHintTokenId> {
     @Override
     public void release() {}
 
+    @CheckForNull
     private Token<DeclarativeHintTokenId> testToken(String toTest, int whitespaceLength, boolean eof) {
         if (toTest.length() < 2 && !eof) return null;
 
@@ -240,6 +243,7 @@ class DeclarativeHintLexer implements Lexer<DeclarativeHintTokenId> {
         }
     }
 
+    @CheckForNull
     private Token<DeclarativeHintTokenId> resolvePrereadText(int backupLength, int whitespaceLength) {
         if (whitespaceLength > 0) {
             if (input.readLengthEOF() == whitespaceLength + backupLength) {
@@ -262,7 +266,7 @@ class DeclarativeHintLexer implements Lexer<DeclarativeHintTokenId> {
         }
     }
 
-    private Token<DeclarativeHintTokenId> readBlockToken(DeclarativeHintTokenId tokenId, String tokenEnd) {
+    private Token<DeclarativeHintTokenId> readBlockToken(DeclarativeHintTokenId tokenId, @NullAllowed String tokenEnd) {
         while (input.read() != LexerInput.EOF && !input.readText().toString().endsWith(tokenEnd))
             ;
 

@@ -329,6 +329,7 @@ public class PluginIndexManager {
         }
         return Collections.emptyMap();
     }
+    @CheckForNull
     private static Map<String,List<String>> parsePhases(String u, String packaging) throws Exception {
         Document doc = XMLUtil.parse(new InputSource(u), false, false, true, XMLUtil.defaultErrorHandler(), null);
         for (Element componentsEl : XMLUtil.findSubElements(doc.getDocumentElement())) {

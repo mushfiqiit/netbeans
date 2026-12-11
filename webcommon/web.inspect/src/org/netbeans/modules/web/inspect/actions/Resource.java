@@ -27,6 +27,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.web.common.api.ServerURLMapping;
 import org.openide.filesystems.FileObject;
@@ -45,7 +47,7 @@ public final class Resource {
     /** URI of the resource. */
     private final String name;
     /** Owning project of the resource. */
-    private final Project project;
+    @NullAllowed private final Project project;
 
     /**
      * Creates a new {@code Resource}.
@@ -53,7 +55,7 @@ public final class Resource {
      * @param project owning project of the resource.
      * @param name URI of the resource.
      */
-    public Resource(Project project, String name) {
+    public Resource(@NullAllowed Project project, String name) {
         this.project = project;
         this.name = name;
     }
@@ -72,6 +74,7 @@ public final class Resource {
      * 
      * @return the owning project of the resource.
      */
+    @CheckForNull
     public Project getProject() {
         return project;
     }
@@ -83,6 +86,7 @@ public final class Resource {
      * or {@code null} if the resource doesn't correspond to a file
      * or if the corresponding {@code FileObject} cannot be found.
      */
+    @CheckForNull
     public FileObject toFileObject() {
         Ref ref = new Ref(this);
         synchronized (cache) {

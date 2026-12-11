@@ -19,6 +19,8 @@
 package org.netbeans.modules.docker.api;
 
 import java.util.Objects;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -28,7 +30,7 @@ public class DockerRegistryImage {
 
     private final String name;
 
-    private final String description;
+    @NullAllowed private final String description;
 
     private final long stars;
 
@@ -36,7 +38,7 @@ public class DockerRegistryImage {
 
     private final boolean automated;
 
-    public DockerRegistryImage(String name, String description, long stars, boolean official, boolean automated) {
+    public DockerRegistryImage(String name, @NullAllowed String description, long stars, boolean official, boolean automated) {
         this.name = name;
         this.description = description;
         this.stars = stars;
@@ -48,6 +50,7 @@ public class DockerRegistryImage {
         return name;
     }
 
+    @CheckForNull
     public String getDescription() {
         return description;
     }

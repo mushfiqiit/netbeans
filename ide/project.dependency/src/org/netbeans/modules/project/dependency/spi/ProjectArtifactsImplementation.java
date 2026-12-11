@@ -21,6 +21,7 @@ package org.netbeans.modules.project.dependency.spi;
 import java.util.Collection;
 import java.util.List;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.project.dependency.ArtifactSpec;
 import org.netbeans.modules.project.dependency.ProjectArtifactsQuery;
@@ -38,6 +39,7 @@ public interface ProjectArtifactsImplementation<Result> {
      * @param query the query to answer
      * @return result structure.
      */
+    @CheckForNull
     public Result evaluate(ProjectArtifactsQuery.Filter query);
 
     /**
@@ -63,6 +65,7 @@ public interface ProjectArtifactsImplementation<Result> {
      * is empty.
      * @return excluded artifacts, or {@code null}.
      */
+    @CheckForNull
     public Collection<ArtifactSpec> findExcludedArtifacts(Result r);
     
     public void handleChangeListener(Result r, ChangeListener l, boolean add);

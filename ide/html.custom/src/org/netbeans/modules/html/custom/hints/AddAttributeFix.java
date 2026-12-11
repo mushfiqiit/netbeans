@@ -20,6 +20,7 @@ package org.netbeans.modules.html.custom.hints;
 
 import java.util.Collection;
 import java.util.Collections;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.HintFix;
 import org.netbeans.modules.html.custom.conf.Attribute;
 import org.netbeans.modules.html.custom.conf.Configuration;
@@ -45,16 +46,16 @@ import org.openide.util.NbBundle;
     "declareElementAttrs=Declare \"{0}\" as attributes of element \"{1}\""})
 public final class AddAttributeFix implements HintFix {
     private final Collection<String> attributeNames;
-    private final String elementContextName;
+    @NullAllowed private final String elementContextName;
     private final Snapshot snapshot;
 
-    public AddAttributeFix(Collection<String> attributeNames, String elementContextName, Snapshot snapshot) {
+    public AddAttributeFix(Collection<String> attributeNames, @NullAllowed String elementContextName, Snapshot snapshot) {
         this.attributeNames = attributeNames;
         this.elementContextName = elementContextName;
         this.snapshot = snapshot;
     }
     
-    public AddAttributeFix(String attributeName, String elementContextName, Snapshot snapshot) {
+    public AddAttributeFix(String attributeName, @NullAllowed String elementContextName, Snapshot snapshot) {
         this(Collections.singleton(attributeName), elementContextName, snapshot);
     }
 

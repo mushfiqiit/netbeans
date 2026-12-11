@@ -41,6 +41,8 @@ import javax.swing.text.AttributeSet;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.StyleConstants;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.api.editor.settings.AttributesUtilities;
@@ -72,7 +74,7 @@ public class HyperlinkOperation implements MouseListener, MouseMotionListener, P
     private JTextComponent component;
     private Document       currentDocument;
     private String         operationMimeType;
-    private Cursor         oldComponentsMouseCursor;
+    @NullAllowed private Cursor         oldComponentsMouseCursor;
     private boolean        hyperlinkUp;
     private boolean        listenersSetUp;
 
@@ -250,6 +252,7 @@ public class HyperlinkOperation implements MouseListener, MouseMotionListener, P
         }
     }
     
+    @CheckForNull
     private HyperlinkProviderExt findProvider(int position, HyperlinkType type) {
         Object mimeTypeObj = component.getDocument().getProperty(BaseDocument.MIME_TYPE_PROP);  //NOI18N
         String mimeType;
@@ -289,6 +292,7 @@ public class HyperlinkOperation implements MouseListener, MouseMotionListener, P
                     public void performClickAction(Document doc, int offset, HyperlinkType type) {
                         provider.performClickAction(doc, offset);
                     }
+                    @CheckForNull
                     public String getTooltipText(Document doc, int offset, HyperlinkType type) {
                         return null;
                     }
@@ -482,7 +486,8 @@ public class HyperlinkOperation implements MouseListener, MouseMotionListener, P
             this.type = type;
         }
 
-        public CharSequence getValue(JTextComponent component, Document document, Object attributeKey, int startOffset, int endOffset) {
+        @CheckForNull
+        public CharSequence getValue(@NullAllowed JTextComponent component, Document document, Object attributeKey, int startOffset, int endOffset) {
             try {
                 String tooltipText = provider.getTooltipText(document, offset, type);
                 HyperlinkListener hl = (HyperlinkListener)document.getProperty(HYPERLINK_LISTENER);

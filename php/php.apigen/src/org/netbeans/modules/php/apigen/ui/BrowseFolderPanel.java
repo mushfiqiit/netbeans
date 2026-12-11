@@ -31,6 +31,7 @@ import javax.swing.JTextField;
 import javax.swing.LayoutStyle.ComponentPlacement;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.api.util.FileUtils;
 import org.netbeans.modules.php.apigen.ApiGenProvider;
@@ -79,6 +80,7 @@ public final class BrowseFolderPanel extends JPanel {
         });
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "# {0} - project name",
         "BrowseFolderPanel.docFolder.select=Select a directory for documentation for {0}",

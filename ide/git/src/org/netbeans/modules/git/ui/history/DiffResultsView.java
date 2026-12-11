@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.git.ui.history;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.git.GitException;
 import org.openide.util.RequestProcessor;
 import org.openide.util.NbBundle;
@@ -56,7 +58,7 @@ class DiffResultsView implements AncestorListener, PropertyChangeListener {
     protected DiffTreeTable treeView;
     private final JSplitPane    diffView;
     
-    protected GitProgressSupport            currentTask;
+    @NullAllowed protected GitProgressSupport            currentTask;
     
     protected DiffController            currentDiff;
     private int                     currentDifferenceIndex;
@@ -242,11 +244,11 @@ class DiffResultsView implements AncestorListener, PropertyChangeListener {
         diffView.setDividerLocation(dl);
     }
 
-    protected GitProgressSupport createShowDiffTask(RepositoryRevision.Event revision1, RepositoryRevision.Event revision2, boolean showLastDifference) {
+    protected GitProgressSupport createShowDiffTask(@NullAllowed RepositoryRevision.Event revision1, RepositoryRevision.Event revision2, boolean showLastDifference) {
         return new ShowDiffTask(revision1, revision2, showLastDifference);
     }
 
-    protected void showDiff (File repositoryRoot, RepositoryRevision.Event revision1, RepositoryRevision.Event revision2, boolean showLastDifference) {
+    protected void showDiff (File repositoryRoot, @NullAllowed RepositoryRevision.Event revision1, RepositoryRevision.Event revision2, boolean showLastDifference) {
         synchronized(this) {
             cancelBackgroundTasks();
             currentTask = createShowDiffTask(revision1, revision2, showLastDifference);
@@ -289,7 +291,8 @@ class DiffResultsView implements AncestorListener, PropertyChangeListener {
         }
     }
 
-    private RepositoryRevision.Event getEventForRoots (RepositoryRevision container, File preferedFile) {
+    @CheckForNull
+    private RepositoryRevision.Event getEventForRoots (RepositoryRevision container, @NullAllowed File preferedFile) {
         RepositoryRevision.Event event = null;
         RepositoryRevision.Event[] revs;
         if (container.isEventsInitialized()) {
@@ -395,13 +398,13 @@ class DiffResultsView implements AncestorListener, PropertyChangeListener {
         
         private File file1;
         private File baseFile1;
-        private String revision1;
+        @NullAllowed private String revision1;
         private final boolean showLastDifference;
         private final RepositoryRevision.Event event2;
         private DiffStreamSource s1;
         private DiffStreamSource s2;
 
-        public ShowDiffTask(RepositoryRevision.Event event1, RepositoryRevision.Event event2, boolean showLastDifference) {
+        public ShowDiffTask(@NullAllowed RepositoryRevision.Event event1, RepositoryRevision.Event event2, boolean showLastDifference) {
             this.event2 = event2;
             if (event1 != null) {
                 revision1 = event1.getLogInfoHeader().getLog().getRevision();

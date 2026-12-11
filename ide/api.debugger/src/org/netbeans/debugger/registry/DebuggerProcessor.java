@@ -44,6 +44,7 @@ import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.ElementFilter;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.LazyActionsManagerListener;
 import org.netbeans.spi.debugger.ActionsProvider;
 import org.netbeans.spi.debugger.ContextProvider;
@@ -284,7 +285,7 @@ public class DebuggerProcessor extends LayerGeneratingProcessor {
     }
 
     private void handleProviderRegistrationInner(Element e, Class providerClass, String path,
-                                                 String[] actions, String[] enabledOnMIMETypes
+                                                 @NullAllowed String[] actions, String[] enabledOnMIMETypes
                                                  ) throws IllegalArgumentException, LayerGenerationException {
         String className = instantiableClassOrMethod(e);
         if (!isClassOf(e, providerClass)) {

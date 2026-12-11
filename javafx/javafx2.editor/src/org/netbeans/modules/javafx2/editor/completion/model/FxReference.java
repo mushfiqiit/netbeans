@@ -19,6 +19,8 @@
 package org.netbeans.modules.javafx2.editor.completion.model;
 
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ElementHandle;
 
 /**
@@ -26,10 +28,10 @@ import org.netbeans.api.java.source.ElementHandle;
  * @author sdedic
  */
 public final class FxReference extends FxObjectBase {
-    private String        targetId;
-    private FxNewInstance    target;
+    @NullAllowed private String        targetId;
+    @NullAllowed private FxNewInstance    target;
     
-    FxReference(String targetId) {
+    FxReference(@NullAllowed String targetId) {
         this.targetId = targetId;
     }
 
@@ -40,6 +42,7 @@ public final class FxReference extends FxObjectBase {
         }
     }
 
+    @CheckForNull
     public String getTargetName() {
         if (target == null) {
             return null;
@@ -52,6 +55,7 @@ public final class FxReference extends FxObjectBase {
         return FxXmlSymbols.FX_REFERENCE;
     }
 
+    @CheckForNull
     @Override
     public ElementHandle<TypeElement> getJavaType() {
         if (target == null) {
@@ -60,10 +64,12 @@ public final class FxReference extends FxObjectBase {
         return target.getJavaType();
     }
     
+    @CheckForNull
     public String getTargetId() {
         return targetId;
     }
     
+    @CheckForNull
     public FxNewInstance getTarget() {
         return target;
     }

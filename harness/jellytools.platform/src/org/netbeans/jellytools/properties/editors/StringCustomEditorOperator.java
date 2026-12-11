@@ -21,6 +21,7 @@
 package org.netbeans.jellytools.properties.editors;
 
 import javax.swing.JDialog;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.jellytools.NbDialogOperator;
 import org.netbeans.jemmy.operators.*;
 
@@ -29,7 +30,7 @@ import org.netbeans.jemmy.operators.*;
  * @version 1.0 */
 public class StringCustomEditorOperator extends NbDialogOperator {
 
-    private JTextAreaOperator _txtArea;
+    @NullAllowed private JTextAreaOperator _txtArea;
 
     /** Creates new StringCustomEditorOperator
      * @param title String title of custom editor */

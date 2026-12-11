@@ -32,6 +32,7 @@ import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.LayoutStyle.ComponentPlacement;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript2.editor.options.OptionsUtils;
 import org.netbeans.modules.options.editor.spi.PreferencesCustomizer;
 import org.openide.awt.Mnemonics;
@@ -130,7 +131,7 @@ public class CodeCompletionPanel extends JPanel {
     static final class CodeCompletionPreferencesCustomizer implements PreferencesCustomizer {
 
         private final Preferences preferences;
-        private CodeCompletionPanel component;
+        @NullAllowed private CodeCompletionPanel component;
 
         private CodeCompletionPreferencesCustomizer(Preferences preferences) {
             this.preferences = preferences;

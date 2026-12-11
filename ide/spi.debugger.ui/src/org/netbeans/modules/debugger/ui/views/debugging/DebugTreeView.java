@@ -42,6 +42,8 @@ import javax.swing.tree.FixedHeightLayoutCache;
 import javax.swing.tree.RowMapper;
 import javax.swing.tree.TreeNode;
 import javax.swing.tree.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.DebuggerManagerAdapter;
@@ -70,12 +72,12 @@ public class DebugTreeView extends BeanTreeView {
     private final Color highlightColor;
     private final Color currentThreadColor;
     
-    private DVThread focusedThread;
+    @NullAllowed private DVThread focusedThread;
     
-    private DebuggingView.DVSupport currentDVSupport;
+    @NullAllowed private DebuggingView.DVSupport currentDVSupport;
     private boolean currentDVSupportSet;
     private final Object currentDVSupportLock = new Object();
-    private DebuggerManagerListener dmListener;
+    @NullAllowed private DebuggerManagerListener dmListener;
     
     DebugTreeView() {
         super();
@@ -311,6 +313,7 @@ public class DebugTreeView extends BeanTreeView {
         g.setColor(origColor);
     }
     
+    @CheckForNull
     private DebuggingView.DVSupport getCurrentDVsupport() {
         synchronized (currentDVSupportLock) {
             if (dmListener == null) {
@@ -335,6 +338,7 @@ public class DebugTreeView extends BeanTreeView {
         return dvSupport;
     }
     
+    @CheckForNull
     private DVThread getCurrentThread() {
         DVThread currentThread = null;
         DebuggingView.DVSupport dvSupport = getCurrentDVsupport();

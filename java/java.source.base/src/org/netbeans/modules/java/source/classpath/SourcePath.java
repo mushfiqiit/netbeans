@@ -26,7 +26,9 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.source.indexing.JavaIndex;
 import org.netbeans.modules.java.source.usages.ClassIndexManager;
 import org.netbeans.modules.java.source.usages.ClassIndexManagerEvent;
@@ -53,7 +55,7 @@ public class SourcePath implements ClassPathImplementation, PropertyChangeListen
     //@GuardedBy("this")
     private long eventId;
     //@GuardedBy("this")
-    private List<PathResourceImplementation> resources;
+    @NullAllowed private List<PathResourceImplementation> resources;
 
     @SuppressWarnings("LeakingThisInConstructor")
     private SourcePath (
@@ -161,7 +163,7 @@ public class SourcePath implements ClassPathImplementation, PropertyChangeListen
         private final boolean forcePreferSources;
         private final PropertyChangeSupport support;
         //@GuardedBy("this")
-        private URL[] cache;
+        @NullAllowed private URL[] cache;
         //@GuardedBy("this")
         private long eventId;
 
@@ -222,6 +224,7 @@ public class SourcePath implements ClassPathImplementation, PropertyChangeListen
             return res;
         }
 
+        @CheckForNull
         @Override
         public ClassPathImplementation getContent() {
             return null;

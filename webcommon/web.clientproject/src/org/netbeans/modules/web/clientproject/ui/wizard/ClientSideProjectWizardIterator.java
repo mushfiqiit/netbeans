@@ -78,7 +78,7 @@ public final class ClientSideProjectWizardIterator implements WizardDescriptor.P
     private WizardDescriptor.Panel<WizardDescriptor>[] panels;
     private WizardDescriptor.Panel<WizardDescriptor>[] extenderPanels;
     private WizardDescriptor.Panel<WizardDescriptor>[] initPanels;
-    private Collection<? extends ClientProjectExtender> extenders;
+    @NullAllowed private Collection<? extends ClientProjectExtender> extenders;
     private WizardDescriptor wizardDescriptor;
     private boolean withExtenders;
 
@@ -503,7 +503,7 @@ public final class ClientSideProjectWizardIterator implements WizardDescriptor.P
         }
 
         @Override
-        public void logUsage(WizardDescriptor wizardDescriptor, FileObject projectDir, FileObject sources, FileObject siteRoot) {
+        public void logUsage(WizardDescriptor wizardDescriptor, FileObject projectDir, @NullAllowed FileObject sources, @NullAllowed FileObject siteRoot) {
             SiteTemplateImplementation siteTemplate = (SiteTemplateImplementation) wizardDescriptor.getProperty(SITE_TEMPLATE);
             ClientSideProjectUtilities.logUsageProjectCreate(false, siteTemplate, null, false, null, false);
         }
@@ -624,7 +624,7 @@ public final class ClientSideProjectWizardIterator implements WizardDescriptor.P
         }
 
         @Override
-        public void logUsage(WizardDescriptor wizardDescriptor, FileObject projectDir, FileObject sources, FileObject siteRoot) {
+        public void logUsage(WizardDescriptor wizardDescriptor, FileObject projectDir, @NullAllowed FileObject sources, @NullAllowed FileObject siteRoot) {
             boolean hasSiteRoot = siteRoot != null;
             ClientSideProjectUtilities.logUsageProjectCreate(true, null,
                     hasSiteRoot ? ClientSideProjectUtilities.isParentOrItself(projectDir, siteRoot) : null, !hasSiteRoot, null, false);
@@ -729,7 +729,7 @@ public final class ClientSideProjectWizardIterator implements WizardDescriptor.P
         }
 
         @Override
-        public void logUsage(WizardDescriptor wizardDescriptor, FileObject projectDir, FileObject sources, FileObject siteRoot) {
+        public void logUsage(WizardDescriptor wizardDescriptor, FileObject projectDir, @NullAllowed FileObject sources, @NullAllowed FileObject siteRoot) {
             ClientSideProjectUtilities.logUsageProjectCreate(false, null, null, true, null, false);
         }
 

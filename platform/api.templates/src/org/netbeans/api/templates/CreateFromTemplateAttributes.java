@@ -20,6 +20,7 @@
 package org.netbeans.api.templates;
 
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /** This is an interface for <em>smart templating</em>.
  * Implementations of this class can be registered in the global {@link org.openide.util.Lookup}
@@ -48,5 +49,6 @@ public interface CreateFromTemplateAttributes {
      * @param desc the creation request
      * @return map of named objects, or null
      */
+    @CheckForNull
     Map<String,?> attributesFor(CreateDescriptor desc);
 }

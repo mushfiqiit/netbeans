@@ -27,6 +27,7 @@ import java.util.Set;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.tools.Diagnostic;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.SourceUtils;
@@ -41,6 +42,7 @@ import org.netbeans.modules.java.hints.friendapi.OverrideErrorMessage;
 public class SemicolonMissingRule implements OverrideErrorMessage {
     private static final Set<String> CODES = new HashSet<>(Arrays.asList("compiler.err.expected"));
     
+    @CheckForNull
     @Override
     public String createMessage(CompilationInfo info, Diagnostic d, int offset, TreePath treePath, Data data) {
         if (!info.getSnapshot().getMimeType().equals("text/x-repl")) {

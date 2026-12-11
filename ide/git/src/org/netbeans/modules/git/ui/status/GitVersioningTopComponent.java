@@ -20,6 +20,7 @@
 package org.netbeans.modules.git.ui.status;
 
 import java.beans.PropertyChangeEvent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.versioning.spi.VCSContext;
 import org.openide.util.*;
 import org.openide.windows.TopComponent;
@@ -61,12 +62,12 @@ public class GitVersioningTopComponent extends TopComponent implements Externali
     
     private VersioningPanelController         controller;
     private VCSContext              context;
-    private String                  contentTitle;
-    private String                  branchTitle;
+    @NullAllowed private String                  contentTitle;
+    @NullAllowed private String                  branchTitle;
     public static final String     PREFERRED_ID = "GitVersioning"; // NOI18N
-    private RepositoryInfo          repositoryInfo;
+    @NullAllowed private RepositoryInfo          repositoryInfo;
     
-    private static GitVersioningTopComponent instance;
+    @NullAllowed private static GitVersioningTopComponent instance;
     private File[] files = new File[0];
 
     public GitVersioningTopComponent () {

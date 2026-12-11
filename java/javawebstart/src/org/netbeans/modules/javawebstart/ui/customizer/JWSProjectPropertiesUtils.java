@@ -29,6 +29,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.zip.CRC32;
 import java.util.zip.Checksum;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.api.project.ant.AntBuildExtender;
@@ -79,7 +80,7 @@ public final class JWSProjectPropertiesUtils {
 
     private static final Logger LOG = Logger.getLogger(JWSProjectPropertiesUtils.class.getName());
 
-    private static volatile String currentJnlpImplCRCCache;
+    @NullAllowed private static volatile String currentJnlpImplCRCCache;
 
     private JWSProjectPropertiesUtils() {
     }

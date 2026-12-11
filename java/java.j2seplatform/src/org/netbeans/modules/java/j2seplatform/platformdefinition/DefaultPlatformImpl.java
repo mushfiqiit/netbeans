@@ -25,6 +25,7 @@ import java.util.*;
 import java.net.MalformedURLException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Exceptions;
 import org.openide.util.NbBundle;
 import org.openide.util.Utilities;
@@ -43,7 +44,7 @@ public class DefaultPlatformImpl extends J2SEPlatformImpl {
     public static final String DEFAULT_PLATFORM_ANT_NAME = "default_platform";           //NOI18N
 
     @SuppressWarnings("unchecked")  //Properties cast to Map<String,String>
-    static JavaPlatform create(Map<String,String> properties, List<URL> sources, List<URL> javadoc) {
+    static JavaPlatform create(Map<String,String> properties, @NullAllowed List<URL> sources, @NullAllowed List<URL> javadoc) {
         if (properties == null) {
             properties = new HashMap<> ();
         }
@@ -84,7 +85,7 @@ public class DefaultPlatformImpl extends J2SEPlatformImpl {
     }
 
     private DefaultPlatformImpl(List<URL> installFolders, Map<String,String> platformProperties,
-        Map<String,String> systemProperties, List<URL> sources, List<URL> javadoc) {
+        Map<String,String> systemProperties, @NullAllowed List<URL> sources, @NullAllowed List<URL> javadoc) {
         super(null,DEFAULT_PLATFORM_ANT_NAME,
               installFolders, platformProperties, systemProperties, sources, javadoc);
     }

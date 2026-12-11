@@ -35,6 +35,8 @@ import javax.swing.Action;
 import javax.swing.Icon;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.queries.JavadocForBinaryQuery;
 import org.openide.filesystems.FileObject;
@@ -107,6 +109,7 @@ final class PlatformNode extends AbstractNode implements ChangeListener {
         return name;
     }
     
+    @CheckForNull
     @Override
     public String getHtmlDisplayName() {
         if (pp.getPlatform() == null) {
@@ -209,7 +212,7 @@ final class PlatformNode extends AbstractNode implements ChangeListener {
         
         private final PropertyEvaluator evaluator;
         private final String platformPropName;
-        private JavaPlatform platformCache;
+        @NullAllowed private JavaPlatform platformCache;
         private final ChangeSupport changeSupport = new ChangeSupport(this);
         
         public PlatformProvider(PropertyEvaluator evaluator, String platformPropName) {
@@ -218,10 +221,12 @@ final class PlatformNode extends AbstractNode implements ChangeListener {
             this.evaluator.addPropertyChangeListener(WeakListeners.propertyChange(this,evaluator));
         }
         
+        @CheckForNull
         public String getPlatformID() {
             return this.evaluator.getProperty(this.platformPropName);
         }
         
+        @CheckForNull
         public JavaPlatform getPlatform() {
             if (platformCache == null) {
                 final String platformPropName = getPlatformID();

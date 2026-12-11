@@ -28,6 +28,7 @@ import java.util.logging.Handler;
 import java.util.logging.Level;
 import java.util.logging.SimpleFormatter;
 import java.util.logging.StreamHandler;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.modules.project.ant.AntBasedProjectFactorySingleton;
@@ -88,12 +89,12 @@ public class ProjectGenerator {
      * @param librariesDefinition relative or absolute OS path; can be null
      */
     public static AntProjectHelper createProject(final FileObject directory, final String type, 
-            final String librariesDefinition) throws IOException, IllegalArgumentException {
+            @NullAllowed final String librariesDefinition) throws IOException, IllegalArgumentException {
         return createProject0(directory, type, null, librariesDefinition);
     }
     
     private static AntProjectHelper createProject0(final FileObject directory, final String type, 
-            final String name, final String librariesDefinition) throws IOException, IllegalArgumentException {
+            @NullAllowed final String name, @NullAllowed final String librariesDefinition) throws IOException, IllegalArgumentException {
         try {
             return ProjectManager.mutex().writeAccess(new Mutex.ExceptionAction<AntProjectHelper>() {
                 public @Override AntProjectHelper run() throws IOException {

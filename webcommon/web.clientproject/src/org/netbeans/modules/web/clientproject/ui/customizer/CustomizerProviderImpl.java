@@ -31,6 +31,8 @@ import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JFrame;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.modules.web.clientproject.ClientSideProject;
@@ -68,7 +70,7 @@ public class CustomizerProviderImpl implements CustomizerProvider2 {
     }
 
 
-    public void showCustomizer(String preselectedCategory) {
+    public void showCustomizer(@NullAllowed String preselectedCategory) {
         showCustomizer(preselectedCategory, null);
     }
 
@@ -77,7 +79,7 @@ public class CustomizerProviderImpl implements CustomizerProvider2 {
         "CustomizerProviderImpl.title=Project Properties - {0}"
     })
     @Override
-    public void showCustomizer(final String preselectedCategory, final String preselectedSubCategory) {
+    public void showCustomizer(@NullAllowed final String preselectedCategory, @NullAllowed final String preselectedSubCategory) {
         Mutex.EVENT.readAccess(new Runnable() {
             @Override
             public void run() {
@@ -176,19 +178,21 @@ public class CustomizerProviderImpl implements CustomizerProvider2 {
 
     static final class SubCategoryProvider {
 
-        private final String subcategory;
-        private final String category;
+        @NullAllowed private final String subcategory;
+        @NullAllowed private final String category;
 
 
-        SubCategoryProvider(String category, String subcategory) {
+        SubCategoryProvider(@NullAllowed String category, @NullAllowed String subcategory) {
             this.category = category;
             this.subcategory = subcategory;
         }
 
+        @CheckForNull
         public String getCategory() {
             return category;
         }
 
+        @CheckForNull
         public String getSubcategory() {
             return subcategory;
         }

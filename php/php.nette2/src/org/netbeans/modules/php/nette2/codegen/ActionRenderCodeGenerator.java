@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.php.nette2.codegen;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.nette2.ui.codegen.ActionRenderCodeGeneratorTableModel;
 import java.util.Collections;
 import java.util.List;
@@ -43,7 +44,7 @@ import org.openide.util.NbBundle;
 public class ActionRenderCodeGenerator implements CodeGenerator {
     private ActionRenderVisualPanel panel;
     private final JTextComponent textComp;
-    private FileObject presenterFile;
+    @NullAllowed private FileObject presenterFile;
 
     private ActionRenderCodeGenerator(Lookup context) {
         textComp = context.lookup(JTextComponent.class);

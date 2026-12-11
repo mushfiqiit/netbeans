@@ -19,6 +19,7 @@
 package org.netbeans.modules.php.nette2.codegen;
 
 import java.util.Collection;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.api.editor.EditorSupport;
 import org.netbeans.modules.php.api.editor.PhpClass;
 import org.netbeans.modules.php.api.editor.PhpType.Method;
@@ -66,6 +67,7 @@ public class ActionRenderMethodChecker {
         return result;
     }
 
+    @CheckForNull
     private PhpClass getProperlyNamedPhpClass() {
         PhpClass result = null;
         if (editorSupport != null) {

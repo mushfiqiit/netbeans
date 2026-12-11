@@ -36,6 +36,7 @@ import java.util.function.Supplier;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.lexer.JavaTokenId;
 import org.netbeans.api.java.source.JavaSource;
@@ -63,6 +64,7 @@ public class ClassPathProviderImpl implements ClassPathProvider {
 
     private static final RequestProcessor WORKER = new RequestProcessor(ClassPathProviderImpl.class.getName(), 1, false, false);
 
+    @CheckForNull
     @Override
     public ClassPath findClassPath(FileObject file, String type) {
         TestRootDescription rootDesc = TestRootDescription.findRootDescriptionFor(file);

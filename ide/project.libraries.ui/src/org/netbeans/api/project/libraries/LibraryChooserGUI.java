@@ -40,7 +40,9 @@ import javax.swing.Action;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.BaseProgressUtils;
 import org.openide.DialogDescriptor;
 import org.openide.DialogDisplayer;
@@ -66,8 +68,8 @@ class LibraryChooserGUI extends JPanel implements ExplorerManager.Provider, Help
     private LibraryChooser.LibraryImportHandler importHandler;
     private DialogDescriptor dialogDescriptor;
 
-    private LibraryChooserGUI(LibraryManager manager, LibraryChooser.Filter filter, 
-            LibraryChooser.LibraryImportHandler importHandler) {
+    private LibraryChooserGUI(@NullAllowed LibraryManager manager, LibraryChooser.Filter filter, 
+            @NullAllowed LibraryChooser.LibraryImportHandler importHandler) {
         if (manager == null) {
             manager = LibraryManager.getDefault();
         }
@@ -79,19 +81,21 @@ class LibraryChooserGUI extends JPanel implements ExplorerManager.Provider, Help
         tree.setDefaultActionAllowed(true);
     }
     
-    public static LibraryChooser.Panel createPanel(LibraryManager manager, 
+    public static LibraryChooser.Panel createPanel(@NullAllowed LibraryManager manager, 
             LibraryChooser.Filter filter) {
         LibraryChooserGUI l = new LibraryChooserGUI(manager, filter, null);
         l.configureForEmbedded();
         return l;
     }
 
+    @CheckForNull
     public static Set<Library> showChooser(LibraryManager manager, LibraryChooser.Filter filter, 
-            LibraryChooser.LibraryImportHandler handler, boolean addOperation) {
+            @NullAllowed LibraryChooser.LibraryImportHandler handler, boolean addOperation) {
         LibraryChooserGUI l = new LibraryChooserGUI(manager, filter, handler);
         return l.showDialog(addOperation);
     }
 
+    @CheckForNull
     private Set<Library> showDialog(boolean addOperatation) {
         // show manage button only in embedded panel:
         manageLibrariesButton.setVisible(false);

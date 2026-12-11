@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.css.model.impl;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.lib.api.Node;
 import org.netbeans.modules.css.lib.api.properties.Properties;
 import org.netbeans.modules.css.lib.api.properties.PropertyDefinition;
@@ -38,7 +40,7 @@ public class PropertyDeclarationI extends ModelElement implements PropertyDeclar
 
     private Property property;
     private PropertyValue propertyValue;
-    private Prio prio;
+    @NullAllowed private Prio prio;
     private ResolvedProperty resolvedProperty;
     private final ModelElementListener elementListener = new ModelElementListener.Adapter() {
 
@@ -96,6 +98,7 @@ public class PropertyDeclarationI extends ModelElement implements PropertyDeclar
         setElement(value);
     }
 
+    @CheckForNull
     @Override
     public Prio getPrio() {
         return prio;

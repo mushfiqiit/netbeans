@@ -31,6 +31,8 @@ import javax.swing.JFileChooser;
 import javax.swing.JList;
 import javax.swing.JSeparator;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.ui.ProjectGroup;
 import org.netbeans.modules.maven.embedder.EmbedderFactory;
 import org.netbeans.spi.project.ui.support.ProjectCustomizer;
@@ -45,7 +47,7 @@ import org.openide.util.RequestProcessor;
  */
 public class MavenGroupPanel extends javax.swing.JPanel {
     private final DefaultComboBoxModel mavenHomeDataModel = new DefaultComboBoxModel();
-    private String mavenRuntimeHome = null;
+    @NullAllowed private String mavenRuntimeHome = null;
     private static final String SEPARATOR = "SEPARATOR";
     private final ProjectCustomizer.Category category;
     private final List<String>       userDefinedMavenRuntimes = new ArrayList<String>();
@@ -175,6 +177,7 @@ public class MavenGroupPanel extends javax.swing.JPanel {
         }
     };
 
+    @CheckForNull
     private String getSelectedRuntime(int selected) {
         if (selected < 0) {
             return null;

@@ -31,6 +31,8 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import jdk.jshell.spi.ExecutionControl;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Session;
 import org.netbeans.api.debugger.jpda.JPDADebugger;
 import org.netbeans.api.java.platform.JavaPlatform;
@@ -69,24 +71,24 @@ public final class ShellAgent {
      * The debugger session in the remote VM
      */
     // @GuardedBy(this)
-    private Session debuggerSession;
+    @NullAllowed private Session debuggerSession;
 
     /**
      * The remote VirtualMachine
      */
     // @GuardedBy(this)
-    private VirtualMachine debuggerMachine;
+    @NullAllowed private VirtualMachine debuggerMachine;
 
     /**
      * Address to connect to
      */
-    private InetSocketAddress connectAddress;
+    @NullAllowed private InetSocketAddress connectAddress;
 
     /**
      * The I/O window, if known
      */
     // @GuardedBy(this)
-    private InputOutput io;
+    @NullAllowed private InputOutput io;
 
     /**
      * True, if the agent has been closed. The agent is only closed where the remote
@@ -94,7 +96,7 @@ public final class ShellAgent {
      */
     private volatile boolean closed;
 
-    private String displayName;
+    @NullAllowed private String displayName;
 
     /**
      * The active instance, possibly null. Potentially may
@@ -117,6 +119,7 @@ public final class ShellAgent {
         return handshakeSocket;
     }
 
+    @CheckForNull
     public synchronized InputOutput getIO() {
         return io;
     }
@@ -150,10 +153,12 @@ public final class ShellAgent {
         return project;
     }
 
+    @CheckForNull
     public synchronized Session getDebuggerSession() {
         return debuggerSession;
     }
 
+    @CheckForNull
     public synchronized VirtualMachine getDebuggerMachine() {
         return debuggerMachine;
     }
@@ -207,7 +212,7 @@ public final class ShellAgent {
         mgr.fire((l) -> l.handshakeCompleted(ev));
     }
 
-    void attachDebugger(Session s) {
+    void attachDebugger(@NullAllowed Session s) {
         boolean complete;
         if (s == null) {
             return;
@@ -241,7 +246,7 @@ public final class ShellAgent {
         }
     }
     
-    public void closeConnection(JShellConnection c) {
+    public void closeConnection(@NullAllowed JShellConnection c) {
         disconnect(c, false);
     }
     
@@ -251,7 +256,7 @@ public final class ShellAgent {
      * 
      * @param c 
      */
-    void disconnect(JShellConnection c, boolean remote) {
+    void disconnect(@NullAllowed JShellConnection c, boolean remote) {
         LOG.log(Level.FINE, 
                 "Connection closing: {0}, remove = {1}", new Object[] {
                     c, remote
@@ -338,7 +343,7 @@ public final class ShellAgent {
     }
     
     static class Debug extends AgentGenerator {
-        public Debug(ShellAgent agent, String targetSpec) {
+        public Debug(ShellAgent agent, @NullAllowed String targetSpec) {
             super(agent, targetSpec);
         }
 
@@ -354,9 +359,9 @@ public final class ShellAgent {
     }
 
     static class Runtime extends AgentGenerator {
-        private final String targetSpec;
+        @NullAllowed private final String targetSpec;
         
-        public Runtime(ShellAgent agent, String targetSpec) {
+        public Runtime(ShellAgent agent, @NullAllowed String targetSpec) {
             super(agent, targetSpec);
             this.targetSpec = targetSpec;
         }
@@ -372,6 +377,7 @@ public final class ShellAgent {
         }
     }
 
+    @CheckForNull
     public RemoteJShellAccessor createRemoteService() throws IOException {
         JavaPlatform plat = ShellProjectUtils.findPlatform(project);
         String targetSpec = (plat == null || plat == JavaPlatform.getDefault()) ? 

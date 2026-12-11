@@ -19,6 +19,7 @@
 package org.netbeans.modules.php.project.ui.testrunner;
 
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gsf.testrunner.api.Report;
 import org.netbeans.modules.gsf.testrunner.ui.api.Manager;
 import org.netbeans.modules.php.spi.testing.PhpTestingProvider;
@@ -37,7 +38,7 @@ public class TestSessionImpl implements TestSession {
     private final org.netbeans.modules.gsf.testrunner.api.TestSession testSession;
     private final PhpTestingProvider testingProvider;
 
-    private volatile Coverage coverage;
+    @NullAllowed private volatile Coverage coverage;
     private volatile boolean coverageSet = false;
     private volatile boolean frozen = false;
     private volatile boolean testException = false;
@@ -59,7 +60,7 @@ public class TestSessionImpl implements TestSession {
         "TestSessionImpl.suite.name=[{0}] {1}",
     })
     @Override
-    public TestSuite addTestSuite(String name, FileObject location) {
+    public TestSuite addTestSuite(String name, @NullAllowed FileObject location) {
         Parameters.notWhitespace("name", name); // NOI18N
         checkFrozen();
         String suiteName = Bundle.TestSessionImpl_suite_name(testingProvider.getDisplayName(), name);
@@ -87,7 +88,7 @@ public class TestSessionImpl implements TestSession {
     }
 
     @Override
-    public void setCoverage(Coverage coverage) {
+    public void setCoverage(@NullAllowed Coverage coverage) {
         coverageSet = true;
         this.coverage = coverage;
     }

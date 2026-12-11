@@ -28,6 +28,7 @@ import javax.swing.JComponent;
 import javax.swing.JMenuItem;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.project.ui.support.BuildExecutionSupport;
 import org.openide.awt.ActionID;
 import org.openide.awt.ActionReference;
@@ -63,6 +64,7 @@ public final class RunLastBuildAction extends AbstractAction implements ChangeLi
         return BuildExecutionSupportImpl.getInstance().getLastItem() != null;
     }
     
+    @CheckForNull
     @Override
     public Object getValue(String key) {
         if (key.equals(Action.SHORT_DESCRIPTION)) {

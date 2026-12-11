@@ -35,6 +35,8 @@ import javax.swing.ListCellRenderer;
 import javax.swing.event.ListDataEvent;
 import javax.swing.event.ListDataListener;
 import javax.swing.plaf.UIResource;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.java.platform.JavaPlatformManager;
 import org.openide.util.WeakListeners;
@@ -61,7 +63,7 @@ public class JavaPlatformComponentFactory {
         private static final JavaPlatformManager mgr = JavaPlatformManager.getDefault();
         private final SortedSet<JavaPlatform> platforms = new TreeSet<JavaPlatform>(this);
         private final List<ListDataListener> listeners = new ArrayList<ListDataListener>();
-        private JavaPlatform selected;
+        @NullAllowed private JavaPlatform selected;
         
         public Model() {
             refresh();
@@ -100,6 +102,7 @@ public class JavaPlatformComponentFactory {
             }
         }
 
+        @CheckForNull
         public Object getSelectedItem() {
             return selected;
         }

@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.refactoring.spi.ui;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 /**
  * Register your own TreeElementFactoryImplementation using {@link org.openide.util.lookup.ServiceProvider}
  * if you want to build your own RefactoringPreview tree.
@@ -47,6 +49,7 @@ public interface TreeElementFactoryImplementation {
      * @param o 
      * @return 
      */
+    @CheckForNull
     public TreeElement getTreeElement(Object o);
 
     /**

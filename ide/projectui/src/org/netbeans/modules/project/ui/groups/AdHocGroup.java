@@ -29,6 +29,7 @@ import java.util.TreeSet;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ui.OpenProjects;
@@ -67,7 +68,7 @@ public class AdHocGroup extends Group {
         super(id);
     }
 
-    @Override protected void findProjects(Set<Project> projects, ProgressHandle h, int start, int end) {
+    @Override protected void findProjects(Set<Project> projects, @NullAllowed ProgressHandle h, int start, int end) {
         List<String> paths = projectPaths();
         for (String path : paths) {
                 Project p = projectForPath(path);

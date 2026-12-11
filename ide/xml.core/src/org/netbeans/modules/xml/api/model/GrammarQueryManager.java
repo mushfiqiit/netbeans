@@ -28,6 +28,8 @@ import java.util.ArrayList;
 import java.util.Enumeration;
 import java.util.Iterator;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.ErrorManager;
 import org.openide.util.Lookup;
 import org.openide.util.lookup.Lookups;
@@ -49,7 +51,7 @@ import org.openide.util.lookup.Lookups;
 public abstract class GrammarQueryManager {
 
     // default instance
-    private static Reference<GrammarQueryManager> instance;
+    @NullAllowed private static Reference<GrammarQueryManager> instance;
     
     /**
      * Can this manager provide a grammar for given context?
@@ -59,6 +61,7 @@ public abstract class GrammarQueryManager {
      *         <code>ctx.getDocumentChildren</code>) that defines
      *         grammar enableness context.
      */
+    @CheckForNull
     public abstract Enumeration enabled(GrammarEnvironment ctx);
     
     /**
@@ -68,6 +71,7 @@ public abstract class GrammarQueryManager {
      *         or <code>null</code> if {@link #enabled} returns
      *         for the same context false.
      */
+    @CheckForNull
     public abstract GrammarQuery getGrammar(GrammarEnvironment ctx);
     
     /**
@@ -108,7 +112,7 @@ public abstract class GrammarQueryManager {
 
         private static final String FOLDER = "Plugins/XML/GrammarQueryManagers";// NOI18N
         
-        private Lookup.Result<GrammarQueryManager> registrations;
+        @NullAllowed private Lookup.Result<GrammarQueryManager> registrations;
         
         private static ThreadLocal<GrammarQueryManager> transaction =
                 new ThreadLocal<GrammarQueryManager>();
@@ -120,6 +124,7 @@ public abstract class GrammarQueryManager {
             return desc;            
         }
         
+        @CheckForNull
         public GrammarQuery getGrammar(GrammarEnvironment ctx) {
             try {
                 GrammarQueryManager g = transaction.get();
@@ -145,6 +150,7 @@ public abstract class GrammarQueryManager {
             }
         }
         
+        @CheckForNull
         @Override
         public Enumeration enabled(GrammarEnvironment ctx) {
             Iterator<? extends GrammarQueryManager> it = getRegistrations();

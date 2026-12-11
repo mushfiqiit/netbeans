@@ -20,6 +20,7 @@ package org.netbeans.modules.css.editor.csl;
 
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.ColoringAttributes;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.csl.api.SemanticAnalyzer;
@@ -70,6 +71,7 @@ public class CssSemanticAnalyzer extends SemanticAnalyzer {
         return 500; //higher means less important
     }
 
+    @CheckForNull
     @Override
     public Class<? extends Scheduler> getSchedulerClass() {
         return null; 

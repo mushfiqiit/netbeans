@@ -23,7 +23,9 @@ import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import java.util.Collections;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.openide.filesystems.FileObject;
 
@@ -61,9 +63,9 @@ public abstract class Breakpoint {
     private PropertyChangeSupport       pcs;
     private String                      groupName = "";
     private VALIDITY                    validity = VALIDITY.UNKNOWN;
-    private String                      validityMessage;
+    @NullAllowed private String                      validityMessage;
     private int                         hitCountFilter;
-    private HIT_COUNT_FILTERING_STYLE   hitCountFilteringStyle;
+    @NullAllowed private HIT_COUNT_FILTERING_STYLE   hitCountFilteringStyle;
     private volatile Set<Breakpoint>    breakpointsToEnable = Collections.emptySet();
     private volatile Set<Breakpoint>    breakpointsToDisable = Collections.emptySet();
     
@@ -114,7 +116,7 @@ public abstract class Breakpoint {
      * @param validity The new breakpoint validity.
      * @param reason The message describing why is this validity being set, or <code>null</code>.
      */
-    protected final void setValidity(VALIDITY validity, String reason) {
+    protected final void setValidity(VALIDITY validity, @NullAllowed String reason) {
         VALIDITY old;
         synchronized (this) {
             this.validityMessage = reason;
@@ -350,7 +352,7 @@ public abstract class Breakpoint {
      * @param o old value of property
      * @param n new value of property
      */
-    protected void firePropertyChange (String name, Object o, Object n) {
+    protected void firePropertyChange (String name, @NullAllowed Object o, @NullAllowed Object n) {
         pcs.firePropertyChange (name, o, n);
     }
     
@@ -392,6 +394,7 @@ public abstract class Breakpoint {
          * @return The source files where this breakpoint is submitted or <code>null</code>
          * when this does not apply.
          */
+        @CheckForNull
         public abstract FileObject[] getFiles();
 
         /**
@@ -399,6 +402,7 @@ public abstract class Breakpoint {
          * @return The projects in which this breakpoint is submitted or <code>null</code>
          * when this does not apply.
          */
+        @CheckForNull
         public abstract Project[] getProjects();
 
         /**
@@ -406,6 +410,7 @@ public abstract class Breakpoint {
          * @return The engines in which this breakpoint is active or <code>null</code>
          * when this does not apply.
          */
+        @CheckForNull
         public abstract DebuggerEngine[] getEngines();
 
         /**

@@ -19,6 +19,8 @@
 
 package org.netbeans.api.project;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.project.SourceGroupModifierImplementation;
 import org.netbeans.spi.project.SourceGroupRelativeModifierImplementation;
 
@@ -46,6 +48,7 @@ public final class SourceGroupModifier {
      * @param hint
      * @return the created SourceGroup or null
      */
+    @CheckForNull
     public static final SourceGroup createSourceGroup(Project project, String type, String hint) {
         assert project != null;
         SourceGroupModifierImplementation impl = project.getLookup().lookup(SourceGroupModifierImplementation.class);
@@ -81,7 +84,8 @@ public final class SourceGroupModifier {
      * @return the creaed SourceGroup or {@code null}
      * @since 1.68
      */
-    public static final SourceGroup createAssociatedSourceGroup(Project project, SourceGroup original, String type, String hint, String... projectParts) {
+    @CheckForNull
+    public static final SourceGroup createAssociatedSourceGroup(Project project, @NullAllowed SourceGroup original, String type, String hint, String... projectParts) {
         SourceGroupRelativeModifierImplementation relMod = project.getLookup().lookup(SourceGroupRelativeModifierImplementation.class);
         if (relMod == null) {
             return createSourceGroup(project, type, hint);
@@ -105,6 +109,7 @@ public final class SourceGroupModifier {
      * @param hint
      * @return Future instance that is capable of creating a SourceGroup or null
      */
+    @CheckForNull
     public static final SourceGroupModifier.Future createSourceGroupFuture(Project project, String type, String hint) {
         assert project != null;
         SourceGroupModifierImplementation impl = project.getLookup().lookup(SourceGroupModifierImplementation.class);
@@ -137,6 +142,7 @@ public final class SourceGroupModifier {
          * this object.
          * @return a source group
          */
+        @CheckForNull
         public final SourceGroup createSourceGroup() {
             return impl.createSourceGroup(type, hint);
         }

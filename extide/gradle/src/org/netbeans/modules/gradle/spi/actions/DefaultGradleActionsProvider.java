@@ -30,6 +30,7 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import javax.xml.parsers.ParserConfigurationException;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.gradle.actions.ActionMappingScanner;
 import org.netbeans.modules.gradle.api.execute.ActionMapping;
@@ -109,7 +110,7 @@ public abstract class DefaultGradleActionsProvider implements GradleActionsProvi
         private final URL resourceURL;
         
         // @GuardedBy(this)
-        private Set<String> actions;
+        @NullAllowed private Set<String> actions;
 
         public ResourceActionsProvider(URL resourceURL) {
             this.resourceURL = resourceURL;

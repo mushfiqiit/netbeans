@@ -48,6 +48,8 @@ import java.io.StringReader;
 import java.io.IOException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.jpda.InvalidExpressionException;
 import org.netbeans.api.debugger.jpda.JPDAClassType;
 import org.netbeans.api.debugger.jpda.Field;
@@ -86,18 +88,18 @@ public class AbstractObjectVariable extends AbstractVariable implements ObjectVa
 
     public static final int MAX_STRING_LENGTH = 100000; // Limit retrieved String length to 100K characters to limit memory consumption.
 
-    private String          genericType;
-    private Field[]         fields;
-    private Field[]         staticFields;
-    private Field[]         inheritedFields;
+    @NullAllowed private String          genericType;
+    @NullAllowed private Field[]         fields;
+    @NullAllowed private Field[]         staticFields;
+    @NullAllowed private Field[]         inheritedFields;
     private boolean         refreshFields;
     private final Object    fieldsLock = new Object();
 
-    private com.sun.jdi.Type valueType;
-    private String           valueTypeName;
+    @NullAllowed private com.sun.jdi.Type valueType;
+    @NullAllowed private String           valueTypeName;
     private final boolean[]  valueTypeLoaded = new boolean[] { false };
     private boolean          valueTypeLoading = false;
-    private Super            superClass;
+    @NullAllowed private Super            superClass;
     private final boolean[]  superClassLoaded = new boolean[] { false };
     private boolean          superClassLoading = false;
 
@@ -106,17 +108,17 @@ public class AbstractObjectVariable extends AbstractVariable implements ObjectVa
 
     public AbstractObjectVariable (
         JPDADebuggerImpl debugger,
-        Value value,
-        String id
+        @NullAllowed Value value,
+        @NullAllowed String id
     ) {
         this(debugger, value, (com.sun.jdi.Type) null, id);
     }
 
     protected AbstractObjectVariable (
         JPDADebuggerImpl debugger,
-        Value value,
-        com.sun.jdi.Type valueType,
-        String id
+        @NullAllowed Value value,
+        @NullAllowed com.sun.jdi.Type valueType,
+        @NullAllowed String id
     ) {
         super(debugger, value, id);
         /*if (value instanceof ObjectReference) {
@@ -141,8 +143,8 @@ public class AbstractObjectVariable extends AbstractVariable implements ObjectVa
                 WeakListeners.propertyChange(stateChangeListener, debugger));
     }
 
-    public AbstractObjectVariable (JPDADebuggerImpl debugger, Value value, String genericSignature,
-                      String id) {
+    public AbstractObjectVariable (JPDADebuggerImpl debugger, Value value, @NullAllowed String genericSignature,
+                      @NullAllowed String id) {
         this(debugger, value, id);
         try {
             if (genericSignature != null) {
@@ -186,6 +188,7 @@ public class AbstractObjectVariable extends AbstractVariable implements ObjectVa
      *
      * @return field defined in this object
      */
+    @CheckForNull
     @Override
     public Field getField (String name) {
         Value v = getInnerValue();
@@ -293,7 +296,7 @@ public class AbstractObjectVariable extends AbstractVariable implements ObjectVa
         }
     }
 
-    private static Field[] getSubFields (Field[] fields, int from, int to) {
+    private static Field[] getSubFields (@NullAllowed Field[] fields, int from, int to) {
         if (fields == null) {
             return new Field[] {};
         }
@@ -308,6 +311,7 @@ public class AbstractObjectVariable extends AbstractVariable implements ObjectVa
 
     }
 
+    @CheckForNull
     @Override
     public Super getSuper () {
         synchronized (superClassLoaded) {
@@ -390,6 +394,7 @@ public class AbstractObjectVariable extends AbstractVariable implements ObjectVa
         }
     }
 
+    @CheckForNull
     public List<JPDAClassType> getAllInterfaces() {
         if (getInnerValue () == null) {
             return null;
@@ -428,6 +433,7 @@ public class AbstractObjectVariable extends AbstractVariable implements ObjectVa
      * @return toString () value of this instance
      * @throws org.netbeans.api.debugger.jpda.InvalidExpressionException
      */
+    @CheckForNull
     public String getToStringValue (int maxLength) throws InvalidExpressionException {
         Value v = getInnerValue ();
         try {
@@ -441,7 +447,8 @@ public class AbstractObjectVariable extends AbstractVariable implements ObjectVa
         }
     }
 
-    static String getToStringValue (Value v, JPDADebuggerImpl debugger, int maxLength) throws InvalidExpressionException {
+    @CheckForNull
+    static String getToStringValue (@NullAllowed Value v, JPDADebuggerImpl debugger, int maxLength) throws InvalidExpressionException {
         if (v == null) {
             return null;
         }
@@ -458,7 +465,8 @@ public class AbstractObjectVariable extends AbstractVariable implements ObjectVa
         return getToStringValue(v, type, debugger, maxLength);
     }
 
-    static String getToStringValue (Value v, com.sun.jdi.Type type, JPDADebuggerImpl debugger, int maxLength) throws InvalidExpressionException {
+    @CheckForNull
+    static String getToStringValue (@NullAllowed Value v, com.sun.jdi.Type type, JPDADebuggerImpl debugger, int maxLength) throws InvalidExpressionException {
         if (v == null) {
             return null;
         }
@@ -565,6 +573,7 @@ public class AbstractObjectVariable extends AbstractVariable implements ObjectVa
      * @throws java.lang.NoSuchMethodException
      * @throws org.netbeans.api.debugger.jpda.InvalidExpressionException
      */
+    @CheckForNull
     public Variable invokeMethod (
         JPDAThread thread,
         String methodName,
@@ -672,7 +681,8 @@ public class AbstractObjectVariable extends AbstractVariable implements ObjectVa
         return getCachedType(null);
     }
 
-    private com.sun.jdi.Type getCachedType(String[] namePtr) throws InternalExceptionWrapper,
+    @CheckForNull
+    private com.sun.jdi.Type getCachedType(@NullAllowed String[] namePtr) throws InternalExceptionWrapper,
                                                                     VMDisconnectedExceptionWrapper,
                                                                     ObjectCollectedExceptionWrapper {
         synchronized (valueTypeLoaded) {
@@ -751,6 +761,7 @@ public class AbstractObjectVariable extends AbstractVariable implements ObjectVa
         }
     }
 
+    @CheckForNull
     @Override
     public JPDAClassType getClassType() {
         try {
@@ -779,7 +790,7 @@ public class AbstractObjectVariable extends AbstractVariable implements ObjectVa
     // other methods............................................................
 
     @Override
-    protected void setInnerValue (Value v) {
+    protected void setInnerValue (@NullAllowed Value v) {
         super.setInnerValue(v);
         /*Value old = getInnerValue();
         if (old instanceof ObjectReference) {
@@ -1004,7 +1015,7 @@ public class AbstractObjectVariable extends AbstractVariable implements ObjectVa
 
     org.netbeans.api.debugger.jpda.Field getField (
         com.sun.jdi.Field f,
-        ObjectReference or,
+        @NullAllowed ObjectReference or,
         String parentID
     ) {
         return getField(getDebugger(), f, or, parentID);
@@ -1013,8 +1024,8 @@ public class AbstractObjectVariable extends AbstractVariable implements ObjectVa
     public static org.netbeans.api.debugger.jpda.Field getField (
         JPDADebuggerImpl debugger,
         com.sun.jdi.Field f,
-        ObjectReference or,
-        String parentID
+        @NullAllowed ObjectReference or,
+        @NullAllowed String parentID
     ) {
         String signature = f.signature();
         if (signature.length() == 1) {
@@ -1104,6 +1115,7 @@ public class AbstractObjectVariable extends AbstractVariable implements ObjectVa
         return clon;
     }
 
+    @CheckForNull
     @Override
     public String toString () {
         return "ObjectVariable ";

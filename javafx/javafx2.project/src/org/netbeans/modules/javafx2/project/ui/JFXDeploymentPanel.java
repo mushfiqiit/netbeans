@@ -35,6 +35,7 @@ import java.util.Map;
 import java.util.StringTokenizer;
 import java.util.logging.Logger;
 import javax.swing.AbstractAction;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javafx2.project.JFXProjectProperties;
 import org.netbeans.modules.javafx2.project.JFXProjectProperties.BundlingType;
 import org.openide.DialogDescriptor;
@@ -55,7 +56,7 @@ public class JFXDeploymentPanel extends javax.swing.JPanel implements HelpCtx.Pr
     private static final String EMPTY_STRING = "$empty$"; //NOI18N
     private static final String ITEMS_DELIMITER = ";"; //NOI18N
     
-    private File lastImageFolder = null;
+    @NullAllowed private File lastImageFolder = null;
     private JFXProjectProperties jfxProps;
     
     private static final Logger LOGGER = Logger.getLogger("javafx"); // NOI18N

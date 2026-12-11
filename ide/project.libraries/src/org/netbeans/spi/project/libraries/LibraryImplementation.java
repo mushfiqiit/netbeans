@@ -22,6 +22,8 @@ package org.netbeans.spi.project.libraries;
 import java.beans.PropertyChangeListener;
 import java.net.URL;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Base SPI interface for library. This SPI class is used as a model by the libraries framework.
@@ -53,6 +55,7 @@ public interface LibraryImplementation {
      * The description provides more detailed information about the library.
      * @return String the description or null if the description is not available
      */
+    @CheckForNull
     String getDescription();
 
 
@@ -62,6 +65,7 @@ public interface LibraryImplementation {
      * @return String, the resource name of the bundle. If null in case when the
      * name and description is not localized.
      */
+    @CheckForNull
     String getLocalizingBundle();
 
     /**
@@ -85,7 +89,7 @@ public interface LibraryImplementation {
      * The description is more detailed information about the library.
      * @param text - the description of the library, may be null.
      */
-    void setDescription(String text);
+    void setDescription(@NullAllowed String text);
 
     /**
      * Sets the localizing bundle. The bundle is used for localizing the name and description.
@@ -93,7 +97,7 @@ public interface LibraryImplementation {
      * Called by LibrariesStorage while reading the library.
      * @param resourceName of the bundle without extension, may be null.
      */
-    void setLocalizingBundle(String resourceName);
+    void setLocalizingBundle(@NullAllowed String resourceName);
 
     /**
      * Adds PropertyChangeListener

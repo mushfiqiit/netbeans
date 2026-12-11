@@ -30,6 +30,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.dbschema.ColumnElement;
 import org.netbeans.modules.dbschema.ColumnPairElement;
 import org.netbeans.modules.dbschema.DBIdentifier;
@@ -391,7 +393,7 @@ public class DbSchemaEjbGenerator {
     }
     
     private boolean containsColumns(ColumnElement[] fkColumns,
-            UniqueKeyElement uk) {
+            @NullAllowed UniqueKeyElement uk) {
         if (uk == null) {
             return false;
         }
@@ -434,6 +436,7 @@ public class DbSchemaEjbGenerator {
         return true;
     }
 
+    @CheckForNull
     private static UniqueKeyElement getPrimaryOrCandidateKey(TableElement table) {
         UniqueKeyElement pk = table.getPrimaryKey();
         if (pk != null) {
@@ -611,7 +614,7 @@ public class DbSchemaEjbGenerator {
     /**
      * return name generated or base name if this was ok
      */
-    private static String uniqueAlgorithm(List<String> names, String baseName, String sep) {
+    private static String uniqueAlgorithm(List<String> names, String baseName, @NullAllowed String sep) {
         String newName = baseName;
         int unique = 0;
         while (names.contains(newName)) {

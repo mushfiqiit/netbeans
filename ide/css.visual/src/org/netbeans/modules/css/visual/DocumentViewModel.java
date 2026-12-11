@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.css.visual;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.visual.spi.RuleHandle;
 import java.awt.EventQueue;
 import java.io.IOException;
@@ -59,7 +60,7 @@ import org.openide.util.Exceptions;
 public class DocumentViewModel implements ChangeListener {
 
     private final FileObject file;
-    private Project project;
+    @NullAllowed private Project project;
     private CssIndex index;
     private boolean needsRefresh;
     private final ChangeSupport changeSupport;

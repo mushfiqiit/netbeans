@@ -27,6 +27,7 @@ import java.util.List;
 import java.util.Map;
 import org.apache.maven.project.MavenProject;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.maven.MavenProjectPropsImpl;
 import org.netbeans.modules.maven.configurations.M2Configuration;
@@ -58,7 +59,7 @@ public final class ModelHandle {
     private List<Configuration> configurations;
     private boolean modModel = false;
     private boolean modConfig = false;
-    private Configuration active;
+    @NullAllowed private Configuration active;
     
     static {
         AccessorImpl impl = new AccessorImpl();
@@ -152,6 +153,7 @@ public final class ModelHandle {
      * action mapping model
      * @return 
      */
+    @CheckForNull
     public ActionToGoalMapping getActionMappings() {
         return mappings.get(M2Configuration.DEFAULT);
     }
@@ -232,6 +234,7 @@ public final class ModelHandle {
         modConfig = true;
     }
     
+    @CheckForNull
     public Configuration getActiveConfiguration() {
         return active;
     }

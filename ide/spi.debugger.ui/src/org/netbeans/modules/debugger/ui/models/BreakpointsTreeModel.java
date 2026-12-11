@@ -29,6 +29,8 @@ import java.util.IdentityHashMap;
 import java.util.Set;
 import java.util.Vector;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.DebuggerManagerAdapter;
@@ -48,7 +50,7 @@ public class BreakpointsTreeModel implements TreeModel {
     
     private static Logger logger = Logger.getLogger(BreakpointsTreeModel.class.getName());
 
-    private Listener listener;
+    @NullAllowed private Listener listener;
     private Vector listeners = new Vector ();
     private static final Properties bpProperties = Properties.getDefault().getProperties("Breakpoints");
     private PropertyChangeListener pchl, oppchl;
@@ -211,6 +213,7 @@ public class BreakpointsTreeModel implements TreeModel {
                 bs [i].addPropertyChangeListener (this);
         }
         
+        @CheckForNull
         private BreakpointsTreeModel getModel () {
             BreakpointsTreeModel m = (BreakpointsTreeModel) model.get ();
             if (m == null) {

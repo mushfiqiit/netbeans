@@ -26,6 +26,7 @@ import java.util.LinkedList;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.FileUtils;
 import org.xml.sax.Attributes;
 import org.xml.sax.InputSource;
@@ -259,7 +260,7 @@ public final class PhpUnitLogParser extends DefaultHandler {
         return getFile(attributes, null);
     }
 
-    private String getFile(Attributes attributes, String defaultFile) {
+    private String getFile(Attributes attributes, @NullAllowed String defaultFile) {
         String f = attributes.getValue("file");
         if (f != null) {
             return f;

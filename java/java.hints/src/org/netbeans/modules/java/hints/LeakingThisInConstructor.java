@@ -28,6 +28,7 @@ import com.sun.source.util.TreePath;
 import java.util.Map;
 import javax.lang.model.element.Element;
 import javax.lang.model.element.ElementKind;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.modules.java.hints.errors.Utilities;
 import org.netbeans.modules.java.hints.introduce.Flow;
@@ -52,6 +53,7 @@ public class LeakingThisInConstructor {
     public LeakingThisInConstructor() {
     }
 
+    @CheckForNull
     @TriggerTreeKind(Tree.Kind.IDENTIFIER)
     public static ErrorDescription hint(HintContext ctx) {
         IdentifierTree it = (IdentifierTree) ctx.getPath().getLeaf();
@@ -75,6 +77,7 @@ public class LeakingThisInConstructor {
                     "MSG_org.netbeans.modules.java.hints.LeakingThisInConstructor"));
     }
 
+    @CheckForNull
     @TriggerPattern(value="$v=$this") // NOI18N
     public static ErrorDescription hintOnAssignment(HintContext ctx) {
         Map<String,TreePath> variables = ctx.getVariables ();

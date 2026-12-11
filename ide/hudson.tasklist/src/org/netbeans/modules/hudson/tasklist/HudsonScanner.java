@@ -28,6 +28,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.prefs.BackingStoreException;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.hudson.api.HudsonJob;
 import org.netbeans.modules.hudson.ui.spi.ProjectHudsonProvider;
@@ -46,14 +47,14 @@ public class HudsonScanner extends PushTaskScanner implements Runnable {
 
     private static final Logger LOG = Logger.getLogger(HudsonScanner.class.getName());
 
-    private RequestProcessor.Task task;
-    private Thread taskThread;
+    @NullAllowed private RequestProcessor.Task task;
+    @NullAllowed private Thread taskThread;
     private TaskScanningScope scope;
     private Callback callback;
     private static class CacheEntry {
-        String jobUrl;
+        @NullAllowed String jobUrl;
         int lastSuccessfulBuild;
-        List<Task> tasks;
+        @NullAllowed List<Task> tasks;
     }
     private final Map<Project,CacheEntry> cache = new WeakHashMap<Project,CacheEntry>();
 

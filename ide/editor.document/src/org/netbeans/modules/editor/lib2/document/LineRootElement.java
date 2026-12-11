@@ -30,6 +30,8 @@ import javax.swing.text.Element;
 import javax.swing.text.Position;
 import javax.swing.text.SimpleAttributeSet;
 import javax.swing.undo.UndoableEdit;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.editor.util.swing.DocumentUtilities;
 import org.netbeans.lib.editor.util.swing.GapBranchElement;
 
@@ -82,7 +84,7 @@ public final class LineRootElement extends GapBranchElement {
         return super.getElementIndex(offset);
     }
     
-    public void insertUpdate(DocumentEvent evt, UndoableEdit edit, AttributeSet attr) {
+    public void insertUpdate(DocumentEvent evt, UndoableEdit edit, @NullAllowed AttributeSet attr) {
         int insertOffset = evt.getOffset();
         int insertEndOffset = insertOffset + evt.getLength();
         CharSequence text = DocumentUtilities.getText(doc);
@@ -149,6 +151,7 @@ public final class LineRootElement extends GapBranchElement {
         }
     }
     
+    @CheckForNull
     public UndoableEdit legacyRemoveUpdate(DocumentEvent evt) {
         // The algorithm here is similar to the one in PlainDocument.removeUpdate().
         // Unfortunately in case exactly a line element (or multiple line elements)
@@ -183,6 +186,7 @@ public final class LineRootElement extends GapBranchElement {
         return doc;
     }
     
+    @CheckForNull
     @Override
     public Element getParentElement() {
         return null;

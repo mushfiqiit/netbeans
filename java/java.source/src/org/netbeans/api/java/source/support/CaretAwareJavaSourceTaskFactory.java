@@ -33,6 +33,7 @@ import javax.swing.text.Caret;
 import javax.swing.text.JTextComponent;
 
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.JavaSource.Phase;
 import org.netbeans.api.java.source.JavaSource.Priority;
 import org.netbeans.api.java.source.JavaSourceTaskFactory;
@@ -55,7 +56,7 @@ public abstract class CaretAwareJavaSourceTaskFactory extends JavaSourceTaskFact
     private static final RequestProcessor WORKER = new RequestProcessor("CaretAwareJavaSourceTaskFactory worker");
     
     private int timeout;
-    private String[] supportedMimeTypes;
+    @NullAllowed private String[] supportedMimeTypes;
     
     /**Construct the CaretAwareJavaSourceTaskFactory with given {@link Phase} and {@link Priority}.
      *
@@ -136,7 +137,7 @@ public abstract class CaretAwareJavaSourceTaskFactory extends JavaSourceTaskFact
         return position;    
     }
     
-    static synchronized void setLastPosition(FileObject file, int position) {
+    static synchronized void setLastPosition(@NullAllowed FileObject file, int position) {
        file2LastPosition.put(file, position);
     }
     

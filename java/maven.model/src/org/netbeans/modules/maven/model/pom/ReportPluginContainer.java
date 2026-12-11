@@ -19,6 +19,7 @@
 package org.netbeans.modules.maven.model.pom;
 
 import java.util.*;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  *
@@ -31,6 +32,7 @@ public interface ReportPluginContainer extends POMComponent {
     void addReportPlugin(ReportPlugin plugin);
     void removeReportPlugin(ReportPlugin plugin);
 
+    @CheckForNull
     ReportPlugin findReportPluginById(String groupId, String artifactId);
 
 }

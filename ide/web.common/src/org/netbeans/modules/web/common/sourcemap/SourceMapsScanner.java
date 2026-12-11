@@ -33,6 +33,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.api.project.SourceGroup;
@@ -127,9 +129,9 @@ public final class SourceMapsScanner {
         private final Object rootsLock = new Object();
         private final Set<FileObject> rootsToScan = new HashSet<>();
         private final Map<FileObject, SourceMap> sourceMaps = new HashMap<>();
-        private RequestProcessor.Task scanningTask;
+        @NullAllowed private RequestProcessor.Task scanningTask;
         private final Object scanningTaskLock = new Object();
-        private ProjectDependencyManager projectDependencyManager;
+        @NullAllowed private ProjectDependencyManager projectDependencyManager;
         
         ProjectSourceMapsScanner() {
             this.smt = new SourceMapsTranslatorDelegate(SourceMapsTranslator.create());
@@ -244,6 +246,7 @@ public final class SourceMapsScanner {
             }
         }
         
+        @CheckForNull
         private static FileObject findCompiledFile(FileObject sourceMapFile) {
             String name = sourceMapFile.getName();
             FileObject parent = sourceMapFile.getParent();
@@ -370,7 +373,7 @@ public final class SourceMapsScanner {
             }
 
             @Override
-            public void unregisterTranslation(FileObject source) {
+            public void unregisterTranslation(@NullAllowed FileObject source) {
                 mainSmt.unregisterTranslation(source);
             }
             
@@ -407,6 +410,7 @@ public final class SourceMapsScanner {
                 return loc;
             }
 
+            @CheckForNull
             @Override
             public List<FileObject> getSourceFiles(FileObject compiledFile) {
                 for (SourceMapsTranslator smt : delegates) {

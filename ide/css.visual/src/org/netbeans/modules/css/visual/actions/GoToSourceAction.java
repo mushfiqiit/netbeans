@@ -23,6 +23,7 @@ import java.io.IOException;
 import javax.swing.AbstractAction;
 import javax.swing.JEditorPane;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.modules.css.model.api.PropertyDeclaration;
 import org.netbeans.modules.css.model.api.Model;
@@ -57,7 +58,7 @@ public class GoToSourceAction extends AbstractAction {
     }
 
     @Override
-    public void actionPerformed(ActionEvent e) {
+    public void actionPerformed(@NullAllowed ActionEvent e) {
         final Model model = panel.getModel();
         model.runWriteTask(new Model.ModelTask() {
             @Override

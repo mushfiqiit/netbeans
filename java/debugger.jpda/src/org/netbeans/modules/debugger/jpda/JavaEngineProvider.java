@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.debugger.jpda;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.Session;
 import org.netbeans.api.debugger.jpda.JPDADebugger;
@@ -36,7 +38,7 @@ import org.openide.util.RequestProcessor;
  */
 public class JavaEngineProvider extends DebuggerEngineProvider {
 
-    private DebuggerEngine.Destructor   desctuctor;
+    @NullAllowed private DebuggerEngine.Destructor   desctuctor;
     private Session                     session;
     private RequestProcessor            jpdaRP = new RequestProcessor("JPDA Debugger", 5);
     
@@ -62,6 +64,7 @@ public class JavaEngineProvider extends DebuggerEngineProvider {
         this.desctuctor = desctuctor;
     }
     
+    @CheckForNull
     public DebuggerEngine.Destructor getDestructor () {
         return desctuctor;
     }

@@ -38,6 +38,8 @@ import javax.swing.text.DocumentFilter;
 import javax.swing.text.Position;
 import jdk.jshell.JShell;
 import jdk.jshell.Snippet;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.nbjshell.SnippetWrapping;
 import org.netbeans.api.editor.document.AtomicLockDocument;
 import org.netbeans.api.editor.document.LineDocument;
@@ -100,9 +102,9 @@ public class ConsoleModel {
     /**
      * Track possible changes, moves atomically as the input is being typed.
      */
-    private Position inputEndPos = null;
+    @NullAllowed private Position inputEndPos = null;
     
-    private volatile ConsoleSection executingSection;
+    @NullAllowed private volatile ConsoleSection executingSection;
 
     /**
      * Sections which were parsed out of the document, or seen previously
@@ -114,7 +116,7 @@ public class ConsoleModel {
      * fits into that section. This section may be even input one,
      * if executing: a trailing whitespace is appended to it.
      */
-    private ConsoleSection lastSection = null;
+    @NullAllowed private ConsoleSection lastSection = null;
 
     /**
      * Separate input section, which is writable and will be reparsed frequently
@@ -139,7 +141,7 @@ public class ConsoleModel {
         return p == null ? document.getLength() : p.getOffset();
     }
     
-    private Position inputOffset;
+    @NullAllowed private Position inputOffset;
     
     private boolean writingResponse;
     
@@ -147,7 +149,7 @@ public class ConsoleModel {
     
     private RequestProcessor.Task inputTask;
     
-    private ConsoleModel(ConsoleModel orig, ConsoleSection replaceInput) {
+    private ConsoleModel(ConsoleModel orig, @NullAllowed ConsoleSection replaceInput) {
         this.scrollbackSections = new ArrayList<>(orig.scrollbackSections);
         if (orig.lastSection != null) {
             // we can freeze the section in the scrollback
@@ -211,7 +213,7 @@ public class ConsoleModel {
         listeners = ll;
     }
     
-    public synchronized void removeConsoleListener(ConsoleListener l) {
+    public synchronized void removeConsoleListener(@NullAllowed ConsoleListener l) {
         List<ConsoleListener> ll = new ArrayList<>(listeners);
         ll.remove(l);
         listeners = ll;
@@ -229,6 +231,7 @@ public class ConsoleModel {
         return executingSection;
     }
     
+    @CheckForNull
     public synchronized ConsoleSection getLastInputSection() {
         return isExecute() ? executingSection : getInputSection();
     }
@@ -242,6 +245,7 @@ public class ConsoleModel {
         processInputSection(false);
     }
     
+    @CheckForNull
     public ConsoleSection   parseInputSection(CharSequence snap) {
         InputReader rdr = new InputReader(snap);
         rdr.run();
@@ -334,7 +338,7 @@ public class ConsoleModel {
         return t;
     }
     
-    private synchronized void clearInputTask(Task t) {
+    private synchronized void clearInputTask(@NullAllowed Task t) {
         if (t == inputTask) {
             inputTask = null;
         }
@@ -356,15 +360,15 @@ public class ConsoleModel {
         private int stage;
         private long docSerial;
         private CharSequence contents;
-        private ConsoleSection newSection;
+        @NullAllowed private ConsoleSection newSection;
         private int inputStart;
         private long endSerial;
-        private Position endPos;
+        @NullAllowed private Position endPos;
         private int stalledInput;
-        private Task myTask;
-        private CharSequence processSnapshot;
+        @NullAllowed private Task myTask;
+        @NullAllowed private CharSequence processSnapshot;
         
-        private List<ConsoleSection>    updateSections;
+        @NullAllowed private List<ConsoleSection>    updateSections;
         
         private InputReader(CharSequence snapshot) {
             this.processSnapshot = snapshot;
@@ -524,7 +528,7 @@ public class ConsoleModel {
         }
     }
     
-    private synchronized void discardSection(ConsoleSection section) {
+    private synchronized void discardSection(@NullAllowed ConsoleSection section) {
         if (section == null) {
             return;
         }
@@ -565,6 +569,7 @@ public class ConsoleModel {
         return inputSection;
     }
     
+    @CheckForNull
     public synchronized ConsoleSection getLastSection() {
         ConsoleSection s = getOpenSection();
         if (s != null) {
@@ -579,7 +584,7 @@ public class ConsoleModel {
     private abstract class EventBuffer  {
         private List<ConsoleSection>    created;
         private List<ConsoleSection>    updated;
-        ConsoleSection  prevInput;
+        @NullAllowed ConsoleSection  prevInput;
         
         protected abstract void doUpdates();
 
@@ -745,7 +750,7 @@ public class ConsoleModel {
         allSections = null;
     }
     
-    private List<ConsoleSection> allSections = null;
+    @NullAllowed private List<ConsoleSection> allSections = null;
     
     public synchronized List<ConsoleSection> getSections() {
         if (allSections != null) {
@@ -972,8 +977,8 @@ public class ConsoleModel {
         this.shellBridge = shellBridge;
     }
     
-    private DocFilter f;
-    private DocL l;
+    @NullAllowed private DocFilter f;
+    @NullAllowed private DocL l;
     
     private void init() {
         AbstractDocument ad = LineDocumentUtils.asRequired(document, AbstractDocument.class);
@@ -1006,7 +1011,7 @@ public class ConsoleModel {
         return "";
     }
     
-    public void insertResponseString(int offset, String text, AttributeSet attrs) throws BadLocationException {
+    public void insertResponseString(int offset, String text, @NullAllowed AttributeSet attrs) throws BadLocationException {
         boolean saveResponse = writingResponse;
         try {
             writingResponse = true;
@@ -1056,7 +1061,7 @@ public class ConsoleModel {
         }
 
         @Override
-        public SnippetHandle createHandle(SnippetRegistry r, ConsoleSection s, Rng[] fragments, SnippetWrapping wrap, boolean transientSnippet) {
+        public SnippetHandle createHandle(SnippetRegistry r, @NullAllowed ConsoleSection s, Rng[] fragments, @NullAllowed SnippetWrapping wrap, boolean transientSnippet) {
             return new SnippetHandle(r, s, fragments, wrap, transientSnippet);
         }
 

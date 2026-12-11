@@ -29,6 +29,7 @@ import java.util.List;
 import java.util.concurrent.Callable;
 import java.util.logging.Level;
 import java.util.logging.LogRecord;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Exceptions;
 
 /** Don't use this class outside fo core, copy its impl, if you really think
@@ -44,7 +45,7 @@ public final class UIException {
     
     public static void annotateUser(
         Throwable t,
-        String msg,
+        @NullAllowed String msg,
         String locMsg,
         Throwable stackTrace,
         Date date
@@ -68,7 +69,7 @@ public final class UIException {
         }
     } // end of UserLevel
     private static final class AnnException extends Exception implements Callable<LogRecord[]> {
-        private List<LogRecord> records;
+        @NullAllowed private List<LogRecord> records;
 
         static AnnException findOrCreate(final Throwable t, boolean create) {
             if (t instanceof AnnException) {

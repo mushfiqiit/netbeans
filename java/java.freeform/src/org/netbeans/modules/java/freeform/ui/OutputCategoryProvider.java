@@ -20,6 +20,7 @@
 package org.netbeans.modules.java.freeform.ui;
 
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.java.freeform.LookupProviderImpl;
 import org.netbeans.spi.project.AuxiliaryConfiguration;
 import org.netbeans.spi.project.ui.support.ProjectCustomizer;
@@ -34,6 +35,7 @@ import org.openide.util.NbBundle;
 @ProjectCustomizer.CompositeCategoryProvider.Registration(projectType="org-netbeans-modules-ant-freeform", position=600)
 public class OutputCategoryProvider implements ProjectCustomizer.CompositeCategoryProvider {
     
+    @CheckForNull
     public Category createCategory(Lookup context) {
         AuxiliaryConfiguration aux = context.lookup(AuxiliaryConfiguration.class);
         assert aux != null;

@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.css.prep.editor;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.ElementHandle;
 import org.netbeans.modules.csl.api.ElementKind;
 import org.netbeans.modules.css.prep.editor.model.CPElementHandle;
@@ -35,7 +36,7 @@ public class MixinCompletionItem extends CPCompletionItem {
      * @param anchorOffset
      * @param origin Origin is null for current file. File displayname otherwise.
      */
-    public MixinCompletionItem(ElementHandle elementHandle, CPElementHandle handle, int anchorOffset, String origin) {
+    public MixinCompletionItem(ElementHandle elementHandle, CPElementHandle handle, int anchorOffset, @NullAllowed String origin) {
         super(elementHandle, handle, anchorOffset ,origin);
     }
 

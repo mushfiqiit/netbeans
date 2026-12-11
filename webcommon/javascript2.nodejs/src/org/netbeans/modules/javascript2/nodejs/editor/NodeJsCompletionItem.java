@@ -22,6 +22,7 @@ package org.netbeans.modules.javascript2.nodejs.editor;
 import java.awt.Color;
 import java.util.Set;
 import javax.swing.ImageIcon;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.CompletionProposal;
 import org.netbeans.modules.csl.api.ElementHandle;
 import org.netbeans.modules.csl.api.ElementKind;
@@ -92,6 +93,7 @@ public class NodeJsCompletionItem implements CompletionProposal {
         return element.getKind();
     }
 
+    @CheckForNull
     @Override
     public ImageIcon getIcon() {
         return null;
@@ -112,6 +114,7 @@ public class NodeJsCompletionItem implements CompletionProposal {
         return 22;
     }
 
+    @CheckForNull
     @Override
     public String getCustomInsertTemplate() {
         if (element.getTemplate() != null) {

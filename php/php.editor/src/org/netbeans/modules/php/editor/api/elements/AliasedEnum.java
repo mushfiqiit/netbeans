@@ -19,6 +19,7 @@
 package org.netbeans.modules.php.editor.api.elements;
 
 import java.util.Collection;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.editor.api.AliasedName;
 import org.netbeans.modules.php.editor.api.QualifiedName;
 
@@ -37,6 +38,7 @@ public class AliasedEnum extends AliasedType implements EnumElement {
         return getEnumElement().getUsedTraits();
     }
 
+    @CheckForNull
     @Override
     public QualifiedName getBackingType() {
         return getEnumElement().getBackingType();

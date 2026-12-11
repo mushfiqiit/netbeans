@@ -21,6 +21,7 @@ package org.netbeans.modules.javascript.cdtdebug.ui;
 
 import java.awt.EventQueue;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.lib.chrome_devtools_protocol.debugger.CallFrame;
 import org.netbeans.modules.javascript.cdtdebug.CDTDebugger;
 import org.netbeans.modules.javascript.cdtdebug.CDTScript;
@@ -37,6 +38,7 @@ public final class EditorUtils {
 
     private EditorUtils() {}
 
+    @CheckForNull
     public static Line getLine(CDTDebugger dbg, FileObject fo, int line, Integer column) {
         if(fo == null) {
             return null;

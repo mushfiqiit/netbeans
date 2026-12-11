@@ -170,9 +170,9 @@ final class ModuleClassPaths {
         private final boolean archives;
         private final boolean requiresModuleInfo;
         //@GuardedBy("this")
-        private Collection<BinaryForSourceQuery.Result> currentResults;
+        @NullAllowed private Collection<BinaryForSourceQuery.Result> currentResults;
         //@GuardedBy("this")
-        private Collection<ClassPath> currentSourcePaths;
+        @NullAllowed private Collection<ClassPath> currentSourcePaths;
         private final Set</*@GuardedBy("this")*/File> currentModuleInfos;
 
         MultiModuleBinaries(
@@ -614,7 +614,7 @@ final class ModuleClassPaths {
         private final AtomicReference<CompilerOptionsQuery.Result> compilerOptions;
 
         //@GuardedBy("this")
-        private ClasspathInfo activeProjectSourceRoots;
+        @NullAllowed private ClasspathInfo activeProjectSourceRoots;
         //@GuardedBy("this")
         private volatile boolean rootsChanging;
         //@GuardedBy("this")
@@ -1015,7 +1015,7 @@ final class ModuleClassPaths {
             handleModuleChange(event);
         }
         
-        private void resetOutsideWriteAccess(FileObject artifact, String... propNames) {
+        private void resetOutsideWriteAccess(@NullAllowed FileObject artifact, String... propNames) {
             final boolean hasDocExclusiveLock = Optional.ofNullable(artifact)
                     .map((fo) -> {
                         try {
@@ -1326,13 +1326,13 @@ final class ModuleClassPaths {
 
         private final PropertyChangeSupport listeners;
         //@GuardedBy("this")
-        private List<PathResourceImplementation> cache;
+        @NullAllowed private List<PathResourceImplementation> cache;
 
         BaseClassPathImplementation() {
             this(null);
         }
 
-        BaseClassPathImplementation(final List<PathResourceImplementation> initialValue) {
+        BaseClassPathImplementation(@NullAllowed final List<PathResourceImplementation> initialValue) {
             this.listeners = new PropertyChangeSupport(this);
             synchronized (this) {
                 this.cache = initialValue;

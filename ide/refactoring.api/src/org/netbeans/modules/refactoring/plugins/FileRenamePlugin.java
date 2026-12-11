@@ -20,6 +20,8 @@ package org.netbeans.modules.refactoring.plugins;
 
 import java.io.IOException;
 import java.util.Collections;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.refactoring.api.Problem;
 import org.netbeans.modules.refactoring.api.RenameRefactoring;
 import org.netbeans.modules.refactoring.api.impl.CannotUndoRefactoring;
@@ -47,22 +49,26 @@ public class FileRenamePlugin implements RefactoringPlugin {
         this.refactoring = refactoring;
     }
     
+    @CheckForNull
     @Override
     public Problem preCheck() {
         return null;
     }
     
+    @CheckForNull
     @Override
     public Problem prepare(RefactoringElementsBag elements) {
         elements.addFileChange(refactoring, new RenameFile(refactoring.getRefactoringSource().lookup(FileObject.class), elements));
         return null;
     }
     
+    @CheckForNull
     @Override
     public Problem fastCheckParameters() {
         return null;
     }
         
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         return null;
@@ -92,7 +98,7 @@ public class FileRenamePlugin implements RefactoringPlugin {
             return getText();
         }
 
-        private String oldName;
+        @NullAllowed private String oldName;
         
         @Override
         public void performChange() {
@@ -130,6 +136,7 @@ public class FileRenamePlugin implements RefactoringPlugin {
             return fo;
         }
 
+        @CheckForNull
         @Override
         public PositionBounds getPosition() {
             return null;

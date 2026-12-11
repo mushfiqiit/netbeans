@@ -25,6 +25,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.editor.document.implspi.DocumentServiceFactory;
 import org.openide.util.Lookup;
 import org.openide.util.lookup.Lookups;
@@ -36,7 +37,7 @@ import org.openide.util.lookup.ProxyLookup;
  * @author sdedic
  */
 public class DocumentServices {
-    private static volatile DocumentServices INSTANCE;
+    @NullAllowed private static volatile DocumentServices INSTANCE;
     
     private Map<Class<?>, Lookup.Result<DocumentServiceFactory<?>>> factoryMap = new HashMap<>(5);
     

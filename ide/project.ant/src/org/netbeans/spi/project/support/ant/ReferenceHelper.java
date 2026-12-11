@@ -39,7 +39,9 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.api.project.ProjectUtils;
@@ -641,7 +643,7 @@ public final class ReferenceHelper {
        return lastReference;
     }
     
-    private boolean removeReference(final String foreignProjectName, final String id, final boolean escaped, final String reference) {
+    private boolean removeReference(final String foreignProjectName, final String id, final boolean escaped, @NullAllowed final String reference) {
         return ProjectManager.mutex().writeAccess(new Mutex.Action<Boolean>() {
             public Boolean run() {
                 boolean success = false;
@@ -875,6 +877,7 @@ public final class ReferenceHelper {
     // not private only to allow unit testing
     RawReference getRawReference(final String foreignProjectName, final String id, final boolean escaped) {
         return ProjectManager.mutex().readAccess(new Mutex.Action<RawReference>() {
+            @CheckForNull
             public RawReference run() {
                 Element references = loadReferences();
                 if (references != null) {
@@ -889,6 +892,7 @@ public final class ReferenceHelper {
         });
     }
     
+    @CheckForNull
     private static RawReference getRawReference(String foreignProjectName, String id, Element references, boolean escaped) throws IllegalArgumentException {
         for (Element subEl : XMLUtil.findSubElements(references)) {
             RawReference ref = RawReference.create(subEl);
@@ -921,7 +925,7 @@ public final class ReferenceHelper {
      * @param expectedArtifactType the required {@link AntArtifact#getType}
      * @return a string which can refer to that file somehow
      */
-    public String createForeignFileReference(final File file, final String expectedArtifactType) {
+    public String createForeignFileReference(final File file, @NullAllowed final String expectedArtifactType) {
         if (!file.equals(FileUtil.normalizeFile(file))) {
             throw new IllegalArgumentException("Parameter file was not "+  // NOI18N
                 "normalized. Was "+file+" instead of "+FileUtil.normalizeFile(file));  // NOI18N
@@ -947,11 +951,11 @@ public final class ReferenceHelper {
      *
      * @since org.netbeans.modules.project.ant/1 1.19
      */
-    public String createForeignFileReferenceAsIs(final String filepath, final String expectedArtifactType) {
+    public String createForeignFileReferenceAsIs(final String filepath, @NullAllowed final String expectedArtifactType) {
         return createForeignFileReferenceImpl(filepath, expectedArtifactType, false);
     }
 
-    private String createForeignFileReferenceImpl(final String path, final String expectedArtifactType, final boolean performHeuristics) {
+    private String createForeignFileReferenceImpl(final String path, @NullAllowed final String expectedArtifactType, final boolean performHeuristics) {
         FileObject myProjDirFO = h.getProjectDirectory();
         File myProjDir = FileUtil.toFile(myProjDirFO);
         final File normalizedFile = FileUtil.normalizeFile(PropertyUtils.resolveFile(myProjDir, path));
@@ -1017,6 +1021,7 @@ public final class ReferenceHelper {
      * Test whether file does not lie under an extra base folder and if it does
      * then return string in form of "${extra.base}/remaining/path"; or null.
      */
+    @CheckForNull
     private String relativizeFileToExtraBaseFolders(File f) {
         File base = FileUtil.toFile(h.getProjectDirectory());
         String fileToRelativize = f.getAbsolutePath();
@@ -1126,6 +1131,7 @@ public final class ReferenceHelper {
      * @param path absolute filename the reference points to
      * @return found reference ID or null
      */
+    @CheckForNull
     private String findReferenceID(String property, String prefix, String path) {
         Map<String,String> m = h.getStandardPropertyEvaluator().getProperties();
         for (Map.Entry<String,String> e : m.entrySet()) {
@@ -1491,6 +1497,7 @@ public final class ReferenceHelper {
      *  {@link LibraryManager#getDefault})
      * @since org.netbeans.modules.project.ant/1 1.19
      */
+    @CheckForNull
     public static LibraryManager getProjectLibraryManager(Project p) {
         AuxiliaryConfiguration aux = ProjectUtils.getAuxiliaryConfiguration(p);
         File libFile = ProjectLibraryProvider.getLibrariesLocation(aux, 
@@ -1586,7 +1593,7 @@ public final class ReferenceHelper {
         private final String artifactType;
         private URI scriptLocation;
         // introduced in /2 version
-        private String newScriptLocation;
+        @NullAllowed private String newScriptLocation;
         private final String targetName;
         private final String cleanTargetName;
         private final String artifactID;
@@ -1624,7 +1631,7 @@ public final class ReferenceHelper {
            this(foreignProjectName, artifactType, null, newScriptLocation, targetName, cleanTargetName, artifactID, props);
         }
         
-        private RawReference(String foreignProjectName, String artifactType, URI scriptLocation, String newScriptLocation, String targetName, String cleanTargetName, String artifactID, Properties props) throws IllegalArgumentException {
+        private RawReference(String foreignProjectName, String artifactType, URI scriptLocation, @NullAllowed String newScriptLocation, String targetName, String cleanTargetName, String artifactID, Properties props) throws IllegalArgumentException {
             this.foreignProjectName = foreignProjectName;
             this.artifactType = artifactType;
             if (scriptLocation != null && scriptLocation.isAbsolute()) {
@@ -1881,6 +1888,7 @@ public final class ReferenceHelper {
          */
         public AntArtifact toAntArtifact(final ReferenceHelper helper) {
             return ProjectManager.mutex().readAccess(new Mutex.Action<AntArtifact>() {
+                @CheckForNull
                 public AntArtifact run() {
                     AntProjectHelper h = helper.h;
                     String path = helper.eval.getProperty("project." + foreignProjectName); // NOI18N

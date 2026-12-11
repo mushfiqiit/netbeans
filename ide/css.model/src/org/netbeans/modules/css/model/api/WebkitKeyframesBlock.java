@@ -18,14 +18,18 @@
  */
 package org.netbeans.modules.css.model.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 /**
  *
  * @author marekfukala
  */
 public interface WebkitKeyframesBlock extends Element {
     
+    @CheckForNull
     public WebkitKeyframeSelectors getSelectors();
     
+    @CheckForNull
     public Declarations getDeclarations();
     
 }

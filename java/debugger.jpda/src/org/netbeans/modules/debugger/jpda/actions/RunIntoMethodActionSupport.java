@@ -41,6 +41,7 @@ import java.util.Map;
 import java.util.concurrent.locks.Lock;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.ActionsManager;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.Session;
@@ -233,7 +234,7 @@ public final class RunIntoMethodActionSupport {
 
     private static boolean doAction(final JPDADebuggerImpl debugger,
                                     final String methodName,
-                                    final String methodClassType,
+                                    @NullAllowed final String methodClassType,
                                     final boolean isNative,
                                     Location bpLocation,
                                     // If it's important not to run far from the expression
@@ -436,7 +437,7 @@ public final class RunIntoMethodActionSupport {
     private static void traceLineForMethod(final JPDADebuggerImpl debugger,
                                            final JPDAThreadImpl jtr,
                                            final String method,
-                                           final String methodClassType,
+                                           @NullAllowed final String methodClassType,
                                            final boolean isNative,
                                            final int methodLine,
                                            final boolean finishWhenNotFound,

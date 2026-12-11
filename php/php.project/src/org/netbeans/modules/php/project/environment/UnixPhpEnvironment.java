@@ -23,6 +23,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.NbBundle;
 
 /**
@@ -36,7 +37,7 @@ final class UnixPhpEnvironment extends PhpEnvironment {
 
     @org.netbeans.api.annotations.common.SuppressWarnings("DMI_HARDCODED_ABSOLUTE_FILENAME")
     @Override
-    protected List<DocumentRoot> getDocumentRoots(String projectName) {
+    protected List<DocumentRoot> getDocumentRoots(@NullAllowed String projectName) {
         List<DocumentRoot> roots = new ArrayList<>(2);
 
         // ~/public_html

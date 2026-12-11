@@ -19,6 +19,7 @@
 
 package org.netbeans.spi.autoupdate;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.autoupdate.services.UpdateLicenseImpl;
 
 /** Represents License Agreement for usage in Autoupdate infrastructure.
@@ -39,7 +40,7 @@ public final class UpdateLicense {
      * @param agreement text of license agreement
      * @return <code>UpdateLicense</code>
      */
-    public static final UpdateLicense createUpdateLicense (String licenseName, String agreement) {
+    public static final UpdateLicense createUpdateLicense (String licenseName, @NullAllowed String agreement) {
         return new UpdateLicense (new UpdateLicenseImpl (licenseName, agreement));
     }
 }

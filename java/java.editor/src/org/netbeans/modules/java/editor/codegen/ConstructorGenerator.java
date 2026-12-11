@@ -38,6 +38,7 @@ import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.ElementFilter;
 import javax.lang.model.util.Elements;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.Task;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.ElementHandle;
@@ -133,13 +134,13 @@ public class ConstructorGenerator implements CodeGenerator {
 
     private final JTextComponent component;
     private final TreePathHandle typeHandle;
-    private final ElementHandle<? extends Element> constructorHandle;
-    private final ElementNode.Description constructorDescription;
-    private final ElementNode.Description fieldsDescription;
+    @NullAllowed private final ElementHandle<? extends Element> constructorHandle;
+    @NullAllowed private final ElementNode.Description constructorDescription;
+    @NullAllowed private final ElementNode.Description fieldsDescription;
     private final WorkingCopy existingWorkingCopy;
     
     /** Creates a new instance of ConstructorGenerator */
-    private ConstructorGenerator(JTextComponent component, TreePathHandle typeHandle, ElementHandle<? extends Element> constructorHandle, ElementNode.Description constructorDescription, ElementNode.Description fieldsDescription,
+    private ConstructorGenerator(JTextComponent component, TreePathHandle typeHandle, @NullAllowed ElementHandle<? extends Element> constructorHandle, @NullAllowed ElementNode.Description constructorDescription, @NullAllowed ElementNode.Description fieldsDescription,
             WorkingCopy wc) {
         this.component = component;
         this.typeHandle = typeHandle;
@@ -199,8 +200,8 @@ public class ConstructorGenerator implements CodeGenerator {
     }
 
     private void doGenerateConstructor(WorkingCopy copy,
-            List<ElementHandle<? extends Element>> fieldHandles,
-            List<ElementHandle<? extends Element>> constrHandles, int caretOffset) throws IOException {
+            @NullAllowed List<ElementHandle<? extends Element>> fieldHandles,
+            @NullAllowed List<ElementHandle<? extends Element>> constrHandles, int caretOffset) throws IOException {
         copy.toPhase(JavaSource.Phase.ELEMENTS_RESOLVED);
         TreePath path = typeHandle.resolve(copy);
         if (path == null) {

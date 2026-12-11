@@ -27,6 +27,7 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.chrome_devtools_protocol.ChromeDevToolsClient;
 import org.netbeans.lib.chrome_devtools_protocol.debugger.CallFrame;
 
@@ -136,7 +137,7 @@ public class CDTDebugActionsProvider extends ActionsProviderSupport  implements 
     }
 
     @Override
-    public void notifyCurrentFrame(CallFrame cf) {
+    public void notifyCurrentFrame(@NullAllowed CallFrame cf) {
     }
 
     @Override

@@ -22,6 +22,7 @@ package org.netbeans.modules.j2ee.persistence.editor.completion;
 import java.net.URL;
 import javax.lang.model.element.Element;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.ui.ElementJavadoc;
 import org.netbeans.spi.editor.completion.CompletionDocumentation;
@@ -45,6 +46,7 @@ public abstract class PersistenceCompletionDocumentation implements CompletionDo
         return null;
     }
 
+    @CheckForNull
     @Override
     public CompletionDocumentation resolveLink(String link) {
         return null;
@@ -79,6 +81,7 @@ public abstract class PersistenceCompletionDocumentation implements CompletionDo
             this.elementJavadoc = elementJavadoc;
         }
 
+        @CheckForNull
         @Override
         public JavaElementDoc resolveLink(String link) {
             ElementJavadoc doc = elementJavadoc.resolveLink(link);

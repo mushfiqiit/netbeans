@@ -64,11 +64,11 @@ public class FileDescription extends FileDescriptor {
              "org/netbeans/modules/jumpto/resources/find.gif", false); // NOI18N
     private final FileObject fileObject;
     private final String ownerPath;
-    private final Project project; // Project the file belongs to
-    private volatile Icon icon;
-    private volatile String projectName;
+    @NullAllowed private final Project project; // Project the file belongs to
+    @NullAllowed private volatile Icon icon;
+    @NullAllowed private volatile String projectName;
     private volatile Icon projectIcon;
-    private volatile ProjectInformation projectInfo;
+    @NullAllowed private volatile ProjectInformation projectInfo;
 
     public FileDescription(
             @NonNull final FileObject file,
@@ -152,6 +152,7 @@ public class FileDescription extends FileDescriptor {
         return fileObject;
     }
 
+    @CheckForNull
     private DataObject getDataObject() {
         try     {
             org.openide.filesystems.FileObject fo = getFileObject();

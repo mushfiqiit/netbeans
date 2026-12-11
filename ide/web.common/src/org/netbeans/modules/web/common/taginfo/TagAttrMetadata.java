@@ -21,6 +21,8 @@ package org.netbeans.modules.web.common.taginfo;
 
 import java.util.Collection;
 import java.util.Collections;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -30,26 +32,26 @@ public class TagAttrMetadata {
     private String name;
     private boolean optional;
     private Collection<AttrValueType> valueTypes;
-    private String mimeType = "text/plain"; //NOI18N
+    @NullAllowed private String mimeType = "text/plain"; //NOI18N
 
     public TagAttrMetadata(String name, String mimeType){
         this(name, (AttrValueType)null);
         this.mimeType = mimeType;
     }
 
-    public TagAttrMetadata(String name, AttrValueType valueType) {
+    public TagAttrMetadata(String name, @NullAllowed AttrValueType valueType) {
         this(name, true, valueType);
     }
 
-    public TagAttrMetadata(String name, boolean optional, AttrValueType valueType) {
+    public TagAttrMetadata(String name, boolean optional, @NullAllowed AttrValueType valueType) {
         this(name, optional, Collections.singleton(valueType), null);
     }
 
-    public TagAttrMetadata(String name, Collection<AttrValueType> valueTypes, String mimeType) {
+    public TagAttrMetadata(String name, Collection<AttrValueType> valueTypes, @NullAllowed String mimeType) {
         this(name, true, valueTypes, mimeType);
     }
 
-    public TagAttrMetadata(String name, boolean optional, Collection<AttrValueType> valueTypes, String mimeType) {
+    public TagAttrMetadata(String name, boolean optional, Collection<AttrValueType> valueTypes, @NullAllowed String mimeType) {
         this.mimeType = mimeType;
         this.name = name;
         this.optional = optional;
@@ -64,6 +66,7 @@ public class TagAttrMetadata {
         return optional;
     }
 
+    @CheckForNull
     public String getMimeType() {
         return mimeType;
     }

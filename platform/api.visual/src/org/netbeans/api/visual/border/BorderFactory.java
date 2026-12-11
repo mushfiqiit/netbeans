@@ -18,6 +18,7 @@
  */
 package org.netbeans.api.visual.border;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.widget.ResourceTable;
 import org.netbeans.api.visual.widget.Scene;
 import org.netbeans.api.visual.widget.Widget;
@@ -175,7 +176,7 @@ public final class BorderFactory {
      * @param color     the line color
      * @return the line border
      */
-    public static Border createLineBorder (int thickness, Color color) {
+    public static Border createLineBorder (int thickness, @NullAllowed Color color) {
         return new LineBorder (thickness, thickness, thickness, thickness, color != null ? color : (new DefaultLookFeel()).getForeground()/*Color.BLACK*/);
     }
  
@@ -284,7 +285,7 @@ public final class BorderFactory {
      * @param color the border color
      * @return the bevel border
      */
-    public static Border createBevelBorder (boolean raised, Color color) {
+    public static Border createBevelBorder (boolean raised, @NullAllowed Color color) {
         return new BevelBorder (raised, color != null ? color : Color.GRAY);
     }
     
@@ -356,7 +357,7 @@ public final class BorderFactory {
      * @param drawColor the draw color
      * @return the rounded border
      */
-    public static Border createRoundedBorder (int arcWidth, int arcHeight, Color fillColor, Color drawColor) {
+    public static Border createRoundedBorder (int arcWidth, int arcHeight, @NullAllowed Color fillColor, Color drawColor) {
         return createRoundedBorder (arcWidth, arcHeight, arcWidth, arcHeight, fillColor, drawColor);
     }
     
@@ -411,7 +412,7 @@ public final class BorderFactory {
      * @param drawColor the draw color
      * @return the rounded border
      */
-    public static Border createRoundedBorder (int arcWidth, int arcHeight, int insetWidth, int insetHeight, Color fillColor, Color drawColor) {
+    public static Border createRoundedBorder (int arcWidth, int arcHeight, int insetWidth, int insetHeight, @NullAllowed Color fillColor, Color drawColor) {
         return new RoundedBorder (arcWidth, arcHeight, insetWidth, insetHeight, fillColor, drawColor);
     }
     
@@ -501,7 +502,7 @@ public final class BorderFactory {
      * @param outer if true, then the rectangle encapsulate the squares too; if false, then the rectangle encapsulates the widget client area only
      * @return the resize border
      */
-    public static Border createResizeBorder (int thickness, Color color, boolean outer) {
+    public static Border createResizeBorder (int thickness, @NullAllowed Color color, boolean outer) {
         return new ResizeBorder (thickness, color != null ? color : (new DefaultLookFeel()).getForeground()/*Color.BLACK*/, outer);
     }
     

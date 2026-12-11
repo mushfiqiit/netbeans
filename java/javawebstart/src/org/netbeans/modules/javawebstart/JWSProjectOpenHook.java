@@ -25,6 +25,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.api.project.ProjectUtils;
@@ -142,7 +143,7 @@ public class JWSProjectOpenHook extends ProjectOpenedHook {
     }
 
     //Don't use JWSProjectProperties.isTrue - causes loading of big JWSProjectProperties
-    private static boolean isTrue(final String value) {
+    private static boolean isTrue(@NullAllowed final String value) {
         return value != null &&
         (value.equalsIgnoreCase("true") ||  //NOI18N
          value.equalsIgnoreCase("yes") ||   //NOI18N

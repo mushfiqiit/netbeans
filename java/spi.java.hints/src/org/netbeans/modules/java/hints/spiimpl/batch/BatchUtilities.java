@@ -44,6 +44,7 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.classpath.ClassPath.PathConversionMode;
 import org.netbeans.api.java.classpath.JavaClassPathConstants;
@@ -105,18 +106,18 @@ public class BatchUtilities {
         return applyFixes(candidates, progress, cancel, fileChanges, null, problems);
     }
     
-    public static Collection<ModificationResult> applyFixes(BatchResult candidates, @NonNull final ProgressHandleWrapper progress, AtomicBoolean cancel, final Collection<? super RefactoringElementImplementation> fileChanges, final Map<JavaFix, ModificationResult> changesPerFix, final Collection<? super MessageImpl> problems) {
+    public static Collection<ModificationResult> applyFixes(BatchResult candidates, @NonNull final ProgressHandleWrapper progress, AtomicBoolean cancel, final Collection<? super RefactoringElementImplementation> fileChanges, @NullAllowed final Map<JavaFix, ModificationResult> changesPerFix, final Collection<? super MessageImpl> problems) {
         return applyFixes(candidates, progress, cancel, fileChanges, changesPerFix, false, problems);
     }
 
     @SuppressWarnings("unchecked")
-    public static Collection<ModificationResult> applyFixes(BatchResult candidates, @NonNull final ProgressHandleWrapper progress, AtomicBoolean cancel, final Collection<? super RefactoringElementImplementation> fileChanges, final Map<JavaFix, ModificationResult> changesPerFix, boolean doNotRegisterClassPath, final Collection<? super MessageImpl> problems) {
+    public static Collection<ModificationResult> applyFixes(BatchResult candidates, @NonNull final ProgressHandleWrapper progress, AtomicBoolean cancel, final Collection<? super RefactoringElementImplementation> fileChanges, @NullAllowed final Map<JavaFix, ModificationResult> changesPerFix, boolean doNotRegisterClassPath, final Collection<? super MessageImpl> problems) {
         final Map<Project, Set<String>> processedDependencyChanges = new IdentityHashMap<>();
         final Map<FileObject, List<ModificationResult.Difference>> result = new LinkedHashMap<>();
         final Map<FileObject, byte[]> resourceContentChanges = new HashMap<>();
 
         BatchSearch.VerifiedSpansCallBack callback = new BatchSearch.VerifiedSpansCallBack() {
-            private ElementOverlay overlay;
+            @NullAllowed private ElementOverlay overlay;
             @Override
             public void groupStarted() {
                 overlay = ElementOverlay.getOrCreateOverlay();
@@ -266,7 +267,7 @@ public class BatchUtilities {
     }
     
     @SuppressWarnings("unchecked")
-    public static boolean applyFixes(WorkingCopy copy, Map<Project, Set<String>> processedDependencyChanges, Collection<? extends ErrorDescription> hints, Map<FileObject, byte[]> resourceContentChanges, Collection<? super RefactoringElementImplementation> fileChanges, Map<JavaFix, ModificationResult> changesPerFix, Collection<? super MessageImpl> problems) throws IllegalStateException, Exception {
+    public static boolean applyFixes(WorkingCopy copy, Map<Project, Set<String>> processedDependencyChanges, Collection<? extends ErrorDescription> hints, Map<FileObject, byte[]> resourceContentChanges, Collection<? super RefactoringElementImplementation> fileChanges, @NullAllowed Map<JavaFix, ModificationResult> changesPerFix, Collection<? super MessageImpl> problems) throws IllegalStateException, Exception {
         Set<JavaFix> fixes = new LinkedHashSet<>();
         for (ErrorDescription ed : hints) {
             if (!ed.getFixes().isComputed()) {
@@ -437,7 +438,7 @@ public class BatchUtilities {
         private final ClassPath moduleBootPath;
         private final ClassPath moduleCompilePath;
         private final ClassPath moduleClassPath;
-        private final FileObject sourceRoot;
+        @NullAllowed private final FileObject sourceRoot;
 
         public CPCategorizer(FileObject file) {
             this.boot = getClassPath(file, ClassPath.BOOT);
@@ -521,7 +522,7 @@ public class BatchUtilities {
 //        }
     }
 
-    public static void recursive(FileObject root, FileObject file, Collection<FileObject> collected, ProgressHandleWrapper progress, int depth, Properties timeStamps, Set<String> removedFiles, boolean recursive) {
+    public static void recursive(FileObject root, FileObject file, Collection<FileObject> collected, ProgressHandleWrapper progress, int depth, @NullAllowed Properties timeStamps, Set<String> removedFiles, boolean recursive) {
         if (!VisibilityQuery.getDefault().isVisible(file)) return;
 
         if (file.isData()) {

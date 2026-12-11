@@ -27,6 +27,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.api.progress.ProgressHandleFactory;
 import org.netbeans.modules.project.uiapi.DefaultProjectOperationsImplementation.InvalidablePanel;
@@ -41,7 +42,7 @@ final class DefaultProjectDeletePanel extends javax.swing.JPanel implements Inva
     private boolean enableCheckbox;
     private ProgressHandle handle;
     private JComponent progressComponent;
-    private ProgressBar progressBar;
+    @NullAllowed private ProgressBar progressBar;
     
     public DefaultProjectDeletePanel(ProgressHandle handle, String projectDisplaName, String projectFolder, boolean enableCheckbox) {
         this.projectDisplaName = projectDisplaName;

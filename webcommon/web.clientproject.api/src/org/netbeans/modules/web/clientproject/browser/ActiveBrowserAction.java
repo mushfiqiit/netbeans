@@ -47,6 +47,7 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.MenuEvent;
 import javax.swing.event.MenuListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
@@ -91,14 +92,14 @@ public class ActiveBrowserAction extends CallableSystemAction implements LookupL
     private @NullAllowed Project currentProject;
     private @NullAllowed ProjectBrowserProvider currentBrowserProvider;
     private final PropertyChangeListener currentBrowserProviderListener;
-    private JButton toolbarButton;
-    private JMenu menuAction;
+    @NullAllowed private JButton toolbarButton;
+    @NullAllowed private JMenu menuAction;
     private Lookup.Result<Project> resultPrj;
     private Lookup.Result<DataObject> resultDO;
     private Lookup.Result<FileObject> resultFO;
-    private Lookup.Result<ProjectBrowserProvider> resultPBP;
+    @NullAllowed private Lookup.Result<ProjectBrowserProvider> resultPBP;
     private LookupListener lookupListener;
-    private WebBrowser lastWebBrowser = null;
+    @NullAllowed private WebBrowser lastWebBrowser = null;
 
     private ChangeListener ideBrowserChangeListener = new ChangeListener() {
         @Override
@@ -192,6 +193,7 @@ public class ActiveBrowserAction extends CallableSystemAction implements LookupL
         return m;
     }
 
+    @CheckForNull
     private ProjectBrowserProvider getBrowserProvider() {
         synchronized (this) {
             return currentBrowserProvider;
@@ -201,7 +203,7 @@ public class ActiveBrowserAction extends CallableSystemAction implements LookupL
     @NbBundle.Messages({
         "ActiveBrowserAction.customize=Customize"
     })
-    private List<Component> createMenuItems(WebBrowser selectedWebBrowser) {
+    private List<Component> createMenuItems(@NullAllowed WebBrowser selectedWebBrowser) {
         List<Component> l = new ArrayList<>();
         final ProjectBrowserProvider pbp = getBrowserProvider();
         if (pbp != null) {
@@ -308,7 +310,7 @@ public class ActiveBrowserAction extends CallableSystemAction implements LookupL
         }
     }
 
-    private void activeProjectChanged(Project p, boolean projectLookupChange) {
+    private void activeProjectChanged(@NullAllowed Project p, boolean projectLookupChange) {
         ProjectBrowserProvider pbp = null;
         synchronized (this) {
             if (currentProject == p && !projectLookupChange) {
@@ -337,6 +339,7 @@ public class ActiveBrowserAction extends CallableSystemAction implements LookupL
         updateButton(pbp);
     }
 
+    @CheckForNull
     private synchronized Project getCurrentProject() {
         return currentProject;
     }
@@ -344,7 +347,7 @@ public class ActiveBrowserAction extends CallableSystemAction implements LookupL
     @NbBundle.Messages({
         "ActiveBrowserAction.missingProject=Project does not have any browser selected"
     })
-    private void updateButton(ProjectBrowserProvider pbp) {
+    private void updateButton(@NullAllowed ProjectBrowserProvider pbp) {
         JButton tb = toolbarButton;
         if (tb != null) {
             if (lastWebBrowser != null) {
@@ -451,7 +454,7 @@ public class ActiveBrowserAction extends CallableSystemAction implements LookupL
 
     // XXX: copied from project.ui.actions.ActionsUtil:
     @NonNull
-    public static Project[] getProjectsFromLookup( Lookup lookup, String command ) {
+    public static Project[] getProjectsFromLookup( Lookup lookup, @NullAllowed String command ) {
         // First find out whether there is a project directly in the Lookup
         Set<Project> result = new LinkedHashSet<>(); // XXX or use OpenProjectList.projectByDisplayName?
         for (Project p : lookup.lookupAll(Project.class)) {

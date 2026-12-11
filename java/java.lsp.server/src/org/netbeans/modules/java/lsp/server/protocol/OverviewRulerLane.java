@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.java.lsp.server.protocol;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 /**
  *
  * @author Martin Entlicher
@@ -39,6 +41,7 @@ public enum OverviewRulerLane {
         return intValue;
     }
 
+    @CheckForNull
     public static OverviewRulerLane get(int intValue) {
         switch (intValue) {
             case 2: return Center;

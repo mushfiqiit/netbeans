@@ -24,6 +24,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.spi.project.support.ant.EditableProperties;
 import org.netbeans.spi.project.support.ant.PropertyUtils;
@@ -47,10 +48,12 @@ public class VariablesModel {
         return vars;
     }
 
+    @CheckForNull
     public Variable find(String name) {
         return find(name, vars);
     }
     
+    @CheckForNull
     private static Variable find(String name, List<Variable> vs) {
         for (Variable v : vs) {
             if (v.getName().equals(name)) {
@@ -111,6 +114,7 @@ public class VariablesModel {
         vars.add(new Variable(name, location)); 
     }
     
+    @CheckForNull
     public String getRelativePath(File path, boolean forDisplay) {
         for (Variable v : vars) {
             if (path.getAbsolutePath().startsWith(v.getValue().getAbsolutePath())) {

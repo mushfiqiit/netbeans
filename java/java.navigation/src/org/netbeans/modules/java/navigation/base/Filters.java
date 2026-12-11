@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.java.navigation.base;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.navigation.actions.NameActions;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -43,13 +44,13 @@ public abstract class Filters<T> {
     private volatile boolean naturalSort;
     private volatile boolean fqn;
     //@GuardedBy("this")
-    private FiltersManager filtersManager;
+    @NullAllowed private FiltersManager filtersManager;
     //@NotThreadSafe
-    private JToggleButton sortByNameButton;
+    @NullAllowed private JToggleButton sortByNameButton;
     //@NotThreadSafe
-    private JToggleButton sortByPositionButton;
+    @NullAllowed private JToggleButton sortByPositionButton;
     //@NotThreadSafe
-    private JToggleButton fqNameButton;
+    @NullAllowed private JToggleButton fqNameButton;
 
     protected Filters() {
         naturalSort = NbPreferences.forModule(this.getClass()).getBoolean( PROP_NATURAL_SORT, false );

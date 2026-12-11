@@ -24,7 +24,9 @@ import java.util.Collections;
 import javax.swing.Action;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.project.uiapi.ProjectConvertorServiceFactory;
 import org.netbeans.spi.project.ui.LogicalViewProvider;
@@ -64,7 +66,7 @@ public class ExtProjectConvertorServices implements ProjectConvertorServiceFacto
         private final ProjectConvertor.Result result;
         private final Lookup.Result<LogicalViewProvider> eventSource;
         private final ChangeSupport support;
-        private volatile LogicalViewProvider delegate;
+        @NullAllowed private volatile LogicalViewProvider delegate;
 
         @SuppressWarnings("LeakingThisInConstructor")
         LogicalView(@NonNull final Project project, @NonNull final ProjectConvertor.Result result) {
@@ -96,6 +98,7 @@ public class ExtProjectConvertorServices implements ProjectConvertorServiceFacto
             }
         }
 
+        @CheckForNull
         @Override
         public Node findPath(Node root, Object target) {
             final LogicalViewProvider lvp = delegate;
@@ -129,7 +132,7 @@ public class ExtProjectConvertorServices implements ProjectConvertorServiceFacto
         private static final class Root extends FilterNode implements ChangeListener {
 
             private final ProjectConvertor.Result result;
-            private volatile Action[] actions;
+            @NullAllowed private volatile Action[] actions;
             private volatile boolean hasDelegate;
 
             @SuppressWarnings("LeakingThisInConstructor")

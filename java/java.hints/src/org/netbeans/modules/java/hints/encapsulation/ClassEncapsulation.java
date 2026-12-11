@@ -28,6 +28,7 @@ import javax.swing.Action;
 import javax.swing.SwingUtilities;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.JavaSource;
@@ -63,6 +64,7 @@ public class ClassEncapsulation {
     @BooleanOption(displayName = "#LBL_org.netbeans.modules.java.hints.encapsulation.ClassEncapsulation.ALLOW_ENUMS_KEY", tooltip = "#TP_org.netbeans.modules.java.hints.encapsulation.ClassEncapsulation.ALLOW_ENUMS_KEY", defaultValue=ALLOW_ENUMS_DEFAULT)
     static final String ALLOW_ENUMS_KEY = "allow.enums";
 
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.encapsulation.ClassEncapsulation.publicCls", description = "#DESC_org.netbeans.modules.java.hints.encapsulation.ClassEncapsulation.publicCls", category="encapsulation",suppressWarnings={"PublicInnerClass"}, enabled=false, options=Options.QUERY)   //NOI18N
     @UseOptions(ALLOW_ENUMS_KEY)
     @TriggerTreeKind({Tree.Kind.ANNOTATION_TYPE, Tree.Kind.CLASS, Tree.Kind.ENUM, Tree.Kind.INTERFACE})
@@ -72,6 +74,7 @@ public class ClassEncapsulation {
             NbBundle.getMessage(ClassEncapsulation.class, "TXT_PublicInnerClass"), "PublicInnerClass");  //NOI18N
     }
 
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.encapsulation.ClassEncapsulation.protectedCls", description = "#DESC_org.netbeans.modules.java.hints.encapsulation.ClassEncapsulation.protectedCls", category="encapsulation",suppressWarnings={"ProtectedInnerClass"}, enabled=false, options=Options.QUERY)    //NOI18N
     @UseOptions(ALLOW_ENUMS_KEY)
     @TriggerTreeKind({Tree.Kind.ANNOTATION_TYPE, Tree.Kind.CLASS, Tree.Kind.ENUM, Tree.Kind.INTERFACE})
@@ -81,6 +84,7 @@ public class ClassEncapsulation {
             NbBundle.getMessage(ClassEncapsulation.class, "TXT_ProtectedInnerClass"), "ProtectedInnerClass"); //NOI18N
     }
 
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.encapsulation.ClassEncapsulation.packageCls", description = "#DESC_org.netbeans.modules.java.hints.encapsulation.ClassEncapsulation.packageCls", category="encapsulation", suppressWarnings={"PackageVisibleInnerClass"}, enabled=false, options=Options.QUERY)
     @UseOptions(ALLOW_ENUMS_KEY)
     @TriggerTreeKind({Tree.Kind.ANNOTATION_TYPE, Tree.Kind.CLASS, Tree.Kind.ENUM, Tree.Kind.INTERFACE})
@@ -90,6 +94,7 @@ public class ClassEncapsulation {
             NbBundle.getMessage(ClassEncapsulation.class, "TXT_PackageInnerClass"), "PackageVisibleInnerClass");    //NOI18N
     }
 
+    @CheckForNull
     private static ErrorDescription create(final HintContext ctx, final Visibility visibility,
         final String description, final String suppressWarnings) {
         assert ctx != null;
@@ -126,6 +131,7 @@ public class ClassEncapsulation {
             return NbBundle.getMessage(ClassEncapsulation.class,"FIX_MoveInnerToOuter");
         }
 
+        @CheckForNull
         @Override
         public ChangeInfo implement() throws Exception {
             final FileObject file = handle.getFileObject();
@@ -147,6 +153,7 @@ public class ClassEncapsulation {
             return null;
         }
 
+        @CheckForNull
         private static FileObject getFileObject (final JTextComponent comp) {
             if (comp == null) {
                 return null;

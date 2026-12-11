@@ -21,6 +21,7 @@ package org.netbeans.modules.javascript2.editor.index;
 import java.io.IOException;
 import java.util.Collection;
 import java.util.Collections;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.parsing.spi.indexing.support.QuerySupport;
 import org.openide.filesystems.FileObject;
 import org.openide.util.Exceptions;
@@ -33,6 +34,7 @@ import org.openide.util.lookup.ServiceProvider;
 @ServiceProvider(service = org.netbeans.modules.javascript2.model.spi.QuerySupportFactory.class)
 public class QuerySupportFactory implements org.netbeans.modules.javascript2.model.spi.QuerySupportFactory {
     
+    @CheckForNull
     @Override
     public QuerySupport get(final Collection<FileObject> roots) {
         try {
@@ -45,6 +47,7 @@ public class QuerySupportFactory implements org.netbeans.modules.javascript2.mod
         return null;
     }
     
+    @CheckForNull
     public QuerySupport get(final FileObject source) {
         return get(QuerySupport.findRoots(source,
                 null,

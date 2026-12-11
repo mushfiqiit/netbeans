@@ -24,6 +24,7 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.git.GitModuleConfig;
 import org.netbeans.modules.git.ui.history.SearchExecutor.Mode;
 
@@ -50,6 +51,7 @@ class SearchCriteriaPanel extends javax.swing.JPanel {
         tfLimit.setText(Integer.toString(SearchExecutor.DEFAULT_LIMIT));
     }
 
+    @CheckForNull
     public Date getFrom() {
         if (mode != Mode.LOCAL) {
             return null;
@@ -61,6 +63,7 @@ class SearchCriteriaPanel extends javax.swing.JPanel {
         return parseDate(s);
     }
 
+    @CheckForNull
     public Date getTo() {
         if (mode != Mode.LOCAL) {
             return null;
@@ -149,6 +152,7 @@ class SearchCriteriaPanel extends javax.swing.JPanel {
         toInfoLabel.setVisible(false);
     }
     
+    @CheckForNull
     String getToRevision () {
         String branch = getBranch();
         switch (mode) {
@@ -170,6 +174,7 @@ class SearchCriteriaPanel extends javax.swing.JPanel {
         }
     }
     
+    @CheckForNull
     String getFromRevision () {
         String branch = getBranch();
         switch (mode) {
@@ -187,6 +192,7 @@ class SearchCriteriaPanel extends javax.swing.JPanel {
         return mode;
     }
 
+    @CheckForNull
     private static Date parseDate (String strDate) {
         Date date = null;
         if (strDate != null) {

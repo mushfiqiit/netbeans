@@ -23,6 +23,7 @@ import java.util.Set;
 import java.util.regex.Pattern;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.ElementHandle;
 import org.netbeans.modules.csl.api.ElementKind;
 import org.netbeans.modules.csl.api.Modifier;
@@ -62,7 +63,7 @@ abstract class ModelElementImpl extends PHPElement implements ModelElement {
     private Union2<String/*url*/, FileObject> file;
     private PhpModifiers modifiers;
     private Scope inScope;
-    protected ElementHandle indexedElement;
+    @NullAllowed protected ElementHandle indexedElement;
     private final String filenameUrl;
     private final boolean isDeprecated;
 
@@ -116,6 +117,7 @@ abstract class ModelElementImpl extends PHPElement implements ModelElement {
     }
 
 
+    @CheckForNull
     @Override
     public final String getIn() {
         Scope retval = getInScope();
@@ -400,6 +402,7 @@ abstract class ModelElementImpl extends PHPElement implements ModelElement {
     /**
      * @return the indexedElement
      */
+    @CheckForNull
     public ElementHandle getIndexedElement() {
         return indexedElement;
     }

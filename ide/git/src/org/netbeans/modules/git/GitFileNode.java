@@ -21,6 +21,8 @@ package org.netbeans.modules.git;
 
 import java.awt.Color;
 import java.io.File;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.git.GitRevisionInfo;
 import org.netbeans.modules.git.FileInformation.Status;
 import org.netbeans.modules.git.GitFileNode.FileNodeInformation;
@@ -43,6 +45,7 @@ public abstract class GitFileNode<T extends FileNodeInformation> extends VCSFile
 
         public abstract boolean isRenamed ();
 
+        @CheckForNull
         public abstract File getOldFile ();
         
     }
@@ -55,7 +58,7 @@ public abstract class GitFileNode<T extends FileNodeInformation> extends VCSFile
     public abstract T getInformation ();
 
     public static class GitLocalFileNode extends GitFileNode<FileInformation> {
-        private FileInformation.Mode mode;
+        @NullAllowed private FileInformation.Mode mode;
         
         public GitLocalFileNode(File root, File file) {
             super(root, file);

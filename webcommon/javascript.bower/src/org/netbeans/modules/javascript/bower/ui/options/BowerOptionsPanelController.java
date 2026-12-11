@@ -24,6 +24,7 @@ import java.beans.PropertyChangeSupport;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript.bower.options.BowerOptions;
 import org.netbeans.modules.javascript.bower.options.BowerOptionsValidator;
 import org.netbeans.modules.web.common.api.ValidationResult;
@@ -47,7 +48,7 @@ public class BowerOptionsPanelController extends OptionsPanelController implemen
     private final PropertyChangeSupport propertyChangeSupport = new PropertyChangeSupport(this);
 
     // @GuardedBy("EDT")
-    private BowerOptionsPanel bowerOptionsPanel;
+    @NullAllowed private BowerOptionsPanel bowerOptionsPanel;
     private volatile boolean changed = false;
     private boolean firstOpening = true;
 

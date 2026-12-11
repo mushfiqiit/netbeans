@@ -30,6 +30,7 @@ import javax.swing.text.Document;
 import javax.swing.text.Element;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.editor.util.ArrayUtilities;
 
 
@@ -119,7 +120,7 @@ final class ViewBuilder {
     
     private int amReusePIndex;
     
-    private ParagraphView amReusePView;
+    @NullAllowed private ParagraphView amReusePView;
     
     private int amReuseLocalIndex;
     
@@ -148,7 +149,7 @@ final class ViewBuilder {
     /**
      * Line element to be possibly used for a paragraph view's start position.
      */
-    private Element lineForParagraphView;
+    @NullAllowed private Element lineForParagraphView;
     
     /**
      * First local replace or null if none.
@@ -164,7 +165,7 @@ final class ViewBuilder {
      * <br>
      * It may be equal to firstReplace when replacing inside firstly updated paragraph view.
      */
-    private ViewReplace<ParagraphView,EditorView> localReplace;
+    @NullAllowed private ViewReplace<ParagraphView,EditorView> localReplace;
 
     /**
      * List of all paragraph replaces done so far in docReplace (firstReplace is not part
@@ -182,7 +183,7 @@ final class ViewBuilder {
     }
     
     /** Cause of the rebuild for logging purposes. */
-    private RebuildCause rebuildCause;
+    @NullAllowed private RebuildCause rebuildCause;
 
     /**
      * Construct view builder.
@@ -315,7 +316,7 @@ final class ViewBuilder {
      *  method should be called. If false is returned createViews() should not be called
      *  and just finish() should be called.
      */
-    boolean initModUpdate(int modOffset, int modLength, OffsetRegion cRegion) {
+    boolean initModUpdate(int modOffset, int modLength, @NullAllowed OffsetRegion cRegion) {
         rebuildCause = RebuildCause.MOD_UPDATE;
         // 1.Since the modifications are typically local do not fully add modified region
         //   to the rebuilt area since it could increase the rebuilt region dramatically

@@ -84,12 +84,12 @@ public class JavaTypeProvider implements TypeProvider {
     private static final Collection<? extends JavaTypeDescription> ACTIVE = Collections.unmodifiableSet(new HashSet<JavaTypeDescription>());  //Don't replace with C.emptySet() has to be identity unique.
 
     //@NotThreadSafe //Confinement within a thread
-    private Map<URI,CacheItem> rootCache;
+    @NullAllowed private Map<URI,CacheItem> rootCache;
 
     private final AtomicBoolean canceled = new AtomicBoolean();
-    private ClasspathInfo cpInfo;
+    @NullAllowed private ClasspathInfo cpInfo;
 
-    private final TypeElementFinder.Customizer customizer;
+    @NullAllowed private final TypeElementFinder.Customizer customizer;
 
     @Override
     public String name() {
@@ -118,7 +118,7 @@ public class JavaTypeProvider implements TypeProvider {
         this(null, null);
     }
 
-    public JavaTypeProvider(ClasspathInfo cpInfo, TypeElementFinder.Customizer customizer) {
+    public JavaTypeProvider(@NullAllowed ClasspathInfo cpInfo, @NullAllowed TypeElementFinder.Customizer customizer) {
         this.cpInfo = cpInfo;
         this.customizer = customizer;
     }
@@ -130,7 +130,7 @@ public class JavaTypeProvider implements TypeProvider {
         SearchType searchType = context.getSearchType();
         doComputeTypeNames(searchType, originalText, new ResultHandler<JavaTypeDescription>() {
             @Override
-            public void setMessage(String msg) {
+            public void setMessage(@NullAllowed String msg) {
                 res.setMessage(msg);
             }
 
@@ -145,12 +145,12 @@ public class JavaTypeProvider implements TypeProvider {
             }
 
             @Override
-            public void runRoot(FileObject root, ResultHandler.Exec exec) throws IOException, InterruptedException {
+            public void runRoot(@NullAllowed FileObject root, ResultHandler.Exec exec) throws IOException, InterruptedException {
                 exec.run();
             }
 
             @Override
-            public JavaTypeDescription create(CacheItem cacheItem, ElementHandle<TypeElement> handle, String simpleName, String relativePath) {
+            public JavaTypeDescription create(CacheItem cacheItem, ElementHandle<TypeElement> handle, @NullAllowed String simpleName, @NullAllowed String relativePath) {
                 return new JavaTypeDescription(cacheItem, handle, simpleName, relativePath);
             }
 
@@ -440,10 +440,10 @@ public class JavaTypeProvider implements TypeProvider {
     }
 
     public interface ResultHandler<T> {
-        public void setMessage(String msg);
+        public void setMessage(@NullAllowed String msg);
         public void setHighlightText(String text);
         public void pendingResult();
-        public void runRoot(FileObject root, Exec exec) throws IOException, InterruptedException;
+        public void runRoot(@NullAllowed FileObject root, Exec exec) throws IOException, InterruptedException;
         public T create(@NonNull final JavaTypeProvider.CacheItem cacheItem, @NonNull final ElementHandle<TypeElement> handle,
                 @NullAllowed final String simpleName, @NullAllowed final String relativePath);
         public void addResult(List<? extends T> types);
@@ -599,14 +599,14 @@ public class JavaTypeProvider implements TypeProvider {
 
         private final URI rootURI;
         private final boolean isBinary;
-        private final String cpType;
+        @NullAllowed private final String cpType;
 
-        private DataCacheCallback callBack;
-        private String projectName;
-        private Icon projectIcon;
-        private ClasspathInfo cpInfo;
+        @NullAllowed private DataCacheCallback callBack;
+        @NullAllowed private String projectName;
+        @NullAllowed private Icon projectIcon;
+        @NullAllowed private ClasspathInfo cpInfo;
         private ClassIndexImpl index;
-        private FileObject cachedRoot;
+        @NullAllowed private FileObject cachedRoot;
 
         public CacheItem (
                 @NullAllowed final URL root,
@@ -658,6 +658,7 @@ public class JavaTypeProvider implements TypeProvider {
             return isBinary;
         }
 
+        @CheckForNull
         public synchronized String getProjectName() {
             if ( !isBinary && projectName == null) {
                 initProjectInfo();
@@ -665,6 +666,7 @@ public class JavaTypeProvider implements TypeProvider {
             return projectName;
         }
 
+        @CheckForNull
         public synchronized Icon getProjectIcon() {
             if ( !isBinary && projectIcon == null ) {
                 initProjectInfo();
@@ -834,6 +836,7 @@ public class JavaTypeProvider implements TypeProvider {
                 this.handler = handler;
             }
 
+            @CheckForNull
             @Override
             public T convert(Document p) {
                 final String binName = DocumentUtil.getSimpleBinaryName(p);
@@ -858,7 +861,7 @@ public class JavaTypeProvider implements TypeProvider {
     private static final class DataCache<T> {
 
         //@GuardedBy("DataCache.class")
-        private static String forText;
+        @NullAllowed private static String forText;
         //@GuardedBy("DataCache.class")
         private static final Map<SearchType,DataCache> instances =
             new EnumMap<>(SearchType.class);

@@ -45,8 +45,8 @@ public interface ActiveDocumentProvider {
     }
 
     final class ActiveDocumentEvent extends EventObject {
-        private final Document deactivated;
-        private final Document activated;
+        @NullAllowed private final Document deactivated;
+        @NullAllowed private final Document activated;
         private final Collection<? extends Document> refresh;
         private final boolean steady;
 

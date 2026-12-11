@@ -255,7 +255,7 @@ public final class UiUtils {
         phpModule.getLookup().lookup(CustomizerProvider2.class).showCustomizer(customizerCategory, null);
     }
 
-    static void informAndOpenOptions(NotifyDescriptor descriptor, String optionsSubcategory) {
+    static void informAndOpenOptions(NotifyDescriptor descriptor, @NullAllowed String optionsSubcategory) {
         assert descriptor != null;
         DialogDisplayer.getDefault().notify(descriptor);
         showOptions(optionsSubcategory);
@@ -299,6 +299,7 @@ public final class UiUtils {
              * Get the title of the list of items.
              * @return the title of the list of items
              */
+            @CheckForNull
             String getListTitle();
             /**
              * Get the "important" part (e.g. "PHPUnit script") of message that is displayed during running of a {@link #detect() detect} method.
@@ -309,6 +310,7 @@ public final class UiUtils {
              * Get message that is displayed when no items are found.
              * @return message that is displayed when no items are found
              */
+            @CheckForNull
             String getNoItemsFound();
         }
     }

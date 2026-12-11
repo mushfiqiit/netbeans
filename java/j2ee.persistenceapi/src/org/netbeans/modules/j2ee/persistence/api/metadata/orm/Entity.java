@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.j2ee.persistence.api.metadata.orm;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 public interface Entity {
 
     public final String FIELD_ACCESS = "FIELD"; // NOI18N
@@ -46,6 +48,7 @@ public interface Entity {
     
     public void setTable(Table value);
     
+    @CheckForNull
     public Table getTable();
     
     public Table newTable();
@@ -84,6 +87,7 @@ public interface Entity {
     
     public void setIdClass(IdClass value);
     
+    @CheckForNull
     public IdClass getIdClass();
     
     public IdClass newIdClass();
@@ -118,6 +122,7 @@ public interface Entity {
     
     public void setNamedQuery(int index, NamedQuery value);
     
+    @CheckForNull
     public NamedQuery getNamedQuery(int index);
     
     public int sizeNamedQuery();

@@ -42,6 +42,8 @@ import org.apache.maven.artifact.resolver.ArtifactNotFoundException;
 import org.apache.maven.artifact.resolver.ArtifactResolutionException;
 import org.apache.maven.artifact.versioning.ArtifactVersion;
 import org.apache.maven.artifact.versioning.DefaultArtifactVersion;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.options.OptionsDisplayer;
 import org.netbeans.api.progress.aggregate.AggregateProgressHandle;
 import org.netbeans.api.progress.aggregate.BasicAggregateProgressFactory;
@@ -88,23 +90,23 @@ public class BasicPanelVisual extends JPanel implements DocumentListener, Window
 
     private boolean askedForVersion;
 
-    private ArtifactVersion mavenVersion;
+    @NullAllowed private ArtifactVersion mavenVersion;
 
     private static final Object MAVEN_VERSION_LOCK = new Object();
 
     private BasicWizardPanel panel;
-    private final Archetype arch;
+    @NullAllowed private final Archetype arch;
 
     private final ValidationGroup vg;
 
     private boolean changedPackage = false;
     
-    private AggregateProgressHandle handle;
+    @NullAllowed private AggregateProgressHandle handle;
     private final Object HANDLE_LOCK = new Object();
     
     private static final RequestProcessor RPgetver = new RequestProcessor("BasicPanelVisual-getCommandLineMavenVersion"); //NOI18N
     private static final RequestProcessor RPprep = new RequestProcessor("BasicPanelVisual-prepareAdditionalProperties", 5); //NOI18N
-    private Archetype currentArchetype;
+    @NullAllowed private Archetype currentArchetype;
     
     /** Creates new form PanelProjectLocationVisual */
     @SuppressWarnings("unchecked")
@@ -123,7 +125,7 @@ public class BasicPanelVisual extends JPanel implements DocumentListener, Window
         "ERR_Project_Folder_exists=Project Folder already exists and is not empty.",
         "ERR_Project_Folder_not_directory=Project Folder is not a directory."
     })
-    BasicPanelVisual(BasicWizardPanel panel, Archetype arch) {
+    BasicPanelVisual(BasicWizardPanel panel, @NullAllowed Archetype arch) {
         this.panel = panel;
         this.arch = arch;
 
@@ -571,7 +573,7 @@ public class BasicPanelVisual extends JPanel implements DocumentListener, Window
         "# {0} - project count", "TXT_MavenProjectName=mavenproject{0}",
         "TXT_Checking1=Checking additional creation properties..."
     })
-    void read(WizardDescriptor settings, Map<String,String> defaultProps) {
+    void read(WizardDescriptor settings, @NullAllowed Map<String,String> defaultProps) {
         synchronized (HANDLE_LOCK) {
             if (handle != null) {
                 handle.finish();
@@ -650,7 +652,7 @@ public class BasicPanelVisual extends JPanel implements DocumentListener, Window
         "COL_Value=Value",
         "TXT_Checking2=A&dditional Creation Properties:"
     })
-    private void prepareAdditionalProperties(Archetype arch, Map<String, String> defaultProps) {
+    private void prepareAdditionalProperties(Archetype arch, @NullAllowed Map<String, String> defaultProps) {
         final DefaultTableModel dtm = new DefaultTableModel();
         dtm.addColumn(COL_Key());
         dtm.addColumn(COL_Value());
@@ -801,6 +803,7 @@ public class BasicPanelVisual extends JPanel implements DocumentListener, Window
         }
     }
     
+    @CheckForNull
     private String validFreeProjectName(File parentFolder, String name) {
         File file = new File (parentFolder, name);
         return file.exists() ? null : name;

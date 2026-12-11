@@ -19,6 +19,7 @@
 package org.netbeans.modules.editor.lib2.highlighting;
 
 import javax.swing.text.AttributeSet;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Highlight item supporting complex positions.
@@ -33,9 +34,9 @@ public final class SplitOffsetHighlightItem extends HighlightItem {
      */
     private final int endSplitOffset; // 12 + 4 = 16 bytes
 
-    private final CharSequence viewCustomText; // 20 + 4 = 24 bytes
+    @NullAllowed private final CharSequence viewCustomText; // 20 + 4 = 24 bytes
 
-    public SplitOffsetHighlightItem(int endOffset, int endSplitOffset, AttributeSet attrs) {
+    public SplitOffsetHighlightItem(int endOffset, int endSplitOffset, @NullAllowed AttributeSet attrs) {
         super(endOffset, attrs);
         this.endSplitOffset = endSplitOffset;
         this.viewCustomText = null; // Not actively used yet

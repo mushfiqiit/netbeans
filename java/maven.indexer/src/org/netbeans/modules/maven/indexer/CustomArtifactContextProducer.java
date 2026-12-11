@@ -27,6 +27,8 @@ import org.apache.maven.index.ArtifactInfoRecord;
 import org.apache.maven.index.DefaultArtifactContextProducer;
 import org.apache.maven.index.artifact.ArtifactPackagingMapper;
 import org.apache.maven.index.context.IndexingContext;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /** Adapted from org.netbeans:nexus-for-netbeans. */
 public final class CustomArtifactContextProducer extends DefaultArtifactContextProducer {
@@ -36,6 +38,7 @@ public final class CustomArtifactContextProducer extends DefaultArtifactContextP
         super(mapper);
     }
 
+    @CheckForNull
     @Override public ArtifactContext getArtifactContext(IndexingContext context, File file) {
         ArtifactContext ac = super.getArtifactContext(context, file);
         if (ac != null) {
@@ -49,7 +52,7 @@ public final class CustomArtifactContextProducer extends DefaultArtifactContextP
                 // Workaround for anomalous classifier behavior of nbm-maven-plugin:
                 if (fext.equals("nbm")) {
                     return new ArtifactContext(ac.getPom(), ac.getArtifact(), ac.getMetadata(), new ArtifactInfo(ai.getRepository(), ai.getGroupId(), ai.getArtifactId(), ai.getVersion(), ai.getClassifier(), fext) {
-                        private String uinfo = null;
+                        @NullAllowed private String uinfo = null;
                         @Override public String getUinfo() {
                             if (uinfo == null) {
                                 uinfo = new StringBuilder().

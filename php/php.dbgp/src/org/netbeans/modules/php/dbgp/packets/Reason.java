@@ -19,6 +19,7 @@
 package org.netbeans.modules.php.dbgp.packets;
 
 import java.util.Locale;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 public enum Reason {
     OK,
@@ -47,6 +48,7 @@ public enum Reason {
         return super.toString().toLowerCase(Locale.US);
     }
 
+    @CheckForNull
     static Reason forString(String str) {
         Reason[] values = Reason.values();
         for (Reason reason : values) {

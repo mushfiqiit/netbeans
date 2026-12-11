@@ -27,6 +27,7 @@ import javax.swing.text.Position;
 import javax.swing.undo.UndoableEdit;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.StyleContext;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.lib.editor.util.swing.DocumentUtilities;
 import org.netbeans.lib.editor.util.swing.GapBranchElement;
 import org.openide.ErrorManager;
@@ -102,6 +103,7 @@ final class LineRootElement extends GapBranchElement {
         return elem;
     }
 
+    @CheckForNull
     UndoableEdit insertUpdate(int insertOffset, int insertLength) {
         int lastInsertedCharOffset = insertOffset + insertLength - 1;
         CharSequence text = DocumentUtilities.getText(doc);
@@ -199,6 +201,7 @@ final class LineRootElement extends GapBranchElement {
         return edit;
     }
 
+    @CheckForNull
     UndoableEdit removeUpdate(int removeOffset, int removeLength) {
         // The algorithm here is similar to the one in PlainDocument.removeUpdate().
         // Unfortunately in case exactly a line element (or multiple line elements)
@@ -237,6 +240,7 @@ final class LineRootElement extends GapBranchElement {
         return doc;
     }
     
+    @CheckForNull
     public Element getParentElement() {
         return null;
     }

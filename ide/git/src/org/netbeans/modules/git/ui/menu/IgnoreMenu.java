@@ -22,6 +22,7 @@ package org.netbeans.modules.git.ui.menu;
 import javax.swing.Action;
 import javax.swing.JMenu;
 import javax.swing.JMenuItem;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.git.Annotator;
 import org.netbeans.modules.git.ui.commit.ExcludeFromCommitAction;
 import org.netbeans.modules.git.ui.commit.IncludeInCommitAction;
@@ -45,9 +46,9 @@ import org.openide.util.actions.SystemAction;
 })
 public final class IgnoreMenu extends DynamicMenu {
 
-    private final Lookup lkp;
+    @NullAllowed private final Lookup lkp;
 
-    public IgnoreMenu (Lookup lkp) {
+    public IgnoreMenu (@NullAllowed Lookup lkp) {
         super(lkp == null ? Bundle.CTL_MenuItem_IgnoreMenu() : Bundle.CTL_MenuItem_IgnoreMenu_popupName());
         this.lkp = lkp;
     }

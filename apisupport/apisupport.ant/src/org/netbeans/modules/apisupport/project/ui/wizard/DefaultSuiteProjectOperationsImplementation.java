@@ -90,7 +90,7 @@ public final class DefaultSuiteProjectOperationsImplementation {
     /**
      * @return true if success
      */
-    private static void performDelete(Project project, List<FileObject> toDelete, Map<NbModuleProject,List<FileObject>> subModulesFilesToDelete ,ProgressHandle handle) throws Exception {
+    private static void performDelete(Project project, List<FileObject> toDelete, @NullAllowed Map<NbModuleProject,List<FileObject>> subModulesFilesToDelete ,ProgressHandle handle) throws Exception {
         try {
             int toDeleteSubModulesSize = 0;
             if(subModulesFilesToDelete != null) {
@@ -419,7 +419,7 @@ public final class DefaultSuiteProjectOperationsImplementation {
         return computeError(location, projectNameText, null, pureRename);
     }
     
-    static @CheckForNull String computeError(@NullAllowed File location, String projectNameText, String projectFolderText, boolean pureRename) {
+    static @CheckForNull String computeError(@NullAllowed File location, String projectNameText, @NullAllowed String projectFolderText, boolean pureRename) {
         if (projectNameText.length() == 0) {
             return NbBundle.getMessage(DefaultSuiteProjectOperationsImplementation.class, "ERR_Project_Name_Must_Entered");
         }

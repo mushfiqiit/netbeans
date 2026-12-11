@@ -32,6 +32,8 @@ import java.util.prefs.Preferences;
 import javax.swing.text.Position;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.modules.editor.lib2.EditorPreferencesDefaults;
@@ -130,7 +132,7 @@ public class WordMatch extends FinderFactory.AbstractFinder implements PropertyC
             smartCase = prefs.getBoolean(EditorPreferencesKeys.WORD_MATCH_SMART_CASE, EditorPreferencesDefaults.defaultWordMatchSmartCase);
         }
     };
-    private PreferenceChangeListener weakListener = null;
+    @NullAllowed private PreferenceChangeListener weakListener = null;
     
     /** Construct new word match over given view manager */
     public WordMatch(EditorUI editorUI) {
@@ -189,6 +191,7 @@ public class WordMatch extends FinderFactory.AbstractFinder implements PropertyC
     /** Find next matching word and replace it on current cursor position
     * @param forward in which direction should the search be done
     */
+    @CheckForNull
     public synchronized String getMatchWord(int startPos, boolean forward) {
         int listSize = wordInfoList.size();
         boolean searchNext = (listSize == 0)
@@ -428,6 +431,7 @@ public class WordMatch extends FinderFactory.AbstractFinder implements PropertyC
     }
 
 
+    @CheckForNull
     private BaseDocument getNextDoc(BaseDocument doc) {
         if (doc == getStaticWordsDoc()) {
             return null;
@@ -451,6 +455,7 @@ public class WordMatch extends FinderFactory.AbstractFinder implements PropertyC
         return nextDoc;
     }
 
+    @CheckForNull
     private BaseDocument getStaticWordsDoc() {
         Class kitClass = Utilities.getKitClass(editorUI.getComponent());
         Object val = staticWordsDocs.get(kitClass);

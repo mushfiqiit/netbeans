@@ -23,6 +23,7 @@ import java.util.Collection;
 import java.util.Collections;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.document.AtomicLockDocument;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.lexer.Language;
@@ -149,6 +150,7 @@ public class LexerUtils {
      * @param offset offset in the input text
      * @return two item array containing line start/end offsets or null if the position is invalid.
      */
+    @CheckForNull
     public static int[] findLineBoundaries(CharSequence text, int offset) {
         int l = text.length();
         if (offset == -1 || offset > l) {
@@ -251,6 +253,7 @@ public class LexerUtils {
      * @param joined
      * @return
      */
+    @CheckForNull
     public static TokenSequence getTokenSequence(TokenHierarchy th, int offset, Language language, boolean joined) {
         TokenSequence ts = th.tokenSequence();
         if (ts == null) {

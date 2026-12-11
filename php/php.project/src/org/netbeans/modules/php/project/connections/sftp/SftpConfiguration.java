@@ -20,6 +20,7 @@
 package org.netbeans.modules.php.project.connections.sftp;
 
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.project.connections.ConfigManager;
 import org.netbeans.modules.php.project.connections.spi.RemoteConfiguration;
 
@@ -44,7 +45,7 @@ public final class SftpConfiguration extends RemoteConfiguration {
     private final int keepAliveInterval;
 
     // @GuardedBy(this)
-    private String password;
+    @NullAllowed private String password;
 
 
     public SftpConfiguration(final ConfigManager.Configuration cfg) {

@@ -19,6 +19,8 @@
 
 package org.netbeans.spi.project.libraries;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.project.libraries.support.LibrariesSupport;
 
 /**
@@ -30,9 +32,9 @@ import org.netbeans.spi.project.libraries.support.LibrariesSupport;
 public class LibraryCustomizerContext {
 
     private LibraryImplementation libraryImplementation;
-    private LibraryStorageArea libraryStorageArea;
+    @NullAllowed private LibraryStorageArea libraryStorageArea;
 
-    public LibraryCustomizerContext(LibraryImplementation libraryImplementation, LibraryStorageArea libraryStorageArea) {
+    public LibraryCustomizerContext(LibraryImplementation libraryImplementation, @NullAllowed LibraryStorageArea libraryStorageArea) {
         // prevent subclassing:
         if (!getClass().getName().equals(LibraryCustomizerContext.class.getName()) &&
             !getClass().getName().endsWith("LibraryCustomizerContextWrapper")) {
@@ -57,6 +59,7 @@ public class LibraryCustomizerContext {
      * 
      * @return can be null
      */
+    @CheckForNull
     public LibraryImplementation2 getLibraryImplementation2() {
         return LibrariesSupport.supportsURIContent(libraryImplementation)?
             (LibraryImplementation2)libraryImplementation : null;

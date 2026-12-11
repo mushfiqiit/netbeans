@@ -26,6 +26,7 @@ import java.util.TreeSet;
 import javax.swing.AbstractAction;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JComboBox;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.api.project.ui.OpenProjects;
@@ -41,7 +42,7 @@ import org.openide.util.NbBundle.Messages;
 public class ProjectAssociationAction extends AbstractAction {
 
     private final ProjectHudsonProvider.Association assoc;
-    private final Project alreadyAssociatedProject;
+    @NullAllowed private final Project alreadyAssociatedProject;
 
     @Messages({
         "ProjectAssociationAction.associate=Associate with Project...",

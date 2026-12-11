@@ -24,6 +24,8 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.docker.ui.UiUtils;
 import org.openide.util.ChangeSupport;
 
@@ -101,6 +103,7 @@ public class ConfigurationLinuxPanel extends javax.swing.JPanel implements Confi
         refresh();
     }
 
+    @CheckForNull
     @Override
     public File getSocket() {
         String value = UiUtils.getValue(socketTextField);
@@ -111,7 +114,7 @@ public class ConfigurationLinuxPanel extends javax.swing.JPanel implements Confi
     }
 
     @Override
-    public void setSocket(File socket) {
+    public void setSocket(@NullAllowed File socket) {
         if (socket != null) {
             socketTextField.setText(socket.getAbsolutePath());
         }
@@ -133,7 +136,7 @@ public class ConfigurationLinuxPanel extends javax.swing.JPanel implements Confi
     }
 
     @Override
-    public void setCertPath(String path) {
+    public void setCertPath(@NullAllowed String path) {
         certTextField.setText(path);
     }
 

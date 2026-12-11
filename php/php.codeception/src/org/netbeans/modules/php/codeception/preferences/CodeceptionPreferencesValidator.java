@@ -70,7 +70,7 @@ public final class CodeceptionPreferencesValidator {
         return this;
     }
 
-    private void validatePath(boolean pathEnabled, String path, String label, String source) {
+    private void validatePath(boolean pathEnabled, @NullAllowed String path, String label, String source) {
         if (!pathEnabled) {
             return;
         }

@@ -18,6 +18,10 @@
  */
 package org.netbeans.modules.php.editor.parser.astnodes;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * Represent a continue statement
  * <pre>e.g.<pre> continue;
@@ -25,13 +29,13 @@ package org.netbeans.modules.php.editor.parser.astnodes;
  */
 public class ContinueStatement extends Statement {
 
-    private Expression expression;
+    @NullAllowed private Expression expression;
 
     public ContinueStatement(int start, int end) {
         this(start, end, null);
     }
 
-    public ContinueStatement(int start, int end, Expression expr) {
+    public ContinueStatement(int start, int end, @NullAllowed Expression expr) {
         super(start, end);
         this.expression = expr;
     }
@@ -41,6 +45,7 @@ public class ContinueStatement extends Statement {
      *
      * @return the expression node
      */
+    @CheckForNull
     public Expression getExpression() {
         return expression;
     }

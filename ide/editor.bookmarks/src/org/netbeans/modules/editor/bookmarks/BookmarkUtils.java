@@ -29,6 +29,8 @@ import javax.swing.JEditorPane;
 import javax.swing.KeyStroke;
 import javax.swing.SwingUtilities;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.settings.KeyBindingSettings;
 import org.netbeans.api.editor.settings.MultiKeyBinding;
 import org.netbeans.api.project.Project;
@@ -156,6 +158,7 @@ public final class BookmarkUtils {
         }
     }
     
+    @CheckForNull
     public static EditorCookie findEditorCookie(BookmarkInfo info) {
         EditorCookie ec = null;
         FileBookmarks fileBookmarks = info.getFileBookmarks();
@@ -173,7 +176,8 @@ public final class BookmarkUtils {
         return ec;
     }
     
-    public static Project findProject(URI projectURI) {
+    @CheckForNull
+    public static Project findProject(@NullAllowed URI projectURI) {
         if (projectURI != null) {
             try {
                 FileObject prjFO = URLMapper.findFileObject(projectURI.toURL());
@@ -192,6 +196,7 @@ public final class BookmarkUtils {
         return (projectURI != null) ? projectURI.relativize(fileURI) : fileURI;
     }
     
+    @CheckForNull
     public static KeyStroke findKeyStroke(KeyBindingSettings kbs, String actionName) {
         if (kbs != null) {
             for (MultiKeyBinding kb : kbs.getKeyBindings()) {
@@ -204,6 +209,7 @@ public final class BookmarkUtils {
         return null;
     }
 
+    @CheckForNull
     public static KeyStroke findKeyStroke(String actionID) {
         Action a = org.openide.awt.Actions.forID("Edit", actionID); // NOI18N
         if (a != null) {

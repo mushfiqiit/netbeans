@@ -20,6 +20,7 @@
 package org.netbeans.modules.j2ee.persistenceapi.metadata.orm.annotation;
 
 import javax.lang.model.element.AnnotationMirror;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.j2ee.metadata.model.api.support.annotation.AnnotationModelHelper;
 import org.netbeans.modules.j2ee.metadata.model.api.support.annotation.parser.AnnotationParser;
 import org.netbeans.modules.j2ee.metadata.model.api.support.annotation.parser.ParseResult;
@@ -32,7 +33,7 @@ public class BasicImpl implements Basic {
     private final String temporal;
     private final ParseResult parseResult;
 
-    public BasicImpl(AnnotationModelHelper helper, AnnotationMirror annotation, String name, Column column, String temporal) {
+    public BasicImpl(AnnotationModelHelper helper, @NullAllowed AnnotationMirror annotation, String name, Column column, @NullAllowed String temporal) {
         this.name = name;
         this.column = column;
         this.temporal = temporal;

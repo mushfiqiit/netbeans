@@ -49,6 +49,7 @@ import java.util.jar.Manifest;
 import java.util.zip.ZipEntry;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.project.Project;
@@ -172,6 +173,7 @@ public class ApisupportAntUtils {
      * @param manifest manifest the bundle's path should be extracted from
      * @return localized bundle info for the given project or <code>null</code>
      */
+    @CheckForNull
     public static LocalizedBundleInfo findLocalizedBundleInfo(FileObject sourceDir, Manifest manifest) {
         String locBundleResource =
                 ManifestManager.getInstance(manifest, false).getLocalizingBundle();
@@ -198,6 +200,7 @@ public class ApisupportAntUtils {
     /**
      * Actually deletages to {@link #findLocalizedBundleInfo(FileObject, Manifest)}.
      */
+    @CheckForNull
     public static LocalizedBundleInfo findLocalizedBundleInfo(File projectDir) {
         FileObject projectDirFO = FileUtil.toFileObject(projectDir);
         if (projectDirFO == null) {
@@ -232,6 +235,7 @@ public class ApisupportAntUtils {
      * The same as {@link #findLocalizedBundleInfo(FileObject, Manifest)} but
      * searching in the given JAR representing a NetBeans module.
      */
+    @CheckForNull
     public static LocalizedBundleInfo findLocalizedBundleInfoFromJAR(File binaryProject) {
         try {
             JarFile main = new JarFile(binaryProject, false);
@@ -353,7 +357,7 @@ public class ApisupportAntUtils {
      */
     public static boolean addDependency(final NbModuleProject target,
             final String codeNameBase, final @NullAllowed String releaseVersion,
-            final @NullAllowed SpecificationVersion version, final boolean useInCompiler, String clusterName) throws IOException {
+            final @NullAllowed SpecificationVersion version, final boolean useInCompiler, @NullAllowed String clusterName) throws IOException {
         if(target.getModuleType() == NbModuleType.SUITE_COMPONENT && clusterName != null) {
             final Project suiteProject = getSuiteProject(target);
             if(suiteProject!=null) {
@@ -404,7 +408,7 @@ public class ApisupportAntUtils {
         return true;
     }
     
-    static void addTestDependency(NbModuleProject prj, String codeNameBase, String clusterName) throws IOException {
+    static void addTestDependency(NbModuleProject prj, String codeNameBase, @NullAllowed String clusterName) throws IOException {
         if(prj.getModuleType() == NbModuleType.SUITE_COMPONENT && clusterName != null) {
             final Project suiteProject = getSuiteProject(prj);
             if(suiteProject!=null) {
@@ -442,6 +446,7 @@ public class ApisupportAntUtils {
     
     
     
+    @CheckForNull
     public static URL findJavadocURL(final String cnbdashes, final URL[] roots) {
         URL indexURL = null;
         for (int i = 0; i < roots.length; i++) {
@@ -461,6 +466,7 @@ public class ApisupportAntUtils {
         return indexURL;
     }
     
+    @CheckForNull
     private static URL normalizeURL(URL url) {
         FileObject fo = URLMapper.findFileObject(url);
         if (fo != null) {
@@ -696,7 +702,7 @@ public class ApisupportAntUtils {
         return ClassPathSupport.createClassPath(urls).toString(ClassPath.PathConversionMode.WARN);
     }
 
-    public static URL[] findURLs(final String path) {
+    public static URL[] findURLs(@NullAllowed final String path) {
         if (path == null) {
             return new URL[0];
         }
@@ -722,6 +728,7 @@ public class ApisupportAntUtils {
      * otherwise <tt>null</tt>.
      * @throws IOException When <tt>release/modules/ext</tt> folder cannot be created.
      */
+    @CheckForNull
     public static String[] copyClassPathExtensionJar(File projectDir, File jar) throws IOException {
         String[] ret = null;
 
@@ -744,6 +751,7 @@ public class ApisupportAntUtils {
         return ret;
     }
 
+    @CheckForNull
     static SuiteProperties getSuiteProperties(NbModuleProject target) {
         final Project suiteProject = getSuiteProject(target);
         if(suiteProject!=null) {
@@ -752,6 +760,7 @@ public class ApisupportAntUtils {
         return null; 
     }
     
+    @CheckForNull
     static SuiteProperties getSuiteProperties(SuiteProject suiteProject) {
         if(suiteProject!=null) {
             Set<NbModuleProject> subModules = SuiteUtils.getSubProjects(suiteProject);
@@ -761,6 +770,7 @@ public class ApisupportAntUtils {
         return null; 
     }
     
+    @CheckForNull
     static Project getSuiteProject(NbModuleProject target) {
         File suiteDirectory = target.getLookup().lookup(SuiteProvider.class).getSuiteDirectory();
         if(suiteDirectory!=null) {
@@ -778,7 +788,7 @@ public class ApisupportAntUtils {
         return null; 
     }
     
-    static boolean isModuleIncludedInTargetPlatform(SuiteProperties suiteProps, String codeNameBase) {
+    static boolean isModuleIncludedInTargetPlatform(@NullAllowed SuiteProperties suiteProps, String codeNameBase) {
         if(suiteProps != null) {
             for(String disabledModuleIter : suiteProps.getDisabledModules()) {
                 if(disabledModuleIter.equals(codeNameBase)) {
@@ -789,7 +799,7 @@ public class ApisupportAntUtils {
         return true;
     }
     
-    static boolean isClusterIncludedInTargetPlatform(SuiteProperties suiteProps, String clusterName) {
+    static boolean isClusterIncludedInTargetPlatform(@NullAllowed SuiteProperties suiteProps, @NullAllowed String clusterName) {
         if(suiteProps != null) {
             Set<ClusterInfo> clusterInfoSet = suiteProps.getClusterPath();
             if(clusterInfoSet!=null) {
@@ -803,7 +813,7 @@ public class ApisupportAntUtils {
         return false;
     }
     
-    static void addModuleToTargetPlatform(final Project suiteProject, final SuiteProperties suiteProps, String codeNameBase) {
+    static void addModuleToTargetPlatform(final Project suiteProject, @NullAllowed final SuiteProperties suiteProps, String codeNameBase) {
         if(suiteProps != null) {
             Set<String> disabledModules = new HashSet<String>(Arrays.asList(suiteProps.getDisabledModules()));
             for(String disableModuleIter:disabledModules) {
@@ -829,7 +839,7 @@ public class ApisupportAntUtils {
         }
     }
     
-    static void addClusterToTargetPlatform(final Project suiteProject, final SuiteProperties suiteProps, String clusterName, String codeNameBase) {
+    static void addClusterToTargetPlatform(final Project suiteProject, @NullAllowed final SuiteProperties suiteProps, @NullAllowed String clusterName, String codeNameBase) {
         if(suiteProps != null) {
             List<ClusterInfo> clusterInfoSet = new ArrayList<ClusterInfo>(suiteProps.getClusterPath());
             if(suiteProps.getActivePlatform() != null) {

@@ -31,6 +31,7 @@ import java.util.Set;
 import java.util.logging.Logger;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.modules.java.api.common.project.ProjectProperties;
 import org.netbeans.modules.java.j2seproject.J2SEProjectGenerator;
@@ -241,7 +242,7 @@ public class NewJ2SEProjectWizardIterator implements WizardDescriptor.ProgressIn
 
     private transient int index;
     private transient WizardDescriptor.Panel[] panels;
-    private transient volatile WizardDescriptor wiz;
+    @NullAllowed private transient volatile WizardDescriptor wiz;
 
     @Override
     public void initialize(WizardDescriptor wiz) {

@@ -39,6 +39,7 @@ import javax.swing.Popup;
 import javax.swing.PopupFactory;
 import javax.swing.ScrollPaneConstants;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.NbBundle;
 
 /**
@@ -47,7 +48,7 @@ import org.openide.util.NbBundle;
  */
 public class ShortcutTextField extends JTextField {
 
-    private Popup popup;
+    @NullAllowed private Popup popup;
     JList list  = new JList();
     JScrollPane pane = new JScrollPane();
 

@@ -157,6 +157,7 @@ public interface Hinter {
                 public @Override String getText() {
                     return standardAnnotationFixDescription();
                 }
+                @CheckForNull
                 public @Override ChangeInfo implement() throws Exception {
                     fix.call();
                     return null;
@@ -348,6 +349,7 @@ public interface Hinter {
                 return null;
             }
         }
+        @CheckForNull
         private PackageElement findPackage(Element e) {
             if (e.getKind() == ElementKind.PACKAGE) {
                 return ((PackageElement) e);

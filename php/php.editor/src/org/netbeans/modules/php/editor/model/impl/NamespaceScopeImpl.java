@@ -19,6 +19,7 @@
 package org.netbeans.modules.php.editor.model.impl;
 
 import java.util.Collection;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.spi.indexing.support.IndexDocument;
 import org.netbeans.modules.php.editor.api.PhpElementKind;
 import org.netbeans.modules.php.editor.api.PhpModifiers;
@@ -70,7 +71,7 @@ final class NamespaceScopeImpl extends ScopeImpl implements NamespaceScope, Vari
         return retval;
     }
 
-    ScalarConstantElementImpl createConstantElement(final ASTNodeInfo<Scalar> node, final String value) {
+    ScalarConstantElementImpl createConstantElement(final ASTNodeInfo<Scalar> node, @NullAllowed final String value) {
         return new ScalarConstantElementImpl(this, node, value);
     }
     ConstantElementImpl createElement(ConstantDeclarationInfo node) {

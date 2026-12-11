@@ -26,6 +26,7 @@ import java.beans.IntrospectionException;
 import java.beans.Introspector;
 import java.beans.PropertyDescriptor;
 import java.beans.SimpleBeanInfo;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.util.Exceptions;
 import org.openide.util.NbBundle;
 
@@ -50,6 +51,7 @@ public class MicrosoftEdgeBrowserBeanInfo extends SimpleBeanInfo {
         return loadImage("/org/netbeans/modules/extbrowser/resources/extbrowser.gif"); // NOI18N
     }
 
+    @CheckForNull
     @Override
     public BeanInfo[] getAdditionalBeanInfo () {
         try {

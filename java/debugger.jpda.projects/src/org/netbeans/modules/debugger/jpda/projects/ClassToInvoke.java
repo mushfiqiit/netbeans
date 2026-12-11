@@ -19,6 +19,7 @@
 package org.netbeans.modules.debugger.jpda.projects;
 
 import java.util.Map;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -29,10 +30,10 @@ class ClassToInvoke {
     final String className;
     final byte[] bytecode;
     final String methodInvoke;
-    final Map<String, byte[]> innerClasses;
+    @NullAllowed final Map<String, byte[]> innerClasses;
 
     ClassToInvoke(String className, byte[] bytecode, String methodInvoke,
-                  Map<String, byte[]> subClasses) {
+                  @NullAllowed Map<String, byte[]> subClasses) {
         this.className = className;
         this.bytecode = bytecode;
         this.methodInvoke = methodInvoke;

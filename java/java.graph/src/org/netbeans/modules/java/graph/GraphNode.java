@@ -23,6 +23,7 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.function.BiFunction;
 import java.util.function.Function;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import static org.netbeans.modules.java.graph.DependencyGraphScene.VersionProvider.VERSION_CONFLICT;
 import static org.netbeans.modules.java.graph.DependencyGraphScene.VersionProvider.VERSION_NO_CONFLICT;
@@ -86,6 +87,7 @@ public final class GraphNode<I extends GraphNodeImplementation> {
      * 
      * @return 
      */
+    @CheckForNull
     public I getParent() {
         if (parentAfterFix != null) {
             return parentAfterFix;

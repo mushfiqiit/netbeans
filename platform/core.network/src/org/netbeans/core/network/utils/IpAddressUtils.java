@@ -34,6 +34,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.regex.Pattern;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Exceptions;
 import org.openide.util.Lookup;
 import org.openide.util.RequestProcessor;
@@ -55,7 +56,7 @@ public class IpAddressUtils {
 
     IpAddressUtils() {}
 
-    private static IpAddressUtils INSTANCE;
+    @NullAllowed private static IpAddressUtils INSTANCE;
     private static synchronized IpAddressUtils getDefault() {
         if (INSTANCE == null) {
             INSTANCE = Lookup.getDefault().lookup(IpAddressUtils.class);

@@ -42,6 +42,8 @@ import javax.swing.Action;
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 import org.netbeans.api.actions.Openable;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.modules.project.ui.groups.Group;
@@ -113,6 +115,7 @@ public class ProjectUtilities {
             return true;
         }
          
+        @CheckForNull
         @Override
         public Map<Project, Set<String>> close(Project[] projects, boolean notifyUI) {
             Map<Project, Set<String>> project2FilesMap = new LinkedHashMap<>();
@@ -326,7 +329,7 @@ public class ProjectUtilities {
         "MSG_fs_is_readonly=The target folder is read-only.",
         "# {0} - name of the existing file", "MSG_file_already_exist=The file {0} already exists."
     })
-    public static String canUseFileName (FileObject targetFolder, String folderName, String newObjectName,
+    public static String canUseFileName (@NullAllowed FileObject targetFolder, @NullAllowed String folderName, String newObjectName,
             String extension, boolean allowFileSeparator, boolean freeFileExtension) {
         assert newObjectName != null; // SimpleTargetChooserPanel.isValid returns false if it is... XXX should it use an error label instead?
 
@@ -452,7 +455,7 @@ public class ProjectUtilities {
      * @param p project to close
      * @return false if the user cancelled the Save/Discard/Cancel dialog, true otherwise
      */    
-    public static boolean closeAllDocuments(Project[] projects, boolean notifyUI, String groupName) {
+    public static boolean closeAllDocuments(Project[] projects, boolean notifyUI, @NullAllowed String groupName) {
         if (projects == null) {
             throw new IllegalArgumentException ("No projects are specified."); // NOI18N
         }
@@ -475,7 +478,7 @@ public class ProjectUtilities {
         return urls4project != null;
     }
     
-    public static void storeProjectOpenFiles(Project p, List<String> urls, String groupName) {
+    public static void storeProjectOpenFiles(Project p, List<String> urls, @NullAllowed String groupName) {
 
         List<String> openFileUrls = getOpenFilesUrls(p, groupName);
         // check if file list changed, order matters
@@ -526,7 +529,7 @@ public class ProjectUtilities {
         return openProjectFiles(p, grp);
     }
     
-    public static Set<FileObject> openProjectFiles (Project p, Group grp) {
+    public static Set<FileObject> openProjectFiles (Project p, @NullAllowed Group grp) {
         String groupName = grp == null ? null : grp.getName();
         LOG.log(Level.FINE, "Trying to open files from {0}...", p);
         
@@ -571,7 +574,7 @@ public class ProjectUtilities {
     }
     
     // Returns an deduplicated list of opened file URLs in encounter order for this project and group.
-    private static List<String> getOpenFilesUrls(Project p, String groupName) {
+    private static List<String> getOpenFilesUrls(Project p, @NullAllowed String groupName) {
         AuxiliaryConfiguration aux = ProjectUtils.getAuxiliaryConfiguration(p);
         
         Element openFiles = aux.getConfigurationFragment (OPEN_FILES_ELEMENT, OPEN_FILES_NS2, false);
@@ -619,6 +622,7 @@ public class ProjectUtilities {
         
         // closes documents of given projects and returns mapped document's urls by project
         // it's used as base for storing documents in project private.xml
+        @CheckForNull
         Map<Project,Set<String>> close(Project[] projects, boolean notifyUI);
     }
     

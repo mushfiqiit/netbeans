@@ -24,6 +24,7 @@ import java.util.List;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Language;
 
 import org.netbeans.modules.csl.api.OffsetRange;
@@ -81,10 +82,12 @@ public final class LexUtilities {
         return getTokenSequence(th, offset, JsTokenId.javascriptLanguage());
     }
 
+    @CheckForNull
     public static TokenSequence<? extends JsDocumentationTokenId> getJsDocumentationTokenSequence(TokenHierarchy<?> th, int offset) {
         return getTokenSequence(th, offset, JsDocumentationTokenId.language());
     }
 
+    @CheckForNull
     public static TokenSequence<? extends JsDocumentationTokenId> getJsDocumentationTokenSequence(Snapshot snapshot, int offset) {
         return getTokenSequence(snapshot.getTokenHierarchy(), offset, JsDocumentationTokenId.language());
     }
@@ -128,6 +131,7 @@ public final class LexUtilities {
     }
 
     /** Find the NEXT JavaScript sequence in the buffer starting from the given offset */
+    @CheckForNull
     @SuppressWarnings("unchecked")
     public static TokenSequence<? extends JsTokenId> getNextJsTokenSequence(Document doc, int fromOffset, int max, Language<JsTokenId> language) {
         TokenHierarchy<?> th = TokenHierarchy.get(doc);
@@ -135,6 +139,7 @@ public final class LexUtilities {
     }
     
     /** Find the NEXT JavaScript sequence in the buffer starting from the given offset */
+    @CheckForNull
     @SuppressWarnings("unchecked")
     public static TokenSequence<? extends JsTokenId> getNextJsTokenSequence(Snapshot snapshot, int fromOffset, int max, Language<JsTokenId> language) {
         TokenHierarchy<?> th = snapshot.getTokenHierarchy();
@@ -142,6 +147,7 @@ public final class LexUtilities {
     }
 
     /** Find the NEXT JavaScript sequence in the buffer starting from the given offset */
+    @CheckForNull
     @SuppressWarnings("unchecked")
     public static TokenSequence<? extends JsTokenId> getNextJsTokenSequence(TokenHierarchy<?> th, int fromOffset, int max, Language<JsTokenId> language) {
         TokenSequence<?> ts = th.tokenSequence();
@@ -150,6 +156,7 @@ public final class LexUtilities {
         return findNextJsTokenSequence(ts, fromOffset, max, language);
     }
 
+    @CheckForNull
     @SuppressWarnings("unchecked")
     private static TokenSequence<? extends JsTokenId> findNextJsTokenSequence(TokenSequence<?> ts, int fromOffset, int max, Language<JsTokenId> language) {
         if (ts.language() == language) {
@@ -312,7 +319,8 @@ public final class LexUtilities {
         return _getPosSeq(getTokenSequence(th, offset, language), offset, lookBack);
     }
 
-    private static <K> TokenSequence<? extends K> _getPosSeq(TokenSequence<? extends K> ts, int offset, boolean lookBack) {
+    @CheckForNull
+    private static <K> TokenSequence<? extends K> _getPosSeq(@NullAllowed TokenSequence<? extends K> ts, int offset, boolean lookBack) {
         if (ts != null) {
             ts.move(offset);
 
@@ -524,7 +532,7 @@ public final class LexUtilities {
         return false;
     }
 
-    public static boolean isBinaryOperator(JsTokenId id, JsTokenId previous) {
+    public static boolean isBinaryOperator(JsTokenId id, @NullAllowed JsTokenId previous) {
         switch (id) {
             case OPERATOR_GREATER:
             case OPERATOR_LOWER:

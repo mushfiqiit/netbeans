@@ -116,7 +116,7 @@ public final class EditHistory implements DocumentListener, TokenHierarchyListen
     private int delta = 0;
     private boolean valid = true; // TODO mark it valid until there is a history event!
 
-    EditHistory previous; // package protected only for tests
+    @NullAllowed EditHistory previous; // package protected only for tests
     private int version = -1;
 
     /**

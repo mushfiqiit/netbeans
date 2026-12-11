@@ -47,7 +47,9 @@ import org.codehaus.plexus.component.configurator.expression.ExpressionEvaluatio
 import org.codehaus.plexus.component.configurator.expression.ExpressionEvaluator;
 import org.codehaus.plexus.util.StringUtils;
 import org.codehaus.plexus.util.xml.Xpp3Dom;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.project.Project;
@@ -71,8 +73,8 @@ import org.openide.util.RequestProcessor;
 public class MavenWhiteListQueryImpl implements WhiteListQueryImplementation {
     private final Project project;
     //per project caching, share across all project's whitelist results..
-    private SoftReference<Set<String>> cachePrivatePackages;
-    private SoftReference<Set<String>> cacheTransitivePackages;
+    @NullAllowed private SoftReference<Set<String>> cachePrivatePackages;
+    @NullAllowed private SoftReference<Set<String>> cacheTransitivePackages;
     private final Object LOCK = new Object();
     private boolean isCached = false;
     private final AtomicBoolean initialized = new AtomicBoolean(false);
@@ -141,6 +143,7 @@ public class MavenWhiteListQueryImpl implements WhiteListQueryImplementation {
         };
     }
     
+    @CheckForNull
     @Override
     public WhiteListImplementation getWhiteList(FileObject file) {
         NbMavenProject mvn = project.getLookup().lookup(NbMavenProject.class);
@@ -363,6 +366,7 @@ public class MavenWhiteListQueryImpl implements WhiteListQueryImplementation {
         }
     }
 
+    @CheckForNull
     private Manifest getManifest(FileObject root) {
         FileObject manifestFo = root.getFileObject("META-INF/MANIFEST.MF");
         if (manifestFo != null) {
@@ -488,7 +492,7 @@ public class MavenWhiteListQueryImpl implements WhiteListQueryImplementation {
         private final Set<String> eqPublic = new HashSet<String>();
         private final Set<String> subPublic = new HashSet<String>();
 
-        public NBMWrapper(Artifact art, Set<String> allPackages, String[] publicPackages, String[] friends, String[] mavenCP) {
+        public NBMWrapper(Artifact art, Set<String> allPackages, @NullAllowed String[] publicPackages, @NullAllowed String[] friends, @NullAllowed String[] mavenCP) {
             super(art, allPackages);
             this.friends = friends != null ? Arrays.asList(friends) : Collections.<String>emptyList();
             this.mavenCP = mavenCP != null ? Arrays.asList(mavenCP) : Collections.<String>emptyList();
@@ -545,9 +549,9 @@ public class MavenWhiteListQueryImpl implements WhiteListQueryImplementation {
     
     //model for http://mojo.codehaus.org/nbm-maven/nbm-maven-plugin/manifest-mojo.html#moduleDependencies
     private static class ExplicitDependency {
-        String id;
-        String explicit;
-        String type;
+        @NullAllowed String id;
+        @NullAllowed String explicit;
+        @NullAllowed String type;
         
         boolean matches(Artifact art) {
             return id != null && id.equals(art.getGroupId() + ":" +  art.getArtifactId());
@@ -560,6 +564,7 @@ public class MavenWhiteListQueryImpl implements WhiteListQueryImplementation {
     
     private static class ExplicitBuilder implements PluginPropertyUtils.ConfigurationBuilder<List<ExplicitDependency>> {
 
+        @CheckForNull
         @Override
         public List<ExplicitDependency> build(Xpp3Dom configRoot, ExpressionEvaluator eval) {
             if (configRoot != null) {

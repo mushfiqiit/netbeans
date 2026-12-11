@@ -23,6 +23,8 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.DebuggerManagerAdapter;
 import org.netbeans.api.debugger.Session;
@@ -85,7 +87,7 @@ public class CDTBreakpointsActiveService implements JSBreakpointsInfo {
 
     private class SessionActiveListener extends DebuggerManagerAdapter implements BreakpointsHandler.BreakpointsActiveListener {
 
-        private BreakpointsHandler bh;
+        @NullAllowed private BreakpointsHandler bh;
 
         public SessionActiveListener() {
             bh = getCurrentBreakpointsHandler();
@@ -118,6 +120,7 @@ public class CDTBreakpointsActiveService implements JSBreakpointsInfo {
             setActive(activated);
         }
 
+        @CheckForNull
         private BreakpointsHandler getCurrentBreakpointsHandler() {
             Session s = DebuggerManager.getDebuggerManager().getCurrentSession();
             if (s != null) {

@@ -26,7 +26,9 @@ import java.security.NoSuchAlgorithmException;
 import java.util.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.BaseDocument;
 import org.netbeans.modules.refactoring.spi.impl.UndoableWrapper;
 import org.netbeans.modules.refactoring.spi.impl.UndoableWrapper.UndoableEditDelegate;
@@ -79,7 +81,7 @@ abstract class BackupFacility2 {
 
     private BackupFacility2() {
     }
-    private static BackupFacility2 defaultInstance;
+    @NullAllowed private static BackupFacility2 defaultInstance;
 
     /**
      * does backup
@@ -222,6 +224,7 @@ abstract class BackupFacility2 {
             LOG.log(Level.FINE, "MD5 is: {0}", MD5toString(backup.checkSum));
         }
 
+        @CheckForNull
         private String checkChecksum(long l, boolean undo) {
 
             try {
@@ -285,8 +288,8 @@ abstract class BackupFacility2 {
 
             private File file;
             private FileObject orig;
-            private File origFile;
-            private byte[] checkSum;
+            @NullAllowed private File origFile;
+            @NullAllowed private byte[] checkSum;
             private boolean undo = true;
             private boolean exists = true;
 

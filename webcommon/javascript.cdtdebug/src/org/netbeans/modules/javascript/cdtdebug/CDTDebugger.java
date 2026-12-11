@@ -26,6 +26,7 @@ import java.util.concurrent.CopyOnWriteArraySet;
 import java.util.concurrent.ExecutionException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerInfo;
@@ -52,14 +53,15 @@ public class CDTDebugger {
     private final ScriptsHandler scriptsHandler;
     private final BreakpointsHandler breakpointsHandler;
      private final ChangeLiveSupport changeLiveSupport;
-    private final Runnable finishCallback;
+    @NullAllowed private final Runnable finishCallback;
     private boolean finished;
     private boolean suspended;
-    private DebuggerEngine engine;
+    @NullAllowed private DebuggerEngine engine;
     private DebuggerEngine.Destructor engineDestructor;
-    private CallFrame currentFrame;
-    private List<CallFrame> currentCallStack;
+    @NullAllowed private CallFrame currentFrame;
+    @NullAllowed private List<CallFrame> currentCallStack;
 
+    @CheckForNull
     public static DebuggerEngine startSession(
             Connector.Properties properties,
             @NullAllowed Runnable finishCallback
@@ -98,7 +100,7 @@ public class CDTDebugger {
 
 
 
-    private CDTDebugger(Endpoint endpoint, Connector.Properties properties, Runnable finishCallback) {
+    private CDTDebugger(Endpoint endpoint, Connector.Properties properties, @NullAllowed Runnable finishCallback) {
         this.finishCallback = finishCallback;
         this.endpoint = endpoint;
         this.connection = new ChromeDevToolsClient(endpoint.getWebSocketDebuggerUrl());
@@ -207,7 +209,7 @@ public class CDTDebugger {
         listeners.add(listener);
     }
 
-    public void removeListener(Listener listener) {
+    public void removeListener(@NullAllowed Listener listener) {
         listeners.remove(listener);
     }
 
@@ -232,6 +234,7 @@ public class CDTDebugger {
         return currentCallStack;
     }
 
+    @CheckForNull
     DebuggerEngine getEngine() {
         return engine;
     }

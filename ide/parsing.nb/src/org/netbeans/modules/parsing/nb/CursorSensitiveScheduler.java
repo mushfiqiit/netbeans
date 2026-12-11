@@ -25,6 +25,8 @@ import javax.swing.text.Caret;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.api.Source;
 import org.netbeans.modules.parsing.spi.CursorMovedSchedulerEvent;
 import org.netbeans.modules.parsing.spi.Scheduler;
@@ -40,12 +42,12 @@ import org.openide.util.lookup.ServiceProvider;
 @ServiceProvider(service=Scheduler.class)
 public class CursorSensitiveScheduler extends CurrentEditorTaskScheduler {
     
-    private JTextComponent  currentEditor;
-    private CaretListener   caretListener;
-    private Document        currentDocument;
+    @NullAllowed private JTextComponent  currentEditor;
+    @NullAllowed private CaretListener   caretListener;
+    @NullAllowed private Document        currentDocument;
 
     
-    protected void setEditor (JTextComponent editor) {
+    protected void setEditor (@NullAllowed JTextComponent editor) {
         if (currentEditor != null)
             currentEditor.removeCaretListener (caretListener);
         currentEditor = editor;
@@ -70,6 +72,7 @@ public class CursorSensitiveScheduler extends CurrentEditorTaskScheduler {
         return "CursorSensitiveScheduller";
     }
 
+    @CheckForNull
     @Override
     protected SchedulerEvent createSchedulerEvent (SourceModificationEvent event) {
         final JTextComponent ce = currentEditor;

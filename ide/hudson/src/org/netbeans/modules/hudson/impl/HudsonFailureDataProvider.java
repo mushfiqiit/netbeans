@@ -22,6 +22,7 @@ import java.awt.Toolkit;
 import java.io.FileNotFoundException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.hudson.api.ConnectionBuilder;
 import org.netbeans.modules.hudson.api.HudsonJob;
 import org.netbeans.modules.hudson.api.HudsonJobBuild;
@@ -99,14 +100,14 @@ public class HudsonFailureDataProvider extends BuilderConnector.FailureDataProvi
 
     private class ContentHandler extends DefaultHandler {
 
-        private StringBuilder buf;
+        @NullAllowed private StringBuilder buf;
         private final FailureDataDisplayer displayer;
 
         public ContentHandler(FailureDataDisplayer displayer) {
             this.displayer = displayer;
         }
 
-        long parseDuration(String d) {
+        long parseDuration(@NullAllowed String d) {
             if (d == null) {
                 return 0;
             }
@@ -117,8 +118,8 @@ public class HudsonFailureDataProvider extends BuilderConnector.FailureDataProvi
             }
         }
 
-        Suite suite = null;
-        Case caze = null;
+        @NullAllowed Suite suite = null;
+        @NullAllowed Case caze = null;
 
         public @Override
         void startElement(String uri, String localName, String qName, Attributes attributes) throws SAXException {

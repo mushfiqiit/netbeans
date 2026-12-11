@@ -22,6 +22,7 @@ import java.util.List;
 import java.util.Map;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.extexecution.base.ProcessParametersAccessor;
 
 /**
@@ -34,7 +35,7 @@ public final class ProcessParameters {
 
     private final String executable;
 
-    private final String workingDirectory;
+    @NullAllowed private final String workingDirectory;
 
     private final List<String> arguments;
 
@@ -46,7 +47,7 @@ public final class ProcessParameters {
         ProcessParametersAccessor.setDefault(new ProcessParametersAccessor() {
 
             @Override
-            public ProcessParameters createProcessParameters(String executable, String workingDirectory,
+            public ProcessParameters createProcessParameters(String executable, @NullAllowed String workingDirectory,
                     List<String> arguments, boolean redirectErrorStream, Map<String, String> environmentVariables) {
                 return new ProcessParameters(executable, workingDirectory, arguments,
                         redirectErrorStream, environmentVariables);
@@ -54,7 +55,7 @@ public final class ProcessParameters {
         });
     }
 
-    private ProcessParameters(String executable, String workingDirectory, List<String> arguments,
+    private ProcessParameters(String executable, @NullAllowed String workingDirectory, List<String> arguments,
             boolean redirectErrorStream, Map<String, String> environmentVariables) {
         this.executable = executable;
         this.workingDirectory = workingDirectory;

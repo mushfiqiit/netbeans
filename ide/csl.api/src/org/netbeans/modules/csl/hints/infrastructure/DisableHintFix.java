@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.csl.hints.infrastructure;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.options.OptionsDisplayer;
 import org.netbeans.modules.csl.api.RuleContext;
 import org.netbeans.spi.editor.hints.ChangeInfo;
@@ -44,6 +45,7 @@ final class DisableHintFix implements EnhancedFix {
         return NbBundle.getMessage(DisableHintFix.class, "DisableHint"); // NOI18N
     }
     
+    @CheckForNull
     public ChangeInfo implement() throws Exception {
         OptionsDisplayer.getDefault().open("Editor/Hints"); // NOI18N
         manager.refreshHints(context);

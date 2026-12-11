@@ -37,6 +37,8 @@ import java.util.logging.Logger;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.xml.parsers.ParserConfigurationException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.gradle.api.GradleBaseProject;
 import static org.netbeans.modules.gradle.api.NbGradleProject.PROP_PROJECT_INFO;
@@ -126,14 +128,14 @@ public class ConfigurableActionsProviderImpl implements ProjectActionMappingProv
     /**
      * Configuration provider. Initialized on the first read by {@link #conf()}.
      */
-    private ProjectConfigurationProvider<GradleExecConfiguration> confProvider;
+    @NullAllowed private ProjectConfigurationProvider<GradleExecConfiguration> confProvider;
 
     /**
      * Changeable list of providers. Collected from the project (first) and the default
      * Lookup (last).
      */
     // @GuardedBy(this)
-    private Lookup.Result<GradleActionsProvider> providers;
+    @NullAllowed private Lookup.Result<GradleActionsProvider> providers;
     
     /**
      * Cached actions.
@@ -151,7 +153,7 @@ public class ConfigurableActionsProviderImpl implements ProjectActionMappingProv
     private Set<String> actionIDs = new HashSet<>();
     
     // @GuardedBy(this)
-    private Set<String> plugins;
+    @NullAllowed private Set<String> plugins;
     
     public ConfigurableActionsProviderImpl(Project project, Lookup l) {
         this.project = project;
@@ -188,7 +190,7 @@ public class ConfigurableActionsProviderImpl implements ProjectActionMappingProv
         return ProjectConfigurationSupport.getEffectiveConfiguration(project, Lookup.EMPTY).getId();
     }
     
-    ActionMapping findMapping(String action, String cfgId) {
+    ActionMapping findMapping(String action, @NullAllowed String cfgId) {
         ActionData ad = getActionData(cfgId);
         ActionMapping m = null;
         if (ad != null) {
@@ -200,7 +202,7 @@ public class ConfigurableActionsProviderImpl implements ProjectActionMappingProv
         return m;
     }
     
-    Set<String> customizedActions(String cfgId) {
+    Set<String> customizedActions(@NullAllowed String cfgId) {
         ActionData ad = getActionData(cfgId);
         if (ad == null) {
             return Collections.emptySet();
@@ -254,7 +256,7 @@ public class ConfigurableActionsProviderImpl implements ProjectActionMappingProv
     }
 
     @Override
-    public ProjectActionMappingProvider findActionProvider(String configurationId) {
+    public ProjectActionMappingProvider findActionProvider(@NullAllowed String configurationId) {
         return new ProjectActionMappingProvider() {
             @Override
             public ActionMapping findMapping(String action) {
@@ -268,6 +270,7 @@ public class ConfigurableActionsProviderImpl implements ProjectActionMappingProv
         };
     }
 
+    @CheckForNull
     @Override
     public ActionMapping findDefaultMapping(String configurationId, String action) {
         Map<String, ActionData> snap = null;
@@ -337,7 +340,7 @@ public class ConfigurableActionsProviderImpl implements ProjectActionMappingProv
     }
     
     // @GuardedBy(this)
-    private RequestProcessor.Task pendingTask;
+    @NullAllowed private RequestProcessor.Task pendingTask;
     
     /**
      * Stamp guarding against paralel obsolete overwrites.
@@ -377,7 +380,8 @@ public class ConfigurableActionsProviderImpl implements ProjectActionMappingProv
         }
     }
     
-    private ActionData getActionData(String id) {
+    @CheckForNull
+    private ActionData getActionData(@NullAllowed String id) {
         Collection<? extends GradleExecConfiguration> configs = conf().getConfigurations();
         Map<String, ActionData> snap;
         GradleExecConfiguration foundConfig = null;
@@ -434,7 +438,7 @@ public class ConfigurableActionsProviderImpl implements ProjectActionMappingProv
      * Refreshes using Refresher, then atomically updates the cache and updates file listeners.
      * @return new configuration Map.
      */
-    private Map<String, ActionData> updateCache(int serial, Set<String> oldConfigs) {
+    private Map<String, ActionData> updateCache(int serial, @NullAllowed Set<String> oldConfigs) {
         LOG.log(Level.FINER, "Updating action cache for {0}, serial {1}, oldConfigs {2}", new Object[] { project, serial, oldConfigs });
         Refresher r = new Refresher();
         r.run();
@@ -532,7 +536,7 @@ public class ConfigurableActionsProviderImpl implements ProjectActionMappingProv
         return mapping;
     }
 
-    private Map<String, ActionMapping> loadCustomActions(String id) {
+    private Map<String, ActionMapping> loadCustomActions(@NullAllowed String id) {
         if (GradleExecConfiguration.DEFAULT.equals(id)) {
             return loadCustomizedDefaultConfig();
         }
@@ -558,7 +562,7 @@ public class ConfigurableActionsProviderImpl implements ProjectActionMappingProv
         Map<String, GradleExecConfiguration> config = new HashMap<>();
         Set<String> actionIDs = new HashSet<>();
         Map<String, ActionData> actionMap = new HashMap<>();
-        ActionData currentData;
+        @NullAllowed ActionData currentData;
         
         public void run() {
             Collection<? extends GradleActionsProvider> lst = providers();
@@ -643,19 +647,20 @@ public class ConfigurableActionsProviderImpl implements ProjectActionMappingProv
         private final GradleExecConfiguration cfg;
         private final List<ActionMapping>  mappings = new ArrayList<>();
         private final boolean fromProvider;
-        private FileObject monitoringFile;
+        @NullAllowed private FileObject monitoringFile;
         
         // @GuardedBy(ConfigurableActionProvider.this)
-        private FileChangeListener listener;
+        @NullAllowed private FileChangeListener listener;
         
         // @GuardedBy(ConfigurableActionProvider.this)
-        private Map<String, ActionMapping>  customizedMappings = null;
+        @NullAllowed private Map<String, ActionMapping>  customizedMappings = null;
         
         public ActionData(boolean provided, GradleExecConfiguration cfg) {
             this.fromProvider = provided;
             this.cfg = cfg;
         }
         
+        @CheckForNull
         ActionMapping getAction(String id) {
             ActionMapping result = customizedMappings.get(id);
             if (result != null) {
@@ -665,6 +670,7 @@ public class ConfigurableActionsProviderImpl implements ProjectActionMappingProv
             }
         }
         
+        @CheckForNull
         ActionMapping getDefaultAction(String id) {
             ActionMapping result = null;
             for (ActionMapping mapping : mappings) {
@@ -683,7 +689,7 @@ public class ConfigurableActionsProviderImpl implements ProjectActionMappingProv
             detach();
         }
         
-        void attach(FileObject projectDir, FileObject f, FileChangeListener fcl) {
+        void attach(FileObject projectDir, @NullAllowed FileObject f, FileChangeListener fcl) {
             if (listener != null) {
                 return;
             }
@@ -723,11 +729,11 @@ public class ConfigurableActionsProviderImpl implements ProjectActionMappingProv
      * @param af
      * @param originalName 
      */
-    private void actionFileChanged(FileObject af, String originalName, boolean delete) {
+    private void actionFileChanged(FileObject af, @NullAllowed String originalName, boolean delete) {
         actionFileChanged0(af, originalName, delete);
     }
     
-    private boolean actionFileChanged0(FileObject af, String originalName, boolean delete) {
+    private boolean actionFileChanged0(FileObject af, @NullAllowed String originalName, boolean delete) {
         if (LOG.isLoggable(Level.FINE)) {
             LOG.log(Level.FINE, "Action file changed: {0}, orig: {1}, deleted: {2}", new Object[] { af.getNameExt(), originalName, delete });
         }
@@ -760,6 +766,7 @@ public class ConfigurableActionsProviderImpl implements ProjectActionMappingProv
         return true;
     }
     
+    @CheckForNull
     private String findConfigurationId(String fileNameExt) {
         if (GradleFiles.GRADLE_PROPERTIES_NAME.equals(fileNameExt)) {
             return GradleExecConfiguration.DEFAULT;

@@ -20,6 +20,8 @@ package org.netbeans.modules.web.inspect.webkit.ui;
 
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Descriptor of a filter.
@@ -30,7 +32,7 @@ public class Filter {
     /** Name of the property fired when the pattern changes. */
     public static final String PROPERTY_PATTERN = "pattern"; // NOI18N
     /** Pattern of this filter. */
-    private String pattern;
+    @NullAllowed private String pattern;
     /** Property change support. */
     private final PropertyChangeSupport changeSupport = new PropertyChangeSupport(this);
 
@@ -39,6 +41,7 @@ public class Filter {
      *
      * @return pattern of this filter.
      */
+    @CheckForNull
     public String getPattern() {
         return pattern;
     }

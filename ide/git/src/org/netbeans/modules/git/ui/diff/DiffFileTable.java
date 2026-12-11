@@ -34,6 +34,7 @@ import javax.swing.SortOrder;
 import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.TableColumnModel;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.git.GitModuleConfig;
 import org.netbeans.modules.git.GitStatusNode.GitStatusProperty;
 import org.netbeans.modules.versioning.util.status.VCSStatusTableModel;
@@ -68,7 +69,7 @@ class DiffFileTable extends VCSStatusTable<DiffNode> implements DiffFileViewComp
      */
     private Map<File, EditorCookie> editorCookies;
     
-    private PropertyChangeListener changeListener;
+    @NullAllowed private PropertyChangeListener changeListener;
     private final MultiDiffPanelController controller;
     
     private static final String SORTING_PANEL = "diffView"; //NOI18N

@@ -23,6 +23,7 @@ import java.awt.BorderLayout;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.libraries.Library;
 import org.netbeans.api.project.libraries.LibraryChooser;
 import org.netbeans.modules.apisupport.project.ui.wizard.common.BasicWizardIterator;
@@ -63,6 +64,7 @@ final class SelectLibraryPanel extends BasicWizardIterator.Panel {
         }
     }
     
+    @CheckForNull
     private Library getSelectedLibrary() {
         Set<Library> selection = panel.getSelectedLibraries();
         return selection.size() == 1 ? selection.iterator().next() : null;

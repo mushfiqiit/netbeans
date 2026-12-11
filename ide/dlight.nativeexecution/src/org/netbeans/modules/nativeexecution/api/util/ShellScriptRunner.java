@@ -36,6 +36,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.extexecution.input.LineProcessor;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 import org.netbeans.modules.nativeexecution.api.HostInfo;
@@ -52,13 +53,13 @@ import org.openide.util.RequestProcessor;
 public final class ShellScriptRunner {
 
     private static final Logger log = org.netbeans.modules.nativeexecution.support.Logger.getInstance();
-    private Charset scriptCS;
-    private Charset outputCS;
+    @NullAllowed private Charset scriptCS;
+    @NullAllowed private Charset outputCS;
     private final ExecutionEnvironment env;
-    private final String script;
+    @NullAllowed private final String script;
     private final URI scriptURI;
     private LineProcessor outputProcessor;
-    private LineProcessor errorProcessor;
+    @NullAllowed private LineProcessor errorProcessor;
     private CountDownLatch countdown;
     private NativeProcess shellProcess;
     private final List<String> args = new ArrayList<>();
@@ -242,10 +243,10 @@ public final class ShellScriptRunner {
 
     private class ProcessOutputReader implements Callable<Integer> {
 
-        private final LineProcessor lineProcessor;
+        @NullAllowed private final LineProcessor lineProcessor;
         private final InputStream in;
 
-        ProcessOutputReader(InputStream in, LineProcessor lineProcessor) {
+        ProcessOutputReader(InputStream in, @NullAllowed LineProcessor lineProcessor) {
             this.in = in;
             this.lineProcessor = lineProcessor;
         }

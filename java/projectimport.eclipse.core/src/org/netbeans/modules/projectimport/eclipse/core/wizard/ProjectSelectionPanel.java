@@ -47,6 +47,7 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.TableCellEditor;
 import javax.swing.table.TableCellRenderer;
 import javax.swing.table.TableColumn;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.projectimport.eclipse.core.EclipseProject;
 import org.netbeans.modules.projectimport.eclipse.core.ProjectImporterException;
 import org.netbeans.modules.projectimport.eclipse.core.Workspace;
@@ -441,6 +442,7 @@ public final class ProjectSelectionPanel extends JPanel {
      * Will return null if NetBeans projects should be created into the same folder
      * as Eclipse projects.
      */
+    @CheckForNull
     String getDestination() {
         if (isSeparateFolder()) {
             return destination.getText();

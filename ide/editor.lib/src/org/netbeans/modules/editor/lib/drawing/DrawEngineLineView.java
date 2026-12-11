@@ -33,6 +33,8 @@ import javax.swing.text.Position;
 import javax.swing.text.Position.Bias;
 import javax.swing.text.View;
 import javax.swing.text.ViewFactory;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.BaseDocument;
 import org.netbeans.editor.BaseTextUI;
 import org.netbeans.editor.EditorUI;
@@ -112,7 +114,7 @@ public class DrawEngineLineView extends View implements ViewLayoutState, Estimat
     //ModelToViewDG modelToViewDG; // 28 bytes
     
     /** Draw graphics for converting coords to position */
-    private ViewToModelDG viewToModelDG; // 32 bytes
+    @NullAllowed private ViewToModelDG viewToModelDG; // 32 bytes
     
 
     public DrawEngineLineView(Element elem) {
@@ -473,7 +475,7 @@ public class DrawEngineLineView extends View implements ViewLayoutState, Estimat
     }
     
     // x, y, shape are in the JTextComponent's coordinate space
-    public int viewToModel(float x, float y, Shape shape, Position.Bias[] biasReturn) {
+    public int viewToModel(float x, float y, Shape shape, @NullAllowed Position.Bias[] biasReturn) {
         assert shape != null : "The shape parameter must not be null"; //NOI18N
         checkViewAccess();
         
@@ -615,13 +617,14 @@ public class DrawEngineLineView extends View implements ViewLayoutState, Estimat
     
     private final class ModelToViewDG extends DrawGraphics.SimpleDG {
         
-        private Rectangle r;
+        @NullAllowed private Rectangle r;
         
+        @CheckForNull
         public Rectangle getRectangle() {
             return r;
         }
         
-        public void setRectangle(Rectangle r) {
+        public void setRectangle(@NullAllowed Rectangle r) {
             this.r = r;
         }
         
@@ -713,6 +716,7 @@ public class DrawEngineLineView extends View implements ViewLayoutState, Estimat
         return this;
     }
     
+    @CheckForNull
     protected final ViewLayoutState.Parent getLayoutStateParent() {
         View parent = getView().getParent();
         return (parent instanceof ViewLayoutState.Parent)

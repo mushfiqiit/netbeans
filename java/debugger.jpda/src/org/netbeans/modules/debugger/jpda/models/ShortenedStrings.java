@@ -49,6 +49,8 @@ import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.DebuggerManagerAdapter;
 import org.netbeans.api.debugger.Session;
@@ -323,7 +325,7 @@ public final class ShortenedStrings {
      * @param length
      * @param dest
      */
-    private static void copyToCharArray(ArrayReference sourceArray,
+    private static void copyToCharArray(@NullAllowed ArrayReference sourceArray,
             int srcPos, char[] dest, int destPos, int length,
             InternalStringEncoding encoding, boolean isLittleEndian) throws
             ObjectCollectedExceptionWrapper, VMDisconnectedExceptionWrapper,
@@ -421,11 +423,11 @@ public final class ShortenedStrings {
         private final boolean isLittleEndian;
         private final StringReference sr;
         private final int length;
-        private final ArrayReference chars;
+        @NullAllowed private final ArrayReference chars;
         private final String shortenedString;
 
         private StringInfo(StringReference sr, String shortenedString, int length,
-                ArrayReference chars, InternalStringEncoding backingEncoding,
+                @NullAllowed ArrayReference chars, InternalStringEncoding backingEncoding,
                 boolean isLittleEndian) {
             this.sr = sr;
             this.shortenedString = shortenedString;
@@ -445,6 +447,7 @@ public final class ShortenedStrings {
             return length;
         }
 
+        @CheckForNull
         public String getFullString() {
             try {
                 return StringReferenceWrapper.value(sr);

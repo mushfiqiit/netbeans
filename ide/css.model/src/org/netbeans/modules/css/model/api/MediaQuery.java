@@ -19,6 +19,7 @@
 package org.netbeans.modules.css.model.api;
 
 import java.util.Collection;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  *
@@ -26,10 +27,12 @@ import java.util.Collection;
  */
 public interface MediaQuery extends Element {
     
+    @CheckForNull
     public MediaQueryOperator getMediaQueryOperator();
     
     public void setMediaQueryOperator(MediaQueryOperator mediaQueryOperator);
     
+    @CheckForNull
     public MediaType getMediaType();
     
     public void setMediaType(MediaType mediaType);

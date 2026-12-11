@@ -20,6 +20,8 @@ package org.netbeans.modules.cordova.platforms.spi;
 
 import java.net.MalformedURLException;
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.browser.spi.BrowserURLMapperImplementation;
 import org.netbeans.modules.web.common.api.WebUtils;
 import org.netbeans.modules.web.webkit.debugging.api.TransportStateException;
@@ -35,10 +37,10 @@ import org.openide.util.RequestProcessor;
  */
 public abstract class MobileDebugTransport implements TransportImplementation {
 
-    protected ResponseCallback callBack;
-    private String indexHtmlLocation;
-    private String bundleId;
-    private BrowserURLMapperImplementation.BrowserURLMapper mapper;
+    @NullAllowed protected ResponseCallback callBack;
+    @NullAllowed private String indexHtmlLocation;
+    @NullAllowed private String bundleId;
+    @NullAllowed private BrowserURLMapperImplementation.BrowserURLMapper mapper;
     private final RequestProcessor RP = new RequestProcessor(MobileDebugTransport.class);
     
     @Override
@@ -80,7 +82,7 @@ public abstract class MobileDebugTransport implements TransportImplementation {
         return toString.replace("localhost", WebUtils.getLocalhostInetAddress().getHostAddress()); // NOI18N
     }
 
-    public final void setBaseUrl(String documentURL) {
+    public final void setBaseUrl(@NullAllowed String documentURL) {
         this.indexHtmlLocation = documentURL;
         if (mapper != null && documentURL != null) {
             int idx = documentURL.lastIndexOf("/www/");
@@ -100,6 +102,7 @@ public abstract class MobileDebugTransport implements TransportImplementation {
         this.bundleId=name;
     }
     
+    @CheckForNull
     protected final String getBundleIdentifier() {
         return this.bundleId;
     }

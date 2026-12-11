@@ -97,6 +97,7 @@ public final class DesignSupport implements TaskListener, Runnable {
     }
     
     
+    @CheckForNull
     static Task invokeDesignMode(
         Project prj, AtomicReference<FileObject> userDir, boolean warn, boolean warnPrevResult
     ) throws IOException {
@@ -220,6 +221,7 @@ public final class DesignSupport implements TaskListener, Runnable {
         toEnable.setEnabled(true);
     }
     
+    @CheckForNull
     static FileSystem findLayer(Project p) throws IOException {
         NbModuleProvider nbmp = p.getLookup().lookup(NbModuleProvider.class);
         return nbmp != null ? nbmp.getEffectiveSystemFilesystem() : null;

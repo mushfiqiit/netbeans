@@ -27,6 +27,8 @@ import java.util.List;
 import org.apache.maven.execution.ExecutionEvent;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Exceptions;
 
 /**
@@ -36,7 +38,7 @@ import org.openide.util.Exceptions;
 public class ExecSession extends ExecutionEventObject {
 
     public final int projectCount;
-    private URL[] mnvcoreurls;
+    @NullAllowed private URL[] mnvcoreurls;
 
     public ExecSession(int projectCount, ExecutionEvent.Type type) {
         super(type);
@@ -68,6 +70,7 @@ public class ExecSession extends ExecutionEventObject {
         return toRet;
     }
 
+    @CheckForNull
     public URL[] getMnvcoreurls() {
         return mnvcoreurls;
     }

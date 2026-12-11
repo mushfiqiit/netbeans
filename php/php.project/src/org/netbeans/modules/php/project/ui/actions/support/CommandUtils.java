@@ -33,6 +33,7 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.FileUtils;
 import org.netbeans.modules.php.api.util.StringUtils;
 import org.netbeans.modules.php.project.PhpActionProvider;
@@ -78,7 +79,7 @@ public final class CommandUtils {
         return DialogDisplayer.getDefault().notify(descriptor) == NotifyDescriptor.OK_OPTION;
     }
 
-    public static String encodeMethod(String className, String methodName) {
+    public static String encodeMethod(@NullAllowed String className, String methodName) {
         return className + "::" + methodName; // NOI18N
     }
 
@@ -114,6 +115,7 @@ public final class CommandUtils {
      * @param node node to get {@link FileObject}s from.
      * @return a <b>valid</b> {@link FileObject}, <code>null</code> otherwise.
      */
+    @CheckForNull
     public static FileObject getFileObject(Node node) {
         assert node != null;
 
@@ -233,6 +235,7 @@ public final class CommandUtils {
      * @param baseDirectory a directory that must be a parent folder of all the found {@link FileObject}s.
      * @return <b>valid</b> {@link FileObject}s for context and base directory or <code>null</code>.
      */
+    @CheckForNull
     public static FileObject[] filesForContext(Lookup context, FileObject baseDirectory) {
         return filterValidFiles(filesForContext(context), baseDirectory);
     }
@@ -257,6 +260,7 @@ public final class CommandUtils {
      * @return <b>valid</b> {@link FileObject}s for selected nodes and base directory or <code>null</code>.
      * @see #filesForSelectedNodes()
      */
+    @CheckForNull
     public static FileObject[] filesForSelectedNodes(FileObject baseDirectory) {
         return filterValidFiles(Arrays.asList(filesForSelectedNodes()), baseDirectory);
     }
@@ -535,10 +539,12 @@ public final class CommandUtils {
         return xDebugArgument.toString() + "=" + PhpOptions.getInstance().getDebuggerSessionId(); // NOI18N
     }
 
+    @CheckForNull
     private static FileObject[] filterValidFiles(FileObject[] files, FileObject dir) {
         return filterValidFiles(Arrays.asList(files), dir);
     }
 
+    @CheckForNull
     private static FileObject[] filterValidFiles(Collection<? extends FileObject> files, FileObject dir) {
         Collection<FileObject> retval = new LinkedHashSet<>();
         for (FileObject file : files) {

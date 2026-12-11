@@ -22,6 +22,7 @@ import java.net.URL;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.platform.JavaPlatform;
@@ -62,6 +63,7 @@ public class ForwardingJavaPlatform extends JavaPlatform {
         return delegate.getStandardLibraries();
     }
 
+    @CheckForNull
     @Override
     public String getVendor() {
         return delegate.getVendor();

@@ -29,6 +29,8 @@ import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.Modifier;
 import javax.swing.*;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.*;
 import org.netbeans.api.java.source.JavaSource.Phase;
 import org.netbeans.modules.refactoring.api.Scope;
@@ -55,7 +57,7 @@ public class WhereUsedPanel extends JPanel implements CustomRefactoringPanel {
     private final WhereUsedInnerPanel panel;
     
     /** Creates new form WhereUsedPanel */
-    private WhereUsedPanel(String name, TreePathHandle e, WhereUsedInnerPanel panel, ChangeListener parent) {
+    private WhereUsedPanel(@NullAllowed String name, TreePathHandle e, WhereUsedInnerPanel panel, ChangeListener parent) {
         setName(NbBundle.getMessage(WhereUsedPanel.class,"LBL_WhereUsed")); // NOI18N
         this.element = e;
         this.parent = parent;
@@ -64,7 +66,7 @@ public class WhereUsedPanel extends JPanel implements CustomRefactoringPanel {
         initComponents();
     }
     
-    public static WhereUsedPanel create(String name, TreePathHandle e, ElementKind kind, List<Pair<Pair<String, Icon>, TreePathHandle>> classes, ChangeListener parent) {
+    public static WhereUsedPanel create(@NullAllowed String name, TreePathHandle e, ElementKind kind, List<Pair<Pair<String, Icon>, TreePathHandle>> classes, ChangeListener parent) {
         final WhereUsedInnerPanel panel;
         switch (kind) {
             case CONSTRUCTOR:
@@ -96,6 +98,7 @@ public class WhereUsedPanel extends JPanel implements CustomRefactoringPanel {
         return new WhereUsedPanel(name, e, panel, parent);
     }
     
+    @CheckForNull
     public ScopeProvider getCustomScope() {
         if(!enableScope) {
             final FileObject file = WhereUsedPanel.this.element.getFileObject();
@@ -118,6 +121,7 @@ public class WhereUsedPanel extends JPanel implements CustomRefactoringPanel {
 
     private boolean initialized = false;
     
+    @CheckForNull
     String getMethodDeclaringClass() {
         if(panel instanceof WhereUsedPanelMethod) {
             WhereUsedPanelMethod whereUsedPanelMethod = (WhereUsedPanelMethod) panel;

@@ -81,6 +81,7 @@ public final class Composer {
      * @return task representing the actual run, value representing result of the {@link Future} is exit code of the process
      *         or {@code null} if the executable cannot be run
      */
+    @CheckForNull
     public Future<Integer> init(PhpModule phpModule) {
         return composer.init(phpModule);
     }

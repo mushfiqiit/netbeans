@@ -33,6 +33,8 @@ import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.concurrent.Callable;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.extexecution.input.LineProcessor;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
@@ -355,7 +357,7 @@ public final class ProcessUtils {
 
     public static void writeError(final Writer error, Process p) throws IOException {
         class MyLineProcessor implements LineProcessor {
-            private IOException writeEx = null;
+            @NullAllowed private IOException writeEx = null;
             @Override
             public void processLine(String line) {
                 if (writeEx == null) {
@@ -461,6 +463,7 @@ public final class ProcessUtils {
         final RequestProcessor processor = (rp == null) ? RP : rp;
         return processor.submit(new Callable<ExitStatus>() {
 
+            @CheckForNull
             @Override
             public ExitStatus call() throws Exception {
 
@@ -527,7 +530,7 @@ public final class ProcessUtils {
         return execute(processBuilder, null);
     }
 
-    public static ExitStatus execute(final NativeProcessBuilder processBuilder, byte[] input) {
+    public static ExitStatus execute(final NativeProcessBuilder processBuilder, @NullAllowed byte[] input) {
         ExitStatus result;
         Future<List<String>> error;
         Future<List<String>> output;
@@ -598,7 +601,7 @@ public final class ProcessUtils {
         return execute(processBuilder, null);
     }
 
-    public static ExitStatus execute(final ProcessBuilder processBuilder, byte[] input) {
+    public static ExitStatus execute(final ProcessBuilder processBuilder, @NullAllowed byte[] input) {
         ExitStatus result;
         Future<List<String>> error;
         Future<List<String>> output;
@@ -653,7 +656,7 @@ public final class ProcessUtils {
         private final List<String> outputLines;
         private final List<String> errorLines;
 
-        public ExitStatus(int exitCode, List<String> outputLines, List<String> errorLines) {
+        public ExitStatus(int exitCode, @NullAllowed List<String> outputLines, @NullAllowed List<String> errorLines) {
             this.exitCode = exitCode;
             this.outputLines = (outputLines == null) ?
                     Collections.<String>emptyList() : Collections.unmodifiableList(outputLines);
@@ -708,6 +711,6 @@ public final class ProcessUtils {
 
     public static interface PostExecutor {
 
-        public void processFinished(ExitStatus status);
+        public void processFinished(@NullAllowed ExitStatus status);
     }
 }

@@ -246,7 +246,7 @@ public class ReturnTypeHintError extends HintErrorRule {
             }
         }
 
-        private void addReturnStatement(ASTNode node, ReturnStatement returnStatement) {
+        private void addReturnStatement(ASTNode node, @NullAllowed ReturnStatement returnStatement) {
             if (node != null) {
                 Set<ReturnStatement> returns = returnStatements.get(node);
                 if (returns == null) {

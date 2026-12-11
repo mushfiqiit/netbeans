@@ -41,6 +41,8 @@ import javax.swing.JPopupMenu;
 import javax.swing.JSplitPane;
 import javax.swing.JTabbedPane;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.awt.ActionID;
 import org.openide.awt.ActionRegistration;
 import org.openide.awt.MouseUtils;
@@ -69,7 +71,7 @@ public final class ResultWindow extends TopComponent {
      *
      * @see  #getInstance
      */
-    private static WeakReference<ResultWindow> instance = null;
+    @NullAllowed private static WeakReference<ResultWindow> instance = null;
 
     private Map<String,JSplitPane> viewMap = new HashMap<String,JSplitPane>();
     private Map<String,InputOutput> ioMap = new HashMap<String,InputOutput>();
@@ -324,8 +326,8 @@ public final class ResultWindow extends TopComponent {
 
     private boolean activated;
     private JComponent outputComp;
-    private JComponent outputTab;
-    private IOContainer ioContainer;
+    @NullAllowed private JComponent outputTab;
+    @NullAllowed private IOContainer ioContainer;
 
     public IOContainer getIOContainer() {
         if (ioContainer == null) {
@@ -348,6 +350,7 @@ public final class ResultWindow extends TopComponent {
         activated = false;
     }
 
+    @CheckForNull
     private static JSplitPane getCurrentResultView(){
         if(tabPane == null) {
             // Test Results Window is not opened yet
@@ -387,7 +390,7 @@ public final class ResultWindow extends TopComponent {
         super.componentClosed();
     }
 
-    private void removeView(JSplitPane view) {
+    private void removeView(@NullAllowed JSplitPane view) {
         // probably it's need to stop testing if in progress?
         
         if (view == null) {
@@ -416,6 +419,7 @@ public final class ResultWindow extends TopComponent {
         public void select(JComponent comp) {
         }
 
+        @CheckForNull
         public JComponent getSelected() {
             return outputTab;
         }
@@ -503,6 +507,7 @@ public final class ResultWindow extends TopComponent {
         }
     }
 
+    @CheckForNull
     private static StatisticsPanel getStatisticsPanel() {
 	JSplitPane view = getCurrentResultView();
 	if (view == null || !(view.getLeftComponent() instanceof StatisticsPanel)) {

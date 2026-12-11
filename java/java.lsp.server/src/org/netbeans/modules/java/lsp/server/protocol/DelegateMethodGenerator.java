@@ -51,6 +51,7 @@ import org.eclipse.lsp4j.CodeActionParams;
 import org.eclipse.lsp4j.TextEdit;
 import org.eclipse.lsp4j.WorkspaceEdit;
 import org.eclipse.lsp4j.jsonrpc.messages.Either;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.ElementUtilities;
 import org.netbeans.api.java.source.JavaSource;
@@ -244,6 +245,7 @@ public final class DelegateMethodGenerator extends CodeActionsProvider {
         return future;
     }
 
+    @CheckForNull
     private WorkspaceEdit generate(String uri, int offset, QuickPickItem selectedField, List<QuickPickItem> selectedMethods) throws IOException, IllegalArgumentException {
         FileObject file = Utils.fromUri(uri);
         JavaSource js = JavaSource.forFileObject(file);

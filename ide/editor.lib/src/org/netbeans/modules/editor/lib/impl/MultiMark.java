@@ -21,6 +21,7 @@ package org.netbeans.modules.editor.lib.impl;
 
 import java.lang.ref.WeakReference;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 
 /**
@@ -68,20 +69,20 @@ public final class MultiMark extends WeakReference<BasePosition> implements Runn
     private final MarkVector markVector;
     
     /** Construct compatible mark */
-    MultiMark(BasePosition pos, MarkVector markVector, int offset) {
+    MultiMark(@NullAllowed BasePosition pos, MarkVector markVector, int offset) {
         this(pos, markVector, offset,
             (offset != 0) ? COMPATIBLE : (COMPATIBLE | ZERO | BACKWARD_BIAS));
     }
     
     /** Construct bias mark */
-    MultiMark(BasePosition pos, MarkVector markVector, int offset, Position.Bias bias) {
+    MultiMark(@NullAllowed BasePosition pos, MarkVector markVector, int offset, Position.Bias bias) {
         this(pos, markVector, offset,
             (bias == Position.Bias.Backward) ? BACKWARD_BIAS : 0);
     }
         
     /** Construct new mark. The mark is invalid by default.
      */
-    private MultiMark(BasePosition pos, MarkVector markVector, int offset, int flags) {
+    private MultiMark(@NullAllowed BasePosition pos, MarkVector markVector, int offset, int flags) {
         super(pos, org.openide.util.Utilities.activeReferenceQueue());
         if (pos != null) {
             pos.setMark(this);

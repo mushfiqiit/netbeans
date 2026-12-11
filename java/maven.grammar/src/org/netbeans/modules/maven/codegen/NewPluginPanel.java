@@ -50,6 +50,8 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.modules.maven.api.customizer.support.DelayedDocumentChangeListener;
 import org.netbeans.modules.maven.indexer.api.NBVersionInfo;
@@ -81,7 +83,7 @@ public class NewPluginPanel extends javax.swing.JPanel implements ChangeListener
     private static final @StaticResource String EMPTY_ICON = "org/netbeans/modules/maven/codegen/empty.png";
 
     private static final Object LOCK = new Object();
-    private static Node noResultsRoot;
+    @NullAllowed private static Node noResultsRoot;
 
     private String curTypedText;
     private final Color defSearchC;
@@ -89,7 +91,7 @@ public class NewPluginPanel extends javax.swing.JPanel implements ChangeListener
     private final QueryPanel queryPanel;
     private final DefaultListModel listModel;
 
-    private NBVersionInfo selVi;
+    @NullAllowed private NBVersionInfo selVi;
     private NotificationLineSupport support;
 
     /** Creates new form NewPluginPanel */
@@ -113,6 +115,7 @@ public class NewPluginPanel extends javax.swing.JPanel implements ChangeListener
         goalsList.addKeyListener(gr);
     }
 
+    @CheckForNull
     public NBVersionInfo getPlugin () {
         return selVi;
     }

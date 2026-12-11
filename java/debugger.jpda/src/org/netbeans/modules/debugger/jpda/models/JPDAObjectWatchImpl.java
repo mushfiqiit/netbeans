@@ -28,6 +28,7 @@ import com.sun.jdi.ObjectReference;
 import com.sun.jdi.ReferenceType;
 import com.sun.jdi.Value;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Watch;
 import org.netbeans.api.debugger.jpda.InvalidExpressionException;
 import org.netbeans.api.debugger.jpda.JPDAWatch;
@@ -63,7 +64,7 @@ ObjectVariable/*, Watch.Provider*/ {
 
     private JPDADebuggerImpl    debugger;
     private Watch               watch;
-    private String              exceptionDescription;
+    @NullAllowed private String              exceptionDescription;
     
     
     JPDAObjectWatchImpl (JPDADebuggerImpl debugger, Watch watch, Value v) {
@@ -163,7 +164,7 @@ ObjectVariable/*, Watch.Provider*/ {
         }
     }
     
-    protected void setInnerValue (Value v) {
+    protected void setInnerValue (@NullAllowed Value v) {
         super.setInnerValue (v);
         exceptionDescription = null;
     }

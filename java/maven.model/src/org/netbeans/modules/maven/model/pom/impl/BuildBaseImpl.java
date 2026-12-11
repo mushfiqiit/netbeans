@@ -20,6 +20,7 @@ package org.netbeans.modules.maven.model.pom.impl;
 
 import java.util.ArrayList;
 import java.util.List;	
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.maven.model.pom.*;
 import org.w3c.dom.Element;
 
@@ -49,6 +50,7 @@ public class BuildBaseImpl extends POMComponentImpl implements BuildBase {
     // attributes
 
     // child elements
+    @CheckForNull
     @Override
     public List<Resource> getResources() {
         ModelList<Resource> childs = getChild(ResourceImpl.ResList.class);
@@ -77,6 +79,7 @@ public class BuildBaseImpl extends POMComponentImpl implements BuildBase {
         remove(res, getModel().getPOMQNames().RESOURCES.getName(), ResourceImpl.ResList.class);
     }
 
+    @CheckForNull
     @Override
     public List<Resource> getTestResources() {
         ModelList<Resource> childs = getChild(ResourceImpl.TestResList.class);
@@ -144,6 +147,7 @@ public class BuildBaseImpl extends POMComponentImpl implements BuildBase {
         remove(plugin, getModel().getPOMQNames().PLUGINS.getName(), PluginImpl.List.class);        
     }
 
+    @CheckForNull
     @Override
     public Plugin findPluginById(String groupId, String artifactId) {
         assert groupId != null;

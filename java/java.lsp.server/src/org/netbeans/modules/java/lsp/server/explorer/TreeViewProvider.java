@@ -20,6 +20,8 @@ package org.netbeans.modules.java.lsp.server.explorer;
 
 import java.awt.Image;
 import java.beans.BeanInfo;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.lsp.server.explorer.api.TreeDataListener;
 import org.netbeans.modules.java.lsp.server.explorer.api.TreeItemData;
 import org.netbeans.modules.java.lsp.server.explorer.api.TreeDataEvent;
@@ -115,7 +117,7 @@ public abstract class TreeViewProvider {
      * Client-configured provider for context values. Comes first.
      */
     // @GuardedBy(this)
-    private TreeDataProvider clientProvider;
+    @NullAllowed private TreeDataProvider clientProvider;
     
     /**
      * Set of changed nodes to be reported to the client. The set is replaced when 
@@ -128,7 +130,7 @@ public abstract class TreeViewProvider {
      * Item data providers.
      */
     // @GuardedBy(this)
-    private TreeDataProvider[] providers;
+    @NullAllowed private TreeDataProvider[] providers;
     
     /**
      * Maps of TreeItems that should be held in the memory.
@@ -190,7 +192,7 @@ public abstract class TreeViewProvider {
         refreshProviders();
     }
     
-    protected abstract void onDidChangeTreeData(Node n, NodeChangeType type, String property);
+    protected abstract void onDidChangeTreeData(@NullAllowed Node n, @NullAllowed NodeChangeType type, @NullAllowed String property);
 
     public Lookup getLookup() {
         return context;
@@ -209,7 +211,7 @@ public abstract class TreeViewProvider {
         private final Node node;
         
         // @GuardedBy(TreeViewProvider.this)
-        Map<Integer, Node>  id2Child;
+        @NullAllowed Map<Integer, Node>  id2Child;
 
         public NodeHolder(int nodeId, Node node) {
             this.nodeId = nodeId;
@@ -218,6 +220,7 @@ public abstract class TreeViewProvider {
     }
 
     // @GuardedBy(this)
+    @CheckForNull
     private Integer releaseNode(Node n) {
         LOG.log(Level.FINER, "Released node: {0}", n);
         for (TreeDataProvider p : providers) {
@@ -532,7 +535,7 @@ public abstract class TreeViewProvider {
         return CompletableFuture.completedFuture(item);
     }
 
-    private Node getNodeOrRoot(Node nodeOrNull) {
+    private Node getNodeOrRoot(@NullAllowed Node nodeOrNull) {
         Node node;
         if (nodeOrNull == null) {
             node = manager.getRootContext();
@@ -553,6 +556,7 @@ public abstract class TreeViewProvider {
         }
     }
     
+    @CheckForNull
     private synchronized Set<Node> changes() {
         Set<Node> q = changes;
         if (q.isEmpty()) {
@@ -650,11 +654,12 @@ public abstract class TreeViewProvider {
         }
 
         @Override
-        protected void onDidChangeTreeData(Node n, NodeChangeType type, String property) {
+        protected void onDidChangeTreeData(@NullAllowed Node n, @NullAllowed NodeChangeType type, @NullAllowed String property) {
         }
     };
     
-    static URI builtinURI2URI(URI u) throws URISyntaxException {
+    @CheckForNull
+    static URI builtinURI2URI(@NullAllowed URI u) throws URISyntaxException {
         if (u == null) {
             return null;
         }
@@ -677,6 +682,7 @@ public abstract class TreeViewProvider {
         return u;
     }
 
+    @CheckForNull
     public static URI findImageURI(Image i) {
         URL u = ImageUtilities.findImageBaseURL(i);
         if (u == null) {

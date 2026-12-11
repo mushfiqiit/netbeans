@@ -24,6 +24,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Parameters;
@@ -45,7 +46,7 @@ public final class StringUtils {
      *         and has any character after trimming.
      * @see #isEmpty(String)
      */
-    public static boolean hasText(String input) {
+    public static boolean hasText(@NullAllowed String input) {
         return input != null && !input.trim().isEmpty();
     }
 
@@ -57,7 +58,7 @@ public final class StringUtils {
      *         or has no characters
      * @see  #hasText(String)
      */
-    public static boolean isEmpty(String input) {
+    public static boolean isEmpty(@NullAllowed String input) {
         return input == null || input.isEmpty();
     }
 
@@ -117,6 +118,7 @@ public final class StringUtils {
      *         if the <tt>text</tt> does not contain any "?" or "*" characters
      * @see #getExactPattern(String)
      */
+    @CheckForNull
     public static Pattern getPattern(String text) {
         Parameters.notNull("text", text); // NOI18N
 
@@ -134,6 +136,7 @@ public final class StringUtils {
      *         if the <tt>text</tt> does not contain any "?" or "*" characters
      * @see #getPattern(String)
      */
+    @CheckForNull
     public static Pattern getExactPattern(String text) {
         Parameters.notNull("text", text); // NOI18N
 
@@ -259,6 +262,7 @@ public final class StringUtils {
         return trimedString;
     }
 
+    @CheckForNull
     private static Pattern getPattern0(String text, String prefix, String suffix) {
         assert text != null;
         assert prefix != null;

@@ -24,6 +24,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.eclipse.persistence.config.PersistenceUnitProperties;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.j2ee.persistence.dd.common.Persistence;
 import static org.netbeans.modules.j2ee.persistence.dd.common.PersistenceUnit.JAKARTA_NAMESPACE;
 import static org.netbeans.modules.j2ee.persistence.dd.common.PersistenceUnit.JAVAX_NAMESPACE;
@@ -624,7 +626,8 @@ public class PersistenceCfgProperties {
     }
     
     
-    public static Object  getPossiblePropertyValue( Provider provider, String propName ) {
+    @CheckForNull
+    public static Object  getPossiblePropertyValue( @NullAllowed Provider provider, @NullAllowed String propName ) {
         if(provider == null) {
             provider = ProviderUtil.ECLIPSELINK_PROVIDER3_1;
         }//TODO, some logic to add, either search for all providers or some other
@@ -638,7 +641,7 @@ public class PersistenceCfgProperties {
      * @param provider
      * @return 
      */
-    public static List<String> getKeys(Provider provider){
+    public static List<String> getKeys(@NullAllowed Provider provider){
         //TODO: cache lists?
         ArrayList<String> ret = new ArrayList<>();
         String ver = provider == null ? null : ProviderUtil.getVersion(provider);

@@ -24,6 +24,8 @@ import java.util.logging.Level;
 import javax.swing.SwingUtilities;
 import javax.swing.text.Position;
 import javax.swing.text.StyledDocument;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.editor.hints.Severity;
 import org.openide.text.Annotation;
 import org.openide.text.NbDocument;
@@ -37,7 +39,7 @@ import org.openide.util.WeakListeners;
 public class ParseErrorAnnotation extends Annotation implements PropertyChangeListener {
 
     private final Severity severity;
-    private final String customType;
+    @NullAllowed private final String customType;
     private final FixData fixes;
     private final String description;
     private final String shortDescription;
@@ -141,11 +143,12 @@ public class ParseErrorAnnotation extends Annotation implements PropertyChangeLi
         return severity;
     }
     
+    @CheckForNull
     String getCustomType() {
         return customType;
     }
 
-    private StyledDocument attachedTo;
+    @NullAllowed private StyledDocument attachedTo;
 
     synchronized void attachAnnotation(StyledDocument doc, Position lineStart) {
         if (attachedTo == null) {

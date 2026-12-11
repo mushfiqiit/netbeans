@@ -62,6 +62,8 @@ import javax.swing.UIManager;
 import javax.swing.border.EmptyBorder;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.DebuggerEngine;
@@ -106,7 +108,7 @@ public class WatchAnnotationProvider implements AnnotationProvider, LazyDebugger
     
     private static final Map<Watch, Annotation> watchToAnnotation = new IdentityHashMap<>();
     private static final Map<Watch, JComponent> watchToWindow = new IdentityHashMap<>();
-    private Set<PropertyChangeListener> dataObjectListeners;
+    @NullAllowed private Set<PropertyChangeListener> dataObjectListeners;
     
     public WatchAnnotationProvider() {
         PinWatchUISupport.getDefault(); // To initialize PIN_SUPPORT_ACCESS
@@ -214,6 +216,7 @@ public class WatchAnnotationProvider implements AnnotationProvider, LazyDebugger
         });
     }
     
+    @CheckForNull
     private Line getLine (FileObject file, int lineNumber) {
         if (file == null) return null;
         DataObject dataObject;
@@ -241,6 +244,7 @@ public class WatchAnnotationProvider implements AnnotationProvider, LazyDebugger
         };
     }
 
+    @CheckForNull
     @Override
     public Breakpoint[] initBreakpoints() {
         return null;
@@ -323,7 +327,7 @@ public class WatchAnnotationProvider implements AnnotationProvider, LazyDebugger
         private JTextField commentField;
         private final ValueProvider valueProvider;
         private final String evaluatingValue;
-        private String lastValue;
+        @NullAllowed private String lastValue;
         private int minPreferredHeight = 0;
 
         @SuppressWarnings("OverridableMethodCallInConstructor")
@@ -479,8 +483,8 @@ public class WatchAnnotationProvider implements AnnotationProvider, LazyDebugger
             });
 
             MouseAdapter mouseAdapter = new java.awt.event.MouseAdapter() {
-                private Point orig;
-                private Cursor lastCursor;
+                @NullAllowed private Point orig;
+                @NullAllowed private Cursor lastCursor;
                 @Override
                 public void mouseDragged(MouseEvent e) {
                     if (!canDrag(e)) {
@@ -662,7 +666,7 @@ public class WatchAnnotationProvider implements AnnotationProvider, LazyDebugger
             return jt;
         }
 
-        private void addActions(JToolBar tb, Action[] actions) {
+        private void addActions(JToolBar tb, @NullAllowed Action[] actions) {
             tb.removeAll();
             boolean visible = false;
             if (actions != null) {
@@ -726,7 +730,7 @@ public class WatchAnnotationProvider implements AnnotationProvider, LazyDebugger
             ((EditorPin) watch.getPin()).setComment(commentField.getText());
         }
 
-        private String getWatchValueText(Watch watch, ValueProvider vp, boolean[] isEvaluating) {
+        private String getWatchValueText(Watch watch, ValueProvider vp, @NullAllowed boolean[] isEvaluating) {
             String value = vp.getValue(watch);
             //System.err.println("WatchAnnotationProvider.getWatchText("+watch.getExpression()+"): value = "+value+", lastValue = "+lastValue);
             if (value == evaluatingValue) {
@@ -761,10 +765,10 @@ public class WatchAnnotationProvider implements AnnotationProvider, LazyDebugger
         private class TextKeysMouseListener implements KeyListener, MouseListener, FocusListener {
 
             private final Cursor selectCursor = Cursor.getPredefinedCursor(Cursor.TEXT_CURSOR);
-            private Cursor lastCursor;
+            @NullAllowed private Cursor lastCursor;
             private boolean lastCursorUnset;
             private final int expressionTextPositionEnd;
-            private Component lastFocusOwner;
+            @NullAllowed private Component lastFocusOwner;
 
             TextKeysMouseListener(int expressionTextPositionEnd) {
                 this.expressionTextPositionEnd = expressionTextPositionEnd;

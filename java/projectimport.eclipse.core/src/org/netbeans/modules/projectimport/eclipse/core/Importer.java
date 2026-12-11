@@ -25,6 +25,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.modules.projectimport.eclipse.core.spi.ProjectImportModel;
@@ -50,16 +52,16 @@ final class Importer {
     private static final Logger logger = Logger.getLogger(Importer.class.getName());
 
     private final List<EclipseProject> eclProjects;
-    private final String destination;
+    @NullAllowed private final String destination;
     private final List<Project> nbProjects;
     
     private int nOfProcessed;
     private String progressInfo;
     private List<String> warnings = new ArrayList<String>();
     
-    private Task task = null;
+    @NullAllowed private Task task = null;
     
-    private List<WizardDescriptor.Panel<WizardDescriptor>> extraPanels;
+    @NullAllowed private List<WizardDescriptor.Panel<WizardDescriptor>> extraPanels;
     
     /**
      * 
@@ -68,7 +70,7 @@ final class Importer {
      *  in which case NetBeans projects should be generated to the same folder as 
      *  eclipse projects
      */
-    Importer(final List<EclipseProject> eclProjects, String destination, List<WizardDescriptor.Panel<WizardDescriptor>> extraPanels) {
+    Importer(final List<EclipseProject> eclProjects, @NullAllowed String destination, @NullAllowed List<WizardDescriptor.Panel<WizardDescriptor>> extraPanels) {
         this.eclProjects = eclProjects;
         this.destination = destination;
         this.nbProjects = new ArrayList<Project>();
@@ -124,6 +126,7 @@ final class Importer {
         return nbProjects.toArray(new Project[0]);
     }
     
+    @CheckForNull
     private Project importProject(final EclipseProject eclProject, final List<String> importProblems) {
         assert eclProject != null : "Eclipse project cannot be null"; // NOI18N
 
@@ -151,6 +154,7 @@ final class Importer {
             }
 
             return ProjectManager.mutex().writeAccess(new Mutex.Action<Project>() {
+                @CheckForNull
                 public Project run() {
                     try {
                         return importProjectStage1(eclProject, importProblems, projectImportProblems);
@@ -181,6 +185,7 @@ final class Importer {
         eclProject.removeInvalidSourceRoots(projectImportProblems);
     }
         
+    @CheckForNull
     private Project importProjectStage1(EclipseProject eclProject, List<String> importProblems, List<String> projectImportProblems) throws IOException {
         nOfProcessed++;
         progressInfo = NbBundle.getMessage(Importer.class,

@@ -119,6 +119,7 @@ public final class CodeceptionPreferences {
         return path;
     }
 
+    @CheckForNull
     private static String resolvePath(PhpModule phpModule, String filePath) {
         if (!StringUtils.hasText(filePath)) {
             return null;

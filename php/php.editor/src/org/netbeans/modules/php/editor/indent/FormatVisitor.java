@@ -172,7 +172,7 @@ public class FormatVisitor extends DefaultVisitor {
     }
 
     @Override
-    public void scan(ASTNode node) {
+    public void scan(@NullAllowed ASTNode node) {
         if (node == null) {
             return;
         }
@@ -281,7 +281,7 @@ public class FormatVisitor extends DefaultVisitor {
     }
 
     @Override
-    public void scan(Iterable<? extends ASTNode> nodes) {
+    public void scan(@NullAllowed Iterable<? extends ASTNode> nodes) {
         super.scan(nodes);
     }
 
@@ -1301,7 +1301,7 @@ public class FormatVisitor extends DefaultVisitor {
      * chain, so the statement must not add one more. {@code throw} is an
      * expression since PHP 8.0, so look at what it throws.
      */
-    private static boolean isMethodCall(Expression expression) {
+    private static boolean isMethodCall(@NullAllowed Expression expression) {
         Expression target = expression;
         if (target instanceof ThrowExpression) {
             target = ((ThrowExpression) target).getExpression();
@@ -3726,17 +3726,19 @@ public class FormatVisitor extends DefaultVisitor {
 
         void setToken(FormatToken.AssignmentAnchorToken token);
 
+        @CheckForNull
         FormatToken.AssignmentAnchorToken getToken();
     }
 
     private static class GroupAlignmentTokenHolderImpl implements GroupAlignmentTokenHolder {
-        private AssignmentAnchorToken token;
+        @NullAllowed private AssignmentAnchorToken token;
 
         @Override
         public void setToken(AssignmentAnchorToken token) {
             this.token = token;
         }
 
+        @CheckForNull
         @Override
         public AssignmentAnchorToken getToken() {
             return token;
@@ -3787,7 +3789,7 @@ public class FormatVisitor extends DefaultVisitor {
         return node instanceof AnonymousObjectVariable;
     }
 
-    private static boolean isAnonymousClass(ASTNode astNode) {
+    private static boolean isAnonymousClass(@NullAllowed ASTNode astNode) {
         ASTNode node = astNode;
         if (astNode instanceof NamedArgument) {
             node = ((NamedArgument) astNode).getExpression();

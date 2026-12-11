@@ -25,6 +25,7 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.java.j2sedeploy.api.J2SEDeployConstants;
 import org.netbeans.modules.java.j2seproject.api.J2SECategoryExtensionProvider;
@@ -50,6 +51,7 @@ public class JSEDeploymentCategoryExtender implements J2SECategoryExtensionProvi
         return ExtensibleCategory.DEPLOYMENT;
     }
 
+    @CheckForNull
     @Override
     public JComponent createComponent(final Project project, ConfigChangeListener listener) {
         boolean seProject = false;

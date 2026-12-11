@@ -21,6 +21,8 @@ package org.netbeans.modules.java.api.common.queries;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.io.File;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.project.support.ant.AntProjectHelper;
 import org.openide.filesystems.FileUtil;
 import java.net.URL;
@@ -55,12 +57,13 @@ class JavadocForBinaryQueryImpl implements JavadocForBinaryQueryImplementation {
         this.binaryProperties = binaryProperties;
     }
 
+    @CheckForNull
     public JavadocForBinaryQuery.Result findJavadoc(final URL binaryRoot) {
 
         class Result implements JavadocForBinaryQuery.Result, PropertyChangeListener  {
 
             private final ChangeSupport changeSupport = new ChangeSupport(this);
-            private URL[] result;
+            @NullAllowed private URL[] result;
             private long eventId;
 
             public Result() {

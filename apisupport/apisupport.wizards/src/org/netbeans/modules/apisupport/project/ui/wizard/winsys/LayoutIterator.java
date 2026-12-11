@@ -30,6 +30,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.templates.TemplateRegistration;
 import org.netbeans.modules.apisupport.project.api.LayerHandle;
@@ -66,7 +67,7 @@ import org.openide.windows.WindowManager;
 @Messages("template_winsys_layout=Layout of Windows")
 public final class LayoutIterator extends BasicWizardIterator {
 
-    private DataModel data;
+    @NullAllowed private DataModel data;
     
     @Override
     public Set instantiate() throws IOException {
@@ -306,8 +307,8 @@ public final class LayoutIterator extends BasicWizardIterator {
         return res.toString();
     }
     
-    private static String getRelativePath(String rootpath, String fullyQualifiedPackageName,
-            String prefix, String postfix) {
+    private static String getRelativePath(@NullAllowed String rootpath, String fullyQualifiedPackageName,
+            @NullAllowed String prefix, String postfix) {
         StringBuffer sb = new StringBuffer();
         
         sb.append(rootpath).append('/').append(fullyQualifiedPackageName.replace('.','/'))

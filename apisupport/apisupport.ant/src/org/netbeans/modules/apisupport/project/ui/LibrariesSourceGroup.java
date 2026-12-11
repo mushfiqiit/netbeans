@@ -21,6 +21,8 @@ package org.netbeans.modules.apisupport.project.ui;
 
 import java.beans.PropertyChangeListener;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.SourceGroup;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileUtil;
@@ -38,7 +40,7 @@ final class LibrariesSourceGroup implements SourceGroup {
     
     private final FileObject root;
     private final String displayName;
-    private final Icon icon;
+    @NullAllowed private final Icon icon;
     private final Icon openIcon;
     
     /**
@@ -48,7 +50,7 @@ final class LibrariesSourceGroup implements SourceGroup {
      * @param icon closed icon
      * @param openIcon opened icon
      */
-    LibrariesSourceGroup(FileObject root, String displayName, Icon icon, Icon openIcon) {
+    LibrariesSourceGroup(FileObject root, String displayName, @NullAllowed Icon icon, Icon openIcon) {
         assert root != null;
         this.root = root;
         this.displayName = displayName;
@@ -68,6 +70,7 @@ final class LibrariesSourceGroup implements SourceGroup {
         return this.displayName;
     }
     
+    @CheckForNull
     public Icon getIcon(boolean opened) {
         return opened ? openIcon : icon;
     }

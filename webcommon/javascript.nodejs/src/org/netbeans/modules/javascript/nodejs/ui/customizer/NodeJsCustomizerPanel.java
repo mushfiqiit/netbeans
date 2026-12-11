@@ -35,6 +35,7 @@ import javax.swing.JRadioButton;
 import javax.swing.LayoutStyle;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.options.OptionsDisplayer;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.javascript.nodejs.platform.NodeJsSupport;
@@ -57,7 +58,7 @@ final class NodeJsCustomizerPanel extends JPanel implements HelpCtx.Provider {
 
     volatile boolean enabled;
     volatile boolean defaultNode;
-    volatile String node;
+    @NullAllowed volatile String node;
     volatile boolean syncChanges;
 
 

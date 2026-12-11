@@ -47,6 +47,7 @@ import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.ElementFilter;
 import javax.swing.JComponent;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.TreeMaker;
 import org.netbeans.api.java.source.TreePathHandle;
 import org.netbeans.api.java.source.WorkingCopy;
@@ -71,6 +72,7 @@ public final class NoLoggers {
     public NoLoggers() {
     }
 
+    @CheckForNull
     @TriggerTreeKind({Tree.Kind.ANNOTATION_TYPE, Tree.Kind.CLASS, Tree.Kind.ENUM, Tree.Kind.INTERFACE})
     public static Iterable<ErrorDescription> checkNoLoggers(HintContext ctx) {
         Element cls = ctx.getInfo().getTrees().getElement(ctx.getPath());
@@ -148,6 +150,7 @@ public final class NoLoggers {
         return p.getBoolean(LoggerHintsCustomizer.CUSTOM_LOGGERS_ENABLED, false);
     }
 
+    @CheckForNull
     private static List<String> getCustomLoggers(Preferences p) {
         String loggers = p.get(LoggerHintsCustomizer.CUSTOM_LOGGERS, null);
         if (loggers == null) {

@@ -20,6 +20,7 @@
 package org.netbeans.modules.html.editor.lib.api;
 
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.html.editor.lib.api.elements.Node;
 
 /**
@@ -35,6 +36,7 @@ public interface HtmlParsingResult {
 
     public HtmlVersion getHtmlVersion();
 
+    @CheckForNull
     public HtmlVersion getDetectedHtmlVersion();
 
     public Node root();

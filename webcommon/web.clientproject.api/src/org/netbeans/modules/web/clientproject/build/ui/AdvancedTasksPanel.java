@@ -53,6 +53,7 @@ import javax.swing.event.DocumentListener;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.clientproject.api.util.StringUtilities;
 import org.netbeans.modules.web.clientproject.build.AdvancedTask;
 import org.openide.DialogDescriptor;
@@ -76,7 +77,7 @@ public final class AdvancedTasksPanel extends JPanel {
     // GuardedBy("EDT")
     DialogDescriptor descriptor;
     // GuardedBy("EDT")
-    private AdvancedTask selectedTask;
+    @NullAllowed private AdvancedTask selectedTask;
 
 
     private AdvancedTasksPanel(String tasksLabel, String buildToolExec, List<String> simpleTasks, List<AdvancedTask> tasks, boolean showSimpleTasks) {

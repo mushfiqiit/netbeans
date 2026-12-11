@@ -20,6 +20,7 @@
 package org.netbeans.modules.html.editor.lib.api.model;
 
 import java.util.Collection;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.html.editor.lib.api.HelpItem;
 
 /**
@@ -32,6 +33,7 @@ public interface HtmlTag {
 
     public Collection<HtmlTagAttribute> getAttributes();
 
+    @CheckForNull
     public HtmlTagAttribute getAttribute(String name);
 
     public boolean isEmpty(); 
@@ -44,6 +46,7 @@ public interface HtmlTag {
 
     public Collection<HtmlTag> getChildren();
 
+    @CheckForNull
     public HelpItem getHelp();
     
 }

@@ -41,6 +41,7 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableCellRenderer;
 import javax.swing.table.TableColumn;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.ant.AntArtifact;
 import org.netbeans.api.project.libraries.Library;
 import org.netbeans.api.project.libraries.LibraryManager;
@@ -64,7 +65,7 @@ final class MakeSharableVisualPanel2 extends JPanel {
     DefaultTableModel model;
     private String location = null;
     AntProjectHelper helper;
-    private ReferenceHelper refhelper;
+    @NullAllowed private ReferenceHelper refhelper;
     String ACTION_COPY = "copy"; //NOI18N
     String ACTION_RELATIVE = "keep"; //NOI18N
     String ACTION_ABSOLUTE = "abs"; //NOI18N

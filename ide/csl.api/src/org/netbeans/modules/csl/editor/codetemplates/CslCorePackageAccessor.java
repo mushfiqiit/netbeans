@@ -20,6 +20,8 @@
 package org.netbeans.modules.csl.editor.codetemplates;
 
 import java.util.Collection;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.core.Language;
 import org.netbeans.modules.csl.core.LanguageRegistry;
 
@@ -29,13 +31,14 @@ import org.netbeans.modules.csl.core.LanguageRegistry;
  */
 public abstract class CslCorePackageAccessor {
 
-    private static CslCorePackageAccessor ACCESSOR = null;
+    @NullAllowed private static CslCorePackageAccessor ACCESSOR = null;
 
     public static synchronized void register(CslCorePackageAccessor accessor) {
         assert ACCESSOR == null : "Can't register two package accessors!";
         ACCESSOR = accessor;
     }
 
+    @CheckForNull
     public static synchronized CslCorePackageAccessor get() {
         // Trying to wake up HighlightsLayer ...
         try {

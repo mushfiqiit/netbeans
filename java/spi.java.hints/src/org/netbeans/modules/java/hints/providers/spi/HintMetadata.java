@@ -29,6 +29,7 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.lang.model.SourceVersion;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.editor.hints.Severity;
 import org.netbeans.spi.java.hints.CustomizerProvider;
 import org.netbeans.spi.java.hints.Hint;
@@ -48,12 +49,12 @@ public class HintMetadata {
     public final Hint.Kind kind;
     public final Severity severity;
     public final Collection<? extends String> suppressWarnings;
-    public final CustomizerProvider customizer;
+    @NullAllowed public final CustomizerProvider customizer;
     public final boolean showInTaskList = false;
     public final Set<Options> options;
-    public final SourceVersion sourceVersion;
+    @NullAllowed public final SourceVersion sourceVersion;
 
-    HintMetadata(String id, String displayName, String description, String category, boolean enabled, Hint.Kind kind, Severity severity, Collection<? extends String> suppressWarnings, CustomizerProvider customizer, Set<Options> options, SourceVersion sourceVersion) {
+    HintMetadata(String id, String displayName, String description, String category, boolean enabled, Hint.Kind kind, Severity severity, Collection<? extends String> suppressWarnings, @NullAllowed CustomizerProvider customizer, Set<Options> options, @NullAllowed SourceVersion sourceVersion) {
         this.id = id;
         this.displayName = displayName;
         this.description = description;
@@ -72,7 +73,7 @@ public class HintMetadata {
         return this.displayName;
     }
 
-    private static String lookup(ResourceBundle bundle, String key, String def) {
+    private static String lookup(@NullAllowed ResourceBundle bundle, String key, String def) {
         try {
             return bundle != null ? bundle.getString(key) : def;
         } catch (MissingResourceException mre) {
@@ -90,9 +91,9 @@ public class HintMetadata {
         private Hint.Kind kind;
         private Severity severity;
         private final Collection<String> suppressWarnings = new ArrayList<>();
-        private CustomizerProvider customizer;
+        @NullAllowed private CustomizerProvider customizer;
         private final Set<Options> options = EnumSet.noneOf(Options.class);
-        private SourceVersion sourceVersion;
+        @NullAllowed private SourceVersion sourceVersion;
 
         private Builder(String id) {
             this.id = id;
@@ -114,11 +115,11 @@ public class HintMetadata {
             return this;
         }
 
-        public Builder setBundle(ResourceBundle bundle) {
+        public Builder setBundle(@NullAllowed ResourceBundle bundle) {
             return setBundle(bundle, null, null);
         }
 
-        public Builder setBundle(ResourceBundle bundle, String fallbackDisplayName, String fallbackDescription) {
+        public Builder setBundle(@NullAllowed ResourceBundle bundle, @NullAllowed String fallbackDisplayName, @NullAllowed String fallbackDescription) {
             if (fallbackDisplayName == null) fallbackDisplayName = "No Display Name";
             if (fallbackDescription == null) fallbackDescription = "No Description";
             
@@ -163,7 +164,7 @@ public class HintMetadata {
             return this;
         }
         
-        public Builder setSourceVersion(String version) {
+        public Builder setSourceVersion(@NullAllowed String version) {
             if (version == null || version.isEmpty()) {
                 this.sourceVersion = SourceVersion.RELEASE_3;
             } else {
@@ -186,7 +187,7 @@ public class HintMetadata {
             return this;
         }
 
-        public Builder setCustomizerProvider(CustomizerProvider customizer) {
+        public Builder setCustomizerProvider(@NullAllowed CustomizerProvider customizer) {
             this.customizer = customizer;
             return this;
         }

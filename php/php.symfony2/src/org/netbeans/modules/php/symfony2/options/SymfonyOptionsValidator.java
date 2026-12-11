@@ -51,7 +51,7 @@ public final class SymfonyOptionsValidator {
     }
 
     @NbBundle.Messages("SymfonyOptionsValidator.installer=Installer")
-    public SymfonyOptionsValidator validateInstaller(String installer) {
+    public SymfonyOptionsValidator validateInstaller(@NullAllowed String installer) {
         String warning = PhpExecutableValidator.validateCommand(installer, Bundle.SymfonyOptionsValidator_installer());
         if (warning != null) {
             result.addWarning(new ValidationResult.Message(SymfonyOptions.INSTALLER, warning));

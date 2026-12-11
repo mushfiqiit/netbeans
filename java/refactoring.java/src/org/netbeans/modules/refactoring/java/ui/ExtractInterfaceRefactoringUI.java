@@ -20,6 +20,8 @@ package org.netbeans.modules.refactoring.java.ui;
 
 import com.sun.source.util.TreePath;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.fileinfo.NonRecursiveFolder;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.TreePathHandle;
@@ -42,9 +44,9 @@ public final class ExtractInterfaceRefactoringUI implements RefactoringUI, JavaR
     // reference to extract interface refactoring this UI object corresponds to
     private ExtractInterfaceRefactoring refactoring;
     // source type
-    private TreePathHandle sourceType;
+    @NullAllowed private TreePathHandle sourceType;
     // UI panel for collecting parameters
-    private ExtractInterfacePanel panel;
+    @NullAllowed private ExtractInterfacePanel panel;
     private String name;
 
     private ExtractInterfaceRefactoringUI() {
@@ -53,6 +55,7 @@ public final class ExtractInterfaceRefactoringUI implements RefactoringUI, JavaR
     /** Creates a new instance of ExtractInterfaceRefactoringUI
      * @param selectedElement Elements the refactoring action was invoked on.
      */
+    @CheckForNull
     @Override
     public RefactoringUI create(CompilationInfo info, TreePathHandle[] handles, FileObject[] files, NonRecursiveFolder[] packages) {
         TreePath path = handles[0].resolve(info);
@@ -90,12 +93,14 @@ public final class ExtractInterfaceRefactoringUI implements RefactoringUI, JavaR
         return panel;
     }
 
+    @CheckForNull
     @Override
     public Problem setParameters() {
         captureParameters();
         return refactoring.checkParameters();
     }
     
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         captureParameters();

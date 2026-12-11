@@ -20,6 +20,7 @@ package org.netbeans.modules.gradle.queries;
 
 import java.io.File;
 import java.io.IOException;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.modules.gradle.api.GradleBaseProject;
@@ -45,6 +46,7 @@ public class ParentRootProviderImpl implements ParentProjectProvider, RootProjec
     }
 
 
+    @CheckForNull
     @Override
     public Project getPartentProject() {
         Project ret = null;
@@ -73,6 +75,7 @@ public class ParentRootProviderImpl implements ParentProjectProvider, RootProjec
         return ret;
     }
 
+    @CheckForNull
     @Override
     public Project getRootProject() {
         Project ret = project;

@@ -20,6 +20,7 @@ package org.netbeans.modules.editor.lib2.document;
 
 import javax.swing.text.Document;
 import javax.swing.undo.UndoableEdit;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.editor.document.OnSaveTask;
 import org.openide.util.Exceptions;
 
@@ -51,7 +52,7 @@ public abstract class DocumentSpiPackageAccessor {
 
     public abstract OnSaveTask.Context createContext(Document doc);
 
-    public abstract void setUndoEdit(OnSaveTask.Context context, UndoableEdit undoEdit);
+    public abstract void setUndoEdit(OnSaveTask.Context context, @NullAllowed UndoableEdit undoEdit);
         
     public abstract void setTaskStarted(OnSaveTask.Context context, boolean taskStarted);
 

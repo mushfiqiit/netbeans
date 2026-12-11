@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.apisupport.project.ui.customizer;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.apisupport.project.universe.ClusterUtils;
 import java.awt.Dialog;
 import java.io.File;
@@ -57,6 +58,7 @@ public final class EditClusterPanel extends javax.swing.JPanel implements Docume
      * @param prj Project into which the path will be stored. Returned path is relative to the project dir if possible.
      * @return Info for newly added cluster or null if user cancelled the dialog.
      */
+    @CheckForNull
     static ClusterInfo showAddDialog(Project prj) {
         EditClusterPanel panel = new EditClusterPanel();
         panel.prjDir = FileUtil.toFile(prj.getProjectDirectory());
@@ -95,6 +97,7 @@ public final class EditClusterPanel extends javax.swing.JPanel implements Docume
      * @param ci Original cluster info 
      * @return Updated cluster info or null if user cancelled the dialog
      */
+    @CheckForNull
     static ClusterInfo showEditDialog(ClusterInfo ci, Project prj) {
         EditClusterPanel panel = new EditClusterPanel();
         panel.prjDir = FileUtil.toFile(prj.getProjectDirectory());

@@ -20,6 +20,7 @@
 package org.netbeans.modules.php.api.framework.ui.commands;
 
 import java.io.File;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileUtil;
@@ -44,7 +45,7 @@ public class RefreshPhpModuleRunnable implements Runnable {
         }
     }
 
-    private void refresh(FileObject fo) {
+    private void refresh(@NullAllowed FileObject fo) {
         if (fo == null) {
             return;
         }

@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.util.*;
 import javax.swing.text.Position;
 import javax.swing.text.StyledDocument;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.guards.GuardedSection;
 import org.netbeans.api.editor.guards.GuardedSectionManager;
 import org.netbeans.modules.refactoring.api.impl.APIAccessor;
@@ -75,6 +76,7 @@ public final class RefactoringElementsBag {
      * @param el element to add
      * @return instance of Problem or null
      */
+    @CheckForNull
     public Problem add(AbstractRefactoring refactoring, RefactoringElementImplementation el) {
         Problem p = null;
         if (el == null) throw new NullPointerException ();
@@ -123,6 +125,7 @@ public final class RefactoringElementsBag {
      * @param elements Collection of RefactoringElements
      * @return instance of Problem or null
      */
+    @CheckForNull
     public Problem addAll(AbstractRefactoring refactoring, Collection<RefactoringElementImplementation> elements) {
 	Problem p = null;
 	for (RefactoringElementImplementation rei:elements) {
@@ -165,6 +168,7 @@ public final class RefactoringElementsBag {
      * @see Transaction
      * @see BackupFacility
      */
+    @CheckForNull
     public Problem addFileChange(AbstractRefactoring refactoring, RefactoringElementImplementation el) {
         if (APIAccessor.DEFAULT.isCommit(session))
             fileChanges.add(el);

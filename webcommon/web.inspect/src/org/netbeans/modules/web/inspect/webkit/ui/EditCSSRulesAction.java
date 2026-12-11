@@ -24,6 +24,7 @@ import java.util.Collections;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.AbstractAction;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.html.editor.lib.api.SourceElementHandle;
 import org.netbeans.modules.html.editor.lib.api.elements.OpenTag;
 import org.netbeans.modules.parsing.api.ParserManager;
@@ -49,14 +50,14 @@ public class EditCSSRulesAction extends AbstractAction {
     private final org.netbeans.modules.css.visual.api.EditCSSRulesAction delegate =
             new org.netbeans.modules.css.visual.api.EditCSSRulesAction();
     /** Active node. */
-    private Node activeNode;
+    @NullAllowed private Node activeNode;
 
     /**
      * Sets the active node.
      * 
      * @param activeNode active node.
      */
-    void setActiveNode(final Node activeNode) {
+    void setActiveNode(@NullAllowed final Node activeNode) {
         this.activeNode = activeNode;
         RP.post(new Runnable() {
             @Override

@@ -154,6 +154,7 @@ public final class CommonModuleUtils {
         }
     }
 
+    @CheckForNull
     private static int[] findGroup(@NonNull final String path) {
         final int start = path.indexOf('{');  //NOI18N
         if (start == -1) {

@@ -32,6 +32,8 @@ import java.util.logging.Logger;
 import java.util.zip.ZipEntry;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.api.util.FileUtils;
 import org.netbeans.modules.php.spi.framework.PhpModuleExtender;
@@ -53,7 +55,7 @@ public class SymfonyPhpModuleExtender extends PhpModuleExtender {
     static final String SYMFONY_ZIP_ENTRY_PREFIX = "Symfony/"; // NOI18N
 
     //@GuardedBy(this)
-    private NewProjectConfigurationPanel panel = null;
+    @NullAllowed private NewProjectConfigurationPanel panel = null;
 
 
     @Override
@@ -71,6 +73,7 @@ public class SymfonyPhpModuleExtender extends PhpModuleExtender {
         return getPanel();
     }
 
+    @CheckForNull
     @Override
     public HelpCtx getHelp() {
         return null;
@@ -81,11 +84,13 @@ public class SymfonyPhpModuleExtender extends PhpModuleExtender {
         return getErrorMessage() == null;
     }
 
+    @CheckForNull
     @Override
     public String getErrorMessage() {
         return getPanel().getErrorMessage();
     }
 
+    @CheckForNull
     @Override
     public String getWarningMessage() {
         return null;

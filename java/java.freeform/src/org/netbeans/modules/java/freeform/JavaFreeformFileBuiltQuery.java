@@ -22,6 +22,7 @@ package org.netbeans.modules.java.freeform;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.api.queries.FileBuiltQuery.Status;
@@ -65,7 +66,7 @@ final class JavaFreeformFileBuiltQuery implements FileBuiltQueryImplementation, 
         projectHelper.addAntProjectListener(this);
     }
     
-    private FileBuiltQueryImplementation delegateTo;
+    @NullAllowed private FileBuiltQueryImplementation delegateTo;
     
     private FileBuiltQueryImplementation createDelegateTo() {
         if (ERR.isLoggable(ErrorManager.INFORMATIONAL)) {

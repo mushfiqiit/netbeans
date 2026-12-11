@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.java.openjdk.project;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.openjdk.project.ModuleDescription.ModuleRepository;
 import org.netbeans.spi.project.ui.ProjectOpenedHook;
 
@@ -29,9 +30,9 @@ public class OpenProjectHookImpl extends ProjectOpenedHook {
 
     private final JDKProject project;
     private final ClassPathProviderImpl cpp;
-    private final ModuleRepository repository;
+    @NullAllowed private final ModuleRepository repository;
 
-    public OpenProjectHookImpl(JDKProject project, ClassPathProviderImpl cpp, ModuleRepository repository) {
+    public OpenProjectHookImpl(JDKProject project, ClassPathProviderImpl cpp, @NullAllowed ModuleRepository repository) {
         this.project = project;
         this.cpp = cpp;
         this.repository = repository;

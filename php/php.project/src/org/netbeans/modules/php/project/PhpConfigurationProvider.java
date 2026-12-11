@@ -35,6 +35,7 @@ import java.util.Properties;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.modules.php.project.connections.ConfigManager;
 import org.netbeans.modules.php.project.util.PhpProjectUtils;
@@ -149,7 +150,7 @@ public final class PhpConfigurationProvider implements ProjectConfigurationProvi
         }
     };
     private final FileChangeListener fclWeak;
-    private FileObject configDir;
+    @NullAllowed private FileObject configDir;
     private Map<String, Config> configs;
     private final FileObject nbp;
 

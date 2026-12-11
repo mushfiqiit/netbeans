@@ -27,6 +27,8 @@ import javax.swing.AbstractAction;
 import javax.swing.Action;
 import javax.swing.SwingUtilities;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.ActionsManager;
 import org.netbeans.api.debugger.ActionsManagerListener;
 import org.netbeans.api.debugger.DebuggerEngine;
@@ -83,6 +85,7 @@ public class DebuggerAction extends AbstractAction {
      * Get the actions manager of the current engine (if any).
      * @return The actions manager or <code>null</code>.
      */
+    @CheckForNull
     private static ActionsManager getCurrentEngineActionsManager() {
         DebuggerEngine engine = DebuggerManager.getDebuggerManager().getCurrentEngine();
         if (engine != null) {
@@ -354,7 +357,7 @@ public class DebuggerAction extends AbstractAction {
     static class Listener extends DebuggerManagerAdapter 
     implements ActionsManagerListener {
         
-        private ActionsManager  currentActionsManager;
+        @NullAllowed private ActionsManager  currentActionsManager;
         private WeakReference<DebuggerAction> ref;
 
         
@@ -420,6 +423,7 @@ public class DebuggerAction extends AbstractAction {
             currentActionsManager = newActionsManager;
         }
         
+        @CheckForNull
         private DebuggerAction getDebuggerAction () {
             DebuggerAction da = ref.get ();
             if (da == null) {

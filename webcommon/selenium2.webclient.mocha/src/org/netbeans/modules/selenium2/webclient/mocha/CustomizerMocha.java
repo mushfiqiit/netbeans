@@ -35,6 +35,8 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.selenium2.webclient.mocha.preferences.MochaJSPreferences;
 import org.netbeans.modules.selenium2.webclient.mocha.preferences.MochaSeleniumPreferences;
@@ -54,7 +56,7 @@ public final class CustomizerMocha extends javax.swing.JPanel {
     private final SpinnerNumberModel timeoutModel;
     private boolean autoDiscovered = false;
 
-    private volatile String mochaInstallFolder;
+    @NullAllowed private volatile String mochaInstallFolder;
     private volatile int timeout;
 
     // @GuardedBy("EDT")
@@ -81,6 +83,7 @@ public final class CustomizerMocha extends javax.swing.JPanel {
         changeSupport.removeChangeListener(listener);
     }
 
+    @CheckForNull
     public String getMochaInstallFolder() {
         return mochaInstallFolder;
     }
@@ -93,6 +96,7 @@ public final class CustomizerMocha extends javax.swing.JPanel {
         return autowatchCheckBox.isSelected();
     }
 
+    @CheckForNull
     public String getWarningMessage() {
         assert EventQueue.isDispatchThread();
         for (ValidationResult.Message message : validationResult.getWarnings()) {
@@ -101,6 +105,7 @@ public final class CustomizerMocha extends javax.swing.JPanel {
         return null;
     }
 
+    @CheckForNull
     public String getErrorMessage() {
         assert EventQueue.isDispatchThread();
         for (ValidationResult.Message message : validationResult.getErrors()) {

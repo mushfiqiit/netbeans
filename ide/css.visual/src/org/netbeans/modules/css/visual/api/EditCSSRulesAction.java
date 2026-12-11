@@ -24,6 +24,7 @@ import java.awt.event.ActionListener;
 import javax.swing.AbstractAction;
 import javax.swing.Action;
 import javax.swing.ImageIcon;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.visual.CreateRulePanel;
 import org.netbeans.modules.css.visual.HtmlSourceElementHandle;
 import org.netbeans.modules.html.editor.lib.api.elements.OpenTag;
@@ -48,11 +49,11 @@ public class EditCSSRulesAction extends AbstractAction {
 
     private static final String HELP_ID = "css_visual_CreateRulePanel"; //NOI18N
     
-    private FileObject context;
-    private FileObject targetLocation;
+    @NullAllowed private FileObject context;
+    @NullAllowed private FileObject targetLocation;
     private HtmlSourceElementHandle handle;
     
-    private static EditCSSRulesAction instance;
+    @NullAllowed private static EditCSSRulesAction instance;
 
     public static EditCSSRulesAction getDefault() {
         if(instance == null) {
@@ -71,7 +72,7 @@ public class EditCSSRulesAction extends AbstractAction {
         return Bundle.label_create_rule();
     }
     
-    public void setContext(FileObject context) {
+    public void setContext(@NullAllowed FileObject context) {
         this.context = context;
         setEnabled(context != null);
     }
@@ -85,7 +86,7 @@ public class EditCSSRulesAction extends AbstractAction {
     }
 
     @Override
-    public void actionPerformed(ActionEvent e) {
+    public void actionPerformed(@NullAllowed ActionEvent e) {
         final CreateRulePanel panel = new CreateRulePanel(context, handle);
         
         DialogDescriptor descriptor = new DialogDescriptor(

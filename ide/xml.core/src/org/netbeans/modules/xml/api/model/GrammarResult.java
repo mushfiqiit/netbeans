@@ -81,6 +81,7 @@ public interface GrammarResult extends Node {
      * @param kind icon kind as given by BeanInfo
      * @return an icon - a visual hint or <code>null</code>
      */
+    @CheckForNull
     Icon getIcon(int kind);
 
     /**

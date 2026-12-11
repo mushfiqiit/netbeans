@@ -43,6 +43,7 @@ import javax.lang.model.type.TypeKind;
 
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.source.ElementHandleAccessor;
 import org.netbeans.modules.java.source.ElementUtils;
 import org.netbeans.modules.java.source.usages.ClassFileUtil;
@@ -138,7 +139,8 @@ public final class ElementHandle<T extends Element> {
     }
         
     
-    private T resolveImpl (final ModuleElement module, final JavacTaskImpl jt) {
+    @CheckForNull
+    private T resolveImpl (@NullAllowed final ModuleElement module, final JavacTaskImpl jt) {
         if (log.isLoggable(Level.FINE))
             log.log(Level.FINE, "Resolving element kind: {0}", this.kind); // NOI18N       
         ElementKind simplifiedKind = this.kind;
@@ -609,7 +611,7 @@ public final class ElementHandle<T extends Element> {
     
     /**{@inheritDoc}*/
     @Override
-    public boolean equals (Object other) {
+    public boolean equals (@NullAllowed Object other) {
         if (other instanceof ElementHandle) {
             return signatureEquals((ElementHandle)other);
         }
@@ -673,6 +675,7 @@ public final class ElementHandle<T extends Element> {
             }            
         }
 
+        @CheckForNull
         @Override
         public <T extends Element> T resolve(ElementHandle<T> handle, JavacTaskImpl jti) {
             return handle.resolveImpl (null, jti);
@@ -686,7 +689,8 @@ public final class ElementHandle<T extends Element> {
 
     }
     
-    private static Element getTypeElementByBinaryName (final ModuleElement module, final String signature, final JavacTaskImpl jt) {
+    @CheckForNull
+    private static Element getTypeElementByBinaryName (@NullAllowed final ModuleElement module, final String signature, final JavacTaskImpl jt) {
         if (log.isLoggable(Level.FINE))
             log.log(Level.FINE, "Calling getTypeElementByBinaryName: signature = {0}", signature);
         if (isNone(signature)) {

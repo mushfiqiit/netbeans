@@ -41,6 +41,8 @@ import java.beans.PropertyChangeListener;
 import java.util.*;
 import java.util.logging.Logger;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.jpda.InvalidExpressionException;
 import org.netbeans.api.debugger.jpda.JPDAThread;
 import org.netbeans.modules.debugger.jpda.JPDADebuggerImpl;
@@ -80,13 +82,13 @@ public class EvaluationContext {
     private final VMCache vmCache;
 
     private Trees trees;
-    private TreePath treePath;
+    @NullAllowed private TreePath treePath;
 
     private Map<Tree, VariableInfo> variables = new HashMap<Tree, VariableInfo>();
     private Stack<Map<String, ScriptVariable>> stack = new Stack<Map<String, ScriptVariable>>();
     private Map<String, ScriptVariable> scriptLocalVariables = new HashMap<String, ScriptVariable>();
     private final List<ObjectReference> disabledCollectionObjects = new ArrayList<ObjectReference>();
-    private PropertyChangeListener threadPropertyChangeListener = null;
+    @NullAllowed private PropertyChangeListener threadPropertyChangeListener = null;
 
     /**
      * Creates a new context in which to evaluate expressions.
@@ -149,6 +151,7 @@ public class EvaluationContext {
         return contextVariable;
     }
 
+    @CheckForNull
     public ObjectReference getContextObject() {
         if (contextVariable != null) {
             return contextVariable;
@@ -209,15 +212,17 @@ public class EvaluationContext {
         this.treePath = treePath;
     }
 
+    @CheckForNull
     public TreePath getTreePath() {
         return treePath;
     }
 
+    @CheckForNull
     public VariableInfo getVariableInfo(Tree tree) {
         return variables.get(tree);
     }
 
-    public void putField(Tree tree, Field field, ObjectReference objectRef) {
+    public void putField(Tree tree, Field field, @NullAllowed ObjectReference objectRef) {
         VariableInfo info = new VariableInfo.FieldInf(field, objectRef);
         variables.put(tree, info);
     }
@@ -305,7 +310,7 @@ public class EvaluationContext {
         }
     }
 
-    public void enableCollectionOfObjects(Value skip) {
+    public void enableCollectionOfObjects(@NullAllowed Value skip) {
         synchronized (disabledCollectionObjects) {
             Set<ObjectReference> collectedObjects = new HashSet<ObjectReference>(disabledCollectionObjects);
             for (ObjectReference or : collectedObjects) {
@@ -347,7 +352,7 @@ public class EvaluationContext {
     public static class ScriptVariable {
         private String name;
         private Type type;
-        private Mirror value;
+        @NullAllowed private Mirror value;
         private boolean valueInited = false;
 
         public ScriptVariable(String name, Type type) {
@@ -355,6 +360,7 @@ public class EvaluationContext {
             this.type = type;
         }
 
+        @CheckForNull
         public Mirror getValue() {
             // check if value is inited [TODO]
             return value;
@@ -364,7 +370,7 @@ public class EvaluationContext {
             return type;
         }
 
-        public void setValue(Mirror value) {
+        public void setValue(@NullAllowed Mirror value) {
             this.value = value;
             // check value type [TODO]
             valueInited = true;
@@ -374,7 +380,7 @@ public class EvaluationContext {
 
     public abstract static class VariableInfo {
 
-        public abstract void setValue(Value value) throws IllegalStateException;
+        public abstract void setValue(@NullAllowed Value value) throws IllegalStateException;
 
         public abstract Type getType() throws ClassNotLoadedException;
 
@@ -382,13 +388,13 @@ public class EvaluationContext {
         private static class FieldInf extends VariableInfo {
 
             private Field field;
-            private ObjectReference fieldObject;
+            @NullAllowed private ObjectReference fieldObject;
 
             FieldInf(Field field) {
                 this.field = field;
             }
 
-            FieldInf(Field field, ObjectReference fieldObject) {
+            FieldInf(Field field, @NullAllowed ObjectReference fieldObject) {
                 this.field = field;
                 this.fieldObject = fieldObject;
             }
@@ -399,7 +405,7 @@ public class EvaluationContext {
             }
 
             @Override
-            public void setValue(Value value) {
+            public void setValue(@NullAllowed Value value) {
                 try {
                     if (fieldObject != null) {
                         fieldObject.setValue(field, value);
@@ -432,7 +438,7 @@ public class EvaluationContext {
             }
 
             @Override
-            public void setValue(Value value) {
+            public void setValue(@NullAllowed Value value) {
                 try {
                     context.getFrame().setValue(var, value);
                 } catch (InvalidTypeException itex) {
@@ -459,7 +465,7 @@ public class EvaluationContext {
             }
 
             @Override
-            public void setValue(Value value) {
+            public void setValue(@NullAllowed Value value) {
                 try {
                     array.setValue(index, value);
                 } catch (ClassNotLoadedException ex) {
@@ -484,7 +490,7 @@ public class EvaluationContext {
             }
 
             @Override
-            public void setValue(Value value) {
+            public void setValue(@NullAllowed Value value) {
                 variable.setValue(value);
             }
 

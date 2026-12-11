@@ -38,6 +38,8 @@ import javax.lang.model.element.TypeElement;
 import javax.lang.model.element.VariableElement;
 import javax.lang.model.type.*;
 import javax.lang.model.util.Types;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.classpath.JavaClassPathConstants;
 import org.netbeans.api.java.source.ClasspathInfo.PathKind;
@@ -56,6 +58,7 @@ import org.openide.util.NbBundle;
 public final class JavaPluginUtils {
     private static final Logger LOG = Logger.getLogger(JavaPluginUtils.class.getName());
 
+    @CheckForNull
     public static Problem isSourceElement(Element el, CompilationInfo info) {
         if (el == null) {
             // XXX: shouldn't we create a problem ? How ?
@@ -96,6 +99,7 @@ public final class JavaPluginUtils {
         return null;
     }
     
+    @CheckForNull
     public static Problem isSourceFile(FileObject fo, CompilationInfo info) {
         Problem preCheckProblem;
         if (fo == null || FileUtil.getArchiveFile(fo) != null) { //NOI18N
@@ -135,6 +139,7 @@ public final class JavaPluginUtils {
         return null;
     }
     
+    @CheckForNull
     public static TreePath findStatement(TreePath statementPath) {
         while (statementPath != null
                 && (!StatementTree.class.isAssignableFrom(statementPath.getLeaf().getKind().asInterface())
@@ -170,7 +175,8 @@ public final class JavaPluginUtils {
         return true;
     }
     
-    public static Problem chainProblems(Problem result, Problem problem) {
+    @CheckForNull
+    public static Problem chainProblems(@NullAllowed Problem result, @NullAllowed Problem problem) {
         if (result == null) {
             return problem;
         }
@@ -270,7 +276,7 @@ public final class JavaPluginUtils {
         return tm;
     }
 
-    public static JavaSource createSource(final FileObject file, final ClasspathInfo cpInfo, final TreePathHandle tph) throws IllegalArgumentException {
+    public static JavaSource createSource(@NullAllowed final FileObject file, final ClasspathInfo cpInfo, final TreePathHandle tph) throws IllegalArgumentException {
         JavaSource source;
         if (file != null) {
             final ClassPath mergedPlatformPath = RefactoringUtils.merge(cpInfo.getClassPath(PathKind.BOOT), ClassPath.getClassPath(file, ClassPath.BOOT));
@@ -347,11 +353,11 @@ public final class JavaPluginUtils {
         return makeNameUnique(info, s, name, definedIds, null, null);
     }
     
-    public static String makeNameUnique(CompilationInfo info, Scope s, String name, String prefix, String suffix) {
+    public static String makeNameUnique(CompilationInfo info, @NullAllowed Scope s, String name, String prefix, String suffix) {
         return makeNameUnique(info, s, name, Collections.EMPTY_LIST, prefix, suffix);
     }
     
-    public static String makeNameUnique(CompilationInfo info, Scope s, String name, List<String> definedIds, String prefix, String suffix) {
+    public static String makeNameUnique(CompilationInfo info, @NullAllowed Scope s, String name, List<String> definedIds, @NullAllowed String prefix, String suffix) {
         boolean cont;
         String proposedName;
         name = CodeStyleUtils.addPrefixSuffix(name, prefix, null);
@@ -386,6 +392,7 @@ public final class JavaPluginUtils {
         return str == null ? "" : str;
     }
     
+    @CheckForNull
     public static String getName(TypeMirror tm) {
         if (tm.getKind().isPrimitive()) {
             return "" + Character.toLowerCase(tm.getKind().name().charAt(0));
@@ -402,14 +409,17 @@ public final class JavaPluginUtils {
         }
     }
     
+    @CheckForNull
     public static String getName(ExpressionTree et) {
         return getName((Tree) et);
     }
     
+    @CheckForNull
     public static String getName(Tree et) {
         return adjustName(getNameRaw(et));
     }
     
+    @CheckForNull
     private static String getNameRaw(Tree et) {
         if (et == null)
             return null;
@@ -439,7 +449,8 @@ public final class JavaPluginUtils {
         }
     }
     
-    static String adjustName(String name) {
+    @CheckForNull
+    static String adjustName(@NullAllowed String name) {
         if (name == null) {
             return null;
         }
@@ -465,6 +476,7 @@ public final class JavaPluginUtils {
         }
     }
     
+    @CheckForNull
     private static String firstToLower(String name) {
         if (name.length() == 0) {
             return null;
@@ -494,6 +506,7 @@ public final class JavaPluginUtils {
         }
     }
     
+    @CheckForNull
     private static String guessLiteralName(String str) {
         if(str.isEmpty()) {
             return null;

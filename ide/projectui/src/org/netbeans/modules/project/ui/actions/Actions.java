@@ -23,6 +23,7 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import javax.swing.Action;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.project.uiapi.ActionsFactory;
 import org.netbeans.spi.project.ActionProvider;
 import org.netbeans.spi.project.ui.support.FileActionPerformer;
@@ -46,13 +47,13 @@ public class Actions implements ActionsFactory {
     
     // Implementation of ActionFactory -----------------------------------------
     
-    private static Action SET_AS_MAIN_PROJECT;
-    private static Action CUSTOMIZE_PROJECT;
-    private static Action CLOSE_PROJECT;
-    private static Action NEW_FILE;
-    private static Action COPY_PROJECT;
-    private static Action MOVE_PROJECT;
-    private static Action RENAME_PROJECT;
+    @NullAllowed private static Action SET_AS_MAIN_PROJECT;
+    @NullAllowed private static Action CUSTOMIZE_PROJECT;
+    @NullAllowed private static Action CLOSE_PROJECT;
+    @NullAllowed private static Action NEW_FILE;
+    @NullAllowed private static Action COPY_PROJECT;
+    @NullAllowed private static Action MOVE_PROJECT;
+    @NullAllowed private static Action RENAME_PROJECT;
 
     @Override public synchronized Action setAsMainProjectAction() {
         if ( SET_AS_MAIN_PROJECT == null ) {
@@ -114,11 +115,11 @@ public class Actions implements ActionsFactory {
         return new NewProject();
     }
     
-    @Override public ContextAwareAction projectCommandAction(String command, String namePattern, Icon icon ) {
+    @Override public ContextAwareAction projectCommandAction(String command, String namePattern, @NullAllowed Icon icon ) {
         return new ProjectAction( command, namePattern, icon, null );
     }
     
-    @Override public Action projectSensitiveAction( ProjectActionPerformer performer, String namePattern, Icon icon ) {
+    @Override public Action projectSensitiveAction( ProjectActionPerformer performer, String namePattern, @NullAllowed Icon icon ) {
         return new ProjectAction( performer, namePattern, icon, null );
     }
     
@@ -126,17 +127,17 @@ public class Actions implements ActionsFactory {
         return new MainProjectAction( command, name, icon );
     }
     
-    @Override public Action mainProjectSensitiveAction(ProjectActionPerformer performer, String name, Icon icon) {
+    @Override public Action mainProjectSensitiveAction(ProjectActionPerformer performer, String name, @NullAllowed Icon icon) {
         return new MainProjectAction( performer, name, icon );
     }
 
     
-    @Override public Action fileCommandAction(String command, String name, Icon icon) {
+    @Override public Action fileCommandAction(String command, String name, @NullAllowed Icon icon) {
         return new FileAction( command, name, icon, null );
     }
 
     @Override
-    public Action fileSensitiveAction(FileActionPerformer performer, String name, Icon icon) {
+    public Action fileSensitiveAction(FileActionPerformer performer, String name, @NullAllowed Icon icon) {
         return new FileAction(performer, name, icon, null);
     }
     

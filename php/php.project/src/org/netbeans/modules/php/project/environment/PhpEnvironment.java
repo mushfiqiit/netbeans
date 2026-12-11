@@ -24,6 +24,8 @@ import java.io.FilenameFilter;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.FileUtils;
 import org.openide.util.NbBundle;
 import org.openide.util.RequestProcessor;
@@ -78,7 +80,7 @@ public abstract class PhpEnvironment {
      *                    Can be <code>null</code> if it is not needed.
      * @return "pending" {@link DocumentRoot document root}, see {@link #PENDING_DOCUMENT_ROOT}.
      */
-    public DocumentRoot readDocumentRoots(final ReadDocumentRootsNotifier notifier, final String projectName) {
+    public DocumentRoot readDocumentRoots(final ReadDocumentRootsNotifier notifier, @NullAllowed final String projectName) {
         assert notifier != null;
         RequestProcessor.Task readDocumentRootsTask = READ_DOCUMENT_ROOTS_THREAD.create(new Runnable() {
             @Override
@@ -114,6 +116,7 @@ public abstract class PhpEnvironment {
      * Get any PHP command line interpreter.
      * @return PHP CLI or <code>null</code> if none found.
      */
+    @CheckForNull
     public String getAnyPhpInterpreter() {
         List<String> allPhpInterpreters = getAllPhpInterpreters();
         if (allPhpInterpreters.isEmpty()) {
@@ -123,7 +126,7 @@ public abstract class PhpEnvironment {
         return allPhpInterpreters.get(0);
     }
 
-    protected abstract List<DocumentRoot> getDocumentRoots(String projectName);
+    protected abstract List<DocumentRoot> getDocumentRoots(@NullAllowed String projectName);
 
     /**
      * Document root and its URL. It also contains flag whether this pair is preferred or not
@@ -131,11 +134,11 @@ public abstract class PhpEnvironment {
      */
     public static final class DocumentRoot {
         private final String documentRoot;
-        private final String url;
+        @NullAllowed private final String url;
         private final String hint;
         private final boolean preferred;
 
-        public DocumentRoot(String documentRoot, String url, String hint, boolean preferred) {
+        public DocumentRoot(String documentRoot, @NullAllowed String url, String hint, boolean preferred) {
             this.documentRoot = documentRoot;
             this.url = url;
             this.hint = hint;
@@ -146,6 +149,7 @@ public abstract class PhpEnvironment {
             return documentRoot;
         }
 
+        @CheckForNull
         public String getUrl() {
             return url;
         }
@@ -180,18 +184,18 @@ public abstract class PhpEnvironment {
                 || (Utilities.getOperatingSystem() & Utilities.OS_SUNOS) != 0;
     }
 
-    static String getFolderName(File location, String name) {
+    static String getFolderName(File location, @NullAllowed String name) {
         if (name == null) {
             return location.getAbsolutePath();
         }
         return new File(location, name).getAbsolutePath();
     }
 
-    static String getDefaultUrl(String urlPart) {
+    static String getDefaultUrl(@NullAllowed String urlPart) {
         return getDefaultUrl(urlPart, null);
     }
 
-    static String getDefaultUrl(String urlPart, Integer port) {
+    static String getDefaultUrl(@NullAllowed String urlPart, @NullAllowed Integer port) {
         StringBuilder url = new StringBuilder(100);
         url.append("http://localhost"); // NOI18N
         if (port != null) {
@@ -209,7 +213,8 @@ public abstract class PhpEnvironment {
     /**
      * Return "htdocs" directory or null.
      */
-    static File findHtDocsDirectory(File startDir, FilenameFilter filenameFilter) {
+    @CheckForNull
+    static File findHtDocsDirectory(File startDir, @NullAllowed FilenameFilter filenameFilter) {
         LOGGER.log(Level.FINE, "Searching for htdocs in {0}", startDir);
         String[] subDirNames = startDir.list(filenameFilter);
         if (subDirNames == null || subDirNames.length == 0) {
@@ -239,7 +244,8 @@ public abstract class PhpEnvironment {
      * @return {@link DocumentRoot document root} for ~/public_html or <code>null</code>.
      * @see #getDocumentRoots(java.lang.String)
      */
-    static DocumentRoot getUserPublicHtmlDocumentRoot(String projectName) {
+    @CheckForNull
+    static DocumentRoot getUserPublicHtmlDocumentRoot(@NullAllowed String projectName) {
         DocumentRoot docRoot = null;
         // ~/public_html
         File userDir = new File(System.getProperty("user.home"), "public_html"); // NOI18N

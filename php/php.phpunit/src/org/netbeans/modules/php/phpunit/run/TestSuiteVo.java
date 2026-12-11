@@ -22,6 +22,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.api.util.StringUtils;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileUtil;
@@ -56,6 +57,7 @@ public final class TestSuiteVo {
         return file;
     }
 
+    @CheckForNull
     public FileObject getLocation() {
         if (file == null) {
             return null;

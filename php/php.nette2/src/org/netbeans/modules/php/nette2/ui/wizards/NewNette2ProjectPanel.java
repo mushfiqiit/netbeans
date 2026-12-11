@@ -21,6 +21,7 @@ package org.netbeans.modules.php.nette2.ui.wizards;
 import java.awt.Cursor;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.options.OptionsDisplayer;
 import org.netbeans.modules.php.nette2.options.Nette2Options;
 import org.netbeans.modules.php.nette2.ui.options.Nette2OptionsPanelController;
@@ -37,6 +38,7 @@ public class NewNette2ProjectPanel extends javax.swing.JPanel implements ChangeL
         initComponents();
     }
 
+    @CheckForNull
     public String getErrorMessage() {
         String sandboxMessage = Nette2OptionsPanelController.validateSandbox(Nette2Options.getInstance().getSandbox());
         if (sandboxMessage != null) {

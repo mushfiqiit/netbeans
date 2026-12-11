@@ -28,6 +28,8 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.fold.Fold;
 import org.netbeans.api.editor.fold.FoldTemplate;
 import org.netbeans.api.editor.fold.FoldType;
@@ -43,7 +45,7 @@ import org.openide.util.Exceptions;
  * @author sdedic
  */
 public class ResourceContentReader implements ContentReader, ChangeListener {
-    private volatile Method accessor;
+    @NullAllowed private volatile Method accessor;
     private volatile boolean reported;
     private ResourceStringLoader    loader;
     
@@ -55,6 +57,7 @@ public class ResourceContentReader implements ContentReader, ChangeListener {
     public void stateChanged(ChangeEvent e) {
     }
     
+    @CheckForNull
     ResourceStringFoldInfo access(Fold f) {
         if (accessor == null && !reported) {
             try {
@@ -81,6 +84,7 @@ public class ResourceContentReader implements ContentReader, ChangeListener {
         return null;
     }
     
+    @CheckForNull
     @Override
     public CharSequence read(Document d, Fold f, FoldTemplate ft) throws BadLocationException {
         ResourceStringFoldInfo info = access(f);

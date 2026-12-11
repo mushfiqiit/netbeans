@@ -19,6 +19,8 @@
 package org.netbeans.modules.java.lsp.server.explorer;
 
 import java.awt.Graphics2D;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.lsp.server.explorer.api.ExplorerManagerFactory;
 import java.awt.Image;
 import java.awt.image.BufferedImage;
@@ -113,7 +115,7 @@ public class TreeNodeRegistryImpl implements TreeNodeRegistry {
     
     private int nodeCounter = 1;
     
-    private NbCodeLanguageClient langClient;
+    @NullAllowed private NbCodeLanguageClient langClient;
 
     /**
      * Delay firing of node changes, in milliseconds. Node change events reported will
@@ -261,7 +263,7 @@ public class TreeNodeRegistryImpl implements TreeNodeRegistry {
         // delegate the TreeViewProvider notification out:
         final TreeViewProvider tvp = new TreeViewProvider(id, em, this, new ProxyLookup(expLookup, ctxLookup)) {
             @Override
-            protected void onDidChangeTreeData(Node n, NodeChangeType type, String property) {
+            protected void onDidChangeTreeData(@NullAllowed Node n, @NullAllowed NodeChangeType type, @NullAllowed String property) {
                 int rootId = findId(em.getRootContext());
                 if (n == null) {
                     notifyItemChanged(new NodeChangedParams(rootId));
@@ -419,6 +421,7 @@ public class TreeNodeRegistryImpl implements TreeNodeRegistry {
         return res;
     }
     
+    @CheckForNull
     private byte[] printImagePngData(Image i) throws IOException {
         BufferedImage bi;
         if (i instanceof BufferedImage) {
@@ -529,7 +532,7 @@ public class TreeNodeRegistryImpl implements TreeNodeRegistry {
             this.node = node;
         }
         
-        public void add(Set<NodeChangeType> toAdd) {
+        public void add(@NullAllowed Set<NodeChangeType> toAdd) {
             boolean prevN = types.contains(NodeChangeType.CHILDREN) || types.contains(NodeChangeType.DESTROY) || types.contains(NodeChangeType.SELF);
             boolean prevP = types.contains(NodeChangeType.PROPERTY);
             types.addAll(toAdd);
@@ -653,7 +656,7 @@ public class TreeNodeRegistryImpl implements TreeNodeRegistry {
     }
     
     @Override
-    public long addNodeChangesListener(int id, Set<NodeChangeType> types) {
+    public long addNodeChangesListener(int id, @NullAllowed Set<NodeChangeType> types) {
         Node n = findNode(id);
         if (n == null) {
             return -1;
@@ -669,7 +672,7 @@ public class TreeNodeRegistryImpl implements TreeNodeRegistry {
     }
 
     @Override
-    public void removeNodeChangesListener(long listenerId, Set<NodeChangeType> types) {
+    public void removeNodeChangesListener(long listenerId, @NullAllowed Set<NodeChangeType> types) {
         synchronized (this) {
             L l = nodeListeners.get(listenerId);
             if (l == null) {

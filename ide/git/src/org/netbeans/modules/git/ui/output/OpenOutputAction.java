@@ -21,6 +21,7 @@ package org.netbeans.modules.git.ui.output;
 
 import java.awt.event.ActionEvent;
 import java.io.File;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.git.ui.actions.MultipleRepositoryAction;
 import org.netbeans.modules.versioning.spi.VCSContext;
 import org.openide.awt.ActionID;
@@ -35,6 +36,7 @@ import org.openide.util.RequestProcessor.Task;
 @ActionRegistration(displayName = "#LBL_OpenOutputAction_Name")
 public class OpenOutputAction extends MultipleRepositoryAction {
 
+    @CheckForNull
     @Override
     protected Task performAction (File repository, File[] roots, VCSContext context) {
         OutputLogger.getLogger(repository).getOpenOutputAction().actionPerformed(new ActionEvent(this, ActionEvent.ACTION_PERFORMED, repository.getAbsolutePath()));

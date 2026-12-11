@@ -27,6 +27,7 @@ import java.util.List;
 import java.util.prefs.Preferences;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.api.queries.CollocationQuery;
@@ -50,18 +51,18 @@ public class EclipseProjectReference {
 
     private Project project;
     private final File eclipseProjectLocation;
-    private final File eclipseWorkspaceLocation;
+    @NullAllowed private final File eclipseWorkspaceLocation;
     private long timestamp;
     private String key;
     
     private boolean initialized;
-    private EclipseProject eclipseProject;
+    @NullAllowed private EclipseProject eclipseProject;
     private ProjectImportModel importModel;
     
     private static final String PROJECT_PREFIX = "project-"; //NOI18N
     private static final String WORKSPACE_PREFIX = "workspace-"; //NOI18N
     
-    public EclipseProjectReference(Project project, String eclipseProjectLocation, String eclipseWorkspaceLocation, long timestamp, String key) {
+    public EclipseProjectReference(Project project, String eclipseProjectLocation, @NullAllowed String eclipseWorkspaceLocation, long timestamp, String key) {
         this.eclipseProjectLocation = PropertyUtils.resolveFile(FileUtil.toFile(project.getProjectDirectory()), eclipseProjectLocation);
         if (eclipseWorkspaceLocation != null) {
             this.eclipseWorkspaceLocation = PropertyUtils.resolveFile(FileUtil.toFile(project.getProjectDirectory()), eclipseWorkspaceLocation);
@@ -93,6 +94,7 @@ public class EclipseProjectReference {
         return getEclipseProjectLocation();
     }
 
+    @CheckForNull
     File getFallbackWorkspaceProjectLocation() {
         if (eclipseWorkspaceLocation == null) {
             return null;
@@ -104,7 +106,7 @@ public class EclipseProjectReference {
         return getEclipseWorkspaceLocation();
     }
 
-    void updateReference(String eclipseLocation, String eclipseWorkspace) {
+    void updateReference(@NullAllowed String eclipseLocation, @NullAllowed String eclipseWorkspace) {
         if (eclipseLocation != null) {
             getPreferences().put(PROJECT_PREFIX+getEclipseProjectLocation().getPath(), eclipseLocation); //NOI18N
         }
@@ -216,6 +218,7 @@ public class EclipseProjectReference {
                  (eclipseWorkspaceLocation != null && EclipseUtils.isRegularWorkSpace(getFallbackWorkspaceProjectLocation())));
     }
 
+    @CheckForNull
     public EclipseProject getEclipseProject(boolean forceReload) {
         if (forceReload || !initialized) {
             try {

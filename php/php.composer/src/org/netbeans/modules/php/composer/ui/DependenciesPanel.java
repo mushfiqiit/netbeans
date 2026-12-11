@@ -96,7 +96,7 @@ public final class DependenciesPanel extends JPanel {
     private static final SearchResult SEARCHING_SEARCH_RESULT = new SearchResult(null, null);
     private static final SearchResult NO_RESULTS_SEARCH_RESULT = new SearchResult(null, null);
 
-    private final PhpModule phpModule;
+    @NullAllowed private final PhpModule phpModule;
     private final List<SearchResult> searchResults = Collections.synchronizedList(new ArrayList<SearchResult>());
     // @GuardedBy("EDT")
     private final ResultsListModel resultsModel = new ResultsListModel(searchResults);
@@ -123,7 +123,7 @@ public final class DependenciesPanel extends JPanel {
         return create(null);
     }
 
-    public static DependenciesPanel create(PhpModule phpModule) {
+    public static DependenciesPanel create(@NullAllowed PhpModule phpModule) {
         return new DependenciesPanel(phpModule);
     }
 
@@ -346,6 +346,7 @@ public final class DependenciesPanel extends JPanel {
         }
     }
 
+    @CheckForNull
     @NbBundle.Messages("DependenciesPanel.details.loading=Loading package details...")
     private String getResultsDetails(final String resultName, boolean fetchDetails) {
         if (resultName == null) {
@@ -699,6 +700,7 @@ public final class DependenciesPanel extends JPanel {
             return searchResults.size();
         }
 
+        @CheckForNull
         @Override
         public SearchResult getElementAt(int index) {
             assert EventQueue.isDispatchThread();
@@ -755,7 +757,7 @@ public final class DependenciesPanel extends JPanel {
         // @GuardedBy("EDT")
         private final List<String> versions = new ArrayList<>();
 
-        private volatile String selectedVersion = null;
+        @NullAllowed private volatile String selectedVersion = null;
 
 
         public VersionComboBoxModel() {

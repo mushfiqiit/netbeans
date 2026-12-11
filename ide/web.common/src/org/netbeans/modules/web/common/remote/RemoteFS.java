@@ -31,6 +31,7 @@ import java.util.Map;
 import java.util.Set;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.web.common.spi.RemoteFSDecorator;
 import org.openide.filesystems.*;
 import org.openide.util.Lookup;
@@ -96,9 +97,11 @@ public class RemoteFS extends AbstractFileSystem {
         }
     }
     
+    @CheckForNull
     private FileObject getDelegateFor(String name) {
         return getDelegateFor(name, true);
     }
+    @CheckForNull
     private FileObject getDelegateFor(String name, boolean asynchronous) {
         URL url = getURLforName(name);
         if (url == null) {
@@ -245,6 +248,7 @@ public class RemoteFS extends AbstractFileSystem {
         RemoteAttributes() {
         }
 
+        @CheckForNull
         @Override
         public Object readAttribute(String name, String attrName) {
             if ("java.io.File".equals(attrName)) {      // NOI18N

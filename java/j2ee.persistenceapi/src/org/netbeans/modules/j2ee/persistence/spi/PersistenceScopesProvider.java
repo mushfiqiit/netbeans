@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.j2ee.persistence.spi;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.j2ee.persistence.api.PersistenceScopes;
 import org.openide.filesystems.FileObject;
 
@@ -37,6 +39,7 @@ public interface PersistenceScopesProvider {
      *
      * @return an instance of <code>PersistenceScopes</code>; never null.
      */
+    @CheckForNull
     PersistenceScopes getPersistenceScopes();
 
     /**
@@ -46,7 +49,8 @@ public interface PersistenceScopesProvider {
      * @return an instance of <code>PersistenceScopes</code>; never null.
      * @since 1.37
      */
-    default PersistenceScopes getPersistenceScopes(FileObject fo) {
+    @CheckForNull
+    default PersistenceScopes getPersistenceScopes(@NullAllowed FileObject fo) {
         return getPersistenceScopes();
     }
 }

@@ -59,12 +59,12 @@ public class EnumDeclaration extends TypeDeclaration {
     @NullAllowed
     private final Expression backingType;
 
-    private EnumDeclaration(int start, int end, Identifier className, Expression backingType, Expression[] interfaces, Block body, List<Attribute> attributes) {
+    private EnumDeclaration(int start, int end, Identifier className, @NullAllowed Expression backingType, @NullAllowed Expression[] interfaces, Block body, List<Attribute> attributes) {
         super(start, end, className, interfaces, body, attributes);
         this.backingType = backingType;
     }
 
-    private EnumDeclaration(int start, int end, Identifier className, Expression backingType, List<Expression> interfaces, Block body, List<Attribute> attributes) {
+    private EnumDeclaration(int start, int end, Identifier className, @NullAllowed Expression backingType, List<Expression> interfaces, Block body, List<Attribute> attributes) {
         this(start, end, className, backingType, interfaces == null ? null : interfaces.toArray(new Expression[0]), body, attributes);
     }
 

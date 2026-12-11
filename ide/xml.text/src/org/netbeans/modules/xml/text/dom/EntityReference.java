@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.xml.text.dom;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.xml.text.api.dom.XMLSyntaxSupport;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.xml.lexer.XMLTokenId;
@@ -39,6 +40,7 @@ public final class EntityReference extends SyntaxNode implements org.w3c.dom.Ent
         super(syntax, token, start, end);
     }
 
+    @CheckForNull
     public String getNodeName() {
 //        TokenItem target = first().getNext();
 //        if (target != null) {

@@ -29,7 +29,9 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Session;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.classpath.JavaClassPathConstants;
@@ -83,6 +85,7 @@ public final class ShellProjectUtils {
      * @param s
      * @return project or {@code null}.
      */
+    @CheckForNull
     public static Project getSessionProject(Session s) {
         Map m = s.lookupFirst(null, Map.class);
         if (m == null) {
@@ -109,6 +112,7 @@ public final class ShellProjectUtils {
         return UnitTestForSourceQuery.findSources(sg.getRootFolder()).length == 0;
     }
 
+    @CheckForNull
     public static JavaPlatform findPlatform(ClassPath bootCP) {
         Set<URL> roots = to2Roots(bootCP);
         for (JavaPlatform platform : JavaPlatformManager.getDefault().getInstalledPlatforms()) {
@@ -136,7 +140,7 @@ public final class ShellProjectUtils {
      * @param in optional; the collection
      * @return original collection or a new one with imported modules added
      */
-    public static Collection<String> findProjectImportedModules(Project project, Collection<String> in) {
+    public static Collection<String> findProjectImportedModules(Project project, @NullAllowed Collection<String> in) {
         Collection<String> result = in != null ? in : new HashSet<>();
         if (project == null) {
             return result;
@@ -160,7 +164,7 @@ public final class ShellProjectUtils {
         return result;
     }
     
-    public static Set<String>   findProjectModules(Project project, Set<String> in) {
+    public static Set<String>   findProjectModules(Project project, @NullAllowed Set<String> in) {
         Set<String> result = in != null ? in : new HashSet<>();
         if (project == null) {
             return result;
@@ -290,6 +294,7 @@ public final class ShellProjectUtils {
         return ClassPathSupport.createProxyClassPath(delegates.toArray(ClassPath[]::new));
     }
     
+    @CheckForNull
     public static ClassPath projecRuntimeClassPath(Project project) {
         if (project == null) {
             return null;
@@ -374,7 +379,8 @@ public final class ShellProjectUtils {
         return addReads;
     }
     
-    public static FileObject findProjectRoots(Project project, List<URL> urls) {
+    @CheckForNull
+    public static FileObject findProjectRoots(Project project, @NullAllowed List<URL> urls) {
         if (project == null) {
             return null;
         }

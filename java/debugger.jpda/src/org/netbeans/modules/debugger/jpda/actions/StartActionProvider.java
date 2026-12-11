@@ -30,6 +30,7 @@ import java.util.Set;
 import java.util.logging.Level;
 
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.ActionsManager;
 import org.netbeans.spi.debugger.ContextProvider;
 import org.netbeans.api.debugger.Session;
@@ -73,7 +74,7 @@ public class StartActionProvider extends ActionsProvider implements Cancellable 
 
     private final JPDADebuggerImpl debuggerImpl;
     private final ContextProvider lookupProvider;
-    private Thread startingThread;
+    @NullAllowed private Thread startingThread;
     private final Object startingThreadLock = new Object();
     
     

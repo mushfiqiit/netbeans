@@ -24,6 +24,8 @@ import java.util.logging.Level;
 import java.awt.EventQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.loaders.FolderInstance;
 import org.openide.util.Mutex;
 import org.openide.util.Task;
@@ -153,8 +155,9 @@ public final class AWTTask extends org.openide.util.Task {
      * and can wake it up, as soon as somebody starts to wait on AWTTask.
      */
     private static final class EDT {
-        private Thread awt;
+        @NullAllowed private Thread awt;
         
+        @CheckForNull
         public synchronized Thread enter() {
             assert EventQueue.isDispatchThread();
             Thread p = awt;
@@ -162,7 +165,7 @@ public final class AWTTask extends org.openide.util.Task {
             return p;
         }
         
-        public synchronized void exit(Thread previous) {
+        public synchronized void exit(@NullAllowed Thread previous) {
             assert EventQueue.isDispatchThread();
             assert awt == Thread.currentThread() : "awt = " + awt;
             awt = previous;

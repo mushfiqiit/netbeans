@@ -26,6 +26,7 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.filechooser.FileFilter;
 import static org.netbeans.modules.maven.nodes.Bundle.*;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.DialogDescriptor;
 import org.openide.DialogDisplayer;
 import org.openide.NotifyDescriptor;
@@ -143,6 +144,7 @@ public class InstallDocSourcePanel extends javax.swing.JPanel {
         return fil != null && fil.exists() ? fil : null;
     }
     
+    @CheckForNull
     @Messages({"BTN_Select=Select", "TIT_Use_local_docs=Use local Javadoc", "TIT_Use_local_source=Use local sources"})
     public static File showInstallDialog(boolean javadoc) {
         final InstallDocSourcePanel panel = new InstallDocSourcePanel(javadoc);

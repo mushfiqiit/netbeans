@@ -20,6 +20,7 @@ package org.netbeans.modules.java.source.classpath;
 
 import java.net.URL;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.queries.SourceForBinaryQuery;
 import org.netbeans.spi.java.queries.SourceForBinaryQueryImplementation;
 import org.netbeans.spi.java.queries.SourceForBinaryQueryImplementation2;
@@ -30,6 +31,7 @@ import org.openide.util.lookup.ServiceProvider;
 
 @ServiceProvider(service = SourceForBinaryQueryImplementation.class, position = 100000)
 public final class SourceNextToBinaryQueryImpl implements SourceForBinaryQueryImplementation {
+    @CheckForNull
     @Override
     public SourceForBinaryQuery.Result findSourceRoots(URL binaryRoot) {
         URL file = FileUtil.getArchiveFile(binaryRoot);

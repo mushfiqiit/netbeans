@@ -47,7 +47,7 @@ public class SingleUseStatementPart extends UseStatementPart {
         this(start, end, null, name, alias);
     }
 
-    public SingleUseStatementPart(int start, int end, UseStatement.Type type, @NonNull NamespaceName name, @NullAllowed Identifier alias) {
+    public SingleUseStatementPart(int start, int end, @NullAllowed UseStatement.Type type, @NonNull NamespaceName name, @NullAllowed Identifier alias) {
         super(start, end);
         if (name == null) {
             throw new IllegalArgumentException();

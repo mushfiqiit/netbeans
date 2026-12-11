@@ -19,6 +19,7 @@
 package org.netbeans.api.lsp;
 
 import java.util.function.Supplier;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * An action over the code with lazy edit computation.
@@ -66,6 +67,7 @@ public final class LazyCodeAction extends CodeAction {
         this.lazyEdit = lazyEdit;
     }
 
+    @CheckForNull
     @Override
     public WorkspaceEdit getEdit() {
         try {

@@ -44,6 +44,7 @@ import javax.swing.tree.TreePath;
 import org.apache.maven.MavenExecutionException;
 import org.apache.maven.artifact.Artifact;
 import org.apache.maven.project.MavenProject;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.embedder.tree.DependencyNode;
 import org.netbeans.modules.maven.embedder.DependencyTreeFactory;
 import org.netbeans.modules.maven.embedder.EmbedderFactory;
@@ -63,15 +64,15 @@ public class ExcludeDependencyPanel extends javax.swing.JPanel {
     
     
     private MavenProject project;
-    private DependencyNode rootnode;
+    @NullAllowed private DependencyNode rootnode;
     private Map<Artifact, TreeModel> modelCache;
     private Map<ChangeListener, CheckNode> change2Trans;
     private Map<ChangeListener, List<CheckNode>> change2Refs;
     private boolean isSingle = false;
-    private NotificationLineSupport lineSupport;
+    @NullAllowed private NotificationLineSupport lineSupport;
 
     /** Creates new form ExcludeDependencyPanel */
-    public ExcludeDependencyPanel(MavenProject prj, final Artifact single, final Set<DependencyNode> directs, final DependencyNode root) {
+    public ExcludeDependencyPanel(MavenProject prj, @NullAllowed final Artifact single, final Set<DependencyNode> directs, final DependencyNode root) {
         project = prj;
         modelCache = new HashMap<Artifact, TreeModel>();
         change2Trans = new HashMap<ChangeListener, CheckNode>();

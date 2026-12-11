@@ -21,6 +21,7 @@ package org.netbeans.modules.java.lsp.server;
 import java.util.concurrent.Future;
 
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.lsp.server.debugging.NbProtocolServer;
 import org.netbeans.modules.java.lsp.server.protocol.NbLspServer;
 
@@ -38,8 +39,8 @@ public final class LspSession {
     private final ProxyLookup.Controller dapServices = new ProxyLookup.Controller();
     private final Lookup sessionLookup;
 
-    private volatile NbLspServer lspServer;
-    private volatile NbProtocolServer dapServer;
+    @NullAllowed private volatile NbLspServer lspServer;
+    @NullAllowed private volatile NbProtocolServer dapServer;
 
     LspSession() {
         sessionLookup = new ProxyLookup(
@@ -114,6 +115,7 @@ public final class LspSession {
          */
         Future<Void> getRunningFuture();
 
+        @CheckForNull
         default Lookup getServerLookup() {
             return null;
         }

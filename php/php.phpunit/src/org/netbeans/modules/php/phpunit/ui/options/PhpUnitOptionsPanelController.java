@@ -26,6 +26,7 @@ import javax.swing.JComponent;
 import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.StringUtils;
 import org.netbeans.modules.php.api.util.UiUtils;
 import org.netbeans.modules.php.api.validation.ValidationResult;
@@ -55,11 +56,11 @@ public class PhpUnitOptionsPanelController extends OptionsPanelController implem
     private static final RequestProcessor RP = new RequestProcessor(PhpUnitOptionsPanelController.class);
 
     // @GuardedBy("EDT")
-    private PhpUnitOptionsPanel phpUnitOptionsPanel = null;
+    @NullAllowed private PhpUnitOptionsPanel phpUnitOptionsPanel = null;
     private volatile boolean changed = false;
     private boolean firstOpening = true;
-    private String previousPhpUnitPath;
-    private String previousSkeletonGeneratorPath;
+    @NullAllowed private String previousPhpUnitPath;
+    @NullAllowed private String previousSkeletonGeneratorPath;
 
 
     @Override

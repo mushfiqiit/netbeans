@@ -24,6 +24,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.analysis.commands.CodeSniffer;
 import org.netbeans.modules.php.analysis.commands.CodingStandardsFixer;
 import org.netbeans.modules.php.analysis.commands.MessDetector;
@@ -204,6 +205,7 @@ public final class AnalysisUiUtils {
                 return param.getWindowTitle();
             }
 
+            @CheckForNull
             @Override
             public String getListTitle() {
                 return param.getListTitle();
@@ -214,6 +216,7 @@ public final class AnalysisUiUtils {
                 return param.getPleaseWaitPart();
             }
 
+            @CheckForNull
             @Override
             public String getNoItemsFound() {
                 return param.getNoItemsFound();
@@ -226,9 +229,9 @@ public final class AnalysisUiUtils {
 
         private final List<String> filenames = new ArrayList<>();
         private String windowTitle;
-        private String listTitle;
+        @NullAllowed private String listTitle;
         private String pleaseWaitPart;
-        private String noItemsFound;
+        @NullAllowed private String noItemsFound;
 
         public List<String> getFilenames() {
             return Collections.unmodifiableList(filenames);
@@ -238,6 +241,7 @@ public final class AnalysisUiUtils {
             return windowTitle;
         }
 
+        @CheckForNull
         public String getListTitle() {
             return listTitle;
         }
@@ -246,6 +250,7 @@ public final class AnalysisUiUtils {
             return pleaseWaitPart;
         }
 
+        @CheckForNull
         public String getNoItemsFound() {
             return noItemsFound;
         }

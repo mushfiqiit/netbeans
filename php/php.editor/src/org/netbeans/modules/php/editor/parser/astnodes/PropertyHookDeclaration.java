@@ -21,6 +21,7 @@ package org.netbeans.modules.php.editor.parser.astnodes;
 import java.util.ArrayList;
 import java.util.List;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.editor.parser.astnodes.BodyDeclaration.Modifier;
 
 /// Represents a property(field) hook declaration.
@@ -50,7 +51,7 @@ public class PropertyHookDeclaration extends Statement implements Attributed {
     private final int modifier;
     private final Identifier name;
     private final List<FormalParameter> formalParameters = new ArrayList<>();
-    private final Block body;
+    @NullAllowed private final Block body;
     private final boolean isReference;
     private final List<Attribute> attributes = new ArrayList<>();
 
@@ -157,7 +158,7 @@ public class PropertyHookDeclaration extends Statement implements Attributed {
         private final Identifier name;
         private int modifier;
         private boolean isReference = false;
-        private Block body = null;
+        @NullAllowed private Block body = null;
         private List<FormalParameter> formalParameters = List.of();
         private List<Attribute> attributes = List.of();
 
@@ -172,7 +173,7 @@ public class PropertyHookDeclaration extends Statement implements Attributed {
             return this;
         }
 
-        public Builder body(Block body) {
+        public Builder body(@NullAllowed Block body) {
             this.body = body;
             return this;
         }

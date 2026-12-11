@@ -81,13 +81,14 @@ public final class NbPlatform implements SourceRootsProvider, JavadocRootsProvid
     public static final String PLATFORM_ID_DEFAULT = "default"; // NOI18N
     private static final Logger LOG = Logger.getLogger(NbPlatform.class.getName());
     
-    private static volatile Set<NbPlatform> platforms;
+    @NullAllowed private static volatile Set<NbPlatform> platforms;
     
     private final PropertyChangeSupport pcs;
     private final SourceRootsSupport srs;
     private final JavadocRootsSupport jrs;
 
     private static volatile boolean inited;
+    @CheckForNull
     private static Map<String,String> initBuildProperties() {
         if (inited) {
             return null;
@@ -238,6 +239,7 @@ public final class NbPlatform implements SourceRootsProvider, JavadocRootsProvid
     /**
      * Get the location of the default platform, or null.
      */
+    @CheckForNull
     public static File defaultPlatformLocation() {
         // XXX cache the result?
         // Semi-arbitrary platform* component.
@@ -467,12 +469,12 @@ public final class NbPlatform implements SourceRootsProvider, JavadocRootsProvid
     }
     
     private final String id;
-    private String label;
+    @NullAllowed private String label;
     private File nbdestdir;
     private File harness;
-    private HarnessVersion harnessVersion;
+    @NullAllowed private HarnessVersion harnessVersion;
     
-    private NbPlatform(String id, String label, File nbdestdir, File harness, URL[] sources, URL[] javadoc) {
+    private NbPlatform(String id, @NullAllowed String label, File nbdestdir, File harness, URL[] sources, URL[] javadoc) {
         this.id = id;
         this.label = label;
         this.nbdestdir = nbdestdir;
@@ -560,6 +562,7 @@ public final class NbPlatform implements SourceRootsProvider, JavadocRootsProvid
     /**
      * Gets Javadoc which should by default be associated with a platform.
      */
+    @CheckForNull
     public @Override URL[] getDefaultJavadocRoots() {
         if (isDefault()) {
             File apidocsZip = InstalledFileLocator.getDefault().locate("docs/NetBeansAPIs.zip", "org.netbeans.modules.apisupport.apidocs", true); // NOI18N
@@ -616,11 +619,12 @@ public final class NbPlatform implements SourceRootsProvider, JavadocRootsProvid
         jrs.setJavadocRoots(roots);
     }
 
-    private URL[] defaultSourceRoots;
+    @NullAllowed private URL[] defaultSourceRoots;
 
     /**
      * Get any sources which should by default be associated with the default platform.
      */
+    @CheckForNull
     public @Override URL[] getDefaultSourceRoots() {
         if (! isDefault()) {
             return null;
@@ -784,6 +788,7 @@ public final class NbPlatform implements SourceRootsProvider, JavadocRootsProvid
         return ModuleList.findOrCreateModuleListFromBinaries(nbdestdir);
     }
 
+    @CheckForNull
     private static File findCoreJar(File destdir) {
         File[] subdirs = destdir.listFiles();
         if (subdirs != null) {
@@ -901,6 +906,7 @@ public final class NbPlatform implements SourceRootsProvider, JavadocRootsProvid
         }
         return MessageFormat.format(currVer, new Object[] {implVers});
     }
+    @CheckForNull
     private static String findCurrVer(JarFile jar, String infix) throws IOException {
         // first try to find the Bundle for 5.0+ (after openide split)
         ZipEntry bundle = jar.getEntry("org/netbeans/core/startup/Bundle" + infix + ".properties"); // NOI18N

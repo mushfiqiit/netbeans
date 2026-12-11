@@ -20,6 +20,7 @@ package org.netbeans.modules.languages.antlr;
 
 import java.util.Collection;
 import java.util.EnumSet;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.lexer.InputAttributes;
 import org.netbeans.api.lexer.Language;
 import org.netbeans.api.lexer.LanguagePath;
@@ -66,6 +67,7 @@ public enum AntlrTokenId implements TokenId {
             return EnumSet.allOf(AntlrTokenId.class);
         }
 
+        @CheckForNull
         @Override
         protected LanguageEmbedding<? extends TokenId> embedding(Token<AntlrTokenId> token,
                 LanguagePath languagePath, InputAttributes inputAttributes) {

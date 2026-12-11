@@ -42,6 +42,8 @@ import javax.swing.text.Caret;
 import javax.swing.text.EditorKit;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.TextAction;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.api.editor.settings.KeyBindingSettings;
@@ -64,11 +66,11 @@ public final class EditorActionUtilities {
     // -J-Dorg.netbeans.modules.editor.lib2.actions.EditorActionUtilities.level=FINEST
     private static final Logger LOG = Logger.getLogger(EditorActionUtilities.class.getName());
 
-    private static Map<String,Map<String,KeyStroke>> mimeType2actionName2KeyStroke;
+    @NullAllowed private static Map<String,Map<String,KeyStroke>> mimeType2actionName2KeyStroke;
 
     private static Map<String,Boolean> mimeType2ListenerPresent = new HashMap<String, Boolean>();
 
-    private static SearchableEditorKit globalActionsKit;
+    @NullAllowed private static SearchableEditorKit globalActionsKit;
 
     private static final Map<EditorKit,SearchableEditorKit> kit2searchable = new WeakHashMap<EditorKit,SearchableEditorKit>();
     
@@ -103,6 +105,7 @@ public final class EditorActionUtilities {
         return (Icon) a.getValue(Action.LARGE_ICON_KEY);
     }
 
+    @CheckForNull
     public static Icon createSmallIcon(Action a) {
         String iconBase = (String) a.getValue(AbstractEditorAction.ICON_RESOURCE_KEY);
         if (iconBase != null) {
@@ -111,6 +114,7 @@ public final class EditorActionUtilities {
         return null;
     }
 
+    @CheckForNull
     public static Icon createLargeIcon(Action a) {
         String iconBase = (String) a.getValue(AbstractEditorAction.ICON_RESOURCE_KEY);
         if (iconBase != null) {
@@ -208,6 +212,7 @@ public final class EditorActionUtilities {
         }
     }
     
+    @CheckForNull
     public static EditorKit getKit(String mimeType) {
         Lookup.Result<EditorKit> result = MimeLookup.getLookup(mimeType).lookupResult(EditorKit.class);
         Iterator<? extends EditorKit> instancesIterator = result.allInstances().iterator();
@@ -234,6 +239,7 @@ public final class EditorActionUtilities {
      * @param actionName non-null action name.
      * @return action's instance or null.
      */
+    @CheckForNull
     public static Action getAction(EditorKit kit, String actionName) {
         return getSearchableKit(kit).getAction(actionName);
     }
@@ -279,6 +285,7 @@ public final class EditorActionUtilities {
         return path.toString();
     }
 
+    @CheckForNull
     public static Preferences getPreferences(Map<String,?> attrs) {
         String mimeType = (String) attrs.get(AbstractEditorAction.MIME_TYPE_KEY);
         if (mimeType != null) {
@@ -288,6 +295,7 @@ public final class EditorActionUtilities {
         return (mimeLookup != null) ? mimeLookup.lookup(Preferences.class) : null;
     }
 
+    @CheckForNull
     public static Preferences getGlobalPreferences() {
         Lookup globalMimeLookup = MimeLookup.getLookup(MimePath.EMPTY);
         return (globalMimeLookup != null) ? globalMimeLookup.lookup(Preferences.class) : null;
@@ -297,6 +305,7 @@ public final class EditorActionUtilities {
      * Get single-key accelerator for a given declared action.
      * Only a single-key accelerators are supported.
      */
+    @CheckForNull
     public static KeyStroke getAccelerator(FileObject fo) {
         if (fo == null) {
             throw new IllegalArgumentException("Must be called with non-null fileObject"); // NOI18N
@@ -339,6 +348,7 @@ public final class EditorActionUtilities {
      * (there's just JMenuItem.setAccelerator() and its impl is L&F-based)
      * so just display single-keystroke accelerators.
      */
+    @CheckForNull
     public static KeyStroke getAccelerator(String mimeType, String actionName) {
         KeyStroke ks = null;
         if (actionName != null) {
@@ -383,26 +393,32 @@ public final class EditorActionUtilities {
         return new EmptyAction();
     }
     
+    @CheckForNull
     public static String getGlobalActionDisplayName(Map<String,?> attrs) {
         return (String) getGlobalActionProperty(attrs, AbstractEditorAction.DISPLAY_NAME_KEY);
     }
 
+    @CheckForNull
     public static String getGlobalActionShortDescription(Map<String,?> attrs) {
         return (String) getGlobalActionProperty(attrs, Action.SHORT_DESCRIPTION);
     }
 
+    @CheckForNull
     public static String getGlobalActionIconResource(Map<String,?> attrs) {
         return (String) getGlobalActionProperty(attrs, AbstractEditorAction.ICON_RESOURCE_KEY);
     }
 
+    @CheckForNull
     public static String getGlobalActionMenuText(Map<String,?> attrs) {
         return (String) getGlobalActionProperty(attrs, AbstractEditorAction.MENU_TEXT_KEY);
     }
 
+    @CheckForNull
     public static String getGlobalActionPopupText(Map<String,?> attrs) {
         return (String) getGlobalActionProperty(attrs, AbstractEditorAction.POPUP_TEXT_KEY);
     }
 
+    @CheckForNull
     public static Object getGlobalActionProperty(Map<String,?> attrs, String key) {
         Object value = null;
         String actionName = (String) attrs.get(Action.NAME);
@@ -444,6 +460,7 @@ public final class EditorActionUtilities {
             }
         }
 
+        @CheckForNull
         @Override
         public Action getAction(String actionName) {
             Reference<Action> actionRef = name2actionRef.get(actionName);

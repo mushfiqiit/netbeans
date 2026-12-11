@@ -19,6 +19,7 @@
 package org.netbeans.modules.php.project.connections.sync.diff;
 
 import java.io.Reader;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * Stream source for empty (new, deleted) files.
@@ -29,6 +30,7 @@ public class NullStreamSource extends BaseStreamSource {
         super(name, mimeType, remote);
     }
 
+    @CheckForNull
     @Override
     protected Reader createReaderInternal() {
         return null;

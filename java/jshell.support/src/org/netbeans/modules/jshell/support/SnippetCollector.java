@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.jshell.support;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.jshell.model.Rng;
 import org.netbeans.modules.jshell.model.SnippetListener;
 import java.util.Collection;
@@ -51,6 +53,7 @@ public class SnippetCollector implements SnippetListener {
         liveJShell.eval(null);
     }
     
+    @CheckForNull
     private Rng getInputRange() {
         return null;
     }
@@ -59,6 +62,7 @@ public class SnippetCollector implements SnippetListener {
         return snippetData.keySet();
     }
     
+    @CheckForNull
     public Rng getSnippetRange(Snippet s) {
         return snippetData.get(s).textRange;
     }
@@ -89,7 +93,7 @@ public class SnippetCollector implements SnippetListener {
     
     private static class SnippetData {
         private final Snippet snippet;
-        private Rng     textRange;
+        @NullAllowed private Rng     textRange;
         private final Object  key;
 
         public SnippetData(Snippet snippet) {
@@ -97,7 +101,7 @@ public class SnippetCollector implements SnippetListener {
             this.key = snippet;
         }
         
-        public void setRange(Rng range) {
+        public void setRange(@NullAllowed Rng range) {
             this.textRange = range;
         }
         

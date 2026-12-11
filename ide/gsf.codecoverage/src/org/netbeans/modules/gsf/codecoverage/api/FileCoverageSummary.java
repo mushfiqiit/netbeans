@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.gsf.codecoverage.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 
 /**
@@ -26,7 +28,7 @@ import org.openide.filesystems.FileObject;
  */
 public class FileCoverageSummary implements Comparable<FileCoverageSummary> {
 
-    private final FileObject file;
+    @NullAllowed private final FileObject file;
     private final String displayName;
     private final int lineCount;
     private final int executedLineCount;
@@ -47,7 +49,7 @@ public class FileCoverageSummary implements Comparable<FileCoverageSummary> {
      * @param partialCount The lines that were partially executed. Return 0 for "unknown/not
      * recorded".
      */
-    public FileCoverageSummary(FileObject file, String displayName, int lineCount, int executedLineCount,
+    public FileCoverageSummary(@NullAllowed FileObject file, String displayName, int lineCount, int executedLineCount,
         int inferredCount, int partialCount) {
         this.file = file;
         this.displayName = displayName;
@@ -77,6 +79,7 @@ public class FileCoverageSummary implements Comparable<FileCoverageSummary> {
         }
     }
 
+    @CheckForNull
     public FileObject getFile() {
         return file;
     }

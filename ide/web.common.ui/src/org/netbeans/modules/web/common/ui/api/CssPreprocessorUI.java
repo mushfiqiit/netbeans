@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.web.common.ui.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.web.common.ui.cssprep.CssPreprocessorAccessor;
@@ -39,15 +40,18 @@ public final class CssPreprocessorUI {
             public CssPreprocessorUI create(CssPreprocessorUIImplementation cssPreprocessorImplementation) {
                 return new CssPreprocessorUI(cssPreprocessorImplementation);
             }
+            @CheckForNull
             @Override
             public CssPreprocessorUIImplementation.Customizer createCustomizer(CssPreprocessorUI cssPreprocessor, Project project) {
                 return cssPreprocessor.createCustomizer(project);
             }
 
+            @CheckForNull
             @Override
             public CssPreprocessorUIImplementation.Options createOptions(CssPreprocessorUI cssPreprocessor) {
                 return cssPreprocessor.createOptions();
             }
+            @CheckForNull
             @Override
             public ProjectProblemsProvider createProjectProblemsProvider(CssPreprocessorUI cssPreprocessor, Project project) {
                 return cssPreprocessor.createProjectProblemsProvider(project);
@@ -63,14 +67,17 @@ public final class CssPreprocessorUI {
         return delegate;
     }
 
+    @CheckForNull
     CssPreprocessorUIImplementation.Customizer createCustomizer(@NonNull Project project) {
         return delegate.createCustomizer(project);
     }
 
+    @CheckForNull
     CssPreprocessorUIImplementation.Options createOptions() {
         return delegate.createOptions();
     }
 
+    @CheckForNull
     ProjectProblemsProvider createProjectProblemsProvider(@NonNull Project project) {
         Parameters.notNull("project", project); // NOI18N
         return delegate.createProjectProblemsProvider(project);

@@ -32,6 +32,8 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.api.project.ProjectUtils;
@@ -65,7 +67,7 @@ public class GradleProjectConfigProvider implements
      * and is the first one in the list.
      */
     // GuardedBy(this)
-    private List<GradleExecConfiguration> configurations = null;
+    @NullAllowed private List<GradleExecConfiguration> configurations = null;
     
     // @GuardedBy(this)
     private Map<String, GradleExecConfiguration> sharedConfigs = new HashMap<>();
@@ -77,7 +79,7 @@ public class GradleProjectConfigProvider implements
      * on change automatically.
      */
     // @GuardedBy(this)
-    private String activeConfigId;
+    @NullAllowed private String activeConfigId;
     
     // @GuardedBy(this)
     private AuxiliaryConfiguration aux;
@@ -111,6 +113,7 @@ public class GradleProjectConfigProvider implements
         return aux;
     }
     
+    @CheckForNull
     @Override
     public GradleExecConfiguration getActiveConfiguration() {
         GradleExecConfiguration cfg = ProjectConfigurationSupport.getExplicitConfiguration(project, Lookup.EMPTY);
@@ -330,6 +333,7 @@ public class GradleProjectConfigProvider implements
             if (p == null) {
                 // configurae null provider.
                 p = new ConfigurableActionProvider() {
+                    @CheckForNull
                     @Override
                     public ActionMapping findDefaultMapping(String configurationId, String action) {
                         return null;
@@ -349,7 +353,7 @@ public class GradleProjectConfigProvider implements
                     }
 
                     @Override
-                    public ProjectActionMappingProvider findActionProvider(String configurationId) {
+                    public ProjectActionMappingProvider findActionProvider(@NullAllowed String configurationId) {
                         return null;
                     }
                 };

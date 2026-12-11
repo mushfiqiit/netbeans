@@ -22,6 +22,7 @@ package org.netbeans.modules.java.hints.declarative;
 import java.util.Collection;
 import java.util.LinkedList;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.java.hints.jackpot.spi.PatternConvertor;
 import org.netbeans.modules.java.hints.providers.spi.HintDescription;
 import org.openide.util.lookup.ServiceProvider;
@@ -33,6 +34,7 @@ import org.openide.util.lookup.ServiceProvider;
 @ServiceProvider(service=PatternConvertor.class)
 public class PatternConvertorImpl extends PatternConvertor {
 
+    @CheckForNull
     @Override
     protected Iterable<? extends HintDescription> parseString(String code) {
         List<HintDescription> hints = new LinkedList<>();

@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.php.nette.tester.preferences;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.api.validation.ValidationResult;
 import org.netbeans.modules.php.nette.tester.util.TesterUtils;
@@ -39,7 +40,7 @@ public final class TesterPreferencesValidator {
         return this;
     }
 
-    public TesterPreferencesValidator validatePhpIni(boolean phpIniEnabled, String phpIniPath) {
+    public TesterPreferencesValidator validatePhpIni(boolean phpIniEnabled, @NullAllowed String phpIniPath) {
         if (phpIniEnabled) {
             String warning = TesterUtils.validatePhpIniPath(phpIniPath);
             if (warning != null) {
@@ -49,7 +50,7 @@ public final class TesterPreferencesValidator {
         return this;
     }
 
-    public TesterPreferencesValidator validateTester(boolean testerEnabled, String testerPath) {
+    public TesterPreferencesValidator validateTester(boolean testerEnabled, @NullAllowed String testerPath) {
         if (testerEnabled) {
             String warning = TesterUtils.validateTesterPath(testerPath);
             if (warning != null) {
@@ -59,7 +60,7 @@ public final class TesterPreferencesValidator {
         return this;
     }
 
-    public TesterPreferencesValidator validateCoverageSourcePath(boolean sourcePathEnabled, String sourcePath) {
+    public TesterPreferencesValidator validateCoverageSourcePath(boolean sourcePathEnabled, @NullAllowed String sourcePath) {
         if (sourcePathEnabled) {
             String warning = TesterUtils.validateCoverageSourcePath(sourcePath);
             if (warning != null) {

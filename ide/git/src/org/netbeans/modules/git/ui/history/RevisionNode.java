@@ -20,6 +20,8 @@ package org.netbeans.modules.git.ui.history;
 
 import java.awt.Color;
 import java.awt.Component;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.lookup.Lookups;
 import org.openide.ErrorManager;
 
@@ -73,9 +75,9 @@ class RevisionNode extends AbstractNode {
         
     private final RepositoryRevision.Event event;
     private RepositoryRevision          container;
-    private final String path;
-    private String bgColor;
-    private String fgColor;
+    @NullAllowed private final String path;
+    @NullAllowed private String bgColor;
+    @NullAllowed private String fgColor;
     
     public RevisionNode(RepositoryRevision container, SearchHistoryPanel master) {
         super(new RevisionNodeChildren(container, master), Lookups.fixed(master, container));
@@ -116,6 +118,7 @@ class RevisionNode extends AbstractNode {
         }
     }
 
+    @CheckForNull
     private static String annotationColorForAction(char action) {
         AnnotationColorProvider acp = AnnotationColorProvider.getInstance();
         switch (action) {
@@ -181,6 +184,7 @@ class RevisionNode extends AbstractNode {
             super(name, type, displayName, shortDescription);
         }
 
+        @CheckForNull
         @Override
         public String toString() {
             try {
@@ -210,7 +214,7 @@ class RevisionNode extends AbstractNode {
         }
     }
 
-    private static String highlight(String text, String needle, String bgColor, String fgColor) {
+    private static String highlight(String text, String needle, @NullAllowed String bgColor, @NullAllowed String fgColor) {
         if (fgColor != null && bgColor != null) {
             int idx = text.toLowerCase(Locale.ROOT).indexOf(needle);
             if (idx != -1) {

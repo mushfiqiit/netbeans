@@ -31,6 +31,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.eclipse.lsp4j.debug.OutputEventArguments;
 import org.eclipse.lsp4j.debug.services.IDebugProtocolClient;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.extexecution.print.LineConvertors;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.java.queries.UnitTestForSourceQuery;
@@ -81,6 +83,7 @@ public final class TestProgressHandler implements TestResultDisplayHandler.Spi<M
         }
     }
     
+    @CheckForNull
     private String firstModulePath(ModuleInfo token) {
         List<String> paths = token.getTestRoots();
         if (paths == null || paths.isEmpty()) {
@@ -136,11 +139,11 @@ public final class TestProgressHandler implements TestResultDisplayHandler.Spi<M
     }
 
     @Override
-    public void displayMessage(ModuleInfo token, String message) {
+    public void displayMessage(ModuleInfo token, @NullAllowed String message) {
     }
 
     @Override
-    public void displayMessageSessionFinished(ModuleInfo token, String message) {
+    public void displayMessageSessionFinished(ModuleInfo token, @NullAllowed String message) {
     }
 
     @Override
@@ -175,6 +178,7 @@ public final class TestProgressHandler implements TestResultDisplayHandler.Spi<M
         return new ModuleInfo(moduleName, testPaths);
     }
     
+    @CheckForNull
     private static List<String> getModuleTestPaths(Project project) {        
         if (project == null) {
             return null;

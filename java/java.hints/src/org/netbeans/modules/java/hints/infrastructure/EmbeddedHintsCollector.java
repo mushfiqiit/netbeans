@@ -25,6 +25,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.java.source.JavaParserResultTask;
 import org.netbeans.api.java.source.JavaSource;
@@ -72,7 +73,7 @@ public class EmbeddedHintsCollector extends JavaParserResultTask<Parser.Result> 
         super(Phase.PARSED, TaskIndexingMode.DISALLOWED_DURING_SCAN);
     }
     
-    private List<ErrorDescription>  allHints;
+    @NullAllowed private List<ErrorDescription>  allHints;
     
     private void collectResult(Snapshot snap) {
         List<ErrorDescription> partial = hints.get(snap);

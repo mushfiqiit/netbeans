@@ -39,6 +39,8 @@ import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.search.provider.SearchComposition;
 import org.netbeans.spi.search.provider.SearchProvider;
 import org.netbeans.spi.search.provider.SearchProvider.Presenter;
@@ -56,7 +58,7 @@ import org.openide.util.NbBundle;
 public class SearchPanel extends JPanel implements FocusListener,
         ActionListener {
 
-    private static SearchPanel currentlyShown = null;
+    @NullAllowed private static SearchPanel currentlyShown = null;
     private boolean replacing;
     private List<PresenterProxy> presenters;
     private DialogDescriptor dialogDescr;
@@ -79,7 +81,7 @@ public class SearchPanel extends JPanel implements FocusListener,
     /**
      * Dialog in which this search panel is displayed.
      */
-    private Dialog dialog;
+    @NullAllowed private Dialog dialog;
     /**
      * Selected Search presenter
      */
@@ -97,12 +99,12 @@ public class SearchPanel extends JPanel implements FocusListener,
     /**
      * Create search panel, using an explicit presenter for one of providers.
      */
-    public SearchPanel(boolean replacing, Presenter presenter) {
+    public SearchPanel(boolean replacing, @NullAllowed Presenter presenter) {
         this.replacing = replacing;
         init(presenter);
     }
 
-    private void init(Presenter explicitPresenter) {
+    private void init(@NullAllowed Presenter explicitPresenter) {
 
         presenters = makePresenters(explicitPresenter);
         setLayout(new GridLayout(1, 1));
@@ -192,7 +194,7 @@ public class SearchPanel extends JPanel implements FocusListener,
      * presenter, that will be used instead of creating a new one.
      *
      */
-    List<PresenterProxy> makePresenters(Presenter explicitPresenter) {
+    List<PresenterProxy> makePresenters(@NullAllowed Presenter explicitPresenter) {
 
         List<PresenterProxy> presenterList = new LinkedList<>();
         SearchProvider explicitProvider = explicitPresenter == null
@@ -357,6 +359,7 @@ public class SearchPanel extends JPanel implements FocusListener,
     /**
      * Get currently displayed search panel, or null if no panel is shown.
      */
+    @CheckForNull
     public static SearchPanel getCurrentlyShown() {
         synchronized (SearchPanel.class) {
             return currentlyShown;
@@ -366,7 +369,7 @@ public class SearchPanel extends JPanel implements FocusListener,
     /**
      * Set currently shoen panel, can be null (no panel shown currently.)
      */
-    static void setCurrentlyShown(SearchPanel searchPanel) {
+    static void setCurrentlyShown(@NullAllowed SearchPanel searchPanel) {
         synchronized (SearchPanel.class) {
             SearchPanel.currentlyShown = searchPanel;
         }
@@ -424,7 +427,7 @@ public class SearchPanel extends JPanel implements FocusListener,
     private class PresenterProxy {
 
         private SearchProvider searchProvider;
-        private Presenter presenter;
+        @NullAllowed private Presenter presenter;
         private JPanel panel;
 
         PresenterProxy(SearchProvider searchProvider) {
@@ -432,7 +435,7 @@ public class SearchPanel extends JPanel implements FocusListener,
         }
 
         PresenterProxy(SearchProvider searchProvider,
-                Presenter presenter) {
+                @NullAllowed Presenter presenter) {
             this.searchProvider = searchProvider;
             this.presenter = presenter;
             this.panel = new JPanel();

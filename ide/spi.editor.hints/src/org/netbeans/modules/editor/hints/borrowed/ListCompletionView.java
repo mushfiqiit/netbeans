@@ -51,6 +51,7 @@ import javax.swing.plaf.synth.SynthConstants;
 import javax.swing.plaf.synth.SynthContext;
 import javax.swing.plaf.synth.SynthLookAndFeel;
 import javax.swing.plaf.synth.SynthStyle;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.LocaleSupport;
 import org.netbeans.modules.editor.hints.FixData;
 import org.netbeans.modules.editor.hints.HintsControllerImpl;
@@ -273,7 +274,7 @@ public class ListCompletionView extends JList {
         
     }
 
-    private Graphics cellPreferredSizeGraphics;
+    @NullAllowed private Graphics cellPreferredSizeGraphics;
     
     private final class RenderComponent extends JComponent {
 

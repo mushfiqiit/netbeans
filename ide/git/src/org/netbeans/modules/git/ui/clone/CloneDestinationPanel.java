@@ -25,6 +25,8 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.JFileChooser;
 import javax.swing.filechooser.FileFilter;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.git.GitModuleConfig;
 import org.netbeans.modules.git.utils.GitUtils;
 import org.netbeans.modules.versioning.util.AccessibleJFileChooser;
@@ -36,7 +38,7 @@ import org.openide.util.NbBundle;
  * @author Tomas Stupka
  */
 public final class CloneDestinationPanel extends JPanel implements ActionListener {
-    private String message;
+    @NullAllowed private String message;
     
     /** Creates new form CloneVisualPanel2 */
     public CloneDestinationPanel() {
@@ -47,6 +49,7 @@ public final class CloneDestinationPanel extends JPanel implements ActionListene
         scanForProjectsCheckBox.setSelected(GitModuleConfig.getDefault().getShowCloneCompleted());
     }
     
+    @CheckForNull
     @Override
     public String getName() {
         if (destinationDirectoryPanel == null) {
@@ -67,6 +70,7 @@ public final class CloneDestinationPanel extends JPanel implements ActionListene
         return nameField.getText();
     }
 
+    @CheckForNull
     public String getMessage() {
         return message;
     }

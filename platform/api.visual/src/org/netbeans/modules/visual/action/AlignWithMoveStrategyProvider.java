@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.visual.action;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.visual.action.*;
 import org.netbeans.api.visual.widget.LayerWidget;
 import org.netbeans.api.visual.widget.Widget;
@@ -62,6 +63,7 @@ public final class AlignWithMoveStrategyProvider extends AlignWithSupport implem
         hide ();
     }
 
+    @CheckForNull
     public Point getOriginalLocation (Widget widget) {
         return ActionFactory.createDefaultMoveProvider ().getOriginalLocation (widget);
     }

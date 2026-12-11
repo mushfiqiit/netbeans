@@ -24,6 +24,8 @@ import java.util.Collections;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.regex.Matcher;
 import javax.swing.text.BadLocationException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.editor.util.CharSubSequence;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.csl.spi.GsfUtilities;
@@ -60,7 +62,7 @@ public class CssFileModel {
 
     private Collection<Entry> classes, ids, htmlElements, imports, colors;
     private final Snapshot snapshot;
-    private final Snapshot topLevelSnapshot;
+    @NullAllowed private final Snapshot topLevelSnapshot;
 
     public static CssFileModel create(Source source) throws ParseException {
         final AtomicReference<CssFileModel> model = new AtomicReference<>();
@@ -90,7 +92,7 @@ public class CssFileModel {
         this.snapshot = this.topLevelSnapshot = topLevelSnapshot;
     }
 
-    private CssFileModel(CssParserResult parserResult, Snapshot topLevelSnapshot) {
+    private CssFileModel(CssParserResult parserResult, @NullAllowed Snapshot topLevelSnapshot) {
         this.snapshot = parserResult.getSnapshot();
         this.topLevelSnapshot = topLevelSnapshot;
         if (parserResult.getParseTree() != null) {
@@ -104,6 +106,7 @@ public class CssFileModel {
         return snapshot;
     }
 
+    @CheckForNull
     public Snapshot getTopLevelSnapshot() {
         return topLevelSnapshot;
     }
@@ -223,7 +226,7 @@ public class CssFileModel {
 
     private class ParseTreeVisitor extends NodeVisitor {
 
-        private int[] currentBodyRange;
+        @NullAllowed private int[] currentBodyRange;
 
         @Override
         public boolean visit(Node node) {
@@ -382,7 +385,7 @@ public class CssFileModel {
         private int bodyDocFrom;
         private int bodyDocTo;
 
-        public LazyEntry(Snapshot snapshot, Snapshot topLevelSnapshot, String name, OffsetRange range, OffsetRange bodyRange, boolean isVirtual) {
+        public LazyEntry(Snapshot snapshot, @NullAllowed Snapshot topLevelSnapshot, String name, OffsetRange range, OffsetRange bodyRange, boolean isVirtual) {
             this.snapshotText = snapshot.getText();
             if (topLevelSnapshot != null) {
                 this.topLevelSnapshotText = topLevelSnapshot.getText();

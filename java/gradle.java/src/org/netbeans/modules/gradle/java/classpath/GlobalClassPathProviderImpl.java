@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.gradle.java.classpath;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.gradle.java.api.ProjectSourcesClassPathProvider;
 import java.util.Arrays;
 import java.util.logging.Level;
@@ -61,6 +62,7 @@ public class GlobalClassPathProviderImpl extends ProjectOpenedHook implements Pr
         return instance != null ? new ClassPath[] {instance} : new ClassPath[0];
     }
 
+    @CheckForNull
     private ClassPath getClassPath(String type, boolean excludeTests) {
         int index = type2Index(type, excludeTests);
         if (index < 0) return null;

@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.php.dbgp.packets;
 
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * @author ads
  *
@@ -27,7 +29,7 @@ public class SourceCommand extends DbgpCommand {
     private static final String FILE_ARG = "-f "; // NOI18N
     private static final String BEGIN_ARG = "-b "; // NOI18N
     private static final String END_ARG = "-e "; // NOI18N
-    private String myFileUri;
+    @NullAllowed private String myFileUri;
     private int myBegin;
     private int myEnd;
 

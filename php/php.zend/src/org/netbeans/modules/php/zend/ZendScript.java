@@ -33,6 +33,8 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.extexecution.ExecutionDescriptor;
 import org.netbeans.api.extexecution.base.input.InputProcessor;
 import org.netbeans.api.extexecution.base.input.InputProcessors;
@@ -128,6 +130,7 @@ public final class ZendScript {
         return new ZendScript(zendPath);
     }
 
+    @CheckForNull
     @NbBundle.Messages("ZendScript.script.label=Zend script")
     public static String validate(String zendPath) {
         return PhpExecutableValidator.validateCommand(zendPath, Bundle.ZendScript_script_label());
@@ -233,6 +236,7 @@ public final class ZendScript {
         return ZendPhpFrameworkProvider.getInstance().isInPhpModule(phpModule);
     }
 
+    @CheckForNull
     @NbBundle.Messages("ZendScript.noCommands.registerProvider=No commands found. Do you want to register NetBeans provider (for ZF 1.10 or newer)?")
     public List<FrameworkCommand> getCommands(PhpModule phpModule) {
         CommandsLineProcessor lineProcessor = new CommandsLineProcessor(phpModule);
@@ -264,7 +268,7 @@ public final class ZendScript {
         return null;
     }
 
-    public void runCommand(PhpModule phpModule, List<String> parameters, Runnable postExecution) {
+    public void runCommand(PhpModule phpModule, List<String> parameters, @NullAllowed Runnable postExecution) {
         createPhpExecutable()
                 .workDir(FileUtil.toFile(phpModule.getSourceDirectory()))
                 .displayName(getDisplayName(phpModule))
@@ -279,7 +283,7 @@ public final class ZendScript {
                 .environmentVariables(ENVIRONMENT_VARIABLES);
     }
 
-    private ExecutionDescriptor getDescriptor(Runnable postExecution) {
+    private ExecutionDescriptor getDescriptor(@NullAllowed Runnable postExecution) {
         return PhpExecutable.DEFAULT_EXECUTION_DESCRIPTOR
                 .optionsPath(getOptionsPath())
                 .inputVisible(false)

@@ -30,6 +30,7 @@ import javax.swing.JPanel;
 import javax.swing.LayoutStyle.ComponentPlacement;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.options.OptionsDisplayer;
 import org.netbeans.modules.php.zend.ZendScript;
 import org.netbeans.modules.php.zend.ui.options.ZendOptions;
@@ -78,10 +79,12 @@ public final class NewProjectConfigurationPanel extends JPanel implements Change
         changeSupport.removeChangeListener(listener);
     }
 
+    @CheckForNull
     public String getErrorMessage() {
         return null;
     }
 
+    @CheckForNull
     public String getWarningMessage() {
         return null;
     }

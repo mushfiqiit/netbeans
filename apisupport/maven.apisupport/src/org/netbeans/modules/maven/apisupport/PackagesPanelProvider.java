@@ -20,6 +20,7 @@
 package org.netbeans.modules.maven.apisupport;
 
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.maven.api.NbMavenProject;
 import org.netbeans.modules.maven.api.customizer.ModelHandle2;
@@ -37,6 +38,7 @@ import org.openide.util.NbBundle.Messages;
 @ProjectCustomizer.CompositeCategoryProvider.Registration(projectType="org-netbeans-modules-maven", position=360)
 public class PackagesPanelProvider implements ProjectCustomizer.CompositeCategoryProvider {
 
+    @CheckForNull
     @Override
     @Messages("TIT_Packages=Public Packages")
     public Category createCategory(Lookup context) {

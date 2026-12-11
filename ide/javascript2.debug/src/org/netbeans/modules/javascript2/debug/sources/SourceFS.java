@@ -34,6 +34,7 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicLong;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.filesystems.AbstractFileSystem;
 import org.openide.filesystems.FileObject;
 import org.openide.util.NbBundle;
@@ -150,6 +151,7 @@ final class SourceFS extends AbstractFileSystem {
         return parent;
     }
     
+    @CheckForNull
     private Item getItem(String path) {
         synchronized (items) {
             return items.get(path);
@@ -347,6 +349,7 @@ final class SourceFS extends AbstractFileSystem {
         SourceAttributes() {
         }
 
+        @CheckForNull
         @Override
         public Object readAttribute(String name, String attrName) {
             if ("java.io.File".equals(attrName)) {      // NOI18N
@@ -424,6 +427,7 @@ final class SourceFS extends AbstractFileSystem {
             }
         }
 
+        @CheckForNull
         public Object getAttribute(String attrName) {
             synchronized (attrs) {
                 return attrs.get(attrName);

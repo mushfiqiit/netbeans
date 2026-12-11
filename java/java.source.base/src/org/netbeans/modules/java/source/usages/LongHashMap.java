@@ -20,7 +20,9 @@
 package org.netbeans.modules.java.source.usages;
 
 import java.util.*;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Todo: Copied from parsing API, also in cnd - should be part of API?
@@ -453,6 +455,7 @@ public class LongHashMap<K> //extends AbstractMap<K>
     /**
      * Special version of remove for EntrySet.
      */
+    @CheckForNull
     Entry<K> removeMapping(Object o) {
         if (!(o instanceof Map.Entry)) {
             return null;
@@ -626,10 +629,10 @@ public class LongHashMap<K> //extends AbstractMap<K>
 
     private abstract class HashIterator<E> implements Iterator<E> {
 
-        Entry<K> next;	// next entry to return
+        @NullAllowed Entry<K> next;	// next entry to return
         int expectedModCount;	// For fast-fail 
         int index;		// current slot 
-        Entry<K> current;	// current entry
+        @NullAllowed Entry<K> current;	// current entry
 
         HashIterator() {
             expectedModCount = modCount;
@@ -705,13 +708,13 @@ public class LongHashMap<K> //extends AbstractMap<K>
         return new EntryIterator();
     }
     // Views
-    private transient Set<LongHashMap.Entry<K>> entrySet = null;
+    @NullAllowed private transient Set<LongHashMap.Entry<K>> entrySet = null;
     /**
      * Each of these fields are initialized to contain an instance of the
      * appropriate view the first time this view is requested.  The views are
      * stateless, so there's no reason to create more than one of each.
      */
-    transient volatile Set<K> keySet = null;
+    @NullAllowed transient volatile Set<K> keySet = null;
 
     /**
      * Returns a set view of the keys contained in this map.  The set is

@@ -36,6 +36,8 @@ import javax.swing.event.*;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.settings.SimpleValueNames;
 import org.netbeans.api.java.source.CodeStyle;
 import org.netbeans.api.java.source.CodeStyle.BracePlacement;
@@ -110,7 +112,7 @@ public class CategorySupport implements ActionListener, ChangeListener, ListData
     private final String id;
     protected final JPanel panel;
     private final List<JComponent> components = new LinkedList<JComponent>();                
-    private JEditorPane previewPane;
+    @NullAllowed private JEditorPane previewPane;
 
     protected final Preferences preferences;
     protected final Preferences previewPrefs;
@@ -249,7 +251,7 @@ public class CategorySupport implements ActionListener, ChangeListener, ListData
 
         jep.setIgnoreRepaint(true);
         REFORMAT_RP.post(new Runnable() {
-            private String text;
+            @NullAllowed private String text;
 
             public void run() {
                 if (SwingUtilities.isEventDispatchThread()) {
@@ -528,6 +530,7 @@ public class CategorySupport implements ActionListener, ChangeListener, ListData
         return null;
     }
 
+    @CheckForNull
     private static ComboItem whichItem(String value, ComboBoxModel model) {
 
         for (int i = 0; i < model.getSize(); i++) {
@@ -579,6 +582,7 @@ public class CategorySupport implements ActionListener, ChangeListener, ListData
             }
         }
         
+        @CheckForNull
         private Document reformatDocument(int index) {
             assert REFORMAT_RP.isRequestProcessorThread();
             try {
@@ -658,7 +662,7 @@ public class CategorySupport implements ActionListener, ChangeListener, ListData
             jep.getDocument().putProperty(SimpleValueNames.TEXT_LIMIT_WIDTH, ""); //NOI18N
             
             REFORMAT_RP.post(new Runnable() {
-                private Document doc;
+                @NullAllowed private Document doc;
                 
                 public void run() {
                     if (SwingUtilities.isEventDispatchThread()) {
@@ -693,6 +697,7 @@ public class CategorySupport implements ActionListener, ChangeListener, ListData
             map.put(key, value);            
         }
 
+        @CheckForNull
         protected String getSpi(String key) {
             return (String)map.get(key);                    
         }
@@ -741,6 +746,7 @@ public class CategorySupport implements ActionListener, ChangeListener, ListData
             throw new UnsupportedOperationException("Not supported yet.");
         }
 
+        @CheckForNull
         protected String getSpi(String key) {
             for(Preferences p : delegates) {
                 String value = p.get(key, null);

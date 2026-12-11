@@ -28,6 +28,7 @@ import java.util.concurrent.FutureTask;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.AbstractAction;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.modules.docker.api.BuildEvent;
 import org.netbeans.modules.docker.api.DockerAction;
@@ -70,7 +71,7 @@ public class BuildTask implements Runnable {
 
     private final boolean noCache;
 
-    public BuildTask(DockerInstance instance, InputOutput inputOutput, Hook hook, FileObject buildContext,
+    public BuildTask(DockerInstance instance, @NullAllowed InputOutput inputOutput, Hook hook, FileObject buildContext,
             FileObject dockerfile, Map<String, String> buildargs, String repository, String tag, boolean pull, boolean noCache) {
         this.instance = new WeakReference<>(instance);
         this.inputOutput = new WeakReference<>(inputOutput);

@@ -28,6 +28,7 @@ import java.util.Map;
 import java.util.Queue;
 import java.util.Set;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.v8debug.V8Command;
 import org.netbeans.lib.v8debug.V8Request;
 import org.netbeans.lib.v8debug.V8Response;
@@ -115,7 +116,7 @@ public class VarValuesLoader {
             final boolean[] responsed = new boolean[] { false };
             V8Request lookupCommandRequest = dbg.sendCommandRequest(V8Command.Lookup, new Lookup.Arguments(handles, Boolean.FALSE), new V8Debugger.CommandResponseCallback() {
                 @Override
-                public void notifyResponse(V8Request request, V8Response response) {
+                public void notifyResponse(V8Request request, @NullAllowed V8Response response) {
                     synchronized (responseRef) {
                         responseRef[0] = response;
                         responsed[0] = true;

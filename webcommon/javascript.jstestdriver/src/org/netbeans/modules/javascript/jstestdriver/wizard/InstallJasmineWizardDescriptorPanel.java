@@ -34,6 +34,7 @@ import java.util.logging.Logger;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.DialogDescriptor;
 import org.openide.DialogDisplayer;
 import org.openide.WizardDescriptor;
@@ -47,7 +48,7 @@ import org.openide.util.NbBundle;
  */
 public class InstallJasmineWizardDescriptorPanel implements WizardDescriptor.Panel<WizardDescriptor> {
 
-    private InstallJasminePanel panel;
+    @NullAllowed private InstallJasminePanel panel;
     private static final Logger LOGGER = Logger.getLogger(InstallJasmineWizardDescriptorPanel.class.getName());
 
     @Override

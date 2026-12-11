@@ -26,6 +26,8 @@ import javax.swing.Action;
 import javax.swing.JComponent;
 import javax.swing.JMenu;
 import javax.swing.JMenuItem;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.openide.awt.Actions;
@@ -45,13 +47,13 @@ import org.openide.util.actions.Presenter;
  */
 public final class RefactoringContextAction extends AbstractAction implements ContextAwareAction, Presenter.Menu, Presenter.Popup {
 
-    private final Lookup context;
+    @NullAllowed private final Lookup context;
 
     public RefactoringContextAction() {
         this(null);
     }
 
-    public RefactoringContextAction(Lookup context) {
+    public RefactoringContextAction(@NullAllowed Lookup context) {
         this.context = context;
     }
 
@@ -78,10 +80,10 @@ public final class RefactoringContextAction extends AbstractAction implements Co
     private static final class InlineMenu extends JMenuItem implements DynamicMenuContent {
 
         private static final JComponent[] EMPTY_CONTENT = new JComponent[0];
-        private Lookup context;
+        @NullAllowed private Lookup context;
         private final boolean popup;
 
-        public InlineMenu(Lookup context, boolean popup) {
+        public InlineMenu(@NullAllowed Lookup context, boolean popup) {
             this.context = context;
             this.popup = popup;
         }
@@ -137,6 +139,7 @@ public final class RefactoringContextAction extends AbstractAction implements Co
             }
         }
 
+        @CheckForNull
         private MimePath resolveMIMEType() {
             MimePath mpath = context.lookup(MimePath.class);
             if (mpath != null) {

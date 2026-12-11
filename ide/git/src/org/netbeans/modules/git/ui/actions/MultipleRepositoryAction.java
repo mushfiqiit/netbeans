@@ -23,6 +23,8 @@ import java.io.File;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.git.utils.GitUtils;
 import org.netbeans.modules.versioning.spi.VCSContext;
 import org.netbeans.modules.versioning.util.Utils;
@@ -41,7 +43,7 @@ public abstract class MultipleRepositoryAction extends GitAction {
         this(null);
     }
 
-    protected MultipleRepositoryAction (String iconResource) {
+    protected MultipleRepositoryAction (@NullAllowed String iconResource) {
         super(iconResource);
     }
 
@@ -71,5 +73,6 @@ public abstract class MultipleRepositoryAction extends GitAction {
         }
     }
 
+    @CheckForNull
     protected abstract Task performAction (File repository, File[] roots, VCSContext context);
 }

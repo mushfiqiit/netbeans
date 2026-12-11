@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.xml.text.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.document.AtomicLockDocument;
 import org.netbeans.api.editor.document.LineDocument;
 import org.netbeans.api.editor.document.LineDocumentUtils;
@@ -55,6 +56,7 @@ public final class XMLTextUtils {
      * 
      * @return Token after attribute value or null.
      */
+    @CheckForNull
     public static Token<XMLTokenId> skipAttributeValue(TokenSequence ts, char delim) {
         boolean ok = true;
         for (; ok; ok = ts.moveNext()) {

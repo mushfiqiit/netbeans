@@ -28,6 +28,8 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.debugger.jpda.jdi.InternalExceptionWrapper;
 import org.netbeans.modules.debugger.jpda.jdi.InvalidStackFrameExceptionWrapper;
 import org.netbeans.modules.debugger.jpda.jdi.ObjectCollectedExceptionWrapper;
@@ -57,7 +59,7 @@ import org.openide.util.Exceptions;
 public class SourcePath {
 
     private ContextProvider          lookupProvider;
-    private SourcePathProvider   contextProvider;
+    @NullAllowed private SourcePathProvider   contextProvider;
     private JPDADebugger            debugger;
     
 
@@ -137,7 +139,7 @@ public class SourcePath {
         return url;
     }
     
-    public String getURL(JPDAClassType clazz, String stratum) {
+    public String getURL(JPDAClassType clazz, @NullAllowed String stratum) {
         SourcePathProvider context = getContext();
         try {
             String url = (String) context.getClass().
@@ -197,7 +199,7 @@ public class SourcePath {
     
     public String getURL (
         Location loc,
-        String stratumn
+        @NullAllowed String stratumn
     ) throws InternalExceptionWrapper, VMDisconnectedExceptionWrapper, ObjectCollectedExceptionWrapper {
         ReferenceType declaringType = LocationWrapper.declaringType(loc);
         JPDAClassType classType = ((JPDADebuggerImpl) debugger).getClassType(declaringType);
@@ -363,6 +365,7 @@ public class SourcePath {
             return p1;
         }
         
+        @CheckForNull
         public String getURL(JPDAClassType clazz, String stratum) {
             try {
                 java.lang.reflect.Method getURLMethod = cp1.getClass().getMethod("getURL", JPDAClassType.class, String.class); // NOI18N

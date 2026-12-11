@@ -21,13 +21,16 @@ package org.netbeans.api.java.source.ui.snippet;
 
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 public class SourceLineMeta {
 
-    String actualSourceLine;
-    List<MarkupTag> thisLineMarkUpTags;
-    String sourceLineWithoutComment;
+    @NullAllowed String actualSourceLine;
+    @NullAllowed List<MarkupTag> thisLineMarkUpTags;
+    @NullAllowed String sourceLineWithoutComment;
 
+    @CheckForNull
     public String getActualSourceLine() {
         return actualSourceLine;
     }
@@ -44,6 +47,7 @@ public class SourceLineMeta {
         this.thisLineMarkUpTags = thisLineMarkUpTags;
     }
 
+    @CheckForNull
     public String getSourceLineWithoutComment() {
         return sourceLineWithoutComment;
     }

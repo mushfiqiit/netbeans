@@ -36,7 +36,9 @@ import java.util.logging.Level;
 import java.util.logging.LogRecord;
 import java.util.logging.Logger;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.*;
 import org.netbeans.api.project.ProjectManager.Result;
 import org.netbeans.spi.project.ProjectFactory;
@@ -106,7 +108,7 @@ public final class NbProjectManager implements ProjectManagerImplementation {
          */
         LOADING_PROJECT;
         
-        public boolean is(Union2<Reference<Project>,LoadStatus> o) {
+        public boolean is(@NullAllowed Union2<Reference<Project>,LoadStatus> o) {
             return o != null && o.hasSecond() && o.second() == this;
         }
         
@@ -215,6 +217,7 @@ public final class NbProjectManager implements ProjectManagerImplementation {
         Parameters.notNull("projectDirectory", projectDirectory);   //NOI18N
         try {
             return getMutex().readAccess(new Mutex.ExceptionAction<Project>() {
+                @CheckForNull
                 @Override
                 public Project run() throws IOException {
                     // Read access, but still needs to synch on the cache since there
@@ -366,6 +369,7 @@ public final class NbProjectManager implements ProjectManagerImplementation {
      * @return a project made from it, or null if it is not recognized
      * @throws IOException if there was a problem loading the project
      */
+    @CheckForNull
     private Project createProject(FileObject dir) throws IOException {
         assert dir != null;
         assert dir.isFolder();
@@ -392,6 +396,7 @@ public final class NbProjectManager implements ProjectManagerImplementation {
     public Result isProject(final FileObject projectDirectory) throws IllegalArgumentException {
         Parameters.notNull("projectDirectory", projectDirectory);
         return getMutex().readAccess(new Mutex.Action<Result>() {
+            @CheckForNull
             @Override
             public Result run() {
                 synchronized (dir2Proj) {
@@ -456,6 +461,7 @@ public final class NbProjectManager implements ProjectManagerImplementation {
      *                      create dummy ones and use the Result as boolean flag only.
      * @return
      */
+    @CheckForNull
     private Result checkForProject(FileObject dir) {
         assert dir != null;
         assert dir.isFolder() : dir;

@@ -27,6 +27,7 @@ import java.beans.PropertyChangeListener;
 import java.io.File;
 import java.util.prefs.Preferences;
 import javax.swing.JButton;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.git.GitModuleConfig;
 import org.netbeans.modules.versioning.util.DialogBoundsPreserver;
 import org.openide.DialogDescriptor;
@@ -107,7 +108,7 @@ public class RevisionPicker implements PropertyChangeListener {
         prefs.putInt(PROP_BROWSER_SLIDER_POSITION, browserPanel.getSliderPosition());
     }
 
-    void displayMergedStatus (String revision) {
+    void displayMergedStatus (@NullAllowed String revision) {
         browserPanel.displayBrancheMergedStatus(revision);
         infoPanelController.displayMergedStatus(revision);
     }

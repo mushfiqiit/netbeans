@@ -23,6 +23,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.apache.maven.artifact.Artifact;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.maven.embedder.tree.DependencyNode;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.maven.api.NbMavenProject;
@@ -56,10 +57,12 @@ public final class DialogFactory {
      *
      *
      */
+    @CheckForNull
     public static String[] showDependencyDialog(Project prj, boolean showDepMan) {
         return AddDependencyPanel.show(prj, showDepMan, "compile");
     }
 
+    @CheckForNull
     @Messages("TIT_Exclude=Add Dependency Excludes")
     public static Map<Artifact, List<Artifact>> showDependencyExcludeDialog(Project prj) {
         NbMavenProject nbproj = prj.getLookup().lookup(NbMavenProject.class);

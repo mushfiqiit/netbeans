@@ -21,6 +21,8 @@ package org.netbeans.modules.debugger.ui.views.debugging;
 
 import javax.swing.event.TableModelEvent;
 import javax.swing.table.AbstractTableModel;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Utilities;
 
 /**
@@ -36,7 +38,7 @@ class SwitcherTableModel extends AbstractTableModel {
      * Used to estimate number of cells fitting to given space Event object for
      * this TableModel.
      */
-    private TableModelEvent event;
+    @NullAllowed private TableModelEvent event;
 
     /** Number of rows */
     private int rows;
@@ -105,6 +107,7 @@ class SwitcherTableModel extends AbstractTableModel {
         return true;
     }
     
+    @CheckForNull
     public Object getValueAt(int rowIndex, int columnIndex) {
         if ((rowIndex == -1) || (columnIndex == -1)) {
             return null;

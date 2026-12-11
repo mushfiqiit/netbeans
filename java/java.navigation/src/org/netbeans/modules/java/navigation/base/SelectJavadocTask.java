@@ -24,6 +24,7 @@ import javax.lang.model.element.Element;
 import javax.swing.SwingUtilities;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CancellableTask;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.ElementHandle;
@@ -46,7 +47,7 @@ public class SelectJavadocTask implements Runnable, Callable<Boolean>, Cancellab
 
     private final Lookup.Provider lookupProvider;
     //@NotThreadSafe
-    private ElementHandle<?> handle;
+    @NullAllowed private ElementHandle<?> handle;
     //@NotThreadSafe
     private ElementJavadoc doc;
     private volatile boolean cancelled;

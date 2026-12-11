@@ -21,6 +21,7 @@ package org.netbeans.modules.javascript2.lexer;
 import java.io.IOException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.modules.javascript2.lexer.api.JsDocumentationTokenId;
 import org.netbeans.spi.lexer.Lexer;
@@ -54,6 +55,7 @@ public final class JsDocumentationLexer implements Lexer<JsDocumentationTokenId>
         }
     }
 
+    @CheckForNull
     @Override
     public Token<JsDocumentationTokenId> nextToken() {
         try {

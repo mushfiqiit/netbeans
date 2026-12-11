@@ -31,6 +31,7 @@ import java.util.logging.Logger;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.api.project.ProjectUtils;
@@ -204,7 +205,7 @@ public final class AdvancedTasksStorage {
 
     public static final class Data {
 
-        private List<AdvancedTask> tasks;
+        @NullAllowed private List<AdvancedTask> tasks;
         private boolean showSimpleTasks;
 
 

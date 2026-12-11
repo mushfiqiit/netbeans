@@ -22,6 +22,7 @@ package org.netbeans.modules.apisupport.project.layers;
 import java.io.IOException;
 import java.net.URI;
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.apisupport.project.api.ManifestManager;
@@ -49,6 +50,7 @@ public class PickNameAction extends CookieAction {
         return activatedNodes[0].getCookie(DataObject.class).getPrimaryFile();
     }
     
+    @CheckForNull
     static NbModuleProvider findProject(FileObject f) {
         URL[] location = (URL[]) f.getAttribute("layers"); // NOI18N
         if (location == null || location.length != 1) {
@@ -61,6 +63,7 @@ public class PickNameAction extends CookieAction {
         return p.getLookup().lookup(NbModuleProvider.class);
     }
     
+    @CheckForNull
     private static String findBundlePath(NbModuleProvider p) {
         FileObject src = p.getSourceDirectory();
         ManifestManager mm = ManifestManager.getInstance(Util.getManifest(p.getManifestFile()), false);

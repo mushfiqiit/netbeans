@@ -21,6 +21,8 @@ package org.netbeans.modules.nativeexecution.api.util;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.nativeexecution.api.util.ConnectionManager.CancellationException;
 import java.util.concurrent.ConcurrentHashMap;
 import org.netbeans.modules.nativeexecution.ExternalTerminalAccessor;
@@ -42,8 +44,8 @@ public final class ExternalTerminal {
     private static final ConcurrentHashMap<TermEnvPair, String> execCache =
             new ConcurrentHashMap<>();
     private final TerminalProfile profile;
-    private String title = null;
-    private String workdir = null;
+    @NullAllowed private String title = null;
+    @NullAllowed private String workdir = null;
 
     private static final boolean CLOSE_TERMINAL = Boolean.getBoolean("org.netbeans.modules.nativeexecution.api.util.CloseTerminal"); // NOI18N
     private String prompt = CLOSE_TERMINAL ? "NO" : loc("Terminal.DefaultPrompt.text"); // NOI18N
@@ -67,6 +69,7 @@ public final class ExternalTerminal {
         return getExecutable(executionEnvironment) != null;
     }
 
+    @CheckForNull
     public String getID() {
         return profile.getID();
     }
@@ -172,17 +175,20 @@ public final class ExternalTerminal {
             return terminal.prompt;
         }
 
+        @CheckForNull
         @Override
         public String getTitle(ExternalTerminal terminal) {
             return terminal.title;
         }
 
+        @CheckForNull
         @Override
         public String getExecutable(ExternalTerminal terminal, ExecutionEnvironment execEnv) {
             return terminal.getExecutable(execEnv);
         }
     }
 
+    @CheckForNull
     private String getExecutable(ExecutionEnvironment execEnv) {
         TermEnvPair key = new TermEnvPair(execEnv, profile.getCommand());
 

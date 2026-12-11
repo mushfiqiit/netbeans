@@ -202,8 +202,8 @@ public final class CssPreprocessors {
         processInternal(Collections.singletonList(cssPreprocessor), project, fileObject, originalName, originalExtension);
     }
 
-    void processInternal(final List<CssPreprocessor> preprocessors, final Project project, final FileObject fileObject,
-            final String originalName, final String originalExtension) {
+    void processInternal(final List<CssPreprocessor> preprocessors, @NullAllowed final Project project, final FileObject fileObject,
+            @NullAllowed final String originalName, final String originalExtension) {
         RP.post(new Runnable() {
             @Override
             public void run() {

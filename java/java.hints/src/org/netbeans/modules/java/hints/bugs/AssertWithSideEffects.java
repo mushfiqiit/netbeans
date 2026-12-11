@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.java.hints.bugs;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.java.hints.SideEffectVisitor;
 import com.sun.source.tree.AssertTree;
 import com.sun.source.tree.Tree;
@@ -54,6 +55,7 @@ import static org.netbeans.modules.java.hints.bugs.Bundle.*;
 )
 public final class AssertWithSideEffects {
     
+    @CheckForNull
     @TriggerTreeKind(Tree.Kind.ASSERT)
     public static ErrorDescription run(HintContext ctx) {
         CompilationInfo ci = ctx.getInfo();

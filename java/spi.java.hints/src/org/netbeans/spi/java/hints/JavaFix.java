@@ -37,6 +37,7 @@ import java.util.logging.Logger;
 import javax.lang.model.type.TypeMirror;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
@@ -69,7 +70,7 @@ public abstract class JavaFix {
     private final TreePathHandle handle;
     private final Map<String, String> options;
     private final String sortText;
-    private volatile Function<ModificationResult, ChangeInfo> modResult2ChangeInfo;
+    @NullAllowed private volatile Function<ModificationResult, ChangeInfo> modResult2ChangeInfo;
 
     /**Create JavaFix with the given base {@link TreePath}. The base {@link TreePath}
      * will be passed back to the real implementation of the fix.
@@ -127,7 +128,7 @@ public abstract class JavaFix {
         this(handle, options, null);
     }
     
-    JavaFix(TreePathHandle handle, Map<String, String> options, String sortText) {
+    JavaFix(TreePathHandle handle, Map<String, String> options, @NullAllowed String sortText) {
         this.handle = handle;
         this.options = Collections.unmodifiableMap(new HashMap<>(options));
         this.sortText = sortText;
@@ -162,8 +163,9 @@ public abstract class JavaFix {
             public String getText(JavaFix jf) {
                 return jf.getText();
             }
+            @CheckForNull
             @Override
-            public ChangeInfo process(JavaFix jf, WorkingCopy wc, boolean canShowUI, Map<FileObject, byte[]> resourceContent, Collection<? super RefactoringElementImplementation> fileChanges) throws Exception {
+            public ChangeInfo process(JavaFix jf, WorkingCopy wc, boolean canShowUI, @NullAllowed Map<FileObject, byte[]> resourceContent, Collection<? super RefactoringElementImplementation> fileChanges) throws Exception {
                 TreePath tp = jf.handle.resolve(wc);
                 if (tp == null) {
                     Logger.getLogger(JavaFix.class.getName()).log(Level.SEVERE, "Cannot resolve handle={0}", jf.handle);
@@ -214,6 +216,7 @@ public abstract class JavaFix {
                 jf.modResult2ChangeInfo = modResult2ChangeInfo;
             }
 
+            @CheckForNull
             @Override
             public Function<ModificationResult, ChangeInfo> getChangeInfoConvertor(JavaFix jf) {
                 return jf.modResult2ChangeInfo;
@@ -230,9 +233,9 @@ public abstract class JavaFix {
         private final WorkingCopy workingCopy;
         private final TreePath path;
         private final boolean canShowUI;
-        private final Map<FileObject, byte[]> resourceContentChanges;
+        @NullAllowed private final Map<FileObject, byte[]> resourceContentChanges;
         private final Collection<? super RefactoringElementImplementation> fileChanges;
-        TransformationContext(WorkingCopy workingCopy, TreePath path, boolean canShowUI, Map<FileObject, byte[]> resourceContentChanges, Collection<? super RefactoringElementImplementation> fileChanges) {
+        TransformationContext(WorkingCopy workingCopy, TreePath path, boolean canShowUI, @NullAllowed Map<FileObject, byte[]> resourceContentChanges, Collection<? super RefactoringElementImplementation> fileChanges) {
             this.workingCopy = workingCopy;
             this.path = path;
             this.canShowUI = canShowUI;

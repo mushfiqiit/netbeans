@@ -22,6 +22,8 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.RandomAccessFile;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Utilities;
 
 /**
@@ -33,6 +35,7 @@ public class LinkSupport {
     private LinkSupport() {
     }
 
+    @CheckForNull
     public static String getOriginalFile(String linkPath) {
         return getOriginalFile(linkPath, 10);
     }
@@ -69,6 +72,7 @@ public class LinkSupport {
         }
     }
 
+    @CheckForNull
     private static String getOriginalFile(String linkPath, int level) {
         level--;
         if (level == 0){
@@ -103,7 +107,7 @@ public class LinkSupport {
     private static class LinkReader {
 
         private RandomAccessFile reader;
-        private String sourcePath;
+        @NullAllowed private String sourcePath;
         private String path;
         private boolean isLSB = true;
 
@@ -114,6 +118,7 @@ public class LinkSupport {
             readMagic();
         }
 
+        @CheckForNull
         public String getSource() {
             return sourcePath;
         }

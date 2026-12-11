@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.maven.api.archetype;
 
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * Information about one project to be created.
  */
@@ -26,8 +28,8 @@ public final class ProjectInfo {
     public final String groupId;
     public final String artifactId;
     public final String version;
-    public final String packageName;
-    public ProjectInfo(String groupId, String artifactId, String version, String packageName) {
+    @NullAllowed public final String packageName;
+    public ProjectInfo(String groupId, String artifactId, String version, @NullAllowed String packageName) {
         this.groupId = groupId;
         this.artifactId = artifactId;
         this.version = version;

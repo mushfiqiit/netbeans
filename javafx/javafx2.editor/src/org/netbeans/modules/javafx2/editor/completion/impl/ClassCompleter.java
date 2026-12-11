@@ -38,6 +38,8 @@ import javax.lang.model.element.PackageElement;
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.java.source.ClassIndex;
@@ -78,7 +80,7 @@ public final class ClassCompleter implements Completer, Completer.Factory {
    
     private boolean moreItems;
 
-    private String packagePrefix;
+    @NullAllowed private String packagePrefix;
     
     private String namePrefix;
     
@@ -97,6 +99,7 @@ public final class ClassCompleter implements Completer, Completer.Factory {
         return moreItems;
     }
     
+    @CheckForNull
     @Override
     public Completer createCompleter(CompletionContext ctx) {
         FxNode parent = ctx.getElementParent();
@@ -121,7 +124,7 @@ public final class ClassCompleter implements Completer, Completer.Factory {
         return null;
     }
     
-    private Set<ElementHandle<TypeElement>> namedTypes;
+    @NullAllowed private Set<ElementHandle<TypeElement>> namedTypes;
     
     private boolean acceptsQName(CharSequence fullName, CharSequence name) {
         if (packagePrefix != null && fullName.length() > name.length()) {
@@ -137,9 +140,10 @@ public final class ClassCompleter implements Completer, Completer.Factory {
             CompletionUtils.startsWith(name, namePrefix);
     }
     
-    private TypeMirror  propertyType;
+    @NullAllowed private TypeMirror  propertyType;
     private boolean propertyTypeResolved;
     
+    @CheckForNull
     private TypeMirror getPropertyType() {
         if (propertyTypeResolved) {
             return propertyType;
@@ -341,6 +345,7 @@ public final class ClassCompleter implements Completer, Completer.Factory {
         return els;
     }
     
+    @CheckForNull
     private CompletionItem createItem(ElementHandle<TypeElement> handle, int priority) {
         TypeElement el = handle.resolve(ctx.getCompilationInfo());
         if (el == null) {
@@ -383,6 +388,7 @@ public final class ClassCompleter implements Completer, Completer.Factory {
         return namePrefix.isEmpty() && packagePrefix == null;
     }
     
+    @CheckForNull
     @Override
     public List<CompletionItem> complete() {
         namePrefix = ctx.getPrefix();

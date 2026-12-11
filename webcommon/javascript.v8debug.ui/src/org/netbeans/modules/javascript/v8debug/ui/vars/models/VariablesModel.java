@@ -28,6 +28,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.lib.v8debug.PropertyLong;
 import org.netbeans.lib.v8debug.V8Command;
@@ -212,7 +214,7 @@ public class VariablesModel extends ViewModelSupport implements TreeModel,
         return getObjectChildren(obj, null);
     }
     
-    protected final Object[] getObjectChildren(V8Object obj, V8Scope scope) {
+    protected final Object[] getObjectChildren(V8Object obj, @NullAllowed V8Scope scope) {
         V8Object.Array array = obj.getArray();
         List<Object> children = null;
         if (array != null) {
@@ -271,7 +273,7 @@ public class VariablesModel extends ViewModelSupport implements TreeModel,
         return true;
     }
     
-    public static boolean hasChildren(V8Value value) {
+    public static boolean hasChildren(@NullAllowed V8Value value) {
         if (value instanceof V8Object) {
             V8Object obj = (V8Object) value;
             V8Object.Array array = obj.getArray();
@@ -362,6 +364,7 @@ public class VariablesModel extends ViewModelSupport implements TreeModel,
         throw new UnsupportedOperationException("Not supported.");
     }
 
+    @CheckForNull
     @Override
     public String getShortDescription(Object node) throws UnknownTypeException {
         if (node instanceof Variable) {
@@ -515,7 +518,7 @@ public class VariablesModel extends ViewModelSupport implements TreeModel,
                                                                   frameNumber),
                                    new V8Debugger.CommandResponseCallback() {
                 @Override
-                public void notifyResponse(V8Request request, V8Response response) {
+                public void notifyResponse(V8Request request, @NullAllowed V8Response response) {
                     if (response != null) {
                         String errorMessage = response.getErrorMessage();
                         if (errorMessage != null) {
@@ -537,7 +540,7 @@ public class VariablesModel extends ViewModelSupport implements TreeModel,
     }
 
     @Override
-    public void notifyCurrentFrame(CallFrame cf) {
+    public void notifyCurrentFrame(@NullAllowed CallFrame cf) {
         if (cf == null) {
             return ;
         }
@@ -566,7 +569,7 @@ public class VariablesModel extends ViewModelSupport implements TreeModel,
         final boolean[] isSet = new boolean[] { false };
         V8Request cmdRequest = dbg.sendCommandRequest(V8Command.Scope, sa, new V8Debugger.CommandResponseCallback() {
             @Override
-            public void notifyResponse(V8Request request, V8Response response) {
+            public void notifyResponse(V8Request request, @NullAllowed V8Response response) {
                 if (response != null && response.isSuccess()) {
                     Scope.ResponseBody srb = (Scope.ResponseBody) response.getBody();
                     synchronized (newScopeRef) {

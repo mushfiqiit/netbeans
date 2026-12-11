@@ -41,6 +41,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import javax.swing.Action;
 import javax.swing.JSeparator;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
@@ -148,7 +149,7 @@ final class BadgingSupport implements SynchronousStatus, FileChangeListener {
         return annotateNameGeneral(name, files, suffix, null, null);
     }
     private static String annotateNameGeneral(String name, Set<? extends FileObject> files,
-            String suffix, FileChangeListener fileChangeListener, Set<FileObject> toFire) {
+            String suffix, @NullAllowed FileChangeListener fileChangeListener, Set<FileObject> toFire) {
         for (FileObject fo : files) {
             // #168446: try <attr name="displayName" bundlevalue="Bundle#key"/> first
             String bundleKey = (String) fo.getAttribute("literal:displayName"); // NOI18N

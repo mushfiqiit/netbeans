@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.CharsetDecoder;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.util.Exceptions;
 
 /**
@@ -62,6 +63,7 @@ class LineReader {
      * @return Object with line info, or null if no more lines exit.
      * @throws IOException
      */
+    @CheckForNull
     LineInfo readNext() throws IOException {
 
         int ch;

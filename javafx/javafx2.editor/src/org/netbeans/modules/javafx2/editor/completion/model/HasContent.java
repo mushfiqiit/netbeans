@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.javafx2.editor.completion.model;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 /**
  * Common interface that indicates that the model element has text content.
  * The content itself may be stored either in an attribute, or element content.
@@ -25,5 +27,6 @@ package org.netbeans.modules.javafx2.editor.completion.model;
  * @author sdedic
  */
 public interface HasContent {
+    @CheckForNull
     public CharSequence getContent();
 }

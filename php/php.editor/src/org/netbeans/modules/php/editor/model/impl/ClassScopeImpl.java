@@ -30,6 +30,7 @@ import java.util.Map;
 import java.util.Set;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.spi.indexing.support.IndexDocument;
 import org.netbeans.modules.php.api.util.StringUtils;
 import org.netbeans.modules.php.editor.CodeUtils;
@@ -172,7 +173,7 @@ class ClassScopeImpl extends TypeScopeImpl implements ClassScope, VariableNameFa
     }
     //old contructors
 
-    private boolean isAttributeClass(ClassDeclarationInfo nodeInfo, NamespaceScope namespaceScope) {
+    private boolean isAttributeClass(ClassDeclarationInfo nodeInfo, @NullAllowed NamespaceScope namespaceScope) {
         String className = nodeInfo.getName();
         int offset = nodeInfo.getOriginalNode().getStartOffset();
         if (isPredefinedAttribute(className, offset, namespaceScope)) {
@@ -190,7 +191,7 @@ class ClassScopeImpl extends TypeScopeImpl implements ClassScope, VariableNameFa
         return false;
     }
 
-    private boolean isAttributeAttribute(String attributeName, int offset, NamespaceScope namespaceScope) {
+    private boolean isAttributeAttribute(String attributeName, int offset, @NullAllowed NamespaceScope namespaceScope) {
         if (PredefinedSymbols.Attributes.ATTRIBUTE.getFqName().equals(attributeName)) {
             return true;
         }
@@ -198,7 +199,7 @@ class ClassScopeImpl extends TypeScopeImpl implements ClassScope, VariableNameFa
                 && isPredefinedAttribute(attributeName, offset, namespaceScope);
     }
 
-    private boolean isPredefinedAttribute(String attributeName, int offset, NamespaceScope namespaceScope) {
+    private boolean isPredefinedAttribute(String attributeName, int offset, @NullAllowed NamespaceScope namespaceScope) {
         if (PredefinedSymbols.ATTRIBUTE_FQ_NAMES.contains(attributeName)) {
             return true;
         }

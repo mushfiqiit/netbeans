@@ -32,8 +32,10 @@ import java.util.Map;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.modules.parsing.api.Embedding;
@@ -85,7 +87,7 @@ public final class SourceCache {
 
     public SourceCache (
         Source              source,
-        Embedding           embedding
+        @NullAllowed Embedding           embedding
     ) {
         assert source != null;
         this.source = source;
@@ -98,8 +100,8 @@ public final class SourceCache {
     
     public SourceCache (
         Source              source,
-        Embedding           embedding,
-        Parser              parser
+        @NullAllowed Embedding           embedding,
+        @NullAllowed Parser              parser
     ) {
         this(source, embedding);
         if (parser != null) {
@@ -118,7 +120,7 @@ public final class SourceCache {
         }
     }
     //@GuardedBy(this)
-    private Snapshot        snapshot;
+    @NullAllowed private Snapshot        snapshot;
 
     public Snapshot getSnapshot () {
         boolean isEmbedding;
@@ -162,8 +164,9 @@ public final class SourceCache {
     //@GuarderBy(this)
     private boolean         parserInitialized = false;
     //@GuardedBy(this)
-    private Parser          parser;
+    @NullAllowed private Parser          parser;
     
+    @CheckForNull
     public Parser getParser () {
         synchronized (TaskProcessor.INTERNAL_LOCK) {
             if (parserInitialized) {
@@ -207,6 +210,7 @@ public final class SourceCache {
     //@GuardedBy(this)
     private boolean                     parsed = false;
     
+    @CheckForNull
     public Result getResult (
         final Task                      task
     ) throws ParseException {
@@ -261,11 +265,11 @@ public final class SourceCache {
     }
                 
     //@GuardedBy(this)
-    private volatile List<Embedding>
+    @NullAllowed private volatile List<Embedding>
                             embeddings;
 
     //@GuardedBy(this)
-    private List<EmbeddingProvider>
+    @NullAllowed private List<EmbeddingProvider>
                             providerOrder;
 
     //@GuardedBy(this)
@@ -341,7 +345,7 @@ retry:  while (true) {
     private final Set<EmbeddingProvider> upToDateEmbeddingProviders = new HashSet<EmbeddingProvider> ();
 
     
-    void refresh (EmbeddingProvider embeddingProvider, Class<? extends Scheduler> schedulerType) {
+    void refresh (EmbeddingProvider embeddingProvider, @NullAllowed Class<? extends Scheduler> schedulerType) {
         List<Embedding> _embeddings = TaskProcessor.callEmbeddingProvider(embeddingProvider, getSnapshot ());
         List<Embedding> oldEmbeddings;
         synchronized (TaskProcessor.INTERNAL_LOCK) {
@@ -358,8 +362,9 @@ retry:  while (true) {
         }
     }
 
+    @CheckForNull
     private Embedding findNextEmbedding (
-            final List<EmbeddingProvider> order,
+            @NullAllowed final List<EmbeddingProvider> order,
             final Map<EmbeddingProvider,List<Embedding>> providers2embs,
             final EmbeddingProvider provider) {
         if (order != null) {
@@ -380,9 +385,9 @@ retry:  while (true) {
     
     private void updateEmbeddings (
             final List<Embedding>                 embeddings,
-            final List<Embedding>                 oldEmbeddings,
+            @NullAllowed final List<Embedding>                 oldEmbeddings,
             final boolean                         updateTasks,
-            final Class<? extends Scheduler>      schedulerType) {
+            @NullAllowed final Class<? extends Scheduler>      schedulerType) {
         assert Thread.holdsLock(TaskProcessor.INTERNAL_LOCK);
         final List<SourceCache> toBeSchedulled = new ArrayList<SourceCache> ();
             
@@ -445,7 +450,7 @@ retry:  while (true) {
     // tasks management ........................................................
     
     //@GuardedBy(this)
-    private List<SchedulerTask> 
+    @NullAllowed private List<SchedulerTask> 
                             tasks;
     //@GuardedBy(this)
     private Set<SchedulerTask> 
@@ -499,7 +504,7 @@ retry:  while (true) {
     }
     
     //tzezula: probably has race condition
-    public void scheduleTasks (Class<? extends Scheduler> schedulerType) {
+    public void scheduleTasks (@NullAllowed Class<? extends Scheduler> schedulerType) {
         //S ystem.out.println("scheduleTasks " + schedulerType);
         final List<SchedulerTask> remove = new ArrayList<SchedulerTask> ();
         final List<Pair<SchedulerTask,Class<? extends Scheduler>>> add = new ArrayList<Pair<SchedulerTask,Class<? extends Scheduler>>> ();

@@ -33,6 +33,7 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.project.Project;
@@ -94,7 +95,7 @@ public class LayerUtils {
      * May just be original URL, but will try to produce URLs corresponding to real files.
      * If there is a suffix, may produce several, most specific first.
      */
-    static URL[] currentify(URL u, String suffix, ClassPath cp) {
+    static URL[] currentify(URL u, String suffix, @NullAllowed ClassPath cp) {
         if (cp == null) {
             return new URL[] {u};
         }
@@ -202,7 +203,7 @@ public class LayerUtils {
     private static final class CookieImpl implements SavableTreeEditorCookie, FileChangeListener, AtomicAction {
         private TreeDocumentRoot root;
         private boolean dirty;
-        private Exception problem;
+        @NullAllowed private Exception problem;
         private final FileObject f;
         private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
         private static RequestProcessor RP = new RequestProcessor(CookieImpl.class.getName());

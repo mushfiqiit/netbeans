@@ -31,6 +31,7 @@ import javax.swing.text.JTextComponent;
 import javax.swing.text.Position;
 import javax.swing.text.View;
 import javax.swing.text.ViewFactory;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.lib.editor.util.PriorityMutex;
 
 /**
@@ -288,6 +289,7 @@ public class LockView extends View {
      * there are no attributes.  If an attribute is resolved
      * up the view hierarchy this is the end of the line.
      */
+    @CheckForNull
     public AttributeSet getAttributes() {
         return null;
     }
@@ -393,6 +395,7 @@ public class LockView extends View {
         return a;
     }
 
+    @CheckForNull
     public Shape modelToView(int pos, Shape a, Position.Bias b) throws BadLocationException {
         lock();
         try {
@@ -407,6 +410,7 @@ public class LockView extends View {
         }
     }
 
+    @CheckForNull
     public Shape modelToView(int p0, Position.Bias b0, int p1, Position.Bias b1, Shape a) throws BadLocationException {
         lock();
         try {
@@ -490,6 +494,7 @@ public class LockView extends View {
         }
     }
 
+    @CheckForNull
     public String getToolTipText(float x, float y, Shape allocation) {
         lock();
         try {
@@ -523,6 +528,7 @@ public class LockView extends View {
         return (elem != null) ? elem.getEndOffset() : 0;
     }
 
+    @CheckForNull
     public Element getElement() {
         if (view != null) {
             return view.getElement();

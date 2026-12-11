@@ -25,6 +25,8 @@ import javax.swing.event.DocumentListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.editor.BaseDocument;
 import org.netbeans.editor.SyntaxSupport;
@@ -236,6 +238,7 @@ public class ExtSyntaxSupport extends SyntaxSupport {
     * @return token-id of the token at the requested position. If there's no more
     *   tokens in the text, the <code>Syntax.INVALID</code> is returned.
     */
+    @CheckForNull
     public TokenID getTokenID(int offset) throws BadLocationException {
         FirstTokenTP fttp = new FirstTokenTP();
         tokenizeText(fttp, offset, getDocument().getLength(), true);
@@ -250,6 +253,7 @@ public class ExtSyntaxSupport extends SyntaxSupport {
     * @param identifierBlock int[2] block delimiting the identifier
     * @return int[2] block or null if there's no function call
     */
+    @CheckForNull
     public int[] getFunctionBlock(int[] identifierBlock) throws BadLocationException {
         if (identifierBlock != null) {
             int nwPos = LineDocumentUtils.getNextNonWhitespace(getDocument(), identifierBlock[1]);
@@ -260,6 +264,7 @@ public class ExtSyntaxSupport extends SyntaxSupport {
         return null;
     }
 
+    @CheckForNull
     public int[] getFunctionBlock(int offset) throws BadLocationException {
         return getFunctionBlock(Utilities.getIdentifierBlock(getDocument(), offset));
     }
@@ -314,6 +319,7 @@ public class ExtSyntaxSupport extends SyntaxSupport {
     * @return it returns Object to enable the custom implementations
     *   to return the appropriate instances.
     */
+    @CheckForNull
     public Object findType(String varName, int varPos) {
         Object type = null;
         Map varMap = getLocalVariableMap(varPos); // first try local vars
@@ -331,6 +337,7 @@ public class ExtSyntaxSupport extends SyntaxSupport {
         return type;
     }
 
+    @CheckForNull
     public Map getLocalVariableMap(int offset) {
         Integer posI = Integer.valueOf(offset);
         Map varMap = (Map)localVarMaps.get(posI);
@@ -341,6 +348,7 @@ public class ExtSyntaxSupport extends SyntaxSupport {
         return varMap;
     }
 
+    @CheckForNull
     protected Map buildLocalVariableMap(int offset) {
         int methodStartPos = getMethodStartPosition(offset);
         if (methodStartPos >= 0 && methodStartPos < offset) {
@@ -355,6 +363,7 @@ public class ExtSyntaxSupport extends SyntaxSupport {
         return null;
     }
 
+    @CheckForNull
     public Map getGlobalVariableMap(int offset) {
         Integer posI = Integer.valueOf(offset);
         Map varMap = (Map)globalVarMaps.get(posI);
@@ -365,6 +374,7 @@ public class ExtSyntaxSupport extends SyntaxSupport {
         return varMap;
     }
 
+    @CheckForNull
     protected Map buildGlobalVariableMap(int offset) {
         int docLen = getDocument().getLength();
         VariableMapTokenProcessor vmtp = createVariableMapTokenProcessor(0, docLen);
@@ -427,6 +437,7 @@ public class ExtSyntaxSupport extends SyntaxSupport {
         return -1;
     }
 
+    @CheckForNull
     protected DeclarationTokenProcessor createDeclarationTokenProcessor(
         String varName, int startPos, int endPos) {
         return null;
@@ -552,14 +563,14 @@ public class ExtSyntaxSupport extends SyntaxSupport {
     /** Create token-items */
     final class TokenItemTP implements TokenProcessor {
 
-        private Item firstItem;
+        @NullAllowed private Item firstItem;
 
-        private Item lastItem;
+        @NullAllowed private Item lastItem;
 
         private int fwdBatchLineCnt;
         private int bwdBatchLineCnt;
 
-        private char[] buffer;
+        @NullAllowed private char[] buffer;
 
         private int bufferStartPos;
         
@@ -575,6 +586,7 @@ public class ExtSyntaxSupport extends SyntaxSupport {
             fwdBatchLineCnt = bwdBatchLineCnt = ((Integer)getDocument().getProperty(BaseDocument.LINE_BATCH_SIZE)).intValue();
         }
 
+        @CheckForNull
         public TokenItem getTokenChain() {
             return firstItem;
         }
@@ -607,6 +619,7 @@ public class ExtSyntaxSupport extends SyntaxSupport {
             bufferStartPos = startPos - offset;
         }
 
+        @CheckForNull
         Item getNextChunk(Item i) {
             BaseDocument doc = getDocument();
             int itemEndPos = i.getOffset() + i.getImage().length();
@@ -657,6 +670,7 @@ public class ExtSyntaxSupport extends SyntaxSupport {
             return nextChunkHead;
         }
 
+        @CheckForNull
         Item getPreviousChunk(Item i) {
             BaseDocument doc = getDocument();
             int itemStartPos = i.getOffset();
@@ -707,12 +721,12 @@ public class ExtSyntaxSupport extends SyntaxSupport {
 
         final class Item extends TokenItem.AbstractItem {
 
-            Item previous;
+            @NullAllowed Item previous;
 
-            TokenItem next;
+            @NullAllowed TokenItem next;
 
             Item(TokenID tokenID, TokenContextPath tokenContextPath,
-            int offset, String image, Item previous) {
+            int offset, String image, @NullAllowed Item previous) {
                 super(tokenID, tokenContextPath, offset, image);
                 if (previous != null) {
                     this.previous = previous;
@@ -778,8 +792,9 @@ public class ExtSyntaxSupport extends SyntaxSupport {
 
     static class FirstTokenTP implements TokenProcessor {
 
-        private TokenID tokenID;
+        @NullAllowed private TokenID tokenID;
 
+        @CheckForNull
         public TokenID getTokenID() {
             return tokenID;
         }

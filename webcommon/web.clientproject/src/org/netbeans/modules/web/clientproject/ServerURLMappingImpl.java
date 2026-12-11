@@ -20,6 +20,7 @@
 package org.netbeans.modules.web.clientproject;
 
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.web.browser.api.WebBrowser;
 import org.netbeans.modules.web.clientproject.api.jstesting.JsTestingProvider;
 import org.netbeans.modules.web.common.api.ServerURLMapping;
@@ -40,6 +41,7 @@ public class ServerURLMappingImpl implements ServerURLMappingImplementation {
         this.project = project;
     }
 
+    @CheckForNull
     @Override
     public URL toServer(int projectContext, FileObject projectFile) {
         if (projectContext == ServerURLMapping.CONTEXT_PROJECT_SOURCES) {
@@ -82,6 +84,7 @@ public class ServerURLMappingImpl implements ServerURLMappingImplementation {
         }
     }
 
+    @CheckForNull
     @Override
     public FileObject fromServer(int projectContext, URL serverURL) {
         // #219339 - strip down query and/or fragment:

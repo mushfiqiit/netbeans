@@ -32,6 +32,7 @@ import javax.swing.JFileChooser;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.filechooser.FileFilter;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.apisupport.project.ApisupportAntUtils;
 import org.netbeans.modules.apisupport.project.api.UIUtil;
 import org.netbeans.modules.apisupport.project.api.Util;
@@ -146,6 +147,7 @@ final class LibraryStartVisualPanel extends NewTemplateVisualPanel {
 //        }
     }
     
+    @CheckForNull
     static String populateProjectData(NewModuleProjectData data, String paths, boolean assignValues) {
         if (data.getProjectName() != null && data.getCodeNameBase() != null && assignValues) {
             return null;

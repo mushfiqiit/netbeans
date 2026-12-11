@@ -30,6 +30,8 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
@@ -64,9 +66,9 @@ public class ProjectModel  {
 
     private PropertyEvaluator evaluator;
     
-    private String sourceLevel;
+    @NullAllowed private String sourceLevel;
     
-    private String encoding;
+    @NullAllowed private String encoding;
     
     public static final String NO_ENCODING = 
             NbBundle.getBundle(org.netbeans.modules.java.freeform.ui.ProjectModel.class).getString("No_Encoding");
@@ -416,6 +418,7 @@ public class ProjectModel  {
         fireChangeEvent();
     }
     
+    @CheckForNull
     public String getSourceLevel() {
         return sourceLevel;
     }
@@ -431,6 +434,7 @@ public class ProjectModel  {
         }
     }
     
+    @CheckForNull
     public String getEncoding() {
         return encoding;
     }
@@ -702,7 +706,7 @@ public class ProjectModel  {
     
     public static class CompilationUnitKey {
         public List<String> locations;
-        public String label;
+        @NullAllowed public String label;
         
         public boolean equals(Object o) {
             if (o == this) {

@@ -27,6 +27,7 @@ import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.phpunit.commands.PhpUnit;
 import org.netbeans.modules.php.phpunit.preferences.PhpUnitPreferences;
@@ -84,6 +85,7 @@ public final class TestRunner {
         return session;
     }
 
+    @CheckForNull
     private String getCustomTestSuite() {
         if (PhpUnitPreferences.isCustomSuiteEnabled(phpModule)) {
             return PhpUnitPreferences.getCustomSuitePath(phpModule);
@@ -92,7 +94,7 @@ public final class TestRunner {
     }
 
 
-    private void processPhpUnitError(Exception cause) throws TestRunException {
+    private void processPhpUnitError(@NullAllowed Exception cause) throws TestRunException {
         LOGGER.info(String.format("File %s not found or cannot be parsed. If there are no errors in PHPUnit output (verify in Output window), "
                 + "please report an issue (http://www.netbeans.org/issues/).", PhpUnit.XML_LOG));
         throw new TestRunException(cause);

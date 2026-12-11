@@ -40,6 +40,8 @@ import javax.swing.Action;
 import javax.swing.UIManager;
 import javax.swing.plaf.basic.BasicTextUI;
 import javax.swing.text.Position.Bias;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.settings.SimpleValueNames;
 import org.netbeans.modules.editor.lib2.EditorApiPackageAccessor;
@@ -81,7 +83,7 @@ public class BaseTextUI extends BasicTextUI implements
     /** ID of the component in registry */
     int componentID = -1;
     
-    private Document lastDocument;
+    @NullAllowed private Document lastDocument;
 
     private int atomicModCount = -1;
     
@@ -89,7 +91,7 @@ public class BaseTextUI extends BasicTextUI implements
     private static final GetFocusedComponentAction gfcAction
     = new GetFocusedComponentAction();
 
-    private Preferences prefs = null;
+    @NullAllowed private Preferences prefs = null;
     
     public BaseTextUI() {
     }
@@ -546,6 +548,7 @@ public class BaseTextUI extends BasicTextUI implements
     * @param p1 the ending offset >= p0
     * @return the view
     */
+    @CheckForNull
     public @Override View create(Element elem, int p0, int p1) {
         return null;
     }

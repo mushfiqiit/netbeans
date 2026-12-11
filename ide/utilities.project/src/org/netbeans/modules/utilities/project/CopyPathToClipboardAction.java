@@ -32,6 +32,7 @@ import java.util.Set;
 import java.util.TreeSet;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.openide.awt.ActionID;
 import org.openide.awt.ActionReference;
@@ -132,6 +133,7 @@ public final class CopyPathToClipboardAction implements ActionListener,
         // do nothing
     }
 
+    @CheckForNull
     public String getAbsolutePath(DataObject dataObject) {
         String fileName = null;
         if (null != dataObject) {
@@ -189,6 +191,7 @@ public final class CopyPathToClipboardAction implements ActionListener,
      * @param project
      * @return
      */
+    @CheckForNull
     private String getProjectDirectory(final Project project) {
         try {
             FileObject projectDirectory = project.getProjectDirectory();

@@ -21,6 +21,8 @@ package org.netbeans.modules.editor.lib2.view;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.AttributeSet;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.settings.AttributesUtilities;
 import org.netbeans.modules.editor.lib2.highlighting.CompoundAttributes;
 import org.netbeans.modules.editor.lib2.highlighting.HighlightItem;
@@ -61,7 +63,7 @@ class ViewPaintHighlights implements SplitOffsetHighlightsSequence {
     private int phEndSplitOffset;
     
     /** Current paint highlight (the one pointed by phIndex) attributes (or null). */
-    private AttributeSet phAttrs;
+    @NullAllowed private AttributeSet phAttrs;
     
     private int viewEndOffset;
     
@@ -76,7 +78,7 @@ class ViewPaintHighlights implements SplitOffsetHighlightsSequence {
     private int cahEndSplitOffset;
     
     /** Attributes (or null) of current compoundAttrs highlight. */
-    private AttributeSet cahAttrs;
+    @NullAllowed private AttributeSet cahAttrs;
     
     private int offsetDiff;
     
@@ -89,7 +91,7 @@ class ViewPaintHighlights implements SplitOffsetHighlightsSequence {
     private int hiEndSplitOffset;
     
     /** Attributes (or null) of highlight currently provided by this highlights sequence. */
-    private AttributeSet hiAttrs;
+    @NullAllowed private AttributeSet hiAttrs;
 
     ViewPaintHighlights(HighlightsList paintHighlights) {
         this.paintHighlights = paintHighlights;
@@ -242,6 +244,7 @@ class ViewPaintHighlights implements SplitOffsetHighlightsSequence {
         return hiEndSplitOffset;
     }
 
+    @CheckForNull
     @Override
     public AttributeSet getAttributes() {
         return hiAttrs;

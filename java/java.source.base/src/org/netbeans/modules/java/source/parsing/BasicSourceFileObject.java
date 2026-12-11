@@ -81,6 +81,7 @@ public class BasicSourceFileObject extends AbstractSourceFileObject implements D
         }
     }            
     
+    @CheckForNull
     @Override
     protected final Long isDirty() {
         final FileObject file = getHandle().resolveFileObject(false);
@@ -129,6 +130,7 @@ public class BasicSourceFileObject extends AbstractSourceFileObject implements D
         return content;
     }
 
+    @CheckForNull
     @Override
     public StyledDocument getDocument() {
         final FileObject file = getHandle().resolveFileObject(false);

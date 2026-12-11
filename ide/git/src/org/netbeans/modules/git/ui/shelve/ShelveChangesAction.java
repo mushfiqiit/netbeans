@@ -38,6 +38,8 @@ import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.libs.git.GitClient.DiffMode;
 import org.netbeans.libs.git.GitException;
@@ -81,7 +83,7 @@ import org.openide.windows.WindowManager;
 })
 public class ShelveChangesAction extends SingleRepositoryAction {
 
-    private static ShelveChangesActionProvider ACTION_PROVIDER;
+    @NullAllowed private static ShelveChangesActionProvider ACTION_PROVIDER;
     
     // TODO pick/create better icon
     @StaticResource
@@ -311,7 +313,7 @@ public class ShelveChangesAction extends SingleRepositoryAction {
     })
     private static class UnstashMenu {
 
-        private static UnstashMenu instance;
+        @NullAllowed private static UnstashMenu instance;
         
         static synchronized UnstashMenu getInstance() {
             if (instance == null) {
@@ -320,6 +322,7 @@ public class ShelveChangesAction extends SingleRepositoryAction {
             return instance;
         }
 
+        @CheckForNull
         private JComponent[] getMenu (VCSContext context, boolean popup) {
             Set<File> actionRoots = GitUtils.getRepositoryRoots(context);
             if (actionRoots.size() == 1) {

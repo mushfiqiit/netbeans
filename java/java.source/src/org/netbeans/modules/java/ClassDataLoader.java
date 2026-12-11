@@ -20,6 +20,7 @@
 package org.netbeans.modules.java;
 
 import java.io.IOException;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.filesystems.FileObject;
 import org.openide.loaders.DataObjectExistsException;
 import org.openide.loaders.MultiDataObject;
@@ -46,6 +47,7 @@ public final class ClassDataLoader extends UniFileLoader {
     }
     
 
+    @CheckForNull
     protected MultiDataObject createMultiObject(FileObject primaryFile)
             throws DataObjectExistsException, IOException {
 

@@ -25,6 +25,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.db.explorer.DatabaseConnection;
 import org.netbeans.api.db.explorer.JDBCDriver;
 import org.netbeans.api.db.explorer.JDBCDriverManager;
@@ -60,7 +61,7 @@ public class Utils {
      * @param props - map will be filled with properties
      * @return return possible problems (missed paths etc.)
      */
-    public static List<String> substitutePersistenceProperties(PersistenceEnvironment pe, PersistenceUnit pu, DatabaseConnection dbconn, Map<String, String> props) {
+    public static List<String> substitutePersistenceProperties(PersistenceEnvironment pe, PersistenceUnit pu, @NullAllowed DatabaseConnection dbconn, Map<String, String> props) {
         final boolean containerManaged = Util.isSupportedJavaEEVersion(pe.getProject());
         final Provider provider = ProviderUtil.getProvider(pu.getProvider(), pe.getProject());
         ArrayList<String> problems = new ArrayList<>();
@@ -84,7 +85,7 @@ public class Utils {
      * @param localResourcesURLList
      * @return possible problems (missed paths etc.)
      */
-    public static List<String> collectClassPathURLs(PersistenceEnvironment pe, PersistenceUnit pu, DatabaseConnection dbconn, List<URL> localResourcesURLList) {
+    public static List<String> collectClassPathURLs(PersistenceEnvironment pe, PersistenceUnit pu, @NullAllowed DatabaseConnection dbconn, List<URL> localResourcesURLList) {
         final boolean containerManaged = Util.isSupportedJavaEEVersion(pe.getProject());
         final Provider provider = ProviderUtil.getProvider(pu.getProvider(), pe.getProject());
         ArrayList<String> problems = new ArrayList<>();

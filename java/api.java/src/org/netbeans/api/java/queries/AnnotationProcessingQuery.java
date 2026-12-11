@@ -129,10 +129,12 @@ public class AnnotationProcessingQuery {
             return EnumSet.noneOf(Trigger.class);
         }
 
+        @CheckForNull
         public Iterable<? extends String> annotationProcessorsToRun() {
             return null;
         }
 
+        @CheckForNull
         public URL sourceOutputDirectory() {
             return null;
         }

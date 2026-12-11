@@ -28,6 +28,7 @@ import java.util.Set;
 import java.util.logging.Logger;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.project.Project;
@@ -276,7 +277,7 @@ public class ActivatorIterator implements TemplateWizard.AsynchronousInstantiati
     // uncomment the following and call when needed:
     // fireChangeEvent ();
 
-    public static String[] createSteps(String[] before, List<WizardDescriptor.Panel<WizardDescriptor>> panels) {
+    public static String[] createSteps(@NullAllowed String[] before, List<WizardDescriptor.Panel<WizardDescriptor>> panels) {
         //assert panels != null;
         // hack to use the steps set before this panel processed
         int diff = 0;

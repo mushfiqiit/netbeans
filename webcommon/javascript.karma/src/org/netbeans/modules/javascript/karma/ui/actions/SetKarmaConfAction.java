@@ -56,7 +56,7 @@ public final class SetKarmaConfAction extends AbstractAction implements ContextA
         this(null, null);
     }
 
-    public SetKarmaConfAction(Project project, FileObject karmaConfJs) {
+    public SetKarmaConfAction(@NullAllowed Project project, FileObject karmaConfJs) {
         this.project = project;
         this.karmaConfJs = karmaConfJs;
         setEnabled(

@@ -30,6 +30,8 @@ import javax.swing.JOptionPane;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.StyledDocument;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.TokenSequence;
 import org.netbeans.modules.css.editor.Css3Utils;
 import org.netbeans.modules.css.editor.csl.CssLanguage;
@@ -197,6 +199,7 @@ public class CssActionsImplementationProvider extends ActionsImplementationProvi
         return result.get();
     }
 
+    @CheckForNull
     private static FileObject getFileObjectFromNode(Node node) {
         DataObject dobj = node.getLookup().lookup(DataObject.class);
         return dobj != null ? dobj.getPrimaryFile() : null;
@@ -247,7 +250,7 @@ public class CssActionsImplementationProvider extends ActionsImplementationProvi
 
         private final Document document;
         private final int caretOffset;
-        private RefactoringUI ui;
+        @NullAllowed private RefactoringUI ui;
 
         public TextComponentTask(EditorCookie ec) {
             JTextComponent textC = ec.getOpenedPanes()[0];
@@ -296,6 +299,7 @@ public class CssActionsImplementationProvider extends ActionsImplementationProvi
         protected abstract RefactoringUI createRefactoringUI(String elementName, Object... lookupContent);
     }
 
+    @CheckForNull
     private static CssRefactoringInfo createRefactoringInfo(CssParserResult result, int caretOffset) {
         org.netbeans.modules.css.lib.api.Node root = result.getParseTree();
         int astOffset = result.getSnapshot().getEmbeddedOffset(caretOffset);

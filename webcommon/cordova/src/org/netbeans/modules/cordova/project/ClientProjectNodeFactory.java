@@ -23,6 +23,7 @@ import java.util.Collections;
 import java.util.List;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.EventListenerList;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.spi.project.ui.support.NodeFactory;
 import org.netbeans.spi.project.ui.support.NodeList;
@@ -113,6 +114,7 @@ public class ClientProjectNodeFactory implements NodeFactory {
             changeSupport.removeChangeListener(l);
         }
 
+        @CheckForNull
         @Override
         public Node node(Object k) {
             if (key.equals(k)) {

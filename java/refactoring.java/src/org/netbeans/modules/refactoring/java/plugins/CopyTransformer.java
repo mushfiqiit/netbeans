@@ -24,6 +24,7 @@ import com.sun.source.util.TreePath;
 import java.util.logging.Logger;
 import javax.lang.model.element.Element;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.WorkingCopy;
 import org.netbeans.modules.refactoring.java.RefactoringUtils;
 import org.netbeans.modules.refactoring.java.spi.RefactoringVisitor;
@@ -38,11 +39,11 @@ public class CopyTransformer extends RefactoringVisitor {
     
     private String newName;
     private boolean insertImport;
-    private String oldPackage;
-    private String oldName;
+    @NullAllowed private String oldPackage;
+    @NullAllowed private String oldName;
     private String newPackage;
 
-    public CopyTransformer(WorkingCopy workingCopy, String oldName, String newName, boolean insertImport, String oldPackage) {
+    public CopyTransformer(WorkingCopy workingCopy, String oldName, String newName, boolean insertImport, @NullAllowed String oldPackage) {
         try {
             setWorkingCopy(workingCopy);
             this.newName = newName;

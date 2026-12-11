@@ -31,6 +31,7 @@ import javax.swing.DefaultComboBoxModel;
 import javax.swing.DefaultListCellRenderer;
 import javax.swing.JButton;
 import javax.swing.JList;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.libs.git.GitBranch;
 import org.openide.DialogDescriptor;
 import org.openide.DialogDisplayer;
@@ -111,6 +112,7 @@ public class Rebase implements ActionListener, PropertyChangeListener {
         }       
     }
     
+    @CheckForNull
     String getRevisionBase () {
         return getSelectedKind().getUpstream();
     }
@@ -119,6 +121,7 @@ public class Rebase implements ActionListener, PropertyChangeListener {
         return getSelectedKind().getSource();
     }
     
+    @CheckForNull
     String getRevisionDest () {
         return getSelectedKind().getDest();
     }

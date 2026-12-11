@@ -42,6 +42,8 @@ import javax.swing.JComponent;
 import javax.swing.JMenuItem;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.DebuggerManagerAdapter;
@@ -115,34 +117,34 @@ public class ViewModelListener extends DebuggerManagerAdapter {
     private JComponent      view;
     private JComponent      buttonsPane;
     private List<Object> models = new ArrayList<>(11);
-    private List hyperModels;
+    @NullAllowed private List hyperModels;
 
     private List<? extends SessionProvider> sessionProviders;
-    private Session currentSession;
+    @NullAllowed private Session currentSession;
     private List[] treeModels = new List[TREE_MODELS.length];
     private List[] treeModelFilters = new List[TREE_MODEL_FILTERS.length];
-    private List treeExpansionModels;
-    private List treeExpansionModelFilters;
+    @NullAllowed private List treeExpansionModels;
+    @NullAllowed private List treeExpansionModelFilters;
     private List[] nodeModels = new List[NODE_MODELS.length];
     private List[] nodeModelFilters = new List[NODE_MODEL_FILTERS.length];
     private List[] tableModels = new List[TABLE_MODELS.length];
-    private List tableModelFilters;
-    private List tableHTMLModelFilters;
-    private List nodeActionsProviders;
-    private List nodeActionsProviderFilters;
+    @NullAllowed private List tableModelFilters;
+    @NullAllowed private List tableHTMLModelFilters;
+    @NullAllowed private List nodeActionsProviders;
+    @NullAllowed private List nodeActionsProviderFilters;
     private List columnModels;
-    private List mm;
-    private List asynchModelFilters;
-    private List tableRenderers;
-    private List tableRendererFilters;
-    private List tablePropertyEditors;
-    private List tablePropertyEditorsFilters;
+    @NullAllowed private List mm;
+    @NullAllowed private List asynchModelFilters;
+    @NullAllowed private List tableRenderers;
+    @NullAllowed private List tableRendererFilters;
+    @NullAllowed private List tablePropertyEditors;
+    @NullAllowed private List tablePropertyEditorsFilters;
     //private RequestProcessor rp;
 
-    private List<? extends Component> buttons;
-    private javax.swing.JTabbedPane tabbedPane;
+    @NullAllowed private List<? extends Component> buttons;
+    @NullAllowed private javax.swing.JTabbedPane tabbedPane;
     private Image viewIcon;
-    private SessionProvider providerToDisplay;
+    @NullAllowed private SessionProvider providerToDisplay;
     private List<ViewModelListener> subListeners = new ArrayList<ViewModelListener>();
     private final Object destroyLock = new Object();
 
@@ -150,23 +152,23 @@ public class ViewModelListener extends DebuggerManagerAdapter {
 
     private Preferences preferences = NbPreferences.forModule(ContextProvider.class).node(VariablesViewButtons.PREFERENCES_NAME);
     private Preferences viewPreferences;
-    private MessageFormat viewTreeDisplayFormat;
+    @NullAllowed private MessageFormat viewTreeDisplayFormat;
     private ViewPreferenceChangeListener prefListener = new ViewPreferenceChangeListener();
     
-    private ModelUpdateListener mul;
+    @NullAllowed private ModelUpdateListener mul;
 
     private static final RequestProcessor RP = new RequestProcessor(ViewModelListener.class.getName(), 1);
     
     // <RAVE>
     // Store the propertiesHelpID to pass to the Model object that is
     // used in generating the nodes for the view
-    private String propertiesHelpID = null;
+    @NullAllowed private String propertiesHelpID = null;
     
     ViewModelListener(
         String viewType,
         JComponent view,
         JComponent buttonsPane,
-        String propertiesHelpID,
+        @NullAllowed String propertiesHelpID,
         Image viewIcon
     ) {
         this.viewType = viewType;
@@ -180,7 +182,7 @@ public class ViewModelListener extends DebuggerManagerAdapter {
     }
     // </RAVE>
     
-    ViewModelListener(String viewType, String propertiesHelpID, ModelUpdateListener mul) {
+    ViewModelListener(String viewType, @NullAllowed String propertiesHelpID, ModelUpdateListener mul) {
         this.viewType = viewType;
         this.propertiesHelpID = propertiesHelpID;
         this.mul = mul;
@@ -538,7 +540,7 @@ public class ViewModelListener extends DebuggerManagerAdapter {
         return models;
     }
 
-    private synchronized void refreshModel(DebuggerEngine e) {
+    private synchronized void refreshModel(@NullAllowed DebuggerEngine e) {
         models.clear();
         if (mm == null) {
             // Destroyed
@@ -932,24 +934,24 @@ public class ViewModelListener extends DebuggerManagerAdapter {
         ContextProvider cpStandard = new ContextProvider() {
 
             @Override
-            public <T> List<? extends T> lookup(String folder, Class<T> service) {
+            public <T> List<? extends T> lookup(@NullAllowed String folder, Class<T> service) {
                 return (List<? extends T>) cp.lookup(folder, AbstractButton.class);
             }
 
             @Override
-            public <T> T lookupFirst(String folder, Class<T> service) {
+            public <T> T lookupFirst(@NullAllowed String folder, Class<T> service) {
                 return cp.lookupFirst(folder, service);
             }
         };
         ContextProvider cpToolbar = new ContextProvider() {
 
             @Override
-            public <T> List<? extends T> lookup(String folder, Class<T> service) {
+            public <T> List<? extends T> lookup(@NullAllowed String folder, Class<T> service) {
                 return cp.lookup(folder+"/"+TOOLBAR_FOLDER, service);
             }
 
             @Override
-            public <T> T lookupFirst(String folder, Class<T> service) {
+            public <T> T lookupFirst(@NullAllowed String folder, Class<T> service) {
                 return cp.lookupFirst(folder+"/"+TOOLBAR_FOLDER, service);
             }
         };
@@ -963,10 +965,10 @@ public class ViewModelListener extends DebuggerManagerAdapter {
 
     private class ModelsChangeRefresher implements PropertyChangeListener, Runnable {
         
-        private DebuggerEngine e;
-        private RequestProcessor.Task task;
+        @NullAllowed private DebuggerEngine e;
+        @NullAllowed private RequestProcessor.Task task;
         
-        ModelsChangeRefresher(DebuggerEngine e) {
+        ModelsChangeRefresher(@NullAllowed DebuggerEngine e) {
             this.e = e;
         }
 
@@ -985,6 +987,7 @@ public class ViewModelListener extends DebuggerManagerAdapter {
         
     }
     
+    @CheckForNull
     private static MessageFormat createTreeDisplayFormat(Preferences viewPreferences, List columnModels) {
         String displayFormat = viewPreferences.get(VIEW_TREE_DISPLAY_FORMAT, null);
         MessageFormat format = null;

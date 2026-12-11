@@ -23,6 +23,7 @@ import java.awt.event.MouseEvent;
 import java.lang.ref.WeakReference;
 
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 
 /** A class that contains a set of utility classes and methods
@@ -39,7 +40,7 @@ public class MouseUtils extends Object {
     private static long temph = 0;
     private static int tempm = 0;
     // #105082: prevent leak, remember only through weak ref
-    private static WeakReference<MouseEvent> tempe;
+    @NullAllowed private static WeakReference<MouseEvent> tempe;
 
     /** Determines if the event is originated from the right mouse button
     * @param e the MouseEvent

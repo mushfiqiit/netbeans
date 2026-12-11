@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.gradle.actions;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.spi.actions.ProjectActionMappingProvider;
 import org.netbeans.modules.gradle.api.execute.ActionMapping;
 import org.netbeans.modules.gradle.spi.actions.GradleActionsProvider;
@@ -96,6 +98,7 @@ public final class ActionToTaskUtils {
         return false;
     }
     
+    @CheckForNull
     public static GradleExecConfiguration findProjectConfiguration(Project p) {
         ProjectConfigurationProvider<GradleExecConfiguration> pcp = p.getLookup().lookup(ProjectConfigurationProvider.class);
         return pcp == null ? null : pcp.getActiveConfiguration();
@@ -107,7 +110,7 @@ public final class ActionToTaskUtils {
         return getActiveMapping(action, project, c);
     }
     
-    public static ActionMapping getActiveMapping(String action, Project project, GradleExecConfiguration c) {
+    public static ActionMapping getActiveMapping(String action, Project project, @NullAllowed GradleExecConfiguration c) {
         ConfigurableActionProvider contextProvider = project.getLookup().lookup(ConfigurableActionProvider.class);
         
         if (c == null) {

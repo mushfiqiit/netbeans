@@ -21,6 +21,7 @@ package org.netbeans.modules.refactoring.java.ui;
 import com.sun.source.util.TreePath;
 import javax.lang.model.element.Element;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.fileinfo.NonRecursiveFolder;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.TreePathHandle;
@@ -71,12 +72,14 @@ public class ExtractSuperclassRefactoringUI implements RefactoringUI {
         return panel;
     }
 
+    @CheckForNull
     @Override
     public Problem setParameters() {
         captureParameters();
         return refactoring.checkParameters();
     }
     
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         captureParameters();
@@ -124,6 +127,7 @@ public class ExtractSuperclassRefactoringUI implements RefactoringUI {
     
     public static class ExtractSuperclassRefactoringUIFactory implements JavaRefactoringUIFactory {
 
+        @CheckForNull
         @Override
         public RefactoringUI create(CompilationInfo info, TreePathHandle[] handles, FileObject[] files, NonRecursiveFolder[] packages) {
             assert handles.length > 0;
@@ -143,6 +147,7 @@ public class ExtractSuperclassRefactoringUI implements RefactoringUI {
 
     }
     
+    @CheckForNull
     static TreePathHandle resolveSelection(TreePathHandle source, CompilationInfo javac) {
         TreePath resolvedPath = source.resolve(javac);
         TreePath path = resolvedPath;

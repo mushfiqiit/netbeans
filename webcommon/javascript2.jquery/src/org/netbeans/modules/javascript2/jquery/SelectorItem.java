@@ -18,25 +18,29 @@
  */
 package org.netbeans.modules.javascript2.jquery;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  *
  *  @author Petr Hejl
  */
 public final class SelectorItem {
     final String displayText;
-    private final String insertTemplate;
-    private final String helpId;
+    @NullAllowed private final String insertTemplate;
+    @NullAllowed private final String helpId;
     private final String helpText;
 
     public SelectorItem(String displayText) {
         this(displayText, displayText, null, null);
     }
 
-    public SelectorItem(String displayText, String insertTemplate) {
+    public SelectorItem(String displayText, @NullAllowed String insertTemplate) {
         this(displayText, insertTemplate, null, null);
     }
 
-    public SelectorItem(String displayText, String insertTemplate, String helpId, String helpText) {
+    public SelectorItem(String displayText, @NullAllowed String insertTemplate, @NullAllowed String helpId, String helpText) {
         this.displayText = displayText;
         this.insertTemplate = insertTemplate;
         this.helpId = helpId;
@@ -47,10 +51,12 @@ public final class SelectorItem {
         return displayText;
     }
 
+    @CheckForNull
     public String getInsertTemplate() {
         return insertTemplate;
     }
 
+    @CheckForNull
     public String getHelpId() {
         return helpId;
     }

@@ -20,6 +20,8 @@
 package org.netbeans.modules.refactoring.java.ui;
 
 import com.sun.source.tree.ArrayTypeTree;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.refactoring.java.api.ReplaceConstructorWithBuilderRefactoring;
 import com.sun.source.tree.MethodTree;
 import com.sun.source.tree.Tree;
@@ -58,7 +60,7 @@ public class ReplaceConstructorWithBuilderUI implements RefactoringUI, JavaRefac
 
     private ReplaceConstructorWithBuilderRefactoring refactoring;
     private String builderFQN;
-    private String buildMethodName;
+    @NullAllowed private String buildMethodName;
     private ReplaceConstructorWithBuilderPanel panel;
     private String name;
     private List <String> paramaterNames;
@@ -127,6 +129,7 @@ public class ReplaceConstructorWithBuilderUI implements RefactoringUI, JavaRefac
         return panel;
     }
 
+    @CheckForNull
     @Override
     public Problem setParameters() {
         refactoring.setSetters(panel.getSetters());
@@ -135,6 +138,7 @@ public class ReplaceConstructorWithBuilderUI implements RefactoringUI, JavaRefac
         return refactoring.checkParameters();
     }
 
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         refactoring.setSetters(panel.getSetters());
@@ -158,6 +162,7 @@ public class ReplaceConstructorWithBuilderUI implements RefactoringUI, JavaRefac
         return new HelpCtx(ReplaceConstructorWithBuilderUI.class);
     }
 
+    @CheckForNull
     @Override
     public RefactoringUI create(CompilationInfo info, TreePathHandle[] handles, FileObject[] files, NonRecursiveFolder[] packages) {
         assert handles.length == 1;

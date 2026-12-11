@@ -61,6 +61,8 @@ import java.util.concurrent.locks.Lock;
 import java.util.logging.Logger;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.jpda.JPDADebugger;
 import org.netbeans.api.debugger.jpda.JPDAThread;
@@ -173,6 +175,7 @@ public class RemoteServices {
         return cl;
     }
     
+    @CheckForNull
     private static ObjectReference getQuantumTookitClassLoader(VirtualMachine vm) throws InternalExceptionWrapper, VMDisconnectedExceptionWrapper, ObjectCollectedExceptionWrapper {
         ClassType classQuantumToolkit = getClass(vm, "com.sun.javafx.tk.quantum.QuantumToolkit");
         if (classQuantumToolkit == null) {
@@ -182,6 +185,7 @@ public class RemoteServices {
         return cl;
     }
     
+    @CheckForNull
     public static ClassObjectReference uploadBasicClasses(JPDAThreadImpl t, ServiceType sType) throws InvalidTypeException, ClassNotLoadedException, IncompatibleThreadStateException, InvocationException, IOException, PropertyVetoException, InternalExceptionWrapper, VMDisconnectedExceptionWrapper, ObjectCollectedExceptionWrapper, UnsupportedOperationExceptionWrapper, ClassNotPreparedExceptionWrapper {
         ThreadReference tawt = t.getThreadReference();
         VirtualMachine vm = tawt.virtualMachine();
@@ -297,6 +301,7 @@ public class RemoteServices {
         }
     }
     
+    @CheckForNull
     static Pair<ClassType, Field> setPreferredEQThread(JPDAThread t, ServiceType sType) throws InternalExceptionWrapper, VMDisconnectedExceptionWrapper {
         ClassObjectReference serviceClassObject = RemoteServices.getServiceClass(((JPDAThreadImpl) t).getDebugger(), sType);
         if (serviceClassObject == null) {
@@ -327,7 +332,7 @@ public class RemoteServices {
         }
     }
     
-    static void clearPreferredEQThread(JPDADebugger dbg, Pair<ClassType, Field> preferredEventThreadFieldAndServiceClass) {
+    static void clearPreferredEQThread(JPDADebugger dbg, @NullAllowed Pair<ClassType, Field> preferredEventThreadFieldAndServiceClass) {
         if (preferredEventThreadFieldAndServiceClass != null) {
             final ClassType serviceClass = preferredEventThreadFieldAndServiceClass.first();
             final Field preferredEventThreadField = preferredEventThreadFieldAndServiceClass.second();
@@ -749,6 +754,7 @@ public class RemoteServices {
         private final Map<ObjectReference, Map<ClassObjectReference, Set<LoggingListenerCallBack>>> componentListeners =
                 new HashMap<ObjectReference, Map<ClassObjectReference, Set<LoggingListenerCallBack>>>();
         
+        @CheckForNull
         static LoggingListeners get(JPDADebugger dbg) {
             synchronized (loggingListeners) {
                 return loggingListeners.get(dbg);
@@ -1113,6 +1119,7 @@ public class RemoteServices {
         }
     }
     
+    @CheckForNull
     public static ClassObjectReference getServiceClass(JPDADebugger debugger, ServiceType sType) {
         synchronized (remoteServiceClasses) {
             Map<ServiceType, ClassObjectReference> cs = remoteServiceClasses.get(debugger);
@@ -1253,8 +1260,8 @@ public class RemoteServices {
     public static class RemoteListener {
         
         private String type;
-        private List<String> allTypesList;
-        private String[] allTypes;
+        @NullAllowed private List<String> allTypesList;
+        @NullAllowed private String[] allTypes;
         //private String classType;
         private ObjectReference l;
         
@@ -1317,7 +1324,7 @@ public class RemoteServices {
         
         private static final int WAIT_TIME = 500;
         
-        private volatile JPDAThreadImpl t;
+        @NullAllowed private volatile JPDAThreadImpl t;
 
         public AutoresumeTask(JPDAThreadImpl t) {
             this.t = t;

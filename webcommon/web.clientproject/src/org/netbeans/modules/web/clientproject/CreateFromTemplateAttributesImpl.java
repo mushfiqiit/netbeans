@@ -58,6 +58,7 @@ class CreateFromTemplateAttributesImpl implements CreateFromTemplateAttributes {
         this.encodingQuery = encodingQuery;
     }
 
+    @CheckForNull
     @Override
     public Map<String, ?> attributesFor(CreateDescriptor desc) {
         Map<String, String> values = new HashMap<>();

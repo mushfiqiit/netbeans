@@ -117,8 +117,9 @@ public class ActiveConfigAction extends CallableSystemAction implements LookupLi
     private boolean listeningToCombo = true;
 
     // all three guarded by this
-    private Project currentProject;
+    @NullAllowed private Project currentProject;
     private @NullAllowed ProjectConfigurationProvider<?> pcp;
+    @NullAllowed
     @SuppressWarnings("rawtypes")
     private Lookup.Result<ProjectConfigurationProvider> currentResult;
 
@@ -161,7 +162,7 @@ public class ActiveConfigAction extends CallableSystemAction implements LookupLi
             
         };
         configListCombo.addPopupMenuListener(new PopupMenuListener() {
-            private Component prevFocusOwner = null;
+            @NullAllowed private Component prevFocusOwner = null;
             public @Override void popupMenuWillBecomeVisible(PopupMenuEvent e) {
                 prevFocusOwner = KeyboardFocusManager.getCurrentKeyboardFocusManager().getFocusOwner();
                 configListCombo.setFocusable(true);
@@ -357,10 +358,10 @@ public class ActiveConfigAction extends CallableSystemAction implements LookupLi
 
     class ConfigMenu extends JMenu implements DynamicMenuContent, ActionListener {
 
-        private final Lookup context;
+        @NullAllowed private final Lookup context;
 
         @SuppressWarnings("LeakingThisInConstructor")
-        ConfigMenu(Lookup context) {
+        ConfigMenu(@NullAllowed Lookup context) {
             this.context = context;
             if (context != null) {
                 Mnemonics.setLocalizedText(this, NbBundle.getMessage(ActiveConfigAction.class, "ActiveConfigAction.context.label"));
@@ -369,6 +370,7 @@ public class ActiveConfigAction extends CallableSystemAction implements LookupLi
             }
         }
 
+        @CheckForNull
         private Collection<ProjectConfigurationProvider<?>> findPCPs() {
             if (context != null) {
                 Collection<? extends Project> projects = context.lookupAll(Project.class);
@@ -545,7 +547,7 @@ public class ActiveConfigAction extends CallableSystemAction implements LookupLi
         
     }
 
-    private void activeProjectChanged(Project p) {
+    private void activeProjectChanged(@NullAllowed Project p) {
         ProjectConfigurationProvider<?> _pcp;
         synchronized (this) {
             LOGGER.log(Level.FINER, "activeProjectChanged: {0} -> {1}", new Object[] {currentProject, p});

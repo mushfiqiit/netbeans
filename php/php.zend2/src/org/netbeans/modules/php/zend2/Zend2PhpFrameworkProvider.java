@@ -21,6 +21,7 @@ package org.netbeans.modules.php.zend2;
 import java.util.Arrays;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.modules.php.api.framework.BadgeIcon;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
@@ -122,11 +123,13 @@ public final class Zend2PhpFrameworkProvider extends PhpFrameworkProvider {
         return new Zend2PhpModuleActionsExtender();
     }
 
+    @CheckForNull
     @Override
     public PhpModuleIgnoredFilesExtender getIgnoredFilesExtender(PhpModule phpModule) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public FrameworkCommandSupport getFrameworkCommandSupport(PhpModule phpModule) {
         return null;

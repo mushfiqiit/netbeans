@@ -33,6 +33,8 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.jar.Manifest;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.fileinfo.NonRecursiveFolder;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.project.JavaProjectConstants;
@@ -75,11 +77,11 @@ public class NbMoveRefactoringPlugin extends AbstractRefactoringPlugin {
     private static ThreadLocal semafor = new ThreadLocal();
     
     
-    private Collection manifestRefactorings;
+    @NullAllowed private Collection manifestRefactorings;
     private boolean firstManifestRefactoring = true;
     
-    private HashMap oldManifests; /** <NBModuleProject, EditableManifest> */
-    private EditableManifest targetManifest;
+    @NullAllowed private HashMap oldManifests; /** <NBModuleProject, EditableManifest> */
+    @NullAllowed private EditableManifest targetManifest;
     
     private Map packagePostfix = new HashMap();
     ArrayList<FileObject> filesToMove = new ArrayList<>();
@@ -113,6 +115,7 @@ public class NbMoveRefactoringPlugin extends AbstractRefactoringPlugin {
     /** Checks pre-conditions of the refactoring and returns problems.
      * @return Problems found or null (if no problems were identified)
      */
+    @CheckForNull
     public Problem preCheck() {
         return null;
     }
@@ -120,6 +123,7 @@ public class NbMoveRefactoringPlugin extends AbstractRefactoringPlugin {
     /** Checks parameters of the refactoring.
      * @return Problems found or null (if no problems were identified)
      */
+    @CheckForNull
     public Problem checkParameters() {
         return null;
     }
@@ -129,6 +133,7 @@ public class NbMoveRefactoringPlugin extends AbstractRefactoringPlugin {
         
     }
     
+    @CheckForNull
     public Problem fastCheckParameters() {
         return null;
     }
@@ -139,6 +144,7 @@ public class NbMoveRefactoringPlugin extends AbstractRefactoringPlugin {
      * content.
      * @return Problems found or null (if no problems were identified)
      */
+    @CheckForNull
     public Problem prepare(RefactoringElementsBag refactoringElements) {
         if (semafor.get() != null) {
             return null;
@@ -312,6 +318,7 @@ public class NbMoveRefactoringPlugin extends AbstractRefactoringPlugin {
         return false;
     }
     
+    @CheckForNull
     protected RefactoringElementImplementation createManifestRefactoring(
             String fqname,
             FileObject manifestFile,
@@ -335,6 +342,7 @@ public class NbMoveRefactoringPlugin extends AbstractRefactoringPlugin {
 //        return (JavaClass)res.getClassifiers().iterator().next();
 //    }
     
+    @CheckForNull
     private static String findPackageName(Project project, FileObject fo) {
         Sources srcs = ProjectUtils.getSources(project);
         SourceGroup[] grps = srcs.getSourceGroups(JavaProjectConstants.SOURCES_TYPE_JAVA);
@@ -379,13 +387,13 @@ public class NbMoveRefactoringPlugin extends AbstractRefactoringPlugin {
     public final class ManifestMoveRefactoringElement extends AbstractRefactoringElement {
         
         
-        private String oldName;
-        private String oldContent;
-        private String newName;
-        private String clazz;
+        @NullAllowed private String oldName;
+        @NullAllowed private String oldContent;
+        @NullAllowed private String newName;
+        @NullAllowed private String clazz;
         private String attrName;
-        private String sectionName = null;
-        private FileObject movedFile = null;
+        @NullAllowed private String sectionName = null;
+        @NullAllowed private FileObject movedFile = null;
 
         public ManifestMoveRefactoringElement(FileObject parentFile, String oldName, String newName) {
             super(parentFile);
@@ -603,6 +611,7 @@ public class NbMoveRefactoringPlugin extends AbstractRefactoringPlugin {
         }
     }   
     
+   @CheckForNull
    String getNewPackageName() {
         if (refactoring instanceof MoveRefactoring) {
             return RetoucheUtils.getPackageName(((MoveRefactoring) refactoring).getTarget().lookup(URL.class));        
@@ -611,6 +620,7 @@ public class NbMoveRefactoringPlugin extends AbstractRefactoringPlugin {
         }
     }
     
+    @CheckForNull
     String getTargetPackageName(FileObject fo) {
         if (refactoring instanceof RenameRefactoring) {
             if (refactoring.getRefactoringSource().lookup(NonRecursiveFolder.class) !=null)
@@ -634,7 +644,7 @@ public class NbMoveRefactoringPlugin extends AbstractRefactoringPlugin {
             return getNewPackageName();
     }   
     
-   private String concat(String s1, String s2, String s3) {
+   private String concat(@NullAllowed String s1, @NullAllowed String s2, @NullAllowed String s3) {
         String result = "";
         if (s1 != null && !"".equals(s1)) {
             result += s1 + "."; // NOI18N

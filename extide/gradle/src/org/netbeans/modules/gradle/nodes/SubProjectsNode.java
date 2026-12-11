@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.gradle.nodes;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.spi.nodes.NodeUtils;
 import org.netbeans.modules.gradle.NbGradleProjectImpl;
 import org.netbeans.modules.gradle.api.NbGradleProject;
@@ -173,7 +174,7 @@ public class SubProjectsNode extends AbstractNode {
         return createSubProjectNode(prj, null, Children.LEAF);
     }
 
-    public static Node createSubProjectNode(Project prj, String path, Children children) {
+    public static Node createSubProjectNode(Project prj, @NullAllowed String path, Children children) {
         Node ret = null;
         if (prj.getLookup().lookup(NbGradleProjectImpl.class) != null) {
             assert prj.getLookup().lookup(LogicalViewProvider.class) != null;
@@ -185,9 +186,9 @@ public class SubProjectsNode extends AbstractNode {
 
     public static class ProjectFilterNode extends FilterNode {
 
-        private final String prefix;
+        @NullAllowed private final String prefix;
 
-        ProjectFilterNode(String prefix, Node original, org.openide.nodes.Children children) {
+        ProjectFilterNode(@NullAllowed String prefix, Node original, org.openide.nodes.Children children) {
             super(original, children);
             this.prefix = prefix;
         }

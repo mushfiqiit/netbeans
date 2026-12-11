@@ -23,6 +23,7 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 public final class SnippetMarkupTagExtractor {
 
@@ -82,6 +83,7 @@ public final class SnippetMarkupTagExtractor {
         return new MarkupTag(tagName, markUpTagAttributes, isTagApplicableToNextLine);
     }
 
+    @CheckForNull
     private List<MarkupTagAttribute> getAllMarkUpTagAttributes() {
         List<MarkupTagAttribute> attrs = new ArrayList<>();
         skipWhitespace();

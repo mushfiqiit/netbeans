@@ -32,6 +32,7 @@ import javax.swing.Action;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.project.FileOwnerQuery;
@@ -76,6 +77,7 @@ public class LogicalViewProviderImpl implements LogicalViewProvider  {
     }
 
     //from java.api.common's LogicalViewProviders:
+    @CheckForNull
     @Override
     public Node findPath(Node root, Object target) {
         Project prj = root.getLookup().lookup(Project.class);
@@ -285,6 +287,7 @@ public class LogicalViewProviderImpl implements LogicalViewProvider  {
             this.reduced = reduced;
         }
 
+        @CheckForNull
         @Override
         public Node findPath(Node rootNode, Object o) {
             FileObject fo;
@@ -305,6 +308,7 @@ public class LogicalViewProviderImpl implements LogicalViewProvider  {
             }
         }
 
+        @CheckForNull
         private Node findPathPlain(FileObject fo, FileObject groupRoot, Node rootNode) {
             FileObject folder = fo.isFolder() ? fo : fo.getParent();
             String relPath = FileUtil.getRelativePath(groupRoot, folder);
@@ -333,6 +337,7 @@ public class LogicalViewProviderImpl implements LogicalViewProvider  {
             return null;
         }
 
+        @CheckForNull
         private Node findPathReduced(FileObject fo, Node n) {
             FileObject f = n.getLookup().lookup(FileObject.class);
             if (f == fo) {

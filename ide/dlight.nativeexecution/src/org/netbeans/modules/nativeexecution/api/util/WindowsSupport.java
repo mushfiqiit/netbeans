@@ -26,6 +26,8 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.logging.Level;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.nativeexecution.api.util.ProcessUtils.ExitStatus;
 import org.netbeans.modules.nativeexecution.api.util.Shell.ShellType;
 import org.netbeans.modules.nativeexecution.api.util.ShellValidationSupport.ShellValidationStatus;
@@ -43,12 +45,12 @@ public final class WindowsSupport {
 
     private static final java.util.logging.Logger log = Logger.getInstance();
     private static final Object initLock = new Object();
-    private static WindowsSupport instance;
+    @NullAllowed private static WindowsSupport instance;
     private boolean initialized = false;
-    private Shell activeShell = null;
+    @NullAllowed private Shell activeShell = null;
     private PathConverter pathConverter = null;
     private AtomicReference<String> pathKeyRef = new AtomicReference<>();
-    private Charset charset;
+    @NullAllowed private Charset charset;
 
     private WindowsSupport() {
     }
@@ -65,6 +67,7 @@ public final class WindowsSupport {
         }
     }
 
+    @CheckForNull
     public String getShell() {
         return activeShell == null ? null : activeShell.shell;
     }
@@ -81,7 +84,7 @@ public final class WindowsSupport {
         }
     }
 
-    public void init(String searchDir) {
+    public void init(@NullAllowed String searchDir) {
         synchronized (initLock) {
             if (!Utilities.isWindows()) {
                 return;
@@ -94,7 +97,8 @@ public final class WindowsSupport {
         }
     }
 
-    private Shell findShell(String searchDir) {
+    @CheckForNull
+    private Shell findShell(@NullAllowed String searchDir) {
         Shell shell;
         Shell candidate = null;
 
@@ -236,6 +240,7 @@ public final class WindowsSupport {
         return shellPID;
     }
 
+    @CheckForNull
     private String queryWindowsRegistry(String key, String param, String regExpr) {
         WindowsRegistryIterator registryIterator = WindowsRegistryIterator.get(key, param);
         Pattern pattern = Pattern.compile(regExpr);
@@ -253,18 +258,22 @@ public final class WindowsSupport {
         return null;
     }
 
+    @CheckForNull
     public String convertToCygwinPath(String winPath) {
         return convert(PathType.WINDOWS, PathType.CYGWIN, winPath, true);
     }
 
+    @CheckForNull
     public String convertFromCygwinPath(String cygwinPath) {
         return convert(PathType.CYGWIN, PathType.WINDOWS, cygwinPath, true);
     }
 
+    @CheckForNull
     public String convertToMSysPath(String winPath) {
         return convert(PathType.WINDOWS, PathType.MSYS, winPath, true);
     }
 
+    @CheckForNull
     public String convertFromMSysPath(String msysPath) {
         return convert(PathType.MSYS, PathType.WINDOWS, msysPath, true);
     }
@@ -273,6 +282,7 @@ public final class WindowsSupport {
      * Cygwin is preferrable shell (over msys). So it cygwin is installed we
      * will always use it's for shell
      */
+    @CheckForNull
     public String convertToShellPath(String path) {
         return activeShell == null ? null : convert(PathType.WINDOWS, activeShell.type.toPathType(), path, true);
     }
@@ -281,11 +291,13 @@ public final class WindowsSupport {
         return activeShell == null ? null : convert(activeShell.type.toPathType(), PathType.WINDOWS, path, true);
     }
 
+    @CheckForNull
     public String convertToAllShellPaths(String paths) {
         return activeShell == null ? null : convert(PathType.WINDOWS, activeShell.type.toPathType(), paths, false);
     }
 
-    private String convert(PathType from, PathType to, String path, boolean isSinglePath) {
+    @CheckForNull
+    private String convert(@NullAllowed PathType from, @NullAllowed PathType to, String path, boolean isSinglePath) {
         if (to == null || from == null) {
             return null;
         }
@@ -305,11 +317,13 @@ public final class WindowsSupport {
     /**
      * @return charset to be used when 'communicating' with a shell
      */
+    @CheckForNull
     public Charset getShellCharset() {
         return charset;
     }
 
-    private Shell initShell(ShellType type, String root) {
+    @CheckForNull
+    private Shell initShell(ShellType type, @NullAllowed String root) {
         if (root == null) {
             return null;
         }
@@ -377,6 +391,7 @@ public final class WindowsSupport {
         }
     }
 
+    @CheckForNull
     public String getPathKey() {
         if (pathKeyRef.get() == null) {
             ProcessBuilder pb = new ProcessBuilder(""); // NOI18N

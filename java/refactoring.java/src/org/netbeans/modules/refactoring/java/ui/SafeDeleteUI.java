@@ -29,6 +29,8 @@ import java.util.ResourceBundle;
 import javax.lang.model.element.Element;
 import javax.lang.model.element.ElementKind;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.fileinfo.NonRecursiveFolder;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.source.CompilationInfo;
@@ -67,7 +69,7 @@ public class SafeDeleteUI implements RefactoringUI, RefactoringUIBypass, JavaRef
     
     private SafeDeletePanel panel;
     
-    private ResourceBundle bundle;
+    @NullAllowed private ResourceBundle bundle;
     
     private boolean regulardelete = false;
     private Lookup lookup;
@@ -111,6 +113,7 @@ public class SafeDeleteUI implements RefactoringUI, RefactoringUIBypass, JavaRef
      * @return Returns the result of fastCheckParameters of the
      * underlying refactoring
      */
+    @CheckForNull
     @Override
     public org.netbeans.modules.refactoring.api.Problem checkParameters() {
         refactoring.setCheckInComments(panel.isSearchInComments());
@@ -183,6 +186,7 @@ public class SafeDeleteUI implements RefactoringUI, RefactoringUIBypass, JavaRef
         return false;
     }
     
+    @CheckForNull
     @Override
     public Problem setParameters() {
         refactoring.setCheckInComments(panel.isSearchInComments());
@@ -267,6 +271,7 @@ public class SafeDeleteUI implements RefactoringUI, RefactoringUIBypass, JavaRef
 
     }
 
+    @CheckForNull
     @Override
     public RefactoringUI create(CompilationInfo info, TreePathHandle[] handles, FileObject[] files, NonRecursiveFolder[] packages) {
         final boolean b = lookup.lookup(ExplorerContext.class)!=null;

@@ -22,6 +22,8 @@ package org.netbeans.modules.j2ee.persistence.dd.common;
 import java.io.IOException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.NbBundle;
 import org.openide.xml.XMLUtil;
 import org.xml.sax.*;
@@ -82,7 +84,7 @@ public class ParseUtils {
     
     private static class ErrorHandler implements org.xml.sax.ErrorHandler {
         private int errorType=-1;
-        SAXParseException error;
+        @NullAllowed SAXParseException error;
         
         @Override
         public void warning(org.xml.sax.SAXParseException sAXParseException) throws org.xml.sax.SAXException {
@@ -109,11 +111,13 @@ public class ParseUtils {
         public int getErrorType() {
             return errorType;
         }
+        @CheckForNull
         public SAXParseException getError() {
             return error;
         }
     }
     
+    @CheckForNull
     public static SAXParseException parseDD(InputSource is, EntityResolver ddResolver) 
             throws org.xml.sax.SAXException, java.io.IOException {
         // additional logging for #127276

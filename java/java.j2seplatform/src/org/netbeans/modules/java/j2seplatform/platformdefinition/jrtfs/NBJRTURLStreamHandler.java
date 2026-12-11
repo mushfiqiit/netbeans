@@ -28,7 +28,9 @@ import java.net.URLStreamHandler;
 import java.net.URLStreamHandlerFactory;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Pair;
 import org.openide.util.lookup.ServiceProvider;
 
@@ -47,6 +49,7 @@ public class NBJRTURLStreamHandler extends URLStreamHandler {
     @ServiceProvider(service=URLStreamHandlerFactory.class)
     public static final class FactoryImpl implements URLStreamHandlerFactory {
 
+        @CheckForNull
         @Override
         public URLStreamHandler createURLStreamHandler(String protocol) {
             if (NBJRTUtil.PROTOCOL.equals(protocol)) { //NOI18N
@@ -59,7 +62,7 @@ public class NBJRTURLStreamHandler extends URLStreamHandler {
 
     private static final class NBJRTConnection extends URLConnection {
 
-        private volatile Path path;
+        @NullAllowed private volatile Path path;
 
         NBJRTConnection(@NonNull final URL url) {
             super(url);

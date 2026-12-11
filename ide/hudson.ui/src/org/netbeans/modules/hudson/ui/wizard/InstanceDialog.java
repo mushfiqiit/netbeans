@@ -26,6 +26,8 @@ import java.awt.event.ActionListener;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JButton;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.hudson.api.HudsonInstance;
 import org.netbeans.modules.hudson.api.HudsonManager;
 import org.netbeans.modules.hudson.api.HudsonVersion;
@@ -45,7 +47,7 @@ public class InstanceDialog extends DialogDescriptor {
     private final InstancePropertiesVisual panel;
     private final JButton addButton;
     private Dialog dialog;
-    private HudsonInstance created;
+    @NullAllowed private HudsonInstance created;
     
     public InstanceDialog() {
         this(new InstancePropertiesVisual());
@@ -64,6 +66,7 @@ public class InstanceDialog extends DialogDescriptor {
         setClosingOptions(new Object[] {NotifyDescriptor.CANCEL_OPTION});
     }
 
+    @CheckForNull
     public HudsonInstance show() {
         dialog = DialogDisplayer.getDefault().createDialog(this);
         dialog.setVisible(true);

@@ -36,6 +36,8 @@ import javax.lang.model.element.TypeElement;
 import javax.lang.model.element.VariableElement;
 import javax.lang.model.util.ElementFilter;
 import javax.swing.text.BadLocationException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.db.explorer.ConnectionManager;
 import org.netbeans.api.db.explorer.DatabaseConnection;
 import org.netbeans.api.project.FileOwnerQuery;
@@ -71,7 +73,7 @@ import org.openide.util.NbBundle;
  */
 public class DBCompletionContextResolver implements CompletionContextResolver {
     
-    private DatabaseConnection dbconn;
+    @NullAllowed private DatabaseConnection dbconn;
     private DBMetaDataProvider provider;
     
     //annotations names handled somehow by this completion context resolver
@@ -203,6 +205,7 @@ public class DBCompletionContextResolver implements CompletionContextResolver {
         return DBMetaDataProvider.get(con, dbconn.getDriverClass());
     }
     
+    @CheckForNull
     private DatabaseConnection findDatabaseConnection(JPACodeCompletionProvider.Context ctx) {
         PersistenceUnit[] pus = ctx.getPersistenceUnits();
         if(pus == null || pus.length == 0) {
@@ -751,7 +754,7 @@ public class DBCompletionContextResolver implements CompletionContextResolver {
         return result;
     }
     
-    private String getThisOrDefaultCatalog(String catalogName) throws SQLException {
+    private String getThisOrDefaultCatalog(@NullAllowed String catalogName) throws SQLException {
         assert provider != null;
         if (catalogName != null && !catalogName.isEmpty()) {
             return catalogName;
@@ -760,7 +763,7 @@ public class DBCompletionContextResolver implements CompletionContextResolver {
         }
     }
     
-    private String getThisOrDefaultSchema(String schemaName) {
+    private String getThisOrDefaultSchema(@NullAllowed String schemaName) {
         assert dbconn != null;
         if (schemaName != null && !schemaName.isEmpty()) {
             return schemaName;

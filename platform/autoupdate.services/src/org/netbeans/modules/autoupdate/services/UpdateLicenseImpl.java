@@ -20,6 +20,8 @@
 package org.netbeans.modules.autoupdate.services;
 
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.autoupdate.updateprovider.AutoupdateCatalogCache;
 
 /**
@@ -29,10 +31,10 @@ import org.netbeans.modules.autoupdate.updateprovider.AutoupdateCatalogCache;
  */
 public final class UpdateLicenseImpl {
     private String name;
-    private URL url;
+    @NullAllowed private URL url;
     
     /** Creates a new instance of UpdateLicense */
-    public UpdateLicenseImpl (String licenseName, String agreement) {
+    public UpdateLicenseImpl (String licenseName, @NullAllowed String agreement) {
         this.name = licenseName;
         setAgreement(agreement);
     }
@@ -47,20 +49,22 @@ public final class UpdateLicenseImpl {
         return name;
     }
     
+    @CheckForNull
     public URL getURL() {
         return url;
     }
 
-    public void setUrl(URL url) {
+    public void setUrl(@NullAllowed URL url) {
         this.url = url;
     }
 
+    @CheckForNull
     public String getAgreement () {
         return (name == null) ? null :
             AutoupdateCatalogCache.getDefault().getLicense(name,url);
     }
     
-    public void setAgreement (String content) {
+    public void setAgreement (@NullAllowed String content) {
         if(content!=null && name!=null) {
             AutoupdateCatalogCache.getDefault().storeLicense(name,content);
         }

@@ -23,6 +23,8 @@ import java.util.EventObject;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -79,7 +81,8 @@ public final class DockerEvent extends EventObject {
             this.container = container;
         }
         
-        public static Status parse(String text) {
+        @CheckForNull
+        public static Status parse(@NullAllowed String text) {
             return VALUES.get(text);
         }
 
@@ -98,11 +101,11 @@ public final class DockerEvent extends EventObject {
 
     private final String id;
 
-    private final String from;
+    @NullAllowed private final String from;
 
     private final long time;
 
-    DockerEvent(DockerInstance instance, Status status, String id, String from, long time) {
+    DockerEvent(DockerInstance instance, Status status, @NullAllowed String id, @NullAllowed String from, long time) {
         super(instance);
         this.instance = instance;
         this.status = status;
@@ -119,6 +122,7 @@ public final class DockerEvent extends EventObject {
         return id;
     }
 
+    @CheckForNull
     public String getFrom() {
         return from;
     }
@@ -171,7 +175,7 @@ public final class DockerEvent extends EventObject {
     }
 
     @Override
-    public boolean equals(Object obj) {
+    public boolean equals(@NullAllowed Object obj) {
         if (this == obj) {
             return true;
         }

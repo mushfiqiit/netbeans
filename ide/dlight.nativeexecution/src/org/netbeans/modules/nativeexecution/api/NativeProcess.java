@@ -19,6 +19,7 @@
 package org.netbeans.modules.nativeexecution.api;
 
 import java.io.IOException;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * A {@link NativeProcessBuilder} starts a system process and returns an
@@ -66,6 +67,7 @@ public abstract class NativeProcess extends Process {
      * @exception IllegalThreadStateException if the subprocess represented by
      * this <code>Process</code> object has not yet terminated.
      */
+    @CheckForNull
     public abstract ProcessStatusEx getExitStatusEx();
 
     /**

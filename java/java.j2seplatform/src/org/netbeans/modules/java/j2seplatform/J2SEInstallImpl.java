@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.java.j2seplatform;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.filesystems.*;
 import org.openide.util.NbBundle;
 import org.openide.ErrorManager;
@@ -62,6 +63,7 @@ class J2SEInstallImpl extends org.netbeans.spi.java.platform.PlatformInstall {
         return tool != null;
     }
     
+    @CheckForNull
     @Override
     public WizardDescriptor.InstantiatingIterator<WizardDescriptor> createIterator(FileObject baseFolder) {
         try {

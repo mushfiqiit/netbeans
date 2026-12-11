@@ -26,6 +26,8 @@ import javax.swing.SwingUtilities;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.TextAction;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.api.java.source.JavaSource;
 import org.netbeans.modules.editor.NbEditorUtilities;
@@ -42,7 +44,7 @@ public abstract class HintAction extends TextAction implements PropertyChangeLis
         this(null);
     }
 
-    protected HintAction(String key) {
+    protected HintAction(@NullAllowed String key) {
         super(key);
         putValue("noIconInMenu", Boolean.TRUE); //NOI18N
         
@@ -79,6 +81,7 @@ public abstract class HintAction extends TextAction implements PropertyChangeLis
         }
     }
     
+    @CheckForNull
     private String doPerform() {
         int[] span = new int[2];
         JTextComponent pane = getCurrentFile(span);
@@ -103,7 +106,8 @@ public abstract class HintAction extends TextAction implements PropertyChangeLis
     
     protected abstract void perform(JavaSource js, JTextComponent pane, int[] selection);
 
-    private JTextComponent getCurrentFile(int[] span) {
+    @CheckForNull
+    private JTextComponent getCurrentFile(@NullAllowed int[] span) {
         JTextComponent pane = EditorRegistry.lastFocusedComponent();
         
         if (pane == null) return null;

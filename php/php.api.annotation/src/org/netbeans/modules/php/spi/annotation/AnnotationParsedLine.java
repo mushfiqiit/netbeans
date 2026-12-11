@@ -78,8 +78,8 @@ public interface AnnotationParsedLine {
      */
     static final class ParsedLine implements AnnotationParsedLine {
         private final String name;
-        private final String description;
-        private final Map<OffsetRange, String> types;
+        @NullAllowed private final String description;
+        @NullAllowed private final Map<OffsetRange, String> types;
         private final boolean startsWithAnnotation;
 
         /**

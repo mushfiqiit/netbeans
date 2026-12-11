@@ -30,6 +30,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.xml.XMLConstants;
 import javax.xml.namespace.QName;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.xml.xam.AbstractComponent;
 import org.netbeans.modules.xml.xam.EmbeddableRoot;
 import org.netbeans.modules.xml.xam.locator.CatalogModel;
@@ -97,7 +99,7 @@ public abstract class AbstractDocumentComponent<C extends DocumentComponent<C>>
      * @param value attribute value
      */
     @Override
-    public void setAttribute(String eventPropertyName, Attribute attr, Object value) {
+    public void setAttribute(String eventPropertyName, Attribute attr, @NullAllowed Object value) {
         verifyWrite();
         Object old = null;
         String s = getAttribute(attr);
@@ -122,6 +124,7 @@ public abstract class AbstractDocumentComponent<C extends DocumentComponent<C>>
      * @param attr non-null QName represents the attribute name.
      * @return attribute value
      */
+    @CheckForNull
     public String getAnyAttribute(QName attr) {
         assert attr != null;
         String name = attr.getLocalPart();
@@ -190,7 +193,7 @@ public abstract class AbstractDocumentComponent<C extends DocumentComponent<C>>
     }
     
     protected String getPrefixedName(String namespace, String name, 
-            String prefix, boolean declarePrefix) {
+            @NullAllowed String prefix, boolean declarePrefix) {
         //
         if (namespace == null || namespace.length() == 0) {
             declarePrefix = false;
@@ -253,7 +256,7 @@ public abstract class AbstractDocumentComponent<C extends DocumentComponent<C>>
         return prefixN;
     }
     
-    protected void setAttributeQuietly(Attribute type, Object newVal) {
+    protected void setAttributeQuietly(Attribute type, @NullAllowed Object newVal) {
         if (newVal == null) {
             removeAttribute(node, type.getName());
         } else {
@@ -585,6 +588,7 @@ public abstract class AbstractDocumentComponent<C extends DocumentComponent<C>>
         @Override
         public String getName() { return prefix; }
 
+        @CheckForNull
         @Override
         public Class getMemberType() { return null; }
     }
@@ -654,6 +658,7 @@ public abstract class AbstractDocumentComponent<C extends DocumentComponent<C>>
         }
     }
 
+    @CheckForNull
     @Override
     public C findChildComponent(Element e) {
         for (C c : getChildren()) {
@@ -664,6 +669,7 @@ public abstract class AbstractDocumentComponent<C extends DocumentComponent<C>>
         return null;
     }
 
+    @CheckForNull
     public C findChildComponentByIdentity(Element e) {
         ElementIdentity ei = getModel().getAccess().getElementIdentity();
         Document doc = getModel().getDocument();
@@ -697,7 +703,7 @@ public abstract class AbstractDocumentComponent<C extends DocumentComponent<C>>
     }
     
     @Override
-    protected void firePropertyChange(String propName, Object oldValue, Object newValue) {
+    protected void firePropertyChange(@NullAllowed String propName, @NullAllowed Object oldValue, @NullAllowed Object newValue) {
         if (isInDocumentModel()) {
             super.firePropertyChange(propName, oldValue, newValue);
         }
@@ -778,7 +784,8 @@ public abstract class AbstractDocumentComponent<C extends DocumentComponent<C>>
         }
     }
     
-    private ModelSource resolveModelSource(String location, 
+    @CheckForNull
+    private ModelSource resolveModelSource(@NullAllowed String location, 
 	ModelSource currentSource, CatalogModel currentCatalog) {
 	ModelSource ms = null;
 	try {
@@ -805,7 +812,7 @@ public abstract class AbstractDocumentComponent<C extends DocumentComponent<C>>
         return _resolveModel(hint, null);
     }
     
-    private ModelSource _resolveModel(String hint, String backup) 
+    private ModelSource _resolveModel(String hint, @NullAllowed String backup) 
             throws CatalogModelException {
         //
 	CatalogModel nr = (CatalogModel) 
@@ -878,6 +885,7 @@ public abstract class AbstractDocumentComponent<C extends DocumentComponent<C>>
     }
 
 
+    @CheckForNull
     protected Element getChildElement(QName qname) {
         NodeList nl = getPeer().getElementsByTagName(qname.getLocalPart());
         Element ret = null;
@@ -944,6 +952,7 @@ public abstract class AbstractDocumentComponent<C extends DocumentComponent<C>>
      * @return value of the leading text node, or null the indexed component peer
      * does not have leading text nodes.
      */
+    @CheckForNull
     protected String getLeadingText(C child) {
         return getText(child, true, true);
     }
@@ -963,6 +972,7 @@ public abstract class AbstractDocumentComponent<C extends DocumentComponent<C>>
      * @return value of the leading text node, or null the indexed component peer
      * does not have trailing text nodes.
      */
+    @CheckForNull
     protected String getTrailingText(C child) {
         return getText(child, false, true);
     }
@@ -976,6 +986,7 @@ public abstract class AbstractDocumentComponent<C extends DocumentComponent<C>>
         setText(propName, text, child, false, true);
     }
     
+    @CheckForNull
     protected String getText(C child, boolean leading, boolean includeComments) {
         int domIndex = getNodeIndexOf(getPeer(), child.getPeer());
         if (domIndex < 0) {

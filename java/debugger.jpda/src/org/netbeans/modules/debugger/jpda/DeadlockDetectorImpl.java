@@ -37,6 +37,8 @@ import java.util.Map.Entry;
 import java.util.Set;
 import java.util.WeakHashMap;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.jpda.CallStackFrame;
 import org.netbeans.api.debugger.jpda.DeadlockDetector;
 import org.netbeans.api.debugger.jpda.JPDADebugger;
@@ -133,6 +135,7 @@ public class DeadlockDetectorImpl extends DeadlockDetector implements PropertyCh
         }
     }
     
+    @CheckForNull
     private Set<Deadlock> findDeadlockedThreads(Collection<JPDAThread> threads) {
         buildGraph(threads);
         Set<Node> simpleNodesSet = new HashSet<Node>();
@@ -241,17 +244,17 @@ public class DeadlockDetectorImpl extends DeadlockDetector implements PropertyCh
     // **************************************************************************
     
     private static class Node {
-        JPDAThread thread;
+        @NullAllowed JPDAThread thread;
         ObjectVariable ownedMonitor;
         Collection<Node> incomming = new HashSet<Node>();
-        Node outgoing = null;
+        @NullAllowed Node outgoing = null;
 
-        Node (JPDAThread thread, ObjectVariable ownedMonitor) {
+        Node (@NullAllowed JPDAThread thread, ObjectVariable ownedMonitor) {
             this.thread = thread;
             this.ownedMonitor = ownedMonitor;
         }
 
-        void setOutgoing(Node node) {
+        void setOutgoing(@NullAllowed Node node) {
             outgoing = node;
         }
 

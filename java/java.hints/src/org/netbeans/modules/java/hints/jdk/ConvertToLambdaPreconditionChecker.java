@@ -34,6 +34,8 @@ import com.sun.source.tree.Scope;
 import com.sun.source.tree.Tree;
 import com.sun.source.tree.VariableTree;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import com.sun.source.util.Trees;
 import java.util.ArrayList;
@@ -74,12 +76,12 @@ public class ConvertToLambdaPreconditionChecker {
     private boolean foundAssignmentToRawType = false;
     private boolean foundAssignmentToSupertype = false;
     private boolean foundErroneousTargetType = false;
-    private BlockTree singleStatementLambdaMethodBody = null;
+    @NullAllowed private BlockTree singleStatementLambdaMethodBody = null;
     private boolean foundMemberReferenceCandidate = false;
     private boolean havePreconditionsBeenChecked = false;
     private boolean foundRefToUninitializedVar = false;
-    private final Element ownerClass;
-    private final Element createdClass;
+    @NullAllowed private final Element ownerClass;
+    @NullAllowed private final Element createdClass;
     private boolean foundConstructorReferenceCandidate = false;
 
     public ConvertToLambdaPreconditionChecker(TreePath pathToNewClassTree, CompilationInfo info) {
@@ -106,6 +108,7 @@ public class ConvertToLambdaPreconditionChecker {
      * init expression; otherwise null.
      * @return 
      */
+    @CheckForNull
     private Element findFieldOwner() {
         TreePath p = pathToNewClassTree.getParentPath();
         while (p != null) {
@@ -121,6 +124,7 @@ public class ConvertToLambdaPreconditionChecker {
         return null;
     }
     
+    @CheckForNull
     private MethodTree getMethodFromFunctionalInterface(TreePath pathToNewClassTree) {
         //ignore first member, which is a synthetic constructor call
         if (createdClass == null) {
@@ -154,6 +158,7 @@ public class ConvertToLambdaPreconditionChecker {
         return overrides != null && overrides;
     }
 
+    @CheckForNull
     private Boolean overridesAbstractMethodImpl(ExecutableElement method, TypeElement superType) {
         for (ExecutableElement otherMethod : ElementFilter.methodsIn(superType.getEnclosedElements())) {
             if (elements.overrides(method, otherMethod, superType)) {
@@ -266,6 +271,7 @@ public class ConvertToLambdaPreconditionChecker {
 
     private class PreconditionScanner extends ErrorAwareTreePathScanner<Tree, Trees> {
 
+        @CheckForNull
         @Override
         public Tree visitClass(ClassTree node, Trees p) {
             return null;
@@ -454,6 +460,7 @@ public class ConvertToLambdaPreconditionChecker {
         return Utilities.isSymbolUsed(info, pathToNewClassTree, variableName, localScope);
     }
 
+    @CheckForNull
     private ExpressionTree getSelector(Tree tree) {
         switch (tree.getKind()) {
             case MEMBER_SELECT:
@@ -484,6 +491,7 @@ public class ConvertToLambdaPreconditionChecker {
         return isLambdaAnAmbiguousArgument(invokingElement, indexOfLambdaInArgs);
     }
 
+    @CheckForNull
     private ExecutableElement getElementFromInvokingTree(TreePath treePath) {
         Tree invokingTree = treePath.getLeaf();
         Element result;
@@ -662,6 +670,7 @@ public class ConvertToLambdaPreconditionChecker {
         }
     }
 
+    @CheckForNull
     private TypeMirror findExpectedType(TreePath path) {
         int start = getSourceStartFromPath(path);
 

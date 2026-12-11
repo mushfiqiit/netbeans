@@ -26,6 +26,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.visual.graph.layout.orthogonalsupport.MGraph.Edge;
 import org.netbeans.modules.visual.graph.layout.orthogonalsupport.MGraph.Edge.Direction;
 import org.netbeans.modules.visual.graph.layout.orthogonalsupport.MGraph.Vertex;
@@ -160,6 +162,7 @@ public class Face {
      * @param face
      * @return
      */
+    @CheckForNull
     public Edge<?> getBorderingEdge(Face face) {
         for (Edge<?> e : face.getEdges()) {
             if (edgeMap.contains(e)) {
@@ -176,7 +179,7 @@ public class Face {
      * @param newEdges
      * @return
      */
-    public List<Dart> replaceEdge(Edge<?> edgeToReplace, Collection<Edge<?>> newEdges) {
+    public List<Dart> replaceEdge(@NullAllowed Edge<?> edgeToReplace, @NullAllowed Collection<Edge<?>> newEdges) {
         HashSet<Edge<?>> newEdgeSet = new HashSet<>(newEdges);
         ArrayList<Dart> newDarts = new ArrayList<>();
         Dart dartToReplace = getDart(edgeToReplace);
@@ -247,7 +250,7 @@ public class Face {
      * @param startingVertex
      * @return
      */
-    public List<Dart> replaceDarts(Edge<?> edgeToAdd, Vertex<?> startingVertex) {
+    public List<Dart> replaceDarts(Edge<?> edgeToAdd, @NullAllowed Vertex<?> startingVertex) {
         ArrayList<Dart> removedDarts = new ArrayList<>();
         Vertex<?> v = null;
         Vertex<?> w = null;
@@ -327,7 +330,7 @@ public class Face {
      * 
      * @param startingVertex
      */
-    public void createDarts(Vertex<?> startingVertex) {
+    public void createDarts(@NullAllowed Vertex<?> startingVertex) {
         Vertex<?> prevVertex = null;
 
         darts.clear();
@@ -423,7 +426,7 @@ public class Face {
      * @param index
      * @param removedDart
      */
-    private void updateDartIndices(int index, Dart removedDart) {
+    private void updateDartIndices(int index, @NullAllowed Dart removedDart) {
         if (removedDart != null) {
             dartIndices.remove(removedDart);
         }
@@ -456,6 +459,7 @@ public class Face {
      * @param v
      * @return
      */
+    @CheckForNull
     public Dart getDartFrom(Vertex<?> v) {
         for (Dart d : getDarts()) {
             if (v == d.getV()) {
@@ -488,6 +492,7 @@ public class Face {
      * @param v
      * @return
      */
+    @CheckForNull
     public Dart getDartTo(Vertex<?> v) {
         for (Dart d : getDarts()) {
             if (v == d.getW()) {
@@ -503,7 +508,7 @@ public class Face {
      * @param edge
      * @return
      */
-    public Dart getDart(Edge<?> edge) {
+    public Dart getDart(@NullAllowed Edge<?> edge) {
         for (Dart d : getDarts()) {
             if (d.getEdge() == edge) {
                 return d;
@@ -536,6 +541,7 @@ public class Face {
      * @param sourceVertex
      * @return
      */
+    @CheckForNull
     public Dart getDart(Edge<?> edge, Vertex<?> sourceVertex) {
         for (Dart d : getDarts()) {
             if (d.getEdge() == edge && d.getV() == sourceVertex) {
@@ -551,6 +557,7 @@ public class Face {
      * @param face
      * @return
      */
+    @CheckForNull
     public Dart getBorderingDart(Face face) {
         Edge<?> edge = getBorderingEdge(face);
 
@@ -633,6 +640,7 @@ public class Face {
      * @param edge
      * @return
      */
+    @CheckForNull
     public Vertex<?> getCornerVertex(Edge<?> edge) {
         Edge<?> nextEdge = getNextEdge(edge);
         Vertex<?> v = edge.getV();
@@ -679,6 +687,7 @@ public class Face {
      * @param dart
      * @return
      */
+    @CheckForNull
     public Vertex<?> getCornerVertex(Dart dart) {
         Dart nextDart = getNextDart(dart);
         Vertex<?> v = dart.getV();
@@ -790,6 +799,7 @@ public class Face {
          * 
          * @return
          */
+        @CheckForNull
         @Override
         public Direction getDirection() {
             return e.getDirection();

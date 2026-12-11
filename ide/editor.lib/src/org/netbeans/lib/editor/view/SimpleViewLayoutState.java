@@ -21,6 +21,7 @@ package org.netbeans.lib.editor.view;
 
 import javax.swing.text.AbstractDocument;
 import javax.swing.text.View;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.editor.view.spi.FlyView;
 import org.netbeans.editor.view.spi.LockView;
 import org.netbeans.editor.view.spi.ViewLayoutState;
@@ -132,6 +133,7 @@ public class SimpleViewLayoutState implements ViewLayoutState {
         return isXMajorAxis() ? View.Y_AXIS : View.X_AXIS;
     }
     
+    @CheckForNull
     protected final ViewLayoutState.Parent getLayoutStateParent() {
         View parent = getView().getParent();
         return (parent instanceof ViewLayoutState.Parent)

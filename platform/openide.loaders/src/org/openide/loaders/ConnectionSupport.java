@@ -24,6 +24,7 @@ import java.io.*;
 import java.util.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.cookies.ConnectionCookie;
 import org.openide.nodes.Node;
 
@@ -43,7 +44,7 @@ public class ConnectionSupport extends Object implements ConnectionCookie {
     /** array of types */
     private ConnectionCookie.Type[] types;
     /** cached the return value for getTypes method */
-    private Set<ConnectionCookie.Type> typesSet;
+    @NullAllowed private Set<ConnectionCookie.Type> typesSet;
 
     /** table of listeners for non-persistent types. Array of Pairs.
     */

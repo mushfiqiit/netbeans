@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.gradle.spi.newproject;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.NbGradleProjectImpl;
 import java.io.File;
 import java.io.IOException;
@@ -81,7 +83,7 @@ public final class TemplateOperation implements Runnable {
     private static final Logger LOG = Logger.getLogger(TemplateOperation.class.getName());
     
     public interface ProjectConfigurator {
-        void configure(Project project);
+        void configure(@NullAllowed Project project);
     }
 
     interface OperationStep {
@@ -97,14 +99,15 @@ public final class TemplateOperation implements Runnable {
          *
          * @return the files which shall be opened in the IDE or {@code null} for none.
          */
+        @CheckForNull
         Set<FileObject> execute();
     }
 
     final List<OperationStep> steps = new LinkedList<>();
-    final ProgressHandle handle;
+    @NullAllowed final ProgressHandle handle;
     final Set<FileObject> importantFiles = new LinkedHashSet<>();
 
-    public TemplateOperation(ProgressHandle handle) {
+    public TemplateOperation(@NullAllowed ProgressHandle handle) {
         this.handle = handle;
     }
 
@@ -245,7 +248,7 @@ public final class TemplateOperation implements Runnable {
          * @return this builder to chain the calls.
          * @since 2.20
          */
-        public abstract InitOperation projectName(String name);
+        public abstract InitOperation projectName(@NullAllowed String name);
 
         /**
          * Specify the Gradle version to use to initialize the project.
@@ -269,19 +272,19 @@ public final class TemplateOperation implements Runnable {
          * @return this builder to chain the calls.
          * @since 2.40
          */
-        public abstract InitOperation comments(Boolean comments);
+        public abstract InitOperation comments(@NullAllowed Boolean comments);
     }
 
     private final class InitStep extends InitOperation implements OperationStep {
         private final File target;
         private final String type;
-        private String dsl;
-        private String testFramework;
-        private String basePackage;
-        private String projectName;
-        private String gradleVersion;
-        private String javaVersion;
-        private Boolean comments;
+        @NullAllowed private String dsl;
+        @NullAllowed private String testFramework;
+        @NullAllowed private String basePackage;
+        @NullAllowed private String projectName;
+        @NullAllowed private String gradleVersion;
+        @NullAllowed private String javaVersion;
+        @NullAllowed private Boolean comments;
 
         InitStep(File target, String type) {
             this.target = target;
@@ -307,7 +310,7 @@ public final class TemplateOperation implements Runnable {
         }
 
         @Override
-        public InitStep projectName(String name) {
+        public InitStep projectName(@NullAllowed String name) {
             this.projectName = name;
             return this;
         }
@@ -409,7 +412,7 @@ public final class TemplateOperation implements Runnable {
         }
 
         @Override
-        public InitOperation comments(Boolean comments) {
+        public InitOperation comments(@NullAllowed Boolean comments) {
             this.comments = comments;
             return this;
         }
@@ -461,6 +464,7 @@ public final class TemplateOperation implements Runnable {
             return message;
         }
 
+        @CheckForNull
         @Override
         public Set<FileObject> execute() {
             try {
@@ -535,6 +539,7 @@ public final class TemplateOperation implements Runnable {
             return GradleProjects.testForProject(dir) ? Bundle.MSG_PRELOAD_PROJECT(dir.getName()) : Bundle.MSM_CHECKING_FOLDER(dir.getName());
         }
 
+        @CheckForNull
         @Override
         public Set<FileObject> execute() {
             if (GradleProjects.testForProject(dir)) {
@@ -578,9 +583,9 @@ public final class TemplateOperation implements Runnable {
     private static final class InitGradleWrapper extends BaseOperationStep {
 
         final File projectDir;
-        final String version;
+        @NullAllowed final String version;
 
-        public InitGradleWrapper(File projectDir, String version) {
+        public InitGradleWrapper(File projectDir, @NullAllowed String version) {
             this.projectDir = projectDir;
             this.version = version;
         }
@@ -591,6 +596,7 @@ public final class TemplateOperation implements Runnable {
             return Bundle.MSG_INIT_WRAPPER();
         }
 
+        @CheckForNull
         @Override
         public Set<FileObject> execute() {
             GradleConnector gconn = GradleConnector.newConnector();
@@ -641,6 +647,7 @@ public final class TemplateOperation implements Runnable {
             return Bundle.MSG_COPY_TEMPLATE(target.getName());
         }
 
+        @CheckForNull
         @Override
         public Set<FileObject> execute() {
             ClassLoader l = Lookup.getDefault().lookup(ClassLoader.class);
@@ -701,6 +708,7 @@ public final class TemplateOperation implements Runnable {
             return Bundle.MSG_COPY_TEMPLATE(target.getName());
         }
 
+        @CheckForNull
         @Override
         public Set<FileObject> execute() {
             FileObject template = FileUtil.getConfigFile(templateName);

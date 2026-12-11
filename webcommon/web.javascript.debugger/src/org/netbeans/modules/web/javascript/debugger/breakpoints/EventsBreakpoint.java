@@ -26,6 +26,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.SortedSet;
 import java.util.TreeSet;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.util.NbBundle;
 
 /**
@@ -107,6 +108,7 @@ public class EventsBreakpoint extends AbstractBreakpoint {
         return eventsByCategories.get(category);
     }
     
+    @CheckForNull
     public static String getCategoryOf(String event) {
         return categoryOf.get(event);
     }

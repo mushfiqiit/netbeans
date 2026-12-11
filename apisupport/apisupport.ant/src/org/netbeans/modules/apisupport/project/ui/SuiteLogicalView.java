@@ -23,6 +23,7 @@ import java.awt.Image;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.ProjectInformation;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.modules.apisupport.project.suite.SuiteProject;
@@ -59,6 +60,7 @@ public final class SuiteLogicalView implements LogicalViewProvider {
         return new SuiteRootNode(suite);
     }
     
+    @CheckForNull
     public Node findPath(Node root, Object target) {
         if (root.getLookup().lookup(SuiteProject.class) != suite) {
             // Not intended for this project. Should not normally happen anyway.

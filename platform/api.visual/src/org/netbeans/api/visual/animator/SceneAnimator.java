@@ -18,6 +18,7 @@
  */
 package org.netbeans.api.visual.animator;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.widget.Scene;
 import org.netbeans.api.visual.widget.Widget;
 import org.netbeans.modules.visual.animator.PreferredBoundsAnimator;
@@ -46,7 +47,7 @@ public final class SceneAnimator {
     private Scene scene;
 
     private final HashMap<Animator, Long> animators = new HashMap<Animator, Long> ();
-    private HashMap<Animator, Double> cache;
+    @NullAllowed private HashMap<Animator, Double> cache;
     private final Runnable task = new UpdateTask ();
     private volatile boolean taskAlive;
 
@@ -126,7 +127,7 @@ public final class SceneAnimator {
      * @param widget the widget
      * @param targetPreferredBounds the target preferred bounds
      */
-    public void animatePreferredBounds (Widget widget, Rectangle targetPreferredBounds) {
+    public void animatePreferredBounds (Widget widget, @NullAllowed Rectangle targetPreferredBounds) {
         preferredBoundsAnimator.setPreferredBounds (widget, targetPreferredBounds);
     }
 

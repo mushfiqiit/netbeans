@@ -22,6 +22,7 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * @author ads
@@ -58,7 +59,7 @@ public class EvalCommand extends DbgpCommand {
         myListeners.remove(listener);
     }
 
-    void firePropertyChangeEvent(String propName, Property property) {
+    void firePropertyChangeEvent(String propName, @NullAllowed Property property) {
         for (PropertyChangeListener listener : myListeners) {
             listener.propertyChange(new PropertyChangeEvent(this, propName, null, property));
         }

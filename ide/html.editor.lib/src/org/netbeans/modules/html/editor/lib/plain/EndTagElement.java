@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.html.editor.lib.plain;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.html.editor.lib.api.elements.CloseTag;
 import org.netbeans.modules.html.editor.lib.api.elements.ElementType;
 import org.netbeans.modules.html.editor.lib.api.elements.OpenTag;
@@ -37,6 +38,7 @@ public class EndTagElement extends AbstractTagElement implements CloseTag {
         return ElementType.CLOSE_TAG;
     }
 
+    @CheckForNull
     @Override
     public OpenTag matchingOpenTag() {
         return null;

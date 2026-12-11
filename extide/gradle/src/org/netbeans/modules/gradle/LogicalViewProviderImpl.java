@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.gradle;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.gradle.api.NbGradleProject;
 import org.netbeans.modules.gradle.execute.navigator.TasksNavigatorHint;
 import org.netbeans.modules.gradle.nodes.GradleProjectNode;
@@ -61,6 +62,7 @@ public class LogicalViewProviderImpl implements LogicalViewProvider {
         return Lookups.fixed(project, rootFolder, project.getProjectDirectory(), new TasksNavigatorHint());
     }
 
+    @CheckForNull
     @Override
     public Node findPath(Node node, Object target) {
         NbGradleProjectImpl prj = node.getLookup().lookup(NbGradleProjectImpl.class);

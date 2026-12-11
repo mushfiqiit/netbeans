@@ -44,6 +44,8 @@ import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.DeclaredType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.Task;
 import org.netbeans.api.java.source.ClasspathInfo;
 import org.netbeans.api.java.source.CompilationInfo;
@@ -73,14 +75,14 @@ public abstract class CreateClassFix extends ModificationResultBasedFix implemen
     protected ClasspathInfo cpInfo;
     protected Set<Modifier> modifiers;
     protected List<TypeMirrorHandle> argumentTypes; //if a specific constructor should be created
-    protected List<String> argumentNames; //dtto.
-    private Integer prio;
-    protected List<TypeMirrorHandle> superTypes;
+    @NullAllowed protected List<String> argumentNames; //dtto.
+    @NullAllowed private Integer prio;
+    @NullAllowed protected List<TypeMirrorHandle> superTypes;
     protected ElementKind kind;
     protected int numTypeParameters;
     protected List<? extends TypeMirror> argumentTypeMirrors;
     
-    public CreateClassFix(CompilationInfo info, Set<Modifier> modifiers, List<? extends TypeMirror> argumentTypes, List<String> argumentNames, TypeMirror superType, ElementKind kind, int numTypeParameters) {
+    public CreateClassFix(CompilationInfo info, Set<Modifier> modifiers, List<? extends TypeMirror> argumentTypes, List<String> argumentNames, @NullAllowed TypeMirror superType, ElementKind kind, int numTypeParameters) {
         this.cpInfo = info.getClasspathInfo();
         this.modifiers = modifiers;
         
@@ -260,7 +262,7 @@ public abstract class CreateClassFix extends ModificationResultBasedFix implemen
         private String rootName;
         private String simpleName;
         
-        public CreateOuterClassFix(CompilationInfo info, FileObject targetSourceRoot, String packageName, String simpleName, Set<Modifier> modifiers, List<? extends TypeMirror> argumentTypes, List<String> argumentNames, TypeMirror superType, ElementKind kind, int numTypeParameters, String rootName) {
+        public CreateOuterClassFix(CompilationInfo info, FileObject targetSourceRoot, String packageName, String simpleName, Set<Modifier> modifiers, List<? extends TypeMirror> argumentTypes, List<String> argumentNames, @NullAllowed TypeMirror superType, ElementKind kind, int numTypeParameters, String rootName) {
             super(info, modifiers, argumentTypes, argumentNames, superType, kind, numTypeParameters);
             
             this.targetSourceRoot = targetSourceRoot;
@@ -469,7 +471,7 @@ public abstract class CreateClassFix extends ModificationResultBasedFix implemen
         private String name;
         private String inFQN;
         
-        public CreateInnerClassFix(CompilationInfo info, String name, Set<Modifier> modifiers, TypeElement target, List<? extends TypeMirror> argumentTypes, List<String> argumentNames, TypeMirror superType, ElementKind kind, int numTypeParameters, FileObject targetFile) {
+        public CreateInnerClassFix(CompilationInfo info, String name, Set<Modifier> modifiers, TypeElement target, List<? extends TypeMirror> argumentTypes, List<String> argumentNames, @NullAllowed TypeMirror superType, ElementKind kind, int numTypeParameters, FileObject targetFile) {
             super(info, modifiers, argumentTypes, argumentNames, superType, kind, numTypeParameters);
             this.name = name;
             this.target = ElementHandle.create(target);
@@ -483,6 +485,7 @@ public abstract class CreateClassFix extends ModificationResultBasedFix implemen
             return NbBundle.getMessage(CreateClassFix.class, "FIX_CreateInnerClass", name, inFQN, valueForBundle(kind));
         }
 
+        @CheckForNull
         @Override
         public ChangeInfo implement() throws Exception {
             ModificationResult diff = getModificationResult();

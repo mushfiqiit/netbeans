@@ -32,6 +32,7 @@ import com.sun.source.tree.Tree;
 import com.sun.source.tree.Tree.Kind;
 import com.sun.source.tree.TryTree;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.support.ErrorAwareTreeScanner;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -59,6 +60,7 @@ public class FinalizeDoesNotCallSuper {
     private static final String SUPER = "super";    //NOI18N
     private static final String FINALIZE = "finalize";  //NOI18N
 
+    @CheckForNull
     @TriggerTreeKind(Tree.Kind.METHOD)
     public static ErrorDescription hint(final HintContext ctx) {
         assert ctx != null;
@@ -154,6 +156,7 @@ public class FinalizeDoesNotCallSuper {
             }
         }
         
+        @CheckForNull
         private TryTree soleTryWithoutFinally(BlockTree block) {
             if (block.getStatements().size() != 1) return null;
             StatementTree first = block.getStatements().get(0);

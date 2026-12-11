@@ -27,6 +27,8 @@ import java.util.Collections;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.api.queries.FileEncodingQuery;
@@ -82,7 +84,7 @@ public final class PhpProjectGenerator {
      * @return {@link AntProjectHelper}
      * @throws IOException if any error occurs
      */
-    public static AntProjectHelper createProject(ProjectProperties projectProperties, Monitor monitor) throws IOException {
+    public static AntProjectHelper createProject(ProjectProperties projectProperties, @NullAllowed Monitor monitor) throws IOException {
         if (monitor == null) {
             monitor = DEV_NULL;
         }
@@ -355,7 +357,7 @@ public final class PhpProjectGenerator {
     }
 
     // http://wiki.netbeans.org/UsageLoggingSpecification
-    private static void logUsage(FileObject projectDir, FileObject sourceDir, RunAsType runAs, Boolean copyFiles,
+    private static void logUsage(FileObject projectDir, FileObject sourceDir, RunAsType runAs, @NullAllowed Boolean copyFiles,
             Map<PhpFrameworkProvider, PhpModuleExtender> frameworkExtenders) {
         assert projectDir != null;
         assert sourceDir != null;
@@ -372,26 +374,26 @@ public final class PhpProjectGenerator {
      * PHP project properties.
      */
     public static final class ProjectProperties {
-        private File projectDirectory;
+        @NullAllowed private File projectDirectory;
         private File sourcesDirectory;
         private String name;
         private RunAsType runAsType;
         private PhpVersion phpVersion;
         private Charset charset;
         private String url;
-        private String indexFile;
-        private WizardDescriptor descriptor;
-        private Boolean copySources;
-        private File copySourcesTarget;
-        private Boolean copySourcesOnOpen;
+        @NullAllowed private String indexFile;
+        @NullAllowed private WizardDescriptor descriptor;
+        @NullAllowed private Boolean copySources;
+        @NullAllowed private File copySourcesTarget;
+        @NullAllowed private Boolean copySourcesOnOpen;
         private RemoteConfiguration remoteConfiguration;
         private String remoteDirectory;
         private PhpProjectProperties.UploadFiles uploadFiles;
         private String hostname;
-        private Integer port;
+        @NullAllowed private Integer port;
         private String router;
-        private Map<PhpFrameworkProvider, PhpModuleExtender> frameworkExtenders; // for USAGES only
-        private Boolean autoconfigured;
+        @NullAllowed private Map<PhpFrameworkProvider, PhpModuleExtender> frameworkExtenders; // for USAGES only
+        @NullAllowed private Boolean autoconfigured;
 
         public ProjectProperties() {
         }
@@ -449,7 +451,7 @@ public final class PhpProjectGenerator {
         /**
          * @param projectDirectory project directory, can be <code>null</code> (sourcesDirectory is used then)
          */
-        public ProjectProperties setProjectDirectory(File projectDirectory) {
+        public ProjectProperties setProjectDirectory(@NullAllowed File projectDirectory) {
             if (projectDirectory != null) {
                 projectDirectory = FileUtil.normalizeFile(projectDirectory);
             }
@@ -508,6 +510,7 @@ public final class PhpProjectGenerator {
             return this;
         }
 
+        @CheckForNull
         public Boolean isCopySources() {
             return copySources;
         }
@@ -515,11 +518,12 @@ public final class PhpProjectGenerator {
         /**
          * @param copySources <code>true</code> if copying sources is enabled, can be <code>null</code>
          */
-        public ProjectProperties setCopySources(Boolean copySources) {
+        public ProjectProperties setCopySources(@NullAllowed Boolean copySources) {
             this.copySources = copySources;
             return this;
         }
 
+        @CheckForNull
         public File getCopySourcesTarget() {
             return copySourcesTarget;
         }
@@ -527,7 +531,7 @@ public final class PhpProjectGenerator {
         /**
          * @param copySourcesTarget target for source copying, can be <code>null</code>
          */
-        public ProjectProperties setCopySourcesTarget(File copySourcesTarget) {
+        public ProjectProperties setCopySourcesTarget(@NullAllowed File copySourcesTarget) {
             if (copySourcesTarget != null) {
                 copySourcesTarget = FileUtil.normalizeFile(copySourcesTarget);
             }
@@ -535,6 +539,7 @@ public final class PhpProjectGenerator {
             return this;
         }
 
+        @CheckForNull
         public Boolean isCopySourcesOnOpen() {
             return copySourcesOnOpen;
         }
@@ -542,11 +547,12 @@ public final class PhpProjectGenerator {
         /**
          * @param copySourcesOnOpen <code>true</code> if copying sources is enabled on project open, can be <code>null</code>
          */
-        public ProjectProperties setCopySourcesOnOpen(Boolean copySourcesOnOpen) {
+        public ProjectProperties setCopySourcesOnOpen(@NullAllowed Boolean copySourcesOnOpen) {
             this.copySourcesOnOpen = copySourcesOnOpen;
             return this;
         }
 
+        @CheckForNull
         public String getIndexFile() {
             return indexFile;
         }
@@ -554,7 +560,7 @@ public final class PhpProjectGenerator {
         /**
          * @param indexFile index file, can be <code>null</code>
          */
-        public ProjectProperties setIndexFile(String indexFile) {
+        public ProjectProperties setIndexFile(@NullAllowed String indexFile) {
             this.indexFile = indexFile;
             return this;
         }
@@ -562,6 +568,7 @@ public final class PhpProjectGenerator {
         /**
          * @return needed for template, can be {@code null} if template is not needed
          */
+        @CheckForNull
         public WizardDescriptor getDescriptor() {
             return descriptor;
         }
@@ -623,6 +630,7 @@ public final class PhpProjectGenerator {
             return this;
         }
 
+        @CheckForNull
         public Integer getPort() {
             return port;
         }
@@ -630,7 +638,7 @@ public final class PhpProjectGenerator {
         /**
          * @param port port, can be <code>null</code>
          */
-        public ProjectProperties setPort(Integer port) {
+        public ProjectProperties setPort(@NullAllowed Integer port) {
             this.port = port;
             return this;
         }
@@ -664,6 +672,7 @@ public final class PhpProjectGenerator {
             return this;
         }
 
+        @CheckForNull
         public Boolean getAutoconfigured() {
             return autoconfigured;
         }

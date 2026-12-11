@@ -28,6 +28,8 @@ import java.io.IOException;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.Segment;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.TokenHierarchy;
 import org.netbeans.modules.editor.lib2.EditorPreferencesKeys;
 import org.netbeans.spi.lexer.MutableTextInput;
@@ -42,7 +44,7 @@ import org.netbeans.spi.lexer.MutableTextInput;
 public class Analyzer {
 
     /** Platform default line separator */
-    private static Object platformLS;
+    @NullAllowed private static Object platformLS;
 
     /** Empty char array */
     public static final char[] EMPTY_CHAR_ARRAY = new char[0];
@@ -83,6 +85,7 @@ public class Analyzer {
     * the first line of file but it can be redefined to do more thorough test.
     * @return line separator type found in the file
     */
+    @CheckForNull
     public static String testLS(char chars[], int len) {
         for (int i = 0; i < len; i++) {
             switch (chars[i]) {

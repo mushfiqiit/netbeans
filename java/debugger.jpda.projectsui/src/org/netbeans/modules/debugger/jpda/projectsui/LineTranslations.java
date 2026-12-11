@@ -42,6 +42,8 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.text.StyledDocument;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.jpda.LineBreakpoint;
 import org.netbeans.editor.BaseDocument;
 
@@ -64,9 +66,9 @@ import org.openide.util.WeakListeners;
  */
 class LineTranslations {
     
-    private static LineTranslations translations;
+    @NullAllowed private static LineTranslations translations;
 
-    private ChangeListener          changedFilesListener;
+    @NullAllowed private ChangeListener          changedFilesListener;
     private Map<Object, Registry>   timeStampToRegistry = new WeakHashMap<Object, Registry>();
     private Map<LineBreakpoint, BreakpointLineUpdater> lineUpdaters = new HashMap<LineBreakpoint, BreakpointLineUpdater>();
     private Map<Object, Map<LineBreakpoint, Integer>> originalBreakpointLines = new WeakHashMap<Object, Map<LineBreakpoint, Integer>>();
@@ -244,7 +246,8 @@ class LineTranslations {
         }
     }
 
-    Line.Set getLineSet (String url, Object timeStamp) {
+    @CheckForNull
+    Line.Set getLineSet (@NullAllowed String url, @NullAllowed Object timeStamp) {
         DataObject dataObject = getDataObject (url);
         if (dataObject == null) {
             return null;
@@ -271,7 +274,8 @@ class LineTranslations {
         return lineCookie.getLineSet ();
     }
 
-    Line getLine (String url, int lineNumber, Object timeStamp) {
+    @CheckForNull
+    Line getLine (String url, int lineNumber, @NullAllowed Object timeStamp) {
         //System.err.println("LineTranslations.getLine("+lineNumber+", "+timeStamp+")");
         Line.Set ls = getLineSet (url, timeStamp);
         if (ls == null) {
@@ -323,7 +327,7 @@ class LineTranslations {
         //}
     }
 
-    private static DataObject getDataObject (String url) {
+    private static DataObject getDataObject (@NullAllowed String url) {
         FileObject file;
         try {
             file = URLMapper.findFileObject (new URL (url));
@@ -362,6 +366,7 @@ class LineTranslations {
             }
         }
         
+        @CheckForNull
         synchronized Line.Set getLineSet (DataObject dataObject) {
             return dataObjectToLineSet.get (dataObject);
         }
@@ -390,7 +395,7 @@ class LineTranslations {
         
         private final LineBreakpoint lb;
         private DataObject dataObject;
-        private Line line;
+        @NullAllowed private Line line;
         private final List<Line> lineHasChanged = new ArrayList<Line>();
         private final Timer lineChangePostProcess = new Timer(1000, this);
         private boolean updatingLine = false;

@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.apisupport.project.ui.branding;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.spi.BrandingModel;
 import java.awt.Image;
 import java.awt.Rectangle;
@@ -54,7 +55,7 @@ public final class SplashBrandingPanel extends AbstractBrandingPanel {
     private final @NonNull SplashUISupport.ColorComboBox edgeColor;
     private final @NonNull SplashUISupport.ColorComboBox cornerColor;
     
-    private URL splashSource;
+    @NullAllowed private URL splashSource;
 
     public SplashBrandingPanel(BrandingModel model) {
         super(NbBundle.getMessage(BasicBrandingPanel.class, "LBL_SplashTab"), model); //NOI18N

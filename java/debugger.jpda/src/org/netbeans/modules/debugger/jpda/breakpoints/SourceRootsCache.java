@@ -27,6 +27,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.debugger.jpda.SourcePath;
 import org.netbeans.spi.debugger.jpda.SourcePathProvider;
 import org.openide.util.WeakListeners;
@@ -39,10 +40,10 @@ class SourceRootsCache {
     
     private final SourcePath sourcePath;
     private final SourceRootsChangedListener chListener;
-    private Set<String> rootPaths;
-    private Set<File> rootFiles;
-    private Set<String> projectRootPaths;
-    private Set<File> projectRootFiles;
+    @NullAllowed private Set<String> rootPaths;
+    @NullAllowed private Set<File> rootFiles;
+    @NullAllowed private Set<String> projectRootPaths;
+    @NullAllowed private Set<File> projectRootFiles;
     
     SourceRootsCache(SourcePath sourcePath) {
         this.sourcePath = sourcePath;

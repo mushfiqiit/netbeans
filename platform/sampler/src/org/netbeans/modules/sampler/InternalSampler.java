@@ -30,6 +30,8 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.api.actions.Openable;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileUtil;
@@ -50,11 +52,12 @@ final class InternalSampler extends Sampler {
     private static final String JDWP_DEBUG_ARG = "-agentlib:jdwp"; // NOI18N
     private static final String JDWP_DEBUG_ARG_PREFIX = "-agentlib:jdwp="; // NOI18N
     private static final Logger LOGGER = Logger.getLogger(InternalSampler.class.getName());
-    private static Boolean debugMode;
-    private static String lastReason;
+    @NullAllowed private static Boolean debugMode;
+    @NullAllowed private static String lastReason;
 
     private ProgressHandle progress;
 
+    @CheckForNull
     static InternalSampler createInternalSampler(String key) {
         if (isRunMode()) {
             return new InternalSampler(key);

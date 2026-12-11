@@ -81,7 +81,7 @@ public class ScriptsHandler {
     private final char serverPathSeparator;
     private final String remotePathPrefix;
     private final V8Debugger dbg;
-    private final SourceMapsTranslator smt;
+    @NullAllowed private final SourceMapsTranslator smt;
     
     ScriptsHandler(@NullAllowed List<String> localPaths,
                    @NullAllowed List<String> serverPaths,
@@ -629,15 +629,16 @@ public class ScriptsHandler {
         
         private final V8Script script;
         private final V8Debugger dbg;
-        private String content;
+        @NullAllowed private String content;
         private final Object contentLock = new Object();
-        private String contentLoadError;
+        @NullAllowed private String contentLoadError;
         
         public ScriptContentLoader(V8Script script, V8Debugger dbg) {
             this.script = script;
             this.dbg = dbg;
         }
 
+        @CheckForNull
         @NbBundle.Messages({ "ERR_NoSourceRequest=No source request has been sent.",
                              "ERR_Interrupted=Interrupted" })
         @Override
@@ -677,7 +678,7 @@ public class ScriptsHandler {
         @NbBundle.Messages({ "ERR_ScriptFailedToLoad=The script failed to load.",
                              "ERR_ScriptHasNoSource=The script has no source." })
         @Override
-        public void notifyResponse(V8Request request, V8Response response) {
+        public void notifyResponse(V8Request request, @NullAllowed V8Response response) {
             V8Script[] scripts;
             if (response != null) {
                 Scripts.ResponseBody srb = (Scripts.ResponseBody) response.getBody();

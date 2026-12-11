@@ -23,6 +23,8 @@ import java.util.HashSet;
 import java.util.Set;
 import org.eclipse.xtext.xbase.lib.Pure;
 import org.eclipse.lsp4j.jsonrpc.validation.NonNull;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Parameters for server > client notification about a changed node.
@@ -38,7 +40,7 @@ public class NodeChangedParams {
     /**
      * Id of the changed node, {@code null} if the entire tree (root) has changed.
      */
-    private Integer nodeId;
+    @NullAllowed private Integer nodeId;
     
     /**
      * Types of change.
@@ -48,7 +50,7 @@ public class NodeChangedParams {
     /**
      * Properties changed.
      */
-    private Set<String> changedProperties;
+    @NullAllowed private Set<String> changedProperties;
     
     public NodeChangedParams(int rootId) {
         this.rootId = rootId;
@@ -76,6 +78,7 @@ public class NodeChangedParams {
         return rootId;
     }
 
+    @CheckForNull
     @Pure
     public Integer getNodeId() {
         return nodeId;
@@ -100,12 +103,13 @@ public class NodeChangedParams {
         this.changedProperties.add(name);
     }
 
+    @CheckForNull
     @Pure
     public Set<String> getChangedProperties() {
         return changedProperties;
     }
 
-    public void setChangedProperties(Set<String> changedProperties) {
+    public void setChangedProperties(@NullAllowed Set<String> changedProperties) {
         this.changedProperties = changedProperties;
     }
     

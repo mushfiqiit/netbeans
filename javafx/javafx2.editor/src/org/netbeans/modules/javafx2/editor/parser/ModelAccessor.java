@@ -23,6 +23,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.java.source.TypeMirrorHandle;
 import org.netbeans.modules.javafx2.editor.completion.beans.FxDefinition;
@@ -75,14 +76,14 @@ public abstract class ModelAccessor {
      * @param defs
      * @return 
      */
-    public abstract FxModel    newModel(URL baseURL, List<ImportDecl> imports, List<FxNewInstance> defs);
+    public abstract FxModel    newModel(@NullAllowed URL baseURL, List<ImportDecl> imports, List<FxNewInstance> defs);
     public abstract ImportDecl createImport(String imported, boolean wildcard);
     public abstract LanguageDecl createLanguage(String lang);
-    public abstract FxInclude createInclude(String included, String id);
-    public abstract FxNewInstance createInstance(String sourceName, CharSequence value, boolean constant, String factory, String id);
-    public abstract FxNewInstance createCustomRoot(String sourceName, String id);
-    public abstract FxObjectBase createCopyReference(boolean copy, String targetName);
-    public abstract PropertySetter createProperty(String name, boolean implicit);
+    public abstract FxInclude createInclude(String included, @NullAllowed String id);
+    public abstract FxNewInstance createInstance(String sourceName, @NullAllowed CharSequence value, boolean constant, @NullAllowed String factory, @NullAllowed String id);
+    public abstract FxNewInstance createCustomRoot(String sourceName, @NullAllowed String id);
+    public abstract FxObjectBase createCopyReference(boolean copy, @NullAllowed String targetName);
+    public abstract PropertySetter createProperty(@NullAllowed String name, boolean implicit);
     public abstract StaticProperty createStaticProperty(String name, String sourceName);
     public abstract MapProperty createMapProperty(String name, Map<String, CharSequence> values);
     
@@ -90,7 +91,7 @@ public abstract class ModelAccessor {
     
     public abstract FxNode createElement(String localName);
     public abstract FxNode createErrorElement(String localName);
-    public abstract FxScriptFragment createScript(String sourceRef);
+    public abstract FxScriptFragment createScript(@NullAllowed String sourceRef);
     public abstract EventHandler asMethodRef(EventHandler h);
     
     public abstract void initModel(FxModel model, String controller, FxInstance rootInstance, LanguageDecl language);
@@ -100,8 +101,8 @@ public abstract class ModelAccessor {
      * @param handle 
      */
     @SuppressWarnings("rawtypes")
-    public abstract void resolve(FxNode n, ElementHandle nameHandle, TypeMirrorHandle typeHandle, 
-            ElementHandle<TypeElement> sourceTypeHandle, FxDefinition info);
+    public abstract void resolve(FxNode n, @NullAllowed ElementHandle nameHandle, @NullAllowed TypeMirrorHandle typeHandle, 
+            @NullAllowed ElementHandle<TypeElement> sourceTypeHandle, @NullAllowed FxDefinition info);
     
     public abstract void addContent(HasContent content, CharSequence additionalContent);
     

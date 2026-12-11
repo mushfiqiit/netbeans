@@ -20,6 +20,7 @@
 package org.netbeans.modules.web.javascript.debugger.breakpoints;
 
 import java.net.URL;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.javascript2.debug.breakpoints.JSLineBreakpoint;
 import org.netbeans.modules.web.common.api.RemoteFileCache;
@@ -54,12 +55,12 @@ class LineBreakpointUtils {
         return getURLStringImpl(fo, p, urlConnectionBeingDebugged, true);
     }
     
-    private static String getURLStringImpl(JSLineBreakpoint lb, Project p, URL urlConnectionBeingDebugged, boolean applyInternalServerMapping) {
+    private static String getURLStringImpl(JSLineBreakpoint lb, @NullAllowed Project p, URL urlConnectionBeingDebugged, boolean applyInternalServerMapping) {
         FileObject fo = lb.getFileObject();
         return getURLStringImpl(fo, p, urlConnectionBeingDebugged, applyInternalServerMapping);
     }
     
-    private static String getURLStringImpl(FileObject fo, Project p, URL urlConnectionBeingDebugged, boolean applyInternalServerMapping) {
+    private static String getURLStringImpl(FileObject fo, @NullAllowed Project p, URL urlConnectionBeingDebugged, boolean applyInternalServerMapping) {
         String url;
         URL remoteURL = RemoteFileCache.isRemoteFile(fo);
         if (remoteURL == null) {

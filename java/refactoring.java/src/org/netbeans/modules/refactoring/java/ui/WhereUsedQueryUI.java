@@ -31,6 +31,8 @@ import javax.lang.model.element.ExecutableElement;
 import javax.swing.Icon;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.actions.Openable;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.fileinfo.NonRecursiveFolder;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.ElementHandle;
@@ -62,19 +64,19 @@ import org.openide.util.lookup.Lookups;
 public class WhereUsedQueryUI implements RefactoringUI, Openable, JavaRefactoringUIFactory {
 
     private WhereUsedQuery query = null;
-    private String name;
+    @NullAllowed private String name;
     private WhereUsedPanel panel;
     private TreePathHandle element;
-    private ElementHandle<Element> elementHandle;
+    @NullAllowed private ElementHandle<Element> elementHandle;
     private ElementKind kind;
     private AbstractRefactoring delegate;
-    private final List<Pair<Pair<String, Icon>, TreePathHandle>> classes;
+    @NullAllowed private final List<Pair<Pair<String, Icon>, TreePathHandle>> classes;
 
     private WhereUsedQueryUI() {
         this.classes = null;
     }
 
-    private WhereUsedQueryUI(TreePathHandle handle, Element el, List<Pair<Pair<String, Icon>, TreePathHandle>> classes) {
+    private WhereUsedQueryUI(TreePathHandle handle, Element el, @NullAllowed List<Pair<Pair<String, Icon>, TreePathHandle>> classes) {
         this.query = new WhereUsedQuery(Lookups.singleton(handle));
         this.element = handle;
         if (UIUtilities.allowedElementKinds.contains(el.getKind())) {
@@ -109,6 +111,7 @@ public class WhereUsedQueryUI implements RefactoringUI, Openable, JavaRefactorin
         return panel;
     }
 
+    @CheckForNull
     @Override
     public org.netbeans.modules.refactoring.api.Problem setParameters() {
         query.putValue(WhereUsedQuery.SEARCH_IN_COMMENTS, panel.isSearchInComments());
@@ -157,6 +160,7 @@ public class WhereUsedQueryUI implements RefactoringUI, Openable, JavaRefactorin
         query.putValue(WhereUsedQuery.FIND_REFERENCES, panel.isClassFindUsages());
     }
 
+    @CheckForNull
     @Override
     public org.netbeans.modules.refactoring.api.Problem checkParameters() {
         ScopeProvider customScope = panel.getCustomScope();
@@ -246,7 +250,7 @@ public class WhereUsedQueryUI implements RefactoringUI, Openable, JavaRefactorin
             return desc;
         }
     }
-    private ResourceBundle bundle;
+    @NullAllowed private ResourceBundle bundle;
 
     private String getString(String key) {
         if (bundle == null) {
@@ -255,7 +259,7 @@ public class WhereUsedQueryUI implements RefactoringUI, Openable, JavaRefactorin
         return bundle.getString(key);
     }
 
-    private String getString(String key, String value) {
+    private String getString(String key, @NullAllowed String value) {
         return new MessageFormat(getString(key)).format(new Object[]{value});
     }
 
@@ -281,6 +285,7 @@ public class WhereUsedQueryUI implements RefactoringUI, Openable, JavaRefactorin
         }
     }
 
+    @CheckForNull
     @Override
     public RefactoringUI create(CompilationInfo info, TreePathHandle[] handles, FileObject[] files, NonRecursiveFolder[] packages) {
         if(handles.length < 1 || handles[0] == null) {

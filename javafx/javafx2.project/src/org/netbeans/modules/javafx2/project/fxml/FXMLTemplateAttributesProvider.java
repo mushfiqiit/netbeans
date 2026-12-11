@@ -22,6 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.modules.javafx2.project.JFXProjectProperties;
 import org.openide.filesystems.FileObject;
@@ -44,6 +45,7 @@ public final class FXMLTemplateAttributesProvider implements CreateFromTemplateA
 
     private static final Logger LOG = Logger.getLogger(FXMLTemplateAttributesProvider.class.getName());
     
+    @CheckForNull
     @Override
     public Map<String, ?> attributesFor(DataObject template, DataFolder target, String name) {
         FileObject templateFO = template.getPrimaryFile();

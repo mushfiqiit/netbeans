@@ -25,6 +25,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.logging.Logger;
 import javax.swing.ImageIcon;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 
 /**
@@ -36,7 +37,7 @@ public class WebUIUtils {
 
     private static final Logger LOGGER = Logger.getLogger(WebUIUtils.class.getName());
     static boolean UNIT_TESTING = false;
-    static FileObject WEB_ROOT;
+    @NullAllowed static FileObject WEB_ROOT;
 
     /**
      * Returns hex color code in the #xxyyzz form.

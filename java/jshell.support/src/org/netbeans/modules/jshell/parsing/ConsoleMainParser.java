@@ -25,6 +25,8 @@ import java.util.Collection;
 import java.util.List;
 import javax.swing.event.ChangeListener;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.modules.jshell.model.ConsoleContents;
 import org.netbeans.modules.jshell.model.ConsoleSection;
@@ -63,12 +65,13 @@ public final class ConsoleMainParser extends Parser {
     }
 
     @Override
-    public void cancel(CancelReason reason, SourceModificationEvent event) {
+    public void cancel(CancelReason reason, @NullAllowed SourceModificationEvent event) {
         if (event == null || event.sourceChanged()) {
             result = NONE;
         }
     }
 
+    @CheckForNull
     @Override
     public Result getResult(Task task) throws ParseException {
         return result.get();
@@ -111,6 +114,7 @@ public final class ConsoleMainParser extends Parser {
         ModelAccessor.INSTANCE.installSnippets(contents, s, handles);
     }
     
+    @CheckForNull
     private ConsoleContents buildConsoleContents(ShellSession session, Snapshot snapshot) {
         ConsoleContents c = ModelAccessor.INSTANCE.copyModel(session, session.getModel(), snapshot);
         Document doc = snapshot.getSource().getDocument(false);

@@ -24,6 +24,8 @@ import java.util.HashMap;
 import java.util.List;
 import org.apache.maven.artifact.Artifact;
 import org.apache.maven.artifact.versioning.DefaultArtifactVersion;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.NbBundle;
 import org.netbeans.modules.java.graph.GraphNodeImplementation;
 
@@ -38,9 +40,9 @@ public class MavenDependencyNode implements GraphNodeImplementation {
     static final Color RUNTIME = new Color(191, 255, 191);
     static final Color TEST = new Color(202, 151, 151);
     private final org.netbeans.modules.maven.embedder.tree.DependencyNode dependencyNode;
-    private DefaultArtifactVersion version;
-    private List<String> scopes;
-    private MavenDependencyNode parent;
+    @NullAllowed private DefaultArtifactVersion version;
+    @NullAllowed private List<String> scopes;
+    @NullAllowed private MavenDependencyNode parent;
 
     private final HashMap<org.netbeans.modules.maven.embedder.tree.DependencyNode, MavenDependencyNode> children = new HashMap<>();
     
@@ -48,7 +50,7 @@ public class MavenDependencyNode implements GraphNodeImplementation {
         this(null, dependencyNode);
     }
     
-    private MavenDependencyNode(MavenDependencyNode parent, org.netbeans.modules.maven.embedder.tree.DependencyNode dependencyNode) {
+    private MavenDependencyNode(@NullAllowed MavenDependencyNode parent, org.netbeans.modules.maven.embedder.tree.DependencyNode dependencyNode) {
         this.dependencyNode = dependencyNode;
         this.parent = parent;
     }
@@ -61,6 +63,7 @@ public class MavenDependencyNode implements GraphNodeImplementation {
         return dependencyNode.getArtifact().getScope();
     }
     
+    @CheckForNull
     public Color getScopeColor() {
         String scope = getScope();
         if(scopes == null || !scopes.contains(scope)) {

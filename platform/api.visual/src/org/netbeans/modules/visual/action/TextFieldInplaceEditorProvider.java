@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.visual.action;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.action.InplaceEditorProvider;
 import org.netbeans.api.visual.action.TextFieldInplaceEditor;
 import org.netbeans.api.visual.widget.Scene;
@@ -36,17 +38,18 @@ import java.util.EnumSet;
 public final class TextFieldInplaceEditorProvider implements InplaceEditorProvider<JTextField> {
 
     private TextFieldInplaceEditor editor;
-    private EnumSet<InplaceEditorProvider.ExpansionDirection> expansionDirections;
+    @NullAllowed private EnumSet<InplaceEditorProvider.ExpansionDirection> expansionDirections;
 
-    private KeyListener keyListener;
-    private FocusListener focusListener;
-    private DocumentListener documentListener;
+    @NullAllowed private KeyListener keyListener;
+    @NullAllowed private FocusListener focusListener;
+    @NullAllowed private DocumentListener documentListener;
 
-    public TextFieldInplaceEditorProvider (TextFieldInplaceEditor editor, EnumSet<InplaceEditorProvider.ExpansionDirection> expansionDirections) {
+    public TextFieldInplaceEditorProvider (TextFieldInplaceEditor editor, @NullAllowed EnumSet<InplaceEditorProvider.ExpansionDirection> expansionDirections) {
         this.editor = editor;
         this.expansionDirections = expansionDirections;
     }
 
+    @CheckForNull
     public JTextField createEditorComponent (EditorController controller, Widget widget) {
         if (! editor.isEnabled (widget))
             return null;
@@ -104,7 +107,7 @@ public final class TextFieldInplaceEditorProvider implements InplaceEditorProvid
         editor.selectAll ();
     }
 
-    public void notifyClosing (EditorController controller, Widget widget, JTextField editor, boolean commit) {
+    public void notifyClosing (EditorController controller, @NullAllowed Widget widget, JTextField editor, boolean commit) {
         editor.getDocument ().removeDocumentListener (documentListener);
         editor.removeFocusListener (focusListener);
         editor.removeKeyListener (keyListener);
@@ -115,11 +118,13 @@ public final class TextFieldInplaceEditorProvider implements InplaceEditorProvid
         }
     }
 
+    @CheckForNull
     public Rectangle getInitialEditorComponentBounds(EditorController controller, Widget widget, JTextField editor, Rectangle viewBounds) {
         return null;
     }
 
-    public EnumSet<ExpansionDirection> getExpansionDirections (EditorController controller, Widget widget, JTextField editor) {
+    @CheckForNull
+    public EnumSet<ExpansionDirection> getExpansionDirections (EditorController controller, @NullAllowed Widget widget, @NullAllowed JTextField editor) {
         return expansionDirections;
     }
 

@@ -45,6 +45,8 @@ import java.util.logging.Logger;
 import java.util.prefs.BackingStoreException;
 import java.util.prefs.Preferences;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
@@ -101,6 +103,7 @@ public abstract class Group {
     
     List<PropertyChangeListener> listeners = new ArrayList<PropertyChangeListener>();
 
+    @CheckForNull
     private static Group load(String id) {
         if (id == null) {
             return null;
@@ -152,7 +155,7 @@ public abstract class Group {
         "# {0} - internal group info", "Group.UI.setActiveGroup=Selecting project group: {0}",
         "#NOI18N", "Group.UI.setActiveGroup_ICON_BASE=org/netbeans/modules/project/ui/resources/openProject.png"
     })
-    public static void setActiveGroup(Group nue, boolean isNewGroup) {
+    public static void setActiveGroup(@NullAllowed Group nue, boolean isNewGroup) {
         LOG.log(Level.FINE, "set active group: {0}", nue);
         Group old = getActiveGroup();
         Preferences noneGroupPref = null;
@@ -334,7 +337,7 @@ public abstract class Group {
         }
     }
 
-    private static void persistDocumentsInGroup(Project p, Set<DataObject> get, String oldGroupName) {
+    private static void persistDocumentsInGroup(Project p, @NullAllowed Set<DataObject> get, @NullAllowed String oldGroupName) {
         Set<String> urls = new LinkedHashSet<>();
         if (get != null) {
             for (DataObject dob : get) {
@@ -398,7 +401,7 @@ public abstract class Group {
         }   
     }
 
-    private static Set<DataObject> openDocumentsInGroup(Project p, Group g) {
+    private static Set<DataObject> openDocumentsInGroup(Project p, @NullAllowed Group g) {
         Set<FileObject> files = ProjectUtilities.openProjectFiles(p, g);
         Set<DataObject> dobjs = new HashSet<DataObject>();
         for (FileObject file : files) {
@@ -456,6 +459,7 @@ public abstract class Group {
         }
     }
 
+    @CheckForNull
     protected static Project projectForPath(String path) {
         if (path != null) {
             try {
@@ -477,7 +481,7 @@ public abstract class Group {
         return getProjects(null, 0, 0);
     }
 
-    private Set<Project> getProjects(ProgressHandle h, int start, int end) {
+    private Set<Project> getProjects(@NullAllowed ProgressHandle h, int start, int end) {
         if (h != null) {
             h.progress("", start);
         }
@@ -490,7 +494,7 @@ public abstract class Group {
         return projects;
     }
 
-    protected abstract void findProjects(Set<Project> projects, ProgressHandle h, int start, int end);
+    protected abstract void findProjects(Set<Project> projects, @NullAllowed ProgressHandle h, int start, int end);
 
     /**
      * Gets a list of paths (URLs) to projects in the group.
@@ -512,6 +516,7 @@ public abstract class Group {
     /**
      * The main project for this group (if any).
      */
+    @CheckForNull
     public Project getMainProject() {
         return projectForPath(prefs().get(KEY_MAIN, null));
     }
@@ -547,7 +552,7 @@ public abstract class Group {
         "# {0} - count", "Group.progress_closing=Closing {0} old projects",
         "# {0} - count", "Group.progress_opening=Opening {0} new projects"
     })
-    static void open(final Group g, String oldGroupName, boolean isNewGroup, Preferences noneGroupPref) {
+    static void open(@NullAllowed final Group g, @NullAllowed String oldGroupName, boolean isNewGroup, @NullAllowed Preferences noneGroupPref) {
         EventQueue.invokeLater(new Runnable() {
             @Override public void run() {
                 ProjectTab.findDefault(ProjectTab.ID_LOGICAL).setGroup(g);

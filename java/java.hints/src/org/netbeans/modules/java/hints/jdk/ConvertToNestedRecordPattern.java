@@ -43,6 +43,8 @@ import javax.lang.model.element.Modifier;
 import javax.lang.model.element.RecordComponentElement;
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.TreePathHandle;
 import org.netbeans.api.java.source.CodeStyleUtils;
@@ -74,6 +76,7 @@ import org.openide.util.NbBundle;
  */
 public class ConvertToNestedRecordPattern {
 
+    @CheckForNull
     @TriggerTreeKind(Tree.Kind.DECONSTRUCTION_PATTERN)
     public static ErrorDescription convertToNestedRecordPattern(HintContext ctx) {
         if (!Feature.RECORD_PATTERN.isEnabled(ctx.getInfo())) {
@@ -167,10 +170,10 @@ public class ConvertToNestedRecordPattern {
 
     private static class UserVariables {
 
-        String methodName;
-        String variable;
+        @NullAllowed String methodName;
+        @NullAllowed String variable;
 
-        UserVariables(String variable, String methodName) {
+        UserVariables(@NullAllowed String variable, @NullAllowed String methodName) {
             this.variable = variable;
             this.methodName = methodName;
         }

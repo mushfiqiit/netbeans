@@ -26,6 +26,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.extexecution.base.ExplicitProcessParameters;
 import org.netbeans.api.extexecution.startup.StartupExtender;
 import org.netbeans.api.project.Project;
@@ -58,7 +59,7 @@ public class RunJarStartupArgs implements LateBoundPrerequisitesChecker {
      * @param line original line
      * @return line split into individual arguments.
      */
-    private static String[] splitCommandLine(String line) {
+    private static String[] splitCommandLine(@NullAllowed String line) {
         if (line == null) {
             return new String[0];
         }

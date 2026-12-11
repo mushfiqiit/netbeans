@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.csl.core;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
@@ -37,6 +38,7 @@ public class ProjectClassPathProvider implements ClassPathProvider {
     /** Default constructor for lookup. */
     public ProjectClassPathProvider() {}
     
+    @CheckForNull
     public ClassPath findClassPath(FileObject file, String type) {
         Project p = FileOwnerQuery.getOwner(file);
         if (p != null) {

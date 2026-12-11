@@ -36,6 +36,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.api.html.lexer.HTMLTokenId;
 import org.netbeans.api.lexer.Token;
@@ -83,7 +85,7 @@ public class TplDataObject extends MultiDataObject implements CookieSet.Factory 
 
     private static final long serialVersionUID = 1L;
 
-    private transient TplEditorSupport tplEditorSupport;
+    @NullAllowed private transient TplEditorSupport tplEditorSupport;
 
     /** Constants used when finding tpl (html) document content type and encoding. */
     private static final String CHARSET_DECL = "CHARSET=";     //NOI18N
@@ -101,7 +103,7 @@ public class TplDataObject extends MultiDataObject implements CookieSet.Factory 
     public static final String DEFAULT_CHARSET_NAME = Charset.defaultCharset().name();
 
     // @GuardedBy("this")
-    private Integer showEncodingWarnings;
+    @NullAllowed private Integer showEncodingWarnings;
 
     public TplDataObject(FileObject pf, MultiFileLoader loader) throws DataObjectExistsException, IOException {
         super(pf, loader);
@@ -169,7 +171,7 @@ public class TplDataObject extends MultiDataObject implements CookieSet.Factory 
         showEncodingWarnings = value;
     }
 
-    /*package*/ synchronized Integer getShowEncodingWarnings() {
+    /*package*/ @CheckForNull synchronized Integer getShowEncodingWarnings() {
         if (showEncodingWarnings == null) {
             return null;
         }
@@ -181,6 +183,7 @@ public class TplDataObject extends MultiDataObject implements CookieSet.Factory 
     }
 
     /** Checks the file for UTF-16 marks and calls findEncoding with properly loaded document content then. */
+    @CheckForNull
     String getFileEncoding() {
         InputStream is = null;
         try {
@@ -204,6 +207,7 @@ public class TplDataObject extends MultiDataObject implements CookieSet.Factory 
         return null;
     }
 
+    @CheckForNull
     private String getFileEncoding(final InputStream in) throws IOException {
         //detect encoding from input stream
         String encoding = null;
@@ -242,6 +246,7 @@ public class TplDataObject extends MultiDataObject implements CookieSet.Factory 
      * @param txt the string to search in (should be in upper case)
      * @return the encoding or null if no has been found
      */
+    @CheckForNull
     static String findEncoding(String txt) {
         TokenHierarchy hi = TokenHierarchy.create(txt, HTMLTokenId.language());
         TokenSequence<HTMLTokenId> ts = hi.tokenSequence(HTMLTokenId.language());
@@ -290,7 +295,7 @@ public class TplDataObject extends MultiDataObject implements CookieSet.Factory 
 
     private class FileEncodingQueryImpl extends FileEncodingQueryImplementation {
 
-        private volatile Charset cachedEncoding;
+        @NullAllowed private volatile Charset cachedEncoding;
         private final AtomicBoolean listeningOnContentChange = new AtomicBoolean();
         private final ThreadLocal<Boolean> callingFEQ = new ThreadLocal<Boolean>() {
             @Override
@@ -366,8 +371,8 @@ public class TplDataObject extends MultiDataObject implements CookieSet.Factory 
 
         private class HtmlEncoder extends CharsetEncoder {
 
-            private CharBuffer buffer = CharBuffer.allocate(4*1024);
-            private CharBuffer remainder;
+            @NullAllowed private CharBuffer buffer = CharBuffer.allocate(4*1024);
+            @NullAllowed private CharBuffer remainder;
             private CharsetEncoder encoder;
 
             public HtmlEncoder(Charset cs) {
@@ -375,6 +380,7 @@ public class TplDataObject extends MultiDataObject implements CookieSet.Factory 
             }
 
 
+            @CheckForNull
             @Override
             protected CoderResult encodeLoop(CharBuffer in, ByteBuffer out) {
                 if (buffer == null) {
@@ -402,7 +408,8 @@ public class TplDataObject extends MultiDataObject implements CookieSet.Factory 
                }
             }
 
-            private CoderResult handleHead(CharBuffer in, ByteBuffer out) {
+            @CheckForNull
+            private CoderResult handleHead(@NullAllowed CharBuffer in, ByteBuffer out) {
                 String encoding = null;
                 try {
                     encoding = getEncoding();
@@ -427,7 +434,7 @@ public class TplDataObject extends MultiDataObject implements CookieSet.Factory 
                 }
             }
 
-            private CoderResult flushHead(CharBuffer in , ByteBuffer out) {
+            private CoderResult flushHead(@NullAllowed CharBuffer in , ByteBuffer out) {
                 buffer.flip();
                 CoderResult r = encoder.encode(buffer, out, in == null);
                 if (r.isOverflow()) {
@@ -443,6 +450,7 @@ public class TplDataObject extends MultiDataObject implements CookieSet.Factory 
                 }
             }
 
+            @CheckForNull
             private String getEncoding() throws IOException {
                 String text = buffer.asReadOnlyBuffer().flip().toString();
                 try (InputStream in = new ByteArrayInputStream(text.getBytes(DEFAULT_CHARSET_NAME))) {
@@ -450,6 +458,7 @@ public class TplDataObject extends MultiDataObject implements CookieSet.Factory 
                 }
             }
 
+            @CheckForNull
             @Override
             protected CoderResult implFlush(ByteBuffer out) {
                 CoderResult res;
@@ -476,14 +485,15 @@ public class TplDataObject extends MultiDataObject implements CookieSet.Factory 
 
         private class HtmlDecoder extends CharsetDecoder {
 
-            private ByteBuffer buffer = ByteBuffer.allocate(4*1024);
-            private ByteBuffer remainder;
+            @NullAllowed private ByteBuffer buffer = ByteBuffer.allocate(4*1024);
+            @NullAllowed private ByteBuffer remainder;
             private CharsetDecoder decoder;
 
             public HtmlDecoder(Charset cs) {
                 super(cs, 1, 2);
             }
 
+            @CheckForNull
             @Override
             protected CoderResult decodeLoop(ByteBuffer in, CharBuffer out) {
                 if (buffer == null) {
@@ -518,7 +528,8 @@ public class TplDataObject extends MultiDataObject implements CookieSet.Factory 
                }
             }
 
-            private CoderResult handleHead(ByteBuffer in, CharBuffer out) {
+            @CheckForNull
+            private CoderResult handleHead(@NullAllowed ByteBuffer in, CharBuffer out) {
                 String encoding = null;
                 try {
                     encoding = getEncoding();
@@ -543,7 +554,7 @@ public class TplDataObject extends MultiDataObject implements CookieSet.Factory 
                 }
             }
 
-            private CoderResult flushHead(ByteBuffer in, CharBuffer out) {
+            private CoderResult flushHead(@NullAllowed ByteBuffer in, CharBuffer out) {
                 buffer.flip();
                 CoderResult r = decoder.decode(buffer, out, in == null);
                 if (r.isOverflow()) {
@@ -559,6 +570,7 @@ public class TplDataObject extends MultiDataObject implements CookieSet.Factory 
                 }
             }
 
+            @CheckForNull
             private String getEncoding() throws IOException {
                 byte[] arr = buffer.array();
                 try (ByteArrayInputStream in = new ByteArrayInputStream(arr)) {
@@ -566,6 +578,7 @@ public class TplDataObject extends MultiDataObject implements CookieSet.Factory 
                 }
             }
 
+            @CheckForNull
             @Override
             protected CoderResult implFlush(CharBuffer out) {
                 CoderResult res;

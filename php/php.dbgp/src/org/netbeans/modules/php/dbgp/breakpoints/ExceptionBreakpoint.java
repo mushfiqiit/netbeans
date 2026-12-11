@@ -54,7 +54,7 @@ public class ExceptionBreakpoint extends AbstractBreakpoint {
         return buildText(message);
     }
 
-    public void setExceptionCode(String code) {
+    public void setExceptionCode(@NullAllowed String code) {
         this.code = code;
     }
 
@@ -64,7 +64,7 @@ public class ExceptionBreakpoint extends AbstractBreakpoint {
     }
 
     @CheckForNull
-    private String buildText(String text) {
+    private String buildText(@NullAllowed String text) {
         if (!StringUtils.isEmpty(text)) {
             StringBuilder builder = new StringBuilder()
                 .append(FONT_GRAY_COLOR)

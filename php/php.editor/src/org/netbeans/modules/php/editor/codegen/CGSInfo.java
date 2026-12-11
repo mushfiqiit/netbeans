@@ -90,7 +90,7 @@ import org.openide.util.Exceptions;
  */
 public final class CGSInfo {
 
-    private String className;
+    @NullAllowed private String className;
     // cotain the class consructor?
     private boolean hasConstructor;
     private final List<Property> properties;
@@ -111,7 +111,7 @@ public final class CGSInfo {
     @NullAllowed
     private Index index;
 
-    private CGSInfo(JTextComponent textComp, PhpVersion phpVersion) {
+    private CGSInfo(JTextComponent textComp, @NullAllowed PhpVersion phpVersion) {
         properties = new ArrayList<>();
         instanceProperties = new ArrayList<>();
         possibleGetters = new ArrayList<>();
@@ -138,7 +138,7 @@ public final class CGSInfo {
     }
 
     // for unit tests
-    static CGSInfo getCGSInfo(JTextComponent textComp, PhpVersion phpVersion) {
+    static CGSInfo getCGSInfo(JTextComponent textComp, @NullAllowed PhpVersion phpVersion) {
         CGSInfo info = new CGSInfo(textComp, phpVersion);
         info.findPropertyInScope();
         return info;
@@ -168,6 +168,7 @@ public final class CGSInfo {
         return possibleSetters;
     }
 
+    @CheckForNull
     public String getClassName() {
         return className;
     }

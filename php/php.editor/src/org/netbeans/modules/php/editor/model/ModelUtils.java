@@ -35,6 +35,7 @@ import java.util.logging.Logger;
 import java.util.regex.Pattern;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.TokenSequence;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.csl.spi.support.CancelSupport;
@@ -92,7 +93,7 @@ public final class ModelUtils {
         return aliases;
     }
 
-    public static NamespaceScope getNamespaceScope(NamespaceDeclaration currenNamespace, FileScope fileScope) {
+    public static NamespaceScope getNamespaceScope(@NullAllowed NamespaceDeclaration currenNamespace, FileScope fileScope) {
         NamespaceDeclarationInfo ndi = currenNamespace != null ? NamespaceDeclarationInfo.create(currenNamespace) : null;
         NamespaceScope currentScope = ndi != null
                 ? ModelUtils.getFirst(ModelUtils.filter(fileScope.getDeclaredNamespaces(), ndi.getName()))
@@ -506,7 +507,7 @@ public final class ModelUtils {
     }
 
     @CheckForNull
-    public static TypeScope getTypeScope(ModelElement element) {
+    public static TypeScope getTypeScope(@NullAllowed ModelElement element) {
         TypeScope retval = (element instanceof TypeScope) ? (TypeScope) element : null;
         while (retval == null && element != null) {
             element = element.getInScope();
@@ -515,7 +516,7 @@ public final class ModelUtils {
         return retval;
     }
     @CheckForNull
-    public static ClassScope getClassScope(ModelElement element) {
+    public static ClassScope getClassScope(@NullAllowed ModelElement element) {
         ClassScope retval = (element instanceof ClassScope) ? (ClassScope) element : null;
         while (retval == null && element != null) {
             element = element.getInScope();

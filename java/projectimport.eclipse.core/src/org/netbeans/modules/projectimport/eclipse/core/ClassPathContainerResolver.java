@@ -26,6 +26,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.libraries.LibraryManager;
 import org.netbeans.modules.projectimport.eclipse.core.spi.DotClassPathEntry;
 import org.netbeans.modules.projectimport.eclipse.core.spi.ProjectTypeFactory;
@@ -55,7 +57,7 @@ public class ClassPathContainerResolver {
      * @param importInProgress  true if this method is called during project import just before eclipse project is converted to NetBeans
      * and it is possible to create for example NetBeans IDE library here etc.
      */
-    public static boolean resolve(Workspace workspace, DotClassPathEntry entry, List<String> importProblems, boolean importInProgress) throws IOException {
+    public static boolean resolve(@NullAllowed Workspace workspace, DotClassPathEntry entry, List<String> importProblems, boolean importInProgress) throws IOException {
         assert entry.getKind() == DotClassPathEntry.Kind.CONTAINER : entry;
         
         String container = entry.getRawPath();
@@ -128,6 +130,7 @@ public class ClassPathContainerResolver {
      * an container with something else, eg. WEB_CONTAINER is replaced with 
      * list of JARs/folders from the projects.
      */
+    @CheckForNull
     public static List<DotClassPathEntry> replaceContainerEntry(EclipseProject project, Workspace workspace, DotClassPathEntry entry, List<String> importProblems) {
         assert entry.getKind() == DotClassPathEntry.Kind.CONTAINER : entry;
         String container = entry.getRawPath();
@@ -142,7 +145,7 @@ public class ClassPathContainerResolver {
         return null;
     }
     
-    private static List<DotClassPathEntry> createClassPathForWebContainer(EclipseProject project, Workspace w, String name) {
+    private static List<DotClassPathEntry> createClassPathForWebContainer(EclipseProject project, Workspace w, @NullAllowed String name) {
         List<DotClassPathEntry> newEntries = new ArrayList<DotClassPathEntry>();
         EclipseProject p = name != null ? w.getProjectByName(name) : project;
         if (p == null) {
@@ -201,7 +204,7 @@ public class ClassPathContainerResolver {
         return container.substring(prefix.length());
     }
 
-    private static void createLibrary(Workspace workspace, String container, List<String> importProblems) throws IOException {
+    private static void createLibrary(@NullAllowed Workspace workspace, String container, List<String> importProblems) throws IOException {
         // create eclipse user libraries in NetBeans:
         assert container.startsWith(USER_LIBRARY_CONTAINER) ||
                 container.startsWith(JSF_CONTAINER) ||

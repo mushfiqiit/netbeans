@@ -31,6 +31,7 @@ import java.util.function.Supplier;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.apache.maven.project.MavenProject;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.maven.NbMavenProjectImpl;
 import org.netbeans.modules.maven.TestChecker;
@@ -100,7 +101,7 @@ public class SanityBuildAction implements ProjectProblemResolver {
         return resolve(null);
     }
     
-    public CompletableFuture<ProjectProblemsProvider.Result> resolve(Lookup context) {
+    public CompletableFuture<ProjectProblemsProvider.Result> resolve(@NullAllowed Lookup context) {
         CompletableFuture<ProjectProblemsProvider.Result> pr = pendingResult;
         if (pr != null && !pr.isDone()) {
             LOG.log(Level.FINE, "SanityBuild.resolve returns: {0}", pendingResult);

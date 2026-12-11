@@ -47,6 +47,7 @@ import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.filechooser.FileFilter;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.FileUtils;
 import org.netbeans.modules.php.api.util.UiUtils;
 import org.netbeans.modules.php.symfony2.commands.InstallerExecutable;
@@ -134,7 +135,7 @@ public class SymfonyOptionsPanel extends JPanel {
         return installerTextField.getText();
     }
 
-    public void setInstaller(String installer) {
+    public void setInstaller(@NullAllowed String installer) {
         installerTextField.setText(installer);
     }
 

@@ -19,6 +19,7 @@
 package org.netbeans.modules.java.lsp.server.ui;
 
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.modules.java.lsp.server.progress.LspInternalHandle;
 import org.netbeans.modules.java.lsp.server.progress.LspProgressUIWorker;
@@ -48,7 +49,7 @@ public abstract class AbstractProgressEnvironment implements ProgressEnvironment
     private static final Controller NO_CONTEXT_CONTROLLER = new Controller(null);
     private final Lookup env;
     
-    private Pattern patternMaskingCancellables;
+    @NullAllowed private Pattern patternMaskingCancellables;
     
     protected AbstractProgressEnvironment() {
         this(Lookups.proxy(() -> Lookup.getDefault()));

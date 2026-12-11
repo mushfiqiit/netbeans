@@ -19,6 +19,7 @@
 package org.netbeans.modules.maven.model.settings;
 
 import java.util.*;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  *
@@ -49,15 +50,18 @@ public interface Settings extends SettingsComponent {
      * Settings RELATED PROPERTY
      * @return
      */
+    @CheckForNull
     public List<Profile> getProfiles();
     public void addProfile(Profile profile);
     public void removeProfile(Profile profile);
+    @CheckForNull
     Profile findProfileById(String id);
 
     /**
      * Settings RELATED PROPERTY
      * @return
      */
+    @CheckForNull
     public List<String> getActiveProfiles();
     public void addActiveProfile(String profileid);
     public void removeActiveProfile(String profileid);
@@ -66,6 +70,7 @@ public interface Settings extends SettingsComponent {
      * Settings RELATED PROPERTY
      * @return
      */
+    @CheckForNull
     public List<String> getPluginGroups();
     public void addPluginGroup(String group);
     public void removePluginGroup(String group);
@@ -74,6 +79,7 @@ public interface Settings extends SettingsComponent {
      * Settings RELATED PROPERTY
      * @return
      */
+    @CheckForNull
     public List<Proxy> getProxies();
     public void addProxy(Proxy proxy);
     public void removeProxy(Proxy proxy);
@@ -82,6 +88,7 @@ public interface Settings extends SettingsComponent {
      * Settings RELATED PROPERTY
      * @return
      */
+    @CheckForNull
     public List<Server> getServers();
     public void addServer(Server server);
     public void removeServer(Server server);
@@ -90,20 +97,25 @@ public interface Settings extends SettingsComponent {
      * Settings RELATED PROPERTY
      * @return
      */
+    @CheckForNull
     public List<Mirror> getMirrors();
     public void addMirror(Mirror mirror);
     public void removeMirror(Mirror mirror);
+    @CheckForNull
     Mirror findMirrorById(String id);
 
     String getLocalRepository();
     void setLocalRepository(String repo);
 
+    @CheckForNull
     Boolean isInteractiveMode();
     void setInteractiveMode(Boolean interactive);
 
+    @CheckForNull
     Boolean isUsePluginRegistry();
     void setUsePluginRegistry(Boolean use);
 
+    @CheckForNull
     Boolean isOffline();
     void setOffline(Boolean offline);
 

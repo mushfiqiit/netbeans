@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.html.editor.lib.dtd;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.html.editor.lib.api.dtd.ReaderProvider;
 import java.util.*;
 import java.io.Reader;
@@ -40,7 +42,7 @@ public class Registry {
      * Works as a DTD cache. */
     private static Map dtdMap = new HashMap();
     /** List of all registered providers we use for parsing DTDs with */
-    private static List<ReaderProvider> providers;
+    @NullAllowed private static List<ReaderProvider> providers;
     /** The list of all listeners for DTD invalidate events. */
     private static LinkedList listeners = new LinkedList();
     /** The map [DTDReaderProvider -> Set[String]] representing
@@ -150,6 +152,7 @@ public class Registry {
     /** The "smart" method for accessing the items in the table, cares
      * of the weak indirection and cleaning up the gc()ed cells.
      */
+    @CheckForNull
     private static DTD getWeak(String identifier) {
         WeakReference ref = (WeakReference) dtdMap.get(identifier);
         if (ref == null) // don't know even the key
@@ -183,7 +186,8 @@ public class Registry {
         return providers;
     }
 
-    private static ReaderProvider getProvider(String identifier, String fileName) {
+    @CheckForNull
+    private static ReaderProvider getProvider(String identifier, @NullAllowed String fileName) {
         for (ReaderProvider prov : getProviders()) {
             Reader reader = prov.getReaderForIdentifier(identifier, fileName);
             if (reader != null) {
@@ -193,7 +197,8 @@ public class Registry {
         return null;
     }
 
-    private static DTD parseDTD(String identifier, String fileName) {
+    @CheckForNull
+    private static DTD parseDTD(String identifier, @NullAllowed String fileName) {
         ReaderProvider prov = getProvider(identifier, fileName);
         if (prov == null) {
             return null;
@@ -229,7 +234,7 @@ public class Registry {
      * or null, if no such DTD is cached and could not be created from
      * registered DTDReaderProviders.
      */
-    public static DTD getDTD(String identifier, String fileName) {
+    public static DTD getDTD(String identifier, @NullAllowed String fileName) {
         DTD dtd = getWeak(identifier);
 
         if (dtd == null) {

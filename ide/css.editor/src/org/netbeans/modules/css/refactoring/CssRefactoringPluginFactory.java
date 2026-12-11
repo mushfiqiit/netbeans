@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.css.refactoring;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.css.refactoring.api.CssRefactoringInfo;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
 import org.netbeans.modules.refactoring.api.RenameRefactoring;
@@ -33,6 +34,7 @@ import org.openide.filesystems.FileObject;
 @org.openide.util.lookup.ServiceProvider(service = org.netbeans.modules.refactoring.spi.RefactoringPluginFactory.class, position = 120)
 public class CssRefactoringPluginFactory implements RefactoringPluginFactory {
 
+    @CheckForNull
     @Override
     public RefactoringPlugin createInstance(AbstractRefactoring refactoring) {
 	if (refactoring instanceof RenameRefactoring) {

@@ -19,6 +19,7 @@
 
 package org.netbeans.debugger.registry;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.debugger.ContextAwareSupport;
 import org.netbeans.spi.debugger.ContextAwareService;
 import java.lang.ref.WeakReference;
@@ -53,7 +54,7 @@ public class ContextAwareServiceHandler implements InvocationHandler {
     private Class[] serviceClasses;
     private Map methodValues;
     //private ContextProvider context;
-    private Object delegate;
+    @NullAllowed private Object delegate;
 
     private Map<ContextProvider, WeakReference<Object>> contextInstances = new WeakHashMap<ContextProvider, WeakReference<Object>>();
     private WeakReference<Object> noContextInstance = new WeakReference<Object>(null);
@@ -64,7 +65,7 @@ public class ContextAwareServiceHandler implements InvocationHandler {
     }
 
     private ContextAwareServiceHandler(String serviceName, Class[] serviceClasses,
-                                       Map methodValues, ContextProvider context) {
+                                       Map methodValues, @NullAllowed ContextProvider context) {
         this.serviceName = serviceName;
         this.serviceClasses = serviceClasses;
         this.methodValues = methodValues;

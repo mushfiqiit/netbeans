@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.php.project.runconfigs.validation;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.project.ui.Utils;
 import org.openide.util.NbBundle;
 
@@ -29,6 +30,7 @@ final class RunConfigWebValidator {
     private RunConfigWebValidator() {
     }
 
+    @CheckForNull
     @NbBundle.Messages("RunConfigWebValidator.error.url.invalid=Project URL is not valid.")
     static String validateUrl(String url) {
         if (!Utils.isValidUrl(url)) {

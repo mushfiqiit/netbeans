@@ -26,6 +26,7 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.io.File;
 import javax.swing.JButton;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.git.ui.repository.RevisionDialogController;
 import org.netbeans.modules.git.utils.GitUtils;
 import org.openide.DialogDescriptor;
@@ -49,6 +50,7 @@ public class CheckoutPaths implements ActionListener {
         panel = new CheckoutPathsPanel(revisionPicker.getPanel());
     }
 
+    @CheckForNull
     String getRevision() {
         String revision = null;
         if (panel.cbUpdateIndex.isSelected()) {

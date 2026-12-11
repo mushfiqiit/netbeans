@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.hudson.api.HudsonJob.Color;
 import org.netbeans.modules.hudson.api.HudsonJobBuild;
 import org.netbeans.modules.hudson.api.HudsonMavenModuleBuild;
@@ -42,7 +43,7 @@ import org.openide.xml.XMLUtil;
 class HudsonJobBuildNode extends AbstractNode {
 
     private final HudsonJobBuild build;
-    private String htmlDisplayName;
+    @NullAllowed private String htmlDisplayName;
 
     public HudsonJobBuildNode(HudsonJobBuild build) {
         super(makeChildren(build), Lookups.singleton(build));

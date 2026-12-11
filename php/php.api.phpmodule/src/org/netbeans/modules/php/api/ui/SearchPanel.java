@@ -33,6 +33,8 @@ import javax.swing.JScrollPane;
 import javax.swing.LayoutStyle.ComponentPlacement;
 import javax.swing.ListSelectionModel;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.UiUtils.SearchWindow.SearchWindowSupport;
 import org.openide.DialogDescriptor;
 import org.openide.DialogDisplayer;
@@ -51,9 +53,9 @@ public final class SearchPanel extends JPanel {
     private final RequestProcessor rp;
     private final SearchWindowSupport support;
 
-    private List<String> foundItems;
+    @NullAllowed private List<String> foundItems;
     private DialogDescriptor descriptor;
-    private Task detectTask;
+    @NullAllowed private Task detectTask;
 
     private SearchPanel(SearchWindowSupport support) {
         assert support != null;
@@ -116,6 +118,7 @@ public final class SearchPanel extends JPanel {
         return descriptor.getValue() == DialogDescriptor.OK_OPTION;
     }
 
+    @CheckForNull
     public List<String> getFoundItems() {
         return foundItems;
     }

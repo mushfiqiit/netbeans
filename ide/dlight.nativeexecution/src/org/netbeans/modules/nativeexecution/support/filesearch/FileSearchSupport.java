@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.nativeexecution.support.filesearch;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.nativeexecution.support.*;
 import java.util.Collection;
 import java.util.logging.Level;
@@ -37,6 +38,7 @@ public final class FileSearchSupport {
 
     private static final class Searcher implements Computable<FileSearchParams, String> {
 
+        @CheckForNull
         public String compute(FileSearchParams fileSearchParams) throws InterruptedException {
             final Collection<? extends FileSearcher> searchers = Lookup.getDefault().lookupAll(FileSearcher.class);
             String result = null;

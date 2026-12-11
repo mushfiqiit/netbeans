@@ -56,6 +56,7 @@ import javax.swing.event.ListSelectionListener;
 import javax.swing.event.TableModelEvent;
 import javax.swing.event.TableModelListener;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.java.platform.PlatformsCustomizer;
 import org.netbeans.api.project.Project;
@@ -903,7 +904,7 @@ public final class CustomizerLibraries extends NbPropertyPanel.Single {
     // End of variables declaration//GEN-END:variables
     
     private static final RequestProcessor RP = new RequestProcessor(CustomizerLibraries.class.getName(), 1);
-    private RequestProcessor.Task updateMapTask;
+    @NullAllowed private RequestProcessor.Task updateMapTask;
     private final AtomicReference<Set<String>> selectedPackages = new AtomicReference<Set<String>>();
     private final AtomicReference<File[]> wrappedJars = new AtomicReference<File[]>();
 

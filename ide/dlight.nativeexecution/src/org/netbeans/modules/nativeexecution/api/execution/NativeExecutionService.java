@@ -30,6 +30,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.logging.Level;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.extexecution.ExecutionDescriptor;
 import org.netbeans.api.extexecution.ExecutionService;
 import org.netbeans.api.progress.ProgressHandle;
@@ -70,11 +71,11 @@ public final class NativeExecutionService {
     private final NativeProcessBuilder processBuilder;
     private final String displayName;
     private final NativeExecutionDescriptor descriptor;
-    private static final Charset execCharset;
-    private Runnable postExecutable;
+    @NullAllowed private static final Charset execCharset;
+    @NullAllowed private Runnable postExecutable;
     private final AtomicReference<NativeProcess> processRef = new AtomicReference<>();
     private final AtomicBoolean started = new AtomicBoolean(false);
-    private ProcessChangeListener listener;
+    @NullAllowed private ProcessChangeListener listener;
     private long startTimeMillis;
 
     static {

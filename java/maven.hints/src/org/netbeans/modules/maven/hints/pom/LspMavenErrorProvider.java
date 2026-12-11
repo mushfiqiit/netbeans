@@ -23,6 +23,7 @@ import java.util.Collections;
 import java.util.List;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocument;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
@@ -93,7 +94,7 @@ public class LspMavenErrorProvider implements ErrorProvider {
         }
     }
     
-    static private Diagnostic error2Diagnostic(ErrorDescription error, LineDocument lineDocument, int idx) {
+    static private Diagnostic error2Diagnostic(ErrorDescription error, @NullAllowed LineDocument lineDocument, int idx) {
         int s = error.getRange().getBegin().getOffset();
         int e = error.getRange().getEnd().getOffset();
         Diagnostic.Builder diagBuilder = Diagnostic.Builder.create(() -> {

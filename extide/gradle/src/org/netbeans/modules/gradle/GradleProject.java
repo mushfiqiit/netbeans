@@ -28,6 +28,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.api.GradleBaseProject;
 import org.netbeans.modules.gradle.api.GradleReport;
 import org.netbeans.modules.gradle.api.NbGradleProject.Quality;
@@ -105,7 +106,7 @@ public final class GradleProject implements Serializable, Lookup.Provider {
         return "GradleProject{" + "quality=" + quality + ", baseProject=" + baseProject + '}';
     }
     
-    public boolean betterThan(GradleProject prj) {
+    public boolean betterThan(@NullAllowed GradleProject prj) {
         return prj == null
                 || quality.betterThan(prj.quality)
                 || ((quality == prj.quality) && getProblems().size() > prj.getProblems().size());
@@ -141,12 +142,12 @@ public final class GradleProject implements Serializable, Lookup.Provider {
         NbGradleProjectImpl.ACCESSOR.setProblems(baseProject, problems);
     }
 
-    public static GradleReport createGradleReport(GradleReport.Severity severity, String errorClass, String location, int line, String message, 
-            GradleReport causedBy, String... traceLines) {
+    public static GradleReport createGradleReport(GradleReport.Severity severity, @NullAllowed String errorClass, @NullAllowed String location, int line, @NullAllowed String message, 
+            @NullAllowed GradleReport causedBy, String... traceLines) {
         return NbGradleProjectImpl.ACCESSOR.createReport(severity, errorClass, location, line, message, causedBy, traceLines);
     }
 
-    public static GradleReport createGradleReport(Path script, String message, String... detail) {
+    public static GradleReport createGradleReport(@NullAllowed Path script, @NullAllowed String message, String... detail) {
         return createGradleReport(GradleReport.Severity.ERROR, null, Objects.toString(script), -1, message, null, detail);
     }
 }

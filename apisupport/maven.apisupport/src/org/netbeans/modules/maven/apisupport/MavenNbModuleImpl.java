@@ -139,6 +139,7 @@ public class MavenNbModuleImpl implements NbModuleProvider {
         return FileUtil.normalizeFile(rel);
     }
     
+    @CheckForNull
     private Xpp3Dom getModuleDom() throws IOException, XmlPullParserException {
         //TODO convert to FileOBject and have the IO stream from there..
         File file = getModuleXmlLocation();
@@ -213,6 +214,7 @@ public class MavenNbModuleImpl implements NbModuleProvider {
         return fo;
     }
 
+    @CheckForNull
     @Override
     public FileObject getManifestFile() {
         String manifest = PluginBackwardPropertyUtils.getPluginProperty(project, 
@@ -341,6 +343,7 @@ public class MavenNbModuleImpl implements NbModuleProvider {
      * and add it as an external binary cluster.
      * @return null
      */
+    @CheckForNull
     @Override
     public File getModuleJarLocation() {
         return null;
@@ -451,6 +454,7 @@ public class MavenNbModuleImpl implements NbModuleProvider {
      * The module isn't necessary a project dependency, more a property of the associated 
      * netbeans platform.
      */ 
+    @CheckForNull
     @Override
     public SpecificationVersion getDependencyVersion(String codenamebase) throws IOException {
         String artifactId = codenamebase.replace(".", "-"); //NOI18N
@@ -511,6 +515,7 @@ public class MavenNbModuleImpl implements NbModuleProvider {
         return null;
     }
     
+    @CheckForNull
     private File lookForModuleInPlatform(String artifactId) {
         File actPlatform = getActivePlatformLocation();
         if (actPlatform != null) {
@@ -533,6 +538,7 @@ public class MavenNbModuleImpl implements NbModuleProvider {
      * get the NetBeans platform for the module
      * @return location of the root directory of NetBeans platform installation
      */
+    @CheckForNull
     private File getActivePlatformLocation() {
         File platformDir = findPlatformFolder();
         if (platformDir != null && platformDir.isDirectory()) {
@@ -557,6 +563,7 @@ public class MavenNbModuleImpl implements NbModuleProvider {
         }
     }
 
+    @CheckForNull
     static Project findAppProject(Project nbmProject) {
         NbMavenProject mp = nbmProject.getLookup().lookup(NbMavenProject.class);
         if (mp == null) {
@@ -612,6 +619,7 @@ public class MavenNbModuleImpl implements NbModuleProvider {
         protected @Override void projectClosed() {}
     }
 
+    @CheckForNull
     private File findPlatformFolder() {
             Project appProject = findAppProject(project);
             if (appProject == null) {

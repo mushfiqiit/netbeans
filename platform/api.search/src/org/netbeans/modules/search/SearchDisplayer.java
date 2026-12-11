@@ -25,6 +25,8 @@ import java.awt.EventQueue;
 import java.io.IOException;
 import java.lang.ref.Reference;
 import java.lang.ref.WeakReference;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.ErrorManager;
 
 import org.openide.nodes.Node;
@@ -48,7 +50,7 @@ public final class SearchDisplayer {
     /** writer to that tab */
     private OutputWriter ow = null;
     /** */
-    private Reference<OutputWriter> owRef = null;
+    @NullAllowed private Reference<OutputWriter> owRef = null;
 
     /** Creates new SearchDisplayer */
     SearchDisplayer() {
@@ -133,6 +135,7 @@ public final class SearchDisplayer {
     
     /**
      */
+    @CheckForNull
     Reference<OutputWriter> getOutputWriterRef() {
         return owRef;
     }

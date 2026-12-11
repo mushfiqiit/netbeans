@@ -18,6 +18,10 @@
  */
 package org.netbeans.modules.php.dbgp.packets;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  *
  * @author Ondrej Brejla
@@ -36,13 +40,14 @@ public class RequestedUrlEvalCommand extends EvalCommand {
         return REQUEST_URI;
     }
 
+    @CheckForNull
     public static String getLastUsedTransactionId() {
         return LAST_USED_TRANSACTION_ID_HOLDER.getLastUsedTransactionId();
     }
 
     private static final class LastUsedTransactionIdHolder {
         private static final LastUsedTransactionIdHolder INSTANCE = new LastUsedTransactionIdHolder();
-        private String lastUsedTransactionId;
+        @NullAllowed private String lastUsedTransactionId;
 
         private LastUsedTransactionIdHolder() {
         }
@@ -51,6 +56,7 @@ public class RequestedUrlEvalCommand extends EvalCommand {
             return INSTANCE;
         }
 
+        @CheckForNull
         public synchronized String getLastUsedTransactionId() {
             return lastUsedTransactionId;
         }

@@ -23,6 +23,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.prefs.Preferences;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.editor.NbEditorUtilities;
 import org.netbeans.modules.maven.hints.pom.spi.Configuration;
@@ -49,7 +50,7 @@ public class ReleaseVersionError implements POMErrorFixProvider {
     static final String PROP_RELEASE = "release";//NOI18N
     static final String PROP_LATEST = "latest";//NOI18N
     static final String PROP_SNAPSHOT = "snapshot";//NOI18N
-    private JComponent component;
+    @NullAllowed private JComponent component;
 
     public ReleaseVersionError() {
         configuration = new Configuration("ReleaseVersionError", //NOI18N

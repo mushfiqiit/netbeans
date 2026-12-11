@@ -24,6 +24,7 @@ import java.awt.Window;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.jellytools.Bundle;
 import org.netbeans.jellytools.MainWindowOperator;
 import org.netbeans.jellytools.TopComponentOperator;
@@ -78,10 +79,10 @@ public class PropertySheetOperator extends TopComponentOperator {
      */
     
     /** JTable representing property sheet. */
-    private JTableOperator _tblSheet;
-    private JLabelOperator _lblDescriptionHeader;
-    private JEditorPaneOperator _txtDescription;
-    private JButtonOperator _btHelp;
+    @NullAllowed private JTableOperator _tblSheet;
+    @NullAllowed private JLabelOperator _lblDescriptionHeader;
+    @NullAllowed private JEditorPaneOperator _txtDescription;
+    @NullAllowed private JButtonOperator _btHelp;
     
     /** "No Properties" property sheet. */
     public static final int MODE_NO_PROPERTIES = 0;
@@ -136,7 +137,7 @@ public class PropertySheetOperator extends TopComponentOperator {
      * name is used as window title.
      * @param sheetName name of sheet to find (e.g. "Properties of MyClass")
      */
-    public PropertySheetOperator(String sheetName) {
+    public PropertySheetOperator(@NullAllowed String sheetName) {
         this(waitPropertySheet(sheetName, 0));
     }
     
@@ -366,7 +367,7 @@ public class PropertySheetOperator extends TopComponentOperator {
      * @param sheetName name of property sheet
      * @param index index of property sheet 
      */
-    private static JComponent waitPropertySheet(final String sheetName, final int index) {
+    private static JComponent waitPropertySheet(@NullAllowed final String sheetName, final int index) {
         try {
             Waiter waiter = new Waiter(new Waitable() {
                 public Object actionProduced(Object obj) {
@@ -392,7 +393,7 @@ public class PropertySheetOperator extends TopComponentOperator {
      */
     private static final class PropertySheetSubchooser implements ComponentChooser {
         
-        private String sheetName;
+        @NullAllowed private String sheetName;
         private StringComparator comparator;
         
         public PropertySheetSubchooser() {

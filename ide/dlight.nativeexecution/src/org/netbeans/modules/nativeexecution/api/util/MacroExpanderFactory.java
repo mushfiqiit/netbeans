@@ -25,6 +25,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.nativeexecution.api.util.ConnectionManager.CancellationException;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironmentFactory;
@@ -101,10 +102,10 @@ public final class MacroExpanderFactory {
 
     public interface MacroExpander {
 
-        public String expandPredefinedMacros(String string) throws ParseException;
+        public String expandPredefinedMacros(@NullAllowed String string) throws ParseException;
 
         public String expandMacros(
-                String string,
+                @NullAllowed String string,
                 Map<String, String> envVariables) throws ParseException;
     }
 
@@ -157,13 +158,13 @@ public final class MacroExpanderFactory {
 
         @Override
         public final String expandPredefinedMacros(
-                final String string) throws ParseException {
+                @NullAllowed final String string) throws ParseException {
             return expandMacros(string, predefinedMacros);
         }
 
         @Override
         public final String expandMacros(
-                final String string,
+                @NullAllowed final String string,
                 final Map<String, String> map) throws ParseException {
 
             if (string == null || string.length() == 0) {

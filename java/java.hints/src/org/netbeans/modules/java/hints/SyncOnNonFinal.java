@@ -25,6 +25,7 @@ import com.sun.source.util.TreePath;
 import javax.lang.model.element.Element;
 import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.Modifier;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.java.hints.Hint;
 import org.netbeans.spi.java.hints.TriggerTreeKind;
 import org.netbeans.spi.java.hints.HintContext;
@@ -39,6 +40,7 @@ import org.openide.util.NbBundle;
 @Hint(displayName = "#DN_org.netbeans.modules.java.hints.SyncOnNonFinal", description = "#DESC_org.netbeans.modules.java.hints.SyncOnNonFinal", id="org.netbeans.modules.java.hints.SyncOnNonFinal", category="thread", suppressWarnings="SynchronizeOnNonFinalField")
 public class SyncOnNonFinal {
 
+    @CheckForNull
     @TriggerTreeKind(Kind.SYNCHRONIZED)
     public static ErrorDescription run(HintContext ctx) {
         ExpressionTree expression = ((SynchronizedTree) ctx.getPath().getLeaf()).getExpression();

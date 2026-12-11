@@ -29,6 +29,8 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.eclipse.jgit.transport.RefSpec;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.git.GitBranch;
 import org.netbeans.libs.git.GitException;
 import org.netbeans.libs.git.GitRefUpdateResult;
@@ -97,6 +99,7 @@ public final class FetchUtils {
         }
     }
         
+    @CheckForNull
     private static String parseRemote (String branchName) {
         int pos = branchName.indexOf('/');
         String remoteName = null;
@@ -106,10 +109,11 @@ public final class FetchUtils {
         return remoteName;
     }
 
+    @CheckForNull
     @Messages({"# {0} - branch name", "MSG_Err.noRemote=No remote found for branch {0}",
         "# {0} - branch name", "MSG_Err.noUri=No URI specified for remote {0}",
         "# {0} - branch name", "MSG_Err.noSpecs=No fetch ref specs specified for remote {0}"})
-    static GitRemoteConfig getRemoteConfigForActiveBranch (GitBranch trackedBranch, RepositoryInfo info, String errorLabel) {
+    static GitRemoteConfig getRemoteConfigForActiveBranch (GitBranch trackedBranch, RepositoryInfo info, @NullAllowed String errorLabel) {
         Map<String, GitRemoteConfig> remotes = info.getRemotes();
         String remoteName = parseRemote(trackedBranch.getName());
         GitRemoteConfig cfg = remoteName == null ? null : remotes.get(remoteName);
@@ -134,6 +138,7 @@ public final class FetchUtils {
         return cfg;
     }
     
+    @CheckForNull
     @NbBundle.Messages({
         "# {0} - branch name", "MSG_FetchUtils.noTrackingBranch=No tracking branch for \"{0}\"",
         "MSG_FetchUtils.noRemoteConfig=Remote configuration not found",
@@ -224,6 +229,7 @@ public final class FetchUtils {
         }
     }
 
+    @CheckForNull
     private static String findRemotePeer (List<String> fetchRefSpecs, GitBranch branch) {
         for (String refSpec : fetchRefSpecs) {
             RefSpec spec = new RefSpec(refSpec);

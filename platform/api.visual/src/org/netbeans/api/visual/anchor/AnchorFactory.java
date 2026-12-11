@@ -18,6 +18,7 @@
  */
 package org.netbeans.api.visual.anchor;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.visual.widget.Widget;
 import org.netbeans.api.visual.model.StateModel;
 import org.netbeans.modules.visual.anchor.*;
@@ -55,6 +56,7 @@ public final class AnchorFactory {
      * @param anchors the slave anchors
      * @return the anchor
      */
+    @CheckForNull
     public static Anchor createProxyAnchor (StateModel model, Anchor... anchors) {
         return model != null  &&  model.getMaxStates () == anchors.length ? new ProxyAnchor (model, anchors) : null;
     }
@@ -75,6 +77,7 @@ public final class AnchorFactory {
      * @param radius the radius of the circle
      * @return the anchor
      */
+    @CheckForNull
     public static Anchor createCircularAnchor (Widget widget, int radius) {
         return widget != null  &&  radius >= 0 ? new CircularAnchor (widget, radius) : null;
     }
@@ -130,6 +133,7 @@ public final class AnchorFactory {
      * @param includeBorders true if borders has to be included in the boundary
      * @return the anchor
      */
+    @CheckForNull
     public static Anchor createFreeRectangularAnchor (Widget widget, boolean includeBorders) {
         return widget != null ? new FreeRectangularAnchor (widget, includeBorders) : null;
     }

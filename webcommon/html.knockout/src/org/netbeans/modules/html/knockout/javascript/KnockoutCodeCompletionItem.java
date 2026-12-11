@@ -20,6 +20,7 @@ package org.netbeans.modules.html.knockout.javascript;
 
 import java.util.Set;
 import javax.swing.ImageIcon;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenHierarchy;
 import org.netbeans.api.lexer.TokenSequence;
@@ -88,6 +89,7 @@ public class KnockoutCodeCompletionItem implements CompletionProposal {
         return element.getKind();
     }
 
+    @CheckForNull
     @Override
     public ImageIcon getIcon() {
         return null;
@@ -108,6 +110,7 @@ public class KnockoutCodeCompletionItem implements CompletionProposal {
         return 20;
     }
 
+    @CheckForNull
     @Override
     public String getCustomInsertTemplate() {
         return null;

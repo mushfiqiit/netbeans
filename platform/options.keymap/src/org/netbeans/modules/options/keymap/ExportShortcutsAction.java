@@ -43,6 +43,8 @@ import javax.swing.AbstractAction;
 import javax.swing.Action;
 import javax.swing.JFileChooser;
 import javax.swing.KeyStroke;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.core.options.keymap.api.KeyStrokeUtils;
 import org.netbeans.core.options.keymap.api.ShortcutAction;
 import org.netbeans.core.options.keymap.spi.KeymapManager;
@@ -320,7 +322,7 @@ public class ExportShortcutsAction {
         }
     }
     
-    private static void printShortcuts (Set<String> shortcuts, StringBuffer sb, boolean displayHumanReadibleShortcuts) {
+    private static void printShortcuts (@NullAllowed Set<String> shortcuts, StringBuffer sb, boolean displayHumanReadibleShortcuts) {
         if (shortcuts == null) {
             sb.append ('-');
             return;
@@ -344,6 +346,7 @@ public class ExportShortcutsAction {
      * @param portable portable representation (the storage format for shortcuts)
      * @return human-readable string
      */
+    @CheckForNull
     static String portableRepresentationToShortcut(String portable) {
         assert portable != null : "The parameter must not be null"; //NOI18N
 
@@ -511,6 +514,7 @@ public class ExportShortcutsAction {
         }
     }
     
+    @CheckForNull
     private static Writer openWriter () throws IOException {
         JFileChooser fileChooser = new JFileChooser ();
         int result = fileChooser.showSaveDialog 

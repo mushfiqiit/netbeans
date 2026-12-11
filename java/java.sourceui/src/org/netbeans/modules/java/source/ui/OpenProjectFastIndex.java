@@ -30,6 +30,8 @@ import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.classpath.GlobalPathRegistry;
 import org.netbeans.api.java.classpath.GlobalPathRegistryEvent;
@@ -112,7 +114,7 @@ class OpenProjectFastIndex implements ClassIndexManagerListener {
      * The current instance of the Watcher runnable.
      * The reference will be cleared when the Watcher receives 'project open' event.
      */
-    private ProjectOpenWatcher watcher;
+    @NullAllowed private ProjectOpenWatcher watcher;
     
     private final GlobalPathRegistry globalRegistry;
     
@@ -129,7 +131,7 @@ class OpenProjectFastIndex implements ClassIndexManagerListener {
      * will be released. The collection is shared between all scheduled Watchers.
      */
     // @GuardedBy(self)
-    private Reference<Collection<FileObject>> removedRoots;
+    @NullAllowed private Reference<Collection<FileObject>> removedRoots;
     
     /**
      * Cached project information. Added at the first request for project icon or name,
@@ -363,7 +365,7 @@ class OpenProjectFastIndex implements ClassIndexManagerListener {
         /**
         * The main project, or null if main project change was not reported.
         */
-        private volatile Project mainProject;
+        @NullAllowed private volatile Project mainProject;
 
         /**
          * Source paths, which should be eventually indexed with higher priority upon project open
@@ -423,7 +425,7 @@ class OpenProjectFastIndex implements ClassIndexManagerListener {
          * Preindexes the 'selected' project.
          * @param selected 
          */
-        void processProject(Project selected) {
+        void processProject(@NullAllowed Project selected) {
             Set<ClassPath> paths;
             if (selected == null) {
                 return;
@@ -476,6 +478,7 @@ class OpenProjectFastIndex implements ClassIndexManagerListener {
             newProjects = projects.values();
         }   
 
+        @CheckForNull
         private Project selectProject(Collection<Project> newlyOpenedProjects) {
             if (newlyOpenedProjects.size() == 1) {
                 return newlyOpenedProjects.iterator().next();
@@ -496,14 +499,16 @@ class OpenProjectFastIndex implements ClassIndexManagerListener {
         }
     }
     
-    public String getProjectName(Project p) {
+    @CheckForNull
+    public String getProjectName(@NullAllowed Project p) {
         if (p == null) {
             return null;
         }
         return getCacheInfo(p).projectName;
     }
     
-    public Icon getProjectIcon(Project p) {
+    @CheckForNull
+    public Icon getProjectIcon(@NullAllowed Project p) {
         if (p == null) {
             return null;
         }
@@ -528,8 +533,8 @@ class OpenProjectFastIndex implements ClassIndexManagerListener {
     }
     
     private static final class PI {
-        Icon    projectIcon;
-        String  projectName;
+        @NullAllowed Icon    projectIcon;
+        @NullAllowed String  projectName;
     }
     
     /**
@@ -598,6 +603,7 @@ class OpenProjectFastIndex implements ClassIndexManagerListener {
             return sb;
         }
         
+        @CheckForNull
         public FileObject getRoot() {
             return root.get();
         }

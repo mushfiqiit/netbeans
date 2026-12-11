@@ -218,7 +218,7 @@ public class J2SEModularProjectProperties {
 
     // CustomizerRun
     Map<String/*|null*/,Map<String,String/*|null*/>/*|null*/> RUN_CONFIGS;
-    String activeConfig;
+    @NullAllowed String activeConfig;
     
     // CustomizerApplication
     Document APPLICATION_TITLE_DOC;
@@ -227,9 +227,9 @@ public class J2SEModularProjectProperties {
     Document APPLICATION_HOMEPAGE_DOC;
     
     //customizer license headers
-    String LICENSE_NAME_VALUE;
+    @NullAllowed String LICENSE_NAME_VALUE;
     String LICENSE_PATH_VALUE;
-    String CHANGED_LICENSE_PATH_CONTENT;
+    @NullAllowed String CHANGED_LICENSE_PATH_CONTENT;
     
     // CustomizerRunTest
 
@@ -809,7 +809,7 @@ public class J2SEModularProjectProperties {
     }
     
     /* This is used by CustomizerWSServiceHost */
-    public void putAdditionalProperty(String propertyName, String propertyValue) {
+    public void putAdditionalProperty(String propertyName, @NullAllowed String propertyValue) {
         additionalProperties.put(propertyName, propertyValue);
     }
     

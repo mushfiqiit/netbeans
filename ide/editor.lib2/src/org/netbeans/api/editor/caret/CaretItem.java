@@ -26,6 +26,7 @@ import javax.swing.text.JTextComponent;
 import javax.swing.text.Position;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * A single caret inside {@link EditorCaret} handled internally by EditorCaret.
@@ -52,22 +53,22 @@ final class CaretItem implements Comparable {
 
     private final EditorCaret editorCaret;
     
-    private Position dotPos;
+    @NullAllowed private Position dotPos;
 
     private Position.Bias dotBias;
 
-    private Position markPos;
+    @NullAllowed private Position markPos;
 
     private Position.Bias markBias;
 
-    private Point magicCaretPosition;
+    @NullAllowed private Point magicCaretPosition;
     
     /**
      * Last info or null if info became obsolete and should be recomputed.
      */
-    private CaretInfo info;
+    @NullAllowed private CaretInfo info;
     
-    private Rectangle caretBounds;
+    @NullAllowed private Rectangle caretBounds;
     
     /**
      * Hint of index of this caret item in replaceCaretItems in transaction context.
@@ -79,7 +80,7 @@ final class CaretItem implements Comparable {
      */
     private int statusBits;
 
-    CaretItem(EditorCaret editorCaret, Position dotPos, Position.Bias dotBias, Position markPos, Position.Bias markBias) {
+    CaretItem(EditorCaret editorCaret, @NullAllowed Position dotPos, Position.Bias dotBias, @NullAllowed Position markPos, Position.Bias markBias) {
         this.editorCaret = editorCaret;
         this.dotPos = dotPos;
         this.dotBias = dotBias;
@@ -187,14 +188,17 @@ final class CaretItem implements Comparable {
         return editorCaret.isSelectionVisible() && isSelection();
     }
 
+    @CheckForNull
     Position getSelectionStart() {
         return dotPos; // TBD - possibly inspect virtual columns etc.
     }
 
+    @CheckForNull
     Position getSelectionEnd() {
         return dotPos; // TBD - possibly inspect virtual columns etc.
     }
 
+    @CheckForNull
     Point getMagicCaretPosition() {
         return magicCaretPosition;
     }
@@ -207,7 +211,7 @@ final class CaretItem implements Comparable {
         this.markPos = markPos;
     }
 
-    void setMagicCaretPosition(Point newMagicCaretPosition) { // [TODO] move to transaction context
+    void setMagicCaretPosition(@NullAllowed Point newMagicCaretPosition) { // [TODO] move to transaction context
         this.magicCaretPosition = newMagicCaretPosition;
     }
 
@@ -217,6 +221,7 @@ final class CaretItem implements Comparable {
      *
      * @param newCaretBounds non-null new bounds
      */
+    @CheckForNull
     synchronized Rectangle setCaretBoundsWithRepaint(Rectangle newCaretBounds, JTextComponent c, String logMessage, int logIndex) {
         Rectangle oldCaretBounds = this.caretBounds;
         boolean repaintOld = (oldCaretBounds != null && (this.statusBits & CARET_PAINTED) != 0);
@@ -244,6 +249,7 @@ final class CaretItem implements Comparable {
      *
      * @param newCaretBounds non-null new bounds
      */
+    @CheckForNull
     synchronized Rectangle setCaretBounds(Rectangle newCaretBounds) {
         Rectangle oldCaretBounds = this.caretBounds;
         this.statusBits &= ~(CARET_PAINTED | UPDATE_CARET_BOUNDS);
@@ -251,6 +257,7 @@ final class CaretItem implements Comparable {
         return oldCaretBounds;
     }
     
+    @CheckForNull
     synchronized Rectangle repaint(JTextComponent c, String logMessage, int logIndex) {
         Rectangle bounds = this.caretBounds;
         if (bounds != null) {
@@ -268,6 +275,7 @@ final class CaretItem implements Comparable {
      * @param c
      * @return 
      */
+    @CheckForNull
     synchronized Rectangle repaintIfShowing(JTextComponent c, String logMessage, int logIndex) {
         Rectangle bounds = this.caretBounds;
         if (bounds != null) {
@@ -283,6 +291,7 @@ final class CaretItem implements Comparable {
         return bounds;
     }
 
+    @CheckForNull
     synchronized Rectangle getCaretBounds() {
         return this.caretBounds;
     }
@@ -334,13 +343,14 @@ final class CaretItem implements Comparable {
         return getDot() - ((CaretItem)o).getDot();
     }
 
-    void logRepaint(String logMessage, int itemIndex, Rectangle r) {
+    void logRepaint(String logMessage, int itemIndex, @NullAllowed Rectangle r) {
         EditorCaret.LOG.fine(logMessage +
                 ((itemIndex != -1) ? ((itemIndex != -2) ? "[" + itemIndex + "]" : "LAST") : "") + // NOI18N
                 ": Rect=" + r2s(r) + ", item=" + this + "\n"); // NOI18N
     }
     
-    static String r2s(Rectangle r) {
+    @CheckForNull
+    static String r2s(@NullAllowed Rectangle r) {
         return (r != null) ? "[x=" + r.x + ",y=" + r.y + ",w=" + r.width + ",h=" + r.height + "]" : null;
     }
 

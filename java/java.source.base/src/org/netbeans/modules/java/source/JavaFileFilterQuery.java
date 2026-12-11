@@ -20,6 +20,8 @@ package org.netbeans.modules.java.source;
 
 import java.lang.ref.Reference;
 import java.lang.ref.WeakReference;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.java.preprocessorbridge.spi.JavaFileFilterImplementation;
@@ -31,14 +33,15 @@ import org.openide.filesystems.FileObject;
  */
 public final class JavaFileFilterQuery {    
     
-    private static JavaFileFilterImplementation unitTestFilter;
+    @NullAllowed private static JavaFileFilterImplementation unitTestFilter;
 
-    private static Reference<FileObject> key;
-    private static Reference<JavaFileFilterImplementation> value;
+    @NullAllowed private static Reference<FileObject> key;
+    @NullAllowed private static Reference<JavaFileFilterImplementation> value;
         
     private JavaFileFilterQuery() {
     }
     
+    @CheckForNull
     public static JavaFileFilterImplementation getFilter (FileObject fo) {
         assert fo != null;
         if (unitTestFilter != null) {

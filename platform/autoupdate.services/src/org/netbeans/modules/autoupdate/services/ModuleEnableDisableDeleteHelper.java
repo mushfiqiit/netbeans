@@ -32,6 +32,8 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.modules.autoupdate.updateprovider.InstalledModuleProvider;
 import org.netbeans.updater.ModuleDeactivator;
@@ -68,7 +70,7 @@ public final class ModuleEnableDisableDeleteHelper  {
     
     private static final Logger err = Logger.getLogger (ModuleEnableDisableDeleteHelper.class.getName ()); // NOI18N
     
-    private Set<File> storageFilesForDelete = null;
+    @NullAllowed private Set<File> storageFilesForDelete = null;
     
     public static ModuleEnableDisableDeleteHelper getInstance() {
         return INSTANCE;
@@ -356,6 +358,7 @@ public final class ModuleEnableDisableDeleteHelper  {
         err.log(Level.FINE, "File " + updateTracking + " is deleted.");
     }
     
+    @CheckForNull
     private Node getModuleConfiguration (File moduleUpdateTracking) {
         Document document = null;
         InputStream is;
@@ -404,6 +407,7 @@ public final class ModuleEnableDisableDeleteHelper  {
         return getModuleElement (document.getDocumentElement ());
     }
     
+    @CheckForNull
     private Node getModuleElement (Element element) {
         Node lastElement = null;
         assert ELEMENT_MODULE.equals (element.getTagName ()) : "The root element is: " + ELEMENT_MODULE + " but was: " + element.getTagName ();
@@ -417,6 +421,7 @@ public final class ModuleEnableDisableDeleteHelper  {
         return lastElement;
     }
     
+    @CheckForNull
     private Node getModuleLastVersion (Node version) {
         Node attrLast = version.getAttributes ().getNamedItem (ATTR_LAST);
         assert attrLast != null : "ELEMENT_VERSION must contain ATTR_LAST attribute.";
@@ -427,7 +432,7 @@ public final class ModuleEnableDisableDeleteHelper  {
         }
     }
     
-    private Set<String> readModuleFiles (Node version) {
+    private Set<String> readModuleFiles (@NullAllowed Node version) {
         if (version == null) {
             return Collections.emptySet();
         }

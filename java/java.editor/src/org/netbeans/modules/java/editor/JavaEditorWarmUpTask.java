@@ -33,6 +33,7 @@ import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.api.java.lexer.JavaTokenId;
 import org.netbeans.api.lexer.TokenHierarchy;
@@ -116,13 +117,13 @@ public class JavaEditorWarmUpTask implements Runnable {
     private int status = STATUS_INIT;
 
     private JEditorPane pane;
-    private JFrame frame;
-    private Document emptyDoc;
-    private Document longDoc;
+    @NullAllowed private JFrame frame;
+    @NullAllowed private Document emptyDoc;
+    @NullAllowed private Document longDoc;
     private Document lexerDoc;
-    private Graphics bGraphics;
+    @NullAllowed private Graphics bGraphics;
     
-    private BaseKit javaKit;
+    @NullAllowed private BaseKit javaKit;
 
     private long startTime;
     

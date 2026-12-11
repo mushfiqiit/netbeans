@@ -31,6 +31,7 @@ import javax.lang.model.element.Element;
 import javax.lang.model.element.ElementKind;
 import javax.lang.model.type.TypeMirror;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.ElementUtilities;
@@ -96,6 +97,7 @@ public class JavaStructureProvider implements StructureProvider {
         }
     };
     
+    @CheckForNull
     private static StructureElement element2StructureElement(CompilationInfo info, Element el) {
         return ElementHeaders.toStructureElement(info, el, ALL_ACCEPTOR);
     }

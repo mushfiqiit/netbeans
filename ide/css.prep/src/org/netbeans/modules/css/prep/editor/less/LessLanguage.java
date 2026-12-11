@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.css.prep.editor.less;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.prep.editor.CPLexer;
 import org.netbeans.modules.css.prep.editor.CPTokenId;
 import java.util.Collection;
@@ -40,7 +41,7 @@ import org.netbeans.spi.lexer.LexerRestartInfo;
  */
 public class LessLanguage extends LanguageHierarchy<CPTokenId> {
 
-    private static Language<CPTokenId> INSTANCE;
+    @NullAllowed private static Language<CPTokenId> INSTANCE;
     
     @MimeRegistration(mimeType = "text/less", service = Language.class)
     public static Language<CPTokenId> getLanguageInstance() {

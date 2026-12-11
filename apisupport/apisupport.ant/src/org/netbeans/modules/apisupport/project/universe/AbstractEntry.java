@@ -38,6 +38,8 @@ import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.ApisupportAntUtils;
 import org.netbeans.modules.apisupport.project.api.ManifestManager;
 import org.netbeans.modules.apisupport.project.api.Util;
@@ -46,8 +48,8 @@ import org.openide.ErrorManager;
 
 abstract class AbstractEntry implements ModuleEntry {
     
-    private String localizedName;
-    private Set<String> publicClassNames;
+    @NullAllowed private String localizedName;
+    @NullAllowed private Set<String> publicClassNames;
     
     protected abstract LocalizedBundleInfo getBundleInfo();
     
@@ -165,7 +167,7 @@ abstract class AbstractEntry implements ModuleEntry {
      * Just a convenient methods. <code>null</code> may be passed as a
      * <cdoe>friends</code>.
      */
-    protected static boolean isDeclaredAsFriend(String[] friends, String cnb) {
+    protected static boolean isDeclaredAsFriend(@NullAllowed String[] friends, String cnb) {
         return friends == null ? true : Arrays.binarySearch(friends, cnb) >= 0;
     }
 
@@ -230,7 +232,8 @@ abstract class AbstractEntry implements ModuleEntry {
         }
     }
 
-    public URL getJavadoc(final NbPlatform platform) {
+    @CheckForNull
+    public URL getJavadoc(@NullAllowed final NbPlatform platform) {
         if (platform == null)
             return null;
         String cnbdashes = getCodeNameBase().replace('.', '-');

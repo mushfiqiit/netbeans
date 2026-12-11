@@ -122,7 +122,7 @@ public class RefactoringVisitor extends ErrorAwareTreePathScanner<Tree, Element>
      * @param oldTree 
      * @param newTree 
      */
-    protected void rewrite(Tree oldTree, Tree newTree) {
+    protected void rewrite(@NullAllowed Tree oldTree, Tree newTree) {
         workingCopy.rewrite(oldTree, newTree);
         TreePath current = getCurrentPath();
         if (current.getLeaf() == oldTree) {
@@ -174,7 +174,7 @@ public class RefactoringVisitor extends ErrorAwareTreePathScanner<Tree, Element>
     }
 
     @Override
-    public Tree scan(Tree tree, Element p) {
+    public Tree scan(Tree tree, @NullAllowed Element p) {
         final TreePath currentPath = getCurrentPath();
         if(docScanner != null && tree != null && currentPath != null) {
             switch(tree.getKind()) {
@@ -464,7 +464,7 @@ public class RefactoringVisitor extends ErrorAwareTreePathScanner<Tree, Element>
         return docScanner.visitOther(node, p, null);
     }
 
-    private void scanJavadoc(TreePath path, Element p) {
+    private void scanJavadoc(TreePath path, @NullAllowed Element p) {
         DocCommentTree docCommentTree = workingCopy.getDocTrees().getDocCommentTree(path);
         if(docCommentTree != null) {
             DocTreePath docTreePath = new DocTreePath(path, docCommentTree);

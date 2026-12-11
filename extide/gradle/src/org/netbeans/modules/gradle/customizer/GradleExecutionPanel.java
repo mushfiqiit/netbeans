@@ -32,6 +32,7 @@ import javax.swing.ListCellRenderer;
 import javax.swing.UIManager;
 import javax.swing.event.ChangeListener;
 import javax.swing.plaf.UIResource;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.modules.gradle.ProjectTrust;
@@ -125,7 +126,7 @@ public class GradleExecutionPanel extends javax.swing.JPanel {
         setupCheckBox(cbIncludeOpenProjects, RunUtils.PROP_INCLUDE_OPEN_PROJECTS, false);
     }
 
-    private void selectRuntime(JavaRuntime selected) {
+    private void selectRuntime(@NullAllowed JavaRuntime selected) {
         ComboBoxModel<JavaRuntime> model = cbRuntime.getModel();
         if (selected == null || selected.isBroken()) {
             model.setSelectedItem(selected);

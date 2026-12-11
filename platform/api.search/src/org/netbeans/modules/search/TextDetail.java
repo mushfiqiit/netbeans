@@ -37,6 +37,8 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.text.Caret;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.search.SearchHistory;
 import org.netbeans.api.search.SearchPattern;
 import org.netbeans.modules.search.ui.HideResultAction;
@@ -95,9 +97,9 @@ public final class TextDetail implements Selectable {
     /** Length of search result which to mark. */
     private int markLength;
     /** Line. */
-    private Line lineObj;
+    @NullAllowed private Line lineObj;
     /** Neighboring lines */
-    private List<SurroundingLine> surroundingLines = null;
+    @NullAllowed private List<SurroundingLine> surroundingLines = null;
     /** SearchPattern used to create the hit of this DetailNode */
     private SearchPattern searchPattern;
     /** Start offset of the matched text in the file */
@@ -105,7 +107,7 @@ public final class TextDetail implements Selectable {
     /** End offset of the matched text in the file */
     private int endOffset;
     /** Whole matched text */
-    private String matchedText;
+    @NullAllowed private String matchedText;
     /** Selected flag */
     private boolean selected = true;
     /** Line number indent */
@@ -117,7 +119,7 @@ public final class TextDetail implements Selectable {
     /** Constructor using data object. 
      * @param pattern  SearchPattern used to create the hit of this DetailNode 
      */
-    public TextDetail(DataObject dobj, SearchPattern pattern) {
+    public TextDetail(@NullAllowed DataObject dobj, SearchPattern pattern) {
         this.dobj = dobj;
         this.searchPattern = pattern;
     }
@@ -312,6 +314,7 @@ public final class TextDetail implements Selectable {
     }
 
     /** Gets the matched text. */
+    @CheckForNull
     public String getMatchedText() {
         return matchedText;
     }
@@ -454,8 +457,8 @@ public final class TextDetail implements Selectable {
         /** Detail to represent. */
         private TextDetail txtDetail;
         /** Cached toString value. */
-        private String name;
-        private String htmlDisplayName;
+        @NullAllowed private String name;
+        @NullAllowed private String htmlDisplayName;
         private final MatchingObject mo;
         
         /**
@@ -498,6 +501,7 @@ public final class TextDetail implements Selectable {
             }
         }
 
+        @CheckForNull
         @Override
         public String getShortDescription() {
             if (txtDetail.surroundingLines == null

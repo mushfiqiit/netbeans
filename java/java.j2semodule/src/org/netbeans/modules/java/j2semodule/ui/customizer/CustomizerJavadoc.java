@@ -21,6 +21,7 @@ package org.netbeans.modules.java.j2semodule.ui.customizer;
 
 import javax.swing.JComponent;
 import javax.swing.JPanel;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.HelpCtx;
 
 /** Customizer for general project attributes.
@@ -29,7 +30,7 @@ import org.openide.util.HelpCtx;
  */
 public class CustomizerJavadoc extends JPanel implements HelpCtx.Provider {
 
-    private J2SEModularProjectProperties j2seProperties = null;
+    @NullAllowed private J2SEModularProjectProperties j2seProperties = null;
 
     public CustomizerJavadoc( J2SEModularProjectProperties uiProperties ) {
 

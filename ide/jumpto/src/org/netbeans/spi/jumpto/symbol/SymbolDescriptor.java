@@ -22,6 +22,7 @@ package org.netbeans.spi.jumpto.symbol;
 import javax.swing.Icon;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.jumpto.support.Descriptor;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileUtil;
@@ -35,7 +36,7 @@ import org.openide.util.Parameters;
 public abstract class SymbolDescriptor extends Descriptor {
 
     private String matchedSymbolName;
-    private SymbolProvider provider;
+    @NullAllowed private SymbolProvider provider;
 
     /**
      * Return an icon that should be shown for this symbol descriptor. The icon
@@ -44,6 +45,7 @@ public abstract class SymbolDescriptor extends Descriptor {
      *
      * @return An Icon to be shown on the left hand side with the type entry
      */
+    @CheckForNull
     public abstract Icon getIcon();
 
     /**
@@ -65,6 +67,7 @@ public abstract class SymbolDescriptor extends Descriptor {
      * @return The display name of the project owning the file containing the
      * symbol declaration.
      */
+    @CheckForNull
     public abstract String getProjectName();
 
     /**
@@ -76,6 +79,7 @@ public abstract class SymbolDescriptor extends Descriptor {
      * @return A project icon corresponding to the project owning the file containing the
      * symbol declaration.
      */
+    @CheckForNull
     public abstract Icon getProjectIcon();
 
     /**
@@ -86,6 +90,7 @@ public abstract class SymbolDescriptor extends Descriptor {
      *
      * @return The file object where the declared symbol
      */
+    @CheckForNull
     public abstract FileObject getFileObject();
 
     /**

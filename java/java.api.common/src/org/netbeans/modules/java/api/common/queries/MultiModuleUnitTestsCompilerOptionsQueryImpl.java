@@ -40,6 +40,7 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.queries.SourceLevelQuery;
 import org.netbeans.api.project.Project;
@@ -106,7 +107,7 @@ final class MultiModuleUnitTestsCompilerOptionsQueryImpl implements CompilerOpti
         private final SourceLevelQuery.Result slRes;
         private final ChangeSupport listeners;
         //@GuardedBy("this")
-        private List<String> cache;
+        @NullAllowed private List<String> cache;
         private final Collection</*@GuardedBy("this")*/Pair<ClassPath,PropertyChangeListener>> currentCps;
         private final Set</*@GuardedBy("this")*/File> currentModuleInfos;
 

@@ -22,6 +22,8 @@ import java.awt.Component;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.DefaultListCellRenderer;
 import javax.swing.JList;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript.cdnjs.Library;
 
 /**
@@ -39,7 +41,7 @@ public class EditPanel extends javax.swing.JPanel {
      * @param library library to edit.
      * @param installedVersion installed (or the last selected) version of the library.
      */
-    public EditPanel(Library library, Library.Version installedVersion) {
+    public EditPanel(@NullAllowed Library library, Library.Version installedVersion) {
         initComponents();
         this.installedVersion = installedVersion;
         Library.Version[] versions;
@@ -86,6 +88,7 @@ public class EditPanel extends javax.swing.JPanel {
      * @return version of the library whose files reflect the selection made
      * by the user.
      */
+    @CheckForNull
     Library.Version getSelection() {
         return fileSelectionPanel.getSelection();
     }

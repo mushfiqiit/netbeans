@@ -19,6 +19,7 @@
 package org.netbeans.modules.gsf.codecoverage.api;
 
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gsf.codecoverage.CoverageAction;
 
 /**
@@ -50,7 +51,7 @@ public class CoverageActionFactory {
      *   provided by your module.
      * @return An action suitable for inclusion in a project context menu
      */
-    public static Action createCollectorAction(Action configureAction, Action[] extraActions) {
+    public static Action createCollectorAction(@NullAllowed Action configureAction, Action[] extraActions) {
         //return CoverageAction.get(CoverageAction.class);
         return new CoverageAction(configureAction, extraActions);
     }

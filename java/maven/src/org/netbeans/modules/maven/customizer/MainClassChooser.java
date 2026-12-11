@@ -35,6 +35,8 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.java.source.SourceUtils;
 import org.openide.awt.Mnemonics;
@@ -50,16 +52,16 @@ import org.openide.util.NbBundle.Messages;
  */
 public class MainClassChooser extends JPanel {
 
-    private ChangeListener changeListener;
-    private String dialogSubtitle = null;
-    private Collection<ElementHandle<TypeElement>> possibleMainClasses;
+    @NullAllowed private ChangeListener changeListener;
+    @NullAllowed private String dialogSubtitle = null;
+    @NullAllowed private Collection<ElementHandle<TypeElement>> possibleMainClasses;
             
     /** Creates new form MainClassChooser */
     public MainClassChooser (FileObject[] sourcesRoots) {
         this (sourcesRoots, null);
     }
 
-    public MainClassChooser (FileObject[] sourcesRoots, String subtitle) {
+    public MainClassChooser (FileObject[] sourcesRoots, @NullAllowed String subtitle) {
         dialogSubtitle = subtitle;
         initComponents();
         jMainClassList.setCellRenderer(new MainClassRenderer());
@@ -147,6 +149,7 @@ public class MainClassChooser extends JPanel {
      *
      * @return name of class or null if no class with the main method is selected
      */    
+    @CheckForNull
     public String getSelectedMainClass () {
         if (isValidMainClassName (jMainClassList.getSelectedValue ())) {
             return ((ElementHandle)jMainClassList.getSelectedValue()).getQualifiedName();

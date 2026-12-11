@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.xml.text.completion;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.w3c.dom.*;
 
 import org.netbeans.modules.xml.api.model.*;
@@ -87,7 +88,7 @@ class DefaultContext implements HintContext, Attr, Element {
      * @param node DOM node, must not be <code>null</code>
      * @param preText hint known prefix
      */
-    public void init(Node node, String preText) {
+    public void init(@NullAllowed Node node, String preText) {
         peer = node;
         text = preText;
         virtual = false;

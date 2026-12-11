@@ -34,6 +34,7 @@ import javax.swing.JToggleButton;
 import javax.swing.JToolBar;
 import javax.swing.UIManager;
 import javax.swing.border.Border;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.visual.api.RuleEditorController;
 import org.netbeans.modules.css.visual.spi.CssStylesPanelProvider;
 import org.openide.filesystems.FileObject;
@@ -65,8 +66,8 @@ public class CssStylesPanel extends javax.swing.JPanel {
 
     private final JToolBar toolBar;
 
-    private CssStylesPanelProvider active;
-    private JComponent activePanel;
+    @NullAllowed private CssStylesPanelProvider active;
+    @NullAllowed private JComponent activePanel;
 
     /**
      * Remember last selected tab per mimetype.
@@ -138,7 +139,7 @@ public class CssStylesPanel extends javax.swing.JPanel {
         splitPane.setResizeWeight(0.66);
     }
 
-    private Border buttonBorder = null;
+    @NullAllowed private Border buttonBorder = null;
 
     private Border getButtonBorder() {
         if (buttonBorder == null) {
@@ -177,7 +178,7 @@ public class CssStylesPanel extends javax.swing.JPanel {
         return tcLookup;
     }
 
-    private Collection<CssStylesPanelProvider> getActiveProviders(FileObject file) {
+    private Collection<CssStylesPanelProvider> getActiveProviders(@NullAllowed FileObject file) {
         Collection<CssStylesPanelProvider> active = new ArrayList<CssStylesPanelProvider>();
         for (CssStylesPanelProvider provider : providers) {
             if (provider.providesContentFor(file)) {
@@ -201,7 +202,7 @@ public class CssStylesPanel extends javax.swing.JPanel {
         }
     }
 
-    private void updateToolbar(final FileObject file) {
+    private void updateToolbar(@NullAllowed final FileObject file) {
         RP.post(new Runnable() {
 
             @Override
@@ -221,7 +222,7 @@ public class CssStylesPanel extends javax.swing.JPanel {
         });
     }
 
-    private void updateToolbar(FileObject file, Collection<CssStylesPanelProvider> activeProviders) {
+    private void updateToolbar(@NullAllowed FileObject file, Collection<CssStylesPanelProvider> activeProviders) {
 
         toolBar.removeAll();
         if (activeProviders.size() <= 1) {
@@ -288,7 +289,7 @@ public class CssStylesPanel extends javax.swing.JPanel {
         repaint();
     }
 
-    public void setContext(FileObject file) {
+    public void setContext(@NullAllowed FileObject file) {
         InstanceContent ic = new InstanceContent();
         if (file != null) {
             ic.add(file);
@@ -375,7 +376,7 @@ public class CssStylesPanel extends javax.swing.JPanel {
     private static class ProxyCssStylesPanelProvider implements CssStylesPanelProvider {
 
         private final CssStylesPanelProvider delegate;
-        private JComponent content;
+        @NullAllowed private JComponent content;
 
         public ProxyCssStylesPanelProvider(CssStylesPanelProvider delegate) {
             this.delegate = delegate;
@@ -415,7 +416,7 @@ public class CssStylesPanel extends javax.swing.JPanel {
         }
 
         @Override
-        public boolean providesContentFor(FileObject file) {
+        public boolean providesContentFor(@NullAllowed FileObject file) {
             return delegate.providesContentFor(file);
         }
     }

@@ -20,6 +20,7 @@ package org.netbeans.modules.php.atoum.preferences;
 
 import java.io.File;
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.api.util.StringUtils;
 import org.netbeans.modules.php.atoum.AtoumTestingProvider;
@@ -50,6 +51,7 @@ public final class AtoumPreferences {
         getPreferences(phpModule).putBoolean(BOOTSTRAP_ENABLED, bootstrapEnabled);
     }
 
+    @CheckForNull
     public static String getBootstrapPath(PhpModule phpModule) {
         return resolvePath(phpModule, getPreferences(phpModule).get(BOOTSTRAP_PATH, null));
     }
@@ -66,6 +68,7 @@ public final class AtoumPreferences {
         getPreferences(phpModule).putBoolean(CONFIGURATION_ENABLED, configurationEnabled);
     }
 
+    @CheckForNull
     public static String getConfigurationPath(PhpModule phpModule) {
         return resolvePath(phpModule, getPreferences(phpModule).get(CONFIGURATION_PATH, null));
     }
@@ -82,6 +85,7 @@ public final class AtoumPreferences {
         getPreferences(phpModule).putBoolean(ATOUM_ENABLED, atoumEnabled);
     }
 
+    @CheckForNull
     public static String getAtoumPath(PhpModule phpModule) {
         return resolvePath(phpModule, getPreferences(phpModule).get(ATOUM_PATH, null));
     }
@@ -107,6 +111,7 @@ public final class AtoumPreferences {
         return path;
     }
 
+    @CheckForNull
     private static String resolvePath(PhpModule phpModule, String filePath) {
         if (!StringUtils.hasText(filePath)) {
             return null;

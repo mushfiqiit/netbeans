@@ -20,6 +20,7 @@ package org.netbeans.modules.hudson.ui.actions;
 
 import java.awt.event.ActionEvent;
 import javax.swing.AbstractAction;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.hudson.api.HudsonJobBuild;
 import org.netbeans.modules.hudson.api.HudsonMavenModuleBuild;
 import org.netbeans.modules.hudson.ui.impl.HudsonConsoleDisplayer;
@@ -31,11 +32,11 @@ import org.openide.util.NbBundle.Messages;
 public class ShowBuildConsole extends AbstractAction {
 
     private final HudsonJobBuild build;
-    private final HudsonMavenModuleBuild moduleBuild;
+    @NullAllowed private final HudsonMavenModuleBuild moduleBuild;
 
     @Messages("ShowBuildConsole.label=Show Console")
     private ShowBuildConsole(HudsonJobBuild build,
-            HudsonMavenModuleBuild moduleBuild) {
+            @NullAllowed HudsonMavenModuleBuild moduleBuild) {
         this.build = build;
         this.moduleBuild = moduleBuild;
         putValue(NAME, Bundle.ShowBuildConsole_label());

@@ -19,6 +19,10 @@
 
 package org.netbeans.modules.java.editor.fold;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * Describes an occurrence of a resource bundle key reference.
  * @author sdedic
@@ -32,9 +36,9 @@ public final class ResourceStringFoldInfo {
     /**
      * The bundle key
      */
-    private final String  key;
+    @NullAllowed private final String  key;
 
-    public ResourceStringFoldInfo(String resourceName, String key) {
+    public ResourceStringFoldInfo(String resourceName, @NullAllowed String key) {
         this.resourceName = resourceName;
         this.key = key;
     }
@@ -43,6 +47,7 @@ public final class ResourceStringFoldInfo {
         return resourceName;
     }
 
+    @CheckForNull
     public String getKey() {
         return key;
     }

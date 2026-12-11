@@ -32,6 +32,8 @@ import java.util.Map;
 import java.util.Set;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ui.OpenProjects;
 import org.netbeans.modules.project.uiapi.BuildExecutionSupportImplementation;
@@ -52,7 +54,7 @@ public class BuildExecutionSupportImpl implements BuildExecutionSupportImplement
 
     private final List<IndentityHashCodeWrapper> runningItems = new ArrayList<IndentityHashCodeWrapper>();
     
-    private BuildExecutionSupport.Item lastFinishedItem;
+    @NullAllowed private BuildExecutionSupport.Item lastFinishedItem;
     
     //constant for keeping the history list small.
     private static final int HISTORY_MAX = 7;
@@ -92,7 +94,7 @@ public class BuildExecutionSupportImpl implements BuildExecutionSupportImplement
     }
 
     @Override
-    public void registerFinishedItem(Item item) {
+    public void registerFinishedItem(@NullAllowed Item item) {
         synchronized (runningItems) {
             lastFinishedItem = item;
             runningItems.remove(new IndentityHashCodeWrapper(item));
@@ -118,7 +120,7 @@ public class BuildExecutionSupportImpl implements BuildExecutionSupportImplement
     }
 
     @Override
-    public void registerRunningItem(Item item) {
+    public void registerRunningItem(@NullAllowed Item item) {
         synchronized (runningItems) {
             final IndentityHashCodeWrapper indentityHashCodeWrapper = new IndentityHashCodeWrapper(item);
             if (!runningItems.contains(indentityHashCodeWrapper)) {
@@ -142,6 +144,7 @@ public class BuildExecutionSupportImpl implements BuildExecutionSupportImplement
         }
     }
 
+    @CheckForNull
     @Override
     public BuildExecutionSupport.Item getLastItem() {
         synchronized (runningItems) {
@@ -188,9 +191,9 @@ public class BuildExecutionSupportImpl implements BuildExecutionSupportImplement
     }
 
     private static class IndentityHashCodeWrapper {
-        final BuildExecutionSupport.Item item;
+        @NullAllowed final BuildExecutionSupport.Item item;
 
-        public IndentityHashCodeWrapper(Item item) {
+        public IndentityHashCodeWrapper(@NullAllowed Item item) {
             this.item = item;
         }
 

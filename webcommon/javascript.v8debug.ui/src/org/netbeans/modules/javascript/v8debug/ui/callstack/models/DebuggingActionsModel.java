@@ -24,6 +24,7 @@ import java.awt.datatransfer.Clipboard;
 import java.awt.datatransfer.StringSelection;
 import java.awt.datatransfer.Transferable;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.v8debug.V8Script;
 import org.netbeans.modules.javascript.v8debug.ui.EditorUtils;
 import org.netbeans.modules.javascript.v8debug.V8Debugger;
@@ -57,7 +58,7 @@ public class DebuggingActionsModel implements NodeActionsProvider {
     
     private final V8Debugger dbg;
     
-    private Action GO_TO_SOURCE;
+    @NullAllowed private Action GO_TO_SOURCE;
     private Action MAKE_CURRENT_ACTION = Models.createAction (
         Bundle.CTL_DebuggingActionsModel_MakeCurrent_Label(),
         new Models.ActionPerformer() {

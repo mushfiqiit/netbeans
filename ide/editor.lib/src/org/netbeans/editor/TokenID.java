@@ -19,6 +19,8 @@
 
 package org.netbeans.editor;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 /**
 * Token-id is a unique identifier of a particular token.
 * It's not a classical token, because it doesn't contain the image of the token.
@@ -38,6 +40,7 @@ public interface TokenID extends TokenCategory {
 
     /** Get the optional category of the token.
     */
+    @CheckForNull
     public TokenCategory getCategory();
 
 }

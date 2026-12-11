@@ -22,6 +22,7 @@ package org.netbeans.modules.lsp.client.debugger.breakpoints;
 import java.net.MalformedURLException;
 import java.net.URL;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.Properties;
 import org.netbeans.spi.debugger.DebuggerServiceRegistration;
@@ -38,6 +39,7 @@ public final class BreakpointsReader implements Properties.Reader {
         };
     }
 
+    @CheckForNull
     @Override
     public Object read (String typeID, Properties properties) {
         if (!(typeID.equals (DAPLineBreakpoint.class.getName ())))

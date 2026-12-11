@@ -26,6 +26,7 @@ import java.io.InputStreamReader;
 import java.io.Reader;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.extexecution.base.input.InputProcessor;
 import org.netbeans.api.extexecution.base.input.InputReader;
 import org.netbeans.api.extexecution.base.input.InputReaders;
@@ -45,9 +46,9 @@ public class FileInputReader implements InputReader {
 
     private final char[] buffer = new char[BUFFER_SIZE];
 
-    private InputReaders.FileInput currentFile;
+    @NullAllowed private InputReaders.FileInput currentFile;
 
-    private Reader reader;
+    @NullAllowed private Reader reader;
 
     private long fileLength;
 

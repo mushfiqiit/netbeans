@@ -35,6 +35,8 @@ import javax.lang.model.element.TypeElement;
 import javax.swing.KeyStroke;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.actions.Openable;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.fileinfo.NonRecursiveFolder;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.source.*;
@@ -73,11 +75,11 @@ public class RenameRefactoringUI implements RefactoringUI, RefactoringUIBypass, 
     private final String oldName;
     private RenamePanel panel;
     private boolean fromListener = false;
-    private TreePathHandle handle;
-    private DocTreePathHandle docHandle;
-    private ElementKind kind;
-    private ElementHandle elementHandle;
-    private FileObject byPassFolder;
+    @NullAllowed private TreePathHandle handle;
+    @NullAllowed private DocTreePathHandle docHandle;
+    @NullAllowed private ElementKind kind;
+    @NullAllowed private ElementHandle elementHandle;
+    @NullAllowed private FileObject byPassFolder;
     private boolean byPassPakageRename;
     private boolean pkgRename = true;
     
@@ -103,7 +105,7 @@ public class RenameRefactoringUI implements RefactoringUI, RefactoringUIBypass, 
         }
     }
     
-    private RenameRefactoringUI(FileObject file, TreePathHandle handle, CompilationInfo info) {
+    private RenameRefactoringUI(FileObject file, @NullAllowed TreePathHandle handle, CompilationInfo info) {
         if (handle!=null) {
             this.handle = handle;
             this.refactoring = new RenameRefactoring(Lookups.fixed(file, handle));
@@ -130,7 +132,7 @@ public class RenameRefactoringUI implements RefactoringUI, RefactoringUIBypass, 
     }
     
     
-    private RenameRefactoringUI(FileObject fileObject, String newName, TreePathHandle handle, CompilationInfo info) {
+    private RenameRefactoringUI(FileObject fileObject, String newName, @NullAllowed TreePathHandle handle, CompilationInfo info) {
         if (handle!=null) {
             this.refactoring = new RenameRefactoring(Lookups.fixed(fileObject, handle));
             Element element = handle.resolveElement(info);
@@ -147,7 +149,7 @@ public class RenameRefactoringUI implements RefactoringUI, RefactoringUIBypass, 
         this.fromListener = true;
     }
     
-    public RenameRefactoringUI(RenameRefactoring refactoring, String oldName, String newName, TreePathHandle handle, DocTreePathHandle docHandle) {
+    public RenameRefactoringUI(RenameRefactoring refactoring, String oldName, String newName, @NullAllowed TreePathHandle handle, @NullAllowed DocTreePathHandle docHandle) {
         this.refactoring = refactoring;
         this.oldName = oldName;
         this.newName = newName;
@@ -201,6 +203,7 @@ public class RenameRefactoringUI implements RefactoringUI, RefactoringUIBypass, 
         return NbBundle.getMessage(RenameRefactoringUI.class, key);
     }
 
+    @CheckForNull
     @Override
     public org.netbeans.modules.refactoring.api.Problem setParameters() {
         newName = panel.getNameValue();
@@ -222,6 +225,7 @@ public class RenameRefactoringUI implements RefactoringUI, RefactoringUIBypass, 
         return refactoring.checkParameters();
     }
     
+    @CheckForNull
     @Override
     public org.netbeans.modules.refactoring.api.Problem checkParameters() {
         if (!panel.isUpdateReferences()) {
@@ -392,6 +396,7 @@ public class RenameRefactoringUI implements RefactoringUI, RefactoringUIBypass, 
 
     public static JavaRefactoringUIFactory factory(final Lookup lookup) {
         return new JavaRefactoringUIFactory() {
+            @CheckForNull
             @Override
             public RefactoringUI create(CompilationInfo info, TreePathHandle[] handles, FileObject[] files, NonRecursiveFolder[] packages) {
                 final String n = RefactoringActionsProvider.getName(lookup);

@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.maven.spi.actions;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.util.Lookup;
 
 /**
@@ -27,6 +28,7 @@ import org.openide.util.Lookup;
  */
 public interface ActionConvertor {
 
+    @CheckForNull
     String convert(String action, Lookup lookup);
 
 }

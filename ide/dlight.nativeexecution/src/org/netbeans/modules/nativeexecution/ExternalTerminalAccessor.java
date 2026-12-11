@@ -19,6 +19,7 @@
 package org.netbeans.modules.nativeexecution;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 import org.netbeans.modules.nativeexecution.api.util.ExternalTerminal;
 import org.netbeans.modules.nativeexecution.support.TerminalProfile;
@@ -53,6 +54,7 @@ public abstract class ExternalTerminalAccessor {
         return DEFAULT;
     }
 
+    @CheckForNull
     public abstract String getExecutable(final ExternalTerminal terminal,
             final ExecutionEnvironment execEnv);
 
@@ -63,5 +65,6 @@ public abstract class ExternalTerminalAccessor {
     public abstract List<String> wrapCommand(final ExecutionEnvironment execEnv,
             final ExternalTerminal terminal, List<String> args);
 
+    @CheckForNull
     public abstract String getTitle(final ExternalTerminal terminal);
 }

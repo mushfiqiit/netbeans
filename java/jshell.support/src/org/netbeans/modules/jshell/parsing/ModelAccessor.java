@@ -20,6 +20,7 @@ package org.netbeans.modules.jshell.parsing;
 
 import java.util.List;
 import java.util.function.Supplier;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocument;
 import org.netbeans.lib.nbjshell.SnippetWrapping;
 import org.netbeans.modules.jshell.model.ConsoleContents;
@@ -74,7 +75,7 @@ public abstract class ModelAccessor {
     
     public abstract ConsoleContents copyModel(ShellSession session, ConsoleModel m, Snapshot snapshot);
     
-    public abstract SnippetHandle createHandle(SnippetRegistry r, ConsoleSection s, Rng[] fragments, SnippetWrapping wrap, boolean transientSnippet);
+    public abstract SnippetHandle createHandle(SnippetRegistry r, @NullAllowed ConsoleSection s, Rng[] fragments, SnippetWrapping wrap, boolean transientSnippet);
     
     public abstract void setFile(SnippetHandle h, FileObject f);
     

@@ -23,6 +23,8 @@ import java.util.Objects;
 import java.util.function.Supplier;
 import java.util.logging.Level;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Lookup;
 
 /**
@@ -46,7 +48,7 @@ final class StatefulAction<T> extends ContextAction<T> {
     private boolean first = true;
     
     public StatefulAction(Supplier<Performer<T>> performerSupplier, ContextSelection selectMode, Lookup actionContext, Class type, boolean surviveFocusChange,
-            StatefulMonitor enableMonitor, StatefulMonitor valueMonitor) {
+            @NullAllowed StatefulMonitor enableMonitor, StatefulMonitor valueMonitor) {
         super(performerSupplier, selectMode, actionContext, type, surviveFocusChange, enableMonitor);
         this.checkValueMonitor = valueMonitor;
     }
@@ -110,6 +112,7 @@ final class StatefulAction<T> extends ContextAction<T> {
         return true;
     }
 
+    @CheckForNull
     @Override
     public Object getValue(String key) {
         if (SELECTED_KEY.equals(key)) {

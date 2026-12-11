@@ -23,6 +23,7 @@ import java.awt.Dialog;
 import java.util.List;
 import java.util.Map;
 import java.util.MissingResourceException;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javafx2.project.JFXProjectConfigurations;
 import org.netbeans.modules.javafx2.project.JFXProjectProperties;
 import org.openide.DialogDescriptor;
@@ -35,7 +36,7 @@ import org.openide.util.NbBundle;
  */
 public class JFXPackagingPanel extends javax.swing.JPanel {
 
-    private static JFXProjectProperties jfxProps = null;
+    @NullAllowed private static JFXProjectProperties jfxProps = null;
     private final JFXProjectProperties.JFXConfigs configs;
     private static final String appManifestEntriesColumnNames[] = new String[] {
             NbBundle.getMessage(JFXRunPanel.class, "JFXPackagingPanel.customManifestEntries.name"), // NOI18N

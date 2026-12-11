@@ -21,6 +21,7 @@ package org.netbeans.modules.javascript2.model.api;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.Documentation;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.javascript2.types.api.Identifier;
@@ -78,6 +79,7 @@ public interface JsObject extends JsElement {
      */
     public boolean hasExactName();
 
+    @CheckForNull
     public Documentation getDocumentation();
     public void setDocumentation(Documentation documentation);
 

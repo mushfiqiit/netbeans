@@ -87,15 +87,15 @@ public final class ExternalExecutable {
     private final String command;
     final List<String> fullCommand = new CopyOnWriteArrayList<>();
 
-    private String executableName = null;
-    private String displayName = null;
-    private String optionsPath = null;
+    @NullAllowed private String executableName = null;
+    @NullAllowed private String displayName = null;
+    @NullAllowed private String optionsPath = null;
     private boolean redirectErrorStream = false;
-    private File workDir = null;
+    @NullAllowed private File workDir = null;
     private boolean warnUser = true;
     private List<String> additionalParameters = Collections.<String>emptyList();
     private Map<String, String> environmentVariables = Collections.<String, String>emptyMap();
-    private File fileOutput = null;
+    @NullAllowed private File fileOutput = null;
     private boolean fileOutputOnly = false;
     private boolean noInfo = false;
     private boolean noOutput = false;
@@ -422,7 +422,7 @@ public final class ExternalExecutable {
     }
 
     @CheckForNull
-    private Future<Integer> runInternal(ExecutionDescriptor executionDescriptor, ExecutionDescriptor.InputProcessorFactory2 outProcessorFactory) {
+    private Future<Integer> runInternal(ExecutionDescriptor executionDescriptor, @NullAllowed ExecutionDescriptor.InputProcessorFactory2 outProcessorFactory) {
         Parameters.notNull("executionDescriptor", executionDescriptor); // NOI18N
         final String error = ExternalExecutableValidator.validateCommand(executable, executableName);
         if (error != null) {
@@ -488,6 +488,7 @@ public final class ExternalExecutable {
         return buffer.toString();
     }
 
+    @CheckForNull
     static Integer getResult(Future<Integer> result) throws ExecutionException {
         try {
             return getResult(result, null);
@@ -498,7 +499,8 @@ public final class ExternalExecutable {
         return null;
     }
 
-    private static Integer getResult(Future<Integer> result, Long timeout) throws TimeoutException, ExecutionException {
+    @CheckForNull
+    private static Integer getResult(Future<Integer> result, @NullAllowed Long timeout) throws TimeoutException, ExecutionException {
         try {
             if (timeout != null) {
                 return result.get(timeout, TimeUnit.MILLISECONDS);
@@ -510,7 +512,7 @@ public final class ExternalExecutable {
         return null;
     }
 
-    private ExecutionDescriptor getExecutionDescriptor(ExecutionDescriptor executionDescriptor, ExecutionDescriptor.InputProcessorFactory2 outProcessorFactory) {
+    private ExecutionDescriptor getExecutionDescriptor(ExecutionDescriptor executionDescriptor, @NullAllowed ExecutionDescriptor.InputProcessorFactory2 outProcessorFactory) {
         final List<ExecutionDescriptor.InputProcessorFactory2> inputProcessors = new CopyOnWriteArrayList<>();
         // colors
         ExecutionDescriptor.InputProcessorFactory2 infoOutProcessorFactory = getInfoOutputProcessorFactory();
@@ -551,6 +553,7 @@ public final class ExternalExecutable {
         return executionDescriptor;
     }
 
+    @CheckForNull
     private ExecutionDescriptor.InputProcessorFactory2 getInfoOutputProcessorFactory() {
         if (noInfo) {
             // no info
@@ -564,6 +567,7 @@ public final class ExternalExecutable {
         };
     }
 
+    @CheckForNull
     private ExecutionDescriptor.InputProcessorFactory2 getOutputProcessorFactory() {
         if (noOutput) {
             // no output
@@ -577,6 +581,7 @@ public final class ExternalExecutable {
         };
     }
 
+    @CheckForNull
     private ExecutionDescriptor.InputProcessorFactory2 getFileOutputProcessorFactory() {
         if (fileOutput == null) {
             return null;
@@ -680,12 +685,12 @@ public final class ExternalExecutable {
 
     static final class RedirectOutputProcessor implements InputProcessor {
 
-        private final File fileOuput;
+        @NullAllowed private final File fileOuput;
 
         private OutputStream outputStream;
 
 
-        public RedirectOutputProcessor(File fileOuput) {
+        public RedirectOutputProcessor(@NullAllowed File fileOuput) {
             this.fileOuput = fileOuput;
         }
 

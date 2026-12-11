@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.maven.runjar;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 /**
  *
  * @author mkleint
@@ -60,6 +62,7 @@ public class PropertySplitter {
             this.outputQuotes = outputQuotes;
         }
 
+        @CheckForNull
         public String nextPair() {
             StringBuilder buffer = new StringBuilder();
             if (location >= line.length()) {

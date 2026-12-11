@@ -36,7 +36,9 @@ import javax.swing.text.Document;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.JSONValue;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
@@ -100,7 +102,7 @@ public class Configuration {
 
     private FileObject configFile;
     private FileObject configFileDir;
-    private JSONObject root;
+    @NullAllowed private JSONObject root;
 
     private Configuration() {
     }
@@ -166,10 +168,12 @@ public class Configuration {
         return attrs.values();
     }
 
+    @CheckForNull
     public Tag getTag(String tagName) {
         return tags.get(tagName);
     }
 
+    @CheckForNull
     public Attribute getAttribute(String name) {
         return attrs.get(name);
     }
@@ -411,7 +415,7 @@ public class Configuration {
         }
     }
 
-    private List<Tag> loadTags(JSONObject node, Tag parent) {
+    private List<Tag> loadTags(JSONObject node, @NullAllowed Tag parent) {
         List<Tag> innerTags = new ArrayList<>();
         for (Object key : node.keySet()) {
             String name = (String) key;
@@ -499,7 +503,7 @@ public class Configuration {
         return innerTags;
     }
 
-    private List<Attribute> loadAttributes(JSONObject node, Tag tag) {
+    private List<Attribute> loadAttributes(JSONObject node, @NullAllowed Tag tag) {
         List<Attribute> attributes = new ArrayList<>();
         for (Object key : node.keySet()) {
             String name = (String) key;

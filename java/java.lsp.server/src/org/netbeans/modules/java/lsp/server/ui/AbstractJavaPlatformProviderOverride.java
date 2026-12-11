@@ -24,6 +24,8 @@ import java.io.File;
 import java.io.IOException;
 import java.util.HashSet;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.java.platform.JavaPlatformManager;
 import org.netbeans.modules.java.platform.implspi.JavaPlatformProvider;
@@ -37,13 +39,13 @@ public abstract class AbstractJavaPlatformProviderOverride implements JavaPlatfo
 
     private static final JavaPlatform[] NO_PLATFORMS = new JavaPlatform[0];
     private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
-    private FileObject defaultPlatformOverride;
+    @NullAllowed private FileObject defaultPlatformOverride;
 
     public AbstractJavaPlatformProviderOverride() {
         this(null);
     }
 
-    protected AbstractJavaPlatformProviderOverride(String defaultPlatformOverride) {
+    protected AbstractJavaPlatformProviderOverride(@NullAllowed String defaultPlatformOverride) {
         this.defaultPlatformOverride = defaultPlatformOverride == null || defaultPlatformOverride.isBlank() ? null : FileUtil.toFileObject(new File(defaultPlatformOverride));
     }
 
@@ -53,6 +55,7 @@ public abstract class AbstractJavaPlatformProviderOverride implements JavaPlatfo
         return NO_PLATFORMS;
     }
 
+    @CheckForNull
     @Override
     public JavaPlatform getDefaultPlatform() {
         FileObject override;
@@ -108,7 +111,7 @@ public abstract class AbstractJavaPlatformProviderOverride implements JavaPlatfo
         pcs.removePropertyChangeListener(listener);
     }
 
-    private void dosetDefaultPlatformOverride(String defaultPlatformOverride) {
+    private void dosetDefaultPlatformOverride(@NullAllowed String defaultPlatformOverride) {
         FileObject override = defaultPlatformOverride == null || defaultPlatformOverride.isBlank() ? null : FileUtil.toFileObject(new File(defaultPlatformOverride));
 
         synchronized (this) {
@@ -118,7 +121,7 @@ public abstract class AbstractJavaPlatformProviderOverride implements JavaPlatfo
         pcs.firePropertyChange(null, null, null);
     }
 
-    public static void setDefaultPlatformOverride(String defaultPlatformOverride) {
+    public static void setDefaultPlatformOverride(@NullAllowed String defaultPlatformOverride) {
         for (JavaPlatformProvider p : Lookup.getDefault().lookupAll(JavaPlatformProvider.class)) {
             if (p instanceof AbstractJavaPlatformProviderOverride) {
                 ((AbstractJavaPlatformProviderOverride) p).dosetDefaultPlatformOverride(defaultPlatformOverride);

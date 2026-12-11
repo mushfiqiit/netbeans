@@ -34,6 +34,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Properties;
 import java.util.logging.Level;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.nativeexecution.ConnectionManagerAccessor;
 import org.netbeans.modules.nativeexecution.JschSupport;
 import org.netbeans.modules.nativeexecution.JschSupport.ChannelStreams;
@@ -73,6 +74,7 @@ public class UnixHostInfoProvider implements HostInfoProvider {
         }
     }
 
+    @CheckForNull
     @Override
     public HostInfo getHostInfo(ExecutionEnvironment execEnv) throws IOException, InterruptedException {
         if (hostinfoScript == null) {
@@ -310,6 +312,7 @@ public class UnixHostInfoProvider implements HostInfoProvider {
         }
     }
 
+    @CheckForNull
     InterruptedException toInterruptedException(Exception ex) {
         if (ex instanceof InterruptedException) {
             return (InterruptedException) ex;

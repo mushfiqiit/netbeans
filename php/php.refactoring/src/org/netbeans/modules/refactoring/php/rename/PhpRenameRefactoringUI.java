@@ -22,6 +22,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.ElementKind;
 import org.netbeans.modules.php.editor.api.PhpElementKind;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
@@ -92,6 +93,7 @@ public class PhpRenameRefactoringUI implements RefactoringUI, RefactoringUIBypas
         return panel;
     }
 
+    @CheckForNull
     @Override
     public Problem setParameters() {
         String newName = panel.getNameValue();
@@ -102,6 +104,7 @@ public class PhpRenameRefactoringUI implements RefactoringUI, RefactoringUIBypas
         return refactoring.checkParameters();
     }
 
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         if (!panel.isUpdateReferences()) {

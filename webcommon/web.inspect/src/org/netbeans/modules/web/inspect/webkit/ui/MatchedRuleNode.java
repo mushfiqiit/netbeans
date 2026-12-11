@@ -20,6 +20,7 @@ package org.netbeans.modules.web.inspect.webkit.ui;
 
 import java.lang.reflect.InvocationTargetException;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.inspect.actions.Resource;
 import org.netbeans.modules.web.inspect.webkit.Utilities;
 import org.netbeans.modules.web.inspect.webkit.actions.GoToRuleSourceAction;
@@ -41,11 +42,11 @@ public class MatchedRuleNode extends AbstractNode {
     /** Name of the "node" property. */
     public static final String PROPERTY_NODE = "node"; // NOI18N
     /** Property sets of this node. */
-    private PropertySet[] propertySets;
+    @NullAllowed private PropertySet[] propertySets;
     /** Node that was matched by the represented rule. */
     Node node;
     /** Preferred action. */
-    private Action preferredAction;
+    @NullAllowed private Action preferredAction;
 
     /**
      * Creates a new {@code MatchedRuleNode}.

@@ -31,6 +31,8 @@ import java.net.URL;
 import java.util.ResourceBundle;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.ImageUtilities;
 
 /** Definition of the annotation type. Annotation type is defined by attributes like
@@ -128,10 +130,10 @@ public class AnnotationType {
     private PropertyChangeSupport support;
     
     /** Glyph icon loaded from URL into Image */
-    private Image img = null;
+    @NullAllowed private Image img = null;
     
     /** Coloring composed from foreground and highlight color*/
-    private Coloring col;
+    @NullAllowed private Coloring col;
     
     public AnnotationType() {
         properties = new HashMap(15*4/3);
@@ -156,6 +158,7 @@ public class AnnotationType {
     /** Gets Image which represent the glyph. This method is called 
      * only from AWT thead and so it is not necessary to synchronize it.
      */
+    @CheckForNull
     public Image getGlyphImage() {
         if (img == null) {
             try {
@@ -597,7 +600,7 @@ public class AnnotationType {
     }
 
     /** Fire property change to registered listeners. */
-    protected final void firePropertyChange(String propertyName, Object oldValue, Object newValue) {
+    protected final void firePropertyChange(String propertyName, @NullAllowed Object oldValue, Object newValue) {
         support.firePropertyChange(propertyName, oldValue, newValue);
     }
 

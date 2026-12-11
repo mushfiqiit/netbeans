@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.gradle.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.spi.GradleFiles;
 import org.netbeans.modules.gradle.api.execute.RunUtils;
 import java.io.File;
@@ -54,19 +56,19 @@ import org.openide.util.Utilities;
 public final class GradleBaseProject implements Serializable, ModuleSearchSupport {
     public static final String PRIVATE_TASK_GROUP = "<private>"; //NOI18N
 
-    String name;
-    String group = "";
-    String description;
-    String version;
-    String path;
-    String status;
-    String parentName;
-    String displayName;
+    @NullAllowed String name;
+    @NullAllowed String group = "";
+    @NullAllowed String description;
+    @NullAllowed String version;
+    @NullAllowed String path;
+    @NullAllowed String status;
+    @NullAllowed String parentName;
+    @NullAllowed String displayName;
 
-    File buildDir;
+    @NullAllowed File buildDir;
     File projectDir;
     File rootDir;
-    String license;
+    @NullAllowed String license;
     Set<String> plugins = Collections.emptySet();
     Set<File> gradleClassPath = Collections.emptySet();
     Set<File> buildClassPath = Collections.emptySet();
@@ -79,7 +81,7 @@ public final class GradleBaseProject implements Serializable, ModuleSearchSuppor
     Map<String, GradleConfiguration> configurations = new HashMap<>();
     Set<File> outputPaths = Collections.emptySet();
     Map<String, String> projectIds = Collections.emptyMap();
-    GradleDependency projectDependencyNode;
+    @NullAllowed GradleDependency projectDependencyNode;
     Set<GradleReport> problems = Collections.emptySet();
     Map<String, List<String>> taskDependencies = new HashMap<>();
     Map<String, Set<String>> taskTypes = new HashMap<>();
@@ -90,7 +92,7 @@ public final class GradleBaseProject implements Serializable, ModuleSearchSuppor
      */
     private transient Map<String, List<GradleTask>> taskDeepDependencies = new HashMap<>();
 
-    transient Boolean resolved = null;
+    @NullAllowed transient Boolean resolved = null;
 
     GradleBaseProject() {
     }
@@ -110,22 +112,27 @@ public final class GradleBaseProject implements Serializable, ModuleSearchSuppor
         return path;
     }
 
+    @CheckForNull
     public String getStatus() {
         return status;
     }
 
+    @CheckForNull
     public String getParentName() {
         return parentName;
     }
 
+    @CheckForNull
     public String getGroup() {
         return group;
     }
 
+    @CheckForNull
     public String getDescription() {
         return description;
     }
 
+    @CheckForNull
     public String getDisplayName() {
         return displayName;
     }
@@ -213,6 +220,7 @@ public final class GradleBaseProject implements Serializable, ModuleSearchSuppor
      * @param key the property name after the {@code netbeans.} prefix.
      * @return the property value or {@code null} if it is not defined.
      */
+    @CheckForNull
     public String getNetBeansProperty(String key) {
         return netBeansProperties.get(key);
     }
@@ -250,6 +258,7 @@ public final class GradleBaseProject implements Serializable, ModuleSearchSuppor
      * @return GAV coordinates, or {@code null}
      * @since 2.27
      */
+    @CheckForNull
     public String findProjectGav(@NonNull String projectPath) {
         if ("".equals(projectPath) || getPath().equals(projectPath)) {
             String n = getName();
@@ -280,7 +289,8 @@ public final class GradleBaseProject implements Serializable, ModuleSearchSuppor
         return Collections.unmodifiableSet(tasksByName.keySet());
     }
 
-    public GradleTask getTaskByName(String name) {
+    @CheckForNull
+    public GradleTask getTaskByName(@NullAllowed String name) {
         return tasksByName.get(name);
     }
     
@@ -411,7 +421,7 @@ public final class GradleBaseProject implements Serializable, ModuleSearchSuppor
     }
     
     @Override
-    public Set<GradleDependency.ModuleDependency> findModules(String group, String artifact, String version) {
+    public Set<GradleDependency.ModuleDependency> findModules(@NullAllowed String group, @NullAllowed String artifact, @NullAllowed String version) {
         Set<GradleDependency.ModuleDependency> ret = new HashSet<>();
         for (GradleConfiguration conf : configurations.values()) {
             ret.addAll(conf.findModules(group, artifact, version));
@@ -483,7 +493,7 @@ public final class GradleBaseProject implements Serializable, ModuleSearchSuppor
      * @return the basic Gradle project info stored for the given project or
      *         {@code null} for non-Gradle projects.
      */
-    public static GradleBaseProject get(Project project) {
+    public static GradleBaseProject get(@NullAllowed Project project) {
         NbGradleProject gp = NbGradleProject.get(project);
         return gp != null ? gp.projectLookup(GradleBaseProject.class) : null;
     }

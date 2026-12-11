@@ -29,6 +29,7 @@ import javax.swing.TransferHandler;
 import javax.swing.plaf.UIResource;
 import javax.swing.text.EditorKit;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.html.editor.api.HtmlKit;
 
 /* !!!!!!!!!!!!!!!!!!!!!
@@ -120,6 +121,7 @@ public class HtmlTransferHandler extends TransferHandler implements UIResource {
         }
     }
     
+    @CheckForNull
     @Override
     protected Transferable createTransferable(JComponent c) {
         try {

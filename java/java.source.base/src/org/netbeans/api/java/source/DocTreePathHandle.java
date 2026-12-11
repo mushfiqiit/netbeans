@@ -38,7 +38,9 @@ import javax.lang.model.element.Element;
 import javax.swing.text.Position;
 import javax.swing.text.Position.Bias;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.source.PositionRefProvider;
 import org.openide.filesystems.FileObject;
 import org.openide.util.Exceptions;
@@ -145,6 +147,7 @@ public final class DocTreePathHandle {
      *
      * @return {@link com.sun.source.doctree.DocTree.Kind}
      */
+    @CheckForNull
     public DocTree.Kind getKind() {
         return this.delegate.getKind();
     }
@@ -214,12 +217,14 @@ public final class DocTreePathHandle {
 
     static interface Delegate {
 
+        @CheckForNull
         public DocTreePath resolve(final CompilationInfo compilationInfo) throws IllegalArgumentException;
 
         public boolean equalsHandle(Delegate obj);
 
         public int hashCode();
 
+        @CheckForNull
         public DocTree.Kind getKind();
 
         public TreePathHandle getTreePathHandle();
@@ -227,12 +232,12 @@ public final class DocTreePathHandle {
 
     private static final class DocTreeDelegate implements Delegate {
 
-        private final Position position;
+        @NullAllowed private final Position position;
         private final KindPath kindPath;
         private final TreePathHandle treePathHandle;
-        private final DocTree.Kind kind;
+        @NullAllowed private final DocTree.Kind kind;
 
-        private DocTreeDelegate(Position position, KindPath kindPath, TreePathHandle treePathHandle) {
+        private DocTreeDelegate(@NullAllowed Position position, KindPath kindPath, TreePathHandle treePathHandle) {
             this.kindPath = kindPath;
             this.position = position;
             this.treePathHandle = treePathHandle;
@@ -254,6 +259,7 @@ public final class DocTreePathHandle {
          * @throws IllegalArgumentException when this {@link TreePathHandle} is
          * not created for a source represented by the compilationInfo.
          */
+        @CheckForNull
         public DocTreePath resolve(final CompilationInfo javac) throws IllegalArgumentException {
             assert javac != null;
             TreePath treePath = treePathHandle.resolve(javac);
@@ -275,6 +281,7 @@ public final class DocTreePathHandle {
             return tp;
         }
 
+        @CheckForNull
         private DocTreePath resolvePathForPos(CompilationInfo javac, TreePath treePath, DocCommentTree doc, int pos) {
             DocTreePath tp = javac.getTreeUtilities().pathFor(treePath, doc, pos);
             while (tp != null) {
@@ -315,6 +322,7 @@ public final class DocTreePathHandle {
          *
          * @return {@link Tree.Kind}
          */
+        @CheckForNull
         public DocTree.Kind getKind() {
             return kind;
         }
@@ -365,6 +373,7 @@ public final class DocTreePathHandle {
             this.parent = parent;
         }
 
+        @CheckForNull
         public DocTreePath resolve(CompilationInfo javac) throws IllegalArgumentException {
             TreePath p = parent.resolve(javac);
 
@@ -403,6 +412,7 @@ public final class DocTreePathHandle {
             this.kind = kind;
         }
 
+        @CheckForNull
         public DocTreePath resolve(CompilationInfo javac) throws IllegalArgumentException {
             TreePath p = parent.resolve(javac);
 
@@ -433,6 +443,7 @@ public final class DocTreePathHandle {
 
         t.accept(new DocTreePathScanner<DocTreePath, Void>() {
             int count = 0;
+            @CheckForNull
             @Override
             public DocTreePath scan(DocTree node, Void p) {
                 if(index == count) {

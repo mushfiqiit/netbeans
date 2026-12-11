@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.nativeimage.api.debug;
 
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * Thrown when evaluation in the native debugger fails.
  *
@@ -32,7 +34,7 @@ public class EvaluateException extends Exception {
      * @param msg the detail message.
      * @since 0.1
      */
-    public EvaluateException(String msg) {
+    public EvaluateException(@NullAllowed String msg) {
         super(msg);
     }
 

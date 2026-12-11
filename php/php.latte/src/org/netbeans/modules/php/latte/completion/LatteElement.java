@@ -22,6 +22,8 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.ElementHandle;
 import org.netbeans.modules.csl.api.ElementKind;
 import org.netbeans.modules.csl.api.HtmlFormatter;
@@ -123,6 +125,7 @@ public interface LatteElement extends ElementHandle {
             return name;
         }
 
+        @CheckForNull
         @Override
         public FileObject getFileObject() {
             return null;
@@ -185,13 +188,13 @@ public interface LatteElement extends ElementHandle {
 
     static class LatteElementExtended extends BaseLatteElementItem {
         private final List<Parameter> parameters;
-        private final String customTemplate;
+        @NullAllowed private final String customTemplate;
 
         public LatteElementExtended(String name, List<Parameter> parameters, LatteDocumentationFactory documentationFactory) {
             this(name, parameters, null, documentationFactory);
         }
 
-        public LatteElementExtended(String name, List<Parameter> parameters, String customTemplate, LatteDocumentationFactory documentationFactory) {
+        public LatteElementExtended(String name, List<Parameter> parameters, @NullAllowed String customTemplate, LatteDocumentationFactory documentationFactory) {
             super(name, documentationFactory);
             this.parameters = parameters;
             this.customTemplate = customTemplate;
@@ -227,7 +230,7 @@ public interface LatteElement extends ElementHandle {
         private final String name;
         private final String defaultValue;
 
-        public Parameter(String delimiter, String name, String defaultValue) {
+        public Parameter(String delimiter, String name, @NullAllowed String defaultValue) {
             this.delimiter = delimiter;
             this.name = name;
             this.defaultValue = defaultValue;
@@ -270,7 +273,7 @@ public interface LatteElement extends ElementHandle {
             this(name, null);
         }
 
-        public HelperParameter(String name, String defaultValue) {
+        public HelperParameter(String name, @NullAllowed String defaultValue) {
             super(":", name, defaultValue); //NOI18N
         }
 
@@ -282,7 +285,7 @@ public interface LatteElement extends ElementHandle {
             this(name, null);
         }
 
-        public MacroParameter(String name, String defaultValue) {
+        public MacroParameter(String name, @NullAllowed String defaultValue) {
             super(" ", name, defaultValue); //NOI18N
         }
 

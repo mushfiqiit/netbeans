@@ -40,6 +40,8 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.options.OptionsDisplayer;
 import org.netbeans.modules.php.api.util.StringUtils;
 import org.netbeans.modules.php.symfony.SymfonyScript;
@@ -136,6 +138,7 @@ public final class NewProjectConfigurationPanel extends JPanel implements Change
         return apps;
     }
 
+    @CheckForNull
     public String getErrorMessage() {
         if (otherCheckBox.isSelected()) {
             String otherAppName = getOtherAppName();
@@ -148,6 +151,7 @@ public final class NewProjectConfigurationPanel extends JPanel implements Change
         return null;
     }
 
+    @CheckForNull
     public String getWarningMessage() {
         String warn = null;
         if (frontendCheckBox.isSelected()) {
@@ -176,7 +180,7 @@ public final class NewProjectConfigurationPanel extends JPanel implements Change
         changeSupport.fireChange();
     }
 
-    void visibleApp(boolean visible, JLabel paramsLabel, JTextField paramsTextField, JTextField nameTextField) {
+    void visibleApp(boolean visible, JLabel paramsLabel, JTextField paramsTextField, @NullAllowed JTextField nameTextField) {
         paramsLabel.setVisible(visible);
         paramsTextField.setVisible(visible);
         if (nameTextField != null) {
@@ -192,6 +196,7 @@ public final class NewProjectConfigurationPanel extends JPanel implements Change
         return otherNameTextField.getText().trim();
     }
 
+    @CheckForNull
     private String validateAppParams(String appName, JTextField paramsTextField) {
         if (SECRET_PATTERN.matcher(paramsTextField.getText()).find()) {
             return NbBundle.getMessage(NewProjectConfigurationPanel.class, "MSG_DefaultParamUsed", SymfonyOptions.DEFAULT_SECRET, appName);
@@ -199,7 +204,7 @@ public final class NewProjectConfigurationPanel extends JPanel implements Change
         return null;
     }
 
-    private void initApp(JCheckBox nameCheckBox, final JLabel paramsLabel, final JTextField paramsTextField, final JTextField nameTextField) {
+    private void initApp(JCheckBox nameCheckBox, final JLabel paramsLabel, final JTextField paramsTextField, @NullAllowed final JTextField nameTextField) {
         nameCheckBox.addItemListener(new ItemListener() {
             @Override
             public void itemStateChanged(ItemEvent e) {

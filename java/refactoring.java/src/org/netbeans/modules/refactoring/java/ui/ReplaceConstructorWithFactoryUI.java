@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.refactoring.java.ui;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.refactoring.java.api.ReplaceConstructorWithFactoryRefactoring;
 import com.sun.source.tree.Tree;
 import com.sun.source.util.TreePath;
@@ -81,12 +82,14 @@ public class ReplaceConstructorWithFactoryUI implements RefactoringUI, JavaRefac
         return panel;
     }
 
+    @CheckForNull
     @Override
     public Problem setParameters() {
         refactoring.setFactoryName(panel.getFactoryName());
         return refactoring.checkParameters();
     }
 
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         refactoring.setFactoryName(panel.getFactoryName());
@@ -108,6 +111,7 @@ public class ReplaceConstructorWithFactoryUI implements RefactoringUI, JavaRefac
         return new HelpCtx(ReplaceConstructorWithFactoryUI.class);
     }
 
+    @CheckForNull
     @Override
     public RefactoringUI create(CompilationInfo info, TreePathHandle[] handles, FileObject[] files, NonRecursiveFolder[] packages) {
         assert handles.length == 1;

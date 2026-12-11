@@ -20,6 +20,7 @@
 package org.netbeans.modules.options.keymap;
 
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.core.options.keymap.api.ShortcutAction;
 
 /**
@@ -71,6 +72,7 @@ public class CompoundAction implements ShortcutAction {
         return "<error>"; // TODO:
     }
 
+    @CheckForNull
     public String getDelegatingActionId () {
         ShortcutAction s = actions.get(DEFAULT_PROVIDER);
         if (s != null) {

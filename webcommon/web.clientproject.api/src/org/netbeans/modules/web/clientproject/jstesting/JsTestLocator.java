@@ -25,6 +25,7 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
@@ -179,7 +180,7 @@ public final class JsTestLocator implements TestLocator {
         "# {0} - file name",
         "JsTestLocator.not.found=Test/Tested file not found for {0}.",
     })
-    private void foundLocation(LocationResult locationResult, FileObject fo, LocationListener callback) {
+    private void foundLocation(@NullAllowed LocationResult locationResult, FileObject fo, LocationListener callback) {
         callback.foundLocation(fo,
                 locationResult != null ? locationResult : new LocationResult(Bundle.JsTestLocator_not_found(fo.getNameExt())));
     }
@@ -193,7 +194,7 @@ public final class JsTestLocator implements TestLocator {
         return getSourceGroupsForSources(project, null);
     }
 
-    private List<SourceGroup> getSourceGroupsForSources(Project project, String type) {
+    private List<SourceGroup> getSourceGroupsForSources(Project project, @NullAllowed String type) {
         Sources sources = ProjectUtils.getSources(project);
         List<SourceGroup> sourceGroups = new ArrayList<>();
         if (type == null) {

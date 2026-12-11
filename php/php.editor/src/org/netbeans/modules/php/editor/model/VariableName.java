@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.php.editor.model;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.filesystems.FileObject;
 
 /**
@@ -32,6 +33,7 @@ public interface VariableName extends  ModelElement, TypeAssignments {
      * Makes sense just for virtual variables for frameworks (typically views/actions).
      * @return instance of file object or null
      */
+    @CheckForNull
     FileObject getRealFileObject();
 
 }

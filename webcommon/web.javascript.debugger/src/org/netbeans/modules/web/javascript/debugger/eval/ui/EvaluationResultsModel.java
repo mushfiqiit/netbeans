@@ -19,6 +19,7 @@
 package org.netbeans.modules.web.javascript.debugger.eval.ui;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.modules.web.javascript.debugger.locals.VariablesModel;
 import org.netbeans.spi.debugger.ContextProvider;
@@ -174,6 +175,7 @@ public class EvaluationResultsModel extends VariablesModel {
         return super.getIconBaseWithExtension(node);
     }
 
+    @CheckForNull
     @Override
     public Object getValueAt(Object node, String columnID) throws UnknownTypeException {
         if (node instanceof DefaultHistoryItem) {

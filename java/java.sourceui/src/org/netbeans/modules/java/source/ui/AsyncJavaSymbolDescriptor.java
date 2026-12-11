@@ -54,6 +54,7 @@ import javax.tools.DiagnosticListener;
 import javax.tools.JavaFileManager;
 import javax.tools.JavaFileObject;
 import javax.tools.StandardLocation;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.queries.SourceLevelQuery;
@@ -89,7 +90,7 @@ final class AsyncJavaSymbolDescriptor extends JavaSymbolDescriptorBase implement
     private static volatile boolean pkgROELogged = false;
     private static volatile boolean clzROELogged = false;
 
-    private static Reference<JavacTaskImpl> javacRef;
+    @NullAllowed private static Reference<JavacTaskImpl> javacRef;
 
     private final String ident;
     private final boolean caseSensitive;
@@ -111,6 +112,7 @@ final class AsyncJavaSymbolDescriptor extends JavaSymbolDescriptorBase implement
         this.caseSensitive = caseSensitive;
     }
 
+    @CheckForNull
     @Override
     public Icon getIcon() {
         initialize();

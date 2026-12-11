@@ -60,6 +60,8 @@ import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.Keymap;
 import javax.swing.text.TextAction;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.editor.BaseDocument;
 import org.netbeans.editor.BaseKit;
@@ -212,8 +214,8 @@ public class ToolTipSupport {
 
     // The actual tooltip instance related information
     private int status; // Status of the tooltip visibility
-    private JComponent toolTip;
-    private String toolTipText;
+    @NullAllowed private JComponent toolTip;
+    @NullAllowed private String toolTipText;
     private PopupManager.HorizontalBounds horizontalBounds = PopupManager.ViewPortBounds;
     private PopupManager.Placement placement = PopupManager.AbovePreferred;
     private int verticalAdjustment;
@@ -240,6 +242,7 @@ public class ToolTipSupport {
     /** @return the component that either contains the tooltip
      * or is responsible for displaying of text tooltips.
      */
+    @CheckForNull
     public final JComponent getToolTip() {
         if (toolTip == null) {
             setToolTip(createDefaultToolTip());
@@ -321,7 +324,7 @@ public class ToolTipSupport {
         JComponent toolTip,
         PopupManager.HorizontalBounds horizontalBounds,
         PopupManager.Placement placement,
-        Point placeAt,
+        @NullAllowed Point placeAt,
         int horizontalAdjustment,
         int verticalAdjustment,
         int flags
@@ -678,6 +681,7 @@ public class ToolTipSupport {
 
     /** @return the current tooltip text.
      */
+    @CheckForNull
     public String getToolTipText() {
         return toolTipText;
     }
@@ -690,7 +694,8 @@ public class ToolTipSupport {
      * squares for undisplayable chars, someone unicode placeholders). So lets
      * try do the best compromise.
      */
-    private static String makeDisplayable(String str , Font f) {
+    @CheckForNull
+    private static String makeDisplayable(@NullAllowed String str , Font f) {
         if( str == null || f == null){
             return str;
         }
@@ -724,7 +729,7 @@ public class ToolTipSupport {
      * to be shown on the screen.
      * @param text tooltip text to be displayed.
      */
-    public void setToolTipText(String text) {
+    public void setToolTipText(@NullAllowed String text) {
         
         final String displayableText = makeDisplayable(text, UIManager.getFont(UI_PREFIX + ".font")); //NOI18N
         
@@ -764,7 +769,7 @@ public class ToolTipSupport {
         return (evt != null && evt.getSource() == extEditorUI.getGlyphGutter());
     }
 
-    private void ensureVisibility(Point toolTipPosition) {
+    private void ensureVisibility(@NullAllowed Point toolTipPosition) {
         LOG.log(Level.FINE, "toolTipPosition={0}", toolTipPosition); //NOI18N
         
         // Find the visual position in the document
@@ -842,7 +847,7 @@ public class ToolTipSupport {
         return r;
     }
 
-    private Rectangle computeMouseMoveIgnoredArea(Rectangle toolTipBounds, Rectangle blockBounds, Rectangle cursorBounds) {
+    private Rectangle computeMouseMoveIgnoredArea(Rectangle toolTipBounds, @NullAllowed Rectangle blockBounds, Rectangle cursorBounds) {
         Rectangle _toolTipBounds = new Rectangle(toolTipBounds);
         extendBounds(_toolTipBounds);
         
@@ -867,6 +872,7 @@ public class ToolTipSupport {
      * @return string containing identifier under
      * mouse cursor.
      */
+    @CheckForNull
     public String getIdentifierUnderCursor() {
         String word = null;
         if (!isGlyphGutterMouseEvent(lastMouseEvent)) {
@@ -1027,7 +1033,7 @@ public class ToolTipSupport {
      * @param oldValue old value of the property
      * @param newValue new value of the property.
      */
-    protected void firePropertyChange(String propertyName, Object oldValue, Object newValue) {
+    protected void firePropertyChange(String propertyName, @NullAllowed Object oldValue, @NullAllowed Object newValue) {
         pcs.firePropertyChange(propertyName, oldValue, newValue);
     }
     

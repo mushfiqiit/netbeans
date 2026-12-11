@@ -27,6 +27,7 @@ import javax.swing.Action;
 import javax.swing.Icon;
 import javax.swing.JButton;
 import javax.swing.JMenuItem;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.awt.Actions;
 import org.openide.cookies.EditorCookie;
 import org.openide.loaders.DataObject;
@@ -91,6 +92,7 @@ public abstract class HtmlRefactoringGlobalAction extends NodeAction {
     }
 
     
+    @CheckForNull
     protected static EditorCookie getTextComponent(Node n) {
         DataObject dobj = n.getCookie(DataObject.class);
         if (dobj != null) {

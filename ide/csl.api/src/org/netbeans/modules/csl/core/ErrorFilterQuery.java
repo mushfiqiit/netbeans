@@ -26,6 +26,8 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.LogRecord;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.Error;
 import org.netbeans.modules.csl.spi.ErrorFilter;
 import org.netbeans.modules.csl.spi.ParserResult;
@@ -41,6 +43,7 @@ import org.openide.util.Lookup;
 public class ErrorFilterQuery {
     private static final Logger UPDATER_BACKDOOR = Logger.getLogger("org.netbeans.modules.parsing.impl.indexing.LogContext.backdoor");
 
+    @CheckForNull
     public static List<? extends Error> getFilteredErrors(ParserResult parserResult, String featureName) {
         Collection<? extends ErrorFilter.Factory> factories = Lookup.getDefault().lookupAll(ErrorFilter.Factory.class);
         List<Error> filtered = null;
@@ -71,7 +74,7 @@ public class ErrorFilterQuery {
         return filtered;
     }
 
-    static String filterName(ErrorFilter.Factory fact, ErrorFilter f) {
+    static String filterName(ErrorFilter.Factory fact, @NullAllowed ErrorFilter f) {
         Class c;
         
         if (f == null) {

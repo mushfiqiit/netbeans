@@ -39,6 +39,7 @@ import javax.swing.ListSelectionModel;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.modules.web.clientproject.api.build.BuildTools;
 import org.netbeans.modules.web.clientproject.api.util.StringUtilities;
@@ -74,9 +75,9 @@ public final class NavigatorPanelImpl implements NavigatorPanel, LookupListener,
     private final Lookup lookup = ExplorerUtils.createLookup(manager, new ActionMap());
 
     // @GuadedBy("EDT")
-    private Lookup.Result<FileObject> selection;
+    @NullAllowed private Lookup.Result<FileObject> selection;
     // @GuadedBy("EDT")
-    private JComponent panel;
+    @NullAllowed private JComponent panel;
 
 
     public NavigatorPanelImpl(BuildTools.NavigatorPanelSupport navigatorPanelSupport) {
@@ -256,6 +257,7 @@ public final class NavigatorPanelImpl implements NavigatorPanel, LookupListener,
             this.support = support;
         }
 
+        @CheckForNull
         @Override
         public String getDisplayName() {
             return support.getName();
@@ -291,6 +293,7 @@ public final class NavigatorPanelImpl implements NavigatorPanel, LookupListener,
         String TASK_ICON_PATH = "org/netbeans/modules/web/clientproject/ui/resources/task.gif"; // NOI18N
 
 
+        @CheckForNull
         String getName();
 
         String getShortDescription();
@@ -314,6 +317,7 @@ public final class NavigatorPanelImpl implements NavigatorPanel, LookupListener,
             this.support = support;
         }
 
+        @CheckForNull
         @Override
         public String getName() {
             return task.getName();

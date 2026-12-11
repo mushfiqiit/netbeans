@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.php.dbgp.models.nodes;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.dbgp.ModelNode;
 import org.openide.text.Line;
 
@@ -46,6 +47,7 @@ public interface VariableNode extends ModelNode {
     @Override
     String getName();
 
+    @CheckForNull
     Line findDeclarationLine();
 
 }

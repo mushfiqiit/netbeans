@@ -30,6 +30,8 @@ import java.util.prefs.Preferences;
 import javax.swing.AbstractAction;
 import javax.swing.JTextField;
 import javax.swing.KeyStroke;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.NbPreferences;
 
 /**
@@ -201,7 +203,7 @@ public final class SearchHistory {
         LOGGER.fine(String.format("History: %s, offset: %d", data, offset));
     }
 
-    private void navigate(String oldText, MoveOffset moveOffset) {
+    private void navigate(@NullAllowed String oldText, MoveOffset moveOffset) {
         assert data.size() > 0;
         // did user change the text?
         String newText = null;
@@ -263,10 +265,12 @@ public final class SearchHistory {
         return data.size() - 1;
     }
 
+    @CheckForNull
     private String getCachedText() {
         return getCachedText(offset);
     }
 
+    @CheckForNull
     private String getCachedText(int offset) {
         if (offset >= getFirstIndex() && offset <= getLastIndex()) {
             return data.get(offset);

@@ -18,7 +18,9 @@
  */
 package org.netbeans.modules.css.editor.module.spi;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenSequence;
 import org.netbeans.modules.csl.api.CodeCompletionHandler.QueryType;
@@ -44,7 +46,7 @@ public class CompletionContext extends EditorFeatureContext {
     private final TokenSequence<CssTokenId> tokenSequence;
     private final Node activeTokenNode;
     private final int tsIndex;
-    private final String sourceFileMimetype;
+    @NullAllowed private final String sourceFileMimetype;
 
     /**
      * @doto use class accessor so clients cannot instantiate this.
@@ -52,7 +54,7 @@ public class CompletionContext extends EditorFeatureContext {
     public CompletionContext(Node activeNode, Node activeTokeNode, CssParserResult result, 
             TokenSequence<CssTokenId> tokenSequence, int tsIndex, int activeTokenDiff, 
             QueryType queryType, int caretOffset, int anchorOffset, int embeddedCaretOffset, 
-            int embeddedAnchorOffset, String prefix, String sourceFileMimetype) {
+            int embeddedAnchorOffset, String prefix, @NullAllowed String sourceFileMimetype) {
         super(result, caretOffset);
         this.tokenSequence = tokenSequence;
         this.tsIndex = tsIndex;
@@ -72,6 +74,7 @@ public class CompletionContext extends EditorFeatureContext {
      * 
      * @return the source file mimetype.
      */
+    @CheckForNull
     public String getSourceFileMimetype() {
         return sourceFileMimetype;
     }
@@ -165,6 +168,7 @@ public class CompletionContext extends EditorFeatureContext {
      * @since 1.57
      * @return the non-white token id or null if there isn't any.
      */
+    @CheckForNull
     public CssTokenId getNonWhiteTokenIdBackward() {
         TokenSequence<CssTokenId> ts = getTokenSequence();
         restoreTokenSequence();

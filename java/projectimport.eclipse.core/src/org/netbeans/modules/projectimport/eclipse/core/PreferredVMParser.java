@@ -24,6 +24,7 @@ import java.io.StringReader;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.ErrorManager;
 import org.xml.sax.Attributes;
 import org.xml.sax.InputSource;
@@ -66,7 +67,7 @@ final class PreferredVMParser extends DefaultHandler {
     
     private int position = POSITION_NONE;
     private StringBuffer chars;
-    private String defaultId;
+    @NullAllowed private String defaultId;
     
     private Map<String,String> jdks;
     

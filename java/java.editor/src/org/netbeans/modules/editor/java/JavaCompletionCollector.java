@@ -69,6 +69,8 @@ import javax.lang.model.type.WildcardType;
 import javax.lang.model.util.Elements;
 import javax.lang.model.util.Types;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.lexer.JavaTokenId;
@@ -114,7 +116,7 @@ import org.openide.util.Exceptions;
 public class JavaCompletionCollector implements CompletionCollector {
 
     @Override
-    public boolean collectCompletions(Document doc, int offset, Completion.Context context, Consumer<Completion> consumer) {
+    public boolean collectCompletions(Document doc, int offset, @NullAllowed Completion.Context context, Consumer<Completion> consumer) {
         AtomicBoolean ret = new AtomicBoolean(true);
         if ((context == null || context.getTriggerKind() != Completion.TriggerKind.TriggerCharacter || context.getTriggerCharacter() == '.')
                 && Utilities.isJavaContext(doc, offset, true)) {
@@ -164,7 +166,7 @@ public class JavaCompletionCollector implements CompletionCollector {
             try {
                 JavaDocumentationTask<Future<String>> task = JavaDocumentationTask.create(offset, handle, new JavaDocumentationTask.DocumentationFactory<Future<String>>() {
                     @Override
-                    public Future<String> create(CompilationInfo compilationInfo, Element element, Callable<Boolean> cancel) {
+                    public Future<String> create(CompilationInfo compilationInfo, Element element, @NullAllowed Callable<Boolean> cancel) {
                         ElementJavadoc doc = ElementJavadoc.create(compilationInfo, element, cancel);
                         if (doc.getGotoSourceAction() == null && doc.getURL() == null) {
                             // try to attach sources and get doc from them
@@ -178,7 +180,8 @@ public class JavaCompletionCollector implements CompletionCollector {
                         });
                     }
 
-                    private CompletableFuture<String> docFromAttachedSources(CompilationInfo compilationInfo, Element element, Callable<Boolean> cancel, ElementJavadoc currentDoc) {
+                    @CheckForNull
+                    private CompletableFuture<String> docFromAttachedSources(CompilationInfo compilationInfo, Element element, @NullAllowed Callable<Boolean> cancel, ElementJavadoc currentDoc) {
                         final TypeElement te = compilationInfo.getElementUtilities().outermostTypeElement(element);
                         final ClasspathInfo cpInfo = compilationInfo.getClasspathInfo();
                         final ClassPath cp = ClassPathSupport.createProxyClassPath(
@@ -347,7 +350,7 @@ public class JavaCompletionCollector implements CompletionCollector {
         private final CompilationInfo info;
         private final TreePath treePath;
         private final Scope scope;
-        private List<Element> locals = null;
+        @NullAllowed private List<Element> locals = null;
 
         public ItemFactoryImpl(CompilationInfo info, int offset) throws IOException {
             this.offset = offset;
@@ -358,7 +361,7 @@ public class JavaCompletionCollector implements CompletionCollector {
         }
 
         @Override
-        public Completion createKeywordItem(String kwd, String postfix, int substitutionOffset, boolean smartType) {
+        public Completion createKeywordItem(String kwd, @NullAllowed String postfix, int substitutionOffset, boolean smartType) {
             return CompletionCollector.newBuilder(kwd)
                     .kind(Completion.Kind.Keyword)
                     .sortText(String.format("%04d%s", smartType ? 670 : 1670, kwd))
@@ -394,6 +397,7 @@ public class JavaCompletionCollector implements CompletionCollector {
             return createTypeItem(info, null, handle, elem, type, substitutionOffset, referencesCount, isDeprecated, insideNew, addTypeVars, addSimpleName, smartType);
         }
 
+        @CheckForNull
         @Override
         public Completion createTypeItem(ElementHandle<TypeElement> handle, EnumSet<ElementKind> kinds, int substitutionOffset, ReferencesCount referencesCount, Source source, boolean insideNew, boolean addTypeVars, boolean afterExtends) {
             TypeElement te = handle.resolve(info);
@@ -403,6 +407,7 @@ public class JavaCompletionCollector implements CompletionCollector {
             return null;
         }
 
+        @CheckForNull
         @Override
         public Completion createArrayItem(CompilationInfo info, ArrayType type, int substitutionOffset, ReferencesCount referencesCount, Elements elements) {
             StringBuilder label = new StringBuilder();
@@ -463,12 +468,12 @@ public class JavaCompletionCollector implements CompletionCollector {
         }
 
         @Override
-        public Completion createVariableItem(CompilationInfo info, VariableElement elem, TypeMirror type, int substitutionOffset, ReferencesCount referencesCount, boolean isInherited, boolean isDeprecated, boolean smartType, int assignToVarOffset) {
+        public Completion createVariableItem(CompilationInfo info, VariableElement elem, TypeMirror type, int substitutionOffset, @NullAllowed ReferencesCount referencesCount, boolean isInherited, boolean isDeprecated, boolean smartType, int assignToVarOffset) {
             return createTypeCastableVariableItem(info, elem, type, null, substitutionOffset, referencesCount, isInherited, isDeprecated, smartType, assignToVarOffset);
         }
 
         @Override
-        public Completion createTypeCastableVariableItem(CompilationInfo info, VariableElement elem, TypeMirror type, TypeMirror castType, int substitutionOffset, ReferencesCount referencesCount, boolean isInherited, boolean isDeprecated, boolean smartType, int assignToVarOffset) {
+        public Completion createTypeCastableVariableItem(CompilationInfo info, VariableElement elem, TypeMirror type, @NullAllowed TypeMirror castType, int substitutionOffset, @NullAllowed ReferencesCount referencesCount, boolean isInherited, boolean isDeprecated, boolean smartType, int assignToVarOffset) {
             int priority = elem.getKind() == ElementKind.ENUM_CONSTANT || elem.getKind() == ElementKind.FIELD ? smartType ? 300 : 1300 : smartType ? 200 : 1200;
             StringBuilder label = new StringBuilder();
             label.append(elem.getSimpleName());
@@ -528,17 +533,17 @@ public class JavaCompletionCollector implements CompletionCollector {
         }
 
         @Override
-        public Completion createExecutableItem(CompilationInfo info, ExecutableElement elem, ExecutableType type, int substitutionOffset, ReferencesCount referencesCount, boolean isInherited, boolean isDeprecated, boolean inImport, boolean addSemicolon, boolean smartType, int assignToVarOffset, boolean memberRef, boolean insertTextParams) {
+        public Completion createExecutableItem(CompilationInfo info, ExecutableElement elem, ExecutableType type, int substitutionOffset, @NullAllowed ReferencesCount referencesCount, boolean isInherited, boolean isDeprecated, boolean inImport, boolean addSemicolon, boolean smartType, int assignToVarOffset, boolean memberRef, boolean insertTextParams) {
             return createExecutableItem(info, elem, type, substitutionOffset, referencesCount, isInherited, isDeprecated, inImport, addSemicolon, false, smartType, assignToVarOffset, memberRef, insertTextParams);
         }
 
         @Override
-        public Completion createExecutableItem(CompilationInfo info, ExecutableElement elem, ExecutableType type, int substitutionOffset, ReferencesCount referencesCount, boolean isInherited, boolean isDeprecated, boolean inImport, boolean addSemicolon, boolean afterConstructorTypeParams, boolean smartType, int assignToVarOffset, boolean memberRef, boolean insertTextParams) {
+        public Completion createExecutableItem(CompilationInfo info, ExecutableElement elem, ExecutableType type, int substitutionOffset, @NullAllowed ReferencesCount referencesCount, boolean isInherited, boolean isDeprecated, boolean inImport, boolean addSemicolon, boolean afterConstructorTypeParams, boolean smartType, int assignToVarOffset, boolean memberRef, boolean insertTextParams) {
             return createExecutableItem(info, elem, type, null, null, substitutionOffset, referencesCount, isInherited, isDeprecated, inImport, addSemicolon, afterConstructorTypeParams, smartType, assignToVarOffset, memberRef, insertTextParams);
         }
 
         @Override
-        public Completion createTypeCastableExecutableItem(CompilationInfo info, ExecutableElement elem, ExecutableType type, TypeMirror castType, int substitutionOffset, ReferencesCount referencesCount, boolean isInherited, boolean isDeprecated, boolean inImport, boolean addSemicolon, boolean smartType, int assignToVarOffset, boolean memberRef, boolean insertTextParams) {
+        public Completion createTypeCastableExecutableItem(CompilationInfo info, ExecutableElement elem, ExecutableType type, TypeMirror castType, int substitutionOffset, @NullAllowed ReferencesCount referencesCount, boolean isInherited, boolean isDeprecated, boolean inImport, boolean addSemicolon, boolean smartType, int assignToVarOffset, boolean memberRef, boolean insertTextParams) {
             return createExecutableItem(info, elem, type, null, castType, substitutionOffset, referencesCount, isInherited, isDeprecated, inImport, addSemicolon, false, smartType, assignToVarOffset, memberRef, insertTextParams);
         }
 
@@ -650,8 +655,9 @@ public class JavaCompletionCollector implements CompletionCollector {
             return builder.insertText(insertText.toString()).build();
         }
 
+        @CheckForNull
         @Override
-        public Completion createParametersItem(CompilationInfo info, ExecutableElement elem, ExecutableType type, int substitutionOffset, boolean isDeprecated, int activeParamIndex, String name) {
+        public Completion createParametersItem(CompilationInfo info, ExecutableElement elem, ExecutableType type, int substitutionOffset, boolean isDeprecated, int activeParamIndex, @NullAllowed String name) {
             return null; //TODO: fill
         }
 
@@ -682,7 +688,7 @@ public class JavaCompletionCollector implements CompletionCollector {
         }
 
         @Override
-        public Completion createAttributeValueItem(CompilationInfo info, String value, String documentation, TypeElement element, int substitutionOffset, ReferencesCount referencesCount) {
+        public Completion createAttributeValueItem(CompilationInfo info, String value, String documentation, @NullAllowed TypeElement element, int substitutionOffset, ReferencesCount referencesCount) {
             String label = value;
             TextEdit textEdit = null;
             if (value.startsWith("\"")) {
@@ -725,6 +731,7 @@ public class JavaCompletionCollector implements CompletionCollector {
 
         private static final Object KEY_IMPORT_TEXT_EDITS = new Object();
 
+        @CheckForNull
         @Override
         public Completion createStaticMemberItem(CompilationInfo info, DeclaredType type, Element memberElem, TypeMirror memberType, boolean multipleVersions, int substitutionOffset, boolean isDeprecated, boolean addSemicolon, boolean smartType) {
             Map<Element, ResolvedImport> imports = (Map<Element, ResolvedImport>) info.getCachedValue(KEY_IMPORT_TEXT_EDITS);
@@ -813,18 +820,20 @@ public class JavaCompletionCollector implements CompletionCollector {
             return builder.build();
         }
 
+        @CheckForNull
         @Override
         public Completion createStaticMemberItem(ElementHandle<TypeElement> handle, String name, int substitutionOffset, boolean addSemicolon, ReferencesCount referencesCount, Source source, boolean smartType) {
             return null; //TODO: fill
         }
 
+        @CheckForNull
         @Override
         public Completion createChainedMembersItem(CompilationInfo info, List<? extends Element> chainedElems, List<? extends TypeMirror> chainedTypes, int substitutionOffset, boolean isDeprecated, boolean addSemicolon) {
             return null; //TODO: fill
         }
 
         @Override
-        public Completion createInitializeAllConstructorItem(CompilationInfo info, boolean isDefault, Iterable<? extends VariableElement> fields, ExecutableElement superConstructor, TypeElement parent, int substitutionOffset) {
+        public Completion createInitializeAllConstructorItem(CompilationInfo info, boolean isDefault, Iterable<? extends VariableElement> fields, @NullAllowed ExecutableElement superConstructor, TypeElement parent, int substitutionOffset) {
             String simpleName = parent.getSimpleName().toString();
             StringBuilder labelDetail = new StringBuilder();
             StringBuilder sortParams = new StringBuilder();
@@ -969,7 +978,7 @@ public class JavaCompletionCollector implements CompletionCollector {
 
 
         @Override
-        public Completion createRecordPatternItem(CompilationInfo info, TypeElement elem, DeclaredType type, int substitutionOffset, ReferencesCount referencesCount, boolean isDeprecated, boolean insideNew, boolean addTypeVars) {
+        public Completion createRecordPatternItem(CompilationInfo info, TypeElement elem, DeclaredType type, int substitutionOffset, @NullAllowed ReferencesCount referencesCount, boolean isDeprecated, boolean insideNew, boolean addTypeVars) {
             String simpleName = elem.getSimpleName().toString();
             Iterator<? extends RecordComponentElement> it = elem.getRecordComponents().iterator();
             StringBuilder labelDetail = new StringBuilder();
@@ -1003,7 +1012,7 @@ public class JavaCompletionCollector implements CompletionCollector {
                     .build();
         }
 
-        private Completion createTypeItem(CompilationInfo info, String prefix, ElementHandle<TypeElement> handle, TypeElement elem, DeclaredType type, int substitutionOffset, ReferencesCount referencesCount, boolean isDeprecated, boolean insideNew, boolean addTypeVars, boolean addSimpleName, boolean smartType) {
+        private Completion createTypeItem(CompilationInfo info, @NullAllowed String prefix, @NullAllowed ElementHandle<TypeElement> handle, TypeElement elem, DeclaredType type, int substitutionOffset, ReferencesCount referencesCount, boolean isDeprecated, boolean insideNew, boolean addTypeVars, boolean addSimpleName, boolean smartType) {
             int off = info.getSnapshot().getEmbeddedOffset(substitutionOffset);
             String name = elem.getQualifiedName().toString();
             int idx = name.lastIndexOf('.');
@@ -1111,7 +1120,7 @@ public class JavaCompletionCollector implements CompletionCollector {
             return builder.build();
         }
 
-        private Completion createExecutableItem(CompilationInfo info, ExecutableElement elem, ExecutableType type, String name, TypeMirror castType, int substitutionOffset, ReferencesCount referencesCount, boolean isInherited, boolean isDeprecated, boolean inImport, boolean addSemicolon, boolean afterConstructorTypeParams, boolean smartType, int assignToVarOffset, boolean memberRef, boolean insertTextParams) {
+        private Completion createExecutableItem(CompilationInfo info, ExecutableElement elem, ExecutableType type, @NullAllowed String name, @NullAllowed TypeMirror castType, int substitutionOffset, @NullAllowed ReferencesCount referencesCount, boolean isInherited, boolean isDeprecated, boolean inImport, boolean addSemicolon, boolean afterConstructorTypeParams, boolean smartType, int assignToVarOffset, boolean memberRef, boolean insertTextParams) {
             String simpleName = name != null ? name : (elem.getKind() == ElementKind.METHOD ? elem : elem.getEnclosingElement()).getSimpleName().toString();
             Iterator<? extends VariableElement> it = elem.getParameters().iterator();
             Iterator<? extends TypeMirror> tIt = type.getParameterTypes().iterator();
@@ -1246,7 +1255,8 @@ public class JavaCompletionCollector implements CompletionCollector {
             return builder.build();
         }
 
-        private VariableElement instanceOf(TypeMirror type, String name) {
+        @CheckForNull
+        private VariableElement instanceOf(TypeMirror type, @NullAllowed String name) {
             VariableElement closest = null;
             int distance = Integer.MAX_VALUE;
             if (type != null) {
@@ -1381,6 +1391,7 @@ public class JavaCompletionCollector implements CompletionCollector {
             return -1;
         }
 
+        @CheckForNull
         private static TokenSequence<JavaTokenId> findLastNonWhitespaceToken(TokenSequence<JavaTokenId> ts, int startPos, int endPos) {
             ts.move(endPos);
             while(ts.movePrevious()) {

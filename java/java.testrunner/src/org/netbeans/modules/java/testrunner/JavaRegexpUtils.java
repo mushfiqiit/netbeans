@@ -22,6 +22,7 @@ package org.netbeans.modules.java.testrunner;
 import java.lang.ref.Reference;
 import java.lang.ref.WeakReference;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Utility class providing various parsing routines for parsing JUnit output.
@@ -163,7 +164,7 @@ public final class JavaRegexpUtils {
                               Pattern.MULTILINE);
 
     /** */
-    private static Reference<JavaRegexpUtils> instRef;
+    @NullAllowed private static Reference<JavaRegexpUtils> instRef;
     
     /**
      */

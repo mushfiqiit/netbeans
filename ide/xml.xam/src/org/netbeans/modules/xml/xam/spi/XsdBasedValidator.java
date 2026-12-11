@@ -39,6 +39,7 @@ import javax.xml.transform.sax.SAXSource;
 import javax.xml.transform.stream.StreamSource;
 import javax.xml.validation.Schema;
 import javax.xml.validation.SchemaFactory;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.xml.xam.Component;
 import org.netbeans.modules.xml.xam.Model;
 import org.netbeans.modules.xml.xam.dom.AbstractDocumentModel;
@@ -79,6 +80,7 @@ public abstract class XsdBasedValidator implements Validator {
      * @param validationType Type of validation. Complete(slow) or partial(fast).
      * @return ValidationResults.
      */
+    @CheckForNull
     public ValidationResult validate(Model model, Validation validation, Validation.ValidationType validationType) {
         Schema schema = getSchema(model);
         
@@ -99,6 +101,7 @@ public abstract class XsdBasedValidator implements Validator {
      * @param handler 
      * @return Source input source stream for the validation.
      */
+    @CheckForNull
     protected Source getSource(Model model, Handler handler) {
         Source source = (Source) model.getModelSource().getLookup().lookup(Source.class);
         if(source != null)
@@ -158,6 +161,7 @@ public abstract class XsdBasedValidator implements Validator {
      * @param lsResourceResolver  resolver can be supplied optionally. Otherwise pass null.
      * @return  Compiled Schema object.
      */
+    @CheckForNull
     protected Schema getCompiledSchema(InputStream[] schemas,
             LSResourceResolver lsResourceResolver) {
         
@@ -368,6 +372,7 @@ public abstract class XsdBasedValidator implements Validator {
         }
     }
 
+    @CheckForNull
     public DocumentModel resolveResource(String systemId, Model currentModel) {
         return null;
     }

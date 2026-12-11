@@ -21,6 +21,8 @@ package org.netbeans.modules.css.prep.ui.options;
 import java.awt.EventQueue;
 import java.io.IOException;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.prep.CssPreprocessorType;
 import org.netbeans.modules.css.prep.options.CssPrepOptions;
 import org.netbeans.modules.css.prep.options.CssPrepOptionsValidator;
@@ -36,7 +38,7 @@ public class SassOptions implements CssPreprocessorUIImplementation.Options {
     private final SassCssPreprocessor sassCssPreprocessor;
 
     // @GuardedBy("EDT")
-    private SassOptionsPanel panel = null;
+    @NullAllowed private SassOptionsPanel panel = null;
 
 
     public SassOptions(SassCssPreprocessor sassCssPreprocessor) {
@@ -81,6 +83,7 @@ public class SassOptions implements CssPreprocessorUIImplementation.Options {
         return !getValidationResult().hasErrors();
     }
 
+    @CheckForNull
     @Override
     public String getErrorMessage() {
         ValidationResult validationResult = getValidationResult();
@@ -90,6 +93,7 @@ public class SassOptions implements CssPreprocessorUIImplementation.Options {
         return null;
     }
 
+    @CheckForNull
     @Override
     public String getWarningMessage() {
         ValidationResult validationResult = getValidationResult();

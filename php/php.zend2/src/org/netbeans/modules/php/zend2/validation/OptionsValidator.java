@@ -19,6 +19,7 @@
 package org.netbeans.modules.php.zend2.validation;
 
 import java.io.File;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.api.util.FileUtils;
 import org.netbeans.modules.php.api.validation.ValidationResult;
 import org.openide.util.NbBundle;
@@ -43,6 +44,7 @@ public class OptionsValidator {
         return this;
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "OptionsValidator.skeleton.title=Skeleton",
         "OptionsValidator.skeleton.notZip=Skeleton is not Zip file."

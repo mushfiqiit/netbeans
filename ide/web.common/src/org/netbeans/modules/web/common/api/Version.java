@@ -23,6 +23,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Parameters;
 
 /**
@@ -43,18 +44,18 @@ public final class Version {
 
     private final String version;
 
-    private final Integer majorNumber;
+    @NullAllowed private final Integer majorNumber;
 
-    private final Integer minorNumber;
+    @NullAllowed private final Integer minorNumber;
 
-    private final Integer microNumber;
+    @NullAllowed private final Integer microNumber;
 
-    private final Integer updateNumber;
+    @NullAllowed private final Integer updateNumber;
 
     private final String qualifier;
 
-    private Version(String version, Integer majorNumber, Integer minorNumber,
-            Integer microNumber, Integer updateNumber, String qualifier) {
+    private Version(String version, @NullAllowed Integer majorNumber, @NullAllowed Integer minorNumber,
+            @NullAllowed Integer microNumber, @NullAllowed Integer updateNumber, String qualifier) {
         this.version = version;
         this.majorNumber = majorNumber;
         this.minorNumber = minorNumber;
@@ -301,7 +302,7 @@ public final class Version {
         return compare(qualifier, o.qualifier);
     }
 
-    private static int compare(Integer o1, Integer o2) {
+    private static int compare(@NullAllowed Integer o1, @NullAllowed Integer o2) {
         if (o1 == null && o2 == null) {
             return 0;
         }

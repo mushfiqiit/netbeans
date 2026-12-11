@@ -28,6 +28,8 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.io.Hyperlink;
 import org.netbeans.api.io.OutputColor;
 import org.netbeans.api.io.ShowOperation;
@@ -59,7 +61,7 @@ public class BridgingIOProvider<IO, S extends PrintWriter, P, F>
             = EnumSet.of(ShowOperation.OPEN, ShowOperation.MAKE_VISIBLE);
 
     private final InputOutputProvider<IO, S, P, F> providerDelegate;
-    private Lookup lookup = null;
+    @NullAllowed private Lookup lookup = null;
 
     public static <A, B extends PrintWriter, C, D> IOProvider create(
             InputOutputProvider<A, B, C, D> delegate) {
@@ -92,7 +94,7 @@ public class BridgingIOProvider<IO, S extends PrintWriter, P, F>
 
     @Override
     public InputOutput getIO(String name, boolean newIO, Action[] actions,
-            IOContainer ioContainer) {
+            @NullAllowed IOContainer ioContainer) {
         Object[] lookupContent;
         if (ioContainer != null) {
             lookupContent = Arrays.copyOf(actions, actions.length + 1, Object[].class);
@@ -113,6 +115,7 @@ public class BridgingIOProvider<IO, S extends PrintWriter, P, F>
         return new BridgingOutputWriter(io, out);
     }
 
+    @CheckForNull
     private Hyperlink listenerToHyperlink(
             final OutputListener l,
             final boolean important) {
@@ -237,7 +240,7 @@ public class BridgingIOProvider<IO, S extends PrintWriter, P, F>
      */
     private class BridgingOutputWriter extends OutputWriter {
 
-        PrintWriter printWriterToReplace = null;
+        @NullAllowed PrintWriter printWriterToReplace = null;
         private final S writerDelegate;
         private final IO ioDelegate;
 
@@ -352,7 +355,7 @@ public class BridgingIOProvider<IO, S extends PrintWriter, P, F>
             private final S writer;
             private final F fold;
 
-            public BridgingFoldHandleDefinition(S writer, F fold) {
+            public BridgingFoldHandleDefinition(S writer, @NullAllowed F fold) {
                 this.writer = writer;
                 this.fold = fold;
             }

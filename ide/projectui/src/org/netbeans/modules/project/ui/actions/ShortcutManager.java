@@ -26,6 +26,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Manages shortcuts based on the action's command.
@@ -56,7 +58,7 @@ class ShortcutManager {
             action.putValue(Action.ACCELERATOR_KEY, shorcut);
         }
     }
-    public void registerShortcut(String command, Object shortcut) {
+    public void registerShortcut(@NullAllowed String command, @NullAllowed Object shortcut) {
         Set<Action> actionsToChange = null;
         synchronized (this) {
             Object exShorcut = getShortcut(command);
@@ -80,7 +82,8 @@ class ShortcutManager {
             }
         }
     }
-    public synchronized Object getShortcut(String command) {
+    @CheckForNull
+    public synchronized Object getShortcut(@NullAllowed String command) {
         return shorcuts.get(command);
     }
 

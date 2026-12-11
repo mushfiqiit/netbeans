@@ -24,6 +24,7 @@ import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.util.Lookup;
 import org.netbeans.modules.xml.xam.Model;
 import org.netbeans.modules.xml.xam.spi.Validator.ResultItem;
@@ -105,6 +106,7 @@ public class Validation {
         myValidationResult.addAll(errors);
     }
     
+    @CheckForNull
     public List<ResultItem> getValidationResult() {
         if (myValidationResult == null) {
             return null;

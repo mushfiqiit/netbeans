@@ -30,6 +30,8 @@ import java.util.jar.Attributes;
 import java.util.jar.JarFile;
 import java.util.jar.Manifest;
 import org.apache.maven.plugin.MojoExecutionException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Tag examines the manifest of a jar file and retrieves netbeans specific information.
@@ -39,16 +41,16 @@ import org.apache.maven.plugin.MojoExecutionException;
  */
 public class ExamineManifest  {
     
-    private File jarFile;
-    private File manifestFile;
+    @NullAllowed private File jarFile;
+    @NullAllowed private File manifestFile;
     // package private to simplify testing
     private boolean netbeansModule;
     private boolean localized;
-    private String specVersion;
-    private String implVersion;
-    private String module;
-    private String moduleDeps;
-    private String locBundle;
+    @NullAllowed private String specVersion;
+    @NullAllowed private String implVersion;
+    @NullAllowed private String module;
+    @NullAllowed private String moduleDeps;
+    @NullAllowed private String locBundle;
     private boolean publicPackages;
     private boolean populateDependencies = false;
     private List<String> dependencyTokens = Collections.emptyList();
@@ -173,6 +175,7 @@ public class ExamineManifest  {
      * Getter for property jarFile.
      * @return Value of property jarFile.
      */
+    @CheckForNull
     public java.io.File getJarFile() {
         return jarFile;
     }
@@ -189,6 +192,7 @@ public class ExamineManifest  {
      * @return Value of property manifestFile.
      *
      */
+    @CheckForNull
     public File getManifestFile()
     {
         return manifestFile;
@@ -218,43 +222,48 @@ public class ExamineManifest  {
         this.localized = localized;
     }
 
+    @CheckForNull
     public String getSpecVersion() {
         return specVersion;
     }
 
-    public void setSpecVersion(String specVersion) {
+    public void setSpecVersion(@NullAllowed String specVersion) {
         this.specVersion = specVersion;
     }
 
+    @CheckForNull
     public String getImplVersion() {
         return implVersion;
     }
 
-    public void setImplVersion(String implVersion) {
+    public void setImplVersion(@NullAllowed String implVersion) {
         this.implVersion = implVersion;
     }
 
+    @CheckForNull
     public String getModule() {
         return module;
     }
 
-    public void setModule(String module) {
+    public void setModule(@NullAllowed String module) {
         this.module = module;
     }
 
+    @CheckForNull
     public String getModuleDeps() {
         return moduleDeps;
     }
 
-    public void setModuleDeps(String moduleDeps) {
+    public void setModuleDeps(@NullAllowed String moduleDeps) {
         this.moduleDeps = moduleDeps;
     }
 
+    @CheckForNull
     public String getLocBundle() {
         return locBundle;
     }
 
-    public void setLocBundle(String locBundle) {
+    public void setLocBundle(@NullAllowed String locBundle) {
         this.locBundle = locBundle;
     }
 

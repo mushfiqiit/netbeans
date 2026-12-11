@@ -21,6 +21,8 @@ package org.netbeans.modules.javascript2.debug.breakpoints;
 
 import java.lang.ref.Reference;
 import java.lang.ref.WeakReference;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * A utility class that manages status of JavaScript breakpoints.
@@ -33,11 +35,11 @@ public class JSBreakpointStatus {
     
     private JSBreakpointStatus() {}
     
-    public static void setValid(JSLineBreakpoint lb, String message) {
+    public static void setValid(JSLineBreakpoint lb, @NullAllowed String message) {
         lb.setValid(message);
     }
 
-    public static final void setInvalid(JSLineBreakpoint lb, String message) {
+    public static final void setInvalid(JSLineBreakpoint lb, @NullAllowed String message) {
         lb.setInvalid(message);
     }
     
@@ -50,7 +52,7 @@ public class JSBreakpointStatus {
      * 
      * @param lb the active breakpoint. <code>null</code> resets to no active breakpoint.
      */
-    public static void setActive(JSLineBreakpoint lb) {
+    public static void setActive(@NullAllowed JSLineBreakpoint lb) {
         synchronized (JSBreakpointStatus.class) {
             JSLineBreakpoint oldBreakpoint = activeBPRef.get();
             if(oldBreakpoint != null) {
@@ -66,6 +68,7 @@ public class JSBreakpointStatus {
     /**
      * @return The active breakpoint, or <code>null</code>.
      */
+    @CheckForNull
     public static JSLineBreakpoint getActive() {
         synchronized (JSBreakpointStatus.class) {
             return activeBPRef.get();

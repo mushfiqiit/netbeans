@@ -33,6 +33,8 @@ import java.util.logging.Logger;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.dbgp.DebugSession;
 import org.openide.DialogDisplayer;
 import org.openide.NotifyDescriptor;
@@ -64,7 +66,7 @@ public abstract class DbgpMessage {
     protected static final String HTML_LT = "&lt"; // NOI18N
     protected static final String HTML_GT = "&gt"; // NOI18N
     private static final java.util.Map<String, Character> ENTITIES = new HashMap<>();
-    private static DocumentBuilder builder;
+    @NullAllowed private static DocumentBuilder builder;
     private static AtomicInteger myMaxDataSize = new AtomicInteger(MAX_PACKET_SIZE);
     private Node myNode;
 
@@ -86,6 +88,7 @@ public abstract class DbgpMessage {
         myNode = node;
     }
 
+    @CheckForNull
     public static DbgpMessage create(InputStream inputStream, String projectEncoding) throws SocketException {
         try {
             int size = getDataSize(inputStream);
@@ -106,7 +109,7 @@ public abstract class DbgpMessage {
         return null;
     }
 
-    public abstract void process(DebugSession session, DbgpCommand command);
+    public abstract void process(DebugSession session, @NullAllowed DbgpCommand command);
 
     public static int getMaxDataSize() {
         return myMaxDataSize.get();
@@ -119,7 +122,8 @@ public abstract class DbgpMessage {
         }
     }
 
-    public static DbgpMessage create(Node node) {
+    @CheckForNull
+    public static DbgpMessage create(@NullAllowed Node node) {
         if (node == null) {
             return null;
         }
@@ -170,6 +174,7 @@ public abstract class DbgpMessage {
         }
     }
 
+    @CheckForNull
     protected static Node getChild(Node node, String nodeName) {
         NodeList list = node.getChildNodes();
         for (int i = 0; i < list.getLength(); i++) {
@@ -201,7 +206,7 @@ public abstract class DbgpMessage {
         Logger.getLogger(DbgpMessage.class.getName()).log(Level.SEVERE, null, e);
     }
 
-    private static void logDebugInfo(byte[] bytes) {
+    private static void logDebugInfo(@NullAllowed byte[] bytes) {
         try {
             if (bytes != null) {
                 Logger.getLogger(DbgpMessage.class.getName()).log(Level.FINE, new String(bytes, ISO_CHARSET));
@@ -218,13 +223,14 @@ public abstract class DbgpMessage {
             + "Report issue, provide steps to reproduce and attach IDE and ideally also Xdebug log.\n\n"
             + "Xdebug 3: Add xdebug.log=/log_path/xdebug.log to your php.ini.\n"
             + "Xdebug 2: Add xdebug.remote_log=/log_path/xdebug.log to your php.ini.")
-    private static void notifyPacketError(Exception e) {
+    private static void notifyPacketError(@NullAllowed Exception e) {
         if (e != null) {
             LOGGER.log(Level.INFO, null, e);
         }
         DialogDisplayer.getDefault().notifyLater(new NotifyDescriptor.Message(Bundle.DbgpMessage_packet_error(), NotifyDescriptor.ERROR_MESSAGE));
     }
 
+    @CheckForNull
     private static byte[] getContent(InputStream inputStream, int size)
             throws IOException {
         byte[] bytes = new byte[size];
@@ -306,7 +312,8 @@ public abstract class DbgpMessage {
         return out.toString();
     }
 
-    private static Node getNode(byte[] bytes, String projectEncoding) throws IOException {
+    @CheckForNull
+    private static Node getNode(@NullAllowed byte[] bytes, String projectEncoding) throws IOException {
         if (builder == null || bytes == null) {
             return null;
         }
@@ -342,6 +349,7 @@ public abstract class DbgpMessage {
 
     private static class StubResolver implements EntityResolver {
 
+        @CheckForNull
         @Override
         public InputSource resolveEntity(String publicId, String systemId)
                 throws SAXException, IOException {
@@ -357,7 +365,7 @@ public abstract class DbgpMessage {
         }
 
         @Override
-        public void process(DebugSession session, DbgpCommand command) {
+        public void process(DebugSession session, @NullAllowed DbgpCommand command) {
         }
 
     }

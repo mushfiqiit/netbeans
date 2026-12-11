@@ -20,6 +20,7 @@ package org.netbeans.modules.selenium2.webclient.protractor.preferences;
 
 import java.io.File;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.web.common.api.ValidationResult;
@@ -47,7 +48,7 @@ public class ProtractorPreferencesValidator {
     }
 
     @NbBundle.Messages("ProtractorPreferencesValidator.protractor.name=Protractor")
-    public ProtractorPreferencesValidator validateProtractor(String protractor) {
+    public ProtractorPreferencesValidator validateProtractor(@NullAllowed String protractor) {
         String warning = ExternalExecutableValidator.validateCommand(protractor, Bundle.ProtractorPreferencesValidator_protractor_name());
         if (warning != null) {
             result.addWarning(new ValidationResult.Message("path", warning)); // NOI18N
@@ -56,7 +57,7 @@ public class ProtractorPreferencesValidator {
     }
 
     @NbBundle.Messages("ProtractorPreferencesValidator.userConfigurationFile.name=Configuration File")
-    public ProtractorPreferencesValidator validateUserConfigurationFile(Project project, String userConfigurationFile) {
+    public ProtractorPreferencesValidator validateUserConfigurationFile(Project project, @NullAllowed String userConfigurationFile) {
         String warning = validateFile(project, Bundle.ProtractorPreferencesValidator_userConfigurationFile_name(), userConfigurationFile, false);
         if (warning != null) {
             result.addWarning(new ValidationResult.Message("configuration file", warning)); // NOI18N
@@ -89,7 +90,7 @@ public class ProtractorPreferencesValidator {
         "ProtractorPreferencesValidator.validateFile.notUnderProject={0} is not under project's directory."
     })
     @CheckForNull
-    private static String validateFile(Project project, String source, String filePath, boolean writable) {
+    private static String validateFile(Project project, String source, @NullAllowed String filePath, boolean writable) {
         if (filePath == null || filePath.trim().isEmpty()) {
             return Bundle.ProtractorPreferencesValidator_validateFile_missing(source);
         }

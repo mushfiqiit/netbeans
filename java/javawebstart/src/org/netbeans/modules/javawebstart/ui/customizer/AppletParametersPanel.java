@@ -25,6 +25,7 @@
 package org.netbeans.modules.javawebstart.ui.customizer;
 
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javawebstart.ui.customizer.JWSProjectProperties.PropertiesTableModel;
 
 /**
@@ -34,8 +35,8 @@ import org.netbeans.modules.javawebstart.ui.customizer.JWSProjectProperties.Prop
 public class AppletParametersPanel extends javax.swing.JPanel {
     
     private PropertiesTableModel tableModel;
-    private Document appletWidthDoc;
-    private Document appletHeightDoc;
+    @NullAllowed private Document appletWidthDoc;
+    @NullAllowed private Document appletHeightDoc;
     
     /** Creates new form AppletParametersPanel */
     public AppletParametersPanel(PropertiesTableModel mdl, Document widthDoc, Document heightDoc) {

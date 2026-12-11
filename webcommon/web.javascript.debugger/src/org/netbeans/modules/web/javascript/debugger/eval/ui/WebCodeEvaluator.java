@@ -22,6 +22,8 @@ package org.netbeans.modules.web.javascript.debugger.eval.ui;
 import java.awt.event.ActionListener;
 import java.util.List;
 import javax.swing.JEditorPane;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.modules.web.javascript.debugger.MiscEditorUtil;
 import org.netbeans.modules.web.javascript.debugger.locals.VariablesModel;
@@ -43,7 +45,7 @@ public class WebCodeEvaluator extends CodeEvaluator.EvaluatorService {
     
     private final Debugger debugger;
     private final CodeEvaluator.DefaultExpressionsHistoryPersistence historyPersistence;
-    private String expression;
+    @NullAllowed private String expression;
     private static RequestProcessor rp = new RequestProcessor("Debugger Evaluator", 1);  // NOI18N
     private final RequestProcessor.Task evalTask = rp.create(new EvaluateTask());
     private CodeEvaluator.Result<ScopedRemoteObject, CodeEvaluator.Result.DefaultHistoryItem> result;
@@ -71,6 +73,7 @@ public class WebCodeEvaluator extends CodeEvaluator.EvaluatorService {
         evalTask.schedule(0);
     }
 
+    @CheckForNull
     private String getExpression() {
         return expression;
     }
@@ -107,7 +110,8 @@ public class WebCodeEvaluator extends CodeEvaluator.EvaluatorService {
                 }
         }
         
-        private CodeEvaluator.Result.DefaultHistoryItem getHistoryItem(final String expr, final ScopedRemoteObject result) {
+        @CheckForNull
+        private CodeEvaluator.Result.DefaultHistoryItem getHistoryItem(final String expr, @NullAllowed final ScopedRemoteObject result) {
             if (result != null) {
                 RemoteObject var = result.getRemoteObject();
                 RemoteObject.Type type = var.getType();

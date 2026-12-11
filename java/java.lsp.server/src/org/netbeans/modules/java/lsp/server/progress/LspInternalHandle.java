@@ -30,6 +30,8 @@ import org.eclipse.lsp4j.WorkDoneProgressEnd;
 import org.eclipse.lsp4j.WorkDoneProgressNotification;
 import org.eclipse.lsp4j.WorkDoneProgressReport;
 import org.eclipse.lsp4j.jsonrpc.messages.Either;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.lsp.server.protocol.NbCodeLanguageClient;
 import org.netbeans.modules.progress.spi.Controller;
 import org.netbeans.modules.progress.spi.InternalHandle;
@@ -54,7 +56,7 @@ public final class LspInternalHandle extends InternalHandle {
      */
     private final StackTraceElement[] creatorTrace;
     
-    private CompletableFuture<Either<String, Integer>> tokenPromise;
+    @NullAllowed private CompletableFuture<Either<String, Integer>> tokenPromise;
     private int reportedPercentage;
     
     /**
@@ -64,7 +66,7 @@ public final class LspInternalHandle extends InternalHandle {
     
     private boolean explicitCancelRequest;
     
-    private static Field controllerField;
+    @NullAllowed private static Field controllerField;
     
     public LspInternalHandle(OperationContext opContext, 
             NbCodeLanguageClient  lspClient, Function<InternalHandle, Controller> controllerProvider,
@@ -102,6 +104,7 @@ public final class LspInternalHandle extends InternalHandle {
         return opContext;
     }
     
+    @CheckForNull
     private synchronized Controller findController() {
         if (controllerField == null) {
             try {
@@ -199,6 +202,7 @@ public final class LspInternalHandle extends InternalHandle {
         notify(report);
     }
     
+    @CheckForNull
     Either<String, Integer> token() {
         if (tokenPromise == null || tokenPromise.isCompletedExceptionally()) {
             return null;

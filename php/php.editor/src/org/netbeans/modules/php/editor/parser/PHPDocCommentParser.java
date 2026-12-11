@@ -26,6 +26,7 @@ import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.php.api.annotation.PhpAnnotations;
 import org.netbeans.modules.php.api.util.StringUtils;
@@ -199,6 +200,7 @@ public class PHPDocCommentParser {
         return new PHPDocBlock(Math.min(startOffset + 3, endOffset), endOffset, blockDescription, tags);
     }
 
+    @CheckForNull
     private PHPDocTag createTag(int start, int end, AnnotationParsedLine type, String description, String originalComment, int originalCommentStart) {
         final Map<OffsetRange, String> types = type.getTypes();
         if (types.isEmpty()) {
@@ -324,6 +326,7 @@ public class PHPDocCommentParser {
         return types;
     }
 
+    @CheckForNull
     private String getVariableName(String description) {
         String[] tokens = description.trim().split("[ \n\t]+"); //NOI18N
         String variable = null;
@@ -341,6 +344,7 @@ public class PHPDocCommentParser {
                 || token.startsWith("...$")  /* variadic variable */; //NOI18N
     }
 
+    @CheckForNull
     private String getMethodName(String description) {
         String name = null;
         int index = findParameterStartPosition(description);
@@ -454,6 +458,7 @@ public class PHPDocCommentParser {
         return text;
     }
 
+    @CheckForNull
     private AnnotationParsedLine findTagOnLine(String line) {
         AnnotationParsedLine result = null;
         if (line.length() > 0 && line.charAt(0) == '@') {
@@ -487,6 +492,7 @@ public class PHPDocCommentParser {
         return StringUtils.implode(tokenList, " ");
     }
 
+    @CheckForNull
     private AnnotationParsedLine fetchCustomAnnotationLine(final String line) {
         AnnotationParsedLine result = null;
         for (AnnotationLineParser annotationLineParser : LINE_PARSERS) {

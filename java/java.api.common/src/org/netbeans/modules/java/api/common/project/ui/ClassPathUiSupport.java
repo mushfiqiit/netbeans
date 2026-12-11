@@ -29,6 +29,7 @@ import java.util.List;
 import java.util.Set;
 import javax.swing.DefaultListModel;
 import javax.swing.ListSelectionModel;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.libraries.LibrariesCustomizer;
 import org.netbeans.api.project.libraries.Library;
 import org.netbeans.modules.java.api.common.classpath.ClassPathSupport;
@@ -184,7 +185,7 @@ public final class ClassPathUiSupport {
     }
     
     public static int[] addLibraries( DefaultListModel listModel, int[] indices, Library[] libraries, 
-            Set<Library> alreadyIncludedLibs, Callback callback) {
+            Set<Library> alreadyIncludedLibs, @NullAllowed Callback callback) {
         int lastIndex = indices == null || indices.length == 0 ? listModel.getSize() - 1 : indices[indices.length - 1];
         for (int i = 0, j=1; i < libraries.length; i++) {
             if (!alreadyIncludedLibs.contains(libraries[i])) {
@@ -214,7 +215,7 @@ public final class ClassPathUiSupport {
     }
 
     public static int[] addJarFiles( DefaultListModel listModel, int[] indices, String filePaths[], File base, 
-            String[] variables, Callback callback) {
+            @NullAllowed String[] variables, @NullAllowed Callback callback) {
         int lastIndex = indices == null || indices.length == 0 ? listModel.getSize() - 1 : indices[indices.length - 1];
         int[] indexes = new int[filePaths.length];
         for( int i = 0, delta = 0; i+delta < filePaths.length; ) {            
@@ -238,7 +239,7 @@ public final class ClassPathUiSupport {
     }
     
     public static int[] addArtifacts( DefaultListModel listModel, int[] indices, AntArtifactItem artifactItems[],
-            Callback callback) {
+            @NullAllowed Callback callback) {
         int lastIndex = indices == null || indices.length == 0 ? listModel.getSize() - 1 : indices[indices.length - 1];
         int[] indexes = new int[artifactItems.length];
         for( int i = 0; i < artifactItems.length; i++ ) {

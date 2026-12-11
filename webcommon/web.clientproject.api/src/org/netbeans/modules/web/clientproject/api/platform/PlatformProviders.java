@@ -241,7 +241,7 @@ public final class PlatformProviders {
     private final class DelegatingPlatformProviderListener implements PlatformProviderImplementationListener {
 
         @Override
-        public void propertyChanged(Project project, PlatformProviderImplementation platformProvider, PropertyChangeEvent event) {
+        public void propertyChanged(@NullAllowed Project project, PlatformProviderImplementation platformProvider, PropertyChangeEvent event) {
             Parameters.notNull("platformProvider", platformProvider); // NOI18N
             Parameters.notNull("event", event); // NOI18N
             PlatformProvider provider = findPlatformProvider(platformProvider);

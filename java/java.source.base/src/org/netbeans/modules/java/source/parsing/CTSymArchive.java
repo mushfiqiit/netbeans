@@ -30,6 +30,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 
@@ -43,7 +44,7 @@ public class CTSymArchive extends CachingArchive {
     private static final Logger LOG = Logger.getLogger(CTSymArchive.class.getName());
 
     private final File ctSym;
-    private final String pathToRootInCtSym;
+    @NullAllowed private final String pathToRootInCtSym;
     private ZipFile zipFile;
     private Map<String,Set<String>> pkgs;
 
@@ -126,6 +127,7 @@ public class CTSymArchive extends CachingArchive {
             super.getArchive(flags);
     }
 
+    @CheckForNull
     @Override
     protected String getPathToRoot(final short flags) {
         return flags == 0 ?

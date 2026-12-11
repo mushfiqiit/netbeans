@@ -20,6 +20,8 @@ package org.netbeans.modules.css.visual;
 
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Descriptor of a filter.
@@ -30,7 +32,7 @@ public class Filter {
     /** Name of the property fired when the pattern changes. */
     public static final String PROPERTY_PATTERN = "pattern"; // NOI18N
     /** Pattern of this filter. */
-    private String pattern;
+    @NullAllowed private String pattern;
     /** Property change support. */
     private PropertyChangeSupport changeSupport = new PropertyChangeSupport(this);
 
@@ -39,6 +41,7 @@ public class Filter {
      *
      * @return pattern of this filter.
      */
+    @CheckForNull
     public String getPattern() {
         return pattern;
     }
@@ -48,7 +51,7 @@ public class Filter {
      *
      * @param pattern new pattern of this filter.
      */
-    void setPattern(String pattern) {
+    void setPattern(@NullAllowed String pattern) {
         String oldPattern = this.pattern;
         this.pattern = pattern;
         changeSupport.firePropertyChange(PROPERTY_PATTERN, oldPattern, pattern);

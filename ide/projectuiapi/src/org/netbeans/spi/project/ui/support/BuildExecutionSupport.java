@@ -20,6 +20,8 @@
 package org.netbeans.spi.project.ui.support;
 
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.project.uiapi.BuildExecutionSupportImplementation;
 import org.netbeans.modules.project.uiapi.Utilities;
 import org.openide.filesystems.FileObject;
@@ -42,7 +44,7 @@ public final class BuildExecutionSupport {
      * It is assumed that the given job instance is registered only once.
      * @param item
      */
-    public static void registerRunningItem(BuildExecutionSupport.Item item) {
+    public static void registerRunningItem(@NullAllowed BuildExecutionSupport.Item item) {
         Utilities.getBuildExecutionSupportImplementation().registerRunningItem(item);
     }
 
@@ -53,7 +55,7 @@ public final class BuildExecutionSupport {
      * registerRunningItem() method was called.
      * @param item
      */
-    public static void registerFinishedItem(BuildExecutionSupport.Item item) {
+    public static void registerFinishedItem(@NullAllowed BuildExecutionSupport.Item item) {
         Utilities.getBuildExecutionSupportImplementation().registerFinishedItem(item);
     }
 
@@ -63,6 +65,7 @@ public final class BuildExecutionSupport {
      * @return item
      * @since 1.78
      */
+    @CheckForNull
     public static BuildExecutionSupport.Item getLastFinishedItem() {
         return Utilities.getBuildExecutionSupportImplementation().getLastItem();
     }

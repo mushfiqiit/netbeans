@@ -43,7 +43,7 @@ public class JsParserResult extends BaseParserResult {
     }
 
     @NonNull
-    private static Lookup createAdditionalLookup(FunctionNode root) {
+    private static Lookup createAdditionalLookup(@NullAllowed FunctionNode root) {
         return root == null ?
                 Lookup.EMPTY :
                 Lookups.fixed(root);

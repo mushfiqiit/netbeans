@@ -21,6 +21,8 @@ package org.netbeans.modules.java.source;
 
 import java.io.IOException;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 import org.openide.loaders.DataObject;
 import org.openide.text.CloneableEditorSupport;
@@ -35,7 +37,7 @@ import org.openide.util.lookup.ServiceProvider;
  */
 public final class DefaultPositionRefProvider extends PositionRefProvider {
 
-    private final CloneableEditorSupport ces;
+    @NullAllowed private final CloneableEditorSupport ces;
     private final EditorSupport es;
     private final Lookup.Provider lkpProv;
 
@@ -65,6 +67,7 @@ public final class DefaultPositionRefProvider extends PositionRefProvider {
     @ServiceProvider(service = PositionRefProvider.Factory.class)
     public static final class FactoryImpl implements PositionRefProvider.Factory {
 
+        @CheckForNull
         @Override
         public PositionRefProvider create(FileObject fo) throws IOException {
             DataObject dob = DataObject.find(fo);

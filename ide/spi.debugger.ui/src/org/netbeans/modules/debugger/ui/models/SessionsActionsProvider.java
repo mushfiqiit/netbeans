@@ -23,6 +23,7 @@ import java.awt.event.ActionEvent;
 import javax.swing.AbstractAction;
 import javax.swing.Action;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.Session;
 import org.netbeans.spi.viewmodel.Models;
@@ -39,7 +40,7 @@ import org.openide.util.RequestProcessor;
  */
 public class SessionsActionsProvider implements NodeActionsProvider {
     
-    private RequestProcessor sessionActionsRP;
+    @NullAllowed private RequestProcessor sessionActionsRP;
     
     private synchronized RequestProcessor getSessionActionsRP() {
         if (sessionActionsRP == null) {

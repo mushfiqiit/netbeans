@@ -22,6 +22,7 @@ import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.html.editor.api.gsf.CustomAttribute;
 import org.netbeans.modules.html.editor.lib.api.HelpItem;
 import org.netbeans.modules.html.editor.lib.api.HelpResolver;
@@ -76,6 +77,7 @@ public class LatteCustomAttribute implements CustomAttribute {
             return documentation.getContent();
         }
 
+        @CheckForNull
         @Override
         public URL getHelpURL() {
             try {

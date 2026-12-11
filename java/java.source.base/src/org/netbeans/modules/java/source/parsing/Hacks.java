@@ -26,6 +26,7 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.tools.Diagnostic;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.java.source.parsing.CompilationInfoImpl.RichDiagnostic;
 
 /**
@@ -70,6 +71,7 @@ public class Hacks {
         }
     }
     
+    @CheckForNull
     private static JCDiagnostic getJCDiagnostic(Diagnostic<?> d) {
         if (d instanceof JCDiagnostic) {
             return ((JCDiagnostic)d);
@@ -96,6 +98,7 @@ public class Hacks {
      * @param index parameter index to extract
      * @return parameter value, null if index is out of range
      */
+    @CheckForNull
     public static Object getDiagnosticParam(Diagnostic<?> d, int index) {
         JCDiagnostic jcd = getJCDiagnostic(d);
         if (jcd == null) {

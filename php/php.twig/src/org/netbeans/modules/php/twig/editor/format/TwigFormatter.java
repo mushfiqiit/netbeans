@@ -21,6 +21,7 @@
  */
 package org.netbeans.modules.php.twig.editor.format;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.Formatter;
 import org.netbeans.modules.csl.spi.ParserResult;
 import org.netbeans.modules.editor.indent.spi.Context;
@@ -28,7 +29,7 @@ import org.netbeans.modules.editor.indent.spi.Context;
 public class TwigFormatter implements Formatter {
 
     @Override
-    public void reformat(Context context, ParserResult info) {
+    public void reformat(Context context, @NullAllowed ParserResult info) {
     }
 
     @Override

@@ -20,6 +20,8 @@
 package org.netbeans.modules.php.project.connections.spi;
 
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.validation.ValidationResult;
 import org.netbeans.modules.php.project.connections.ConfigManager;
 import org.openide.windows.InputOutput;
@@ -69,6 +71,7 @@ public interface RemoteConnectionProvider {
      *         or <code>null</code>.
      * @see #createRemoteConfiguration(org.netbeans.modules.php.project.connections.ConfigManager.Configuration)
      */
+    @CheckForNull
     RemoteConfiguration getRemoteConfiguration(ConfigManager.Configuration configuration);
 
     /**
@@ -80,7 +83,8 @@ public interface RemoteConnectionProvider {
      * @return {@link RemoteClient remote client} or <code>null</code>.
      * @see #getRemoteConfiguration(org.netbeans.modules.php.project.connections.ConfigManager.Configuration)
      */
-    RemoteClient getRemoteClient(RemoteConfiguration remoteConfiguration, InputOutput io);
+    @CheckForNull
+    RemoteClient getRemoteClient(RemoteConfiguration remoteConfiguration, @NullAllowed InputOutput io);
 
     /**
      * Get a {@link RemoteConfigurationPanel remote configuration panel} if
@@ -93,6 +97,7 @@ public interface RemoteConnectionProvider {
      *         or <code>null</code>.
      * @see #getRemoteConfiguration(org.netbeans.modules.php.project.connections.ConfigManager.Configuration)
      */
+    @CheckForNull
     RemoteConfigurationPanel getRemoteConfigurationPanel(ConfigManager.Configuration configuration);
 
     /**
@@ -101,6 +106,7 @@ public interface RemoteConnectionProvider {
      * @param remoteConfiguration remote configuration to be validated
      * @return errors/warnings or {@code null} if this provider cannot validate the given configuration
      */
+    @CheckForNull
     ValidationResult validate(RemoteConfiguration remoteConfiguration);
 
 }

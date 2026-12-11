@@ -24,6 +24,7 @@ import com.sun.jna.platform.win32.WinDef.DWORDByReference;
 import com.sun.jna.platform.win32.WinError;
 import com.sun.jna.platform.win32.WinNT.HRESULT;
 import com.sun.jna.win32.W32APIOptions;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 public abstract class ShlwapiUtil {
 
@@ -69,7 +70,7 @@ public abstract class ShlwapiUtil {
      * required size, in characters, of the buffer.</p>
      * @return
      */
-    public static String AssocQueryString(int flags, int str, String pszAssoc, String pszExtra) {
+    public static String AssocQueryString(int flags, int str, String pszAssoc, @NullAllowed String pszExtra) {
         int internalFlags = flags | Shlwapi.ASSOCF_NOTRUNCATE;
         DWORDByReference pcchOut = new DWORDByReference();
         HRESULT result = Shlwapi.INSTANCE.AssocQueryString(internalFlags, str, pszAssoc, pszExtra, null, pcchOut);

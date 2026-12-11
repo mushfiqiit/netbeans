@@ -19,6 +19,7 @@
 package org.netbeans.modules.maven.indexer.spi;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.indexer.api.NBVersionInfo;
 import org.netbeans.modules.maven.indexer.api.RepositoryInfo;
 
@@ -60,7 +61,7 @@ public interface BaseQueries {
      * @param repos repositories to search in
      * @return NBVersionInfo-s
      */
-    ResultImplementation<NBVersionInfo> getVersions(String groupId, String artifactId, List<RepositoryInfo> repos);
+    ResultImplementation<NBVersionInfo> getVersions(@NullAllowed String groupId, @NullAllowed String artifactId, List<RepositoryInfo> repos);
 
     /**
      * Returns all artifactId-s given by a groupId.

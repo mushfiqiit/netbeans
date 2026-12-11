@@ -49,6 +49,7 @@ import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.TypeElement;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
@@ -82,15 +83,15 @@ public class DeclarativeHintsParser {
     public static boolean disableCustomCode = false;
     
     //used by tests:
-    static Class<?>[] auxConditionClasses;
+    @NullAllowed static Class<?>[] auxConditionClasses;
 
     private static final class Impl {
     private final FileObject file;
     private final CharSequence text;
     private final TokenSequence<DeclarativeHintTokenId> input;
     private final Map<String, String> options = new HashMap<>();
-    private       String importsBlockCode;
-    private       int[] importsBlockSpan;
+    @NullAllowed private       String importsBlockCode;
+    @NullAllowed private       int[] importsBlockSpan;
     private final List<HintTextDescription> hints = new LinkedList<>();
     private final List<String> blocksCode = new LinkedList<>();
     private final List<int[]> blocksSpan = new LinkedList<>();
@@ -337,6 +338,7 @@ public class DeclarativeHintsParser {
         nextToken();
     }
     
+    @CheckForNull
     private String parseDisplayName() {
         if (token().id() == DeclarativeHintTokenId.CHAR_LITERAL || token().id() == DeclarativeHintTokenId.STRING_LITERAL) {
             Token<DeclarativeHintTokenId> t = token();
@@ -401,6 +403,7 @@ public class DeclarativeHintsParser {
      */
     private static final Reference<ClassPath> NONE = new WeakReference<>(null);
     
+    @CheckForNull
     private static ClassPath getJavacApiJarClasspath() {
         Reference<ClassPath> r = javacApiClasspath;
         ClassPath res = r.get();
@@ -545,12 +548,12 @@ public class DeclarativeHintsParser {
     public static final class Result {
 
         public final Map<String, String> options;
-        public final int[] importsBlock;
+        @NullAllowed public final int[] importsBlock;
         public final List<HintTextDescription> hints;
         public final List<int[]> blocks;
         public final List<ErrorDescription> errors;
 
-        public Result(Map<String, String> options, int[] importsBlock, List<HintTextDescription> hints, List<int[]> blocks, List<ErrorDescription> errors) {
+        public Result(Map<String, String> options, @NullAllowed int[] importsBlock, List<HintTextDescription> hints, List<int[]> blocks, List<ErrorDescription> errors) {
             this.options = options;
             this.importsBlock = importsBlock;
             this.hints = hints;
@@ -561,7 +564,7 @@ public class DeclarativeHintsParser {
     }
 
     public static final class HintTextDescription {
-        public final String displayName;
+        @NullAllowed public final String displayName;
         public final int textStart;
         public final int textEnd;
         public final int hintEnd;
@@ -570,7 +573,7 @@ public class DeclarativeHintsParser {
         public final List<FixTextDescription> fixes;
         public final Map<String, String> options;
 
-        public HintTextDescription(String displayName, int textStart, int textEnd, int hintEnd, List<Condition> conditions, List<int[]> conditionSpans, List<FixTextDescription> fixes, Map<String, String> options) {
+        public HintTextDescription(@NullAllowed String displayName, int textStart, int textEnd, int hintEnd, List<Condition> conditions, List<int[]> conditionSpans, List<FixTextDescription> fixes, Map<String, String> options) {
             this.displayName = displayName;
             this.textStart = textStart;
             this.textEnd = textEnd;
@@ -584,13 +587,13 @@ public class DeclarativeHintsParser {
     }
 
     public static final class FixTextDescription {
-        public final String displayName;
+        @NullAllowed public final String displayName;
         public final int[] fixSpan;
         public final List<Condition> conditions;
         public final List<int[]> conditionSpans;
         public final Map<String, String> options;
 
-        public FixTextDescription(String displayName, int[] fixSpan, List<Condition> conditions, List<int[]> conditionSpans, Map<String, String> options) {
+        public FixTextDescription(@NullAllowed String displayName, int[] fixSpan, List<Condition> conditions, List<int[]> conditionSpans, Map<String, String> options) {
             this.displayName = displayName;
             this.fixSpan = fixSpan;
             this.conditions = conditions;

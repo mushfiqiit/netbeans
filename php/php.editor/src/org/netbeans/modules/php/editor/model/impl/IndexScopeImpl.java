@@ -23,6 +23,7 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.php.editor.api.ElementQuery;
 import org.netbeans.modules.php.editor.api.ElementQuery.Index;
@@ -421,6 +422,7 @@ class IndexScopeImpl extends ScopeImpl implements IndexScope.PHP84IndexScope {
         return retval;
     }
 
+    @CheckForNull
     public IndexScopeImpl getCachedModelSupport() {
         return null;
     }

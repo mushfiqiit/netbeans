@@ -25,6 +25,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import javax.lang.model.SourceVersion;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.java.platform.JavaPlatformManager;
@@ -148,6 +149,7 @@ public class EnablePreview implements ErrorRule<Void> {
             }
         }
 
+        @CheckForNull
         @Override
         public ChangeInfo implement() throws Exception {
             enabler.enablePreview(newSourceLevel);

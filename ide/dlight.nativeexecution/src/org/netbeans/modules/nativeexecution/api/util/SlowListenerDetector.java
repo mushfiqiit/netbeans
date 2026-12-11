@@ -23,6 +23,7 @@ import java.awt.event.ActionListener;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.Timer;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -36,10 +37,10 @@ class SlowListenerDetector {
     private final int timeout;
     
     private final Object lock = new Object();
-    private Thread thread;
-    private StackTraceElement[] stackTrace;
+    @NullAllowed private Thread thread;
+    @NullAllowed private StackTraceElement[] stackTrace;
     private long startTime;
-    private String methodName;
+    @NullAllowed private String methodName;
 
     public SlowListenerDetector(int timeout, Logger log, Level level) {
         this.logger = log;

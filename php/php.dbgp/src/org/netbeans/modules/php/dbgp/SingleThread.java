@@ -27,6 +27,7 @@ import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Cancellable;
 import org.openide.util.Exceptions;
 
@@ -35,7 +36,7 @@ import org.openide.util.Exceptions;
  */
 public abstract class SingleThread extends ThreadPoolExecutor implements Runnable, Cancellable {
     final Object sync = new Object();
-    FutureTask task;
+    @NullAllowed FutureTask task;
 
     public SingleThread() {
         super(1, 1, 1000L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue<Runnable>());

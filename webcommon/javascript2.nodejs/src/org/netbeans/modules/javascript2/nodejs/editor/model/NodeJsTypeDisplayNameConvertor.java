@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.javascript2.nodejs.editor.model;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.javascript2.model.spi.TypeNameConvertor;
 import org.netbeans.modules.javascript2.types.api.Type;
 import org.netbeans.modules.javascript2.nodejs.editor.NodeJsUtils;
@@ -30,6 +31,7 @@ import org.netbeans.modules.javascript2.nodejs.editor.NodeJsUtils;
 public class NodeJsTypeDisplayNameConvertor implements TypeNameConvertor {
     private static final String REQUIRE_MODULE_NAME = NodeJsUtils.REQUIRE_METHOD_NAME + "." + NodeJsUtils.FAKE_OBJECT_NAME_PREFIX;
     
+    @CheckForNull
     @Override
     public String getDisplayName(Type type) {
         String typeString = type.getType();

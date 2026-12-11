@@ -27,6 +27,7 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.apache.maven.project.MavenProject;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.modules.maven.NbMavenProjectImpl;
@@ -156,7 +157,7 @@ public class OperationsImpl implements DeleteOperationImplementation, MoveOperat
         }
     }
     
-    private void checkParentProject(FileObject projectDir, final boolean delete, final String newName, final String oldName) throws IOException {
+    private void checkParentProject(FileObject projectDir, final boolean delete, @NullAllowed final String newName, final String oldName) throws IOException {
         final String prjLoc = projectDir.getNameExt();
         FileObject fo = projectDir.getParent();
         Project possibleParent = ProjectManager.getDefault().findProject(fo);

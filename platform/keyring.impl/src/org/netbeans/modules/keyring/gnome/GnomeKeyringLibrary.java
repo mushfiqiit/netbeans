@@ -31,6 +31,7 @@ import com.sun.jna.TypeConverter;
 import java.io.File;
 import java.util.Collections;
 import java.util.Map;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.SuppressWarnings;
 
 /**
@@ -95,7 +96,7 @@ public interface GnomeKeyringLibrary extends Library {
             /*GnomeKeyringAttributeList*/Pointer attributes);
 
     int gnome_keyring_item_create_sync(
-            String keyring,
+            @NullAllowed String keyring,
             /*GnomeKeyringItemType*/int type,
             String display_name,
             /*GnomeKeyringAttributeList*/Pointer attributes,
@@ -104,7 +105,7 @@ public interface GnomeKeyringLibrary extends Library {
             int[] item_id);
 
     int gnome_keyring_item_delete_sync(
-            String keyring,
+            @NullAllowed String keyring,
             int id);
 
     int gnome_keyring_find_items_sync(
@@ -118,10 +119,10 @@ public interface GnomeKeyringLibrary extends Library {
     @java.lang.SuppressWarnings("PublicField")
     @FieldOrder({"keyring", "item_id", "attributes", "secret"})
     class GnomeKeyringFound extends Structure {
-        public String keyring;
+        @NullAllowed public String keyring;
         public int item_id;
-        public /*GnomeKeyringAttributeList*/Pointer attributes;
-        public String secret;
+        @NullAllowed public /*GnomeKeyringAttributeList*/Pointer attributes;
+        @NullAllowed public String secret;
     }
 
     /** http://library.gnome.org/devel/glib/2.6/glib-Miscellaneous-Utility-Functions.html#g-set-application-name */

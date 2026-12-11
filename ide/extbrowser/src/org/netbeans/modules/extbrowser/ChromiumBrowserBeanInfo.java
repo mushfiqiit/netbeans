@@ -21,6 +21,7 @@ package org.netbeans.modules.extbrowser;
 
 import java.awt.Image;
 import java.beans.*;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.util.Exceptions;
 import org.openide.util.NbBundle;
 
@@ -56,6 +57,7 @@ public class ChromiumBrowserBeanInfo extends SimpleBeanInfo {
      * may override this if you want to (for example) return a
      * BeanInfo for a base class.
      */
+    @CheckForNull
     @Override
     public BeanInfo[] getAdditionalBeanInfo () {
         try {

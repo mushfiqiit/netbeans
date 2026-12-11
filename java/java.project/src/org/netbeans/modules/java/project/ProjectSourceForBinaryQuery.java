@@ -20,6 +20,7 @@ package org.netbeans.modules.java.project;
 
 import java.net.URI;
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.queries.SourceForBinaryQuery;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
@@ -38,6 +39,7 @@ public class ProjectSourceForBinaryQuery extends SourceForBinaryQueryImpl2Base {
     /** Default constructor for lookup. */
     public ProjectSourceForBinaryQuery() {}
 
+    @CheckForNull
     public SourceForBinaryQuery.Result findSourceRoots(URL binaryRoot) {
         Project project = FileOwnerQuery.getOwner(URI.create(binaryRoot.toString()));
         if (project != null) {
@@ -50,6 +52,7 @@ public class ProjectSourceForBinaryQuery extends SourceForBinaryQueryImpl2Base {
     }
 
     
+    @CheckForNull
     public Result findSourceRoots2(URL binaryRoot) {
         Project project = FileOwnerQuery.getOwner(URI.create(binaryRoot.toString()));
         if (project != null) {

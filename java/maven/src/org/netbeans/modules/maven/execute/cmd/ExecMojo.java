@@ -34,6 +34,7 @@ import org.codehaus.plexus.util.Base64;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.openide.filesystems.FileObject;
@@ -47,16 +48,16 @@ import org.openide.util.Exceptions;
 public class ExecMojo extends ExecutionEventObject {
         public final String goal;
         public final GAV plugin;
-        public final String phase;
-        public final String executionId;
-        private String errorMessage;
+        @NullAllowed public final String phase;
+        @NullAllowed public final String executionId;
+        @NullAllowed private String errorMessage;
         private InputLocation location;
         private URL[] classpathURLs;
-        private String implementationClass;
-        private File currentProjectLocation;
+        @NullAllowed private String implementationClass;
+        @NullAllowed private File currentProjectLocation;
 
 
-    public ExecMojo(String goal, GAV plugin, String phase, String executionId, ExecutionEvent.Type type) {
+    public ExecMojo(String goal, GAV plugin, @NullAllowed String phase, @NullAllowed String executionId, ExecutionEvent.Type type) {
         super(type);
         this.goal = goal;
         this.plugin = plugin;
@@ -129,6 +130,7 @@ public class ExecMojo extends ExecutionEventObject {
      * only applicable in mojofailed
      * @return 
      */
+    @CheckForNull
     public String getErrorMessage() {
         return errorMessage;
     }
@@ -149,6 +151,7 @@ public class ExecMojo extends ExecutionEventObject {
         this.classpathURLs = classpathURLs;
     }
     
+    @CheckForNull
     public URL getPluginJarURL() {
         if (classpathURLs != null) {
             String name = "/" + plugin.artifactId + "-" + plugin.version + ".jar";
@@ -162,11 +165,12 @@ public class ExecMojo extends ExecutionEventObject {
         return null;
     }
 
+    @CheckForNull
     public String getImplementationClass() {
         return implementationClass;
     }
 
-    void setImplementationClass(String implementationClass) {
+    void setImplementationClass(@NullAllowed String implementationClass) {
         this.implementationClass = implementationClass;
     }
 
@@ -186,7 +190,7 @@ public class ExecMojo extends ExecutionEventObject {
         return null;
     }
 
-    void setCurrentProjectLocation(File currentProjectLocation) {
+    void setCurrentProjectLocation(@NullAllowed File currentProjectLocation) {
         this.currentProjectLocation = currentProjectLocation;
     }
 }

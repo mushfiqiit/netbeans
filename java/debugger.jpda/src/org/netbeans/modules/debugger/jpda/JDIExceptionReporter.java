@@ -22,6 +22,7 @@ package org.netbeans.modules.debugger.jpda;
 import com.sun.jdi.InternalException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Exceptions;
 
 /**
@@ -59,7 +60,7 @@ public final class JDIExceptionReporter {
         callStartTime.set(System.nanoTime());
     }
 
-    public static void logCallEnd(String className, String methodName, Object ret) {
+    public static void logCallEnd(String className, String methodName, @NullAllowed Object ret) {
         long t2 = System.nanoTime();
         long t1 = callStartTime.get();
         callStartTime.remove();

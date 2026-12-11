@@ -36,6 +36,7 @@ import javax.swing.LayoutStyle.ComponentPlacement;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.api.validation.ValidationResult;
 import org.netbeans.modules.php.phpdoc.PhpDocumentorProvider;
@@ -123,6 +124,7 @@ final class PhpDocPanel extends JPanel {
         return !result.hasErrors();
     }
 
+    @CheckForNull
     public String getErrorMessage() {
         ValidationResult result = getValidationResult();
         ValidationResult.Message error = result.getFirstError();
@@ -132,6 +134,7 @@ final class PhpDocPanel extends JPanel {
         return null;
     }
 
+    @CheckForNull
     public String getWarningMessage() {
         ValidationResult result = getValidationResult();
         ValidationResult.Message warning = result.getFirstWarning();

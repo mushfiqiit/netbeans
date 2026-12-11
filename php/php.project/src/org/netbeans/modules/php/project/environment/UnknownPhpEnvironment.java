@@ -21,6 +21,8 @@ package org.netbeans.modules.php.project.environment;
 
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Class for unknown PHP environment, that means unsupported OS.
@@ -32,7 +34,7 @@ final class UnknownPhpEnvironment extends PhpEnvironment {
     }
 
     @Override
-    protected List<DocumentRoot> getDocumentRoots(String projectName) {
+    protected List<DocumentRoot> getDocumentRoots(@NullAllowed String projectName) {
         return Collections.<DocumentRoot>emptyList();
     }
 
@@ -41,6 +43,7 @@ final class UnknownPhpEnvironment extends PhpEnvironment {
         return Collections.<String>emptyList();
     }
 
+    @CheckForNull
     @Override
     public String getAnyPhpInterpreter() {
         return null;

@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.apisupport.refactoring;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.fileinfo.NonRecursiveFolder;
 import org.netbeans.api.java.source.TreePathHandle;
 import org.netbeans.api.project.FileOwnerQuery;
@@ -55,6 +56,7 @@ ould operate on.
      * @return Instance of RefactoringPlugin or null if the plugin is not applicable to
      * the passed refactoring.
      */
+    @CheckForNull
     public RefactoringPlugin createInstance(AbstractRefactoring refactoring) {
         Lookup look = refactoring.getRefactoringSource();
         FileObject file = look.lookup(FileObject.class);

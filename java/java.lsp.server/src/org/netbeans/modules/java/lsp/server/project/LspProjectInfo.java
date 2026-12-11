@@ -19,6 +19,7 @@
 package org.netbeans.modules.java.lsp.server.project;
 
 import java.net.URI;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -28,35 +29,35 @@ public class LspProjectInfo {
     /**
      * Project's directory
      */
-    public URI  projectDirectory;
+    @NullAllowed public URI  projectDirectory;
     
     /**
      * Project's name.
      */
-    public String name;
+    @NullAllowed public String name;
     
     /**
      * Project's display name as defined in project file(s)
      */
-    public String displayName;
+    @NullAllowed public String displayName;
     
     /**
      * The build system / project type. Ant, Gradle, Maven.
      */
-    public String projectType;
+    @NullAllowed public String projectType;
     
     /**
      * URIs of subprojects. Usually children of the project's own directory.
      */
-    public URI[] subprojects;
+    @NullAllowed public URI[] subprojects;
     
     /**
      * If part of a reactor or multi-project, the URI of the root project.
      */
-    public URI rootProject;
+    @NullAllowed public URI rootProject;
     
     /**
      * Supported project actions. Names.
      */
-    public String[] projectActionNames;
+    @NullAllowed public String[] projectActionNames;
 }

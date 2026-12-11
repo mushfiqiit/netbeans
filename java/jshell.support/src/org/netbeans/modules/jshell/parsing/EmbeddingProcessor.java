@@ -19,6 +19,7 @@
 package org.netbeans.modules.jshell.parsing;
 
 import java.io.IOException;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.jshell.model.Rng;
 import org.netbeans.modules.jshell.model.ConsoleSection;
 import org.netbeans.modules.jshell.model.ConsoleModel;
@@ -56,7 +57,7 @@ final class EmbeddingProcessor {
     
     private int snippetIndex;
 
-    public EmbeddingProcessor(ShellSession session, ConsoleContents contents, Snapshot snapshot, ConsoleSection snapshotInput) {
+    public EmbeddingProcessor(ShellSession session, ConsoleContents contents, Snapshot snapshot, @NullAllowed ConsoleSection snapshotInput) {
         this.session = session;
         this.contents = contents;
         this.model = contents.getSectionModel();

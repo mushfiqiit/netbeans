@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.lib.editor.util.CharSequenceUtilities;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.csl.api.StructureItem;
@@ -74,6 +75,7 @@ public class TwigStructureScanner implements StructureScanner {
 
     }
 
+    @CheckForNull
     @Override
     public Configuration getConfiguration() {
         return null;

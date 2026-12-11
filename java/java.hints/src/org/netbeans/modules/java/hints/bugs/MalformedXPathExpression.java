@@ -21,6 +21,7 @@ package org.netbeans.modules.java.hints.bugs;
 import com.sun.source.util.TreePath;
 import javax.xml.xpath.XPathExpressionException;
 import javax.xml.xpath.XPathFactory;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.java.hints.ArithmeticUtilities;
 import org.netbeans.spi.editor.hints.ErrorDescription;
 
@@ -52,6 +53,7 @@ import org.openide.util.NbBundle;
     suppressWarnings = { "MalformedXPath" }
 )
 public class MalformedXPathExpression {
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(value = "$xpath.evaluate($expr, $params)" , 
             constraints = { 

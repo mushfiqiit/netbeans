@@ -143,7 +143,7 @@ public class CachingPathArchive extends AbstractPathArchive {
     }
 
     @Override
-    public JavaFileObject create(String relativeName, JavaFileFilterImplementation filter) throws UnsupportedOperationException {
+    public JavaFileObject create(String relativeName, @NullAllowed JavaFileFilterImplementation filter) throws UnsupportedOperationException {
         throw new UnsupportedOperationException("Write not supported");   //NOI18N
     }
 

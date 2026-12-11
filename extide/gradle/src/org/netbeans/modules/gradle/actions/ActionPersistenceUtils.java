@@ -24,6 +24,7 @@ import java.io.OutputStream;
 import java.util.Iterator;
 import java.util.List;
 import static org.netbeans.modules.gradle.actions.CustomActionRegistrationSupport.ACTION_PROP_PREFIX;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.api.execute.ActionMapping;
 import org.netbeans.modules.gradle.api.execute.GradleExecConfiguration;
 import org.netbeans.modules.gradle.spi.GradleFiles;
@@ -68,7 +69,7 @@ public class ActionPersistenceUtils {
      * @param configId configuration ID
      * @return filename
      */
-    public static String getActionsFileName(String configId) {
+    public static String getActionsFileName(@NullAllowed String configId) {
         if (configId == null || GradleExecConfiguration.DEFAULT.equals(configId)) {
             return GradleFiles.GRADLE_PROPERTIES_NAME;
         } else {
@@ -82,7 +83,7 @@ public class ActionPersistenceUtils {
      * @param configId configuration ID
      * @return file instance, if it exists.
      */
-    public static FileObject findActionsFile(FileObject projectDirectory, String configId) {
+    public static FileObject findActionsFile(FileObject projectDirectory, @NullAllowed String configId) {
         return projectDirectory.getFileObject(getActionsFileName(configId));
     }
     

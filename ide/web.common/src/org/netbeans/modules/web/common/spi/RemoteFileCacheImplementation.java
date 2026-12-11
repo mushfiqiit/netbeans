@@ -21,6 +21,7 @@ package org.netbeans.modules.web.common.spi;
 
 import java.io.IOException;
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.filesystems.FileObject;
 
 /**
@@ -30,5 +31,6 @@ public interface RemoteFileCacheImplementation {
 
     FileObject getRemoteFile(URL file) throws IOException;
     
+    @CheckForNull
     URL isRemoteFile(FileObject fo);
 }

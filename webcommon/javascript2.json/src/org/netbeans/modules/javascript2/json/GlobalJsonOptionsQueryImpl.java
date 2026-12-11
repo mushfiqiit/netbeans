@@ -25,6 +25,7 @@ import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript2.json.spi.JsonOptionsQueryImplementation;
 import org.openide.filesystems.FileObject;
 import org.openide.util.lookup.ServiceProvider;
@@ -36,7 +37,7 @@ import org.openide.util.lookup.ServiceProvider;
 public class GlobalJsonOptionsQueryImpl implements JsonOptionsQueryImplementation {
     private static final Logger LOG = Logger.getLogger(GlobalJsonOptionsQueryImpl.class.getName());
     private static final String PROP_ALLOW_COMMENTS="json.comments";  //NOI18N
-    private static final Pattern FILES;
+    @NullAllowed private static final Pattern FILES;
     static {
         Pattern p = null;
         final String propVal = System.getProperty(PROP_ALLOW_COMMENTS);

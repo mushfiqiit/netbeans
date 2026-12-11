@@ -26,6 +26,7 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.modules.web.clientproject.api.platform.PlatformProvider;
 import org.netbeans.modules.web.clientproject.util.ClientSideProjectUtilities;
@@ -50,6 +51,7 @@ public class ClassPathProviderImpl implements ClassPathProvider {
         this.project = project;
     }
 
+    @CheckForNull
     @Override
     public ClassPath findClassPath(FileObject file, String type) {
         if (SOURCE_CP.equals(type)) {
@@ -143,6 +145,7 @@ public class ClassPathProviderImpl implements ClassPathProvider {
             return roots.toArray(new URL[0]);
         }
 
+        @CheckForNull
         @Override
         public ClassPathImplementation getContent() {
             return null;

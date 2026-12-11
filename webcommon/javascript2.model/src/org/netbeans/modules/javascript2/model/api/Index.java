@@ -38,6 +38,8 @@ import java.util.logging.Logger;
 import java.util.regex.Pattern;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.Modifier;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.javascript2.model.spi.IndexChangeSupport;
@@ -143,11 +145,11 @@ public final class Index {
     /* GuardedBy(QUERY_STATS) */
     private static int cacheMiss;
 
-    private final QuerySupport querySupport;
+    @NullAllowed private final QuerySupport querySupport;
 
     private final boolean updateCache;
 
-    private Index(QuerySupport querySupport, boolean updateCache) {
+    private Index(@NullAllowed QuerySupport querySupport, boolean updateCache) {
         this.querySupport = querySupport;
         this.updateCache = updateCache;
     }
@@ -159,7 +161,7 @@ public final class Index {
         return new Index(f != null ? f.get(roots) : null, false);
     }
 
-    public static Index get(FileObject fo) {
+    public static Index get(@NullAllowed FileObject fo) {
         Index index = INDEX_CACHE.get(fo);
         if (index == null) {
             LOG.log(Level.FINE, "Creating JsIndex for FileObject: {0}", fo); //NOI18N
@@ -239,6 +241,7 @@ public final class Index {
         return globals;
     }
 
+    @CheckForNull
     private static CacheValue getCachedValue(CacheKey key, String... fieldsToLoad) {
         READ_LOCK.lock();
         try {

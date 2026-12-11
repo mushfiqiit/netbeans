@@ -29,6 +29,8 @@ import java.util.concurrent.Future;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 import org.netbeans.modules.nativeexecution.api.NativeProcess;
 import org.netbeans.modules.nativeexecution.api.NativeProcess.State;
@@ -356,9 +358,9 @@ public final class CommonTasksSupport {
         private final ExecutionEnvironment execEnv;
         private final String cmd;
         private final String[] args;
-        private final Writer error;
+        @NullAllowed private final Writer error;
 
-        public CommandRunner(ExecutionEnvironment execEnv, Writer error, String cmd, String... args) {
+        public CommandRunner(ExecutionEnvironment execEnv, @NullAllowed Writer error, String cmd, String... args) {
             this.execEnv = execEnv;
             this.cmd = cmd;
             this.args = args;
@@ -397,7 +399,7 @@ public final class CommonTasksSupport {
      *         means failure.
      */
     public static Future<Integer> chmod(final ExecutionEnvironment execEnv,
-            final String file, final int mode, final Writer error) {
+            final String file, final int mode, @NullAllowed final Writer error) {
         return NativeTaskExecutorService.submit(
                 new CommandRunner(execEnv, error, "chmod", String.format("0%03o", mode), file), // NOI18N
                 "chmod " + String.format("0%03o ", mode) + file); // NOI18N
@@ -458,7 +460,7 @@ public final class CommonTasksSupport {
      *         of the signal task. <tt>0</tt> means success, any other value
      *         means failure.
      */
-    public static Future<Integer> sendSignal(final ExecutionEnvironment execEnv, final int pid, final Signal signal, final Writer error) {
+    public static Future<Integer> sendSignal(final ExecutionEnvironment execEnv, final int pid, final Signal signal, @NullAllowed final Writer error) {
         final String descr = "Sending signal " + signal + " to the process " + pid; // NOI18N
         return NativeTaskExecutorService.submit(new Callable<Integer>() {
 
@@ -506,9 +508,9 @@ public final class CommonTasksSupport {
     public static class UploadStatus {
         private final int exitCode;
         private final String error;
-        private final FileInfoProvider.StatInfo statInfo;
+        @NullAllowed private final FileInfoProvider.StatInfo statInfo;
 
-        /*packge*/ UploadStatus(int exitCode, String error, StatInfo statInfo) {
+        /*packge*/ UploadStatus(int exitCode, String error, @NullAllowed StatInfo statInfo) {
             this.exitCode = exitCode;
             this.error = error;
             this.statInfo = statInfo;
@@ -526,6 +528,7 @@ public final class CommonTasksSupport {
             return error;
         }
 
+        @CheckForNull
         public StatInfo getStatInfo() {
             return statInfo;
         }
@@ -549,7 +552,7 @@ public final class CommonTasksSupport {
          */
         public final String dstFileName;
 
-        public final String dstFileToRename;
+        @NullAllowed public final String dstFileToRename;
 
         /**
          * File mode creation mask (see uname(1), chmod(1)), in octal.
@@ -578,11 +581,11 @@ public final class CommonTasksSupport {
             this(srcFile, dstExecEnv, dstFileName, null, mask, false, null);
         }
 
-        public UploadParameters(File srcFile, ExecutionEnvironment dstExecEnv, String dstFileName, String dstFileToRename, int mask, boolean checkMd5, ChangeListener callback) {
+        public UploadParameters(File srcFile, ExecutionEnvironment dstExecEnv, String dstFileName, @NullAllowed String dstFileToRename, int mask, boolean checkMd5, ChangeListener callback) {
             this(srcFile, dstExecEnv, dstFileName, dstFileToRename, mask, checkMd5, callback, true);
         }
 
-        public UploadParameters(File srcFile, ExecutionEnvironment dstExecEnv, String dstFileName, String dstFileToRename, int mask, boolean checkMd5, ChangeListener callback, boolean returnStat) {
+        public UploadParameters(File srcFile, ExecutionEnvironment dstExecEnv, String dstFileName, @NullAllowed String dstFileToRename, int mask, boolean checkMd5, ChangeListener callback, boolean returnStat) {
             this.srcFile = srcFile;
             this.dstExecEnv = dstExecEnv;
             this.dstFileName = dstFileName;

@@ -39,6 +39,7 @@ import javax.swing.KeyStroke;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.PopupMenuEvent;
 import javax.swing.event.PopupMenuListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.api.UIUtil;
 import org.netbeans.modules.apisupport.project.api.Util;
 import org.netbeans.modules.apisupport.project.spi.LayerUtil;
@@ -67,7 +68,7 @@ final class GUIRegistrationPanel extends BasicWizardIterator.Panel {
     private final RequestProcessor SFS_RP = new RequestProcessor(GUIRegistrationPanel.class.getName());
     private static final String ACTIONS_DIR = "Actions"; // NOI18N
     
-    private FileSystem sfs;
+    @NullAllowed private FileSystem sfs;
     
     private DataModel data;
     
@@ -259,15 +260,15 @@ final class GUIRegistrationPanel extends BasicWizardIterator.Panel {
     private void loadComboAndPositions(final String startFolder,
             final JComboBox combo,
             final JComboBox comboPositions,
-            final String subFolderName) {
+            @NullAllowed final String subFolderName) {
         loadComboAndPositions(startFolder, combo, comboPositions, subFolderName, false);
     }
     
     /** See {@link #getFoldersByName(DataFolder, String)} for subFolderName explanation . */
     private void loadComboAndPositions(final String startFolder,
             final JComboBox combo,
-            final JComboBox comboPositions,
-            final String subFolderName,
+            @NullAllowed final JComboBox comboPositions,
+            @NullAllowed final String subFolderName,
             final boolean editable) {
         combo.setModel(UIUtil.createComboWaitModel());
         SFS_RP.post(new Runnable() {
@@ -368,7 +369,7 @@ final class GUIRegistrationPanel extends BasicWizardIterator.Panel {
         return (LayerItemPresenter) getSelectedItem(combo);
     }
     
-    private static Position createPosition(LayerItemPresenter first, LayerItemPresenter second) {
+    private static Position createPosition(@NullAllowed LayerItemPresenter first, @NullAllowed LayerItemPresenter second) {
         return new Position(
                 first == null ? null : first.getFileObject().getNameExt(),
                 second == null ? null : second.getFileObject().getNameExt(),
@@ -376,7 +377,7 @@ final class GUIRegistrationPanel extends BasicWizardIterator.Panel {
                 second == null ? null : second.getDisplayName());
     }
     
-    private void setEmptyModel(JComboBox combo) {
+    private void setEmptyModel(@NullAllowed JComboBox combo) {
         if (combo != null) {
             combo.setModel(WizardUtils.createComboEmptyModel());
             combo.setEnabled(false);
@@ -950,7 +951,7 @@ final class GUIRegistrationPanel extends BasicWizardIterator.Panel {
             this.position = position;
         }
         
-        public void popupMenuWillBecomeInvisible(PopupMenuEvent e) {
+        public void popupMenuWillBecomeInvisible(@NullAllowed PopupMenuEvent e) {
             LayerItemPresenter item = getSelectedLayerPresenter(menu);
             if (item != null) {
                 loadPositionsCombo(item, position);

@@ -20,6 +20,7 @@ package org.netbeans.modules.lsp;
 
 import java.util.List;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lsp.SignatureInformation;
 import org.openide.util.Exceptions;
 import org.openide.util.Parameters;
@@ -52,6 +53,6 @@ public abstract class SignatureInformationAccessor {
         DEFAULT = accessor;
     }
 
-    public abstract SignatureInformation createSignatureInformation(String label, List<SignatureInformation.ParameterInformation> params, boolean isActive, String documentation);
-    public abstract SignatureInformation.ParameterInformation createParameterInformation(String label, boolean isActive, String documentation);
+    public abstract SignatureInformation createSignatureInformation(String label, List<SignatureInformation.ParameterInformation> params, boolean isActive, @NullAllowed String documentation);
+    public abstract SignatureInformation.ParameterInformation createParameterInformation(String label, boolean isActive, @NullAllowed String documentation);
 }

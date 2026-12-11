@@ -33,6 +33,8 @@ import javax.swing.table.TableCellRenderer;
 import javax.swing.table.TableColumn;
 import javax.swing.text.AttributeSet;
 import javax.swing.text.StyleConstants;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.api.editor.settings.FontColorSettings;
@@ -125,7 +127,7 @@ public final class UIUtilities {
     public static class JavaElementTableCellRenderer extends DefaultTableCellRenderer {
 
         @Override
-        public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
+        public Component getTableCellRendererComponent(JTable table, @NullAllowed Object value, boolean isSelected, boolean hasFocus, int row, int column) {
             super.getTableCellRendererComponent(table, extractText(value), isSelected, hasFocus, row, column);
             if (value instanceof MemberInfo) {
                 Icon i = ((MemberInfo) value).getIcon();
@@ -143,7 +145,8 @@ public final class UIUtilities {
          * @param value Cell value.
          * @return Display text.
          */
-        protected String extractText(Object value) {
+        @CheckForNull
+        protected String extractText(@NullAllowed Object value) {
             if (value == null) {
                 return null;
             }
@@ -889,6 +892,7 @@ public final class UIUtilities {
         }
     }
     
+    @CheckForNull
     static String escape(String s) {
         if (s != null) {
             try {
@@ -1212,6 +1216,7 @@ public final class UIUtilities {
         return sb.toString();
     }
 
+    @CheckForNull
     private static String printArg(final TypeMirror tm, final boolean varArg, boolean html) {
         if (varArg) {
             if (tm.getKind() == TypeKind.ARRAY) {
@@ -1226,6 +1231,7 @@ public final class UIUtilities {
         return print(tm, html);
     }
 
+    @CheckForNull
     private static String print(TypeMirror tm, boolean html) {
         StringBuilder sb;
 

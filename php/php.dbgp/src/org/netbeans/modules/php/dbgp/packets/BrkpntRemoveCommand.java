@@ -18,13 +18,17 @@
  */
 package org.netbeans.modules.php.dbgp.packets;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * @author ads
  *
  */
 public class BrkpntRemoveCommand extends DbgpCommand {
     public static final String REMOVE = "breakpoint_remove"; // NOI18N
-    private String myId;
+    @NullAllowed private String myId;
 
     public BrkpntRemoveCommand(String transactionId, String breakpointId) {
         super(REMOVE, transactionId);
@@ -48,6 +52,7 @@ public class BrkpntRemoveCommand extends DbgpCommand {
         return builder.toString();
     }
 
+    @CheckForNull
     private String getBreakpointId() {
         return myId;
     }

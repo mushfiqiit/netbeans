@@ -26,6 +26,8 @@ import java.util.logging.Logger;
 import javax.swing.Action;
 import javax.swing.Icon;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.spi.project.ActionProvider;
 import org.netbeans.spi.project.ui.support.FileActionPerformer;
@@ -45,20 +47,20 @@ public final class FileAction extends LookupSensitiveAction implements ContextAw
     private final String namePattern;
 
     private final Task refreshTask = createRefreshTask(); // #250349
-    private Lookup refreshContext; // Context for which refresh is scheduled.
+    @NullAllowed private Lookup refreshContext; // Context for which refresh is scheduled.
 
     private static final Logger LOG = Logger.getLogger(FileAction.class.getName());
     
-    public FileAction(String command, String namePattern, Icon icon, Lookup lookup) {
+    public FileAction(String command, String namePattern, @NullAllowed Icon icon, @NullAllowed Lookup lookup) {
         this( command, null, namePattern, icon, lookup );
     }
     
-    public FileAction( FileActionPerformer performer, String namePattern, Icon icon, Lookup lookup) {
+    public FileAction( FileActionPerformer performer, String namePattern, @NullAllowed Icon icon, @NullAllowed Lookup lookup) {
         this( null, performer, namePattern, icon, lookup );
     }
     
     @SuppressWarnings("LeakingThisInConstructor")
-    private FileAction(String command, FileActionPerformer performer, String namePattern, Icon icon, Lookup lookup) {
+    private FileAction(String command, FileActionPerformer performer, String namePattern, @NullAllowed Icon icon, @NullAllowed Lookup lookup) {
         super(icon, lookup, new Class<?>[] {Project.class, DataObject.class});
         
         assert (command != null || performer != null) && !(command != null && performer != null); // exactly one of the arguments must be provided
@@ -254,6 +256,7 @@ public final class FileAction extends LookupSensitiveAction implements ContextAw
         return new FileAction( command, performer, namePattern, (Icon)getValue( SMALL_ICON ), actionContext );
     }
 
+    @CheckForNull
     private ActionProvider globalProvider(Lookup context) {
         for (ActionProvider ap : Lookup.getDefault().lookupAll(ActionProvider.class)) {
             if (Arrays.asList(ap.getSupportedActions()).contains(command) && ap.isActionEnabled(command, context)) {

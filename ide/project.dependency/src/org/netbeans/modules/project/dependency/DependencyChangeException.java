@@ -22,6 +22,8 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -59,7 +61,7 @@ public final class DependencyChangeException extends Exception {
      */
     private final Map<Dependency, Dependency> offendingDependencies;
     
-    public DependencyChangeException(DependencyChange request, Dependency d, Reason r) {
+    public DependencyChangeException(DependencyChange request, @NullAllowed Dependency d, Reason r) {
         this.reason = r;
         this.request = request;
         offendingDependencies = new HashMap<>();
@@ -92,6 +94,7 @@ public final class DependencyChangeException extends Exception {
      * @param failed the dependency in conflict
      * @return the conflicting dependency.
      */
+    @CheckForNull
     public Dependency getConflictSource(Dependency failed) {
         return offendingDependencies.get(failed);
     }

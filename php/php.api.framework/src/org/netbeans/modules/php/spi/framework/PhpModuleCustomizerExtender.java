@@ -115,6 +115,7 @@ public abstract class PhpModuleCustomizerExtender {
      *
      * @return a help context; can be <code>null</code>.
      */
+    @CheckForNull
     public abstract HelpCtx getHelp();
 
     /**
@@ -136,6 +137,7 @@ public abstract class PhpModuleCustomizerExtender {
      * @see #isValid()
      * @see #getWarningMessage()
      */
+    @CheckForNull
     public abstract String getErrorMessage();
 
     /**
@@ -145,6 +147,7 @@ public abstract class PhpModuleCustomizerExtender {
      * @see #isValid()
      * @see #getErrorMessage()
      */
+    @CheckForNull
     public String getWarningMessage() {
         return null;
     }
@@ -171,5 +174,6 @@ public abstract class PhpModuleCustomizerExtender {
      * @see Change
      * @see PhpModule#getPreferences(Class, boolean)
      */
+    @CheckForNull
     public abstract EnumSet<Change> save(PhpModule phpModule);
 }

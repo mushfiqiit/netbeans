@@ -55,6 +55,7 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.DocumentFilter;
 import javax.swing.text.DocumentFilter.FilterBypass;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.quicksearch.ProviderModel.Category;
 import org.netbeans.modules.quicksearch.ResultsModel.ItemResult;
 import org.openide.DialogDisplayer;
@@ -70,7 +71,7 @@ import org.openide.windows.TopComponent;
 public abstract class AbstractQuickSearchComboBar extends javax.swing.JPanel {
 
     QuickSearchPopup displayer = new QuickSearchPopup(this);
-    WeakReference<TopComponent> caller;
+    @NullAllowed WeakReference<TopComponent> caller;
 
     Color origForeground;
     protected final KeyStroke keyStroke;
@@ -241,7 +242,7 @@ public abstract class AbstractQuickSearchComboBar extends javax.swing.JPanel {
         CommandEvaluator.dropTemporaryCat();
     }
 
-    protected void maybeShowPopup (MouseEvent evt) {
+    protected void maybeShowPopup (@NullAllowed MouseEvent evt) {
         if (evt != null && !SwingUtilities.isLeftMouseButton(evt)) {
             return;
         }
@@ -289,7 +290,7 @@ public abstract class AbstractQuickSearchComboBar extends javax.swing.JPanel {
      * category will be evaluated. If null, all enabled categories will be
      * evaluated.
      */
-    public void evaluate(Category tempCategory) {
+    public void evaluate(@NullAllowed Category tempCategory) {
         if (tempCategory != null) {
             CommandEvaluator.setTemporaryCat(tempCategory);
         } else {
@@ -337,7 +338,7 @@ public abstract class AbstractQuickSearchComboBar extends javax.swing.JPanel {
         }
     }
 
-    private String getHintText (Category cat) {
+    private String getHintText (@NullAllowed Category cat) {
         StringBuilder sb = new StringBuilder();
         if (cat != null) {
             sb.append(NbBundle.getMessage(AbstractQuickSearchComboBar.class,
@@ -511,7 +512,7 @@ public abstract class AbstractQuickSearchComboBar extends javax.swing.JPanel {
     /**
      * Show and select menu at a given path. Used to restore a menu after click.
      */
-    private void showMenuPath(MenuElement[] selectedPath) {
+    private void showMenuPath(@NullAllowed MenuElement[] selectedPath) {
         if (selectedPath != null && selectedPath.length > 1) {
             if (selectedPath[0] instanceof JPopupMenu) {
                 ((JPopupMenu) selectedPath[0]).setVisible(true);
@@ -527,7 +528,7 @@ public abstract class AbstractQuickSearchComboBar extends javax.swing.JPanel {
     private class CategoryCheckBoxMenuItem extends JCheckBoxMenuItem
             implements ActionListener {
 
-        private MenuElement[] selectedPath = null;
+        @NullAllowed private MenuElement[] selectedPath = null;
         private Category category;
         private final Set<Category> evalCats;
 
@@ -630,7 +631,7 @@ public abstract class AbstractQuickSearchComboBar extends javax.swing.JPanel {
 
         private Set<Category> evalCats;
         private int totalCount;
-        private MenuElement[] selectedPath = null;
+        @NullAllowed private MenuElement[] selectedPath = null;
 
         public AllMenuItem(Set<Category> evalCats) {
             this.evalCats = evalCats;

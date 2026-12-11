@@ -30,6 +30,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.java.platform.JavaPlatformManager;
 import org.netbeans.api.project.FileOwnerQuery;
@@ -69,6 +71,7 @@ public final class SingleSourceFileUtil {
     public static final String FILE_VM_OPTIONS = "single_file_vm_options"; //NOI18N
     public static final String FILE_REGISTER_ROOT = "register_root"; //NOI18N
 
+    @CheckForNull
     public static FileObject getJavaFileWithoutProjectFromLookup(Lookup lookup) {
         for (DataObject dObj : lookup.lookupAll(DataObject.class)) {
             FileObject fObj = dObj.getPrimaryFile();
@@ -97,6 +100,7 @@ public final class SingleSourceFileUtil {
      * @param file the file to find project for
      * @return the project (if it has some Java sources) or {@code null} otherwise
      */
+    @CheckForNull
     public static Project findJavaOwner(FileObject file) {
         Project owner = FileOwnerQuery.getOwner(file);
         if (owner != null) {
@@ -164,6 +168,7 @@ public final class SingleSourceFileUtil {
         return fo.getParent().getFileObject(fo.getName(), "class") != null;
     }
 
+    @CheckForNull
     public static ParsedFileOptions getOptionsFor(FileObject file) {
         if (MultiSourceRootProvider.DISABLE_MULTI_SOURCE_ROOT) {
             return null;
@@ -180,18 +185,18 @@ public final class SingleSourceFileUtil {
         return null;
     }
 
-    public static List<String> parseLine(String line, URI workingDirectory) {
+    public static List<String> parseLine(String line, @NullAllowed URI workingDirectory) {
         return PARSER.doParse(line, workingDirectory);
     }
 
-    public static boolean isTrue(Object value) {
+    public static boolean isTrue(@NullAllowed Object value) {
         return value instanceof Boolean b && b;
     }
 
     private static final LineParser PARSER = new LineParser();
 
     private static class LineParser extends CompilerOptionsQueryImplementation.Result {
-        public List<String> doParse(String line, URI workingDirectory) {
+        public List<String> doParse(String line, @NullAllowed URI workingDirectory) {
             return parseLine(line, workingDirectory);
         }
 
@@ -212,7 +217,7 @@ public final class SingleSourceFileUtil {
         private final ChangeSupport cs;
         private final SingleFileOptionsQueryImplementation.Result delegate;
         private final AtomicInteger updateCount = new AtomicInteger(0);
-        private List<? extends String> arguments;
+        @NullAllowed private List<? extends String> arguments;
 
         private ParsedFileOptions(SingleFileOptionsQueryImplementation.Result delegate) {
             this.cs = new ChangeSupport(this);

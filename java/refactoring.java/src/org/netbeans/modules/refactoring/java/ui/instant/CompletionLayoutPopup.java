@@ -30,6 +30,8 @@ import javax.swing.PopupFactory;
 import javax.swing.SwingUtilities;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Utilities;
 
 
@@ -49,16 +51,16 @@ abstract class CompletionLayoutPopup {
     
     private CompletionLayout layout;
     
-    private Popup popup;
+    @NullAllowed private Popup popup;
     
     /** Bounds at which the visible popup has. */
-    private Rectangle popupBounds;
+    @NullAllowed private Rectangle popupBounds;
 
-    private JComponent contentComponent;
+    @NullAllowed private JComponent contentComponent;
     
     private int anchorOffset;
     
-    private Rectangle anchorOffsetBounds;
+    @NullAllowed private Rectangle anchorOffsetBounds;
     
     private boolean displayAboveCaret;
     
@@ -88,6 +90,7 @@ abstract class CompletionLayoutPopup {
         return displayAboveCaret;
     }
     
+    @CheckForNull
     public final Rectangle getPopupBounds() {
         return popupBounds;
     }
@@ -207,6 +210,7 @@ abstract class CompletionLayoutPopup {
         return anchorOffsetBounds;
     }
     
+    @CheckForNull
     final Popup getPopup() {
         return popup;
     }
@@ -415,7 +419,7 @@ abstract class CompletionLayoutPopup {
         return isEnoughSpace(getAnchorOffsetBounds(), aboveCaret);
     }
     
-    public boolean isOverlapped(Rectangle bounds) {
+    public boolean isOverlapped(@NullAllowed Rectangle bounds) {
         return isVisible() ? popupBounds.intersects(bounds) : false;
     }
 

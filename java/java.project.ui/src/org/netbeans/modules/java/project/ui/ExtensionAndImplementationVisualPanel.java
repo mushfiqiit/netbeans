@@ -39,6 +39,7 @@ import javax.swing.JTextField;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.text.BadLocationException;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.*;
 import org.netbeans.api.java.source.ui.TypeElementFinder;
 import org.netbeans.spi.project.ui.templates.support.Templates;
@@ -62,7 +63,7 @@ public class ExtensionAndImplementationVisualPanel extends JPanel implements Doc
     private static final String INTERFACE_TEMPLATE_NAME = "Interface"; // NOI18N
     private final ExtensionAndImplementationWizardPanel wizardPanel;
     private JTextField superclassTextField;
-    private JTextArea interfacesTextArea;
+    @NullAllowed private JTextArea interfacesTextArea;
 
     private ExtensionAndImplementationVisualPanel(ExtensionAndImplementationWizardPanel wizardPanel) {
         initComponents();
@@ -77,7 +78,7 @@ public class ExtensionAndImplementationVisualPanel extends JPanel implements Doc
         this.superclassTextField = superclassTextField;
     }
 
-    private void setInterfacesTextArea(JTextArea interfacesTextArea) {
+    private void setInterfacesTextArea(@NullAllowed JTextArea interfacesTextArea) {
         this.interfacesTextArea = interfacesTextArea;
     }
 
@@ -303,7 +304,7 @@ public class ExtensionAndImplementationVisualPanel extends JPanel implements Doc
         private static final int MINIMUM_TEXT_AREA_HEIGHT = 100;
         private final ExtensionAndImplementationWizardPanel wizardPanel;
         private final ExtensionAndImplementationVisualPanel visualPanel;
-        private JTextArea interfacesTextArea;
+        @NullAllowed private JTextArea interfacesTextArea;
         private JTextField superclassTextField;
 
         public ExtensionAndImplementationVisualPanelBuilder(ExtensionAndImplementationWizardPanel wizardPanel) {

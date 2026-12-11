@@ -39,7 +39,9 @@ import org.codehaus.plexus.classworlds.ClassWorld;
 import org.codehaus.plexus.component.repository.exception.ComponentLookupException;
 import org.codehaus.plexus.logging.BaseLoggerManager;
 import org.codehaus.plexus.util.cli.CommandLineUtils;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.ui.OpenProjects;
 import org.netbeans.api.project.ui.ProjectGroup;
 import org.netbeans.api.project.ui.ProjectGroupChangeEvent;
@@ -92,10 +94,10 @@ public final class EmbedderFactory {
 
     private static final Logger LOG = Logger.getLogger(EmbedderFactory.class.getName());
 
-    private static MavenEmbedder project;
+    @NullAllowed private static MavenEmbedder project;
     private static final AtomicBoolean projectLoaded = new AtomicBoolean(false);
     private static final Object PROJECT_LOCK = new Object();
-    private static MavenEmbedder online;
+    @NullAllowed private static MavenEmbedder online;
     private static final Object ONLINE_LOCK = new Object();
     
     private static final RequestProcessor RP = new RequestProcessor("Maven Embedder warmup");
@@ -153,7 +155,8 @@ public final class EmbedderFactory {
         return NbPreferences.root().node("org/netbeans/modules/maven");
     }
     
-    private static Preferences getGroupedPreferences(ProjectGroup grp) { 
+    @CheckForNull
+    private static Preferences getGroupedPreferences(@NullAllowed ProjectGroup grp) { 
         
         if (grp != null) {
             return grp.preferencesForPackage(EmbedderFactory.class);
@@ -189,7 +192,7 @@ public final class EmbedderFactory {
      * @param grp
      * @return 
      */
-    public static @NonNull File getEffectiveMavenHome(ProjectGroup grp) {
+    public static @NonNull File getEffectiveMavenHome(@NullAllowed ProjectGroup grp) {
         Preferences grPref = getGroupedPreferences(grp);
         String str =  grPref != null ? grPref.get(PROP_COMMANDLINE_PATH, null) : null;
         if (str == null) {
@@ -202,7 +205,7 @@ public final class EmbedderFactory {
         }
     } 
 
-    public static void setMavenHome(File path) {
+    public static void setMavenHome(@NullAllowed File path) {
         File oldValue = getMavenHome();
         File defValue = getDefaultMavenHome();
         if (oldValue.equals(path) || path == null && oldValue.equals(defValue)) {
@@ -217,7 +220,7 @@ public final class EmbedderFactory {
         resetCachedEmbedders();
     }
     
-    public static void setGroupedMavenHome(ProjectGroup grp, File path) {
+    public static void setGroupedMavenHome(ProjectGroup grp, @NullAllowed File path) {
         File oldValue = getEffectiveMavenHome(grp);     
         File defValue = getMavenHome();
         if (oldValue.equals(path) || path == null && oldValue.equals(defValue)) {
@@ -278,7 +281,7 @@ public final class EmbedderFactory {
         }
     }
 
-    public static void setUserSettingsXmlFile(File path) {
+    public static void setUserSettingsXmlFile(@NullAllowed File path) {
         File oldValue = getUserSettingsXmlFile();
         File defValue = getDefaultUserSettingsXmlFile();
         if (oldValue.equals(path) || path == null && oldValue.equals(defValue)) {

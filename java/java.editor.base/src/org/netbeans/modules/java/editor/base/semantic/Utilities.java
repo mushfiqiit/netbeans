@@ -55,6 +55,8 @@ import javax.tools.Diagnostic;
 
 import com.sun.source.tree.ModifiersTree;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.lexer.JavaTokenId;
 import org.netbeans.api.java.source.TreeUtilities;
 import org.netbeans.api.lexer.Token;
@@ -77,6 +79,7 @@ public class Utilities {
     public Utilities() {
     }
     
+    @CheckForNull
     private static Token<JavaTokenId> findTokenWithText(CompilationInfo info, String text, int start, int end) {
         TokenHierarchy<?> th = info.getTokenHierarchy();
         TokenSequence<JavaTokenId> ts = th.tokenSequence(JavaTokenId.language()).subSequence(start, end);
@@ -102,7 +105,8 @@ public class Utilities {
         return null;
     }
     
-    private static Tree normalizeLastLeftTree(Tree lastLeft) {
+    @CheckForNull
+    private static Tree normalizeLastLeftTree(@NullAllowed Tree lastLeft) {
         while (lastLeft != null && lastLeft.getKind() == Kind.ARRAY_TYPE) {
             lastLeft = ((ArrayTypeTree) lastLeft).getType();
         }
@@ -110,7 +114,8 @@ public class Utilities {
         return lastLeft;
     }
     
-    private static Token<JavaTokenId> findIdentifierSpanImpl(CompilationInfo info, Tree decl, Tree lastLeft, List<? extends Tree> firstRight, String name, CompilationUnitTree cu, SourcePositions positions) {
+    @CheckForNull
+    private static Token<JavaTokenId> findIdentifierSpanImpl(CompilationInfo info, Tree decl, @NullAllowed Tree lastLeft, List<? extends Tree> firstRight, String name, CompilationUnitTree cu, SourcePositions positions) {
         int declStart = (int) positions.getStartPosition(decl);
         
         lastLeft = normalizeLastLeftTree(lastLeft);
@@ -156,6 +161,7 @@ public class Utilities {
         return findTokenWithText(info, name, start, end);
     }
     
+    @CheckForNull
     private static Token<JavaTokenId> findIdentifierSpanImpl(CompilationInfo info, MemberSelectTree tree, CompilationUnitTree cu, SourcePositions positions) {
         int start = (int)positions.getStartPosition(tree);
         int endPosition = (int)positions.getEndPosition(tree);
@@ -187,6 +193,7 @@ public class Utilities {
         return null;
     }
     
+    @CheckForNull
     private static Token<JavaTokenId> findIdentifierSpanImpl(CompilationInfo info, MemberReferenceTree tree, CompilationUnitTree cu, SourcePositions positions) {
         int start = (int)positions.getStartPosition(tree);
         int endPosition = (int)positions.getEndPosition(tree);
@@ -218,6 +225,7 @@ public class Utilities {
         return null;
     }
     
+    @CheckForNull
     private static Token<JavaTokenId> findIdentifierSpanImpl(CompilationInfo info, IdentifierTree tree, CompilationUnitTree cu, SourcePositions positions) {
         int start = (int)positions.getStartPosition(tree);
         int endPosition = (int)positions.getEndPosition(tree);
@@ -252,6 +260,7 @@ public class Utilities {
         }
     }
     
+    @CheckForNull
     private static Token<JavaTokenId> findIdentifierSpanImpl(CompilationInfo info, TreePath decl) {
         if (info.getTreeUtilities().isSynthetic(decl))
             return null;
@@ -385,7 +394,7 @@ public class Utilities {
         throw new IllegalArgumentException("Only MethodDecl, VariableDecl, MemberSelectTree, IdentifierTree, ParameterizedTypeTree, AnnotatedTypeTree, ClassDecl, BreakTree, ContinueTree, LabeledStatementTree and BindingPatternTree are accepted by this method. Got: " + leaf.getKind());
     }
 
-    public static int[] findIdentifierSpan( final TreePath decl, final CompilationInfo info, final Document doc) {
+    public static int[] findIdentifierSpan( final TreePath decl, final CompilationInfo info, @NullAllowed final Document doc) {
         final int[] result = new int[] {-1, -1};
         Runnable r = () -> {
             Token<JavaTokenId> t = findIdentifierSpan(info, doc, decl);
@@ -402,7 +411,7 @@ public class Utilities {
         return result;
     }
     
-    public static Token<JavaTokenId> findIdentifierSpan(final CompilationInfo info, final Document doc, final TreePath decl) {
+    public static Token<JavaTokenId> findIdentifierSpan(final CompilationInfo info, @NullAllowed final Document doc, final TreePath decl) {
         @SuppressWarnings("unchecked")
         final Token<JavaTokenId>[] result = new Token[1];
         Runnable r = () -> {
@@ -559,6 +568,7 @@ public class Utilities {
         return result[0];
     }
     
+    @CheckForNull
     private static Token<JavaTokenId> createHighlightImpl(CompilationInfo info, Document doc, TreePath tree) {
         Tree leaf = tree.getLeaf();
         SourcePositions positions = info.getTrees().getSourcePositions();

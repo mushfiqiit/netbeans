@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.java.openjdk.project.customizer;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.openjdk.project.JDKProject;
 import org.netbeans.spi.project.ui.CustomizerProvider2;
 import org.netbeans.spi.project.ui.support.ProjectCustomizer;
@@ -36,7 +37,7 @@ public class CustomizerProviderImpl implements CustomizerProvider2 {
     }
 
     @Override
-    public void showCustomizer(String preselectedCategory, String preselectedSubCategory) {
+    public void showCustomizer(@NullAllowed String preselectedCategory, String preselectedSubCategory) {
         ProjectCustomizer.createCustomizerDialog("Projects/" + JDKProject.PROJECT_KEY + "/Customizer",
                                                  project.getLookup(),
                                                  preselectedCategory,

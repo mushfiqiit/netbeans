@@ -72,13 +72,13 @@ public class JavaTargetChooserPanelGUI extends javax.swing.JPanel implements Act
     private final Type type;
     private final ThreadLocal<Boolean> ignoreChange;
 
-    private String expectedExtension;
+    @NullAllowed private String expectedExtension;
     private boolean ignoreRootCombo;
     private boolean wasPreviouslyFQN = false;
     private String originalPackageName;
     
     /** Creates new form SimpleTargetChooserGUI */
-    public JavaTargetChooserPanelGUI(Project p, SourceGroup[] groups, Component bottomPanel, Type type) {
+    public JavaTargetChooserPanelGUI(Project p, SourceGroup[] groups, @NullAllowed Component bottomPanel, Type type) {
         this.type = type;
         this.project = p;
         this.groups = groups;
@@ -257,6 +257,7 @@ public class JavaTargetChooserPanelGUI extends javax.swing.JPanel implements Act
         return packageComboBox.getEditor().getItem().toString();
     }    
     
+    @CheckForNull
     public String getTargetName() {
         String text;
         final String rawName = documentNameTextField.getText().trim();
@@ -499,7 +500,7 @@ public class JavaTargetChooserPanelGUI extends javax.swing.JPanel implements Act
     
     // Private methods ---------------------------------------------------------
         
-    private RequestProcessor.Task updatePackagesTask = null;
+    @NullAllowed private RequestProcessor.Task updatePackagesTask = null;
     
     private static final ComboBoxModel WAIT_MODEL = new DefaultComboBoxModel( 
         new String[] {

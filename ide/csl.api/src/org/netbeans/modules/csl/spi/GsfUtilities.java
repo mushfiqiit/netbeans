@@ -38,6 +38,8 @@ import javax.swing.text.Caret;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.StyledDocument;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.api.editor.document.LineDocument;
 import org.netbeans.api.editor.document.LineDocumentUtils;
@@ -212,6 +214,7 @@ public final class GsfUtilities {
         return pane;
     }
 
+    @CheckForNull
     public static JTextComponent getPaneFor(FileObject fo) {
         JTextComponent pane = getOpenPane();
         if (pane != null && findFileObject(pane) == fo) {
@@ -250,6 +253,7 @@ public final class GsfUtilities {
      * @return document instance or {@code null} if not opened and {@code openIfNecessary} was false.
      * @since 2.65
      */
+    @CheckForNull
     public static Document getADocument(FileObject fileObject, boolean openIfNecessary) {
         return getDocument(fileObject, openIfNecessary, false);
     }
@@ -269,6 +273,7 @@ public final class GsfUtilities {
      * @return
      * @deprecated Use {@link #getADocument(org.openide.filesystems.FileObject, boolean, boolean)}.
      */
+    @CheckForNull
     @Deprecated
     public static BaseDocument getDocument(FileObject fileObject, boolean openIfNecessary, boolean skipLarge) {
         if (skipLarge) {
@@ -320,6 +325,7 @@ public final class GsfUtilities {
      * @return
      * @since 2.65
      */
+    @CheckForNull
     public static Document getADocument(FileObject fileObject, boolean openIfNecessary, boolean skipLarge) {
         return getDocument(fileObject, openIfNecessary, skipLarge);
     }
@@ -329,6 +335,7 @@ public final class GsfUtilities {
         return getDocument(fileObject, forceOpen);
     }
 
+    @CheckForNull
     public static FileObject findFileObject(Document doc) {
         DataObject dobj = (DataObject)doc.getProperty(Document.StreamDescriptionProperty);
 
@@ -339,13 +346,14 @@ public final class GsfUtilities {
         return dobj.getPrimaryFile();
     }
 
+    @CheckForNull
     public static FileObject findFileObject(JTextComponent target) {
         Document doc = target.getDocument();
         return findFileObject(doc);
     }
 
     // Copied from UiUtils. Shouldn't this be in a common library somewhere?
-    public static boolean open(final FileObject fo, final int offset, final String search) {
+    public static boolean open(final FileObject fo, final int offset, @NullAllowed final String search) {
         if (!SwingUtilities.isEventDispatchThread()) {
             SwingUtilities.invokeLater(new Runnable() {
                     public @Override void run() {
@@ -360,7 +368,7 @@ public final class GsfUtilities {
     }
 
     // Private methods ---------------------------------------------------------
-    private static boolean doOpen(FileObject fo, int offset, String search) {
+    private static boolean doOpen(FileObject fo, int offset, @NullAllowed String search) {
         try {
             DataObject od = DataObject.find(fo);
             EditorCookie ec = od.getCookie(EditorCookie.class);
@@ -650,7 +658,7 @@ public final class GsfUtilities {
      *
      * @return The last know caret offset or -1.
      */
-    public static int getLastKnownCaretOffset(Snapshot snapshot, EventObject event) {
+    public static int getLastKnownCaretOffset(Snapshot snapshot, @NullAllowed EventObject event) {
         // Try scheduler event first
         if (event instanceof CursorMovedSchedulerEvent) {
             return ((CursorMovedSchedulerEvent) event).getCaretOffset();

@@ -26,6 +26,7 @@ import java.util.regex.PatternSyntaxException;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.DefaultHighlighter;
 import javax.swing.text.Highlighter;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.settings.ConvertAsProperties;
 import org.openide.awt.ActionID;
 import org.openide.awt.ActionReference;
@@ -65,7 +66,7 @@ import org.openide.windows.WindowManager;
 })
 public final class CheckRegexTopComponent extends TopComponent {
 
-    private static CheckRegexTopComponent instance;
+    @NullAllowed private static CheckRegexTopComponent instance;
     private static final String PREFERRED_ID = "CheckRegexTopComponent";
     private static boolean isStrictMatch;
     private static int Flags = 0;
@@ -503,7 +504,7 @@ public final class CheckRegexTopComponent extends TopComponent {
         return getDefault();
     }
 
-    void setData(String origString) {
+    void setData(@NullAllowed String origString) {
         regexTextArea.setText(origString);
         matchPattern();
     }

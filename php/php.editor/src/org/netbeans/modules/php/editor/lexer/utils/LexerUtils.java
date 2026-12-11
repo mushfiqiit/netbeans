@@ -163,7 +163,7 @@ public final class LexerUtils {
      * @return {@code true} if a token is a whitespace or a comment,
      * {@code false} otherwise
      */
-    public static boolean isWhitespaceOrCommentToken(Token<? extends PHPTokenId> token) {
+    public static boolean isWhitespaceOrCommentToken(@NullAllowed Token<? extends PHPTokenId> token) {
         return token == null ? false : WS_COMMENT_TOKENS.contains(token.id());
     }
 

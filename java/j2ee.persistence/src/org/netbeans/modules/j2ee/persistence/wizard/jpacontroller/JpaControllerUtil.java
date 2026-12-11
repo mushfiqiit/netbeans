@@ -61,6 +61,8 @@ import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.ElementFilter;
 import javax.lang.model.util.Types;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.TreeMaker;
 import org.netbeans.api.java.source.WorkingCopy;
@@ -187,6 +189,7 @@ public class JpaControllerUtil {
         return findAnnotation(element, annotationFqn) != null;
     }
     
+    @CheckForNull
     public static AnnotationMirror findAnnotation(Element element, String annotationFqn) {
         for (AnnotationMirror annotationMirror : element.getAnnotationMirrors()) {
             String annotationQualifiedName = getAnnotationQualifiedName(annotationMirror);
@@ -217,6 +220,7 @@ public class JpaControllerUtil {
         return superclass;
     }
 
+    @CheckForNull
     public static String findAnnotationValueAsString(AnnotationMirror annotation, String annotationKey) {
         String value = null;
         Map<? extends ExecutableElement,? extends AnnotationValue> annotationMap = annotation.getElementValues();
@@ -230,13 +234,13 @@ public class JpaControllerUtil {
         return value;
     }
     
-    public static List<AnnotationMirror> findNestedAnnotations(AnnotationMirror annotationMirror, String annotationFqn) {
+    public static List<AnnotationMirror> findNestedAnnotations(@NullAllowed AnnotationMirror annotationMirror, String annotationFqn) {
         List<AnnotationMirror> result = new ArrayList<>();
         findNestedAnnotationsInternal(annotationMirror, annotationFqn, result);
         return result;
     }
 
-    private static void findNestedAnnotationsInternal(Object object, String annotationFqn, List<AnnotationMirror> result) {
+    private static void findNestedAnnotationsInternal(@NullAllowed Object object, String annotationFqn, List<AnnotationMirror> result) {
         Collection<? extends AnnotationValue> annotationValueCollection = null;
         if (object instanceof AnnotationMirror) {
             AnnotationMirror annotationMirror = (AnnotationMirror)object;
@@ -310,6 +314,7 @@ public class JpaControllerUtil {
         return REL_NONE;
     }
     
+    @CheckForNull
     public static ExecutableElement getOtherSideOfRelation(CompilationController controller, ExecutableElement executableElement, boolean isFieldAccess) {
         TypeMirror passedReturnType = executableElement.getReturnType();
         if (TypeKind.DECLARED != passedReturnType.getKind() || !(passedReturnType instanceof DeclaredType)) {
@@ -451,6 +456,7 @@ public class JpaControllerUtil {
         return result;
     }
     
+    @CheckForNull
     private static Boolean findAnnotationValueAsBoolean(Element fieldElement, String[] fieldAnnotationFqns, String annotationKey) {
         Boolean isFieldXable = null;
         for (int i = 0; i < fieldAnnotationFqns.length; i++) {
@@ -475,7 +481,7 @@ public class JpaControllerUtil {
      * @param typeElement
      * @return true if id is present
      */
-    public static boolean haveId(final TypeElement clazz) {
+    public static boolean haveId(@NullAllowed final TypeElement clazz) {
         boolean idDetected = false;
         TypeElement typeElement = clazz;
         while (typeElement != null && !idDetected) {
@@ -499,6 +505,7 @@ public class JpaControllerUtil {
         return idDetected;
     }
 
+    @CheckForNull
     public static ExecutableElement getIdGetter(final boolean isFieldAccess, final TypeElement typeElement) {
         ExecutableElement[] methods = JpaControllerUtil.getEntityMethods(typeElement);
         for (ExecutableElement method : methods) {
@@ -619,6 +626,7 @@ public class JpaControllerUtil {
      * @param setter
      * @return 
      */
+    @CheckForNull
     public static VariableElement guessGetter(ExecutableElement setter) {
         String name = setter.getSimpleName().toString().substring(3);
         String guessGetterName = "set" + name;
@@ -717,6 +725,7 @@ public class JpaControllerUtil {
             return pkAccessorMethodToColumnName.keySet();
         }
         
+        @CheckForNull
         public ExecutableElement getRelationshipMethod(ExecutableElement pkAccessorMethod) {
             String columnName = pkAccessorMethodToColumnName.get(pkAccessorMethod);
             if (columnName == null) {
@@ -725,6 +734,7 @@ public class JpaControllerUtil {
             return joinColumnNameToRelationshipMethod.get(columnName);
         }
         
+        @CheckForNull
         public String getReferencedColumnName(ExecutableElement pkAccessorMethod) {
             String columnName = pkAccessorMethodToColumnName.get(pkAccessorMethod);
             if (columnName == null) {
@@ -733,14 +743,17 @@ public class JpaControllerUtil {
             return joinColumnNameToReferencedColumnName.get(columnName);
         }
         
+        @CheckForNull
         public String getAccessorString(String columnName) {
             return columnNameToAccessorString.get(columnName);
         }
         
-        public String getSetterString(String columnName) {
+        @CheckForNull
+        public String getSetterString(@NullAllowed String columnName) {
             return columnNameToSetterString.get(columnName);
         }
 
+        @CheckForNull
         public String getCodeToPopulatePkField(ExecutableElement pkAccessorMethod) {
             return pkAccessorMethodToPopulationCode.get(pkAccessorMethod);
         }
@@ -846,6 +859,7 @@ public class JpaControllerUtil {
             }
         }
 
+        @CheckForNull
         private String guessColumnName(ExecutableElement pkMethod){
             Element pkFieldvariable = guessField(pkMethod);
             Element pkFieldElement = isFieldAccess ? pkFieldvariable : guessGetter(pkMethod);
@@ -875,7 +889,7 @@ public class JpaControllerUtil {
             return columnName;
         }
         
-        private void populateJoinColumnNameMaps(ExecutableElement m, String columnAnnotationFqn, AnnotationMirror columnAnnotation) {
+        private void populateJoinColumnNameMaps(ExecutableElement m, String columnAnnotationFqn, @NullAllowed AnnotationMirror columnAnnotation) {
             List<AnnotationMirror> joinColumnAnnotations = new ArrayList<>();
             if ("jakarta.persistence.JoinColumn".equals(columnAnnotationFqn)) { //NOI18N
                 joinColumnAnnotations.add(columnAnnotation);
@@ -911,7 +925,7 @@ public class JpaControllerUtil {
     
     public static class TreeMakerUtils {
         
-        public static ClassTree addVariable(ClassTree classTree, WorkingCopy wc, String name, TypeInfo type, int modifiers, Object initializer, AnnotationInfo[] annotations) {
+        public static ClassTree addVariable(ClassTree classTree, WorkingCopy wc, String name, TypeInfo type, int modifiers, @NullAllowed Object initializer, AnnotationInfo[] annotations) {
             Tree typeTree = createType(wc, type);
             ModifiersTree modTree = createModifiers(wc, modifiers, annotations);
             TreeMaker make = wc.getTreeMaker();
@@ -919,7 +933,7 @@ public class JpaControllerUtil {
             return make.addClassMember(classTree, tree);
         }
         
-        public static ClassTree addVariable(ClassTree classTree, WorkingCopy wc, String name, String type, int modifiers, Object initializer, AnnotationInfo[] annotations) {
+        public static ClassTree addVariable(ClassTree classTree, WorkingCopy wc, String name, String type, int modifiers, @NullAllowed Object initializer, AnnotationInfo[] annotations) {
             return addVariable(classTree, wc, name, new TypeInfo(type), modifiers, initializer, annotations);
         }
         
@@ -933,7 +947,7 @@ public class JpaControllerUtil {
     /*
      * Creates a new variable tree for a given name and type
      */
-        private static VariableTree createVariable(WorkingCopy wc, String name, Tree type) {
+        private static VariableTree createVariable(WorkingCopy wc, String name, @NullAllowed Tree type) {
             TreeMaker make = wc.getTreeMaker();
             return make.Variable(createModifiers(wc), name, type, null);
         }
@@ -1018,6 +1032,7 @@ public class JpaControllerUtil {
      * Returns a tree for a given type in string format
      * Note that import for type is handled by make.QualIdent()
      */
+        @CheckForNull
         private static Tree createType(WorkingCopy wc, TypeInfo type) {
             if(type == null) {
                 return null;
@@ -1107,7 +1122,7 @@ public class JpaControllerUtil {
             return wc.getTreeMaker().Modifiers(Collections.<Modifier>emptySet(), Collections.<AnnotationTree>emptyList());
         }
         
-        private static ModifiersTree createModifiers(WorkingCopy wc, long flags, AnnotationInfo[] annotations) {
+        private static ModifiersTree createModifiers(WorkingCopy wc, long flags, @NullAllowed AnnotationInfo[] annotations) {
             if (annotations == null || annotations.length == 0) {
                 return wc.getTreeMaker().Modifiers(flags, Collections.<AnnotationTree>emptyList());
             }
@@ -1163,12 +1178,13 @@ public class JpaControllerUtil {
     public static class TypeInfo {
         
         private String rawType;
-        private TypeInfo[] declaredTypeParameters;
+        @NullAllowed private TypeInfo[] declaredTypeParameters;
         
         public String getRawType() {
             return rawType;
         }
 
+        @CheckForNull
         public TypeInfo[] getDeclaredTypeParameters() {
             return declaredTypeParameters;
         }
@@ -1180,7 +1196,7 @@ public class JpaControllerUtil {
             this.rawType = rawType;
         }
         
-        public TypeInfo(String rawType, TypeInfo[] declaredTypeParameters) {
+        public TypeInfo(String rawType, @NullAllowed TypeInfo[] declaredTypeParameters) {
             if (rawType == null) {
                 throw new IllegalArgumentException();
             }
@@ -1202,7 +1218,8 @@ public class JpaControllerUtil {
             this.declaredTypeParameters = TypeInfo.fromStrings(declaredTypeParamStrings);
         }
         
-        public static TypeInfo[] fromStrings(String[] strings) {
+        @CheckForNull
+        public static TypeInfo[] fromStrings(@NullAllowed String[] strings) {
             if (strings == null || strings.length == 0) {
                 return null;
             }
@@ -1219,11 +1236,11 @@ public class JpaControllerUtil {
         private String         name;
         private int            modifiers;
         private TypeInfo          returnType;
-        private TypeInfo[]        exceptionTypes;
-        private TypeInfo[]        parameterTypes;
+        @NullAllowed private TypeInfo[]        exceptionTypes;
+        @NullAllowed private TypeInfo[]        parameterTypes;
         private String[]       parameterNames;
         private String         methodBodyText;
-        private AnnotationInfo[] annotations;
+        @NullAllowed private AnnotationInfo[] annotations;
         private String         commentText;
         
         /**
@@ -1240,8 +1257,8 @@ public class JpaControllerUtil {
          * @param annotations The annotation for this MethodInfo
          * @param commentText The comment text for this MethodInfo
          */
-        public MethodInfo(String name, int modifiers, TypeInfo returnType, TypeInfo[] exceptionTypes,
-                TypeInfo[] parameterTypes, String[] parameterNames, String methodBodyText,  AnnotationInfo[] annotations,
+        public MethodInfo(String name, int modifiers, TypeInfo returnType, @NullAllowed TypeInfo[] exceptionTypes,
+                @NullAllowed TypeInfo[] parameterTypes, String[] parameterNames, String methodBodyText,  AnnotationInfo[] annotations,
                 String commentText) {
             
             this.name = name;
@@ -1255,8 +1272,8 @@ public class JpaControllerUtil {
             this.commentText = commentText;
         }
         
-        public MethodInfo(String name, int modifiers, String returnType, String[] exceptionTypes,
-                String[] parameterTypes, String[] parameterNames, String methodBodyText,  AnnotationInfo[] annotations,
+        public MethodInfo(String name, int modifiers, String returnType, @NullAllowed String[] exceptionTypes,
+                String[] parameterTypes, String[] parameterNames, String methodBodyText,  @NullAllowed AnnotationInfo[] annotations,
                 String commentText) {
             
             this.name = name;
@@ -1282,6 +1299,7 @@ public class JpaControllerUtil {
             return returnType;
         }
         
+        @CheckForNull
         public TypeInfo[] getExceptionTypes() {
             return exceptionTypes;
         }
@@ -1290,6 +1308,7 @@ public class JpaControllerUtil {
             return methodBodyText;
         }
         
+        @CheckForNull
         public TypeInfo[] getParameterTypes() {
             return parameterTypes;
         }
@@ -1298,6 +1317,7 @@ public class JpaControllerUtil {
             return parameterNames;
         }
         
+        @CheckForNull
         public  AnnotationInfo[] getAnnotations() {
             return annotations;
         }
@@ -1309,7 +1329,7 @@ public class JpaControllerUtil {
     
     public static class AnnotationInfo {
         private String type;
-        private String[] argNames;
+        @NullAllowed private String[] argNames;
         private Object[] argValues;
         
         public AnnotationInfo(String type) {
@@ -1339,6 +1359,7 @@ public class JpaControllerUtil {
             return type;
         }
         
+        @CheckForNull
         public String[] getArgNames() {
             return argNames;
         }

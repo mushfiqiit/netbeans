@@ -19,6 +19,7 @@
 package org.netbeans.api.server;
 
 import java.awt.Dialog;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.DialogDescriptor;
 import org.openide.DialogDisplayer;
 import org.openide.util.HelpCtx;
@@ -49,7 +50,7 @@ public final class CommonServerUIs {
      * @param instance server instance which should be preselected,
      *             if <code>null</code> the first server instance will be preselected
      */
-    public static void showCustomizer(ServerInstance instance) {
+    public static void showCustomizer(@NullAllowed ServerInstance instance) {
         showCustomizer(instance, ServerRegistry.getInstance());
     }
 
@@ -62,11 +63,11 @@ public final class CommonServerUIs {
      *             if <code>null</code> the first cloud instance will be preselected
      * @since 1.15
      */
-    public static void showCloudCustomizer(ServerInstance instance) {
+    public static void showCloudCustomizer(@NullAllowed ServerInstance instance) {
         showCustomizer(instance, ServerRegistry.getCloudInstance());
     }
     
-    private static void showCustomizer(ServerInstance instance, ServerRegistry registry) {
+    private static void showCustomizer(@NullAllowed ServerInstance instance, ServerRegistry registry) {
         assert SwingUtilities.isEventDispatchThread() : "Invocation of the UI dialog outside of the EDT"; // NOI18N
 
         ServerManagerPanel customizer = new ServerManagerPanel(instance, registry);

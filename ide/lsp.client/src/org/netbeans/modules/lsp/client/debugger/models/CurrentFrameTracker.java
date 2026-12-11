@@ -22,6 +22,7 @@ package org.netbeans.modules.lsp.client.debugger.models;
 import java.beans.PropertyChangeListener;
 import java.util.function.Supplier;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.lsp.client.debugger.DAPDebugger;
 import org.netbeans.modules.lsp.client.debugger.DAPFrame;
 import org.netbeans.modules.lsp.client.debugger.DAPThread;
@@ -35,7 +36,7 @@ public class CurrentFrameTracker {
     protected final DAPDebugger       debugger;
     private final ChangeListener        threadListener;
     private final PropertyChangeListener frameListener;
-    private volatile DAPThread          currentThread;
+    @NullAllowed private volatile DAPThread          currentThread;
     private volatile DAPFrame           currentFrame;
 
 

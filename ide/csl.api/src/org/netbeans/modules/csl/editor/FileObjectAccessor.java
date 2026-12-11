@@ -25,6 +25,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.ext.DataAccessor;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileUtil;
@@ -43,8 +44,8 @@ import org.openide.filesystems.FileLock;
 public class FileObjectAccessor implements DataAccessor {
 
     FileObject fo;
-    InputStream inputStream;
-    FileOutputStream fos;
+    @NullAllowed InputStream inputStream;
+    @NullAllowed FileOutputStream fos;
     int actOff;
 
     public FileObjectAccessor(FileObject fo) {

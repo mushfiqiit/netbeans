@@ -36,6 +36,8 @@ import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu.Separator;
 import javax.swing.JRadioButtonMenuItem;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectInformation;
 import org.netbeans.api.project.ProjectUtils;
@@ -87,7 +89,7 @@ public class SetMainProject extends ProjectAction implements PropertyChangeListe
     }
     
     @SuppressWarnings("LeakingThisInConstructor")
-    public SetMainProject( Lookup context ) {
+    public SetMainProject( @NullAllowed Lookup context ) {
         super( SetMainProject.class.getName() /*this is a fake command to make ActionUtils.SHORTCUTS_MANAGER work*/, LBL_SetAsMainProjectAction_Name(), null, context );
         // wpcl = WeakListeners.propertyChange( this, OpenProjectList.getDefault() );
         // OpenProjectList.getDefault().addPropertyChangeListener( wpcl );
@@ -317,6 +319,7 @@ public class SetMainProject extends ProjectAction implements PropertyChangeListe
      * @return The project, or null if it is not set or has been
      * garbage-collected.
      */
+    @CheckForNull
     private static Project getItemProject(JMenuItem menuItem) {
         Reference<Project> p = (Reference<Project>) menuItem.getClientProperty(PROJECT_KEY);
         if (p == null) {

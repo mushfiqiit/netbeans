@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.web.clientproject.spi.platform;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.web.browser.api.WebBrowser;
 
 /**
@@ -29,6 +30,7 @@ import org.netbeans.modules.web.browser.api.WebBrowser;
  */
 public interface ClientProjectEnhancedBrowserProvider {
     
+    @CheckForNull
     ClientProjectEnhancedBrowserImplementation getEnhancedBrowser(WebBrowser webBrowser);
     
 }

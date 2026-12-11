@@ -21,6 +21,7 @@ package org.netbeans.modules.php.project.ui.logicalview;
 
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.project.PhpProject;
 import org.netbeans.modules.php.project.PhpVisibilityQuery;
 import org.netbeans.modules.php.project.ProjectPropertiesSupport;
@@ -39,7 +40,7 @@ public class PhpSourcesFilter implements  ChangeListener, ChangeableDataFilter {
         private static final long serialVersionUID = -743974567467955L;
 
         private final PhpProject project;
-        private final FileObject rootFolder;
+        @NullAllowed private final FileObject rootFolder;
         private final PhpVisibilityQuery phpVisibilityQuery;
         // can be null when e.g. deleting project
         private final FileObject nbProject;
@@ -48,7 +49,7 @@ public class PhpSourcesFilter implements  ChangeListener, ChangeableDataFilter {
         public PhpSourcesFilter(PhpProject project) {
             this(project, null);
         }
-        public PhpSourcesFilter(PhpProject project, FileObject rootFolder) {
+        public PhpSourcesFilter(PhpProject project, @NullAllowed FileObject rootFolder) {
             assert project != null;
 
             this.project = project;

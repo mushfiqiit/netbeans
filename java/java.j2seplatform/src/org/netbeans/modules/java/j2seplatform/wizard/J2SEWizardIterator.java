@@ -26,6 +26,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.modules.java.j2seplatform.platformdefinition.PlatformConvertor;
 import org.netbeans.modules.java.j2seplatform.platformdefinition.Util;
@@ -50,8 +52,8 @@ public class J2SEWizardIterator implements WizardDescriptor.InstantiatingIterato
     DetectPanel.WizardPanel     detectPanel;
     final ChangeSupport  listeners = new ChangeSupport(this);
     NewJ2SEPlatform             platform;
-    NewJ2SEPlatform             secondaryPlatform;
-    WizardDescriptor            wizard;
+    @NullAllowed NewJ2SEPlatform             secondaryPlatform;
+    @NullAllowed WizardDescriptor            wizard;
     int                         currentIndex;
 
     public J2SEWizardIterator(FileObject installFolder) throws IOException {
@@ -163,6 +165,7 @@ public class J2SEWizardIterator implements WizardDescriptor.InstantiatingIterato
         return this.platform;
     }      
     
+    @CheckForNull
     public NewJ2SEPlatform getSecondaryPlatform () {
         return this.secondaryPlatform;
     }

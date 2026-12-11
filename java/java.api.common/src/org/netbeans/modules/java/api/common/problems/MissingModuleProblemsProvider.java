@@ -239,12 +239,12 @@ final class MissingModuleProblemsProvider implements ProjectProblemsProvider, Pr
     private static final class InstallationResult {
         private final boolean success;
         private final InstallSupport support;
-        private final Restarter restarter;
+        @NullAllowed private final Restarter restarter;
 
         private InstallationResult(
                 final boolean success,
                 final InstallSupport support,
-                final Restarter restarter) {
+                @NullAllowed final Restarter restarter) {
             this.success = success;
             this.support = support;
             this.restarter = restarter;
@@ -315,6 +315,7 @@ final class MissingModuleProblemsProvider implements ProjectProblemsProvider, Pr
             });
         }
 
+        @CheckForNull
         private static UpdateElement findLatest(List<? extends UpdateElement> updates) {
             UpdateElement newest = null;
             for (UpdateElement ue : updates) {

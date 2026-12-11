@@ -121,6 +121,7 @@ public final class RemoteJavaAntLogger extends AntLogger {
     private static final Pattern STACK_TRACE = Pattern.compile(
             "(.*?((?:" + JIDENT + "[.])*)(" + JIDENT + ")[.](?:" + JIDENT + "|<init>|<clinit>)" + // NOI18N
             "[(])(((?:"+JIDENT+"(?:\\."+JIDENT+")*/)?" + JIDENT + "[.]java):([0-9]+)|Unknown Source)([)].*)"); // NOI18N
+    @CheckForNull
     static StackTraceParse/*|null*/ parseStackTraceLine(String line) {
         Matcher m = STACK_TRACE.matcher(line);
         if (m.matches()) {
@@ -169,11 +170,11 @@ public final class RemoteJavaAntLogger extends AntLogger {
      * Data stored in the session.
      */
     private static final class SessionData {
-        public ClassPath platformSources = null;
-        public ClassPath classpath = null;
-        public volatile Collection<FileObject> classpathSourceRoots = null;
-        public volatile String possibleExceptionText = null;
-        public volatile String lastExceptionMessage = null;
+        @NullAllowed public ClassPath platformSources = null;
+        @NullAllowed public ClassPath classpath = null;
+        @NullAllowed public volatile Collection<FileObject> classpathSourceRoots = null;
+        @NullAllowed public volatile String possibleExceptionText = null;
+        @NullAllowed public volatile String lastExceptionMessage = null;
         public SessionData() {}
         public void setClasspath(ClassPath cp) {
             classpath = cp;
@@ -395,6 +396,7 @@ public final class RemoteJavaAntLogger extends AntLogger {
         return result;
     }
     
+    @CheckForNull
     private static String guessExceptionMessage(SessionData data) {
         final String pet = data.possibleExceptionText;
         String lem = data.lastExceptionMessage;

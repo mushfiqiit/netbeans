@@ -20,6 +20,7 @@ package org.netbeans.modules.intent;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.intent.Intent;
 import org.netbeans.spi.intent.Result;
 import org.openide.filesystems.FileObject;
@@ -38,7 +39,7 @@ public class IntentHandler implements Comparable<IntentHandler> {
     private static final Result IGNORING_RESULT = new Result() {
 
         @Override
-        public void setResult(Object result) {
+        public void setResult(@NullAllowed Object result) {
         }
 
         @Override
@@ -106,7 +107,7 @@ public class IntentHandler implements Comparable<IntentHandler> {
         return type == Type.SETBACK;
     }
 
-    public void handle(Intent intent, Result resultOrNull) {
+    public void handle(Intent intent, @NullAllowed Result resultOrNull) {
 
         Result result = resultOrNull == null ? IGNORING_RESULT : resultOrNull;
 

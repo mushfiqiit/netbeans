@@ -19,6 +19,8 @@
 package org.netbeans.modules.php.dbgp;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.project.api.PhpOptions;
 import org.openide.util.Pair;
 
@@ -32,10 +34,10 @@ public class DebuggerOptions {
     int maxData = -2;
     int maxChildren = -1;
     int maxStructureDepth = -1;
-    Boolean debugForFirstPageOnly;
-    String projectEncoding;
+    @NullAllowed Boolean debugForFirstPageOnly;
+    @NullAllowed String projectEncoding;
     List<Pair<String, String>> pathMapping;
-    Pair<String, Integer> debugProxy;
+    @NullAllowed Pair<String, Integer> debugProxy;
 
     public static DebuggerOptions getGlobalInstance() {
         return GLOBAL_INSTANCE;
@@ -89,6 +91,7 @@ public class DebuggerOptions {
         return getGlobalInstance().isDebuggerStoppedAtTheFirstLine();
     }
 
+    @CheckForNull
     public String getPhpInterpreter() {
         return getGlobalInstance().getPhpInterpreter();
     }
@@ -147,6 +150,7 @@ public class DebuggerOptions {
             return PhpOptions.getInstance().isDebuggerStoppedAtTheFirstLine();
         }
 
+        @CheckForNull
         @Override
         public String getPhpInterpreter() {
             return PhpOptions.getInstance().getPhpInterpreter();

@@ -31,6 +31,8 @@ import javax.lang.model.element.ExecutableElement;
 import javax.lang.model.element.Modifier;
 import javax.lang.model.type.TypeKind;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.fileinfo.NonRecursiveFolder;
 import org.netbeans.api.java.source.CodeStyle;
 import org.netbeans.api.java.source.CompilationInfo;
@@ -55,14 +57,14 @@ public class ChangeParametersUI implements RefactoringUI, JavaRefactoringUIFacto
     private TreePathHandle method;
     private ChangeParametersPanel panel;
     private ChangeParametersRefactoring refactoring;
-    private String name;
+    @NullAllowed private String name;
     private boolean isMethod;
-    private ChangeParametersRefactoring.ParameterInfo[] preConfiguration;
+    @NullAllowed private ChangeParametersRefactoring.ParameterInfo[] preConfiguration;
     private Lookup lookup;
     private CodeStyle cs;
     
     /** Creates a new instance of ChangeMethodSignatureRefactoring */
-    private ChangeParametersUI(TreePathHandle refactoredObj, CompilationInfo info, ParameterInfo[] preConfiguration, CodeStyle cs) {
+    private ChangeParametersUI(TreePathHandle refactoredObj, CompilationInfo info, @NullAllowed ParameterInfo[] preConfiguration, CodeStyle cs) {
         this.refactoring = new ChangeParametersRefactoring(refactoredObj);
         this.method = refactoredObj;
         this.preConfiguration = preConfiguration;
@@ -76,6 +78,7 @@ public class ChangeParametersUI implements RefactoringUI, JavaRefactoringUIFacto
         this.lookup = lookup;
     }
     
+    @CheckForNull
     @Override
     public RefactoringUI create(CompilationInfo info, TreePathHandle[] handles, FileObject[] files, NonRecursiveFolder[] packages) {
         assert handles.length == 1;
@@ -141,6 +144,7 @@ public class ChangeParametersUI implements RefactoringUI, JavaRefactoringUIFacto
         return false;
     }
     
+    @CheckForNull
     private Problem setParameters(boolean checkOnly) {
         List data = (List) panel.getTableModel().getDataVector();
         ChangeParametersRefactoring.ParameterInfo[] paramList = new ChangeParametersRefactoring.ParameterInfo[data.size()];
@@ -174,11 +178,13 @@ public class ChangeParametersUI implements RefactoringUI, JavaRefactoringUIFacto
         return NbBundle.getMessage(ChangeParametersUI.class, "LBL_ChangeMethodSignature");
     }
     
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         return setParameters(true);
     }
 
+    @CheckForNull
     @Override
     public Problem setParameters() {
         return setParameters(false);

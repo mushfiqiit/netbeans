@@ -25,6 +25,8 @@ import java.util.Stack;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.BadLocationException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenHierarchy;
@@ -329,10 +331,10 @@ public class TplIndenter extends AbstractIndenter<TplTopTokenId> {
 
         private StackItemState state;
         private Boolean processed = false;
-        private String command;
+        @NullAllowed private String command;
         private int indent;
 
-        private TplStackItem(StackItemState state, String command) {
+        private TplStackItem(StackItemState state, @NullAllowed String command) {
             assert state != StackItemState.IN_BODY || (state == StackItemState.IN_BODY && !command.isEmpty());
             this.command = command;
             this.state = state;
@@ -344,6 +346,7 @@ public class TplIndenter extends AbstractIndenter<TplTopTokenId> {
             this.indent = -1;
         }
 
+        @CheckForNull
         public String getCommand() {
             return command;
         }

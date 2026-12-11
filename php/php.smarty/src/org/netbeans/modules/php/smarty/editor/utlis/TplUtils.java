@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.php.smarty.editor.utlis;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.smarty.SmartyFramework;
 import org.netbeans.modules.php.smarty.SmartyPhpModuleCustomizerExtender;
@@ -34,7 +35,7 @@ public final class TplUtils {
     private TplUtils() {
     }
 
-    public static TplMetaData getProjectPropertiesForFileObject(FileObject fo) {
+    public static TplMetaData getProjectPropertiesForFileObject(@NullAllowed FileObject fo) {
         String oDelim = SmartyOptions.getInstance().getDefaultOpenDelimiter();
         String cDelim = SmartyOptions.getInstance().getDefaultCloseDelimiter();
         SmartyFramework.Version version = SmartyOptions.getInstance().getSmartyVersion();

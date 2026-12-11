@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.db.sql.support.SQLIdentifiers.Quoter;
 import org.netbeans.lib.editor.codetemplates.api.CodeTemplate;
 import org.netbeans.lib.editor.codetemplates.api.CodeTemplateManager;
@@ -99,6 +100,7 @@ public class TableGenerator implements CodeGenerator {
         template.insert(component);
     }
 
+    @CheckForNull
     private String findConnVariableInScope() {
         final List<String> connVariables = new ArrayList<>();
 

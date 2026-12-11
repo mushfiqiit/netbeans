@@ -47,6 +47,7 @@ import javax.swing.JButton;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.classpath.GlobalPathRegistry;
@@ -177,14 +178,14 @@ public final class PhpProject implements Project {
     private final SearchFilterDefinition searchFilterDef = new PhpSearchFilterDef();
 
     // ok to read it more times
-    volatile FileObject webRootDirectory;
+    @NullAllowed volatile FileObject webRootDirectory;
 
-    volatile String name;
+    @NullAllowed volatile String name;
     private final AntProjectListener phpAntProjectListener = new PhpAntProjectListener();
     private final PropertyChangeListener projectPropertiesListener = new ProjectPropertiesListener();
 
     // @GuardedBy("ProjectManager.mutex() & ignoredFoldersLock") #211924
-    Set<BasePathSupport.Item> ignoredFolders;
+    @NullAllowed Set<BasePathSupport.Item> ignoredFolders;
     final Object ignoredFoldersLock = new Object();
     // changes in ignored files - special case because of PhpVisibilityQuery
     final ChangeSupport ignoredFoldersChangeSupport = new ChangeSupport(this);
@@ -426,6 +427,7 @@ public final class PhpProject implements Project {
         return webRootDirectory;
     }
 
+    @CheckForNull
     private FileObject resolveWebRootDirectory() {
         if (PhpProjectValidator.isFatallyBroken(this)) {
             // corrupted project
@@ -1071,7 +1073,7 @@ public final class PhpProject implements Project {
 
     private final class SourceDirectoryFileChangeListener implements FileChangeListener {
 
-        private volatile FileObject sourceDir;
+        @NullAllowed private volatile FileObject sourceDir;
 
 
         @CheckForNull
@@ -1079,7 +1081,7 @@ public final class PhpProject implements Project {
             return sourceDir;
         }
 
-        public void setSourceDir(FileObject sourceDir) {
+        public void setSourceDir(@NullAllowed FileObject sourceDir) {
             this.sourceDir = sourceDir;
         }
 
@@ -1188,6 +1190,7 @@ public final class PhpProject implements Project {
 
     private final class ProjectWebRootProviderImpl implements ProjectWebRootProvider {
 
+        @CheckForNull
         @Override
         public FileObject getWebRoot(FileObject file) {
             FileObject webRoot = ProjectPropertiesSupport.getWebRootDirectory(PhpProject.this);
@@ -1218,7 +1221,7 @@ public final class PhpProject implements Project {
 
         private final PhpProject project;
         // @GuardedBy(this)
-        private SearchInfo delegate = null;
+        @NullAllowed private SearchInfo delegate = null;
 
         private PhpSearchInfo(PhpProject project) {
             this.project = project;
@@ -1361,15 +1364,15 @@ public final class PhpProject implements Project {
         final PhpProject project;
         private final RequestProcessor.Task reloadTask;
 
-        private volatile String projectRootUrl;
-        private volatile String browserId;
-        private volatile Boolean browserReloadOnSave = null;
+        @NullAllowed private volatile String projectRootUrl;
+        @NullAllowed private volatile String browserId;
+        @NullAllowed private volatile Boolean browserReloadOnSave = null;
 
         // @GuardedBy("this")
-        private BrowserSupport browserSupport = null;
+        @NullAllowed private BrowserSupport browserSupport = null;
         // @GuardedBy("this")
         private boolean browserSupportInitialized = false;
-        volatile JButton customizerButton = null;
+        @NullAllowed volatile JButton customizerButton = null;
 
 
         private ClientSideDevelopmentSupport(PhpProject project) {
@@ -1389,6 +1392,7 @@ public final class PhpProject implements Project {
             return serverMapping;
         }
 
+        @CheckForNull
         @Override
         public URL toServer(int projectContext, FileObject projectFile) {
             initProjectUrl();
@@ -1415,6 +1419,7 @@ public final class PhpProject implements Project {
             }
         }
 
+        @CheckForNull
         @Override
         public FileObject fromServer(int projectContext, URL serverURL) {
             // #219339 - strip down query and/or fragment:
@@ -1483,6 +1488,7 @@ public final class PhpProject implements Project {
             }
         }
 
+        @CheckForNull
         private String getProjectRootUrl() {
             try {
                 String url = CommandUtils.urlToString(CommandUtils.getBaseURL(project, true), true);
@@ -1615,6 +1621,7 @@ public final class PhpProject implements Project {
             browserSupportInitialized = false;
         }
 
+        @CheckForNull
         private synchronized BrowserSupport getBrowserSupport() {
             if (browserSupportInitialized) {
                 return browserSupport;

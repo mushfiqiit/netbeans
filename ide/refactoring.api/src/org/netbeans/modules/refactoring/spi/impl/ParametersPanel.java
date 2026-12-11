@@ -33,6 +33,8 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.HyperlinkEvent;
 import javax.swing.event.HyperlinkListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.api.progress.ProgressHandleFactory;
 import org.netbeans.modules.refactoring.api.*;
@@ -73,17 +75,17 @@ public class ParametersPanel extends JPanel implements ProgressListener, ChangeL
      */
     private final Object RESULT_LOCK = new Object();
     // refactoring elements that will be returned as a result of showDialog method
-    private RefactoringSession result;
+    @NullAllowed private RefactoringSession result;
     // corresponding implementation of RefactoringUI
     private final RefactoringUI rui;
     // refactoring-specific panel returned from RefactoringUI.getPanel
-    private final JPanel customPanel;
+    @NullAllowed private final JPanel customPanel;
     private final CustomRefactoringPanel customComponent;
     // parent dialog
-    private transient JDialog dialog = null;
+    @NullAllowed private transient JDialog dialog = null;
     // disabled components that should be reenabled by a call to setPanelEnabled
-    private ArrayList components = null;
-    private Problem problem;
+    @NullAllowed private ArrayList components = null;
+    @NullAllowed private Problem problem;
     private ErrorPanel errorPanel;
     private final int PRE_CHECK = 0;
     private final int INPUT_PARAMETERS = 1;
@@ -558,7 +560,7 @@ public class ParametersPanel extends JPanel implements ProgressListener, ChangeL
     }
 
     // disables all components in the custom panel
-    private void disableComponents(Container c) {
+    private void disableComponents(@NullAllowed Container c) {
         if (c == null) {
             assert customPanel == null;
             return;
@@ -585,6 +587,7 @@ public class ParametersPanel extends JPanel implements ProgressListener, ChangeL
      * operation or
      * <code>null</code> if the operation was cancelled.
      */
+    @CheckForNull
     public RefactoringSession showDialog() {
         RefactoringPanel.checkEventThread();
         putClientProperty(JUMP_TO_FIRST_OCCURENCE, false);
@@ -732,13 +735,14 @@ public class ParametersPanel extends JPanel implements ProgressListener, ChangeL
         return canceledDialog;
     }
 
+    @CheckForNull
     private ProblemDetails getDetails(Problem problem) {
         if (problem.getNext() == null) {
             return problem.getDetails();
         }
         return null;
     }
-    private ProblemDetails currentProblemAction;
+    @NullAllowed private ProblemDetails currentProblemAction;
 
     private void placeErrorPanel(Problem problem) {
         if (dialog == null) {
@@ -836,8 +840,8 @@ public class ParametersPanel extends JPanel implements ProgressListener, ChangeL
         UI.Constants b = rui.getRefactoring().getContext().lookup(UI.Constants.class);
         return b != null && b == UI.Constants.REQUEST_PREVIEW;
     }
-    private ProgressBar progressBar;
-    private ProgressHandle progressHandle;
+    @NullAllowed private ProgressBar progressBar;
+    @NullAllowed private ProgressHandle progressHandle;
     private boolean isIndeterminate;
 
     /**
@@ -928,7 +932,7 @@ public class ParametersPanel extends JPanel implements ProgressListener, ChangeL
      * @param event Event object.
      */
     @Override
-    public void stop(ProgressEvent event) {
+    public void stop(@NullAllowed ProgressEvent event) {
         Runnable run = new Runnable() {
             @Override
             public void run() {
@@ -952,7 +956,7 @@ public class ParametersPanel extends JPanel implements ProgressListener, ChangeL
     }
 
     @Override
-    public void stateChanged(ChangeEvent e) {
+    public void stateChanged(@NullAllowed ChangeEvent e) {
         if (!checkNeeded) {
             checkNeeded = true;
             SwingUtilities.invokeLater(this::recheck);
@@ -987,7 +991,7 @@ public class ParametersPanel extends JPanel implements ProgressListener, ChangeL
         }
     }
 
-    private void showProblem(Problem problem) {
+    private void showProblem(@NullAllowed Problem problem) {
         if(dialog == null) {
             return;
         }
@@ -1087,17 +1091,19 @@ public class ParametersPanel extends JPanel implements ProgressListener, ChangeL
         previewButton.setEnabled(enabled);
     }
 
+    @CheckForNull
     public HelpCtx getHelpCtx() {
         return rui.getHelpCtx();
     }
 
+    @CheckForNull
     private RefactoringSession getResult() {
         synchronized (RESULT_LOCK) {
             return result;
         }
     }
 
-    private RefactoringSession putResult(RefactoringSession session) {
+    private RefactoringSession putResult(@NullAllowed RefactoringSession session) {
         synchronized (RESULT_LOCK) {
             this.result = session;
         }

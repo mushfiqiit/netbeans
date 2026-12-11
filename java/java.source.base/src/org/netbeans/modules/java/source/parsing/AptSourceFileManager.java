@@ -35,6 +35,7 @@ import java.util.stream.StreamSupport;
 import javax.tools.JavaFileObject;
 import javax.tools.JavaFileObject.Kind;
 import javax.tools.StandardLocation;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
@@ -61,9 +62,9 @@ public class AptSourceFileManager extends SourceFileManager {
      * Transactional support, makes files visible at the end of scanning
      */
     private final FileManagerTransaction fileTx;
-    private final ModuleSourceFileManager moduleSourceFileManager;
+    @NullAllowed private final ModuleSourceFileManager moduleSourceFileManager;
 
-    private Iterable<Set<Location>> cachedModuleLocations;
+    @NullAllowed private Iterable<Set<Location>> cachedModuleLocations;
 
     public AptSourceFileManager (
             final @NonNull ClassPath userRoots,
@@ -189,6 +190,7 @@ public class AptSourceFileManager extends SourceFileManager {
         return cachedModuleLocations;
     }
 
+    @CheckForNull
     @Override
     public Location getLocationForModule(Location location, String moduleName) throws IOException {
         return StreamSupport.stream(
@@ -200,6 +202,7 @@ public class AptSourceFileManager extends SourceFileManager {
                 .orElse(null);
     }
 
+    @CheckForNull
     @Override
     public Location getLocationForModule(Location location, JavaFileObject fo) throws IOException {
         final URL foUrl = fo.toUri().toURL();
@@ -222,6 +225,7 @@ public class AptSourceFileManager extends SourceFileManager {
         return ml.getModuleName();
     }
 
+    @CheckForNull
     private URL getAptRoot (final javax.tools.FileObject sibling) {
         final URL ownerRoot = getOwnerRoot (sibling);
         if (ownerRoot == null) {
@@ -230,6 +234,7 @@ public class AptSourceFileManager extends SourceFileManager {
         return AptCacheForSourceQuery.getAptFolder(ownerRoot);
     }
 
+    @CheckForNull
     private URL getOwnerRoot (final javax.tools.FileObject sibling) {
         try {
             return siblings.hasSibling() ? getOwnerRootSib(siblings.getSibling()) :
@@ -240,6 +245,7 @@ public class AptSourceFileManager extends SourceFileManager {
         }
     }
 
+    @CheckForNull
     private URL getOwnerRootSib (final URL sibling) throws MalformedURLException {
         assert sibling != null;
         for (ClassPath.Entry entry : userRoots.entries()) {
@@ -257,6 +263,7 @@ public class AptSourceFileManager extends SourceFileManager {
         return null;
     }
 
+    @CheckForNull
     private URL getOwnerRootNoSib () {
         //todo: fix me, now supports just 1 src root
         final List<ClassPath.Entry> entries = userRoots.entries();

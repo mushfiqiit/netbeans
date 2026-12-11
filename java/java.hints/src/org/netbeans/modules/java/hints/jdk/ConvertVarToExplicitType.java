@@ -27,6 +27,7 @@ import javax.lang.model.element.ElementKind;
 import javax.lang.model.type.DeclaredType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.TreeMaker;
 import org.netbeans.api.java.source.WorkingCopy;
@@ -58,6 +59,7 @@ import org.netbeans.spi.java.hints.TriggerPatterns;
 @Messages("MSG_ConvertibleToExplicitType=Convert var to explicit type")
 public class ConvertVarToExplicitType {
 
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern("$mods$ $type $var = $init"), //NOI18N
         @TriggerPattern("for ($type $var : $expression) { $stmts$; }") //NOI18N

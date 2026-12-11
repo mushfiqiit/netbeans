@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.java.debug;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.spi.java.classpath.ClassPathProvider;
 import java.awt.BorderLayout;
@@ -61,7 +63,7 @@ import static org.openide.util.NbBundle.getMessage;
  */
 public class ClasspathNavigatorProviderImpl implements NavigatorPanel {
 
-    private JComponent panel;
+    @NullAllowed private JComponent panel;
     private final ExplorerManager manager = new ExplorerManager();
     
     /**
@@ -100,6 +102,7 @@ public class ClasspathNavigatorProviderImpl implements NavigatorPanel {
         return panel;
     }
 
+    @CheckForNull
     public Lookup getLookup() {
         return null;
     }

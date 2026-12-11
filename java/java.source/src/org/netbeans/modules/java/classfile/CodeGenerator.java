@@ -82,6 +82,8 @@ import javax.tools.JavaFileObject;
 import javax.tools.JavaFileObject.Kind;
 
 import java.nio.charset.StandardCharsets;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.java.platform.JavaPlatformManager;
@@ -127,11 +129,13 @@ public class CodeGenerator {
     static final String CLASSFILE_BINNAME = "classfile-binaryName";     //NOI18N
     static final String CLASSFILE_SOURCEFILE = "classfile-sourcefile";    //NOI18N
 
+    @CheckForNull
     public static FileObject generateCode(final ClasspathInfo cpInfo, final ElementHandle<? extends Element> toOpenHandle) {
       return generateCode(cpInfo, toOpenHandle, null);
     }
 
-    public static FileObject generateCode(final ClasspathInfo cpInfo, final ElementHandle<? extends Element> toOpenHandle, boolean[] trySourceAttr) {
+    @CheckForNull
+    public static FileObject generateCode(final ClasspathInfo cpInfo, final ElementHandle<? extends Element> toOpenHandle, @NullAllowed boolean[] trySourceAttr) {
         if (UNUSABLE_KINDS.contains(toOpenHandle.getKind())) {
           return null;
         }
@@ -301,7 +305,7 @@ public class CodeGenerator {
         private final TreeMaker make;
         private final WorkingCopy wc;
         private Map<String, String> sig2Code;
-        String sourceFileName;
+        @NullAllowed String sourceFileName;
 
         public TreeBuilder(TreeMaker make, WorkingCopy wc) {
             this.make = make;
@@ -474,6 +478,7 @@ public class CodeGenerator {
             return make.Annotation(make.Type(am.getAnnotationType()), params);
         }
 
+        @CheckForNull
         private Tree computeSuper(TypeMirror superClass) {
             if (superClass == null) return null;
             if (superClass.getKind() == TypeKind.NONE) return null; //for j.l.Object
@@ -545,6 +550,7 @@ public class CodeGenerator {
             return addDeprecated(e, make.Variable(mods, e.getSimpleName(), make.Type(e.asType()), init));
         }
 
+        @CheckForNull
         @Override
         public Tree visitExecutable(ExecutableElement e, Void p) {
             if (e.getKind() == ElementKind.STATIC_INIT || e.getKind() == ElementKind.INSTANCE_INIT) {
@@ -619,7 +625,8 @@ public class CodeGenerator {
             return make.TypeParameter(e.getSimpleName(), bounds);
         }
 
-        private ExpressionTree createTreeForAnnotationValue(final TreeMaker make, AnnotationValue def) {
+        @CheckForNull
+        private ExpressionTree createTreeForAnnotationValue(final TreeMaker make, @NullAllowed AnnotationValue def) {
             if (def == null) {
                 return null;
             }
@@ -727,6 +734,7 @@ public class CodeGenerator {
      * @return the method code listings, see {@link #parseJavap(String)} for
      * the map layout, or {@code null} if the class file cannot be disassembled
      */
+    @CheckForNull
     private static Map<Integer, String> disassemble(byte[] classBytes) {
         int major = classBytes.length > 7 ? ((classBytes[6] & 0xff) << 8) | (classBytes[7] & 0xff) : 0;
         if (runtimeJDKSupportsMajor(major)) {
@@ -743,6 +751,7 @@ public class CodeGenerator {
         return major <= Runtime.version().feature() + 44;
     }
 
+    @CheckForNull
     private static Map<Integer, String> disassembleInProcess(byte[] classBytes) {
         Optional<ToolProvider> javap = ToolProvider.findFirst("javap");
 
@@ -774,11 +783,13 @@ public class CodeGenerator {
         }
     }
 
+    @CheckForNull
     private static Map<Integer, String> disassembleExternal(int major, byte[] classBytes) {
         FileObject javap = findNewerJavap(major);
         return javap == null ? null : disassembleExternal(javap, classBytes);
     }
 
+    @CheckForNull
     static Map<Integer, String> disassembleExternal(FileObject javap, byte[] classBytes) {
         File javapFile = FileUtil.toFile(javap);
 
@@ -835,6 +846,7 @@ public class CodeGenerator {
      * @return the javap of the newest installed JDK able to read a class file of
      * the given major version, or {@code null} if no such JDK is installed
      */
+    @CheckForNull
     private static FileObject findNewerJavap(int major) {
         Runtime.Version newest = null;
         FileObject javap = null;

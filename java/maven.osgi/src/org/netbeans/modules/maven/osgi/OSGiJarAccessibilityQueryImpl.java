@@ -28,6 +28,7 @@ import java.util.jar.Manifest;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.apache.maven.artifact.Artifact;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.modules.maven.spi.nodes.DependencyTypeIconBadge;
 import org.netbeans.spi.java.queries.AccessibilityQueryImplementation;
@@ -58,6 +59,7 @@ public class OSGiJarAccessibilityQueryImpl implements AccessibilityQueryImplemen
     private final WeakHashMap<FileObject, List<String>> publicCache = new WeakHashMap<>();
     private final List<String> NOT_OSGIJAR = new ArrayList<>();
 
+    @CheckForNull
     @Override
     @SuppressWarnings("null") // relPath is runtime null checked in addition to assert
     public Boolean isPubliclyAccessible(FileObject pkg) {
@@ -129,6 +131,7 @@ public class OSGiJarAccessibilityQueryImpl implements AccessibilityQueryImplemen
         return Boolean.FALSE;
     }
 
+    @CheckForNull
     @Override
     public Image getBadgeIcon(FileObject jarFile, Artifact art) {
         if (jarFile != null && FileUtil.isArchiveFile(jarFile)) {

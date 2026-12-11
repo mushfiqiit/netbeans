@@ -19,6 +19,7 @@
 
 package org.netbeans.api.extexecution.input;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.extexecution.input.BaseInputProcessor;
 import java.io.File;
 import java.io.IOException;
@@ -67,7 +68,7 @@ public final class InputReaders {
         return new InputReader() {
 
             @Override
-            public int readInput(org.netbeans.api.extexecution.input.InputProcessor processor) throws IOException {
+            public int readInput(@NullAllowed org.netbeans.api.extexecution.input.InputProcessor processor) throws IOException {
                 return delegate.readInput(processor == null ? null : new BaseInputProcessor(processor));
             }
 
@@ -155,10 +156,11 @@ public final class InputReaders {
 
         final org.netbeans.api.extexecution.base.input.InputReader delegate = org.netbeans.api.extexecution.base.input.InputReaders.forFileInputProvider(new org.netbeans.api.extexecution.base.input.InputReaders.FileInput.Provider() {
 
-            private org.netbeans.api.extexecution.base.input.InputReaders.FileInput proxy;
+            @NullAllowed private org.netbeans.api.extexecution.base.input.InputReaders.FileInput proxy;
 
-            private FileInput input;
+            @NullAllowed private FileInput input;
 
+            @CheckForNull
             @Override
             public org.netbeans.api.extexecution.base.input.InputReaders.FileInput getFileInput() {
                 FileInput fresh = fileProvider.getFileInput();
@@ -174,7 +176,7 @@ public final class InputReaders {
         return new InputReader() {
 
             @Override
-            public int readInput(org.netbeans.api.extexecution.input.InputProcessor processor) throws IOException {
+            public int readInput(@NullAllowed org.netbeans.api.extexecution.input.InputProcessor processor) throws IOException {
                 return delegate.readInput(processor == null ? null : new BaseInputProcessor(processor));
             }
 

@@ -47,6 +47,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.core.startup.layers.LayerCacheManager;
 import org.netbeans.modules.apisupport.project.api.ManifestManager;
@@ -71,16 +73,16 @@ public class PlatformLayersCacheManager {
     static class PLFSCacheEntry {
         private File jarFile;
         private long jarSize;
-        private FileSystem fs;
+        @NullAllowed private FileSystem fs;
         private boolean masked;
         private long jarTS;
         private boolean upToDate;
         private boolean ignored;
-        private byte[] bytes;
+        @NullAllowed private byte[] bytes;
         private boolean removed;
 
         private PLFSCacheEntry(File jarFile, long jarSize, long jarTS, boolean ignored, boolean masked, 
-                FileSystem fs, byte[] bytes) {
+                @NullAllowed FileSystem fs, @NullAllowed byte[] bytes) {
             this.jarFile = jarFile;
             this.jarSize = jarSize;
             this.jarTS = jarTS;
@@ -95,6 +97,7 @@ public class PlatformLayersCacheManager {
             return upToDate;
         }
 
+        @CheckForNull
         FileSystem getFS() {
             return fs;
         }
@@ -128,6 +131,7 @@ public class PlatformLayersCacheManager {
             return Collections.unmodifiableMap(allEntries);
         }
 
+        @CheckForNull
         private PLFSCacheEntry getEntry(File jar) {
             return allEntries.get(jar);
         }
@@ -148,7 +152,7 @@ public class PlatformLayersCacheManager {
     // maybe just keep strong collection until caches are saved.
 
     // Location of cache dir in userdir; may be null when run as WebStart
-    private static File cacheLocation;
+    @NullAllowed private static File cacheLocation;
     // cluster dir --> cache file index ("cache<index>.ser") mapping
     private static Map<File, Integer> cacheIndex;  
     private static boolean anyModified;
@@ -170,6 +174,7 @@ public class PlatformLayersCacheManager {
      * @return cache file  or <tt>null</tt> if cache file doesn't exist (or another problem occurs).
      * @throws java.io.IOException
      */
+    @CheckForNull
     private static File findCacheFile(File clusterDir) throws IOException {
         // XXX last access timestamp and cleaning of long unused cache files? If cache gets too big...
         if (cacheIndex == null) {
@@ -296,6 +301,7 @@ public class PlatformLayersCacheManager {
      * @param fs One layer filesystem
      * @return Originating JAR file for give file system or <tt>null</tt> if given FS is not cached layer FS or the cache is not yet loaded
      */
+    @CheckForNull
     static File findOriginatingJar(FileSystem fs) {
         Parameters.notNull("fs", fs);
         synchronized (loadedCaches) {
@@ -347,7 +353,7 @@ public class PlatformLayersCacheManager {
     }
 
     private static RequestProcessor RP = new RequestProcessor(PlatformLayersCacheManager.class.getName(), 1);
-    static RequestProcessor.Task storeTask; // package-private for tests
+    @NullAllowed static RequestProcessor.Task storeTask; // package-private for tests
 
     private static void storeCaches() {
         if (! anyModified) {
@@ -515,6 +521,7 @@ public class PlatformLayersCacheManager {
         // XXX if storing bytes in memory takes too much memory, store cache directly on disk (possible slowdown due to disk IO)
     }
 
+    @CheckForNull
     private static PLFSCache loadCache(File clusterDir) {
 //        assert ClusterUtils.isValidCluster(clusterDir);
         PLFSCache cache = new PLFSCache();

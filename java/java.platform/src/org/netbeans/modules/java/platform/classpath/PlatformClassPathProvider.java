@@ -26,6 +26,7 @@ import java.util.HashSet;
 import java.util.Set;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.java.classpath.support.ClassPathSupport;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileUtil;
@@ -53,6 +54,7 @@ public class PlatformClassPathProvider implements ClassPathProvider {
     }
     
     
+    @CheckForNull
     public ClassPath findClassPath(FileObject fo, String type) {
         if (!SUPPORTED_CLASS_PATH_TYPES.contains(type)) {
             return null;
@@ -118,6 +120,7 @@ public class PlatformClassPathProvider implements ClassPathProvider {
         this.lastUsedPlatform = platform;
     }
 
+    @CheckForNull
     private synchronized JavaPlatform getLastUsedPlatform (FileObject file) {
         if (this.lastUsedRoot != null && FileUtil.isParentOf(this.lastUsedRoot,file)) {
             return lastUsedPlatform;
@@ -140,7 +143,7 @@ public class PlatformClassPathProvider implements ClassPathProvider {
         return null;
     }
 
-    private FileObject lastUsedRoot;
-    private JavaPlatform lastUsedPlatform;
-    private ClassPath emptyCp;
+    @NullAllowed private FileObject lastUsedRoot;
+    @NullAllowed private JavaPlatform lastUsedPlatform;
+    @NullAllowed private ClassPath emptyCp;
 }

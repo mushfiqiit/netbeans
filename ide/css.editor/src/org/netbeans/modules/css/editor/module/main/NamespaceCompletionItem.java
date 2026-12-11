@@ -21,6 +21,7 @@ package org.netbeans.modules.css.editor.module.main;
 import java.util.Collections;
 import java.util.Set;
 import javax.swing.ImageIcon;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.CompletionProposal;
 import org.netbeans.modules.csl.api.ElementHandle;
 import org.netbeans.modules.csl.api.ElementKind;
@@ -68,6 +69,7 @@ public class NamespaceCompletionItem implements CompletionProposal {
         return anchor;
     }
 
+    @CheckForNull
     @Override
     public ElementHandle getElement() {
         return null;
@@ -88,6 +90,7 @@ public class NamespaceCompletionItem implements CompletionProposal {
         return namespacePrefix;
     }
 
+    @CheckForNull
     @Override
     public ImageIcon getIcon() {
         return null;
@@ -108,6 +111,7 @@ public class NamespaceCompletionItem implements CompletionProposal {
         return 0;
     }
 
+    @CheckForNull
     @Override
     public String getCustomInsertTemplate() {
         return null;

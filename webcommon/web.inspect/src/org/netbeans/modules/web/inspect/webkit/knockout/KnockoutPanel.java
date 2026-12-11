@@ -29,6 +29,7 @@ import javax.swing.JComponent;
 import javax.swing.JPanel;
 import javax.swing.UIManager;
 import javax.swing.border.Border;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.inspect.PageModel;
 import org.netbeans.modules.web.inspect.webkit.WebKitPageModel;
 import org.netbeans.modules.web.inspect.webkit.knockout.unused.UnusedBindingsPanel;
@@ -59,13 +60,13 @@ public class KnockoutPanel extends JPanel implements ExplorerManager.Provider {
     /** View that displays Knockout context of the selected node. */
     private OutlineView contextView;
     /** Component show on the binding context tab. */
-    private JComponent bindingContextComponent;
+    @NullAllowed private JComponent bindingContextComponent;
     /** Page model listener. */
-    private Listener pageModelListener;
+    @NullAllowed private Listener pageModelListener;
     /** Determines whether we found Knockout in the current page already. */
     private boolean knockoutFound;
     /** The current selected node. */
-    Node selectedNode;
+    @NullAllowed Node selectedNode;
     /** Unused bindings panel. */
     private final UnusedBindingsPanel unusedBindingsPanel;
     /** Determines whether binding context (or unused bindings) are shown. */
@@ -235,7 +236,7 @@ public class KnockoutPanel extends JPanel implements ExplorerManager.Provider {
      * 
      * @param koVersion version of Knockout used by the page.
      */
-    void knockoutUsed(String koVersion) {
+    void knockoutUsed(@NullAllowed String koVersion) {
         knockoutFound = true;
         unusedBindingsPanel.setKnockoutVersion(koVersion);
         update(false);
@@ -284,7 +285,7 @@ public class KnockoutPanel extends JPanel implements ExplorerManager.Provider {
      * 
      * @param component component to show in the content panel.
      */
-    void showInContentPanel(JComponent component) {
+    void showInContentPanel(@NullAllowed JComponent component) {
         contentPanel.removeAll();
         contentPanel.add(component);
         contentPanel.revalidate();

@@ -22,6 +22,7 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.spi.ParserResult;
 import org.netbeans.modules.parsing.spi.indexing.support.QuerySupport;
 import org.netbeans.modules.php.editor.index.PHPIndexer;
@@ -41,7 +42,7 @@ public final class QuerySupportFactory {
         return get(QuerySupport.findDependentRoots(source, false));
     }
 
-    public static QuerySupport get(final FileObject source) {
+    public static QuerySupport get(@NullAllowed final FileObject source) {
         return get(QuerySupport.findRoots(source,
                 Collections.singleton(PhpSourcePath.SOURCE_CP),
                 Arrays.asList(PhpSourcePath.BOOT_CP, PhpSourcePath.PROJECT_BOOT_CP),

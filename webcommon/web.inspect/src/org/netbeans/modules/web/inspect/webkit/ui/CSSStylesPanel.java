@@ -36,6 +36,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.css.lib.api.CssParserResult;
 import org.netbeans.modules.css.model.api.Declaration;
@@ -97,7 +98,7 @@ public class CSSStylesPanel extends JPanel implements PageModel.CSSStylesView {
     /** Selection section of CSS Styles view. */
     private final CSSStylesSelectionPanel selectionPanel = new CSSStylesSelectionPanel();
     /** The current inspected page. */
-    transient WebKitPageModel pageModel;
+    @NullAllowed transient WebKitPageModel pageModel;
     /** Lookup of this panel. */
     private final transient CSSStylesLookup lookup = new CSSStylesLookup();
     /** Node lookup of this panel. */
@@ -166,7 +167,7 @@ public class CSSStylesPanel extends JPanel implements PageModel.CSSStylesView {
     }
 
     /** Listener for various events this instance is interested in. */
-    private transient Listener listener;
+    @NullAllowed private transient Listener listener;
     /**
      * Returns the listener.
      *
@@ -443,7 +444,7 @@ public class CSSStylesPanel extends JPanel implements PageModel.CSSStylesView {
      * Lookup of {@code CSSStylesPanel}.
      */
     static class CSSStylesLookup extends ProxyLookup {
-        protected final void updateLookup(Lookup lookup) {
+        protected final void updateLookup(@NullAllowed Lookup lookup) {
             if (lookup == null) {
                 setLookups();
             } else {
@@ -459,7 +460,7 @@ public class CSSStylesPanel extends JPanel implements PageModel.CSSStylesView {
         /** Rule to show in the rules editor. */
         private final Rule rule;
         /** Additional rule information. */
-        private final RuleInfo ruleInfo;
+        @NullAllowed private final RuleInfo ruleInfo;
         /** Controller of the rule editor where the rule should be shown. */
         private final RuleEditorController controller;
 
@@ -471,7 +472,7 @@ public class CSSStylesPanel extends JPanel implements PageModel.CSSStylesView {
          * @param controller controller of the rule editor where the rule
          * should be shown.
          */
-        RuleEditorTask(Rule rule, RuleInfo ruleInfo, RuleEditorController controller) {
+        RuleEditorTask(Rule rule, @NullAllowed RuleInfo ruleInfo, RuleEditorController controller) {
             this.rule = rule;
             this.ruleInfo = ruleInfo;
             this.controller = controller;
@@ -591,7 +592,7 @@ public class CSSStylesPanel extends JPanel implements PageModel.CSSStylesView {
          * 
          * @param pageModel current page model.
          */
-        void setPageModel(final WebKitPageModel pageModel) {
+        void setPageModel(@NullAllowed final WebKitPageModel pageModel) {
             if (EventQueue.isDispatchThread()) {
                 RP.post(new Runnable() {
                     @Override

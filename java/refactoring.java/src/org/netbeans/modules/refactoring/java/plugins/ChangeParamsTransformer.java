@@ -41,6 +41,8 @@ import com.sun.source.tree.Tree.Kind;
 import com.sun.source.tree.*;
 import com.sun.source.util.SourcePositions;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreeScanner;
 import com.sun.source.util.Trees;
 import java.io.IOException;
@@ -81,22 +83,22 @@ public class ChangeParamsTransformer extends RefactoringVisitor {
      */
     private Boolean constructorRefactoring;
     private final ParameterInfo[] paramInfos;
-    private Collection<? extends Modifier> newModifiers;
+    @NullAllowed private Collection<? extends Modifier> newModifiers;
     private String returnType;
     private boolean compatible;
     private final Javadoc javaDoc;
     private final TreePathHandle refactoringSource;
-    private MethodTree origMethod;
-    private final String newName;
+    @NullAllowed private MethodTree origMethod;
+    @NullAllowed private final String newName;
     private boolean fromIntroduce = false;
     
     public ChangeParamsTransformer(ParameterInfo[] paramInfo,
-            Collection<? extends Modifier> newModifiers,
+            @NullAllowed Collection<? extends Modifier> newModifiers,
             String returnType,
             String newName,
             boolean compatible,
             Javadoc javaDoc,
-            Set<ElementHandle<ExecutableElement>> am,
+            @NullAllowed Set<ElementHandle<ExecutableElement>> am,
             TreePathHandle refactoringSource,
             boolean fromIntroduce) {
         this(paramInfo, newModifiers, returnType, newName, compatible, javaDoc, am, refactoringSource);
@@ -104,12 +106,12 @@ public class ChangeParamsTransformer extends RefactoringVisitor {
     }
 
     public ChangeParamsTransformer(ParameterInfo[] paramInfo,
-            Collection<? extends Modifier> newModifiers,
+            @NullAllowed Collection<? extends Modifier> newModifiers,
             String returnType,
-            String newName,
+            @NullAllowed String newName,
             boolean compatible,
             Javadoc javaDoc,
-            Set<ElementHandle<ExecutableElement>> am,
+            @NullAllowed Set<ElementHandle<ExecutableElement>> am,
             TreePathHandle refactoringSource) {
         super(true);
         this.paramInfos = paramInfo;
@@ -122,9 +124,10 @@ public class ChangeParamsTransformer extends RefactoringVisitor {
         this.refactoringSource = refactoringSource;
     }
     
-    private Problem problem;
+    @NullAllowed private Problem problem;
     private LinkedList<ClassTree> problemClasses = new LinkedList<ClassTree>();
 
+    @CheckForNull
     public Problem getProblem() {
         return problem;
     }
@@ -1035,16 +1038,19 @@ public class ChangeParamsTransformer extends RefactoringVisitor {
             return false;
         }
 
+        @CheckForNull
         @Override
         public com.sun.source.doctree.IdentifierTree getName() {
             return null;
         }
 
+        @CheckForNull
         @Override
         public List<? extends DocTree> getDescription() {
             return null;
         }
 
+        @CheckForNull
         @Override
         public String getTagName() {
             return null;
@@ -1055,6 +1061,7 @@ public class ChangeParamsTransformer extends RefactoringVisitor {
             return PARAM;
         }
 
+        @CheckForNull
         @Override
         public <R, D> R accept(DocTreeVisitor<R, D> visitor, D data) {
             return null;

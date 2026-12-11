@@ -120,6 +120,7 @@ public final class NodeJsSupport {
         OptionsDisplayer.getDefault().open(NodeJsOptionsPanelController.OPTIONS_PATH);
     }
 
+    @CheckForNull
     private String getGlobalNode() {
         return NodeJsOptions.getInstance().getNode();
     }

@@ -21,6 +21,7 @@ package org.netbeans.modules.editor.bookmarks;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * Change in a file bookmarks.
@@ -42,6 +43,7 @@ public class FileBookmarksChange {
         return fileBookmarks;
     }
     
+    @CheckForNull
     public BookmarkChange getBookmarkChange(BookmarkInfo bookmark) {
         return bookmarkChanges.get(bookmark);
     }

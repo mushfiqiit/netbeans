@@ -32,6 +32,7 @@ import com.sun.source.tree.RequiresTree;
 import com.sun.source.tree.Tree;
 import com.sun.source.tree.UsesTree;
 import com.sun.source.tree.WhileLoopTree;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 
 /**
@@ -77,6 +78,7 @@ class CanInterpretVisitor extends ErrorAwareTreePathScanner<Boolean, EvaluationC
         return Boolean.FALSE;
     }
     
+    @CheckForNull
     @Override
     public Boolean visitNewClass(NewClassTree node, EvaluationContext p) {
         if (node.getClassBody() != null) {

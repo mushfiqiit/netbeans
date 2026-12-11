@@ -30,6 +30,7 @@ import javax.swing.text.AbstractDocument;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Caret;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.EditorActionRegistration;
 import org.netbeans.api.editor.EditorActionRegistrations;
 import org.netbeans.editor.BaseAction;
@@ -194,6 +195,7 @@ public class OverrideEditorActions {
         return ek;
     }
     
+    @CheckForNull
     private static Action findDelegate(String id) {
         EditorKit ek = getBaseEditorKit();
         if (ek == null) {

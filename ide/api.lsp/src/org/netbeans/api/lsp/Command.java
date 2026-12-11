@@ -19,6 +19,8 @@
 package org.netbeans.api.lsp;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * A command. The exact list of known commands depends on
@@ -30,7 +32,7 @@ public class Command {
 
     private final String title;
     private final String command;
-    private final List<Object> arguments;
+    @NullAllowed private final List<Object> arguments;
 
     /**
      * Construct a new {@code Command}.
@@ -49,7 +51,7 @@ public class Command {
      * @param command the code of the command that should be invoked
      * @param arguments command arguments
      */
-    public Command(String title, String command, List<Object> arguments) {
+    public Command(String title, String command, @NullAllowed List<Object> arguments) {
         this.title = title;
         this.command = command;
         this.arguments = arguments;
@@ -78,6 +80,7 @@ public class Command {
      *
      * @return the arguments of the command that should be invoked
      */
+    @CheckForNull
     public List<Object> getArguments() {
         return arguments;
     }

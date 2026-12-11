@@ -25,6 +25,8 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.db.explorer.ConnectionManager;
 import org.netbeans.api.db.explorer.DatabaseConnection;
 import org.netbeans.api.java.classpath.ClassPath;
@@ -118,7 +120,7 @@ public class ProviderUtil {
      * an empty string and the project doesn't support a default (container managed)
      * persistence provider.
      */
-    public static Provider getProvider(String providerClass, Project project) {
+    public static Provider getProvider(@NullAllowed String providerClass, Project project) {
 
         if (null == providerClass || "".equals(providerClass.trim())) {
             return getContainerManagedProvider(project);
@@ -198,6 +200,7 @@ public class ProviderUtil {
      * <code>null</code> if it didn't specify a connection.
      * 
      */
+    @CheckForNull
     public static DatabaseConnection getConnection(PersistenceUnit pu) {
 
         Parameters.notNull("pu", pu); //NOI18N
@@ -249,6 +252,7 @@ public class ProviderUtil {
      * <code>null</code> if it didn't specify a connection.
      * 
      */
+    @CheckForNull
     public static HashMap<String, String> getConnectionProperties(PersistenceUnit pu) {
 
         Parameters.notNull("pu", pu); //NOI18N
@@ -347,7 +351,7 @@ public class ProviderUtil {
      * @tableGenerationStrategy the table generation strategy to set.
      */
     public static void setProvider(PersistenceUnit persistenceUnit, Provider provider,
-            DatabaseConnection connection, String tableGenerationStrategy) {
+            @NullAllowed DatabaseConnection connection, String tableGenerationStrategy) {
 
         Parameters.notNull("persistenceUnit", persistenceUnit); //NOI18N
         // See issue 123224 desc 12 and desc 15 - connection can be null
@@ -398,7 +402,7 @@ public class ProviderUtil {
      *
      * @return the created persistence unit.
      */
-    public static PersistenceUnit buildPersistenceUnit(String name, Provider provider, DatabaseConnection connection, String version) {
+    public static PersistenceUnit buildPersistenceUnit(String name, Provider provider, DatabaseConnection connection, @NullAllowed String version) {
         Parameters.notNull("name", name);
         Parameters.notNull("provider", provider);
         Parameters.notNull("connection", connection);
@@ -466,7 +470,7 @@ public class ProviderUtil {
      * based on provider supported properties, if null provider is received from provider class from persistence unit.
      * it's better to pass provider as different providers may have the same provider class.
      */
-    public static void setDatabaseConnection(PersistenceUnit persistenceUnit, Provider provider, DatabaseConnection connection) {
+    public static void setDatabaseConnection(PersistenceUnit persistenceUnit, @NullAllowed Provider provider, @NullAllowed DatabaseConnection connection) {
 
         Parameters.notNull("persistenceUnit", persistenceUnit); //NOI18N
         // See issue 123224 desc 12 and desc 15 - connection can be null
@@ -535,6 +539,7 @@ public class ProviderUtil {
      * the given propertyName
      * or null if the given properties didn't contain property with a matching name.
      */
+    @CheckForNull
     private static Property getProperty(Property[] properties, String propertyName) {
 
         if (null == properties) {
@@ -558,6 +563,7 @@ public class ProviderUtil {
      * @return the matching property or null if the given persistence unit didn't
      * contain a property with a matching name.
      */
+    @CheckForNull
     public static Property getProperty(PersistenceUnit persistenceUnit, String propertyName) {
         if (persistenceUnit.getProperties() == null) {
             return null;
@@ -664,7 +670,7 @@ public class ProviderUtil {
     }
 
     //analize properties for best match provider version
-    private static Set<Provider> filterProvidersByProperties(Set<Provider> providers, Property[] properties){
+    private static Set<Provider> filterProvidersByProperties(Set<Provider> providers, @NullAllowed Property[] properties){
         Set<Provider> ret = null;
         if(providers == null){}
         else if(providers.size()<= 1 || properties==null || properties.length==0) {
@@ -702,6 +708,7 @@ public class ProviderUtil {
      * @param provider shouldn't be null
      * @return jpa version for the provider
      */
+    @CheckForNull
     public static String getVersion(Provider provider) {
         return provider.getVersion();
     }
@@ -817,7 +824,7 @@ public class ProviderUtil {
      * @since 1.55
      *
      */
-    public static void addPersistenceUnit(PersistenceUnit persistenceUnit, Project project, FileObject root) throws InvalidPersistenceXmlException {
+    public static void addPersistenceUnit(PersistenceUnit persistenceUnit, Project project, @NullAllowed FileObject root) throws InvalidPersistenceXmlException {
         String version = Persistence.VERSION_1_0;
         if(persistenceUnit instanceof org.netbeans.modules.j2ee.persistence.dd.persistence.model_3_2.PersistenceUnit) {// we have persistence unit with specific version, should use it
             version =  Persistence.VERSION_3_2;
@@ -879,7 +886,7 @@ public class ProviderUtil {
      * @throws InvalidPersistenceXmlException if the given <code>project</code> had an existing
      * invalid persitence.xml file.
      */
-    public static synchronized PUDataObject getPUDataObject(Project project, String version) throws InvalidPersistenceXmlException {
+    public static synchronized PUDataObject getPUDataObject(Project project, @NullAllowed String version) throws InvalidPersistenceXmlException {
         return getPUDataObject(project, null, version);
     }
 
@@ -900,7 +907,7 @@ public class ProviderUtil {
      * invalid persitence.xml file.
      * @since 1.55
      */
-    public static synchronized PUDataObject getPUDataObject(Project project, FileObject fo, String version) throws InvalidPersistenceXmlException {
+    public static synchronized PUDataObject getPUDataObject(Project project, @NullAllowed FileObject fo, @NullAllowed String version) throws InvalidPersistenceXmlException {
         Parameters.notNull("project", project); //NOI18N
 
         FileObject puFileObject = getDDFile(project, fo);
@@ -942,7 +949,8 @@ public class ProviderUtil {
      * @vers persistence version, if null will be determined from project classpath, if fails default will be 1.0
      * @return FileObject representing <tt>persistence.xml</tt>.
      */
-    private static FileObject createPersistenceDDFile(Project project, FileObject fo, String vers) throws IOException {
+    @CheckForNull
+    private static FileObject createPersistenceDDFile(Project project, @NullAllowed FileObject fo, @NullAllowed String vers) throws IOException {
         final FileObject persistenceLocation = PersistenceLocation.createLocation(project, fo);
         if (persistenceLocation == null) {
             return null;
@@ -990,7 +998,7 @@ public class ProviderUtil {
      *  invalid persistence.xml file.
      * @since 1.55
      */
-    public static boolean persistenceExists(Project project, FileObject fo) throws InvalidPersistenceXmlException {
+    public static boolean persistenceExists(Project project, @NullAllowed FileObject fo) throws InvalidPersistenceXmlException {
         Parameters.notNull("project", project); //NOI18N
 
         if (getDDFile(project, fo) == null) {
@@ -1007,6 +1015,7 @@ public class ProviderUtil {
     /**
      * @return persistence.xml descriptor of first MetadataUnit found on project or null if none found
      */
+    @CheckForNull
     public static FileObject getDDFile(Project project) {
         return getDDFile(project, null);
     }
@@ -1015,7 +1024,8 @@ public class ProviderUtil {
      * @return persistence.xml descriptor of first MetadataUnit associated with the FileObject or null if none found
      * @since 1.55
      */
-    public static FileObject getDDFile(Project project, FileObject fo) {
+    @CheckForNull
+    public static FileObject getDDFile(Project project, @NullAllowed FileObject fo) {
         PersistenceScope[] persistenceScopes = PersistenceUtils.getPersistenceScopes(project, fo);
         for (int i = 0; i < persistenceScopes.length; i++) {
             return persistenceScopes[i].getPersistenceXml();

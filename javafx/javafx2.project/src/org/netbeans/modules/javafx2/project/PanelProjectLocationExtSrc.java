@@ -24,6 +24,7 @@ import java.text.MessageFormat;
 import javax.swing.JFileChooser;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.api.project.ProjectUtils;
@@ -210,6 +211,7 @@ public class PanelProjectLocationExtSrc extends SettingsPanel {
         }
     }
 
+    @CheckForNull
     static String checkValidity(final String projectName, final String projectLocation, final String buildScriptName) {
         if (JavaFXProjectWizardIterator.isIllegalProjectName(projectName)) {
             // Display name not specified

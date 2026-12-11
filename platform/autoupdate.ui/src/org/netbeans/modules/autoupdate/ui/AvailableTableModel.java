@@ -25,6 +25,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import javax.swing.table.JTableHeader;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.autoupdate.OperationContainer;
 import org.netbeans.api.autoupdate.OperationContainer.OperationInfo;
 import org.netbeans.api.autoupdate.UpdateElement;
@@ -97,6 +98,7 @@ public class AvailableTableModel extends UnitCategoryTableModel {
         }
     }
 
+    @CheckForNull
     @Override
     public Object getValueAt(int row, int col) {
         Object res = null;
@@ -129,6 +131,7 @@ public class AvailableTableModel extends UnitCategoryTableModel {
         return 4;
     }
     
+    @CheckForNull
     @Override
     public Class getColumnClass(int c) {
         Class res = null;
@@ -180,6 +183,7 @@ public class AvailableTableModel extends UnitCategoryTableModel {
         return super.getColumnName( column );
     }
 
+    @CheckForNull
     @Override
     public String getToolTipText(int row, int col) {
         if (col == 3) {
@@ -256,6 +260,7 @@ public class AvailableTableModel extends UnitCategoryTableModel {
         return NbBundle.getMessage (this.getClass (), key, params);
     }
 
+    @CheckForNull
     @Override
     public String getTabTooltipText() {
         if (isTabEnabled()) {

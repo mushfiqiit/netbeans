@@ -21,13 +21,14 @@ package org.netbeans.modules.php.atoum.run;
 import java.util.ArrayList;
 import java.util.List;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 public final class TestSuiteVo {
 
     private final String name;
     private final List<TestCaseVo> testCases = new ArrayList<>();
 
-    private String file = null;
+    @NullAllowed private String file = null;
     private boolean fileSearched = false;
 
 

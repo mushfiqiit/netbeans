@@ -42,6 +42,8 @@ import javax.swing.event.DocumentListener;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.css.indexing.api.CssIndex;
@@ -86,7 +88,7 @@ import org.openide.util.NbBundle;
 })
 public class EditRulesPanel extends javax.swing.JPanel {
 
-    private String selectorText;
+    @NullAllowed private String selectorText;
     /**
      * Models for stylesheets and at rules comboboxes.
      */
@@ -99,9 +101,9 @@ public class EditRulesPanel extends javax.swing.JPanel {
      * Css source {@link Model} for the selected stylesheet.
      */
     private Model selectedStyleSheetModel;
-    private Collection<String> TAG_NAMES;
-    private Map<FileObject, Collection<String>> findAllClassDeclarations;
-    private Map<FileObject, Collection<String>> findAllIdDeclarations;
+    @NullAllowed private Collection<String> TAG_NAMES;
+    @NullAllowed private Map<FileObject, Collection<String>> findAllClassDeclarations;
+    @NullAllowed private Map<FileObject, Collection<String>> findAllIdDeclarations;
 
     public EditRulesPanel() {
         SELECTORS_MODEL = new DefaultComboBoxModel();
@@ -354,6 +356,7 @@ public class EditRulesPanel extends javax.swing.JPanel {
 
     }
 
+    @CheckForNull
     private Media getSelectedMedia() {
         Object selected = atRuleCB.getSelectedItem();
         if (selected == null) {
@@ -412,7 +415,7 @@ public class EditRulesPanel extends javax.swing.JPanel {
         }
         return TAG_NAMES;
     }
-    private SelectorItemRenderer SELECTOR_MODEL_ITEM_RENDERER;
+    @NullAllowed private SelectorItemRenderer SELECTOR_MODEL_ITEM_RENDERER;
 
     private SelectorItemRenderer getSelectorModelItemRenderer() {
         if (SELECTOR_MODEL_ITEM_RENDERER == null) {
@@ -645,7 +648,7 @@ public class EditRulesPanel extends javax.swing.JPanel {
             return new SelectorItem(null, null, name, null);
         }
 
-        public SelectorItem(String clz, String id, String element, FileObject existsIn) {
+        public SelectorItem(@NullAllowed String clz, String id, String element, FileObject existsIn) {
             this.clz = clz;
             this.id = id;
             this.element = element;
@@ -656,6 +659,7 @@ public class EditRulesPanel extends javax.swing.JPanel {
             return existsIn;
         }
 
+        @CheckForNull
         public String getFileDisplayName() {
             return existsIn != null ? existsIn.getNameExt() : null;
         }

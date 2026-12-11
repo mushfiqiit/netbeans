@@ -22,6 +22,8 @@ package org.netbeans.modules.refactoring.java.ui.elements;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * @author Dafe Simonek
@@ -41,7 +43,7 @@ public final class FiltersDescription {
     }
     
     public void addFilter (String name, String displayName, String tooltip,
-            boolean isSelected, Icon selectedIcon, Icon unselectedIcon) {
+            boolean isSelected, Icon selectedIcon, @NullAllowed Icon unselectedIcon) {
         FilterItem newItem = new FilterItem(name, displayName, tooltip, 
                 isSelected, selectedIcon, unselectedIcon);
         filters.add(newItem);
@@ -67,6 +69,7 @@ public final class FiltersDescription {
         return filters.get(index).selectedIcon;
     }
     
+    @CheckForNull
     public Icon getUnselectedIcon (int index) {
         return filters.get(index).unselectedIcon;
     }
@@ -80,11 +83,11 @@ public final class FiltersDescription {
         String displayName;
         String tooltip;
         Icon selectedIcon;
-        Icon unselectedIcon;
+        @NullAllowed Icon unselectedIcon;
         boolean isSelected;
         
         FilterItem (String name, String displayName, String tooltip,
-                boolean isSelected, Icon selectedIcon, Icon unselectedIcon) {
+                boolean isSelected, Icon selectedIcon, @NullAllowed Icon unselectedIcon) {
             this.name = name;
             this.displayName = displayName;
             this.tooltip = tooltip;

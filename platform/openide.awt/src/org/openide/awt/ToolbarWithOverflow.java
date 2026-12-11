@@ -38,6 +38,7 @@ import javax.swing.JComponent;
 import javax.swing.JPopupMenu;
 import javax.swing.JToolBar;
 import javax.swing.UIManager;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Mutex;
 import org.openide.util.VectorIcon;
 
@@ -59,10 +60,10 @@ public class ToolbarWithOverflow extends JToolBar {
     private static final String PROP_PREF_ICON_SIZE = "PreferredIconSize"; //NOI18N
     private static final String PROP_DRAGGER = "_toolbar_dragger_"; //NOI18N
     private static final String PROP_JDEV_DISABLE_OVERFLOW = "nb.toolbar.overflow.disable"; //NOI18N
-    private AWTEventListener awtEventListener;
-    private ComponentAdapter componentAdapter;
+    @NullAllowed private AWTEventListener awtEventListener;
+    @NullAllowed private ComponentAdapter componentAdapter;
     // keep track of the overflow popup that is showing, possibly from another overflow button, in order to hide it if necessary
-    private static JPopupMenu showingPopup = null;
+    @NullAllowed private static JPopupMenu showingPopup = null;
 
     /**
      * Creates a new tool bar; orientation defaults to
@@ -110,7 +111,7 @@ public class ToolbarWithOverflow extends JToolBar {
      * @exception IllegalArgumentException if orientation is neither
      * <code>HORIZONTAL</code> nor <code>VERTICAL</code>
      */
-    public ToolbarWithOverflow(String name, int orientation) {
+    public ToolbarWithOverflow(@NullAllowed String name, int orientation) {
         super(name, orientation);
         setupOverflowButton();
         popup = new SafePopupMenu();

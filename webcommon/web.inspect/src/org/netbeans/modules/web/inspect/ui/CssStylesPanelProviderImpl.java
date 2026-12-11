@@ -35,6 +35,8 @@ import javax.swing.JPanel;
 import javax.swing.LayoutStyle;
 import javax.swing.SwingConstants;
 import javax.swing.UIManager;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.css.lib.api.CssParserResult;
@@ -84,7 +86,7 @@ public abstract class CssStylesPanelProviderImpl extends JPanel implements CssSt
     /**
      * The latest "related" file, i.e. file provided through the context lookup.
      */
-    private FileObject lastRelatedFOB;
+    @NullAllowed private FileObject lastRelatedFOB;
     /**
      * Currently inspected page model.
      */
@@ -92,7 +94,7 @@ public abstract class CssStylesPanelProviderImpl extends JPanel implements CssSt
     /**
      * Inspected file object.
      */
-    private FileObject inspectedFOB;
+    @NullAllowed private FileObject inspectedFOB;
     /**
      * Panel shown when no page model is available but when we have some
      * "related" file.
@@ -182,7 +184,7 @@ public abstract class CssStylesPanelProviderImpl extends JPanel implements CssSt
                 .addContainerGap());
     }
 
-    void update(FileObject fob) {
+    void update(@NullAllowed FileObject fob) {
         setLastRelatedFileObject(fob);
         update();
     }
@@ -241,7 +243,7 @@ public abstract class CssStylesPanelProviderImpl extends JPanel implements CssSt
      * 
      * @param fob the last related file.
      */
-    private void setLastRelatedFileObject(FileObject fob) {
+    private void setLastRelatedFileObject(@NullAllowed FileObject fob) {
         synchronized (this) {
             lastRelatedFOB = fob;
         }
@@ -252,6 +254,7 @@ public abstract class CssStylesPanelProviderImpl extends JPanel implements CssSt
      * 
      * @return the last related file.
      */
+    @CheckForNull
     FileObject getLastRelatedFileObject() {
         synchronized (this) {
             return lastRelatedFOB;
@@ -263,7 +266,7 @@ public abstract class CssStylesPanelProviderImpl extends JPanel implements CssSt
      * 
      * @param fob inspected file.
      */
-    private void setInspectedFileObject(FileObject fob) {
+    private void setInspectedFileObject(@NullAllowed FileObject fob) {
         synchronized (this) {
             inspectedFOB = fob;
         }
@@ -274,6 +277,7 @@ public abstract class CssStylesPanelProviderImpl extends JPanel implements CssSt
      * 
      * @return inspected file.
      */
+    @CheckForNull
     FileObject getInspectedFileObject() {
         synchronized (this) {
             return inspectedFOB;
@@ -360,6 +364,7 @@ public abstract class CssStylesPanelProviderImpl extends JPanel implements CssSt
      *
      * @return {@code ActionProvider} for the specified {@code FileObject}.
      */
+    @CheckForNull
     private static ActionProvider actionProviderForFileObject(FileObject fileObject) {
         ActionProvider provider = null;
         Project project = FileOwnerQuery.getOwner(fileObject);
@@ -409,9 +414,9 @@ public abstract class CssStylesPanelProviderImpl extends JPanel implements CssSt
             return Bundle.CTL_CssStylesProviderImpl_selection_view_title();
         }
 
-        private Lookup lookup;
-        private Lookup.Result<FileObject> result;
-        private LookupListener listener;
+        @NullAllowed private Lookup lookup;
+        @NullAllowed private Lookup.Result<FileObject> result;
+        @NullAllowed private LookupListener listener;
 
         @Override
         public JComponent getContent(Lookup lookup) {
@@ -454,7 +459,7 @@ public abstract class CssStylesPanelProviderImpl extends JPanel implements CssSt
         }
 
         @Override
-        public boolean providesContentFor(FileObject file) {
+        public boolean providesContentFor(@NullAllowed FileObject file) {
             return true;
         }
     }
@@ -524,7 +529,7 @@ public abstract class CssStylesPanelProviderImpl extends JPanel implements CssSt
          *
          * @param view current view.
          */
-        void setView(PageModel.CSSStylesView view) {
+        void setView(@NullAllowed PageModel.CSSStylesView view) {
             if (view == null) {
                 setLookups();
             } else {

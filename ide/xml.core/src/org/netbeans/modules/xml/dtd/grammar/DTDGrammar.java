@@ -22,6 +22,8 @@ package org.netbeans.modules.xml.dtd.grammar;
 import java.util.*;
 import javax.swing.Icon;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.w3c.dom.*;
 
 import org.netbeans.modules.xml.api.model.*;
@@ -283,6 +285,7 @@ class DTDGrammar implements ExtendedGrammarQuery {
     }
 
     // return defaults for attribute values (DTD does not declare content defaults)
+    @CheckForNull
     public GrammarResult queryDefault(final HintContext ctx) {
         
         Node node = ctx;
@@ -315,6 +318,7 @@ class DTDGrammar implements ExtendedGrammarQuery {
     
     // customizers section ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     
+    @CheckForNull
     public java.awt.Component getCustomizer(HintContext ctx) {
         return null;
     }
@@ -323,6 +327,7 @@ class DTDGrammar implements ExtendedGrammarQuery {
         return false;
     }
 
+    @CheckForNull
     public org.openide.nodes.Node.Property[] getProperties(HintContext ctx) {
         return null;
     }
@@ -342,7 +347,7 @@ class DTDGrammar implements ExtendedGrammarQuery {
         
         private final Node parent;
         private final Element lastElement;
-        private Node next;
+        @NullAllowed private Node next;
         private boolean eoeSeen = false;
 
         PreviousEnumeration(Node parent, Node pointer) {
@@ -401,6 +406,7 @@ class DTDGrammar implements ExtendedGrammarQuery {
     
     private abstract static class AbstractResultNode extends AbstractNode implements GrammarResult {
         
+        @CheckForNull
         public Icon getIcon(int kind) {
             return null;
         }
@@ -408,6 +414,7 @@ class DTDGrammar implements ExtendedGrammarQuery {
         /**
          * @output provide additional information simplifiing decision
          */
+        @CheckForNull
         public String getDescription() {
             // #223537: suppress useless generated documentation
             return null;
@@ -500,6 +507,7 @@ class DTDGrammar implements ExtendedGrammarQuery {
             return name;                
         }
 
+        @CheckForNull
         public String getValue() {
             return null;  //??? what spec says
         }

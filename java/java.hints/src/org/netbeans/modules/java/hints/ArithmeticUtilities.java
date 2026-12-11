@@ -34,6 +34,8 @@ import com.sun.source.tree.TypeCastTree;
 import com.sun.source.tree.UnaryTree;
 import com.sun.source.tree.VariableTree;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import java.util.EnumSet;
 import java.util.HashMap;
@@ -94,6 +96,7 @@ public class ArithmeticUtilities {
      * @param resolveCompileTimeConstants if true, referenced symbols are resolved according to JLS compile-time constant definition
      * @return constant value, or {@code null} if the tree does not produce a compile-time constant expression.
      */
+    @CheckForNull
     public static Number compute(CompilationInfo info, TreePath tp, boolean resolveCompileTimeConstants) {
         Object o = compute(info, tp, resolveCompileTimeConstants, false);
         return o instanceof Number ? (Number)o : null;
@@ -116,11 +119,11 @@ public class ArithmeticUtilities {
     
     private static final Object UNKNOWN = new Object();
     
-    public static boolean isRealValue(Object o) {
+    public static boolean isRealValue(@NullAllowed Object o) {
         return !(o == null || o == NULL || o == NOT_NULL);
     }
     
-    public static boolean isNull(Object o) {
+    public static boolean isNull(@NullAllowed Object o) {
         return o == NULL;
     }
     
@@ -139,6 +142,7 @@ public class ArithmeticUtilities {
      * @param enhanced if true, improved analysis is enabled. If false, strict JLS rules apply.
      * @return 
      */
+    @CheckForNull
     public static Object compute(CompilationInfo info, TreePath tp, boolean resolveCompileTimeConstants, boolean enhanced) {
         // examine parent, if the expression is in some condition/cycle, it might be already evaluated
         boolean save = false;
@@ -228,12 +232,14 @@ public class ArithmeticUtilities {
             this.enhanceProcessing = enhanceProcessing;
         }
 
+	@CheckForNull
 	@Override
 	public Object scan(TreePath tree, Void p) {
 	    if (!ACCEPTED_KINDS.contains(tree.getLeaf().getKind())) return null;
 	    return super.scan(tree, p);
 	}
 
+	@CheckForNull
 	@Override
 	public Object scan(Tree tree, Void p) {
 	    if (tree == null) return null;
@@ -241,6 +247,7 @@ public class ArithmeticUtilities {
 	    return super.scan(tree, p);
 	}
         
+        @CheckForNull
         private Object resolveTypeCast(TypeCastTree node, TypeMirror target, Object result, Void p) {
             if (target.getKind() != TypeKind.DECLARED) {
                 return null;
@@ -309,6 +316,7 @@ public class ArithmeticUtilities {
             return null;
         }
 
+        @CheckForNull
         @Override
         public Object visitTypeCast(TypeCastTree node, Void p) {
             Object op = scan(node.getExpression(), p);
@@ -362,16 +370,19 @@ public class ArithmeticUtilities {
          * If enhanced processing is on, report a NOT_NULL, since the result
          * of new arr expression may not be null.
          */
+        @CheckForNull
         @Override
         public Object visitNewArray(NewArrayTree node, Void p) {
             return enhanceProcessing ? NOT_NULL : null;
         }
 
+        @CheckForNull
         @Override
         public Object visitNewClass(NewClassTree node, Void p) {
             return enhanceProcessing ? NOT_NULL : null;
         }
 
+        @CheckForNull
         @Override
         public Object visitLiteral(LiteralTree node, Void p) {
             if (node.getKind() == NULL_LITERAL) {
@@ -380,11 +391,13 @@ public class ArithmeticUtilities {
             return node.getValue();
         }
 
+        @CheckForNull
         @Override
         public Object visitIdentifier(IdentifierTree node, Void p) {
             return resolve();
         }
 
+        @CheckForNull
         @Override
         public Object visitMemberSelect(MemberSelectTree node, Void p) {
             return resolve();
@@ -408,6 +421,7 @@ public class ArithmeticUtilities {
          * @param enhanceProcessing
          * @return 
          */
+        @CheckForNull
         private static Object resolveElementValue(CompilationInfo info, TreePath path, boolean enhanceProcessing) {
             Element el = info.getTrees().getElement(path);
             if (el == null) {
@@ -483,6 +497,7 @@ public class ArithmeticUtilities {
             return obj != UNKNOWN ? obj : null;
         }
 
+        @CheckForNull
         private Object resolve() {
             if (!resolveCompileTimeConstants) {
                 return null;
@@ -496,10 +511,12 @@ public class ArithmeticUtilities {
         
         private static final BinaryOp OP_EQUAL  = new BinaryOp() { public Object eval(Object left, Object right) { return left.equals(right); }};
         
+        @CheckForNull
         private Object numericBinaryOp(BinaryOp op, Object left, Object right) {
             return null;
         }
 
+        @CheckForNull
         @Override
         public Object visitConditionalExpression(ConditionalExpressionTree node, Void p) {
             Object condition = scan(node.getCondition(), p);
@@ -521,6 +538,7 @@ public class ArithmeticUtilities {
             return null;
         }
         
+        @CheckForNull
         @Override
         public Object visitBinary(BinaryTree node, Void p) {
             Object left  = scan(node.getLeftOperand(), p);
@@ -875,6 +893,7 @@ public class ArithmeticUtilities {
             return null;
         }
 
+        @CheckForNull
         @Override
         public Object visitUnary(UnaryTree node, Void p) {
             Object op  = scan(node.getExpression(), p);
@@ -938,7 +957,8 @@ public class ArithmeticUtilities {
      * @param convertTo the target type
      * @return new literal value
      */
-    public static Object implicitConversion(CompilationInfo info, Object val, TypeMirror convertTo) {
+    @CheckForNull
+    public static Object implicitConversion(CompilationInfo info, @NullAllowed Object val, TypeMirror convertTo) {
         if (!convertTo.getKind().isPrimitive()) {
             if (Utilities.isPrimitiveWrapperType(convertTo)) {
                 convertTo = info.getTypes().unboxedType(convertTo);
@@ -1049,7 +1069,7 @@ public class ArithmeticUtilities {
      * Cached information about an element once seen; contains the value, 
      */
     private static class ElementValue {
-        private Object  jlsConstant;
-        private Object  constant;
+        @NullAllowed private Object  jlsConstant;
+        @NullAllowed private Object  constant;
     }
 }

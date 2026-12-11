@@ -29,6 +29,7 @@ import javax.swing.Icon;
 import javax.swing.JButton;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.git.GitBranch;
 import org.netbeans.modules.git.ui.repository.RevisionDialogController;
 import org.netbeans.modules.git.utils.GitUtils;
@@ -49,8 +50,8 @@ public class CreateBranch implements DocumentListener {
     private JButton okButton;
     private DialogDescriptor dd;
     private boolean revisionValid = false;
-    private String msgInvalidName;
-    private String branchName;
+    @NullAllowed private String msgInvalidName;
+    @NullAllowed private String branchName;
     private final Icon ICON_ERROR = org.openide.util.ImageUtilities.loadIcon("org/netbeans/modules/git/resources/icons/info.png"); //NOI18N
     private final Map<String, GitBranch> existingBranches;
     private final Set<String> localBranchNames;
@@ -162,7 +163,7 @@ public class CreateBranch implements DocumentListener {
         validate();
     }
 
-    private void setErrorMessage (String message) {
+    private void setErrorMessage (@NullAllowed String message) {
         panel.lblError.setText(message);
         if (message == null || message.isEmpty()) {
             panel.lblError.setIcon(null);

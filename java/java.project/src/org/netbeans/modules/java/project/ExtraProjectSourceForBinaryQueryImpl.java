@@ -32,6 +32,7 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.queries.SourceForBinaryQuery;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
@@ -94,6 +95,7 @@ public final class ExtraProjectSourceForBinaryQueryImpl extends ProjectOpenedHoo
      * @param binaryRoot
      * @return
      */
+    @CheckForNull
     public SourceForBinaryQueryImplementation2.Result findSourceRoots2 (URL binaryRoot) {
         synchronized (cache) {
             ExtraResult res = cache.get(binaryRoot);
@@ -109,6 +111,7 @@ public final class ExtraProjectSourceForBinaryQueryImpl extends ProjectOpenedHoo
         return null;
     }
     
+    @CheckForNull
     public SourceForBinaryQuery.Result findSourceRoots(URL binaryRoot) {
         return this.findSourceRoots2(binaryRoot);
     }

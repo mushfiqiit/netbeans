@@ -44,6 +44,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Properties;
 import org.netbeans.api.debugger.jpda.JPDADebugger;
 import org.netbeans.api.java.classpath.ClassPath;
@@ -95,20 +97,20 @@ public class SourcePathProviderImpl extends SourcePathProvider {
     /** Contains all known source paths + jdk source path for JPDAStart task + {@link #additionalSourceRoots} */
     private ClassPath               originalSourcePath;
     /** Contains the additional source roots, added at a later time to the original roots. */
-    private Set<String>             additionalSourceRoots;
+    @NullAllowed private Set<String>             additionalSourceRoots;
     /** Contains platform (JDK) source roots. */
     private Set<String>             platformSourceRoots;
     /** Contains just the source paths from {@link #originalSourcePath} which are selected for debugging. */
     private ClassPath               smartSteppingSourcePath;
     /** Roots of {@link #originalSourcePath} */
-    private String[]                projectSourceRoots;
+    @NullAllowed private String[]                projectSourceRoots;
     /** {@link #originalSourcePath} in the original order. */
     private ClassPath               unorderedOriginalSourcePath;
     /** Permutation that creates {@link #originalSourcePath} from {@link #unorderedOriginalSourcePath}. */
     private int[]                   sourcePathPermutation;
     private PropertyChangeSupport   pcs;
-    private PathRegistryListener    pathRegistryListener;
-    private File                    baseDir;
+    @NullAllowed private PathRegistryListener    pathRegistryListener;
+    @NullAllowed private File                    baseDir;
 
     private final Map<String, String> urlCache = new URLCacheMap();
     private final Map<String, String> urlCacheGlobal = new URLCacheMap();
@@ -375,6 +377,7 @@ public class SourcePathProviderImpl extends SourcePathProvider {
         }
     }
 
+    @CheckForNull
     private ClassPath getAdditionalClassPath(File baseDir) {
         try {
             String root = BaseUtilities.toURI(baseDir).toURL().toExternalForm();
@@ -401,6 +404,7 @@ public class SourcePathProviderImpl extends SourcePathProvider {
         }
     }
 
+    @CheckForNull
     private List<FileObject> getAdditionalRemoteClassPath() {
         Properties sourcesProperties = Properties.getDefault ().getProperties ("debugger").getProperties ("sources");
         List<String> additionalSourceRoots = (List<String>) sourcesProperties.
@@ -452,6 +456,7 @@ public class SourcePathProviderImpl extends SourcePathProvider {
         }
     }
 
+    @CheckForNull
     private Set<String> getDisabledSourceRoots(File baseDir) {
         try {
             String root = BaseUtilities.toURI(baseDir).toURL().toExternalForm();
@@ -492,6 +497,7 @@ public class SourcePathProviderImpl extends SourcePathProvider {
         }
     }
 
+    @CheckForNull
     private static Map<String, Integer> getSourceRootsOrder(File baseDir) {
         try {
             String root = BaseUtilities.toURI(baseDir).toURL().toExternalForm();
@@ -502,7 +508,8 @@ public class SourcePathProviderImpl extends SourcePathProvider {
         }
     }
 
-    public static Map<String, Integer> getSourceRootsOrder(String root) {
+    @CheckForNull
+    public static Map<String, Integer> getSourceRootsOrder(@NullAllowed String root) {
         Properties sourcesProperties = Properties.getDefault ().getProperties ("debugger").getProperties ("sources");
         return (Map<String, Integer>) sourcesProperties.getProperties("source_roots").
             getMap("project_order", Collections.emptyMap()).
@@ -515,7 +522,7 @@ public class SourcePathProviderImpl extends SourcePathProvider {
             getMap("remote_order", Collections.emptyMap());
     }
 
-    private static void storeSourceRootsOrder(File baseDir, String[] roots, int[] permutation) {
+    private static void storeSourceRootsOrder(@NullAllowed File baseDir, String[] roots, int[] permutation) {
         String projectRoot;
         if (baseDir != null) {
             try {
@@ -530,7 +537,7 @@ public class SourcePathProviderImpl extends SourcePathProvider {
         storeSourceRootsOrder(projectRoot, roots, permutation);
     }
 
-    public static void storeSourceRootsOrder(String projectRoot, String[] roots, int[] permutation) {
+    public static void storeSourceRootsOrder(@NullAllowed String projectRoot, String[] roots, int[] permutation) {
         Map<String, Integer> sourceOrder = new HashMap<String, Integer>();
         if (roots.length != permutation.length) {
             throw new IllegalArgumentException("Incompatible array length: roots = "+roots.length+", permutation = "+permutation.length);
@@ -545,7 +552,7 @@ public class SourcePathProviderImpl extends SourcePathProvider {
         storeSourceRootsOrder(projectRoot, sourceOrder);
     }
 
-    private static void storeSourceRootsOrder(String projectRoot, Map<String, Integer> sourceOrder) {
+    private static void storeSourceRootsOrder(@NullAllowed String projectRoot, Map<String, Integer> sourceOrder) {
         Properties sourcesProperties = Properties.getDefault ().getProperties ("debugger").getProperties ("sources");
         if (projectRoot != null) {
             Map map = sourcesProperties.getProperties("source_roots").
@@ -721,6 +728,7 @@ public class SourcePathProviderImpl extends SourcePathProvider {
      *
      * @return relative path
      */
+    @CheckForNull
     @Override
     public String getRelativePath (
         String url, 
@@ -855,6 +863,7 @@ public class SourcePathProviderImpl extends SourcePathProvider {
      * 
      * @return array of source roots belonging to the project
      */
+    @CheckForNull
     public String[] getProjectSourceRoots() {
         return projectSourceRoots;
     }
@@ -863,7 +872,7 @@ public class SourcePathProviderImpl extends SourcePathProvider {
         return (additionalSourceRoots == null) ? new String[] {} : additionalSourceRoots.toArray(new String[]{});
     }
 
-    public void reorderOriginalSourceRoots(int[] permutation) {
+    public void reorderOriginalSourceRoots(@NullAllowed int[] permutation) {
         synchronized (this) {
         String[] srcRoots = getOriginalSourceRoots();
         if (permutation == null) {
@@ -993,7 +1002,7 @@ public class SourcePathProviderImpl extends SourcePathProvider {
     private synchronized Set<String> setSourceRoots(Set<String> newRoots,
                                                     ClassPath[] oldCP_ptr,
                                                     ClassPath[] newCP_ptr,
-                                                    Set<String> allAdditionalSourceRoots) {
+                                                    @NullAllowed Set<String> allAdditionalSourceRoots) {
         List<FileObject> sourcePath = new ArrayList<FileObject>(
                 Arrays.asList(smartSteppingSourcePath.getRoots()));
         List<FileObject> sourcePathOriginal = new ArrayList<FileObject>(
@@ -1222,6 +1231,7 @@ public class SourcePathProviderImpl extends SourcePathProvider {
     /**
      * Returns source root for given ClassPath root as String, or <code>null</code>.
      */
+    @CheckForNull
     public static String getRoot(FileObject fileObject) {
         File f = null;
         String path = "";
@@ -1265,7 +1275,7 @@ public class SourcePathProviderImpl extends SourcePathProvider {
         return fo;
     }
 
-    public static int[] createPermutation(String[] roots, Map<String, Integer> orderIndexes, String[] sortedRoots) {
+    public static int[] createPermutation(String[] roots, @NullAllowed Map<String, Integer> orderIndexes, String[] sortedRoots) {
         int n = roots.length;
         if (orderIndexes == null) {
             int[] perm = new int[n];
@@ -1472,6 +1482,7 @@ public class SourcePathProviderImpl extends SourcePathProvider {
             }
         }
 
+        @CheckForNull
         private static String fileToClassName (FileObject fo) {
             // remove ".class" from and use dots for for separator
             ClassPath cp = ClassPath.getClassPath (fo, ClassPath.EXECUTE);
@@ -1488,8 +1499,8 @@ public class SourcePathProviderImpl extends SourcePathProvider {
 
         private RequestProcessor rp = new RequestProcessor(PathRegistryListener.class.getName(), 1);
         private RequestProcessor.Task task;
-        private List<URL> addedRoots = null;
-        private List<URL> removedRoots = null;
+        @NullAllowed private List<URL> addedRoots = null;
+        @NullAllowed private List<URL> removedRoots = null;
         private final Object rootsLock = new Object();
 
         public PathRegistryListener() {
@@ -1533,6 +1544,7 @@ public class SourcePathProviderImpl extends SourcePathProvider {
             task.schedule(1000);    // Work with class path is expensive.
         }
         
+        @CheckForNull
         private List<URL> getChangedPaths(final GlobalPathRegistryEvent event) {
             if (!ClassPath.SOURCE.equals(event.getId())) {
                 return null;

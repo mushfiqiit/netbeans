@@ -31,6 +31,7 @@ import java.util.logging.Logger;
 import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.PackageElement;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.source.ClasspathInfo;
@@ -228,6 +229,7 @@ public final class ReferencesCount {
             return from.hasNext();
         }
 
+        @CheckForNull
         @Override
         public R next() {
             return fnc.convert(from.next());

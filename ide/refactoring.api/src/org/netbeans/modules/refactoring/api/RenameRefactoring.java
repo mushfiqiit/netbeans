@@ -20,6 +20,7 @@ package org.netbeans.modules.refactoring.api;
 
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Lookup;
 import org.openide.util.Parameters;
 
@@ -32,7 +33,7 @@ import org.openide.util.Parameters;
  * @author Jan Becicka, Martin Matula, Pavel Flaska, Daniel Prusa
  */
 public final class RenameRefactoring extends AbstractRefactoring {
-    private String newName = null;
+    @NullAllowed private String newName = null;
     private boolean searchInComments;
 
     /**

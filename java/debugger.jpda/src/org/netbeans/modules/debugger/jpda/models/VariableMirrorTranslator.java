@@ -59,6 +59,8 @@ import java.util.Map;
 import java.util.concurrent.locks.Lock;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.debugger.jpda.JPDADebuggerImpl;
 import org.netbeans.modules.debugger.jpda.expr.EvaluatorVisitor;
 import org.netbeans.modules.debugger.jpda.jdi.ArrayReferenceWrapper;
@@ -91,10 +93,12 @@ public class VariableMirrorTranslator {
 
     private VariableMirrorTranslator() {}
 
+    @CheckForNull
     static Object createMirrorObject(Value value) {
         return createMirrorObject(value, new HashMap<>());
     }
 
+    @CheckForNull
     private static Object createMirrorObject(Value value, Map<Value, Object> mirrorsMap) {
         try {
             Type type = ValueWrapper.type(value);
@@ -138,6 +142,7 @@ public class VariableMirrorTranslator {
         return null;
     }
 
+    @CheckForNull
     private static Object createPristineInstanceOf(Class clazz) {
         try {
             //return clazz.newInstance(); - not sufficient
@@ -157,6 +162,7 @@ public class VariableMirrorTranslator {
         return null;
     }
 
+    @CheckForNull
     private static java.lang.reflect.Field getDeclaredOrInheritedField(Class clazz, String name) throws SecurityException {
         try {
             java.lang.reflect.Field field = clazz.getDeclaredField(name);
@@ -170,6 +176,7 @@ public class VariableMirrorTranslator {
         }
     }
 
+    @CheckForNull
     private static Object createMirrorObject(ObjectReference value, ReferenceType type,
                                              Class clazz, Map<Value, Object> mirrorsMap)
                                              throws ClassNotPreparedExceptionWrapper,
@@ -233,6 +240,7 @@ public class VariableMirrorTranslator {
         }
     }
 
+    @CheckForNull
     private static Object setFieldsValues(Object newInstance, Class clazz, Map<Field, Value> fieldValues, Map<Value, Object> mirrorsMap) throws InternalExceptionWrapper, VMDisconnectedExceptionWrapper {
         for (Field f : fieldValues.keySet()) {
             String name = TypeComponentWrapper.name(f);
@@ -271,6 +279,7 @@ public class VariableMirrorTranslator {
         return newInstance;
     }
 
+    @CheckForNull
     private static Object createSpecialized(ObjectReference value, ReferenceType type,
                                             Class clazz, Map<Value, Object> mirrorsMap) throws InternalExceptionWrapper,
                                                                                                VMDisconnectedExceptionWrapper,
@@ -310,6 +319,7 @@ public class VariableMirrorTranslator {
         }
     }
 
+    @CheckForNull
     private static Map<Field, Value> getFieldValues(ObjectReference value, ReferenceType type, String... names) throws InternalExceptionWrapper, VMDisconnectedExceptionWrapper, ObjectCollectedExceptionWrapper, ClassNotPreparedExceptionWrapper {
         final int n = names.length;
         List<Field> fieldsToAskFor = new ArrayList<>(n);
@@ -590,7 +600,7 @@ public class VariableMirrorTranslator {
         }
     }
 
-    private static void setValueToFinalField(ObjectReference obj, String name, ClassType clazz, Value fv, VirtualMachine vm, ThreadReference thread) throws InternalExceptionWrapper, VMDisconnectedExceptionWrapper, ClassNotPreparedExceptionWrapper, ClassNotLoadedException, ObjectCollectedExceptionWrapper, IncompatibleThreadStateException, UnsupportedOperationExceptionWrapper, InvalidTypeException, InvalidObjectException {
+    private static void setValueToFinalField(ObjectReference obj, String name, ClassType clazz, @NullAllowed Value fv, VirtualMachine vm, ThreadReference thread) throws InternalExceptionWrapper, VMDisconnectedExceptionWrapper, ClassNotPreparedExceptionWrapper, ClassNotLoadedException, ObjectCollectedExceptionWrapper, IncompatibleThreadStateException, UnsupportedOperationExceptionWrapper, InvalidTypeException, InvalidObjectException {
         ObjectReference fieldRef = getDeclaredOrInheritedField(clazz, name, vm, thread);
         if (fieldRef == null) {
             InvalidObjectException ioex = new InvalidObjectException("No field "+name+" of class "+clazz);
@@ -623,6 +633,7 @@ public class VariableMirrorTranslator {
         }
     }
 
+    @CheckForNull
     private static ObjectReference getDeclaredOrInheritedField(ClassType clazz, String name, VirtualMachine vm, ThreadReference thread) throws InternalExceptionWrapper, VMDisconnectedExceptionWrapper, ClassNotPreparedExceptionWrapper, ClassNotLoadedException, ObjectCollectedExceptionWrapper, IncompatibleThreadStateException, UnsupportedOperationExceptionWrapper, InvalidTypeException {
         //try {
         //    java.lang.reflect.Field field = clazz.getDeclaredField(name);

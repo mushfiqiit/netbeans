@@ -21,6 +21,8 @@ package org.netbeans.modules.apisupport.project.ui;
 
 import java.net.URL;
 import java.net.MalformedURLException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.ErrorManager;
 import org.openide.awt.HtmlBrowser;
 import org.openide.awt.StatusDisplayer;
@@ -101,7 +103,7 @@ final class ShowJavadocAction extends NodeAction {
      * @param displayName the name of file to be displayed, typically the package name for class
      * or project name for project.
      */
-    static void showJavaDoc(URL javadoc, String displayName) {
+    static void showJavaDoc(@NullAllowed URL javadoc, String displayName) {
         if (javadoc!=null) {
             HtmlBrowser.URLDisplayer.getDefault().showURL(javadoc);
         } else {
@@ -117,6 +119,7 @@ final class ShowJavadocAction extends NodeAction {
      * @param urls the array of javadoc roots
      * @return the URL of found javadoc page or null if there is no such a page.
      */
+    @CheckForNull
     static URL findJavadoc(String resource, URL urls[]) {
         for (int i = 0; i < urls.length; i++) {
             String base = urls[i].toExternalForm();

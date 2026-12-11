@@ -27,6 +27,7 @@ import javax.swing.text.AbstractDocument;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 import javax.xml.parsers.SAXParserFactory;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.java.source.ClasspathInfo;
@@ -82,17 +83,17 @@ public class FXMLCompletion2 implements CompletionProvider {
     }
 
     public static class Q extends AsyncCompletionQuery {
-        private JTextComponent component;
+        @NullAllowed private JTextComponent component;
         private int queryType;
         private List<CompletionItem> items = Collections.emptyList();
         private boolean additionalItems;
 
-        public Q(JTextComponent component, int queryType) {
+        public Q(@NullAllowed JTextComponent component, int queryType) {
             this.component = component;
             this.queryType = queryType;
         }
         
-        private Task createTask(ClasspathInfo cpInfo, JTextComponent component,
+        private Task createTask(ClasspathInfo cpInfo, @NullAllowed JTextComponent component,
                 CompletionResultSet rs, Document doc, int caretOffset, int qT) {
             return new Task(cpInfo, 
                     component, 
@@ -127,15 +128,15 @@ public class FXMLCompletion2 implements CompletionProvider {
             private CompletionResultSet resultSet;
             private Document doc;
             private int caretOffset;
-            private JTextComponent component;
+            @NullAllowed private JTextComponent component;
             private ClasspathInfo cpInfo;
             private int queryType;
             private boolean fxmlParsing = true;
-            private CompletionContext ctx;
-            private CompilationController cc;
+            @NullAllowed private CompletionContext ctx;
+            @NullAllowed private CompilationController cc;
             private FxmlParserResult fxmlResult;
 
-            public Task(ClasspathInfo cpInfo, JTextComponent component, CompletionResultSet resultSet, Document doc, int caretOffset, int queryType) {
+            public Task(ClasspathInfo cpInfo, @NullAllowed JTextComponent component, CompletionResultSet resultSet, Document doc, int caretOffset, int queryType) {
                 this.resultSet = resultSet;
                 this.doc = doc;
                 this.caretOffset = caretOffset;

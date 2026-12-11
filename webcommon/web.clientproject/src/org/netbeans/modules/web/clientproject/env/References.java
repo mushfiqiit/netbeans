@@ -19,10 +19,11 @@
 package org.netbeans.modules.web.clientproject.env;
 
 import java.io.File;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  */
 public abstract class References {
     public abstract void fixReferences(File originalPath);
-    public abstract String createForeignFileReference(File file, String object);
+    public abstract String createForeignFileReference(File file, @NullAllowed String object);
 }

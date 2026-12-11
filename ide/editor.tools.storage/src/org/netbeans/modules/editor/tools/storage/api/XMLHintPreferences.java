@@ -38,7 +38,9 @@ import java.util.logging.Logger;
 import java.util.prefs.AbstractPreferences;
 import java.util.prefs.BackingStoreException;
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Exceptions;
 import org.openide.util.RequestProcessor;
 import org.openide.util.Utilities;
@@ -61,7 +63,7 @@ class XMLHintPreferences extends AbstractPreferences {
     private final Element parentNode;
     private final Element node;
 
-    private XMLHintPreferences(HintPreferencesProviderImpl driver, XMLHintPreferences parent, String nodeName, Element node, Element parentNode, boolean recordedInParent) {
+    private XMLHintPreferences(HintPreferencesProviderImpl driver, @NullAllowed XMLHintPreferences parent, String nodeName, Element node, Element parentNode, boolean recordedInParent) {
         super(parent, nodeName);
         this.driver = driver;
         this.node = node;
@@ -69,6 +71,7 @@ class XMLHintPreferences extends AbstractPreferences {
         this.recordedInParent = recordedInParent;
     }
 
+    @CheckForNull
     private Element findAttribute(String key) {
         NodeList nl = node.getElementsByTagName("attribute");
         
@@ -99,6 +102,7 @@ class XMLHintPreferences extends AbstractPreferences {
         driver.writeNotify();
     }
 
+    @CheckForNull
     @Override
     protected String getSpi(String key) {
         Element found = findAttribute(key);
@@ -303,7 +307,7 @@ class XMLHintPreferences extends AbstractPreferences {
 
     private static final class CleaneableSoftReference extends SoftReference<HintPreferencesProviderImpl> implements Runnable {
 
-        private static URI settings;
+        @NullAllowed private static URI settings;
         public CleaneableSoftReference(HintPreferencesProviderImpl referent, URI settings) {
             super(referent, Utilities.activeReferenceQueue());
         }

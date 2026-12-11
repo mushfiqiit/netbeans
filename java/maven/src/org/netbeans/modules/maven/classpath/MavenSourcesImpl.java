@@ -20,6 +20,7 @@
 package org.netbeans.modules.maven.classpath;
 
 import java.awt.Image;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.maven.api.FileUtilities;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
@@ -386,6 +387,7 @@ public class MavenSourcesImpl implements Sources, SourceGroupModifierImplementat
         return changed;
     }
 
+    @CheckForNull
     public @Override SourceGroup createSourceGroup(String type, String hint) {
         assert type != null;
         MavenProject mp = project().getOriginalMavenProject();
@@ -458,7 +460,7 @@ public class MavenSourcesImpl implements Sources, SourceGroupModifierImplementat
         private final Icon icon;
         private final Icon openedIcon;
         private final NbMavenProjectImpl project;
-        private final Resource resource;
+        @NullAllowed private final Resource resource;
         private final PropertyChangeSupport support = new PropertyChangeSupport(this);
         
         @Messages("SG_Root_not_defined=<Root not defined>")
@@ -492,6 +494,7 @@ public class MavenSourcesImpl implements Sources, SourceGroupModifierImplementat
             return rootFile;
         }
 
+        @CheckForNull
         public Resource getResource() {
             return resource;
         }
@@ -543,6 +546,7 @@ public class MavenSourcesImpl implements Sources, SourceGroupModifierImplementat
             support.removePropertyChangeListener(l);
         }
 
+        @CheckForNull
         private Resource checkResource(FileObject rootFold, List<Resource> list) {
             for (Resource elem : list) {
                 String dir = elem.getDirectory();
@@ -569,8 +573,8 @@ public class MavenSourcesImpl implements Sources, SourceGroupModifierImplementat
         private final FileObject rootFolder;
         private final String name;
         private final String displayName;
-        private final Icon icon = null;
-        private final Icon openedIcon = null;
+        @NullAllowed private final Icon icon = null;
+        @NullAllowed private final Icon openedIcon = null;
         private NbMavenProjectImpl project;
         
         GeneratedGroup(NbMavenProjectImpl p, FileObject rootFold, String nm, String displayNm/*,
@@ -595,6 +599,7 @@ public class MavenSourcesImpl implements Sources, SourceGroupModifierImplementat
             return displayName;
         }
         
+        @CheckForNull
         public @Override Icon getIcon(boolean opened) {
             return opened ? icon : openedIcon;
         }

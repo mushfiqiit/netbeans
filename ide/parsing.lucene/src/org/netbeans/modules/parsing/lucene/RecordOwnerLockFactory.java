@@ -88,7 +88,7 @@ class RecordOwnerLockFactory extends LockFactory {
     private final class RecordOwnerLock extends Lock {
 
         private final Thread owner;
-        private final Exception caller;
+        @NullAllowed private final Exception caller;
         private final DirectoryLockPair lockedPair;
 
         private RecordOwnerLock(DirectoryLockPair lockedPair) {

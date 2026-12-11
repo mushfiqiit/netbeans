@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.php.dbgp;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 /**
  * @author ads
  *
@@ -37,6 +39,7 @@ public interface ModelNode {
 
     String getName();
 
+    @CheckForNull
     String getShortDescription();
 
     boolean isLeaf();

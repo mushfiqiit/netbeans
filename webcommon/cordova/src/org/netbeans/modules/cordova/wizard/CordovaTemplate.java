@@ -24,6 +24,7 @@ import java.io.IOException;
 import java.util.prefs.Preferences;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
@@ -63,7 +64,7 @@ public class CordovaTemplate implements SiteTemplateImplementation {
     }
 
     @Override
-    public void apply(FileObject projectDir, ProjectProperties projectProperties, ProgressHandle handle) throws IOException {
+    public void apply(FileObject projectDir, ProjectProperties projectProperties, @NullAllowed ProgressHandle handle) throws IOException {
         CordovaPerformer.getDefault().perform("create-hello-world", FileOwnerQuery.getOwner(projectDir)).waitFinished();
     }
 
@@ -107,8 +108,8 @@ public class CordovaTemplate implements SiteTemplateImplementation {
     @ServiceProvider(service=ClientProjectExtender.class)
     public static class CordovaExtender implements ClientProjectExtender {
 
-        private CordovaWizardPanel panel;
-        private CordovaSetupPanel initPanel;
+        @NullAllowed private CordovaWizardPanel panel;
+        @NullAllowed private CordovaSetupPanel initPanel;
 
         @Override
         public Panel<WizardDescriptor>[] createWizardPanels() {

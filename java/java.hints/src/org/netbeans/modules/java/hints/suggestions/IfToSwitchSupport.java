@@ -32,6 +32,7 @@ import com.sun.source.tree.SwitchTree;
 import com.sun.source.tree.Tree;
 import com.sun.source.tree.VariableTree;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import org.netbeans.api.java.source.support.ErrorAwareTreeScanner;
 import java.util.ArrayList;
@@ -108,7 +109,7 @@ public class IfToSwitchSupport {
     /**
      * Non-null, if a branch contains a null-check.
      */
-    private TreePath nullBranch;
+    @NullAllowed private TreePath nullBranch;
     
     public IfToSwitchSupport(HintContext ctx) {
         this.ctx = ctx;
@@ -131,6 +132,7 @@ public class IfToSwitchSupport {
         return controlVarNotNull;
     }
 
+    @CheckForNull
     protected TypeMirror acceptArgType(TypeMirror controlType, TypeMirror argType) {
         if (ci.getTypes().isSameType(argType, controlType)) {
             return controlType;
@@ -142,7 +144,8 @@ public class IfToSwitchSupport {
         return null;
     }
     
-    protected Object convert(Object o, TypeMirror m) {
+    @CheckForNull
+    protected Object convert(@NullAllowed Object o, TypeMirror m) {
         if (o instanceof EnumConst) {
             TypeMirror elM = ((EnumConst)o).constEl.asType();
             if (ci.getTypes().isSubtype(elM, m)) {
@@ -162,7 +165,7 @@ public class IfToSwitchSupport {
      * @param litPath
      * @return
      */
-    boolean addLiteral(Object l, TypeMirror commonType, TreePath litPath) {
+    boolean addLiteral(@NullAllowed Object l, TypeMirror commonType, TreePath litPath) {
         if (!ctx.getInfo().getTypes().isSameType(commonType, controlTypeMirror)) {
             // convert the seenLiterals to the new type:
             Set<Object> newLiterals = new HashSet<>(seenLiterals.size());
@@ -199,7 +202,7 @@ public class IfToSwitchSupport {
         controlVarNotNull = true;
     }
     
-    protected void reportConstantAndLiteral(TreePath c1, TreePath c2) {
+    protected void reportConstantAndLiteral(@NullAllowed TreePath c1, @NullAllowed TreePath c2) {
         this.c1 = c1;
         this.c2 = c2;
     }
@@ -210,6 +213,7 @@ public class IfToSwitchSupport {
      * @param initial
      * @return
      */
+    @CheckForNull
     protected TreePath matches(TreePath test, boolean initial) {
         return null;
     }
@@ -225,11 +229,12 @@ public class IfToSwitchSupport {
      * @param variable
      * @return
      */
+    @CheckForNull
     protected TreePath matchesChainedItem(TreePath test, TreePath variable) {
         return null;
     }
 
-    private boolean isRealValue(Object o) {
+    private boolean isRealValue(@NullAllowed Object o) {
         return ArithmeticUtilities.isNull(o) || o instanceof EnumConst || ArithmeticUtilities.isRealValue(o);
     }
 
@@ -241,6 +246,7 @@ public class IfToSwitchSupport {
      * @param path
      * @return constant value.
      */
+    @CheckForNull
     protected Object evalConstant(TreePath path) {
         TypeMirror m = ci.getTrees().getTypeMirror(path);
         if (m != null && m.getKind() != TypeKind.DECLARED) {
@@ -438,7 +444,7 @@ public class IfToSwitchSupport {
         private final @NullAllowed Iterable<TreePathHandle> literals;
         private final @NonNull TreePathHandle path;
 
-        public BranchDescription(Iterable literals, TreePathHandle path) {
+        public BranchDescription(@NullAllowed Iterable literals, TreePathHandle path) {
             this.literals = literals;
             this.path = path;
         }
@@ -467,9 +473,9 @@ public class IfToSwitchSupport {
         private boolean varNotNull;
         private Set<Tree> ifSeen = new HashSet<Tree>();
         private boolean enumType;
-        private final TreePathHandle nullBranch;
+        @NullAllowed private final TreePathHandle nullBranch;
 
-        public ConvertToSwitch(CompilationInfo info, TreePath create, TreePathHandle value, TreePathHandle nullBranch, 
+        public ConvertToSwitch(CompilationInfo info, TreePath create, TreePathHandle value, @NullAllowed TreePathHandle nullBranch, 
                 List<BranchDescription> literal2Statement, 
                 boolean varNotNull, String label) {
             super(info, create);
@@ -619,6 +625,7 @@ public class IfToSwitchSupport {
             return label;
         }
         
+        @CheckForNull
         private Tree findExpressionParentIf(TreePath p) {
             while (p != null && !StatementTree.class.isAssignableFrom(p.getLeaf().getKind().asInterface())) {
                 p = p.getParentPath();
@@ -626,7 +633,7 @@ public class IfToSwitchSupport {
             return p == null ? null : p.getLeaf();
         }
 
-        private boolean addCase(WorkingCopy copy, BranchDescription desc, TreePath path, List<CaseTree> cases, Map<TreePath, Set<Name>> catch2Declared, Map<TreePath, Set<Name>> catch2Used) {
+        private boolean addCase(WorkingCopy copy, BranchDescription desc, @NullAllowed TreePath path, List<CaseTree> cases, Map<TreePath, Set<Name>> catch2Declared, Map<TreePath, Set<Name>> catch2Used) {
             TreeMaker make = copy.getTreeMaker();
             List<StatementTree> statements = new LinkedList<StatementTree>();
             Tree replacedByCase = null;

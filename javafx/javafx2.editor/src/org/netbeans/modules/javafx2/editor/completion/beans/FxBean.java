@@ -29,6 +29,7 @@ import java.util.Set;
 import javax.lang.model.element.TypeElement;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.java.source.TypeMirrorHandle;
@@ -63,7 +64,7 @@ public final class FxBean extends FxDefinition {
     /**
      * Non-null, if this Bean represents a builder.
      */
-    private FxBean  createdBean;
+    @NullAllowed private FxBean  createdBean;
     
     /**
      * Properties available on this class
@@ -95,7 +96,7 @@ public final class FxBean extends FxDefinition {
     /**
      * Definition of the superclass' bean
      */
-    private FxBean superclassInfo;
+    @NullAllowed private FxBean superclassInfo;
 
     /**
      * BeanInfo, which only contains declarations present on the class itself,
@@ -103,7 +104,7 @@ public final class FxBean extends FxDefinition {
      */
     private FxBean declaredInfo;
     
-    private String defaultPropertyName;
+    @NullAllowed private String defaultPropertyName;
     
     private boolean fxInstance;
     
@@ -139,7 +140,8 @@ public final class FxBean extends FxDefinition {
      */
     public static FxBeanProvider  getBeanProvider(final CompilationInfo info) {
         return new FxBeanProvider() {
-            public FxBean getBeanInfo(String fqn) {
+            @CheckForNull
+            public FxBean getBeanInfo(@NullAllowed String fqn) {
                 if (fqn == null) {
                     return null;
                 }
@@ -182,6 +184,7 @@ public final class FxBean extends FxDefinition {
         return Collections.unmodifiableSet(factories.keySet());
     }
     
+    @CheckForNull
     public TypeMirrorHandle getFactoryType(String fName) {
         return factories.get(fName);
     }
@@ -226,6 +229,7 @@ public final class FxBean extends FxDefinition {
         return createdBean != null;
     }
     
+    @CheckForNull
     public FxBean getCreatedBean() {
         return createdBean;
     }
@@ -322,6 +326,7 @@ public final class FxBean extends FxDefinition {
      * @return property definition, or {@code null}, if name does not correspond
      * to any simple property
      */
+    @CheckForNull
     public FxProperty getSimpleProperty(String n) {
         return simpleProperties.get(n);
     }
@@ -385,7 +390,7 @@ public final class FxBean extends FxDefinition {
         return hasValueOf;
     }
     
-    void setDefaultPropertyName(String propName) {
+    void setDefaultPropertyName(@NullAllowed String propName) {
         this.defaultPropertyName = propName;
     }
 
@@ -409,7 +414,7 @@ public final class FxBean extends FxDefinition {
         this.events = events;
     }
     
-    void setParentBeanInfo(FxBean parent) {
+    void setParentBeanInfo(@NullAllowed FxBean parent) {
         this.superclassInfo = parent;
     }
     
@@ -486,7 +491,7 @@ public final class FxBean extends FxDefinition {
      * Merges superclass' beaninfo into this instance.
      * @param superBi 
      */
-    void merge(FxBean superBi) {
+    void merge(@NullAllowed FxBean superBi) {
         if (superBi == null) {
             return;
         }

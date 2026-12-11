@@ -23,6 +23,7 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.html.lexer.HTMLTokenId;
 import org.netbeans.api.lexer.TokenSequence;
@@ -72,7 +73,7 @@ public class AngularJsEmbeddingProviderPlugin extends JsEmbeddingProviderPlugin 
     private List<Embedding> embeddings;
     private int processedTemplate;
   
-    private Directive interestedAttr;
+    @NullAllowed private Directive interestedAttr;
     /** keeps mapping from simple property name to the object fqn 
      */
     private HashMap<String, String> propertyToFqn;

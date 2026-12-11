@@ -21,6 +21,7 @@ package org.netbeans.modules.php.dbgp.ui;
 import javax.swing.ComboBoxModel;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JPanel;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.modules.php.dbgp.breakpoints.FunctionBreakpoint;
 import org.netbeans.modules.php.dbgp.breakpoints.FunctionBreakpoint.Type;
@@ -152,6 +153,7 @@ public class DbgpMethodBreakpointPanel extends JPanel implements Controller {
             return myType;
         }
 
+        @CheckForNull
         @Override
         public String toString() {
             if (this == CALL) {

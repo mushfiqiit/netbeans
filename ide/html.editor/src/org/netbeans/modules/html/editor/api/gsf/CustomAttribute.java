@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.html.editor.api.gsf;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.html.editor.lib.api.HelpItem;
 
 /**
@@ -32,5 +33,6 @@ public interface CustomAttribute {
     
     public boolean isValueRequired();
     
+    @CheckForNull
     public HelpItem getHelp();
 }

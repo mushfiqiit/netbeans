@@ -20,6 +20,7 @@ package org.netbeans.modules.php.project.ui.actions.support;
 
 import javax.swing.JEditorPane;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.editor.NbEditorUtilities;
 import org.netbeans.modules.php.api.editor.EditorSupport;
 import org.netbeans.modules.php.api.editor.PhpBaseElement;
@@ -82,6 +83,7 @@ public final class TestSingleMethodSupport {
         return getTestMethod(pane.getDocument(), pane.getCaret().getDot()) != null;
     }
 
+    @CheckForNull
     public static SingleMethod getTestMethod(Document doc, int caret) {
         FileObject fileObject = NbEditorUtilities.getFileObject(doc);
         assert fileObject != null;

@@ -35,6 +35,8 @@ import com.sun.source.tree.Tree;
 import com.sun.source.tree.VariableTree;
 import com.sun.source.util.SourcePositions;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -76,6 +78,7 @@ import org.openide.util.NbBundle;
  */
 public class Tiny {
 
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.suggestions.Tiny.flipEquals", description = "#DESC_org.netbeans.modules.java.hints.suggestions.Tiny.flipEquals", category="suggestions", hintKind=Kind.ACTION, severity=Severity.HINT)
     @TriggerPattern(value="$this.equals($other)",
                     constraints={
@@ -219,6 +222,7 @@ public class Tiny {
         
     }
 
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.suggestions.Tiny.splitDeclaration", description = "#DESC_org.netbeans.modules.java.hints.suggestions.Tiny.splitDeclaration", category="suggestions", hintKind=Kind.ACTION, severity=Severity.HINT)
     @TriggerPattern(value="$mods$ $type $name = $init;")
     public static ErrorDescription splitDeclaration(HintContext ctx) {
@@ -292,6 +296,7 @@ public class Tiny {
     static final boolean DEF_DEFAULT_ENABLED = true;
     static final String DEF_DEFAULT_SNIPPET = "throw new java.lang.AssertionError($expression.name());";
     
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.suggestions.Tiny.fillSwitch", description = "#DESC_org.netbeans.modules.java.hints.suggestions.Tiny.fillSwitch", category="suggestions", hintKind=Kind.ACTION, severity=Severity.HINT, customizerProvider=CustomizerProviderImpl.class)
     @TriggerPattern(value="switch ($expression) { case $cases$; }",
                     constraints=@ConstraintVariableType(variable="$expression", type="java.lang.Enum"))
@@ -341,9 +346,9 @@ public class Tiny {
 
         private final String text;
         private final List<String> names;
-        private final String defaultTemplate;
+        @NullAllowed private final String defaultTemplate;
 
-        public AddSwitchCasesImpl(CompilationInfo info, TreePath tp, String text, List<String> names, String defaultTemplate) {
+        public AddSwitchCasesImpl(CompilationInfo info, TreePath tp, String text, List<String> names, @NullAllowed String defaultTemplate) {
             super(info, tp);
             this.text = text;
             this.names = names;
@@ -403,6 +408,7 @@ public class Tiny {
 
     }
 
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.suggestions.Tiny.inlineRedundantVar", description = "#DESC_org.netbeans.modules.java.hints.suggestions.Tiny.inlineRedundantVar", category="suggestions", severity=Severity.HINT)
     @TriggerPatterns({
         @TriggerPattern(value="$type $var = $init; return $var;"),

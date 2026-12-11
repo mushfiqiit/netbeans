@@ -20,6 +20,8 @@
 package org.netbeans.modules.javascript.bower.ui.libraries;
 
 import java.util.Objects;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Bower package/library.
@@ -34,11 +36,11 @@ public class Library {
     /** Latest version of the library. */
     private Library.Version latestVersion;
     /** Description of the library. */
-    private String description;
+    @NullAllowed private String description;
     /** Keywords for the library. */
-    private String[] keywords;
+    @NullAllowed private String[] keywords;
     /** Home-page of the library. */
-    private String homePage;
+    @NullAllowed private String homePage;
     /** Popularity of the library. */
     private int popularity;
 
@@ -47,7 +49,7 @@ public class Library {
      * 
      * @param name name of the library.
      */
-    Library(String name) {
+    Library(@NullAllowed String name) {
         this.name = name;
     }
 
@@ -111,7 +113,7 @@ public class Library {
      * 
      * @param description description of the library.
      */
-    void setDescription(String description) {
+    void setDescription(@NullAllowed String description) {
         this.description = description;
     }
 
@@ -139,6 +141,7 @@ public class Library {
      * 
      * @return home page of this library.
      */
+    @CheckForNull
     public String getHomePage() {
         return homePage;
     }
@@ -166,7 +169,7 @@ public class Library {
      * 
      * @param homePage home page of this library.
      */
-    void setHomePage(String homePage) {
+    void setHomePage(@NullAllowed String homePage) {
         this.homePage = homePage;
     }
 

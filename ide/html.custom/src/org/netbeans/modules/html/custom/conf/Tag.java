@@ -21,6 +21,8 @@ package org.netbeans.modules.html.custom.conf;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -37,7 +39,7 @@ public class Tag extends Element {
         this(name, null, null, null, null, false);
     }
     
-    public Tag(String name, String description, String documentation, String documentationURL, Tag parent, boolean required, String... contexts) {
+    public Tag(String name, @NullAllowed String description, @NullAllowed String documentation, @NullAllowed String documentationURL, @NullAllowed Tag parent, boolean required, String... contexts) {
         super(name, description, documentation, documentationURL, parent, required, contexts);
     }
 
@@ -60,6 +62,7 @@ public class Tag extends Element {
         return attrsMap.values();
     }
     
+    @CheckForNull
     public Attribute getAttribute(String name) {
         return attrsMap.get(name);
     }
@@ -91,6 +94,7 @@ public class Tag extends Element {
         return childrenMap.values();
     }
     
+    @CheckForNull
     public Tag getTag(String tagName) {
         return childrenMap.get(tagName);
     }

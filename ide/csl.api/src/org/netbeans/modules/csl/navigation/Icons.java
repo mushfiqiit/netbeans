@@ -22,6 +22,7 @@ import java.util.Collection;
 import java.util.Collections;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.ElementKind;
 import org.netbeans.modules.csl.api.Modifier;
 import org.openide.util.ImageUtilities;
@@ -47,7 +48,7 @@ public final class Icons {
     private Icons() {
     }
 
-    public static ImageIcon getElementIcon( ElementKind elementKind, Collection<Modifier> modifiers ) {
+    public static ImageIcon getElementIcon( ElementKind elementKind, @NullAllowed Collection<Modifier> modifiers ) {
     
         if ( modifiers == null ) {
             modifiers = Collections.<Modifier>emptyList();

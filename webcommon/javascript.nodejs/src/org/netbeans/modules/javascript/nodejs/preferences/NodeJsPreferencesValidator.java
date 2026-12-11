@@ -21,6 +21,7 @@ package org.netbeans.modules.javascript.nodejs.preferences;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.javascript.nodejs.platform.NodeJsSupport;
 import org.netbeans.modules.javascript.nodejs.ui.customizer.NodeJsCustomizerProvider;
@@ -72,12 +73,12 @@ public final class NodeJsPreferencesValidator {
         return this;
     }
 
-    public NodeJsPreferencesValidator validateNode(String node) {
+    public NodeJsPreferencesValidator validateNode(@NullAllowed String node) {
         ValidationUtils.validateNode(result, node);
         return this;
     }
 
-    public NodeJsPreferencesValidator validateCustomizer(boolean enabled, boolean defaultNode, String node, String nodeSources) {
+    public NodeJsPreferencesValidator validateCustomizer(boolean enabled, boolean defaultNode, @NullAllowed String node, @NullAllowed String nodeSources) {
         if (!enabled) {
             return this;
         }
@@ -86,7 +87,7 @@ public final class NodeJsPreferencesValidator {
     }
 
     @NbBundle.Messages("NodeJsPreferencesValidator.startFile.name=Start file")
-    public NodeJsPreferencesValidator validateRun(String startFile, String args) {
+    public NodeJsPreferencesValidator validateRun(String startFile, @NullAllowed String args) {
         String warning = FileUtils.validateFile(Bundle.NodeJsPreferencesValidator_startFile_name(), startFile, false);
         if (warning != null) {
             result.addWarning(new ValidationResult.Message(START_FILE, warning));
@@ -103,7 +104,7 @@ public final class NodeJsPreferencesValidator {
         return this;
     }
 
-    private void validateNode(boolean defaultNode, String node, String nodeSources) {
+    private void validateNode(boolean defaultNode, @NullAllowed String node, @NullAllowed String nodeSources) {
         if (defaultNode) {
             return;
         }

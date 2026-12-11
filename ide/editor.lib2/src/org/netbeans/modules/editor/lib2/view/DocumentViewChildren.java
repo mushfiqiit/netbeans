@@ -29,6 +29,8 @@ import javax.swing.JComponent;
 import javax.swing.text.Position;
 import javax.swing.text.Position.Bias;
 import javax.swing.text.View;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.editor.lib2.highlighting.HighlightingManager;
 import org.netbeans.modules.editor.lib2.highlighting.HighlightsList;
 import org.netbeans.modules.editor.lib2.highlighting.HighlightsReader;
@@ -64,7 +66,7 @@ public class DocumentViewChildren extends ViewChildren<ParagraphView> {
 
     private static final long serialVersionUID  = 0L;
 
-    private ViewPaintHighlights viewPaintHighlights;
+    @NullAllowed private ViewPaintHighlights viewPaintHighlights;
     
     private float childrenWidth;
     
@@ -382,6 +384,7 @@ public class DocumentViewChildren extends ViewChildren<ParagraphView> {
         return retOffset;
     }
 
+    @CheckForNull
     public String getToolTipTextChecked(DocumentView docView, double x, double y, Shape docViewAlloc) {
         int pIndex = viewIndexAtY(y, docViewAlloc);
         String toolTipText = null;
@@ -402,6 +405,7 @@ public class DocumentViewChildren extends ViewChildren<ParagraphView> {
         return toolTipText;
     }
 
+    @CheckForNull
     public JComponent getToolTip(DocumentView docView, double x, double y, Shape docViewAlloc) {
         int pIndex = viewIndexAtY(y, docViewAlloc);
         JComponent toolTip = null;
@@ -664,6 +668,7 @@ public class DocumentViewChildren extends ViewChildren<ParagraphView> {
         }
     }
 
+    @CheckForNull
     @Override
     protected String checkSpanIntegrity(double span, ParagraphView view) {
         String err = null;

@@ -22,6 +22,8 @@ package org.netbeans.jellytools.properties.editors;
 
 import javax.swing.JDialog;
 import javax.swing.tree.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.jellytools.NbDialogOperator;
 import org.netbeans.jellytools.nodes.Node;
 import org.netbeans.jemmy.operators.*;
@@ -31,7 +33,7 @@ import org.netbeans.jemmy.operators.*;
  * @version 1.0 */
 public class TreeViewCustomEditorOperator extends NbDialogOperator {
 
-    private JTreeOperator _tree;
+    @NullAllowed private JTreeOperator _tree;
 
     /** Creates new TreeViewCustomEditorOperator
      * @param title String title of custom editor */    
@@ -47,6 +49,7 @@ public class TreeViewCustomEditorOperator extends NbDialogOperator {
     
     /** returns selected node name
      * @return String name of selected node */    
+    @CheckForNull
     public String getNodeValue() {
         TreePath tp=tree().getSelectionPath();
         if (tp==null) return null;
@@ -55,6 +58,7 @@ public class TreeViewCustomEditorOperator extends NbDialogOperator {
     
     /** returns selected node path
      * @return String path of selected node */    
+    @CheckForNull
     public String getPathValue() {
         TreePath tp=tree().getSelectionPath();
         if (tp==null) return null;

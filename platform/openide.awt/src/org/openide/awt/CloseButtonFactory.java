@@ -25,6 +25,7 @@ import javax.swing.BorderFactory;
 import javax.swing.Icon;
 import javax.swing.JButton;
 import javax.swing.UIManager;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.ImageUtilities;
 
 /**
@@ -35,12 +36,12 @@ import org.openide.util.ImageUtilities;
  */
 public final class CloseButtonFactory{
 
-    private static Icon closeTabImage;
-    private static Icon closeTabPressedImage;
-    private static Icon closeTabMouseOverImage;
-    private static Icon bigCloseTabImage;
-    private static Icon bigCloseTabPressedImage;
-    private static Icon bigCloseTabMouseOverImage;
+    @NullAllowed private static Icon closeTabImage;
+    @NullAllowed private static Icon closeTabPressedImage;
+    @NullAllowed private static Icon closeTabMouseOverImage;
+    @NullAllowed private static Icon bigCloseTabImage;
+    @NullAllowed private static Icon bigCloseTabPressedImage;
+    @NullAllowed private static Icon bigCloseTabMouseOverImage;
 
     private CloseButtonFactory() {
     }

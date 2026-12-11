@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.php.editor.index;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.ElementKind;
 import org.netbeans.modules.parsing.spi.indexing.support.IndexDocument;
 import org.netbeans.modules.php.editor.model.ClassConstantElement;
@@ -101,14 +103,14 @@ public final class IdentifierSignatureFactory {
         private static final int KIND_CLASS = 0x400;
         private String name;
         private int mask;
-        private String typeName;
+        @NullAllowed private String typeName;
 
         //for invocations
         private IdentifierSignatureImpl(String name) {
             this(name, null, 0);
         }
 
-        private IdentifierSignatureImpl(String name, String typeName, int mask) {
+        private IdentifierSignatureImpl(String name, @NullAllowed String typeName, int mask) {
             this.name = name.toLowerCase();
             while (name.startsWith("$")) { //NOI18N
                 name = name.substring(1);
@@ -173,6 +175,7 @@ public final class IdentifierSignatureFactory {
             return name;
         }
 
+        @CheckForNull
         private String getTypeName() {
             return typeName;
         }

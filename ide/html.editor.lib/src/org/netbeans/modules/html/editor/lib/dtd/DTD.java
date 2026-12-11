@@ -20,6 +20,8 @@ package org.netbeans.modules.html.editor.lib.dtd;
 
 
 import java.util.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.html.editor.lib.api.model.NamedCharRef;
 
 /** The interface representing SGMLish Document Type Definition. There is separate
@@ -50,6 +52,7 @@ public interface DTD {
      * @return DTD.Element for given name or <CODE>null</CODE>, if no such Element
      * exists in this DTD.
      */
+    @CheckForNull
     public DTD.Element getElement( String name );
     
     /** Get List of all CharRefs whose aliases starts with given prefix.
@@ -64,6 +67,7 @@ public interface DTD {
     * @return DTD.CharRef for given name or <CODE>null</CODE>, if no such CharRef
     * exists in this DTD.
     */
+    @CheckForNull
     public DTD.CharRef getCharRef( String name );
     
     
@@ -94,12 +98,13 @@ public interface DTD {
          *   The implementation <B>must</B> handle <CODE>null</CODE> correctly.
          * @return List of all such Attributes, maybe empty, never <CODE>null</CODE>.
          */
-        public List getAttributeList( String prefix );
+        public List getAttributeList( @NullAllowed String prefix );
         
         /** Get the Attribute of given name.
          * @return DTD.Attribute for given name or <CODE>null</CODE>, if no such
          * Attribute exists in this Element.
          */
+        @CheckForNull
         public DTD.Attribute getAttribute( String name );
         
         /** Get the content model of this Element */
@@ -140,6 +145,7 @@ public interface DTD {
          * @return the base type, like CDATA, NUMBER, ID, if known
          * (getType() == TYPE_BASE, null elsewhere.
          */
+        @CheckForNull
         public String getBaseType();
         
         /** Only helper method, should return the last entity name through
@@ -148,6 +154,7 @@ public interface DTD {
          * should this method return "Color".
          * May return <CODE>null</CODE>.
          */
+        @CheckForNull
         public String getTypeHelper();
         
         /** This method is used to obtain default value information.
@@ -166,10 +173,12 @@ public interface DTD {
          * if it is of TYPE_SET. For other types, it doesn't make a sense
          * and returns null.
          */
-        public List getValueList( String prefix );
+        @CheckForNull
+        public List getValueList( @NullAllowed String prefix );
         
         /** Get the value of given name.
          */
+        @CheckForNull
         public Value getValue( String name );
         
     }
@@ -226,6 +235,7 @@ public interface DTD {
     public static interface Content {
         static class EmptyContent implements Content {
             public boolean isDiscardable() { return true; }
+            @CheckForNull
             public Content reduce( String name ) { return null; }
             public Set getPossibleElements() { return new TreeSet(); }
         }
@@ -251,6 +261,7 @@ public interface DTD {
          * <CODE>EMPTY_CONTENT</CODE>.
          * If the element doesn't reduce the content, return <CODE>null</CODE>.
          */
+        @CheckForNull
         public Content reduce( String elementName );        
 
         /** Return the Set of all DTD.Elements that are permitted by this Content */
@@ -260,6 +271,7 @@ public interface DTD {
     /** ContentLeaf is leaf of content tree, matches just one Element name (String)*/
     public static interface ContentLeaf extends Content {
         /** get the Element of this leaf Content */
+        @CheckForNull
         public Element getElement();
 
         /** @return name of the leaf element. */

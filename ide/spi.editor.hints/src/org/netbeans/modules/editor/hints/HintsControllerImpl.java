@@ -39,6 +39,8 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.Position;
 import javax.swing.text.StyledDocument;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.editor.BaseDocument;
 import org.netbeans.editor.Utilities;
@@ -150,6 +152,7 @@ public final class HintsControllerImpl {
         return result[0];
     }
     
+    @CheckForNull
     private static PositionBounds fullLineImpl(Document doc, int lineNumber) {
         DataObject file = (DataObject) doc.getProperty(Document.StreamDescriptionProperty);
         
@@ -166,6 +169,7 @@ public final class HintsControllerImpl {
         }
     }
 
+    @CheckForNull
     public static PositionBounds linePart(Document doc, final Position start, final Position end) {
         DataObject od = (DataObject) doc.getProperty(Document.StreamDescriptionProperty);
         
@@ -211,6 +215,7 @@ public final class HintsControllerImpl {
         return null;
     }
 
+    @CheckForNull
     public static PositionBounds linePart(FileObject file, int start, int end) {
         try {
             DataObject od = DataObject.find(file);
@@ -315,9 +320,9 @@ public final class HintsControllerImpl {
         
         final List<LazyFixList> delegates;
         
-        private List<Fix> fixesCache;
-        private Boolean computedCache;
-        private Boolean probablyContainsFixesCache;
+        @NullAllowed private List<Fix> fixesCache;
+        @NullAllowed private Boolean computedCache;
+        @NullAllowed private Boolean probablyContainsFixesCache;
         
         private PropertyChangeSupport pcs;
         

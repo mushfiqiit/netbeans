@@ -24,6 +24,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import javax.swing.table.JTableHeader;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.autoupdate.InstallSupport;
 import org.netbeans.api.autoupdate.OperationContainer;
 import org.netbeans.api.autoupdate.OperationContainer.OperationInfo;
@@ -79,6 +80,7 @@ public class UpdateTableModel extends UnitCategoryTableModel {
         }
     }
     
+    @CheckForNull
     public Object getValueAt(int row, int col) {
         Object res = null;
         if (isExpansionControlAtRow(row)) return "";//NOI18N
@@ -102,6 +104,7 @@ public class UpdateTableModel extends UnitCategoryTableModel {
         return 3;
     }
     
+    @CheckForNull
     public Class getColumnClass (int c) {
         Class res = null;
         
@@ -213,6 +216,7 @@ public class UpdateTableModel extends UnitCategoryTableModel {
         return NbBundle.getMessage (PluginManagerUI.class, "PluginManagerUI_UnitTab_Update_Title");//NOI18N
     }
 
+    @CheckForNull
     @Override
     public String getTabTooltipText() {
         if (isTabEnabled()) {

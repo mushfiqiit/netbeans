@@ -23,6 +23,7 @@ import java.util.Arrays;
 import java.util.List;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Describes a part of the console I/O. A section can be either input or output one.
@@ -59,7 +60,7 @@ public final class ConsoleSection {
     /**
      * For java sections, boundaries of individual snippets found in the text.
      */
-    private Rng[] snippetOffsets;
+    @NullAllowed private Rng[] snippetOffsets;
 
     public ConsoleSection(int start, Type type, int len) {
         this.start = start;

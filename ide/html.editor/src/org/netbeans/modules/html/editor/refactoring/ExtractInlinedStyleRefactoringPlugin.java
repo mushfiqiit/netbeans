@@ -30,6 +30,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.Position.Bias;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.editor.BaseDocument;
 import org.netbeans.editor.Utilities;
@@ -74,16 +76,19 @@ public class ExtractInlinedStyleRefactoringPlugin implements RefactoringPlugin {
     }
 
     //TODO implement the checks!
+    @CheckForNull
     @Override
     public Problem preCheck() {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Problem fastCheckParameters() {
         return null;
@@ -94,6 +99,7 @@ public class ExtractInlinedStyleRefactoringPlugin implements RefactoringPlugin {
         cancelled = true;
     }
 
+    @CheckForNull
     @Override
     public Problem prepare(RefactoringElementsBag refactoringElements) {
         if (cancelled) {
@@ -254,7 +260,7 @@ public class ExtractInlinedStyleRefactoringPlugin implements RefactoringPlugin {
 
     private boolean refactorToEmbeddedSection(ModificationResult modifications, RefactoringContext context,
             FileObject targetStylesheet,
-            int insertOffset, int baseIndent, String prefix, String postfix) {
+            int insertOffset, int baseIndent, @NullAllowed String prefix, String postfix) {
         List<InlinedStyleInfo> inlinedStyles = context.getInlinedStyles();
         CloneableEditorSupport currentFileEditor = GsfUtilities.findCloneableEditorSupport(context.getFile());
         List<Difference> diffs = new LinkedList<>();

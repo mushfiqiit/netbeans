@@ -24,6 +24,8 @@ import java.awt.EventQueue;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.DefaultListCellRenderer;
 import javax.swing.JList;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.NbBundle;
 import org.openide.util.RequestProcessor;
 
@@ -101,6 +103,7 @@ public class EditPanel extends javax.swing.JPanel {
      * 
      * @return installed version of the dependency.
      */
+    @CheckForNull
     String getInstalledVersion() {
         Library.Version selectedVersion = (Library.Version)installVersionCombo.getSelectedItem();
         return (selectedVersion == null) ? null : selectedVersion.getName();
@@ -114,6 +117,7 @@ public class EditPanel extends javax.swing.JPanel {
      * @return version with the specified name or {@code null} when there
      * is no such version.
      */
+    @CheckForNull
     private Library.Version findVersion(String versionName) {
         for (Library.Version version : libraryDetails.getVersions()) {
             if (versionName.equals(version.getName())) {
@@ -138,7 +142,7 @@ public class EditPanel extends javax.swing.JPanel {
     }
 
     /** The last selected version. */
-    private Library.Version lastSelectedVersion;
+    @NullAllowed private Library.Version lastSelectedVersion;
 
     /**
      * Updates the version combo-box. It sets its model (to match the versions
@@ -147,7 +151,7 @@ public class EditPanel extends javax.swing.JPanel {
      * 
      * @param installedVersion version to select in version combo-box.
      */
-    private void updateInstalledCombo(Library.Version installedVersion) {
+    private void updateInstalledCombo(@NullAllowed Library.Version installedVersion) {
         DefaultComboBoxModel<Library.Version> model = new DefaultComboBoxModel<>();
         Library.Version[] versions = libraryDetails.getVersions();
         if (versions == null) {

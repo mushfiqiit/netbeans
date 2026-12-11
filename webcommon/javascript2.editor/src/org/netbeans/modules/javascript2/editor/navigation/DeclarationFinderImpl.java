@@ -25,6 +25,8 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Language;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenSequence;
@@ -315,6 +317,7 @@ public class DeclarationFinderImpl implements DeclarationFinder {
         return items;
     }
 
+    @CheckForNull
     private DeclarationLocation processIndexResult(List<IndexResult> indexResults) {
         if (!indexResults.isEmpty()) {
             IndexResult iResult = indexResults.get(0);
@@ -398,7 +401,7 @@ public class DeclarationFinderImpl implements DeclarationFinder {
         private final int offset;
         private final DeclarationLocation location;
         private final IndexedElement element;
-        private String stringLocation;
+        @NullAllowed private String stringLocation;
 
         public AlternativeLocationImpl(IndexResult iResult) {
             this.iResult = iResult;

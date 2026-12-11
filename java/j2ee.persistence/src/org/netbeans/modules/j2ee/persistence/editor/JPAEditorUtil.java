@@ -34,6 +34,8 @@ import javax.lang.model.element.VariableElement;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.SimpleElementVisitor6;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.db.explorer.ConnectionManager;
 import org.netbeans.api.db.explorer.DatabaseConnection;
 import org.netbeans.api.java.project.JavaProjectConstants;
@@ -68,6 +70,7 @@ public class JPAEditorUtil {
     public static final String JDBCUSERKEY="user";//NOI18N
     public static final String JDBCDRIVERKEY="driver";//NOI18N
 
+    @CheckForNull
     public static JavaSource getJavaSource(Document doc) {
         FileObject fileObject = NbEditorUtilities.getFileObject(doc);
         if (fileObject == null) {
@@ -88,7 +91,8 @@ public class JPAEditorUtil {
         return null;
     }
 
-    public static Node getClassNode(Node tag) {
+    @CheckForNull
+    public static Node getClassNode(@NullAllowed Node tag) {
         if (tag == null) {
             return null;
         }
@@ -123,7 +127,8 @@ public class JPAEditorUtil {
         }
     }
 
-    public static String getClassName(Node tag) {
+    @CheckForNull
+    public static String getClassName(@NullAllowed Node tag) {
         Node classNode = getClassNode(tag);
         if (classNode != null) {
             NamedNodeMap attribs = classNode.getAttributes();
@@ -135,6 +140,7 @@ public class JPAEditorUtil {
         return null;
     }
 
+    @CheckForNull
     public static String getTableName(Node tag) {
         Node classNode = getClassNode(tag);
         if (classNode != null) {
@@ -147,6 +153,7 @@ public class JPAEditorUtil {
         return null;
     }
 
+    @CheckForNull
     public static String getPersistencePropertyName(Node tag) {
         if (!tag.getNodeName().equalsIgnoreCase("property")) {
             return null;
@@ -160,6 +167,7 @@ public class JPAEditorUtil {
         return null;
     }
 
+    @CheckForNull
     public static TypeElement findClassElementByBinaryName(final String binaryName, CompilationController cc) {
         if (!binaryName.contains("$")) { // NOI18N
             // fast search based on fqn
@@ -183,6 +191,7 @@ public class JPAEditorUtil {
 
     private static class BinaryNameTypeScanner extends SimpleElementVisitor6<TypeElement, String> {
 
+        @CheckForNull
         @Override
         public TypeElement visitPackage(PackageElement packElem, String binaryName) {
             for (Element e : packElem.getEnclosedElements()) {
@@ -219,6 +228,7 @@ public class JPAEditorUtil {
         }
     }
     
+    @CheckForNull
     public static VariableElement findFieldElementOnType(ElementUtilities eu, TypeMirror type, String fieldName) {
         FieldAcceptor fieldAcceptor = new FieldAcceptor(fieldName);
         Iterable<? extends Element> matchingProp = eu.getMembers(type, fieldAcceptor);
@@ -255,6 +265,7 @@ public class JPAEditorUtil {
             return false;
         }
     }
+    @CheckForNull
     public static DatabaseConnection findDatabaseConnection(PersistenceUnit pu, Project project) {
 
         // try to find a connection specified using the PU properties
@@ -293,6 +304,7 @@ public class JPAEditorUtil {
         }
         return null;
     }
+    @CheckForNull
     public static HashMap<String,String> findDatabaseConnectionProperties(PersistenceUnit pu, Project project) {
 
         // try to find a connection specified using the PU properties

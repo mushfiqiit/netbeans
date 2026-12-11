@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.project.libraries;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.project.libraries.WritableLibraryProvider;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
@@ -74,10 +76,10 @@ implements WritableLibraryProvider<LibraryImplementation>, ChangeListener {
 
     // persistent storage, it may be null for before first library is store into storage
     private FileObject storage = null;
-    private Libs libs;
+    @NullAllowed private Libs libs;
     // Library declaraion public ID
     // i18n bundle
-    private ResourceBundle bundle;
+    @NullAllowed private ResourceBundle bundle;
     private PropertyChangeSupport support;
     //Flag if the storage is initialized
     //The storage needs to be lazy initialized, it is in lookup
@@ -85,7 +87,7 @@ implements WritableLibraryProvider<LibraryImplementation>, ChangeListener {
     private boolean initialized;
     //@GuardedBy("this")
     private boolean inchange;
-    private Properties timeStamps;
+    @NullAllowed private Properties timeStamps;
     private final LibraryTypeRegistry ltRegistry;
 
 
@@ -233,10 +235,12 @@ implements WritableLibraryProvider<LibraryImplementation>, ChangeListener {
         return res;
     }
 
+    @CheckForNull
     private static LibraryImplementation readLibrary (FileObject descriptorFile) throws SAXException, ParserConfigurationException, IOException{
         return readLibrary (descriptorFile, (LibraryImplementation) null);
     }
 
+    @CheckForNull
     private static LibraryImplementation readLibrary (FileObject descriptorFile, LibraryImplementation impl) throws SAXException, ParserConfigurationException, IOException {
         final LibraryDeclarationHandlerImpl handler = new LibraryDeclarationHandlerImpl();
         final LibraryDeclarationConvertorImpl convertor = new LibraryDeclarationConvertorImpl();
@@ -601,6 +605,7 @@ implements WritableLibraryProvider<LibraryImplementation>, ChangeListener {
             return librariesByName.values().toArray(new LibraryImplementation[librariesByName.size()]);
         }
 
+        @CheckForNull
         synchronized String findPath(final LibraryImplementation library) {
             for (Map.Entry<String, LibraryImplementation> entry : librariesByPath.entrySet()) {
                 String key = entry.getKey();
@@ -620,6 +625,7 @@ implements WritableLibraryProvider<LibraryImplementation>, ChangeListener {
             this.librariesByPath.put(path, impl);
         }
 
+        @CheckForNull
         synchronized LibraryImplementation remove(final String path) {
             assert path != null;
             final LibraryImplementation impl = librariesByPath.remove(path);
@@ -629,6 +635,7 @@ implements WritableLibraryProvider<LibraryImplementation>, ChangeListener {
             return impl;
         }
 
+        @CheckForNull
         synchronized LibraryImplementation get(final String path) {
             assert path != null;
             return librariesByPath.get(path);

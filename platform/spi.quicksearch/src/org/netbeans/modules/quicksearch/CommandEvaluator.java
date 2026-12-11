@@ -27,6 +27,8 @@ import java.util.List;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.quicksearch.ProviderModel.Category;
 import org.netbeans.spi.quicksearch.SearchProvider;
 import org.netbeans.spi.quicksearch.SearchRequest;
@@ -61,7 +63,7 @@ public class CommandEvaluator {
     /**
      * Temporarily narrow evaluation to specified category.
      */
-    private static Category temporaryCat = null;
+    @NullAllowed private static Category temporaryCat = null;
     
     /**
      * Runs evaluation.
@@ -164,6 +166,7 @@ public class CommandEvaluator {
         return temporaryCat != null;
     }
 
+    @CheckForNull
     public static Category getTemporaryCat() {
         return temporaryCat;
     }

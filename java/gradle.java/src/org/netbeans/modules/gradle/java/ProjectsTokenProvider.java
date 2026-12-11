@@ -25,6 +25,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.gradle.api.NbGradleProject;
 import org.netbeans.modules.gradle.spi.actions.ReplaceTokenProvider;
@@ -62,6 +63,7 @@ public class ProjectsTokenProvider implements ReplaceTokenProvider {
         return getProjectsWithTaskReplacement(taskName, context);
     }
 
+    @CheckForNull
     private String getTaskForAction(String action) {
         return switch (action) {
             case ActionProvider.COMMAND_TEST_PARALLEL -> "test"; //NOI18N

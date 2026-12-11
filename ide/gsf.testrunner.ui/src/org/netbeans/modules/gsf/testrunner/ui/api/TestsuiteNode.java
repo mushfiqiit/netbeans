@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.MissingResourceException;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gsf.testrunner.api.OutputLine;
 import org.netbeans.modules.gsf.testrunner.api.Report;
 import org.netbeans.modules.gsf.testrunner.api.Status;
@@ -73,10 +74,10 @@ public class TestsuiteNode extends AbstractNode {
     static final int MAX_MSG_LINE_LENGTH = Integer.getInteger("testrunner.max.msg.line.length", 250);
 
     protected String suiteName;
-    protected TestSuite suite;
+    @NullAllowed protected TestSuite suite;
     protected Report report;
     protected int filterMask = 0;
-    private TestsuiteNodeChildren children;
+    @NullAllowed private TestsuiteNodeChildren children;
 
     /**
      *
@@ -102,7 +103,7 @@ public class TestsuiteNode extends AbstractNode {
      *                    in the case of anonymous suite
      * @see  ResultDisplayHandler#ANONYMOUS_SUITE
      */
-    protected TestsuiteNode(final Report report,
+    protected TestsuiteNode(@NullAllowed final Report report,
                           final String suiteName,
                           final boolean filtered, Lookup lookup) {
         super(Children.LEAF, lookup);
@@ -324,7 +325,7 @@ public class TestsuiteNode extends AbstractNode {
      *
      * @param suite the {@link TestSuite} to associate with this node
      */
-    public void setSuite(TestSuite suite){
+    public void setSuite(@NullAllowed TestSuite suite){
         this.suite = suite;
     }
 

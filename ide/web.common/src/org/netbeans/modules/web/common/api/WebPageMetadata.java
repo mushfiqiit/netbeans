@@ -22,6 +22,7 @@ package org.netbeans.modules.web.common.api;
 import java.util.Collection;
 import java.util.Map;
 import java.util.TreeMap;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.parsing.spi.Parser;
 import org.netbeans.modules.web.common.spi.WebPageMetadataProvider;
 import org.openide.filesystems.FileObject;
@@ -47,6 +48,7 @@ public final class WebPageMetadata {
      * @param lookup lookup context objects here
      * @return may return null if there is not a single provider passing metadata for the page
      */
+    @CheckForNull
     public static WebPageMetadata getMetadata(Lookup lookup) {
         Map<String, Object> mergedMap = null;
         Collection<? extends WebPageMetadataProvider> providers = Lookup.getDefault().lookupAll(WebPageMetadataProvider.class);
@@ -103,6 +105,7 @@ public final class WebPageMetadata {
         }
     }
 
+    @CheckForNull
     static WebPageMetadata getMetadata(Parser.Result parsed) {
         InstanceContent ic = new InstanceContent();
         ic.add(parsed);
@@ -124,6 +127,7 @@ public final class WebPageMetadata {
         return metamap.keySet();
     }
 
+    @CheckForNull
     public Object value(String key) {
         return metamap.get(key);
     }

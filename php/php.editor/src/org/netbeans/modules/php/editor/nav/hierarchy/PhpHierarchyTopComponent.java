@@ -30,6 +30,7 @@ import javax.swing.JComponent;
 import javax.swing.JTextArea;
 import javax.swing.SwingUtilities;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.api.indexing.IndexingManager;
 import org.netbeans.modules.php.api.util.FileUtils;
 import org.netbeans.modules.php.editor.model.Model;
@@ -53,12 +54,12 @@ import org.openide.windows.WindowManager;
 @org.netbeans.api.annotations.common.SuppressWarnings({"SE_NO_SUITABLE_CONSTRUCTOR_FOR_EXTERNALIZATION"})
 final class PhpHierarchyTopComponent extends TopComponent implements PropertyChangeListener {
 
-    private static PhpHierarchyTopComponent instance;
+    @NullAllowed private static PhpHierarchyTopComponent instance;
     /* path to the icon used by the component and its open action */
     static final String ICON_PATH = "org/netbeans/modules/php/editor/resources/subtypehierarchy.gif"; // NOI18N
     private static final String PREFERRED_ID = "PhpHierarchyTopComponent"; // NOI18N
-    private JComponent last = null;
-    private RequestProcessor requestProcessor;
+    @NullAllowed private JComponent last = null;
+    @NullAllowed private RequestProcessor requestProcessor;
     private Task task;
 
     private PhpHierarchyTopComponent() {

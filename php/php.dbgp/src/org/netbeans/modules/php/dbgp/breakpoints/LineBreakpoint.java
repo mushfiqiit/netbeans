@@ -29,6 +29,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.StyledDocument;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.editor.document.LineDocumentUtils;
@@ -83,7 +84,7 @@ public class LineBreakpoint extends AbstractBreakpoint {
     private final String myFileUrl;
     private final Future<Boolean> isValidFuture;
     // @GuardedBy("this")
-    private String condition;
+    @NullAllowed private String condition;
 
     public LineBreakpoint(Line line) {
         myLine = line;
@@ -174,11 +175,12 @@ public class LineBreakpoint extends AbstractBreakpoint {
         return myFileUrl;
     }
 
+    @CheckForNull
     public final synchronized String getCondition() {
         return condition;
     }
 
-    public final synchronized void setCondition(String condition) {
+    public final synchronized void setCondition(@NullAllowed String condition) {
         String oldCondition = this.condition;
         if ((condition != null && condition.equals(oldCondition))
                 || (condition == null && oldCondition == null)) {
@@ -239,6 +241,7 @@ public class LineBreakpoint extends AbstractBreakpoint {
             return Bundle.LineBreakpoint_type();
         }
 
+        @CheckForNull
         @Override
         public FileObject[] getFiles() {
             FileObject file = getFile();
@@ -248,6 +251,7 @@ public class LineBreakpoint extends AbstractBreakpoint {
             return null;
         }
 
+        @CheckForNull
         @Override
         public Project[] getProjects() {
             FileObject file = getFile();
@@ -260,6 +264,7 @@ public class LineBreakpoint extends AbstractBreakpoint {
             return null;
         }
 
+        @CheckForNull
         @Override
         public DebuggerEngine[] getEngines() {
             // ???
@@ -305,7 +310,7 @@ public class LineBreakpoint extends AbstractBreakpoint {
         }
 
         @Override
-        public void scan(ASTNode node) {
+        public void scan(@NullAllowed ASTNode node) {
             if (CancelSupport.getDefault().isCancelled()) {
                 return;
             }

@@ -23,6 +23,7 @@ import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeEvent;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
 * Similair functionality as PropertyChangeSupport but holds only
@@ -70,8 +71,8 @@ public class WeakPropertyChangeSupport {
         }
     }
 
-    public void firePropertyChange(Object source, String propertyName,
-                                   Object oldValue, Object newValue) {
+    public void firePropertyChange(Object source, @NullAllowed String propertyName,
+                                   @NullAllowed Object oldValue, Object newValue) {
         if (oldValue != null && newValue != null && oldValue.equals(newValue)) {
             return;
         }
@@ -106,7 +107,7 @@ public class WeakPropertyChangeSupport {
         }
     }
 
-    private void addLImpl(String sn, PropertyChangeListener l) {
+    private void addLImpl(@NullAllowed String sn, PropertyChangeListener l) {
         listeners.add(new WeakReference(l));
         interestNames.add(sn);
     }

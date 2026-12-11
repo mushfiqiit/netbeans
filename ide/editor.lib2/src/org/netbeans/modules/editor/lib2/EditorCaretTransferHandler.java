@@ -41,6 +41,8 @@ import javax.swing.text.Caret;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.caret.CaretInfo;
 import org.netbeans.api.editor.caret.EditorCaret;
 import org.netbeans.lib.editor.util.swing.DocumentUtilities;
@@ -105,6 +107,7 @@ public class EditorCaretTransferHandler extends TransferHandler {
         return delegate.canImport(comp, transferFlavors);
     }
 
+    @CheckForNull
     @Override
     protected Transferable createTransferable(JComponent c) {
         try {
@@ -460,7 +463,7 @@ public class EditorCaretTransferHandler extends TransferHandler {
 
         private final RectangularSelectionData rectangularSelectionData;
 
-        private DataFlavor[] transferDataFlavorsCache;
+        @NullAllowed private DataFlavor[] transferDataFlavorsCache;
 
         public RectangularTransferable(Transferable delegate, RectangularSelectionData rectangularSelectionData) {
             this.delegate = delegate;
@@ -499,7 +502,7 @@ public class EditorCaretTransferHandler extends TransferHandler {
 
         private final MultiCaretData multiCaretData;
 
-        private DataFlavor[] transferDataFlavorsCache;
+        @NullAllowed private DataFlavor[] transferDataFlavorsCache;
 
         public MultiCaretTransferable(Transferable delegate, MultiCaretData multiCaretData) {
             this.delegate = delegate;

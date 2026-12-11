@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.java.project;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.spi.java.queries.AccessibilityQueryImplementation;
@@ -34,6 +35,7 @@ public class ProjectAccessibilityQuery implements AccessibilityQueryImplementati
     /** Default constructor for lookup. */
     public ProjectAccessibilityQuery() {}
 
+    @CheckForNull
     public Boolean isPubliclyAccessible(FileObject pkg) {
         Project project = FileOwnerQuery.getOwner(pkg);
         if (project != null) {

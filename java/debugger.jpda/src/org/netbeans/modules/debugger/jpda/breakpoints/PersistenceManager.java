@@ -27,6 +27,8 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.Iterator;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerManager;
@@ -56,8 +58,8 @@ public class PersistenceManager implements LazyDebuggerManagerListener {
 
     private static Reference<PersistenceManager> instanceRef = new WeakReference<PersistenceManager>(null);
 
-    private Breakpoint[] breakpoints;
-    private RequestProcessor.Task saveTask;
+    @NullAllowed private Breakpoint[] breakpoints;
+    @NullAllowed private RequestProcessor.Task saveTask;
 
     public PersistenceManager() {
         instanceRef = new WeakReference<PersistenceManager>(this);
@@ -210,6 +212,7 @@ public class PersistenceManager implements LazyDebuggerManagerListener {
         }
     }
     
+    @CheckForNull
     static BreakpointsReader findBreakpointsReader() {
         BreakpointsReader breakpointsReader = null;
         Iterator i = DebuggerManager.getDebuggerManager().lookup (null, Reader.class).iterator ();

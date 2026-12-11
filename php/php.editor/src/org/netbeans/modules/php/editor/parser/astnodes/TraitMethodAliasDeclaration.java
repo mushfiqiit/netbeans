@@ -18,6 +18,10 @@
  */
 package org.netbeans.modules.php.editor.parser.astnodes;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 
 /**
  *
@@ -26,8 +30,8 @@ package org.netbeans.modules.php.editor.parser.astnodes;
 public class TraitMethodAliasDeclaration extends Statement {
     private final Identifier oldMethodName;
     private final Identifier newMethodName;
-    private final Expression traitName;
-    private final Modifier modifier;
+    @NullAllowed private final Expression traitName;
+    @NullAllowed private final Modifier modifier;
 
     public enum Modifier {
         PUBLIC,
@@ -35,7 +39,7 @@ public class TraitMethodAliasDeclaration extends Statement {
         PRIVATE
     }
 
-    public TraitMethodAliasDeclaration(final int start, final int end, final Identifier oldMethodName, final Identifier newMethodName, final Expression traitName, final Modifier modifier) {
+    public TraitMethodAliasDeclaration(final int start, final int end, final Identifier oldMethodName, final Identifier newMethodName, @NullAllowed final Expression traitName, @NullAllowed final Modifier modifier) {
         super(start, end);
         this.oldMethodName = oldMethodName;
         this.newMethodName = newMethodName;
@@ -47,10 +51,12 @@ public class TraitMethodAliasDeclaration extends Statement {
         return newMethodName;
     }
 
+    @CheckForNull
     public Modifier getModifier() {
         return modifier;
     }
 
+    @CheckForNull
     public Expression getTraitName() {
         return traitName;
     }

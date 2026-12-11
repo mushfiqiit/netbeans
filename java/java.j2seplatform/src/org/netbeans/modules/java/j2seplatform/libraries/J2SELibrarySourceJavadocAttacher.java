@@ -25,6 +25,7 @@ import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.*;
 import java.util.concurrent.Callable;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.queries.SourceJavadocAttacher.AttachmentListener;
@@ -137,6 +138,7 @@ public class J2SELibrarySourceJavadocAttacher implements SourceJavadocAttacherIm
         return true;
     }
 
+    @CheckForNull
     private Pair<LibraryManager,Library> findOwner(final URL root) {
         for (LibraryManager lm : LibraryManager.getOpenManagers()) {
             for (Library l : lm.getLibraries()) {
@@ -170,7 +172,7 @@ public class J2SELibrarySourceJavadocAttacher implements SourceJavadocAttacherIm
 
         private final String volume;
         private final String libName;
-        private final File baseFolder;
+        @NullAllowed private final File baseFolder;
 
         private SelectFolder(
                 @NonNull final String volume,
@@ -181,6 +183,7 @@ public class J2SELibrarySourceJavadocAttacher implements SourceJavadocAttacherIm
             this.baseFolder = baseFolder;
         }
 
+        @CheckForNull
         @Override
         public List<? extends String> call() throws Exception {
             final String[] paths = J2SEVolumeCustomizer.select(
@@ -196,7 +199,7 @@ public class J2SELibrarySourceJavadocAttacher implements SourceJavadocAttacherIm
     private static class Convertor implements SourceJavadocAttacherUtil.Function<String, Collection<? extends URI>> {
 
         private final String volume;
-        private final File baseFolder;
+        @NullAllowed private final File baseFolder;
 
         private Convertor(
                 @NonNull final String volume,

@@ -23,6 +23,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.ListIterator;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -205,7 +207,7 @@ public class RegexConstructs {
 
     public static class GreedyBound extends RegEx {
 
-        private final RegEx internal;
+        @NullAllowed private final RegEx internal;
         private int min;
         private boolean maxPresent;
         private int max;
@@ -218,7 +220,7 @@ public class RegexConstructs {
             this.maxPresent = maxPresent;
         }
 
-        public GreedyBound(RegEx base) {
+        public GreedyBound(@NullAllowed RegEx base) {
             this.internal = base;
         }
 
@@ -238,6 +240,7 @@ public class RegexConstructs {
             this.max = max;
         }
 
+        @CheckForNull
         public RegEx getInternal() {
             return internal;
         }
@@ -301,12 +304,13 @@ public class RegexConstructs {
 
     public static class OneOrMore extends RegEx {
 
-        private RegEx internal;
+        @NullAllowed private RegEx internal;
 
-        public OneOrMore(RegEx base) {
+        public OneOrMore(@NullAllowed RegEx base) {
             this.internal = base;
         }
 
+        @CheckForNull
         public RegEx getInternal() {
             return internal;
         }
@@ -314,12 +318,13 @@ public class RegexConstructs {
 
     public static class Optional extends RegEx {
 
-        private RegEx internal;
+        @NullAllowed private RegEx internal;
 
-        public Optional(RegEx base) {
+        public Optional(@NullAllowed RegEx base) {
             this.internal = base;
         }
 
+        @CheckForNull
         public RegEx getInternal() {
             return internal;
         }
@@ -376,12 +381,13 @@ public class RegexConstructs {
 
     public static class Repetition extends RegEx {
 
-        private RegEx internal;
+        @NullAllowed private RegEx internal;
 
-        public Repetition(RegEx internal) {
+        public Repetition(@NullAllowed RegEx internal) {
             this.internal = internal;
         }
 
+        @CheckForNull
         public RegEx getInternal() {
             return internal;
         }
@@ -391,9 +397,9 @@ public class RegexConstructs {
     public static class Sequence extends RegEx {
 
         public final RegEx firstSeq;
-        public final RegEx secondSeq;
+        @NullAllowed public final RegEx secondSeq;
 
-        public Sequence(RegEx first, RegEx second) {
+        public Sequence(RegEx first, @NullAllowed RegEx second) {
             this.firstSeq = first;
             this.secondSeq = second;
         }

@@ -36,6 +36,7 @@ import com.sun.source.tree.UnaryTree;
 import com.sun.source.tree.VariableTree;
 import com.sun.source.util.SourcePositions;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreeScanner;
 import com.sun.tools.javac.tree.JCTree;
 import java.util.Collections;
@@ -82,7 +83,7 @@ class AssignComments extends ErrorAwareTreeScanner<Void, Void> {
     private final SourcePositions positions;
     private int tokenIndexAlreadyAdded = -1;
     private boolean mapComments;
-    private Tree parent = null;
+    @NullAllowed private Tree parent = null;
 
     public AssignComments(final CompilationInfo info,
             final Tree commentMapTarget,
@@ -653,7 +654,7 @@ class AssignComments extends ErrorAwareTreeScanner<Void, Void> {
         return seq.offset() + (tokenIndexAlreadyAdded >= seq.index() ? seq.token().length() : 0);
     }
 
-    private void attachComments(Iterable<? extends Token<JavaTokenId>> foundComments, Tree tree, CommentSet.RelativePosition positioning) {
+    private void attachComments(@NullAllowed Iterable<? extends Token<JavaTokenId>> foundComments, Tree tree, CommentSet.RelativePosition positioning) {
         if (foundComments == null || !foundComments.iterator().hasNext() || !mapComments) return;
         CommentSetImpl set = (CommentSetImpl) createCommentSet(tree);
         if (set.areCommentsMapped()) return ;

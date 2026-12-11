@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.j2ee.persistence.editor.completion;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.db.explorer.ConnectionManager;
 import org.netbeans.api.db.explorer.DatabaseConnection;
 import org.netbeans.api.editor.completion.Completion;
@@ -165,6 +167,7 @@ public abstract class JPACompletionItem implements CompletionItem {
         return -1;
     }
 
+    @CheckForNull
     public Component getPaintComponent(javax.swing.JList list, boolean isSelected, boolean cellHasFocus) {
         Component ret = getPaintComponent(isSelected);
         if (ret == null) {
@@ -207,7 +210,7 @@ public abstract class JPACompletionItem implements CompletionItem {
     }
     // CompletionItem implementation
     public static final String COMPLETION_SUBSTITUTE_TEXT = "completion-substitute-text"; //NOI18N
-    static String toAdd;
+    @NullAllowed static String toAdd;
 
     @Override
     public void processKeyEvent(KeyEvent evt) {
@@ -248,11 +251,13 @@ public abstract class JPACompletionItem implements CompletionItem {
         return getItemText();
     }
 
+    @CheckForNull
     @Override
     public CompletionTask createDocumentationTask() {
         return null;
     }
 
+    @CheckForNull
     @Override
     public CompletionTask createToolTipTask() {
         return null;
@@ -288,7 +293,7 @@ public abstract class JPACompletionItem implements CompletionItem {
 
         private String name;
         private boolean quote;
-        protected static CCPaintComponent.DBElementPaintComponent paintComponent = null;
+        @NullAllowed protected static CCPaintComponent.DBElementPaintComponent paintComponent = null;
 
         // XXX should have an elementTypeName param
         public DBElementItem(String name, boolean quote, int substituteOffset) {
@@ -340,7 +345,7 @@ public abstract class JPACompletionItem implements CompletionItem {
 
     public static final class PersistenceUnitElementItem extends DBElementItem {
 
-        protected static CCPaintComponent.PersistenceUnitElementPaintComponent paintComponent = null;
+        @NullAllowed protected static CCPaintComponent.PersistenceUnitElementPaintComponent paintComponent = null;
 
         public PersistenceUnitElementItem(String name, boolean quote, int substituteOffset) {
             super(name, quote, substituteOffset);
@@ -369,7 +374,7 @@ public abstract class JPACompletionItem implements CompletionItem {
     
     public static final class NamedQueryNameItem extends DBElementItem {
 
-        protected static CCPaintComponent.NamedQueryNameElementPaintComponent paintComponent = null;
+        @NullAllowed protected static CCPaintComponent.NamedQueryNameElementPaintComponent paintComponent = null;
         private String entity;
         private String query;
 
@@ -406,6 +411,7 @@ public abstract class JPACompletionItem implements CompletionItem {
             return paintComponent;
         }
         
+        @CheckForNull
         @Override
         public CompletionTask createDocumentationTask() {
             if(query != null){
@@ -483,7 +489,7 @@ public abstract class JPACompletionItem implements CompletionItem {
 
     public static final class EntityPropertyElementItem extends DBElementItem {
 
-        protected static CCPaintComponent.EntityPropertyElementPaintComponent paintComponent = null;
+        @NullAllowed protected static CCPaintComponent.EntityPropertyElementPaintComponent paintComponent = null;
 
         public EntityPropertyElementItem(String name, boolean quote, int substituteOffset) {
             super(name, quote, substituteOffset);
@@ -512,7 +518,7 @@ public abstract class JPACompletionItem implements CompletionItem {
 
     public static final class JPQLElementItem extends DBElementItem {
 
-        protected static CCPaintComponent.EntityPropertyElementPaintComponent paintComponent = null;
+        @NullAllowed protected static CCPaintComponent.EntityPropertyElementPaintComponent paintComponent = null;
         private final String initialvalue;
         private final ContentAssistProposals caProposal;
         private final int internalOffset;
@@ -655,7 +661,7 @@ public abstract class JPACompletionItem implements CompletionItem {
 
     public static final class TableElementItem extends DBElementItem {
 
-        protected static CCPaintComponent.TableElementPaintComponent paintComponent = null;
+        @NullAllowed protected static CCPaintComponent.TableElementPaintComponent paintComponent = null;
 
         public TableElementItem(String name, boolean quote, int substituteOffset) {
             super(name, quote, substituteOffset);
@@ -693,7 +699,7 @@ public abstract class JPACompletionItem implements CompletionItem {
         public static final String[] PARAMS = {ASC, DESC};
         private final int shift;
         
-        protected static CCPaintComponent.TableElementPaintComponent paintComponent = null;
+        @NullAllowed protected static CCPaintComponent.TableElementPaintComponent paintComponent = null;
 
         public IndexElementItem(String name, boolean quote, int substituteOffset, int shift) {
             super(name, quote, substituteOffset);
@@ -740,7 +746,7 @@ public abstract class JPACompletionItem implements CompletionItem {
     public static final class ColumnElementItem extends DBElementItem {
 
         private String tableName;
-        protected static CCPaintComponent.ColumnElementPaintComponent paintComponent = null;
+        @NullAllowed protected static CCPaintComponent.ColumnElementPaintComponent paintComponent = null;
 
         public ColumnElementItem(String columnName, String tableName, boolean quote, int substituteOffset) {
             super(columnName, quote, substituteOffset);
@@ -780,7 +786,7 @@ public abstract class JPACompletionItem implements CompletionItem {
 
     public static final class NoConnectionElementItem extends JPACompletionItem {
 
-        private static CCPaintComponent.NoConnectionItemPaintComponent paintComponent = null;
+        @NullAllowed private static CCPaintComponent.NoConnectionItemPaintComponent paintComponent = null;
         private DatabaseConnection dbconn;
 
         public NoConnectionElementItem(DatabaseConnection dbconn) {
@@ -818,7 +824,7 @@ public abstract class JPACompletionItem implements CompletionItem {
     }
     public static final class AddConnectionElementItem extends JPACompletionItem {
 
-        private static CCPaintComponent.AddConnectionItemPaintComponent paintComponent = null;
+        @NullAllowed private static CCPaintComponent.AddConnectionItemPaintComponent paintComponent = null;
 
         @Override
         public int getSortPriority() {
@@ -867,7 +873,7 @@ public abstract class JPACompletionItem implements CompletionItem {
             }
         }
 
-        protected void substituteText(JTextComponent c, int offset, int len, String toAdd) {
+        protected void substituteText(JTextComponent c, int offset, int len, @NullAllowed String toAdd) {
             BaseDocument doc = (BaseDocument) c.getDocument();
             CharSequence prefix = getInsertPrefix();
             String text = prefix.toString();
@@ -909,11 +915,13 @@ public abstract class JPACompletionItem implements CompletionItem {
                     getRightHtmlText(), g, defaultFont, defaultColor, width, height, selected);
         }
 
+        @CheckForNull
         @Override
         public CompletionTask createDocumentationTask() {
             return null;
         }
 
+        @CheckForNull
         @Override
         public CompletionTask createToolTipTask() {
             return null;

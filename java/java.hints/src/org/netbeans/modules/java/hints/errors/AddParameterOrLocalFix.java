@@ -31,6 +31,7 @@ import com.sun.source.tree.Tree;
 import com.sun.source.tree.Tree.Kind;
 import com.sun.source.tree.VariableTree;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import java.util.Arrays;
 import java.util.EnumSet;
@@ -250,12 +251,14 @@ public class AddParameterOrLocalFix extends JavaFix {
         }
         
         class FirstUsage extends ErrorAwareTreePathScanner<TreePath, Void> {
+            @CheckForNull
             public @Override TreePath visitIdentifier(IdentifierTree tree, Void v) {
                 if (tree.getName().contentEquals(el.getSimpleName()) && isError(wc, wc.getTrees().getElement(getCurrentPath()))) {
                     return findStatement(getCurrentPath());
                 }
                 return null;
             }
+            @CheckForNull
             public @Override TreePath visitBlock(BlockTree tree, Void v) {
                 TreePath result = null;
                 TreePath firstBranchStatementWithUsage = null;
@@ -400,6 +403,7 @@ public class AddParameterOrLocalFix extends JavaFix {
         wc.rewrite(tp.getParentPath().getParentPath().getLeaf(), vt);
     }
 
+    @CheckForNull
     private TreePath findStatement(TreePath tp) {
         TreePath statement = tp;
         
@@ -414,6 +418,7 @@ public class AddParameterOrLocalFix extends JavaFix {
         return null;
     }
     
+    @CheckForNull
     private TreePath findMethod(TreePath tp) {
         TreePath method = tp;
         
@@ -428,6 +433,7 @@ public class AddParameterOrLocalFix extends JavaFix {
         return null;
     }
 
+    @CheckForNull
     private TreePath findOutmostBlock(TreePath tp) {
         TreePath block = null;
 

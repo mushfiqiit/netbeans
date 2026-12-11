@@ -20,6 +20,7 @@ package org.netbeans.modules.web.browser.api;
 
 import java.beans.PropertyChangeListener;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.nodes.Node;
 
 /**
@@ -62,6 +63,7 @@ public abstract class Page {
      * 
      * @return document URL.
      */
+    @CheckForNull
     public abstract String getDocumentURL();
 
     /**
@@ -90,6 +92,7 @@ public abstract class Page {
      * 
      * @return document node.
      */
+    @CheckForNull
     public abstract Node getDocumentNode();
     
 }

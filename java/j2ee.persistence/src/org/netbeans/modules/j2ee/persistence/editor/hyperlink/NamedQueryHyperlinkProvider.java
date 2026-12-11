@@ -32,6 +32,8 @@ import javax.lang.model.element.AnnotationValue;
 import javax.lang.model.element.ExecutableElement;
 import javax.lang.model.element.TypeElement;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.lexer.JavaTokenId;
 import org.netbeans.api.java.source.CompilationController;
@@ -75,6 +77,7 @@ public class NamedQueryHyperlinkProvider implements HyperlinkProviderExt {
         return getHyperlinkSpan(doc, offset, type) != null;
     }
 
+    @CheckForNull
     @Override
     public int[] getHyperlinkSpan(Document doc, int offset, HyperlinkType type) {
         return getIdentifierSpan(doc, offset, null);
@@ -90,6 +93,7 @@ public class NamedQueryHyperlinkProvider implements HyperlinkProviderExt {
                 false);
     }
 
+    @CheckForNull
     @Override
     public String getTooltipText(Document doc, int offset, HyperlinkType type) {
         TokenHierarchy th = TokenHierarchy.get(doc);
@@ -230,6 +234,7 @@ public class NamedQueryHyperlinkProvider implements HyperlinkProviderExt {
      * @param nqName
      * @return 
      */
+    @CheckForNull
     private Object[] findEntity(FileObject javaFile, String nqName) {
         Project prj = FileOwnerQuery.getOwner(javaFile);
         if (prj == null) {
@@ -264,6 +269,7 @@ public class NamedQueryHyperlinkProvider implements HyperlinkProviderExt {
         return null;
     }
 
+    @CheckForNull
     private String findNq(FileObject javaFile, String nqName) {
         Project prj = FileOwnerQuery.getOwner(javaFile);
         if (prj == null) {
@@ -302,7 +308,8 @@ public class NamedQueryHyperlinkProvider implements HyperlinkProviderExt {
 
     private static final Set<JavaTokenId> USABLE_TOKEN_IDS = EnumSet.of(JavaTokenId.STRING_LITERAL);
 
-    public static int[] getIdentifierSpan(final Document doc, final int offset, Token<JavaTokenId>[] token) {
+    @CheckForNull
+    public static int[] getIdentifierSpan(final Document doc, final int offset, @NullAllowed Token<JavaTokenId>[] token) {
         FileObject fo = getFileObject(doc);
         if (fo == null) {
             //do nothing if FO is not attached to the document - the goto would not work anyway:

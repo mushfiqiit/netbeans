@@ -20,6 +20,7 @@
 package org.netbeans.spi.project.libraries;
 
 import java.beans.Customizer;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.util.Lookup;
 
 /**
@@ -92,6 +93,7 @@ public interface LibraryTypeProvider extends Lookup.Provider {
      * @return a customizer (must extend {@link javax.swing.JComponent}) or null if such
      *  customizer doesn't exist.
      */
+    @CheckForNull
     public Customizer getCustomizer (String volumeType);
     
 }

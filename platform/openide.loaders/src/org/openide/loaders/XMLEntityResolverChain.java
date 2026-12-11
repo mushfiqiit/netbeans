@@ -22,6 +22,7 @@ package org.openide.loaders;
 import java.io.*;
 import java.util.*;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.xml.sax.*;
 
 /**
@@ -69,6 +70,7 @@ final class XMLEntityResolverChain implements EntityResolver {
      *
      * @return removed resolver instance or null if not present
      */    
+    @CheckForNull
     public EntityResolver removeEntityResolver(EntityResolver resolver) {
         if (resolver == null) throw new IllegalArgumentException();
         synchronized (resolverChain) {
@@ -92,6 +94,7 @@ final class XMLEntityResolverChain implements EntityResolver {
      * @return An InputSource object describing the new input source, 
      *         or null to request that the parser open a regular URI connection to the system identifier.
      */
+    @CheckForNull
     public InputSource resolveEntity(String publicID, String systemID) throws SAXException, IOException {
         
         // user's resolver chain

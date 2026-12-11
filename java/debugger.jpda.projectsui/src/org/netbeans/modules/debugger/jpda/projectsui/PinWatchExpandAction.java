@@ -21,6 +21,7 @@ package org.netbeans.modules.debugger.jpda.projectsui;
 import java.lang.ref.Reference;
 import java.lang.ref.WeakReference;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.jpda.JPDADebugger;
 import org.netbeans.api.debugger.jpda.ObjectVariable;
 import org.netbeans.editor.ext.ToolTipSupport;
@@ -34,9 +35,9 @@ import org.netbeans.spi.debugger.ui.AbstractExpandToolTipAction;
 @DebuggerServiceRegistration(path = "netbeans-JPDASession/PinWatchHeadActions", types = Action.class)
 public class PinWatchExpandAction extends AbstractExpandToolTipAction {
 
-    private Reference<JPDADebugger> debuggerRef;
-    private String expression;
-    private Reference<ObjectVariable> varRef;
+    @NullAllowed private Reference<JPDADebugger> debuggerRef;
+    @NullAllowed private String expression;
+    @NullAllowed private Reference<ObjectVariable> varRef;
 
     public PinWatchExpandAction() {
     }

@@ -64,7 +64,7 @@ public final class KarmaServer implements PropertyChangeListener {
 
     private final int port;
     private final Project project;
-    private final Coverage coverage;
+    @NullAllowed private final Coverage coverage;
     private final ChangeSupport changeSupport = new ChangeSupport(this);
     private final ConfigFileChangeListener configFileChangeListener;
 
@@ -72,20 +72,20 @@ public final class KarmaServer implements PropertyChangeListener {
     volatile boolean starting = false;
 
     // @GuardedBy("this")
-    private Future<Integer> server;
+    @NullAllowed private Future<Integer> server;
     // @GuardedBy("this")
     private BrowserSupport browserSupport;
     // @GuardedBy("this")
-    private File netBeansKarmaCoverageDir = null;
+    @NullAllowed private File netBeansKarmaCoverageDir = null;
     // @GuardedBy("this")
-    private CoverageWatcher coverageWatcher = null;
-    private volatile File netBeansKarmaReporter = null;
-    private volatile File netBeansKarmaConfig = null;
+    @NullAllowed private CoverageWatcher coverageWatcher = null;
+    @NullAllowed private volatile File netBeansKarmaReporter = null;
+    @NullAllowed private volatile File netBeansKarmaConfig = null;
     private volatile URL debugUrl = null;
-    private volatile KarmaRunInfo karmaRunInfo = null;
+    @NullAllowed private volatile KarmaRunInfo karmaRunInfo = null;
 
     // @GuardedBy("this")
-    private String debugPageContent = null;
+    @NullAllowed private String debugPageContent = null;
 
 
     KarmaServer(int port, Project project) {
@@ -470,7 +470,7 @@ public final class KarmaServer implements PropertyChangeListener {
         private final Project project;
 
         // @GuardedBy("this")
-        private File projectConfigFile = null;
+        @NullAllowed private File projectConfigFile = null;
 
 
         public ConfigFileChangeListener(Project project) {

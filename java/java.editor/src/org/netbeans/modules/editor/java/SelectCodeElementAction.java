@@ -39,6 +39,7 @@ import javax.swing.event.CaretListener;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Caret;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.Task;
 import javax.swing.text.StyledDocument;
 import org.netbeans.api.java.source.Comment;
@@ -123,7 +124,7 @@ final class SelectCodeElementAction extends BaseAction {
         private final JTextComponent target;
         private final String name;
         //@GuardedBy("this")
-        private SelectionInfo[] selectionInfos;
+        @NullAllowed private SelectionInfo[] selectionInfos;
         //@GuardedBy("this")
         private int selIndex = -1;
         //Threading: Confinement within EDT

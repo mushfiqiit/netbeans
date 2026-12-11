@@ -20,6 +20,8 @@ package org.netbeans.modules.javafx2.editor.completion.beans;
 
 import javax.lang.model.element.PackageElement;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.modules.parsing.api.Source;
 
@@ -28,8 +30,9 @@ import org.netbeans.modules.parsing.api.Source;
  * @author sdedic
  */
 public final class SimpleBuilderResolver implements BuilderResolver {
+    @CheckForNull
     @Override
-    public String findBuilderClass(CompilationInfo cinfo, Source source, String beanClassName) {
+    public String findBuilderClass(CompilationInfo cinfo, @NullAllowed Source source, String beanClassName) {
         TypeElement classElement = cinfo.getElements().getTypeElement(beanClassName);
         if (classElement == null) {
             return null;

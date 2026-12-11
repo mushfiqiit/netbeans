@@ -42,6 +42,8 @@ import org.eclipse.aether.collection.CollectRequest;
 import org.eclipse.aether.collection.DependencyCollectionException;
 import org.eclipse.aether.graph.DependencyNode;
 import org.eclipse.aether.util.graph.transformer.ConflictResolver;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Builds the dependency tree of a project with Maven Resolver. The dependencies are collected with the
@@ -53,6 +55,7 @@ import org.eclipse.aether.util.graph.transformer.ConflictResolver;
 public class DependencyTreeFactory {
     private static final Logger LOG = Logger.getLogger(DependencyTreeFactory.class.getName());
     
+    @CheckForNull
     @Deprecated
     public static org.netbeans.modules.maven.embedder.tree.DependencyNode createDependencyTree(MavenProject project, MavenEmbedder embedder, String scope) {
         try {
@@ -115,13 +118,13 @@ public class DependencyTreeFactory {
      * @param rootArtifact the artifact of the project
      * @param filter filters the dependencies, may be {@code null}
      */
-    static org.netbeans.modules.maven.embedder.tree.DependencyNode createDependencyTree(DependencyNode root, Artifact rootArtifact, ArtifactFilter filter) {
+    static org.netbeans.modules.maven.embedder.tree.DependencyNode createDependencyTree(DependencyNode root, Artifact rootArtifact, @NullAllowed ArtifactFilter filter) {
         Set<DependencyNode> ancestors = Collections.newSetFromMap(new IdentityHashMap<>());
         return convert(root, rootArtifact, filter, ancestors, new ArrayList<>());
     }
 
     private static org.netbeans.modules.maven.embedder.tree.DependencyNode convert(DependencyNode node, Artifact artifact,
-            ArtifactFilter filter, Set<DependencyNode> ancestors, List<String> trail) {
+            @NullAllowed ArtifactFilter filter, Set<DependencyNode> ancestors, List<String> trail) {
         trail.add(artifact.getId());
         if (trail.size() > 1) { // do not modify the artifact of the project
             artifact.setDependencyTrail(new ArrayList<>(trail));
@@ -168,6 +171,7 @@ public class DependencyTreeFactory {
      *
      * @return the artifact filter
      */
+    @CheckForNull
     private static ArtifactFilter createResolvingArtifactFilter(Collection<String> scopes) {
         ArtifactFilter filter;
 

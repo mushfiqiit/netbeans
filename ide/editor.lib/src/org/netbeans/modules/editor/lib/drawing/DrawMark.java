@@ -21,6 +21,8 @@ package org.netbeans.modules.editor.lib.drawing;
 
 import java.lang.ref.WeakReference;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.EditorUI;
 import org.netbeans.editor.InvalidMarkException;
 import org.netbeans.editor.MarkFactory.ContextMark;
@@ -34,18 +36,18 @@ import org.netbeans.editor.MarkFactory.ContextMark;
     protected boolean activateLayer;
 
     /** Reference to draw layer this mark belogns to */
-    String layerName;
+    @NullAllowed String layerName;
 
     /** Reference to extended UI if this draw mark is info-specific or
     * null if it's document-wide.
     */
-    WeakReference editorUIRef;
+    @NullAllowed WeakReference editorUIRef;
 
-    public DrawMark(String layerName, EditorUI editorUI) {
+    public DrawMark(String layerName, @NullAllowed EditorUI editorUI) {
         this(layerName, editorUI, Position.Bias.Forward);
     }
 
-    public DrawMark(String layerName, EditorUI editorUI, Position.Bias bias) {
+    public DrawMark(@NullAllowed String layerName, @NullAllowed EditorUI editorUI, Position.Bias bias) {
         super(bias, false);
         this.layerName = layerName;
         setEditorUI(editorUI);
@@ -55,6 +57,7 @@ import org.netbeans.editor.MarkFactory.ContextMark;
         return (editorUIRef == null);
     }
 
+    @CheckForNull
     public EditorUI getEditorUI() {
         if (editorUIRef != null) {
             return (EditorUI)editorUIRef.get();
@@ -62,7 +65,7 @@ import org.netbeans.editor.MarkFactory.ContextMark;
         return null;
     }
 
-    public void setEditorUI(EditorUI editorUI) {
+    public void setEditorUI(@NullAllowed EditorUI editorUI) {
         this.editorUIRef = (editorUI != null) ? new WeakReference(editorUI) : null;
     }
 

@@ -46,6 +46,8 @@ import javax.swing.tree.DefaultTreeSelectionModel;
 import javax.swing.tree.MutableTreeNode;
 import javax.swing.tree.TreeCellRenderer;
 import javax.swing.tree.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.SourceUtils;
 import org.netbeans.modules.java.api.common.classpath.ClassPathSupport;
 import org.openide.awt.Mnemonics;
@@ -177,8 +179,8 @@ public final class PathsCustomizer extends javax.swing.JPanel {
     private static final class Renderer implements TreeCellRenderer {
 
         private final TreeCellRenderer delegate;
-        private Font normal = null;
-        private Font bold = null;
+        @NullAllowed private Font normal = null;
+        @NullAllowed private Font bold = null;
 
         public Renderer(TreeCellRenderer renderer) {
             this.delegate = renderer;
@@ -232,10 +234,10 @@ public final class PathsCustomizer extends javax.swing.JPanel {
 
         final DefaultTreeModel treeModel;
         final JList list;
-        final DefaultListModel otherListModel;
+        @NullAllowed final DefaultListModel otherListModel;
         final DefaultTreeSelectionModel otherTreeSelectionModel;
 
-        public SelectionListener(DefaultTreeModel treeModel, JList list, DefaultListModel otherListModel, DefaultTreeSelectionModel otherTreeModel) {
+        public SelectionListener(DefaultTreeModel treeModel, JList list, @NullAllowed DefaultListModel otherListModel, DefaultTreeSelectionModel otherTreeModel) {
             this.treeModel = treeModel;
             this.list = list;
             this.otherListModel = otherListModel;
@@ -322,6 +324,7 @@ public final class PathsCustomizer extends javax.swing.JPanel {
             return mpModel.getSize() + cpModel.getSize() + 1;
         }
         
+        @CheckForNull
         @Override
         public Object getElementAt(int index) {
             return index < mpModel.getSize()
@@ -398,6 +401,7 @@ public final class PathsCustomizer extends javax.swing.JPanel {
             return idx < 0 ? mpModel.lastIndexOf(elem, index) : idx + mpModel.getSize() + 1;
         }
 
+        @CheckForNull
         @Override
         public Object elementAt(int index) {
             return index < mpModel.getSize()
@@ -497,6 +501,7 @@ public final class PathsCustomizer extends javax.swing.JPanel {
             return arr;
         }
 
+        @CheckForNull
         @Override
         public Object get(int index) {
             return index < mpModel.getSize()
@@ -541,6 +546,7 @@ public final class PathsCustomizer extends javax.swing.JPanel {
             active = 0;
         }
 
+        @CheckForNull
         @Override
         public Object remove(int index) {
             active = 0;

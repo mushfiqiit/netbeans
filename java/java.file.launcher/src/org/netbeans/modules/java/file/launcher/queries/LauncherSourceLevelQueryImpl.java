@@ -22,6 +22,8 @@ import java.util.List;
 import java.util.Objects;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.platform.JavaPlatformManager;
 import org.netbeans.modules.java.file.launcher.SingleSourceFileUtil;
 import org.netbeans.modules.java.file.launcher.SingleSourceFileUtil.ParsedFileOptions;
@@ -37,6 +39,7 @@ import org.openide.util.lookup.ServiceProvider;
 @ServiceProvider(service=SourceLevelQueryImplementation2.class, position=9_999)
 public class LauncherSourceLevelQueryImpl implements SourceLevelQueryImplementation2 {
 
+    @CheckForNull
     @Override
     public Result getSourceLevel(FileObject javaFile) {
         ParsedFileOptions delegate = SingleSourceFileUtil.getOptionsFor(javaFile);
@@ -55,7 +58,7 @@ public class LauncherSourceLevelQueryImpl implements SourceLevelQueryImplementat
 
         private final ChangeSupport cs = new ChangeSupport(this);
         private final ParsedFileOptions delegate;
-        private String sourceLevel;
+        @NullAllowed private String sourceLevel;
 
         public ResultImpl(ParsedFileOptions delegate) {
             this.delegate = delegate;
@@ -93,6 +96,7 @@ public class LauncherSourceLevelQueryImpl implements SourceLevelQueryImplementat
             updateDelegate();
         }
 
+        @CheckForNull
         @Override
         public synchronized String getSourceLevel() {
             return sourceLevel;

@@ -33,6 +33,7 @@ import com.sun.source.tree.TypeParameterTree;
 import com.sun.source.tree.VariableTree;
 import com.sun.source.util.SourcePositions;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -99,6 +100,7 @@ public class ConvertAnonymousToInner extends AbstractHint {
         return EnumSet.of(Kind.NEW_CLASS);
     }
 
+    @CheckForNull
     static Fix computeFix(CompilationInfo info, int selStart, int selEnd, boolean onlyHeader) {
         TreePath tp = findNCT(info, info.getTreeUtilities().pathFor((selStart + selEnd + 1) / 2), selStart, selEnd, onlyHeader);
 
@@ -113,6 +115,7 @@ public class ConvertAnonymousToInner extends AbstractHint {
         return new FixImpl(TreePathHandle.create(tp, info), info.getJavaSource(), info.getFileObject());
     }
 
+    @CheckForNull
     private static TreePath findNCT(CompilationInfo info, TreePath tp, int selStart, int selEnd, boolean onlyHeader) {
         while (tp != null) {
             if (tp.getLeaf().getKind() != Kind.NEW_CLASS) {
@@ -152,6 +155,7 @@ public class ConvertAnonymousToInner extends AbstractHint {
         return tp;
     }
     
+    @CheckForNull
     public List<ErrorDescription> run(CompilationInfo compilationInfo, TreePath treePath) {
         int pos = CaretAwareJavaSourceTaskFactory.getLastPosition(compilationInfo.getFileObject());
         int[] selection = SelectionAwareJavaSourceTaskFactory.getLastSelection(compilationInfo.getFileObject());
@@ -197,6 +201,7 @@ public class ConvertAnonymousToInner extends AbstractHint {
             return NbBundle.getMessage(ConvertAnonymousToInner.class, "FIX_ConvertAnonymousToInner");
         }
 
+        @CheckForNull
         public ChangeInfo implement() throws IOException {
             ModificationResult mr = js.runModificationTask(this);
             
@@ -550,12 +555,14 @@ public class ConvertAnonymousToInner extends AbstractHint {
 
             private boolean stop;
 
+            @CheckForNull
             @Override
             public TreePath scan(Tree tree, Void p) {
                 if (stop) return null;
                 return super.scan(tree, p);
             }
             
+            @CheckForNull
             @Override
             public TreePath visitMethodInvocation(MethodInvocationTree tree, Void v) {
                 if (false && info.getTreeUtilities().isSynthetic(getCurrentPath())) {

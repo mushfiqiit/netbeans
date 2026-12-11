@@ -23,6 +23,7 @@ import java.util.Map;
 import java.util.Set;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.modules.parsing.api.Snapshot;
 import org.netbeans.modules.parsing.api.Source;
@@ -107,7 +108,7 @@ public abstract class SourceAccessor {
      * @param snapshot
      * @return true if the snapshot is up to date and was refreshed
      */
-    public abstract boolean invalidate (Source source, long id, Snapshot snapshot);
+    public abstract boolean invalidate (Source source, long id, @NullAllowed Snapshot snapshot);
 
     public abstract SourceModificationEvent getSourceModificationEvent (Source source);
 
@@ -122,13 +123,15 @@ public abstract class SourceAccessor {
 
     public abstract void mimeTypeMayChanged(@NonNull Source source);
     
-    public abstract SchedulerEvent getSchedulerEvent (Source source, Class<? extends Scheduler> schedulerType);
+    @CheckForNull
+    public abstract SchedulerEvent getSchedulerEvent (Source source, @NullAllowed Class<? extends Scheduler> schedulerType);
     
     /**
      * Returns cached {@link Parser} when available
      * @param source for which the parser should be obtained
      * @return the {@link Parser} or null
      */
+    @CheckForNull
     public abstract Parser getParser (Source source);
     
     /**
@@ -154,7 +157,8 @@ public abstract class SourceAccessor {
     public abstract long getLastEventId (Source source);
     
     public abstract SourceCache getCache (Source source);
-    public abstract SourceCache getAndSetCache(Source source, SourceCache sourceCache);
+    @CheckForNull
+    public abstract SourceCache getAndSetCache(Source source, @NullAllowed SourceCache sourceCache);
 
     /**
      * SPI method - don't call it directly.

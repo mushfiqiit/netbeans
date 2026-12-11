@@ -24,6 +24,8 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Set;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.openide.WizardDescriptor;
 
@@ -92,15 +94,16 @@ public interface ProjectTypeFactory {
     public static final class ProjectDescriptor {
         
         private Set<String> natures;
-        private Facets facets;
+        @NullAllowed private Facets facets;
         private File eclipseProject;
 
-        public ProjectDescriptor(File eclipseProject, Set<String> natures, Facets facets) {
+        public ProjectDescriptor(File eclipseProject, Set<String> natures, @NullAllowed Facets facets) {
             this.natures = natures;
             this.facets = facets;
             this.eclipseProject = eclipseProject;
         }
 
+        @CheckForNull
         public Facets getFacets() {
             return facets;
         }

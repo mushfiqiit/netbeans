@@ -20,6 +20,7 @@ package org.netbeans.modules.php.dbgp.actions;
 
 import java.util.Set;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.dbgp.DebugSession;
 import org.netbeans.modules.php.dbgp.SessionId;
 import org.netbeans.modules.php.dbgp.SessionManager;
@@ -44,6 +45,7 @@ public abstract class AbstractActionProvider extends ActionsProviderSupport {
         }
     }
 
+    @CheckForNull
     protected DebugSession getSession() {
         SessionId id = getSessionId();
         if (id == null) {

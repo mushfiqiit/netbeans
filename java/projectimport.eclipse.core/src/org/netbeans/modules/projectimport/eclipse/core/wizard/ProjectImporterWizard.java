@@ -23,6 +23,8 @@ import java.awt.Dialog;
 import java.util.List;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.projectimport.eclipse.core.EclipseProject;
 import org.openide.DialogDisplayer;
 import org.openide.WizardDescriptor;
@@ -35,12 +37,12 @@ import org.openide.util.NbBundle;
  */
 public final class ProjectImporterWizard {
     
-    private List<EclipseProject> projects;
-    private String destination;
+    @NullAllowed private List<EclipseProject> projects;
+    @NullAllowed private String destination;
     private boolean recursively;
     private boolean cancelled;
     private int numberOfImportedProjects;
-    private List<WizardDescriptor.Panel<WizardDescriptor>> extraPanels;
+    @NullAllowed private List<WizardDescriptor.Panel<WizardDescriptor>> extraPanels;
     
     /** Starts Eclipse importer wizard. */
     public void start() {
@@ -90,6 +92,7 @@ public final class ProjectImporterWizard {
 //    }
     
     /** Returns project selected by user with the help of the wizard. */
+    @CheckForNull
     public List<EclipseProject> getProjects() {
         return projects;
     }
@@ -105,6 +108,7 @@ public final class ProjectImporterWizard {
     /**
      * Returns destination directory where new NetBeans projects will be stored.
      */
+    @CheckForNull
     public String getDestination() {
         return destination;
     }
@@ -130,6 +134,7 @@ public final class ProjectImporterWizard {
         return NbBundle.getMessage(ProjectImporterWizard.class, key, param1);
     }
     
+    @CheckForNull
     public List<WizardDescriptor.Panel<WizardDescriptor>> getExtraPanels() {
         return extraPanels;
     }

@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.javascript.karma.options;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.common.api.ValidationResult;
 import org.netbeans.modules.web.common.ui.api.ExternalExecutableValidator;
 import org.openide.util.NbBundle;
@@ -38,7 +39,7 @@ public final class KarmaOptionsValidator {
     }
 
     @NbBundle.Messages("KarmaOptionsValidator.karma.name=Karma")
-    public KarmaOptionsValidator validateKarma(String karma) {
+    public KarmaOptionsValidator validateKarma(@NullAllowed String karma) {
         String warning = ExternalExecutableValidator.validateCommand(karma, Bundle.KarmaOptionsValidator_karma_name());
         if (warning != null) {
             result.addWarning(new ValidationResult.Message(KARMA_PATH, warning));

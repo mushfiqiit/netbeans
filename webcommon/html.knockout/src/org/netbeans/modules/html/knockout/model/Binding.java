@@ -20,6 +20,7 @@ package org.netbeans.modules.html.knockout.model;
 
 import java.util.HashMap;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.modules.html.knockout.KOHelpItem;
 
@@ -75,6 +76,7 @@ public enum Binding implements KOHelpItem {
         }
     }
     
+    @CheckForNull
     public static Binding getBinding(String name) {
         return NAMES2BINDINGS.get(name);
     }

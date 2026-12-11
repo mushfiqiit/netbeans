@@ -19,6 +19,7 @@
 package org.netbeans.modules.web.common.ui;
 
 import java.awt.EventQueue;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.options.OptionsDisplayer;
 import org.netbeans.modules.web.common.spi.ExternalExecutableUserWarning;
 import org.openide.DialogDisplayer;
@@ -31,7 +32,7 @@ import org.openide.NotifyDescriptor;
 public class ExternalExecutionUserWarningImpl implements ExternalExecutableUserWarning {
 
     @Override
-    public void displayError(final String error, final String optionsPath) {
+    public void displayError(final String error, @NullAllowed final String optionsPath) {
         EventQueue.invokeLater(new Runnable() {
             @Override
             public void run() {

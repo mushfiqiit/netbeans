@@ -27,6 +27,7 @@ import java.util.concurrent.ExecutorCompletionService;
 import java.util.concurrent.Future;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.openide.util.Exceptions;
 import org.openide.util.Pair;
@@ -174,6 +175,7 @@ class IndexBinaryWorkPool {
             this.cancel = cancel;
         }
 
+        @CheckForNull
         @Override
         public URL call() throws Exception {
             return cancel.call()?

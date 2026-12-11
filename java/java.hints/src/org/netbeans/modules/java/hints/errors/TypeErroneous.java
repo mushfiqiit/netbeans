@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.java.hints.errors;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.java.hints.friendapi.OverrideErrorMessage;
 import com.sun.source.tree.Tree;
 import com.sun.source.util.TreePath;
@@ -61,6 +62,7 @@ final class TypeErroneous implements OverrideErrorMessage<Void> {
         return Collections.<Fix>emptyList(); // no real fixes.
     }
 
+    @CheckForNull
     @NbBundle.Messages({
             "# {0} - the unrechable type",
             "ERR_Unreachable_Type_1=Referenced method uses a type which is not available: {0}",

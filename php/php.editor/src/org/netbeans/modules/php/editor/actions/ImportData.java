@@ -23,6 +23,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.editor.api.PhpElementKind;
 
 /**
@@ -69,7 +71,7 @@ public class ImportData {
             this(typeName, variants, defaultVariant, Collections.EMPTY_LIST);
         }
 
-        public DataItem(String typeName, List<ItemVariant> variants, ItemVariant defaultVariant, List<UsedNamespaceName> usedNamespaceNames) {
+        public DataItem(String typeName, List<ItemVariant> variants, ItemVariant defaultVariant, @NullAllowed List<UsedNamespaceName> usedNamespaceNames) {
             this.typeName = typeName;
             this.variants = variants;
             this.defaultVariant = defaultVariant;
@@ -217,6 +219,7 @@ public class ImportData {
             },
             NONE {
 
+                @CheckForNull
                 @Override
                 public Icon getIcon() {
                     return null;
@@ -224,6 +227,7 @@ public class ImportData {
 
             };
 
+            @CheckForNull
             public abstract Icon getIcon();
 
             public static Type create(PhpElementKind phpElementKind) {
@@ -283,6 +287,7 @@ public class ImportData {
             return type;
         }
 
+        @CheckForNull
         public Icon getIcon() {
             return type.getIcon();
         }

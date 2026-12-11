@@ -19,6 +19,7 @@
 package org.netbeans.modules.php.editor.palette;
 
 import java.io.IOException;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.palette.DragAndDropHandler;
 import org.netbeans.spi.palette.PaletteController;
 import org.netbeans.spi.palette.PaletteFactory;
@@ -32,7 +33,7 @@ import org.openide.util.datatransfer.ExTransferable;
 public final class PHPPaletteFactory {
 
     public static final String PHP_PALETTE_FOLDER = "Palettes/PHP";  //NOI18N
-    private static volatile PaletteController palette = null;
+    @NullAllowed private static volatile PaletteController palette = null;
 
     private PHPPaletteFactory() {
     }

@@ -29,7 +29,9 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ui.OpenProjects;
 import org.netbeans.api.project.ui.ProjectGroup;
@@ -80,7 +82,7 @@ public final class BaseUtilities {
         private static final AtomicReference<DefaultOpenProjectsTrampoline> INSTANCE = new AtomicReference<>();
         private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
         private final Collection<Project> open = new ArrayList<>();
-        private Project main;
+        @NullAllowed private Project main;
 
         private DefaultOpenProjectsTrampoline() {
         }
@@ -106,14 +108,14 @@ public final class BaseUtilities {
         @Override public Project getMainProject() {
             return main;
         }
-        @Override public void setMainProject(Project project) {
+        @Override public void setMainProject(@NullAllowed Project project) {
             main = project;
             pcs.firePropertyChange(OpenProjects.PROPERTY_MAIN_PROJECT, null, null);
         }
         @Override public void addPropertyChangeListenerAPI(PropertyChangeListener listener, Object source) {
             pcs.addPropertyChangeListener(listener);
         }
-        @Override public void removePropertyChangeListenerAPI(PropertyChangeListener listener) {
+        @Override public void removePropertyChangeListenerAPI(@NullAllowed PropertyChangeListener listener) {
             pcs.removePropertyChangeListener(listener);
         }
 
@@ -125,6 +127,7 @@ public final class BaseUtilities {
         public void removeProjectGroupChangeListenerAPI(ProjectGroupChangeListener listener) {
         }
 
+        @CheckForNull
         @Override
         public ProjectGroup getActiveProjectGroupAPI() {
             return null;

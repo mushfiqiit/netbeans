@@ -21,6 +21,7 @@ package org.netbeans.jellytools.properties.editors;
 
 import javax.swing.JDialog;
 import javax.swing.ListModel;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.jellytools.Bundle;
 import org.netbeans.jellytools.NbDialogOperator;
 import org.netbeans.jemmy.operators.JButtonOperator;
@@ -46,13 +47,13 @@ public class StringArrayCustomEditorOperator extends NbDialogOperator {
         super((JDialog)wrapper.getSource());
     }
 
-    private JButtonOperator _btAdd;
-    private JButtonOperator _btRemove;
-    private JButtonOperator _btEdit;
-    private JButtonOperator _btUp;
-    private JButtonOperator _btDown;
-    private JListOperator _lstItemList;
-    private JTextFieldOperator _txtItemText;
+    @NullAllowed private JButtonOperator _btAdd;
+    @NullAllowed private JButtonOperator _btRemove;
+    @NullAllowed private JButtonOperator _btEdit;
+    @NullAllowed private JButtonOperator _btUp;
+    @NullAllowed private JButtonOperator _btDown;
+    @NullAllowed private JListOperator _lstItemList;
+    @NullAllowed private JTextFieldOperator _txtItemText;
 
     //******************************
     // Subcomponents definition part

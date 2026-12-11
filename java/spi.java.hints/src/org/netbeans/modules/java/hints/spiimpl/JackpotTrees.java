@@ -41,6 +41,7 @@ import com.sun.tools.javac.tree.TreeMaker;
 import com.sun.tools.javac.util.Context;
 import com.sun.tools.javac.util.List;
 import com.sun.tools.javac.util.Name;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -54,7 +55,7 @@ public class JackpotTrees {
         private final Name ident;
         private final JCIdent jcIdent;
 
-        public VariableDeclWildcard(Name ident, JCIdent jcIdent, JCModifiers mods, Name name, JCExpression vartype, JCExpression init, VarSymbol sym) {
+        public VariableDeclWildcard(Name ident, JCIdent jcIdent, JCModifiers mods, Name name, JCExpression vartype, @NullAllowed JCExpression init, VarSymbol sym) {
             super(mods, name, vartype, init, sym);  // JDK 12-17+
             this.ident = ident;
             this.jcIdent = jcIdent;
@@ -92,7 +93,7 @@ public class JackpotTrees {
         private final Name ident;
         private final JCIdent jcIdent;
 
-        public CaseWildcard(Name ident, JCIdent jcIdent, CaseKind caseKind, List<JCCaseLabel> labels, JCExpression guard, List<JCStatement> stats, JCTree body) {
+        public CaseWildcard(Name ident, JCIdent jcIdent, CaseKind caseKind, List<JCCaseLabel> labels, @NullAllowed JCExpression guard, List<JCStatement> stats, JCTree body) {
             super(caseKind, labels, guard, stats, body);
             this.ident = ident;
             this.jcIdent = jcIdent;

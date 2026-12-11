@@ -29,6 +29,8 @@ import javax.lang.model.element.Element;
 import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.PackageElement;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.queries.SourceForBinaryQuery;
 import org.netbeans.api.java.source.ClasspathInfo;
@@ -60,6 +62,7 @@ public final class SourceUtilsEx {
      * @return the source file
      * @see SourceUtils#getFile(org.netbeans.api.java.source.ElementHandle, org.netbeans.api.java.source.ClasspathInfo) SourceUtils.getFile
      */
+    @CheckForNull
     public static FileObject getFile(final Element element, final ClasspathInfo cpInfo, final Cache cache) {
         Parameters.notNull("element", element); //NOI18N
         Parameters.notNull("cpInfo", cpInfo);   //NOI18N
@@ -159,11 +162,11 @@ public final class SourceUtilsEx {
     }
 
     private static final class ResolvedElementHandle {
-        String pkgName;
+        @NullAllowed String pkgName;
         String className;
         String[] signature;
         boolean pkg;
-        private String sourceFileName;
+        @NullAllowed private String sourceFileName;
 
         static ResolvedElementHandle create(ElementHandle<? extends Element> handle) {
             ResolvedElementHandle reh = new ResolvedElementHandle();

@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.php.dbgp.breakpoints;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.modules.php.dbgp.DebugSession;
 
@@ -26,7 +27,7 @@ import org.netbeans.modules.php.dbgp.DebugSession;
  *
  */
 public abstract class AbstractBreakpoint extends Breakpoint {
-    private String myId;
+    @NullAllowed private String myId;
     private boolean isEnabled;
 
     protected AbstractBreakpoint() {

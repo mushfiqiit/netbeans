@@ -32,6 +32,8 @@ import javax.swing.text.AttributeSet;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.StyleConstants;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.api.editor.settings.FontColorSettings;
@@ -88,6 +90,7 @@ public final class RefactoringUtils {
     private RefactoringUtils() {
     }
 
+    @CheckForNull
     public static Program getRoot(ParserResult info) {
         return (info instanceof PHPParseResult) ? ((PHPParseResult) info).getProgram() : null;
     }
@@ -107,6 +110,7 @@ public final class RefactoringUtils {
         return dob == null ? null : RefactoringUtils.findCloneableEditorSupport(dob);
     }
 
+    @CheckForNull
     public static CloneableEditorSupport findCloneableEditorSupport(DataObject dob) {
         Object obj = dob.getLookup().lookup(org.openide.cookies.OpenCookie.class);
         if (obj instanceof CloneableEditorSupport) {
@@ -325,7 +329,7 @@ public final class RefactoringUtils {
                 private final Stack<ASTNode> s = new Stack<>();
 
                 @Override
-                public void scan(ASTNode node) {
+                public void scan(@NullAllowed ASTNode node) {
                     if (node == null) {
                         return;
                     }
@@ -356,6 +360,7 @@ public final class RefactoringUtils {
         return value.substring(1, value.length() - 1);
     }
 
+    @CheckForNull
     public static FileObject resolveInclude(ParserResult info, Include include) {
         Expression e = include.getExpression();
         if (e instanceof ParenthesisExpression) {
@@ -372,6 +377,7 @@ public final class RefactoringUtils {
         return null;
     }
 
+    @CheckForNull
     private static FileObject resolveRelativeFile(ParserResult info, String name) {
         PhpSourcePath psp = null;
         Project p = ProjectConvertors.getNonConvertorOwner(info.getSnapshot().getSource().getFileObject());
@@ -404,6 +410,7 @@ public final class RefactoringUtils {
         }
     }
 
+    @CheckForNull
     public static FileObject getFile(Document doc) {
         Object o = doc.getProperty(Document.StreamDescriptionProperty);
 

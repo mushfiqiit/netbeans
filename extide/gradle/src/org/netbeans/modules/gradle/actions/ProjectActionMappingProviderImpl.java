@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.gradle.actions;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.spi.actions.ProjectActionMappingProvider;
 import org.netbeans.modules.gradle.api.GradleBaseProject;
 import org.netbeans.modules.gradle.api.NbGradleProject;
@@ -62,7 +64,7 @@ public class ProjectActionMappingProviderImpl implements ProjectActionMappingPro
     final PropertyChangeListener pcl;
     final File projectMappingFile;
 
-    Set<String> plugins;
+    @NullAllowed Set<String> plugins;
     final Map<String, ActionMapping> projectMappings = new HashMap<>();
     final Set<String> noMappingCache = new HashSet<>();
     final Map<String, ActionMapping> mappingCache = new HashMap<>();
@@ -84,6 +86,7 @@ public class ProjectActionMappingProviderImpl implements ProjectActionMappingPro
         loadProjectCustomMappings();
     }
 
+    @CheckForNull
     @Override
     public ActionMapping findMapping(String action) {
         // first we check the custom mappings
@@ -112,6 +115,7 @@ public class ProjectActionMappingProviderImpl implements ProjectActionMappingPro
         return result;
     }
 
+    @CheckForNull
     private ActionMapping heuristicMappings(String action) {
         GradleBaseProject gbp = GradleBaseProject.get(project);
         ActionMapping ret = null;

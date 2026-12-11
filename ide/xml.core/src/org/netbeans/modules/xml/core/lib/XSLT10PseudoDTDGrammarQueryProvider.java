@@ -21,6 +21,7 @@ package org.netbeans.modules.xml.core.lib;
 import java.beans.FeatureDescriptor;
 import java.io.InputStream;
 import java.util.Enumeration;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.xml.api.model.*;
 import org.openide.util.Enumerations;
 import org.w3c.dom.NamedNodeMap;
@@ -37,6 +38,7 @@ import org.xml.sax.InputSource;
  */
 public class XSLT10PseudoDTDGrammarQueryProvider extends GrammarQueryManager {
 
+    @CheckForNull
     @Override
     public Enumeration enabled(GrammarEnvironment ctx) {
         Enumeration<Node> en = ctx.getDocumentChildren();

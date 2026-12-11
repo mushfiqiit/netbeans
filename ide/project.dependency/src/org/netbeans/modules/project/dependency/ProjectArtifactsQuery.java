@@ -107,6 +107,7 @@ public final class ProjectArtifactsQuery {
             return impl.findArtifacts(data);
         }
 
+        @CheckForNull
         public Collection<ArtifactSpec> findExcludedArtifacts() {
             return impl.findExcludedArtifacts(data);
         }
@@ -127,11 +128,11 @@ public final class ProjectArtifactsQuery {
         // @GuardedBy(this)
         private final List<ChangeListener> listeners = new ArrayList<>();
         // @GuardedBy(this)
-        private ChangeListener delListener;
+        @NullAllowed private ChangeListener delListener;
         // @GuardedBy(this)
-        private List<ArtifactSpec> artifacts;
+        @NullAllowed private List<ArtifactSpec> artifacts;
         // @GuardedBy(this)
-        private Boolean supportsChanges;
+        @NullAllowed private Boolean supportsChanges;
 
         ArtifactsResult(Filter filter, List<E<?>> delegates) {
             this.filter = filter;
@@ -252,11 +253,11 @@ public final class ProjectArtifactsQuery {
         public static final String CLASSIFIER_ANY = "<any>"; // NOI18N
         
         private final Set<String> tags;
-        private final String classifier;
-        private final String artifactType;
-        private final ProjectActionContext  buildContext;
+        @NullAllowed private final String classifier;
+        @NullAllowed private final String artifactType;
+        @NullAllowed private final ProjectActionContext  buildContext;
         
-        Filter(String artifactType, String classifier, Set<String> tags, ProjectActionContext buildContext) {
+        Filter(@NullAllowed String artifactType, @NullAllowed String classifier, @NullAllowed Set<String> tags, @NullAllowed ProjectActionContext buildContext) {
             this.classifier = classifier;
             this.artifactType = artifactType;
             this.buildContext = buildContext;
@@ -279,7 +280,7 @@ public final class ProjectArtifactsQuery {
             return tags;
         }
         
-        public boolean hasTag(String t) {
+        public boolean hasTag(@NullAllowed String t) {
             return tags.contains(t);
         }
 

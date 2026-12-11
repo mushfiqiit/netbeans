@@ -21,6 +21,7 @@ package org.netbeans.modules.php.nette.tester.run;
 import java.util.Collections;
 import java.util.List;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.spi.testing.run.TestCase;
 
 public final class TestCaseVo {
@@ -28,12 +29,12 @@ public final class TestCaseVo {
     private final String name;
 
     private TestCase.Status status;
-    private String file;
+    @NullAllowed private String file;
     private int line = -1;
     private long time = -1;
-    private String message;
+    @NullAllowed private String message;
     private List<String> stackTrace = Collections.emptyList();
-    private TestCase.Diff diff;
+    @NullAllowed private TestCase.Diff diff;
 
 
     public TestCaseVo(String name) {

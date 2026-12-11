@@ -19,6 +19,8 @@
 package org.netbeans.modules.css.prep.editor.refactoring;
 
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
 import org.netbeans.modules.refactoring.api.Problem;
 import org.netbeans.modules.refactoring.api.WhereUsedQuery;
@@ -34,7 +36,7 @@ import org.openide.util.lookup.Lookups;
  */
 public class WhereUsedUI implements RefactoringUI {
 
-    private WhereUsedPanel panel;
+    @NullAllowed private WhereUsedPanel panel;
     private final WhereUsedQuery query;
 
     public WhereUsedUI(RefactoringElementContext context) {
@@ -64,11 +66,13 @@ public class WhereUsedUI implements RefactoringUI {
         return panel;
     }
 
+    @CheckForNull
     @Override
     public Problem setParameters() {
 	return query.checkParameters();
     }
 
+    @CheckForNull
     @Override
     public Problem checkParameters() {
 	return query.fastCheckParameters();
@@ -84,6 +88,7 @@ public class WhereUsedUI implements RefactoringUI {
 	return this.query;
     }
 
+    @CheckForNull
     @Override
     public HelpCtx getHelpCtx() {
 	return null;

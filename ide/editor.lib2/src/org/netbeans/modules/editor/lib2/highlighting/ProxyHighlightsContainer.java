@@ -27,6 +27,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.AttributeSet;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.settings.AttributesUtilities;
 import org.netbeans.spi.editor.highlighting.HighlightsChangeEvent;
 import org.netbeans.spi.editor.highlighting.HighlightsChangeListener;
@@ -42,9 +44,9 @@ public final class ProxyHighlightsContainer extends AbstractHighlightsContainer 
 
     private static final Logger LOG = Logger.getLogger(ProxyHighlightsContainer.class.getName());
     
-    private Document doc;
+    @NullAllowed private Document doc;
     private HighlightsContainer[] layers;
-    private boolean[] blacklisted;
+    @NullAllowed private boolean[] blacklisted;
     private long version = 0;
 
     private final String LOCK = new String("ProxyHighlightsContainer.LOCK"); //NOI18N
@@ -54,7 +56,7 @@ public final class ProxyHighlightsContainer extends AbstractHighlightsContainer 
         this(null, null);
     }
     
-    public ProxyHighlightsContainer(Document doc, HighlightsContainer[] layers) {
+    public ProxyHighlightsContainer(@NullAllowed Document doc, HighlightsContainer[] layers) {
         setLayers(doc, layers);
     }
     
@@ -147,7 +149,7 @@ public final class ProxyHighlightsContainer extends AbstractHighlightsContainer 
      * @see org.netbeans.api.editor.view.ZOrder#sort(HighlightLayer [])
      */
     @Override
-    public void setLayers(Document doc, HighlightsContainer[] layers) {
+    public void setLayers(@NullAllowed Document doc, HighlightsContainer[] layers) {
         Document docForEvents = null;
 
         synchronized (LOCK) {
@@ -241,7 +243,7 @@ public final class ProxyHighlightsContainer extends AbstractHighlightsContainer 
         private final Sequence2Marks [] marks;
         private int index1 = -2;
         private int index2 = -2;
-        private AttributeSet compositeAttributes = null;
+        @NullAllowed private AttributeSet compositeAttributes = null;
         private long version;
         
         public ProxySeq(long version, List<HighlightsSequence> seq, int startOffset, int endOffset) {
@@ -312,6 +314,7 @@ public final class ProxyHighlightsContainer extends AbstractHighlightsContainer 
             }
         }
 
+        @CheckForNull
         public @Override AttributeSet getAttributes() {
             synchronized (ProxyHighlightsContainer.this.LOCK) {
                 if (index1 == -2 && index2 == -2) {
@@ -350,6 +353,7 @@ public final class ProxyHighlightsContainer extends AbstractHighlightsContainer 
             return idx;
         }
 
+        @CheckForNull
         private AttributeSet findAttributes() {
             ArrayList<AttributeSet> list = new ArrayList<AttributeSet>();
 
@@ -384,7 +388,7 @@ public final class ProxyHighlightsContainer extends AbstractHighlightsContainer 
         private int lastEndOffset = -1;
         
         private int previousMarkOffset = -1;
-        private AttributeSet previousMarkAttributes = null;
+        @NullAllowed private AttributeSet previousMarkAttributes = null;
         
         public Sequence2Marks(HighlightsSequence seq, int startOffset, int endOffset) {
             this.seq = seq;
@@ -446,6 +450,7 @@ public final class ProxyHighlightsContainer extends AbstractHighlightsContainer 
                 Math.min(endOffset, lastEndOffset);
         }
         
+        @CheckForNull
         public AttributeSet getMarkAttributes() {
             if (finished) {
                 throw new NoSuchElementException();
@@ -458,6 +463,7 @@ public final class ProxyHighlightsContainer extends AbstractHighlightsContainer 
             return previousMarkOffset;
         }
         
+        @CheckForNull
         public AttributeSet getPreviousMarkAttributes() {
             return previousMarkAttributes;
         }

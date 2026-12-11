@@ -18,6 +18,7 @@
  */
 package org.netbeans.api.visual.action;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.widget.Widget;
 
 /**
@@ -46,6 +47,6 @@ public interface TextFieldInplaceEditor {
      * @param widget the edited widget
      * @param text the new text entered by an user
      */
-    void setText (Widget widget, String text);
+    void setText (@NullAllowed Widget widget, String text);
 
 }

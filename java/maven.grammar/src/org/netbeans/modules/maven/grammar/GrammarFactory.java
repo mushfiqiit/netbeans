@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.maven.grammar;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.xml.api.model.GrammarEnvironment;
 import org.netbeans.modules.xml.api.model.GrammarQuery;
 
@@ -33,5 +34,6 @@ public abstract class GrammarFactory {
     protected GrammarFactory() {
     }
     
+    @CheckForNull
     public abstract GrammarQuery isSupported(GrammarEnvironment env);
 }

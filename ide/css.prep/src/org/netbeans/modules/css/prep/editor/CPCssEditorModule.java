@@ -19,6 +19,8 @@
 package org.netbeans.modules.css.prep.editor;
 
 import java.io.IOException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.prep.editor.model.CPModel;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -95,7 +97,7 @@ import org.openide.util.lookup.ServiceProvider;
 public class CPCssEditorModule extends CssEditorModule {
 
     private final SemanticAnalyzer semanticAnalyzer = new CPSemanticAnalyzer();
-    private static Map<NodeType, ColoringAttributes> COLORINGS;
+    @NullAllowed private static Map<NodeType, ColoringAttributes> COLORINGS;
     private static final Collection<String> PSEUDO_CLASSES = Arrays.asList(new String[]{
                 "extend" //NOI18N
             });
@@ -395,6 +397,7 @@ public class CPCssEditorModule extends CssEditorModule {
         return COLORINGS;
     }
 
+    @CheckForNull
     @Override
     public <T extends Set<OffsetRange>> NodeVisitor<T> getMarkOccurrencesNodeVisitor(EditorFeatureContext context, T result) {
         return Utilities.createMarkOccurrencesNodeVisitor(context, result, NodeType.cp_variable, NodeType.cp_mixin_name);
@@ -441,6 +444,7 @@ public class CPCssEditorModule extends CssEditorModule {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Pair<OffsetRange, FutureParamTask<DeclarationLocation, EditorFeatureContext>> getDeclaration(Document document, int caretOffset) {
         //first try to find the reference span
@@ -479,6 +483,7 @@ public class CPCssEditorModule extends CssEditorModule {
 
                 final CharSequence searchedMixinName = mixinName;
                 FutureParamTask<DeclarationLocation, EditorFeatureContext> callable = new FutureParamTask<DeclarationLocation, EditorFeatureContext>() {
+                    @CheckForNull
                     @Override
                     public DeclarationLocation run(EditorFeatureContext context) {
                         final Collection<Pair<CPCslElementHandle, Snapshot>> locations = new ArrayList<>();
@@ -565,6 +570,7 @@ public class CPCssEditorModule extends CssEditorModule {
                 foundRange = new OffsetRange(ts.offset(), ts.offset() + ts.token().length());
 
                 callable = new FutureParamTask<DeclarationLocation, EditorFeatureContext>() {
+                    @CheckForNull
                     @Override
                     public DeclarationLocation run(EditorFeatureContext context) {
                         final Collection<Pair<CPCslElementHandle, Snapshot>> locations = new ArrayList<>();
@@ -728,6 +734,7 @@ public class CPCssEditorModule extends CssEditorModule {
 
     }
 
+    @CheckForNull
     @Override
     public Collection<String> getPseudoClasses(EditorFeatureContext context) {
         Collection<String> result = null;
@@ -744,7 +751,7 @@ public class CPCssEditorModule extends CssEditorModule {
         private final CPCslElementHandle handle;
         private final DeclarationLocation location;
         private int lineIndex = -1;
-        private String lineText;
+        @NullAllowed private String lineText;
         private final boolean currentFile;
 
         public CpAlternativeLocation(CPCslElementHandle handle, DeclarationLocation location, Snapshot snapshot, Lines lines, boolean currentFile) {

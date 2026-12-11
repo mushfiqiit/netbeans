@@ -61,6 +61,7 @@ import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.modules.gradle.api.NbGradleProject;
 import org.netbeans.modules.gradle.spi.GradleFiles;
@@ -124,7 +125,7 @@ public final class GradleDistributionManager {
      * @param gradleUserHome
      * @return
      */
-    public static GradleDistributionManager get(File gradleUserHome) {
+    public static GradleDistributionManager get(@NullAllowed File gradleUserHome) {
         File home = gradleUserHome != null ? gradleUserHome : GradleSettings.getDefault().getGradleUserHome();
         return CACHE.computeIfAbsent(home, GradleDistributionManager::new);
     }
@@ -416,7 +417,7 @@ public final class GradleDistributionManager {
         return ret;
     }
     
-    File distributionBaseDir(URI downloadLocation, String version) {
+    File distributionBaseDir(URI downloadLocation, @NullAllowed String version) {
         WrapperConfiguration conf = new WrapperConfiguration();
         conf.setDistribution(downloadLocation);
         PathAssembler pa = new PathAssembler(gradleUserHome, null);
@@ -427,11 +428,11 @@ public final class GradleDistributionManager {
     @SuppressWarnings("PackageVisibleInnerClass")
     static final class GradleVersionRange {
 
-        public final GradleVersion lowerBound;
-        public final GradleVersion upperBound;
+        @NullAllowed public final GradleVersion lowerBound;
+        @NullAllowed public final GradleVersion upperBound;
         public static final GradleVersionRange UNBOUNDED = new GradleVersionRange(null, null);
 
-        GradleVersionRange(GradleVersion lowerBound, GradleVersion upperBound) {
+        GradleVersionRange(@NullAllowed GradleVersion lowerBound, @NullAllowed GradleVersion upperBound) {
             if ((lowerBound != null) && (upperBound != null) && (lowerBound.compareTo(upperBound) >= 0)) {
                 throw new IllegalArgumentException("Invalid version range: [" + lowerBound + ", " + upperBound + ")");
             }
@@ -496,7 +497,7 @@ public final class GradleDistributionManager {
         final URI distributionURI;
         final GradleVersion version;
 
-        private GradleDistribution(File distributionDir, URI distributionURL, String version) {
+        private GradleDistribution(File distributionDir, URI distributionURL, @NullAllowed String version) {
             this.distributionDir = distributionDir;
             this.distributionURI = distributionURL;
             this.version = GradleVersion.version(version);

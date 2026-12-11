@@ -37,6 +37,7 @@ import java.util.Properties;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.j2seplatform.platformdefinition.J2SEPlatformImpl;
 import org.netbeans.modules.java.j2seplatform.platformdefinition.PlatformConvertor;
 import org.netbeans.modules.java.j2seplatform.platformdefinition.Util;
@@ -64,7 +65,7 @@ public final class NewJ2SEPlatform extends J2SEPlatformImpl implements Runnable 
         return new NewJ2SEPlatform (null,Collections.singletonList(installFolder.toURL()),platformProperties,Collections.<String,String>emptyMap());
     }
 
-    private NewJ2SEPlatform (String name, List<URL> installFolders, Map<String,String> platformProperties, Map<String,String> systemProperties) {
+    private NewJ2SEPlatform (@NullAllowed String name, List<URL> installFolders, Map<String,String> platformProperties, Map<String,String> systemProperties) {
         super(name, name, installFolders, platformProperties, systemProperties,null,null);
     }
 

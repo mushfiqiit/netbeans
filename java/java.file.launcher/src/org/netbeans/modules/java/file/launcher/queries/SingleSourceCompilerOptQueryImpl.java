@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.java.file.launcher.queries;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.java.file.launcher.SingleSourceFileUtil;
 import org.netbeans.spi.java.queries.CompilerOptionsQueryImplementation;
 import org.openide.filesystems.FileObject;
@@ -32,6 +33,7 @@ public class SingleSourceCompilerOptQueryImpl implements CompilerOptionsQueryImp
 
     public static final SingleSourceCompilerOptQueryImpl INSTANCE = new SingleSourceCompilerOptQueryImpl();
 
+    @CheckForNull
     @Override
     public CompilerOptionsQueryImplementation.Result getOptions(FileObject file) {
         return SingleSourceFileUtil.getOptionsFor(file);

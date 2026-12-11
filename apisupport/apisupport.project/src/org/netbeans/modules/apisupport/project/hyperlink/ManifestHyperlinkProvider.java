@@ -24,6 +24,7 @@ import java.util.EnumSet;
 import java.util.Set;
 import javax.swing.text.Document;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.lexer.Language;
@@ -58,6 +59,7 @@ public class ManifestHyperlinkProvider implements HyperlinkProviderExt {
         return getHyperlinkSpan(doc, offset, type) != null;
     }
 
+    @CheckForNull
     public int[] getHyperlinkSpan(Document doc, int offset, HyperlinkType type) {
         return getIdentifierSpan(doc, offset, null);
     }
@@ -71,10 +73,12 @@ public class ManifestHyperlinkProvider implements HyperlinkProviderExt {
         }
     }
 
+    @CheckForNull
     public String getTooltipText(Document doc, int offset, HyperlinkType type) {
         return null;
     }
     
+    @CheckForNull
     private EditCookie getEditorCookie(Document doc, int offset) {
         TokenHierarchy<?> th = TokenHierarchy.get(doc);
         
@@ -119,7 +123,8 @@ public class ManifestHyperlinkProvider implements HyperlinkProviderExt {
         return cp.findResource(path);
     }
     
-    public static int[] getIdentifierSpan(Document doc, int offset, Token[] token) {
+    @CheckForNull
+    public static int[] getIdentifierSpan(Document doc, int offset, @NullAllowed Token[] token) {
         FileObject fo = getFileObject(doc);
         if (fo == null) {
             //do nothing if FO is not attached to the document - the goto would not work anyway:

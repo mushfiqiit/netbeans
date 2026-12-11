@@ -23,6 +23,7 @@ import java.util.Collection;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.openide.filesystems.FileObject;
 import org.openide.util.Lookup;
@@ -132,11 +133,12 @@ public interface DependencyResult extends Lookup.Provider {
      * @return the location for the dependency or its part; {@code null} if the
      * source location can not be determined.
      */
-    public @CheckForNull SourceLocation getDeclarationRange(@NonNull Dependency d, String part) throws IOException;
+    public @CheckForNull SourceLocation getDeclarationRange(@NonNull Dependency d, @NullAllowed String part) throws IOException;
     
     /**
      * Returns description of project scopes.
      * @return project scopes.
      */
+    @CheckForNull
     public ProjectScopes getScopes();
 }

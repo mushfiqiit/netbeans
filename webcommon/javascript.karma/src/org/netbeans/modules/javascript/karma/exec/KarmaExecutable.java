@@ -31,6 +31,7 @@ import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.extexecution.ExecutionDescriptor;
 import org.netbeans.api.extexecution.print.ConvertedLine;
 import org.netbeans.api.extexecution.print.LineConvertor;
@@ -290,7 +291,7 @@ public class KarmaExecutable {
 
         private boolean firstLine = true;
         private boolean startFinishedTaskRun = false;
-        private Collection<Browser> browsers = null;
+        @NullAllowed private Collection<Browser> browsers = null;
         private int browserCount = -1;
         private int connectedBrowsers = 0;
 
@@ -400,6 +401,7 @@ public class KarmaExecutable {
         static final Pattern OUTPUT_FILE_LINE_PATTERN = Pattern.compile("(?:^|\\()(?<FILE>[^(]+?):(?<LINE>\\d+)(?::\\d+)?(?:$|\\))"); // NOI18N
 
 
+        @CheckForNull
         static Pair<String, Integer> getOutputFileLine(String line) {
             Matcher matcher = OUTPUT_FILE_LINE_PATTERN.matcher(line);
             if (!matcher.find()) {

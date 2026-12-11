@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.css.editor.csl;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.csl.spi.ParserResult;
 import org.netbeans.modules.css.lib.api.Node;
@@ -50,6 +51,7 @@ public class CssNodeElement extends CssElement {
         return to;
     }
     
+    @CheckForNull
     @Override
     public OffsetRange getOffsetRange(ParserResult result) {
         Snapshot s = result.getSnapshot();

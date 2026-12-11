@@ -26,6 +26,8 @@ package org.netbeans.modules.debugger.jpda.visual.breakpoints;
 
 import java.beans.PropertyChangeListener;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.jpda.LineBreakpoint;
 import org.netbeans.modules.debugger.jpda.ui.breakpoints.ActionsPanel;
@@ -48,13 +50,14 @@ import org.openide.util.NbBundle;
 public class ComponentBreakpointPanel extends javax.swing.JPanel implements ControllerProvider {
     
     private static final String         HELP_ID = "NetbeansDebuggerBreakpointComponentJPDA"; // NOI18N
-    private ComponentBreakpoint         breakpoint;
+    @NullAllowed private ComponentBreakpoint         breakpoint;
     private LineBreakpoint              fakeActionsBP;
     private ConditionsPanel             conditionsPanel;
     private ActionsPanel                actionsPanel; 
     private CBController                controller = new CBController();
     private boolean                     createBreakpoint = false;
     
+    @CheckForNull
     private static ComponentBreakpoint createBreakpoint () {
         ComponentBreakpoint cb = null;
         ComponentBreakpoint.ComponentDescription componentDescription = null;
@@ -91,7 +94,7 @@ public class ComponentBreakpointPanel extends javax.swing.JPanel implements Cont
         this(cb, false);
     }
     
-    public ComponentBreakpointPanel(ComponentBreakpoint cb, boolean createBreakpoint) {
+    public ComponentBreakpointPanel(@NullAllowed ComponentBreakpoint cb, boolean createBreakpoint) {
         this.breakpoint = cb;
         this.createBreakpoint = createBreakpoint;
         initComponents();

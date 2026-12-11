@@ -29,6 +29,8 @@ import com.sun.source.tree.Tree.Kind;
 import com.sun.source.util.TreePath;
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.TreeMaker;
 import org.netbeans.api.java.source.WorkingCopy;
@@ -49,6 +51,7 @@ import org.openide.util.NbBundle;
 @Hint(displayName = "#DN_StringBuilderAppend", description = "#DESC_StringBuilderAppend", id="StringBuilderAppend", category="performance", suppressWarnings="StringConcatenationInsideStringBufferAppend")
 public class StringBuilderAppend {
 
+    @CheckForNull
     @TriggerPattern(value="$build.append($app)",
                     constraints={
                         @ConstraintVariableType(variable="$build", type="java.lang.StringBuilder"),
@@ -58,6 +61,7 @@ public class StringBuilderAppend {
         return hint(ctx, "StringBuilder");
     }
 
+    @CheckForNull
     @TriggerPattern(value="$build.append($app)",
                     constraints={
                         @ConstraintVariableType(variable="$build", type="java.lang.StringBuffer"),
@@ -67,6 +71,7 @@ public class StringBuilderAppend {
         return hint(ctx, "StringBuffer");
     }
 
+    @CheckForNull
     private static ErrorDescription hint(HintContext ctx, String clazzName) {
         CompilationInfo info = ctx.getInfo();
         MethodInvocationTree mit = (MethodInvocationTree) ctx.getPath().getLeaf();
@@ -91,7 +96,8 @@ public class StringBuilderAppend {
             return NbBundle.getMessage(StringBuilderAppend.class, "FIX_StringBuilderAppend");
         }
         
-        private ExpressionTree merge(TreeMaker make, ExpressionTree arg1, ExpressionTree arg2) {
+        @CheckForNull
+        private ExpressionTree merge(TreeMaker make, @NullAllowed ExpressionTree arg1, @NullAllowed ExpressionTree arg2) {
             if (arg1 == null) {
                 return arg2;
             } else if (arg2 == null) {
@@ -102,8 +108,9 @@ public class StringBuilderAppend {
             return make.Binary(Kind.PLUS, arg1, arg2);
         } 
         
-        private ExpressionTree merge(TreeMaker make, ExpressionTree arg, ExpressionTree singleLeaf, 
-                StringBuilder literal, ExpressionTree l) {
+        @CheckForNull
+        private ExpressionTree merge(TreeMaker make, @NullAllowed ExpressionTree arg, @NullAllowed ExpressionTree singleLeaf, 
+                StringBuilder literal, @NullAllowed ExpressionTree l) {
             ExpressionTree n;
             if (singleLeaf != null) {
                 n = singleLeaf;

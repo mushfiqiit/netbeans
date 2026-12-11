@@ -22,6 +22,8 @@ package org.netbeans.modules.editor.lib2.view;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.View;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.editor.util.ArrayUtilities;
 import org.netbeans.lib.editor.util.GapList;
 
@@ -45,7 +47,7 @@ class ViewChildren<V extends EditorView> extends GapList<V> {
 
     private static final long serialVersionUID  = 0L;
 
-    ViewGapStorage gapStorage; // 24=super + 4 = 28 bytes
+    @NullAllowed ViewGapStorage gapStorage; // 24=super + 4 = 28 bytes
     
     ViewChildren(int capacity) {
         super(capacity);
@@ -223,6 +225,7 @@ class ViewChildren<V extends EditorView> extends GapList<V> {
         }
     }
 
+    @CheckForNull
     protected String findIntegrityError(EditorView parent) {
         String err = null;
         int lastRawEndOffset = 0;
@@ -301,6 +304,7 @@ class ViewChildren<V extends EditorView> extends GapList<V> {
         return err;
     }
     
+    @CheckForNull
     protected String checkSpanIntegrity(double span, V view) {
         return null; // By default do not check
     }

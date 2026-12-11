@@ -31,6 +31,7 @@ import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
@@ -59,11 +60,11 @@ import org.openide.util.RequestProcessor;
 public class PersistenceUnitWizardPanelDS extends PersistenceUnitWizardPanel implements AncestorListener {
     private final RequestProcessor RP = new RequestProcessor(PersistenceUnitWizardPanelDS.class.getSimpleName(), 2);
     
-    public PersistenceUnitWizardPanelDS(Project project, ChangeListener changeListener, boolean editName) {
+    public PersistenceUnitWizardPanelDS(Project project, @NullAllowed ChangeListener changeListener, boolean editName) {
         this(project, changeListener, editName, TableGeneration.CREATE);
     }
     
-    public PersistenceUnitWizardPanelDS(final Project project, ChangeListener changeListener,
+    public PersistenceUnitWizardPanelDS(final Project project, @NullAllowed ChangeListener changeListener,
             boolean editName, TableGeneration tg) {
 
         super(project);
@@ -253,7 +254,7 @@ public class PersistenceUnitWizardPanelDS extends PersistenceUnitWizardPanel imp
     }
     
     @Override
-    public void setErrorMessage(String msg){
+    public void setErrorMessage(@NullAllowed String msg){
         errorMessage.setText(msg);
         errorMessage.setVisible(msg!=null && msg.length()>0);
     }

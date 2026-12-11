@@ -26,6 +26,8 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.concurrent.Callable;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileChangeAdapter;
 import org.openide.filesystems.FileChangeListener;
 import org.openide.filesystems.FileEvent;
@@ -42,11 +44,11 @@ import org.openide.util.WeakListeners;
 public class SnippetsFolder implements PersistentSnippets {
     private FileObject parentFolder;
     private ChangeSupport supp = new ChangeSupport(this);
-    private FileChangeListener fcl;
-    private FileChangeListener weakFCL;
+    @NullAllowed private FileChangeListener fcl;
+    @NullAllowed private FileChangeListener weakFCL;
     private boolean attached;
     private FileObject  root;
-    private Callable<FileObject>    storageCreator;
+    @NullAllowed private Callable<FileObject>    storageCreator;
     
     public SnippetsFolder(FileObject parentFolder) {
         this.parentFolder = parentFolder;
@@ -118,7 +120,7 @@ public class SnippetsFolder implements PersistentSnippets {
     }
 
     @Override
-    public Collection<FileObject> getSavedClasses(String folder) {
+    public Collection<FileObject> getSavedClasses(@NullAllowed String folder) {
         attach(parentFolder);
         FileObject dir = savedClassFolder(null);
         if (dir == null) {
@@ -132,7 +134,7 @@ public class SnippetsFolder implements PersistentSnippets {
     }
 
     @Override
-    public FileObject savedClassFolder(String name) {
+    public FileObject savedClassFolder(@NullAllowed String name) {
         attach(parentFolder);
         FileObject dir = root;
         return dir;
@@ -161,6 +163,7 @@ public class SnippetsFolder implements PersistentSnippets {
         return snipFile;
     }
 
+    @CheckForNull
     @Override
     public String getDescription(FileObject saved) {
         return null;

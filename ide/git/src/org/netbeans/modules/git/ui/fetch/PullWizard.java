@@ -28,6 +28,8 @@ import java.util.Map;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.git.GitBranch;
 import org.netbeans.libs.git.GitRemoteConfig;
 import org.netbeans.modules.git.ui.repository.remote.SelectUriStep;
@@ -44,7 +46,7 @@ class PullWizard  implements ChangeListener {
 
     private final Map<String, GitRemoteConfig> remotes;
     private PanelsIterator wizardIterator;
-    private WizardDescriptor wizardDescriptor;
+    @NullAllowed private WizardDescriptor wizardDescriptor;
     private final File repository;
 
     public PullWizard (File repository, Map<String, GitRemoteConfig> remotes) {
@@ -77,7 +79,7 @@ class PullWizard  implements ChangeListener {
         return wizardIterator.selectUriStep.getRemoteName();
     }
 
-    private void setErrorMessage (AbstractWizardPanel.Message msg) {
+    private void setErrorMessage (@NullAllowed AbstractWizardPanel.Message msg) {
         if (wizardDescriptor != null) {
             if (msg == null) {
                 wizardDescriptor.putProperty(WizardDescriptor.PROP_INFO_MESSAGE, null); // NOI18N
@@ -106,6 +108,7 @@ class PullWizard  implements ChangeListener {
         return wizardIterator.pullBranchesStep.getSelectedRefSpecs();
     }
 
+    @CheckForNull
     String getBranchToMerge () {
         return wizardIterator.pullBranchesStep.getBranchToMerge();
     }

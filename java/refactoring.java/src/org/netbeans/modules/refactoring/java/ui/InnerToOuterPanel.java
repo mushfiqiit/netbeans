@@ -26,6 +26,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.refactoring.java.api.InnerToOuterRefactoring;
 import org.netbeans.modules.refactoring.spi.ui.CustomRefactoringPanel;
 
@@ -108,6 +109,7 @@ public class InnerToOuterPanel extends JPanel implements CustomRefactoringPanel 
         return classNameField.getText();
     }
     
+    @CheckForNull
     public String getReferenceName() {
         if (fieldCheckBox.isSelected()) {
             return fieldNameField.getText();

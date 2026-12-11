@@ -21,6 +21,7 @@ package org.netbeans.modules.php.editor.elements;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.editor.api.ElementQuery;
 import org.netbeans.modules.php.editor.api.PhpElementKind;
 import org.netbeans.modules.php.editor.api.PhpModifiers;
@@ -48,8 +49,8 @@ public abstract class TypeElementImpl extends FullyQualifiedElementImpl implemen
             final Set<QualifiedName> ifaceNames,
             final Collection<QualifiedName> fqSuperInterfaces,
             final int flags,
-            final String fileUrl,
-            final ElementQuery elementQuery,
+            @NullAllowed final String fileUrl,
+            @NullAllowed final ElementQuery elementQuery,
             final boolean isDeprecated) {
         super(qualifiedName.toName().toString(), qualifiedName.toNamespaceName().toString(), fileUrl, offset, elementQuery, isDeprecated);
         this.superInterfaces = ifaceNames;

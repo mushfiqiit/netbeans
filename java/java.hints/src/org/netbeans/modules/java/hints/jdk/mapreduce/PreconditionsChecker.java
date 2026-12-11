@@ -34,6 +34,8 @@ import com.sun.source.tree.StatementTree;
 import com.sun.source.tree.Tree;
 import com.sun.source.tree.VariableTree;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import org.netbeans.api.java.source.support.ErrorAwareTreeScanner;
 import com.sun.source.util.Trees;
@@ -62,7 +64,7 @@ public class PreconditionsChecker {
     private ForLoopTreeVisitor visitor;
     private boolean hasUncaughtException = false;
     private boolean isForLoop;
-    private Set<Name> innerVariables;
+    @NullAllowed private Set<Name> innerVariables;
     private CompilationInfo workingCopy;
     private boolean isIterable;
 
@@ -81,6 +83,7 @@ public class PreconditionsChecker {
         }
     }
 
+    @CheckForNull
     public Set<Name> getInnerVariables() {
         return this.innerVariables;
     }
@@ -152,6 +155,7 @@ public class PreconditionsChecker {
         return this.visitor.reducerStatement;
     }
 
+    @CheckForNull
     public IdentifierTree getVariableToAssign() {
         return this.visitor.mutatedVariable;
     }
@@ -244,7 +248,7 @@ public class PreconditionsChecker {
         private CompilationInfo workingCopy;
         EnhancedForLoopTree loop;
         private Tree reducerStatement = null;
-        private IdentifierTree mutatedVariable;
+        @NullAllowed private IdentifierTree mutatedVariable;
         Map<Name, String> varToType = new HashMap<Name, String>();
 
         public ForLoopTreeVisitor(Set<Name> inners, CompilationInfo workingCopy, TreePath treePath, EnhancedForLoopTree loop) {

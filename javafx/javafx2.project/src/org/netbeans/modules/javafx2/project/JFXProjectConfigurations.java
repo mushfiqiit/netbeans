@@ -22,7 +22,9 @@ import java.io.IOException;
 import java.util.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.api.common.project.ProjectProperties;
 import org.netbeans.spi.project.support.ant.AntProjectHelper;
 import org.netbeans.spi.project.support.ant.EditableProperties;
@@ -83,9 +85,9 @@ public class JFXProjectConfigurations {
     private MultiProperty appParams;
     private MultiProperty appManifestEntries;
             
-    private Set<String> ERASED_CONFIGS;
+    @NullAllowed private Set<String> ERASED_CONFIGS;
     private BoundedPropertyGroups groups = new BoundedPropertyGroups();
-    private String active;
+    @NullAllowed private String active;
     
     private FileObject projectDir;
 
@@ -203,7 +205,7 @@ public class JFXProjectConfigurations {
     public String getActive() {
         return active;
     }
-    public void setActive(String config) {
+    public void setActive(@NullAllowed String config) {
         assert !configNameWrong(config);
         active = config;
     }
@@ -215,7 +217,7 @@ public class JFXProjectConfigurations {
         return RUN_CONFIGS.containsKey(config);
     }
 
-    public boolean isConfigEmpty(String config) {
+    public boolean isConfigEmpty(@NullAllowed String config) {
         assert !configNameWrong(config);
         Map<String,String/*|null*/> configMap = getConfig(config);
         if(configMap != null) {
@@ -238,7 +240,7 @@ public class JFXProjectConfigurations {
         return Collections.unmodifiableSet(RUN_CONFIGS.keySet());
     }
 
-    private Map<String,String/*|null*/> getConfigUnmodifyable(String config) {
+    private Map<String,String/*|null*/> getConfigUnmodifyable(@NullAllowed String config) {
         assert !configNameWrong(config);
         return Collections.unmodifiableMap(RUN_CONFIGS.get(config));
     }
@@ -251,20 +253,23 @@ public class JFXProjectConfigurations {
         return getConfigUnmodifyable(getActive());
     }
 
-    private Map<String,String/*|null*/> getConfig(String config) {
+    @CheckForNull
+    private Map<String,String/*|null*/> getConfig(@NullAllowed String config) {
         assert !configNameWrong(config);
         return RUN_CONFIGS.get(config);
     }
 
+    @CheckForNull
     private Map<String,String/*|null*/> getDefaultConfig() {
         return getConfig(null);
     }
 
+    @CheckForNull
     private Map<String,String/*|null*/> getActiveConfig() {
         return getConfig(getActive());
     }
 
-    private Map<String,String/*|null*/> getConfigNonNull(String config) {
+    private Map<String,String/*|null*/> getConfigNonNull(@NullAllowed String config) {
         assert !configNameWrong(config);
         Map<String,String/*|null*/> configMap = getConfig(config);
         if(configMap == null) {
@@ -289,7 +294,7 @@ public class JFXProjectConfigurations {
      * @param config
      * @param props 
      */
-    public void addToConfig(String config, Map<String,String/*|null*/> props) {
+    public void addToConfig(@NullAllowed String config, Map<String,String/*|null*/> props) {
         assert !configNameWrong(config);
         Map<String,String/*|null*/> configMap = getConfig(config);
         if(configMap == null) {
@@ -307,7 +312,7 @@ public class JFXProjectConfigurations {
         addToConfig(getActive(), props);
     }
 
-    public void addToConfig(String config, EditableProperties props) {
+    public void addToConfig(@NullAllowed String config, @NullAllowed EditableProperties props) {
         assert !configNameWrong(config);
         addToConfig(config, new HashMap<String,String>(props));
     }
@@ -340,7 +345,7 @@ public class JFXProjectConfigurations {
      * @param name
      * @return 
      */
-    public boolean isPropertySet(String config, @NonNull String prop) {
+    public boolean isPropertySet(@NullAllowed String config, @NonNull String prop) {
         assert !configNameWrong(config);
         Map<String,String/*|null*/> configMap = getConfig(config);
         if(configMap != null) {
@@ -366,7 +371,7 @@ public class JFXProjectConfigurations {
      * @param prop
      * @return 
      */
-    private boolean isBoundedToNonemptyProperty(String config, String prop) {
+    private boolean isBoundedToNonemptyProperty(@NullAllowed String config, String prop) {
         assert !configNameWrong(config);
         for(String name : groups.getBoundedProperties(prop)) {
             if(isPropertySet(config, name)) {
@@ -384,7 +389,7 @@ public class JFXProjectConfigurations {
      * @param name
      * @return 
      */
-    public String getProperty(String config, @NonNull String prop) {
+    public String getProperty(@NullAllowed String config, @NonNull String prop) {
         assert !configNameWrong(config);
         Map<String,String/*|null*/> configMap = getConfig(config);
         if(configMap != null) {
@@ -409,7 +414,7 @@ public class JFXProjectConfigurations {
      * @param name
      * @return 
      */
-    public String getPropertyTransparent(String config, @NonNull String prop) {
+    public String getPropertyTransparent(@NullAllowed String config, @NonNull String prop) {
         assert !configNameWrong(config);
         Map<String,String/*|null*/> configMap = getConfig(config);
         String value = null;
@@ -428,7 +433,7 @@ public class JFXProjectConfigurations {
 
     //----------------------------------------------------------
 
-    public void setProperty(String config, @NonNull String prop, String value) {
+    public void setProperty(@NullAllowed String config, @NonNull String prop, @NullAllowed String value) {
         setPropertyImpl(config, prop, value);
         solidifyBoundedGroups(config, prop);
         if(config == null) {
@@ -440,7 +445,7 @@ public class JFXProjectConfigurations {
         }
     }
 
-    private void setPropertyImpl(String config, @NonNull String prop, String value) {
+    private void setPropertyImpl(@NullAllowed String config, @NonNull String prop, @NullAllowed String value) {
         assert !configNameWrong(config);
         Map<String,String/*|null*/> configMap = getConfigNonNull(config);
         configMap.put(prop, value);            
@@ -454,7 +459,7 @@ public class JFXProjectConfigurations {
         setProperty(getActive(), prop, value);
     }
 
-    public void setPropertyTransparent(String config, @NonNull String prop, String value) {
+    public void setPropertyTransparent(@NullAllowed String config, @NonNull String prop, @NullAllowed String value) {
         assert !configNameWrong(config);
         if(config != null && JFXProjectProperties.isEqualText(getDefaultProperty(prop), value) && (!STATIC_PROPERTIES.contains(prop) || !isPropertySet(config, prop)) && isBoundedPropertiesEraseable(config, prop)) {
             eraseProperty(config, prop);
@@ -479,7 +484,7 @@ public class JFXProjectConfigurations {
      * @param prop
      * @return false if property had existed in config, true if it had been set by this method
      */
-    public boolean solidifyProperty(String config, @NonNull String prop) {
+    public boolean solidifyProperty(@NullAllowed String config, @NonNull String prop) {
         if(!isPropertySet(config, prop)) {
             if(config != null) {
                 setPropertyImpl(config, prop, getDefaultProperty(prop));
@@ -499,7 +504,7 @@ public class JFXProjectConfigurations {
      * @param prop
      * @return false if nothing was solidified, true otherwise
      */
-    private boolean solidifyBoundedGroups(String config, @NonNull String prop) {
+    private boolean solidifyBoundedGroups(@NullAllowed String config, @NonNull String prop) {
         boolean solidified = false;
         for(String name : groups.getBoundedProperties(prop)) {
             solidified |= solidifyProperty(config, name);
@@ -509,7 +514,7 @@ public class JFXProjectConfigurations {
 
     //----------------------------------------------------------
 
-    public void eraseProperty(String config, @NonNull String prop) {
+    public void eraseProperty(@NullAllowed String config, @NonNull String prop) {
         assert !configNameWrong(config);
         Map<String,String/*|null*/> configMap = getConfig(config);
         if(configMap != null) {
@@ -852,7 +857,7 @@ public class JFXProjectConfigurations {
      * @param commandLine
      * @return 
      */
-    public String getParamsTransparentAsString(String config, boolean commandLine) {
+    public String getParamsTransparentAsString(@NullAllowed String config, boolean commandLine) {
         return appParams.getEntriesTransparentAsString(config, commandLine);
     }
     
@@ -1350,7 +1355,7 @@ public class JFXProjectConfigurations {
     * @param ep editable properties to which to store the generated property
     * @return true if properties have been edited
     */
-    private boolean storeParamsAsCommandLine(String config, EditableProperties projectProperties) {
+    private boolean storeParamsAsCommandLine(@NullAllowed String config, EditableProperties projectProperties) {
         assert !configNameWrong(config);
         String params = appParams.getEntriesTransparentAsString(config, true, true);
         if(config != null) {
@@ -1623,7 +1628,7 @@ public class JFXProjectConfigurations {
          * @param entry
          * @return 
          */
-        private boolean isEntryHidden(Map<String,String> entry) {
+        private boolean isEntryHidden(@NullAllowed Map<String,String> entry) {
             if(entry != null && JFXProjectProperties.isTrue(entry.get(suffixes[2]))) {
                 return true;
             }
@@ -1687,7 +1692,7 @@ public class JFXProjectConfigurations {
             return entry != null ? entry.get(suffixes[0]) : null;
         }
 
-        private String getEntryValue(Map<String,String> entry) {
+        private String getEntryValue(@NullAllowed Map<String,String> entry) {
             return entry != null ? entry.get(suffixes[1]) : null;
         }
         
@@ -1712,7 +1717,7 @@ public class JFXProjectConfigurations {
          * @param name
          * @return 
          */
-        private boolean hasEntry(String config, @NonNull String name) {
+        private boolean hasEntry(@NullAllowed String config, @NonNull String name) {
             assert !configNameWrong(config);
             return getEntry(config, name) != null;
         }
@@ -1725,7 +1730,7 @@ public class JFXProjectConfigurations {
             return hasEntry(getActive(), name);
         }
 
-        public boolean hasEntryTransparent(String config, @NonNull String name) {
+        public boolean hasEntryTransparent(@NullAllowed String config, @NonNull String name) {
             assert !configNameWrong(config);
             return getEntryTransparent(config, name) != null;
         }
@@ -1749,7 +1754,7 @@ public class JFXProjectConfigurations {
          * @param value
          * @return 
          */
-        private boolean hasEntry(String config, @NonNull String name, @NonNull String value) {
+        private boolean hasEntry(@NullAllowed String config, @NonNull String name, @NonNull String value) {
             assert !configNameWrong(config);
             String v = getEntryValue(config, name);
             return JFXProjectProperties.isEqualText(v, value);
@@ -1763,7 +1768,7 @@ public class JFXProjectConfigurations {
             return hasEntry(getActive(), name, value);
         }
 
-        public boolean hasEntryTransparent(String config, @NonNull String name, @NonNull String value) {
+        public boolean hasEntryTransparent(@NullAllowed String config, @NonNull String name, @NonNull String value) {
             assert !configNameWrong(config);
             String v = getEntryValueTransparent(config, name);
             return JFXProjectProperties.isEqualText(v, value);
@@ -1782,11 +1787,11 @@ public class JFXProjectConfigurations {
         // search for entry named name and ask whether such
         // entry has any value
         
-        private boolean hasEntryValue(Map<String,String> entry) {
+        private boolean hasEntryValue(@NullAllowed Map<String,String> entry) {
             return entry != null && entry.containsKey(suffixes[1]);
         }
         
-        private boolean hasEntryValue(String config, @NonNull String name) {
+        private boolean hasEntryValue(@NullAllowed String config, @NonNull String name) {
             assert !configNameWrong(config);
             Map<String, String> entry = getEntry(config, name);
             return hasEntryValue(entry);
@@ -1800,7 +1805,7 @@ public class JFXProjectConfigurations {
             return hasEntryValue(getActive(), name);
         }
 
-        public boolean hasEntryValueTransparent(String config, @NonNull String name) {
+        public boolean hasEntryValueTransparent(@NullAllowed String config, @NonNull String name) {
             assert !configNameWrong(config);
             Map<String, String> entry = getEntry(config, name);
             if(config != null && entry == null) {
@@ -1826,20 +1831,23 @@ public class JFXProjectConfigurations {
          * @param name
          * @return 
          */
-        private Map<String, String> getEntry(String config, @NonNull String name) {
+        @CheckForNull
+        private Map<String, String> getEntry(@NullAllowed String config, @NonNull String name) {
             assert !configNameWrong(config);
             return getEntry(getEntries(config), name);
         }
 
+        @CheckForNull
         private Map<String, String> getDefaultEntry(@NonNull String name) {
             return getEntry((String)null, name);
         }
 
+        @CheckForNull
         private Map<String, String> getActiveEntry(@NonNull String name) {
             return getEntry(getActive(), name);
         }
 
-        public Map<String, String> getEntryTransparent(String config, @NonNull String name) {
+        public Map<String, String> getEntryTransparent(@NullAllowed String config, @NonNull String name) {
             assert !configNameWrong(config);
             Map<String, String> entry = getEntry(config, name);
             if(config != null && entry == null) {
@@ -1867,7 +1875,8 @@ public class JFXProjectConfigurations {
          * @param name
          * @return 
          */
-        private String getEntryValue(String config, @NonNull String name) {
+        @CheckForNull
+        private String getEntryValue(@NullAllowed String config, @NonNull String name) {
             assert !configNameWrong(config);
             Map<String,String/*|null*/> entry = getEntry(config, name);
             if(entry != null) {
@@ -1884,6 +1893,7 @@ public class JFXProjectConfigurations {
          * @param name
          * @return 
          */
+        @CheckForNull
         private String getDefaultEntryValue(@NonNull String name) {
             return getEntryValue((String)null, name);
         }
@@ -1896,6 +1906,7 @@ public class JFXProjectConfigurations {
          * @param name
          * @return 
          */
+        @CheckForNull
         private String getActiveEntryValue(@NonNull String name) {
             return getEntryValue(getActive(), name);
         }
@@ -1909,7 +1920,7 @@ public class JFXProjectConfigurations {
          * @param name
          * @return 
          */
-        public String getEntryValueTransparent(String config, @NonNull String name) {
+        public String getEntryValueTransparent(@NullAllowed String config, @NonNull String name) {
             assert !configNameWrong(config);
             Map<String, String> entry = getEntry(config, name);
             if(config != null && entry == null) {
@@ -1944,7 +1955,7 @@ public class JFXProjectConfigurations {
 
         //----------------------------------------------------------
 
-        private @NonNull List<Map<String,String/*|null*/>> getEntries(String config) {
+        private @NonNull List<Map<String,String/*|null*/>> getEntries(@NullAllowed String config) {
             assert !configNameWrong(config);
             return APP_MULTIPROPS.get(config);
         }
@@ -1953,6 +1964,7 @@ public class JFXProjectConfigurations {
             return APP_MULTIPROPS.get(null);
         }
 
+        @CheckForNull
         private List<Map<String,String/*|null*/>> getActiveEntries() {
             return APP_MULTIPROPS.get(getActive());
         }
@@ -1965,7 +1977,7 @@ public class JFXProjectConfigurations {
         * @param config current config
         * @return union of default and current entries
         */
-        public List<Map<String,String/*|null*/>> getEntriesTransparent(String config) {
+        public List<Map<String,String/*|null*/>> getEntriesTransparent(@NullAllowed String config) {
             assert !configNameWrong(config);
             if(config == null) {
                 return removeHiddenEntries(getDefaultEntries());
@@ -2044,12 +2056,12 @@ public class JFXProjectConfigurations {
             return getEntriesAsString(getActiveEntries(), commandLine);
         }
 
-        public String getEntriesTransparentAsString(String config, boolean commandLine) {
+        public String getEntriesTransparentAsString(@NullAllowed String config, boolean commandLine) {
             assert !configNameWrong(config);
             return getEntriesAsString(getEntriesTransparent(config), commandLine);
         }
 
-        public String getEntriesTransparentAsString(String config, boolean commandLine, boolean quoteParams) {
+        public String getEntriesTransparentAsString(@NullAllowed String config, boolean commandLine, boolean quoteParams) {
             assert !configNameWrong(config);
             return getEntriesAsString(getEntriesTransparent(config), commandLine, quoteParams);
         }
@@ -2062,11 +2074,11 @@ public class JFXProjectConfigurations {
             return getEntriesAsString(getActiveEntriesTransparent(), commandLine);
         }
 
-        private String getEntriesAsString(List<Map<String,String/*|null*/>> props, boolean commandLine) {
+        private String getEntriesAsString(@NullAllowed List<Map<String,String/*|null*/>> props, boolean commandLine) {
             return getEntriesAsString(props, commandLine, false);
         }
 
-        private String getEntriesAsString(List<Map<String,String/*|null*/>> props, boolean commandLine, boolean quoteParams) {
+        private String getEntriesAsString(@NullAllowed List<Map<String,String/*|null*/>> props, boolean commandLine, boolean quoteParams) {
             StringBuilder sb = new StringBuilder();
             if(props != null) {
                 int index = 0;
@@ -2172,7 +2184,7 @@ public class JFXProjectConfigurations {
          * Add (or replace if present) entry 
          * to configuration config
          */
-        private void addEntry(String config, @NonNull Map<String,String> entry) {
+        private void addEntry(@NullAllowed String config, @NonNull Map<String,String> entry) {
             assert !configNameWrong(config);
             List<Map<String,String/*|null*/>> props = getEntries(config);
             if(props == null) {
@@ -2198,7 +2210,7 @@ public class JFXProjectConfigurations {
          * Add (or replace if present) valueless entry (e.g., run argument)
          * to configuration config
          */
-        private Map<String, String> addEntry(String config, @NonNull String name) {
+        private Map<String, String> addEntry(@NullAllowed String config, @NonNull String name) {
             assert !configNameWrong(config);
             List<Map<String,String/*|null*/>> props = getEntries(config);
             if(props == null) {
@@ -2220,7 +2232,7 @@ public class JFXProjectConfigurations {
             return addEntry(getActive(), name);
         }
 
-        public Map<String, String> addEntryTransparent(String config, @NonNull String name) {
+        public Map<String, String> addEntryTransparent(@NullAllowed String config, @NonNull String name) {
             assert !configNameWrong(config);
             if(config == null) {                
                 for(String c: getConfigNames()) {
@@ -2254,7 +2266,7 @@ public class JFXProjectConfigurations {
          * Add (or replace if present) named entry (i.e., having a value)
          * to configuration config
          */
-        private Map<String, String> addEntry(String config, @NonNull String name, String value) {
+        private Map<String, String> addEntry(@NullAllowed String config, @NonNull String name, String value) {
             assert !configNameWrong(config);
             List<Map<String,String/*|null*/>> props = getEntries(config);
             if(props == null) {
@@ -2276,7 +2288,7 @@ public class JFXProjectConfigurations {
             return addEntry(getActive(), name, value);
         }
 
-        public Map<String, String> addEntryTransparent(String config, @NonNull String name, String value) {
+        public Map<String, String> addEntryTransparent(@NullAllowed String config, @NonNull String name, String value) {
             assert !configNameWrong(config);
             if(config == null) {                
                 for(String c: getConfigNames()) {
@@ -2314,7 +2326,7 @@ public class JFXProjectConfigurations {
         * @param config
         * @param entries 
         */
-        public void setEntriesTransparent(String config, List<Map<String,String/*|null*/>>/*|null*/ entries) {
+        public void setEntriesTransparent(@NullAllowed String config, List<Map<String,String/*|null*/>>/*|null*/ entries) {
             assert !configNameWrong(config);
             if(config == null) {
                 List<Map<String,String>> newDefault = new ArrayList<Map<String, String>>();
@@ -2387,7 +2399,7 @@ public class JFXProjectConfigurations {
 
         //----------------------------------------------------------
 
-        private void eraseEntry(String config, @NonNull String name) {
+        private void eraseEntry(@NullAllowed String config, @NonNull String name) {
             assert !configNameWrong(config);
             eraseEntry(getEntries(config), name);
         }
@@ -2409,7 +2421,7 @@ public class JFXProjectConfigurations {
             }
         }
 
-        public void eraseEntryTransparent(String config, @NonNull String name) {
+        public void eraseEntryTransparent(@NullAllowed String config, @NonNull String name) {
             assert !configNameWrong(config);
             if(config == null) {                
                 eraseNonDefaultEntries(name, true);
@@ -2436,7 +2448,7 @@ public class JFXProjectConfigurations {
             eraseEntryTransparent(getActive(), name);
         }
 
-        private void eraseEntries(String config) {
+        private void eraseEntries(@NullAllowed String config) {
             assert !configNameWrong(config);
             APP_MULTIPROPS.remove(config);
         }
@@ -2449,7 +2461,7 @@ public class JFXProjectConfigurations {
             eraseEntries(getActive());
         }
 
-        public void eraseEntriesTransparent(String config) {
+        public void eraseEntriesTransparent(@NullAllowed String config) {
             assert !configNameWrong(config);
             if(config == null) {               
                 // erase all equal hidden entries in nondefault configs
@@ -2502,6 +2514,7 @@ public class JFXProjectConfigurations {
         * @param entryName entry to be searched for
         * @return entry if found, null otherwise
         */
+        @CheckForNull
         private Map<String, String> getEntry(List<Map<String, String>> entries, String entryName) {
             if(entries != null && entryName != null) {
                 for(Map<String, String> map : entries) {
@@ -2556,6 +2569,7 @@ public class JFXProjectConfigurations {
             return prop != null && prop.startsWith(prefix) && prop.endsWith(suffixes[2]);
         }
 
+        @CheckForNull
         private String getEntryValueProperty(String entryNameProperty) {
             if(entryNameProperty != null && isEntryNameProperty(entryNameProperty)) {
                 return entryNameProperty.replace(suffixes[0], suffixes[1]);
@@ -2563,6 +2577,7 @@ public class JFXProjectConfigurations {
             return null;
         }
 
+        @CheckForNull
         private String getEntryHiddenProperty(String entryNameProperty) {
             if(entryNameProperty != null && isEntryNameProperty(entryNameProperty)) {
                 return entryNameProperty.replace(suffixes[0], suffixes[2]);
@@ -2606,7 +2621,7 @@ public class JFXProjectConfigurations {
          * @param propNamesUsed possibly nonempty list of property names to be avoided (to prevent duplication across various configurations etc)
          * @return true if private properties have been updated
          */
-        private boolean updateEntryProperties(String config, @NonNull EditableProperties projectProperties, @NonNull EditableProperties privateProperties, @NonNull List<String> propNamesUsed) {
+        private boolean updateEntryProperties(@NullAllowed String config, @NonNull EditableProperties projectProperties, @NonNull EditableProperties privateProperties, @NonNull List<String> propNamesUsed) {
             assert !configNameWrong(config);
             boolean privateUpdated = false;
             List<Map<String, String>> reduce = JFXProjectUtils.copyList(getEntries(config));
@@ -2711,7 +2726,7 @@ public class JFXProjectConfigurations {
         * 
         * @param ep editable properties
         */
-        private void cleanEntryPropertiesIfEmpty(String config, EditableProperties ep) {
+        private void cleanEntryPropertiesIfEmpty(@NullAllowed String config, EditableProperties ep) {
             assert !configNameWrong(config);
             List<String> toRemove = new LinkedList<String>();
             for(String prop : ep.keySet()) {
@@ -2794,7 +2809,7 @@ public class JFXProjectConfigurations {
         * @param ep editable properties to extract from
         * @param props application entries to add to / update in
         */
-        private void extractEntries(@NonNull EditableProperties ep, String config) {
+        private void extractEntries(@NonNull EditableProperties ep, @NullAllowed String config) {
             if(ep != null) {
                 for(String prop : ep.keySet()) {
                     if(isEntryNameProperty(prop)) {

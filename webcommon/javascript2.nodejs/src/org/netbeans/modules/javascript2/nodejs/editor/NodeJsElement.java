@@ -20,6 +20,8 @@ package org.netbeans.modules.javascript2.nodejs.editor;
 
 import java.util.Collections;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.ElementHandle;
 import org.netbeans.modules.csl.api.ElementKind;
 import org.netbeans.modules.csl.api.Modifier;
@@ -36,15 +38,15 @@ public class NodeJsElement implements ElementHandle {
 
     private final String name;
     private final ElementKind kind;
-    private final String documentation;
-    private final String template;
+    @NullAllowed private final String documentation;
+    @NullAllowed private final String template;
     private final FileObject fo;
 
-    public NodeJsElement(FileObject fo, String name, String documentation, ElementKind kind) {
+    public NodeJsElement(FileObject fo, String name, @NullAllowed String documentation, ElementKind kind) {
         this(fo, name, documentation, null, kind);
     }
     
-    public NodeJsElement(FileObject fo, String name, String documentation, String template, ElementKind kind) {
+    public NodeJsElement(FileObject fo, String name, @NullAllowed String documentation, @NullAllowed String template, ElementKind kind) {
         this.name = name;
         this.kind = kind;
         this.documentation = documentation;
@@ -92,10 +94,12 @@ public class NodeJsElement implements ElementHandle {
         return OffsetRange.NONE;
     }
     
+    @CheckForNull
     public String getDocumentation() {
         return documentation;
     }
 
+    @CheckForNull
     public String getTemplate() {
         return template;
     }
@@ -105,6 +109,7 @@ public class NodeJsElement implements ElementHandle {
             super(file, file.getNameExt(), null, ElementKind.FILE);
         }
 
+        @CheckForNull
         @Override
         public String getDocumentation() {
             return super.getDocumentation(); //To change body of generated methods, choose Tools | Templates.
@@ -138,6 +143,7 @@ public class NodeJsElement implements ElementHandle {
             super(fo, name, null, ElementKind.MODULE);
         }
 
+        @CheckForNull
         @Override
         public String getDocumentation() {
             FileObject fo = getFileObject();    

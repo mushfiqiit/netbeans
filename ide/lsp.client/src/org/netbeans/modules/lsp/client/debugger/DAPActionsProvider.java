@@ -25,6 +25,7 @@ import java.util.logging.Logger;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.ActionsManager;
 import org.netbeans.spi.debugger.ActionsProvider;
 import org.netbeans.spi.debugger.ActionsProviderSupport;
@@ -55,7 +56,7 @@ public final class DAPActionsProvider extends ActionsProviderSupport implements 
 
     /** The ReqeustProcessor used by action performers. */
     private static final RequestProcessor     ACTIONS_WORKER = new RequestProcessor("DAP debugger actions RP", 1);
-    private static RequestProcessor     killRequestProcessor;
+    @NullAllowed private static RequestProcessor     killRequestProcessor;
 
     private final DAPDebugger debugger;
 

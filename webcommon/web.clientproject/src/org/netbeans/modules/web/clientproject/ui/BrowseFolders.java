@@ -38,6 +38,8 @@ import javax.swing.JButton;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.tree.TreeSelectionModel;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.SourceGroup;
 import org.netbeans.api.queries.VisibilityQuery;
 import org.openide.DialogDescriptor;
@@ -142,6 +144,7 @@ public class BrowseFolders extends JPanel implements ExplorerManager.Provider {
         }
     }
 
+    @CheckForNull
     private Node findNode(Node[] nodes, String[] path) {
         for (Node node : nodes) {
             try {
@@ -199,6 +202,7 @@ public class BrowseFolders extends JPanel implements ExplorerManager.Provider {
     private javax.swing.JLabel jLabel1;
     // End of variables declaration//GEN-END:variables
 
+    @CheckForNull
     public static FileObject showDialog(SourceGroup[] folders, Class<?> target, String preselectedFileName) {
         BrowseFolders bf = new BrowseFolders(folders, target, preselectedFileName);
 
@@ -229,6 +233,7 @@ public class BrowseFolders extends JPanel implements ExplorerManager.Provider {
         return optionsListener.getResult();
     }
 
+    @CheckForNull
     public static FileObject showDialog(FileObject[] folders, Class<?> target, String preselectedFileName) {
         SourceGroup[] groups = new SourceGroup[folders.length];
         int i = 0;
@@ -242,7 +247,7 @@ public class BrowseFolders extends JPanel implements ExplorerManager.Provider {
      */
     private final class SourceGroupsChildren extends Children.Keys<SourceGroupsChildren.Key> {
 
-        private final SourceGroup[] groups;
+        @NullAllowed private final SourceGroup[] groups;
         private final SourceGroup group;
         private final FileObject fo;
 
@@ -365,7 +370,7 @@ public class BrowseFolders extends JPanel implements ExplorerManager.Provider {
         private final BrowseFolders browsePanel;
         private final Class<?> target;
 
-        private FileObject result;
+        @NullAllowed private FileObject result;
 
         public OptionsListener(BrowseFolders browsePanel, Class<?> target) {
             this.browsePanel = browsePanel;
@@ -397,6 +402,7 @@ public class BrowseFolders extends JPanel implements ExplorerManager.Provider {
             }
         }
 
+        @CheckForNull
         public FileObject getResult() {
             return result;
         }
@@ -425,6 +431,7 @@ public class BrowseFolders extends JPanel implements ExplorerManager.Provider {
             return fo.getNameExt();
         }
 
+        @CheckForNull
         @Override
         public Icon getIcon(boolean opened) {
             return null;

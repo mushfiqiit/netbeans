@@ -30,6 +30,8 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.Module;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.UpdateElement;
 import org.netbeans.api.autoupdate.UpdateManager;
 import org.netbeans.api.autoupdate.UpdateUnit;
@@ -51,8 +53,8 @@ public class FeatureUpdateElementImpl extends UpdateElementImpl {
     private String displayName;
     private SpecificationVersion specVersion;
     private String description;
-    private String homepage;
-    private String category;
+    @NullAllowed private String homepage;
+    @NullAllowed private String category;
     private InstallInfo installInfo;
     private static final Logger LOG = Logger.getLogger (FeatureUpdateElementImpl.class.getName ());
     
@@ -67,7 +69,7 @@ public class FeatureUpdateElementImpl extends UpdateElementImpl {
     public FeatureUpdateElementImpl (FeatureItem item, String providerName,
             Set<ModuleUpdateElementImpl> moduleElementsImpl,
             Set<FeatureUpdateElementImpl> featureElementsImpl,
-            Set<String> missing, 
+            @NullAllowed Set<String> missing, 
             UpdateManager.TYPE type) {
         super (item, providerName);
         this.type = type;
@@ -113,6 +115,7 @@ public class FeatureUpdateElementImpl extends UpdateElementImpl {
         return description;
     }
     
+    @CheckForNull
     @Override
     public String getNotification() {
         return null;
@@ -132,6 +135,7 @@ public class FeatureUpdateElementImpl extends UpdateElementImpl {
         return res;
     }
     
+    @CheckForNull
     @Override
     public String getHomepage () {
         return homepage;
@@ -172,6 +176,7 @@ public class FeatureUpdateElementImpl extends UpdateElementImpl {
         return category;
     }
     
+    @CheckForNull
     @Override
     public String getDate () {
         String res = null;
@@ -419,7 +424,7 @@ public class FeatureUpdateElementImpl extends UpdateElementImpl {
 
         private Set<ModuleUpdateElementImpl> processContainedModules (
             Set<String> dependenciesToModulesOrFeatures,
-            UpdateUnitProvider provider,
+            @NullAllowed UpdateUnitProvider provider,
             Set<FeatureUpdateElementImpl> depFeatures
         ) {
             Set<ModuleUpdateElementImpl> res = new HashSet<ModuleUpdateElementImpl> ();
@@ -508,6 +513,7 @@ public class FeatureUpdateElementImpl extends UpdateElementImpl {
             return res;
         }
 
+        @CheckForNull
         private static UpdateElement getMatchedUpdateElement (UpdateUnit unit, Dependency dep) {
             // find installed
             if (match (unit.getInstalled (), dep)) {

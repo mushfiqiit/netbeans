@@ -32,6 +32,7 @@ import javax.swing.Timer;
 import javax.swing.UIManager;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gsf.testrunner.ui.output.OutputDocument;
 import org.netbeans.modules.gsf.testrunner.ui.output.OutputEditorKit;
 import org.openide.ErrorManager;
@@ -97,7 +98,7 @@ final class ResultPanelOutput extends JScrollPane
     /** */
     private final ResultDisplayHandler displayHandler;
     
-    private Timer timer = null;
+    @NullAllowed private Timer timer = null;
     
     /*
      * accessed from multiple threads but accessed only from blocks

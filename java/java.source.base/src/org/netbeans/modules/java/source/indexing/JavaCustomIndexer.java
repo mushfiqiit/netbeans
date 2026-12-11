@@ -529,6 +529,7 @@ public class JavaCustomIndexer extends CustomIndexer {
         }
     }
 
+    @CheckForNull
     private static CompileTuple createTuple(Context context, JavaParsingContext javaContext, Indexable indexable) {
         File root = null;
         if (!context.checkForEditorModifications() && "file".equals(indexable.getURL().getProtocol()) && (root = FileUtil.toFile(context.getRoot())) != null) { //NOI18N
@@ -1269,6 +1270,7 @@ public class JavaCustomIndexer extends CustomIndexer {
             return getIndexerName().hashCode();
         }
 
+        @CheckForNull
         @MimeRegistration(mimeType="text/x-java", service=CustomIndexerFactory.class)
         public static Factory register() {
             return NoJavacHelper.hasWorkingJavac() ? new Factory() : null;
@@ -1306,8 +1308,8 @@ public class JavaCustomIndexer extends CustomIndexer {
     
     private static final class ErrorConvertorImpl implements Convertor<Diagnostic<?>> {
         private final ErrorKind errorKind;
-        private final LineMap lm;
-        public ErrorConvertorImpl(ErrorKind errorKind, LineMap lm) {
+        @NullAllowed private final LineMap lm;
+        public ErrorConvertorImpl(ErrorKind errorKind, @NullAllowed LineMap lm) {
             this.errorKind = errorKind;
             this.lm = lm;
         }
@@ -1412,7 +1414,7 @@ public class JavaCustomIndexer extends CustomIndexer {
         return null;
     }
 
-    private static Pair<Object,Method> heapDumper;
+    @NullAllowed private static Pair<Object,Method> heapDumper;
 
     private static String computeJavacVersion() {
         return SourceVersion.latest().toString();

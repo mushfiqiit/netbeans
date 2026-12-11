@@ -38,6 +38,8 @@ import javax.swing.JMenuItem;
 import javax.swing.KeyStroke;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.TextAction;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorActionRegistration;
 import org.netbeans.modules.editor.lib2.actions.EditorActionUtilities;
 import org.netbeans.modules.editor.lib2.actions.MacroRecording;
@@ -261,9 +263,9 @@ public abstract class AbstractEditorAction extends TextAction implements
      * If this action is a wrapper action around the delegate action which will be constructed
      * upon performing the action then this variable will hold the delegate action instance.
      */
-    private Action delegateAction;
+    @NullAllowed private Action delegateAction;
 
-    private PreferencesNodeAndListener preferencesNodeAndListener;
+    @NullAllowed private PreferencesNodeAndListener preferencesNodeAndListener;
 
     private static final Action UNITIALIZED_ACTION = EditorActionUtilities.createEmptyAction();
 
@@ -299,7 +301,7 @@ public abstract class AbstractEditorAction extends TextAction implements
      * @param attrs non-null attributes that hold action's properties.
      *  The map is expected to be constant (no key-value changes).
      */
-    protected AbstractEditorAction(Map<String,?> attrs) {
+    protected AbstractEditorAction(@NullAllowed Map<String,?> attrs) {
         super(null); // Action.NAME property will come from attrs in createValue()
         properties = new HashMap<String,Object>();
         if (attrs != null) {
@@ -430,6 +432,7 @@ public abstract class AbstractEditorAction extends TextAction implements
     /**
      * @return value of <code>Action.NAME</code> property.
      */
+    @CheckForNull
     protected final String actionName() {
         return (String) getValue(Action.NAME);
     }
@@ -483,7 +486,7 @@ public abstract class AbstractEditorAction extends TextAction implements
         }
     }
     
-    private static boolean isLogged(String actionName) {
+    private static boolean isLogged(@NullAllowed String actionName) {
         return actionName != null &&
                 !"default-typed".equals(actionName) && //NOI18N
                 -1 == actionName.indexOf("build-tool-tip") &&//NOI18N
@@ -500,6 +503,7 @@ public abstract class AbstractEditorAction extends TextAction implements
                 ));
     }
 
+    @CheckForNull
     @Override
     public final Object getValue(String key) {
         Action dAction = delegateAction;
@@ -521,6 +525,7 @@ public abstract class AbstractEditorAction extends TextAction implements
         return getValueLocal(key);
     }
 
+    @CheckForNull
     private Object getValueLocal(String key) {
         if ("enabled" == key) { // Same == in AbstractAction
             return enabled;
@@ -562,6 +567,7 @@ public abstract class AbstractEditorAction extends TextAction implements
      * @param key key of the property.
      * @return value of the property or null.
      */
+    @CheckForNull
     protected Object createValue(String key) {
         Object value;
         if (Action.SMALL_ICON.equals(key)) {
@@ -632,6 +638,7 @@ public abstract class AbstractEditorAction extends TextAction implements
         this.attrs = attrs;
     }
 
+    @CheckForNull
     private Action getDelegateAction() {
         Action dAction = delegateAction;
         if (dAction == UNITIALIZED_ACTION) { // Delegate should be created

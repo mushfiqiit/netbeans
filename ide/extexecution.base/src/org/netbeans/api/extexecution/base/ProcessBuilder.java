@@ -26,6 +26,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.Callable;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.extexecution.base.ExternalProcessBuilder;
@@ -77,10 +78,10 @@ public final class ProcessBuilder implements Callable<Process>, Lookup.Provider 
     private final String description;
 
     /**<i>GuardedBy("lock")</i>*/
-    private String executable;
+    @NullAllowed private String executable;
 
     /**<i>GuardedBy("lock")</i>*/
-    private String workingDirectory;
+    @NullAllowed private String workingDirectory;
 
     /**<i>GuardedBy("lock")</i>*/
     private final List<String> arguments = new ArrayList<String>();
@@ -316,6 +317,7 @@ public final class ProcessBuilder implements Callable<Process>, Lookup.Provider 
             this.pathName = ExternalProcessBuilder.getPathName(systemEnvironment);
         }
 
+        @CheckForNull
         @Override
         public String getVariable(String name) {
             synchronized (builder) {

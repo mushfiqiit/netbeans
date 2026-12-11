@@ -21,6 +21,7 @@ package org.netbeans.modules.web.clientproject.ant;
 import java.io.File;
 import java.io.IOException;
 import java.io.OutputStream;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.clientproject.env.CommonProjectHelper;
@@ -34,9 +35,9 @@ import org.openide.util.EditableProperties;
 // copied from web.common
 final class LicensePanelSupportImpl 
 extends Licenses implements CustomizerUtilities.LicensePanelContentHandler {
-    private String licenseName;
+    @NullAllowed private String licenseName;
     private String licensePath;
-    private String licenseContent;
+    @NullAllowed private String licenseContent;
 
     private Values evaluator;
     private CommonProjectHelper antHelper;
@@ -55,11 +56,13 @@ extends Licenses implements CustomizerUtilities.LicensePanelContentHandler {
         return licensePath;
     }
 
+    @CheckForNull
     @Override
     public String getGlobalLicenseName() {
         return licenseName;
     }
 
+    @CheckForNull
     @Override
     public FileObject resolveProjectLocation(@NonNull String path) {
         String evaluated = evaluator.evaluate(path);

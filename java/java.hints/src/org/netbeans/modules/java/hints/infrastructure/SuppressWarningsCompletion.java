@@ -35,6 +35,8 @@ import javax.lang.model.element.AnnotationMirror;
 import javax.lang.model.element.Element;
 import javax.lang.model.element.ExecutableElement;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.hints.spiimpl.RulesManager;
 import org.netbeans.modules.java.hints.providers.spi.HintMetadata;
 
@@ -100,13 +102,13 @@ public class SuppressWarningsCompletion implements Processor {
     private final class CompletionImpl implements Completion {
 
         private final String value;
-        private final String message;
+        @NullAllowed private final String message;
 
         public CompletionImpl(String value) {
             this(value, null);
         }
 
-        public CompletionImpl(String value, String message) {
+        public CompletionImpl(String value, @NullAllowed String message) {
             this.value = '\"' + value + '\"';
             this.message = message;
         }
@@ -115,6 +117,7 @@ public class SuppressWarningsCompletion implements Processor {
             return value;
         }
 
+        @CheckForNull
         public String getMessage() {
             return message;
         }

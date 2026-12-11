@@ -23,6 +23,7 @@ import org.eclipse.lsp4j.jsonrpc.util.Preconditions;
 import org.eclipse.lsp4j.jsonrpc.validation.NonNull;
 import org.eclipse.xtext.xbase.lib.Pure;
 import org.eclipse.xtext.xbase.lib.util.ToStringBuilder;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Represents an item that can be selected from a list of items.
@@ -65,7 +66,7 @@ public class QuickPickItem {
         this.label = Preconditions.checkNotNull(label, "label");
     }
 
-    public QuickPickItem(@NonNull final String label, final String description, final String detail, final boolean picked, final Object userData) {
+    public QuickPickItem(@NonNull final String label, @NullAllowed final String description, @NullAllowed final String detail, final boolean picked, final Object userData) {
         this(label);
         this.description = description;
         this.detail = detail;

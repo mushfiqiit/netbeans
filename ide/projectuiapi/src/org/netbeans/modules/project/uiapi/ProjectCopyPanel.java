@@ -24,6 +24,8 @@ import javax.swing.UIManager;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.api.progress.ProgressHandleFactory;
 import org.netbeans.api.project.Project;
@@ -291,7 +293,7 @@ public class ProjectCopyPanel extends javax.swing.JPanel implements DocumentList
     private javax.swing.JTextArea warningTextArea;
     // End of variables declaration//GEN-END:variables
     
-    private String lastComputedName;
+    @NullAllowed private String lastComputedName;
     
     private String computeValidProjectName(String projectLocation, String projectNamePrefix) {
         File location = new File(projectLocation);
@@ -422,6 +424,7 @@ public class ProjectCopyPanel extends javax.swing.JPanel implements DocumentList
         }
     }
     
+    @CheckForNull
     private String computeError() {
         File location = new File(projectLocation.getText());
         return DefaultProjectOperationsImplementation.computeError(location, projectName.getText(), projectFolder.getText(), false);

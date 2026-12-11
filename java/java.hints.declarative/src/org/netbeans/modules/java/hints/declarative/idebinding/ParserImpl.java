@@ -20,6 +20,8 @@ package org.netbeans.modules.java.hints.declarative.idebinding;
 
 import java.util.Collection;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.modules.java.hints.declarative.DeclarativeHintTokenId;
 import org.netbeans.modules.java.hints.declarative.DeclarativeHintsParser;
@@ -37,7 +39,7 @@ import org.netbeans.modules.parsing.spi.SourceModificationEvent;
 public class ParserImpl extends Parser {
 
     private Snapshot snapshot;
-    private DeclarativeHintsParser.Result result;
+    @NullAllowed private DeclarativeHintsParser.Result result;
     
     @Override
     public void parse(Snapshot snapshot, Task task, SourceModificationEvent event) throws ParseException {
@@ -88,6 +90,7 @@ public class ParserImpl extends Parser {
         }
     }
 
+    @CheckForNull
     public static DeclarativeHintsParser.Result getResult(Result r) {
         if (r instanceof ResultImpl) {
             return ((ResultImpl) r).result;

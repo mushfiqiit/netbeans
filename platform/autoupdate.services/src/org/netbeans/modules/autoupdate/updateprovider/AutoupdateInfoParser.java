@@ -56,6 +56,8 @@ import javax.xml.transform.TransformerException;
 import javax.xml.transform.TransformerFactory;
 import javax.xml.transform.dom.DOMSource;
 import javax.xml.transform.stream.StreamResult;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.autoupdate.services.Trampoline;
 import org.netbeans.modules.autoupdate.services.UpdateLicenseImpl;
 import org.netbeans.modules.autoupdate.services.Utilities;
@@ -292,22 +294,22 @@ public class AutoupdateInfoParser extends DefaultHandler {
     
     private static class ModuleDescriptor {
         private String moduleCodeName;
-        private String targetcluster;
-        private String homepage;
-        private String downloadSize;
-        private String author;
-        private String publishDate;
-        private String notification;
-        private String fragmentHost;
+        @NullAllowed private String targetcluster;
+        @NullAllowed private String homepage;
+        @NullAllowed private String downloadSize;
+        @NullAllowed private String author;
+        @NullAllowed private String publishDate;
+        @NullAllowed private String notification;
+        @NullAllowed private String fragmentHost;
 
-        private Boolean needsRestart;
-        private Boolean isGlobal;
+        @NullAllowed private Boolean needsRestart;
+        @NullAllowed private Boolean isGlobal;
         private Boolean isEager;
         private Boolean isAutoload;
         private Boolean isPreferredUpdate;
 
-        private String specVersion;
-        private Manifest mf;
+        @NullAllowed private String specVersion;
+        @NullAllowed private Manifest mf;
 
         private UpdateLicense lic;
         
@@ -421,6 +423,7 @@ public class AutoupdateInfoParser extends DefaultHandler {
         return new InputSource (new BufferedInputStream (jf.getInputStream (entry)));
     }
     
+    @CheckForNull
     private static InputStream getAutoupdateInfoInputStream (File nbmFile) throws IOException, SAXException {
         try {
             // find info.xml entry
@@ -620,6 +623,7 @@ public class AutoupdateInfoParser extends DefaultHandler {
         return module;
     }
 
+    @CheckForNull
     private static String loc(Properties localized, java.util.jar.Attributes attr, String key) {
         String val = attr.getValue(key);
         if (val == null) {
@@ -631,7 +635,8 @@ public class AutoupdateInfoParser extends DefaultHandler {
         }
     }
     
-    private static String extractCodeName(java.util.jar.Attributes attr, boolean[] osgi) {
+    @CheckForNull
+    private static String extractCodeName(java.util.jar.Attributes attr, @NullAllowed boolean[] osgi) {
         String codename = attr.getValue("OpenIDE-Module");
         if (codename != null) {
             return codename;

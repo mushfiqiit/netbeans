@@ -20,6 +20,7 @@
 package org.netbeans.spi.jumpto.type;
 
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.spi.jumpto.support.Descriptor;
 import org.openide.filesystems.FileObject;
@@ -52,6 +53,7 @@ public abstract class TypeDescriptor extends Descriptor {
      * 
      * @return The name of the outer class of this type, if any, otherwise return null
      */
+    @CheckForNull
     public abstract String getOuterName();
 
     /**
@@ -71,6 +73,7 @@ public abstract class TypeDescriptor extends Descriptor {
      * @return A description of the context of the type, such as the fully qualified name
      *   minus the name part
      */
+    @CheckForNull
     public abstract String getContextName();
 
     /** 
@@ -80,6 +83,7 @@ public abstract class TypeDescriptor extends Descriptor {
      * 
      * @return An Icon to be shown on the left hand side with the type entry
      */
+     @CheckForNull
      public abstract Icon getIcon();
      
     /**
@@ -87,6 +91,7 @@ public abstract class TypeDescriptor extends Descriptor {
      * 
      * @return The display name of the project containing the type declaration
      */
+    @CheckForNull
     public abstract String getProjectName();
      
     /**
@@ -96,6 +101,7 @@ public abstract class TypeDescriptor extends Descriptor {
      * 
      * @return A project icon corresponding to the project defining this type
      */
+    @CheckForNull
     public abstract Icon getProjectIcon();
      
     /**
@@ -106,6 +112,7 @@ public abstract class TypeDescriptor extends Descriptor {
      * 
      * @return The file object where the type is defined
      */
+    @CheckForNull
     public abstract FileObject getFileObject();
 
     /**

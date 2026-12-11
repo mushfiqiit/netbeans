@@ -43,6 +43,8 @@ import java.util.logging.Logger;
 import java.util.prefs.Preferences;
 import javax.swing.JFileChooser;
 import javax.swing.filechooser.FileFilter;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.UpdateElement;
 import org.netbeans.api.autoupdate.UpdateManager;
 import org.netbeans.api.autoupdate.UpdateUnit;
@@ -227,6 +229,7 @@ public class LocalDownloadSupport {
         return codeName2unit;
     }
 
+    @CheckForNull
     private String getUnitCodeName (File nbm) {
         assert nbm != null : "Invalid file " + nbm;
         if (nbm != null) {
@@ -247,6 +250,7 @@ public class LocalDownloadSupport {
         return null;
     }
 
+    @CheckForNull
     private UpdateUnit createUpdateUnitFromNBM (File nbm, boolean quiet) {
         UpdateUnitProviderFactory factory = UpdateUnitProviderFactory.getDefault ();
         UpdateUnitProvider provider = factory.create (nbm.getName (), new File[] {nbm});
@@ -335,8 +339,8 @@ public class LocalDownloadSupport {
 
     private static class FileList {
 
-        private Set<File> allFiles = null;
-        private Set<File> checkedFiles = null;
+        @NullAllowed private Set<File> allFiles = null;
+        @NullAllowed private Set<File> checkedFiles = null;
 
         Set<File> getAllFiles () {
             if (allFiles == null) {

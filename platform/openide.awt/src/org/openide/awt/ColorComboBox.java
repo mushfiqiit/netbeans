@@ -26,6 +26,7 @@ import javax.swing.DefaultComboBoxModel;
 import javax.swing.JColorChooser;
 import javax.swing.JComboBox;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.NbBundle;
 
 /**
@@ -39,7 +40,7 @@ public final class ColorComboBox extends JComboBox {
 
     private final boolean allowCustomColors;
 
-    private ColorValue lastSelection;
+    @NullAllowed private ColorValue lastSelection;
 
     /**
      * C'tor
@@ -129,7 +130,7 @@ public final class ColorComboBox extends JComboBox {
      * the selection does not change.
      * @see #ColorComboBox(java.awt.Color[], java.lang.String[], boolean)
      */
-    public void setSelectedColor( Color newColor ) {
+    public void setSelectedColor( @NullAllowed Color newColor ) {
         if( null == newColor ) {
             setSelectedIndex( -1 );
             return;

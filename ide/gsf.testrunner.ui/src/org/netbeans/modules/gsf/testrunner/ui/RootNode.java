@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.gsf.testrunner.ui;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gsf.testrunner.ui.api.TestsuiteNode;
 import java.awt.EventQueue;
 import java.util.ArrayList;
@@ -49,12 +51,12 @@ final class RootNode extends AbstractNode {
     static final int ALL_PASSED_DISPLAYED = 2;
     /**
      */
-    private RootNodeChildren children;
+    @NullAllowed private RootNodeChildren children;
     /**
      */
     private volatile int filterMask;
     /** */
-    private volatile String message;
+    @NullAllowed private volatile String message;
     private volatile int totalTests = 0;
     private volatile int failures = 0;
     private volatile int errors = 0;
@@ -97,7 +99,7 @@ final class RootNode extends AbstractNode {
 
     /**
      */
-    void displayMessage(final String msg) {
+    void displayMessage(@NullAllowed final String msg) {
         assert EventQueue.isDispatchThread();
 
         /* Called from the EventDispatch thread */
@@ -112,7 +114,7 @@ final class RootNode extends AbstractNode {
      * @param  msg  optional message to be displayed (e.g. notice that
      *              the sessions has been interrupted); or {@code null}
      */
-    void displayMessageSessionFinished(final String msg) {
+    void displayMessageSessionFinished(@NullAllowed final String msg) {
         sessionFinished = true;
         displayMessage(msg);
         getRootNodeChildren().notifyTestSuiteFinished();
@@ -126,7 +128,7 @@ final class RootNode extends AbstractNode {
      *
      * @see  ResultDisplayHandler#ANONYMOUS_SUITE
      */
-    void displaySuiteRunning(final String suiteName) {
+    void displaySuiteRunning(@NullAllowed final String suiteName) {
         assert EventQueue.isDispatchThread();
 
         /* Called from the EventDispatch thread */
@@ -152,6 +154,7 @@ final class RootNode extends AbstractNode {
 
     /**
      */
+    @CheckForNull
     public TestsuiteNode displayReport(final Report report) {
         assert EventQueue.isDispatchThread();
 

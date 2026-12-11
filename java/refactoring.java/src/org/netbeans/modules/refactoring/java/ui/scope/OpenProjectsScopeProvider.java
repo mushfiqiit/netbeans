@@ -23,6 +23,8 @@ import java.util.Set;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
 import java.util.concurrent.atomic.AtomicBoolean;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectInformation;
@@ -44,7 +46,7 @@ import org.openide.util.NbBundle;
 @ScopeProvider.Registration(id = "all-projects", displayName = "#LBL_AllProjects", position = 100, iconBase = "org/netbeans/modules/refactoring/java/resources/all_projects.png")
 @ScopeReference(path = "org-netbeans-modules-refactoring-java-ui-WhereUsedPanel")
 public class OpenProjectsScopeProvider extends ScopeProvider {
-    private Scope scope;
+    @NullAllowed private Scope scope;
 
     @Override
     public boolean initialize(Lookup context, AtomicBoolean cancel) {
@@ -78,6 +80,7 @@ public class OpenProjectsScopeProvider extends ScopeProvider {
         return true;
     }
 
+    @CheckForNull
     @Override
     public Scope getScope() {
         return scope;

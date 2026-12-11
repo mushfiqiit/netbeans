@@ -30,6 +30,8 @@ import java.net.URL;
 import java.util.logging.Level;
 
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Exceptions;
 import org.openide.execution.NbProcessDescriptor;
 
@@ -115,12 +117,14 @@ public class MacBrowserImpl extends ExtBrowserImpl {
     }
     
     // package private for tests
-    static PrivateBrowserFamilyId getPrivateBrowserFamilyIdFromDefaultApps(String defaultApps) {
+    @CheckForNull
+    static PrivateBrowserFamilyId getPrivateBrowserFamilyIdFromDefaultApps(@NullAllowed String defaultApps) {
         return parseDefaultApps( defaultApps , "LSHandlerContentType", "public.html" );  
     }
     
     
-    private static PrivateBrowserFamilyId parseDefaultApps( String defaultApps, String key,
+    @CheckForNull
+    private static PrivateBrowserFamilyId parseDefaultApps( @NullAllowed String defaultApps, String key,
             String value )
     {
         if ( defaultApps == null ){
@@ -164,6 +168,7 @@ public class MacBrowserImpl extends ExtBrowserImpl {
         }
     }
     
+    @CheckForNull
     private String getDefaultApps(){
         BufferedReader reader = null;
         try {

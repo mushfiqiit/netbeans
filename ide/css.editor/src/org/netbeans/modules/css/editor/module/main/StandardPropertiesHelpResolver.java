@@ -27,6 +27,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.editor.URLRetriever;
 import org.netbeans.modules.css.editor.module.spi.HelpResolver;
 import org.netbeans.modules.css.lib.api.CssModule;
@@ -53,13 +55,14 @@ public class StandardPropertiesHelpResolver extends HelpResolver {
     
     private static final Logger LOGGER = Logger.getLogger(HelpResolver.class.getName());
     private static final String SPEC_ARCHIVE_NAME = "docs/css3-spec.zip"; //NOI18N
-    private static String SPEC_ARCHIVE_INTERNAL_URL;
+    @NullAllowed private static String SPEC_ARCHIVE_INTERNAL_URL;
     private static final String W3C_SPEC_URL_PREFIX = "http://www.w3.org/TR/"; //NOI18N
     private static final String MODULE_ARCHIVE_PATH = "www.w3.org/TR/"; //NOI18N
     private static final String INDEX_HTML_FILE_NAME = "index.html"; //NOI18N
 
     private static final String NO_HELP_MSG = NbBundle.getMessage(StandardPropertiesHelpResolver.class, "completion-help-no-documentation-found");
 
+    @CheckForNull
     @Override
     public String getHelp(FileObject context, PropertyDefinition property) {
         CssModule cssModule = property.getCssModule();
@@ -187,8 +190,9 @@ public class StandardPropertiesHelpResolver extends HelpResolver {
         return NO_HELP_MSG;
     }
 
+    @CheckForNull
     @Override
-    public URL resolveLink(FileObject context, PropertyDefinition property, String link) {
+    public URL resolveLink(@NullAllowed FileObject context, PropertyDefinition property, String link) {
         return null;
     }
 
@@ -197,6 +201,7 @@ public class StandardPropertiesHelpResolver extends HelpResolver {
         return 500;
     }
 
+    @CheckForNull
     private synchronized String getSpecURL() {
         if(SPEC_ARCHIVE_INTERNAL_URL == null) {
             SPEC_ARCHIVE_INTERNAL_URL = createSpecURL();
@@ -204,6 +209,7 @@ public class StandardPropertiesHelpResolver extends HelpResolver {
         return SPEC_ARCHIVE_INTERNAL_URL;
     }
 
+    @CheckForNull
     private String createSpecURL() {
         File file = InstalledFileLocator.getDefault().locate(SPEC_ARCHIVE_NAME, "org.netbeans.modules.css.editor", false); //NoI18N
         if (file != null) {

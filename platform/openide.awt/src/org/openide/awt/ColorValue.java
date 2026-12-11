@@ -22,6 +22,8 @@ package org.openide.awt;
 import java.awt.Color;
 import java.util.HashMap;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.NbBundle;
 
 /**
@@ -51,10 +53,11 @@ class ColorValue {
         colorMap.put (Color.YELLOW,     loc ("Yellow"));        //NOI18N
     }
     
-    final String text;
-    final Color color;
+    @NullAllowed final String text;
+    @NullAllowed final Color color;
     final boolean isCustom;
 
+    @CheckForNull
     static String toText( Color color ) {
         String text = colorMap.get( color );
         if( null == text && null != color ) {
@@ -72,12 +75,13 @@ class ColorValue {
         this(toText( color ), color, custom);
     }
 
-    ColorValue (String text, Color color, boolean custom) {
+    ColorValue (@NullAllowed String text, @NullAllowed Color color, boolean custom) {
         this.text = text;
         this.color = color;
         this.isCustom = custom;
     }
 
+    @CheckForNull
     @Override
     public String toString() {
         return text;

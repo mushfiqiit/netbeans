@@ -23,6 +23,8 @@ import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.sql.Types;
 import java.util.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.dbschema.ColumnElement;
 
 /**
@@ -32,7 +34,7 @@ import org.netbeans.modules.dbschema.ColumnElement;
  */
 class SQLType {
     private int sqlType;
-    private String stringValue;
+    @NullAllowed private String stringValue;
     /* list of classes that could be used to represent this sql type in Java */
     private Class[] typeList;
     private boolean supportsFinder;
@@ -40,7 +42,7 @@ class SQLType {
                                                        "UNKNOWN", // NOI18N
                                                        new Class[0], false);
         
-    private SQLType(int type, String value, Class[] tList, boolean supportsFinder) {
+    private SQLType(int type, @NullAllowed String value, Class[] tList, boolean supportsFinder) {
         sqlType = type;
         stringValue = value;
         typeList = tList;
@@ -70,6 +72,7 @@ class SQLType {
      * Provide string representation of sql type. For example, 
      * java.sql.Types.BIT returns BIT.
      */
+    @CheckForNull
     @Override
     public String toString() {
         return stringValue;
@@ -132,6 +135,7 @@ class SQLType {
     // returns the relevant Class from the typeList if it is dependent on
     // length, <code>null</code> if the rules in the no-arg getMemberType 
     // method are sufficient
+    @CheckForNull
     private Class getClassForCharType (Integer length, boolean isNullable) {
         switch (sqlType) {
             case Types.CHAR:
@@ -146,6 +150,7 @@ class SQLType {
     // returns the relevant Class from the typeList if it is dependent on
     // precision, scale, or nullability, <code>null</code> if the rules in 
     // the no-arg getMemberType method are sufficient
+    @CheckForNull
     private Class getClassForNumericType(Integer precision, 
             Integer scale, boolean isNullable) {
         int precValue = (precision == null) ? -1 : precision;

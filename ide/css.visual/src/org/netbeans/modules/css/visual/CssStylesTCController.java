@@ -22,6 +22,8 @@ import java.awt.EventQueue;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.util.concurrent.Callable;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.visual.api.CssStylesTC;
 import org.netbeans.modules.web.browser.api.Page;
 import org.netbeans.modules.web.browser.api.PageInspector;
@@ -50,7 +52,7 @@ import org.openide.windows.WindowSystemListener;
 public class CssStylesTCController implements PropertyChangeListener, LookupListener {
 
     private static final RequestProcessor RP = new RequestProcessor(CssStylesTCController.class);
-    private static CssStylesTCController STATIC_INSTANCE;
+    @NullAllowed private static CssStylesTCController STATIC_INSTANCE;
     
     public static final String CSS_TC_MODE = "properties"; //NOI18N
 
@@ -135,6 +137,7 @@ public class CssStylesTCController implements PropertyChangeListener, LookupList
         }
     }
 
+    @CheckForNull
     private FileObject getFileObject(TopComponent tc) {
         if (tc == null) {
             return null;

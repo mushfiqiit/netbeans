@@ -54,6 +54,8 @@ import javax.lang.model.type.ErrorType;
 import javax.lang.model.type.TypeMirror;
 import javax.tools.Diagnostic;
 import javax.tools.FileObject;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Filters out REPL generated classes from code completion.
@@ -63,8 +65,8 @@ final class CompletionFilter extends DocTrees {
 
     private static final Logger LOG = Logger.getLogger(CompletionFilter.class.getName());
 
-    private static final MethodHandle MH_GET_TYPE;
-    private static final MethodHandle MH_GET_CHARACTERS;
+    @NullAllowed private static final MethodHandle MH_GET_TYPE;
+    @NullAllowed private static final MethodHandle MH_GET_CHARACTERS;
 
     static {
         MethodHandle getTypeBuilder = null;
@@ -138,6 +140,7 @@ final class CompletionFilter extends DocTrees {
         return delegate.getSourcePositions();
     }
 
+    @CheckForNull
     @Override
     public Tree getTree(Element elmnt) {
         if (elmnt == null) {
@@ -146,6 +149,7 @@ final class CompletionFilter extends DocTrees {
         return delegate.getTree(elmnt);
     }
 
+    @CheckForNull
     @Override
     public ClassTree getTree(TypeElement te) {
         if (te == null) {
@@ -154,6 +158,7 @@ final class CompletionFilter extends DocTrees {
         return delegate.getTree(te);
     }
 
+    @CheckForNull
     @Override
     public MethodTree getTree(ExecutableElement ee) {
         if (ee == null) {
@@ -162,6 +167,7 @@ final class CompletionFilter extends DocTrees {
         return delegate.getTree(ee);
     }
 
+    @CheckForNull
     @Override
     public Tree getTree(Element elmnt, AnnotationMirror am) {
         if (elmnt == null) {
@@ -170,6 +176,7 @@ final class CompletionFilter extends DocTrees {
         return delegate.getTree(elmnt, am);
     }
 
+    @CheckForNull
     @Override
     public Tree getTree(Element elmnt, AnnotationMirror am, AnnotationValue av) {
         if (elmnt == null) {
@@ -178,6 +185,7 @@ final class CompletionFilter extends DocTrees {
         return delegate.getTree(elmnt, am, av);
     }
 
+    @CheckForNull
     @Override
     public TreePath getPath(CompilationUnitTree cut, Tree tree) {
         if (tree == null || cut == null) {
@@ -186,6 +194,7 @@ final class CompletionFilter extends DocTrees {
         return delegate.getPath(cut, tree);
     }
 
+    @CheckForNull
     @Override
     public TreePath getPath(Element elmnt) {
         if (elmnt == null) {
@@ -194,6 +203,7 @@ final class CompletionFilter extends DocTrees {
         return delegate.getPath(elmnt);
     }
 
+    @CheckForNull
     @Override
     public TreePath getPath(Element elmnt, AnnotationMirror am) {
         if (elmnt == null) {
@@ -202,6 +212,7 @@ final class CompletionFilter extends DocTrees {
         return delegate.getPath(elmnt, am);
     }
 
+    @CheckForNull
     @Override
     public TreePath getPath(Element elmnt, AnnotationMirror am, AnnotationValue av) {
         if (elmnt == null) {
@@ -210,6 +221,7 @@ final class CompletionFilter extends DocTrees {
         return delegate.getPath(elmnt, am, av);
     }
 
+    @CheckForNull
     @Override
     public Element getElement(TreePath tp) {
         if (tp == null) {
@@ -218,6 +230,7 @@ final class CompletionFilter extends DocTrees {
         return delegate.getElement(tp);
     }
 
+    @CheckForNull
     @Override
     public TypeMirror getTypeMirror(TreePath tp) {
         if (tp == null) {
@@ -226,6 +239,7 @@ final class CompletionFilter extends DocTrees {
         return delegate.getTypeMirror(tp);
     }
 
+    @CheckForNull
     @Override
     public Scope getScope(TreePath tp) {
         if (tp == null) {
@@ -234,6 +248,7 @@ final class CompletionFilter extends DocTrees {
         return delegate.getScope(tp);
     }
 
+    @CheckForNull
     @Override
     public String getDocComment(TreePath tp) {
         if (tp == null) {
@@ -303,6 +318,7 @@ final class CompletionFilter extends DocTrees {
 
     private DocTrees   delegate;
 
+    @CheckForNull
     @Override
     public DocTreePath getDocTreePath(FileObject fileObject, PackageElement el) {
         if (delegate == null) {

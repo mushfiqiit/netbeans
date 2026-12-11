@@ -20,6 +20,7 @@ package org.netbeans.api.intent;
 
 import java.util.concurrent.Callable;
 import java.util.concurrent.Future;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.intent.CallbackResult;
@@ -78,6 +79,7 @@ public final class IntentAction {
     public @NonNull Future<Object> execute() {
 
         return IntentHandler.RP.submit(new Callable<Object>() {
+            @CheckForNull
             @Override
             public Object call() throws Exception {
                 SettableResult result = new SettableResult();

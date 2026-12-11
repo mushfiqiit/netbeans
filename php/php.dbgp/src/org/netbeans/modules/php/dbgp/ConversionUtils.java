@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.php.dbgp;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.Session;
@@ -35,6 +36,7 @@ public final class ConversionUtils {
         return (debuggerEngine != null) ? debuggerEngine.lookupFirst(null, DebugSession.class) : null;
     }
 
+    @CheckForNull
     public static DebugSession toDebugSession(SessionId id) {
         DebuggerEngine currentEngine = DebuggerManager.getDebuggerManager().getCurrentEngine();
         DebugSession currentSession = toDebugSession(currentEngine);
@@ -55,10 +57,12 @@ public final class ConversionUtils {
         return toDebugSession(session.getCurrentEngine());
     }
 
+    @CheckForNull
     public static Session toSession(DebugSession debugSession) {
         return toSession(debugSession.getSessionId());
     }
 
+    @CheckForNull
     public static Session toSession(SessionId sessionId) {
         Session currentSession = DebuggerManager.getDebuggerManager().getCurrentSession();
         DebugSession currentDebugSession = toDebugSession(currentSession);

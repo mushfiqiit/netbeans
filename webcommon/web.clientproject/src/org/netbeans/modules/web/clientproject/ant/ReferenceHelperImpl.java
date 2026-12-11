@@ -19,6 +19,7 @@
 package org.netbeans.modules.web.clientproject.ant;
 
 import java.io.File;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.clientproject.env.References;
 
 final class ReferenceHelperImpl extends References {
@@ -34,7 +35,7 @@ final class ReferenceHelperImpl extends References {
     }
 
     @Override
-    public String createForeignFileReference(File file, String object) {
+    public String createForeignFileReference(File file, @NullAllowed String object) {
         return h.createForeignFileReference(file, object);
     }
     

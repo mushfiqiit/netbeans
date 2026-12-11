@@ -29,6 +29,7 @@ import com.sun.source.tree.Tree.Kind;
 import com.sun.source.tree.TreeVisitor;
 import com.sun.source.tree.VariableTree;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.support.ErrorAwareTreeScanner;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -78,6 +79,7 @@ public class UnusedImports {
         return result;
     }
     
+    @CheckForNull
     public static Collection<TreePath> process(CompilationInfo info, AtomicBoolean cancel) {
         Collection<TreePath> result = (Collection<TreePath>) info.getCachedValue(KEY_CACHE);
         
@@ -360,7 +362,7 @@ public class UnusedImports {
             usageCounts.put(imp, i++);
         }
         
-        private void typeUsed(Element decl, TreePath expr, boolean methodInvocation) {
+        private void typeUsed(Element decl, @NullAllowed TreePath expr, boolean methodInvocation) {
             if (decl != null && (expr == null || expr.getLeaf().getKind() == Kind.IDENTIFIER || expr.getLeaf().getKind() == Kind.PARAMETERIZED_TYPE)) {
                 if (!isErroneous(decl)) {
                     ImportTree imp = element2Import.get(decl);
@@ -435,6 +437,7 @@ public class UnusedImports {
             throw new UnsupportedOperationException("Not supported yet.");
         }
 
+        @CheckForNull
         @Override
         public Tree getQualifiedIdentifier() {
             return null;

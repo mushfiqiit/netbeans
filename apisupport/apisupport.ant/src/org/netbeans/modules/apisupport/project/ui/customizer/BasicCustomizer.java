@@ -28,6 +28,8 @@ import java.io.IOException;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 import javax.swing.JDialog;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.BaseProgressUtils;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
@@ -57,9 +59,9 @@ public abstract class BasicCustomizer implements CustomizerProvider {
     private final Project project;
     
     /** Keeps reference to a dialog representing <code>this</code> customizer. */
-    private Dialog dialog;
+    @NullAllowed private Dialog dialog;
     
-    private String lastSelectedCategory;
+    @NullAllowed private String lastSelectedCategory;
     
     
     private String layerPath;
@@ -97,7 +99,7 @@ public abstract class BasicCustomizer implements CustomizerProvider {
     }
     
     /** Show customizer with preselected category. */
-    public void showCustomizer(String preselectedCategory) {
+    public void showCustomizer(@NullAllowed String preselectedCategory) {
         showCustomizer(preselectedCategory, null);
     }
 
@@ -105,7 +107,7 @@ public abstract class BasicCustomizer implements CustomizerProvider {
         "PROGRESS_loading_data=Loading project information",
         "# {0} - project display name", "LBL_CustomizerTitle=Project Properties - {0}"
     })
-    public void showCustomizer(String preselectedCategory, final String preselectedSubCategory) {
+    public void showCustomizer(@NullAllowed String preselectedCategory, @NullAllowed final String preselectedSubCategory) {
         if (dialog != null) {
             dialog.setVisible(true);
         } else {
@@ -142,6 +144,7 @@ public abstract class BasicCustomizer implements CustomizerProvider {
         }
     }
     
+    @CheckForNull
     private String findLastSelectedCategory() {
         if (dialog instanceof JDialog) {
             return (String)((JDialog)dialog).getRootPane().getClientProperty(BasicCustomizer.LAST_SELECTED_PANEL);
@@ -186,17 +189,19 @@ public abstract class BasicCustomizer implements CustomizerProvider {
     
     public static final class SubCategoryProvider {
 
-        private String subcategory;
+        @NullAllowed private String subcategory;
 
-        private String category;
+        @NullAllowed private String category;
 
-        SubCategoryProvider(String category, String subcategory) {
+        SubCategoryProvider(@NullAllowed String category, @NullAllowed String subcategory) {
             this.category = category;
             this.subcategory = subcategory;
         }
+        @CheckForNull
         public String getCategory() {
             return category;
         }
+        @CheckForNull
         public String getSubcategory() {
             return subcategory;
         }

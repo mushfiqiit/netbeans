@@ -31,6 +31,7 @@ import javax.swing.JComponent;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import org.checkerframework.checker.guieffect.qual.UIEffect;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.openide.WizardDescriptor;
 
@@ -42,10 +43,10 @@ public final class DiscoPlatformIt implements WizardDescriptor.InstantiatingIter
     
     private int index;
 
-    private List<WizardDescriptor.Panel<WizardDescriptor>> panels;
+    @NullAllowed private List<WizardDescriptor.Panel<WizardDescriptor>> panels;
     private WizardDescriptor wizard;
     private WizardState state = new WizardState();
-    private String[] names;
+    @NullAllowed private String[] names;
     private final List<ChangeListener> listeners = new ArrayList<>();
 
     @SuppressWarnings("call.invalid.ui") //TODO: Remove this and fix the underlying warning

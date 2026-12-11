@@ -32,6 +32,8 @@ import java.awt.font.TextLayout;
 import javax.swing.Icon;
 import javax.swing.JComponent;
 import javax.swing.text.View;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.Analyzer;
 import org.netbeans.editor.AnnotationDesc;
 import org.netbeans.editor.AnnotationTypes;
@@ -62,28 +64,28 @@ public interface DrawGraphics {
     */
     public void setDefaultBackColor(Color defaultBackColor);
     
-    public void setStrikeThroughColor(Color strikeThroughColor);
+    public void setStrikeThroughColor(@NullAllowed Color strikeThroughColor);
     
-    public void setUnderlineColor(Color underlineColor);
+    public void setUnderlineColor(@NullAllowed Color underlineColor);
     
-    public void setWaveUnderlineColor(Color waveUnderlineColor);
+    public void setWaveUnderlineColor(@NullAllowed Color waveUnderlineColor);
 
     /**
      * @since 1.22
      */
-    public void setTopBorderLineColor(Color topBorderLineColor);
+    public void setTopBorderLineColor(@NullAllowed Color topBorderLineColor);
     /**
      * @since 1.22
      */
-    public void setRightBorderLineColor(Color rightBorderLineColor);
+    public void setRightBorderLineColor(@NullAllowed Color rightBorderLineColor);
     /**
      * @since 1.22
      */
-    public void setBottomBorderLineColor(Color bottomBorderLineColor);
+    public void setBottomBorderLineColor(@NullAllowed Color bottomBorderLineColor);
     /**
      * @since 1.22
      */
-    public void setLeftBorderLineColor(Color leftBorderLineColor);
+    public void setLeftBorderLineColor(@NullAllowed Color leftBorderLineColor);
 
     /** Set current font */
     public void setFont(Font font);
@@ -103,6 +105,7 @@ public interface DrawGraphics {
     /** Get the AWT-graphics to determine whether this draws to a graphics.
     * This is useful for fast line numbering and others.
     */
+    @CheckForNull
     public Graphics getGraphics();
 
     /** Whether draw graphics supports displaying of line numbers.
@@ -145,7 +148,7 @@ public interface DrawGraphics {
     public void drawTabs(int offset, int length, int spaceCount, int width);
 
     /** Set character buffer from which the characters are drawn. */
-    public void setBuffer(char[] buffer);
+    public void setBuffer(@NullAllowed char[] buffer);
 
     /** This method is called to notify this draw graphics in response
     * from targetPos parameter passed to draw().
@@ -171,7 +174,7 @@ public interface DrawGraphics {
     public void eol();
     
     /** Setter for painted view */
-    public void setView(javax.swing.text.View view);
+    public void setView(@NullAllowed javax.swing.text.View view);
 
 
     /** Abstract draw-graphics that maintains a fg and bg color, font,
@@ -186,13 +189,13 @@ public interface DrawGraphics {
         Color backColor;
 
         /** Default background color */
-        Color defaultBackColor;
+        @NullAllowed Color defaultBackColor;
 
         /** Current font */
         Font font;
 
         /** Character buffer from which the data are drawn */
-        char[] buffer;
+        @NullAllowed char[] buffer;
 
         /** Current x-coordinate */
         int x;
@@ -222,6 +225,7 @@ public interface DrawGraphics {
             this.backColor = backColor;
         }
 
+        @CheckForNull
         public Color getDefaultBackColor() {
             return defaultBackColor;
         }
@@ -270,11 +274,12 @@ public interface DrawGraphics {
             this.lineAscent = lineAscent;
         }
 
+        @CheckForNull
         public char[] getBuffer() {
             return buffer;
         }
 
-        public void setBuffer(char[] buffer) {
+        public void setBuffer(@NullAllowed char[] buffer) {
             this.buffer = buffer;
         }
 
@@ -286,34 +291,35 @@ public interface DrawGraphics {
             x += width;
         }
 
-        public void setStrikeThroughColor(Color strikeThroughColor) {
+        public void setStrikeThroughColor(@NullAllowed Color strikeThroughColor) {
         }
         
-        public void setUnderlineColor(Color underlineColor) {
+        public void setUnderlineColor(@NullAllowed Color underlineColor) {
         }
         
-        public void setWaveUnderlineColor(Color waveUnderlineColor) {
+        public void setWaveUnderlineColor(@NullAllowed Color waveUnderlineColor) {
         }
         
-        public void setView(javax.swing.text.View view) {
+        public void setView(@NullAllowed javax.swing.text.View view) {
         }
         
-        public void setTopBorderLineColor(Color topBorderLineColor) {
+        public void setTopBorderLineColor(@NullAllowed Color topBorderLineColor) {
         }
         
-        public void setRightBorderLineColor(Color rightBorderLineColor) {
+        public void setRightBorderLineColor(@NullAllowed Color rightBorderLineColor) {
         }
         
-        public void setBottomBorderLineColor(Color bottomBorderLineColor) {
+        public void setBottomBorderLineColor(@NullAllowed Color bottomBorderLineColor) {
         }
         
-        public void setLeftBorderLineColor(Color leftBorderLineColor) {
+        public void setLeftBorderLineColor(@NullAllowed Color leftBorderLineColor) {
         }
 
     } // End of AbstractDG class
 
     public static class SimpleDG extends AbstractDG {
 
+        @CheckForNull
         public Graphics getGraphics() {
             return null;
         }
@@ -369,42 +375,42 @@ public interface DrawGraphics {
 
         private int width;
 
-        private Color strikeThroughColor;
+        @NullAllowed private Color strikeThroughColor;
 
-        private Color underlineColor;
+        @NullAllowed private Color underlineColor;
         
-        private Color waveUnderlineColor;
+        @NullAllowed private Color waveUnderlineColor;
         
-        private Color topBorderLineColor;
-        private Color rightBorderLineColor;
-        private Color bottomBorderLineColor;
-        private Color leftBorderLineColor;
+        @NullAllowed private Color topBorderLineColor;
+        @NullAllowed private Color rightBorderLineColor;
+        @NullAllowed private Color bottomBorderLineColor;
+        @NullAllowed private Color leftBorderLineColor;
         
         /** Whether annotations were drawn on the current line already */
         private int lastDrawnAnnosY;
         private int lastDrawnAnnosX;
         
         /** Annotation description cached for the lastDrawnAnnosY */
-        private AnnotationDesc[] passiveAnnosAtY;
+        @NullAllowed private AnnotationDesc[] passiveAnnosAtY;
 
         /** Alpha used for drawing the glyphs on the background */
-        private AlphaComposite alpha = null;
+        @NullAllowed private AlphaComposite alpha = null;
 
         /** Access to annotations for this document which will be
          * drawn on the background */
-        private Annotations annos = null;
+        @NullAllowed private Annotations annos = null;
         
         private boolean drawTextLimitLine;
         private int textLimitWidth;
         private int defaultSpaceWidth;
-        private Color textLimitLineColor;
+        @NullAllowed private Color textLimitLineColor;
         private int absoluteX;
         private int maxWidth;
-        private View view;
+        @NullAllowed private View view;
 
         private int bufferStartOffset;
 
-        private JComponent component;
+        @NullAllowed private JComponent component;
 
         public GraphicsDG(Graphics graphics) {
             this.graphics = graphics;
@@ -426,7 +432,7 @@ public interface DrawGraphics {
             }
         }
 
-        public @Override void setStrikeThroughColor(Color strikeThroughColor) {
+        public @Override void setStrikeThroughColor(@NullAllowed Color strikeThroughColor) {
             if ((strikeThroughColor != this.strikeThroughColor)
                 && (strikeThroughColor == null
                     || !strikeThroughColor.equals(this.strikeThroughColor))
@@ -436,7 +442,7 @@ public interface DrawGraphics {
             }
         }
 
-        public @Override void setUnderlineColor(Color underlineColor) {
+        public @Override void setUnderlineColor(@NullAllowed Color underlineColor) {
             if ((underlineColor != this.underlineColor)
                 && (underlineColor == null
                     || !underlineColor.equals(this.underlineColor))
@@ -446,7 +452,7 @@ public interface DrawGraphics {
             }
         }
 
-        public @Override void setWaveUnderlineColor(Color waveUnderlineColor) {
+        public @Override void setWaveUnderlineColor(@NullAllowed Color waveUnderlineColor) {
             if ((waveUnderlineColor != this.waveUnderlineColor)
                 && (waveUnderlineColor == null
                     || !waveUnderlineColor.equals(this.waveUnderlineColor))
@@ -456,7 +462,7 @@ public interface DrawGraphics {
             }
         }
 
-        public @Override void setTopBorderLineColor(Color color) {
+        public @Override void setTopBorderLineColor(@NullAllowed Color color) {
             if ((color != this.topBorderLineColor)
                 && (color == null
                     || !color.equals(this.topBorderLineColor))
@@ -466,7 +472,7 @@ public interface DrawGraphics {
             }
         }
 
-        public @Override void setRightBorderLineColor(Color color) {
+        public @Override void setRightBorderLineColor(@NullAllowed Color color) {
             if ((color != this.rightBorderLineColor)
                 && (color == null
                     || !color.equals(this.rightBorderLineColor))
@@ -476,7 +482,7 @@ public interface DrawGraphics {
             }
         }
 
-        public @Override void setBottomBorderLineColor(Color color) {
+        public @Override void setBottomBorderLineColor(@NullAllowed Color color) {
             if ((color != this.bottomBorderLineColor)
                 && (color == null
                     || !color.equals(this.bottomBorderLineColor))
@@ -486,7 +492,7 @@ public interface DrawGraphics {
             }
         }
 
-        public @Override void setLeftBorderLineColor(Color color) {
+        public @Override void setLeftBorderLineColor(@NullAllowed Color color) {
             if ((color != this.leftBorderLineColor)
                 && (color == null
                     || !color.equals(this.leftBorderLineColor))
@@ -535,7 +541,7 @@ public interface DrawGraphics {
             //flush();
         }
         
-        public @Override void setView(View view){
+        public @Override void setView(@NullAllowed View view){
             this.view = view;
         }
 
@@ -766,7 +772,7 @@ public interface DrawGraphics {
             }
         }
 
-        public @Override void setBuffer(char[] buffer) {
+        public @Override void setBuffer(@NullAllowed char[] buffer) {
             flush();
             this.buffer = buffer;
             startOffset = -1;
@@ -797,7 +803,7 @@ public interface DrawGraphics {
             flush(true);
         }
 
-        private static void drawStringTextLayout(JComponent c, Graphics g, String text, int x, int baselineY) {
+        private static void drawStringTextLayout(@NullAllowed JComponent c, Graphics g, String text, int x, int baselineY) {
             if (!(g instanceof Graphics2D)) {
                 g.drawString(text, x, baselineY);
             } else { // Graphics2D available

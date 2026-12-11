@@ -32,7 +32,7 @@ public class AnnotationCompletionTag {
 
     private final String name;
     private final String insertTemplate;
-    private final String documentation;
+    @NullAllowed private final String documentation;
 
 
     /**

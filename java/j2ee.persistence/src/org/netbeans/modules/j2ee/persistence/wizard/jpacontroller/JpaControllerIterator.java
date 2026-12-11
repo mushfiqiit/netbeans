@@ -28,6 +28,7 @@ import java.util.logging.Logger;
 import javax.swing.JComponent;
 import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.aggregate.AggregateProgressFactory;
 import org.netbeans.api.progress.aggregate.AggregateProgressHandle;
 import org.netbeans.api.progress.aggregate.BasicAggregateProgressFactory;
@@ -157,7 +158,7 @@ public class JpaControllerIterator implements TemplateWizard.Iterator {
     public static FileObject[] generateJpaControllers(ProgressReporter reporter,
             List<String> entities, Project project, String jpaControllerPackage, 
             FileObject jpaControllerPackageFileObject, 
-            JpaControllerUtil.EmbeddedPkSupport embeddedPkSupport, 
+            @NullAllowed JpaControllerUtil.EmbeddedPkSupport embeddedPkSupport, 
             boolean evenIfExists) throws IOException 
     {
         int progressIndex = 0;

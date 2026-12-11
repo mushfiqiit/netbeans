@@ -48,6 +48,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.SwingUtilities;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.ProjectManager;
@@ -123,6 +124,7 @@ public final class SharableLibrariesUtils {
      * @param projectLocation
      * @return relative or absolute path to project libraries folder.
      */
+    @CheckForNull
     @Messages({
         "LBL_Browse_Libraries_Title=Select Libraries Folder",
         "ASCD_Browse_Libraries_Title=Browse for the Folder with Library Definitions."
@@ -507,7 +509,7 @@ public final class SharableLibrariesUtils {
         private boolean keepRelativeLocations;
         private Library library;
         private AntProjectHelper helper;
-        private String errMsg;
+        @NullAllowed private String errMsg;
 
         KeepLibraryAtLocation(Library l , boolean relative, AntProjectHelper h) {
             library = l;
@@ -616,6 +618,7 @@ public final class SharableLibrariesUtils {
 
     
     
+    @CheckForNull
     private static String getJarFolder(URI uri) {
         String u = uri.toString();
         int index = u.indexOf("!/"); //NOI18N
@@ -626,7 +629,7 @@ public final class SharableLibrariesUtils {
     }
     
     /** append path to given jar root uri */
-    private static URI appendJarFolder(URI u, String jarFolder) {
+    private static URI appendJarFolder(URI u, @NullAllowed String jarFolder) {
         try {
             if (u.isAbsolute()) {
                 return new URI("jar:" + u.toString() + "!/" + (jarFolder == null ? "" : jarFolder.replace('\\', '/'))); // NOI18N

@@ -20,6 +20,8 @@
 package org.netbeans.modules.html.editor.lib.api;
 
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -28,20 +30,21 @@ import java.net.URL;
 public class DefaultHelpItem implements HelpItem {
 
     private String header, helpContent;
-    private URL helpUrl;
+    @NullAllowed private URL helpUrl;
     private HelpResolver helpResolver;
 
     public DefaultHelpItem(URL helpUrl, HelpResolver helpResolver, String header) {
         this(helpUrl, helpResolver, header, null);
     }
 
-    public DefaultHelpItem(URL helpUrl, HelpResolver helpResolver, String header, String helpContent) {
+    public DefaultHelpItem(@NullAllowed URL helpUrl, HelpResolver helpResolver, String header, String helpContent) {
         this.helpUrl = helpUrl;
         this.helpResolver = helpResolver;
         this.header = header;
         this.helpContent = helpContent;
     }
 
+    @CheckForNull
     @Override
     public URL getHelpURL() {
         return helpUrl;

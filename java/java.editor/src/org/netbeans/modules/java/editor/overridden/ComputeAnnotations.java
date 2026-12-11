@@ -37,6 +37,8 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.Position;
 import javax.swing.text.StyledDocument;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.api.editor.settings.KeyBindingSettings;
@@ -106,7 +108,7 @@ public class ComputeAnnotations extends JavaParserResultTask<Result> {
         return annotations;
     }
 
-    private void createAnnotations(CompilationInfo info, StyledDocument doc, Map<ElementHandle<? extends Element>, List<ElementDescription>> descriptions, boolean overridden, List<IsOverriddenAnnotation> annotations) {
+    private void createAnnotations(CompilationInfo info, StyledDocument doc, @NullAllowed Map<ElementHandle<? extends Element>, List<ElementDescription>> descriptions, boolean overridden, List<IsOverriddenAnnotation> annotations) {
         String kb = findKeyBinding(overridden ? "goto-implementation" : "goto-super-implementation"); //NOI18N
         if (descriptions != null) {
             for (Entry<ElementHandle<? extends Element>, List<ElementDescription>> e : descriptions.entrySet()) {
@@ -209,9 +211,10 @@ public class ComputeAnnotations extends JavaParserResultTask<Result> {
         cancel.set(true);
     }
     
+    @CheckForNull
     private static Position getPosition(final StyledDocument doc, final int offset) {
         class Impl implements Runnable {
-            private Position pos;
+            @NullAllowed private Position pos;
             @Override
             public void run() {
                 if (offset < 0 || offset >= doc.getLength())
@@ -233,6 +236,7 @@ public class ComputeAnnotations extends JavaParserResultTask<Result> {
         return i.pos;
     }
     
+    @CheckForNull
     private static String findKeyBinding(String actionName) {
         KeyBindingSettings kbs = MimeLookup.getLookup(MimePath.get("text/x-java")).lookup(KeyBindingSettings.class); //NOI18N
         for (MultiKeyBinding mkb : kbs.getKeyBindings()) {

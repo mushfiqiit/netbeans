@@ -20,6 +20,7 @@
 package org.netbeans.modules.git.ui.commit;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.git.FileInformation;
 import org.netbeans.modules.git.GitFileNode.GitLocalFileNode;
 import org.netbeans.modules.versioning.util.common.VCSCommitOptions;
@@ -34,7 +35,7 @@ import org.openide.util.Utilities;
  */
 public class GitCommitTable extends VCSCommitTable<GitLocalFileNode> {
 
-    private String errroMessage;
+    @NullAllowed private String errroMessage;
     private boolean amend;
     private boolean emptyAllowed;
     

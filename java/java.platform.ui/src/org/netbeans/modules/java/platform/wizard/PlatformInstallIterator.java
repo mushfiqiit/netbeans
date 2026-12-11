@@ -24,6 +24,7 @@ import java.util.*;
 import javax.swing.JComponent;
 import javax.swing.event.*;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.platform.InstallerRegistry;
 import org.netbeans.spi.java.platform.CustomPlatformInstall;
 import org.netbeans.spi.java.platform.GeneralPlatformInstall;
@@ -68,7 +69,7 @@ public class PlatformInstallIterator implements WizardDescriptor.InstantiatingIt
         return this.panelIndex;
     }
     
-    void updatePanelsList (final JComponent[] where, final WizardDescriptor.InstantiatingIterator<WizardDescriptor> it) {
+    void updatePanelsList (final JComponent[] where, @NullAllowed final WizardDescriptor.InstantiatingIterator<WizardDescriptor> it) {
         Collection<String> c = new LinkedList<String>();
         if (this.hasSelectorPanel) {
             c.add (bundle.getString("TXT_SelectPlatformTypeTitle"));

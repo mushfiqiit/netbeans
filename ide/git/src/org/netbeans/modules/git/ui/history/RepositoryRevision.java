@@ -30,6 +30,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.AbstractAction;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.libs.git.GitBranch;
 import org.netbeans.modules.git.client.GitClient;
@@ -73,16 +75,16 @@ public class RepositoryRevision {
     private final Set<GitTag> tags;
     private final Set<GitBranch> branches;
     private boolean eventsInitialized;
-    private Search currentSearch;
+    @NullAllowed private Search currentSearch;
     private final PropertyChangeSupport support;
     public static final String PROP_EVENTS_CHANGED = "eventsChanged"; //NOI18N
     private final File repositoryRoot;
     private final File[] selectionRoots;
-    private String preferredRevision;
+    @NullAllowed private String preferredRevision;
     private final SearchExecutor.Mode mode;
 
     RepositoryRevision (GitRevisionInfo message, File repositoryRoot, File[] selectionRoots,
-            Set<GitTag> tags, Set<GitBranch> branches, File dummyFile, String dummyFileRelativePath,
+            Set<GitTag> tags, Set<GitBranch> branches, @NullAllowed File dummyFile, @NullAllowed String dummyFileRelativePath,
             SearchExecutor.Mode mode) {
         this.message = message;
         this.repositoryRoot = repositoryRoot;
@@ -122,6 +124,7 @@ public class RepositoryRevision {
         return text.toString();
     }
 
+    @CheckForNull
     String getAncestorCommit (File file, GitClient client, ProgressMonitor pm) throws GitException {
         String ancestorCommit = commonAncestors.get(file);
         if (ancestorCommit == null && !commonAncestors.containsKey(file)) {
@@ -393,7 +396,7 @@ public class RepositoryRevision {
             }
         }
 
-        private Action getViewAction (Event event) {
+        private Action getViewAction (@NullAllowed Event event) {
             if (event == null) {
                 return viewAction;
             } else {
@@ -401,7 +404,7 @@ public class RepositoryRevision {
             }
         }
 
-        private Action getViewCurrentAction (Event event) {
+        private Action getViewCurrentAction (@NullAllowed Event event) {
             if (event == null) {
                 return viewCurrentAction;
             } else {
@@ -409,7 +412,7 @@ public class RepositoryRevision {
             }
         }
 
-        private Action getAnnotateAction (Event event) {
+        private Action getAnnotateAction (@NullAllowed Event event) {
             if (event == null) {
                 return annotateAction;
             } else {
@@ -417,7 +420,7 @@ public class RepositoryRevision {
             }
         }
 
-        RevertAction getRevertAction (Event event) {
+        RevertAction getRevertAction (@NullAllowed Event event) {
             if (event == null) {
                 return revertAction;
             } else {
@@ -453,7 +456,7 @@ public class RepositoryRevision {
             return createAction(root, events.toArray(new Event[0]));
         }
 
-        protected abstract Action createAction (File repositoryRoot, Event... events);
+        protected abstract Action createAction (@NullAllowed File repositoryRoot, Event... events);
     }
 
     private static ViewAction viewAction = new ViewAction();
@@ -464,13 +467,13 @@ public class RepositoryRevision {
     private static class ViewAction extends HistoryEventAction {
 
         Event[] events;
-        private File repositoryRoot;
+        @NullAllowed private File repositoryRoot;
         
         private ViewAction () {
             super(NbBundle.getMessage(SummaryView.class, "CTL_SummaryView_View")); //NOI18N
         }
 
-        private ViewAction (File repositoryRoot, Event... events) {
+        private ViewAction (@NullAllowed File repositoryRoot, Event... events) {
             this();
             this.events = events;
             this.repositoryRoot = repositoryRoot;
@@ -496,7 +499,7 @@ public class RepositoryRevision {
         }
 
         @Override
-        protected Action createAction (File repositoryRoot, Event... events) {
+        protected Action createAction (@NullAllowed File repositoryRoot, Event... events) {
             return new ViewAction(repositoryRoot, events);
         }
     }
@@ -535,7 +538,7 @@ public class RepositoryRevision {
         }
 
         @Override
-        protected Action createAction (File repositoryRoot, Event... events) {
+        protected Action createAction (@NullAllowed File repositoryRoot, Event... events) {
             Set<File> fileSet = new HashSet<File>(events.length);
             for (Event e : events) {
                 if (e.isViewEnabled()) {
@@ -549,13 +552,13 @@ public class RepositoryRevision {
     private static class AnnotateAction extends HistoryEventAction {
 
         Event[] events;
-        private File repositoryRoot;
+        @NullAllowed private File repositoryRoot;
         
         private AnnotateAction () {
             super(NbBundle.getMessage(SummaryView.class, "CTL_SummaryView_ShowAnnotations")); //NOI18N
         }
 
-        private AnnotateAction (File repositoryRoot, Event... events) {
+        private AnnotateAction (@NullAllowed File repositoryRoot, Event... events) {
             this();
             this.events = events;
             this.repositoryRoot = repositoryRoot;
@@ -574,7 +577,7 @@ public class RepositoryRevision {
         }
 
         @Override
-        protected Action createAction (File repositoryRoot, Event... events) {
+        protected Action createAction (@NullAllowed File repositoryRoot, Event... events) {
             return new AnnotateAction(repositoryRoot, events);
         }
     }
@@ -587,14 +590,14 @@ public class RepositoryRevision {
     static class RevertAction extends HistoryEventAction {
 
         private File[] files;
-        private String revision;
-        private File repositoryRoot;
+        @NullAllowed private String revision;
+        @NullAllowed private File repositoryRoot;
         
         private RevertAction (int fileSize) {
             super(fileSize == 1 ? Bundle.RepositoryRevision_action_RevertTo_single() : Bundle.RepositoryRevision_action_RevertTo());
         }
 
-        private RevertAction (File repositoryRoot, File[] files, String revision) {
+        private RevertAction (@NullAllowed File repositoryRoot, File[] files, @NullAllowed String revision) {
             this(files.length);
             this.revision = revision;
             this.files = files;
@@ -607,7 +610,7 @@ public class RepositoryRevision {
         }
 
         @Override
-        protected Action createAction (File repositoryRoot, Event... events) {
+        protected Action createAction (@NullAllowed File repositoryRoot, Event... events) {
             String rev = null;
             List<File> fileList = new ArrayList<File>(events.length);
             for (Event e : events) {

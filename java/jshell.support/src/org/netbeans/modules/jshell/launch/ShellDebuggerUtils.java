@@ -20,6 +20,8 @@ package org.netbeans.modules.jshell.launch;
 
 import com.sun.jdi.ObjectReference;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Session;
 import org.netbeans.api.debugger.jpda.Field;
 import org.netbeans.api.debugger.jpda.JPDAClassType;
@@ -33,6 +35,7 @@ import org.netbeans.modules.debugger.jpda.models.AbstractVariable;
  */
 class ShellDebuggerUtils {
     
+    @CheckForNull
     static String getAgentKey(Session debuggerSession) {
         JPDADebugger debugger = debuggerSession.lookupFirst(null, JPDADebugger.class);
         if (debugger == null) {
@@ -55,7 +58,8 @@ class ShellDebuggerUtils {
         return null;
     }
     
-    static ObjectReference getWorkerHandle(Session debuggerSession, int remotePortAddress) {
+    @CheckForNull
+    static ObjectReference getWorkerHandle(@NullAllowed Session debuggerSession, int remotePortAddress) {
         // Until issue #269235 is resolved, we cannot get a handle on the target agent.
         if (debuggerSession == null || true) {
             return null;

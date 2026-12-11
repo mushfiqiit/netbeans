@@ -24,6 +24,7 @@ import java.util.Collections;
 import java.util.List;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Parameters;
 
 /**
@@ -35,7 +36,7 @@ import org.openide.util.Parameters;
  */
 public final class ResourceModificationException extends Exception {
     private final List<WorkspaceEdit> appliedEdits;
-    private final WorkspaceEdit failedEdit;
+    @NullAllowed private final WorkspaceEdit failedEdit;
     private final int failedOperationIndex;
     private final List<String> savedResources;
     private final int failedEditIndex;
@@ -64,8 +65,8 @@ public final class ResourceModificationException extends Exception {
      * @param failedEdit the WorkspaeEdit that failed to apply.
      * @param cause more specific exception that causes the failure, if any.
      */
-    public ResourceModificationException(List<WorkspaceEdit> appliedEdits, WorkspaceEdit failedEdit, 
-            int failedOperationIndex, int failedEditIndex, Collection<String> savedResources, String message, Throwable cause) {
+    public ResourceModificationException(List<WorkspaceEdit> appliedEdits, @NullAllowed WorkspaceEdit failedEdit, 
+            int failedOperationIndex, int failedEditIndex, Collection<String> savedResources, @NullAllowed String message, Throwable cause) {
         super(message, cause);
         Parameters.notNull("appliedEdits", appliedEdits);
         this.appliedEdits = appliedEdits;

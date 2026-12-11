@@ -22,6 +22,8 @@ package org.netbeans.modules.php.editor.elements;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.parsing.spi.indexing.support.IndexResult;
 import org.netbeans.modules.php.api.editor.PhpType;
@@ -58,8 +60,8 @@ public class VariableElementImpl extends PhpElementImpl implements VariableEleme
     protected VariableElementImpl(
             final String variableName,
             final int offset,
-            final String fileUrl,
-            final ElementQuery elementQuery,
+            @NullAllowed final String fileUrl,
+            @NullAllowed final ElementQuery elementQuery,
             final Set<TypeResolver> instanceTypes,
             final Set<TypeResolver> instanceFQTypes,
             final boolean isDeprecated) {
@@ -71,8 +73,8 @@ public class VariableElementImpl extends PhpElementImpl implements VariableEleme
     public static VariableElementImpl create(
             final String variableName,
             final int offset,
-            final String fileUrl,
-            final ElementQuery elementQuery,
+            @NullAllowed final String fileUrl,
+            @NullAllowed final ElementQuery elementQuery,
             final Set<TypeResolver> instanceTypes,
             final boolean isDeprecated) {
         return new VariableElementImpl(variableName, offset, fileUrl, elementQuery, instanceTypes, instanceTypes, isDeprecated);
@@ -81,11 +83,12 @@ public class VariableElementImpl extends PhpElementImpl implements VariableEleme
     public static VariableElementImpl create(
             final String variableName,
             final int offset,
-            final FileObject fo,
-            final ElementQuery elementQuery,
+            @NullAllowed final FileObject fo,
+            @NullAllowed final ElementQuery elementQuery,
             final Set<TypeResolver> instanceTypes,
             final boolean isDeprecated) {
         return new VariableElementImpl(variableName, offset, null, elementQuery, instanceTypes, instanceTypes, isDeprecated) {
+            @CheckForNull
             @Override
             public synchronized FileObject getFileObject() {
                 return fo;
@@ -110,6 +113,7 @@ public class VariableElementImpl extends PhpElementImpl implements VariableEleme
         return retval;
     }
 
+    @CheckForNull
     public static VariableElement fromSignature(final NameKind query,
             final IndexQueryImpl indexScopeQuery, final Signature sig) {
         final VariableSignatureParser signParser = new VariableSignatureParser(sig);
@@ -246,6 +250,7 @@ public class VariableElementImpl extends PhpElementImpl implements VariableEleme
 
     }
 
+    @CheckForNull
     private static String toName(final Variable node) {
         return CodeUtils.extractVariableName(node);
     }

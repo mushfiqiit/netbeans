@@ -50,7 +50,7 @@ public class FunctionDeclaration extends Statement implements Attributed {
     private final Block body;
     private final List<Attribute> attributes = new ArrayList<>();
 
-    private FunctionDeclaration(int start, int end, Identifier functionName, FormalParameter[] formalParameters, Expression returnType, Block body, boolean isReference, List<Attribute> attributes) {
+    private FunctionDeclaration(int start, int end, Identifier functionName, FormalParameter[] formalParameters, @NullAllowed Expression returnType, Block body, boolean isReference, List<Attribute> attributes) {
         super(start, end);
         this.isReference = isReference;
         this.name = functionName;
@@ -60,11 +60,11 @@ public class FunctionDeclaration extends Statement implements Attributed {
         this.attributes.addAll(attributes);
     }
 
-    private FunctionDeclaration(int start, int end, Identifier functionName, List<FormalParameter> formalParameters, Expression returnType, Block body, boolean isReference, List<Attribute> attributes) {
+    private FunctionDeclaration(int start, int end, Identifier functionName, List<FormalParameter> formalParameters, @NullAllowed Expression returnType, Block body, boolean isReference, List<Attribute> attributes) {
         this(start, end, functionName, formalParameters.toArray(new FormalParameter[0]), returnType, body, isReference, attributes);
     }
 
-    public FunctionDeclaration(int start, int end, Identifier functionName, List<FormalParameter> formalParameters, Expression returnType, Block body, boolean isReference) {
+    public FunctionDeclaration(int start, int end, Identifier functionName, List<FormalParameter> formalParameters, @NullAllowed Expression returnType, Block body, boolean isReference) {
         this(start, end, functionName, formalParameters, returnType, body, isReference, Collections.emptyList());
     }
 

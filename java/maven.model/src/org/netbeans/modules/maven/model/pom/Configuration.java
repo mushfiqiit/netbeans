@@ -19,6 +19,8 @@
 package org.netbeans.modules.maven.model.pom;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 
 /**
@@ -32,7 +34,8 @@ public interface Configuration extends POMComponent {
 
     List<POMExtensibilityElement> getConfigurationElements();
     
-    void setSimpleParameter(String parameter, String value);
+    void setSimpleParameter(String parameter, @NullAllowed String value);
 
+    @CheckForNull
     String getSimpleParameter(String parameter);
 }

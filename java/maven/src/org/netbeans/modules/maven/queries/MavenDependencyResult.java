@@ -42,6 +42,8 @@ import org.apache.maven.model.Model;
 import org.apache.maven.model.building.ModelBuildingException;
 import org.apache.maven.model.building.ModelBuildingResult;
 import org.apache.maven.project.MavenProject;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.embedder.tree.DependencyNode;
 import org.netbeans.api.editor.document.LineDocument;
 import org.netbeans.api.editor.document.LineDocumentUtils;
@@ -78,11 +80,11 @@ class MavenDependencyResult implements org.netbeans.modules.project.dependency.D
     final Dependency rootNode;
     final Collection<Scope> scopes;
     final Collection<ArtifactSpec> problems;
-    PropertyChangeListener wL;
-    volatile Model effectiveModel;
+    @NullAllowed PropertyChangeListener wL;
+    @NullAllowed volatile Model effectiveModel;
     Map<FileObject, StyledDocument> openedPoms = new HashMap<>();
-    private List<ChangeListener> listeners;
-    private List<ChangeListener> sourceListeners;
+    @NullAllowed private List<ChangeListener> listeners;
+    @NullAllowed private List<ChangeListener> sourceListeners;
     // DWs are kept by document
     private Map<FileObject, DW> documentWatchers = new HashMap<>();
     private volatile boolean valid;
@@ -223,10 +225,10 @@ class MavenDependencyResult implements org.netbeans.modules.project.dependency.D
     }
     
     class DW implements DocumentListener {
-        final Document doc;
+        @NullAllowed final Document doc;
         final FileObject file;
 
-        public DW(FileObject file, Document doc) {
+        public DW(FileObject file, @NullAllowed Document doc) {
             this.file = file;
             this.doc = doc;
         }
@@ -285,9 +287,10 @@ class MavenDependencyResult implements org.netbeans.modules.project.dependency.D
         }
     }
 
+    @CheckForNull
     @NbBundle.Messages(value = "ERR_ModelBuildFailed=Model building failed")
     @Override
-    public SourceLocation getDeclarationRange(Dependency dep, String part) throws IOException {
+    public SourceLocation getDeclarationRange(Dependency dep, @NullAllowed String part) throws IOException {
         Model m;
         if (effectiveModel == null) {
             FileObject fo = FileUtil.toFileObject(mavenProject.getMavenProject().getFile());
@@ -370,6 +373,7 @@ class MavenDependencyResult implements org.netbeans.modules.project.dependency.D
         return fromInputLocation(selected.getLocation(""), topLevel);
     }
     
+    @CheckForNull
     private StyledDocument openDocument(FileObject fo) throws IOException {
         if (fo == null) {
             return null;
@@ -392,7 +396,8 @@ class MavenDependencyResult implements org.netbeans.modules.project.dependency.D
         return d;
     }
     
-    private SourceLocation fromInputLocation(InputLocation l, Object topLevel) throws IOException {
+    @CheckForNull
+    private SourceLocation fromInputLocation(InputLocation l, @NullAllowed Object topLevel) throws IOException {
         if (l == null) {
             return null;
         }

@@ -27,7 +27,9 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.libraries.Library;
 import org.netbeans.api.project.libraries.LibraryManager;
 import org.netbeans.api.java.classpath.ClassPath;
@@ -52,6 +54,7 @@ public class J2SELibraryClassPathProvider implements ClassPathProvider {
                 JavaClassPathConstants.MODULE_BOOT_PATH
             }));
 
+    @CheckForNull
     public ClassPath findClassPath(
             @NonNull final FileObject file,
             @NonNull final String type) {
@@ -78,6 +81,7 @@ public class J2SELibraryClassPathProvider implements ClassPathProvider {
     }
 
     
+    @CheckForNull
     private ClassPath[] findClassPathOrNull(
             @NonNull final FileObject file,
             @NonNull final String type,
@@ -112,6 +116,7 @@ public class J2SELibraryClassPathProvider implements ClassPathProvider {
         return null;
     }
 
+    @CheckForNull
     private FileObject getOwnerRoot (
             @NonNull final FileObject fo,
             @NonNull final List<? extends URL> roots) {
@@ -152,6 +157,7 @@ public class J2SELibraryClassPathProvider implements ClassPathProvider {
         return candidates.isEmpty() ? null : findOwnerRoot(fo,candidates);
     }
 
+    @CheckForNull
     private static FileObject findOwnerRoot (final FileObject resource, final Set<? extends FileObject> roots) {
         for (FileObject f = resource; f != null; f = f.getParent()) {
             if (roots.contains(f)) {
@@ -186,6 +192,7 @@ public class J2SELibraryClassPathProvider implements ClassPathProvider {
     }
     
             
+    @CheckForNull
     private synchronized Library getLastUsedLibrary (FileObject fo) {
         if (this.lastUsedRoot != null && FileUtil.isParentOf(this.lastUsedRoot,fo)) {
             return this.lastUsedLibrary;
@@ -200,6 +207,7 @@ public class J2SELibraryClassPathProvider implements ClassPathProvider {
         this.lastUsedLibrary = lib;
     }
     
+    @CheckForNull
     private synchronized URL toURL(@NonNull final FileObject file) {
         final FileObject luw = lastUsedFile == null ? null : lastUsedFile.get();
         if (luw != file) {
@@ -210,13 +218,13 @@ public class J2SELibraryClassPathProvider implements ClassPathProvider {
     }
 
     //@GuardedBy("this")
-    private FileObject lastUsedRoot;
+    @NullAllowed private FileObject lastUsedRoot;
     //@GuardedBy("this")
-    private Library lastUsedLibrary;
+    @NullAllowed private Library lastUsedLibrary;
     //@GuardedBy("this")
-    private Reference<FileObject> lastUsedFile;
+    @NullAllowed private Reference<FileObject> lastUsedFile;
     //@GuardedBy("this")
-    private URL lastUsedFileURL;
+    @NullAllowed private URL lastUsedFileURL;
     
     
 }

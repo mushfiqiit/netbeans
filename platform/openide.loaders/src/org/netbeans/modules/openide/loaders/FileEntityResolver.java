@@ -27,6 +27,8 @@ import java.io.InputStream;
 import java.lang.ref.Reference;
 import java.lang.ref.WeakReference;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
 import org.w3c.dom.DocumentType;
@@ -80,6 +82,7 @@ public final class FileEntityResolver extends EntityCatalog implements Environme
     
     /** Tries to find the entity on system file system.
      */
+    @CheckForNull
     public InputSource resolveEntity(String publicID, String systemID) throws FileNotFoundException, SAXException {
         if (publicID == null) {
             return null;
@@ -112,6 +115,7 @@ public final class FileEntityResolver extends EntityCatalog implements Environme
     /** A method that tries to find the correct lookup for given XMLDataObject.
      * @return the lookup
      */
+    @CheckForNull
     public Lookup getEnvironment(DataObject obj) {
         if (obj instanceof XMLDataObject) {
             XMLDataObject xml = (XMLDataObject)obj;
@@ -141,6 +145,7 @@ public final class FileEntityResolver extends EntityCatalog implements Environme
         return null;
     }
     
+    @CheckForNull
     private Lookup getEnvForIDO(InstanceDataObject ido) {
         FileEntityResolver.DTDParser parser = new DTDParser(ido.getPrimaryFile());
         parser.parse();
@@ -156,8 +161,9 @@ public final class FileEntityResolver extends EntityCatalog implements Environme
      * @param source the obj that provides the environment
      * @return lookup provided by the obj or null if none has been found
      */
+    @CheckForNull
     @SuppressWarnings("deprecation")
-    private static Lookup findLookup (DataObject obj, DataObject source) {
+    private static Lookup findLookup (DataObject obj, @NullAllowed DataObject source) {
         if (source == null) {
             return null;
         }
@@ -197,7 +203,8 @@ public final class FileEntityResolver extends EntityCatalog implements Environme
     
     /** Ugly hack to get to openide hidden functionality.
      */
-    private static java.lang.reflect.Method method;
+    @NullAllowed private static java.lang.reflect.Method method;
+    @CheckForNull
     @SuppressWarnings("deprecation")
     private static Lookup createInfoLookup (XMLDataObject obj, XMLDataObject.Info info) {
         // well, it is a wormhole, but just for default compatibility
@@ -292,6 +299,7 @@ public final class FileEntityResolver extends EntityCatalog implements Environme
      * @param last[0] will be filled with last file object we should listen on
      * @return file object that should represent it
      */
+    @CheckForNull
     private static FileObject findObject (String id, FileObject[] last) {
         StringBuffer sb = new StringBuffer (200);
         sb.append (LOOKUP_PREFIX);
@@ -367,13 +375,14 @@ public final class FileEntityResolver extends EntityCatalog implements Environme
     private static class DTDParser extends org.xml.sax.helpers.DefaultHandler
     implements org.xml.sax.ext.LexicalHandler {
         
-        private String publicId = null;
+        @NullAllowed private String publicId = null;
         private FileObject src;
         
         public DTDParser(FileObject src) {
             this.src = src;
         }
         
+        @CheckForNull
         public String getPublicId() {
             return publicId;
         }
@@ -465,9 +474,9 @@ public final class FileEntityResolver extends EntityCatalog implements Environme
         private Reference<DataObject> xml;
         
         /** last file folder we are listening on. Initialized lazily */
-        private volatile FileObject folder;
+        @NullAllowed private volatile FileObject folder;
         /** a data object that produces values Initialized lazily */
-        private volatile DataObject obj;
+        @NullAllowed private volatile DataObject obj;
         
         /** @param id the id to work on */
         public Lkp (String id, DataObject xml) {

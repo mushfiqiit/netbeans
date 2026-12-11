@@ -35,6 +35,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextArea;
 import javax.swing.border.Border;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gsf.testrunner.api.NamedObject;
 import org.netbeans.modules.gsf.testrunner.api.SizeRestrictedPanel;
 import org.netbeans.modules.gsf.testrunner.api.TestCreatorProvider;
@@ -253,7 +254,7 @@ public final class GuiUtils {
      *                or {@code null} if the default color should be used
      * @return  created multi-line text component
      */
-    public static JTextComponent createMultilineLabel(String text, Color color) {
+    public static JTextComponent createMultilineLabel(String text, @NullAllowed Color color) {
         JTextArea textArea = new JTextArea(text);
         textArea.setEditable(false);
         textArea.setLineWrap(true);

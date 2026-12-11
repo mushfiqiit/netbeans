@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.visual.anchor;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.anchor.AnchorShapeLocationResolver;
 import java.awt.Graphics2D;
 import org.netbeans.api.visual.anchor.AnchorShape;
@@ -29,7 +31,7 @@ import org.netbeans.api.visual.anchor.AnchorShape;
 public class AttachableAnchorShape implements AnchorShape
 {
     private AnchorShape shape = null;
-    private AnchorShapeLocationResolver locationResolver = null;
+    @NullAllowed private AnchorShapeLocationResolver locationResolver = null;
     
     public AttachableAnchorShape()
     {
@@ -47,7 +49,7 @@ public class AttachableAnchorShape implements AnchorShape
     }
     
     public AttachableAnchorShape(AnchorShape shape, 
-                                 AnchorShapeLocationResolver resolver)
+                                 @NullAllowed AnchorShapeLocationResolver resolver)
     {
         this.shape = shape;
         this.locationResolver = resolver;
@@ -63,6 +65,7 @@ public class AttachableAnchorShape implements AnchorShape
         this.shape = shape;
     }
 
+    @CheckForNull
     public AnchorShapeLocationResolver getLocationResolver()
     {
         return locationResolver;

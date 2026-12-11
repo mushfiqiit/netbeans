@@ -21,6 +21,8 @@ package org.netbeans.modules.refactoring.java.plugins;
 import com.sun.source.tree.Tree.Kind;
 import com.sun.source.tree.*;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreeScanner;
 import java.io.IOException;
 import java.util.*;
@@ -57,7 +59,7 @@ public class IntroduceParameterPlugin extends JavaRefactoringPlugin {
     private static final EnumSet<ElementKind> VARIABLES = EnumSet.of(ElementKind.FIELD, ElementKind.ENUM_CONSTANT, ElementKind.LOCAL_VARIABLE, ElementKind.PARAMETER, ElementKind.TYPE_PARAMETER, ElementKind.RESOURCE_VARIABLE);
     private IntroduceParameterRefactoring refactoring;
     private TreePathHandle treePathHandle;
-    private Set<ElementHandle<ExecutableElement>> allMethods;
+    @NullAllowed private Set<ElementHandle<ExecutableElement>> allMethods;
     private ChangeParametersRefactoring.ParameterInfo[] paramTable;
     private int index;
     private TreePathHandle methodHandle;
@@ -72,6 +74,7 @@ public class IntroduceParameterPlugin extends JavaRefactoringPlugin {
         this.treePathHandle = refactoring.getRefactoringSource().lookup(TreePathHandle.class);
     }
 
+    @CheckForNull
     @Override
     protected Problem checkParameters(CompilationController javac) throws IOException {
         javac.toPhase(JavaSource.Phase.RESOLVED);
@@ -79,6 +82,7 @@ public class IntroduceParameterPlugin extends JavaRefactoringPlugin {
         return p;
     }
 
+    @CheckForNull
     @Override
     protected Problem fastCheckParameters(CompilationController javac) throws IOException {
         javac.toPhase(JavaSource.Phase.RESOLVED);
@@ -87,8 +91,9 @@ public class IntroduceParameterPlugin extends JavaRefactoringPlugin {
         final Element variableElement = javac.getTrees().getElement(resolved);
         ChangeParametersPlugin.Checks check = new ChangeParametersPlugin.Checks(javac) {
 
+            @CheckForNull
             @Override
-            Problem duplicateLocalName(Problem p, ParameterInfo[] paramTable, int index, ExecutableElement method) throws MissingResourceException {
+            Problem duplicateLocalName(@NullAllowed Problem p, ParameterInfo[] paramTable, int index, ExecutableElement method) throws MissingResourceException {
                 String name = paramTable[index].getName();
                 int originalIndex = paramTable[index].getOriginalIndex();
                 final VariableElement parameterElement = originalIndex == -1 ? null : method.getParameters().get(originalIndex);
@@ -213,6 +218,7 @@ public class IntroduceParameterPlugin extends JavaRefactoringPlugin {
         return set;
     }
 
+    @CheckForNull
     @Override
     public Problem prepare(final RefactoringElementsBag elements) {
         Set<FileObject> a = getRelevantFiles();
@@ -345,6 +351,7 @@ public class IntroduceParameterPlugin extends JavaRefactoringPlugin {
         return ret;
     }
 
+    @CheckForNull
     @Override
     protected JavaSource getJavaSource(JavaRefactoringPlugin.Phase p) {
         switch (p) {
@@ -363,6 +370,7 @@ public class IntroduceParameterPlugin extends JavaRefactoringPlugin {
      * another method.
      * @return  overrides or overriden problem or both
      */
+    @CheckForNull
     @Override
     protected Problem preCheck(CompilationController info) throws IOException {
         fireProgressListenerStart(refactoring.PRE_CHECK, 4);
@@ -403,6 +411,7 @@ public class IntroduceParameterPlugin extends JavaRefactoringPlugin {
         return preCheckProblem;
     }
 
+    @CheckForNull
     private static BlockTree findAddPosition(CompilationInfo info, TreePath original, Set<? extends TreePath> candidates) {
         //find least common block holding all the candidates:
         TreePath statement = original;
@@ -478,6 +487,7 @@ public class IntroduceParameterPlugin extends JavaRefactoringPlugin {
         return p[0];
     }
     
+    @CheckForNull
     private Problem initDelegate(CompilationController info) throws IllegalArgumentException {
         Problem p = null;
         final String FINAL = "final ";

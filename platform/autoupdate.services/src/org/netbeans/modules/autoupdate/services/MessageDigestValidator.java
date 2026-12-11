@@ -21,13 +21,14 @@ package org.netbeans.modules.autoupdate.services;
 import java.security.MessageDigest;
 import java.util.Arrays;
 import java.util.Objects;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.autoupdate.services.Utilities;
 
 public class MessageDigestValidator implements MessageValidator {
 
     private final MessageDigest messageDigest;
     private final byte[] expectedValue;
-    private byte[] digestValue;
+    @NullAllowed private byte[] digestValue;
 
     public MessageDigestValidator(MessageDigest messageDigest, byte[] expectedValue) {
         Objects.requireNonNull(messageDigest, "messageDigenst must not be NULL");

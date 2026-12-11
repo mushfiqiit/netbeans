@@ -91,7 +91,7 @@ final class Utilities {
 
     private static final Logger LOG = Logger.getLogger(Utilities.class.getName());
 
-    private static volatile Long templateCRCCache;
+    @NullAllowed private static volatile Long templateCRCCache;
 
     private Utilities() {
         throw new IllegalStateException();
@@ -339,6 +339,7 @@ final class Utilities {
     }
 
 
+    @CheckForNull
     private static RemotePlatform findRemotePlatform(@NonNull final String platformId) {
         Parameters.notNull("platformId", platformId);   //NOI18N
         final JavaPlatform[] platforms = JavaPlatformManager.getDefault().getPlatforms(

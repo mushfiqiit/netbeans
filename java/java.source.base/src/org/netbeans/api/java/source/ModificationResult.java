@@ -34,6 +34,7 @@ import javax.swing.text.Position;
 import javax.tools.JavaFileObject;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.NullUnknown;
 import org.netbeans.api.editor.document.AtomicLockDocument;
 import org.netbeans.api.editor.document.LineDocumentUtils;
@@ -78,7 +79,7 @@ public final class ModificationResult {
     ModificationResult() {
     }
 
-    private final Throwable creator;
+    @NullAllowed private final Throwable creator;
     
     {
         boolean keepStackTrace = false;
@@ -121,6 +122,7 @@ public final class ModificationResult {
                         result.diffs.put(copy.getFileObject(), diffs);
                 }
             }
+            @CheckForNull
             private ResultIterator findEmbeddedJava(final ResultIterator theMess) throws ParseException {
                 final Collection<Embedding> todo = new LinkedList<Embedding>();
                 //BFS should perform better than DFS in this dark.
@@ -213,7 +215,7 @@ public final class ModificationResult {
         }
     }
     
-    static void commit (final FileObject fo, final List<Difference> differences, final Writer out) throws IOException {
+    static void commit (final FileObject fo, final List<Difference> differences, @NullAllowed final Writer out) throws IOException {
         // if editor cookie was found and user does not provided his own
         // writer where he wants to see changes, commit the changes to 
         // found document.
@@ -315,7 +317,7 @@ public final class ModificationResult {
         }            
     }
 
-    private static void commit2 (final Document doc, final List<Difference> differences, Writer out) throws IOException {
+    private static void commit2 (final Document doc, final List<Difference> differences, @NullAllowed Writer out) throws IOException {
         for (Difference diff : differences) {
             if (diff.isExcluded())
                 continue;
@@ -410,7 +412,7 @@ public final class ModificationResult {
         }
     }
 
-    private static void createUnit(Difference diff, Writer out) {
+    private static void createUnit(Difference diff, @NullAllowed Writer out) {
         CreateChange change = (CreateChange) diff;
         Writer w = out;
         try {
@@ -469,16 +471,16 @@ public final class ModificationResult {
               Kind kind;
         final Position startPos;
         final Position endPos;
-              String oldText;
+              @NullAllowed String oldText;
               String newText;
-        final String description;
+        @NullAllowed final String description;
         private boolean excluded;
         private boolean ignoreGuards = false;
         
         /**
          * The Lookup acquired from the Source
          */
-        private final Lookup ctxLookup;
+        @NullAllowed private final Lookup ctxLookup;
         /**
          * The FileObject backing the original Source. If the Source is not backed
          * by a file, the Source instance will be stored in {@link #theSource} field.
@@ -488,9 +490,9 @@ public final class ModificationResult {
         /**
          * The Source object, only in the case the Source is not backed by a FileObject.
          */
-        private final Source theSource;
+        @NullAllowed private final Source theSource;
 
-        Difference(Kind kind, Position startPos, Position endPos, String oldText, String newText, String description, Source theSource) {
+        Difference(Kind kind, Position startPos, Position endPos, @NullAllowed String oldText, String newText, @NullAllowed String description, @NullAllowed Source theSource) {
             this.kind = kind;
             this.startPos = startPos;
             this.endPos = endPos;
@@ -572,6 +574,7 @@ public final class ModificationResult {
         public String toString() {
             return kind + "<" + startPos.getOffset() + ", " + endPos.getOffset() + ">: " + oldText + " -> " + newText;
         }
+        @CheckForNull
         public String getDescription() {
             return description;
         }

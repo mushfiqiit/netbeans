@@ -21,6 +21,8 @@ package org.netbeans.modules.java.j2seplatform.platformdefinition;
 
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.java.platform.support.ForwardingJavaPlatform;
 import java.lang.ref.Reference;
 import java.net.URL;
@@ -106,12 +108,12 @@ public class J2SEPlatformImpl extends JavaPlatform implements PropertyChangeList
     /**
      * List&lt;URL&gt;
      */
-    private ClassPath sources;
+    @NullAllowed private ClassPath sources;
 
     /**
      * List&lt;URL&gt;
      */
-    private List<URL> javadoc;
+    @NullAllowed private List<URL> javadoc;
 
     /**
      * List&lt;URL&gt;
@@ -122,29 +124,29 @@ public class J2SEPlatformImpl extends JavaPlatform implements PropertyChangeList
      * Holds bootstrap libraries for the platform
      */
     //@GuardedBy("this")
-    private Reference<ClassPath> bootstrap;
+    @NullAllowed private Reference<ClassPath> bootstrap;
     /**
      * Holds standard libraries of the platform
      */
     //@GuardedBy("this")
-    private Reference<ClassPath> standardLibs;
+    @NullAllowed private Reference<ClassPath> standardLibs;
 
     /**
      * Holds the specification of the platform
      */
-    private Specification spec;
+    @NullAllowed private Specification spec;
 
     /**
      * Holds a listener on global {@link J2SEPlatformDefaultSources} instances.
      */
     //@GuardedBy("this")
-    private LookupListener[] sourcesListener;
+    @NullAllowed private LookupListener[] sourcesListener;
 
     /**
      * Holds a listener on global {@link J2SEPlatformDefaultJavadoc} instances.
      */
     //@GuardedBy("this")
-    private LookupListener[] jdocListener;
+    @NullAllowed private LookupListener[] jdocListener;
 
     /**
      * Cache for {@link JavaPlatform} validity.
@@ -155,7 +157,7 @@ public class J2SEPlatformImpl extends JavaPlatform implements PropertyChangeList
      */
     private final AtomicBoolean bootValidListens = new AtomicBoolean();
 
-    J2SEPlatformImpl (String dispName, List<URL> installFolders, Map<String,String> initialProperties, Map<String,String> sysProperties, List<URL> sources, List<URL> javadoc) {
+    J2SEPlatformImpl (@NullAllowed String dispName, @NullAllowed List<URL> installFolders, Map<String,String> initialProperties, Map<String,String> sysProperties, @NullAllowed List<URL> sources, @NullAllowed List<URL> javadoc) {
         super();
         this.displayName = dispName;
         if (installFolders != null) {
@@ -190,8 +192,8 @@ public class J2SEPlatformImpl extends JavaPlatform implements PropertyChangeList
         setSystemProperties(sysProperties);
     }
 
-    protected J2SEPlatformImpl (String dispName, String antName, List<URL> installFolders, Map<String,String> initialProperties,
-        Map<String,String> sysProperties, List<URL> sources, List<URL> javadoc) {
+    protected J2SEPlatformImpl (@NullAllowed String dispName, @NullAllowed String antName, List<URL> installFolders, Map<String,String> initialProperties,
+        Map<String,String> sysProperties, @NullAllowed List<URL> sources, @NullAllowed List<URL> javadoc) {
         this (dispName,  installFolders, initialProperties, sysProperties,sources, javadoc);
         this.properties.put (PLAT_PROP_ANT_NAME,antName);
     }
@@ -224,6 +226,7 @@ public class J2SEPlatformImpl extends JavaPlatform implements PropertyChangeList
     }
 
 
+    @CheckForNull
     public String getAntName () {
         return this.properties.get(PLAT_PROP_ANT_NAME);
     }

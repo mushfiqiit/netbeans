@@ -35,6 +35,7 @@ import javax.swing.ListSelectionModel;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.plaf.UIResource;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.DialogDescriptor;
 import org.openide.DialogDisplayer;
 import org.openide.NotificationLineSupport;
@@ -204,6 +205,7 @@ public final class SelectFilePanel extends JPanel {
             return name == null ? "ComboBox.renderer" : name;  // NOI18N
         }
 
+        @CheckForNull
         private String getRelativePath(List<FileObject> folders, FileObject file) {
             for (FileObject folder : folders) {
                 String relativePath = FileUtil.getRelativePath(folder, file);

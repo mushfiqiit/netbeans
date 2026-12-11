@@ -22,6 +22,8 @@ import java.awt.Image;
 import javax.swing.Action;
 import javax.swing.JComponent;
 import javax.swing.JToolBar;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.core.spi.multiview.CloseOperationState;
 import org.netbeans.core.spi.multiview.MultiViewDescription;
 import org.netbeans.core.spi.multiview.MultiViewElement;
@@ -40,8 +42,8 @@ import org.openide.windows.TopComponent;
 })
 final class EmptyViewDescription extends javax.swing.JPanel 
 implements MultiViewDescription, MultiViewElement {
-    private JToolBar toolbar;
-    private Manager undoRedo;
+    @NullAllowed private JToolBar toolbar;
+    @NullAllowed private Manager undoRedo;
 
     /**
      * Creates new form EmptyViewDescription
@@ -106,6 +108,7 @@ implements MultiViewDescription, MultiViewElement {
         return Bundle.CTL_EmptyViewName();
     }
 
+    @CheckForNull
     @Override
     public Image getIcon() {
         return null;

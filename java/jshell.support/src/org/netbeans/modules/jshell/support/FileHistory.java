@@ -29,6 +29,7 @@ import java.util.logging.Logger;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import jdk.jshell.Snippet;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.filesystems.FileObject;
 import org.openide.util.Exceptions;
 
@@ -73,6 +74,7 @@ public class FileHistory implements ShellHistory {
         return k + MARKER+ item.getContents();
     }
     
+    @CheckForNull
     private Item string2Item(String s) {
         int marker = s.indexOf(MARKER); 
         if (marker == -1) {

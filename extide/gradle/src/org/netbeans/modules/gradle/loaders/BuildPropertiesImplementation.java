@@ -20,6 +20,7 @@ package org.netbeans.modules.gradle.loaders;
 
 import java.util.Collection;
 import java.util.Iterator;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.gradle.api.BuildPropertiesSupport;
 
 /**
@@ -48,6 +49,7 @@ public interface BuildPropertiesImplementation {
      * @param propertyPath
      * @return {@link BuildPropertiesSupport.Property} or null
      */
+    @CheckForNull
     public BuildPropertiesSupport.Property findProperty(BuildPropertiesSupport.Property base, String propertyPath);
     
     /**
@@ -58,6 +60,7 @@ public interface BuildPropertiesImplementation {
      * 
      * @return item at the specified index or its property.
      */
+    @CheckForNull
     public default BuildPropertiesSupport.Property get(BuildPropertiesSupport.Property base, String key, String propertyPath) {
         return null;
     }
@@ -70,6 +73,7 @@ public interface BuildPropertiesImplementation {
      * @param path optional property path, possibly null.
      * @return iterator or {@code null}
      */
+    @CheckForNull
     public default Iterator<BuildPropertiesSupport.Property> items(BuildPropertiesSupport.Property container, String path) {
         return null;
     }
@@ -80,6 +84,7 @@ public interface BuildPropertiesImplementation {
      * @param p the property
      * @return keys of map/structure or {@code null}.
      */
+    @CheckForNull
     public default Collection<String> keys(BuildPropertiesSupport.Property p) {
         return null;
     }

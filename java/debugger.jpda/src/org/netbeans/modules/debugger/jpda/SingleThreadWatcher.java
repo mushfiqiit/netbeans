@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.debugger.jpda;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.debugger.jpda.models.JPDAThreadImpl;
 import org.openide.util.RequestProcessor.Task;
 
@@ -33,7 +34,7 @@ public class SingleThreadWatcher implements Runnable {
     private static final int DELAY = 3000;
 
     private final JPDAThreadImpl t;
-    private Task watchTask;
+    @NullAllowed private Task watchTask;
 
     public SingleThreadWatcher(JPDAThreadImpl t) {
         this.t = t;

@@ -27,7 +27,9 @@ import javax.swing.plaf.TextUI;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.editor.util.ListenerList;
 import org.openide.util.Exceptions;
 
@@ -129,7 +131,7 @@ public final class ViewHierarchyImpl {
     /**
      * Lockable document view.
      */
-    private DocumentView currentDocView;
+    @NullAllowed private DocumentView currentDocView;
     
     public static synchronized ViewHierarchyImpl get(JTextComponent component) {
         ViewHierarchyImpl ViewHierarchyImpl = (ViewHierarchyImpl) component.getClientProperty(ViewHierarchyImpl.class);
@@ -159,7 +161,7 @@ public final class ViewHierarchyImpl {
      *
      * @param docView 
      */
-    public synchronized void setDocumentView(DocumentView docView) {
+    public synchronized void setDocumentView(@NullAllowed DocumentView docView) {
         this.currentDocView = docView;
     }
 
@@ -214,6 +216,7 @@ public final class ViewHierarchyImpl {
         }
     }
 
+    @CheckForNull
     public Shape modelToView(DocumentView docView, int offset, Position.Bias bias) {
         if (docView != null) {
             return docView.modelToViewNeedsLock(offset, docView.getAllocation(), bias);

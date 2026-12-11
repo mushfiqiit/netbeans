@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.javascript.v8debug.vars;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.v8debug.V8Scope;
 import org.netbeans.lib.v8debug.vars.V8Object;
 import org.netbeans.lib.v8debug.vars.V8Value;
@@ -30,7 +32,7 @@ import org.netbeans.lib.v8debug.vars.V8Value;
 public class ScopeValue {
     
     private final V8Scope scope;
-    private V8Object value;
+    @NullAllowed private V8Object value;
     
     public ScopeValue(V8Scope scope) {
         this.scope = scope;
@@ -45,11 +47,12 @@ public class ScopeValue {
         return scope;
     }
 
+    @CheckForNull
     public V8Object getValue() {
         return value;
     }
 
-    public void setValue(V8Object value) {
+    public void setValue(@NullAllowed V8Object value) {
         this.value = value;
     }
 

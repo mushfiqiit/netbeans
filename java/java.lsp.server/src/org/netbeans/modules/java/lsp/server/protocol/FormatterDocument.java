@@ -33,6 +33,7 @@ import javax.swing.text.StyledDocument;
 import org.eclipse.lsp4j.Position;
 import org.eclipse.lsp4j.Range;
 import org.eclipse.lsp4j.TextEdit;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.AtomicLockDocument;
 import org.netbeans.api.editor.document.AtomicLockListener;
 import org.netbeans.api.editor.document.LineDocument;
@@ -42,7 +43,7 @@ import org.netbeans.modules.java.lsp.server.Utils;
 final class FormatterDocument implements StyledDocument, LineDocument, AtomicLockDocument {
     private final StyledDocument doc;
     private final List<TextEdit> edits = new ArrayList<>();
-    private TextEdit last = null;
+    @NullAllowed private TextEdit last = null;
 
     FormatterDocument(StyledDocument lineDocument) {
         this.doc = lineDocument;

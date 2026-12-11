@@ -26,6 +26,8 @@ import com.sun.source.util.TreePath;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.TreeMaker;
 import org.netbeans.api.java.source.TreePathHandle;
 import org.netbeans.api.java.source.WorkingCopy;
@@ -57,9 +59,9 @@ public class UnlockOutsideFinally {
         "FIX_RemoveRedundantUnlock=Remove extra unlock() call"
     })
     private static class MoveUnlockFix extends JavaFix {
-        private TreePathHandle  finHandle;
+        @NullAllowed private TreePathHandle  finHandle;
         
-        public MoveUnlockFix(TreePathHandle handle, TreePathHandle finHandle) {
+        public MoveUnlockFix(TreePathHandle handle, @NullAllowed TreePathHandle finHandle) {
             super(handle);
             this.finHandle = finHandle;
         }
@@ -103,6 +105,7 @@ public class UnlockOutsideFinally {
         }
     }
     
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(value="$lock.lock(); $otherStats$; try { $statements$; $lock.unlock(); $rest$; } catch $catches$ finally { $finstats$; } ",
                         constraints=@ConstraintVariableType(variable="$lock", type="java.util.concurrent.locks.Lock")),
@@ -170,6 +173,7 @@ public class UnlockOutsideFinally {
         return ErrorDescriptionFactory.forName(ctx, parent, displayName, f);
     }
     
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(value="$lock.lock(); $statements$; $lock.unlock();",
                         constraints=@ConstraintVariableType(variable="$lock", type="java.util.concurrent.locks.Lock")),

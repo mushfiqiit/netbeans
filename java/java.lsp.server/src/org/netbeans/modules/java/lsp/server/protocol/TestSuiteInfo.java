@@ -25,6 +25,8 @@ import org.eclipse.lsp4j.jsonrpc.util.Preconditions;
 import org.eclipse.lsp4j.jsonrpc.validation.NonNull;
 import org.eclipse.xtext.xbase.lib.Pure;
 import org.eclipse.xtext.xbase.lib.util.ToStringBuilder;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Information about a test suite.
@@ -42,22 +44,22 @@ public final class TestSuiteInfo {
     /**
      * The optional module name to be displayed by the Test Explorer.
      */
-    private String moduleName;
+    @NullAllowed private String moduleName;
     
     /**
      * The optional module path used by the Test Explorer.
      */
-    private String modulePath;
+    @NullAllowed private String modulePath;
 
     /**
      * The file containing this suite (if known).
      */
-    private String file;
+    @NullAllowed private String file;
 
     /**
      * The range within the specified file where the suite definition is located (if known).
      */
-    private Range range;
+    @NullAllowed private Range range;
 
     /**
      * The state of the tests suite. Can be one of the following values:
@@ -80,7 +82,7 @@ public final class TestSuiteInfo {
         this.state = Preconditions.checkNotNull(state, "state");
     }
 
-    public TestSuiteInfo(@NonNull final String name, final String moduleName, final String modulePath, final String file, final Range range, @NonNull final String state, final List<TestCaseInfo> tests) {
+    public TestSuiteInfo(@NonNull final String name, @NullAllowed final String moduleName, @NullAllowed final String modulePath, @NullAllowed final String file, @NullAllowed final Range range, @NonNull final String state, final List<TestCaseInfo> tests) {
         this(name, state);
         this.moduleName = moduleName;
         this.modulePath = modulePath;
@@ -109,6 +111,7 @@ public final class TestSuiteInfo {
     /**
      * The optional module name to be displayed by the Test Explorer.
      */
+    @CheckForNull
     @Pure
     public String getModuleName() {
         return moduleName;
@@ -117,7 +120,7 @@ public final class TestSuiteInfo {
     /**
      * The optional module name to be displayed by the Test Explorer.
      */
-    public TestSuiteInfo setModuleName(final String moduleName) {
+    public TestSuiteInfo setModuleName(@NullAllowed final String moduleName) {
         this.moduleName = moduleName;
         return this;
     }
@@ -125,6 +128,7 @@ public final class TestSuiteInfo {
     /**
      * The optional module path used by the Test Explorer.
      */
+    @CheckForNull
     @Pure
     public String getModulePath() {
         return modulePath;
@@ -133,7 +137,7 @@ public final class TestSuiteInfo {
     /**
      * The optional module path used by the Test Explorer.
      */
-    public TestSuiteInfo setModulePath(final String modulePath) {
+    public TestSuiteInfo setModulePath(@NullAllowed final String modulePath) {
         this.modulePath = modulePath;
         return this;
     }
@@ -141,6 +145,7 @@ public final class TestSuiteInfo {
     /**
      * The file containing this suite (if known).
      */
+    @CheckForNull
     @Pure
     public String getFile() {
         return file;
@@ -157,6 +162,7 @@ public final class TestSuiteInfo {
     /**
      * The range within the specified file where the suite definition is located (if known).
      */
+    @CheckForNull
     @Pure
     public Range getRange() {
         return range;
@@ -290,12 +296,12 @@ public final class TestSuiteInfo {
         /**
          * The file containing this test case (if known).
          */
-        private String file;
+        @NullAllowed private String file;
 
         /**
          * The range within the specified file where the test case definition is located (if known).
          */
-        private Range range;
+        @NullAllowed private Range range;
 
         /**
          * The state of the test case. Can be one of the following values:
@@ -307,7 +313,7 @@ public final class TestSuiteInfo {
         /**
          * Stack trace for a test failure.
          */
-        private List<String> stackTrace;
+        @NullAllowed private List<String> stackTrace;
 
         public TestCaseInfo() {
             this("", "", "");
@@ -319,7 +325,7 @@ public final class TestSuiteInfo {
             this.state = Preconditions.checkNotNull(state, "state");
         }
 
-        public TestCaseInfo(@NonNull final String id, @NonNull final String name, final String file, final Range range, @NonNull final String state, final List<String> stackTrace) {
+        public TestCaseInfo(@NonNull final String id, @NonNull final String name, @NullAllowed final String file, @NullAllowed final Range range, @NonNull final String state, @NullAllowed final List<String> stackTrace) {
             this(id, name, state);
             this.file = file;
             this.range = range;
@@ -363,6 +369,7 @@ public final class TestSuiteInfo {
         /**
          * The file containing this test case (if known).
          */
+        @CheckForNull
         @Pure
         public String getFile() {
             return file;
@@ -379,6 +386,7 @@ public final class TestSuiteInfo {
         /**
          * The range within the specified file where the test case definition is located (if known).
          */
+        @CheckForNull
         @Pure
         public Range getRange() {
             return range;
@@ -414,6 +422,7 @@ public final class TestSuiteInfo {
         /**
          * Stack trace for a test failure.
          */
+        @CheckForNull
         @Pure
         public List<String> getStackTrace() {
             return stackTrace;

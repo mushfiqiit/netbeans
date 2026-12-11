@@ -22,6 +22,7 @@ import java.util.concurrent.CompletableFuture;
 import org.eclipse.lsp4j.jsonrpc.ResponseErrorException;
 import org.eclipse.lsp4j.jsonrpc.messages.ResponseError;
 import org.eclipse.lsp4j.jsonrpc.messages.ResponseErrorCode;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -32,11 +33,11 @@ public final class ErrorUtilities {
     private ErrorUtilities() {
     }
 
-    public static void completeExceptionally(CompletableFuture<?> future, String message, ResponseErrorCode errorCode) {
+    public static void completeExceptionally(CompletableFuture<?> future, @NullAllowed String message, ResponseErrorCode errorCode) {
         future.completeExceptionally(createResponseErrorException(message, errorCode));
     }
 
-    public static ResponseErrorException createResponseErrorException(String message, ResponseErrorCode errorCode) {
+    public static ResponseErrorException createResponseErrorException(@NullAllowed String message, ResponseErrorCode errorCode) {
         return new ResponseErrorException(new ResponseError(errorCode, message, null));
     }
 }

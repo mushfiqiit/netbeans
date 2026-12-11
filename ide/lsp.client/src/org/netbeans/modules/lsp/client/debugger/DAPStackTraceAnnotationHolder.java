@@ -21,6 +21,7 @@ package org.netbeans.modules.lsp.client.debugger;
 
 import javax.swing.SwingUtilities;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.text.Annotatable;
 import org.openide.text.Line;
 import org.openide.text.Line.ShowOpenType;
@@ -28,7 +29,7 @@ import org.openide.text.Line.ShowVisibilityType;
 
 public final class DAPStackTraceAnnotationHolder {
 
-    private static DebuggerAnnotation[] currentAnnotations;
+    @NullAllowed private static DebuggerAnnotation[] currentAnnotations;
 
     private DAPStackTraceAnnotationHolder() {
     }
@@ -97,7 +98,7 @@ public final class DAPStackTraceAnnotationHolder {
         });
     }
 
-    public static boolean contains (Object currentLine, Line line) {
+    public static boolean contains (@NullAllowed Object currentLine, @NullAllowed Line line) {
         if (currentLine == null) {
             return false;
         }

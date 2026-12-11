@@ -21,6 +21,7 @@ package org.netbeans.modules.java.lsp.server.ui;
 import java.io.IOException;
 import org.eclipse.lsp4j.MessageParams;
 import org.eclipse.lsp4j.MessageType;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.lsp.server.htmlui.Buttons;
 import static org.netbeans.modules.java.lsp.server.htmlui.Buttons.buttonName0;
 import static org.netbeans.modules.java.lsp.server.htmlui.Buttons.buttonText0;
@@ -92,7 +93,7 @@ public class AbstractLspHtmlViewer implements HTMLViewerSpi<AbstractLspHtmlViewe
     protected final class View {
         final Context ctx;
         private final UIContext ui;
-        private WebView presenter;
+        @NullAllowed private WebView presenter;
 
         private View(UIContext ui, Context ctx) {
             this.ui = ui;

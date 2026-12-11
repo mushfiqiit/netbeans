@@ -26,6 +26,8 @@ import javax.swing.Action;
 import javax.swing.Icon;
 import javax.swing.JEditorPane;
 import javax.swing.UIManager;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.EditorUI;
 import org.netbeans.editor.Utilities;
 import org.netbeans.editor.ext.ToolTipSupport;
@@ -70,7 +72,8 @@ public abstract class AbstractExpandToolTipAction extends AbstractAction {
      * It can be used e.g. to close the tooltip when it's no longer applicable,
      * when the debugger resumes, etc.
      */
-    protected final ToolTipSupport openTooltipView(String expression, Object var) {
+    @CheckForNull
+    protected final ToolTipSupport openTooltipView(@NullAllowed String expression, Object var) {
         ToolTipView toolTipView = ToolTipView.createToolTipView(expression, var);
         JEditorPane currentEditor = EditorContextDispatcher.getDefault().getMostRecentEditor();
         EditorUI eui = Utilities.getEditorUI(currentEditor);

@@ -22,6 +22,8 @@ package org.netbeans.modules.java.project;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.net.MalformedURLException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.queries.JavadocForBinaryQuery;
 import org.netbeans.spi.project.support.ant.*;
 import java.io.File;
@@ -94,6 +96,7 @@ public final class ExtraProjectJavadocForBinaryQueryImpl extends ProjectOpenedHo
      * @param binaryRoot
      * @return
      */
+    @CheckForNull
     public JavadocForBinaryQuery.Result findJavadoc(URL binaryRoot) {
         synchronized (cache) {
             ExtraResult res = cache.get(binaryRoot);
@@ -172,7 +175,7 @@ public final class ExtraProjectJavadocForBinaryQueryImpl extends ProjectOpenedHo
         return result;
     }
 
-    static String[] stripJARPath(String value) {
+    static String[] stripJARPath(@NullAllowed String value) {
         if (value == null) {
             return new String[]{null, null};
         }

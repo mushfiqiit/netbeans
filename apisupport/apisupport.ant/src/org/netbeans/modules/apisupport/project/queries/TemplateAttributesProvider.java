@@ -26,6 +26,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectInformation;
 import org.netbeans.api.project.ProjectManager;
@@ -44,13 +45,13 @@ import org.openide.loaders.DataObject;
  * Specifies license header for module and suite projects.
  */
 public class TemplateAttributesProvider implements CreateFromTemplateAttributesProvider {
-    private final NbModuleProject project;
+    @NullAllowed private final NbModuleProject project;
     private final AntProjectHelper helper;
     private final boolean netbeansOrg;
 
     private static final Logger LOG = Logger.getLogger(TemplateAttributesProvider.class.getName());
 
-    public TemplateAttributesProvider(NbModuleProject p, AntProjectHelper helper, boolean netbeansOrg) {
+    public TemplateAttributesProvider(@NullAllowed NbModuleProject p, AntProjectHelper helper, boolean netbeansOrg) {
         this.project = p;
         this.helper = helper;
         this.netbeansOrg = netbeansOrg;

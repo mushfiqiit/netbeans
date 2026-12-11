@@ -18,6 +18,10 @@
  */
 package org.netbeans.modules.nativeimage.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * A symbol in the debuggee program.
  *
@@ -26,10 +30,10 @@ package org.netbeans.modules.nativeimage.api;
 public final class Symbol {
 
     private final String name;
-    private final String type;
-    private final String description;
+    @NullAllowed private final String type;
+    @NullAllowed private final String description;
 
-    private Symbol(String name, String type, String description) {
+    private Symbol(String name, @NullAllowed String type, @NullAllowed String description) {
         this.name = name;
         this.type = type;
         this.description = description;
@@ -49,6 +53,7 @@ public final class Symbol {
      *
      * @since 0.2
      */
+    @CheckForNull
     public String getType() {
         return type;
     }
@@ -58,6 +63,7 @@ public final class Symbol {
      *
      * @since 0.2
      */
+    @CheckForNull
     public String getDescription() {
         return description;
     }
@@ -83,9 +89,9 @@ public final class Symbol {
      */
     public static final class Builder {
 
-        private String name;
-        private String type;
-        private String description;
+        @NullAllowed private String name;
+        @NullAllowed private String type;
+        @NullAllowed private String description;
 
         Builder() {}
 

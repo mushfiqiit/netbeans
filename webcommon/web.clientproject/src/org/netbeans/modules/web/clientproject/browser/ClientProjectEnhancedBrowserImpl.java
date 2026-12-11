@@ -21,6 +21,7 @@ package org.netbeans.modules.web.clientproject.browser;
 
 import java.util.EnumSet;
 import javax.swing.JPanel;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.browser.api.BrowserFamilyId;
 import org.netbeans.modules.web.browser.api.BrowserSupport;
 import org.netbeans.modules.web.browser.api.WebBrowser;
@@ -39,8 +40,8 @@ public class ClientProjectEnhancedBrowserImpl implements ClientProjectEnhancedBr
     
     private final ClientSideProject project;
     private final WebBrowser browser;
-    private BrowserSupport browserSupport;
-    private ProjectConfigurationCustomizerImpl cust = null;
+    @NullAllowed private BrowserSupport browserSupport;
+    @NullAllowed private ProjectConfigurationCustomizerImpl cust = null;
 
     public ClientProjectEnhancedBrowserImpl(ClientSideProject project, WebBrowser browser) {
         this.project = project;
@@ -124,7 +125,7 @@ public class ClientProjectEnhancedBrowserImpl implements ClientProjectEnhancedBr
 
     private class ProjectConfigurationCustomizerImpl implements ProjectConfigurationCustomizer {
 
-        private BrowserConfigurationPanel panel;
+        @NullAllowed private BrowserConfigurationPanel panel;
         
         @Override
         public JPanel createPanel() {

@@ -111,7 +111,7 @@ public final class IndexingManager {
      *
      * @since 1.16
      */
-    public void refreshIndex(URL root, Collection<? extends URL> files, boolean fullRescan) {
+    public void refreshIndex(URL root, @NullAllowed Collection<? extends URL> files, boolean fullRescan) {
         refreshIndex(root, files, fullRescan, false);
     }
     
@@ -169,7 +169,7 @@ public final class IndexingManager {
      *   collection in which case <b>all</b> files under the <code>root</code> will
      *   be reindexed.
      */
-    public void refreshIndexAndWait(URL root, Collection<? extends URL> files) {
+    public void refreshIndexAndWait(URL root, @NullAllowed Collection<? extends URL> files) {
         refreshIndexAndWait(root, files, true, false);
     }
 
@@ -192,7 +192,7 @@ public final class IndexingManager {
      *
      * @since 1.16
      */
-    public void refreshIndexAndWait(URL root, Collection<? extends URL> files, boolean fullRescan) {
+    public void refreshIndexAndWait(URL root, @NullAllowed Collection<? extends URL> files, boolean fullRescan) {
         refreshIndexAndWait(root, files, fullRescan, false);
     }
 
@@ -220,7 +220,7 @@ public final class IndexingManager {
      * @throws  IllegalStateException when caller holds the parser lock or when called from indexer
      * @since 1.40
      */
-    public void refreshIndexAndWait(URL root, Collection<? extends URL> files, boolean fullRescan, boolean checkEditor) throws IllegalStateException {
+    public void refreshIndexAndWait(URL root, @NullAllowed Collection<? extends URL> files, boolean fullRescan, boolean checkEditor) throws IllegalStateException {
         if (ParserManager.isParsing()) {
             throw new IllegalStateException("The caller holds TaskProcessor.parserLock");   //NOI18N
         }
@@ -367,7 +367,7 @@ public final class IndexingManager {
     // private implementation
     // -----------------------------------------------------------------------
 
-    private static IndexingManager instance;
+    @NullAllowed private static IndexingManager instance;
 
 
     private IndexingManager() {

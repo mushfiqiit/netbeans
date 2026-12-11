@@ -19,6 +19,8 @@
 package org.netbeans.modules.web.browser.api;
 
 import java.awt.Image;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.extbrowser.ExtWebBrowser;
 import org.netbeans.modules.extbrowser.PrivateBrowserFamilyId;
 import org.netbeans.modules.web.browser.spi.BrowserURLMapperImplementation;
@@ -34,7 +36,7 @@ import org.openide.loaders.DataObject;
 final class WebBrowserFactoryDescriptor {
 
     private String id;
-    private String name;
+    @NullAllowed private String name;
     private DataObject dob;
     private boolean def;
     private HtmlBrowser.Factory factory;
@@ -113,6 +115,7 @@ final class WebBrowserFactoryDescriptor {
         return browserFamily;
     }
 
+    @CheckForNull
     public Image getIconImage(boolean small) {
         if (factory instanceof EnhancedBrowserFactory) {
             return ((EnhancedBrowserFactory)factory).getIconImage(small);
@@ -120,6 +123,7 @@ final class WebBrowserFactoryDescriptor {
         return null;
     }
 
+    @CheckForNull
     BrowserURLMapperImplementation getBrowserURLMapper() {
         if (factory instanceof BrowserURLMapperProvider) {
             return ((BrowserURLMapperProvider)factory).getBrowserURLMapper();

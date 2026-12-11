@@ -21,6 +21,7 @@ package org.netbeans.modules.java.source.usages;
 
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.JavaSource;
 import org.netbeans.modules.java.source.JavaSourceAccessor;
 import org.netbeans.modules.java.source.JavaSourceSupportAccessor;
@@ -49,20 +50,24 @@ public class AllRefactoringsPluginFactory implements RefactoringPluginFactory {
     
     private static final class RefactoringPluginImpl implements RefactoringPlugin {
 
+        @CheckForNull
         public Problem preCheck() {
             return null;
         }
 
+        @CheckForNull
         public Problem checkParameters() {
             return null;
         }
 
+        @CheckForNull
         public Problem fastCheckParameters() {
             return null;
         }
 
         public void cancelRequest() {}
 
+        @CheckForNull
         public Problem prepare(RefactoringElementsBag refactoringElements) {
             refactoringElements.getSession().addProgressListener(new ProgressListener() {
                 public void start(ProgressEvent event) {

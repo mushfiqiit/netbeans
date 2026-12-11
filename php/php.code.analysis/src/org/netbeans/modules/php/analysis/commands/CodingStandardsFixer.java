@@ -126,7 +126,7 @@ public final class CodingStandardsFixer {
         return getCustom(AnalysisOptions.getInstance().getCodingStandardsFixerPath());
     }
 
-    public static CodingStandardsFixer getCustom(String codingStandardsFixerPath) throws InvalidPhpExecutableException {
+    public static CodingStandardsFixer getCustom(@NullAllowed String codingStandardsFixerPath) throws InvalidPhpExecutableException {
         String error = validate(codingStandardsFixerPath);
         if (error != null) {
             throw new InvalidPhpExecutableException(error);
@@ -134,8 +134,9 @@ public final class CodingStandardsFixer {
         return new CodingStandardsFixer(codingStandardsFixerPath);
     }
 
+    @CheckForNull
     @NbBundle.Messages("CodingStandardsFixer.script.label=Coding Standards Fixer")
-    public static String validate(String codingStandardsFixerPath) {
+    public static String validate(@NullAllowed String codingStandardsFixerPath) {
         return PhpExecutableValidator.validateCommand(codingStandardsFixerPath, Bundle.CodingStandardsFixer_script_label());
     }
 
@@ -143,6 +144,7 @@ public final class CodingStandardsFixer {
         analyzeGroupCounter = 1;
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "# {0} - command",
         "CodingStandardsFixer.script.run=Coding Standards Fixer({0})",
@@ -151,10 +153,12 @@ public final class CodingStandardsFixer {
         return runCommand(phpModule, SELF_UPDATE_COMMAND, Bundle.CodingStandardsFixer_script_run(SELF_UPDATE_COMMAND));
     }
 
+    @CheckForNull
     private Future<Integer> runCommand(PhpModule phpModule, String command, String title) {
         return runCommand(phpModule, command, title, Collections.<String>emptyList());
     }
 
+    @CheckForNull
     private Future<Integer> runCommand(PhpModule phpModule, String command, String title, List<String> params) {
         PhpExecutable phpcsfixer = getExecutable(phpModule, title);
         if (phpcsfixer == null) {

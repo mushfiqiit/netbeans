@@ -26,6 +26,7 @@ import java.util.List;
 import java.util.Set;
 import javax.swing.AbstractAction;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.hudson.api.HudsonJobBuild;
 import org.netbeans.modules.hudson.api.HudsonMavenModuleBuild;
 import org.netbeans.modules.hudson.ui.impl.HudsonFailureDisplayer;
@@ -39,7 +40,7 @@ import org.openide.util.Utilities;
  */
 public class ShowFailures extends AbstractAction implements ContextAwareAction {
 
-    private static ShowFailures INSTANCE = null;
+    @NullAllowed private static ShowFailures INSTANCE = null;
     private final Lookup context;
 
     /**
@@ -67,7 +68,7 @@ public class ShowFailures extends AbstractAction implements ContextAwareAction {
      * build has to be unstable, and a failure displayer has to be available.
      */
     private boolean canShowFailures(HudsonJobBuild build,
-            HudsonMavenModuleBuild module) {
+            @NullAllowed HudsonMavenModuleBuild module) {
 
         if (module == null && !HudsonJobBuild.Result.UNSTABLE.equals(
                 build.getResult())) {
@@ -148,7 +149,7 @@ public class ShowFailures extends AbstractAction implements ContextAwareAction {
      * failures from all its module builds will be shown.
      */
     private void showFailures(HudsonJobBuild build,
-            HudsonMavenModuleBuild moduleBuild) {
+            @NullAllowed HudsonMavenModuleBuild moduleBuild) {
 
         if (!canShowFailures(build, moduleBuild)) {
             return;

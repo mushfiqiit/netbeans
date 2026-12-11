@@ -23,6 +23,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import javax.swing.ImageIcon;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.modules.javafx2.editor.JavaFXEditorUtils;
 import org.netbeans.modules.javafx2.editor.completion.beans.FxBean;
@@ -41,7 +43,7 @@ public class EventCompleter implements Completer, Completer.Factory {
     
     private CompletionContext ctx;
     
-    private FxInstance instance;
+    @NullAllowed private FxInstance instance;
     
     private FxBean fxBean;
     
@@ -132,6 +134,7 @@ public class EventCompleter implements Completer, Completer.Factory {
         return moreItems;
     }
 
+    @CheckForNull
     @Override
     public Completer createCompleter(CompletionContext ctx) {
         switch (ctx.getType()) {

@@ -35,6 +35,7 @@ import javax.swing.LayoutStyle;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.web.clientproject.api.jstesting.JsTestingProvider;
 import org.netbeans.modules.web.clientproject.api.jstesting.JsTestingProviders;
@@ -49,7 +50,7 @@ class CustomizerJsTesting extends JPanel implements ChangeListener {
 
     private final ProjectCustomizer.Category category;
     private final Project project;
-    private final JsTestingProvider originalProvider;
+    @NullAllowed private final JsTestingProvider originalProvider;
     // @GuardedBy("EDT")
     private final Map<JsTestingProvider, CustomizerPanelImplementation> providerPanels;
     private final UsageLogger usageLogger = new UsageLogger.Builder(WebCommonUtils.USAGE_LOGGER_NAME)
@@ -57,8 +58,8 @@ class CustomizerJsTesting extends JPanel implements ChangeListener {
             .firstMessageOnly(false)
             .create();
 
-    volatile JsTestingProvider selectedProvider;
-    volatile CustomizerPanelImplementation selectedPanel;
+    @NullAllowed volatile JsTestingProvider selectedProvider;
+    @NullAllowed volatile CustomizerPanelImplementation selectedPanel;
 
 
     CustomizerJsTesting(ProjectCustomizer.Category category, Project project) {

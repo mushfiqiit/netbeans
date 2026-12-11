@@ -41,6 +41,7 @@ import javax.swing.LayoutStyle;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.prep.less.LessExecutable;
 import org.netbeans.modules.css.prep.util.FileUtils;
 import org.netbeans.modules.web.common.ui.api.CssPreprocessorsUI;
@@ -87,7 +88,7 @@ public final class LessOptionsPanel extends JPanel {
         return lessPathTextField.getText();
     }
 
-    public void setLessPath(String path) {
+    public void setLessPath(@NullAllowed String path) {
         lessPathTextField.setText(path);
     }
 

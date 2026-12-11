@@ -21,6 +21,7 @@ package org.netbeans.modules.j2ee.persistence.wizard.unit;
 
 import java.util.logging.Logger;
 import javax.swing.JPanel;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.j2ee.persistence.dd.common.Persistence;
 import org.netbeans.modules.j2ee.persistence.dd.common.PersistenceUnit;
@@ -100,6 +101,6 @@ public abstract class PersistenceUnitWizardPanel extends JPanel {
      * Sets an error message to the panel.
      * @param msg the message to set.
      */
-    public abstract void setErrorMessage(String msg);
+    public abstract void setErrorMessage(@NullAllowed String msg);
     
 }

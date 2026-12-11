@@ -33,6 +33,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.projectimport.eclipse.core.spi.LaunchConfiguration;
 import org.openide.util.Utilities;
 import org.openide.xml.XMLUtil;
@@ -242,6 +243,7 @@ final class WorkspaceParser {
     }
     
     /** Loads location of external project. */
+    @CheckForNull
     private static File getLocation(final File prjDir) throws ProjectImporterException {
         if (".org.eclipse.jdt.core.external.folders".equals(prjDir.getName())) { //NOI18N
             // ignore this. some internal Eclipse stuff
@@ -272,6 +274,7 @@ final class WorkspaceParser {
     /**
      * Loads location of external project. Package-private for unit tests only.
      */
+    @CheckForNull
     static File getLocation(final InputStream is) throws IOException {
         // starts with 17 bytes.
         long toSkip = 17;

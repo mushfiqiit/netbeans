@@ -34,6 +34,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.apache.maven.model.Resource;
 import org.codehaus.plexus.util.DirectoryScanner;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.java.api.common.project.BaseActionProvider;
@@ -146,6 +148,7 @@ public class CopyResourcesOnSave extends FileChangeAdapter {
         }
     }
 
+    @CheckForNull
     private Project getOwningMavenProject(FileObject file) {
         Project prj = FileOwnerQuery.getOwner(file);
         if (prj == null || !prj.equals(project)) {
@@ -267,12 +270,12 @@ public class CopyResourcesOnSave extends FileChangeAdapter {
         }
     }
 
-    private void handleDeleteFileInDestDir(FileObject fo, String path, Project project) throws IOException {
+    private void handleDeleteFileInDestDir(FileObject fo, @NullAllowed String path, Project project) throws IOException {
         Tuple tuple = findAppropriateResourceRoots(fo, project);
         handleDeleteFileInDestDir(fo, path, tuple, project);
     }
 
-    private void handleDeleteFileInDestDir(FileObject fo, String path, Tuple tuple, Project project) throws IOException {
+    private void handleDeleteFileInDestDir(FileObject fo, @NullAllowed String path, @NullAllowed Tuple tuple, Project project) throws IOException {
         if (tuple != null) {
             // inside docbase
             path = path != null ? path : FileUtil.getRelativePath(tuple.root, fo);
@@ -299,7 +302,7 @@ public class CopyResourcesOnSave extends FileChangeAdapter {
     /** Copies a content file to an appropriate  destination directory,
      * if applicable and relevant.
      */
-    private void handleCopyFileToDestDir(Tuple tuple, FileObject fo, Project project) throws IOException {
+    private void handleCopyFileToDestDir(@NullAllowed Tuple tuple, FileObject fo, Project project) throws IOException {
         if (tuple != null) {
             //TODO what to do with filtering? for now ignore..
             String path = FileUtil.getRelativePath(tuple.root, fo);
@@ -326,6 +329,7 @@ public class CopyResourcesOnSave extends FileChangeAdapter {
         return path;
     }
 
+    @CheckForNull
     private Tuple findAppropriateResourceRoots(FileObject child, Project prj) {
         NbMavenProject nbproj = prj.getLookup().lookup(NbMavenProject.class);
         assert nbproj != null;
@@ -342,6 +346,7 @@ public class CopyResourcesOnSave extends FileChangeAdapter {
         return null;
     }
 
+    @CheckForNull
     private Tuple findResource(List<Resource> resources, Project prj, NbMavenProject nbproj, FileObject child, boolean test) {
         LOG.log(Level.FINE, "findResource for {0}", child.getPath());        
         if (resources == null) {

@@ -21,6 +21,7 @@ package org.netbeans.modules.editor.autosave;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.options.OptionsDisplayer;
 import org.netbeans.spi.options.OptionsPanelController;
 import org.openide.util.HelpCtx;
@@ -33,7 +34,7 @@ public final class AutoSaveOptionsPanelController extends OptionsPanelController
 
     private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
 
-    private AutoSavePanel panel;
+    @NullAllowed private AutoSavePanel panel;
     private boolean changed;
 
     @Override

@@ -73,6 +73,8 @@ import javax.swing.event.TreeSelectionEvent;
 import javax.swing.event.TreeSelectionListener;
 import javax.swing.tree.TreeModel;
 import javax.swing.tree.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.Session;
@@ -119,11 +121,11 @@ public class DebuggingViewComponent extends TopComponent implements org.openide.
     private transient RequestProcessor requestProcessor = new RequestProcessor("DebuggingView Refresh Scheduler", 1);
     private transient AtomicBoolean refreshScheduled = new AtomicBoolean(false);
     private transient ExplorerManager manager = new ExplorerManager();
-    private transient ViewLifecycle viewLifecycle;
+    @NullAllowed private transient ViewLifecycle viewLifecycle;
     private Preferences preferences = NbPreferences.forModule(getClass()).node("debugging"); // NOI18N
     private PreferenceChangeListener prefListener;
     private SessionsComboBoxListener sessionsComboListener;
-    private VisibleTreePosition visibleTreePosition = null;
+    @NullAllowed private VisibleTreePosition visibleTreePosition = null;
     private boolean ignoreScrollAdjustment = false;
 
     private transient ImageIcon resumeIcon;
@@ -136,11 +138,11 @@ public class DebuggingViewComponent extends TopComponent implements org.openide.
     private DebugTreeView treeView;
     private TapPanel tapPanel;
     private InfoPanel infoPanel;
-    private DVSupport debugger;
-    private Session session;
-    private DVSupport previousDebugger;
-    private Reference<DVThread> threadMadeCurrentRef;
-    private Reference<DVThread> threadToScrollRef;
+    @NullAllowed private DVSupport debugger;
+    @NullAllowed private Session session;
+    @NullAllowed private DVSupport previousDebugger;
+    @NullAllowed private Reference<DVThread> threadMadeCurrentRef;
+    @NullAllowed private Reference<DVThread> threadToScrollRef;
 
     private ViewRefresher viewRefresher = new ViewRefresher();
     private BarsPanel leftPanel;
@@ -193,7 +195,7 @@ public class DebuggingViewComponent extends TopComponent implements org.openide.
      *
      * @see  #getInstance
      */
-    private static Reference<DebuggingViewComponent> instance = null;
+    @NullAllowed private static Reference<DebuggingViewComponent> instance = null;
     
     /** Creates new form DebuggingView */
     public DebuggingViewComponent() {
@@ -351,7 +353,7 @@ public class DebuggingViewComponent extends TopComponent implements org.openide.
         return (299*c.getRed() + 587*c.getGreen() + 114*c.getBlue()) / 1000;
     }
 
-    public void setRootContext(final Models.CompoundModel model, final DebuggerEngine engine) {
+    public void setRootContext(@NullAllowed final Models.CompoundModel model, @NullAllowed final DebuggerEngine engine) {
         {   // Destroy the old node
             Node root = manager.getRootContext();
             if (root != null) {
@@ -879,7 +881,7 @@ public class DebuggingViewComponent extends TopComponent implements org.openide.
     }
 
     @Override
-    public void modelUpdated(CompoundModel compoundModel, DebuggerEngine de) {
+    public void modelUpdated(@NullAllowed CompoundModel compoundModel, @NullAllowed DebuggerEngine de) {
         setRootContext(compoundModel, de);
     }
     
@@ -914,7 +916,7 @@ public class DebuggingViewComponent extends TopComponent implements org.openide.
      *
      * @param path Path to a node that should stay visible at the same position.
      */
-    private void storeScrollPosition(TreePath path) {
+    private void storeScrollPosition(@NullAllowed TreePath path) {
         JTree tree = getJTree();
         if (tree != null && path != null) {
             int row = tree.getRowForPath(path);
@@ -931,6 +933,7 @@ public class DebuggingViewComponent extends TopComponent implements org.openide.
         visibleTreePosition = null;
     }
 
+    @CheckForNull
     private JTree getJTree() {
         DebugTreeView treeView1 = getTreeView();
         if (treeView1 != null) {
@@ -996,10 +999,10 @@ public class DebuggingViewComponent extends TopComponent implements org.openide.
 
     private final class ViewRefresher implements Runnable {
         
-        private DVThread currentThread;
+        @NullAllowed private DVThread currentThread;
         private Set<DVThread> deadlockedThreads;
         
-        void setup(DVThread currentThread, Set<DVThread> deadlockedThreads) {
+        void setup(@NullAllowed DVThread currentThread, Set<DVThread> deadlockedThreads) {
             this.currentThread = currentThread;
             this.deadlockedThreads = deadlockedThreads;
         }
@@ -1220,11 +1223,11 @@ public class DebuggingViewComponent extends TopComponent implements org.openide.
         private class Bar {
             private int sy;
             private int height;
-            private Color color;
-            private Color secondaryColor = null;
-            private String toolTipText;
+            @NullAllowed private Color color;
+            @NullAllowed private Color secondaryColor = null;
+            @NullAllowed private String toolTipText;
 
-            Bar(int sy, int height, Color color, Color secondary, String toolTipText) {
+            Bar(int sy, int height, @NullAllowed Color color, @NullAllowed Color secondary, @NullAllowed String toolTipText) {
                 this.sy = sy;
                 this.height = height;
                 this.color = color;
@@ -1326,7 +1329,7 @@ public class DebuggingViewComponent extends TopComponent implements org.openide.
     
     private class SessionsComboBoxListener implements ActionListener, PopupMenuListener {
 
-        SessionItem selectedItem = null;
+        @NullAllowed SessionItem selectedItem = null;
         boolean popupVisible = false;
         
         @Override
@@ -1357,7 +1360,7 @@ public class DebuggingViewComponent extends TopComponent implements org.openide.
             popupVisible = false;
         }
         
-        private void changeSession(SessionItem si) {
+        private void changeSession(@NullAllowed SessionItem si) {
             if (si != null) {
                 Session ses = si.getSession();
                 DebuggerManager dm = DebuggerManager.getDebuggerManager();
@@ -1371,12 +1374,13 @@ public class DebuggingViewComponent extends TopComponent implements org.openide.
     
     private class SessionItem {
         
-        private Session session;
+        @NullAllowed private Session session;
 
-        SessionItem(Session session) {
+        SessionItem(@NullAllowed Session session) {
             this.session = session;
         }
         
+        @CheckForNull
         public Session getSession() {
             return session;
         }

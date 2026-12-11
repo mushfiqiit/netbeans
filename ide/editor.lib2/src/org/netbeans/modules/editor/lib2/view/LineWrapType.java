@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.editor.lib2.view;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 /**
  * Enumeration for line wrap type.
  *
@@ -37,6 +39,7 @@ public enum LineWrapType {
         this.settingValue = settingValue;
     }
 
+    @CheckForNull
     public static LineWrapType fromSettingValue(String settingValue) {
         if (settingValue != null) {
             for (LineWrapType lwt : LineWrapType.values()) {

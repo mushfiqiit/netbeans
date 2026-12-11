@@ -19,6 +19,7 @@
 package org.netbeans.modules.maven.model.pom.impl;
 
 import javax.xml.namespace.QName;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.model.pom.*;
 import org.netbeans.modules.maven.model.pom.spi.ElementFactory;
 import org.netbeans.modules.maven.model.pom.spi.POMExtensibilityElementBase;
@@ -64,7 +65,7 @@ public class POMComponentFactoryImpl implements POMComponentFactory {
         return create(elementFactory, element, context);
     }
     
-    private POMComponent create(ElementFactory elementFactory, Element element, POMComponent context) {
+    private POMComponent create(@NullAllowed ElementFactory elementFactory, Element element, POMComponent context) {
         if (elementFactory != null ){
             return elementFactory.create(context, element);
         } else {

@@ -35,6 +35,7 @@ import java.util.logging.Logger;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.queries.SourceForBinaryQuery;
 import org.netbeans.api.project.libraries.Library;
 import org.netbeans.api.project.libraries.LibraryManager;
@@ -62,13 +63,14 @@ public class J2SELibrarySourceForBinaryQuery implements SourceForBinaryQueryImpl
     private final Map<URL,URL> normalizedURLCache = new ConcurrentHashMap<>();
     private final AtomicBoolean lmListens = new AtomicBoolean();
     //@GuardedBy("this")
-    private Iterable<? extends LibraryManager> lmCache;
+    @NullAllowed private Iterable<? extends LibraryManager> lmCache;
     //@GuardedBy("this")
     private int lmCacheEvntCnt;
 
     /** Default constructor for lookup. */
     public J2SELibrarySourceForBinaryQuery() {}
 
+    @CheckForNull
     @Override
     public SourceForBinaryQueryImplementation2.Result findSourceRoots2 (URL binaryRoot) {
         SourceForBinaryQueryImplementation2.Result res = cache.get(binaryRoot);
@@ -107,6 +109,7 @@ public class J2SELibrarySourceForBinaryQuery implements SourceForBinaryQueryImpl
     }
     
     
+    @CheckForNull
     @Override
     public SourceForBinaryQuery.Result findSourceRoots (final URL binaryRoot) {
         return this.findSourceRoots2(binaryRoot);
@@ -128,6 +131,7 @@ public class J2SELibrarySourceForBinaryQuery implements SourceForBinaryQueryImpl
         }
     }
     
+    @CheckForNull
     private URL getNormalizedURL (URL url) throws MalformedURLException {
         //URL is already nornalized, return it
         if (isNormalizedURL(url)) {
@@ -187,7 +191,7 @@ public class J2SELibrarySourceForBinaryQuery implements SourceForBinaryQueryImpl
         private final LibraryManager manager;        
         private final URI entry;
         private final ChangeSupport cs = new ChangeSupport(this);
-        private FileObject[] cache;
+        @NullAllowed private FileObject[] cache;
         private volatile Library lib;
         
         @SuppressWarnings("LeakingThisInConstructor")

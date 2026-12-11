@@ -33,6 +33,7 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.api.ManifestManager;
 import org.netbeans.modules.apisupport.project.layers.LayerFileSystem;
 import org.netbeans.modules.apisupport.project.layers.SynchronousStatus;
@@ -124,7 +125,7 @@ public class LayerUtil {
      * @param layerPath full path in layer
      * @return a simple file name
      */
-    public static String findGeneratedName(FileObject parent, String layerPath) {
+    public static String findGeneratedName(@NullAllowed FileObject parent, String layerPath) {
         Matcher m = Pattern.compile("(.+/)?([^/.]+)(\\.[^/]+)?").matcher(layerPath); // NOI18N
         if (!m.matches()) {
             throw new IllegalArgumentException(layerPath);

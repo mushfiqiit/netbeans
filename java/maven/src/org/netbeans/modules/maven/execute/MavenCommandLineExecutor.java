@@ -45,7 +45,9 @@ import javax.swing.AbstractAction;
 import org.apache.maven.artifact.Artifact;
 import org.apache.maven.project.MavenProject;
 import org.codehaus.plexus.util.cli.CommandLineUtils;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.extexecution.base.ExplicitProcessParameters;
 import org.netbeans.api.extexecution.base.Processes;
 import org.netbeans.api.extexecution.startup.StartupExtender;
@@ -124,15 +126,15 @@ public class MavenCommandLineExecutor extends AbstractMavenExecutor {
 
     private static final String NETBEANS_MAVEN_COMMAND_LINE = "NETBEANS_MAVEN_COMMAND_LINE"; //NOI18N
 
-    private Process process;
-    private String processUUID;
-    private Process preProcess;
-    private String preProcessUUID;
+    @NullAllowed private Process process;
+    @NullAllowed private String processUUID;
+    @NullAllowed private Process preProcess;
+    @NullAllowed private String preProcessUUID;
 
     /**
      * Diagnostics: stracktrace that shows what code requested the execution.
      */
-    private final Throwable trace;
+    @NullAllowed private final Throwable trace;
     
     private static final Runtime.Version VER18 = Runtime.Version.parse("1.8"); //NOI18N
     private static final Logger LOGGER = Logger.getLogger(MavenCommandLineExecutor.class.getName());
@@ -153,7 +155,7 @@ public class MavenCommandLineExecutor extends AbstractMavenExecutor {
      * @return
      * @since 2.113
      */
-    public static ExecutorTask executeMaven(final RunConfig config, InputOutput io, TabContext tc) {
+    public static ExecutorTask executeMaven(final RunConfig config, @NullAllowed InputOutput io, TabContext tc) {
         ExecuteMaven runner = Lookup.getDefault().lookup(ExecuteMaven.class);
         if (runner == null) {
             runner = new ExecuteMaven();
@@ -166,11 +168,11 @@ public class MavenCommandLineExecutor extends AbstractMavenExecutor {
      */
     public static class ExecuteMaven {
         // tests only
-        MavenExecutor createCommandLineExecutor(RunConfig config, InputOutput io, TabContext tc) {
+        MavenExecutor createCommandLineExecutor(RunConfig config, @NullAllowed InputOutput io, TabContext tc) {
             return new MavenCommandLineExecutor(config, io, tc);
         }
         
-        public ExecutorTask execute(RunConfig config, InputOutput io, TabContext tc) {
+        public ExecutorTask execute(RunConfig config, @NullAllowed InputOutput io, TabContext tc) {
             LifecycleManager.getDefault().saveAll();
             MavenExecutor exec = createCommandLineExecutor(config, io, tc);
             ExecutorTask task = ExecutionEngine.getDefault().execute(config.getTaskDisplayName(), exec, new ProxyNonSelectableInputOutput(exec.getInputOutput()));
@@ -194,7 +196,7 @@ public class MavenCommandLineExecutor extends AbstractMavenExecutor {
         }
     }
 
-    public MavenCommandLineExecutor(RunConfig conf, InputOutput io, TabContext tc) {
+    public MavenCommandLineExecutor(RunConfig conf, @NullAllowed InputOutput io, TabContext tc) {
         super(conf, tc);
         this.io = io;
         if (LOGGER.isLoggable(Level.FINER)) {
@@ -420,7 +422,7 @@ public class MavenCommandLineExecutor extends AbstractMavenExecutor {
         return executionresult;
     }
     
-    private void kill(Process prcs, String uuid) {
+    private void kill(Process prcs, @NullAllowed String uuid) {
         Map<String, String> env = new HashMap<>();
         env.put(KEY_UUID, uuid);
         Processes.killTree(prcs, env);
@@ -919,6 +921,7 @@ public class MavenCommandLineExecutor extends AbstractMavenExecutor {
 
     // Recognizes -T <n>, -T<n>, --threads <n>, --threads=<n>; #9337
     // The suffix is returned verbatim - Maven validates the value itself, so anything other than "1" is treated as multi-threaded by callers.
+    @CheckForNull
     private static String threadsArgValue(List<String> params) {
         for (int i = 0; i < params.size(); i++) {
             String p = params.get(i);
@@ -972,6 +975,7 @@ public class MavenCommandLineExecutor extends AbstractMavenExecutor {
         return absWrapper;
     }
     
+    @CheckForNull
     private File searchMavenWrapper(RunConfig config) {
         String fileName = Utilities.isWindows() ? "mvnw.cmd" : "mvnw"; //NOI18N
         MavenProject project = NbMavenProject.getPartialProject(config.getMavenProject());

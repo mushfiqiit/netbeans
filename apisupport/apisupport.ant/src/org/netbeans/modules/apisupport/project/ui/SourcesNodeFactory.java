@@ -24,6 +24,7 @@ import java.util.Arrays;
 import java.util.List;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
@@ -102,6 +103,7 @@ public class SourcesNodeFactory implements NodeFactory {
             return l;
         }
         
+        @CheckForNull
         private SourceGroup makeJavadocDocfilesSourceGroup() {
             String propname = "javadoc.docfiles"; // NOI18N
             FileObject root = resolveFileObjectFromProperty(propname);
@@ -111,6 +113,7 @@ public class SourcesNodeFactory implements NodeFactory {
             return GenericSources.group(project, root, propname, NbBundle.getMessage(ModuleLogicalView.class, "LBL_extra_javadoc_files"), null, null);
         }
         
+        @CheckForNull
         private FileObject resolveFileObjectFromProperty(String property){
             String filename = project.evaluator().getProperty(property);
             if (filename == null) {

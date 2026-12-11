@@ -27,6 +27,7 @@ import java.util.logging.Logger;
 import javax.swing.plaf.TextUI;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.EditorRegistry;
 
 /**
@@ -164,6 +165,7 @@ public final class ComponentUtils {
     }
     
     
+    @CheckForNull
     private static Object getEditorUI(JTextComponent c) throws Exception {
         // TODO: fix this, do not use reflection
         TextUI textUI = c.getUI();
@@ -180,6 +182,7 @@ public final class ComponentUtils {
         }
     }
     
+    @CheckForNull
     private static Frame getParentFrame(Component c) {
         do {
             c = c.getParent();

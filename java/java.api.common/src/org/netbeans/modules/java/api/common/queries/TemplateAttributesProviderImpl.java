@@ -26,6 +26,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectInformation;
 import org.netbeans.api.project.ProjectManager;
@@ -57,6 +58,7 @@ class TemplateAttributesProviderImpl implements CreateFromTemplateAttributesProv
         this.encodingQuery = encodingQuery;
     }
 
+    @CheckForNull
     @Override
     public Map<String, ?> attributesFor(DataObject template, DataFolder target, String name) {
         Map<String, String> values = new HashMap<String, String>();

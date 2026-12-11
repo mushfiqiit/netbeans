@@ -21,6 +21,7 @@ package org.netbeans.editor;
 
 import javax.swing.JComponent;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.editor.mimelookup.MimeLocation;
 
 /**
@@ -34,6 +35,7 @@ import org.netbeans.spi.editor.mimelookup.MimeLocation;
 @MimeLocation(subfolderName="SideBar")
 public interface SideBarFactory {
 
+    @CheckForNull
     public JComponent createSideBar(JTextComponent target);
 
 }

@@ -51,7 +51,7 @@ public final class LayeredDocumentIndex implements DocumentIndex2.Transactional 
     
     private final Set<String> filter = new HashSet<String>();
     //@GuardedBy("this")
-    private DocumentIndex2 overlay;
+    @NullAllowed private DocumentIndex2 overlay;
     
     
     LayeredDocumentIndex(@NonNull final DocumentIndex2.Transactional base) {

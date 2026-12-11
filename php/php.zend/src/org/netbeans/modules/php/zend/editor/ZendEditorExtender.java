@@ -26,6 +26,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.spi.ParserResult;
 import org.netbeans.modules.parsing.api.ParserManager;
 import org.netbeans.modules.parsing.api.ResultIterator;
@@ -96,13 +97,13 @@ public class ZendEditorExtender extends EditorExtender {
 
     private static final class ZendControllerVisitor extends DefaultVisitor {
         private final String actionName;
-        private final FileObject action;
+        @NullAllowed private final FileObject action;
         private final PHPParseResult actionParseResult;
         private final PhpVariable view; // NOI18N
         private final Set<String> addedFields;
 
-        private String className = null;
-        private String methodName = null;
+        @NullAllowed private String className = null;
+        @NullAllowed private String methodName = null;
 
         public ZendControllerVisitor(FileObject viewFile, PHPParseResult actionParseResult) {
             assert viewFile != null;

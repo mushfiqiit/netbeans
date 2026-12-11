@@ -21,6 +21,7 @@ package org.netbeans.modules.lsp;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lsp.Command;
 import org.netbeans.api.lsp.Completion;
 import org.netbeans.api.lsp.TextEdit;
@@ -55,7 +56,7 @@ public abstract class CompletionAccessor {
         DEFAULT = accessor;
     }
 
-    public abstract Completion createCompletion(String label, String labelDetail, String labelDescription, Completion.Kind kind, List<Completion.Tag> tags, CompletableFuture<String> detail, CompletableFuture<String> documentation,
-            boolean preselect, String sortText, String filterText, String insertText, Completion.TextFormat insertTextFormat,
-            TextEdit textEdit, Command command, CompletableFuture<List<TextEdit>> additionalTextEdits, List<Character> commitCharacters);
+    public abstract Completion createCompletion(String label, @NullAllowed String labelDetail, @NullAllowed String labelDescription, @NullAllowed Completion.Kind kind, @NullAllowed List<Completion.Tag> tags, @NullAllowed CompletableFuture<String> detail, @NullAllowed CompletableFuture<String> documentation,
+            boolean preselect, @NullAllowed String sortText, @NullAllowed String filterText, @NullAllowed String insertText, @NullAllowed Completion.TextFormat insertTextFormat,
+            @NullAllowed TextEdit textEdit, @NullAllowed Command command, @NullAllowed CompletableFuture<List<TextEdit>> additionalTextEdits, @NullAllowed List<Character> commitCharacters);
 }

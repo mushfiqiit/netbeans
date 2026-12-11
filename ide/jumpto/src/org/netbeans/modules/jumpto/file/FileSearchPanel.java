@@ -48,6 +48,7 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
@@ -79,10 +80,10 @@ public class FileSearchPanel extends javax.swing.JPanel implements ActionListene
     private final Project currentProject;
     private boolean containsScrollPane;
     private JLabel messageLabel;
-    private List<?> selectedItems;
+    @NullAllowed private List<?> selectedItems;
     /* package */ long time;
 
-    private FileDescriptor[] selectedFiles;
+    @NullAllowed private FileDescriptor[] selectedFiles;
 
     private final SearchHistory searchHistory;
 
@@ -266,7 +267,7 @@ public class FileSearchPanel extends javax.swing.JPanel implements ActionListene
         return res;
     }
 
-    private void setListPanelContent( String message, boolean waitIcon ) {
+    private void setListPanelContent( @NullAllowed String message, boolean waitIcon ) {
         if ( message == null && !containsScrollPane ) {
            listPanel.remove( messageLabel );
            listPanel.add( resultScrollPane );
@@ -316,7 +317,7 @@ public class FileSearchPanel extends javax.swing.JPanel implements ActionListene
         }
     }
 
-    private void setWarning(String warningMessage) {
+    private void setWarning(@NullAllowed String warningMessage) {
         if (warningMessage != null) {
             jLabelWarningMessage.setIcon(WARN_ICON);
             jLabelWarningMessage.setBorder(
@@ -641,6 +642,7 @@ public class FileSearchPanel extends javax.swing.JPanel implements ActionListene
         selectedFiles = resultList.getSelectedValuesList().toArray(FileDescriptor[]::new);
     }
 
+    @CheckForNull
     public FileDescriptor[] getSelectedFiles() {
         return selectedFiles;
     }
@@ -658,7 +660,7 @@ public class FileSearchPanel extends javax.swing.JPanel implements ActionListene
                 @NonNull ButtonModel colorPrefered,
                 @NonNull ButtonModel searchFolders);
 
-        public boolean setListModel( FileSearchPanel panel, String text );
+        public boolean setListModel( FileSearchPanel panel, @NullAllowed String text );
 
         public void closeDialog();
 

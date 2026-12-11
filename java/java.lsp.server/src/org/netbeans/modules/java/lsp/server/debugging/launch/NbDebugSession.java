@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.java.lsp.server.debugging.launch;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Session;
 import org.netbeans.api.debugger.jpda.JPDADebugger;
 import org.netbeans.modules.nativeimage.api.debug.NIDebugger;
@@ -29,7 +31,7 @@ import org.netbeans.modules.nativeimage.api.debug.NIDebugger;
 public final class NbDebugSession {
 
     private final Session session;
-    private volatile NIDebugger niDebugger;
+    @NullAllowed private volatile NIDebugger niDebugger;
 
     public NbDebugSession(Session session) {
         this.session = session;
@@ -43,6 +45,7 @@ public final class NbDebugSession {
         return session.lookupFirst(null, JPDADebugger.class);
     }
 
+    @CheckForNull
     public NIDebugger getNIDebugger() {
         return niDebugger;
     }

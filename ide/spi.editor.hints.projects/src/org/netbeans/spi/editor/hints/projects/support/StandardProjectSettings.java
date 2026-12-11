@@ -21,6 +21,7 @@ package org.netbeans.spi.editor.hints.projects.support;
 import java.io.File;
 import java.net.URI;
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
@@ -57,7 +58,8 @@ public class StandardProjectSettings {
     private static final String KEY_PROJECT_SETTINGS = "perProjectHintSettingsFile";
     private static final String DEF_PROJECT_SETTINGS = "nbproject/cfg_hints.xml";
         
-    private static String getAttributeWithDefault(FileObject file, String key, String def) {
+    @CheckForNull
+    private static String getAttributeWithDefault(FileObject file, String key, @NullAllowed String def) {
         Object value = file.getAttribute(key);
         
         if (value instanceof String) return (String) value;
@@ -183,7 +185,7 @@ public class StandardProjectSettings {
             return result != null ? result : defaultHintLocation;
         }
 
-        public void setSettingsFileLocation(String settings) {
+        public void setSettingsFileLocation(@NullAllowed String settings) {
             assert hasLocation();
             ProjectUtils.getPreferences(project, ProjectSettings.class, true).put(keyHintSettingsFile, settings);
         }
@@ -202,12 +204,13 @@ public class StandardProjectSettings {
             }
         }
         
-        public ToolPreferences preferencesFrom(String source) {
+        public ToolPreferences preferencesFrom(@NullAllowed String source) {
             assert hasLocation();
             URI settingsLocation = project.getProjectDirectory().toURI().resolve(encodeSettingsFileLocation(getSettingsFileLocation()));
             return ToolPreferences.from(settingsLocation);
         }
 
+        @CheckForNull
         public String getDefaultHintLocation() {
             return defaultHintLocation;
         }

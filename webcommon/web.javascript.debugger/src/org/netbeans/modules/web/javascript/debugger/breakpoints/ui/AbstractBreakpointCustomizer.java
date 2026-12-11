@@ -24,6 +24,7 @@ import java.awt.GridBagLayout;
 import java.beans.Customizer;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.javascript.debugger.breakpoints.AbstractBreakpoint;
 import org.netbeans.modules.web.javascript.debugger.breakpoints.DOMBreakpoint;
 import org.netbeans.modules.web.javascript.debugger.breakpoints.EventsBreakpoint;
@@ -37,7 +38,7 @@ import org.openide.util.NbBundle;
  */
 public class AbstractBreakpointCustomizer extends JPanel implements Customizer, Controller {
 
-    private AbstractBreakpoint b;
+    @NullAllowed private AbstractBreakpoint b;
     private JComponent c;
     
     public AbstractBreakpointCustomizer() {

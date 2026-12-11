@@ -31,6 +31,8 @@ import javax.swing.JCheckBox;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.fileinfo.NonRecursiveFolder;
 import org.netbeans.api.java.source.CancellableTask;
 import org.netbeans.api.java.source.CompilationController;
@@ -71,8 +73,9 @@ public class SafeDeletePanel extends JPanel implements CustomRefactoringPanel {
     }
     
     private boolean initialized = false;
-    private String methodDeclaringClass = null;
+    @NullAllowed private String methodDeclaringClass = null;
     
+    @CheckForNull
     String getMethodDeclaringClass() {
         return methodDeclaringClass;
     }

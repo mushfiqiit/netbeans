@@ -21,6 +21,7 @@ package org.netbeans.modules.git.ui.blame;
 
 import javax.swing.*;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.editor.SideBarFactory;
 
 
@@ -55,7 +56,7 @@ public class AnnotationBarManager implements SideBarFactory {
     /**
      * Shows annotations sidebar.
      */
-    public static void hideAnnotationBar(JTextComponent target) {
+    public static void hideAnnotationBar(@NullAllowed JTextComponent target) {
         if (target == null) return;
         AnnotationBar ab = (AnnotationBar) target.getClientProperty(BAR_KEY);
         assert ab != null: "#58828 reappeared!"; // NOI18N
@@ -65,7 +66,7 @@ public class AnnotationBarManager implements SideBarFactory {
     /**
      * Tests wheteher given editor shows annotations.
      */
-    public static boolean annotationBarVisible(JTextComponent target) {
+    public static boolean annotationBarVisible(@NullAllowed JTextComponent target) {
         if (target == null) return false;
         AnnotationBar ab = (AnnotationBar) target.getClientProperty(BAR_KEY);
         if (ab == null) {

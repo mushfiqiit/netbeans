@@ -24,6 +24,8 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.source.ClasspathInfo;
 import org.netbeans.api.project.libraries.Library;
@@ -63,7 +65,7 @@ public class JPAClassPathHelper {
         this.source = new HashSet<ClassPath>(source);
     }
     
-    public JPAClassPathHelper setModuleBootPaths(Set<ClassPath> moduleBoot) {
+    public JPAClassPathHelper setModuleBootPaths(@NullAllowed Set<ClassPath> moduleBoot) {
         if (moduleBoot == null) {
             moduleBoot = Collections.emptySet();
         }
@@ -71,7 +73,7 @@ public class JPAClassPathHelper {
         return this;
     }
 
-    public JPAClassPathHelper setModuleCompilePaths(Set<ClassPath> moduleCompile) {
+    public JPAClassPathHelper setModuleCompilePaths(@NullAllowed Set<ClassPath> moduleCompile) {
         if (moduleCompile == null) {
             moduleCompile = Collections.emptySet();
         }
@@ -79,7 +81,7 @@ public class JPAClassPathHelper {
         return this;
     }
 
-    public JPAClassPathHelper setModuleClassPaths(Set<ClassPath> moduleClass) {
+    public JPAClassPathHelper setModuleClassPaths(@NullAllowed Set<ClassPath> moduleClass) {
         if (moduleClass == null) {
             moduleClass = Collections.emptySet();
         }
@@ -87,7 +89,7 @@ public class JPAClassPathHelper {
         return this;
     }
 
-    public JPAClassPathHelper setModuleSourcePaths(Set<ClassPath> moduleSource) {
+    public JPAClassPathHelper setModuleSourcePaths(@NullAllowed Set<ClassPath> moduleSource) {
         if (moduleSource == null) {
             moduleSource = Collections.emptySet();
         }
@@ -145,6 +147,7 @@ public class JPAClassPathHelper {
         return false;
     }
 
+    @CheckForNull
     private ClassPath findJPALibrary() {
         Library library = PersistenceLibrarySupport.getFirstProviderLibrary();
         if (library == null) {

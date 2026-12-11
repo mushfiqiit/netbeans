@@ -32,6 +32,8 @@ import javax.swing.JComboBox;
 import javax.swing.JFileChooser;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.api.UIUtil;
 import org.netbeans.modules.apisupport.project.ui.ModuleUISettings;
 import org.netbeans.modules.apisupport.project.universe.ModuleList;
@@ -259,6 +261,7 @@ public class BasicInfoVisualPanel extends NewTemplateVisualPanel
     }
     
     // stolen (then adjusted) from j2seproject
+    @CheckForNull
     private String validFreeModuleName(String formater, int index) {
         String name = MessageFormat.format(formater, index);
         File file = new File(getLocationValue(), name);
@@ -365,11 +368,11 @@ public class BasicInfoVisualPanel extends NewTemplateVisualPanel
         locationUpdated = revert ^ true;
     }
     
-    private void computeAndSetLocation(String value, boolean silently) {
+    private void computeAndSetLocation(@NullAllowed String value, boolean silently) {
         setLocation(computeLocationValue(value), silently);
     }
     
-    private String computeLocationValue(String value) {
+    private String computeLocationValue(@NullAllowed String value) {
         if (value == null) {
             value = System.getProperty("user.home"); // NOI18N
         }

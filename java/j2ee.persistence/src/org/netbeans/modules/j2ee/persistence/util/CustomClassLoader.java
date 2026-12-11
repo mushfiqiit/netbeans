@@ -41,6 +41,8 @@ import java.util.logging.Logger;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipException;
 import java.util.zip.ZipFile;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.ErrorManager;
 import org.openide.util.Utilities;
 
@@ -131,6 +133,7 @@ public class CustomClassLoader extends URLClassLoader {
         return super.loadClass(name, b);
     }
 
+    @CheckForNull
     private Class loadClass(String className, InputStream is) {
         try (BufferedInputStream bis = new BufferedInputStream(is)) {
             ByteArrayOutputStream os = new ByteArrayOutputStream();
@@ -155,7 +158,8 @@ public class CustomClassLoader extends URLClassLoader {
         return perms;
     }
 
-    private URL getLocalResource(String packageName, String name) {
+    @CheckForNull
+    private URL getLocalResource(@NullAllowed String packageName, String name) {
         File preferred = null;
         if (packageName != null) {
             preferred = package2File.get(packageName);
@@ -203,7 +207,8 @@ public class CustomClassLoader extends URLClassLoader {
         return null;
     }
 
-    private InputStream getLocalResourceAsStream(String packageName, String name) {
+    @CheckForNull
+    private InputStream getLocalResourceAsStream(@NullAllowed String packageName, String name) {
         URL res = getLocalResource(packageName, name);
         if (res == null) {
             return null;

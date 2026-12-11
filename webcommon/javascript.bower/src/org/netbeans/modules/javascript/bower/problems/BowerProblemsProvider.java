@@ -31,6 +31,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.javascript.bower.exec.BowerExecutable;
 import org.netbeans.modules.javascript.bower.file.BowerJson;
@@ -266,7 +267,7 @@ public final class BowerProblemsProvider implements ProjectProblemsProvider, Pro
     private final class BowerInstallResult implements Future<Result> {
 
         // @GuardedBy("this")
-        private Future<Integer> task;
+        @NullAllowed private Future<Integer> task;
 
 
         @Override

@@ -29,6 +29,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Sampler class provides API for self-sampling of NetBeans
@@ -51,7 +52,7 @@ public abstract class Sampler {
     private final String name;
     private Timer timer;
     private ByteArrayOutputStream out;
-    private SamplesOutputStream samplesStream;
+    @NullAllowed private SamplesOutputStream samplesStream;
     private long startTime;
     private long nanoTimeCorrection;
     private long samples;

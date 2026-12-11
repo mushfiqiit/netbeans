@@ -19,6 +19,8 @@
 package org.netbeans.modules.java.editor.codegen;
 
 import java.util.Map.Entry;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.TreeUtilities;
 import org.netbeans.spi.editor.codegen.CodeGenerator;
 import com.sun.source.tree.AnnotationTree;
@@ -154,6 +156,7 @@ public class EqualsHashCodeGenerator implements CodeGenerator {
         return org.openide.util.NbBundle.getMessage(EqualsHashCodeGenerator.class, "LBL_equals"); //NOI18N
     }
     
+    @CheckForNull
     static EqualsHashCodeGenerator createEqualsHashCodeGenerator(JTextComponent component, CompilationController cc, Element el) throws IOException {
         if (!TREE_KINDS.contains(el.getKind())) {
             return null;
@@ -230,7 +233,7 @@ public class EqualsHashCodeGenerator implements CodeGenerator {
      * @param stop array of booleans that is checked for [0], if true the method imediatelly returns
      * @return array of two elements [0] is equals, if it exists, [1] is hashCode, if it exists, otherwise the indexes are null
      */
-    public static ExecutableElement[] overridesHashCodeAndEquals(CompilationInfo compilationInfo, Element type, Cancel stop) {
+    public static ExecutableElement[] overridesHashCodeAndEquals(CompilationInfo compilationInfo, Element type, @NullAllowed Cancel stop) {
         ExecutableElement[] ret = new ExecutableElement[2];
 
         TypeElement el = compilationInfo.getElements().getTypeElement("java.lang.Object"); // NOI18N
@@ -300,7 +303,7 @@ public class EqualsHashCodeGenerator implements CodeGenerator {
         JavaSource js = JavaSource.forDocument(component.getDocument());
         if (js != null) {
             class FillIn implements Task<CompilationController> {
-                EqualsHashCodeGenerator gen;
+                @NullAllowed EqualsHashCodeGenerator gen;
                 
                 @Override
                 public void run(CompilationController cc) throws Exception {
@@ -403,7 +406,7 @@ public class EqualsHashCodeGenerator implements CodeGenerator {
         generateEqualsAndHashCode(wc, path, e, h, -1);
     }
 
-    public static void generateEqualsAndHashCode(WorkingCopy wc, TreePath path, Iterable<? extends VariableElement> equalsFields, Iterable<? extends VariableElement> hashCodeFields, int offset) {
+    public static void generateEqualsAndHashCode(WorkingCopy wc, TreePath path, @NullAllowed Iterable<? extends VariableElement> equalsFields, @NullAllowed Iterable<? extends VariableElement> hashCodeFields, int offset) {
         assert TreeUtilities.CLASS_TREE_KINDS.contains(path.getLeaf().getKind());
         TypeElement te = (TypeElement)wc.getTrees().getElement(path);
         if (te != null) {
@@ -713,13 +716,13 @@ public class EqualsHashCodeGenerator implements CodeGenerator {
     private static final class MethodExistsAcceptor implements Acceptor {
         private final String fqn;
         private final String methodName;
-        private final SourceVersion minimalVersion;
+        @NullAllowed private final SourceVersion minimalVersion;
 
         public MethodExistsAcceptor(String fqn, String methodName) {
             this(fqn, methodName, null);
         }
 
-        public MethodExistsAcceptor(String fqn, String methodName, SourceVersion minimalVersion) {
+        public MethodExistsAcceptor(String fqn, String methodName, @NullAllowed SourceVersion minimalVersion) {
             this.fqn = fqn;
             this.methodName = methodName;
             this.minimalVersion = minimalVersion;

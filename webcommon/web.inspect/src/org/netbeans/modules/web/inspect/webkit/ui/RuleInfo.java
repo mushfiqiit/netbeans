@@ -24,6 +24,8 @@ import java.util.List;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.web.inspect.CSSUtils;
 import org.netbeans.modules.web.inspect.actions.Resource;
@@ -50,7 +52,7 @@ public class RuleInfo {
      */
     private boolean inherited;
     /** Meta-source file of the rule. */
-    private String metaSourceFile;
+    @NullAllowed private String metaSourceFile;
     /** Line number of the rule in the meta-source file. */
     private int metaSourceLine = -1;
 
@@ -101,7 +103,7 @@ public class RuleInfo {
      * 
      * @param metaSourceFile meta-source file of the rule.
      */
-    private void setMetaSourceFile(String metaSourceFile) {
+    private void setMetaSourceFile(@NullAllowed String metaSourceFile) {
         this.metaSourceFile = metaSourceFile;
     }
 
@@ -110,6 +112,7 @@ public class RuleInfo {
      * 
      * @return meta-source file of the rule.
      */
+    @CheckForNull
     public String getMetaSourceFile() {
         return metaSourceFile;
     }
@@ -139,7 +142,7 @@ public class RuleInfo {
      * @param rule rule whose meta-source information should be filled.
      * @param project origin of the rule.
      */
-    void fillMetaSourceInfo(Rule rule, Project project) {
+    void fillMetaSourceInfo(Rule rule, @NullAllowed Project project) {
         StyleSheetBody body = rule.getParentStyleSheet();
         if (body != null) {
             String styleSheetText = body.getText();

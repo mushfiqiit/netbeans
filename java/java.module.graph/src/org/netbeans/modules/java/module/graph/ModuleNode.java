@@ -24,7 +24,9 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.classpath.JavaClassPathConstants;
 import org.openide.util.Parameters;
@@ -40,9 +42,9 @@ import org.openide.util.NbBundle;
 final class ModuleNode implements GraphNodeImplementation {
     private final String moduleName;
     private final boolean unnamed;
-    private List<ModuleNode> children;
-    private ModuleNode parent;
-    private final String toolTipText;
+    @NullAllowed private List<ModuleNode> children;
+    @NullAllowed private ModuleNode parent;
+    @NullAllowed private final String toolTipText;
     private final boolean jdk;
 
     ModuleNode(
@@ -102,11 +104,13 @@ final class ModuleNode implements GraphNodeImplementation {
         return String.format("Module: %s", getName());  //NOI18N
     }
 
+    @CheckForNull
     @Override
     public synchronized List<ModuleNode> getChildren() {
         return children != null ? Collections.unmodifiableList(children) : null;
     }
 
+    @CheckForNull
     @Override
     public GraphNodeImplementation getParent() {
         return parent;

@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.php.dbgp.packets;
 
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * @author ads
  *
@@ -25,7 +27,7 @@ package org.netbeans.modules.php.dbgp.packets;
 public class FeatureSetCommand extends FeatureGetCommand {
     static final String FEATURE_SET = "feature_set"; // NOI18N
     private static final String VALUE_ARG = "-v "; // NOI18N
-    private String myValue;
+    @NullAllowed private String myValue;
 
     public FeatureSetCommand(String transactionId) {
         super(FEATURE_SET, transactionId);

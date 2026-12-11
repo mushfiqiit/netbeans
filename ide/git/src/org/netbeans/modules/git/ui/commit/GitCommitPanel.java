@@ -39,6 +39,7 @@ import java.util.prefs.Preferences;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.git.GitBranch;
 import org.netbeans.libs.git.GitException;
 import org.netbeans.libs.git.GitRevisionInfo;
@@ -108,7 +109,7 @@ public class GitCommitPanel extends VCSCommitPanel<GitLocalFileNode> {
         diffProvider.setMode(getAcceptedMode(getSelectedFilter()));
     }
 
-    public static GitCommitPanel create(final File[] roots, final File repository, GitUser user, boolean fromGitView) {
+    public static GitCommitPanel create(final File[] roots, final File repository, @NullAllowed GitUser user, boolean fromGitView) {
         Preferences preferences = GitModuleConfig.getDefault().getPreferences();
         String lastCanceledCommitMessage = GitModuleConfig.getDefault().getLastCanceledCommitMessage();
 
@@ -176,7 +177,7 @@ public class GitCommitPanel extends VCSCommitPanel<GitLocalFileNode> {
     }
     
     /** used by unit tests */
-    GitProgressSupport support;
+    @NullAllowed GitProgressSupport support;
     RequestProcessor.Task computeNodesIntern() {      
         final boolean refreshFinnished[] = new boolean[] { false };
         RequestProcessor rp = Git.getInstance().getRequestProcessor(repository);
@@ -339,8 +340,8 @@ public class GitCommitPanel extends VCSCommitPanel<GitLocalFileNode> {
 
     private static class DiffProvider extends VCSCommitDiffProvider<GitFileNode> {
 
-        private MultiDiffPanelController controller;
-        private GitFileNode[] files;
+        @NullAllowed private MultiDiffPanelController controller;
+        @NullAllowed private GitFileNode[] files;
         private Mode mode;
 
         @Override
@@ -486,7 +487,7 @@ public class GitCommitPanel extends VCSCommitPanel<GitLocalFileNode> {
         private final File repository;
         private final DiffProvider diffProvider;
 
-        static GitCommitPanel create(File[] roots, File repository, GitUser user, String mergeCommitMessage) {
+        static GitCommitPanel create(File[] roots, File repository, @NullAllowed GitUser user, @NullAllowed String mergeCommitMessage) {
             Preferences preferences = GitModuleConfig.getDefault().getPreferences();
             String lastCanceledCommitMessage = GitModuleConfig.getDefault().getLastCanceledCommitMessage();
 

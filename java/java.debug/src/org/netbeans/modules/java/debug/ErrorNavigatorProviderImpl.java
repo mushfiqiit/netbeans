@@ -25,6 +25,8 @@ import javax.swing.ActionMap;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
 import javax.swing.ListSelectionModel;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CancellableTask;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.spi.navigator.NavigatorPanel;
@@ -40,7 +42,7 @@ import org.openide.util.NbBundle;
  */
 public class ErrorNavigatorProviderImpl implements NavigatorPanel {
 
-    private JComponent panel;
+    @NullAllowed private JComponent panel;
     private final ExplorerManager manager = new ExplorerManager();
     
     /**
@@ -88,6 +90,7 @@ public class ErrorNavigatorProviderImpl implements NavigatorPanel {
         return panel;
     }
 
+    @CheckForNull
     public Lookup getLookup() {
         return null;
     }

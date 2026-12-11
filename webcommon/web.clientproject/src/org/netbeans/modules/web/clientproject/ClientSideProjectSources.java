@@ -23,6 +23,7 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.api.project.SourceGroup;
 import org.netbeans.api.project.Sources;
@@ -44,7 +45,7 @@ public class ClientSideProjectSources implements Sources, ChangeListener, Proper
     // @GuardedBy("this")
     private boolean dirty;
     // @GuardedBy("this")
-    private Sources delegate;
+    @NullAllowed private Sources delegate;
 
 
     public ClientSideProjectSources(ClientSideProject project, CommonProjectHelper helper, Values evaluator) {

@@ -29,6 +29,7 @@ import java.util.regex.Pattern;
 import javax.swing.ButtonGroup;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.apisupport.project.api.UIUtil;
 import org.netbeans.modules.apisupport.project.ui.wizard.common.BasicWizardIterator;
 import org.openide.WizardDescriptor;
@@ -92,6 +93,7 @@ final class FileRecognitionPanel extends BasicWizardIterator.Panel {
         putClientProperty("NewFileWizard_Title", getMessage("LBL_LoaderWizardTitle"));
     }
 
+    @CheckForNull
     @NbBundle.Messages({"# {0} - mime type", "MSG_Mime_Not_Contain_Slash=MimeType \"{0}\" does not contain '/'.",
                         "# {0} - mime type", "MSG_More_Successive_Slashes=More successive slashes in \"{0}\"",
                         "# {0} - mime type", "MSG_More_Slashes=More slashes in \"{0}\"",

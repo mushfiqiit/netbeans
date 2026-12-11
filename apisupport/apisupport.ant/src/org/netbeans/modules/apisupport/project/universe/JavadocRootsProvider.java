@@ -21,6 +21,7 @@ package org.netbeans.modules.apisupport.project.universe;
 
 import java.io.IOException;
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  *
@@ -33,6 +34,7 @@ public interface JavadocRootsProvider {
      */
     public static final String PROP_JAVADOC_ROOTS = "javadocRoots"; // NOI18N
 
+    @CheckForNull
     public URL[] getDefaultJavadocRoots();
 
     /**

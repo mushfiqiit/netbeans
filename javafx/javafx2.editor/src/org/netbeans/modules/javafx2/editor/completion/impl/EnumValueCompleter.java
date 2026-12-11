@@ -27,6 +27,8 @@ import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.DeclaredType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.modules.javafx2.editor.JavaFXEditorUtils;
 import org.netbeans.modules.javafx2.editor.completion.beans.FxProperty;
@@ -42,7 +44,7 @@ import org.netbeans.spi.editor.completion.CompletionItem;
 @MimeRegistration(mimeType=JavaFXEditorUtils.FXML_MIME_TYPE, service=Completer.Factory.class)
 public final class EnumValueCompleter implements Completer, Completer.Factory {
     private CompletionContext ctx;
-    private TypeElement enumType;
+    @NullAllowed private TypeElement enumType;
     
     private static final String ICON_ENUM_VALUE = "org/netbeans/modules/javafx2/editor/resources/property.png"; // NOI18N
 
@@ -107,6 +109,7 @@ public final class EnumValueCompleter implements Completer, Completer.Factory {
         return false;
     }
 
+    @CheckForNull
     @Override
     public Completer createCompleter(CompletionContext ctx) {
         FxProperty p = ctx.getEnclosingProperty();

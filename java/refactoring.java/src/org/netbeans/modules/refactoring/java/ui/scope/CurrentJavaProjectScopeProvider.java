@@ -22,6 +22,8 @@ import java.util.Arrays;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.project.FileOwnerQuery;
@@ -47,9 +49,9 @@ import org.openide.util.NbBundle.Messages;
 @Messages({"LBL_CurrentProject=Current Project"})
 public final class CurrentJavaProjectScopeProvider extends ScopeProvider {
 
-    private String detail;
-    private Scope scope;
-    private Icon icon;
+    @NullAllowed private String detail;
+    @NullAllowed private Scope scope;
+    @NullAllowed private Icon icon;
 
     @Override
     public boolean initialize(Lookup context, AtomicBoolean cancel) {
@@ -90,16 +92,19 @@ public final class CurrentJavaProjectScopeProvider extends ScopeProvider {
         return true;
     }
 
+    @CheckForNull
     @Override
     public String getDetail() {
         return detail;
     }
 
+    @CheckForNull
     @Override
     public Icon getIcon() {
         return icon;
     }
 
+    @CheckForNull
     @Override
     public Scope getScope() {
         return scope;

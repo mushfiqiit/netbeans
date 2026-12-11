@@ -25,6 +25,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.LayoutStyle;
 import javax.swing.UIManager;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.common.ui.spi.CssPreprocessorUIImplementation;
 import org.openide.awt.Mnemonics;
 import org.openide.util.Parameters;
@@ -64,7 +65,7 @@ public final class CssPrepOptionsPanel extends JPanel {
         }
     }
 
-    public void setError(String message) {
+    public void setError(@NullAllowed String message) {
         errorLabel.setText(" "); // NOI18N
         errorLabel.setForeground(UIManager.getColor("nb.errorForeground")); // NOI18N
         errorLabel.setText(message);

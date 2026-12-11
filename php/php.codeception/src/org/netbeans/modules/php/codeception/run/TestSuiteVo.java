@@ -21,6 +21,7 @@ package org.netbeans.modules.php.codeception.run;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.filesystems.FileObject;
 
 /**
@@ -47,6 +48,7 @@ public final class TestSuiteVo {
         return name;
     }
 
+    @CheckForNull
     public FileObject getLocation() {
         // file attribute doesn't exist
         return null;

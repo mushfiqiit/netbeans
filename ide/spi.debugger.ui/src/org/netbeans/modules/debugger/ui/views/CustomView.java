@@ -19,6 +19,7 @@
 package org.netbeans.modules.debugger.ui.views;
 
 import java.io.Serializable;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.debugger.ui.ViewLifecycle.ModelUpdateListener;
 
 /**
@@ -32,7 +33,7 @@ public class CustomView extends View {
     private transient String displayName;
     private transient String toolTip;
     
-    public CustomView(String icon, String name, String helpID, String propertiesHelpID,
+    public CustomView(String icon, String name, String helpID, @NullAllowed String propertiesHelpID,
                       String displayName, String toolTip) {
         super(icon, name, helpID, propertiesHelpID, null, null);
         this.icon = icon;
@@ -51,7 +52,7 @@ public class CustomView extends View {
     }
     
     public static ViewModelListener createViewModelService(String name,
-                                                           String propertiesHelpID,
+                                                           @NullAllowed String propertiesHelpID,
                                                            ModelUpdateListener mul) {
         return new ViewModelListener(name, propertiesHelpID, mul);
     }

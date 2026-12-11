@@ -27,6 +27,7 @@ import javax.swing.Box;
 import javax.swing.JComponent;
 import javax.swing.JFileChooser;
 import javax.swing.filechooser.FileFilter;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.java.j2seproject.J2SEProject;
 import org.netbeans.modules.java.j2seproject.api.J2SECategoryExtensionProvider;
@@ -43,7 +44,7 @@ import org.openide.util.NbBundle;
  */
 public class CustomizerApplication extends javax.swing.JPanel implements HelpCtx.Provider {
     
-    private File lastImageFolder;
+    @NullAllowed private File lastImageFolder;
     private J2SEProject project;
     
     private java.util.List<J2SECategoryExtensionProvider> compProviders = new LinkedList<J2SECategoryExtensionProvider>();

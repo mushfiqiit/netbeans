@@ -27,6 +27,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.DebuggerManagerAdapter;
@@ -50,7 +51,7 @@ public final class CallStackAnnotationListener extends DebuggerManagerAdapter
 
     private final List<Annotation> annotations = new ArrayList<>();
     private final Map<CDTDebugger, CDTDebugger.Listener> dbgListeners = new HashMap<>();
-    private volatile CDTDebugger currentCDTDbg;
+    @NullAllowed private volatile CDTDebugger currentCDTDbg;
     private final RequestProcessor annotationProcessor = new RequestProcessor(CallStackAnnotationListener.class);
 
     @Override
@@ -176,7 +177,7 @@ public final class CallStackAnnotationListener extends DebuggerManagerAdapter
         }
 
         @Override
-        public void notifyCurrentFrame(CallFrame cf) {
+        public void notifyCurrentFrame(@NullAllowed CallFrame cf) {
             if (cf == null) {
                 return ;
             }
@@ -195,9 +196,9 @@ public final class CallStackAnnotationListener extends DebuggerManagerAdapter
 
     private final class AnnotateTask implements Runnable {
 
-        private final CDTDebugger dbg;
+        @NullAllowed private final CDTDebugger dbg;
 
-        public AnnotateTask(CDTDebugger dbg) {
+        public AnnotateTask(@NullAllowed CDTDebugger dbg) {
             this.dbg = dbg;
         }
 

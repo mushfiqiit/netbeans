@@ -20,6 +20,7 @@ package org.netbeans.modules.jshell.navigation;
 
 import java.util.Collection;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.jshell.env.JShellEnvironment;
 import org.netbeans.modules.jshell.env.ShellRegistry;
 import org.netbeans.modules.jshell.model.SnippetHandle;
@@ -37,11 +38,11 @@ import org.openide.util.NbBundle;
 @NbBundle.Messages("LBL_PanelRegisteredName=Snippets")
 @NavigatorPanel.Registration(displayName = "#LBL_PanelRegisteredName", mimeType = "text/x-repl")
 public class SnippetNavigationPanel implements NavigatorPanel {
-    private SnippetPanelUI ui;
+    @NullAllowed private SnippetPanelUI ui;
     
-    private static SnippetNavigationPanel INSTANCE = null;
-    private Lookup context;
-    private Lookup.Result<FileObject> lkp;
+    @NullAllowed private static SnippetNavigationPanel INSTANCE = null;
+    @NullAllowed private Lookup context;
+    @NullAllowed private Lookup.Result<FileObject> lkp;
     
     private LookupListener lookupL = new LookupListener() {
         @Override
@@ -73,7 +74,7 @@ public class SnippetNavigationPanel implements NavigatorPanel {
         return getUI();
     }
     
-    private void navigateToFile(FileObject file) {
+    private void navigateToFile(@NullAllowed FileObject file) {
         JShellEnvironment env = ShellRegistry.get().get(file);
         if (env == null) {
             return;

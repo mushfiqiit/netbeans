@@ -20,6 +20,8 @@ package org.netbeans.modules.css.model.impl;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.lib.api.Node;
 import org.netbeans.modules.css.model.api.AtRuleId;
 import org.netbeans.modules.css.model.api.Model;
@@ -32,7 +34,7 @@ import org.netbeans.modules.css.model.api.WebkitKeyframesBlock;
  */
 public class WebkitKeyframesI extends ModelElement implements WebkitKeyframes {
 
-    private AtRuleId atRuleId;
+    @NullAllowed private AtRuleId atRuleId;
     private List<WebkitKeyframesBlock> blocks = new ArrayList<>();
     
     private final ModelElementListener elementListener = new ModelElementListener.Adapter() {
@@ -69,6 +71,7 @@ public class WebkitKeyframesI extends ModelElement implements WebkitKeyframes {
         return WebkitKeyframes.class;
     }
 
+    @CheckForNull
     @Override
     public AtRuleId getAtRuleId() {
         return atRuleId;

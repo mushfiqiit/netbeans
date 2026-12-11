@@ -36,6 +36,8 @@ import java.util.concurrent.Callable;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.core.options.keymap.api.ShortcutAction;
 import org.netbeans.core.options.keymap.spi.KeymapManager;
 import org.openide.ErrorManager;
@@ -79,7 +81,7 @@ public class LayersBridge extends KeymapManager implements KeymapManager.WithRev
     private Map<GlobalAction, DataObject> actionToDataObject = 
             new HashMap<GlobalAction, DataObject> ();
     /** Map (String (folderName) > Set (GlobalAction)). */
-    private Map<String, Set<ShortcutAction>> categoryToActions;
+    @NullAllowed private Map<String, Set<ShortcutAction>> categoryToActions;
     /** Set (GlobalAction). */
     private Map<GlobalAction, GlobalAction> actions = new HashMap<GlobalAction, GlobalAction> ();
     
@@ -142,9 +144,9 @@ public class LayersBridge extends KeymapManager implements KeymapManager.WithRev
      * initialization. Used to detach listeners.
      */
     // @GuardedBy(this)
-    private Collection<FileObject>  loadedFromFolders;
+    @NullAllowed private Collection<FileObject>  loadedFromFolders;
 
-    private void initActions (String folder, String category) {
+    private void initActions (String folder, @NullAllowed String category) {
         if (loadedFromFolders != null) {
             for (FileObject f : loadedFromFolders) {
                 f.removeFileChangeListener(weakFolderL);
@@ -170,8 +172,8 @@ public class LayersBridge extends KeymapManager implements KeymapManager.WithRev
     
     private void initActions (
         DataFolder folder, 
-        String folderName, 
-        String category, 
+        @NullAllowed String folderName, 
+        @NullAllowed String category, 
         Collection<FileObject> folders
     ) {
         
@@ -223,7 +225,7 @@ public class LayersBridge extends KeymapManager implements KeymapManager.WithRev
         }
     }
     
-    private volatile List<String> keymapNames;
+    @NullAllowed private volatile List<String> keymapNames;
     private volatile Map<String, String> keymapDisplayNames;
 
     private void refreshKeymapNames() {
@@ -284,7 +286,7 @@ public class LayersBridge extends KeymapManager implements KeymapManager.WithRev
      * The base keymap, shared for all profiles. Used as a baseline when generating
      * 'removed' instructions for a profile.
      */
-    private volatile Map<ShortcutAction, Set<String>> baseKeyMap;
+    @NullAllowed private volatile Map<ShortcutAction, Set<String>> baseKeyMap;
     
     /**
      * Returns Map (GlobalAction > Set (String (shortcut))).
@@ -377,7 +379,8 @@ public class LayersBridge extends KeymapManager implements KeymapManager.WithRev
         return Collections.unmodifiableMap (keymapDefaults.get (profile));
     }
     
-    DataObject getDataObject (Object action) {
+    @CheckForNull
+    DataObject getDataObject (@NullAllowed Object action) {
         return actionToDataObject.get (action);
     }
     
@@ -708,6 +711,7 @@ public class LayersBridge extends KeymapManager implements KeymapManager.WithRev
         
     }    
     
+    @CheckForNull
     private static DataFolder getExistingProfile(String profile) {
         FileObject root = FileUtil.getConfigRoot ();
         FileObject fo1 = root.getFileObject(KEYMAPS_FOLDER);
@@ -721,7 +725,7 @@ public class LayersBridge extends KeymapManager implements KeymapManager.WithRev
         return DataFolder.findFolder(fo2);
     }
 
-    private static DataFolder getRootFolder (String name1, String name2) {
+    private static DataFolder getRootFolder (String name1, @NullAllowed String name2) {
         FileObject root = FileUtil.getConfigRoot ();
         FileObject fo1 = root.getFileObject (name1);
         try {
@@ -738,7 +742,8 @@ public class LayersBridge extends KeymapManager implements KeymapManager.WithRev
         }
     }
     
-    private GlobalAction createActionWithLookup(DataObject dataObject, String prefix, String name, boolean ignoreUserRemoves) {
+    @CheckForNull
+    private GlobalAction createActionWithLookup(DataObject dataObject, @NullAllowed String prefix, String name, boolean ignoreUserRemoves) {
         GlobalAction a = createAction(dataObject, prefix, name, ignoreUserRemoves);
         if (a == null) {
             return null;
@@ -750,7 +755,8 @@ public class LayersBridge extends KeymapManager implements KeymapManager.WithRev
     /**
      * Returns instance of GlobalAction encapsulating action, or null.
      */
-    private GlobalAction createAction (DataObject dataObject, String prefix, String name, boolean ignoreUserRemoves) {
+    @CheckForNull
+    private GlobalAction createAction (DataObject dataObject, @NullAllowed String prefix, String name, boolean ignoreUserRemoves) {
         InstanceCookie ic = dataObject.getCookie(InstanceCookie.class);
         // handle any non-IC file as instruction to remove the action
         FileObject pf = dataObject.getPrimaryFile();
@@ -782,7 +788,7 @@ public class LayersBridge extends KeymapManager implements KeymapManager.WithRev
 
     // hack: hardcoded OpenIDE impl class name + field
     private static final String OPENIDE_DELEGATE_ACTION = "org.openide.awt.GeneralAction$DelegateAction"; // NOI18N
-    private static volatile Field KEY_FIELD;
+    @NullAllowed private static volatile Field KEY_FIELD;
 
     /**
      * Hack, which allows to somehow extract actionId from OpenIDE actions. Public API
@@ -793,7 +799,7 @@ public class LayersBridge extends KeymapManager implements KeymapManager.WithRev
      * @param name
      * @return 
      */
-    private static GlobalAction createAction(Action a, String prefix, String name) {
+    private static GlobalAction createAction(Action a, @NullAllowed String prefix, String name) {
         String id = name;
         
         try {
@@ -846,7 +852,7 @@ public class LayersBridge extends KeymapManager implements KeymapManager.WithRev
     private static final String DEFAULT_PROFILE = "NetBeans"; //NOI18N
     private static final String FATTR_CURRENT_KEYMAP_PROFILE = "currentKeymap";      // NOI18N
 
-    private String cachedProfile;
+    @NullAllowed private String cachedProfile;
     
     public String getCurrentProfile() {
         if (cachedProfile == null) {
@@ -912,7 +918,7 @@ public class LayersBridge extends KeymapManager implements KeymapManager.WithRev
         return true;
     }
     
-    /* package */ static String getOrigActionClass(ShortcutAction sa) {
+    /* package */ @CheckForNull static String getOrigActionClass(ShortcutAction sa) {
         if (!(sa instanceof GlobalAction)) {
             return null;
         }
@@ -922,7 +928,7 @@ public class LayersBridge extends KeymapManager implements KeymapManager.WithRev
     
     private static class GlobalAction implements ShortcutAction {
         private Action action;
-        String name;
+        @NullAllowed String name;
         private String id;
         
         /**
@@ -931,7 +937,7 @@ public class LayersBridge extends KeymapManager implements KeymapManager.WithRev
          * @param prefix prefix for the name, e.g. category where the action is defined
          * @param n name / id of the action, usually a declaring filename
          */
-        private GlobalAction (Action a, String prefix, String n) {
+        private GlobalAction (Action a, @NullAllowed String prefix, String n) {
             action = a;
             /*
             if (prefix != null) {
@@ -971,6 +977,7 @@ public class LayersBridge extends KeymapManager implements KeymapManager.WithRev
             return id;
         }
         
+        @CheckForNull
         public String getDelegatingActionId () {
             return null;
         }

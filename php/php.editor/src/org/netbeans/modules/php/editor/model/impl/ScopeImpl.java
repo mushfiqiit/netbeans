@@ -24,6 +24,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.php.editor.api.PhpElementKind;
 import org.netbeans.modules.php.editor.api.PhpModifiers;
@@ -43,10 +44,10 @@ abstract class ScopeImpl extends ModelElementImpl implements Scope {
 
     private OffsetRange blockRange = null;
     //@GuardedBy("this")
-    private List<ModelElementImpl> elements = null;
+    @NullAllowed private List<ModelElementImpl> elements = null;
 
     //new contructors
-    ScopeImpl(Scope inScope, ASTNodeInfo info, PhpModifiers modifiers, Block block, boolean isDeprecated) {
+    ScopeImpl(Scope inScope, ASTNodeInfo info, PhpModifiers modifiers, @NullAllowed Block block, boolean isDeprecated) {
         super(inScope, info, modifiers, isDeprecated);
         if (block != null) {
             this.blockRange = new OffsetRange(block.getStartOffset(), block.getEndOffset());
@@ -57,7 +58,7 @@ abstract class ScopeImpl extends ModelElementImpl implements Scope {
         super(inScope, element, kind);
     }
     //old contructors
-    ScopeImpl(Scope inScope, String name, Union2<String/*url*/, FileObject> file,
+    ScopeImpl(@NullAllowed Scope inScope, String name, Union2<String/*url*/, FileObject> file,
             OffsetRange offsetRange, PhpElementKind kind, boolean isDeprecated) {
         super(inScope, name, file, offsetRange, kind, isDeprecated);
         assert isScopeKind(kind) : kind.toString();

@@ -24,6 +24,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.InstantRenamer;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.csl.spi.ParserResult;
@@ -53,7 +54,7 @@ public class InstantRenamerImpl implements InstantRenamer {
     private List<Occurence> allOccurences = Collections.emptyList();
 
     @Override
-    public boolean isRenameAllowed(ParserResult info, int caretOffset, String[] explanationRetValue) {
+    public boolean isRenameAllowed(ParserResult info, int caretOffset, @NullAllowed String[] explanationRetValue) {
         allOccurences.clear();
         PHPParseResult result = (PHPParseResult) info;
         final Model model = result.getModel();

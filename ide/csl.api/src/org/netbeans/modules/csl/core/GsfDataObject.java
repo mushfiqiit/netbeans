@@ -25,6 +25,7 @@ import javax.swing.text.EditorKit;
 import javax.swing.text.StyledDocument;
 import org.netbeans.api.actions.Editable;
 import org.netbeans.api.actions.Openable;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.InputAttributes;
 import org.netbeans.core.api.multiview.MultiViews;
 import org.netbeans.modules.csl.api.GsfLanguage;
@@ -56,9 +57,9 @@ import org.openide.windows.CloneableOpenSupport;
 public class GsfDataObject extends MultiDataObject {
     
     /** Used temporarily during file creation */
-    private static Language templateLanguage;
+    @NullAllowed private static Language templateLanguage;
 
-    private GenericEditorSupport jes;
+    @NullAllowed private GenericEditorSupport jes;
     private final Language language;
     
     public GsfDataObject(FileObject pf, MultiFileLoader loader, Language language) throws DataObjectExistsException {

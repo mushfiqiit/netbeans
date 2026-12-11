@@ -32,6 +32,7 @@ import javax.swing.AbstractAction;
 import javax.swing.Action;
 import javax.swing.JMenu;
 import javax.swing.JMenuItem;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.javascript.nodejs.exec.NpmExecutable;
 import org.netbeans.modules.javascript.nodejs.file.PackageJson;
@@ -70,7 +71,7 @@ public class NpmRunScriptAction extends AbstractAction implements ContextAwareAc
 
     static final RequestProcessor RP = new RequestProcessor(NpmRunScriptAction.class);
 
-    final Project project;
+    @NullAllowed final Project project;
     final List<String> scripts = new CopyOnWriteArrayList<>();
 
 
@@ -78,7 +79,7 @@ public class NpmRunScriptAction extends AbstractAction implements ContextAwareAc
         this(null, null);
     }
 
-    public NpmRunScriptAction(Project project, Collection<String> scripts) {
+    public NpmRunScriptAction(@NullAllowed Project project, Collection<String> scripts) {
         this.project = project;
         if (scripts != null) {
             this.scripts.addAll(scripts);

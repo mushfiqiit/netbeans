@@ -40,6 +40,7 @@ import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.api.util.StringUtils;
 import org.netbeans.modules.php.api.validation.ValidationResult;
@@ -720,7 +721,7 @@ public final class CustomizerPhpUnit extends JPanel implements HelpCtx.Provider 
             this(null);
         }
 
-        public PhpUnitVersionComboBoxModel(PhpUnitVersion preselected) {
+        public PhpUnitVersionComboBoxModel(@NullAllowed PhpUnitVersion preselected) {
             super(PhpUnitVersion.values());
 
             if (preselected != null) {

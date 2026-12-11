@@ -24,6 +24,8 @@ import java.util.List;
 import javax.swing.ComboBoxModel;
 import javax.swing.event.ListDataEvent;
 import javax.swing.event.ListDataListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import static javax.swing.event.ListDataEvent.CONTENTS_CHANGED;
 
 /**
@@ -39,9 +41,9 @@ public final class ListComboBoxModel<E> implements ComboBoxModel<E> {
     private final List<? extends E> elements;
     private final int maxIndex;
     private final boolean reverseOrder;
-    private Object selectedItem;
-    private Collection<ListDataListener> listeners;
-    private ListDataEvent event
+    @NullAllowed private Object selectedItem;
+    @NullAllowed private Collection<ListDataListener> listeners;
+    @NullAllowed private ListDataEvent event
                           = new ListDataEvent(this, CONTENTS_CHANGED, -1, -1);
 
     public ListComboBoxModel(List<E> elements) {
@@ -72,6 +74,7 @@ public final class ListComboBoxModel<E> implements ComboBoxModel<E> {
         }
     }
 
+    @CheckForNull
     @Override
     public Object getSelectedItem() {
         return selectedItem;

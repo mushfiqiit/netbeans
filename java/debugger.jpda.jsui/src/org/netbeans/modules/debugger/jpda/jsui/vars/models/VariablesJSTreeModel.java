@@ -25,6 +25,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.jpda.ClassVariable;
 import org.netbeans.api.debugger.jpda.JPDAClassType;
 import org.netbeans.api.debugger.jpda.JPDADebugger;
@@ -194,6 +195,7 @@ public class VariablesJSTreeModel implements TreeModelFilter {
         
     }
     
+    @CheckForNull
     private JSVariable createThisVar(LocalVariable lv) {
         return JSThis.create(debugger, lv);
     }

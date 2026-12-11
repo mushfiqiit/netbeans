@@ -26,6 +26,7 @@ import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.DeclarationFinder.AlternativeLocation;
 import org.netbeans.modules.csl.api.DeclarationFinder.DeclarationLocation;
 import org.netbeans.modules.csl.api.ElementHandle;
@@ -70,6 +71,7 @@ public class OverridingMethodsImpl implements OverridingMethods {
     private Set<TypeConstantElement> inheritedClassConstants = Collections.emptySet();
     private Set<TypeConstantElement> inheritedByClassConstants = Collections.emptySet();
 
+    @CheckForNull
     @Override
     public Collection<? extends AlternativeLocation> overrides(ParserResult info, ElementHandle handle) {
         assert handle instanceof ModelElement;
@@ -109,6 +111,7 @@ public class OverridingMethodsImpl implements OverridingMethods {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Collection<? extends AlternativeLocation> overriddenBy(ParserResult info, ElementHandle handle) {
         assert handle instanceof ModelElement;

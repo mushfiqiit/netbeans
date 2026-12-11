@@ -35,6 +35,8 @@ import javax.lang.model.type.ExecutableType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.CompilationInfo;
@@ -62,7 +64,7 @@ import org.openide.util.Exceptions;
 public class JavadocCompletionCollector implements CompletionCollector {
 
     @Override
-    public boolean collectCompletions(Document doc, int offset, Completion.Context context, Consumer<Completion> consumer) {
+    public boolean collectCompletions(Document doc, int offset, @NullAllowed Completion.Context context, Consumer<Completion> consumer) {
         AtomicBoolean ret = new AtomicBoolean(true);
         if ((context == null || context.getTriggerKind() != Completion.TriggerKind.TriggerCharacter || context.getTriggerCharacter() == '#' || context.getTriggerCharacter() == '@')
                 && JavadocCompletionUtils.isJavadocContext(doc, offset)) {
@@ -195,11 +197,12 @@ public class JavadocCompletionCollector implements CompletionCollector {
         }
 
         @Override
-        public Completion createJavaTypeItem(CompilationInfo info, TypeElement elem, DeclaredType type, int startOffset, ReferencesCount referencesCount, boolean isDeprecated, boolean smartType) {
+        public Completion createJavaTypeItem(CompilationInfo info, TypeElement elem, DeclaredType type, int startOffset, @NullAllowed ReferencesCount referencesCount, boolean isDeprecated, boolean smartType) {
             ElementHandle<TypeElement> handle = JavaCompletionCollector.SUPPORTED_ELEMENT_KINDS.contains(elem.getKind().name()) ? ElementHandle.create(elem) : null;
             return createTypeItem(handle, elem, type, (char) -1, referencesCount, isDeprecated, false);
         }
 
+        @CheckForNull
         @Override
         public Completion createLazyTypeItem(ElementHandle<TypeElement> handle, EnumSet<ElementKind> kinds, int startOffset, ReferencesCount referencesCount, Source source) {
             TypeElement te = handle.resolve(info);
@@ -246,7 +249,7 @@ public class JavadocCompletionCollector implements CompletionCollector {
                     .build();
         }
 
-        private Completion createTypeItem(ElementHandle<TypeElement> handle, TypeElement elem, DeclaredType type, char commitChar, ReferencesCount referencesCount, boolean isDeprecated, boolean smartType) {
+        private Completion createTypeItem(@NullAllowed ElementHandle<TypeElement> handle, TypeElement elem, DeclaredType type, char commitChar, @NullAllowed ReferencesCount referencesCount, boolean isDeprecated, boolean smartType) {
             String name = elem.getQualifiedName().toString();
             int idx = name.lastIndexOf('.');
             String pkgName = idx < 0 ? "" : name.substring(0, idx);

@@ -23,6 +23,7 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.nio.charset.Charset;
 import java.nio.charset.IllegalCharsetNameException;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.project.ui.customizer.PhpProjectProperties;
 import org.netbeans.spi.project.support.ant.PropertyEvaluator;
 import org.netbeans.spi.queries.FileEncodingQueryImplementation;
@@ -35,7 +36,7 @@ import org.openide.filesystems.FileObject;
 public class PhpProjectEncodingQueryImpl extends FileEncodingQueryImplementation implements PropertyChangeListener {
 
     private final PropertyEvaluator eval;
-    private Charset cache;
+    @NullAllowed private Charset cache;
 
     public PhpProjectEncodingQueryImpl(final PropertyEvaluator eval) {
         assert eval != null;

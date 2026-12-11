@@ -27,6 +27,7 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.Set;
 import javax.swing.JScrollPane;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.layout.SceneLayout;
 import org.netbeans.api.visual.model.ObjectSceneEvent;
 import org.netbeans.api.visual.model.ObjectSceneListener;
@@ -48,13 +49,13 @@ class FruchtermanReingoldLayout<I extends GraphNodeImplementation> extends Scene
     private int iterations = 700;
     private final int magicSizeMultiplier = 10;
     private final int magicSizeConstant = 200;
-    private Rectangle bounds;
+    @NullAllowed private Rectangle bounds;
     protected int m_fidx;
     
     private static final double MIN = 0.000001D;
     private static final double ALPHA = 0.1;
     private DependencyGraphScene<I> scene;
-    private JScrollPane panel;
+    @NullAllowed private JScrollPane panel;
     
     FruchtermanReingoldLayout(DependencyGraphScene<I> scene, JScrollPane panel) {
         super(scene);
@@ -402,7 +403,7 @@ class FruchtermanReingoldLayout<I extends GraphNodeImplementation> extends Scene
         }
     }
 
-    private NodeWidget getWidget(GraphNode n) {
+    private NodeWidget getWidget(@NullAllowed GraphNode n) {
         return (NodeWidget) scene.findWidget(n);
     }
     

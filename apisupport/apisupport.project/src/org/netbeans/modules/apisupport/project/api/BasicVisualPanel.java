@@ -20,6 +20,7 @@
 package org.netbeans.modules.apisupport.project.api;
 
 import javax.swing.JPanel;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.WizardDescriptor;
 
 /**
@@ -96,7 +97,7 @@ public abstract class BasicVisualPanel extends JPanel {
         setValid(true);
     }
     
-    private final void setMessage(String message) {
+    private final void setMessage(@NullAllowed String message) {
         settings.putProperty(WizardDescriptor.PROP_ERROR_MESSAGE, message); // NOI18N
     }
     

@@ -19,6 +19,7 @@
 package org.netbeans.modules.maven.model.pom.impl;
 
 import java.util.*;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.maven.model.pom.*;
 import org.w3c.dom.Element;
 
@@ -67,6 +68,7 @@ public class PluginManagementImpl extends POMComponentImpl implements PluginMana
         remove(plugin, getModel().getPOMQNames().PLUGINS.getName(), PluginImpl.List.class);
     }
 
+    @CheckForNull
     @Override
     public Plugin findPluginById(String groupId, String artifactId) {
         assert groupId != null;

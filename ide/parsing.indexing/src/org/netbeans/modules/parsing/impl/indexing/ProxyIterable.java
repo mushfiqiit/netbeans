@@ -27,6 +27,8 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicReference;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Iterable over list of lists
@@ -37,7 +39,7 @@ final class ProxyIterable<T> implements Iterable<T> {
 
     private final Collection<? extends Iterable<? extends T>> delegates;
     private final boolean allowDuplicates;
-    private final AtomicReference<List<T>> cache;
+    @NullAllowed private final AtomicReference<List<T>> cache;
 
     public ProxyIterable(Collection<? extends Iterable<? extends T>> delegates) {
         this(delegates, true, false);
@@ -71,16 +73,16 @@ final class ProxyIterable<T> implements Iterable<T> {
     private static final class ProxyIterator<T> implements Iterator<T> {
 
         private final Iterator<? extends Iterable< ? extends T>> iterables;
-        private final Set<T> seen;
-        private final AtomicReference<List<T>> cacheRef;
-        private final List<T> cache;
-        private Iterator<? extends T> currentIterator;
-        private T currentObject;
+        @NullAllowed private final Set<T> seen;
+        @NullAllowed private final AtomicReference<List<T>> cacheRef;
+        @NullAllowed private final List<T> cache;
+        @NullAllowed private Iterator<? extends T> currentIterator;
+        @NullAllowed private T currentObject;
 
         public ProxyIterator(
                 Iterator<? extends Iterable< ? extends T>> iterables,
                 boolean allowDuplicates,
-                final AtomicReference<List<T>> cacheRef) {
+                @NullAllowed final AtomicReference<List<T>> cacheRef) {
             assert iterables != null;
             this.iterables = iterables;
             this.seen = allowDuplicates ? null : new HashSet<T>();
@@ -119,6 +121,7 @@ out:        for(;;) {
             return result;
         }
 
+        @CheckForNull
         @Override
         public T next() {
             if (!hasNext()) {

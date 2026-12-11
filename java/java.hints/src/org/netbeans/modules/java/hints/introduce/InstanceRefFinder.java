@@ -25,6 +25,8 @@ import com.sun.source.tree.MemberSelectTree;
 import com.sun.source.tree.NewClassTree;
 import com.sun.source.tree.Tree;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import java.util.Collections;
 import java.util.HashSet;
@@ -66,8 +68,8 @@ public class InstanceRefFinder extends ErrorAwareTreePathScanner {
     /**
      * Immediate enclosing element
      */
-    private Element                 enclosingElement;
-    private TypeElement             enclosingType;
+    @NullAllowed private Element                 enclosingElement;
+    @NullAllowed private TypeElement             enclosingType;
     
     private Set<TypeElement>        superReferences = Collections.<TypeElement>emptySet();
     
@@ -170,6 +172,7 @@ public class InstanceRefFinder extends ErrorAwareTreePathScanner {
         addUsedMember(el, owner);
     }
     
+    @CheckForNull
     protected TypeElement findOwnerType(Element el) {
         Element t;
         if (el instanceof TypeElement) {
@@ -246,7 +249,7 @@ public class InstanceRefFinder extends ErrorAwareTreePathScanner {
         scan(initPath, null);
     }
     
-    protected boolean isEnclosingType(TypeElement el) {
+    protected boolean isEnclosingType(@NullAllowed TypeElement el) {
         if (el == null) {
             return false;
         }
@@ -265,7 +268,7 @@ public class InstanceRefFinder extends ErrorAwareTreePathScanner {
      * 
      * @param el 
      */
-    private void addSuperInstance(TypeElement el) {
+    private void addSuperInstance(@NullAllowed TypeElement el) {
         if (isEnclosingType(el)) {
             if (superReferences.isEmpty()) {
                 superReferences = new HashSet<TypeElement>();
@@ -275,7 +278,7 @@ public class InstanceRefFinder extends ErrorAwareTreePathScanner {
         addRequiredInstance(el);
     }
     
-    private void addRequiredInstance(TypeElement el) {
+    private void addRequiredInstance(@NullAllowed TypeElement el) {
         if (isEnclosingType(el)) {
             if (instancesRequired.isEmpty()) {
                 instancesRequired = new HashSet<TypeElement>();
@@ -307,7 +310,7 @@ public class InstanceRefFinder extends ErrorAwareTreePathScanner {
         }
     }
     
-    private void addInstanceForType(TypeElement t) {
+    private void addInstanceForType(@NullAllowed TypeElement t) {
         addRequiredInstance(t);
     }
     
@@ -318,7 +321,7 @@ public class InstanceRefFinder extends ErrorAwareTreePathScanner {
         }
     }
     
-    protected void addUsedMember(Element el, TypeElement owner) {
+    protected void addUsedMember(Element el, @NullAllowed TypeElement owner) {
         if (!isEnclosingType(owner)) {
             return;
         }
@@ -339,6 +342,7 @@ public class InstanceRefFinder extends ErrorAwareTreePathScanner {
         addInstanceForMemberOf(el);
     }
     
+    @CheckForNull
     @Override
     public Object visitIdentifier(IdentifierTree node, Object p) {
         Element el = ci.getTrees().getElement(getCurrentPath());
@@ -385,6 +389,7 @@ public class InstanceRefFinder extends ErrorAwareTreePathScanner {
         return super.visitMemberReference(node, p); 
     }
     
+    @CheckForNull
     private TypeElement findType(Tree selector) {
         TypeMirror tm = ci.getTrees().getTypeMirror(new TreePath(getCurrentPath(), selector));
         if (tm != null && tm.getKind() == TypeKind.DECLARED) {
@@ -400,6 +405,7 @@ public class InstanceRefFinder extends ErrorAwareTreePathScanner {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Object visitMemberSelect(MemberSelectTree node, Object p) {
         String exp = node.getExpression().toString();

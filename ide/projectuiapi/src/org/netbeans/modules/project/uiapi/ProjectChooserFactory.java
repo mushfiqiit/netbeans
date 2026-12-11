@@ -48,6 +48,6 @@ public interface ProjectChooserFactory {
     public JFileChooser createProjectChooser(); 
     
     public WizardDescriptor.Panel<WizardDescriptor> createSimpleTargetChooser(@NullAllowed Project project, @NonNull SourceGroup[] folders,
-            WizardDescriptor.Panel<WizardDescriptor> bottomPanel, boolean freeFileExtension);
+            @NullAllowed WizardDescriptor.Panel<WizardDescriptor> bottomPanel, boolean freeFileExtension);
             
 }

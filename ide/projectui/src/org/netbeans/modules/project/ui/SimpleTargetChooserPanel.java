@@ -55,16 +55,16 @@ final class SimpleTargetChooserPanel implements WizardDescriptor.Panel<WizardDes
     private Project project;
     @NonNull
     private SourceGroup[] folders;
-    private WizardDescriptor.Panel<WizardDescriptor> bottomPanel;
+    @NullAllowed private WizardDescriptor.Panel<WizardDescriptor> bottomPanel;
     private WizardDescriptor wizard;
     private boolean isFolder;
     private boolean freeFileExtension;
-    private FileSystem fs;
+    @NullAllowed private FileSystem fs;
 
     
     @SuppressWarnings("LeakingThisInConstructor")
     SimpleTargetChooserPanel(@NullAllowed Project project, @NonNull SourceGroup[] folders,
-            WizardDescriptor.Panel<WizardDescriptor> bottomPanel, boolean isFolder, boolean freeFileExtension) {
+            @NullAllowed WizardDescriptor.Panel<WizardDescriptor> bottomPanel, boolean isFolder, boolean freeFileExtension) {
         this.folders = folders;
         this.project = project;
         this.bottomPanel = bottomPanel;

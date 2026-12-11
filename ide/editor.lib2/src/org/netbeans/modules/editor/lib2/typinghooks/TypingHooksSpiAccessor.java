@@ -21,6 +21,7 @@ package org.netbeans.modules.editor.lib2.typinghooks;
 
 import javax.swing.text.JTextComponent;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.editor.typinghooks.CamelCaseInterceptor;
 import org.netbeans.spi.editor.typinghooks.DeletedTextInterceptor;
 import org.netbeans.spi.editor.typinghooks.TypedBreakInterceptor;
@@ -56,14 +57,17 @@ public abstract class TypingHooksSpiAccessor {
     }
 
     public abstract TypedTextInterceptor.MutableContext createTtiContext(JTextComponent c, Position offset, String typedText, String replacedText);
+    @CheckForNull
     public abstract Object [] getTtiContextData(TypedTextInterceptor.MutableContext context);
     public abstract void resetTtiContextData(TypedTextInterceptor.MutableContext context);
     
     public abstract DeletedTextInterceptor.Context createDtiContext(JTextComponent c, int offset, String removedText, boolean backwardDelete);
+    @CheckForNull
     public abstract Object [] getDwiContextData(CamelCaseInterceptor.MutableContext context);
     public abstract CamelCaseInterceptor.MutableContext createDwiContext(JTextComponent c, int offset, boolean backwardDelete);
     
     public abstract TypedBreakInterceptor.MutableContext createTbiContext(JTextComponent c, int caretOffset, int insertBreakOffset);
+    @CheckForNull
     public abstract Object [] getTbiContextData(TypedBreakInterceptor.MutableContext context);
     public abstract void resetTbiContextData(TypedBreakInterceptor.MutableContext context);
 }

@@ -54,6 +54,8 @@ import java.util.Map.Entry;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 import javax.lang.model.element.Name;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.support.CancellableTreeScanner;
 import org.netbeans.modules.java.hints.spiimpl.Utilities;
@@ -70,6 +72,7 @@ public class NFABasedBulkSearch extends BulkSearch {
         super(false);
     }
 
+    @CheckForNull
     @Override
     public Map<String, Collection<TreePath>> match(CompilationInfo info, final AtomicBoolean cancel, TreePath tree, BulkPattern patternIn, Map<String, Long> timeLog) {
         BulkPatternImpl pattern = (BulkPatternImpl) patternIn;
@@ -120,7 +123,7 @@ public class NFABasedBulkSearch extends BulkSearch {
             }
 
             @Override
-            public Void scan(Iterable<? extends Tree> nodes, TreePath p) {
+            public Void scan(@NullAllowed Iterable<? extends Tree> nodes, @NullAllowed TreePath p) {
                 active = nfa.transition(active, new Input(Kind.IDENTIFIER, "(", false));
                 try {
                     return super.scan(nodes, p);
@@ -151,6 +154,7 @@ public class NFABasedBulkSearch extends BulkSearch {
         return result;
     }
 
+    @CheckForNull
     @Override
     public BulkPattern create(Collection<? extends String> code, Collection<? extends Tree> patterns, Collection<? extends AdditionalQueryConstraints> additionalConstraints, final AtomicBoolean cancel) {
         int startState = 0;
@@ -295,7 +299,7 @@ public class NFABasedBulkSearch extends BulkSearch {
                 }
 
                 @Override
-                public Void scan(Iterable<? extends Tree> nodes, Void p) {
+                public Void scan(@NullAllowed Iterable<? extends Tree> nodes, @NullAllowed Void p) {
                     setBit(transitionTable, new NFA.Key(currentState[0], new Input(Kind.IDENTIFIER, "(", false)), currentState[0] = nextState[0]++);
                     try {
                         return super.scan(nodes, p);
@@ -353,7 +357,7 @@ public class NFABasedBulkSearch extends BulkSearch {
                        .mutableOr(state);
     }
 
-    private static Input normalizeInput(Tree t, boolean[] goDeeper, Input[] bypass) {
+    private static Input normalizeInput(Tree t, boolean[] goDeeper, @NullAllowed Input[] bypass) {
         if (t.getKind() == Kind.IDENTIFIER && ((IdentifierTree) t).getName().toString().startsWith("$")) {
             goDeeper[0] = false;
             return new Input(Kind.IDENTIFIER, "$", false);
@@ -485,7 +489,7 @@ public class NFABasedBulkSearch extends BulkSearch {
                 return null;
             }
             @Override
-            public Void scan(Iterable<? extends Tree> nodes, Void p) {
+            public Void scan(@NullAllowed Iterable<? extends Tree> nodes, @NullAllowed Void p) {
                 try {
                     ctx.getOut().write('(');
                     ctx.getOut().write(kind2Encoded.get(Kind.IDENTIFIER));
@@ -516,6 +520,7 @@ public class NFABasedBulkSearch extends BulkSearch {
         }
     }
 
+    @CheckForNull
     @Override
     public Map<String, Integer> matchesWithFrequencies(InputStream encoded, BulkPattern patternIn, AtomicBoolean cancel) {
         try {
@@ -526,6 +531,7 @@ public class NFABasedBulkSearch extends BulkSearch {
         }
     }
 
+    @CheckForNull
     public Map<String, Integer> matchesImpl(InputStream encoded, AtomicBoolean cancel, BulkPattern patternIn, boolean withFrequencies) throws IOException {
         BulkPatternImpl pattern = (BulkPatternImpl) patternIn;
         final NFA<Input, Res> nfa = pattern.toNFA();
@@ -718,6 +724,7 @@ public class NFABasedBulkSearch extends BulkSearch {
             return super.visitIdentifier(node, p);
         }
 
+        @CheckForNull
         @Override
         public R visitClass(ClassTree node, P p) {
             if (node.getSimpleName().length() == 0) {

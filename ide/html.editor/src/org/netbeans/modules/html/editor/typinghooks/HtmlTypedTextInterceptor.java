@@ -25,6 +25,7 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.Caret;
 import javax.swing.text.Document;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.completion.Completion;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.editor.mimelookup.MimePath;
@@ -54,7 +55,7 @@ public class HtmlTypedTextInterceptor implements TypedTextInterceptor {
     /* test */ static boolean adjust_quote_type_after_eq = true; //can be disabled in unit tests
     /* test */ static char default_quote_char_after_eq = '"'; //TODO expose in UI options
 
-    private static DocumentInsertIgnore insertIgnore;
+    @NullAllowed private static DocumentInsertIgnore insertIgnore;
 
     @Override
     public boolean beforeInsert(Context context) throws BadLocationException {

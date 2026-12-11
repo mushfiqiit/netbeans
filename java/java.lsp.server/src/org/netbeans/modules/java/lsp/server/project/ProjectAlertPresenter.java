@@ -36,6 +36,8 @@ import java.util.logging.Logger;
 import java.util.stream.Collectors;
 import javax.swing.event.ListDataEvent;
 import javax.swing.event.ListDataListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectInformation;
 import org.netbeans.api.project.ProjectUtils;
@@ -160,13 +162,13 @@ class ProjectAlertPresenter {
      * Timer task that will push the process further if the user ignores the prompts. The task is run by {@link #RP} processor.
      */
     // @GuardedBy(this)
-    private RequestProcessor.Task wakeUpTask;
+    @NullAllowed private RequestProcessor.Task wakeUpTask;
     
     /**
      * The resolution process is cancelled. The process will terminate after the first timeout or user input.
      */
     // @GuardedBy(this)
-    private volatile CancellationException cancelled;
+    @NullAllowed private volatile CancellationException cancelled;
     
     /**
      * Indicates that all questions were answered. Will eventually reset to {@code false} during the process, if the user
@@ -375,7 +377,7 @@ class ProjectAlertPresenter {
      * the errors were presented + confirmed.
      */
     // @GuardedBy(this)
-    ErrorQueue errorQueue = null;
+    @NullAllowed ErrorQueue errorQueue = null;
     
     /**
      * Displays fatal errors, at most {@link #MAX_PRESENTED_ERRORS} at a time. When an error message is closed,
@@ -413,7 +415,7 @@ class ProjectAlertPresenter {
         /**
          * Non-null if some of the messages complete with an exception.
          */
-        Throwable error;
+        @NullAllowed Throwable error;
 
 
         public ErrorQueue(Ctx ctx) {
@@ -431,6 +433,7 @@ class ProjectAlertPresenter {
             displayError(p);
         }
         
+        @CheckForNull
         CompletableFuture moreErrors(List<BrokenReferencesModel.ProblemReference> newErrors) {
             synchronized (this) {
                 if (started && processed.containsAll(toProcess)) {

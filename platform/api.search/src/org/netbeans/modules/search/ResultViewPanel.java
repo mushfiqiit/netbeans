@@ -33,6 +33,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JToolBar;
 import javax.swing.UIManager;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.modules.search.ui.UiUtils;
 import org.netbeans.spi.search.provider.SearchComposition;
@@ -66,7 +67,7 @@ class ResultViewPanel extends JPanel implements Lookup.Provider {
     private JPanel infoPanelContent;
     private JButton btnStop = new JButton();
     private SearchTask searchTask;
-    private GraphicalSearchListener searchListener = null;
+    @NullAllowed private GraphicalSearchListener searchListener = null;
     private final JComponent visualComponent;
     private final Lookup lookup;
 

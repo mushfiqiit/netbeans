@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.logging.Level;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.FileUtils;
 import org.openide.util.NbBundle;
 
@@ -41,7 +42,7 @@ final class WindowsPhpEnvironment extends PhpEnvironment {
     }
 
     @Override
-    protected List<DocumentRoot> getDocumentRoots(String projectName) {
+    protected List<DocumentRoot> getDocumentRoots(@NullAllowed String projectName) {
         File htDocs = null;
         for (File root : getFsRoots()) {
             // standard apache installation
@@ -113,7 +114,7 @@ final class WindowsPhpEnvironment extends PhpEnvironment {
 
 
         @Override
-        protected List<DocumentRoot> getDocumentRoots(String projectName) {
+        protected List<DocumentRoot> getDocumentRoots(@NullAllowed String projectName) {
             File htDocs = null;
             for (File root : getFsRoots()) {
                 htDocs = new File(new File(root, XAMPP), HTDOCS);

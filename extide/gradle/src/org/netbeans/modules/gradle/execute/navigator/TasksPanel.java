@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.gradle.execute.navigator;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.api.GradleTask;
 import org.netbeans.modules.gradle.api.NbGradleProject;
 import org.netbeans.modules.gradle.spi.nodes.NodeUtils;
@@ -67,8 +68,8 @@ public class TasksPanel extends javax.swing.JPanel implements ExplorerManager.Pr
 
     private final transient ExplorerManager manager = new ExplorerManager();
     private final BeanTreeView treeView;
-    private NbGradleProject current;
-    private Project currentP;
+    @NullAllowed private NbGradleProject current;
+    @NullAllowed private Project currentP;
     private final PropertyChangeListener pchadapter = (PropertyChangeEvent evt) -> {
         if (NbGradleProject.PROP_PROJECT_INFO.equals(evt.getPropertyName())) {
             RequestProcessor.getDefault().post(() -> update(currentP));
@@ -128,7 +129,7 @@ public class TasksPanel extends javax.swing.JPanel implements ExplorerManager.Pr
         RequestProcessor.getDefault().post(() -> update(currentP));
     }
 
-    public void update(Project updateP) {
+    public void update(@NullAllowed Project updateP) {
         synchronized (this) {
             if (updateP != this.currentP) {
                 return;

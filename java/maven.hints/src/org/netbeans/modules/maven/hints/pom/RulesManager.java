@@ -31,6 +31,7 @@ import java.util.logging.Logger;
 import javax.swing.tree.DefaultMutableTreeNode;
 import javax.swing.tree.DefaultTreeModel;
 import javax.swing.tree.TreeModel;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.maven.hints.pom.spi.POMErrorFixBase;
 import org.openide.cookies.InstanceCookie;
 import org.openide.filesystems.FileObject;
@@ -141,6 +142,7 @@ public class RulesManager  {
     }
 
 
+    @CheckForNull
     private static POMErrorFixBase instantiateRule( FileObject fileObject ) {
         try {
             DataObject dobj = DataObject.find(fileObject);

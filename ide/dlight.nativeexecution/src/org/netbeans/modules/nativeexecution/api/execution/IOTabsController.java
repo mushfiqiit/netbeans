@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.util.Mutex;
 import org.openide.util.Mutex.Action;
 import org.openide.windows.InputOutput;
@@ -90,6 +91,7 @@ public final class IOTabsController {
         }
     }
 
+    @CheckForNull
     public static InputOutput getInputOutput(final InputOutputTab ioTab) {
         return ioTab.inputOutputRef.get();
     }
@@ -233,6 +235,7 @@ public final class IOTabsController {
             });
         }
 
+        @CheckForNull
         private OutputWriter getOutputWriter() {
             InputOutput io = inputOutputRef.get();
             return (io == null) ? null : io.getOut();

@@ -35,6 +35,8 @@ import javax.swing.text.DefaultEditorKit;
 import javax.swing.KeyStroke;
 import javax.swing.Action;
 import javax.swing.AbstractAction;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.awt.Actions;
 import org.openide.awt.StatusDisplayer;
 import org.openide.util.Lookup;
@@ -67,7 +69,7 @@ public class MultiKeymap implements Keymap {
     private Keymap delegate;
 
     /** Context keymap or null for base context */
-    private Keymap context;
+    @NullAllowed private Keymap context;
 
     /** Ignore possible keyTyped events after context reset */
     private boolean ignoreNextTyped = false;
@@ -154,6 +156,7 @@ public class MultiKeymap implements Keymap {
         }
     }
     
+    @CheckForNull
     private List getGlobalContextList() {
         // Retrieve the list from NbKeymap by reflection
         // Get system classloader
@@ -245,7 +248,7 @@ public class MultiKeymap implements Keymap {
         return delegate.getDefaultAction();
     }
 
-    public void setDefaultAction(Action a) {
+    public void setDefaultAction(@NullAllowed Action a) {
         if (context != null) {
             context.setDefaultAction(a);
         } else {
@@ -302,6 +305,7 @@ public class MultiKeymap implements Keymap {
         return true;
     }
 
+    @CheckForNull
     public Action getAction(KeyStroke key) {
         Action ret = null;
 

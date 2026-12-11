@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.html.editor.lib.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.html.editor.lib.api.HtmlSource;
 import org.netbeans.modules.html.editor.lib.api.HtmlVersion;
 
@@ -49,6 +51,7 @@ public interface HtmlSourceVersionController {
      * @param analyzerResult The html source code
      *
      */
-    public HtmlVersion getSourceCodeVersion(SyntaxAnalyzerResult analyzerResult, HtmlVersion detectedVersion);
+    @CheckForNull
+    public HtmlVersion getSourceCodeVersion(SyntaxAnalyzerResult analyzerResult, @NullAllowed HtmlVersion detectedVersion);
 
 }

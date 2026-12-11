@@ -23,6 +23,7 @@ import java.awt.Color;
 import java.text.MessageFormat;
 import java.util.Collection;
 import javax.swing.UIManager;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.options.OptionsDisplayer;
 import org.netbeans.modules.git.Annotator;
 import org.netbeans.modules.git.Git;
@@ -45,8 +46,8 @@ import org.openide.util.lookup.ServiceProviders;
 @NbBundle.Messages("CTL_AnnotationColorsPanel.title=Versioning")
 public class AnnotationColorProvider extends OptionsPanelColorProvider {
 
-    private static String name;
-    private static AnnotationColorProvider INSTANCE;
+    @NullAllowed private static String name;
+    @NullAllowed private static AnnotationColorProvider INSTANCE;
     private static final Color ADDED_COLOR;
     private static final Color MODIFIED_COLOR;
     private static final Color DELETED_COLOR;

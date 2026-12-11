@@ -25,6 +25,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Parse raw HTML from Google search
@@ -73,7 +74,7 @@ final class Result {
         }
     }
     
-    public void filterUrl( String[] urlPatterns ) {
+    public void filterUrl( @NullAllowed String[] urlPatterns ) {
         if( null == urlPatterns || urlPatterns.length == 0 )
             return;
         List<Item> filteredItems = new ArrayList<Item>(items.size());

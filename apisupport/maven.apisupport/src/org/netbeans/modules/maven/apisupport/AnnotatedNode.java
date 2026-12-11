@@ -23,6 +23,7 @@ import java.awt.Image;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.ErrorManager;
 import org.openide.filesystems.*;
 import org.openide.nodes.AbstractNode;
@@ -36,8 +37,8 @@ import org.openide.util.RequestProcessor;
 class AnnotatedNode extends AbstractNode implements Runnable, FileStatusListener {
     
     private Set<FileObject> files;
-    private Set<FileStatusListener> fileSystemListeners;
-    private RequestProcessor.Task task;
+    @NullAllowed private Set<FileStatusListener> fileSystemListeners;
+    @NullAllowed private RequestProcessor.Task task;
     private volatile boolean iconChange;
     private volatile boolean nameChange;
     private boolean forceAnnotation;

@@ -21,6 +21,7 @@ package org.netbeans.modules.php.analysis.options;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.analysis.MessDetectorParams;
 import org.netbeans.modules.php.analysis.commands.CodeSniffer;
 import org.netbeans.modules.php.analysis.commands.CodingStandardsFixer;
@@ -82,7 +83,7 @@ public final class AnalysisOptionsValidator {
         return result;
     }
 
-    public AnalysisOptionsValidator validateCodeSnifferPath(String codeSnifferPath) {
+    public AnalysisOptionsValidator validateCodeSnifferPath(@NullAllowed String codeSnifferPath) {
         String warning = CodeSniffer.validate(codeSnifferPath);
         if (warning != null) {
             result.addWarning(new ValidationResult.Message("codeSniffer.path", warning)); // NOI18N
@@ -91,14 +92,14 @@ public final class AnalysisOptionsValidator {
     }
 
     @NbBundle.Messages("AnalysisOptionsValidator.codeSniffer.standard.empty=Valid code sniffer standard must be set.")
-    public AnalysisOptionsValidator validateCodeSnifferStandard(String codeSnifferStandard) {
+    public AnalysisOptionsValidator validateCodeSnifferStandard(@NullAllowed String codeSnifferStandard) {
         if (codeSnifferStandard == null) {
             result.addWarning(new ValidationResult.Message("codeSniffer.standard", Bundle.AnalysisOptionsValidator_codeSniffer_standard_empty())); // NOI18N
         }
         return this;
     }
 
-    private AnalysisOptionsValidator validateMessDetectorPath(String messDetectorPath) {
+    private AnalysisOptionsValidator validateMessDetectorPath(@NullAllowed String messDetectorPath) {
         String warning = MessDetector.validate(messDetectorPath);
         if (warning != null) {
             result.addWarning(new ValidationResult.Message("messDetector.path", warning)); // NOI18N
@@ -107,14 +108,14 @@ public final class AnalysisOptionsValidator {
     }
 
     @NbBundle.Messages("AnalysisOptionsValidator.messDetector.ruleSets.empty=At least one rule set must be set.")
-    private AnalysisOptionsValidator validateMessDetectorRuleSets(List<String> messDetectorRuleSets, String ruleSetFile) {
+    private AnalysisOptionsValidator validateMessDetectorRuleSets(List<String> messDetectorRuleSets, @NullAllowed String ruleSetFile) {
         if ((messDetectorRuleSets == null || messDetectorRuleSets.size() == 1 && messDetectorRuleSets.contains(MessDetector.EMPTY_RULE_SET)) && StringUtils.isEmpty(ruleSetFile)) {
             result.addWarning(new ValidationResult.Message("messDetector.ruleSets", Bundle.AnalysisOptionsValidator_messDetector_ruleSets_empty())); // NOI18N
         }
         return this;
     }
 
-    private AnalysisOptionsValidator validateCodingStandardsFixerPath(String codingStandardsFixerPath) {
+    private AnalysisOptionsValidator validateCodingStandardsFixerPath(@NullAllowed String codingStandardsFixerPath) {
         String warning = CodingStandardsFixer.validate(codingStandardsFixerPath);
         if (warning != null) {
             result.addWarning(new ValidationResult.Message("codingStandardsFixer.path", warning)); // NOI18N
@@ -122,7 +123,7 @@ public final class AnalysisOptionsValidator {
         return this;
     }
 
-    private AnalysisOptionsValidator validatePHPStanPath(String phpStanPath) {
+    private AnalysisOptionsValidator validatePHPStanPath(@NullAllowed String phpStanPath) {
         String warning = PHPStan.validate(phpStanPath);
         if (warning != null) {
             result.addWarning(new ValidationResult.Message("phpStan.path", warning)); // NOI18N
@@ -130,7 +131,7 @@ public final class AnalysisOptionsValidator {
         return this;
     }
 
-    private AnalysisOptionsValidator validatePHPStanConfiguration(String configuration) {
+    private AnalysisOptionsValidator validatePHPStanConfiguration(@NullAllowed String configuration) {
         if (!StringUtils.isEmpty(configuration)) {
             String warning = FileUtils.validateFile("Configuration file", configuration, false); // NOI18N
             if (warning != null) {
@@ -141,7 +142,7 @@ public final class AnalysisOptionsValidator {
     }
 
     @NbBundle.Messages("AnalysisOptionsValidator.phpStan.memory.limit.invalid=Valid memory limit value must be set.")
-    private AnalysisOptionsValidator validatePHPStanMemoryLimit(String memoryLimit) {
+    private AnalysisOptionsValidator validatePHPStanMemoryLimit(@NullAllowed String memoryLimit) {
         if (!StringUtils.isEmpty(memoryLimit)) {
             Matcher matcher = PHPSTAN_MEMORY_LIMIT_PATTERN.matcher(memoryLimit);
             if (!matcher.matches()) {
@@ -151,7 +152,7 @@ public final class AnalysisOptionsValidator {
         return this;
     }
 
-    private AnalysisOptionsValidator validatePsalmPath(String psalmPath) {
+    private AnalysisOptionsValidator validatePsalmPath(@NullAllowed String psalmPath) {
         String warning = Psalm.validate(psalmPath);
         if (warning != null) {
             result.addWarning(new ValidationResult.Message("psalm.path", warning)); // NOI18N
@@ -159,7 +160,7 @@ public final class AnalysisOptionsValidator {
         return this;
     }
 
-    private AnalysisOptionsValidator validatePsalmConfiguration(String configuration) {
+    private AnalysisOptionsValidator validatePsalmConfiguration(@NullAllowed String configuration) {
         if (!StringUtils.isEmpty(configuration)) {
             String warning = FileUtils.validateFile("Configuration file", configuration, false); // NOI18N
             if (warning != null) {
@@ -170,7 +171,7 @@ public final class AnalysisOptionsValidator {
     }
 
     @NbBundle.Messages("AnalysisOptionsValidator.psalm.memory.limit.invalid=Valid memory limit value must be set.")
-    private AnalysisOptionsValidator validatePsalmMemoryLimit(String memoryLimit) {
+    private AnalysisOptionsValidator validatePsalmMemoryLimit(@NullAllowed String memoryLimit) {
         if (!StringUtils.isEmpty(memoryLimit)) {
             Matcher matcher = PSALM_MEMORY_LIMIT_PATTERN.matcher(memoryLimit);
             if (!matcher.matches()) {

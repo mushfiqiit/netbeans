@@ -28,6 +28,7 @@ import java.util.List;
 import java.util.prefs.PreferenceChangeEvent;
 import java.util.prefs.PreferenceChangeListener;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.hudson.api.HudsonChangeListener;
 import org.netbeans.modules.hudson.api.HudsonFolder;
 import org.netbeans.modules.hudson.api.HudsonInstance;
@@ -57,7 +58,7 @@ public class HudsonInstanceNode extends AbstractNode {
     private static final String ICON_BASE = "org/netbeans/modules/hudson/ui/resources/instance.png"; // NOI18N
     
     private final HudsonInstance instance;
-    private Sheet.Set set;
+    @NullAllowed private Sheet.Set set;
     
     private boolean warn = false;
     private boolean run = false;

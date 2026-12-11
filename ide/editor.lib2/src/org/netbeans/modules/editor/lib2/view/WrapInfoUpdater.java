@@ -26,6 +26,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.View;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.editor.util.swing.DocumentUtilities;
 import org.netbeans.modules.editor.lib2.EditorPreferencesDefaults;
 
@@ -61,7 +63,7 @@ final class WrapInfoUpdater {
 
     private boolean wrapTypeWords;
 
-    private StringBuilder logMsgBuilder;
+    @NullAllowed private StringBuilder logMsgBuilder;
     
     private List<WrapLine> wrapLines;
 
@@ -378,6 +380,7 @@ final class WrapInfoUpdater {
      * @param wordStartOffset split point
      * @return either null or a remaining part above wordStartOffset.
      */
+    @CheckForNull
     private ViewPart removeViewsAndSplitAtWordStart(int wordStartOffset) {
         assert (wrapLineNonEmpty) : "Empty wrap line"; // NOI18N
         assert (wrapLine.endPart == null);
@@ -457,6 +460,7 @@ final class WrapInfoUpdater {
      * (normally such breaking would be refused).
      * @return view split or null if it cannot be performed.
      */
+    @CheckForNull
     private ViewSplit breakView(ViewPart part, boolean allowWider) {
         // Do breaking by first having a fragment starting at end offset of the previous broken part.
         // This is compatible with the FlowView way of views breaking
@@ -533,6 +537,7 @@ final class WrapInfoUpdater {
      * @param breakOffset offset where the start fragment will end and end part fragment will start.
      * @return view split or null if fragmenting cannot be performed.
      */
+    @CheckForNull
     private ViewSplit createFragment(ViewPart part, int breakOffset, boolean allowWider) {
         EditorView view = (part.isPart()) ? pView.getEditorView(childIndex) : part.view;
         int fragStartOffset = part.view.getStartOffset();
@@ -571,6 +576,7 @@ final class WrapInfoUpdater {
      * @param startLimitOffset start offset of inspected area.
      * @return word info or null if a non-empty word cannot be created.
      */
+    @CheckForNull
     private WordInfo getWordInfo(int boundaryOffset, int startLimitOffset) {
         CharSequence docText = DocumentUtilities.getText(docView.getDocument());
         boolean prevCharIsWordPart = (boundaryOffset > startLimitOffset)

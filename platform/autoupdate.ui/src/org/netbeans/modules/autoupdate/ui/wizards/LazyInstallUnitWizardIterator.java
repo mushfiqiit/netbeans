@@ -29,6 +29,7 @@ import java.util.logging.Logger;
 import java.util.prefs.BackingStoreException;
 import java.util.prefs.Preferences;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.UpdateElement;
 import org.netbeans.modules.autoupdate.ui.actions.AutoupdateCheckScheduler;
 import org.netbeans.modules.autoupdate.ui.wizards.OperationWizardModel.OperationType;
@@ -44,7 +45,7 @@ public final class LazyInstallUnitWizardIterator implements WizardDescriptor.Ite
     
     private int index;
     private List<WizardDescriptor.Panel<WizardDescriptor>> panels = new ArrayList<WizardDescriptor.Panel<WizardDescriptor>> ();
-    private Collection<LazyUnit> installModel;
+    @NullAllowed private Collection<LazyUnit> installModel;
     private OperationType doOperation;
     private boolean forceReload;
 
@@ -128,7 +129,7 @@ public final class LazyInstallUnitWizardIterator implements WizardDescriptor.Ite
             }
         }
         
-        public static void storeLazyUnits (OperationType operationType, Collection<LazyUnit> units) {
+        public static void storeLazyUnits (OperationType operationType, @NullAllowed Collection<LazyUnit> units) {
             Preferences p = getPreferences (operationType);
             try {
                 if (p.keys ().length > 0) {

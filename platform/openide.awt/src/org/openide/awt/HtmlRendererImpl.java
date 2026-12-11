@@ -37,6 +37,8 @@ import java.util.logging.Logger;
 import javax.swing.*;
 import javax.swing.border.Border;
 import javax.swing.event.AncestorListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 
 /**
@@ -63,15 +65,15 @@ class HtmlRendererImpl extends JLabel implements HtmlRenderer.Renderer {
     //For experimentation - holding the graphics object may be the source of some
     //strange painting problems on Apple
     private static boolean noCacheGraphics = Boolean.getBoolean("nb.renderer.nocache"); //NOI18N
-    private ScratchGraphics cachedScratchGraphics = null;
+    @NullAllowed private ScratchGraphics cachedScratchGraphics = null;
     private boolean centered = false;
     private boolean parentFocused = false;
-    private Boolean html = null;
+    @NullAllowed private Boolean html = null;
     private int indent = 0;
-    private Border border = null;
+    @NullAllowed private Border border = null;
     private boolean selected = false;
     private boolean leadSelection = false;
-    private Dimension prefSize = null;
+    @NullAllowed private Dimension prefSize = null;
     private Type type = Type.UNKNOWN;
     private int renderStyle = HtmlRenderer.STYLE_CLIP;
     private boolean enabled = true;
@@ -494,7 +496,7 @@ class HtmlRendererImpl extends JLabel implements HtmlRenderer.Renderer {
 
     /** Overridden to do nothing under normal circumstances.  If the boolean flag to <strong>not</strong> use the
      * internal HTML renderer is in effect, this will fire changes normally */
-    protected @Override final void firePropertyChange(String name, Object old, Object nue) {
+    protected @Override final void firePropertyChange(String name, @NullAllowed Object old, Object nue) {
         if (swingRendering || !cellRenderer) {
             if ("text".equals(name) && isHtml()) {  //NOI18N
                 //Force in the HTML tags so the UI will set up swing HTML rendering appropriately
@@ -505,6 +507,7 @@ class HtmlRendererImpl extends JLabel implements HtmlRenderer.Renderer {
         }
     }
 
+    @CheckForNull
     public @Override Border getBorder() {
         Border result;
 
@@ -530,7 +533,7 @@ class HtmlRendererImpl extends JLabel implements HtmlRenderer.Renderer {
         return getInsets(null);
     }
 
-    public @Override Insets getInsets(Insets insets) {
+    public @Override Insets getInsets(@NullAllowed Insets insets) {
         Insets result;
 
         //Call getBorder(), not just read the field - if swingRendering, the border will be constructed, and the

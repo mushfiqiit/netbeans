@@ -20,6 +20,7 @@ package org.netbeans.modules.php.dbgp.packets;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.dbgp.DebugSession;
 import org.netbeans.modules.php.dbgp.SessionManager;
 import org.netbeans.modules.php.dbgp.models.VariablesModel.ContextNode;
@@ -55,7 +56,7 @@ public class ContextGetResponse extends DbgpResponse {
     }
 
     @Override
-    public void process(DebugSession session, DbgpCommand command) {
+    public void process(DebugSession session, @NullAllowed DbgpCommand command) {
         if (!(command instanceof ContextGetCommand)) {
             return;
         }

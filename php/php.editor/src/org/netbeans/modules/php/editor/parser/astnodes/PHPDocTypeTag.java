@@ -20,6 +20,8 @@
 package org.netbeans.modules.php.editor.parser.astnodes;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.editor.CodeUtils;
 import org.netbeans.modules.php.spi.annotation.AnnotationParsedLine;
 
@@ -32,7 +34,7 @@ import org.netbeans.modules.php.spi.annotation.AnnotationParsedLine;
 public class PHPDocTypeTag extends PHPDocTag {
 
     private final List<PHPDocTypeNode> types;
-    protected String documentation;
+    @NullAllowed protected String documentation;
 
     public PHPDocTypeTag(int start, int end, AnnotationParsedLine kind, String value, List<PHPDocTypeNode> types) {
         super(start, end, kind, value);
@@ -48,6 +50,7 @@ public class PHPDocTypeTag extends PHPDocTag {
         return types;
     }
 
+    @CheckForNull
     @Override
     public String getDocumentation() {
         if (documentation == null && !types.isEmpty()) {

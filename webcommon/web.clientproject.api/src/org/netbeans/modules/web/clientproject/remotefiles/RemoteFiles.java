@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.html.editor.api.index.HtmlIndex;
 import org.netbeans.modules.parsing.api.ParserManager;
@@ -46,9 +47,9 @@ public class RemoteFiles {
     
     private final Project project;
     private final ChangeSupport changeSupport = new ChangeSupport(this);
-    private List<URL> urls;
+    @NullAllowed private List<URL> urls;
     private HtmlIndex index;
-    private ChangeListener listener;
+    @NullAllowed private ChangeListener listener;
     
     public RemoteFiles(Project project) {
         this.project = project;

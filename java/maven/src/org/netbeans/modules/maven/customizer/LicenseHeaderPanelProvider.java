@@ -26,6 +26,8 @@ import java.util.logging.Logger;
 import javax.swing.JComponent;
 import org.codehaus.plexus.component.configurator.expression.ExpressionEvaluationException;
 import org.codehaus.plexus.component.configurator.expression.ExpressionEvaluator;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.maven.TemplateAttrProvider;
 import org.netbeans.modules.maven.api.Constants;
@@ -75,8 +77,8 @@ public class LicenseHeaderPanelProvider implements ProjectCustomizer.CompositeCa
         final AuxiliaryProperties props;
         private final Project project;
         private final ModelOperation<POMModel> operation;
-        private String licenseContent;
-        private String licensePath;
+        @NullAllowed private String licenseContent;
+        @NullAllowed private String licensePath;
 
         public Impl(final ModelHandle2 handle, Project prj, AuxiliaryProperties props) {
             this.handle = handle;
@@ -124,6 +126,7 @@ public class LicenseHeaderPanelProvider implements ProjectCustomizer.CompositeCa
             return props.get(Constants.HINT_LICENSE_PATH, true);
         }
 
+        @CheckForNull
         @Override
         public String getGlobalLicenseName() {
             String s =  props.get(Constants.HINT_LICENSE, true);
@@ -133,6 +136,7 @@ public class LicenseHeaderPanelProvider implements ProjectCustomizer.CompositeCa
             return s;
         }
 
+        @CheckForNull
         @Override
         public FileObject resolveProjectLocation(String path) {
             if ("".equals(path)) {
@@ -152,7 +156,7 @@ public class LicenseHeaderPanelProvider implements ProjectCustomizer.CompositeCa
         }
 
         @Override
-        public void setProjectLicenseLocation(String newLocation) {
+        public void setProjectLicenseLocation(@NullAllowed String newLocation) {
             licensePath = newLocation;
             handle.setRawAuxiliaryProperty(Constants.HINT_LICENSE_PATH, newLocation, true);
             if (newLocation != null) {
@@ -161,7 +165,7 @@ public class LicenseHeaderPanelProvider implements ProjectCustomizer.CompositeCa
         }
 
         @Override
-        public void setGlobalLicenseName(String newName) {
+        public void setGlobalLicenseName(@NullAllowed String newName) {
             handle.setRawAuxiliaryProperty(Constants.HINT_LICENSE, newName, true);
         }
 
@@ -171,7 +175,7 @@ public class LicenseHeaderPanelProvider implements ProjectCustomizer.CompositeCa
         }
 
         @Override
-        public void setProjectLicenseContent(String text) {
+        public void setProjectLicenseContent(@NullAllowed String text) {
             //TODO a fake model operation that is only meant to provide us with way to save
             // the license file at the end of the customizer.
             if (text == null) {

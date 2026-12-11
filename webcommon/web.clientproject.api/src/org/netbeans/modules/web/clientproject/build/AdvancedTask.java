@@ -19,14 +19,15 @@
 package org.netbeans.modules.web.clientproject.build;
 
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.clientproject.api.util.StringUtilities;
 
 public final class AdvancedTask {
 
-    private volatile String name;
-    private volatile String options;
-    private volatile String tasks;
-    private volatile String parameters;
+    @NullAllowed private volatile String name;
+    @NullAllowed private volatile String options;
+    @NullAllowed private volatile String tasks;
+    @NullAllowed private volatile String parameters;
     private volatile boolean shared = true;
 
 

@@ -21,6 +21,8 @@ package org.netbeans.modules.jshell.model;
 import java.util.Collections;
 import java.util.EventObject;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Mutation event from console model. Informs that a section in console has been
@@ -29,9 +31,9 @@ import java.util.List;
  * @author sdedic
  */
 public final class ConsoleEvent extends EventObject {
-    private final ConsoleSection theSection;
-    private final List<ConsoleSection> affectedSections;
-    private volatile Boolean input;
+    @NullAllowed private final ConsoleSection theSection;
+    @NullAllowed private final List<ConsoleSection> affectedSections;
+    @NullAllowed private volatile Boolean input;
     private boolean start;
     
     public ConsoleEvent(ConsoleModel source, ConsoleSection section, boolean startStop) {
@@ -51,6 +53,7 @@ public final class ConsoleEvent extends EventObject {
         this.theSection = sections.isEmpty() ? null : sections.get(0);
     }
     
+    @CheckForNull
     public ConsoleSection getSection() {
         return theSection;
     }

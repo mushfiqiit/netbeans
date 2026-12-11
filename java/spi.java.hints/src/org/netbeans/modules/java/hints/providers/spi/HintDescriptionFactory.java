@@ -23,6 +23,7 @@ import java.util.Arrays;
 import java.util.EnumSet;
 import java.util.Set;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.hints.providers.spi.HintDescription.AdditionalQueryConstraints;
 import org.netbeans.modules.java.hints.providers.spi.HintDescription.Worker;
 import org.netbeans.modules.java.hints.providers.spi.HintMetadata.Options;
@@ -33,12 +34,12 @@ import org.netbeans.modules.java.hints.providers.spi.HintMetadata.Options;
  */
 public class HintDescriptionFactory {
 
-    private       HintMetadata metadata;
+    @NullAllowed private       HintMetadata metadata;
     private       Trigger trigger;
     private       Worker worker;
-    private       AdditionalQueryConstraints additionalConstraints;
+    @NullAllowed private       AdditionalQueryConstraints additionalConstraints;
     private       String hintText;
-    private       Set<Options> options;
+    @NullAllowed private       Set<Options> options;
 
     private HintDescriptionFactory() {
     }
@@ -57,7 +58,7 @@ public class HintDescriptionFactory {
         return this;
     }
     
-    public HintDescriptionFactory setTriggerOptions(String[] triggerOpts) {
+    public HintDescriptionFactory setTriggerOptions(@NullAllowed String[] triggerOpts) {
         this.trigger.setOptions(triggerOpts);
         return this;
     }

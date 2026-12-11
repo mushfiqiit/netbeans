@@ -20,6 +20,7 @@
 package org.netbeans.modules.java.hints.declarative.test;
 
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.hints.declarative.DeclarativeHintRegistry;
 import java.util.Map.Entry;
 import java.io.ByteArrayInputStream;
@@ -99,6 +100,7 @@ public class TestPerformer {
         return sp;
     }
 
+    @CheckForNull
     private static Map<TestCase, Collection<String>> performTestImpl(FileObject ruleFile, FileObject test, TestCase[] tests, final AtomicBoolean cancel) throws Exception {
         final List<HintDescription> hints = new LinkedList<>();
 
@@ -182,7 +184,7 @@ public class TestPerformer {
         return f;
     }
 
-    private static void setData(FileObject from, FileObject sourceRoot, SourceVersion sourceLevel) {
+    private static void setData(@NullAllowed FileObject from, FileObject sourceRoot, SourceVersion sourceLevel) {
         for (ClassPathProvider cpp : Lookup.getDefault().lookupAll(ClassPathProvider.class)) {
             if (cpp instanceof TestClassPathProvider) {
                 ((TestClassPathProvider) cpp).setData(from, sourceRoot, sourceLevel);
@@ -214,10 +216,11 @@ public class TestPerformer {
     })
     public static final class TestClassPathProvider implements ClassPathProvider, SourceLevelQueryImplementation2 {
 
-        private FileObject from;
+        @NullAllowed private FileObject from;
         private FileObject sourceRoot;
-        private String sourceLevel;
+        @NullAllowed private String sourceLevel;
 
+        @CheckForNull
         @Override
         public synchronized ClassPath findClassPath(FileObject file, String type) {
             if (from == null) {
@@ -231,12 +234,13 @@ public class TestPerformer {
             return null;
         }
 
-        synchronized void setData(FileObject from, FileObject sourceRoot, SourceVersion sourceLevel) {
+        synchronized void setData(@NullAllowed FileObject from, FileObject sourceRoot, SourceVersion sourceLevel) {
             this.from = from;
             this.sourceRoot = sourceRoot;
             this.sourceLevel = sourceLevel != null ? sourceLevel.name().substring("RELEASE_".length()) : null;
         }
 
+        @CheckForNull
         @Override
         public Result getSourceLevel(FileObject file) {
             if (from == null) {
@@ -252,12 +256,13 @@ public class TestPerformer {
 
         private static final class TestClassPathResult implements Result {
 
-            private final String sourceLevel;
+            @NullAllowed private final String sourceLevel;
 
-            private TestClassPathResult(String sourceLevel) {
+            private TestClassPathResult(@NullAllowed String sourceLevel) {
                 this.sourceLevel = sourceLevel;
             }
 
+            @CheckForNull
             @Override
             public String getSourceLevel() {
                 return sourceLevel;

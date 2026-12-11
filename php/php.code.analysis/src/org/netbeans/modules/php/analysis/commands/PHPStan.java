@@ -91,7 +91,7 @@ public final class PHPStan {
         return getCustom(AnalysisOptions.getInstance().getPHPStanPath());
     }
 
-    public static PHPStan getCustom(String phpStanPath) throws InvalidPhpExecutableException {
+    public static PHPStan getCustom(@NullAllowed String phpStanPath) throws InvalidPhpExecutableException {
         String error = validate(phpStanPath);
         if (error != null) {
             throw new InvalidPhpExecutableException(error);
@@ -99,8 +99,9 @@ public final class PHPStan {
         return new PHPStan(phpStanPath);
     }
 
+    @CheckForNull
     @NbBundle.Messages("PHPStan.script.label=PHPStan")
-    public static String validate(String phpStanPath) {
+    public static String validate(@NullAllowed String phpStanPath) {
         return PhpExecutableValidator.validateCommand(phpStanPath, Bundle.PHPStan_script_label());
     }
 

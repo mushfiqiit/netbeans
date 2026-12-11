@@ -25,13 +25,15 @@ import java.util.Map;
 import java.util.HashMap;
 import java.text.AttributedString;
 import javax.swing.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
  * @author Samaresh (Samaresh.Panda@Sun.Com)
  */
 public class XMLCompletionResultItemPaintComponent extends JPanel {
-    private Icon icon;
+    @NullAllowed private Icon icon;
     
     /**
      * Creates a new instance of XMLCompletionResultItemPaintComponent
@@ -63,11 +65,12 @@ public class XMLCompletionResultItemPaintComponent extends JPanel {
         return isDeprecated;
     }
 
+    @CheckForNull
     protected Icon getIcon() {
         return icon;
     }
     
-    public void setIcon(Icon icon) {
+    public void setIcon(@NullAllowed Icon icon) {
         this.icon = icon;
     }
     
@@ -79,13 +82,13 @@ public class XMLCompletionResultItemPaintComponent extends JPanel {
         draw(g);
     }
 
-    protected void draw(Graphics g){
+    protected void draw(@NullAllowed Graphics g){
     }
 
     /** Draw the icon if it is valid for the given type.
      * Here the initial drawing assignments are also done.
      */
-    protected void drawIcon(Graphics g, Icon icon) {
+    protected void drawIcon(@NullAllowed Graphics g, @NullAllowed Icon icon) {
         Insets i = getInsets();
         if (i != null) {
             drawX = i.left;
@@ -127,7 +130,7 @@ public class XMLCompletionResultItemPaintComponent extends JPanel {
     /** Draw string with given color which is first possibly modified
      * by calling getColor() method to care about selection etc.
      */
-    protected void drawString(Graphics g, String s, Color c) {
+    protected void drawString(@NullAllowed Graphics g, @NullAllowed String s, Color c) {
         if (g != null) {
             g.setColor(getColor(s, c));
         }
@@ -146,11 +149,11 @@ public class XMLCompletionResultItemPaintComponent extends JPanel {
 
     }
     
-    protected void drawStringToGraphics(Graphics g, String s) {
+    protected void drawStringToGraphics(@NullAllowed Graphics g, @NullAllowed String s) {
         drawStringToGraphics(g, s, null, false);
     }
 
-    protected void drawStringToGraphics(Graphics g, String s, Font font, boolean strike) {
+    protected void drawStringToGraphics(@NullAllowed Graphics g, @NullAllowed String s, @NullAllowed Font font, boolean strike) {
         if (g != null) {
             if (!strike){
                 g.drawString(s, drawX, drawY);
@@ -165,13 +168,13 @@ public class XMLCompletionResultItemPaintComponent extends JPanel {
         drawX += getWidth(s, font);
     }
 
-    protected int getWidth(String s, Font font) {
+    protected int getWidth(@NullAllowed String s, @NullAllowed Font font) {
         if (font != null)
             return getFontMetrics(getDrawFont()).stringWidth(s)*2;
         return (s == null)?fontMetrics.stringWidth(""):fontMetrics.stringWidth(s)*2;
     }
 
-    protected Color getColor(String s, Color defaultColor) {
+    protected Color getColor(@NullAllowed String s, Color defaultColor) {
         return isSelected ? getForeground()
         : defaultColor;
     }
@@ -197,6 +200,7 @@ public class XMLCompletionResultItemPaintComponent extends JPanel {
         drawFont = font;
     }
 
+    @CheckForNull
     protected Font getDrawFont(){
         return drawFont;
     }
@@ -219,7 +223,7 @@ public class XMLCompletionResultItemPaintComponent extends JPanel {
             this.c = c;
         }
         
-        protected void draw(Graphics g){
+        protected void draw(@NullAllowed Graphics g){
             drawIcon(g, getIcon());
             drawString(g, str, c);
         }
@@ -229,16 +233,16 @@ public class XMLCompletionResultItemPaintComponent extends JPanel {
     protected int drawX;
     protected int drawY;
     protected int drawHeight;
-    private Font drawFont;
+    @NullAllowed private Font drawFont;
     private int iconTextGap = 5;
     private int fontHeight;
     private int ascent;
-    private Map widths;
+    @NullAllowed private Map widths;
     private FontMetrics fontMetrics;
     private boolean isSelected;
     private boolean isDeprecated;
     private static final String THROWS = " throws "; // NOI18N
-    private static String str; //completion item text
+    @NullAllowed private static String str; //completion item text
     private static final String[] frequentWords = new String[] {
         "", " ", "[]", "(", ")", ", ", "String", THROWS // NOI18N
     };

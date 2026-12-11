@@ -29,6 +29,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import javax.swing.SwingUtilities;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.java.platform.JavaPlatformManager;
 import org.netbeans.api.java.platform.PlatformsCustomizer;
@@ -56,7 +57,7 @@ public class JavaPlatformProblemProvider implements ProjectProblemsProvider {
     private final Project project;
     private final PropertyChangeListener pchListener;
     private final PropertyChangeListener pchJavaPlatformListener;
-    private JavaPlatformManager platformManager;
+    @NullAllowed private JavaPlatformManager platformManager;
 
     public JavaPlatformProblemProvider(Project project) {
         support = new ProjectProblemsProviderSupport(this);

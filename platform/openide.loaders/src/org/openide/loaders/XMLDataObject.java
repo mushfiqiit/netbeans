@@ -30,6 +30,8 @@ import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.FactoryConfigurationError;
 import javax.xml.parsers.ParserConfigurationException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.openide.loaders.RuntimeCatalog;
 import org.openide.cookies.*;
 import org.openide.filesystems.*;
@@ -103,6 +105,7 @@ public class XMLDataObject extends MultiDataObject {
     /**
      * Chain of resolvers contaning all EntityResolvers registred by a user.
      */
+    @NullAllowed
     @Deprecated
     private static XMLEntityResolverChain chainingEntityResolver;
     
@@ -121,7 +124,7 @@ public class XMLDataObject extends MultiDataObject {
     
     
     /** the XML document we delegate to */
-    private DelDoc doc;
+    @NullAllowed private DelDoc doc;
     
 
     /** the result of parsing */
@@ -131,6 +134,7 @@ public class XMLDataObject extends MultiDataObject {
     /** @deprecated EditorCookie provided by subclass support 
      * need to prevail build in cookies.
      */
+    @NullAllowed
     @Deprecated
     private EditorCookie editor = null;
 
@@ -138,7 +142,7 @@ public class XMLDataObject extends MultiDataObject {
      * Task body triggered by file change (primaryFile() or xmlinfo) parsing document
      * for extension (info) assigment information (xmlinfo or public id)
      */
-    private XMLDataObjectInfoParser infoParser;
+    @NullAllowed private XMLDataObjectInfoParser infoParser;
 
     /* For logging and debugging. */
     static final Logger ERR = Logger.getLogger(XMLDataObject.class.getName());
@@ -187,6 +191,7 @@ public class XMLDataObject extends MultiDataObject {
         // It completely prevails over this factory :-)
 
         CookieSet.Factory factory = new CookieSet.Factory() {
+            @CheckForNull
             public <T extends Node.Cookie> T createCookie(Class<T> klass) {
                 if (klass.isAssignableFrom(EditorCookie.class)
                    || klass.isAssignableFrom(OpenCookie.class)
@@ -506,6 +511,7 @@ public class XMLDataObject extends MultiDataObject {
     /** @deprecated not used anymore
      * @return null
      */
+    @CheckForNull
     @Deprecated
     public final Info getInfo () {
         return null;
@@ -615,6 +621,7 @@ public class XMLDataObject extends MultiDataObject {
      * SAX 2.0 you can wrap returned XMLReader into XMLReaderAdapter
      * that implements Parser.
      */
+    @CheckForNull
     @Deprecated
     public static Parser createParser () {
         return createParser (false);
@@ -631,6 +638,7 @@ public class XMLDataObject extends MultiDataObject {
      * setting ns to false.
      * For more details see {@link #createParser() createParser}
      */
+    @CheckForNull
     @Deprecated
     public static Parser createParser (boolean validate) {
         try {
@@ -661,6 +669,7 @@ public class XMLDataObject extends MultiDataObject {
      * Document doc = builder.parse(in);
      * }</pre>
      */
+    @CheckForNull
     @Deprecated
     public static Document createDocument() {
         
@@ -825,6 +834,7 @@ public class XMLDataObject extends MultiDataObject {
      * @param resolver non null resolver to be removed
      * @return removed resolver instance or null if not present
      */    
+    @CheckForNull
     @Deprecated
     public static EntityResolver removeEntityResolver(EntityResolver resolver) {
         return getChainingEntityResolver().removeEntityResolver(resolver);
@@ -878,8 +888,9 @@ public class XMLDataObject extends MultiDataObject {
      *
      * @deprecated Register via lookup
     */
+    @CheckForNull
     @Deprecated
-    public static Info getRegisteredInfo(String publicId) {  //!!! to be replaced by lookup
+    public static Info getRegisteredInfo(@NullAllowed String publicId) {  //!!! to be replaced by lookup
         synchronized (infos) {
             Info ret = infos.get(publicId);
             return ret == null ? null : (Info)ret.clone ();
@@ -992,6 +1003,7 @@ public class XMLDataObject extends MultiDataObject {
         * @return the primary file for the file or null if the file is not
         *   recognized by this loader
         */
+        @CheckForNull
         protected FileObject findPrimaryFile (FileObject fo) {
             String mime = fo.getMIMEType ();
             if (mime.endsWith("/xml") || mime.endsWith("+xml")) { // NOI18N
@@ -1062,7 +1074,7 @@ public class XMLDataObject extends MultiDataObject {
     @Deprecated
     public static final class Info implements Cloneable {
         List<Class<?>> processors;
-        String iconBase;
+        @NullAllowed String iconBase;
 
         /** Create info */
         public Info () {
@@ -1130,6 +1142,7 @@ public class XMLDataObject extends MultiDataObject {
         }
 
         /** @return icon base */
+        @CheckForNull
         public String getIconBase () {
             return iconBase;
         }
@@ -1185,7 +1198,7 @@ public class XMLDataObject extends MultiDataObject {
          */
         private static final class InfoPair extends AbstractLookup.Pair {
             /** the class to use or null if object has already been created */
-            private Class<?> clazz;
+            @NullAllowed private Class<?> clazz;
             /** XMLDataObject associated or object created */
             private Object obj;
             
@@ -1410,7 +1423,7 @@ public class XMLDataObject extends MultiDataObject {
      */
     private static final class DelDoc implements InvocationHandler {
         private final XMLDataObject obj;
-        private Reference<Document> xmlDocument;
+        @NullAllowed private Reference<Document> xmlDocument;
         private final Document proxyDocument;
         
         DelDoc(XMLDataObject obj) {
@@ -1428,6 +1441,7 @@ public class XMLDataObject extends MultiDataObject {
         * @param force really create the document if it does not exists yet?
         * @return the parsed document or null if not forced
         */
+        @CheckForNull
         private final Document getDocumentImpl (boolean force) {
             synchronized (this) {
                 Document doc = xmlDocument == null ? null : xmlDocument.get ();
@@ -1472,6 +1486,7 @@ public class XMLDataObject extends MultiDataObject {
             return proxyDocument;
         }
         
+        @CheckForNull
         public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
             if (method.getName().equals("getDoctype") && args == null) { // NOI18N
                 return (DocumentType)proxyDocument;

@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.util.concurrent.Callable;
 import javax.script.ScriptEngine;
 import javax.script.ScriptEngineManager;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.scripting.Scripting;
 import org.openide.cookies.CloseCookie;
 import org.openide.cookies.EditCookie;
@@ -55,7 +56,7 @@ PrintCookie, CloseCookie, SaveAsCapable, LineCookie {
     private final SaveCookie saveCookie = new SaveCookieImpl();
     
     private final CookieSet set;
-    private final Callable<Pane> factory;
+    @NullAllowed private final Callable<Pane> factory;
     
     /** Constructor. 
      * @param obj data object to work on
@@ -65,7 +66,7 @@ PrintCookie, CloseCookie, SaveAsCapable, LineCookie {
         this(obj, entry, set, null);
     }
 
-    public SimpleES(DataObject obj, Entry entry, CookieSet set, Callable<Pane> paneFactory) {
+    public SimpleES(DataObject obj, Entry entry, CookieSet set, @NullAllowed Callable<Pane> paneFactory) {
         super(obj, obj.getLookup(), new Environment(obj, entry));
         this.set = set;
         this.factory = paneFactory;

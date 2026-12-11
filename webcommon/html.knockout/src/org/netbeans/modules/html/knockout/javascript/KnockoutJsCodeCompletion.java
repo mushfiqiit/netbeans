@@ -26,6 +26,7 @@ import java.util.Collections;
 import java.util.List;
 import javax.swing.text.AbstractDocument;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenHierarchy;
 import org.netbeans.api.lexer.TokenSequence;
@@ -104,6 +105,7 @@ public class KnockoutJsCodeCompletion implements CompletionProvider {
         }
     }
 
+    @CheckForNull
     @Override
     public String getHelpDocumentation(ParserResult info, ElementHandle element) {
         return null;
@@ -172,6 +174,7 @@ public class KnockoutJsCodeCompletion implements CompletionProvider {
         return result;
     }
 
+    @CheckForNull
     private String findComponentName(Document document, int offset) {
         TokenHierarchy th = TokenHierarchy.get(document);
         TokenSequence<JsTokenId> jsTs = LexerUtils.getTokenSequence(th, offset, JsTokenId.javascriptLanguage(), false);

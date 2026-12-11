@@ -70,7 +70,7 @@ public class SimpleTargetChooserPanelGUI extends javax.swing.JPanel implements A
 
     @SuppressWarnings("LeakingThisInConstructor")
     @Messages("LBL_SimpleTargetChooserPanel_Name=Name and Location")
-    public SimpleTargetChooserPanelGUI( @NullAllowed Project project, @NonNull SourceGroup[] folders, Component bottomPanel, boolean isFolder, boolean freeFileExtension) {
+    public SimpleTargetChooserPanelGUI( @NullAllowed Project project, @NonNull SourceGroup[] folders, @NullAllowed Component bottomPanel, boolean isFolder, boolean freeFileExtension) {
         this.project = project;
         this.folders = folders.clone();
         this.isFolder = isFolder;
@@ -121,7 +121,7 @@ public class SimpleTargetChooserPanelGUI extends javax.swing.JPanel implements A
         "# sample folder name", "LBL_folder_name=folder",
         "LBL_TargetChooser_NoProject=None"
     })
-    final void initValues(FileObject template, @NullAllowed FileObject preselectedFolder, String documentName, boolean includesTemplatesWithProject) {
+    final void initValues(@NullAllowed FileObject template, @NullAllowed FileObject preselectedFolder, @NullAllowed String documentName, boolean includesTemplatesWithProject) {
         //TODO the number of possible code paths is overwhelming here. needs rewrite to cater for all in a sane way..
         if (project != null) {
             projectTextField.setText(ProjectUtils.getInformation(project).getDisplayName());
@@ -418,7 +418,7 @@ public class SimpleTargetChooserPanelGUI extends javax.swing.JPanel implements A
     // End of variables declaration//GEN-END:variables
 
     @CheckForNull
-    private SourceGroup getPreselectedGroup( SourceGroup[] groups, FileObject folder ) {        
+    private SourceGroup getPreselectedGroup( SourceGroup[] groups, @NullAllowed FileObject folder ) {        
         for( int i = 0; folder != null && i < groups.length; i++ ) {
             if( FileUtil.isParentOf( groups[i].getRootFolder(), folder )
                 || groups[i].getRootFolder().equals(folder)) {
@@ -431,7 +431,7 @@ public class SimpleTargetChooserPanelGUI extends javax.swing.JPanel implements A
         return null;
     }
     
-    private String getRelativeNativeName( FileObject root, FileObject folder ) {
+    private String getRelativeNativeName( FileObject root, @NullAllowed FileObject folder ) {
         assert root != null;
         String path;
         

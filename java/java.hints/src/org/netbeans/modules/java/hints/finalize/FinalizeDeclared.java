@@ -22,6 +22,7 @@ package org.netbeans.modules.java.hints.finalize;
 import com.sun.source.tree.MethodTree;
 import com.sun.source.tree.Tree;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.editor.hints.ErrorDescription;
 import org.netbeans.spi.java.hints.ErrorDescriptionFactory;
 import org.netbeans.spi.java.hints.Hint;
@@ -37,6 +38,7 @@ import org.openide.util.NbBundle;
 @Hint(displayName = "#DN_org.netbeans.modules.java.hints.finalize.FinalizeDeclared", description = "#DESC_org.netbeans.modules.java.hints.finalize.FinalizeDeclared", category="finalization",suppressWarnings={"FinalizeDeclaration"}, options=Options.QUERY) //NOI18N
 public class FinalizeDeclared {
 
+    @CheckForNull
     @TriggerTreeKind(Tree.Kind.METHOD)
     public static ErrorDescription hint(final HintContext ctx) {
         assert ctx != null;

@@ -284,7 +284,8 @@ public final class Codecept {
                 .run(getDescriptor(false));
     }
 
-    public FileObject generateTest(PhpModule phpModule, FileObject fo, GenerateCommand command, String suite, String fqName) throws ExecutionException {
+    @CheckForNull
+    public FileObject generateTest(PhpModule phpModule, FileObject fo, GenerateCommand command, String suite, @NullAllowed String fqName) throws ExecutionException {
         String testPath = fullyQualifiedNameToPath(fqName);
         if (testPath.startsWith("/")) { // NOI18N
             testPath = testPath.substring(1);
@@ -479,6 +480,7 @@ public final class Codecept {
         return validateResult(result);
     }
 
+    @CheckForNull
     private static String validateResult(ValidationResult result) {
         if (result.isFaultless()) {
             return null;
@@ -634,7 +636,7 @@ public final class Codecept {
         return testedFileName + Codecept.TEST_FILE_SUFFIX;
     }
 
-    public static String makeTestClass(String testedClass) {
+    public static String makeTestClass(@NullAllowed String testedClass) {
         return testedClass + Codecept.TEST_CLASS_SUFFIX;
     }
 
@@ -642,7 +644,7 @@ public final class Codecept {
         return testedFileName + Codecept.CEPT_FILE_SUFFIX;
     }
 
-    public static String makeCeptClass(String testedClass) {
+    public static String makeCeptClass(@NullAllowed String testedClass) {
         return testedClass + Codecept.CEPT_CLASS_SUFFIX;
     }
 
@@ -650,7 +652,7 @@ public final class Codecept {
         return testedFileName + Codecept.CEST_FILE_SUFFIX;
     }
 
-    public static String makeCestClass(String testedClass) {
+    public static String makeCestClass(@NullAllowed String testedClass) {
         return testedClass + Codecept.CEST_CLASS_SUFFIX;
     }
 

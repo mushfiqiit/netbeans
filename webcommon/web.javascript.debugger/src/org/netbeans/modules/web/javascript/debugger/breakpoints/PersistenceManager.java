@@ -23,6 +23,7 @@ import java.beans.PropertyChangeEvent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.DebuggerManagerAdapter;
@@ -49,7 +50,7 @@ public class PersistenceManager extends  DebuggerManagerAdapter implements Runna
     
     private static final RequestProcessor RP = new RequestProcessor(PersistenceManager.class.getName());
     
-    private RequestProcessor.Task saveTask;
+    @NullAllowed private RequestProcessor.Task saveTask;
 
     @Override
     public Breakpoint[] initBreakpoints() {

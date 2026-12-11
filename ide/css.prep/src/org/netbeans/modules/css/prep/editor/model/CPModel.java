@@ -26,6 +26,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Stack;
 import java.util.concurrent.atomic.AtomicReference;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.css.lib.api.CssParserResult;
 import org.netbeans.modules.css.lib.api.Node;
@@ -50,7 +52,7 @@ import org.openide.filesystems.FileObject;
  */
 public class CPModel {
 
-    public static String topLevelSnapshotMimetype; //set by unit tests
+    @NullAllowed public static String topLevelSnapshotMimetype; //set by unit tests
     private static final Collection<String> SASS_DIRECTIVES = Arrays.asList(new String[]{
         "@content",
         "@debug",
@@ -194,6 +196,7 @@ public class CPModel {
      * @param offset
      * @return found variable or null
      */
+    @CheckForNull
     public CPElement getVariableAtOffset(int offset) {
         for (CPElement var : getVariables()) {
             OffsetRange context = var.getRange();

@@ -21,6 +21,7 @@ package org.netbeans.modules.php.twig.editor.ui.options;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.UiUtils;
 import org.netbeans.spi.options.OptionsPanelController;
 import org.openide.util.HelpCtx;
@@ -36,7 +37,7 @@ public final class TwigOptionsPanelController extends OptionsPanelController {
     static final String ID = "Twig"; // NOI18N
     static final String OPTIONS_PATH = UiUtils.FRAMEWORKS_AND_TOOLS_SUB_PATH + "/" + ID; // NOI18N
 
-    private TwigPanel panel;
+    @NullAllowed private TwigPanel panel;
     private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
     private volatile boolean changed;
 

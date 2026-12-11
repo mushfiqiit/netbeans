@@ -43,7 +43,7 @@ public class ProjectChooserFactoryImpl implements ProjectChooserFactory {
     }
 
     public @Override WizardDescriptor.Panel<WizardDescriptor> createSimpleTargetChooser(@NullAllowed Project project, @NonNull SourceGroup[] folders,
-            WizardDescriptor.Panel<WizardDescriptor> bottomPanel, boolean freeFileExtension) {
+            @NullAllowed WizardDescriptor.Panel<WizardDescriptor> bottomPanel, boolean freeFileExtension) {
         return new SimpleTargetChooserPanel(project, folders, bottomPanel, false, freeFileExtension);
     }
 

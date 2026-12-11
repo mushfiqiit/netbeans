@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.css.model.impl;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.lib.api.Node;
 import org.netbeans.modules.css.model.api.CharSet;
 import org.netbeans.modules.css.model.api.CharSetValue;
@@ -29,7 +31,7 @@ import org.netbeans.modules.css.model.api.Model;
  */
 public class CharSetI extends ModelElement implements CharSet {
 
-    private CharSetValue charSetValue;
+    @NullAllowed private CharSetValue charSetValue;
     
     private final ModelElementListener elementListener = new ModelElementListener.Adapter() {
 
@@ -50,6 +52,7 @@ public class CharSetI extends ModelElement implements CharSet {
     }
     
     
+    @CheckForNull
     @Override
     public CharSetValue getCharSetValue() {
         return charSetValue;

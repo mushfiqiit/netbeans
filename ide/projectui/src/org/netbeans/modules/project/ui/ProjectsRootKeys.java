@@ -35,7 +35,9 @@ import java.util.SortedSet;
 import java.util.TreeSet;
 import java.util.WeakHashMap;
 import java.util.logging.Level;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.api.project.SourceGroup;
@@ -180,7 +182,7 @@ abstract class ProjectsRootKeys {
         );
     }
 
-    private static Collection<PrjInfo> depthFirstCollect(Map<PrjInfo, ? extends Iterable<PrjInfo>> parentship, PrjInfo root, List<PrjInfo> collectTo) {
+    private static Collection<PrjInfo> depthFirstCollect(Map<PrjInfo, ? extends Iterable<PrjInfo>> parentship, @NullAllowed PrjInfo root, List<PrjInfo> collectTo) {
         Iterable<PrjInfo> it = parentship.get(root);
         if (it != null) {
             for (PrjInfo info : it) {
@@ -201,7 +203,7 @@ abstract class ProjectsRootKeys {
         private Project project;
         private Union2<LogicalViewProvider, org.openide.util.Pair<Sources, SourceGroup[]>> data;
         private final int[] depth;
-        private String displayName;
+        @NullAllowed private String displayName;
 
         private PrjInfo(Project project,int type, int[] depth) {
             this.project = project;
@@ -247,6 +249,7 @@ abstract class ProjectsRootKeys {
             return data.second().second();
         }
 
+        @CheckForNull
         LogicalViewProvider getLocalViewProvider() {
             return data.hasFirst() ? data.first() : null;
         }

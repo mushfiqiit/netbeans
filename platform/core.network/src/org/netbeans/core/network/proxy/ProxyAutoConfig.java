@@ -25,6 +25,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.core.NbLifecycleManager;
 import org.netbeans.core.network.proxy.pac.PacParsingException;
 import org.netbeans.core.network.proxy.pac.PacScriptEvaluator;
@@ -66,7 +67,7 @@ public class ProxyAutoConfig {
         return file2pac.get(pacFile);
     }
     private static final Logger LOGGER = Logger.getLogger(ProxyAutoConfig.class.getName());
-    private PacScriptEvaluator evaluator;
+    @NullAllowed private PacScriptEvaluator evaluator;
     private final Task initTask;
     private final URI pacURI;
 

@@ -34,6 +34,7 @@ import java.util.stream.Collectors;
 import javax.swing.ImageIcon;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
@@ -80,6 +81,7 @@ public final class DockerfileCompletion implements CodeCompletionHandler2 {
         }
     }
 
+    @CheckForNull
     @Override
     public String document(ParserResult info, ElementHandle element) {
         return Optional.ofNullable(documentElement(info, element, ()->false))
@@ -87,6 +89,7 @@ public final class DockerfileCompletion implements CodeCompletionHandler2 {
                 .orElse(null);
     }
 
+    @CheckForNull
     @Override
     public ElementHandle resolveLink(String link, ElementHandle originalHandle) {
         if (originalHandle.getKind() == ElementKind.KEYWORD) {
@@ -113,6 +116,7 @@ public final class DockerfileCompletion implements CodeCompletionHandler2 {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Documentation documentElement(
             @NonNull final ParserResult info,
@@ -147,6 +151,7 @@ public final class DockerfileCompletion implements CodeCompletionHandler2 {
         }
     }
 
+    @CheckForNull
     @Override
     public String getPrefix(ParserResult info, int caretOffset, boolean upToOffset) {
         return null;
@@ -157,18 +162,20 @@ public final class DockerfileCompletion implements CodeCompletionHandler2 {
         return QueryType.COMPLETION;
     }
 
+    @CheckForNull
     @Override
-    public String resolveTemplateVariable(String variable, ParserResult info, int caretOffset, String name, Map parameters) {
+    public String resolveTemplateVariable(String variable, ParserResult info, int caretOffset, String name, @NullAllowed Map parameters) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Set<String> getApplicableTemplates(Document doc, int selectionBegin, int selectionEnd) {
         return null;
     }
 
     @Override
-    public ParameterInfo parameters(ParserResult info, int caretOffset, CompletionProposal proposal) {
+    public ParameterInfo parameters(ParserResult info, int caretOffset, @NullAllowed CompletionProposal proposal) {
         return ParameterInfo.NONE;
     }
 
@@ -299,6 +306,7 @@ public final class DockerfileCompletion implements CodeCompletionHandler2 {
             this.uri = uri;
         }
 
+        @CheckForNull
         @Override
         public FileObject getFileObject() {
             return null;
@@ -314,6 +322,7 @@ public final class DockerfileCompletion implements CodeCompletionHandler2 {
             return uri.toString();
         }
 
+        @CheckForNull
         @Override
         public String getIn() {
             return null;

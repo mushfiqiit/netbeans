@@ -21,6 +21,7 @@ package org.netbeans.modules.refactoring.php.ui.tree;
 
 import java.util.Map;
 import java.util.WeakHashMap;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.SourceGroup;
 import org.netbeans.modules.refactoring.api.RefactoringElement;
@@ -37,6 +38,7 @@ public class TreeElementFactoryImpl implements TreeElementFactoryImplementation 
 
     public Map<Object, TreeElement> map = new WeakHashMap<>();
 
+    @CheckForNull
     @Override
     public TreeElement getTreeElement(Object o) {
         TreeElement result;

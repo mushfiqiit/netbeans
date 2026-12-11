@@ -26,6 +26,7 @@ import javax.swing.Action;
 
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.CodeCompletionHandler;
 import org.netbeans.modules.csl.api.DataLoadersBridge;
 import org.netbeans.modules.csl.api.DeclarationFinder;
@@ -64,47 +65,47 @@ import org.openide.filesystems.FileObject;
  * @author <a href="mailto:tor.norbye@sun.com">Tor Norbye</a>
  */
 public final class Language {
-    private ColoringManager coloringManager;
-    private String iconBase;
+    @NullAllowed private ColoringManager coloringManager;
+    @NullAllowed private String iconBase;
     private String mime;
-    private Boolean useCustomEditorKit;
-    private Boolean useMultiview;
-    private List<Action> actions;
-    private GsfLanguage language;
-    private DefaultLanguageConfig languageConfig;
-    private CodeCompletionHandler completionProvider;
-    private InstantRenamer renamer;
-    private DeclarationFinder declarationFinder;
-    private Formatter formatter;
-    private KeystrokeHandler keystrokeHandler;
-    private EmbeddingIndexerFactory indexerFactory;
-    private StructureScanner structure;
-    private OverridingMethods overridingMethods;
-    private HintsProvider hintsProvider;
+    @NullAllowed private Boolean useCustomEditorKit;
+    @NullAllowed private Boolean useMultiview;
+    @NullAllowed private List<Action> actions;
+    @NullAllowed private GsfLanguage language;
+    @NullAllowed private DefaultLanguageConfig languageConfig;
+    @NullAllowed private CodeCompletionHandler completionProvider;
+    @NullAllowed private InstantRenamer renamer;
+    @NullAllowed private DeclarationFinder declarationFinder;
+    @NullAllowed private Formatter formatter;
+    @NullAllowed private KeystrokeHandler keystrokeHandler;
+    @NullAllowed private EmbeddingIndexerFactory indexerFactory;
+    @NullAllowed private StructureScanner structure;
+    @NullAllowed private OverridingMethods overridingMethods;
+    @NullAllowed private HintsProvider hintsProvider;
     private GsfHintsManager hintsManager;
-    private IndexSearcher indexSearcher;
+    @NullAllowed private IndexSearcher indexSearcher;
     //private PaletteController palette;
-    private OccurrencesFinder occurrences;
-    private SemanticAnalyzer semantic;
-    private FileObject parserFile;
-    private FileObject languageFile;
-    private FileObject completionProviderFile;
-    private FileObject renamerFile;
-    private FileObject declarationFinderFile;
-    private FileObject formatterFile;
-    private FileObject keystrokeHandlerFile;
-    private FileObject indexerFile;
-    private FileObject structureFile;
-    private FileObject overridingMethodsFile;
-    private FileObject hintsProviderFile;
+    @NullAllowed private OccurrencesFinder occurrences;
+    @NullAllowed private SemanticAnalyzer semantic;
+    @NullAllowed private FileObject parserFile;
+    @NullAllowed private FileObject languageFile;
+    @NullAllowed private FileObject completionProviderFile;
+    @NullAllowed private FileObject renamerFile;
+    @NullAllowed private FileObject declarationFinderFile;
+    @NullAllowed private FileObject formatterFile;
+    @NullAllowed private FileObject keystrokeHandlerFile;
+    @NullAllowed private FileObject indexerFile;
+    @NullAllowed private FileObject structureFile;
+    @NullAllowed private FileObject overridingMethodsFile;
+    @NullAllowed private FileObject hintsProviderFile;
     //private FileObject paletteFile;
-    private FileObject semanticFile;
-    private FileObject occurrencesFile;
-    private FileObject indexSearcherFile;
+    @NullAllowed private FileObject semanticFile;
+    @NullAllowed private FileObject occurrencesFile;
+    @NullAllowed private FileObject indexSearcherFile;
 
-    private Set<String> sourcePathIds;
-    private Set<String> libraryPathIds;
-    private Set<String> binaryLibraryPathIds;
+    @NullAllowed private Set<String> sourcePathIds;
+    @NullAllowed private Set<String> libraryPathIds;
+    @NullAllowed private Set<String> binaryLibraryPathIds;
 
     /** Creates a new instance of DefaultLanguage */
     public Language(String mime) {
@@ -185,6 +186,7 @@ public final class Language {
      * Example:  "com/foo/bar/javascript.gif"
      * @todo More documentation here, or revise API entirely
      */
+    @CheckForNull
     public String getIconBase() {
         return iconBase;
     }
@@ -280,6 +282,7 @@ public final class Language {
     }
     
     // XXX This is crying out for generics!
+    @CheckForNull
     private Object createInstance(FileObject file) {
         return DataLoadersBridge.getDefault().createInstance(file);
     }
@@ -702,6 +705,7 @@ public final class Language {
         this.indexSearcherFile = indexSearcherFile;
     }
 
+    @CheckForNull
     public Set<String> getSourcePathIds() {
         if (sourcePathIds == null) {
             getGsfLanguage();
@@ -712,6 +716,7 @@ public final class Language {
         return sourcePathIds;
     }
 
+    @CheckForNull
     public Set<String> getLibraryPathIds() {
         if (libraryPathIds == null) {
             getGsfLanguage();
@@ -722,6 +727,7 @@ public final class Language {
         return libraryPathIds;
     }
 
+    @CheckForNull
     public Set<String> getBinaryLibraryPathIds() {
         if (binaryLibraryPathIds == null) {
             getGsfLanguage();

@@ -31,6 +31,7 @@ import javax.lang.model.element.ExecutableElement;
 import javax.lang.model.element.Name;
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.element.VariableElement;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.java.hints.ConstraintVariableType;
 import org.netbeans.spi.java.hints.Hint;
 import org.netbeans.spi.java.hints.TriggerPattern;
@@ -47,6 +48,7 @@ import org.openide.util.NbBundle;
 @Hint(displayName = "#DN_org.netbeans.modules.java.hints.bugs.AnnotationsNotRuntime", description = "#DESC_org.netbeans.modules.java.hints.bugs.AnnotationsNotRuntime", category="bugs", suppressWarnings="ReflectionForUnavailableAnnotation", options=Options.QUERY)
 public class AnnotationsNotRuntime {
 
+    @CheckForNull
     @TriggerPattern(value="$el.isAnnotationPresent($annotation.class)",
                     constraints={
                         @ConstraintVariableType(variable="$el", type="java.lang.reflect.AnnotatedElement")
@@ -62,6 +64,7 @@ public class AnnotationsNotRuntime {
         return hint(ctx, "DN_AnnotationsNotRuntime_isAnnotation");
     }
 
+    @CheckForNull
     @TriggerPattern(value="$el.getAnnotation($annotation.class)",
                     constraints={
                         @ConstraintVariableType(variable="$el", type="java.lang.reflect.AnnotatedElement")
@@ -77,6 +80,7 @@ public class AnnotationsNotRuntime {
         return hint(ctx, "DN_AnnotationsNotRuntime_getAnnotation");
     }
 
+    @CheckForNull
     @TriggerPattern(value="$ann instanceof $annotation",
                     constraints={
                         @ConstraintVariableType(variable="$ann", type="java.lang.annotation.Annotation")
@@ -86,6 +90,7 @@ public class AnnotationsNotRuntime {
         return hint(ctx, "DN_AnnotationsNotRuntime_instanceof");
     }
 
+    @CheckForNull
     private static ErrorDescription hint(HintContext ctx, String bundleKey) {
         TreePath annotationPath = ctx.getVariables().get("$annotation");
         Element annotation = ctx.getInfo().getTrees().getElement(annotationPath);

@@ -21,6 +21,7 @@ package org.netbeans.modules.hudson.api;
 
 import java.util.Collection;
 import static org.netbeans.modules.hudson.constants.HudsonInstanceConstants.*;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.hudson.api.HudsonInstance.Persistence;
 import org.netbeans.modules.hudson.impl.HudsonInstanceImpl;
 import org.netbeans.modules.hudson.impl.HudsonInstanceProperties;
@@ -88,6 +89,7 @@ public class HudsonManager {
      *
      * @return A new or existing connector.
      */
+    @CheckForNull
     public static HudsonInstance addInstance(String name, String url, int sync,
             BuilderConnector builderConnector) {
         HudsonInstanceImpl hi = HudsonManagerImpl.getDefault().getInstance(url);
@@ -133,6 +135,7 @@ public class HudsonManager {
         return HudsonManagerImpl.getDefault().getInstance(url);
     }
 
+    @CheckForNull
     public static HudsonInstance getInstanceByName(String name) {
         return HudsonManagerImpl.getDefault().getInstanceByName(name);
     }

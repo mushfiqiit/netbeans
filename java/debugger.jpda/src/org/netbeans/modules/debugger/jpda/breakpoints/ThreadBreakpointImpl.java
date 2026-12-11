@@ -28,6 +28,7 @@ import com.sun.jdi.event.ThreadStartEvent;
 import com.sun.jdi.request.EventRequest;
 import com.sun.jdi.request.ThreadDeathRequest;
 import com.sun.jdi.request.ThreadStartRequest;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.Breakpoint;
 
 import org.netbeans.api.debugger.Session;
@@ -104,6 +105,7 @@ public class ThreadBreakpointImpl extends BreakpointImpl implements Executor {
         }
     }
     
+    @CheckForNull
     @Override
     protected EventRequest createEventRequest(EventRequest oldRequest) throws VMDisconnectedExceptionWrapper, InternalExceptionWrapper {
         if (oldRequest instanceof ThreadStartRequest) {

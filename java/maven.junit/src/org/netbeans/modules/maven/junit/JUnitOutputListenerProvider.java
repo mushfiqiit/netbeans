@@ -52,6 +52,7 @@ import org.jdom2.Document;
 import org.jdom2.Element;
 import org.jdom2.JDOMException;
 import org.jdom2.input.SAXBuilder;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ClasspathInfo;
@@ -93,12 +94,12 @@ public class JUnitOutputListenerProvider implements OutputProcessor {
     private static final String TESTTYPE_UNIT = "UNIT";  //NOI81N
     private static final String TESTTYPE_INTEGRATION = "INTEGRATION";  //NOI81N
 
-    private String testType;
-    private String reportNameSuffix;
+    @NullAllowed private String testType;
+    @NullAllowed private String reportNameSuffix;
     private final Pattern runningPattern;
     private final Pattern outDirPattern2;
     private final Pattern outDirPattern;
-    private String runningTestClass;
+    @NullAllowed private String runningTestClass;
     private final Set<String> usedNames;
     private final long startTimeStamp;
     
@@ -249,6 +250,7 @@ public class JUnitOutputListenerProvider implements OutputProcessor {
         return testSuiteStatsPattern.matcher(line).matches();
     }
     
+    @CheckForNull
     static String getTestSuiteFromStats(String line) {
         Matcher matcher = testSuiteStatsPattern.matcher(line);
         return matcher.matches() ? matcher.group(6) : null;
@@ -336,6 +338,7 @@ public class JUnitOutputListenerProvider implements OutputProcessor {
         }
     }
 
+    @CheckForNull
     private String getReportsDirectory(String groupId, String artifactId, String goal, OutputVisitor visitor, String fallbackExpression) {
         MavenProject currentProject = null;
         // get maven module from context if available
@@ -403,6 +406,7 @@ public class JUnitOutputListenerProvider implements OutputProcessor {
         return name;
     }
 
+    @CheckForNull
     private CoreManager getManagerProvider() {
         Collection<? extends Lookup.Item<CoreManager>> providers = Lookup.getDefault().lookupResult(CoreManager.class).allItems();
         for (Lookup.Item<CoreManager> provider : providers) {
@@ -706,7 +710,8 @@ public class JUnitOutputListenerProvider implements OutputProcessor {
         sequenceEnd(sequenceId, visitor);
     }
     
-    private File locateOutputDirAndWait(String candidateClass, boolean consume) {
+    @CheckForNull
+    private File locateOutputDirAndWait(@NullAllowed String candidateClass, boolean consume) {
         String suffix = reportNameSuffix == null ? "" : "-" + reportNameSuffix;
         File outputDir = null;
         // Test report might be in flight, so scan for it multiple times.
@@ -891,7 +896,8 @@ public class JUnitOutputListenerProvider implements OutputProcessor {
         }
     }
 
-    private File locateOutputDir(String runningTestClass, String suffix, boolean consume) {
+    @CheckForNull
+    private File locateOutputDir(@NullAllowed String runningTestClass, String suffix, boolean consume) {
         Set<File> outputDirs = runningTestClass2outputDirs.computeIfAbsent(runningTestClass, t -> new HashSet<>());
         LOG.log(Level.FINE, "trying output dirs for class {0}: {1}, sessions: {2}", new Object[] { runningTestClass, outputDirs, outputDir2sessions.keySet() });
         for (File outputDir : outputDir2sessions.keySet()) {

@@ -41,17 +41,17 @@ import org.netbeans.api.extexecution.base.input.InputProcessor;
  */
 public final class BaseExecutionDescriptor {
 
-    private final Charset charset;
+    @NullAllowed private final Charset charset;
 
-    private final Runnable preExecution;
+    @NullAllowed private final Runnable preExecution;
 
-    private final ParametrizedRunnable<Integer> postExecution;
+    @NullAllowed private final ParametrizedRunnable<Integer> postExecution;
 
-    private final InputProcessorFactory outProcessorFactory;
+    @NullAllowed private final InputProcessorFactory outProcessorFactory;
 
-    private final InputProcessorFactory errProcessorFactory;
+    @NullAllowed private final InputProcessorFactory errProcessorFactory;
 
-    private final ReaderFactory inReaderFactory;
+    @NullAllowed private final ReaderFactory inReaderFactory;
 
     /**
      * Creates the new descriptor. All properties are initialized to
@@ -61,11 +61,11 @@ public final class BaseExecutionDescriptor {
         this(null, null, null, null, null, null);
     }
 
-    private BaseExecutionDescriptor(Charset charset, Runnable preExecution,
-            ParametrizedRunnable<Integer> postExecution,
-            InputProcessorFactory outProcessorFactory,
-            InputProcessorFactory errProcessorFactory,
-            ReaderFactory inReaderFactory) {
+    private BaseExecutionDescriptor(@NullAllowed Charset charset, @NullAllowed Runnable preExecution,
+            @NullAllowed ParametrizedRunnable<Integer> postExecution,
+            @NullAllowed InputProcessorFactory outProcessorFactory,
+            @NullAllowed InputProcessorFactory errProcessorFactory,
+            @NullAllowed ReaderFactory inReaderFactory) {
 
         this.charset = charset;
         this.preExecution = preExecution;
@@ -100,6 +100,7 @@ public final class BaseExecutionDescriptor {
                 outProcessorFactory, errProcessorFactory, inReaderFactory);
     }
 
+    @CheckForNull
     Charset getCharset() {
         return charset;
     }
@@ -124,6 +125,7 @@ public final class BaseExecutionDescriptor {
                 outProcessorFactory, errProcessorFactory, inReaderFactory);
     }
 
+    @CheckForNull
     Runnable getPreExecution() {
         return preExecution;
     }
@@ -148,6 +150,7 @@ public final class BaseExecutionDescriptor {
                 outProcessorFactory, errProcessorFactory, inReaderFactory);
     }
 
+    @CheckForNull
     ParametrizedRunnable<Integer> getPostExecution() {
         return postExecution;
     }
@@ -174,6 +177,7 @@ public final class BaseExecutionDescriptor {
                 outProcessorFactory, errProcessorFactory, inReaderFactory);
     }
 
+    @CheckForNull
     InputProcessorFactory getOutProcessorFactory() {
         return outProcessorFactory;
     }
@@ -200,6 +204,7 @@ public final class BaseExecutionDescriptor {
                 outProcessorFactory, errProcessorFactory, inReaderFactory);
     }
 
+    @CheckForNull
     InputProcessorFactory getErrProcessorFactory() {
         return errProcessorFactory;
     }
@@ -226,6 +231,7 @@ public final class BaseExecutionDescriptor {
                 outProcessorFactory, errProcessorFactory, inReaderFactory);
     }
 
+    @CheckForNull
     ReaderFactory getInReaderFactory() {
         return inReaderFactory;
     }

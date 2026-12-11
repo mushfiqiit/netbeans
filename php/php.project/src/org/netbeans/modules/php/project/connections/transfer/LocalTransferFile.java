@@ -21,6 +21,7 @@ package org.netbeans.modules.php.project.connections.transfer;
 import java.io.File;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.FileUtils;
 import org.netbeans.modules.php.project.connections.RemoteClientImplementation;
 
@@ -35,11 +36,11 @@ public final class LocalTransferFile extends TransferFile {
     private final File file;
     private final boolean forceDirectory;
 
-    private volatile Boolean isFile = null;
-    private volatile Boolean isDirectory = null;
+    @NullAllowed private volatile Boolean isFile = null;
+    @NullAllowed private volatile Boolean isDirectory = null;
 
 
-    LocalTransferFile(RemoteClientImplementation remoteClient, File file, TransferFile parent, boolean forceDirectory) {
+    LocalTransferFile(RemoteClientImplementation remoteClient, File file, @NullAllowed TransferFile parent, boolean forceDirectory) {
         super(remoteClient, parent);
         this.file = file;
         this.forceDirectory = forceDirectory;

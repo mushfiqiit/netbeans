@@ -29,6 +29,7 @@ import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.api.util.FileUtils;
 import org.netbeans.modules.php.api.util.UiUtils;
@@ -91,6 +92,7 @@ public class GoToTest implements TestLocator {
         throw new UnsupportedOperationException("Go To Test is asynchronous");
     }
 
+    @CheckForNull
     private LocationResult findOpposite0(FileObject fo) {
         PhpProject project = PhpProjectUtils.getPhpProject(fo);
         if (project == null) {
@@ -137,14 +139,17 @@ public class GoToTest implements TestLocator {
         return FileType.NEITHER;
     }
 
+    @CheckForNull
     private LocationResult findSource(PhpProject project, FileObject testFo) {
         return findFile(project, testFo, false);
     }
 
+    @CheckForNull
     public static LocationResult findTest(PhpProject project, FileObject srcFo) {
         return findFile(project, srcFo, true);
     }
 
+    @CheckForNull
     private static LocationResult findFile(PhpProject project, FileObject file, boolean searchTest) {
         List<FileObject> sourceRoots = searchTest ? getTests(project) : getSources(project);
         if (sourceRoots.isEmpty()) {

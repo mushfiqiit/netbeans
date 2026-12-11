@@ -27,6 +27,7 @@ import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.nio.charset.StandardCharsets;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.refactoring.api.Problem;
 import org.openide.ErrorManager;
 import org.openide.filesystems.FileObject;
@@ -94,6 +95,7 @@ public class Utility {
         }
     }
     
+    @CheckForNull
     static String readFileIntoString(FileObject fileObject) {
         BufferedReader reader = null;
         String content = null;

@@ -30,6 +30,7 @@ import javax.script.Invocable;
 import javax.script.ScriptContext;
 import javax.script.ScriptEngine;
 import javax.script.ScriptEngineManager;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.scripting.Scripting;
 import org.netbeans.lib.profiler.heap.Instance;
 import org.netbeans.lib.profiler.heap.JavaClass;
@@ -109,6 +110,7 @@ public class OQLEngineImpl {
         executeQuery((OQLQueryImpl)parsedQuery, visitor);
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "ERROR_NO_SELECT_CLAUSE=query syntax error: no 'select' clause",
         "ERROR_EMPTY_SELECT=query syntax error: 'select' expression can not be empty",
@@ -349,10 +351,12 @@ public class OQLEngineImpl {
         return ((Invocable)engine).invokeFunction(func, args);
     }
 
+    @CheckForNull
     public Object unwrapJavaObject(Object object) {
         return unwrapJavaObject(object, false);
     }
 
+    @CheckForNull
     public Object unwrapJavaObject(Object object, boolean tryAssociativeArray) {
         if (object == null) return null;
         String className = object.getClass().getName();

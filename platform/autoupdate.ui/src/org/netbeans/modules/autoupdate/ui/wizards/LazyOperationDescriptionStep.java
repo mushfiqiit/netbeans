@@ -31,6 +31,7 @@ import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.OperationContainer;
 import org.netbeans.api.autoupdate.UpdateElement;
 import org.netbeans.api.autoupdate.UpdateManager;
@@ -59,18 +60,18 @@ public class LazyOperationDescriptionStep implements WizardDescriptor.Panel<Wiza
     private static final String TABLE_TITLE_INSTALL = "OperationDescriptionStep_TableInstall_Title";
     private static final String TABLE_TITLE_UPDATE = "OperationDescriptionStep_TableUpdate_Title";
     private PanelBodyContainer component;
-    private Collection<LazyUnit> installModel = null;
+    @NullAllowed private Collection<LazyUnit> installModel = null;
     private boolean hasUpdates = false;
     private OperationType operationType = null;
     private final List<ChangeListener> listeners = new ArrayList<ChangeListener> ();
-    private RequestProcessor.Task checkRealUpdatesTask = null;
+    @NullAllowed private RequestProcessor.Task checkRealUpdatesTask = null;
     private WizardDescriptor wd = null;
     private boolean forceReload;
     private boolean canClose = false;
 
     
     /** Creates a new instance of OperationDescriptionStep */
-    public LazyOperationDescriptionStep (Collection<LazyUnit> model, OperationType doOperation, boolean forceReload) {
+    public LazyOperationDescriptionStep (@NullAllowed Collection<LazyUnit> model, OperationType doOperation, boolean forceReload) {
         this.installModel = model;
         this.operationType = doOperation;
         this.hasUpdates = installModel != null && ! installModel.isEmpty ();
@@ -228,7 +229,7 @@ public class LazyOperationDescriptionStep implements WizardDescriptor.Panel<Wiza
         checkRealUpdatesTask.addTaskListener (new TLAndR());
     }
     
-    private String preparePluginsForShow (Collection<LazyUnit> units, OperationType type) {
+    private String preparePluginsForShow (@NullAllowed Collection<LazyUnit> units, OperationType type) {
         String s = new String ();
         List<String> names = new ArrayList<String> ();
         if (units != null && ! units.isEmpty ()) {

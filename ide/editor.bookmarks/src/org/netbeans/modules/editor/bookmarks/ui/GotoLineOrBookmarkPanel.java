@@ -56,6 +56,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.text.Document;
 import javax.swing.text.Element;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorActionRegistration;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
@@ -83,7 +84,7 @@ public class GotoLineOrBookmarkPanel extends JPanel implements ActionListener, F
     
     private static final List<String> history = new GapList<String>();
     
-    private static Rectangle lastBounds;
+    @NullAllowed private static Rectangle lastBounds;
     
     private static final ResourceBundle bundle = NbBundle.getBundle(GotoLineOrBookmarkPanel.class);
 
@@ -93,10 +94,10 @@ public class GotoLineOrBookmarkPanel extends JPanel implements ActionListener, F
 
     private static Dialog dialog;
     
-    private WeakReference<JTextComponent> targetComponent;
+    @NullAllowed private WeakReference<JTextComponent> targetComponent;
 
     /** The variable used during updating combo to prevent firing */
-    private KeyEventBlocker blocker;
+    @NullAllowed private KeyEventBlocker blocker;
     
     /** Initializes the UI and fetches the history */
     public GotoLineOrBookmarkPanel() {

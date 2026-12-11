@@ -22,7 +22,9 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.NavigationFilter;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.caret.EditorCaret;
 import org.netbeans.api.editor.caret.MoveCaretsOrigin;
 import org.openide.util.Parameters;
@@ -47,9 +49,9 @@ import org.openide.util.Parameters;
  * @since 2.10
  */
 public abstract class CascadingNavigationFilter extends NavigationFilter {
-    private NavigationFilter    previous;
+    @NullAllowed private NavigationFilter    previous;
     private JTextComponent      owner;
-    private MoveCaretsOrigin    regKey;
+    @NullAllowed private MoveCaretsOrigin    regKey;
 
     /**
      * Returns the next filter in the chain. This class' implementations of NavigationFilter
@@ -59,6 +61,7 @@ public abstract class CascadingNavigationFilter extends NavigationFilter {
      * 
      * @return next NavigationFilter.
      */
+    @CheckForNull
     protected final NavigationFilter getNextFilter() {
         return previous;
     }
@@ -142,7 +145,7 @@ public abstract class CascadingNavigationFilter extends NavigationFilter {
         EditorCaret.setNavigationFilter(component, origin, this);
     }
     
-    public void setOwnerAndPrevious(JTextComponent component, MoveCaretsOrigin orig, NavigationFilter prev) {
+    public void setOwnerAndPrevious(JTextComponent component, MoveCaretsOrigin orig, @NullAllowed NavigationFilter prev) {
         if (this.owner != null) {
             throw new IllegalStateException("Can be registered only once");
         }

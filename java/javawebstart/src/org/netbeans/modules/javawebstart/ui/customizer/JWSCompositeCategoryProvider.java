@@ -24,6 +24,7 @@ import java.awt.event.ActionListener;
 import java.util.HashMap;
 import java.util.Map;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.java.j2seproject.api.J2SEPropertyEvaluator;
 import org.netbeans.spi.project.ui.support.ProjectCustomizer;
@@ -45,6 +46,7 @@ public class JWSCompositeCategoryProvider implements ProjectCustomizer.Composite
     
     public JWSCompositeCategoryProvider() {}
     
+    @CheckForNull
     @Override
     public ProjectCustomizer.Category createCategory(Lookup context) {
         boolean fxOverride = false;

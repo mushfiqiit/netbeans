@@ -33,6 +33,8 @@ import java.util.logging.Logger;
 import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.project.Project;
@@ -136,8 +138,8 @@ abstract class WebKitBreakpointManager implements PropertyChangeListener {
         implements Debugger.Listener, ChangeListener {
         
         private final JSLineBreakpoint lb;
-        private org.netbeans.modules.web.webkit.debugging.api.debugger.Breakpoint b;
-        private SourceMapsTranslator.Location bCompiledLocation;
+        @NullAllowed private org.netbeans.modules.web.webkit.debugging.api.debugger.Breakpoint b;
+        @NullAllowed private SourceMapsTranslator.Location bCompiledLocation;
         private final Object brkptLock = new Object();
         private final AtomicBoolean lineChanged = new AtomicBoolean(false);
         private final AtomicBoolean resubmitting = new AtomicBoolean(false);
@@ -278,6 +280,7 @@ abstract class WebKitBreakpointManager implements PropertyChangeListener {
             }
         }
         
+        @CheckForNull
         private org.netbeans.modules.web.webkit.debugging.api.debugger.Breakpoint doAdd(SourceMapsTranslator.Location[] compiledLocPtr) {
             URL curl = d.getConnectionURL();
             if (curl != null && lb.getFileObject() != null) {
@@ -426,6 +429,7 @@ abstract class WebKitBreakpointManager implements PropertyChangeListener {
      * @param lb
      * @param lineNumber
      */
+    @CheckForNull
     private static List<Breakpoint> checkDuplicateBreakpoints(JSLineBreakpoint lb, long lineNumber) {
         FileObject fo = lb.getFileObject();
         if (fo == null) {
@@ -497,8 +501,8 @@ abstract class WebKitBreakpointManager implements PropertyChangeListener {
         private final WebKitDebugging wd;
         private final ProjectContext pc;
         private final DOMBreakpoint db;
-        private Node node;
-        private Map<org.netbeans.modules.web.webkit.debugging.api.debugger.Breakpoint, DOMBreakpoint.Type> bps;
+        @NullAllowed private Node node;
+        @NullAllowed private Map<org.netbeans.modules.web.webkit.debugging.api.debugger.Breakpoint, DOMBreakpoint.Type> bps;
         
         public WebKitDOMBreakpointManager(WebKitDebugging wd, ProjectContext pc, DOMBreakpoint db) {
             super(wd.getDebugger(), db);
@@ -654,7 +658,7 @@ abstract class WebKitBreakpointManager implements PropertyChangeListener {
     private static final class WebKitEventsBreakpointManager extends WebKitBreakpointManager {
         
         private EventsBreakpoint eb;
-        private Map<String, org.netbeans.modules.web.webkit.debugging.api.debugger.Breakpoint> bps;
+        @NullAllowed private Map<String, org.netbeans.modules.web.webkit.debugging.api.debugger.Breakpoint> bps;
 
         public WebKitEventsBreakpointManager(Debugger d, EventsBreakpoint eb) {
             super(d, eb);
@@ -762,7 +766,7 @@ abstract class WebKitBreakpointManager implements PropertyChangeListener {
     private static final class WebKitXHRBreakpointManager extends WebKitBreakpointManager {
 
         private final XHRBreakpoint xb;
-        private org.netbeans.modules.web.webkit.debugging.api.debugger.Breakpoint b;
+        @NullAllowed private org.netbeans.modules.web.webkit.debugging.api.debugger.Breakpoint b;
         private String lastUrlSubstring;
         
         public WebKitXHRBreakpointManager(Debugger d, XHRBreakpoint xb) {

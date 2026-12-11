@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.visual.border;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.border.Border;
 
 import java.awt.*;
@@ -36,12 +37,12 @@ public final class RoundedBorder implements Border {
     private int arcHeight;
     private int insetWidth;
     private int insetHeight;
-    private Color fillColor;
-    private Color drawColor;
-    private DrawResourceTableListener drawListener = null;
-    private FillResourceTableListener fillListener = null;
+    @NullAllowed private Color fillColor;
+    @NullAllowed private Color drawColor;
+    @NullAllowed private DrawResourceTableListener drawListener = null;
+    @NullAllowed private FillResourceTableListener fillListener = null;
 
-    public RoundedBorder (int arcWidth, int arcHeight, int insetWidth, int insetHeight, Color fillColor, Color drawColor) {
+    public RoundedBorder (int arcWidth, int arcHeight, int insetWidth, int insetHeight, @NullAllowed Color fillColor, Color drawColor) {
         this.arcWidth = arcWidth;
         this.arcHeight = arcHeight;
         this.insetWidth = insetWidth;

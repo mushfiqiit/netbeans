@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.profiler.nbimpl.providers;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.profiler.nbimpl.javac.JavacMethodInfo;
 import com.sun.source.tree.AnnotationTree;
 import com.sun.source.tree.ClassTree;
@@ -487,6 +488,7 @@ public class JavaProfilerSourceImpl implements AbstractJavaProfilerSource {
         return (hasAnnotation(fo, TEST_ANNOTATIONS, false) || isInstanceOf(fo, TEST_CLASSES, false)) || isJunit3TestSuite(fo); // NOI18N
     }
 
+    @CheckForNull
     @Override
     public SourceMethodInfo resolveMethodAtPosition(FileObject fo, final int position) {
         JavaSource js = JavaSource.forFileObject(fo);
@@ -544,6 +546,7 @@ public class JavaProfilerSourceImpl implements AbstractJavaProfilerSource {
         return resolvedMethod[0];
     }
 
+    @CheckForNull
     @Override
     public SourceClassInfo resolveClassAtPosition(FileObject fo, final int position, final boolean resolveField) {
         // Get JavaSource for given FileObject

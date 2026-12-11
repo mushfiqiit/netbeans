@@ -47,6 +47,7 @@ import javax.swing.tree.ExpandVetoException;
 import javax.swing.tree.TreeNode;
 import javax.swing.tree.TreePath;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.api.progress.ProgressHandleFactory;
 import org.netbeans.api.project.*;
@@ -91,22 +92,22 @@ public class RefactoringPanel extends JPanel implements FiltersManagerImpl.Filte
     /* button lying in the toolbar allows expansion of all nodes in a tree */
     private transient JToggleButton expandButton = null;
 
-    private transient JButton refactorButton = null;
-    private transient JButton cancelButton = null;
-    private transient ButtonL buttonListener = null;
-    private transient JButton rerunButton = null;
+    @NullAllowed private transient JButton refactorButton = null;
+    @NullAllowed private transient JButton cancelButton = null;
+    @NullAllowed private transient ButtonL buttonListener = null;
+    @NullAllowed private transient JButton rerunButton = null;
 
     private final RefactoringUI refactoringUI;
     private final boolean isQuery;
 
     private transient boolean isVisible = false;
     private transient RefactoringSession session = null;
-    private transient ParametersPanel parametersPanel = null;
+    @NullAllowed private transient ParametersPanel parametersPanel = null;
     private transient JScrollPane scrollPane = null;
-    private transient JPanel southPanel;
+    @NullAllowed private transient JPanel southPanel;
     private JSplitPane splitPane;
     private JPanel left;
-    private Component right;
+    @NullAllowed private Component right;
     private Action callback = null;
 
     private static final int MAX_ROWS = 50;
@@ -119,22 +120,22 @@ public class RefactoringPanel extends JPanel implements FiltersManagerImpl.Filte
     private JButton stopButton;
 
     private transient ProgressListener progressListener;
-    private transient ProgressListener fuListener;
+    @NullAllowed private transient ProgressListener fuListener;
 
     private transient JButton prevMatch = null;
     private transient JButton nextMatch = null;
     private boolean inited = false;
-    private Component customComponent;
+    @NullAllowed private Component customComponent;
     private final AtomicBoolean cancelRequest = new AtomicBoolean();
-    private FiltersManagerImpl filtersManager;
-    private JComponent filterBar;
+    @NullAllowed private FiltersManagerImpl filtersManager;
+    @NullAllowed private JComponent filterBar;
     private JPanel toolbars;
 
     public RefactoringPanel(RefactoringUI ui) {
         this(ui,null);
     }
 
-    public RefactoringPanel(RefactoringUI ui, TopComponent caller) {
+    public RefactoringPanel(RefactoringUI ui, @NullAllowed TopComponent caller) {
         this.refactoringUI = ui;
         this.isQuery = ui.isQuery();
         if (isQuery) {
@@ -1056,7 +1057,7 @@ public class RefactoringPanel extends JPanel implements FiltersManagerImpl.Filte
     }
 
     // disables all components in a given container
-    private void disableComponent(JComponent jc) {
+    private void disableComponent(@NullAllowed JComponent jc) {
         if(jc != null) {
             jc.setEnabled(false);
         }
@@ -1096,7 +1097,7 @@ public class RefactoringPanel extends JPanel implements FiltersManagerImpl.Filte
         CheckNodeListener.selectNextPrev(false, enableSourceJump && !previewButton.isSelected(), tree);
     }
 
-    public boolean setPreviewComponent(Component component) {
+    public boolean setPreviewComponent(@NullAllowed Component component) {
         if (component == null) {
             if (right == null) {
                 return false;
@@ -1351,7 +1352,7 @@ public class RefactoringPanel extends JPanel implements FiltersManagerImpl.Filte
 
     private class FUListener implements ProgressListener, Cancellable {
 
-        private ProgressHandle handle;
+        @NullAllowed private ProgressHandle handle;
         private boolean isIndeterminate;
 
         @Override
@@ -1410,6 +1411,7 @@ public class RefactoringPanel extends JPanel implements FiltersManagerImpl.Filte
     }
 
     private static class TransferHandlerImpl extends TransferHandler {
+        @CheckForNull
         @Override
         protected Transferable createTransferable(JComponent c) {
             if (c instanceof JTree tree) {

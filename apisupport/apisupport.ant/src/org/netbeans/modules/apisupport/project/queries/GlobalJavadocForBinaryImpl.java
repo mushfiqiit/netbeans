@@ -33,6 +33,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.SuppressWarnings;
 import org.netbeans.api.java.queries.JavadocForBinaryQuery;
 import org.netbeans.api.java.queries.JavadocForBinaryQuery.Result;
@@ -56,6 +57,7 @@ import org.openide.util.lookup.ServiceProvider;
 @ServiceProvider(service=JavadocForBinaryQueryImplementation.class)
 public final class GlobalJavadocForBinaryImpl implements JavadocForBinaryQueryImplementation {
     
+    @CheckForNull
     public @Override JavadocForBinaryQuery.Result findJavadoc(final URL root) {
         try {
             if (root.getProtocol().equals("jar")) { // NOI18N
@@ -68,6 +70,7 @@ public final class GlobalJavadocForBinaryImpl implements JavadocForBinaryQueryIm
         }
     }
 
+    @CheckForNull
     private Result findForBinaryRoot(final URL binaryRoot) throws MalformedURLException, MalformedURLException {
         URL jar = FileUtil.getArchiveFile(binaryRoot);
         if (!jar.getProtocol().equals("file")) { // NOI18N
@@ -109,6 +112,7 @@ public final class GlobalJavadocForBinaryImpl implements JavadocForBinaryQueryIm
      * <p>
      * <em>TODO</em>: ideally should check module, or at least cluster, version.
      */
+    @CheckForNull
     private Result findForSourceRoot(final URL root) throws MalformedURLException {
         Project p ;
         try {
@@ -140,6 +144,7 @@ public final class GlobalJavadocForBinaryImpl implements JavadocForBinaryQueryIm
      */
     private static final Map<String,Boolean> knownGoodJavadoc = Collections.synchronizedMap(new HashMap<String,Boolean>());
    
+    @CheckForNull
     @SuppressWarnings("DE_MIGHT_IGNORE")
     private Result findByDashedCNB(final String cnbdashes, final URL[] roots, boolean allowRemote) throws MalformedURLException {
         final List<URL> candidates = new ArrayList<URL>();

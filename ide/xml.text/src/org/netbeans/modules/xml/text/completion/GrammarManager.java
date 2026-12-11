@@ -31,6 +31,7 @@ import javax.swing.event.DocumentListener;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.xml.parsers.DocumentInputSource;
 import org.netbeans.modules.editor.NbEditorUtilities;
 import org.netbeans.modules.xml.api.model.ExtendedGrammarQuery;
@@ -78,10 +79,10 @@ class GrammarManager extends FileChangeAdapter implements DocumentListener {
     private final Document doc;
     
     // guarded positions pairs
-    private Position[] guarded;
+    @NullAllowed private Position[] guarded;
     
     // maximal gurded offset
-    private Position maxGuarded;
+    @NullAllowed private Position maxGuarded;
     
     private int environmentElementsCount = -1;
     
@@ -215,7 +216,7 @@ class GrammarManager extends FileChangeAdapter implements DocumentListener {
      * Nofification from grammar loader thread, new valid grammar.
      * @param grammar grammar or <code>null</code> if cannot load.
      */
-    private synchronized void grammarLoaded(GrammarQuery grammar) {        
+    private synchronized void grammarLoaded(@NullAllowed GrammarQuery grammar) {        
         //Issue: http://www.netbeans.org/issues/show_bug.cgi?id=108610
         //do not show error message since there can be many more completion providers.
         String status = (grammar != null) ? NbBundle.getMessage(GrammarManager.class, "MSG_loading_done")

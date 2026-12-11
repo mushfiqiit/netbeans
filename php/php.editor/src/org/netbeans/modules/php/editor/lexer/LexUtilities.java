@@ -119,6 +119,7 @@ public final class LexUtilities {
         return ts;
     }
 
+    @CheckForNull
     public static TokenSequence<?extends PHPTokenId> getPositionedSequence(BaseDocument doc, int offset) {
         TokenSequence<?extends PHPTokenId> ts = getPHPTokenSequence(doc, offset);
 
@@ -146,6 +147,7 @@ public final class LexUtilities {
     }
 
 
+    @CheckForNull
     public static Token<?extends PHPTokenId> getToken(BaseDocument doc, int offset) {
         TokenSequence<?extends PHPTokenId> ts = getPositionedSequence(doc, offset);
 

@@ -21,6 +21,7 @@ package org.netbeans.modules.project.libraries;
 import java.util.Collections;
 import java.util.Map;
 import java.util.WeakHashMap;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.spi.project.libraries.LibraryImplementation;
 import org.openide.util.Lookup;
@@ -54,6 +55,7 @@ public class LibrariesModule implements Runnable {
         sources.put(impl, descriptorFile);
     }
 
+    @CheckForNull
     public static FileObject getFile(@NonNull final LibraryImplementation impl) {
         return sources.get(impl);
     }

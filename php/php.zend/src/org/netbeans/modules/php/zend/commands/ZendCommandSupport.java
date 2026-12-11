@@ -23,6 +23,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.api.executable.InvalidPhpExecutableException;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.api.util.UiUtils;
@@ -50,6 +51,7 @@ public class ZendCommandSupport extends FrameworkCommandSupport {
         return ZendScript.getOptionsPath();
     }
 
+    @CheckForNull
     @Override
     protected File getPluginsDirectory() {
         return null;
@@ -69,6 +71,7 @@ public class ZendCommandSupport extends FrameworkCommandSupport {
         }
     }
 
+    @CheckForNull
     @Override
     protected List<FrameworkCommand> getFrameworkCommandsInternal() {
         try {

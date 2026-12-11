@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.visual.layout;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.layout.LayoutFactory.ConnectionWidgetLayoutAlignment;
 import org.netbeans.modules.visual.util.GeomUtil;
 import org.netbeans.api.visual.widget.ConnectionWidget;
@@ -61,7 +62,7 @@ public final class ConnectionWidgetLayout implements Layout {
         setConstraint(childWidget, null);
     }
 
-    private void setConstraint (final Widget childWidget, final Placement newPlacement) {
+    private void setConstraint (final Widget childWidget, @NullAllowed final Placement newPlacement) {
         final Placement oldPlacement;
         if (newPlacement != null)
             oldPlacement = placements.put (childWidget, newPlacement);
@@ -163,7 +164,7 @@ public final class ConnectionWidgetLayout implements Layout {
         return new Point ((int) (p1.x + (p2.x - p1.x) * segmentFactor), (int) (p1.y + (p2.y - p1.y) * segmentFactor));
     }
 
-    private void layoutChildrenAt (Point linePoint, ConnectionWidgetLayoutAlignment alignment, ConnectionWidget connectionWidget, ArrayList<Widget> children) {
+    private void layoutChildrenAt (Point linePoint, @NullAllowed ConnectionWidgetLayoutAlignment alignment, ConnectionWidget connectionWidget, ArrayList<Widget> children) {
         if (alignment == null)
             alignment = ConnectionWidgetLayoutAlignment.NONE;
         ConnectionWidgetLayoutAlignment adjustedAlignment = getAdjustedAlignment(alignment, connectionWidget);
@@ -399,7 +400,7 @@ public final class ConnectionWidgetLayout implements Layout {
         }
 
         @Override
-        public boolean equals(Object obj) {
+        public boolean equals(@NullAllowed Object obj) {
             if (obj == null) {
                 return false;
             }

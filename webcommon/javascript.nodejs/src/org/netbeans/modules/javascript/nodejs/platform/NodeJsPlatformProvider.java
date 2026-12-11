@@ -28,6 +28,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.javascript.nodejs.file.PackageJson;
@@ -142,12 +143,12 @@ public final class NodeJsPlatformProvider implements PlatformProviderImplementat
     }
 
     @Override
-    public void addPlatformProviderImplementationListener(PlatformProviderImplementationListener listener) {
+    public void addPlatformProviderImplementationListener(@NullAllowed PlatformProviderImplementationListener listener) {
         listenerSupport.addPlatformProviderImplementationsListener(listener);
     }
 
     @Override
-    public void removePlatformProviderImplementationListener(PlatformProviderImplementationListener listener) {
+    public void removePlatformProviderImplementationListener(@NullAllowed PlatformProviderImplementationListener listener) {
         listenerSupport.removePlatformProviderImplementationsListener(listener);
     }
 

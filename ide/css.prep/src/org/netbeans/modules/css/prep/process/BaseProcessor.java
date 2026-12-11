@@ -27,6 +27,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.css.indexing.api.CssIndex;
 import org.netbeans.modules.css.prep.util.BaseCssPreprocessor;
@@ -65,7 +66,7 @@ abstract class BaseProcessor {
 
     protected abstract void compileInternal(Project project, File workDir, File source, File target, List<String> compilerOptions);
 
-    public void process(Project project, FileObject fileObject, String originalName, String originalExtension) {
+    public void process(Project project, FileObject fileObject, @NullAllowed String originalName, String originalExtension) {
         if (!isEnabled(project)) {
             // not enabled in this project
             return;
@@ -89,7 +90,7 @@ abstract class BaseProcessor {
         }
     }
 
-    private void processFile(Project project, FileObject fileObject, String originalName, String originalExtension) {
+    private void processFile(Project project, FileObject fileObject, @NullAllowed String originalName, String originalExtension) {
         assert fileObject.isData() : "File expected: " + fileObject;
         if (!isSupportedFile(fileObject)) {
             // unsupported file
@@ -177,7 +178,7 @@ abstract class BaseProcessor {
     }
 
     // #239916
-    private void deleteMapFile(File targetFile) {
+    private void deleteMapFile(@NullAllowed File targetFile) {
         if (targetFile == null) {
             return;
         }
@@ -189,7 +190,7 @@ abstract class BaseProcessor {
         return new File(targetFile.getParent(), targetFile.getName() + ".map"); // NOI18N
     }
 
-    private void deleteFile(File file) {
+    private void deleteFile(@NullAllowed File file) {
         if (file == null
                 || !file.isFile()) {
             return;
@@ -208,7 +209,7 @@ abstract class BaseProcessor {
         "BaseProcessor.error.mappings.empty=No mappings found for {0} preprocessor",
     })
     @CheckForNull
-    protected File getTargetFile(Project project, FileObject webRoot, File file) {
+    protected File getTargetFile(Project project, @NullAllowed FileObject webRoot, File file) {
         if (webRoot == null) {
             LOGGER.log(Level.INFO, "Not compiling, file {0} not underneath web root of project {1}",
                     new Object[] {file, FileUtil.getFileDisplayName(project.getProjectDirectory())});

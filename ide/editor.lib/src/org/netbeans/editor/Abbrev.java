@@ -29,6 +29,7 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.Caret;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.lib.editor.util.CharSequenceUtilities;
 import org.netbeans.lib.editor.util.swing.DocumentUtilities;
 import org.netbeans.modules.editor.indent.api.Reformat;
@@ -216,6 +217,7 @@ public class Abbrev implements /* SettingsChangeListener,*/ PropertyChangeListen
     *    string
     * @return expanded abbreviation
     */
+    @CheckForNull
     public Object translateAbbrev(String abbrev) {
         String abbStr = (abbrev != null) ? abbrev : abbrevSB.toString();
         return getAbbrevMap().get(abbStr);
@@ -223,10 +225,12 @@ public class Abbrev implements /* SettingsChangeListener,*/ PropertyChangeListen
 
     /** Checks whether there's valid string to expand and if so it returns it.
     */
+    @CheckForNull
     public String getExpandString(char typedChar) {
         return (doExpandAcceptor.accept(typedChar)) ? getExpandString() : null;
     }
 
+    @CheckForNull
     public String getExpandString() {
         BaseDocument doc = editorUI.getDocument();
         String abbrevStr = getAbbrevString();

@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.gsf.testrunner.ui.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gsf.testrunner.ui.annotation.TestMethodAnnotation;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -87,7 +89,7 @@ public class TestMethodController {
 
     public static final class TestMethod {
         private final String testClassName;
-        private final Position testClassPosition;
+        @NullAllowed private final Position testClassPosition;
         private final SingleMethod method;
         private final Position start;
         private final Position preferred;
@@ -124,7 +126,7 @@ public class TestMethodController {
          * @param end the end position of the test method
          * @since 1.25
          */
-        public TestMethod(String testClassName, Position testClassPosition, SingleMethod method, Position start, Position preferred, Position end) {
+        public TestMethod(String testClassName, @NullAllowed Position testClassPosition, SingleMethod method, Position start, Position preferred, Position end) {
             this.testClassName = testClassName;
             this.testClassPosition = testClassPosition;
             this.method = method;
@@ -143,6 +145,7 @@ public class TestMethodController {
          * @return the preferred position of the class
          * @since 1.25
          */
+        @CheckForNull
         public Position getTestClassPosition() {
             return testClassPosition;
         }

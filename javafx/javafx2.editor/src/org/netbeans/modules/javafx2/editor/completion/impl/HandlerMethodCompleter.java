@@ -26,6 +26,8 @@ import javax.lang.model.element.VariableElement;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.util.ElementFilter;
 import javax.swing.ImageIcon;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.modules.javafx2.editor.JavaFXEditorUtils;
@@ -43,7 +45,7 @@ import org.openide.util.ImageUtilities;
 @MimeRegistration(mimeType=JavaFXEditorUtils.FXML_MIME_TYPE, service=Completer.Factory.class)
 public class HandlerMethodCompleter implements Completer, Completer.Factory {
     private static final String ICON_RESOURCE = "org/netbeans/modules/javafx2/editor/resources/handler.png"; // NOI18N
-    private static ImageIcon ICON;
+    @NullAllowed private static ImageIcon ICON;
     
     private CompletionContext ctx;
     private FxEvent event;
@@ -58,6 +60,7 @@ public class HandlerMethodCompleter implements Completer, Completer.Factory {
         this.controller = controller;
     }
     
+    @CheckForNull
     @Override
     public List<? extends CompletionItem> complete() {
         // attempt to find methods in the controller
@@ -97,6 +100,7 @@ public class HandlerMethodCompleter implements Completer, Completer.Factory {
         return false;
     }
 
+    @CheckForNull
     @Override
     public Completer createCompleter(CompletionContext ctx) {
         if (ctx.getType() == CompletionContext.Type.HANDLER ||

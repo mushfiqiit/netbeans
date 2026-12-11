@@ -41,6 +41,7 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ClasspathInfo;
@@ -65,9 +66,9 @@ import org.openide.util.Parameters;
  */
 public class MainClassChooser extends JPanel {
 
-    private ChangeListener changeListener;
-    private String dialogSubtitle = null;
-    private Collection<ElementHandle<TypeElement>> possibleMainClasses;
+    @NullAllowed private ChangeListener changeListener;
+    @NullAllowed private String dialogSubtitle = null;
+    @NullAllowed private Collection<ElementHandle<TypeElement>> possibleMainClasses;
             
     /** Creates new form MainClassChooser */
     public MainClassChooser (FileObject[] sourcesRoots) {
@@ -97,7 +98,7 @@ public class MainClassChooser extends JPanel {
         this(mainClassesInFile, null);
     }
     
-    public MainClassChooser (final Collection<ElementHandle<TypeElement>> mainClassesInFile, final String subtitle) {
+    public MainClassChooser (final Collection<ElementHandle<TypeElement>> mainClassesInFile, @NullAllowed final String subtitle) {
         assert mainClassesInFile != null;
         dialogSubtitle = subtitle;
         this.initComponents();
@@ -146,11 +147,11 @@ public class MainClassChooser extends JPanel {
     
     private class SearchTask implements Task<CompilationController> {
         final FileObject[] sourcesRoots;
-        final String mainClass;
+        @NullAllowed final String mainClass;
         final AtomicBoolean stillEnabled;
         boolean incomplete;
 
-        public SearchTask(FileObject[] sourcesRoots, String mainClass, AtomicBoolean flag, boolean incomplete) {
+        public SearchTask(FileObject[] sourcesRoots, @NullAllowed String mainClass, AtomicBoolean flag, boolean incomplete) {
             this.sourcesRoots = sourcesRoots;
             this.mainClass = mainClass;
             this.stillEnabled = flag;
@@ -189,7 +190,7 @@ public class MainClassChooser extends JPanel {
     
     private void initClassesModel (
             final FileObject[] sourcesRoots,
-            final String mainClass) {
+            @NullAllowed final String mainClass) {
         final ClasspathInfo cpInfo = ClasspathInfo.create(ClassPathSupport.createClassPath(new URL[0]),
                                                           ClassPathSupport.createClassPath(new URL[0]),
                                                           ClassPathSupport.createClassPath(new URL[0]));
@@ -253,6 +254,7 @@ public class MainClassChooser extends JPanel {
      *
      * @return a binary name of class or null if no class with the main method is selected
      */    
+    @CheckForNull
     @SuppressWarnings("unchecked")
     public String getSelectedMainClass () {
         ElementHandle<TypeElement> te = null;
@@ -272,7 +274,7 @@ public class MainClassChooser extends JPanel {
     
     // Used only from unit tests to suppress check of main method. If value
     // is different from null it will be returned instead.
-    public static Boolean unitTestingSupport_hasMainMethodResult = null;
+    @NullAllowed public static Boolean unitTestingSupport_hasMainMethodResult = null;
     
     /** Checks if given file object contains the main method.
      *
@@ -351,7 +353,7 @@ public class MainClassChooser extends JPanel {
     private javax.swing.JLabel scanningLabel;
     // End of variables declaration//GEN-END:variables
 
-    private static int getMainClassIndex(final List<? extends ElementHandle<TypeElement>> handles, final String mainClass) {
+    private static int getMainClassIndex(final List<? extends ElementHandle<TypeElement>> handles, @NullAllowed final String mainClass) {
         if (mainClass != null) {
             final Iterator<? extends ElementHandle<TypeElement>> it = handles.iterator();
             for (int index=0; it.hasNext() ;index++) {

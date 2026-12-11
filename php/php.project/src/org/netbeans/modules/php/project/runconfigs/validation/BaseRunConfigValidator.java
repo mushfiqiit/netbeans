@@ -19,6 +19,7 @@
 package org.netbeans.modules.php.project.runconfigs.validation;
 
 import java.io.File;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.api.util.StringUtils;
 import org.netbeans.modules.php.project.util.PhpProjectUtils;
 import org.openide.filesystems.FileUtil;
@@ -33,19 +34,23 @@ public final class BaseRunConfigValidator {
     private BaseRunConfigValidator() {
     }
 
+    @CheckForNull
     public static String validateIndexFile(File rootDirectory, String indexFile) {
         return validateIndexFile(rootDirectory, indexFile, true);
     }
 
+    @CheckForNull
     @NbBundle.Messages("BaseRunConfigValidator.error.index.label=Index File")
     public static String validateIndexFile(File rootDirectory, String indexFile, boolean normalizeFile) {
         return validateRelativeFile(rootDirectory, indexFile, Bundle.BaseRunConfigValidator_error_index_label(), normalizeFile);
     }
 
+    @CheckForNull
     static String validateRelativeFile(File rootDirectory, String relativeFile, String errSource) {
         return validateRelativeFile(rootDirectory, relativeFile, errSource, true);
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "# {0} - source of error",
         "BaseRunConfigValidator.error.relativeFile.missing={0} must be specified in order to run or debug project in command line.",

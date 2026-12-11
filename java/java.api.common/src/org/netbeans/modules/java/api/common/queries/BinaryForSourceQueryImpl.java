@@ -30,6 +30,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.queries.BinaryForSourceQuery;
 import org.netbeans.api.java.queries.BinaryForSourceQuery.Result;
 import org.netbeans.modules.java.api.common.SourceRoots;
@@ -121,7 +122,7 @@ final class BinaryForSourceQueryImpl implements BinaryForSourceQueryImplementati
                 
         private final ChangeSupport changeSupport = new ChangeSupport(this);
         private final URL root;
-        private volatile String[] activeNames;
+        @NullAllowed private volatile String[] activeNames;
         
         R ( @NonNull final URL root,
             @NonNull final String[] activeNames) {

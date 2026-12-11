@@ -20,6 +20,7 @@ package org.netbeans.modules.csl.editor.semantic;
 
 import java.util.Collection;
 import java.util.Collections;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.OccurrencesFinder;
 import org.netbeans.modules.csl.core.AbstractTaskFactory;
 import org.netbeans.modules.csl.core.Language;
@@ -42,6 +43,7 @@ public class MarkOccurrencesHighlighterFactory extends AbstractTaskFactory {
         super(false);
     }
 
+    @CheckForNull
     @Override
     public Collection<? extends SchedulerTask> createTasks(Language l, Snapshot snapshot) {
         OccurrencesFinder finder = l.getOccurrencesFinder();

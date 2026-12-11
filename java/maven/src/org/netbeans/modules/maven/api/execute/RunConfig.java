@@ -23,6 +23,7 @@ import java.io.File;
 import java.util.List;
 import java.util.Map;
 import org.apache.maven.project.MavenProject;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
@@ -44,9 +45,10 @@ public interface RunConfig {
 
     void setExecutionDirectory(File directory);
 
+    @CheckForNull
     RunConfig getPreExecution();
 
-    void setPreExecution(RunConfig config);
+    void setPreExecution(@NullAllowed RunConfig config);
 
     RunConfig.ReactorStyle getReactorStyle();
 
@@ -119,6 +121,7 @@ public interface RunConfig {
     
     boolean isShowError();
     
+    @CheckForNull
     Boolean isOffline();
     
     void setOffline(Boolean bool);

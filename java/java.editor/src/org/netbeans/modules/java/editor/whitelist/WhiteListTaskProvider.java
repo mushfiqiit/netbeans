@@ -33,6 +33,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
@@ -70,7 +71,7 @@ public class WhiteListTaskProvider extends  PushTaskScanner {
     //@GuardedBy("this")
     private Callback currentCallback;
     //@GuardedBy("this")
-    private Set<FileObject> currentFiles;
+    @NullAllowed private Set<FileObject> currentFiles;
 
     @NbBundle.Messages({
         "LBL_ProviderName=White lists violations",

@@ -32,6 +32,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Logger;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.BaseProgressUtils;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.api.progress.ProgressRunnable;
@@ -54,7 +55,7 @@ import org.openide.windows.WindowManager;
  */
 public final class AnalyzerTopComponent extends TopComponent implements ExplorerManager.Provider, ChangeListener {
 
-    private static AnalyzerTopComponent instance;
+    @NullAllowed private static AnalyzerTopComponent instance;
     /** path to the icon used by the component and its open action */
 //    static final String ICON_PATH = "SET/PATH/TO/ICON/HERE";
 
@@ -397,7 +398,7 @@ private void fixOnNextActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
         return sorted;
     }
 
-    public void stateChanged(ChangeEvent e) {
+    public void stateChanged(@NullAllowed ChangeEvent e) {
         if (applyingFixes) return;
         
         boolean fixEnable = false;

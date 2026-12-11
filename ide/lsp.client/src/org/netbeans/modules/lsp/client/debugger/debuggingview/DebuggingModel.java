@@ -32,6 +32,8 @@ import java.util.WeakHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.lsp.client.debugger.DAPDebugger;
 import org.netbeans.modules.lsp.client.debugger.DAPFrame;
 import org.netbeans.modules.lsp.client.debugger.DAPThread;
@@ -213,6 +215,7 @@ public class DebuggingModel extends CachedChildrenTreeModel implements ExtendedN
         return true;
     }
 
+    @CheckForNull
     @Override
     public Object getValueAt(Object node, String columnID) throws UnknownTypeException {
         if (columnID.equals("suspend")) {
@@ -330,7 +333,7 @@ public class DebuggingModel extends CachedChildrenTreeModel implements ExtendedN
         private final Reference<DAPThread> tr;
         // currently waiting / running refresh task
         // there is at most one
-        private RequestProcessor.Task task;
+        @NullAllowed private RequestProcessor.Task task;
         private final PropertyChangeListener propertyChangeListener;
 
         public ThreadStateListener(DAPThread t) {

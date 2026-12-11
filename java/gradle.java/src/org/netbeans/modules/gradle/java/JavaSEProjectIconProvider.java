@@ -20,6 +20,7 @@ package org.netbeans.modules.gradle.java;
 
 import java.awt.Image;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.gradle.api.GradleBaseProject;
@@ -53,6 +54,7 @@ public class JavaSEProjectIconProvider implements ProjectIconProvider {
         this.project = project;
     }
 
+    @CheckForNull
     @Override
     public Image getIcon() {
         Image ret = null;

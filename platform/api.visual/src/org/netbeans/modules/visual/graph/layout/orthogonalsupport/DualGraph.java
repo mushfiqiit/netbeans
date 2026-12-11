@@ -23,6 +23,8 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.visual.graph.layout.orthogonalsupport.MGraph.Edge;
 import org.netbeans.modules.visual.graph.layout.orthogonalsupport.MGraph.Vertex;
 
@@ -348,7 +350,7 @@ public class DualGraph<N, E> {
          * @param v
          * @return
          */
-        public FaceVertex getOppositeVertex(FaceVertex v) {
+        public FaceVertex getOppositeVertex(@NullAllowed FaceVertex v) {
             if (v == f) {
                 return g;
             } else if (v == g) {
@@ -363,6 +365,7 @@ public class DualGraph<N, E> {
          * @param v
          * @return
          */
+        @CheckForNull
         public FaceVertex getVertex(Vertex<?> v) {
             if (f.face.containsVertex(v)) {
                 return f;

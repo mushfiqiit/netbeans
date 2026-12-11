@@ -22,6 +22,8 @@ package org.netbeans.modules.keyring.gnome;
 import com.sun.jna.Pointer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.SuppressWarnings;
 import static org.netbeans.modules.keyring.gnome.GnomeKeyringLibrary.*;
 import org.netbeans.modules.keyring.impl.KeyringSupport;
@@ -56,6 +58,7 @@ public class GnomeProvider implements KeyringProvider {
         }
     }
 
+    @CheckForNull
     @SuppressWarnings("PZLA_PREFER_ZERO_LENGTH_ARRAYS")
     public @Override char[] read(String key) {
         Pointer[] found = new Pointer[1];
@@ -88,7 +91,7 @@ public class GnomeProvider implements KeyringProvider {
         return null;
     }
 
-    public @Override void save(String key, char[] password, String description) {
+    public @Override void save(String key, char[] password, @NullAllowed String description) {
         Pointer attributes = LIBRARY.g_array_new(0, 0, GnomeKeyringAttribute_SIZE);
         try {
             LIBRARY.gnome_keyring_attribute_list_append_string(attributes, KEY, key);

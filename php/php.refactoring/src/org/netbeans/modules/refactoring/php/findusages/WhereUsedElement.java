@@ -25,6 +25,7 @@ import java.util.logging.Logger;
 import javax.swing.Icon;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Position.Bias;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.editor.BaseDocument;
 import org.netbeans.editor.Utilities;
@@ -104,6 +105,7 @@ public class WhereUsedElement extends SimpleRefactoringElementImplementation {
     }
 
 
+    @CheckForNull
     public static String extractVariableName(Variable var) {
         if (var.getName() instanceof Identifier) {
             Identifier id = (Identifier) var.getName();
@@ -123,6 +125,7 @@ public class WhereUsedElement extends SimpleRefactoringElementImplementation {
         return null;
     }
 
+    @CheckForNull
     public static WhereUsedElement create(String name, FileObject fo,  OffsetRange range, Icon icon) {
         WhereUsedElement result = null;
         int start = range.getStart();

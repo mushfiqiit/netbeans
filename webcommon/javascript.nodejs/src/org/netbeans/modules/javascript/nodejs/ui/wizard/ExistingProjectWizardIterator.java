@@ -157,6 +157,7 @@ public final class ExistingProjectWizardIterator extends BaseWizardIterator {
         return directory;
     }
 
+    @CheckForNull
     private String relativizePath(FileObject projectDir, @NullAllowed FileObject dir) {
         assert projectDir != null;
         if (dir == null) {

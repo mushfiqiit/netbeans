@@ -42,6 +42,8 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.Keymap;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.BaseKit;
 import org.netbeans.editor.ext.ExtKit;
 
@@ -75,9 +77,9 @@ public class CompletionScrollPane extends JScrollPane {
     
     private final JPanel view;
     
-    private List dataObj;
+    @NullAllowed private List dataObj;
     
-    private JLabel topLabel;
+    @NullAllowed private JLabel topLabel;
     
     public CompletionScrollPane(JTextComponent editorComponent, MouseListener mouseListener) {
         
@@ -168,7 +170,7 @@ public class CompletionScrollPane extends JScrollPane {
     }
 
     /** Attempt to find the editor keystroke for the given editor action. */
-    private KeyStroke[] findEditorKeys(String editorActionName, KeyStroke defaultKey, JTextComponent component) {
+    private KeyStroke[] findEditorKeys(@NullAllowed String editorActionName, KeyStroke defaultKey, JTextComponent component) {
         // This method is implemented due to the issue
         // #25715 - Attempt to search keymap for the keybinding that logically corresponds to the action
         KeyStroke[] ret = new KeyStroke[] { defaultKey };
@@ -185,7 +187,7 @@ public class CompletionScrollPane extends JScrollPane {
         return ret;
     }
 
-    private void registerKeybinding(int action, String actionName, KeyStroke stroke, String editorActionName, JTextComponent component){
+    private void registerKeybinding(int action, String actionName, KeyStroke stroke, @NullAllowed String editorActionName, JTextComponent component){
         KeyStroke[] keys = findEditorKeys(editorActionName, stroke, component);
         for (KeyStroke key : keys) {
             getInputMap().put(key, actionName);
@@ -234,6 +236,7 @@ public class CompletionScrollPane extends JScrollPane {
         null, component);
     }
 
+    @CheckForNull
     List testGetData() {
         return dataObj;
     }

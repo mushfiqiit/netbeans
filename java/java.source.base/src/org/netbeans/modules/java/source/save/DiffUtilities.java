@@ -26,6 +26,7 @@ import java.util.Map;
 import java.util.logging.Logger;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Position.Bias;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ModificationResult;
 import org.netbeans.api.java.source.PositionConverter;
 import org.netbeans.modules.java.source.JavaSourceAccessor;
@@ -42,7 +43,7 @@ import org.openide.filesystems.FileUtil;
 public class DiffUtilities {
     private static final Logger LOG = Logger.getLogger(DiffUtilities.class.getName());
     
-    public static List<ModificationResult.Difference> diff2ModificationResultDifference(FileObject fo, PositionConverter converter, Map<Integer, String> userInfo, String originalCode, String newCode, Source src) throws IOException, BadLocationException {
+    public static List<ModificationResult.Difference> diff2ModificationResultDifference(FileObject fo, @NullAllowed PositionConverter converter, Map<Integer, String> userInfo, String originalCode, String newCode, Source src) throws IOException, BadLocationException {
         return diff2ModificationResultDifference(fo, converter, userInfo, originalCode, diff(originalCode, newCode, 0), src);
     }
 
@@ -50,13 +51,13 @@ public class DiffUtilities {
         return diff(origContent, newContent, offset, null, offset);
     }
     
-    public static List<Diff> diff(String origContent, String newContent, int offset, int[] sections, int lineStart) {
+    public static List<Diff> diff(String origContent, String newContent, int offset, @NullAllowed int[] sections, int lineStart) {
         List<Diff> diffs = new ArrayList<Diff>();
         new DiffFacility(diffs).withSections(sections, lineStart).makeListMatch(origContent, newContent, offset);
         return diffs;
     }
     
-    public static List<ModificationResult.Difference> diff2ModificationResultDifference(FileObject fo, PositionConverter converter, Map<Integer, String> userInfo, String content, List<Diff> diffs, Source src) throws IOException, BadLocationException {
+    public static List<ModificationResult.Difference> diff2ModificationResultDifference(FileObject fo, @NullAllowed PositionConverter converter, Map<Integer, String> userInfo, String content, List<Diff> diffs, @NullAllowed Source src) throws IOException, BadLocationException {
         diffs.sort((Diff o1, Diff o2) -> o1.getPos() - o2.getPos());
 
         Rewriter out = new Rewriter(fo, converter, userInfo, src);
@@ -87,12 +88,12 @@ public class DiffUtilities {
 
         private int offset = 0;
         private PositionRefProvider prp;
-        private PositionConverter converter;
+        @NullAllowed private PositionConverter converter;
         public List<ModificationResult.Difference> diffs = new LinkedList<ModificationResult.Difference>();
         private Map<Integer, String> userInfo;
-        private final Source src;
+        @NullAllowed private final Source src;
         
-        public Rewriter(FileObject fo, PositionConverter converter, Map<Integer, String> userInfo, Source src) throws IOException {
+        public Rewriter(FileObject fo, @NullAllowed PositionConverter converter, Map<Integer, String> userInfo, @NullAllowed Source src) throws IOException {
             this.src = src;
             this.converter = converter;
             this.userInfo = userInfo;

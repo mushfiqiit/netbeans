@@ -29,6 +29,7 @@ import java.util.List;
 import java.util.Set;
 import javax.lang.model.element.Element;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.modules.java.hints.spi.ErrorRule;
 import org.netbeans.spi.editor.hints.Fix;
@@ -52,6 +53,7 @@ public class RemoveOverride implements ErrorRule<Void> {
         return CODES;
     }
 
+    @CheckForNull
     @Override
     public List<Fix> run(CompilationInfo compilationInfo, String diagnosticKey, int offset, TreePath treePath, Data<Void> data) {
         treePath = compilationInfo.getTreeUtilities().pathFor(offset + 1);

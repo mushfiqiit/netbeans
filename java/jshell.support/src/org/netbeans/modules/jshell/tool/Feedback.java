@@ -44,6 +44,8 @@ import java.util.stream.Collector;
 import static java.util.stream.Collectors.joining;
 import static java.util.stream.Collectors.toMap;
 import static org.netbeans.modules.jshell.tool.ContinuousCompletionProvider.PERFECT_MATCHER;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.jshell.tool.JShellTool.CompletionProvider;
 import static org.netbeans.modules.jshell.tool.JShellTool.EMPTY_COMPLETION_PROVIDER;
 import static java.util.stream.Collectors.joining;
@@ -69,7 +71,7 @@ class Feedback {
     private Mode mode = new Mode("");
 
     // Retained current mode -- for checks
-    private Mode retainedCurrentMode = null;
+    @NullAllowed private Mode retainedCurrentMode = null;
 
     // Mapping of mode name to mode
     private final Map<String, Mode> modeMap = new HashMap<>();
@@ -106,7 +108,7 @@ class Feedback {
 
     public String format(FormatCase fc, FormatAction fa, FormatWhen fw,
                     FormatResolve fr, FormatUnresolved fu, FormatErrors fe,
-                    String name, String type, String value, String unresolved, List<String> errorLines) {
+                    @NullAllowed String name, @NullAllowed String type, String value, String unresolved, List<String> errorLines) {
         return mode.format(fc, fa, fw, fr, fu, fe,
                 name, type, value, unresolved, errorLines);
     }
@@ -353,7 +355,7 @@ class Feedback {
             return String.join(RECORD_SEPARATOR, el);
         }
 
-        private void add(String field, Setting ing) {
+        private void add(@NullAllowed String field, Setting ing) {
             List<Setting> settings = cases.get(field);
             if (settings == null) {
                 settings = new ArrayList<>();
@@ -366,7 +368,7 @@ class Feedback {
             settings.add(ing);
         }
 
-        void set(String field,
+        void set(@NullAllowed String field,
                 Collection<FormatCase> cc, Collection<FormatAction> ca, Collection<FormatWhen> cw,
                 Collection<FormatResolve> cr, Collection<FormatUnresolved> cu, Collection<FormatErrors> ce,
                 String format) {
@@ -374,7 +376,7 @@ class Feedback {
             set(field, bits, format);
         }
 
-        void set(String field, long bits, String format) {
+        void set(@NullAllowed String field, long bits, String format) {
             add(field, new Setting(bits, format));
         }
 
@@ -414,7 +416,7 @@ class Feedback {
         // Compute the display output given full context and values
         String format(FormatCase fc, FormatAction fa, FormatWhen fw,
                     FormatResolve fr, FormatUnresolved fu, FormatErrors fe,
-                    String name, String type, String value, String unresolved, List<String> errorLines) {
+                    @NullAllowed String name, @NullAllowed String type, String value, String unresolved, List<String> errorLines) {
             // Convert the context into a bit representation used as selectors for store field formats
             long bits = bits(fc, fa, fw, fr, fu, fe);
             String fname = name==null? "" : name;
@@ -719,7 +721,7 @@ class Feedback {
 
     class SelectorCollector<E extends Enum<E> & Selector<E>> {
         final EnumSet<E> all;
-        EnumSet<E> set = null;
+        @NullAllowed EnumSet<E> set = null;
         SelectorCollector(EnumSet<E> all) {
             this.all = all;
         }
@@ -836,7 +838,7 @@ class Feedback {
         }
 
         // Show format settings -- in a predictable order, for testing...
-        void showFormatSettings(Mode sm, String f) {
+        void showFormatSettings(Mode sm, @NullAllowed String f) {
             if (sm == null) {
                 modeMap.entrySet().stream()
                         .sorted((es1, es2) -> es1.getKey().compareTo(es2.getKey()))
@@ -1186,7 +1188,7 @@ class Feedback {
         }
 
         // install the format of a field under parsed selectors
-        void installFormat(Mode m, String field, String format, String help) {
+        void installFormat(Mode m, @NullAllowed String field, String format, String help) {
             String slRaw;
             List<SelectorList> slList = new ArrayList<>();
             while (valid && (slRaw = next()) != null) {
@@ -1226,6 +1228,7 @@ class Feedback {
             }
         }
 
+        @CheckForNull
         String next() {
             String s = at.next();
             if (s == null) {
@@ -1245,7 +1248,8 @@ class Feedback {
          * @param err the resource error to display if not an identifier
          * @return the identifier string, or null if null or not an identifier
          */
-        private String toIdentifier(String id, String err) {
+        @CheckForNull
+        private String toIdentifier(@NullAllowed String id, String err) {
             if (!valid || id == null) {
                 return null;
             }
@@ -1257,7 +1261,7 @@ class Feedback {
             return id;
         }
 
-        private String toModeIdentifier(String id) {
+        private String toModeIdentifier(@NullAllowed String id) {
             return toIdentifier(id, "jshell.err.mode.name");
         }
 
@@ -1274,7 +1278,8 @@ class Feedback {
             return searchForMode(umode, null);
         }
 
-        private Mode searchForMode(String umode, String msg) {
+        @CheckForNull
+        private Mode searchForMode(String umode, @NullAllowed String msg) {
             if (!valid || umode == null) {
                 return null;
             }
@@ -1324,7 +1329,8 @@ class Feedback {
         }
 
         // Test if the format string is correctly
-        private String toFormat(String format) {
+        @CheckForNull
+        private String toFormat(@NullAllowed String format) {
             if (!valid || format == null) {
                 return null;
             }

@@ -32,6 +32,8 @@ import com.sun.source.tree.Tree;
 import com.sun.source.tree.VariableTree;
 import com.sun.source.util.SourcePositions;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import java.io.IOException;
 import java.net.MalformedURLException;
@@ -104,9 +106,10 @@ public final class EditorContextSupport {
 
     private EditorContextSupport() {}
     
+    @CheckForNull
     public static TypeElement getTypeElement(CompilationController ci,
                                              String binaryName,
-                                             String[] classExcludeNames) {
+                                             @NullAllowed String[] classExcludeNames) {
         ClassScanner cs = new ClassScanner(ci.getTrees(), ci.getElements(),
                                            binaryName, classExcludeNames);
         TypeElement te = cs.scan(ci.getCompilationUnit(), null);
@@ -164,6 +167,7 @@ public final class EditorContextSupport {
      * @param fieldName
      * @return <code>null</code> or Future with the line number
      */
+    @CheckForNull
     public static Future<Integer> getFieldLineNumber (
         final FileObject fo,
         final String className,
@@ -330,10 +334,11 @@ public final class EditorContextSupport {
      * @param methodSignature
      * @return <code>null</code> or Future with line numbers
      */
+    @CheckForNull
     public static Future<int[]> getMethodLineNumbers(
         final FileObject fo,
         final String className,
-        final String[] classExcludeNames,
+        @NullAllowed final String[] classExcludeNames,
         final String methodName,
         final String methodSignature
     ) {
@@ -545,6 +550,7 @@ public final class EditorContextSupport {
      * @param classExcludeNames
      * @return <code>null</code> or Future with line number
      */
+    @CheckForNull
     public static Future<Integer> getClassLineNumber(
         final FileObject fo,
         final String className,
@@ -740,6 +746,7 @@ public final class EditorContextSupport {
          */
     }
 
+    @CheckForNull
     public static String getClassDeclaredAt(FileObject fo, final int currentOffset) {
         final String[] currentClassPtr = new String[] { null };
         final Future<Void> scanFinished;
@@ -872,6 +879,7 @@ public final class EditorContextSupport {
 
     /** @return { "method name", "method signature", "enclosing class name" }
      */
+    @CheckForNull
     public static String[] getMethodDeclaredAt(FileObject fo, final int currentOffset) {
         final String[] currentMethodPtr = new String[] { null, null, null };
         final Future<Void> scanFinished;
@@ -989,6 +997,7 @@ public final class EditorContextSupport {
         return ci;
     }
 
+    @CheckForNull
     public static EditorContext.Operation[] computeOperations(CompilationController ci,
                                                               int offset,
                                                               int lineNumber,
@@ -1145,6 +1154,7 @@ public final class EditorContextSupport {
 
     }
 
+    @CheckForNull
     public static MethodArgument[] computeMethodArguments(CompilationController ci,
                                                           EditorContext.Operation operation,
                                                           ASTOperationCreationDelegate opCreationDelegate)
@@ -1169,6 +1179,7 @@ public final class EditorContextSupport {
         return args;
     }
 
+    @CheckForNull
     public static MethodArgument[] computeMethodArguments(CompilationController ci,
                                                           int methodLineNumber,
                                                           int offset,
@@ -1193,6 +1204,7 @@ public final class EditorContextSupport {
         return args;
     }
 
+    @CheckForNull
     private static Tree findStatementInScope(TreePath tp) {
         Tree tree = tp.getLeaf();
         Tree.Kind kind = tree.getKind();
@@ -1212,8 +1224,9 @@ public final class EditorContextSupport {
     }
 
     /** throws IllegalComponentStateException when can not return the data in AWT. */
-    public static String getCurrentElement(FileObject fo, final int currentOffset, final String selectedIdentifier,
-                                           final ElementKind kind, final String[] elementSignaturePtr)
+    @CheckForNull
+    public static String getCurrentElement(FileObject fo, final int currentOffset, @NullAllowed final String selectedIdentifier,
+                                           final ElementKind kind, @NullAllowed final String[] elementSignaturePtr)
                                                 throws java.awt.IllegalComponentStateException {
 
         if (fo == null) {
@@ -1420,6 +1433,7 @@ public final class EditorContextSupport {
         return preferredCCParser.getImports(url);
     }
     
+    @CheckForNull
     public static <R,D> R interpretOrCompileCode(final Expression<Object> expression,
                                                  final String url, final int line,
                                                  final ErrorAwareTreePathScanner<Boolean,D> canInterpret,

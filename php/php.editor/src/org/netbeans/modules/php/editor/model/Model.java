@@ -22,6 +22,8 @@ package org.netbeans.modules.php.editor.model;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.php.api.editor.PhpBaseElement;
 import org.netbeans.modules.php.editor.api.elements.PhpElement;
@@ -52,9 +54,9 @@ public final class Model {
 
     private static final Logger LOGGER = Logger.getLogger(Model.class.getName());
 
-    private ModelVisitor modelVisitor;
+    @NullAllowed private ModelVisitor modelVisitor;
     private final PHPParseResult info;
-    private OccurencesSupport occurencesSupport;
+    @NullAllowed private OccurencesSupport occurencesSupport;
 
     Model(PHPParseResult info) {
         this.info = info;
@@ -117,6 +119,7 @@ public final class Model {
         return visitor.getVariableScope(offset, scopeRangeAcceptor);
     }
 
+    @CheckForNull
     public ModelElement findDeclaration(final PhpElement element) {
         final ModelVisitor visitor = getModelVisitor();
         return visitor.findDeclaration(element);

@@ -146,12 +146,14 @@ public class AccessibilityQuery {
          * The accessibility is unknown.
          */
         UNKNOWN {
+            @CheckForNull
             @Override
             Boolean toBoolean() {
                 return null;
             }
         };
 
+        @CheckForNull
         abstract Boolean toBoolean();
 
         @NonNull
@@ -173,7 +175,7 @@ public class AccessibilityQuery {
         private final AccessibilityQueryImplementation2.Result delegate;
         private final ChangeSupport listeners;
         //@GuardedBy("this")
-        private ChangeListener spiListener;
+        @NullAllowed private ChangeListener spiListener;
 
         private Result(@NonNull final AccessibilityQueryImplementation2.Result delegate) {
             this.delegate = delegate;

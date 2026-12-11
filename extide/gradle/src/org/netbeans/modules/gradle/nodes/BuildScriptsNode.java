@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.gradle.nodes;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.spi.nodes.NodeUtils;
 import org.netbeans.modules.gradle.spi.GradleFiles;
 import org.netbeans.modules.gradle.NbGradleProjectImpl;
@@ -106,6 +108,7 @@ public final class BuildScriptsNode extends AnnotatedAbstractNode {
             this.project = project;
         }
         
+        @CheckForNull
         @Override
         public Node findPath(Node node, Object target) {
         if (target instanceof FileObject) {
@@ -152,6 +155,7 @@ public final class BuildScriptsNode extends AnnotatedAbstractNode {
             };
         }
 
+        @CheckForNull
         @Messages({
             "LBL_ProjectSuffixt=project",
             "LBL_RootSuffix=root",
@@ -181,6 +185,7 @@ public final class BuildScriptsNode extends AnnotatedAbstractNode {
             }
         }
 
+        @CheckForNull
         private static Node createSubProjectNode(FileObject fo) {
             try {
                 Project prj = ProjectManager.getDefault().findProject(fo);
@@ -195,7 +200,8 @@ public final class BuildScriptsNode extends AnnotatedAbstractNode {
             return null;
         }
 
-        private static Node createBuildFileNode(FileObject fo, String nameSuffix) {
+        @CheckForNull
+        private static Node createBuildFileNode(FileObject fo, @NullAllowed String nameSuffix) {
             Node ret = null;
             try {
                 ret = DataObject.find(fo).getNodeDelegate().cloneNode();

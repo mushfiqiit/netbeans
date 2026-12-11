@@ -30,6 +30,8 @@ import java.util.StringTokenizer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.Module;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.UpdateUnitProvider.CATEGORY;
 import org.netbeans.modules.autoupdate.services.FeatureUpdateElementImpl;
 import org.netbeans.modules.autoupdate.services.ModuleUpdateElementImpl;
@@ -54,7 +56,7 @@ public class ArtificialFeaturesProvider implements UpdateProvider {
     private final Collection<UpdateItem> originalItems;
     private static final Logger log = Logger.getLogger (ArtificialFeaturesProvider.class.getName ());
     
-    private static ArtificialFeaturesProvider DUMMY;
+    @NullAllowed private static ArtificialFeaturesProvider DUMMY;
     
     public static ArtificialFeaturesProvider getDummy () {
         if (DUMMY == null) {
@@ -77,6 +79,7 @@ public class ArtificialFeaturesProvider implements UpdateProvider {
         return getName ();
     }
     
+    @CheckForNull
     @Override
     public String getDescription () {
         return null;
@@ -160,8 +163,8 @@ public class ArtificialFeaturesProvider implements UpdateProvider {
     public static FeatureItem createFeatureItem (String codeName,
             Set<ModuleUpdateElementImpl> modules,
             Set<FeatureUpdateElementImpl> features,
-            UpdateElementImpl original,
-            String additionalDescription) {
+            @NullAllowed UpdateElementImpl original,
+            @NullAllowed String additionalDescription) {
         Set<String> containsModulesOrFeatures = new HashSet<String>();
         String versionN = "";
         for (ModuleUpdateElementImpl impl : modules) {

@@ -41,6 +41,8 @@ import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.Modifier;
 import javax.lang.model.element.RecordComponentElement;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CodeStyleUtils;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.TreePathHandle;
@@ -73,6 +75,7 @@ import org.openide.util.NbBundle;
         minSourceVersion = "19")
 public class ConvertToRecordPattern {
 
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(value = "if ($expr instanceof $typeI0 $var0 ) { $statements$;} else $else$;")
     })
@@ -87,7 +90,7 @@ public class ConvertToRecordPattern {
             localVarList.add(ctx.getInfo().getTrees().getElement(ctx.getVariables().get("$expr")).getSimpleName().toString());
             Map<String, String> varNames = new HashMap<>();
             new CancellableTreePathScanner<Void, Void>() {
-                String variableName = null;
+                @NullAllowed String variableName = null;
 
                 @Override
                 public Void visitVariable(VariableTree node, Void p) {

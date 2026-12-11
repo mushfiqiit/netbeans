@@ -21,6 +21,7 @@ package org.netbeans.modules.gradle.api.execute;
 
 import java.io.Serializable;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Mapping for IDE actions to Gradle command line.
@@ -122,7 +123,7 @@ public interface ActionMapping extends Serializable, Comparable<ActionMapping> {
      * @return true, if the action is <b>disabled</b>
      * @since 2.14
      */
-    static boolean isDisabled(ActionMapping am) {
+    static boolean isDisabled(@NullAllowed ActionMapping am) {
         return am == null || (
                     am.getReloadRule() == ActionMapping.ReloadRule.NEVER &&
                     (am.getArgs() == null || am.getArgs().isEmpty()) &&

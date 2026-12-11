@@ -23,6 +23,8 @@ import java.util.HashMap;
 import java.util.Map;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocument;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.modules.javascript2.debug.spi.SourceElementsQuery;
@@ -47,7 +49,7 @@ public final class NamesTranslator {
     private final Source source;
     private final int offset;
 
-    private String declarationNodeName;
+    @NullAllowed private String declarationNodeName;
     private final Map<String, String> directMap = new HashMap<>();
     private final Map<String, String> reverseMap = new HashMap<>();
     private boolean varTranslationsRegistered;
@@ -60,6 +62,7 @@ public final class NamesTranslator {
      * @param columnNumber column number of the position at which we translate the names
      * @return an instance of names translator, or <code>null</code> when the corresponding source can not be loaded.
      */
+    @CheckForNull
     public static NamesTranslator create(SourceMapsTranslator smt, FileObject fileObject,
                                          int lineNumber, int columnNumber) {
         if (!USE_SOURCE_MAPS) {

@@ -27,6 +27,7 @@ import java.util.Map.Entry;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.source.BuildArtifactMapper;
 import org.netbeans.api.project.Project;
@@ -73,6 +74,7 @@ public class J2SEProjectUtil {
      * @return evaluated value of given property or null if the property not set or
      * if the project doesn't provide AntProjectHelper
      */    
+    @CheckForNull
     public static Object getEvaluatedProperty(Project p, String value) {
         if (value == null) {
             return null;
@@ -151,7 +153,7 @@ public class J2SEProjectUtil {
      * @param value to be checked
      * @return boolean
      */
-    public static boolean isTrue(final String param) {
+    public static boolean isTrue(@NullAllowed final String param) {
         return "true".equalsIgnoreCase(param) ||    //NOI18N
                "yes".equalsIgnoreCase(param) ||     //NOI18N
                "on".equalsIgnoreCase(param);        //NOI18N

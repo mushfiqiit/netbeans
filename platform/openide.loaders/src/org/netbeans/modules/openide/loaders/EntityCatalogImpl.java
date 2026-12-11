@@ -26,6 +26,8 @@ import java.util.Hashtable;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.cookies.InstanceCookie;
 import org.openide.loaders.XMLDataObject;
 import org.openide.util.RequestProcessor;
@@ -58,6 +60,7 @@ public final class EntityCatalogImpl extends EntityCatalog {
     /**
      * Resolve an entity using cached mapping.
      */
+    @CheckForNull
     public InputSource resolveEntity(String publicID, String systemID) {
         if (publicID == null) return null;
 
@@ -81,7 +84,7 @@ public final class EntityCatalogImpl extends EntityCatalog {
         private XMLDataObject peer;
         private Map<String, String> map;
         private RequestProcessor.Task parsingTask = catalogRP.create(this);
-        private EntityCatalogImpl instance = null;
+        @NullAllowed private EntityCatalogImpl instance = null;
 
         // Processor impl
 
@@ -110,6 +113,7 @@ public final class EntityCatalogImpl extends EntityCatalog {
             }
         }
 
+        @CheckForNull
         @Override
         public InputSource resolveEntity(String pid, String sid) {
             if (EntityCatalog.PUBLIC_ID.equals(pid)) {

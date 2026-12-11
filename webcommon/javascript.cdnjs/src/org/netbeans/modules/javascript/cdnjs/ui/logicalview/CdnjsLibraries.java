@@ -27,6 +27,7 @@ import java.util.List;
 import javax.swing.AbstractAction;
 import javax.swing.Action;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.javascript.cdnjs.Library;
@@ -98,7 +99,7 @@ public final class CdnjsLibraries {
         private final ChangeSupport changeSupport = new ChangeSupport(this);
 
         // @GuardedBy("thread")
-        private Node cdnjsLibrariesNode;
+        @NullAllowed private Node cdnjsLibrariesNode;
 
 
         CdnjsLibrariesNodeList(Project project) {

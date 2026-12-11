@@ -20,6 +20,8 @@
 package org.netbeans.modules.j2ee.persistence.api;
 
 import java.beans.PropertyChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.j2ee.persistence.spi.PersistenceScopesImplementation;
 import org.netbeans.modules.j2ee.persistence.spi.PersistenceScopesProvider;
@@ -57,6 +59,7 @@ public final class PersistenceScopes {
      *         project doesn't provide a list of persistence scopes.
      * @throws NullPointerException if <code>project</code> was null.
      */
+    @CheckForNull
     public static PersistenceScopes getPersistenceScopes(Project project) {
         Parameters.notNull("project", project); // NOI18N
         PersistenceScopesProvider provider = project.getLookup().lookup(PersistenceScopesProvider.class);
@@ -75,7 +78,8 @@ public final class PersistenceScopes {
      * @throws NullPointerException if <code>project</code> was null.
      * @since 1.37
      */
-    public static PersistenceScopes getPersistenceScopes(Project project, FileObject fo) {
+    @CheckForNull
+    public static PersistenceScopes getPersistenceScopes(Project project, @NullAllowed FileObject fo) {
         Parameters.notNull("project", project); // NOI18N
         PersistenceScopesProvider provider = project.getLookup().lookup(PersistenceScopesProvider.class);
         if (provider != null) {

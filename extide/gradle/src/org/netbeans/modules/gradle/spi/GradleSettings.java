@@ -23,6 +23,7 @@ import java.io.File;
 import java.util.logging.Logger;
 import java.util.prefs.Preferences;
 import org.gradle.util.GradleVersion;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.api.execute.GradleCommandLine.LogLevel;
 import org.netbeans.modules.gradle.api.execute.GradleCommandLine.StackTrace;
 import org.openide.util.NbBundle;
@@ -176,7 +177,7 @@ public final class GradleSettings {
         getPreferences().putBoolean(PROP_PREFER_WRAPPER, b);
     }
 
-    public void setGradleUserHome(File dir) {
+    public void setGradleUserHome(@NullAllowed File dir) {
         if (dir != null) {
             getPreferences().put(PROP_GRADLE_USER_HOME, dir.getAbsolutePath());
         } else {

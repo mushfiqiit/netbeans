@@ -22,6 +22,7 @@ import javax.swing.Action;
 import javax.swing.ActionMap;
 import javax.swing.InputMap;
 import javax.swing.KeyStroke;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.lib.profiler.ui.swing.SearchUtils;
 import org.netbeans.modules.profiler.api.ActionsSupport;
 import org.netbeans.modules.profiler.spi.ActionsSupportProvider;
@@ -38,6 +39,7 @@ public final class FindActionProvider extends ActionsSupportProvider {
     private static final String FIND_ACTION_CATEGORY = "Edit"; // NOI18N
     private static final String FIND_ACTION_KEY = "org.openide.actions.FindAction"; // NOI18N
     
+    @CheckForNull
     public KeyStroke registerAction(String actionKey, Action action, ActionMap actionMap, InputMap inputMap) {
         if (!SearchUtils.FIND_ACTION_KEY.equals(actionKey)) return null;
         

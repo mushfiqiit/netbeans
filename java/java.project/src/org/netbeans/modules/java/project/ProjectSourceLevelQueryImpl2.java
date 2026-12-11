@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.java.project;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.spi.java.queries.SourceLevelQueryImplementation2;
@@ -32,6 +33,7 @@ import org.openide.util.lookup.ServiceProvider;
 @ServiceProvider(service=SourceLevelQueryImplementation2.class,position=99)
 public class ProjectSourceLevelQueryImpl2 implements SourceLevelQueryImplementation2 {
 
+    @CheckForNull
     @Override
     public Result getSourceLevel(FileObject javaFile) {
         final Project project = FileOwnerQuery.getOwner(javaFile);

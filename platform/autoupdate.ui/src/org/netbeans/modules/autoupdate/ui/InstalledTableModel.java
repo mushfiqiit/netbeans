@@ -23,6 +23,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.logging.Logger;
 import javax.swing.table.JTableHeader;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.autoupdate.OperationContainer;
 import org.netbeans.api.autoupdate.OperationSupport;
 import org.netbeans.api.autoupdate.UpdateElement;
@@ -77,6 +78,7 @@ public class InstalledTableModel extends UnitCategoryTableModel {
         return twoViews;
     }
 
+    @CheckForNull
     @Override
     public String getToolTipText(int row, int col) {
         if (col == 3) {
@@ -141,6 +143,7 @@ public class InstalledTableModel extends UnitCategoryTableModel {
         
     }
     
+    @CheckForNull
     public Object getValueAt(int row, int col) {
         Object res = null;
         
@@ -170,6 +173,7 @@ public class InstalledTableModel extends UnitCategoryTableModel {
         return 4;
     }
     
+    @CheckForNull
     public Class getColumnClass(int c) {
         Class res = null;
         

@@ -20,6 +20,7 @@
 package org.netbeans.api.autoupdate;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.autoupdate.services.UpdateManagerImpl;
 
 /** The central manager of content available to users in Autoupdate UI.
@@ -44,7 +45,7 @@ public final class UpdateManager {
      */
     private UpdateManager () {}
     
-    private static UpdateManager mgr = null;
+    @NullAllowed private static UpdateManager mgr = null;
     
     /** Returns singleton instance of <code>UpdateManager</code>
      * 

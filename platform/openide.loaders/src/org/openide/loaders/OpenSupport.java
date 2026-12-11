@@ -35,6 +35,8 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.cookies.EditCookie;
 import org.openide.cookies.EditorCookie;
 import org.openide.cookies.OpenCookie;
@@ -114,10 +116,10 @@ public abstract class OpenSupport extends CloneableOpenSupport {
         
         /** support for firing of property changes
         */
-        private transient PropertyChangeSupport propSupp;
+        @NullAllowed private transient PropertyChangeSupport propSupp;
         /** support for firing of vetoable changes
         */
-        private transient VetoableChangeSupport vetoSupp;
+        @NullAllowed private transient VetoableChangeSupport vetoSupp;
 
         // #27587
         /** Map of FileSystem to its listener (weak reference of it). 
@@ -256,6 +258,7 @@ public abstract class OpenSupport extends CloneableOpenSupport {
         * state and the CloneableOpenSupport cannot be found for associated
         * data object
         */
+        @CheckForNull
         public CloneableOpenSupport findCloneableOpenSupport() {
             OpenCookie oc = getDataObject().getCookie(OpenCookie.class);
             if (oc instanceof CloneableOpenSupport) {
@@ -306,7 +309,7 @@ public abstract class OpenSupport extends CloneableOpenSupport {
         * @param oldValue old value
         * @param newValue new value
         */
-        protected void firePropertyChange (String name, Object oldValue, Object newValue) {
+        protected void firePropertyChange (String name, @NullAllowed Object oldValue, Object newValue) {
             prop ().firePropertyChange (name, oldValue, newValue);
         }
         

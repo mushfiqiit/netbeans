@@ -39,6 +39,8 @@ import javax.swing.table.AbstractTableModel;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.PlainDocument;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.java.platform.JavaPlatformManager;
@@ -82,7 +84,7 @@ public class JWSProjectProperties /*implements TableModelListener*/ {
     
     private static final Logger LOG = Logger.getLogger(JWSProjectProperties.class.getName());
 
-    public static final String DEFAULT_PLATFORM   = JavaPlatformManager.getDefault().getDefaultPlatform().getProperties().get("platform.ant.name"); //NOI18N
+    @NullAllowed public static final String DEFAULT_PLATFORM   = JavaPlatformManager.getDefault().getDefaultPlatform().getProperties().get("platform.ant.name"); //NOI18N
 
     public static final String JNLP_ENABLED      = "jnlp.enabled";
     public static final String JNLP_ICON         = "jnlp.icon";
@@ -152,7 +154,7 @@ public class JWSProjectProperties /*implements TableModelListener*/ {
     
     private StoreGroup jnlpPropGroup = new StoreGroup();
     
-    private J2SEPropertyEvaluator j2sePropEval;
+    @NullAllowed private J2SEPropertyEvaluator j2sePropEval;
     private PropertyEvaluator evaluator;
     private Project project;
     
@@ -172,15 +174,15 @@ public class JWSProjectProperties /*implements TableModelListener*/ {
     private static final String LIB_JAVAWS = "javaws.jar";  //NOI18N
     private static final String LIB_PLUGIN = "plugin.jar";  //NOI18N
 
-    private DescType selectedDescType = null;
+    @NullAllowed private DescType selectedDescType = null;
 
 
     // signing
-    String signing;
-    String signingKeyStore;
-    String signingKeyAlias;
-    char [] signingKeyStorePassword;
-    char [] signingKeyPassword;
+    @NullAllowed String signing;
+    @NullAllowed String signingKeyStore;
+    @NullAllowed String signingKeyAlias;
+    @NullAllowed char [] signingKeyStorePassword;
+    @NullAllowed char [] signingKeyPassword;
     
     // resources
     List<? extends File> runtimeCP;
@@ -189,7 +191,7 @@ public class JWSProjectProperties /*implements TableModelListener*/ {
 
     // Models 
     JToggleButton.ToggleButtonModel enabledModel;
-    JToggleButton.ToggleButtonModel allowOfflineModel;
+    @NullAllowed JToggleButton.ToggleButtonModel allowOfflineModel;
     
     ComboBoxModel codebaseModel;
     ComboBoxModel appletClassModel;
@@ -198,13 +200,13 @@ public class JWSProjectProperties /*implements TableModelListener*/ {
     ButtonModel applicationDescButtonModel;
     ButtonModel appletDescButtonModel;
     ButtonModel compDescButtonModel;
-    private ButtonGroup bg;
+    @NullAllowed private ButtonGroup bg;
     
-    PropertiesTableModel extResTableModel;
-    PropertiesTableModel appletParamsTableModel;
+    @NullAllowed PropertiesTableModel extResTableModel;
+    @NullAllowed PropertiesTableModel appletParamsTableModel;
     
     // and Documents
-    Document iconDocument;
+    @NullAllowed Document iconDocument;
     Document codebaseURLDocument;
     Document appletWidthDocument;
     Document appletHeightDocument;
@@ -237,6 +239,7 @@ public class JWSProjectProperties /*implements TableModelListener*/ {
     
 
     /** Getter method */
+    @CheckForNull
     public static JWSProjectProperties getInstanceIfExists(Project proj) {
         assert proj != null;
         String projDir = proj.getProjectDirectory().getPath();
@@ -248,6 +251,7 @@ public class JWSProjectProperties /*implements TableModelListener*/ {
     }
 
     /** Getter method */
+    @CheckForNull
     public static JWSProjectProperties getInstanceIfExists(Lookup context) {
         Project proj = context.lookup(Project.class);
         return getInstanceIfExists(proj);
@@ -504,11 +508,11 @@ public class JWSProjectProperties /*implements TableModelListener*/ {
         return result;
     }
     
-    private void setOrRemove(EditableProperties props, String name, char [] value) {
+    private void setOrRemove(EditableProperties props, String name, @NullAllowed char [] value) {
         setOrRemove(props, name, value != null ? new String(value) : null);
     }
 
-    private void setOrRemove(EditableProperties props, String name, String value) {
+    private void setOrRemove(EditableProperties props, String name, @NullAllowed String value) {
         if (value != null) {
             props.setProperty(name, value);
         } else {
@@ -623,6 +627,7 @@ public class JWSProjectProperties /*implements TableModelListener*/ {
 
     }
 
+    @CheckForNull
     private DescType getSelectedDescType() {
         DescType toReturn = null;
         if (applicationDescButtonModel.isSelected()) {
@@ -655,6 +660,7 @@ public class JWSProjectProperties /*implements TableModelListener*/ {
         return doc;
     }
     
+    @CheckForNull
     public String getCodebaseLocation() {
         return evaluator.getProperty(JNLP_CBASE_USER);
     }
@@ -666,6 +672,7 @@ public class JWSProjectProperties /*implements TableModelListener*/ {
     }
     
     // only should return JNLP properties
+    @CheckForNull
     public String getProperty(String propName) {
         return evaluator.getProperty(propName);
     }
@@ -826,6 +833,7 @@ public class JWSProjectProperties /*implements TableModelListener*/ {
             properties.get(rowIndex).put(propSuffixes[columnIndex], (String) aValue);
         }
         
+        @CheckForNull
         public Object getValueAt(int rowIndex, int columnIndex) {
             return properties.get(rowIndex).get(propSuffixes[columnIndex]);
         }
@@ -929,6 +937,7 @@ public class JWSProjectProperties /*implements TableModelListener*/ {
             return getDisplayName();
         }
 
+        @CheckForNull
         static MixedCodeOptions fromPropertyValue(final String propValue) {
             assert propValue != null;
             for (MixedCodeOptions option : MixedCodeOptions.values()) {
@@ -1079,6 +1088,7 @@ public class JWSProjectProperties /*implements TableModelListener*/ {
      * @return canonical path to item if it exists, null otherwise
      * @throws IOException
      */
+    @CheckForNull
     private static String classPathItemExistsCanonical(String item) throws IOException {
         if(item != null) {
             final File itemFile = new File(item);
@@ -1146,6 +1156,7 @@ public class JWSProjectProperties /*implements TableModelListener*/ {
      * @return pair of Strings representing the same path, key is the referenced path, value is the dereferenced path
      * @throws IOException
      */
+    @CheckForNull
     private static String[] getPreferredPlatformLib(final PropertyEvaluator eval, final String platform, final String name) throws IOException {
         String path[] = null;
         if(platform != null && !platform.equals(DEFAULT_PLATFORM)) {
@@ -1288,6 +1299,7 @@ public class JWSProjectProperties /*implements TableModelListener*/ {
      * @return path to library if it exists or null
      * @throws IOException
      */
+    @CheckForNull
     private static String findLibMac(final String name) throws IOException {
         //On Mac deploy is fixed, attempting to find javaws.jar and plugin.jar at various fallback locations
         String[] macFolders={
@@ -1314,6 +1326,7 @@ public class JWSProjectProperties /*implements TableModelListener*/ {
      * @return path to library if it exists or null, if possible the path will be referenced by platform property
      * @throws IOException
      */
+    @CheckForNull
     private static String[] findLib(
             final PropertyEvaluator eval,
             final String folderProp,
@@ -1355,7 +1368,7 @@ public class JWSProjectProperties /*implements TableModelListener*/ {
         return DescType.applet.toString().equals(ep.getProperty(JNLP_DESCRIPTOR));
     }
 
-    public static boolean isTrue(final String value) {
+    public static boolean isTrue(@NullAllowed final String value) {
         return value != null &&
                 (value.equalsIgnoreCase("true") ||  //NOI18N
                  value.equalsIgnoreCase("yes") ||   //NOI18N

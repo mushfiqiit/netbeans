@@ -33,6 +33,8 @@ import javax.swing.JPanel;
 import javax.swing.JToggleButton;
 import javax.swing.JToolBar;
 import javax.swing.text.DefaultEditorKit;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.api.search.SearchControl;
 import org.netbeans.modules.search.ResultView;
@@ -89,7 +91,7 @@ public abstract class AbstractSearchResultsPanel extends javax.swing.JPanel
     protected JButton btnPrev = new JButton();
     protected JButton btnNext = new JButton();
     protected JToggleButton btnExpand = new JToggleButton();
-    private final Presenter searchProviderPresenter;
+    @NullAllowed private final Presenter searchProviderPresenter;
     private Lookup lookup;
     private volatile boolean btnStopRefreshInRefreshMode = false;
 
@@ -97,7 +99,7 @@ public abstract class AbstractSearchResultsPanel extends javax.swing.JPanel
      * Creates new form AbstractSearchResultsPanel
      */
     public AbstractSearchResultsPanel(SearchComposition<?> searchComposition,
-            SearchProvider.Presenter searchProviderPresenter) {
+            @NullAllowed SearchProvider.Presenter searchProviderPresenter) {
         this.searchComposition = searchComposition;
         this.searchProviderPresenter = searchProviderPresenter;
         initComponents();
@@ -411,6 +413,7 @@ public abstract class AbstractSearchResultsPanel extends javax.swing.JPanel
     protected void onDetailShift(Node n) {
     }
 
+    @CheckForNull
     private Node findShiftNode(int direction, OutlineView outlineView,
             boolean canExpand) {
         Node[] selected = getExplorerManager().getSelectedNodes();
@@ -425,6 +428,7 @@ public abstract class AbstractSearchResultsPanel extends javax.swing.JPanel
                 canExpand);
     }
 
+    @CheckForNull
     Node findDetailNode(Node fromNode, int direction,
             OutlineView outlineView, boolean canExpand) {
         return findUp(fromNode, direction,
@@ -441,6 +445,7 @@ public abstract class AbstractSearchResultsPanel extends javax.swing.JPanel
      * sibling, -1 to start from its previous sibling.
      * @param dir Direction: 1 for next, -1 for previous.
      */
+    @CheckForNull
     Node findUp(Node node, int dir, int offset, OutlineView outlineView,
             boolean canExpand) {
         if (node == null) {
@@ -469,6 +474,7 @@ public abstract class AbstractSearchResultsPanel extends javax.swing.JPanel
     /**
      * Find Depth-first search to find a detail node in the subtree.
      */
+    @CheckForNull
     private Node findDown(Node node, Node[] siblings, int nodeIndex,
             int dir, OutlineView outlineView, boolean canExpand) {
 

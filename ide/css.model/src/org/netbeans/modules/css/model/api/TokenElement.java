@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.css.model.api;
 
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * For leaf nodes containing just tokens
  *
@@ -29,6 +31,6 @@ public interface TokenElement extends PlainElement {
     public CharSequence getContent();
     
     @Override
-    public void setContent(CharSequence value);
+    public void setContent(@NullAllowed CharSequence value);
     
 }

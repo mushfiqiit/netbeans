@@ -24,6 +24,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -33,15 +35,15 @@ public class KODataBindContext {
 
     private static final Logger LOGGER = Logger.getLogger(KODataBindContext.class.getName());
 
-    private final KODataBindContext original;
+    @NullAllowed private final KODataBindContext original;
 
     private final List<ParentContext> parents;
 
-    private String data;
+    @NullAllowed private String data;
 
     private boolean inForEach;
 
-    private String alias;
+    @NullAllowed private String alias;
 
     public KODataBindContext() {
         this.original = null;
@@ -67,11 +69,11 @@ public class KODataBindContext {
         return result;
     }
 
-    public void push(String newData, boolean foreach, String alias) {
+    public void push(String newData, boolean foreach, @NullAllowed String alias) {
         push(newData, foreach, alias, false);
     }
 
-    private void push(String newData, boolean foreach, String alias, boolean noExpansion) {
+    private void push(String newData, boolean foreach, @NullAllowed String alias, boolean noExpansion) {
         assert !foreach || newData != null;
         assert alias == null || foreach;
 
@@ -102,6 +104,7 @@ public class KODataBindContext {
         alias = context.getAlias();
     }
 
+    @CheckForNull
     public KODataBindContext getOriginal() {
         return original;
     }
@@ -129,6 +132,7 @@ public class KODataBindContext {
         return inForEach;
     }
 
+    @CheckForNull
     public String getAlias() {
         return alias;
     }
@@ -176,9 +180,9 @@ public class KODataBindContext {
 
         private final boolean inForEach;
 
-        private final String alias;
+        @NullAllowed private final String alias;
 
-        public ParentContext(String value, boolean inForEach, String alias) {
+        public ParentContext(String value, boolean inForEach, @NullAllowed String alias) {
             this.value = value;
             this.inForEach = inForEach;
             this.alias = alias;
@@ -192,6 +196,7 @@ public class KODataBindContext {
             return inForEach;
         }
 
+        @CheckForNull
         public String getAlias() {
             return alias;
         }

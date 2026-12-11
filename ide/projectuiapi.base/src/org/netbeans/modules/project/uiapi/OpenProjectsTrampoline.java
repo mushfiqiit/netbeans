@@ -21,6 +21,8 @@ package org.netbeans.modules.project.uiapi;
 
 import java.beans.PropertyChangeListener;
 import java.util.concurrent.Future;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ui.ProjectGroup;
 import org.netbeans.api.project.ui.ProjectGroupChangeListener;
@@ -42,12 +44,13 @@ public interface OpenProjectsTrampoline {
 
     public Future<Project[]> openProjectsAPI();
 
-    public void removePropertyChangeListenerAPI( PropertyChangeListener listener );
+    public void removePropertyChangeListenerAPI( @NullAllowed PropertyChangeListener listener );
     
     public Project getMainProject();
     
-    public void setMainProject(Project project);
+    public void setMainProject(@NullAllowed Project project);
     
+    @CheckForNull
     public ProjectGroup getActiveProjectGroupAPI();
 
     public void addProjectGroupChangeListenerAPI(ProjectGroupChangeListener listener);

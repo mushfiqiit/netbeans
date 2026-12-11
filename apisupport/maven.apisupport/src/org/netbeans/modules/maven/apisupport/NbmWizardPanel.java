@@ -21,6 +21,7 @@ package org.netbeans.modules.maven.apisupport;
 
 import java.awt.Component;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.api.archetype.Archetype;
 import org.netbeans.validation.api.ui.ValidationGroup;
 import org.openide.WizardDescriptor;
@@ -34,7 +35,7 @@ import static org.netbeans.modules.maven.apisupport.Bundle.*;
  */
 public class NbmWizardPanel implements WizardDescriptor.FinishablePanel<WizardDescriptor> {
     
-    private WizardDescriptor wizardDescriptor;
+    @NullAllowed private WizardDescriptor wizardDescriptor;
     private NbmWizardPanelVisual component;
 
     private final Archetype archetype;

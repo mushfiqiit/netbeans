@@ -37,6 +37,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Predicate;
 import javax.swing.text.StyledDocument;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.guards.GuardedSectionManager;
 import org.netbeans.api.java.lexer.JavaTokenId;
 import org.netbeans.modules.java.source.transform.FieldGroupTree;
@@ -67,7 +69,7 @@ public abstract class PositionEstimator {
     final DiffContext diffContext;
     boolean initialized;
     final TokenSequence<JavaTokenId> seq;
-    GuardedSectionManager guards;
+    @NullAllowed GuardedSectionManager guards;
 
     PositionEstimator(final List<? extends Tree> oldL, final List<? extends Tree> newL, final DiffContext diffContext) {
         this.oldL = oldL;
@@ -127,7 +129,7 @@ public abstract class PositionEstimator {
      * 
      * @return start offset and end offset of the section
      */
-    public abstract int[] sectionRemovalBounds(StringBuilder replacement);
+    public abstract int[] sectionRemovalBounds(@NullAllowed StringBuilder replacement);
             
     /**
      * Return line insertion type for given estimator.
@@ -138,6 +140,7 @@ public abstract class PositionEstimator {
     
     public abstract String head();
     public abstract String sep();
+    @CheckForNull
     public abstract String getIndentString();
     public String append(int index) {return "";}
     
@@ -437,7 +440,7 @@ public abstract class PositionEstimator {
         /**
          * Used when all elements from the list was removed.
          */
-        public int[] sectionRemovalBounds(StringBuilder replacement) {
+        public int[] sectionRemovalBounds(@NullAllowed StringBuilder replacement) {
             // this part should be generalized
             assert !oldL.isEmpty() && newL.isEmpty(); // check the call correctness
             SourcePositions positions = diffContext.trees.getSourcePositions();
@@ -575,7 +578,7 @@ public abstract class PositionEstimator {
         /**
          * Used when all elements from the list was removed.
          */
-        public int[] sectionRemovalBounds(StringBuilder replacement) {
+        public int[] sectionRemovalBounds(@NullAllowed StringBuilder replacement) {
             if (!initialized) initialize();
             // this part should be generalized
             assert !oldL.isEmpty() && newL.isEmpty(); // check the call correctness
@@ -762,7 +765,7 @@ public abstract class PositionEstimator {
             return startPos;
         }
         
-        public int[] sectionRemovalBounds(StringBuilder replacement) {
+        public int[] sectionRemovalBounds(@NullAllowed StringBuilder replacement) {
             if (!initialized) initialize();
             // this part should be generalized
             assert !oldL.isEmpty() && newL.isEmpty(); // check the call correctness
@@ -908,6 +911,7 @@ public abstract class PositionEstimator {
             initialized = true;
         }
         
+        @CheckForNull
         public String getIndentString() {
             if (!initialized) initialize();
             Map<String, Integer> map = new HashMap<String, Integer>();
@@ -947,7 +951,7 @@ public abstract class PositionEstimator {
             throw new UnsupportedOperationException("Not supported yet.");
         }
         
-        public int[] sectionRemovalBounds(StringBuilder replacement) {
+        public int[] sectionRemovalBounds(@NullAllowed StringBuilder replacement) {
             throw new UnsupportedOperationException("Not supported yet.");
         }
 
@@ -992,6 +996,7 @@ public abstract class PositionEstimator {
             this.sectionStart = diffContext.blockSequences.findSectionStart(start);
         }
         
+        @CheckForNull
         private JavaTokenId moveToSrcRelevantBounded(TokenSequence seq, Direction dir) {
             int bound = dir == Direction.BACKWARD ? sectionStart : sectionEnd;
             return moveToDifferentThan(seq, dir, nonRelevant, bound);
@@ -1240,7 +1245,7 @@ public abstract class PositionEstimator {
         /**
          * Used when all elements from the list was removed.
          */
-        public int[] sectionRemovalBounds(StringBuilder replacement) {
+        public int[] sectionRemovalBounds(@NullAllowed StringBuilder replacement) {
             if (!initialized) initialize();
             // this part should be generalized
             assert !oldL.isEmpty() && newL.isEmpty(); // check the call correctness
@@ -1446,7 +1451,7 @@ public abstract class PositionEstimator {
         /**
          * Used when all elements from the list was removed.
          */
-        public int[] sectionRemovalBounds(StringBuilder replacement) {
+        public int[] sectionRemovalBounds(@NullAllowed StringBuilder replacement) {
             if (!initialized) initialize();
             // this part should be generalized
             assert !oldL.isEmpty() && newL.isEmpty(); // check the call correctness
@@ -1678,7 +1683,7 @@ public abstract class PositionEstimator {
         /**
          * Used when all elements from the list was removed.
          */
-        public int[] sectionRemovalBounds(StringBuilder replacement) {
+        public int[] sectionRemovalBounds(@NullAllowed StringBuilder replacement) {
             if (!initialized) initialize();
             // this part should be generalized
             assert !oldL.isEmpty() && newL.isEmpty(); // check the call correctness
@@ -1804,6 +1809,7 @@ public abstract class PositionEstimator {
      * @return      relevant token identifier.
      *
      */
+    @CheckForNull
     public static JavaTokenId moveToSrcRelevant(TokenSequence<JavaTokenId> seq,
                                                  Direction dir)
     {
@@ -1862,6 +1868,7 @@ public abstract class PositionEstimator {
         return savePos;
     }
 
+    @CheckForNull
     @SuppressWarnings("empty-statement")
     public static JavaTokenId moveToDifferentThan(
         TokenSequence<JavaTokenId> seq,
@@ -1870,6 +1877,7 @@ public abstract class PositionEstimator {
         return moveToDifferentThan(seq, dir, set, -1);
     }
     
+    @CheckForNull
     public static JavaTokenId moveToDifferentThan(
         TokenSequence<JavaTokenId> seq,
         Direction dir,

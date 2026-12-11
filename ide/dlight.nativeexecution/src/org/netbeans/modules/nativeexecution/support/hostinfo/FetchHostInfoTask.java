@@ -21,6 +21,7 @@ package org.netbeans.modules.nativeexecution.support.hostinfo;
 import java.io.IOException;
 import java.util.Collection;
 import java.util.logging.Level;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 import org.netbeans.modules.nativeexecution.api.HostInfo;
 import org.netbeans.modules.nativeexecution.support.Computable;
@@ -31,6 +32,7 @@ public final class FetchHostInfoTask implements Computable<ExecutionEnvironment,
 
     private static final java.util.logging.Logger log = Logger.getInstance();
 
+    @CheckForNull
     @Override
     public final HostInfo compute(ExecutionEnvironment execEnv) throws InterruptedException {
         final Collection<? extends HostInfoProvider> providers = Lookup.getDefault().lookupAll(HostInfoProvider.class);

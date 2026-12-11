@@ -19,6 +19,7 @@
 package org.netbeans.modules.java.module.graph;
 
 import java.awt.Image;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.core.spi.multiview.MultiViewDescription;
 import org.netbeans.core.spi.multiview.MultiViewElement;
@@ -51,6 +52,7 @@ class GraphMultiViewDescription implements MultiViewDescription {
         return Bundle.TITLE_Graph();
     }
 
+    @CheckForNull
     @Override
     public Image getIcon() {
         return null;

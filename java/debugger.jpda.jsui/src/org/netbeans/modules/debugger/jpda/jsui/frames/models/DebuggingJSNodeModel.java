@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.debugger.jpda.jsui.frames.models;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.debugger.jpda.js.frames.JSStackFrame;
 import java.awt.datatransfer.Transferable;
 import java.io.File;
@@ -49,7 +50,7 @@ public class DebuggingJSNodeModel implements ExtendedNodeModelFilter {
     private static final String SCRIPT_CLASS_IN_HTML = ">Script$";
 
     private final List<ModelListener> listeners = new ArrayList<>();
-    private ModelListener listenerToOriginal;
+    @NullAllowed private ModelListener listenerToOriginal;
     private final Object listenerToOriginalLock = new Object();
     
     @Override

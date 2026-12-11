@@ -36,6 +36,7 @@ import java.lang.ref.WeakReference;
 import javax.swing.BorderFactory;
 import javax.swing.Icon;
 import javax.swing.UIManager;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Panel that can collapse to a small size and be reexpanded.
@@ -60,10 +61,10 @@ public final class TapPanel extends javax.swing.JPanel {
         setLayout ( new TrivialLayout () );
     }
 
-    private static WeakReference<Adap> adapRef = null;
+    @NullAllowed private static WeakReference<Adap> adapRef = null;
 
     static class Adap extends MouseAdapter implements MouseMotionListener {
-        MouseListener other = null;
+        @NullAllowed MouseListener other = null;
 
         public void mouseEntered (MouseEvent e) {
             ( (TapPanel) e.getSource () ).setArmed ( true );

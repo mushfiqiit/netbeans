@@ -22,6 +22,7 @@ package org.netbeans.modules.gsf.testrunner.ui.api;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.openide.DialogDisplayer;
@@ -90,6 +91,7 @@ public class UICommonUtils {
      * @return  the grabbed <code>FileObject</code>,
      *          or <code>null</code> in case of failure
      */
+    @CheckForNull
     @NbBundle.Messages({"# {0} - selected node's display name",
         "MSG_file_from_node_failed=File cannot be found for selected node: {0}.",
         "# {0} - source file",

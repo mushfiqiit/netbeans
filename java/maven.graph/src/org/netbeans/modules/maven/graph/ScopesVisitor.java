@@ -21,6 +21,7 @@ package org.netbeans.modules.maven.graph;
 
 import java.util.List;
 import java.util.Stack;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.graph.DependencyGraphScene;
 import org.netbeans.modules.java.graph.GraphNodeImplementation;
 import org.netbeans.modules.java.graph.GraphNodeVisitor;
@@ -31,7 +32,7 @@ import org.netbeans.modules.java.graph.GraphNodeVisitor;
  */
 public class ScopesVisitor implements GraphNodeVisitor<MavenDependencyNode> {
     private final DependencyGraphScene scene;
-    private GraphNodeImplementation root;
+    @NullAllowed private GraphNodeImplementation root;
     private final Stack<GraphNodeImplementation> path;
     private final List<String> scopes;
 

@@ -41,6 +41,7 @@ import javax.swing.SwingConstants;
 import org.json.simple.JSONObject;
 import org.json.simple.JSONValue;
 import org.json.simple.parser.ParseException;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.web.browser.api.PageInspector;
 import org.netbeans.modules.web.browser.spi.MessageDispatcher;
@@ -72,19 +73,19 @@ public class PageInspectorImpl extends PageInspector {
     /** Property change support. */
     private final PropertyChangeSupport propChangeSupport = new PropertyChangeSupport(this);
     /** Current inspected page. */
-    private PageModel pageModel;
+    @NullAllowed private PageModel pageModel;
     /** Message listener for the inspected page. */
-    private MessageListener messageListener;
+    @NullAllowed private MessageListener messageListener;
     /** Message dispatcher for the inspected page. */
-    private MessageDispatcher messageDispatcher;
+    @NullAllowed private MessageDispatcher messageDispatcher;
     /** Lock guarding access to modifiable fields. */
     private final Object LOCK = new Object();
     /** Lock guarding access to {@code pageModel} field. */
     private final Object PAGE_MODEL_LOCK = new Object();
     /** Page inspector customizer for the inspected page. */
-    private PageInspectorCustomizer pageInspectorCustomizer;
+    @NullAllowed private PageInspectorCustomizer pageInspectorCustomizer;
     /** Listener for a page inspector customizer. */
-    private PropertyChangeListener pageInspectorCustomizerListener;
+    @NullAllowed private PropertyChangeListener pageInspectorCustomizerListener;
 
     /**
      * Creates a new {@code PageInspectorImpl}.
@@ -316,7 +317,7 @@ public class PageInspectorImpl extends PageInspector {
      * @param oldValue old value of the property or {@code null}.
      * @param newValue new value of the property or {@code null}.
      */
-    private void firePropertyChange(String propName, Object oldValue, Object newValue) {
+    private void firePropertyChange(String propName, @NullAllowed Object oldValue, Object newValue) {
         propChangeSupport.firePropertyChange(propName, oldValue, newValue);
     }
 

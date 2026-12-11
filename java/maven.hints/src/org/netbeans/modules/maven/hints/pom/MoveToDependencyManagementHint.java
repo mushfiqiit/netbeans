@@ -29,6 +29,7 @@ import java.util.logging.Logger;
 import java.util.prefs.Preferences;
 import javax.swing.JComponent;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.editor.NbEditorUtilities;
 import org.netbeans.modules.maven.hints.pom.spi.Configuration;
@@ -105,6 +106,7 @@ public class MoveToDependencyManagementHint implements SelectionPOMFixProvider {
         return err;
     }
 
+    @CheckForNull
     @Override
     public JComponent getCustomizer(Preferences preferences) {
         return null;
@@ -241,6 +243,7 @@ public class MoveToDependencyManagementHint implements SelectionPOMFixProvider {
         }
     }
 
+    @CheckForNull
     private static List<Dependency> getSelectedDependencies(POMModel mdl, int start, int end) {
         DocumentComponent comp1 = mdl.findComponent(start);
 
@@ -288,6 +291,7 @@ public class MoveToDependencyManagementHint implements SelectionPOMFixProvider {
         return toRet;
     }
 
+    @CheckForNull
     private static POMComponent findEnclosing(DocumentComponent comp1) {
         if (comp1 instanceof ModelList) {
             return (POMComponent)comp1.getParent();

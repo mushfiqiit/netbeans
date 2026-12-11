@@ -32,6 +32,7 @@ import javax.swing.Action;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.web.common.spi.ImportantFilesImplementation;
@@ -101,7 +102,7 @@ public final class ImportantFiles {
         final ChangeSupport changeSupport = new ChangeSupport(this);
 
         // @GuardedBy("this")
-        private Node importantFilesNode;
+        @NullAllowed private Node importantFilesNode;
 
 
         ImportantFilesNodeList(Project project) {

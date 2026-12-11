@@ -20,6 +20,8 @@ package org.netbeans.modules.java.editor.semantic;
 
 import com.sun.source.tree.Tree;
 import java.util.concurrent.atomic.AtomicBoolean;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CancellableTask;
 import org.netbeans.api.java.source.support.CancellableTreePathScanner;
 import org.netbeans.api.java.source.support.CancellableTreeScanner;
@@ -57,9 +59,10 @@ public abstract class ScanningCancellableTask<T> implements CancellableTask<T> {
         canceled.set(false);
     }
     
-    private CancellableTreePathScanner pathScanner;
-    private CancellableTreeScanner     scanner;
+    @NullAllowed private CancellableTreePathScanner pathScanner;
+    @NullAllowed private CancellableTreeScanner     scanner;
     
+    @CheckForNull
     protected <R, P> R scan(CancellableTreePathScanner<R, P> scanner, Tree toScan, P p) {
         if (isCancelled())
             return null;
@@ -80,6 +83,7 @@ public abstract class ScanningCancellableTask<T> implements CancellableTask<T> {
         }
     }
 
+    @CheckForNull
     protected <R, P> R scan(CancellableTreeScanner<R, P> scanner, Tree toScan, P p) {
         if (isCancelled())
             return null;

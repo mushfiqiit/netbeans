@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.autoupdate.ui;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.OperationContainer;
 import org.netbeans.api.autoupdate.OperationSupport;
 import org.netbeans.modules.autoupdate.ui.wizards.UninstallUnitWizard;
@@ -92,20 +94,20 @@ import org.openide.util.TaskListener;
  */
 public final class UnitTab extends javax.swing.JPanel {
     static final String PROP_LAST_CHECK = "lastCheckTime"; // NOI18N    
-    private PreferenceChangeListener preferenceChangeListener;    
+    @NullAllowed private PreferenceChangeListener preferenceChangeListener;    
     private UnitTable table = null;
     private UnitDetails details = null;
     private UnitCategoryTableModel model = null;
-    private DocumentListener dlForSearch;
-    private FocusListener flForSearch;
+    @NullAllowed private DocumentListener dlForSearch;
+    @NullAllowed private FocusListener flForSearch;
     private String filter = "";
     private PluginManagerUI manager = null;
     private PopupActionSupport popupActionsSupport;
     private ButtonActionSupport buttonsActionsSupport;
-    private TabAction reloadAction;
+    @NullAllowed private TabAction reloadAction;
     private RowTabAction moreAction;
     private RowTabAction lessAction;
-    private RowTabAction removeLocallyDownloaded;
+    @NullAllowed private RowTabAction removeLocallyDownloaded;
     
     private static Boolean isWaitingForExternal = false;
     
@@ -133,7 +135,7 @@ public final class UnitTab extends javax.swing.JPanel {
         }
     });
     private static final RequestProcessor DOWNLOAD_SIZE_PROCESSOR = new RequestProcessor ("download-size-processor", 1, true);
-    private Task getDownloadSizeTask = null;
+    @NullAllowed private Task getDownloadSizeTask = null;
     
     /** Creates new form UnitTab */
     public UnitTab (UnitTable table, UnitDetails details, PluginManagerUI manager) {
@@ -247,7 +249,7 @@ public final class UnitTab extends javax.swing.JPanel {
         focusTable ();
     }
     
-    private void prepareTopButton (Action action) {
+    private void prepareTopButton (@NullAllowed Action action) {
         if(action!=null) {
             topButton.setToolTipText ((String)action.getValue (JComponent.TOOL_TIP_TEXT_KEY));
             topButton.setAction (action);
@@ -515,7 +517,7 @@ public final class UnitTab extends javax.swing.JPanel {
         lWarning.setIcon (null);
     }
     
-    private void setSelectionInfo (String downloadSize, int count) {
+    private void setSelectionInfo (@NullAllowed String downloadSize, int count) {
         String operationNameKey = null;
         switch (model.getType ()) {
         case INSTALLED :
@@ -553,7 +555,7 @@ public final class UnitTab extends javax.swing.JPanel {
         showDetailsAtRow (row, null);
     }
     
-    private void showDetailsAtRow (int row, Action action) {
+    private void showDetailsAtRow (int row, @NullAllowed Action action) {
         if (row == -1) {
             details.setUnit (null);
         } else {
@@ -798,9 +800,9 @@ public final class UnitTab extends javax.swing.JPanel {
     
     class ButtonActionSupport {
 
-        private final TabAction[] actions;
+        @NullAllowed private final TabAction[] actions;
 
-        ButtonActionSupport(TabAction[] actions) {
+        ButtonActionSupport(@NullAllowed TabAction[] actions) {
             this.actions = actions;
         }
 
@@ -896,6 +898,7 @@ public final class UnitTab extends javax.swing.JPanel {
             }
         }
         
+        @CheckForNull
         private Point getPositionForPopup () {
             int r = table.getSelectedRow ();
             int c = table.getSelectedColumn ();
@@ -1008,8 +1011,8 @@ public final class UnitTab extends javax.swing.JPanel {
     
     private  abstract class TabAction extends AbstractAction {
         private String name;
-        private String actionCategory;
-        public TabAction (String nameKey, KeyStroke accelerator, String actionCategoryKey) {
+        @NullAllowed private String actionCategory;
+        public TabAction (String nameKey, @NullAllowed KeyStroke accelerator, @NullAllowed String actionCategoryKey) {
             super (textForKey (nameKey));
             this.actionCategory = actionCategoryKey;//(actionCategoryKey != null) ? NbBundle.getMessage(UnitTab.class, actionCategoryKey) : null;
             if(accelerator!=null) {
@@ -1021,7 +1024,7 @@ public final class UnitTab extends javax.swing.JPanel {
             putIntoActionMap (table);
         }
         
-        public TabAction (String key, String actionCategoryKey) {
+        public TabAction (String key, @NullAllowed String actionCategoryKey) {
             this (key, null, actionCategoryKey);
         }
         
@@ -1029,10 +1032,12 @@ public final class UnitTab extends javax.swing.JPanel {
             return name;
         }
         
+        @CheckForNull
         public String getActionCategory () {
             return getActionCategoryImpl ();//NOI18N
         }
         
+        @CheckForNull
         protected String getActionCategoryImpl () {
             return actionCategory;
         }
@@ -1086,7 +1091,7 @@ public final class UnitTab extends javax.swing.JPanel {
             }
         }
         @Override
-        public final void actionPerformed (ActionEvent e) {
+        public final void actionPerformed (@NullAllowed ActionEvent e) {
             try {
                 performerImpl ();
             } finally {
@@ -1107,16 +1112,16 @@ public final class UnitTab extends javax.swing.JPanel {
     }
     
     private abstract class RowTabAction extends TabAction {
-        private Unit u;
+        @NullAllowed private Unit u;
         private int row;
-        public RowTabAction (String nameKey, String actionCategoryKey) {
+        public RowTabAction (String nameKey, @NullAllowed String actionCategoryKey) {
             super (nameKey, actionCategoryKey);
         }
         
-        public RowTabAction (String nameKey, KeyStroke accelerator, String actionCategoryKey) {
+        public RowTabAction (String nameKey, KeyStroke accelerator, @NullAllowed String actionCategoryKey) {
             super (nameKey, accelerator, actionCategoryKey);
         }
-        public void unitChanged (int row, Unit u) {
+        public void unitChanged (int row, @NullAllowed Unit u) {
             this.u = u;
             this.row = row;
             unitChanged();
@@ -2245,7 +2250,7 @@ public final class UnitTab extends javax.swing.JPanel {
     
     
     private class ReloadAction extends TabAction {
-        Task reloadTask = null;
+        @NullAllowed Task reloadTask = null;
         @SuppressWarnings("OverridableMethodCallInConstructor")
         public ReloadAction (String nameKey) {            
             super (nameKey, KeyStroke.getKeyStroke (KeyEvent.VK_R, KeyEvent.CTRL_DOWN_MASK), null);

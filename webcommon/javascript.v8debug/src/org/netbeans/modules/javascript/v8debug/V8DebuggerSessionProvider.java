@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.javascript.v8debug;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.debugger.ContextProvider;
 import org.netbeans.spi.debugger.SessionProvider;
@@ -58,6 +59,7 @@ public class V8DebuggerSessionProvider extends SessionProvider {
         return getSessionName(dbg.getHost(), dbg.getPort());
     }
 
+    @CheckForNull
     @Override
     public String getLocationName() {
         return null;

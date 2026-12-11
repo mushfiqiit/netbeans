@@ -24,6 +24,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.prefs.BackingStoreException;
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.util.NbBundle;
 import org.openide.util.NbPreferences;
 
@@ -110,6 +111,7 @@ public final class ResizeOptions {
         prefs.put("type", option.getType().name()); // NOI18N
     }
 
+    @CheckForNull
     private ResizeOption load(Preferences prefs) {
         String name = prefs.get("displayName", null); // NOI18N
         int width = prefs.getInt("width", -1); // NOI18N

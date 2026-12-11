@@ -20,6 +20,7 @@ package org.netbeans.modules.refactoring.php.ui.tree;
 
 import java.beans.BeanInfo;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.refactoring.spi.ui.TreeElement;
@@ -41,6 +42,7 @@ public class FolderTreeElement implements TreeElement {
         this.fileObject = fileObject;
     }
 
+    @CheckForNull
     @Override
     public TreeElement getParent(boolean isLogical) {
         Project project = FileOwnerQuery.getOwner(fileObject);
@@ -51,6 +53,7 @@ public class FolderTreeElement implements TreeElement {
         }
     }
 
+    @CheckForNull
     @Override
     public Icon getIcon() {
         Icon result = null;

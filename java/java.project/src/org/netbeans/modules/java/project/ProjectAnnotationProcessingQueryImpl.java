@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.java.project;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.queries.AnnotationProcessingQuery.Result;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
@@ -33,6 +34,7 @@ import org.openide.util.lookup.ServiceProvider;
 @ServiceProvider(service=AnnotationProcessingQueryImplementation.class,position=100)
 public class ProjectAnnotationProcessingQueryImpl implements AnnotationProcessingQueryImplementation {
 
+    @CheckForNull
     public Result getAnnotationProcessingOptions(FileObject file) {
         Project project = FileOwnerQuery.getOwner(file);
         if (project != null) {

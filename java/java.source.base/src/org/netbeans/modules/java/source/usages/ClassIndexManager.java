@@ -50,7 +50,7 @@ public final class ClassIndexManager {
 
     private static final Logger LOG = Logger.getLogger(ClassIndexManager.class.getName());
     
-    private static ClassIndexManager instance;
+    @NullAllowed private static ClassIndexManager instance;
     private final Map<URL, ClassIndexImpl> instances = new HashMap<URL, ClassIndexImpl> ();
     private final Map<URL, ClassIndexImpl> transientInstances = new HashMap<URL, ClassIndexImpl> ();
     private final InternalLock internalLock = new InternalLock();

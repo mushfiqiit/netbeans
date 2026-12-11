@@ -33,6 +33,7 @@ import java.util.List;
 import javax.lang.model.element.Name;
 import javax.swing.SwingUtilities;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.spi.editor.hints.ErrorDescription;
 import org.netbeans.spi.editor.hints.Severity;
@@ -135,7 +136,7 @@ public class CheckRegex {
     }
 
     @CheckForNull
-    private static String identifierBlockSearch(Tree leaf, Name name, Tree statement, BlockTree blocktree) {
+    private static String identifierBlockSearch(Tree leaf, Name name, Tree statement, @NullAllowed BlockTree blocktree) {
         String res = null;
         try {
             BlockTree bt = (BlockTree) leaf;
@@ -191,9 +192,9 @@ public class CheckRegex {
 
     private static final class FixImpl extends JavaFix {
 
-        private final String origString;
+        @NullAllowed private final String origString;
 
-        private FixImpl(CompilationInfo info, TreePath path, String origString) {
+        private FixImpl(CompilationInfo info, TreePath path, @NullAllowed String origString) {
             super(info, path);
             this.origString = origString;
         }

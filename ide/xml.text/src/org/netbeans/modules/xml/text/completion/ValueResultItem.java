@@ -22,6 +22,7 @@ import java.awt.Color;
 
 import java.beans.BeanInfo;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.xml.api.model.*;
 import org.netbeans.spi.editor.completion.CompletionTask;
 import org.netbeans.swing.plaf.LFCustoms;
@@ -49,7 +50,7 @@ class ValueResultItem extends XMLResultItem {
     
     private int delLen;
 
-    public ValueResultItem(int position, GrammarResult res, int delLen, String suffix) {
+    public ValueResultItem(int position, GrammarResult res, int delLen, @NullAllowed String suffix) {
         super(position, res.getDisplayName(), res.getDisplayName());
         this.res = res;
         foreground = Color.magenta;

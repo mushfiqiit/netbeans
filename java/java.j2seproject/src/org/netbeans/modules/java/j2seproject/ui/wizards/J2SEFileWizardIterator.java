@@ -27,6 +27,7 @@ import java.util.Optional;
 import java.util.Set;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
@@ -62,6 +63,7 @@ public class J2SEFileWizardIterator implements JavaFileWizardIteratorFactory {
     private J2SEFileWizardIterator() {        
     }
     
+    @CheckForNull
     @Override
     public WizardDescriptor.Iterator<WizardDescriptor> createIterator(@NonNull FileObject template) {
         return MODULE_INFO_JAVA.equals(template.getNameExt()) ? new WizardDescriptor.AsynchronousInstantiatingIterator<WizardDescriptor>() { //NOI18N

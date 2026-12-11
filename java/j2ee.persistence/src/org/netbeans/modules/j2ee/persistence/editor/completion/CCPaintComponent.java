@@ -32,6 +32,7 @@ import java.util.Map;
 import javax.swing.BorderFactory;
 import javax.swing.Icon;
 import javax.swing.JPanel;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.ImageUtilities;
 import org.openide.util.NbBundle;
 
@@ -116,14 +117,14 @@ public class CCPaintComponent extends JPanel {
         draw(g);
     }
     
-    protected void draw(Graphics g){
+    protected void draw(@NullAllowed Graphics g){
     }
     
     
     /** Draw the icon if it is valid for the given type.
      * Here the initial drawing assignments are also done.
      */
-    protected void drawIcon(Graphics g, Icon icon) {
+    protected void drawIcon(@NullAllowed Graphics g, @NullAllowed Icon icon) {
         Insets i = getInsets();
         if (i != null) {
             drawX = i.left;
@@ -165,14 +166,14 @@ public class CCPaintComponent extends JPanel {
     /** Draw string with given color which is first possibly modified
      * by calling getColor() method to care about selection etc.
      */
-    protected void drawString(Graphics g, String s, Color c) {
+    protected void drawString(@NullAllowed Graphics g, @NullAllowed String s, Color c) {
         if (g != null) {
             g.setColor(getColor(s, c));
         }
         drawStringToGraphics(g, s);
     }
     
-    protected void drawString(Graphics g, String s, Color c, Font font, boolean strike) {
+    protected void drawString(@NullAllowed Graphics g, @NullAllowed String s, Color c, Font font, boolean strike) {
         if (g != null) {
             g.setColor(getColor(s, c));
             g.setFont(font);
@@ -203,11 +204,11 @@ public class CCPaintComponent extends JPanel {
         }
     }
     
-    protected void drawStringToGraphics(Graphics g, String s) {
+    protected void drawStringToGraphics(@NullAllowed Graphics g, @NullAllowed String s) {
         drawStringToGraphics(g, s, null, false);
     }
     
-    protected void drawStringToGraphics(Graphics g, String s, Font font, boolean strike) {
+    protected void drawStringToGraphics(@NullAllowed Graphics g, @NullAllowed String s, @NullAllowed Font font, boolean strike) {
         if (g != null) {
             if (!strike){
                 g.drawString(s, drawX, drawY);
@@ -222,7 +223,7 @@ public class CCPaintComponent extends JPanel {
         drawX += getWidth(s, font);
     }
     
-    protected int getWidth(String s) {
+    protected int getWidth(@NullAllowed String s) {
         Integer i = widths.get(s);
         if (i != null) {
             return i;
@@ -234,14 +235,14 @@ public class CCPaintComponent extends JPanel {
         }
     }
     
-    protected int getWidth(String s, Font font) {
+    protected int getWidth(@NullAllowed String s, @NullAllowed Font font) {
         if (font == null) {
             return getWidth(s);
         }
         return getFontMetrics(font).stringWidth(s);
     }
     
-    protected Color getColor(String s, Color defaultColor) {
+    protected Color getColor(@NullAllowed String s, Color defaultColor) {
         return isSelected ? getForeground()
         : defaultColor;
     }
@@ -287,14 +288,14 @@ public class CCPaintComponent extends JPanel {
     
     public static class NbStringPaintComponent extends CCPaintComponent {
         
-        private String str;
+        @NullAllowed private String str;
         
         public void setString(String str){
             this.str = str;
         }
         
         @Override
-        protected void draw(Graphics g){
+        protected void draw(@NullAllowed Graphics g){
             drawIcon(g, null);
             drawString(g, str, TYPE_COLOR);
         }
@@ -315,7 +316,7 @@ public class CCPaintComponent extends JPanel {
         }
         
         @Override
-        protected void draw(Graphics g){
+        protected void draw(@NullAllowed Graphics g){
             drawIcon(g, ImageUtilities.loadIcon(COLUMN_ICON));
             drawString(g, tableName+".", Color.BLACK);
             drawString(g, columnName, Color.BLACK, getDrawFont().deriveFont(Font.BOLD), false);
@@ -325,14 +326,14 @@ public class CCPaintComponent extends JPanel {
     
     public static final class TableElementPaintComponent extends NbStringPaintComponent {
         
-        private String tableName;
+        @NullAllowed private String tableName;
         
         public void setContent(String tableName) {
             this.tableName = tableName;
         }
         
         @Override
-        protected void draw(Graphics g){
+        protected void draw(@NullAllowed Graphics g){
             drawIcon(g, ImageUtilities.loadIcon(TABLE_ICON));
             drawString(g, tableName, Color.BLACK, getDrawFont().deriveFont(Font.BOLD), false);
         }
@@ -341,14 +342,14 @@ public class CCPaintComponent extends JPanel {
     
     public static final class PersistenceUnitElementPaintComponent extends NbStringPaintComponent {
         
-        private String puName;
+        @NullAllowed private String puName;
         
         public void setContent(String puName) {
             this.puName = puName;
         }
         
         @Override
-        protected void draw(Graphics g){
+        protected void draw(@NullAllowed Graphics g){
             drawIcon(g, ImageUtilities.loadIcon(PU_ICON));
             drawString(g, puName, Color.BLACK, getDrawFont().deriveFont(Font.BOLD), false);
         }
@@ -356,14 +357,14 @@ public class CCPaintComponent extends JPanel {
     }
     public static final class NamedQueryNameElementPaintComponent extends NbStringPaintComponent {
         
-        private String puName;
+        @NullAllowed private String puName;
         
         public void setContent(String puName) {
             this.puName = puName;
         }
         
         @Override
-        protected void draw(Graphics g){
+        protected void draw(@NullAllowed Graphics g){
             drawIcon(g, ImageUtilities.loadIcon(PU_ICON));
             drawString(g, puName, Color.BLACK, getDrawFont().deriveFont(Font.BOLD), false);
         }
@@ -372,14 +373,14 @@ public class CCPaintComponent extends JPanel {
     
     public static final class EntityPropertyElementPaintComponent extends NbStringPaintComponent {
         
-        private String elName;
+        @NullAllowed private String elName;
         
         public void setContent(String elName) {
             this.elName = elName;
         }
         
         @Override
-        protected void draw(Graphics g){
+        protected void draw(@NullAllowed Graphics g){
             drawIcon(g, ImageUtilities.loadIcon(PU_ICON));
             drawString(g, elName, Color.BLACK, getDrawFont().deriveFont(Font.BOLD), false);
         }
@@ -389,7 +390,7 @@ public class CCPaintComponent extends JPanel {
     public static final class NoConnectionItemPaintComponent extends NbStringPaintComponent {
         
         @Override
-        protected void draw(Graphics g){
+        protected void draw(@NullAllowed Graphics g){
             drawIcon(g, ImageUtilities.loadIcon(NOCONNECTION_ICON));
             drawString(g, NbBundle.getMessage(CCPaintComponent.class, "LBL_ConnectToDatabase"), Color.RED, getDrawFont().deriveFont(Font.BOLD), false);
         }
@@ -398,7 +399,7 @@ public class CCPaintComponent extends JPanel {
     public static final class AddConnectionItemPaintComponent extends NbStringPaintComponent {
         
         @Override
-        protected void draw(Graphics g){
+        protected void draw(@NullAllowed Graphics g){
             drawIcon(g, ImageUtilities.loadIcon(CONNECTION_ICON));
             drawString(g, NbBundle.getMessage(CCPaintComponent.class, "LBL_AddConnection"), Color.BLACK, getDrawFont().deriveFont(Font.BOLD), false);
         }

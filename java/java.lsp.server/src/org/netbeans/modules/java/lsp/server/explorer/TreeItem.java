@@ -22,6 +22,7 @@ import java.net.URI;
 import java.util.Objects;
 import org.eclipse.lsp4j.MarkupContent;
 import static org.netbeans.modules.java.lsp.server.protocol.TextDocumentServiceImpl.html2MD;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.URLMapper;
 import org.openide.nodes.Node;
@@ -32,33 +33,33 @@ public class TreeItem {
     }
 
     // accessibilityInformation?: AccessibilityInformation
-    public CollapsibleState collapsibleState;
+    @NullAllowed public CollapsibleState collapsibleState;
     // executed when the tree item is selected.
     // command?: Command
-    public String command;
+    @NullAllowed public String command;
     // contribute item specific actions in the tree
-    public String contextValue;
+    @NullAllowed public String contextValue;
     // ?: string | boolean
     // rendered less prominent. When true, it is derived from resourceUri
-    public String description;
+    @NullAllowed public String description;
     // ?: string | Uri | {dark: string | Uri, light: string | Uri} | ThemeIcon
-    public URI iconUri;
+    @NullAllowed public URI iconUri;
     // id for the tree item that has to be unique across tree.
     // The id is used to preserve the selection and expansion state of the tree item.
     public int id;
     // programatic name of the node
-    public String name;
+    @NullAllowed public String name;
     // human-readable string describing this item
     // ?: string | TreeItemLabel
-    public String label;
+    @NullAllowed public String label;
     // resourceUri?: Uri
-    public String resourceUri;
+    @NullAllowed public String resourceUri;
     // ?: string | MarkdownString | undefined
-    public Object tooltip;
+    @NullAllowed public Object tooltip;
     
     // NBLS-specific items, to be processed by the client:
     // Metadata for the icon.
-    public IconDescriptor iconDescriptor;
+    @NullAllowed public IconDescriptor iconDescriptor;
     
     /**
      * Metadata that describe an icon origin or contents.
@@ -67,12 +68,12 @@ public class TreeItem {
         /**
          * Base URI / imageId of the icon.
          */
-        public URI baseUri;
+        @NullAllowed public URI baseUri;
         
         /**
          * Supplemental IDs from composed merged-in images or applied filters.
          */
-        public String[] composition;
+        @NullAllowed public String[] composition;
     }
 
     public TreeItem() {

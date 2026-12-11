@@ -39,6 +39,7 @@ import org.eclipse.lsp4j.MessageType;
 import org.eclipse.lsp4j.debug.TerminatedEventArguments;
 import org.eclipse.lsp4j.jsonrpc.messages.ResponseErrorCode;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerInfo;
 import org.netbeans.api.debugger.DebuggerManager;
@@ -122,7 +123,7 @@ public final class NbAttachRequestHandler {
         return resultFuture;
     }
 
-    private void attachNativeDebug(File nativeImageFile, long processId, String miDebugger, DebugAdapterContext context, CompletableFuture<Void> resultFuture) {
+    private void attachNativeDebug(File nativeImageFile, long processId, @NullAllowed String miDebugger, DebugAdapterContext context, CompletableFuture<Void> resultFuture) {
         AtomicReference<NbDebugSession> debugSessionRef = new AtomicReference<>();
         CompletableFuture<Void> finished = new CompletableFuture<>();
         NIDebugger niDebugger;
@@ -253,7 +254,7 @@ public final class NbAttachRequestHandler {
         notifyTerminated(context);
     }
 
-    private void notifyErrorMessage(DebugAdapterContext context, String message) {
+    private void notifyErrorMessage(DebugAdapterContext context, @NullAllowed String message) {
         MessageParams params = new MessageParams();
         params.setMessage(message);
         params.setType(MessageType.Error);

@@ -25,6 +25,7 @@ import com.sun.source.tree.ParameterizedTypeTree;
 import com.sun.source.tree.Tree;
 import com.sun.source.tree.VariableTree;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.TreeMaker;
 import org.netbeans.api.java.source.WorkingCopy;
@@ -67,6 +68,7 @@ public class ConvertToVarHint {
         "compiler.err.generic.array.creation" //NOI18N
     };
 
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern("$mods$ $type $var = $init"), //NOI18N
         @TriggerPattern("for ($type $var : $expression) { $stmts$; }") //NOI18N

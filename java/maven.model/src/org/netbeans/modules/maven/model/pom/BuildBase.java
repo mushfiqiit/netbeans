@@ -19,6 +19,7 @@
 package org.netbeans.modules.maven.model.pom;
 
 import java.util.*;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  *
@@ -47,6 +48,7 @@ public interface BuildBase extends PluginContainer {
      * POM RELATED PROPERTY
      * @return
      */
+    @CheckForNull
     public List<Resource> getResources();
     public void addResource(Resource resource);
     public void removeResource(Resource resource);
@@ -55,6 +57,7 @@ public interface BuildBase extends PluginContainer {
      * POM RELATED PROPERTY
      * @return
      */
+    @CheckForNull
     public List<Resource> getTestResources();
     public void addTestResource(Resource testResource);
     public void removeTestResource(Resource testResource);

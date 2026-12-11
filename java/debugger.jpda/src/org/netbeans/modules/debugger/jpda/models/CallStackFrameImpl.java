@@ -42,6 +42,8 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Session;
 import org.netbeans.api.debugger.jpda.CallStackFrame;
 import org.netbeans.api.debugger.jpda.JPDAClassType;
@@ -89,7 +91,7 @@ public class CallStackFrameImpl implements CallStackFrame {
     
     private final JPDAThreadImpl thread;
     private StackFrame          sf;
-    private Location            sfLocation;
+    @NullAllowed private Location            sfLocation;
     private int                 depth;
     private JPDADebuggerImpl    debugger;
     //private AST                 ast;
@@ -215,6 +217,7 @@ public class CallStackFrameImpl implements CallStackFrame {
         }
     }
 
+    @CheckForNull
     public synchronized JPDAClassType getClassType() {
         if (!valid && sfLocation == null) return null;
         try {
@@ -328,6 +331,7 @@ public class CallStackFrameImpl implements CallStackFrame {
         this.availableStrata = as;
     }
     
+    @CheckForNull
     private StrataProvider getStrataProvider() {
         final List<? extends StrataProvider> providers = debugger.getSession().lookup(null, StrataProvider.class);
         if (providers.isEmpty()) {
@@ -337,6 +341,7 @@ public class CallStackFrameImpl implements CallStackFrame {
             return providers.get(0);
         }
         return new StrataProvider() {
+            @CheckForNull
             @Override
             public String getDefaultStratum(CallStackFrameImpl csf) {
                 for (StrataProvider sp : providers) {
@@ -347,6 +352,7 @@ public class CallStackFrameImpl implements CallStackFrame {
                 }
                 return null;
             }
+            @CheckForNull
             @Override
             public List<String> getAvailableStrata(CallStackFrameImpl csf) {
                 for (StrataProvider sp : providers) {
@@ -370,6 +376,7 @@ public class CallStackFrameImpl implements CallStackFrame {
      *
      * @return source debug extension or <code>null</code>.
      */
+    @CheckForNull
     public String getSourceDebugExtension() {
         if (!valid && sfLocation == null) return null;
         try {
@@ -489,6 +496,7 @@ public class CallStackFrameImpl implements CallStackFrame {
      * @param name The name of the variable
      * @return local variable
      */
+    @CheckForNull
     org.netbeans.api.debugger.jpda.LocalVariable getLocalVariable(String name) 
     throws AbsentInformationException {
         try {
@@ -530,6 +538,7 @@ public class CallStackFrameImpl implements CallStackFrame {
         }
     }
     
+    @CheckForNull
     public LocalVariable[] getMethodArguments() {
         try {
             StackFrame sf = getStackFrame();
@@ -571,6 +580,7 @@ public class CallStackFrameImpl implements CallStackFrame {
         }
     }
 
+    @CheckForNull
     public List<LocalVariable> findOperationArguments(Operation operation) {
         JPDADebuggerImpl debuggerImpl = (JPDADebuggerImpl) debugger;
         thread.accessLock.writeLock().lock();
@@ -810,6 +820,7 @@ public class CallStackFrameImpl implements CallStackFrame {
      *
      * @return object reference this frame is associated with or null
      */
+    @CheckForNull
     public synchronized This getThisVariable () {
         if (!valid) return null;
         ObjectReference thisR;
@@ -1016,9 +1027,9 @@ public class CallStackFrameImpl implements CallStackFrame {
     
     private static final class EqualsInfo {
         
-        private JPDAThread thread;
+        @NullAllowed private JPDAThread thread;
         private int depth;
-        private Location location;
+        @NullAllowed private Location location;
         
         public EqualsInfo(JPDADebuggerImpl debugger, StackFrame sf, int depth) {
             try {

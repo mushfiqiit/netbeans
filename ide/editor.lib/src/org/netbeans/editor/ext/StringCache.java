@@ -19,6 +19,7 @@
 
 package org.netbeans.editor.ext;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.StringMap;
 
 /**
@@ -42,13 +43,13 @@ public class StringCache {
     StringMap strMap;
 
     /** First chain member */
-    private Entry chain;
+    @NullAllowed private Entry chain;
 
     /** Last chain member */
-    private Entry endChain;
+    @NullAllowed private Entry endChain;
 
     /** Last entry that was made free */
-    private Entry freeEntry;
+    @NullAllowed private Entry freeEntry;
 
     public int statQueries; // count of queries
     public int statHits; // count of cache hits
@@ -176,14 +177,14 @@ public class StringCache {
 
     static class Entry {
 
-        Entry(String str, Entry next) { // prev always null
+        Entry(String str, @NullAllowed Entry next) { // prev always null
             this.str = str;
             this.next = next;
         }
 
         String str;
 
-        Entry next;
+        @NullAllowed Entry next;
 
         Entry prev;
 

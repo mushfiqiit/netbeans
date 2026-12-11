@@ -24,6 +24,8 @@ import java.net.URISyntaxException;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.api.project.SourceGroup;
@@ -46,7 +48,7 @@ public class SessionId {
     //keep synchronized with org.netbeans.modules.php.rt.utils.PhpProjectSharedConstants
     private static final String SOURCES_TYPE_PHP = "PHPSOURCE"; // NOI18N
     private static final Logger LOGGER = Logger.getLogger(SessionId.class.getName());
-    private URIMapper.MultiMapper uriMapper;
+    @NullAllowed private URIMapper.MultiMapper uriMapper;
     private String id;
     private final FileObject sessionFileObject;
     private final Project sessionProject;
@@ -103,6 +105,7 @@ public class SessionId {
      * @param localFile
      * @return uri URI in document root of web server
      */
+    @CheckForNull
     public String toWebServerURI(FileObject localFile) {
         if (uriMapper != null) {
             File file = FileUtil.toFile(localFile);
@@ -115,7 +118,8 @@ public class SessionId {
         return null;
     }
 
-    public FileObject toSourceFile(String possibleUri) {
+    @CheckForNull
+    public FileObject toSourceFile(@NullAllowed String possibleUri) {
         FileObject result = null;
         if (uriMapper != null) {
             try {
@@ -130,6 +134,7 @@ public class SessionId {
         return result;
     }
 
+    @CheckForNull
     private FileObject getSourceRoot() {
         final FileObject[] sourceObjects = getSourceObjects(getProject());
         return (sourceObjects != null && sourceObjects.length > 0) ? sourceObjects[0] : null;

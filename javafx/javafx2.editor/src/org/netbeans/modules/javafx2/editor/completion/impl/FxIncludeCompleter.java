@@ -22,6 +22,7 @@ import java.util.Collections;
 import java.util.List;
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.modules.javafx2.editor.JavaFXEditorUtils;
 import org.netbeans.modules.javafx2.editor.completion.beans.FxProperty;
@@ -54,6 +55,7 @@ public class FxIncludeCompleter implements Completer, Completer.Factory {
         return false;
     }
 
+    @CheckForNull
     @Override
     public Completer createCompleter(CompletionContext ctx) {
         switch (ctx.getType()) {

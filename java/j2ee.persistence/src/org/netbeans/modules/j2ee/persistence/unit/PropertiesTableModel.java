@@ -21,6 +21,7 @@ package org.netbeans.modules.j2ee.persistence.unit;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.j2ee.persistence.dd.common.Properties;
 import org.netbeans.modules.j2ee.persistence.dd.common.Property;
 import org.openide.util.NbBundle;
@@ -50,6 +51,7 @@ public class PropertiesTableModel extends AbstractTableModel {
         return columnNames[column];
     }
 
+    @CheckForNull
     @Override
     public Object getValueAt(int row, int column) {
 

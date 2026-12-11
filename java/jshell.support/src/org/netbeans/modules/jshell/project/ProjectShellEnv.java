@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.jshell.project;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.jshell.launch.RemoteJShellAccessor;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -51,6 +53,7 @@ class ProjectShellEnv extends JShellEnvironment {
         this.startupMode = startupMode;
     }
 
+    @CheckForNull
     @Override
     protected InputOutput createInputOutput() {
         return agent.getIO();
@@ -70,6 +73,7 @@ class ProjectShellEnv extends JShellEnvironment {
     
     
 
+    @CheckForNull
     public ExecutionControlProvider createExecutionEnv() {
         try {
             RemoteJShellAccessor accessor = agent.createRemoteService();
@@ -96,11 +100,11 @@ class ProjectShellEnv extends JShellEnvironment {
     }
 
     private class CloseNotifier implements ShellLaunchListener {
-        private final RemoteJShellAccessor accessor;
+        @NullAllowed private final RemoteJShellAccessor accessor;
         private final ShellSession         session;
         private boolean closed;
 
-        public CloseNotifier(RemoteJShellAccessor accessor, ShellSession session) {
+        public CloseNotifier(@NullAllowed RemoteJShellAccessor accessor, ShellSession session) {
             this.accessor = accessor;
             this.session = session;
         }

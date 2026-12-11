@@ -47,7 +47,7 @@ public class ConstantDeclaration extends BodyDeclaration {
     @NullAllowed
     private final Expression constType;
 
-    private ConstantDeclaration(int start, int end, int modifier, Expression constType, List<Identifier> names, List<Expression> initializers, boolean isGlobal, List<Attribute> attributes) {
+    private ConstantDeclaration(int start, int end, int modifier, @NullAllowed Expression constType, List<Identifier> names, List<Expression> initializers, boolean isGlobal, List<Attribute> attributes) {
         super(start, end, modifier, false, attributes);
         this.constType = constType;
         this.names.addAll(names);
@@ -55,7 +55,7 @@ public class ConstantDeclaration extends BodyDeclaration {
         this.isGlobal = isGlobal;
     }
 
-    private ConstantDeclaration(int start, int end, int modifier, Expression constType, List variablesAndDefaults, boolean isGlobal) {
+    private ConstantDeclaration(int start, int end, int modifier, @NullAllowed Expression constType, List variablesAndDefaults, boolean isGlobal) {
         super(start, end, modifier);
         this.constType = constType;
         if (variablesAndDefaults == null || variablesAndDefaults.isEmpty()) {

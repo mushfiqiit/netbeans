@@ -21,6 +21,7 @@ package org.netbeans.modules.java.lsp.server.debugging;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * Object associated with a thread. The objects can be associated with a suspended
@@ -65,6 +66,7 @@ public final class ThreadObjects {
         return id;
     }
 
+    @CheckForNull
     public synchronized Object getObject(int objectId) {
         return objects.get(objectId);
     }

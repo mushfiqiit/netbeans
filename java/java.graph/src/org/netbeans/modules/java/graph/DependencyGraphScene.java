@@ -82,6 +82,7 @@ public class DependencyGraphScene<I extends GraphNodeImplementation> extends Gra
          * @param node
          * @return the icon or <code>null</code> if none should be used
          */
+        @CheckForNull
         Icon getIcon(I node);
         
         /**
@@ -107,6 +108,7 @@ public class DependencyGraphScene<I extends GraphNodeImplementation> extends Gra
          * @param node
          * @return the color or <code>null</code> if default should be used
          */
+        @CheckForNull
         Color getColor(I node);
         
         /**
@@ -116,6 +118,7 @@ public class DependencyGraphScene<I extends GraphNodeImplementation> extends Gra
          * @param target
          * @return the stroke or <code>null</code> if default should be used
          */
+        @CheckForNull
         Stroke getStroke(I source, I target);
     }
         
@@ -136,13 +139,15 @@ public class DependencyGraphScene<I extends GraphNodeImplementation> extends Gra
     }
     
     public interface ActionsProvider<I extends GraphNodeImplementation> {
+        @CheckForNull
         Action createFixVersionConflictAction(DependencyGraphScene scene, GraphNode<I> rootNode, GraphNode<I> node);
+        @CheckForNull
         Action createExcludeDepAction(DependencyGraphScene scene, GraphNode<I> rootNode, GraphNode<I> node);
         Action createShowGraphAction(GraphNode<I> node);
     }
     
     private final VersionProvider versionProvider;
-    private final ActionsProvider nodeActionProvider;
+    @NullAllowed private final ActionsProvider nodeActionProvider;
     private final HighlightDepthProvider highlightProvider;
     private final PaintingProvider<I> paintingProvider;
     
@@ -164,19 +169,19 @@ public class DependencyGraphScene<I extends GraphNodeImplementation> extends Gra
 
     private FruchtermanReingoldLayout layout;
     private int maxDepth = 0;
-    private FitToViewLayout fitViewL;
+    @NullAllowed private FitToViewLayout fitViewL;
 
     private static final Set<GraphNode> EMPTY_SELECTION = new HashSet<>();
     private JScrollPane pane;
     private final AtomicBoolean animated = new AtomicBoolean(false);
     
-    private HighlightVisitor highlightV;
+    @NullAllowed private HighlightVisitor highlightV;
     
     public DependencyGraphScene(JScrollPane pane) {
         this(null, null, null, null);
     }
     
-    public DependencyGraphScene(ActionsProvider<I> nodeActionProvider, HighlightDepthProvider highlightProvider, VersionProvider<I> versionProvider, PaintingProvider<I> paintingProvider) {                
+    public DependencyGraphScene(@NullAllowed ActionsProvider<I> nodeActionProvider, HighlightDepthProvider highlightProvider, VersionProvider<I> versionProvider, PaintingProvider<I> paintingProvider) {                
         this.nodeActionProvider = nodeActionProvider;
         this.highlightProvider = highlightProvider;
         this.versionProvider = versionProvider;
@@ -228,14 +233,17 @@ public class DependencyGraphScene<I extends GraphNodeImplementation> extends Gra
         return paintingProvider == null || paintingProvider.isVisible(n.getImpl());
     }
     
+    @CheckForNull
     Stroke getStroke(GraphEdge<I> e) {
         return paintingProvider != null ? paintingProvider.getStroke(e.getSource(), e.getTarget()) : null;
     }
     
+    @CheckForNull
     Color getColor(GraphNode<I> n) {
         return paintingProvider != null ? paintingProvider.getColor(n.getImpl()) : null;
     }
     
+    @CheckForNull
     Icon getIcon(GraphNode<I> n) {
         return paintingProvider != null ? paintingProvider.getIcon(n.getImpl()) : null;
     }
@@ -267,7 +275,7 @@ public class DependencyGraphScene<I extends GraphNodeImplementation> extends Gra
         return null;
     }
 
-    public void setSearchString(String val) {
+    public void setSearchString(@NullAllowed String val) {
         SearchVisitor visitor = new SearchVisitor(this);
         visitor.setSearchString(val);
         visitor.accept(getRootGraphNode().getImpl());
@@ -523,7 +531,7 @@ public class DependencyGraphScene<I extends GraphNodeImplementation> extends Gra
     }
 
 
-    private void addPathToRoot(GraphNodeImplementation impl, GraphNodeImplementation parentImpl, List<GraphEdge> edges, List<GraphNode> nodes) {
+    private void addPathToRoot(GraphNodeImplementation impl, @NullAllowed GraphNodeImplementation parentImpl, List<GraphEdge> edges, List<GraphNode> nodes) {
         final Set<GraphNodeImplementation> seen = new HashSet<>();
         GraphNode grNode;
         while (parentImpl != null) {
@@ -643,6 +651,7 @@ public class DependencyGraphScene<I extends GraphNodeImplementation> extends Gra
                 }
             }
         }
+        @CheckForNull
         @Override public Point getOriginalLocation(Widget widget) {
             return widget.getPreferredLocation ();
         }
@@ -724,7 +733,7 @@ public class DependencyGraphScene<I extends GraphNodeImplementation> extends Gra
     private static class FitToViewLayout extends SceneLayout {
 
         private final DependencyGraphScene depScene;
-        private List<? extends Widget> widgets;
+        @NullAllowed private List<? extends Widget> widgets;
         private final JScrollPane parentScrollPane;
 
         FitToViewLayout(DependencyGraphScene scene, JScrollPane parentScrollPane) {
@@ -789,7 +798,7 @@ public class DependencyGraphScene<I extends GraphNodeImplementation> extends Gra
             putValue(NAME, Bundle.ACT_ZoomToFit());
         }
 
-        @Override public void actionPerformed(ActionEvent e) {
+        @Override public void actionPerformed(@NullAllowed ActionEvent e) {
             DependencyGraphScene.this.getFitToViewLayout().fitToView(null);
         }
     };

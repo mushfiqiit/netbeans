@@ -21,6 +21,7 @@ package org.netbeans.modules.nativeexecution.api;
 import java.util.Collection;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.logging.Level;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.nativeexecution.ExecutionEnvironmentFactoryServiceImpl;
 import org.netbeans.modules.nativeexecution.spi.ExecutionEnvironmentFactoryService;
 import org.netbeans.modules.nativeexecution.support.Logger;
@@ -105,6 +106,7 @@ public class ExecutionEnvironmentFactory {
      * @param user user name to be used in this environment
      * @param host host identification string (either hostname or IP address)
      */
+    @CheckForNull
     public static ExecutionEnvironment createNew(String user, String host) {
         Logger.assertTrue(user != null && !user.isEmpty());
         Logger.assertTrue(host != null && !host.isEmpty());

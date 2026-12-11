@@ -24,6 +24,8 @@ import java.awt.Color;
 import java.awt.Font;
 import java.awt.Stroke;
 import javax.swing.UIManager;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.anchor.AnchorShape;
 import org.netbeans.api.visual.layout.LayoutFactory;
 import org.netbeans.api.visual.widget.ConnectionWidget;
@@ -58,7 +60,7 @@ class EdgeWidget<I extends GraphNodeImplementation> extends ConnectionWidget {
     private int edgeConflictType;
 
     private LabelWidget conflictVersion;
-    private Widget versionW;
+    @NullAllowed private Widget versionW;
     private Stroke origStroke;
 
     EdgeWidget(DependencyGraphScene<I> scene, GraphEdge<I> edge) {
@@ -247,6 +249,7 @@ class EdgeWidget<I extends GraphNodeImplementation> extends ConnectionWidget {
                                             VERSION_NO_CONFLICT;        
     }
 
+    @CheckForNull
     private static Color getConflictColor (int conflictType) {
         return conflictType == VERSION_CONFLICT ? NodeWidget.CONFLICT
                 : conflictType == VERSION_POTENTIAL_CONFLICT

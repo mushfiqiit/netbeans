@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.cordova.project;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.web.browser.api.BrowserFamilyId;
 import org.netbeans.modules.web.browser.api.WebBrowser;
@@ -43,6 +44,7 @@ public class EnhancedBrowserProviderImpl implements ClientProjectEnhancedBrowser
         this.p = p;
     }
 
+    @CheckForNull
     @Override
     public ClientProjectEnhancedBrowserImplementation getEnhancedBrowser(WebBrowser webBrowser) {
         if (webBrowser == null) {

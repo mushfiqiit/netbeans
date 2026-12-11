@@ -28,6 +28,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.extexecution.ExecutionDescriptor;
 import org.netbeans.modules.php.api.executable.InvalidPhpExecutableException;
 import org.netbeans.modules.php.api.executable.PhpExecutable;
@@ -59,7 +60,7 @@ public final class SkeletonGenerator {
 
     // version
     static final String VERSION_PATTERN = "(?:phpunit\\-skelgen|PHPUnit\\s+Skeleton\\s+Generator)\\s+(\\d+(?:\\.\\d+)*)"; // NOI18N
-    private static volatile String version;
+    @NullAllowed private static volatile String version;
 
     // params
     private static final String VERSION_PARAM = "--version"; // NOI18N
@@ -94,6 +95,7 @@ public final class SkeletonGenerator {
         return new SkeletonGenerator(script);
     }
 
+    @CheckForNull
     @NbBundle.Messages("SkeletonGenerator.script.label=Skeleton generator script")
     public static String validate(String command) {
         return PhpExecutableValidator.validateCommand(command, Bundle.SkeletonGenerator_script_label());

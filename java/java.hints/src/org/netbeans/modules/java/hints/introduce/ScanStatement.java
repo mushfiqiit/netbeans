@@ -35,6 +35,7 @@ import com.sun.source.tree.WhileLoopTree;
 import com.sun.source.tree.YieldTree;
 import com.sun.source.util.TreePath;
 import com.sun.source.util.TreePathScanner;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -321,6 +322,7 @@ final class ScanStatement extends ErrorAwareTreePathScanner<Void, Void> {
         return null;
     }
 
+    @CheckForNull
     String verifyExits(boolean exitsFromAllBranches) {
         int i = 0;
         i += hasReturns ? 1 : 0;

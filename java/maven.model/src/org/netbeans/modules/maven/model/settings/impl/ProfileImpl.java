@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.maven.model.settings.impl;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.maven.model.settings.Activation;
 import org.netbeans.modules.maven.model.settings.ModelList;
 import org.netbeans.modules.maven.model.settings.Profile;
@@ -74,6 +75,7 @@ public class ProfileImpl extends SettingsComponentImpl implements Profile {
                 getModel().getSettingsQNames().ID.getQName());
     }
 
+    @CheckForNull
     @Override
     public java.util.List<Repository> getRepositories() {
         ModelList<Repository> childs = getChild(RepositoryImpl.RepoList.class);
@@ -105,6 +107,7 @@ public class ProfileImpl extends SettingsComponentImpl implements Profile {
         }
     }
 
+    @CheckForNull
     @Override
     public java.util.List<Repository> getPluginRepositories() {
         ModelList<Repository> childs = getChild(RepositoryImpl.PluginRepoList.class);

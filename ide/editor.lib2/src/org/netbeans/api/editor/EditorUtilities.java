@@ -24,6 +24,7 @@ import javax.swing.text.Caret;
 import javax.swing.text.Document;
 import javax.swing.text.EditorKit;
 import javax.swing.undo.UndoableEdit;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.document.AtomicLockDocument;
 import org.netbeans.api.editor.document.CustomUndoDocument;
 import org.netbeans.api.editor.document.LineDocumentUtils;
@@ -60,6 +61,7 @@ public final class EditorUtilities {
      * @param actionName non-null action name to search for.
      * @return action instance with the given name or null if action not found.
      */
+    @CheckForNull
     public static Action getAction(EditorKit editorKit, String actionName) {
         return EditorActionUtilities.getAction(editorKit, actionName);
     }

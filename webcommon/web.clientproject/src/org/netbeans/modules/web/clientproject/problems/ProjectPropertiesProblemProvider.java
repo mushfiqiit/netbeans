@@ -26,6 +26,8 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.clientproject.ClientSideProject;
 import org.netbeans.modules.web.clientproject.ClientSideProjectConstants;
 import org.netbeans.modules.web.clientproject.env.Values;
@@ -161,7 +163,8 @@ public final class ProjectPropertiesProblemProvider implements ProjectProblemsPr
         }
     }
 
-    private File getInvalidDirectory(FileObject directory, String propertyName) {
+    @CheckForNull
+    private File getInvalidDirectory(@NullAllowed FileObject directory, String propertyName) {
         assert WATCHED_PROPERTIES.contains(propertyName) : "Property '" + propertyName + "' should be watched for changes";
         if (directory != null) {
             if (directory.isValid()) {
@@ -179,6 +182,7 @@ public final class ProjectPropertiesProblemProvider implements ProjectProblemsPr
         return dir;
     }
 
+    @CheckForNull
     private File resolveFile(String propertyName) {
         String propValue = project.getEvaluator().getProperty(propertyName);
         if (propValue == null) {
@@ -199,7 +203,7 @@ public final class ProjectPropertiesProblemProvider implements ProjectProblemsPr
         addFileChangeListener(resolveFile(ClientSideProjectConstants.PROJECT_TEST_SELENIUM_FOLDER));
     }
 
-    private void addFileChangeListener(File file) {
+    private void addFileChangeListener(@NullAllowed File file) {
         if (file == null) {
             return;
         }

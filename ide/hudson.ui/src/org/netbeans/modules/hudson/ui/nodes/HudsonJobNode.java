@@ -26,6 +26,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.hudson.api.HudsonJob;
 import org.netbeans.modules.hudson.api.HudsonJob.Color;
 import org.netbeans.modules.hudson.api.HudsonJobBuild;
@@ -61,7 +62,7 @@ public class HudsonJobNode extends AbstractNode {
     private String htmlDisplayName;
     private HudsonJob job;
     private PropertyChangeListener watchedListener;
-    private Sheet.Set set;
+    @NullAllowed private Sheet.Set set;
     
     public HudsonJobNode(HudsonJob job) {
         super(makeChildren(job), Lookups.singleton(job));

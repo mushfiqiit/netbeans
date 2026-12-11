@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.java.lsp.server.ui;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.lsp.server.protocol.OutputMessage;
 import java.io.CharArrayReader;
 import java.io.IOException;
@@ -71,7 +73,7 @@ public abstract class AbstractLspInputOutputProvider implements InputOutputProvi
     }
 
     @Override
-    public final void print(LspIO io, PrintWriter writer, String text, Hyperlink link, OutputColor color, boolean printLineEnd) {
+    public final void print(LspIO io, PrintWriter writer, @NullAllowed String text, @NullAllowed Hyperlink link, @NullAllowed OutputColor color, boolean printLineEnd) {
         if (printLineEnd) {
             writer.println(text);
         } else {
@@ -141,13 +143,13 @@ public abstract class AbstractLspInputOutputProvider implements InputOutputProvi
     }
 
     @Override
-    public final void setIODescription(LspIO io, String description) {
+    public final void setIODescription(LspIO io, @NullAllowed String description) {
     }
 
     public static final class LspIO {
         private final String name;
         private final IOContext ctx;
-        private final NbCodeLanguageClient client;
+        @NullAllowed private final NbCodeLanguageClient client;
         final Lookup lookup;
         final Reader in;
         final LspWriter out;
@@ -233,6 +235,7 @@ public abstract class AbstractLspInputOutputProvider implements InputOutputProvi
             }
         }
         
+        @CheckForNull
         protected NbCodeLanguageClient getClient() {
             return client;
         }

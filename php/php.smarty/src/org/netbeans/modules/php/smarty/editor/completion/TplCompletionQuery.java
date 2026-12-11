@@ -21,6 +21,8 @@ package org.netbeans.modules.php.smarty.editor.completion;
 import java.util.*;
 import java.util.ArrayList;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.api.ParserManager;
 import org.netbeans.modules.parsing.api.ResultIterator;
 import org.netbeans.modules.parsing.api.Snapshot;
@@ -39,12 +41,13 @@ import org.netbeans.modules.php.smarty.editor.completion.entries.SmartyCodeCompl
 public class TplCompletionQuery extends UserTask {
 
     private Document document;
-    private CompletionResult completionResult;
+    @NullAllowed private CompletionResult completionResult;
 
     public TplCompletionQuery(Document document) {
         this.document = document;
     }
 
+    @CheckForNull
     public CompletionResult query() throws ParseException {
         Source source = Source.create(document);
         ParserManager.parse(Collections.singleton(source), this);

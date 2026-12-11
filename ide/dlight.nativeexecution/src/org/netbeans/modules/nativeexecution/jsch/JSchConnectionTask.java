@@ -30,6 +30,8 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.logging.Level;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 import org.netbeans.modules.nativeexecution.jsch.JSchConnectionTask.Problem;
 import org.netbeans.modules.nativeexecution.spi.JSchAuthenticationSelection;
@@ -54,7 +56,7 @@ public final class JSchConnectionTask implements Cancellable {
     private final JSch jsch;
     private final ExecutionEnvironment env;
     private final Object resultLock = new Object();
-    private Future<JSchConnectionTask.Result> result = null;
+    @NullAllowed private Future<JSchConnectionTask.Result> result = null;
     private volatile boolean cancelled;
 
     public JSchConnectionTask(final JSch jsch, final ExecutionEnvironment env) {
@@ -173,6 +175,7 @@ public final class JSchConnectionTask implements Cancellable {
         return r.get().problem;
     }
 
+    @CheckForNull
     public JSchChannelsSupport getResult() throws InterruptedException, ExecutionException {
         Future<JSchConnectionTask.Result> r;
         synchronized (resultLock) {
@@ -252,13 +255,13 @@ public final class JSchConnectionTask implements Cancellable {
     public static final class Problem {
 
         public final ProblemType type;
-        public final Throwable cause;
+        @NullAllowed public final Throwable cause;
 
         public Problem(ProblemType type) {
             this(type, null);
         }
 
-        public Problem(ProblemType type, Throwable cause) {
+        public Problem(ProblemType type, @NullAllowed Throwable cause) {
             this.type = type;
             this.cause = cause;
         }
@@ -276,10 +279,10 @@ public final class JSchConnectionTask implements Cancellable {
 
     private static final class Result {
 
-        public final JSchChannelsSupport cs;
+        @NullAllowed public final JSchChannelsSupport cs;
         public final Problem problem;
 
-        public Result(JSchChannelsSupport cs, Problem problem) {
+        public Result(@NullAllowed JSchChannelsSupport cs, Problem problem) {
             this.cs = cs;
             this.problem = problem;
             if (problem != null && isUnitTestMode()) {

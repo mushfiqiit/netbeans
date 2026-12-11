@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.parsing.impl.indexing.errors;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.impl.indexing.implspi.FileAnnotationsRefresh;
 import java.io.IOException;
 import java.lang.ref.Reference;
@@ -49,8 +51,9 @@ public class Utilities {
 
     private static final boolean BADGES_ENABLED = !Boolean.getBoolean(String.format("%s.errorBadges.disable",   //NOI18N
             TaskCache.class.getName()));
-    private static volatile Pair<FileObject,Reference<ClassPath>> rootCache;
+    @NullAllowed private static volatile Pair<FileObject,Reference<ClassPath>> rootCache;
 
+    @CheckForNull
     public static ClassPath getSourceClassPathFor(FileObject file) {
         Pair<FileObject,Reference<ClassPath>> ce = rootCache;
         ClassPath cp;

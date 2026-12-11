@@ -22,6 +22,7 @@ package org.netbeans.spi.editor.typinghooks;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.mimelookup.MimePath;
 
 /**
@@ -219,6 +220,7 @@ public interface CamelCaseInterceptor {
             this.backward = backwardDelete;
         }
 
+        @CheckForNull
         Object[] getData() {
             return nextWordOffset != -1 ? new Object[] {nextWordOffset} : null;
         }

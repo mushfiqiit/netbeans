@@ -41,6 +41,7 @@ import org.eclipse.lsp4j.CodeActionKind;
 import org.eclipse.lsp4j.CodeActionParams;
 import org.eclipse.lsp4j.MessageParams;
 import org.eclipse.lsp4j.MessageType;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.lexer.JavaTokenId;
 import org.netbeans.api.java.source.ClassIndex;
 import org.netbeans.api.java.source.ClasspathInfo;
@@ -194,6 +195,7 @@ public final class PushDownRefactoring extends CodeRefactoring {
         }
     }
 
+    @CheckForNull
     private static TreePath findSelectedClassMemberDeclaration(final TreePath path, final CompilationInfo javac) {
         TreePath currentPath = path;
         TreePath selection = null;

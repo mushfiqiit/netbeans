@@ -34,6 +34,8 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.diff.DiffController;
 import org.netbeans.api.diff.StreamSource;
 import org.netbeans.modules.php.api.util.StringUtils;
@@ -72,7 +74,7 @@ public final class DiffPanel extends JPanel {
     // tmp files
     volatile TmpLocalFile remoteTmpFile = null;
     volatile TmpLocalFile localTmpFile = null;
-    volatile EditableTmpLocalFileStreamSource editableTmpLocalFileStreamSource = null;
+    @NullAllowed volatile EditableTmpLocalFileStreamSource editableTmpLocalFileStreamSource = null;
 
     // @GuardedBy(AWT)
     DialogDescriptor descriptor;
@@ -149,7 +151,7 @@ public final class DiffPanel extends JPanel {
         return ok;
     }
 
-    void showError(final String msg) {
+    void showError(@NullAllowed final String msg) {
         Mutex.EVENT.readAccess(new Runnable() {
             @Override
             public void run() {
@@ -226,6 +228,7 @@ public final class DiffPanel extends JPanel {
         return "content/unknown"; // NOI18N
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "# {0} - file name",
         "DiffPanel.error.cannotDownload=File {0} cannot be downloaded."
@@ -250,6 +253,7 @@ public final class DiffPanel extends JPanel {
         return null;
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "DiffPanel.error.copyContent=Content of file cannot be copied to temporary file.",
         "DiffPanel.error.opening=Local file cannot be opened."
@@ -283,6 +287,7 @@ public final class DiffPanel extends JPanel {
         return null;
     }
 
+    @CheckForNull
     private String getExtension(String filename) {
         List<String> parts = StringUtils.explode(filename, "."); // NOI18N
         if (parts.isEmpty()) {

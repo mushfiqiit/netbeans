@@ -20,6 +20,7 @@ package org.netbeans.modules.web.client.samples.wizard.ui;
 
 import java.io.File;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.project.ui.templates.support.Templates;
 import org.openide.WizardDescriptor;
 import org.openide.WizardDescriptor.Panel;
@@ -35,7 +36,7 @@ import org.openide.util.NbBundle;
  */
 public class SamplePanel implements Panel<WizardDescriptor> {
 
-    private SampleVisualPanel myPanel;
+    @NullAllowed private SampleVisualPanel myPanel;
     private WizardDescriptor myDescriptor;
 
 

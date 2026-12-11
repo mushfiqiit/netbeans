@@ -20,6 +20,8 @@ package org.netbeans.modules.javafx2.editor.completion.impl;
 
 import javax.swing.ImageIcon;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.NbBundle;
 import static org.netbeans.modules.javafx2.editor.completion.impl.Bundle.*;
 import org.openide.util.ImageUtilities;
@@ -34,7 +36,7 @@ final class AttachedPropertyItem extends AbstractCompletionItem {
     /**
      * Class name prefix without the '.' in the case that only class name will be inserted.
      */
-    private final String  classPrefix;
+    @NullAllowed private final String  classPrefix;
     
     /**
      * Name of the property
@@ -49,7 +51,7 @@ final class AttachedPropertyItem extends AbstractCompletionItem {
     /**
      * Type of the attachment, just for specific properties; empty for class prefixes.
      */
-    private final String  type;
+    @NullAllowed private final String  type;
     
     /**
      * whether a property type is primitive (different formatting)
@@ -126,6 +128,7 @@ final class AttachedPropertyItem extends AbstractCompletionItem {
         }
     }
 
+    @CheckForNull
     @Override
     protected String getRightHtmlText() {
         if (classPrefix != null) {
@@ -141,7 +144,7 @@ final class AttachedPropertyItem extends AbstractCompletionItem {
         }
     }
 
-    private static ImageIcon ICON = null;
+    @NullAllowed private static ImageIcon ICON = null;
     
     @Override
     protected ImageIcon getIcon() {

@@ -22,6 +22,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Enumeration;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javafx2.editor.completion.model.FxNode;
 import org.netbeans.modules.javafx2.editor.completion.model.TextPositions;
 import org.netbeans.modules.javafx2.editor.completion.model.XmlTreeNode;
@@ -43,9 +45,9 @@ public class NodeInfo implements XmlTreeNode, TextPositions {
     /**
      * BeanInfo, EventInfo or PropertyInfo
      */
-    private Object resolvedInfo;
+    @NullAllowed private Object resolvedInfo;
     
-    private String tagName;
+    @NullAllowed private String tagName;
     
     private List<FxNode>    attributes = Collections.emptyList();
 
@@ -65,6 +67,7 @@ public class NodeInfo implements XmlTreeNode, TextPositions {
         this.start = start;
     }
 
+    @CheckForNull
     public String getTagName() {
         return tagName;
     }

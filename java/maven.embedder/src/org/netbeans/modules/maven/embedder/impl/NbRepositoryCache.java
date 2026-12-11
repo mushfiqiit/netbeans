@@ -22,6 +22,8 @@ import java.util.function.Supplier;
 import org.eclipse.aether.RepositorySystemSession;
 import org.eclipse.aether.DefaultRepositoryCache;
 import org.eclipse.aether.RepositoryCache;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -33,8 +35,8 @@ public class NbRepositoryCache implements RepositoryCache {
     
     //org.eclipse.aether.internal.impl.ObjectPool instances, containing a weakhashmap with weak value references.
     //to be considered harmless..
-    private static Object artifacts;
-    private static Object dependencies;
+    @NullAllowed private static Object artifacts;
+    @NullAllowed private static Object dependencies;
     
     //as in DataPool class..
     //TODO mkleint: the constants have wrong values, the caching is not taking effect,
@@ -49,6 +51,7 @@ public class NbRepositoryCache implements RepositoryCache {
         superDelegate = new DefaultRepositoryCache();
     }
     
+    @CheckForNull
     @Override
     public Object get(RepositorySystemSession session, Object key) {
         if (ARTIFACT_POOL.equals(key)) {

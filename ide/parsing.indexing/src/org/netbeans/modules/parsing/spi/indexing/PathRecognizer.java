@@ -20,6 +20,7 @@
 package org.netbeans.modules.parsing.spi.indexing;
 
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * Enumeration of important path types for given language.
@@ -33,6 +34,7 @@ public abstract class PathRecognizer {
      * the <a href="@org-netbeans-api-java-classpath@/org/netbeans/api/java/classpath/GlobalPathRegistry.html">GlobalPathRegistry</a>.
      * @return set of source path names
      */
+    @CheckForNull
     public abstract Set<String> getSourcePathIds ();
 
     /**
@@ -40,6 +42,7 @@ public abstract class PathRecognizer {
      * the <a href="@org-netbeans-api-java-classpath@/org/netbeans/api/java/classpath/GlobalPathRegistry.html">GlobalPathRegistry</a>.
      * @return set of library path names
      */
+    @CheckForNull
     public abstract Set<String> getLibraryPathIds ();
 
     /**
@@ -47,6 +50,7 @@ public abstract class PathRecognizer {
      * the <a href="@org-netbeans-api-java-classpath@/org/netbeans/api/java/classpath/GlobalPathRegistry.html">GlobalPathRegistry</a>.
      * @return set of binary library path names
      */
+    @CheckForNull
     public abstract Set<String> getBinaryLibraryPathIds ();
 
     /**

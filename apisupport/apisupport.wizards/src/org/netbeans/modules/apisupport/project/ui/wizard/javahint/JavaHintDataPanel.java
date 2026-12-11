@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.apisupport.project.ui.wizard.javahint;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.apisupport.project.ui.wizard.common.BasicWizardIterator;
 import org.netbeans.modules.apisupport.project.ui.wizard.javahint.NewJavaHintIterator.DataModel;
 import org.openide.WizardDescriptor;
@@ -201,6 +202,7 @@ public class JavaHintDataPanel extends BasicWizardIterator.Panel {
         fixDisplayName.setText(data.getFixText());
     }
 
+    @CheckForNull
     @Override
     protected HelpCtx getHelp() {
         return null;

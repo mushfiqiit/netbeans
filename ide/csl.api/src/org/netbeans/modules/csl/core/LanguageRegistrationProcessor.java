@@ -33,6 +33,7 @@ import javax.lang.model.element.TypeElement;
 import javax.lang.model.util.ElementFilter;
 import javax.swing.JSeparator;
 import javax.swing.text.EditorKit;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.api.lexer.Language;
 import org.netbeans.lib.editor.codetemplates.CodeTemplateCompletionProvider;
@@ -157,19 +158,19 @@ public class LanguageRegistrationProcessor extends LayerGeneratingProcessor {
         return true;
     }
 
-    private static File instanceFile(LayerBuilder b, String folder, String name, Class implClass, String factoryMethod, Class... instanceOf) {
+    private static File instanceFile(LayerBuilder b, String folder, @NullAllowed String name, Class implClass, @NullAllowed String factoryMethod, Class... instanceOf) {
         return instanceFile(b, folder, name, implClass, factoryMethod, null, instanceOf);
     }
     
-    private static File instanceFile(LayerBuilder b, String folder, String name, Class implClass, String factoryMethod, Integer position, Class... instanceOf) {
+    private static File instanceFile(LayerBuilder b, String folder, @NullAllowed String name, Class implClass, @NullAllowed String factoryMethod, @NullAllowed Integer position, Class... instanceOf) {
         return instanceFile(b, folder, name, implClass == null ? null : implClass.getName(), factoryMethod, position, instanceOf);
     }
     
-    private static File instanceFile(LayerBuilder b, String folder, String name, String implClass, String factoryMethod, Class... instanceOf) {
+    private static File instanceFile(LayerBuilder b, String folder, @NullAllowed String name, String implClass, @NullAllowed String factoryMethod, Class... instanceOf) {
         return instanceFile(b, folder, name, implClass, factoryMethod, null, instanceOf);
     }
     
-    private static File instanceFile(LayerBuilder b, String folder, String name, String implClass, String factoryMethod, Integer position, Class... instanceOf) {
+    private static File instanceFile(LayerBuilder b, String folder, @NullAllowed String name, String implClass, @NullAllowed String factoryMethod, @NullAllowed Integer position, Class... instanceOf) {
         String basename;
         if (name == null) {
             basename = implClass.replace('.', '-'); //NOI18N

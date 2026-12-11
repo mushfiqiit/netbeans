@@ -24,6 +24,7 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.Element;
 import javax.swing.text.Position;
 import javax.swing.text.Position.Bias;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
 * Marks hold the relative position in the document.
@@ -38,10 +39,10 @@ public class Mark {
     private static final MarkComparator MARK_COMPARATOR = new MarkComparator();
 
     /** Document to which this mark belongs. */
-    private BaseDocument doc;
+    @NullAllowed private BaseDocument doc;
     
     /** Position to which this mark delegates. */
-    private Position pos;
+    @NullAllowed private Position pos;
     
     /** Bias of the mark. It is either
      * {@link javax.swing.text.Position.Bias#Forward}

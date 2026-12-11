@@ -23,6 +23,7 @@ import java.util.Collection;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.server.ServerInstanceProvider;
 import org.openide.util.ChangeSupport;
 import org.openide.util.Lookup;
@@ -41,10 +42,10 @@ public final class ServerRegistry {
 
     private static final Logger LOGGER = Logger.getLogger(ServerRegistry.class.getName());
 
-    private static ServerRegistry registry;
-    private static ServerRegistry cloudRegistry;
+    @NullAllowed private static ServerRegistry registry;
+    @NullAllowed private static ServerRegistry cloudRegistry;
 
-    private static ProviderLookupListener l;
+    @NullAllowed private static ProviderLookupListener l;
 
     private final ChangeSupport changeSupport = new ChangeSupport(this);
 

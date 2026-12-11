@@ -30,6 +30,7 @@ import java.net.MalformedURLException;
 import java.net.URL;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.web.common.spi.RemoteFileCacheImplementation;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileUtil;
@@ -57,6 +58,7 @@ public class RemoteFilesCache {
 //        return f.exists();
 //    }
     
+    @CheckForNull
     public URL isRemoteFile(FileObject fo){
         String remoteUrl = (String) fo.getAttribute(REMOTE_URL);
         if (remoteUrl == null) {
@@ -130,6 +132,7 @@ public class RemoteFilesCache {
         return Places.getCacheSubdirectory("remotefiles"); //NOI18N
     }
     
+    @CheckForNull
     private static String getMD5(String name) {
         MessageDigest digest;
         try {
@@ -159,6 +162,7 @@ public class RemoteFilesCache {
             return RemoteFS.getDefault().getFileForURL(url);
         }
 
+        @CheckForNull
         @Override
         public URL isRemoteFile(FileObject fo) {
             return getDefault().isRemoteFile(fo);

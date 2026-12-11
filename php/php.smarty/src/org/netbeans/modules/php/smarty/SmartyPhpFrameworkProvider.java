@@ -98,6 +98,7 @@ public final class SmartyPhpFrameworkProvider extends PhpFrameworkProvider {
         return FileUtil.getMIMEType(fo, TplDataLoader.MIME_TYPE, null) != null;
     }
 
+    @CheckForNull
     public static FileObject locate(PhpModule phpModule, String relativePath, boolean subdirs) {
         FileObject sourceDirectory = phpModule.getSourceDirectory();
         if (sourceDirectory == null) {
@@ -124,6 +125,7 @@ public final class SmartyPhpFrameworkProvider extends PhpFrameworkProvider {
         return enabled != null && enabled;
     }
 
+    @CheckForNull
     @Override
     public PhpModuleExtender createPhpModuleExtender(PhpModule phpModule) {
         return null;
@@ -143,16 +145,19 @@ public final class SmartyPhpFrameworkProvider extends PhpFrameworkProvider {
         return properties;
     }
 
+    @CheckForNull
     @Override
     public PhpModuleActionsExtender getActionsExtender(PhpModule phpModule) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public PhpModuleIgnoredFilesExtender getIgnoredFilesExtender(PhpModule phpModule) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public FrameworkCommandSupport getFrameworkCommandSupport(PhpModule phpModule) {
         return null;

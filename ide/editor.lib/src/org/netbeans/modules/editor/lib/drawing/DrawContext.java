@@ -21,6 +21,7 @@ package org.netbeans.modules.editor.lib.drawing;
 
 import java.awt.Color;
 import java.awt.Font;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.editor.EditorUI;
 import org.netbeans.editor.TokenContextPath;
 import org.netbeans.editor.TokenID;
@@ -51,18 +52,21 @@ public interface DrawContext {
     public void setBackColor(Color backColor);
 
     /** Get current underline color */
+    @CheckForNull
     public Color getUnderlineColor();
 
     /** Set current underline color */
     public void setUnderlineColor(Color underlineColor);
 
     /** Get current wave underline color */
+    @CheckForNull
     public Color getWaveUnderlineColor();
 
     /** Set current wave underline color */
     public void setWaveUnderlineColor(Color waveUnderlineColor);
 
     /** Get current strike-through color */
+    @CheckForNull
     public Color getStrikeThroughColor();
 
     /** Set current underline color */
@@ -71,6 +75,7 @@ public interface DrawContext {
     /** Get current top border color 
      * @since 1.22
      */
+    @CheckForNull
     public Color getTopBorderLineColor();
 
     /** Set current top border color 
@@ -81,6 +86,7 @@ public interface DrawContext {
     /** Get current right border color 
      * @since 1.22
      */
+    @CheckForNull
     public Color getRightBorderLineColor();
 
     /** Set current right border color 
@@ -91,6 +97,7 @@ public interface DrawContext {
     /** Get current bottom border color 
      * @since 1.22
      */
+    @CheckForNull
     public Color getBottomBorderLineColor();
 
     /** Set current bottom border color 
@@ -101,6 +108,7 @@ public interface DrawContext {
     /** Get current left border color 
      * @since 1.22
      */
+    @CheckForNull
     public Color getLeftBorderLineColor();
 
     /** Set current left border color 
@@ -139,9 +147,11 @@ public interface DrawContext {
 
     /** Get token type number according to the appropriate
     * syntax scanner */
+    @CheckForNull
     public TokenID getTokenID();
 
     /** Get the token-context-path for the token */
+    @CheckForNull
     public TokenContextPath getTokenContextPath();
 
     /** Get starting position in the document of the token being drawn */

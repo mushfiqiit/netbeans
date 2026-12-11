@@ -27,6 +27,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import javax.lang.model.element.Element;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.TreeMaker;
 import org.netbeans.api.java.source.TreeUtilities;
@@ -51,6 +52,7 @@ public class ExtendsImplements implements ErrorRule<Void> {
         return CODES;
     }
 
+    @CheckForNull
     @Override
     public List<Fix> run(CompilationInfo info, String diagnosticKey, int offset, TreePath treePath, Data<Void> data) {
         if (KEY_EXTENDS_TO_IMPLEMENTS.equals(diagnosticKey)) {

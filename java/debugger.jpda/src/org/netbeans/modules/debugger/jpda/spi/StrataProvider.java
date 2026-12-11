@@ -20,6 +20,7 @@
 package org.netbeans.modules.debugger.jpda.spi;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.debugger.jpda.models.CallStackFrameImpl;
 
 /**
@@ -39,6 +40,7 @@ public interface StrataProvider {
      * @param csf the stack frame to find the default strata for.
      * @return the desired default strata, or <code>null</code> to use the default impl.
      */
+    @CheckForNull
     String getDefaultStratum(CallStackFrameImpl csf);
     
     /**
@@ -49,6 +51,7 @@ public interface StrataProvider {
      * @param csf the stack frame to find the available strata for.
      * @return the desired available strata, or <code>null</code> to use the default impl.
      */
+    @CheckForNull
     List<String> getAvailableStrata(CallStackFrameImpl csf);
     
     int getStrataLineNumber(CallStackFrameImpl csf, String stratum);

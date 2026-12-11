@@ -20,6 +20,7 @@ package org.netbeans.modules.css.editor.module.main;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.css.editor.module.spi.CssEditorModule;
 import org.netbeans.modules.css.lib.api.CssColor;
 import org.netbeans.modules.css.lib.api.CssModule;
@@ -89,6 +90,7 @@ public class ColorsModule extends ExtCssEditorModule implements CssModule {
         return names;
     }
 
+    @CheckForNull
     @Override
     public PropertyDefinition getPropertyDefinition(String propertyName) {
         if(COLOR_LIST_PROPERTY_NAME.equals(propertyName)) {

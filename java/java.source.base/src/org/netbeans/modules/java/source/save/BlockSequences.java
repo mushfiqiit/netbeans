@@ -24,6 +24,7 @@ import java.util.Collections;
 import java.util.Iterator;
 import javax.swing.text.Document;
 import javax.swing.text.StyledDocument;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.guards.GuardedSection;
 import org.netbeans.api.editor.guards.GuardedSectionManager;
 import org.netbeans.api.editor.guards.InteriorSection;
@@ -40,7 +41,7 @@ import static org.netbeans.modules.java.source.save.PositionEstimator.nonRelevan
  */
 public final class BlockSequences {
     private final   TokenSequence seq;
-    private final   Document    doc;
+    @NullAllowed private final   Document    doc;
     /**
      * Start and end offsets of guarded blocks, 
      */
@@ -50,7 +51,7 @@ public final class BlockSequences {
     
     private int len;
 
-    BlockSequences(TokenSequence seq, Document doc, int textLen) {
+    BlockSequences(TokenSequence seq, @NullAllowed Document doc, int textLen) {
         this.doc = doc;
         this.seq = seq;
         this.len = textLen;

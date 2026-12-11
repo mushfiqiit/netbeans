@@ -33,6 +33,8 @@ import java.util.logging.Logger;
 import javax.swing.Action;
 import org.apache.maven.artifact.versioning.ArtifactVersion;
 import org.apache.maven.artifact.versioning.DefaultArtifactVersion;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.jpda.DebuggerStartException;
@@ -73,7 +75,7 @@ public class DebuggerChecker implements LateBoundPrerequisitesChecker, Execution
     private static final String ARGLINE = "argLine"; //NOI18N
     private static final String MAVENSUREFIREDEBUG = "maven.surefire.debug"; //NOI18N
     private static final Logger LOGGER = Logger.getLogger(DebuggerChecker.class.getName());
-    private DebuggerTabMaintainer tabMaintainer;
+    @NullAllowed private DebuggerTabMaintainer tabMaintainer;
 
     public @Override boolean checkRunConfig(final RunConfig config) {
         if (config.getProject() == null) {
@@ -433,6 +435,7 @@ public class DebuggerChecker implements LateBoundPrerequisitesChecker, Execution
         }
     }
     
+    @CheckForNull
     private String classToSourceURL (FileObject fo, OutputWriter logger) {
             ClassPath cp = ClassPath.getClassPath (fo, ClassPath.EXECUTE);
             if (cp == null) {
@@ -466,7 +469,7 @@ public class DebuggerChecker implements LateBoundPrerequisitesChecker, Execution
     }
 
     private static class TabCtx {
-        AbstractMavenExecutor.OptionsAction options;
+        @NullAllowed AbstractMavenExecutor.OptionsAction options;
         @Override
         protected TabCtx clone() {
             TabCtx c = new TabCtx();

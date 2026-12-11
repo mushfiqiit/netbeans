@@ -27,6 +27,8 @@ import java.util.logging.Logger;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.StyledDocument;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.queries.FileEncodingQuery;
 import org.openide.cookies.EditorCookie;
 import org.openide.filesystems.FileObject;
@@ -76,6 +78,7 @@ public final class ModificationResult implements org.netbeans.modules.refactorin
         return diffs.keySet();
     }
     
+    @CheckForNull
     public List<? extends Difference> getDifferences(FileObject fo) {
         return diffs.get(fo);
     }
@@ -109,7 +112,7 @@ public final class ModificationResult implements org.netbeans.modules.refactorin
         }
     }
             
-    private void commit (final FileObject fo, final List<Difference> differences, final Writer out) throws IOException {
+    private void commit (final FileObject fo, final List<Difference> differences, @NullAllowed final Writer out) throws IOException {
         DataObject dObj = DataObject.find(fo);
         EditorCookie ec = dObj != null ? dObj.getCookie(org.openide.cookies.EditorCookie.class) : null;
         // if editor cookie was found and user does not provided his own
@@ -198,7 +201,7 @@ public final class ModificationResult implements org.netbeans.modules.refactorin
         }            
     }
 
-    private void commit2 (final StyledDocument doc, final List<Difference> differences, Writer out) throws IOException {
+    private void commit2 (final StyledDocument doc, final List<Difference> differences, @NullAllowed Writer out) throws IOException {
         for (Difference diff : differences) {
             if (diff.isExcluded())
                 continue;
@@ -258,7 +261,7 @@ public final class ModificationResult implements org.netbeans.modules.refactorin
         }
     }
 
-    private void createUnit(CreateFileDifference diff, Writer out) {
+    private void createUnit(CreateFileDifference diff, @NullAllowed Writer out) {
         Writer w = out;
         try {
             if (w == null) {
@@ -317,11 +320,11 @@ public final class ModificationResult implements org.netbeans.modules.refactorin
         PositionRef endPos;
         String oldText;
         String newText;
-        String description;
+        @NullAllowed String description;
         private boolean excluded;
         private boolean ignoreGuards = false;
 
-        public Difference(Kind kind, PositionRef startPos, PositionRef endPos, String oldText, String newText, String description) {
+        public Difference(Kind kind, PositionRef startPos, PositionRef endPos, String oldText, String newText, @NullAllowed String description) {
             this.kind = kind;
             this.startPos = startPos;
             this.endPos = endPos;
@@ -387,6 +390,7 @@ public final class ModificationResult implements org.netbeans.modules.refactorin
         public String toString() {
             return kind + "<" + startPos.getOffset() + ", " + endPos.getOffset() + ">: " + oldText + " -> " + newText;
         }
+        @CheckForNull
         public String getDescription() {
             return description;
         }

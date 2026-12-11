@@ -19,6 +19,8 @@
 package org.netbeans.modules.nativeexecution.api.util;
 
 import java.io.File;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.nativeexecution.api.util.ShellValidationSupport.ShellValidationStatus;
 import org.netbeans.modules.nativeexecution.support.windows.PathConverter.PathType;
 
@@ -31,7 +33,7 @@ public class Shell {
     public final ShellType type;
     public final String shell;
     public final File bindir;
-    private ShellValidationStatus validationStatus = null;
+    @NullAllowed private ShellValidationStatus validationStatus = null;
 
     public Shell(ShellType type, String shell, File bindir) {
         this.type = type;
@@ -59,6 +61,7 @@ public class Shell {
         MSYS,
         UNKNOWN;
 
+        @CheckForNull
         public PathType toPathType() {
             switch (this) {
                 case CYGWIN:

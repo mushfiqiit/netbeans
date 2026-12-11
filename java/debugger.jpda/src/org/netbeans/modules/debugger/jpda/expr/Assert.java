@@ -21,6 +21,7 @@ package org.netbeans.modules.debugger.jpda.expr;
 
 import com.sun.source.tree.Tree;
 import java.util.Collection;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Support class to help assertions and error processing when evaluating an expression.
@@ -29,7 +30,7 @@ import java.util.Collection;
  */
 class Assert {
 
-    static Object error(Tree node, String param) throws EvaluationException {
+    static Object error(@NullAllowed Tree node, String param) throws EvaluationException {
         return error(node, param, null);
     }
 

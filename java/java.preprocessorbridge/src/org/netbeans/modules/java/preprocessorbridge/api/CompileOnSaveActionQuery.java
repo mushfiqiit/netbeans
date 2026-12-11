@@ -121,6 +121,7 @@ public final class CompileOnSaveActionQuery {
                     .forEach((a) -> a.addChangeListener(WeakListeners.change(this, a)));
         }
 
+        @CheckForNull
         @Override
         public Boolean performAction(Context ctx) throws IOException {
             return getActions(ACTIVE)

@@ -25,6 +25,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.antlr.v4.runtime.ANTLRInputStream;
 import org.antlr.v4.runtime.CommonTokenStream;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript2.editor.Utils;
 import org.netbeans.modules.javascript2.json.api.JsonOptionsQuery;
 import org.netbeans.modules.javascript2.json.parser.JsonLexer;
@@ -49,14 +50,14 @@ public class JsonParser extends SanitizingParser<JsonParserResult> implements Pr
 
     private static final RequestProcessor LEXER_RP = new RequestProcessor(JsonParser.class);
     private final AtomicReference<Pair<FileObject,JsonOptionsQuery.Result>> options;
-    private final Boolean enforcedAllowComments;
+    @NullAllowed private final Boolean enforcedAllowComments;
 
     public JsonParser() {
         this(null);
     }
 
     /*test*/
-    JsonParser(Boolean enforcedAllowComments) {
+    JsonParser(@NullAllowed Boolean enforcedAllowComments) {
         super(JsTokenId.jsonLanguage());
         this.options = new AtomicReference<>();
         this.enforcedAllowComments = enforcedAllowComments;

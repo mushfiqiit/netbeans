@@ -25,6 +25,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.AbstractDocument;
 import javax.swing.text.BadLocationException;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenId;
 import org.netbeans.api.lexer.TokenSequence;
@@ -58,6 +59,7 @@ public final class PHPBracesMatcher implements BracesMatcher, BracesMatcher.Cont
         this.context = context;
     }
 
+    @CheckForNull
     @Override
     public int [] findOrigin() throws InterruptedException, BadLocationException {
         ((AbstractDocument) context.getDocument()).readLock();
@@ -153,6 +155,7 @@ public final class PHPBracesMatcher implements BracesMatcher, BracesMatcher.Cont
         }
     }
 
+    @CheckForNull
     @Override
     public int [] findMatches() throws InterruptedException, BadLocationException {
         ((AbstractDocument) context.getDocument()).readLock();
@@ -284,6 +287,7 @@ public final class PHPBracesMatcher implements BracesMatcher, BracesMatcher.Cont
                 || id == PHPTokenId.PHP_ELSE;
     }
 
+    @CheckForNull
     @Override
     public BraceContext findContext(int originOrMatchPosition) {
         if (findBackward && (matchingText.equals("{") || matchingText.equals(":"))) { // NOI18N
@@ -299,6 +303,7 @@ public final class PHPBracesMatcher implements BracesMatcher, BracesMatcher.Cont
         return null;
     }
 
+    @CheckForNull
     private BraceContext findContextBackwards() throws BadLocationException {
         ((AbstractDocument) context.getDocument()).readLock();
         try {
@@ -344,6 +349,7 @@ public final class PHPBracesMatcher implements BracesMatcher, BracesMatcher.Cont
         }
     }
 
+    @CheckForNull
     private BraceContext getBraceContextForIfStatement(TokenSequence<? extends PHPTokenId> ts) throws BadLocationException {
         // find "if"
         int elseStart = ts.offset();

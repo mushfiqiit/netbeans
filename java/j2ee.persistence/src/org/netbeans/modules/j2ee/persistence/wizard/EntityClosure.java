@@ -36,6 +36,7 @@ import javax.swing.DefaultComboBoxModel;
 import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.source.ClasspathInfo;
 import org.netbeans.api.java.source.CompilationController;
@@ -424,6 +425,7 @@ public class EntityClosure {
         return fqnIdExistMap.get(entityFqn);
     }
 
+    @CheckForNull
     Entity getEntity(String entityFqn){
         return fqnEntityMap.get(entityFqn);
     }

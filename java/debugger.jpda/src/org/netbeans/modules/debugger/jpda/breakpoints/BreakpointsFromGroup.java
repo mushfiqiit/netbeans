@@ -24,6 +24,8 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.Breakpoint.GroupProperties;
 import org.netbeans.api.debugger.DebuggerManager;
@@ -37,8 +39,8 @@ import org.openide.filesystems.FileObject;
  */
 public final class BreakpointsFromGroup implements Set<Breakpoint> {
     
-    private final String groupName;
-    private final TestGroupProperties testProperties;
+    @NullAllowed private final String groupName;
+    @NullAllowed private final TestGroupProperties testProperties;
     
     public BreakpointsFromGroup(String groupName) {
         this.groupName = groupName;
@@ -50,10 +52,12 @@ public final class BreakpointsFromGroup implements Set<Breakpoint> {
         this.testProperties = testProperties;
     }
     
+    @CheckForNull
     public String getGroupName() {
         return groupName;
     }
     
+    @CheckForNull
     public TestGroupProperties getTestGroupProperties() {
         return testProperties;
     }
@@ -149,8 +153,8 @@ public final class BreakpointsFromGroup implements Set<Breakpoint> {
     public static final class TestGroupProperties {
         
         private FileObject fo;
-        private Project p;
-        private String type;
+        @NullAllowed private Project p;
+        @NullAllowed private String type;
         
         public TestGroupProperties(FileObject fo) {
             this.fo = fo;
@@ -168,10 +172,12 @@ public final class BreakpointsFromGroup implements Set<Breakpoint> {
             return fo;
         }
         
+        @CheckForNull
         public Project getProject() {
             return p;
         }
         
+        @CheckForNull
         public String getType() {
             return type;
         }

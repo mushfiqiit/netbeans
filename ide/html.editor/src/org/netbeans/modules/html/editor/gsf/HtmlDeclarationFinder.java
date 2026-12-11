@@ -27,6 +27,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.html.lexer.HTMLTokenId;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenHierarchy;
@@ -194,6 +195,7 @@ public class HtmlDeclarationFinder implements DeclarationFinder {
         return result_ref.get();
     }
 
+    @CheckForNull
     private OffsetRange getCoreHtmlReferenceSpan(Document doc, int caretOffset) {
         TokenHierarchy hi = TokenHierarchy.get(doc);
         final TokenSequence<HTMLTokenId> ts = Utils.getJoinedHtmlSequence(hi, caretOffset);
@@ -205,6 +207,7 @@ public class HtmlDeclarationFinder implements DeclarationFinder {
         if (ts.token().id() == HTMLTokenId.VALUE) {
             return new AttributeValueAction<OffsetRange>(hi, ts) {
 
+                @CheckForNull
                 @Override
                 public OffsetRange resolve() {
                     if (tagName != null && attrName != null) {
@@ -270,6 +273,7 @@ public class HtmlDeclarationFinder implements DeclarationFinder {
         return offsetRange;
     }
 
+    @CheckForNull
     private DeclarationLocation findCoreHtmlDeclaration(final ParserResult info, final int caretOffset) {
         final FileObject file = info.getSnapshot().getSource().getFileObject();
         TokenHierarchy hi = info.getSnapshot().getTokenHierarchy();
@@ -291,6 +295,7 @@ public class HtmlDeclarationFinder implements DeclarationFinder {
         if (ts.token().id() == HTMLTokenId.VALUE) {
             return new AttributeValueAction<DeclarationLocation>(hi, ts) {
 
+                @CheckForNull
                 @Override
                 public DeclarationLocation resolve() {
                     if (tagName != null && attrName != null) {
@@ -411,8 +416,10 @@ public class HtmlDeclarationFinder implements DeclarationFinder {
             this.ts = ts;
         }
 
+        @CheckForNull
         public abstract T resolve();
 
+        @CheckForNull
         public T run() {
             parseSquence();
             return resolve();
@@ -619,11 +626,13 @@ public class HtmlDeclarationFinder implements DeclarationFinder {
 
     private static class CssSelectorElementHandle implements ElementHandle {
 
+        @CheckForNull
         @Override
         public FileObject getFileObject() {
             return null;
         }
 
+        @CheckForNull
         @Override
         public String getMimeType() {
             return null;
@@ -634,6 +643,7 @@ public class HtmlDeclarationFinder implements DeclarationFinder {
             return null;
         }
 
+        @CheckForNull
         @Override
         public String getIn() {
             return null;

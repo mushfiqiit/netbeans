@@ -47,7 +47,7 @@ public final class TypeConstantElementImpl extends PhpElementImpl implements Typ
 
     public static final String IDX_FIELD = PHPIndexer.FIELD_CLASS_CONST;
     private final TypeElement enclosingType;
-    private final String value;
+    @NullAllowed private final String value;
     private final boolean isMagic;
     private final PhpModifiers modifiers;
     @NullAllowed
@@ -55,9 +55,9 @@ public final class TypeConstantElementImpl extends PhpElementImpl implements Typ
 
     private TypeConstantElementImpl(
             final TypeElement enclosingType,
-            final String declaredType,
+            @NullAllowed final String declaredType,
             final String constantName,
-            final String value,
+            @NullAllowed final String value,
             final int offset,
             final int flags,
             final String fileUrl,
@@ -68,9 +68,9 @@ public final class TypeConstantElementImpl extends PhpElementImpl implements Typ
 
     private TypeConstantElementImpl(
             final TypeElement enclosingType,
-            final String declaredType,
+            @NullAllowed final String declaredType,
             final String constantName,
-            final String value,
+            @NullAllowed final String value,
             final int offset,
             final int flags,
             final String fileUrl,
@@ -125,6 +125,7 @@ public final class TypeConstantElementImpl extends PhpElementImpl implements Typ
         return retval;
     }
 
+    @CheckForNull
     private static TypeConstantElement fromSignature(final TypeElement type, final NameKind query,
             final IndexQueryImpl indexScopeQuery, final Signature signature) {
         final ConstantSignatureParser signParser = new ConstantSignatureParser(signature);
@@ -211,6 +212,7 @@ public final class TypeConstantElementImpl extends PhpElementImpl implements Typ
         }
     }
 
+    @CheckForNull
     @Override
     public String getValue() {
         return value;

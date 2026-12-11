@@ -45,7 +45,7 @@ final class PackageViewFilterNode extends FilterNode {
 
     private final Project project;
     private final String customizerNodeName;
-    private final String customizerPanelName;
+    @NullAllowed private final String customizerPanelName;
     private final boolean trueSource;
 
     PackageViewFilterNode(

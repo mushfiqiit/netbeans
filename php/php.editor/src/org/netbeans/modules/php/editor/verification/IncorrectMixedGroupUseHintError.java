@@ -21,6 +21,7 @@ package org.netbeans.modules.php.editor.verification;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.spi.support.CancelSupport;
 import org.netbeans.modules.php.editor.parser.PHPParseResult;
 import org.netbeans.modules.php.editor.parser.astnodes.ASTNode;
@@ -72,8 +73,8 @@ public final class IncorrectMixedGroupUseHintError extends UnhandledErrorRule {
         private final List<VerificationError> errors = new ArrayList<>();
         private final FileObject fileObject;
 
-        private UseStatement currentUseStatement;
-        private GroupUseStatementPart currentGroupUseStatementPart;
+        @NullAllowed private UseStatement currentUseStatement;
+        @NullAllowed private GroupUseStatementPart currentGroupUseStatementPart;
 
 
         CheckVisitor(FileObject fileObject) {

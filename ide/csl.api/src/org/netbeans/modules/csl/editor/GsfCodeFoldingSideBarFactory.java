@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.csl.editor;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.editor.CodeFoldingSideBar;
 import org.netbeans.editor.SideBarFactory;
 
@@ -38,6 +39,7 @@ public class GsfCodeFoldingSideBarFactory implements SideBarFactory{
     public GsfCodeFoldingSideBarFactory() {
     }
 
+    @CheckForNull
     public javax.swing.JComponent createSideBar(javax.swing.text.JTextComponent target) {
         return null;
     }

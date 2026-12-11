@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.web.browser.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.browser.spi.EnhancedBrowser;
 import java.awt.Component;
 import java.beans.PropertyChangeEvent;
@@ -58,7 +60,7 @@ public final class WebBrowserPane {
     }
     
     private WebBrowserPane(WebBrowserFeatures features, WebBrowserFactoryDescriptor descriptor,
-            boolean wrapEmbeddedBrowserInTopComponent, HtmlBrowserComponent comp) 
+            boolean wrapEmbeddedBrowserInTopComponent, @NullAllowed HtmlBrowserComponent comp) 
     {
         this.descriptor = descriptor;
         this.features = features;
@@ -156,6 +158,7 @@ public final class WebBrowserPane {
      * WebBrowser.createNewBrowserPane(false). In all other cases it will 
      * always return null.
      */
+    @CheckForNull
     public Component getBrowserComponent() {
         if (isEmbedded() && !wrapEmbeddedBrowserInTopComponent) {
             return impl.getComponent();

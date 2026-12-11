@@ -38,6 +38,8 @@ import javax.swing.JEditorPane;
 import javax.swing.KeyStroke;
 import javax.swing.SwingUtilities;
 import javax.swing.text.TextAction;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.core.options.keymap.api.ShortcutAction;
 import org.netbeans.core.options.keymap.spi.KeymapManager;
 import org.netbeans.spi.quicksearch.SearchProvider;
@@ -62,7 +64,7 @@ import org.openide.windows.WindowManager;
  */
 public class ActionsSearchProvider implements SearchProvider {
 
-    private volatile SearchRequest currentRequest;
+    @NullAllowed private volatile SearchRequest currentRequest;
 
     /**
      * Iterates through all found KeymapManagers and their sets of actions
@@ -214,7 +216,7 @@ public class ActionsSearchProvider implements SearchProvider {
     }
     
     private ActionInfo getActionInfo(final ShortcutAction sa,
-            final Set<String> shortcuts, final String category) {
+            @NullAllowed final Set<String> shortcuts, final String category) {
         final ActionInfo[] result = new ActionInfo[1];
         try {
             SwingUtilities.invokeAndWait(new Runnable() {
@@ -250,6 +252,7 @@ public class ActionsSearchProvider implements SearchProvider {
     }
     
     
+    @CheckForNull
     private static ActionEvent createActionEvent (Action action) {
         Object evSource = null;
         int evId = ActionEvent.ACTION_PERFORMED;
@@ -279,6 +282,7 @@ public class ActionsSearchProvider implements SearchProvider {
         return new ActionEvent(evSource, evId, null);
     }
     
+    @CheckForNull
     private Action checkNodeAction (Action action) {
         if (action == null) {
             return null;
@@ -355,12 +359,12 @@ public class ActionsSearchProvider implements SearchProvider {
     private static class ActionInfo {
 
         private Action action;
-        private ShortcutAction shortcutAction = null;
-        private Set<String> shortcuts = null;
-        private String category = null;
+        @NullAllowed private ShortcutAction shortcutAction = null;
+        @NullAllowed private Set<String> shortcuts = null;
+        @NullAllowed private String category = null;
 
-        public ActionInfo(Action action, ShortcutAction shortcutAction,
-                Set<String> shortcuts, String category) {
+        public ActionInfo(Action action, @NullAllowed ShortcutAction shortcutAction,
+                @NullAllowed Set<String> shortcuts, String category) {
             this.action = action;
             this.shortcutAction = shortcutAction;
             this.shortcuts = shortcuts;
@@ -371,14 +375,17 @@ public class ActionsSearchProvider implements SearchProvider {
             return action;
         }
 
+        @CheckForNull
         public ShortcutAction getShortcutAction() {
             return shortcutAction;
         }
 
+        @CheckForNull
         public Set<String> getShortcuts() {
             return shortcuts;
         }
 
+        @CheckForNull
         public String getCategory() {
             return category;
         }

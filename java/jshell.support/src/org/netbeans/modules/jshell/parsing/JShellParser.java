@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.jshell.parsing;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.jshell.model.Rng;
 import org.netbeans.modules.jshell.model.ConsoleSection;
 import org.netbeans.modules.jshell.model.JShellToken;
@@ -48,7 +49,7 @@ public class JShellParser {
     /**
      * Accumulates snippet text from the last incomplete snippet.
      */
-    private StringBuilder snippetText;
+    @NullAllowed private StringBuilder snippetText;
     
     /**
      * The currently opened section

@@ -75,6 +75,8 @@ import javax.swing.table.TableCellRenderer;
 import javax.swing.text.View;
 import javax.swing.tree.TreeCellRenderer;
 import javax.swing.tree.TreeSelectionModel;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.css.lib.api.CssColor;
 import org.netbeans.modules.web.common.ui.api.WebUIUtils;
@@ -123,19 +125,19 @@ public class CSSStylesSelectionPanel extends JPanel {
     /** Request processor used by this class. */
     static final RequestProcessor RP = new RequestProcessor(CSSStylesSelectionPanel.class);
     /** Lookup of this panel. */
-    private transient Lookup lookup;
+    @NullAllowed private transient Lookup lookup;
     /** The current inspected page. */
-    private transient WebKitPageModel pageModel;
+    @NullAllowed private transient WebKitPageModel pageModel;
     /** The current inspected node. */
-    private transient Node inspectedNode;
+    @NullAllowed private transient Node inspectedNode;
     /** Page model listener. */
-    private transient Listener listener;
+    @NullAllowed private transient Listener listener;
     /** Property Summary view. */
-    private TreeTableView propertyPane;
+    @NullAllowed private TreeTableView propertyPane;
     /** Explorer manager for Property Summary. */
     private ExplorerManager propertyPaneManager;
     /** Style Cascade view. */
-    private ListView rulePane;
+    @NullAllowed private ListView rulePane;
     /** Explorer manager for Style Cascade. */
     private ExplorerManager rulePaneManager;
     /** Edit CSS Rules action used in rule pane. */
@@ -497,7 +499,7 @@ public class CSSStylesSelectionPanel extends JPanel {
      * @param keepSelection if {@code true} then an attempt to keep the current
      * selection is made, otherwise the selection is cleared.
      */
-    final void updateContent(WebKitPageModel pageModel, boolean keepSelection) {
+    final void updateContent(@NullAllowed WebKitPageModel pageModel, boolean keepSelection) {
         if (this.pageModel != null) {
             this.pageModel.removePropertyChangeListener(getListener());
         }
@@ -515,7 +517,7 @@ public class CSSStylesSelectionPanel extends JPanel {
      * @param keepSelection if {@code true} then an attempt to keep the current
      * selection is made, otherwise the selection is cleared.
      */
-    void updateContentImpl(final WebKitPageModel pageModel, final boolean keepSelection) {        
+    void updateContentImpl(@NullAllowed final WebKitPageModel pageModel, final boolean keepSelection) {        
         if (!EventQueue.isDispatchThread()) {
             EventQueue.invokeLater(new Runnable() {
                 @Override
@@ -717,7 +719,7 @@ public class CSSStylesSelectionPanel extends JPanel {
      * {@code null} then the message label is hidden and the regular selection
      * view is shown instead.
      */
-    private void showLabel(String key) {
+    private void showLabel(@NullAllowed String key) {
         if ((key == null) != (selectionView.getParent() != null)) {
             if (key == null) {
                 remove(messagePanel);
@@ -751,6 +753,7 @@ public class CSSStylesSelectionPanel extends JPanel {
      *
      * @return lookup of this panel.
      */
+    @CheckForNull
     Lookup getLookup() {
         return lookup;
     }
@@ -1114,6 +1117,7 @@ public class CSSStylesSelectionPanel extends JPanel {
          * color, it returns background color otherwise.
          * @return background or foreground color of the given label.
          */
+        @CheckForNull
         private Color color(JLabel label, boolean foreground) {
             Color color = null;
             Object htmlUI = label.getUI();

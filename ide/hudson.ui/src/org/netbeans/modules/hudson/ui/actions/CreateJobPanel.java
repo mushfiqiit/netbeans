@@ -37,6 +37,7 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.api.project.ui.OpenProjects;
@@ -67,7 +68,7 @@ public class CreateJobPanel extends JPanel implements ChangeListener {
     private NotificationLineSupport notifications;
     private DialogDescriptor descriptor;
     private Set<Project> manuallyAddedProjects = new HashSet<Project>();
-    ProjectHudsonJobCreator creator;
+    @NullAllowed ProjectHudsonJobCreator creator;
     HudsonInstance instance;
 
     CreateJobPanel() {}

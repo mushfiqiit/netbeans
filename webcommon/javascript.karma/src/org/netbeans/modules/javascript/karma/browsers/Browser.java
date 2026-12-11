@@ -22,6 +22,7 @@ package org.netbeans.modules.javascript.karma.browsers;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.util.Pair;
 
 
@@ -31,6 +32,7 @@ public abstract class Browser {
 
     protected abstract Pattern getOutputFileLinePattern();
 
+    @CheckForNull
     public Pair<String, Integer> getOutputFileLine(String line) {
         if (!isOutputFileLine(line)) {
             return null;

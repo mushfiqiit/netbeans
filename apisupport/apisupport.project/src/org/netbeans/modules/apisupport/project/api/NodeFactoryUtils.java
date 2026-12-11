@@ -20,6 +20,8 @@
 package org.netbeans.modules.apisupport.project.api;
 
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.apisupport.project.layers.LayerNode;
 import org.netbeans.modules.apisupport.project.spi.NbModuleProvider;
@@ -49,6 +51,7 @@ public final class NodeFactoryUtils {
      * @param project 
      * @return node or null.
      */
+    @CheckForNull
     public static Node createLayersNode(Project project) {
         NbModuleProvider prv = project.getLookup().lookup(NbModuleProvider.class);
         if (prv != null && prv.getManifestFile() != null) {
@@ -57,6 +60,7 @@ public final class NodeFactoryUtils {
         return null;
     }
     
+    @CheckForNull
     private static Node createLayerNode(Project prj) {
         LayerHandle handle = LayerHandle.forProject(prj);
         if (handle != null && handle.getLayerFile() != null) {
@@ -66,7 +70,7 @@ public final class NodeFactoryUtils {
         return null;
     }
 
-    public static Node createSpecialFileNode(Node orig, String displayName) {
+    public static Node createSpecialFileNode(Node orig, @NullAllowed String displayName) {
         return new SpecialFileNode(orig, displayName);
     }
 
@@ -76,9 +80,9 @@ public final class NodeFactoryUtils {
      */
     private static final class SpecialFileNode extends FilterNode {
 
-        private final String displayName;
+        @NullAllowed private final String displayName;
 
-        public SpecialFileNode(Node orig, String displayName) {
+        public SpecialFileNode(Node orig, @NullAllowed String displayName) {
             super(orig);
             this.displayName = displayName;
         }

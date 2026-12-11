@@ -25,6 +25,8 @@ import java.util.List;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.UpdateElement;
 import org.netbeans.api.autoupdate.UpdateManager;
 import org.netbeans.api.autoupdate.UpdateManager.TYPE;
@@ -36,8 +38,8 @@ import org.openide.util.NbBundle;
 
 public class FeatureUpdateUnitImpl extends UpdateUnitImpl {
     private static final Logger LOG = Logger.getLogger (FeatureUpdateUnitImpl.class.getName());
-    private UpdateElement installedElement = null;
-    private UpdateElement updateElement = null;
+    @NullAllowed private UpdateElement installedElement = null;
+    @NullAllowed private UpdateElement updateElement = null;
     private boolean initialized = false;
     private UpdateManager.TYPE type;
 
@@ -274,11 +276,13 @@ public class FeatureUpdateUnitImpl extends UpdateUnitImpl {
         return res;
     }
     
+    @CheckForNull
     private static String presentAddionallyDescription (Set<ModuleUpdateElementImpl> included, String more) {
         String add = presentIncludedModules (included) + more;
         return add.length () > 0 ? add : null;
     }
 
+    @CheckForNull
     private static String presentAddionallyDescription (String more, Set<ModuleUpdateElementImpl> included) {
         String add = more + presentIncludedModules (included);
         return add.length () > 0 ? add : null;

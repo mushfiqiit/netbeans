@@ -23,6 +23,8 @@ import java.awt.Image;
 import java.util.Collections;
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Session;
 import org.netbeans.lib.chrome_devtools_protocol.debugger.CallFrame;
 import org.netbeans.modules.javascript.cdtdebug.CDTDebugger;
@@ -69,6 +71,7 @@ public class DebuggingViewSupportImpl extends DebuggingView.DVSupport {
         return thread.getName();
     }
 
+    @CheckForNull
     @Override
     public Image getIcon(DebuggingView.DVThread thread) {
         return null;
@@ -84,6 +87,7 @@ public class DebuggingViewSupportImpl extends DebuggingView.DVSupport {
         dbg.resume();
     }
 
+    @CheckForNull
     @Override
     public Set<DebuggingView.Deadlock> getDeadlocks() {
         return null;
@@ -103,7 +107,7 @@ public class DebuggingViewSupportImpl extends DebuggingView.DVSupport {
         }
 
         @Override
-        public void notifyCurrentFrame(CallFrame cf) {
+        public void notifyCurrentFrame(@NullAllowed CallFrame cf) {
         }
 
         @Override

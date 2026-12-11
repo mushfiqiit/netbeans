@@ -30,6 +30,8 @@ import javax.lang.model.element.Modifier;
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.util.Elements;
 import javax.lang.model.util.Types;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CancellableTask;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.JavaSource;
@@ -66,7 +68,7 @@ public class AppletSupport {
 
     // Used only from unit tests to suppress detection of applet. If value
     // is different from null it will be returned instead.
-    public static Boolean unitTestingSupport_isApplet = null;
+    @NullAllowed public static Boolean unitTestingSupport_isApplet = null;
     
     public static boolean isApplet(final FileObject file) {
         if (file == null) {
@@ -179,7 +181,8 @@ public class AppletSupport {
     /**
     * @return URL of the html file with the same name as sibling
     */
-    public static URL generateHtmlFileURL(FileObject appletFile, FileObject buildDir, FileObject classesDir, String activePlatform) {
+    @CheckForNull
+    public static URL generateHtmlFileURL(FileObject appletFile, FileObject buildDir, FileObject classesDir, @NullAllowed String activePlatform) {
         FileObject html = null;
         IOException ex = null;
         if ((appletFile == null) || (buildDir == null) || (classesDir == null)) {
@@ -206,7 +209,8 @@ public class AppletSupport {
      * @param activePlatform identifier of the platform used in the project
      * @return URL of the html page or null
      */
-    public static URL getHTMLPageURL (FileObject htmlFile, String activePlatform) {
+    @CheckForNull
+    public static URL getHTMLPageURL (FileObject htmlFile, @NullAllowed String activePlatform) {
         assert htmlFile != null : "htmlFile cannot be null";    //NOI18N
         // JDK issue #6193279: Appletviewer does not accept encoded URLs
         JavaPlatform platform = CommonProjectUtils.getActivePlatform(activePlatform);

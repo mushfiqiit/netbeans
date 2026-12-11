@@ -25,6 +25,8 @@ import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.element.VariableElement;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.db.explorer.ConnectionManager;
 import org.netbeans.api.db.explorer.DatabaseConnection;
 import org.netbeans.api.java.source.CompilationController;
@@ -444,7 +446,8 @@ public abstract class PUCompletor {
         }
     }
 
-    private static String getProviderClass(Node tag) {
+    @CheckForNull
+    private static String getProviderClass(@NullAllowed Node tag) {
         String name = null;
         while (tag != null && !"persistence-unit".equals(tag.getNodeName())) {
             tag = tag.getParentNode();//NOI18N
@@ -459,7 +462,8 @@ public abstract class PUCompletor {
         return name;
     }
 
-    private static String getPropertyName(Node tag) {
+    @CheckForNull
+    private static String getPropertyName(@NullAllowed Node tag) {
         String name = null;
         while (tag != null && !"property".equals(tag.getNodeName())) {
             tag = tag.getParentNode();//NOI18N

@@ -23,6 +23,7 @@ import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.modules.javascript2.debug.breakpoints.JSLineBreakpoint;
 import org.netbeans.modules.web.webkit.debugging.api.Debugger;
@@ -85,6 +86,7 @@ public class JSThread implements DebuggingView.DVThread {
     public void resumeBlockingThreads() {
     }
 
+    @CheckForNull
     @Override
     public Breakpoint getCurrentBreakpoint() {
         return null; // TODO

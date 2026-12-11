@@ -53,6 +53,8 @@ import org.jdom2.Element;
 import org.jdom2.JDOMException;
 import org.jdom2.Namespace;
 import org.jdom2.input.SAXBuilder;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.api.archetype.Archetype;
 import org.netbeans.modules.maven.api.archetype.ArchetypeProvider;
 import org.netbeans.modules.maven.embedder.EmbedderFactory;
@@ -82,6 +84,7 @@ public abstract class CatalogRepoProvider implements ArchetypeProvider {
 
     protected CatalogRepoProvider() {}
 
+    @CheckForNull
     protected abstract URL file() throws IOException;
 
     protected abstract String repository();
@@ -95,7 +98,7 @@ public abstract class CatalogRepoProvider implements ArchetypeProvider {
         }
     }
     
-    static List<Archetype> getArchetypes(URL file, String repository) {
+    static List<Archetype> getArchetypes(@NullAllowed URL file, @NullAllowed String repository) {
         List<Archetype> toRet = new ArrayList<Archetype>();
         try {
             if (file == null) {
@@ -141,6 +144,7 @@ public abstract class CatalogRepoProvider implements ArchetypeProvider {
     @ServiceProvider(service=ArchetypeProvider.class, position=100)
     public static class LocalCatalogRepoProvider extends CatalogRepoProvider {
 
+        @CheckForNull
         @Override protected URL file() throws IOException {
             File f = new File(RepositorySystem.userMavenConfigurationHome, "archetype-catalog.xml"); //NOI18N
             return f.isFile() ? Utilities.toURI(f).toURL() : null;
@@ -197,7 +201,7 @@ public abstract class CatalogRepoProvider implements ArchetypeProvider {
             return toRet;
         }
 
-        private void download(String id, String url, File catalog, SettingsDecryptionResult settings, MavenEmbedder embedder) {
+        private void download(String id, @NullAllowed String url, File catalog, SettingsDecryptionResult settings, MavenEmbedder embedder) {
             String baseurl = url;
             String repoId = id;
             try {

@@ -19,6 +19,8 @@
 package org.netbeans.modules.html.editor.lib.api.elements;
 
 import java.util.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.html.editor.lib.api.model.HtmlModel;
 import org.netbeans.modules.html.editor.lib.api.model.HtmlTag;
 import org.netbeans.modules.web.common.api.LexerUtils;
@@ -146,6 +148,7 @@ public class ElementUtils {
         }
     }
 
+    @CheckForNull
     public static String getNamespace(Element element) {
         FeaturedNode root = getRoot(element);
         return (String) root.getProperty("namespace");
@@ -181,6 +184,7 @@ public class ElementUtils {
     /**
      * Returns most leaf element of any kind at the specified offset.
      */
+    @CheckForNull
     public static Element findByPhysicalRange(Node base, int offset, boolean forward) {
         for (Element child : base.children()) {
             if (matchesNodeRange(child, offset, forward, true)) {
@@ -239,7 +243,7 @@ public class ElementUtils {
         return dumpTree(node, (CharSequence) null);
     }
 
-    public static String dumpTree(Element node, CharSequence source) {
+    public static String dumpTree(Element node, @NullAllowed CharSequence source) {
         StringBuffer buf = new StringBuffer();
         dumpTree(node, buf, source);
         System.out.println(buf.toString());
@@ -250,11 +254,11 @@ public class ElementUtils {
         dumpTree(node, buf, null);
     }
 
-    public static void dumpTree(Element node, StringBuffer buf, CharSequence source) {
+    public static void dumpTree(Element node, StringBuffer buf, @NullAllowed CharSequence source) {
         dump(node, "", buf, source);
     }
 
-    private static void dump(Element element, String prefix, StringBuffer buf, CharSequence source) {
+    private static void dump(Element element, String prefix, StringBuffer buf, @NullAllowed CharSequence source) {
         buf.append(prefix);
         buf.append(element.toString());
         if (source != null && element.from() != -1 && element.to() != -1) {
@@ -379,6 +383,7 @@ public class ElementUtils {
      *
      * note: queries OPEN TAGS ONLY!
      */
+    @CheckForNull
     public static OpenTag query(Node base, String path, boolean caseInsensitive) {
         StringTokenizer st = new StringTokenizer(path, Character.toString(ELEMENT_PATH_ELEMENTS_DELIMITER));
         Node found = base;
@@ -433,7 +438,7 @@ public class ElementUtils {
         return false;
     }
 
-    public static void visitChildren(Element element, ElementVisitor visitor, ElementType nodeType) {
+    public static void visitChildren(@NullAllowed Element element, ElementVisitor visitor, @NullAllowed ElementType nodeType) {
         if (!(element instanceof Node)) {
             return;
         }

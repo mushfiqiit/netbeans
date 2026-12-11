@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.xml.text.dom;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.xml.text.api.dom.XMLSyntaxSupport;
 import org.netbeans.modules.xml.spi.dom.*;
 import org.netbeans.api.lexer.Token;
@@ -65,6 +66,7 @@ public abstract class SyntaxNode extends BaseSyntaxElement implements org.w3c.do
      * Default implementation returning first previous <code>SyntaxNode</code>
      * or <code>null</code>. It is <code>StartTag</code> aware.
      */
+    @CheckForNull
     public Node getPreviousSibling() {
         SyntaxNode prev = findPrevious(this);
         
@@ -79,6 +81,7 @@ public abstract class SyntaxNode extends BaseSyntaxElement implements org.w3c.do
     /**
      * Find previous SyntaxNode instance or <code>null</code>.
      */
+    @CheckForNull
     static SyntaxNode findPrevious(BaseSyntaxElement el) {
         BaseSyntaxElement prev = el.getPrevious();
         while ((prev instanceof SyntaxNode) == false) {
@@ -91,6 +94,7 @@ public abstract class SyntaxNode extends BaseSyntaxElement implements org.w3c.do
     /**
      * Find previous SyntaxNode instance or <code>null</code>.
      */    
+    @CheckForNull
     SyntaxNode findPrevious() {
         return findPrevious(this);
     }
@@ -99,6 +103,7 @@ public abstract class SyntaxNode extends BaseSyntaxElement implements org.w3c.do
      * Default implementation returning first next <code>SyntaxNode</code>
      * or <code>null</code>. It is <code>EndTag</code> aware.
      */    
+    @CheckForNull
     public Node getNextSibling() {        
         SyntaxNode next = findNext(this);        
         // stop at end tag (it forms hiearchy)
@@ -112,6 +117,7 @@ public abstract class SyntaxNode extends BaseSyntaxElement implements org.w3c.do
     /**
      * Find previous SyntaxNode instance or <code>null</code>.
      */
+    @CheckForNull
     static SyntaxNode findNext(BaseSyntaxElement el) {
         BaseSyntaxElement next = el.getNext();
         while ((next instanceof SyntaxNode) == false) {
@@ -124,10 +130,12 @@ public abstract class SyntaxNode extends BaseSyntaxElement implements org.w3c.do
     /**
      * Find previous SyntaxNode instance or <code>null</code>.
      */
+    @CheckForNull
     SyntaxNode findNext() {
         return findNext(this);
     }
     
+    @CheckForNull
     public SyntaxElement getParentElement() {
         Node n = getParentNode();
         return n instanceof SyntaxElement ? (SyntaxElement)n : null;
@@ -170,6 +178,7 @@ public abstract class SyntaxNode extends BaseSyntaxElement implements org.w3c.do
     }
 
     // default DOM Node implementation ~~~~~~~~~~~~~~~~~~~~~~~~``    
+    @CheckForNull
     public String getNodeName() {
         return null;
     }
@@ -218,6 +227,7 @@ public abstract class SyntaxNode extends BaseSyntaxElement implements org.w3c.do
         return NodeListImpl.EMPTY;
     }
     
+    @CheckForNull
     public String getNodeValue() throws org.w3c.dom.DOMException {
         // attribute, text, pi data
         return null;
@@ -235,6 +245,7 @@ public abstract class SyntaxNode extends BaseSyntaxElement implements org.w3c.do
         throw new ROException();
     }
     
+    @CheckForNull
     public org.w3c.dom.Node getLastChild() {
         // if broken null
         return null;
@@ -262,6 +273,7 @@ public abstract class SyntaxNode extends BaseSyntaxElement implements org.w3c.do
     /**
      * @return null
      */
+    @CheckForNull
     public org.w3c.dom.Node getFirstChild() {
         return null;
     }

@@ -21,6 +21,7 @@ package org.netbeans.modules.java.hints.introduce;
 import javax.lang.model.element.Element;
 import javax.lang.model.element.Modifier;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.java.source.TreePathHandle;
 
@@ -42,5 +43,6 @@ public interface MemberValidator {
      * @param n the requested name
      * @return minimum access modifiers
      */
+    @CheckForNull
     public MemberSearchResult validateName(TreePathHandle target, String n);
 }

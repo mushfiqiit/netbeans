@@ -39,6 +39,7 @@ import org.jdom2.Element;
 import org.jdom2.Text;
 import org.jdom2.output.Format;
 import org.jdom2.output.XMLOutputter;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.execute.model.ActionToGoalMapping;
 import org.netbeans.modules.maven.execute.model.NetbeansActionMapping;
 
@@ -123,7 +124,7 @@ public class NetbeansBuildActionJDOMWriter {
      * @param parent
      * @return Element
      */
-    protected Element findAndReplaceSimpleElement(Counter counter, Element parent, String name, String text, String defaultValue)
+    protected Element findAndReplaceSimpleElement(Counter counter, Element parent, String name, @NullAllowed String text, @NullAllowed String defaultValue)
     {
         if (defaultValue != null && text != null && defaultValue.equals(text)) {
             Element element =  parent.getChild(name, parent.getNamespace());

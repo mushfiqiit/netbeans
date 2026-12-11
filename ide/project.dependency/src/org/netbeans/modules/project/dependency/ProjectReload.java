@@ -38,6 +38,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lsp.ResourceModificationException;
 import org.netbeans.api.lsp.ResourceOperation;
 import org.netbeans.api.lsp.TextDocumentEdit;
@@ -218,7 +220,7 @@ public final class ProjectReload {
         /**
          * Lazily initialized.
          */
-        private volatile Lookup lookup;
+        @NullAllowed private volatile Lookup lookup;
         
         /**
          * Modifiable if merging states. May only increase.
@@ -234,8 +236,8 @@ public final class ProjectReload {
         private volatile boolean valid;
         
         // @GuardedBy(this)
-        private List<ChangeListener> changeListeners;
-        private List<Reference<ProjectState>> previous;
+        @NullAllowed private List<ChangeListener> changeListeners;
+        @NullAllowed private List<Reference<ProjectState>> previous;
 
         ProjectState(Project project, long timestamp, StateParts parts, Quality status, Quality target, boolean consistent, boolean valid, 
                 Collection<FileObject> loaded, Collection<FileObject> modified, Collection<FileObject> edited, Object track) {
@@ -512,7 +514,7 @@ public final class ProjectReload {
         /**
          * Additional context.
          */
-        private Lookup context;
+        @NullAllowed private Lookup context;
         
         StateRequest(Quality quality, boolean forceReload, boolean saveModifications, boolean consistent, boolean offlineOperation) {
             this.minQuality = tryQuality = quality;
@@ -717,6 +719,7 @@ public final class ProjectReload {
             return this;
         }
 
+        @CheckForNull
         public Lookup getContext() {
             return context;
         }

@@ -22,6 +22,7 @@ package org.netbeans.modules.java;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.queries.SourceLevelQuery;
 import org.openide.filesystems.FileObject;
@@ -51,6 +52,7 @@ public final class JavaTemplateAttributesProvider implements CreateFromTemplateA
     private static final Logger LOG = Logger.getLogger(JavaTemplateAttributesProvider.class.getName());
     private static final SpecificationVersion VER15 = new SpecificationVersion("1.5");
     
+    @CheckForNull
     public Map<String,?> attributesFor(DataObject template, DataFolder target, String name) {
         FileObject templateFO = template.getPrimaryFile();
         if (!JavaDataLoader.JAVA_EXTENSION.equals(templateFO.getExt()) || templateFO.isFolder()) {

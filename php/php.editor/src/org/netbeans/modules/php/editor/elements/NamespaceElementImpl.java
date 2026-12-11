@@ -20,6 +20,7 @@ package org.netbeans.modules.php.editor.elements;
 
 import java.util.HashSet;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.parsing.spi.indexing.support.IndexResult;
 import org.netbeans.modules.php.editor.api.ElementQuery;
 import org.netbeans.modules.php.editor.api.NameKind;
@@ -64,6 +65,7 @@ public class NamespaceElementImpl extends FullyQualifiedElementImpl implements N
         return retval;
     }
 
+    @CheckForNull
     public static NamespaceElement fromSignature(final NameKind query, IndexQueryImpl indexScopeQuery, Signature sig) {
         final NamespaceSignatureParser signParser = new NamespaceSignatureParser(sig);
         NamespaceElement retval = null;

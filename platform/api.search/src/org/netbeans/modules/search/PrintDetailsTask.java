@@ -23,6 +23,7 @@ import java.awt.EventQueue;
 import java.lang.ref.Reference;
 import java.lang.reflect.Method;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.ErrorManager;
 import org.openide.nodes.Node;
 import org.openide.windows.OutputWriter;
@@ -117,6 +118,7 @@ public final class PrintDetailsTask implements Runnable {
     
     /**
      */
+    @CheckForNull
     Reference<OutputWriter> getOutputWriterRef() {
         return displayer.getOutputWriterRef();
     }

@@ -25,6 +25,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.embedder.ArtifactFixer;
 import org.netbeans.modules.maven.embedder.PlaceholderCapture;
 import org.openide.util.Lookup;
@@ -37,12 +39,12 @@ import org.eclipse.aether.repository.WorkspaceRepository;
  */
 public class NbWorkspaceReader implements WorkspaceReader {
     private final WorkspaceRepository repo;
-    private final NbVersionResolver2 resolver;
+    @NullAllowed private final NbVersionResolver2 resolver;
     private final Collection<? extends ArtifactFixer> fixers;
-    private final PlaceholderCapture capture;
+    @NullAllowed private final PlaceholderCapture capture;
     volatile boolean silence = false;
     
-    public NbWorkspaceReader(NbVersionResolver2 resolver, PlaceholderCapture capture) {
+    public NbWorkspaceReader(@NullAllowed NbVersionResolver2 resolver, @NullAllowed PlaceholderCapture capture) {
         repo = new WorkspaceRepository("ide", getClass());
         fixers = Lookup.getDefault().lookupAll(ArtifactFixer.class);
         this.resolver = resolver;
@@ -54,6 +56,7 @@ public class NbWorkspaceReader implements WorkspaceReader {
         return repo;
     }
 
+    @CheckForNull
     @Override
     public File findArtifact(org.eclipse.aether.artifact.Artifact artifact) {
         if (silence) {

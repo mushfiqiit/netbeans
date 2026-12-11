@@ -27,6 +27,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.WeakHashMap;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.filesystems.FileAttributeEvent;
 import org.openide.filesystems.FileChangeListener;
 import org.openide.filesystems.FileEvent;
@@ -55,6 +56,7 @@ final class FieldLNCache {
         }
     }
     
+    @CheckForNull
     Integer getLine(String url, String className, String fieldName) {
         synchronized (fieldLines) {
             return fieldLines.get(new FieldKey(url, className, fieldName));

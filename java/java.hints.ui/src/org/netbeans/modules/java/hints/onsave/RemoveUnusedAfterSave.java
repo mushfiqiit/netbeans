@@ -30,6 +30,7 @@ import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.prefs.Preferences;
 import javax.swing.undo.UndoableEdit;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
@@ -110,6 +111,7 @@ public class RemoveUnusedAfterSave implements OnSaveTask {
     
     @MimeRegistration(mimeType="text/x-java", service=Factory.class, position=250)
     public static class TaskFactory implements Factory {
+        @CheckForNull
         @Override public OnSaveTask createTask(Context context) {
             JavaSource javaSource = JavaSource.forDocument(context.getDocument());
             

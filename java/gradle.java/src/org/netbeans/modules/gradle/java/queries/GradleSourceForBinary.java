@@ -21,6 +21,7 @@ package org.netbeans.modules.gradle.java.queries;
 
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.gradle.java.api.GradleJavaSourceSet;
 import org.netbeans.modules.gradle.java.api.GradleJavaSourceSet.SourceType;
 import static org.netbeans.modules.gradle.java.api.GradleJavaSourceSet.SourceType.*;
@@ -98,6 +99,7 @@ public class GradleSourceForBinary implements SourceForBinaryQueryImplementation
         return new Res(project, ss.getName(), ALL_LANGUAGES, false);
     }
 
+    @CheckForNull
     @Override
     public Result findSourceRoots2(URL binaryRoot) {
         Res ret = cache.get(binaryRoot);
@@ -146,6 +148,7 @@ public class GradleSourceForBinary implements SourceForBinaryQueryImplementation
         return ret;
     }
 
+    @CheckForNull
     @Override
     public SourceForBinaryQuery.Result findSourceRoots(URL binaryRoot) {
         return findSourceRoots2(binaryRoot);

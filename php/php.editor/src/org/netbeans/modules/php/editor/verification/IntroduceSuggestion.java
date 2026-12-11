@@ -30,6 +30,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import javax.swing.text.BadLocationException;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.lexer.Token;
@@ -172,13 +173,13 @@ public class IntroduceSuggestion extends SuggestionRule {
             this.phpVersion = phpVersion;
         }
 
-        private boolean hasConstants(TypeScope typeScope) {
+        private boolean hasConstants(@NullAllowed TypeScope typeScope) {
             return phpVersion.hasConstantsInTraits()
                     || !(typeScope instanceof TraitScope);
         }
 
         @Override
-        public void scan(ASTNode node) {
+        public void scan(@NullAllowed ASTNode node) {
             if (CancelSupport.getDefault().isCancelled()) {
                 return;
             }
@@ -396,6 +397,7 @@ public class IntroduceSuggestion extends SuggestionRule {
             return Collections.unmodifiableList(fixes);
         }
 
+        @CheckForNull
         private ClassElement getIndexedClass(String name) {
             ClassElement retval = null;
             ElementQuery.Index index = model.getIndexScope().getIndex();
@@ -439,6 +441,7 @@ public class IntroduceSuggestion extends SuggestionRule {
         private final FileObject folder;
         private final FileObject template;
 
+        @CheckForNull
         static IntroduceClassFix getInstance(String className, Model model, ClassInstanceCreation instanceCreation) {
             FileObject currentFile = model.getFileScope().getFileObject();
             FileObject folder = currentFile == null ? null : currentFile.getParent();
@@ -598,7 +601,7 @@ public class IntroduceSuggestion extends SuggestionRule {
         private final TypeScope type;
         private final String templ;
         private final VariableBase dispatcher;
-        private String fieldName;
+        @NullAllowed private String fieldName;
 
         public IntroduceFieldFix(BaseDocument doc, FieldAccess node, TypeScope type) {
             super(doc, node);
@@ -660,7 +663,7 @@ public class IntroduceSuggestion extends SuggestionRule {
     private static class IntroduceStaticFieldFix extends IntroduceFix {
         private final TypeScope type;
         private final String templ;
-        private String fieldName;
+        @NullAllowed private String fieldName;
 
         public IntroduceStaticFieldFix(BaseDocument doc, StaticFieldAccess node, TypeScope type) {
             super(doc, node);
@@ -756,7 +759,7 @@ public class IntroduceSuggestion extends SuggestionRule {
         private final EnumScope type;
         private final String template;
         private final String enumCaseName;
-        private final String backingType;
+        @NullAllowed private final String backingType;
 
         public IntroduceEnumCaseFix(BaseDocument doc, StaticConstantAccess node, EnumScope type) {
             super(doc, node);
@@ -766,7 +769,7 @@ public class IntroduceSuggestion extends SuggestionRule {
             this.template = String.format(getTemplate(backingType), enumCaseName);
         }
 
-        private String getTemplate(String backingType) {
+        private String getTemplate(@NullAllowed String backingType) {
             String caseTemplate = "case %s;"; // NOI18N
             if (backingType != null) {
                 if (Type.STRING.equals(backingType)) {
@@ -849,7 +852,7 @@ public class IntroduceSuggestion extends SuggestionRule {
         }
     }
 
-    private static boolean isSpecialTypeName(String typeName) {
+    private static boolean isSpecialTypeName(@NullAllowed String typeName) {
         return Type.STATIC.equals(typeName) || Type.SELF.equals(typeName) || Type.PARENT.equals(typeName);
     }
 

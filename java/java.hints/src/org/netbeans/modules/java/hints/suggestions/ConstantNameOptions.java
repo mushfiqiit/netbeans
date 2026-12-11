@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.java.hints.suggestions;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.hints.ui.InnerPanelSupport;
 import org.netbeans.modules.java.hints.ui.ClassNameList;
 import java.awt.Color;
@@ -37,7 +38,7 @@ import javax.swing.event.DocumentListener;
 public class ConstantNameOptions extends javax.swing.JPanel {
     private boolean suppressEvents;
     private Preferences prefs;
-    private Color defaultBkColor;
+    @NullAllowed private Color defaultBkColor;
     private Color errorBkColor = new Color(255, 204, 153);
     private ClassNameList nameList;
     /**

@@ -27,6 +27,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import org.apache.maven.artifact.Artifact;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ui.OpenProjects;
 import org.netbeans.modules.apisupport.project.spi.NbModuleProvider;
@@ -146,7 +147,7 @@ public class CoSApplicationLateBoundChecker implements LateBoundPrerequisitesChe
         return true;
     }
     
-    private String projectToOutputDir(Project p, File basedir) {
+    private String projectToOutputDir(Project p, @NullAllowed File basedir) {
         //attempt to resolve a relative path to save space on the cmd line..
         File f = new File(new File(FileUtil.toFile(p.getProjectDirectory()), "target"), "classes");
         String toRet = basedir != null ? FileUtilities.relativizeFile(basedir, f) : null;

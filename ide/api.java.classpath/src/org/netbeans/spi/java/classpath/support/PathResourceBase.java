@@ -23,6 +23,7 @@ import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeEvent;
 import java.util.ArrayList;
 import java.util.Iterator;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.java.classpath.PathResourceImplementation;
 
 /**
@@ -31,7 +32,7 @@ import org.netbeans.spi.java.classpath.PathResourceImplementation;
  */
 public abstract class PathResourceBase implements PathResourceImplementation {
 
-    private ArrayList<PropertyChangeListener> pListeners;
+    @NullAllowed private ArrayList<PropertyChangeListener> pListeners;
 
 
     /**

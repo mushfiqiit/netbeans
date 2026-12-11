@@ -26,6 +26,8 @@ import java.util.WeakHashMap;
 import javax.swing.JComponent;
 import javax.swing.text.AttributeSet;
 import javax.swing.text.StyleConstants;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.settings.EditorStyleConstants;
 import org.netbeans.modules.editor.lib.drawing.ColoringAccessor;
 import org.netbeans.modules.editor.lib.drawing.DrawContext;
@@ -105,15 +107,15 @@ public final class Coloring implements java.io.Serializable {
     private Color backColor;
 
     /** Underline line color */
-    private Color underlineColor;
+    @NullAllowed private Color underlineColor;
 
     /** Wave underline line color */
-    private Color waveUnderlineColor;
+    @NullAllowed private Color waveUnderlineColor;
     
     /** Strikethrough line color */
-    private Color strikeThroughColor;
+    @NullAllowed private Color strikeThroughColor;
 
-    private Color topBorderLineColor;
+    @NullAllowed private Color topBorderLineColor;
     private Color rightBorderLineColor;
     private Color bottomBorderLineColor;
     private Color leftBorderLineColor;
@@ -140,7 +142,7 @@ public final class Coloring implements java.io.Serializable {
     }
 
     /** Construct new coloring */
-    public Coloring(Font font, Color foreColor, Color backColor) {
+    public Coloring(@NullAllowed Font font, Color foreColor, Color backColor) {
         this(font, FONT_MODE_DEFAULT, foreColor, backColor, null, null);
     }
 
@@ -149,23 +151,23 @@ public final class Coloring implements java.io.Serializable {
         this(font, fontMode, foreColor, backColor, null, null);
     }
     /** Construct new coloring */
-    public Coloring(Font font, int fontMode, Color foreColor,
-    Color backColor, Color underlineColor, Color strikeThroughColor) {
+    public Coloring(@NullAllowed Font font, int fontMode, Color foreColor,
+    Color backColor, @NullAllowed Color underlineColor, Color strikeThroughColor) {
         this(font, fontMode, foreColor, backColor, underlineColor, strikeThroughColor, null);
     }
         
     /** Construct new coloring */
-    public Coloring(Font font, int fontMode, Color foreColor,
-    Color backColor, Color underlineColor, Color strikeThroughColor, Color waveUnderlineColor) {
+    public Coloring(@NullAllowed Font font, int fontMode, Color foreColor,
+    Color backColor, @NullAllowed Color underlineColor, Color strikeThroughColor, @NullAllowed Color waveUnderlineColor) {
         this(font, fontMode, foreColor, backColor, underlineColor, strikeThroughColor, waveUnderlineColor, null, null, null, null);
     }
     
     /**
      * @since 1.22
      */
-    public Coloring(Font font, int fontMode, Color foreColor,
-        Color backColor, Color underlineColor, Color strikeThroughColor, Color waveUnderlineColor,
-        Color topBorderLineColor, Color rightBorderLineColor, Color bottomBorderLineColor, Color leftBorderLineColor
+    public Coloring(@NullAllowed Font font, int fontMode, Color foreColor,
+        Color backColor, @NullAllowed Color underlineColor, @NullAllowed Color strikeThroughColor, @NullAllowed Color waveUnderlineColor,
+        @NullAllowed Color topBorderLineColor, Color rightBorderLineColor, Color bottomBorderLineColor, Color leftBorderLineColor
     ) {
         font = (fontMode != 0) ? font : null;
         fontMode = (font != null) ? fontMode : FONT_MODE_DEFAULT;
@@ -228,16 +230,19 @@ public final class Coloring implements java.io.Serializable {
     }
 
     /** Getter for underline line color */
+    @CheckForNull
     public Color getUnderlineColor() {
         return underlineColor;
     }
 
     /** Getter for wave underline line color */
+    @CheckForNull
     public Color getWaveUnderlineColor() {
         return waveUnderlineColor;
     }
 
     /** Getter for strikethrough line color */
+    @CheckForNull
     public Color getStrikeThroughColor() {
         return strikeThroughColor;
     }
@@ -246,6 +251,7 @@ public final class Coloring implements java.io.Serializable {
      * Getter for top border line color 
      * @since 1.22
      */
+    @CheckForNull
     public Color getTopBorderLineColor() {
         return topBorderLineColor;
     }

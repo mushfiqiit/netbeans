@@ -23,6 +23,8 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import javax.swing.AbstractAction;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Action that delegates on delegate action.
@@ -31,14 +33,14 @@ import javax.swing.Action;
  */
 public class DelegateAction extends AbstractAction {
 
-    protected Action delegate;
+    @NullAllowed protected Action delegate;
     private PropertyChangeListener pcl;
 
     public DelegateAction() {
         this(null);
     }
 
-    public DelegateAction(Action delegate) {
+    public DelegateAction(@NullAllowed Action delegate) {
         this.delegate = delegate;
         pcl = new PropertyChangeListener(){
              public void propertyChange(PropertyChangeEvent evt){
@@ -54,6 +56,7 @@ public class DelegateAction extends AbstractAction {
         };
     }
 
+    @CheckForNull
     protected final Action getDelegate() {
         return delegate;
     }

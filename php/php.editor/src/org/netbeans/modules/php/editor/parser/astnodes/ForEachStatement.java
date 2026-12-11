@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.php.editor.parser.astnodes;
 
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * Represents a for each statement
  * <pre>e.g.<pre>
@@ -41,11 +43,11 @@ package org.netbeans.modules.php.editor.parser.astnodes;
 public class ForEachStatement extends Statement {
 
     private Expression expression;
-    private Expression key;
+    @NullAllowed private Expression key;
     private Expression value;
     private Statement statement;
 
-    public ForEachStatement(int start, int end, Expression expression, Expression key, Expression value, Statement statement) {
+    public ForEachStatement(int start, int end, Expression expression, @NullAllowed Expression key, Expression value, Statement statement) {
         super(start, end);
 
         if (expression == null || value == null || statement == null) {

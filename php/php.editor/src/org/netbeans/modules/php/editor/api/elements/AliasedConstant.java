@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.php.editor.api.elements;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.editor.api.AliasedName;
 
 /**
@@ -34,6 +35,7 @@ public class AliasedConstant extends AliasedElement implements ConstantElement {
         return (ConstantElement) element;
     }
 
+    @CheckForNull
     @Override
     public String getValue() {
         return getRealConstant().getValue();

@@ -22,6 +22,7 @@ import java.io.File;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.api.editor.PhpType;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.codeception.commands.Codecept;
@@ -116,6 +117,7 @@ public final class CodeceptionTestingProvider implements PhpTestingProvider {
         return true;
     }
 
+    @CheckForNull
     @Override
     public Locations.Line parseFileFromOutput(String line) {
         Matcher matcher = Codecept.LINE_PATTERN.matcher(line);

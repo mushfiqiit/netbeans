@@ -25,6 +25,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenSequence;
 import org.netbeans.api.xml.lexer.XMLTokenId;
@@ -37,7 +39,7 @@ import org.w3c.dom.Text;
  * Tracks context information for a code completion scenario
  */
 public class CompletionContext {
-    private List<String> existingAttributes;
+    @NullAllowed private List<String> existingAttributes;
 
     public static enum CompletionType {
         TAG,
@@ -275,11 +277,13 @@ public class CompletionContext {
         return caretOffset;
     }
     
+    @CheckForNull
     public Node getTag() {
         SyntaxElement element = documentContext.getCurrentElement();
         return element.getType() == Node.ELEMENT_NODE ? (Node) element : null;
     }
     
+    @CheckForNull
     public Token<XMLTokenId> getCurrentToken() {
         return documentContext.getCurrentToken();
     }
@@ -303,6 +307,7 @@ public class CompletionContext {
         return existingAttributes;
     }
 
+    @CheckForNull
     public List<String> getExistingAttributes() {
         if (existingAttributes == null) {
             try {

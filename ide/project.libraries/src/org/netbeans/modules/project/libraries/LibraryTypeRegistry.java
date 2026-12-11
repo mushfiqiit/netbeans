@@ -19,13 +19,14 @@
 package org.netbeans.modules.project.libraries;
 
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.project.libraries.LibraryTypeProvider;
 import org.openide.util.ChangeSupport;
 import org.openide.util.Lookup;
 
 public abstract class LibraryTypeRegistry {
 
-    private static LibraryTypeRegistry instance;
+    @NullAllowed private static LibraryTypeRegistry instance;
     private final ChangeSupport changeSupport;
 
     protected LibraryTypeRegistry () {

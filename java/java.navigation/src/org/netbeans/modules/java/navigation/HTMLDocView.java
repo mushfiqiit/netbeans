@@ -36,6 +36,8 @@ import javax.swing.text.Document;
 import javax.swing.text.EditorKit;
 import javax.swing.text.StyleConstants;
 import javax.swing.text.html.HTMLEditorKit;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.settings.FontColorNames;
 import org.netbeans.api.editor.settings.FontColorSettings;
@@ -49,7 +51,7 @@ import org.netbeans.api.editor.settings.FontColorSettings;
  */
 class HTMLDocView extends JEditorPane {
     
-    private HTMLEditorKit htmlKit;
+    @NullAllowed private HTMLEditorKit htmlKit;
     
     /** Creates a new instance of HTMLJavaDocView */
     public HTMLDocView(Color bgColor) {
@@ -67,6 +69,7 @@ class HTMLDocView extends JEditorPane {
      * @param attrs non-null attrs.
      * @return font or null.
      */
+    @CheckForNull
     public static Font getFont(AttributeSet attrs) {
         Font font = null;
         if (attrs != null) {
@@ -89,7 +92,7 @@ class HTMLDocView extends JEditorPane {
     }
 
     /** Sets the javadoc content as HTML document */
-    public void setContent(final String content, final String reference) {
+    public void setContent(@NullAllowed final String content, @NullAllowed final String reference) {
         SwingUtilities.invokeLater(new Runnable(){
             public void run(){
                 Reader in = new StringReader("<HTML><BODY>"+content+"</BODY></HTML>");//NOI18N                

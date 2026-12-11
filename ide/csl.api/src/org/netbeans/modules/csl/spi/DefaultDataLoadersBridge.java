@@ -29,6 +29,7 @@ import javax.swing.JEditorPane;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.StyledDocument;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.DataLoadersBridge;
 import org.openide.ErrorManager;
 import org.openide.cookies.EditorCookie;
@@ -53,6 +54,7 @@ public class DefaultDataLoadersBridge extends DataLoadersBridge {
 
     private static final Logger LOG = Logger.getLogger(DataLoadersBridge.class.getName());
 
+    @CheckForNull
     private DataObject getDataObject(Document doc) {
         Object o = doc.getProperty(Document.StreamDescriptionProperty);
         if (o instanceof DataObject) {
@@ -76,6 +78,7 @@ public class DefaultDataLoadersBridge extends DataLoadersBridge {
         return null;
     }
 
+    @CheckForNull
     @Override
     public StyledDocument getDocument(FileObject file) {
         try {
@@ -110,6 +113,7 @@ public class DefaultDataLoadersBridge extends DataLoadersBridge {
         return editorCookie.getOpenedPanes();
     }
 
+    @CheckForNull
     @Override
     public Object createInstance(FileObject file) {
         assert file.getExt().equals("instance"); // NOI18N
@@ -128,6 +132,7 @@ public class DefaultDataLoadersBridge extends DataLoadersBridge {
         return null;
     }
 
+    @CheckForNull
     @Override
     public FileObject getPrimaryFile(FileObject fileObject) {
         try {
@@ -158,6 +163,7 @@ public class DefaultDataLoadersBridge extends DataLoadersBridge {
         return od.getCookie(aClass);
     }
 
+    @CheckForNull
     @Override
     public Object getSafeCookie(FileObject fo, Class aClass) {
         try {
@@ -167,6 +173,7 @@ public class DefaultDataLoadersBridge extends DataLoadersBridge {
         }
     }
 
+    @CheckForNull
     @Override
     public EditorCookie isModified(FileObject file) {
         DataObject.Registry regs = DataObject.getRegistry();

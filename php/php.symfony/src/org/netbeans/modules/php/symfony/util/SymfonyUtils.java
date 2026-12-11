@@ -23,6 +23,7 @@ import java.io.File;
 import java.io.FileFilter;
 import java.util.LinkedList;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.api.editor.PhpClass;
 import org.netbeans.modules.php.api.editor.PhpBaseElement;
 import org.netbeans.spi.project.support.ant.PropertyUtils;
@@ -60,6 +61,7 @@ public final class SymfonyUtils {
         return FILE_ACTION.equals(fo.getNameExt());
     }
 
+    @CheckForNull
     public static FileObject getAction(FileObject fo) {
         File parent = FileUtil.toFile(fo).getParentFile();
         File action = PropertyUtils.resolveFile(parent, FILE_ACTION_RELATIVE);

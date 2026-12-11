@@ -25,6 +25,7 @@ import java.net.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.awt.StatusDisplayer;
 import org.openide.execution.NbProcessDescriptor;
 import org.openide.util.Exceptions;
@@ -56,6 +57,7 @@ public class UnixBrowserImpl extends ExtBrowserImpl {
      * @return command or <CODE>null</CODE>
      * @param p Original command.
      */
+    @CheckForNull
     protected static NbProcessDescriptor createPatchedExecutable (NbProcessDescriptor p) {
         NbProcessDescriptor newP = null;
         

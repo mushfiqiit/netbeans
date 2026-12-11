@@ -21,6 +21,8 @@ package org.netbeans.modules.j2ee.persistence.provider;
 
 import java.util.Collections;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.NbBundle;
 import org.netbeans.modules.j2ee.persistence.dd.common.Persistence;
 import static org.netbeans.modules.j2ee.persistence.dd.common.PersistenceUnit.JAKARTA_NAMESPACE;
@@ -33,7 +35,7 @@ import static org.netbeans.modules.j2ee.persistence.dd.common.PersistenceUnit.JA
  */
 class HibernateProvider extends Provider{
     
-    protected HibernateProvider(String version){
+    protected HibernateProvider(@NullAllowed String version){
         super("org.hibernate.jpa.HibernatePersistenceProvider", version);
     }
 
@@ -111,6 +113,7 @@ class HibernateProvider extends Provider{
                 "org.hibernate.cache.NoCacheProvider");
     }
     
+    @CheckForNull
     @Override
     public String getAnnotationProcessor() {
         return (getVersion()!=null && !Persistence.VERSION_1_0.equals(getVersion())) ? "org.hibernate.jpamodelgen.JPAMetaModelEntityProcessor" : super.getAnnotationProcessor();

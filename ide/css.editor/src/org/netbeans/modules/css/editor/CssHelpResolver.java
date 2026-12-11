@@ -33,6 +33,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.ErrorManager;
 import org.openide.filesystems.FileUtil;
 import org.openide.modules.InstalledFileLocator;
@@ -57,7 +59,7 @@ public class CssHelpResolver {
             "<div\\s+class\\s*=\\s*\"propdef\"" );              // NOI18N
     
     private static final String HELP_LOCATION = "docs/css21-spec.zip"; //NOI18N
-    private static URL HELP_ZIP_URL;
+    @NullAllowed private static URL HELP_ZIP_URL;
     private WeakHashMap<String, String> pages_cache = new WeakHashMap<>();
 
     public static CssHelpResolver instance() {
@@ -69,6 +71,7 @@ public class CssHelpResolver {
     }
     private Map<String, PropertyDescriptor> properties;
 
+    @CheckForNull
     public String getPropertyHelp(String propertyName) {
         URL helpURL = getPropertyHelpURL(propertyName);
         if(helpURL == null) {
@@ -78,6 +81,7 @@ public class CssHelpResolver {
         }
     }
 
+    @CheckForNull
     private String getHelpText(URL url) {
         if (url == null) {
             return null;
@@ -163,6 +167,7 @@ public class CssHelpResolver {
     }
 
     //needed for resolving links
+    @CheckForNull
     public URL getPropertyHelpURL(String propertyName) {
         String hzurl = CssHelpResolver.getHelpZIPURLasString();
         if(hzurl == null) {
@@ -198,6 +203,7 @@ public class CssHelpResolver {
 //        }
 //        return null;
 //    }
+    @CheckForNull
     private PropertyDescriptor getPD(String propertyName) {
         return properties.get(propertyName.toLowerCase());
     }
@@ -272,10 +278,12 @@ public class CssHelpResolver {
 
     }
 
+    @CheckForNull
     public static synchronized String getHelpZIPURLasString() {
         return getHelpZIPURL() == null ? null : getHelpZIPURL().toString();
     }
 
+    @CheckForNull
     public static synchronized URL getHelpZIPURL() {
         if (HELP_ZIP_URL == null) {
             File f = InstalledFileLocator.getDefault().locate(HELP_LOCATION, null, false); //NoI18N

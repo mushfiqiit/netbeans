@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.j2ee.persistence.api.metadata.orm;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 public interface MappedSuperclass {
 
     public final String FIELD_ACCESS = "FIELD"; // NOI18N
@@ -26,6 +28,7 @@ public interface MappedSuperclass {
 
     public void setClass2(String value);
     
+    @CheckForNull
     public String getClass2();
     
     public void setAccess(String value);
@@ -42,6 +45,7 @@ public interface MappedSuperclass {
     
     public void setIdClass(IdClass value);
     
+    @CheckForNull
     public IdClass getIdClass();
     
     public IdClass newIdClass();

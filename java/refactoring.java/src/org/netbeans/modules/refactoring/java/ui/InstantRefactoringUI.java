@@ -22,6 +22,7 @@ package org.netbeans.modules.refactoring.java.ui;
 import java.util.List;
 import java.util.Set;
 import javax.swing.KeyStroke;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.lib.editor.util.swing.MutablePositionRegion;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
 import org.netbeans.modules.refactoring.java.ui.instant.InstantOption;
@@ -47,6 +48,7 @@ public interface InstantRefactoringUI {
     
     public Set<MutablePositionRegion> getRegions();
 
+    @CheckForNull
     public Set<MutablePositionRegion> optionChanged(InstantOption instantOption);
     
 }

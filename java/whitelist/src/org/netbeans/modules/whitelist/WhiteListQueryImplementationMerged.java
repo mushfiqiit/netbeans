@@ -27,7 +27,9 @@ import java.util.Map;
 import java.util.WeakHashMap;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.whitelist.WhiteListQuery;
 import org.netbeans.spi.whitelist.WhiteListQueryImplementation;
@@ -52,6 +54,7 @@ public class WhiteListQueryImplementationMerged implements WhiteListQueryImpleme
         this.canonicalCache = new WeakHashMap<FileObject, Reference<WhiteListImplementation>>();
     }
 
+    @CheckForNull
     @Override
     public synchronized WhiteListImplementation getWhiteList(final FileObject file) {
         final Reference<WhiteListImplementation> ref = canonicalCache.get(file);
@@ -82,7 +85,7 @@ public class WhiteListQueryImplementationMerged implements WhiteListQueryImpleme
         private final FileObject file;
         private final ChangeSupport changeSupport;
         //@GuardedBy("this")
-        private Map<WhiteListImplementation,ChangeListener> cache;
+        @NullAllowed private Map<WhiteListImplementation,ChangeListener> cache;
 
         @SuppressWarnings("LeakingThisInConstructor")
         public WhiteListImplementationMerged(

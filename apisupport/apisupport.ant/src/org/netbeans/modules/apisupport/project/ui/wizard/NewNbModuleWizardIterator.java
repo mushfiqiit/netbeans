@@ -29,6 +29,8 @@ import java.util.NoSuchElementException;
 import java.util.Set;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ui.OpenProjects;
 import org.netbeans.modules.apisupport.project.NbModuleProjectGenerator;
@@ -81,10 +83,10 @@ public class NewNbModuleWizardIterator implements WizardDescriptor.AsynchronousI
     private final NewModuleProjectData data;
     private int position;
     private List<WizardDescriptor.Panel<WizardDescriptor>> panels;
-    private FileObject createdProjectFolder;
+    @NullAllowed private FileObject createdProjectFolder;
     
     /** See {@link #PREFERRED_SUITE_DIR}. */
-    private String preferredSuiteDir;
+    @NullAllowed private String preferredSuiteDir;
     
     /** See {@link #ONE_SUITE_DEDICATED_MODE}. */
     private Boolean suiteDedicated = Boolean.FALSE; // default
@@ -157,6 +159,7 @@ public class NewNbModuleWizardIterator implements WizardDescriptor.AsynchronousI
         return type == Type.LIBRARY_MODULE;
     }
 
+    @CheckForNull
     public FileObject getCreateProjectFolder() {
         return createdProjectFolder;
     }

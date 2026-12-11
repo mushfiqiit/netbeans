@@ -24,6 +24,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.templates.TemplateRegistration;
 import org.netbeans.modules.apisupport.project.api.UIUtil;
 import org.netbeans.modules.apisupport.project.ui.wizard.common.BasicWizardIterator;
@@ -112,7 +114,7 @@ public class NewQuickSearchIterator extends BasicWizardIterator {
         private CreatedModifiedFiles files;
         private String categoryName;
         private String commandPrefix;
-        private String className;
+        @NullAllowed private String className;
         private int position;
 
         public DataModel(WizardDescriptor wiz) {
@@ -131,6 +133,7 @@ public class NewQuickSearchIterator extends BasicWizardIterator {
             return categoryName;
         }
 
+        @CheckForNull
         String getClassName() {
             return className;
         }

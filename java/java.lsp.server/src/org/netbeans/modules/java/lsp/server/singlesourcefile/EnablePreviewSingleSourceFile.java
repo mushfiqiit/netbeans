@@ -21,6 +21,7 @@ package org.netbeans.modules.java.lsp.server.singlesourcefile;
 import com.google.gson.JsonPrimitive;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.openide.filesystems.FileObject;
@@ -89,6 +90,7 @@ public class EnablePreviewSingleSourceFile implements PreviewEnabler {
     @ServiceProvider(service=Factory.class, position=10_000_000)
     public static final class FactoryImpl implements Factory {
 
+        @CheckForNull
         @Override
         public PreviewEnabler enablerFor(FileObject file) {
             if (file != null) {

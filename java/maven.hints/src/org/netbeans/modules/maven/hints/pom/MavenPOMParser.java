@@ -23,6 +23,8 @@ import java.util.prefs.PreferenceChangeEvent;
 import java.util.prefs.PreferenceChangeListener;
 import java.util.prefs.Preferences;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.editor.BaseDocument;
 import org.netbeans.modules.maven.embedder.EmbedderFactory;
@@ -49,8 +51,8 @@ import org.openide.util.WeakListeners;
  */
 public class MavenPOMParser extends Parser implements PreferenceChangeListener {
     private final ChangeSupport chs = new ChangeSupport(this);
-    private POMModel    theModel;
-    private Snapshot    lastSnapshot;
+    @NullAllowed private POMModel    theModel;
+    @NullAllowed private Snapshot    lastSnapshot;
 
     public MavenPOMParser() {
         Preferences prefs = NbPreferences.root().node("org/netbeans/modules/maven");
@@ -85,6 +87,7 @@ public class MavenPOMParser extends Parser implements PreferenceChangeListener {
         }
     }
 
+    @CheckForNull
     @Override
     public Result getResult(Task task) throws ParseException {
         synchronized (this) {

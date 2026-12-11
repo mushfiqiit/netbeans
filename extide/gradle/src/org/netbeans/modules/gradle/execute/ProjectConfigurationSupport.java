@@ -56,7 +56,7 @@ public final class ProjectConfigurationSupport {
      * @param task task to execute
      * @return value returned from the Supplier.
      */
-    public static <T> T executeWithConfiguration(Project project, GradleExecConfiguration c, Supplier<T> task) {
+    public static <T> T executeWithConfiguration(Project project, @NullAllowed GradleExecConfiguration c, Supplier<T> task) {
         ProjectConfigurationProvider<GradleExecConfiguration> pcp = project.getLookup().lookup(ProjectConfigurationProvider.class);
         if (pcp == null) {
             // the project does not support configurations.

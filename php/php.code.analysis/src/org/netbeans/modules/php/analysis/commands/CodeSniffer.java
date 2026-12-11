@@ -108,7 +108,7 @@ public final class CodeSniffer {
      * @return the custom, <b>valid only</b> Code Sniffer.
      * @throws InvalidPhpExecutableException if Code Sniffer is not valid.
      */
-    public static CodeSniffer getCustom(String path) throws InvalidPhpExecutableException {
+    public static CodeSniffer getCustom(@NullAllowed String path) throws InvalidPhpExecutableException {
         String error = validate(path);
         if (error != null) {
             throw new InvalidPhpExecutableException(error);
@@ -116,8 +116,9 @@ public final class CodeSniffer {
         return new CodeSniffer(path);
     }
 
+    @CheckForNull
     @NbBundle.Messages("CodeSniffer.script.label=Code sniffer")
-    public static String validate(String codeSnifferPath) {
+    public static String validate(@NullAllowed String codeSnifferPath) {
         return PhpExecutableValidator.validateCommand(codeSnifferPath, Bundle.CodeSniffer_script_label());
     }
 

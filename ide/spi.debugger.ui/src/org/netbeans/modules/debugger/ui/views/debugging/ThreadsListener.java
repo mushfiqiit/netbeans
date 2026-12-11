@@ -29,6 +29,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerManager;
@@ -49,8 +50,8 @@ public class ThreadsListener extends DebuggerManagerAdapter {
     final LinkedList<DVThread> currentThreadsHistory = new LinkedList<>();
     final BreakpointHits hits = new BreakpointHits();
     private Map<DVSupport, DebuggerListener> debuggerToListener = new WeakHashMap<DVSupport, DebuggerListener>();
-    private DVSupport currentDebugger = null;
-    private DebuggingViewComponent debuggingView;
+    @NullAllowed private DVSupport currentDebugger = null;
+    @NullAllowed private DebuggingViewComponent debuggingView;
     
     /**
      * Constructor for the registry only.
@@ -82,7 +83,7 @@ public class ThreadsListener extends DebuggerManagerAdapter {
         infoPanel.setBreakpointHits(dvs, getHits());
     }
     
-    public synchronized void changeDebugger(DVSupport deb) {
+    public synchronized void changeDebugger(@NullAllowed DVSupport deb) {
         if (currentDebugger == deb) {
             return;
         }
@@ -235,10 +236,10 @@ public class ThreadsListener extends DebuggerManagerAdapter {
 
         private DVSupport debugger;
         Set<DVThread> threads = new HashSet<DVThread>();
-        List<DVThread> lockerThreads;
-        DVThread lockedThread;
-        DVThread stepBrkpThread;
-        Breakpoint stepBrkpBreakpoint;
+        @NullAllowed List<DVThread> lockerThreads;
+        @NullAllowed DVThread lockedThread;
+        @NullAllowed DVThread stepBrkpThread;
+        @NullAllowed Breakpoint stepBrkpBreakpoint;
 
         DebuggerListener(DVSupport debugger) {
             this.debugger = debugger;
@@ -372,7 +373,7 @@ public class ThreadsListener extends DebuggerManagerAdapter {
             }
         }
 
-        private void setShowThreadLocks(DVThread thread, List<DVThread> currLockerThreads) {
+        private void setShowThreadLocks(DVThread thread, @NullAllowed List<DVThread> currLockerThreads) {
             lockerThreads = currLockerThreads;
             lockedThread = thread;
             if (debugger == currentDebugger && debuggingView != null) {

@@ -27,6 +27,7 @@ import com.sun.source.tree.ImportTree;
 import com.sun.source.tree.MemberSelectTree;
 import com.sun.source.tree.Tree;
 import com.sun.source.tree.Tree.Kind;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreeScanner;
 import com.sun.tools.javac.comp.Modules;
 import com.sun.tools.javac.model.JavacElements;
@@ -73,14 +74,14 @@ public class ImportAnalysis2 {
     private Set<Element> imported;
     private LinkedList<Set<Element>> visibleThroughClasses;
     private Map<String, List<Element>> simpleNames2Elements;
-    private PackageElement unnamedPackage;
-    private Element pack;
+    @NullAllowed private PackageElement unnamedPackage;
+    @NullAllowed private Element pack;
     private ASTService model;
     private final ElementOverlay overlay;
-    private CompilationUnitTree cut; //current compilation unit
-    private Map<String, Element> usedImplicitlyImportedClassesCache;
+    @NullAllowed private CompilationUnitTree cut; //current compilation unit
+    @NullAllowed private Map<String, Element> usedImplicitlyImportedClassesCache;
     private Set<String> implicitlyImportedClassNames;
-    private Element javaLang;
+    @NullAllowed private Element javaLang;
     private CodeStyle cs;
     private ModuleElement modle;
 
@@ -103,7 +104,7 @@ public class ImportAnalysis2 {
         this.cut = cut;
     }
 
-    public void setPackage(ExpressionTree packageNameTree) {
+    public void setPackage(@NullAllowed ExpressionTree packageNameTree) {
         currentFQN.setPackageNameTree(packageNameTree);
         
         if (packageNameTree == null) {
@@ -324,7 +325,7 @@ public class ImportAnalysis2 {
 
     //Note: this method should return either "orig" or a IdentifierTree or MemberSelectTree
     //no other tree type is not allowed - see ImmutableTreeTranslator.translateStable(Tree)
-    public ExpressionTree resolveImport(MemberSelectTree orig, final Element element) {
+    public ExpressionTree resolveImport(MemberSelectTree orig, @NullAllowed final Element element) {
         if (visibleThroughClasses == null || element == null || cs != null && cs.useFQNs()) {
             //may happen for package clause
             return orig;

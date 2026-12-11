@@ -20,6 +20,7 @@ package org.netbeans.modules.refactoring.plugins;
 
 import java.net.URL;
 import java.util.Collection;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
 import org.netbeans.modules.refactoring.api.CopyRefactoring;
 import org.netbeans.modules.refactoring.api.Problem;
@@ -40,11 +41,13 @@ public class FilesCopyPlugin implements RefactoringPlugin {
         this.refactoring = refactoring;
     }
     
+    @CheckForNull
     @Override
     public Problem preCheck() {
         return null;
     }
     
+    @CheckForNull
     @Override
     public Problem prepare(RefactoringElementsBag elements) {
         URL target = null;
@@ -65,11 +68,13 @@ public class FilesCopyPlugin implements RefactoringPlugin {
         return null;
     }
     
+    @CheckForNull
     @Override
     public Problem fastCheckParameters() {
         return null;
     }
     
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         return null;

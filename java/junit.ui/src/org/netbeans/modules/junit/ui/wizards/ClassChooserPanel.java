@@ -35,6 +35,7 @@ import javax.swing.UIManager;
 import javax.swing.border.CompoundBorder;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.MatteBorder;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
 //import org.netbeans.modules.junit.SizeRestrictedPanel;
@@ -167,6 +168,7 @@ public class ClassChooserPanel extends JPanel {
     
     /**
      */
+    @CheckForNull
     DataObject[] getSelectedClasses() {
         //PENDING
         return null;

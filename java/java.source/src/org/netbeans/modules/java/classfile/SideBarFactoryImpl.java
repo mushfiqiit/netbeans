@@ -22,6 +22,7 @@ import java.net.URL;
 import javax.swing.JComponent;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.editor.SideBarFactory;
 import org.openide.filesystems.FileObject;
 import org.openide.loaders.DataObject;
@@ -32,6 +33,7 @@ import org.openide.loaders.DataObject;
  */
 public class SideBarFactoryImpl implements SideBarFactory {
 
+    @CheckForNull
     @Override
     public JComponent createSideBar(JTextComponent target) {
         Document doc = target.getDocument();

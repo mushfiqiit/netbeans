@@ -18,6 +18,10 @@
  */
 package org.netbeans.modules.javascript2.doc.spi;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  *
  * @author Petr Hejl
@@ -28,9 +32,9 @@ public final class ParameterFormat {
     
     private final String param;
     
-    private final String post;
+    @NullAllowed private final String post;
 
-    public ParameterFormat(String pre, String param, String post) {
+    public ParameterFormat(String pre, String param, @NullAllowed String post) {
         this.pre = pre;
         this.param = param;
         this.post = post;
@@ -40,6 +44,7 @@ public final class ParameterFormat {
         return pre;
     }
 
+    @CheckForNull
     public String getPost() {
         return post;
     }

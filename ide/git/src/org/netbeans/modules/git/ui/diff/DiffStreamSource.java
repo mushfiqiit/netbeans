@@ -28,6 +28,8 @@ import java.io.Writer;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.diff.Difference;
 import org.netbeans.api.diff.StreamSource;
 import org.netbeans.modules.git.Git;
@@ -52,7 +54,7 @@ import org.openide.util.lookup.Lookups;
 public class DiffStreamSource extends StreamSource {
 
     private final File baseFile;
-    private final String revision;
+    @NullAllowed private final String revision;
     private final String title;
     private String mimeType;
     private Boolean start;
@@ -60,8 +62,8 @@ public class DiffStreamSource extends StreamSource {
     /**
      * Null is a valid value if base file does not exist in this revision.
      */
-    private File remoteFile;
-    private Boolean canWriteBaseFile;
+    @NullAllowed private File remoteFile;
+    @NullAllowed private Boolean canWriteBaseFile;
     private final File fileInRevision;
 
     /**
@@ -71,7 +73,7 @@ public class DiffStreamSource extends StreamSource {
      * @param revision file revision, may be null if the revision does not exist (ie for new files)
      * @param title title to use in diff panel
      */
-    public DiffStreamSource (File fileInRevision, File baseFile, String revision, String title) {
+    public DiffStreamSource (File fileInRevision, File baseFile, @NullAllowed String revision, String title) {
         this.baseFile = baseFile;
         this.fileInRevision = fileInRevision;
         this.revision = revision;
@@ -108,6 +110,7 @@ public class DiffStreamSource extends StreamSource {
         return mimeType;
     }
 
+    @CheckForNull
     @Override
     public synchronized Reader createReader() throws IOException {
         init();
@@ -251,7 +254,8 @@ public class DiffStreamSource extends StreamSource {
         super.close();
     }
     
-    private static EditorCookie.Observable getEditableCookie (File file) {
+    @CheckForNull
+    private static EditorCookie.Observable getEditableCookie (@NullAllowed File file) {
         EditorCookie.Observable editorCookie = null;
         if (file == null) {
             return null;

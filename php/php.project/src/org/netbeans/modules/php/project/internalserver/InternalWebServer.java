@@ -32,6 +32,8 @@ import java.util.Set;
 import java.util.concurrent.Future;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.extexecution.ExecutionDescriptor;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.modules.php.api.executable.InvalidPhpExecutableException;
@@ -59,7 +61,7 @@ public final class InternalWebServer implements PropertyChangeListener {
     private static final Logger LOGGER = Logger.getLogger(InternalWebServer.class.getName());
 
     // @GuardedBy("InternalWebServer.class")
-    private static InternalWebServer runningInstance;
+    @NullAllowed private static InternalWebServer runningInstance;
 
     private static final String WEB_SERVER_PARAM = "-S"; // NOI18N
     private static final String DOCUMENT_ROOT_PARAM = "-t"; // NOI18N
@@ -73,7 +75,7 @@ public final class InternalWebServer implements PropertyChangeListener {
     private final PhpProject project;
 
     // @GuardedBy(this)
-    private Future<Integer> process = null;
+    @NullAllowed private Future<Integer> process = null;
 
 
     private InternalWebServer(PhpProject project) {
@@ -191,6 +193,7 @@ public final class InternalWebServer implements PropertyChangeListener {
         process = null;
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "# {0} - project name",
         "InternalWebServer.output.title=Internal WebServer ({0})"

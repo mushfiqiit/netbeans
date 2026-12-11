@@ -72,7 +72,7 @@ public final class PathRegistry implements Runnable {
     // property set/field used in tests
     static final int FIRER_EVT_COLLAPSE_WINDOW = Integer.getInteger(PathRegistry.class.getName()+".FIRER_EVT_COLLAPSE_WINDOW", 500);
 
-    private static PathRegistry instance;
+    @NullAllowed private static PathRegistry instance;
     private static final RequestProcessor firer = new RequestProcessor ("Path Registry Request Processor"); //NOI18N
     private static final RequestProcessor openProjectChange = new RequestProcessor("Waiting for project loading");  //NOI18N
 
@@ -102,15 +102,17 @@ public final class PathRegistry implements Runnable {
         justification="URLs have never host part")
     private Map<URL, WeakValue> unknownRoots;
     private long timeStamp;             //Lamport event ordering
-    private volatile Runnable debugCallBack;
-    private Collection<URL>  sourcePaths;
-    private Collection<URL> libraryPath;
-    private Collection<URL> binaryLibraryPath;
-    private Collection<URL> unknownSourcePath;
+    @NullAllowed private volatile Runnable debugCallBack;
+    @NullAllowed private Collection<URL>  sourcePaths;
+    @NullAllowed private Collection<URL> libraryPath;
+    @NullAllowed private Collection<URL> binaryLibraryPath;
+    @NullAllowed private Collection<URL> unknownSourcePath;
+    @NullAllowed
     @org.netbeans.api.annotations.common.SuppressWarnings(
         value="DMI_COLLECTION_OF_URLS",
         justification="URLs have never host part")
     private Map<URL, PathIds> rootPathIds;
+    @NullAllowed
     @org.netbeans.api.annotations.common.SuppressWarnings(
         value="DMI_COLLECTION_OF_URLS",
         justification="URLs have never host part")
@@ -120,7 +122,7 @@ public final class PathRegistry implements Runnable {
     private final List<PathRegistryListener> listeners;
 
     // @GuardedBy(this);
-    private LogContext logCtx;
+    @NullAllowed private LogContext logCtx;
 
     private volatile boolean firstProjectOpened;
 
@@ -163,13 +165,15 @@ public final class PathRegistry implements Runnable {
         this.listeners.remove(listener);
     }
 
+    @CheckForNull
     @org.netbeans.api.annotations.common.SuppressWarnings(
         value="DMI_COLLECTION_OF_URLS",
         justification="URLs have never host part")
-    public URL[] sourceForBinaryQuery (final URL binaryRoot, final ClassPath definingClassPath, final boolean fire) {
+    public URL[] sourceForBinaryQuery (final URL binaryRoot, @NullAllowed final ClassPath definingClassPath, final boolean fire) {
         return sourceForBinaryQuery(binaryRoot, definingClassPath, fire, BOOLOUT);
     }
 
+    @CheckForNull
     @SuppressWarnings("ValueOfIncrementOrDecrementUsed")
     URL[] sourceForBinaryQuery (
         @NonNull final URL binaryRoot,
@@ -435,6 +439,7 @@ public final class PathRegistry implements Runnable {
         }
     }
 
+    @CheckForNull
     @org.netbeans.api.annotations.common.SuppressWarnings(
         value="DMI_COLLECTION_OF_URLS",
         justification="URLs have never host part")
@@ -444,6 +449,7 @@ public final class PathRegistry implements Runnable {
         return pathIds != null ? pathIds.getSids() : null;
     }
 
+    @CheckForNull
     @org.netbeans.api.annotations.common.SuppressWarnings(
         value="DMI_COLLECTION_OF_URLS",
         justification="URLs have never host part")
@@ -468,6 +474,7 @@ public final class PathRegistry implements Runnable {
         return roots;
     }
 
+    @CheckForNull
     @org.netbeans.api.annotations.common.SuppressWarnings(
         value="DMI_COLLECTION_OF_URLS",
         justification="URLs have never host part")
@@ -778,7 +785,7 @@ public final class PathRegistry implements Runnable {
     @org.netbeans.api.annotations.common.SuppressWarnings(
         value="DMI_COLLECTION_OF_URLS",
         justification="URLs have never host part")
-    private static Collection <? extends URL> getSources (final SourceForBinaryQuery.Result2 sr, final Collection<? super URL> cacheDirs, final Map<URL, WeakValue> unknownRoots) {
+    private static Collection <? extends URL> getSources (final SourceForBinaryQuery.Result2 sr, final Collection<? super URL> cacheDirs, @NullAllowed final Map<URL, WeakValue> unknownRoots) {
         assert sr != null;
         if (sr.preferSources()) {
             final FileObject[] roots = sr.getRoots();
@@ -931,7 +938,7 @@ public final class PathRegistry implements Runnable {
         scheduleFirer(paths);
     }
 
-    private void scheduleFirer(Collection<? extends ClassPath> paths) {
+    private void scheduleFirer(@NullAllowed Collection<? extends ClassPath> paths) {
         final LogContext _logCtx;
         synchronized (this) {
             if (logCtx == null) {
@@ -964,7 +971,7 @@ public final class PathRegistry implements Runnable {
         firerTask.schedule(FIRER_EVT_COLLAPSE_WINDOW);
     }
 
-    private void fire (final Iterable<? extends PathRegistryEvent.Change> changes, LogContext ctx) {
+    private void fire (final Iterable<? extends PathRegistryEvent.Change> changes, @NullAllowed LogContext ctx) {
         final PathRegistryEvent event = new PathRegistryEvent(this, changes, ctx);
         for (PathRegistryListener l : listeners) {
             l.pathsChanged(event);
@@ -1193,7 +1200,7 @@ public final class PathRegistry implements Runnable {
 
     private class Listener implements GlobalPathRegistryListener, PropertyChangeListener, ChangeListener, Runnable {
 
-            private WeakReference<Object> lastPropagationId;
+            @NullAllowed private WeakReference<Object> lastPropagationId;
 
             public @Override void pathsAdded(GlobalPathRegistryEvent event) {
                 final String pathId = event.getId();

@@ -28,6 +28,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Set;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.apisupport.project.NbModuleProject;
 import org.netbeans.modules.apisupport.project.api.LayerHandle;
@@ -101,6 +103,7 @@ public class ImportantFilesNodeFactory implements NodeFactory {
             //ignore, doesn't change
         }
 
+        @CheckForNull
         public Node node(String key) {
             assert key.equals(IMPORTANT_FILES_NAME);
             if (project instanceof NbModuleProject) {
@@ -168,7 +171,7 @@ public class ImportantFilesNodeFactory implements NodeFactory {
         
         private static final String KEY_LAYER = "KEY_LAYER";
 
-        private List<String> visibleFiles = null;
+        @NullAllowed private List<String> visibleFiles = null;
         private final FileChangeListener fclStrong = new FileChangeAdapter() {
             public @Override void fileRenamed(FileRenameEvent fe) {
                 refreshKeys();
@@ -180,7 +183,7 @@ public class ImportantFilesNodeFactory implements NodeFactory {
                 refreshKeys();
             }
         };
-        private FileChangeListener fclWeak;
+        @NullAllowed private FileChangeListener fclWeak;
         
         /** Abstract location to display name. */
         private static final java.util.Map<String,String> FILES = new LinkedHashMap<String,String>();
@@ -218,6 +221,7 @@ public class ImportantFilesNodeFactory implements NodeFactory {
             super.removeNotify();
         }
         
+        @CheckForNull
         protected @Override Node[] createNodes(String key) {
             if (key.equals(KEY_LAYER)) {
                 Node n = NodeFactoryUtils.createLayersNode(project);
@@ -297,7 +301,7 @@ public class ImportantFilesNodeFactory implements NodeFactory {
     private static final class SuiteImportantFilesChildren extends Children.Keys<String> {
         
         private List<String> visibleFiles = new ArrayList<String>();
-        private FileChangeListener fcl;
+        @NullAllowed private FileChangeListener fcl;
         
         /** Abstract location to display name. */
         private static final java.util.Map<String,String> FILES = new LinkedHashMap<String,String>();

@@ -19,6 +19,7 @@
 package org.netbeans.modules.php.dbgp.packets;
 
 import java.util.Locale;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.w3c.dom.Node;
 
 /**
@@ -45,6 +46,7 @@ public class Stack extends Input {
             }
         }
 
+        @CheckForNull
         public static Type forString(String str) {
             Type[] types = Type.values();
             for (Type type : types) {
@@ -65,14 +67,17 @@ public class Stack extends Input {
         return getAttribute(WHERE);
     }
 
+    @CheckForNull
     public Position getCurrentInstructionStart() {
         return getPosition(CMDBEGIN);
     }
 
+    @CheckForNull
     public Position getCurrentInstructionEnd() {
         return getPosition(CMDEND);
     }
 
+    @CheckForNull
     public Input getInput() {
         Node node = getChild(INPUT);
         if (node == null) {
@@ -81,6 +86,7 @@ public class Stack extends Input {
         return new Input(node);
     }
 
+    @CheckForNull
     private Position getPosition(String attrName) {
         String value = getAttribute(attrName);
         if (value == null) {

@@ -75,6 +75,8 @@ import static javax.swing.text.DefaultEditorKit.selectionUpAction;
 import javax.swing.text.EditorKit;
 import javax.swing.text.Position;
 import javax.swing.text.View;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.caret.CaretInfo;
 import org.netbeans.api.editor.EditorActionRegistration;
 import org.netbeans.api.editor.EditorActionRegistrations;
@@ -769,8 +771,8 @@ public class BaseKit extends DefaultEditorKit {
         c.setKeymap(keymap);
         
         c.addAncestorListener(new AncestorListener() {
-            private JScrollPane scrollPane;
-            private InputMap origMap;
+            @NullAllowed private JScrollPane scrollPane;
+            @NullAllowed private InputMap origMap;
             int condition = JComponent.WHEN_ANCESTOR_OF_FOCUSED_COMPONENT;
 
             @Override
@@ -890,6 +892,7 @@ public class BaseKit extends DefaultEditorKit {
                };
     }
 
+    @CheckForNull
     protected Action[] getCustomActions() {
         MimePath mimePath = MimePath.parse(getContentType());
         Preferences prefs = MimeLookup.getLookup(mimePath).lookup(Preferences.class);
@@ -1564,6 +1567,7 @@ public class BaseKit extends DefaultEditorKit {
          * @deprecated Please use Typing Hooks instead, for details see
          *   <a href="@org-netbeans-modules-editor-lib2@/index.html">Editor Library 2</a>.
          */
+        @CheckForNull
         protected Object beforeBreak(JTextComponent target, BaseDocument doc, Caret caret) {
             return null;
         }
@@ -1592,7 +1596,7 @@ public class BaseKit extends DefaultEditorKit {
                 String insertionText, 
                 int breakInsertPosition, 
                 int caretPosition, 
-                int [] reindentBlocks,
+                @NullAllowed int [] reindentBlocks,
                 Indent indenter) throws BadLocationException
         {
             BaseDocument doc = (BaseDocument) target.getDocument();
@@ -3983,6 +3987,7 @@ public class BaseKit extends DefaultEditorKit {
             tokenContextPath = DefaultSyntaxTokenContext.CONTEXT.getContextPath();
         }
 
+        @CheckForNull
         protected TokenID parseToken() {
             // The main loop that reads characters one by one follows
             while (offset < stopOffset) {
@@ -4425,11 +4430,13 @@ public class BaseKit extends DefaultEditorKit {
     
     private static final class NullTextUI extends TextUI {
 
+        @CheckForNull
         @Override
         public Rectangle modelToView(JTextComponent t, int pos) throws BadLocationException {
             return null;
         }
 
+        @CheckForNull
         @Override
         public Rectangle modelToView(JTextComponent t, int pos, Position.Bias bias) throws BadLocationException {
             return null;
@@ -4458,11 +4465,13 @@ public class BaseKit extends DefaultEditorKit {
         public void damageRange(JTextComponent t, int p0, int p1, Position.Bias firstBias, Position.Bias secondBias) {
         }
 
+        @CheckForNull
         @Override
         public EditorKit getEditorKit(JTextComponent t) {
             return null;
         }
 
+        @CheckForNull
         @Override
         public View getRootView(JTextComponent t) {
             return null;

@@ -18,7 +18,10 @@
  */
 package org.netbeans.modules.nativeexecution.support.filesearch;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 public interface FileSearcher {
 
+    @CheckForNull
     public String searchFile(FileSearchParams fileSearchParams);
 }

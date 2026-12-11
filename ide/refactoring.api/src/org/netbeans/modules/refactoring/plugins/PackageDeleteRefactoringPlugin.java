@@ -22,6 +22,8 @@ package org.netbeans.modules.refactoring.plugins;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.fileinfo.NonRecursiveFolder;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
@@ -57,6 +59,7 @@ public class PackageDeleteRefactoringPlugin implements RefactoringPlugin{
        refactoring = safeDeleteRefactoring;
     }
 
+    @CheckForNull
     @Override
     public Problem prepare(RefactoringElementsBag refactoringElements) {
         Lookup lkp = refactoring.getRefactoringSource();
@@ -72,16 +75,19 @@ public class PackageDeleteRefactoringPlugin implements RefactoringPlugin{
         return null;
     }
 
+    @CheckForNull
     @Override
     public Problem preCheck() {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Problem fastCheckParameters() {
         return null;
@@ -93,12 +99,14 @@ public class PackageDeleteRefactoringPlugin implements RefactoringPlugin{
 
     //Private methods
     
+    @CheckForNull
     private Problem prepareFolderDelete(FileObject fileObject, RefactoringElementsBag refactoringElements) {
             addDataFilesInFolder(fileObject, refactoringElements);
             refactoringElements.addFileChange(refactoring, new FolderDeleteElem(fileObject));
             return null;
     }
 
+    @CheckForNull
     private Problem preparePackageDelete(NonRecursiveFolder folder, RefactoringElementsBag refactoringElements) {
         DataFolder dataFolder = DataFolder.findFolder(folder.getFolder());
         // First; delete all files except packages
@@ -193,6 +201,7 @@ public class PackageDeleteRefactoringPlugin implements RefactoringPlugin{
             return URLMapper.findFileObject(dirFileObject.toURL());
         }
 
+        @CheckForNull
         @Override
         public PositionBounds getPosition() {
             return null;
@@ -206,7 +215,7 @@ public class PackageDeleteRefactoringPlugin implements RefactoringPlugin{
         private final NonRecursiveFolder folder;
         
         private File dir;
-        private SourceGroup srcGroup;
+        @NullAllowed private SourceGroup srcGroup;
         
         private PackageDeleteElem(NonRecursiveFolder folder) {
             this.folder = folder;
@@ -264,11 +273,13 @@ public class PackageDeleteRefactoringPlugin implements RefactoringPlugin{
             return URLMapper.findFileObject(res);
         }
 
+        @CheckForNull
         @Override
         public PositionBounds getPosition() {
             return null;
         }
 
+        @CheckForNull
         private SourceGroup getSourceGroup(FileObject file, String type) {
             Project prj = FileOwnerQuery.getOwner(file);
             if (prj == null) {

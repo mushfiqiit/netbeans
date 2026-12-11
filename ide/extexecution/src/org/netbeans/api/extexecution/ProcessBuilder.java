@@ -61,10 +61,10 @@ public final class ProcessBuilder implements Callable<Process> {
     private final String description;
 
     /**<i>GuardedBy("this")</i>*/
-    private String executable;
+    @NullAllowed private String executable;
 
     /**<i>GuardedBy("this")</i>*/
-    private String workingDirectory;
+    @NullAllowed private String workingDirectory;
 
     /**<i>GuardedBy("this")</i>*/
     private final List<String> arguments = new ArrayList<String>();
@@ -254,7 +254,7 @@ public final class ProcessBuilder implements Callable<Process> {
     private static class LocalProcessFactory implements ProcessBuilderImplementation {
 
         @Override
-        public Process createProcess(String executable, String workingDirectory, List<String> arguments,
+        public Process createProcess(String executable, @NullAllowed String workingDirectory, List<String> arguments,
                 List<String> paths, Map<String, String> environment, boolean redirectErrorStream) throws IOException {
 
             org.netbeans.api.extexecution.base.ProcessBuilder builder = org.netbeans.api.extexecution.base.ProcessBuilder.getLocal();

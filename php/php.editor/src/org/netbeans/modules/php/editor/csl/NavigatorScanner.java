@@ -27,6 +27,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.logging.Logger;
 import javax.swing.ImageIcon;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.ElementHandle;
 import org.netbeans.modules.csl.api.ElementKind;
@@ -249,7 +250,7 @@ public final class NavigatorScanner {
         private final List<? extends StructureItem> children;
         private final String sortPrefix;
 
-        public PHPStructureItem(ModelElement elementHandle, List<? extends StructureItem> children, String sortPrefix) {
+        public PHPStructureItem(ModelElement elementHandle, @NullAllowed List<? extends StructureItem> children, String sortPrefix) {
             this.modelElement = elementHandle;
             this.sortPrefix = sortPrefix;
             if (children != null) {
@@ -340,6 +341,7 @@ public final class NavigatorScanner {
             return modelElement.getNameRange().getEnd();
         }
 
+        @CheckForNull
         @Override
         public ImageIcon getCustomIcon() {
             return null;
@@ -771,7 +773,7 @@ public final class NavigatorScanner {
     }
 
     private class PHPClassStructureItem extends PHPStructureItem {
-        private final String superClassName;
+        @NullAllowed private final String superClassName;
         private final Collection<? extends InterfaceScope> interfaces;
         private final Collection<? extends TraitScope> usedTraits;
 
@@ -970,7 +972,7 @@ public final class NavigatorScanner {
 
         private final Collection<? extends InterfaceScope> interfaces;
         private final Collection<? extends TraitScope> usedTraits;
-        private final QualifiedName backingType;
+        @NullAllowed private final QualifiedName backingType;
 
         public PHPEnumStructureItem(ModelElement elementHandle, List<? extends StructureItem> children) {
             super(elementHandle, children, "cl"); //NOI18N

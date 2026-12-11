@@ -20,6 +20,7 @@
 package org.netbeans.spi.project;
 
 import java.io.IOException;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.openide.filesystems.FileObject;
@@ -59,6 +60,7 @@ public interface ProjectFactory {
      * @param state a callback permitting the project to indicate when it is modified
      * @return a matching project implementation, or null if this factory does not recognize it
      */
+    @CheckForNull
     Project loadProject(FileObject projectDirectory, ProjectState state) throws IOException;
 
     /**

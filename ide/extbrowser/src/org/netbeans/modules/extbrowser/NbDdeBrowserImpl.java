@@ -35,6 +35,7 @@ import java.awt.EventQueue;
 import java.io.IOException;
 import java.net.*;
 import java.util.logging.Level;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.extbrowser.impl.Shlwapi;
 import org.netbeans.modules.extbrowser.impl.ShlwapiUtil;
 import org.openide.execution.NbProcessDescriptor;
@@ -104,7 +105,7 @@ public class NbDdeBrowserImpl extends ExtBrowserImpl {
         }
     }
 
-    private static String getKeyValueExpanded(HKEY root, String key, String value) throws Win32Exception, NbBrowserException {
+    private static String getKeyValueExpanded(HKEY root, String key, @NullAllowed String value) throws Win32Exception, NbBrowserException {
         WinReg.HKEYByReference phkKey = new WinReg.HKEYByReference();
         int rc = Advapi32.INSTANCE.RegOpenKeyEx(root, key, 0, WinNT.KEY_READ, phkKey);
         if (rc != W32Errors.ERROR_SUCCESS) {

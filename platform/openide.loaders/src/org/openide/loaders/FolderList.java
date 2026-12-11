@@ -25,6 +25,7 @@ import java.io.IOException;
 import java.lang.ref.*;
 import java.util.*;
 import java.util.logging.*;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.*;
 import org.openide.util.*;
 
@@ -86,22 +87,22 @@ implements FileChangeListener, DataObject.Container {
     * Whenever a new change notification arrives (thru file listener)
     * the previous task is canceled (if not running) and new is created.
     */
-    private transient volatile RequestProcessor.Task refreshTask;
+    @NullAllowed private transient volatile RequestProcessor.Task refreshTask;
     /** task that is non-null if a setOrder has been called
      */
-    private transient volatile ComparatorTask comparatorTask;
+    @NullAllowed private transient volatile ComparatorTask comparatorTask;
 
     /** Primary files in this folder. Maps (FileObject, Reference (DataObject))
     */
     private transient Map<FileObject, Reference<DataObject>> primaryFiles = null;
 
     /** order of primary files (FileObject) */
-    private transient List<FileObject> order;
+    @NullAllowed private transient List<FileObject> order;
 
     private static final Logger err = Logger.getLogger("org.openide.loaders.FolderList"); // NOI18N
     
     /** property change support */
-    private transient PropertyChangeSupport pcs;
+    @NullAllowed private transient PropertyChangeSupport pcs;
     
     /**
      * If true, this folder has been fully created (though it might
@@ -287,7 +288,7 @@ implements FileChangeListener, DataObject.Container {
         return getChildrenList (filter).task;
     }
 
-    private ListTask getChildrenList (FolderListListener filter) {
+    private ListTask getChildrenList (@NullAllowed FolderListListener filter) {
         ListTask lt = new ListTask (filter);
         int priority = Thread.currentThread().getPriority();
 
@@ -529,7 +530,7 @@ implements FileChangeListener, DataObject.Container {
     * @param f filter to be notified about additions
     * @return List with DataObject types
     */
-    private List<DataObject> getObjects (FolderListListener f) {
+    private List<DataObject> getObjects (@NullAllowed FolderListListener f) {
         final boolean LOG = err.isLoggable(Level.FINE);
         if (LOG) {
             err.fine("getObjects on " + folder);
@@ -618,7 +619,7 @@ implements FileChangeListener, DataObject.Container {
     * @return array of data objects
     */
     private /*static*/ List<DataObject> createObjects (
-        Collection<FileObject> order, Map<FileObject, Reference<DataObject>> map, FolderListListener f
+        Collection<FileObject> order, Map<FileObject, Reference<DataObject>> map, @NullAllowed FolderListListener f
     ) {
         final boolean LOG = err.isLoggable(Level.FINE);
         if (LOG) {
@@ -694,7 +695,7 @@ implements FileChangeListener, DataObject.Container {
      * @param notify true if changes in the children should be fired
      * @return vector of children
      */
-    private List<DataObject> createBoth (FolderListListener filter, boolean notify) {
+    private List<DataObject> createBoth (@NullAllowed FolderListListener filter, boolean notify) {
         final boolean LOG = err.isLoggable(Level.FINE);
         if (LOG) {
             err.fine("createBoth on " + folder);
@@ -900,9 +901,9 @@ implements FileChangeListener, DataObject.Container {
     * can do the computation.
     */
     private final class ListTask implements Runnable {
-        private FolderListListener filter;
+        @NullAllowed private FolderListListener filter;
 
-        public ListTask (FolderListListener filter) {
+        public ListTask (@NullAllowed FolderListListener filter) {
             this.filter = filter;
         }
 
@@ -950,7 +951,7 @@ implements FileChangeListener, DataObject.Container {
     
     private class ComparatorTask implements Runnable {
 
-        private final ComparatorTask previous;
+        @NullAllowed private final ComparatorTask previous;
         private final boolean log;
         private final Object lock;
         private RequestProcessor.Task rpTask;
@@ -963,7 +964,7 @@ implements FileChangeListener, DataObject.Container {
          * can be sure that we aren't working with an old value, see
          * {@link #changeComparator()}).
          */
-        ComparatorTask(ComparatorTask previous, boolean log, Object lock) {
+        ComparatorTask(@NullAllowed ComparatorTask previous, boolean log, Object lock) {
             this.previous = previous;
             this.log = log;
             this.lock = lock;

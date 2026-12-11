@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.css.model.api;
 
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  *
  * @author marekfukala
@@ -70,7 +72,7 @@ public interface ElementFactory {
 
     public Selector createSelector();
 
-    public Selector createSelector(CharSequence code);
+    public Selector createSelector(@NullAllowed CharSequence code);
 
     public Declarations createDeclarations();
 

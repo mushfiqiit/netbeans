@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.debugger.jpda.visual;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.NbBundle;
 
 /**
@@ -30,7 +31,7 @@ public class RetrievalException extends Exception {
         super(message);
     }
 
-    public RetrievalException(String message, Throwable cause) {
+    public RetrievalException(@NullAllowed String message, Throwable cause) {
         super(message, cause);
     }
     

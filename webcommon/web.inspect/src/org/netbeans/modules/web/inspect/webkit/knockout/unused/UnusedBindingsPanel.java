@@ -32,6 +32,7 @@ import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.browser.api.BrowserFamilyId;
 import org.netbeans.modules.web.inspect.files.Files;
 import org.netbeans.modules.web.inspect.webkit.WebKitPageModel;
@@ -161,7 +162,7 @@ public class UnusedBindingsPanel extends javax.swing.JPanel implements ExplorerM
         "UnusedBindingsPanel.unsupportedVersion=<html><center>Detection of unused bindings<br>is not supported for<br>Knockout version {0}!",
         "UnusedBindingsPanel.unsupportedBrowser=<html><center>Detection of unused bindings<br>is not supported for this browser!<br>Use Chrome or Chromium instead."
     })
-    public void setKnockoutVersion(String knockoutVersion) {
+    public void setKnockoutVersion(@NullAllowed String knockoutVersion) {
         if (knockoutVersion == null) {
             showComponent(findPanel);
         } else {

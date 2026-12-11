@@ -26,6 +26,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.prefs.BackingStoreException;
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.search.SearchPattern.MatchType;
 import org.openide.util.NbBundle;
 import org.openide.util.NbPreferences;
@@ -44,7 +45,7 @@ public final class FindDialogMemory {
     private static final int maxFileNamePatternCount = 10;
 
     /** singleton instance of this class */
-    private static FindDialogMemory singleton;
+    @NullAllowed private static FindDialogMemory singleton;
 
     /**
      * storage of last used file name patterns

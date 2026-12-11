@@ -33,6 +33,8 @@ import java.util.Properties;
 import java.util.Set;
 import java.util.StringTokenizer;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.projectimport.eclipse.core.spi.LaunchConfiguration;
 import org.openide.ErrorManager;
 import org.openide.filesystems.FileUtil;
@@ -56,7 +58,7 @@ public final class Workspace {
         private String name;
         private String location;
         private boolean fileVar;
-        private String file;
+        @NullAllowed private String file;
         
         public Variable(String name, String location) {
             this.name = name;
@@ -77,6 +79,7 @@ public final class Workspace {
             return location;
         }
 
+        @CheckForNull
         public String getFileName() {
             return file;
         }
@@ -141,7 +144,7 @@ public final class Workspace {
     private Set<EclipseProject> projects = new HashSet<EclipseProject>();
     private Map<String,String> jreContainers;
     // TODO: nice to have: refactor bellow three maps into a class or something
-    private Map<String, List<String>> userLibraries;
+    @NullAllowed private Map<String, List<String>> userLibraries;
     private Map<String, List<String>> userLibraryJavadocs;
     private Map<String, List<String>> userLibrarySources;
     private Collection<LaunchConfiguration> launchConfigurations;
@@ -156,6 +159,7 @@ public final class Workspace {
      * @return either a <code>Workspace</code> instance or null if a given
      *      <code>workspaceDir</code> doesn't contain valid Eclipse workspace.
      */
+    @CheckForNull
     static Workspace createWorkspace(File workspaceDir) {
         if (!EclipseUtils.isRegularWorkSpace(workspaceDir)) {
             ErrorManager.getDefault().log(ErrorManager.INFORMATIONAL,
@@ -309,6 +313,7 @@ public final class Workspace {
         return res;
     }
     
+    @CheckForNull
     public Workspace.Variable getVariable(String rawPath) {
         for (Workspace.Variable variable : getVariables()) {
             if (variable.getName().equals(rawPath)) {
@@ -326,7 +331,7 @@ public final class Workspace {
         projects.add(project);
     }
     
-    void addUserLibrary(String libName, List<String> jars, List<String> javadoc, List<String> sources) {
+    void addUserLibrary(String libName, List<String> jars, @NullAllowed List<String> javadoc, List<String> sources) {
         if (userLibraries == null) {
             userLibraries = new HashMap<String, List<String>>();
             userLibraryJavadocs = new HashMap<String, List<String>>();
@@ -341,6 +346,7 @@ public final class Workspace {
         }
     }
 
+    @CheckForNull
     Map<String, List<String>> getUserLibraries() {
         return userLibraries;
     }
@@ -367,6 +373,7 @@ public final class Workspace {
         }
     }
     
+    @CheckForNull
     private URL convertPathToURL(String path, List<String> importProblems, String libName) {
         try {
             File f = new File(path);
@@ -394,6 +401,7 @@ public final class Workspace {
         }
     }
     
+    @CheckForNull
     List<URL> getJavadocForUserLibrary(String libRawPath, List<String> importProblems) {
         if (userLibraryJavadocs != null && userLibraryJavadocs.get(libRawPath) != null) {
             List<String> jars = userLibraryJavadocs.get(libRawPath);
@@ -419,6 +427,7 @@ public final class Workspace {
         }
     }
     
+    @CheckForNull
     List<URL> getSourcesForUserLibrary(String libRawPath, List<String> importProblems) {
         if (userLibrarySources != null && userLibrarySources.get(libRawPath) != null) {
             List<String> jars = userLibrarySources.get(libRawPath);
@@ -443,6 +452,7 @@ public final class Workspace {
      * Tries to find an <code>EclipseProject</code> in the workspace and either
      * returns its instance or null in the case it's not found.
      */
+    @CheckForNull
     EclipseProject getProjectByRawPath(String rawPath) {
         EclipseProject project = null;
         for (EclipseProject prj : projects) {
@@ -462,6 +472,7 @@ public final class Workspace {
         return projects;
     }
     
+    @CheckForNull
     EclipseProject getProjectByProjectDir(File projectDir) {
         for (EclipseProject project : projects) {
             if (project.getDirectory().equals(projectDir)) {
@@ -484,6 +495,7 @@ public final class Workspace {
      * Returns JDK used for compilation of project with the specified
      * projectDirName.
      */
+    @CheckForNull
     String getJDKDirectory(String jreContainer) {
         if (jreContainer != null) {
             if (!DEFAULT_JRE_CONTAINER.equals(jreContainer)) {

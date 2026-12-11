@@ -20,6 +20,7 @@
 package org.netbeans.api.autoupdate;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.autoupdate.services.Trampoline;
 import org.netbeans.modules.autoupdate.services.UpdateUnitImpl;
 
@@ -74,6 +75,7 @@ public final class UpdateUnit {
      * 
      * @return <code>UpdateElement</code> from backup
      */
+    @CheckForNull
     public UpdateElement getBackup () {
         return impl.getBackup();
     }
@@ -83,6 +85,7 @@ public final class UpdateUnit {
      * 
      * @return localization <code>UpdateElement</code> installed in IDE
      */
+    @CheckForNull
     public UpdateElement getInstalledLocalization () {
         return impl.getInstalledLocalization ();
     }
@@ -94,6 +97,7 @@ public final class UpdateUnit {
      * 
      * @return list of available and not installed localization <code>UpdateElement</code>
      */
+    @CheckForNull
     public List<UpdateElement> getAvailableLocalizations () {
         return impl.getAvailableLocalizations ();
     }
@@ -118,6 +122,7 @@ public final class UpdateUnit {
      * @since 1.37
      * @return UpdateUnit or null
      */
+    @CheckForNull
     public UpdateUnit getVisibleAncestor() {
         if (getInstalled() != null) {
             return impl.getVisibleAncestor();

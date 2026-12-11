@@ -74,11 +74,11 @@ public final class RunGulpTaskAction extends AbstractAction implements ContextAw
         this(null);
     }
 
-    private RunGulpTaskAction(Project project) {
+    private RunGulpTaskAction(@NullAllowed Project project) {
         this(project, null);
     }
 
-    private RunGulpTaskAction(Project project, FileObject gulpfile) {
+    private RunGulpTaskAction(@NullAllowed Project project, @NullAllowed FileObject gulpfile) {
         this.project = project;
         this.gulpfile = gulpfile;
         setEnabled(project != null);
@@ -151,7 +151,7 @@ public final class RunGulpTaskAction extends AbstractAction implements ContextAw
 
     private static final class TasksMenuSupportImpl extends GulpBuildToolSupport implements BuildTools.TasksMenuSupport {
 
-        public TasksMenuSupportImpl(Project project, FileObject gulpfile) {
+        public TasksMenuSupportImpl(Project project, @NullAllowed FileObject gulpfile) {
             super(project, gulpfile);
         }
 

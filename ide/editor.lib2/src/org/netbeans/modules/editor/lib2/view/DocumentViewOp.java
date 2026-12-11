@@ -64,6 +64,8 @@ import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.Keymap;
 import javax.swing.text.StyleConstants;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.settings.FontColorNames;
 import org.netbeans.api.editor.settings.FontColorSettings;
@@ -93,7 +95,7 @@ public final class DocumentViewOp
     // Whether use fractional metrics rendering hint
     static final Map<Object, Object> extraRenderingHints = new HashMap<>();
     
-    static final Boolean doubleBuffered;
+    @NullAllowed static final Boolean doubleBuffered;
     
     static {
         String aa = System.getProperty("org.netbeans.editor.aa");
@@ -247,7 +249,7 @@ public final class DocumentViewOp
      * It appears the FontRenderContext class is not extended (inspected SunGraphics2D)
      * so it should be safe and work fine.
      */
-    private FontRenderContext fontRenderContext;
+    @NullAllowed private FontRenderContext fontRenderContext;
     
     private AttributeSet defaultColoring;
 
@@ -260,31 +262,31 @@ public final class DocumentViewOp
 
     private float defaultCharWidth;
 
-    private Color textLimitLineColor;
+    @NullAllowed private Color textLimitLineColor;
 
     private int textLimitLineX;
     
-    private LineWrapType lineWrapType;
+    @NullAllowed private LineWrapType lineWrapType;
 
-    private TextLayout newlineTextLayout;
+    @NullAllowed private TextLayout newlineTextLayout;
 
-    private TextLayout tabTextLayout;
+    @NullAllowed private TextLayout tabTextLayout;
 
-    private TextLayout singleCharTabTextLayout;
+    @NullAllowed private TextLayout singleCharTabTextLayout;
 
-    private TextLayout lineContinuationTextLayout;
+    @NullAllowed private TextLayout lineContinuationTextLayout;
 
-    private LookupListener lookupListener;
+    @NullAllowed private LookupListener lookupListener;
     
-    private JViewport activeViewport;
+    @NullAllowed private JViewport activeViewport;
 
-    private JScrollPane activeScrollPane;
+    @NullAllowed private JScrollPane activeScrollPane;
 
     private Preferences prefs;
 
-    private PreferenceChangeListener prefsListener;
+    @NullAllowed private PreferenceChangeListener prefsListener;
 
-    Map<?, ?> renderingHints;
+    @NullAllowed Map<?, ?> renderingHints;
     
     private int lengthyAtomicEdit; // Long atomic edit being performed
 
@@ -322,7 +324,7 @@ public final class DocumentViewOp
     
     private int tabSize;
     
-    private Color guideLinesColor;
+    @NullAllowed private Color guideLinesColor;
     
     private int[] guideLinesCache = { -1, -1, -1};
     
@@ -839,7 +841,7 @@ public final class DocumentViewOp
         }
     }
     
-    private static final String obj2String(Object o) {
+    private static final String obj2String(@NullAllowed Object o) {
         return (o != null) ? (o.getClass().getSimpleName() + "@" + System.identityHashCode(o)) : "null";
     }
     
@@ -1176,6 +1178,7 @@ public final class DocumentViewOp
         return tabSize;
     }
     
+    @CheckForNull
     public Color getGuideLinesColor() {
         return guideLinesColor;
     }
@@ -1254,6 +1257,7 @@ public final class DocumentViewOp
         return textLayoutCache;
     }
 
+    @CheckForNull
     FontRenderContext getFontRenderContext() {
         return fontRenderContext;
     }
@@ -1304,11 +1308,13 @@ public final class DocumentViewOp
         return isAnyStatusBit(NON_PRINTABLE_CHARACTERS_VISIBLE) && !asTextField;
     }
 
+    @CheckForNull
     LineWrapType getLineWrapType() {
         checkSettingsInfo();
         return lineWrapType;
     }
     
+    @CheckForNull
     Color getTextLimitLineColor() {
         checkSettingsInfo();
         return textLimitLineColor;
@@ -1318,6 +1324,7 @@ public final class DocumentViewOp
         return textLimitLineX;
     }
 
+    @CheckForNull
     TextLayout getNewlineCharTextLayout() {
         if (newlineTextLayout == null) {
             newlineTextLayout = createTextLayout(String.valueOf(PRINTING_NEWLINE), defaultFont);
@@ -1325,6 +1332,7 @@ public final class DocumentViewOp
         return newlineTextLayout;
     }
 
+    @CheckForNull
     TextLayout getTabCharTextLayout(double availableWidth) {
         if (tabTextLayout == null) {
             char tabChar = defaultFont.canDisplay(PRINTING_TAB) ? PRINTING_TAB : PRINTING_TAB_ALTERNATE;
@@ -1355,6 +1363,7 @@ public final class DocumentViewOp
     /**
      * @return will be null if the line continuation character should not be shown
      */
+    @CheckForNull
     TextLayout getLineContinuationCharTextLayout() {
         /* The line continuation character is used to show that a line is automatically being
         broken into multiple wrap lines via the line wrap feature. This causes a lot of visual
@@ -1578,13 +1587,13 @@ public final class DocumentViewOp
             }
         }
         
-        private Reference<DocumentViewOp> opRef;
+        @NullAllowed private Reference<DocumentViewOp> opRef;
 
         private final JScrollPane scrollPane;
         
         private ScrollPaneUI lastUI;
         
-        private MouseWheelListener delegateListener;
+        @NullAllowed private MouseWheelListener delegateListener;
 
         MouseWheelDelegator(JScrollPane scrollPane) {
             this.scrollPane = scrollPane;
@@ -1592,6 +1601,7 @@ public final class DocumentViewOp
             updateListeners();
         }
         
+        @CheckForNull
         DocumentViewOp op() {
             Reference<DocumentViewOp> lOp = this.opRef;
             return (lOp != null) ? lOp.get() : null;
@@ -1661,7 +1671,7 @@ public final class DocumentViewOp
             }
         }
         
-        void delegateToOriginalListener(MouseWheelEvent e, JScrollPane activeScrollPane) {
+        void delegateToOriginalListener(MouseWheelEvent e, @NullAllowed JScrollPane activeScrollPane) {
             // Only delegate if the updated scrollpane is still actively used by the DocumentViewOp
             // and when it still uses the overriden listener (this)
             if (activeScrollPane == scrollPane) {

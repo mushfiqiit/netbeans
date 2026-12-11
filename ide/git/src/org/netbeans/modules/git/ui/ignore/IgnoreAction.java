@@ -32,6 +32,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.git.client.GitClient;
 import org.netbeans.libs.git.GitException;
 import org.netbeans.libs.git.GitStatus;
@@ -65,6 +66,7 @@ public class IgnoreAction extends MultipleRepositoryAction {
 
     private static final Logger LOG = Logger.getLogger(IgnoreAction.class.getName());
     
+    @CheckForNull
     @Override
     protected Task performAction (File repository, File[] roots, VCSContext context) {
         return ignore(repository, roots);
@@ -100,6 +102,7 @@ public class IgnoreAction extends MultipleRepositoryAction {
         ignore(repository, toIgnore);
     }
     
+    @CheckForNull
     private Task ignore (File repository, File[] roots) {
         final File[] toIgnore = filterRoots(roots);
         if (toIgnore.length == 0) {

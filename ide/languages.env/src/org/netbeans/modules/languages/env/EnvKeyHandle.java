@@ -20,6 +20,7 @@ package org.netbeans.modules.languages.env;
 
 import java.util.Collections;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.ElementHandle;
 import org.netbeans.modules.csl.api.ElementKind;
 import org.netbeans.modules.csl.api.Modifier;
@@ -54,6 +55,7 @@ public class EnvKeyHandle implements ElementHandle {
         return name;
     }
 
+    @CheckForNull
     @Override
     public String getIn() {
         return null;

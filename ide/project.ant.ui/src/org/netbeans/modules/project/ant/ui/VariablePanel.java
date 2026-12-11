@@ -23,6 +23,7 @@ import java.io.File;
 import javax.swing.JFileChooser;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.project.ant.ui.VariablesModel.Variable;
 import org.netbeans.spi.project.support.ant.PropertyUtils;
 import org.openide.DialogDescriptor;
@@ -36,10 +37,10 @@ public class VariablePanel extends javax.swing.JPanel implements DocumentListene
 
     private VariablesModel model;
     private DialogDescriptor dd;
-    private Variable variableBeingEditted;
+    @NullAllowed private Variable variableBeingEditted;
     
     /** Creates new form VariableCustomizer */
-    public VariablePanel(VariablesModel model, Variable variableBeingEditted) {
+    public VariablePanel(VariablesModel model, @NullAllowed Variable variableBeingEditted) {
         this.model = model;
         this.variableBeingEditted = variableBeingEditted;
         initComponents();

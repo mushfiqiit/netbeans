@@ -21,6 +21,7 @@ package org.netbeans.modules.docker.api;
 import java.util.EventListener;
 import java.util.EventObject;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -32,13 +33,13 @@ public final class BuildEvent extends EventObject {
 
     private final String message;
 
-    private final Error detail;
+    @NullAllowed private final Error detail;
 
     private final boolean error;
 
     private final boolean upload;
 
-    BuildEvent(DockerInstance instance, String message, boolean error, Error detail, boolean upload) {
+    BuildEvent(DockerInstance instance, String message, boolean error, @NullAllowed Error detail, boolean upload) {
         super(instance);
         this.instance = instance;
         this.message = message;
@@ -78,9 +79,9 @@ public final class BuildEvent extends EventObject {
 
         private final long code;
 
-        private final String message;
+        @NullAllowed private final String message;
 
-        public Error(long code, String message) {
+        public Error(long code, @NullAllowed String message) {
             this.code = code;
             this.message = message;
         }
@@ -89,6 +90,7 @@ public final class BuildEvent extends EventObject {
             return code;
         }
 
+        @CheckForNull
         public String getMessage() {
             return message;
         }

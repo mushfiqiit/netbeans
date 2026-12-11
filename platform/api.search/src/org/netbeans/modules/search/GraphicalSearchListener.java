@@ -28,6 +28,7 @@ import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.netbeans.api.actions.Savable;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.api.search.provider.SearchListener;
 import org.netbeans.modules.search.ui.FileObjectPropertySet;
@@ -61,11 +62,11 @@ class GraphicalSearchListener extends SearchListener {
     /**
      * Progress handle instance.
      */
-    private ProgressHandle progressHandle;
+    @NullAllowed private ProgressHandle progressHandle;
     /**
      * String in the middle of long text, usually three dots (...).
      */
-    private String longTextMiddle = null;
+    @NullAllowed private String longTextMiddle = null;
     
     private ResultViewPanel resultViewPanel;
 
@@ -188,13 +189,13 @@ class GraphicalSearchListener extends SearchListener {
 
     @Override
     public void fileSkipped(FileObject fileObject,
-            SearchFilterDefinition filter, String message) {
+            @NullAllowed SearchFilterDefinition filter, @NullAllowed String message) {
         fileSkipped(fileObject.toURI(), filter, message);
     }
 
     @Override
-    public void fileSkipped(URI uri, SearchFilterDefinition filter,
-            String message) {
+    public void fileSkipped(URI uri, @NullAllowed SearchFilterDefinition filter,
+            @NullAllowed String message) {
         LOG.log(Level.FINE, "{0} skipped {1} {2}", new Object[]{ //NOI18N
                     uri.toString(),
                     filter != null ? filter.getClass().getName() : "", //NOI18N
@@ -370,7 +371,7 @@ class GraphicalSearchListener extends SearchListener {
 
     private class EventNode extends AbstractNode {
 
-        private PropertySet[] propertySets;
+        @NullAllowed private PropertySet[] propertySets;
         private EventType type;
 
         public EventNode(EventType type, String message) {

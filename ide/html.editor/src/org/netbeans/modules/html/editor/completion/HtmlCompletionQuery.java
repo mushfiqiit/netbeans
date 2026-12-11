@@ -25,6 +25,8 @@ import java.util.logging.Logger;
 import java.util.stream.Collectors;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.html.lexer.HTMLTokenId;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenHierarchy;
@@ -79,7 +81,7 @@ public class HtmlCompletionQuery extends UserTask {
     private Document document;
     private FileObject file;
     private int offset;
-    private CompletionResult completionResult;
+    @NullAllowed private CompletionResult completionResult;
 
     public HtmlCompletionQuery(Document document, int offset, boolean triggeredByAutocompletion) {
         this.document = document;
@@ -87,6 +89,7 @@ public class HtmlCompletionQuery extends UserTask {
         this.file = DataLoadersBridge.getDefault().getFileObject(document);
     }
 
+    @CheckForNull
     public CompletionResult query() throws ParseException {
         Source source = Source.create(document);
         ParserManager.parse(Collections.singleton(source), this);
@@ -129,6 +132,7 @@ public class HtmlCompletionQuery extends UserTask {
 
     }
 
+    @CheckForNull
     private CompletionResult queryHtmlEndTagInEmbeddedCode(Snapshot snapshot, Document doc, String endTagName) {
         // End tag autocompletion support
         // We want the end tag autocompletion to appear just after <style> and <script> tags.
@@ -188,6 +192,7 @@ public class HtmlCompletionQuery extends UserTask {
         return null;
     }
 
+    @CheckForNull
     CompletionResult query(HtmlParserResult parserResult) {
         HtmlParseResult htmlResult;
         SyntaxAnalyzerResult syntaxResult = parserResult.getSyntaxAnalyzerResult();
@@ -710,6 +715,7 @@ public class HtmlCompletionQuery extends UserTask {
         return result == null ? Collections.<CompletionItem>emptyList() : result;
     }
 
+    @CheckForNull
     public List<CompletionItem> getAutocompletedEndTag(Element node, int astOffset, int documentOffset, HtmlModel model) {
         //check for open tags only
         //the test node.endOffset() == astOffset is required since the given node
@@ -906,7 +912,7 @@ public class HtmlCompletionQuery extends UserTask {
         return translateValues(offset, values, null);
     }
 
-    Collection<HtmlCompletionItem> translateValues(int offset, Collection<String> values, String quotationChar) {
+    Collection<HtmlCompletionItem> translateValues(int offset, Collection<String> values, @NullAllowed String quotationChar) {
         if (values == null) {
             return Collections.emptyList();
         }

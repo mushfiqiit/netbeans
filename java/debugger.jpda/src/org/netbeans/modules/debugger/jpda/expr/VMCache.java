@@ -25,6 +25,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.jpda.JPDADebugger;
 import org.netbeans.modules.debugger.jpda.JPDADebuggerImpl;
 
@@ -81,6 +82,7 @@ public class VMCache {
         return rt;
     }
     
+    @CheckForNull
     private ReferenceType loadClass(String name) {
         VirtualMachine vm = debugger.getVirtualMachine();
         if (vm == null) {
@@ -97,6 +99,7 @@ public class VMCache {
      * Get a cached type of name 'name' that encloses 'type'.
      * @return The cached type, or <code>null</code>.
      */
+    @CheckForNull
     ReferenceType getEnclosingType(ReferenceType type, String name) {
         CEncl classEnclosing = new CEncl(type, name);
         ReferenceType enclosingType;

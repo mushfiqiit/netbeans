@@ -22,6 +22,7 @@ package org.netbeans.editor;
 import javax.swing.text.Element;
 import javax.swing.text.AttributeSet;
 import javax.swing.text.BadLocationException;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
 * Leaf element is used on the leaf level of element tree.
@@ -125,6 +126,7 @@ public class LeafElement extends BaseElement {
     /** Get child of this element at specified index or itself
     * if the index is too big
     */
+    @CheckForNull
     public Element getElement(int index) {
         return null;
     }

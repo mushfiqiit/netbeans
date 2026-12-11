@@ -21,6 +21,8 @@ package org.netbeans.modules.git;
 
 import java.awt.Color;
 import java.beans.PropertyChangeEvent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.git.options.AnnotationColorProvider;
 import java.awt.Image;
 import java.beans.PropertyChangeListener;
@@ -87,7 +89,7 @@ public class Annotator extends VCSAnnotator implements PropertyChangeListener {
     private static final EnumSet<FileInformation.Status> STATUS_BADGEABLE = EnumSet.complementOf(
             EnumSet.of(Status.NOTVERSIONED_EXCLUDED, Status.NOTVERSIONED_NOTMANAGED, Status.UNKNOWN)
     );
-    private static String projectFormat;
+    @NullAllowed private static String projectFormat;
     static {
         STATUS_IS_IMPORTANT.addAll(FileInformation.STATUS_LOCAL_CHANGES);
         STATUS_IS_IMPORTANT.addAll(EnumSet.of(FileInformation.Status.UPTODATE, FileInformation.Status.NOTVERSIONED_EXCLUDED));
@@ -209,7 +211,7 @@ public class Annotator extends VCSAnnotator implements PropertyChangeListener {
         addAction(name, context, actions, false);
     }
 
-    private void addAction(String name, VCSContext context, List<Action> actions, boolean accelerate) {
+    private void addAction(String name, @NullAllowed VCSContext context, List<Action> actions, boolean accelerate) {
         Action action;
         if(accelerate) {
             action = Utils.getAcceleratedAction(ACTIONS_PATH_PREFIX + name + ".instance");
@@ -223,6 +225,7 @@ public class Annotator extends VCSAnnotator implements PropertyChangeListener {
         if(action != null) actions.add(action);
     }
 
+    @CheckForNull
     @Override
     public Image annotateIcon(Image icon, VCSContext context) {
         boolean folderAnnotation = false;
@@ -269,13 +272,14 @@ public class Annotator extends VCSAnnotator implements PropertyChangeListener {
             annotateNameHtml(name, mostImportantInfo, mostImportantFile);
     }
 
-    private static boolean isMoreImportant (FileInformation a, FileInformation b) {
+    private static boolean isMoreImportant (FileInformation a, @NullAllowed FileInformation b) {
         if (b == null) return true;
         if (a == null) return false;
         return a.getComparableStatus() < b.getComparableStatus();
     }
 
 
+    @CheckForNull
     private Image annotateFileIcon (VCSContext context, Image icon) throws IllegalArgumentException {
         FileInformation mostImportantInfo = null;
         for (final File file : context.getRootFiles()) {
@@ -330,6 +334,7 @@ public class Annotator extends VCSAnnotator implements PropertyChangeListener {
         return tooltip != null ? ImageUtilities.addToolTipToImage(icon, tooltip) : null;
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "# {0} - branch name", "MSG_Annotator.tooltip.branch=On branch \"{0}\".",
         "MSG_Annotator.tooltip.branch.withTracking=On branch \"{0}\": {1}.",
@@ -507,7 +512,7 @@ public class Annotator extends VCSAnnotator implements PropertyChangeListener {
         }
     }
 
-    public String annotateNameHtml(String name, FileInformation mostImportantInfo, File mostImportantFile) {
+    public String annotateNameHtml(String name, FileInformation mostImportantInfo, @NullAllowed File mostImportantFile) {
         name = htmlEncode(name);
 
         String textAnnotation;

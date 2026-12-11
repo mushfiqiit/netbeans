@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.maven.nodes;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.DependencyType;
 import org.netbeans.modules.maven.ModuleInfoSupport;
 import java.awt.Image;
@@ -169,7 +171,7 @@ public class DependenciesNode extends AbstractNode {
         private NbMavenProjectImpl project;
         private final DependencyType type;
         private final ChangeSupport cs = new ChangeSupport(this);
-        private final ModuleInfoSupport moduleInfoSupport;
+        @NullAllowed private final ModuleInfoSupport moduleInfoSupport;
 
         @SuppressWarnings("LeakingThisInConstructor")       
         DependenciesSet(NbMavenProjectImpl project, DependencyType type) {
@@ -254,7 +256,7 @@ public class DependenciesNode extends AbstractNode {
 
         private final Artifact artifact;        
         private final FileObject fileObject;        
-        private final Node nodeDelegate;
+        @NullAllowed private final Node nodeDelegate;
         
         private final String artifactString;
         private final String depenencyTrailString;
@@ -299,6 +301,7 @@ public class DependenciesNode extends AbstractNode {
             return fileObject;
         }
 
+        @CheckForNull
         public Node getNodeDelegate() {
             return nodeDelegate;
         }

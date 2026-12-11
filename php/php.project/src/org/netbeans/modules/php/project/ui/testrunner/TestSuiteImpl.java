@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.php.project.ui.testrunner;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gsf.testrunner.api.Report;
 import org.netbeans.modules.gsf.testrunner.api.TestSession;
 import org.netbeans.modules.gsf.testrunner.api.Testcase;
@@ -31,13 +33,13 @@ public class TestSuiteImpl implements TestSuite {
 
     private final TestSessionImpl testSession;
     private final org.netbeans.modules.gsf.testrunner.api.TestSuite testSuite;
-    private final FileObject location;
+    @NullAllowed private final FileObject location;
 
     private volatile boolean finished = false;
     private volatile long totalTime = 0;
 
 
-    TestSuiteImpl(TestSessionImpl testSession, org.netbeans.modules.gsf.testrunner.api.TestSuite testSuite, FileObject location) {
+    TestSuiteImpl(TestSessionImpl testSession, org.netbeans.modules.gsf.testrunner.api.TestSuite testSuite, @NullAllowed FileObject location) {
         assert testSession != null;
         assert testSuite != null;
         this.testSession = testSession;
@@ -78,6 +80,7 @@ public class TestSuiteImpl implements TestSuite {
         return testSuite;
     }
 
+    @CheckForNull
     public FileObject getLocation() {
         return location;
     }

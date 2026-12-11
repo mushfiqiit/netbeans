@@ -19,6 +19,7 @@
 package org.netbeans.modules.git.ui.history;
 
 import java.awt.Component;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.explorer.ExplorerManager;
 import org.openide.nodes.Node;
 import org.openide.nodes.AbstractNode;
@@ -127,6 +128,7 @@ class DiffTreeTable extends OutlineView {
         }
     }
 
+    @CheckForNull
     private Node getNode(Node node, Object obj) {
         Object object = node.getLookup().lookup(obj.getClass());
         if (obj.equals(object)) return node;

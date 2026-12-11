@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.java.lsp.server.ui;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lsp.Diagnostic;
 import org.netbeans.modules.java.lsp.server.LspServerState;
 import org.netbeans.modules.java.lsp.server.protocol.TextDocumentServiceImpl;
@@ -31,8 +33,9 @@ import org.openide.util.Lookup;
  */
 public class AbstractDiagnosticReporter implements DiagnosticReporter {
 
+    @CheckForNull
     @Override
-    public Diagnostic.ReporterControl findDiagnosticControl(Lookup context, FileObject file) {
+    public Diagnostic.ReporterControl findDiagnosticControl(Lookup context, @NullAllowed FileObject file) {
         LspServerState state = context.lookup(LspServerState.class);
         if (state == null) {
             return null;

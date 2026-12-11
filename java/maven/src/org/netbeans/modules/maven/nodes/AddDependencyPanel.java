@@ -61,6 +61,7 @@ import org.apache.maven.model.DependencyManagement;
 import org.apache.maven.project.MavenProject;
 import org.apache.maven.project.ProjectBuildingException;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ui.OpenProjects;
@@ -311,11 +312,13 @@ public class AddDependencyPanel extends javax.swing.JPanel {
         return txtArtifactId.getText().trim();
     }
 
+    @CheckForNull
     private String getVersion() {
         String v = txtVersion.getText().trim();
         return v.isEmpty() ? null : v;
     }
 
+    @CheckForNull
     private String getScope() {
         String scope = comScope.getSelectedItem().toString();
         if ("compile".equals(scope)) { //NOI18N
@@ -325,11 +328,13 @@ public class AddDependencyPanel extends javax.swing.JPanel {
         return scope;
     }
 
+    @CheckForNull
     private String getType() {
         String t = txtType.getText().trim();
         return t.isEmpty() ? null : t;
     }
 
+    @CheckForNull
     private String getClassifier() {
         String c = txtClassifier.getText().trim();
         return c.isEmpty() ? null : c;
@@ -841,7 +846,7 @@ public class AddDependencyPanel extends javax.swing.JPanel {
     /**
      * @return 0 -> no conflicts, 1 -> conflict in version, 2 -> conflict in scope
      */
-    private static int findConflict (List<Dependency> deps, String groupId, String artifactId, String version, String scope) {
+    private static int findConflict (List<Dependency> deps, @NullAllowed String groupId, @NullAllowed String artifactId, @NullAllowed String version, @NullAllowed String scope) {
         if (deps == null) {
             return 0;
         }
@@ -865,7 +870,7 @@ public class AddDependencyPanel extends javax.swing.JPanel {
         return 0;
     }
 
-    private void setFields(String groupId, String artifactId, String version, String type, String classifier) {
+    private void setFields(String groupId, String artifactId, String version, @NullAllowed String type, String classifier) {
         boolean sameGrId = false;
         if (groupId != null && groupId.equals(project.getGroupId())) {
             groupId = "${project.groupId}"; //NOI18N
@@ -1363,7 +1368,7 @@ public class AddDependencyPanel extends javax.swing.JPanel {
         private final BeanTreeView btv;
         private final ExplorerManager manager;
         private final MavenProject project;
-        private Node noDMRoot;
+        @NullAllowed private Node noDMRoot;
 
         private List<Dependency> dmDeps;
 
@@ -1557,7 +1562,7 @@ public class AddDependencyPanel extends javax.swing.JPanel {
         }
 
         @Override
-        public void actionPerformed(ActionEvent e) {
+        public void actionPerformed(@NullAllowed ActionEvent e) {
             Project prj = lookup.lookup(Project.class);
             boolean set = false;
             if (prj != null) {

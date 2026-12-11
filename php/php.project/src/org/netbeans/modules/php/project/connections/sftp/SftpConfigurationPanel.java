@@ -37,6 +37,8 @@ import javax.swing.SwingConstants;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.validation.ValidationResult;
 import org.netbeans.modules.php.project.connections.ConfigManager.Configuration;
 import org.netbeans.modules.php.project.connections.common.RemoteUtils;
@@ -54,8 +56,8 @@ public class SftpConfigurationPanel extends JPanel implements RemoteConfiguratio
     private static final long serialVersionUID = 2815423138730L;
 
     private final ChangeSupport changeSupport = new ChangeSupport(this);
-    private String error = null;
-    private String warning = null;
+    @NullAllowed private String error = null;
+    @NullAllowed private String warning = null;
     private boolean passwordRead = false;
 
 
@@ -101,21 +103,23 @@ public class SftpConfigurationPanel extends JPanel implements RemoteConfiguratio
         return true;
     }
 
+    @CheckForNull
     @Override
     public String getError() {
         return error;
     }
 
-    protected void setError(String error) {
+    protected void setError(@NullAllowed String error) {
         this.error = error;
     }
 
+    @CheckForNull
     @Override
     public String getWarning() {
         return warning;
     }
 
-    public void setWarning(String warning) {
+    public void setWarning(@NullAllowed String warning) {
         this.warning = warning;
     }
 

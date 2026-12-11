@@ -22,6 +22,7 @@ package org.netbeans.modules.javascript2.editor.formatter;
 import java.util.prefs.Preferences;
 
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.editor.indent.spi.CodeStylePreferences;
 import static org.netbeans.modules.javascript2.editor.formatter.FmtOptions.*;
 import org.netbeans.modules.javascript2.lexer.api.JsTokenId;
@@ -51,7 +52,7 @@ public final class CodeStyle {
         return new CodeStyle(provider, prefs);
     }
 
-    public static CodeStyle get(Document doc, Defaults.Provider provider) {
+    public static CodeStyle get(@NullAllowed Document doc, Defaults.Provider provider) {
         return new CodeStyle(provider, CodeStylePreferences.get(doc).getPreferences());
     }
 

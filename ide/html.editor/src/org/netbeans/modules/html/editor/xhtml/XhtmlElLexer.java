@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.html.editor.xhtml;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.lexer.InputAttributes;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.spi.lexer.Lexer;
@@ -70,6 +71,7 @@ public class XhtmlElLexer implements Lexer<XhtmlElTokenId> {
         return new CompoundState(lexerState, lexerCurlyNestedLevel);
     }
 
+    @CheckForNull
     @Override
     public Token<XhtmlElTokenId> nextToken() {
         int actChar;

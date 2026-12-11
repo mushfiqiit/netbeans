@@ -21,6 +21,7 @@ package org.netbeans.modules.refactoring.java.plugins;
 
 import java.util.Collection;
 import javax.lang.model.element.ElementKind;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.fileinfo.NonRecursiveFolder;
 import org.netbeans.api.java.source.DocTreePathHandle;
 import org.netbeans.api.java.source.ElementHandle;
@@ -45,6 +46,7 @@ import org.openide.util.Lookup;
 @org.openide.util.lookup.ServiceProvider(service=org.netbeans.modules.refactoring.spi.RefactoringPluginFactory.class, position=100)
 public class JavaRefactoringsFactory implements RefactoringPluginFactory {
    
+    @CheckForNull
     @Override
     public RefactoringPlugin createInstance(AbstractRefactoring refactoring) {
         Lookup look = refactoring.getRefactoringSource();

@@ -25,6 +25,8 @@ import com.sun.source.tree.Tree;
 import com.sun.source.tree.TryTree;
 import com.sun.source.tree.VariableTree;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -92,6 +94,7 @@ public class UseSpecificCatch implements CustomizerProvider {
         return new UseSpecificCatchCustomizer(prefs);
     }
 
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern("try {$tryBlock$;} catch $catches$ "),
         @TriggerPattern("try {$tryBlock$;} catch $catches$ finally {$fin$;}"),
@@ -323,7 +326,7 @@ public class UseSpecificCatch implements CustomizerProvider {
         private Collection<TypeMirrorHandle<TypeMirror>> newTypes;
         private final String singleName;
 
-        public SplitExceptionInCatches(CompilationInfo info, TreePath tp, Collection<TypeMirrorHandle<TypeMirror>> newTypes, String singleName) {
+        public SplitExceptionInCatches(CompilationInfo info, TreePath tp, Collection<TypeMirrorHandle<TypeMirror>> newTypes, @NullAllowed String singleName) {
             super(info, tp);
             this.newTypes = newTypes;
             this.singleName = singleName;

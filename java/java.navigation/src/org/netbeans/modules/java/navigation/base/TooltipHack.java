@@ -25,6 +25,7 @@ import java.awt.event.MouseEvent;
 import javax.swing.JComponent;
 import javax.swing.Timer;
 import javax.swing.ToolTipManager;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Hack to invoke tooltip on given component on given position immediatelly
@@ -38,7 +39,7 @@ import javax.swing.ToolTipManager;
  */
 public final class TooltipHack implements ActionListener {
 
-    private static TooltipHack instance;
+    @NullAllowed private static TooltipHack instance;
     
     /** holds previous dismiss tooltip value */
     private static int prevDismiss = -1;

@@ -22,6 +22,8 @@ package org.netbeans.spi.editor.typinghooks;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.openide.util.Parameters;
 
@@ -345,16 +347,16 @@ public interface TypedBreakInterceptor {
         // Private implementation
         // -------------------------------------------------------------------
         
-        private String insertionText = null;
+        @NullAllowed private String insertionText = null;
         private int breakInsertPosition = -1;
         private int caretPosition = -1;
-        private int [] reindentBlocks = null;
+        @NullAllowed private int [] reindentBlocks = null;
         
         /* package */ MutableContext(JTextComponent component, int caretOffset, int insertBreakOffset) {
             super(component, caretOffset, insertBreakOffset);
         }
         
-        /* package */ Object [] getData() {
+        /* package */ @CheckForNull Object [] getData() {
             return insertionText != null ?
                 new Object [] { insertionText, breakInsertPosition, caretPosition, reindentBlocks } :
                 null;

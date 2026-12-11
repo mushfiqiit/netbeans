@@ -37,6 +37,7 @@ import javax.swing.UIManager;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import org.apache.maven.artifact.versioning.DefaultArtifactVersion;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.api.archetype.Archetype;
 import org.netbeans.modules.maven.api.archetype.ArchetypeProvider;
 import org.openide.WizardDescriptor;
@@ -383,10 +384,10 @@ public class ChooseArchetypePanel extends JPanel {
         }
     }
 
-    void validate(WizardDescriptor wizardDescriptor) {
+    void validate(@NullAllowed WizardDescriptor wizardDescriptor) {
     }
 
-    boolean valid(WizardDescriptor wizardDescriptor) {
+    boolean valid(@NullAllowed WizardDescriptor wizardDescriptor) {
         return !textGroupId.getText().isEmpty() && !textArtifactId.getText().isEmpty() && !textVersion.getText().isEmpty();
     }
 

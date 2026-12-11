@@ -21,6 +21,8 @@ package org.netbeans.modules.css.prep.editor;
 import java.util.Collections;
 import java.util.List;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.spi.ParserResult;
 import org.netbeans.modules.css.prep.editor.less.LessCslLanguage;
 import org.netbeans.modules.parsing.api.Snapshot;
@@ -34,13 +36,14 @@ import org.netbeans.modules.parsing.spi.SourceModificationEvent;
  * @author marekfukala
  */
 public class EmptyParser extends Parser {
-    private Parser.Result result;
+    @NullAllowed private Parser.Result result;
 
     @Override
     public void parse(Snapshot snapshot, Task task, SourceModificationEvent event) throws ParseException {
         result = new EmptyParserResult(snapshot);
     }
 
+    @CheckForNull
     @Override
     public Parser.Result getResult(Task task) throws ParseException {
         return result;

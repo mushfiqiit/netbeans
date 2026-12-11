@@ -21,6 +21,7 @@ package org.netbeans.modules.php.editor.elements;
 
 import java.util.HashSet;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.editor.api.ElementQuery;
 import org.netbeans.modules.php.editor.api.ElementQuery.Index;
 import org.netbeans.modules.php.editor.api.NameKind;
@@ -38,7 +39,7 @@ final class TypeTreeElementImpl  implements TreeElement<TypeElement> {
     private final TypeElement delegate;
     private final Set<TypeElement> preferredTypes;
     private final boolean superTypesAsChildren;
-    private volatile Set<TreeElement<TypeElement>> children;
+    @NullAllowed private volatile Set<TreeElement<TypeElement>> children;
 
     TypeTreeElementImpl(final TypeElement delegate, final boolean superTypesAsChildren) {
         this(delegate, new HashSet<TypeElement>(), superTypesAsChildren);

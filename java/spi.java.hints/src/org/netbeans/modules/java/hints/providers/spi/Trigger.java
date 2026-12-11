@@ -24,6 +24,7 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.matching.Pattern;
 import org.openide.util.Parameters;
 
@@ -42,7 +43,7 @@ public abstract class Trigger {
         return options.contains(opt);
     }
     
-    public void setOptions(String[] opts) {
+    public void setOptions(@NullAllowed String[] opts) {
         if (opts == null || opts.length == 0) {
             options = Set.of();
         } else {

@@ -25,6 +25,7 @@ import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.modules.hudson.api.HudsonJob;
 import org.netbeans.modules.hudson.api.HudsonJobBuild;
@@ -190,7 +191,7 @@ public class HudsonJobImpl implements HudsonJob, OpenableInBrowser {
         return getUrl();
     }
 
-    private Collection<? extends HudsonJobBuild> builds;
+    @NullAllowed private Collection<? extends HudsonJobBuild> builds;
     @Override public synchronized Collection<? extends HudsonJobBuild> getBuilds() {
         if (builds == null) {
             builds = createBuilds(

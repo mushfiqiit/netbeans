@@ -22,6 +22,7 @@ package org.netbeans.modules.php.phpunit.util;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.extexecution.ExecutionDescriptor;
 import org.netbeans.api.extexecution.base.input.InputProcessor;
 import org.netbeans.api.extexecution.base.input.InputProcessors;
@@ -31,7 +32,7 @@ public class VersionOutputProcessorFactory implements ExecutionDescriptor.InputP
 
     private final Pattern versionPattern;
 
-    volatile String version;
+    @NullAllowed volatile String version;
 
 
     public VersionOutputProcessorFactory(String versionPattern) {
@@ -61,6 +62,7 @@ public class VersionOutputProcessorFactory implements ExecutionDescriptor.InputP
         });
     }
 
+    @CheckForNull
     public String getVersion() {
         return version;
     }

@@ -25,6 +25,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
 import javax.lang.model.element.Element;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.TreeUtilities;
 import org.openide.filesystems.FileObject;
@@ -35,7 +37,7 @@ import org.openide.filesystems.FileObject;
  */
 public class ElementGripFactory {
 
-    private static ElementGripFactory instance;
+    @NullAllowed private static ElementGripFactory instance;
     private final Map<FileObject, Interval> map = new WeakHashMap<FileObject, Interval>();
     private final Map<FileObject, Boolean> testFiles = new WeakHashMap<FileObject, Boolean>();
 
@@ -57,6 +59,7 @@ public class ElementGripFactory {
         testFiles.clear();
     }
 
+    @CheckForNull
     public ElementGrip get(FileObject fileObject, int position) {
         Interval start = map.get(fileObject);
         if (start == null) {
@@ -69,6 +72,7 @@ public class ElementGripFactory {
         }
     }
 
+    @CheckForNull
     public ElementGrip getParent(ElementGrip el) {
         Interval start = map.get(el.getFileObject());
         return start == null ? null : start.getParent(el);
@@ -78,6 +82,7 @@ public class ElementGripFactory {
         testFiles.put(parentFile, inTestfile);
     }
 
+    @CheckForNull
     public Boolean inTestFile(FileObject parentFile) {
         return testFiles.get(parentFile);
     }
@@ -96,6 +101,7 @@ public class ElementGripFactory {
         Set<Interval> subintervals = new HashSet<Interval>();
         ElementGrip item = null;
 
+        @CheckForNull
         Interval get(long position) {
             if (from <= position && to >= position) {
                 for (Interval o : subintervals) {
@@ -109,6 +115,7 @@ public class ElementGripFactory {
             return null;
         }
 
+        @CheckForNull
         ElementGrip getParent(ElementGrip eh) {
             for (Interval i : subintervals) {
                 if (i.item.equals(eh)) {
@@ -123,7 +130,8 @@ public class ElementGripFactory {
             return null;
         }
 
-        public static Interval createInterval(TreePath tp, CompilationInfo info, Interval root, Interval p, FileObject parentFile) {
+        @CheckForNull
+        public static Interval createInterval(TreePath tp, CompilationInfo info, @NullAllowed Interval root, @NullAllowed Interval p, FileObject parentFile) {
             Tree t = tp.getLeaf();
             long start = info.getTrees().getSourcePositions().getStartPosition(t);
             long end = info.getTrees().getSourcePositions().getEndPosition(t);

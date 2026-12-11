@@ -23,6 +23,7 @@ import java.util.Collections;
 import java.util.List;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.editor.indent.project.api.Customizers;
 import org.netbeans.modules.web.clientproject.ClientSideProject;
 import org.netbeans.modules.web.clientproject.ClientSideProjectType;
@@ -52,6 +53,7 @@ public class CompositePanelProviderImpl implements ProjectCustomizer.CompositeCa
         this.name = name;
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "CompositePanelProviderImpl.sources.title=Sources",
         "CompositePanelProviderImpl.license.title=License Headers",

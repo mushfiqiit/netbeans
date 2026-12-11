@@ -19,6 +19,8 @@
 package org.netbeans.modules.editor.lib2.view;
 
 import java.awt.font.TextLayout;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Info about last successful breaking of the view.
@@ -60,6 +62,7 @@ public class TextLayoutBreakInfo {
         items = new Item[itemsLength];
     }
     
+    @CheckForNull
     TextLayout findPartTextLayout(int shift, int length) {
         for (int i = 0; i < itemsCount; i++) {
             Item item = items[i];
@@ -75,7 +78,7 @@ public class TextLayoutBreakInfo {
         return null;
     }
     
-    void add(int shift, int length, TextLayout partTextLayout) {
+    void add(int shift, int length, @NullAllowed TextLayout partTextLayout) {
         if (itemsCount < items.length) {
             itemsCount++;
         }
@@ -97,9 +100,9 @@ public class TextLayoutBreakInfo {
         */
         final int length; // 12 + 4 = 16 bytes
 
-        final TextLayout partTextLayout; // 16 + 4 = 20 bytes
+        @NullAllowed final TextLayout partTextLayout; // 16 + 4 = 20 bytes
 
-        public Item(int shift, int length, TextLayout partTextLayout) {
+        public Item(int shift, int length, @NullAllowed TextLayout partTextLayout) {
             this.shift = shift;
             this.length = length;
             this.partTextLayout = partTextLayout;

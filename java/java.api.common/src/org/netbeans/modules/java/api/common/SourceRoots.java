@@ -38,6 +38,7 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.modules.java.api.common.ant.UpdateHelper;
@@ -106,11 +107,11 @@ public class SourceRoots extends Roots {
     final ProjectMetadataListener listener;
     final File projectDir;
 
-    private List<String> sourceRootProperties;
-    private List<String> sourceRootPathProperties;
-    private List<String> sourceRootNames;
-    private List<FileObject> sourceRoots;
-    List<URL> sourceRootURLs;
+    @NullAllowed private List<String> sourceRootProperties;
+    @NullAllowed private List<String> sourceRootPathProperties;
+    @NullAllowed private List<String> sourceRootNames;
+    @NullAllowed private List<FileObject> sourceRoots;
+    @NullAllowed List<URL> sourceRootURLs;
 
     private final boolean isTest;
 
@@ -494,7 +495,7 @@ public class SourceRoots extends Roots {
      * @param propName the name of a property the root is stored in.
      * @return the label to be displayed.
      */
-    public String getRootDisplayName(String rootName, String propName) {
+    public String getRootDisplayName(@NullAllowed String rootName, String propName) {
         if (rootName == null || rootName.length() == 0) {
             // if the prop is src.dir use the default name
             if (isTest && "test.src.dir".equals(propName)) { //NOI18N
@@ -517,7 +518,7 @@ public class SourceRoots extends Roots {
      * @param sourceRoot the source root.
      * @return the label to be displayed.
      */
-    public String createInitialDisplayName(File sourceRoot) {
+    public String createInitialDisplayName(@NullAllowed File sourceRoot) {
         String rootName;
         if (sourceRoot != null) {
             String srPath = sourceRoot.getAbsolutePath();
@@ -542,7 +543,7 @@ public class SourceRoots extends Roots {
         return isTest;
     }
     
-    private void resetCache(boolean isXMLChange, String propName) {
+    private void resetCache(boolean isXMLChange, @NullAllowed String propName) {
         boolean fire = false;
         synchronized (this) {
             // in case of change reset local cache

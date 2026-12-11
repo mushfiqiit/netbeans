@@ -23,6 +23,7 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Stack;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -31,7 +32,7 @@ import java.util.Stack;
 class HighlightVisitor implements GraphNodeVisitor {
     private final DependencyGraphScene scene;
     private final Stack<GraphNodeImplementation> path;
-    private GraphNodeImplementation root;
+    @NullAllowed private GraphNodeImplementation root;
     private int max = Integer.MAX_VALUE;
 
     private final Map<GraphNodeImplementation, Integer> node2Path;

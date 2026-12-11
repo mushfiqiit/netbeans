@@ -25,6 +25,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.BiFunction;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.templates.CreateDescriptor;
 import org.netbeans.api.templates.CreateFromTemplateHandler;
 import org.netbeans.modules.gradle.spi.newproject.BaseGradleWizardIterator;
@@ -80,6 +81,7 @@ public final class GradleProjectFromTemplateHandler extends CreateFromTemplateHa
         return files;
     }
 
+    @CheckForNull
     private static BaseGradleWizardIterator extractGradleIterator(CreateDescriptor desc) {
         Object it = desc.getTemplate().getAttribute("instantiatingIterator"); // NOI18N;
         return it instanceof BaseGradleWizardIterator ? (BaseGradleWizardIterator) it : null;

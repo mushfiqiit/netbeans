@@ -29,6 +29,8 @@ import java.util.Map;
 import java.util.concurrent.Callable;
 import java.util.logging.Logger;
 import javax.swing.JButton;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.git.GitCherryPickResult;
 import org.netbeans.libs.git.GitClient.CherryPickOperation;
 import org.netbeans.libs.git.GitException;
@@ -86,7 +88,7 @@ public class CherryPickAction extends SingleRepositoryAction {
 
     private static final Logger LOG = Logger.getLogger(CherryPickAction.class.getName());
     
-    public void cherryPick (File repository, String preselectedRevision) {
+    public void cherryPick (File repository, @NullAllowed String preselectedRevision) {
         RepositoryInfo info = RepositoryInfo.getInstance(repository);
         info.refresh();
         GitRepositoryState state = info.getRepositoryState();
@@ -195,7 +197,7 @@ public class CherryPickAction extends SingleRepositoryAction {
     public static class CherryPickResultProcessor extends ResultProcessor {
 
         private final OutputLogger logger;
-        private CherryPickOperation nextAction;
+        @NullAllowed private CherryPickOperation nextAction;
         private final GitProgressSupport supp;
         
         public CherryPickResultProcessor (GitClient client, File repository, GitProgressSupport supp) {
@@ -253,10 +255,12 @@ public class CherryPickAction extends SingleRepositoryAction {
             }
         }
 
+        @CheckForNull
         public CherryPickOperation getNextAction () {
             return nextAction;
         }
 
+        @CheckForNull
         @NbBundle.Messages({
             "LBL_CherryPickResultProcessor.abortButton.text=&Abort",
             "LBL_CherryPickResultProcessor.abortButton.TTtext=Abort the interrupted process and reset back to the original commit.",

@@ -22,6 +22,7 @@ package org.netbeans.modules.php.dbgp.models;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.Session;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
@@ -210,6 +211,7 @@ public class ThreadsModel extends ViewModelSupport
     /* (non-Javadoc)
      * @see org.netbeans.spi.viewmodel.NodeModel#getShortDescription(java.lang.Object)
      */
+    @CheckForNull
     @Override
     public String getShortDescription(Object node) throws UnknownTypeException {
         if (node == ROOT) {
@@ -332,6 +334,7 @@ public class ThreadsModel extends ViewModelSupport
         return (Session)getContextProvider().lookupFirst( null , Session.class );
     }
 
+    @CheckForNull
     private SessionId getSessionId(){
         ContextProvider provider = getContextProvider();
         if ( provider == null ){

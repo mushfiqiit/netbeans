@@ -61,6 +61,8 @@ import javax.swing.border.Border;
 import javax.swing.border.EmptyBorder;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.fileinfo.NonRecursiveFolder;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.progress.ProgressHandle;
@@ -121,7 +123,7 @@ public final class RunAnalysisPanel extends javax.swing.JPanel implements Lookup
         this(handle, context, runAnalysis, null);
     }
     
-    public RunAnalysisPanel(ProgressHandle handle, Lookup context, JButton runAnalysis, DialogState state) {
+    public RunAnalysisPanel(ProgressHandle handle, Lookup context, JButton runAnalysis, @NullAllowed DialogState state) {
         this.runAnalysis = runAnalysis;
         this.analyzersResult = Lookup.getDefault().lookupResult(AnalyzerFactory.class);
         this.analyzersResult.addLookupListener(this);
@@ -503,10 +505,12 @@ public final class RunAnalysisPanel extends javax.swing.JPanel implements Lookup
         runAnalysis.setEnabled(someOk);
     }
 
+    @CheckForNull
     public Scope getSelectedScope(AtomicBoolean cancel) {
         return ((ScopeDescription) scopeCombo.getSelectedItem()).getScope(cancel);
     }
     
+    @CheckForNull
     public AnalyzerFactory getSelectedAnalyzer() {
         if (singleInspectionRadio.isSelected()) {
             Object singleInspection = inspectionCombo.getSelectedItem();
@@ -521,6 +525,7 @@ public final class RunAnalysisPanel extends javax.swing.JPanel implements Lookup
         return (AnalyzerFactory) configurationCombo.getSelectedItem();
     }
 
+    @CheckForNull
     public Configuration getConfiguration() {
         if (inspectionCombo.isEnabled()) return ConfigurationsManager.getDefault().getTemporaryConfiguration();
         Object selected = configurationCombo.getSelectedItem();
@@ -673,11 +678,12 @@ public final class RunAnalysisPanel extends javax.swing.JPanel implements Lookup
         updatePlugins();
     }//GEN-LAST:event_configurationComboActionPerformed
 
-    private AdjustConfigurationPanel showConfigurationPanel(AnalyzerFactory preselectedAnalyzer, String preselected, Configuration configurationToSelect) {
+    @CheckForNull
+    private AdjustConfigurationPanel showConfigurationPanel(@NullAllowed AnalyzerFactory preselectedAnalyzer, String preselected, @NullAllowed Configuration configurationToSelect) {
         final NotificationLineSupport[] nls = new NotificationLineSupport[1];
         final DialogDescriptor[] dd = new DialogDescriptor[1];
         ErrorListener errorListener = new ErrorListener() {
-            @Override public void setError(String error) {
+            @Override public void setError(@NullAllowed String error) {
                 nls[0].setErrorMessage(error);
                 dd[0].setValid(error == null);
             }
@@ -758,12 +764,13 @@ public final class RunAnalysisPanel extends javax.swing.JPanel implements Lookup
         updatePlugins();
     }
 
+    @CheckForNull
     String getSingleWarningId() {
         return inspectionCombo.isEnabled() ? SPIAccessor.ACCESSOR.getWarningId(((AnalyzerAndWarning) inspectionCombo.getSelectedItem()).wd) : null;
     }
 
     @Override
-    public void resultChanged(LookupEvent ev) {
+    public void resultChanged(@NullAllowed LookupEvent ev) {
         SwingUtilities.invokeLater(new Runnable() {
             @Override public void run() {
                 updateConfigurations(getDialogState());
@@ -858,14 +865,16 @@ public final class RunAnalysisPanel extends javax.swing.JPanel implements Lookup
 
     private interface ScopeDescription {
         public String getDisplayName();
+        @CheckForNull
         public Icon   getIcon();
+        @CheckForNull
         public Scope  getScope(AtomicBoolean cancel);
         public String getId();
     }
 
     private static final class AllProjectsScopeDescription implements ScopeDescription {
-        private final Icon icon;
-        public AllProjectsScopeDescription(Icon icon) {
+        @NullAllowed private final Icon icon;
+        public AllProjectsScopeDescription(@NullAllowed Icon icon) {
             this.icon = icon;
         }
         @Override
@@ -873,11 +882,13 @@ public final class RunAnalysisPanel extends javax.swing.JPanel implements Lookup
         public String getDisplayName() {
             return Bundle.DN_OpenProjects();
         }
+        @CheckForNull
         @Override
         public Icon getIcon() {
             return icon;
         }
 
+        @CheckForNull
         @Override
         public Scope getScope(AtomicBoolean cancel) {
             Map<Project, Map<FileObject, ClassPath>> projects2RegisteredContent = RunAnalysis.projects2RegisteredContent(cancel);
@@ -914,6 +925,7 @@ public final class RunAnalysisPanel extends javax.swing.JPanel implements Lookup
             return ProjectUtils.getInformation(project).getIcon();
         }
 
+        @CheckForNull
         @Override
         public Scope getScope(AtomicBoolean cancel) {
             Map<Project, Map<FileObject, ClassPath>> projects2RegisteredContent = RunAnalysis.projects2RegisteredContent(cancel);
@@ -991,6 +1003,7 @@ public final class RunAnalysisPanel extends javax.swing.JPanel implements Lookup
         public String getDisplayName() {
             return Bundle.DN_CurrentFile(file.getNameExt());
         }
+        @CheckForNull
         @Override
         public Icon getIcon() {
             try {
@@ -1071,12 +1084,12 @@ public final class RunAnalysisPanel extends javax.swing.JPanel implements Lookup
     
     public static final class DialogState {
         private final boolean configurationsSelected;
-        private final String  selectedAnalyzer;
-        private final String  selectedConfiguration;
-        private final String  selectedInspection;
-        private final String  scope;
+        @NullAllowed private final String  selectedAnalyzer;
+        @NullAllowed private final String  selectedConfiguration;
+        @NullAllowed private final String  selectedInspection;
+        @NullAllowed private final String  scope;
 
-        private DialogState(boolean configurationsSelected, String selectedAnalyzer, String selectedConfiguration, String selectedInspection, String scope) {
+        private DialogState(boolean configurationsSelected, @NullAllowed String selectedAnalyzer, @NullAllowed String selectedConfiguration, @NullAllowed String selectedInspection, @NullAllowed String scope) {
             this.configurationsSelected = configurationsSelected;
             this.selectedAnalyzer = selectedAnalyzer;
             this.selectedConfiguration = selectedConfiguration;
@@ -1117,7 +1130,7 @@ public final class RunAnalysisPanel extends javax.swing.JPanel implements Lookup
     }
     
     public static class FutureWarnings {
-        private Map<AnalyzerFactory, Map<String, WarningDescription>> result;
+        @NullAllowed private Map<AnalyzerFactory, Map<String, WarningDescription>> result;
         public synchronized boolean isDone() {
             return result != null;
         }

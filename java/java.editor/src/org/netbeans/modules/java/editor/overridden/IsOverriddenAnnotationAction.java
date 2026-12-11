@@ -36,6 +36,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.editor.AnnotationDesc;
 import org.netbeans.editor.Annotations;
@@ -91,6 +92,7 @@ public final class IsOverriddenAnnotationAction extends AbstractAction {
         }
     }
     
+    @CheckForNull
     private FileObject getFile(JTextComponent component) {
         Document doc = component.getDocument();
         DataObject od = (DataObject) doc.getProperty(Document.StreamDescriptionProperty);
@@ -102,6 +104,7 @@ public final class IsOverriddenAnnotationAction extends AbstractAction {
         return od.getPrimaryFile();
     }
     
+    @CheckForNull
     private IsOverriddenAnnotation findAnnotation(JTextComponent component, AnnotationDesc desc, int offset) {
         FileObject file = getFile(component);
         
@@ -127,6 +130,7 @@ public final class IsOverriddenAnnotationAction extends AbstractAction {
         return null;
     }
     
+    @CheckForNull
     private List<IsOverriddenAnnotation> findAnnotations(JTextComponent component, int offset) {
         FileObject file = getFile(component);
 

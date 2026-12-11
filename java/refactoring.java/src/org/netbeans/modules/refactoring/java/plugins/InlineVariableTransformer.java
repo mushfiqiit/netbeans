@@ -25,6 +25,7 @@ import java.util.Iterator;
 import javax.lang.model.element.Element;
 import javax.lang.model.element.Name;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ElementUtilities;
 import org.netbeans.api.java.source.GeneratorUtilities;
 import org.netbeans.api.java.source.SourceUtils;
@@ -40,7 +41,7 @@ import org.openide.filesystems.FileObject;
  */
 public class InlineVariableTransformer extends RefactoringVisitor {
 
-    private final FileObject sourceFile;
+    @NullAllowed private final FileObject sourceFile;
 
     public InlineVariableTransformer(TreePathHandle treePathHandle) {
         this.sourceFile = treePathHandle.getFileObject();

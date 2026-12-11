@@ -34,6 +34,7 @@ import org.eclipse.persistence.jpa.jpql.tools.ContentAssistProposals;
 import org.eclipse.persistence.jpa.jpql.tools.DefaultJPQLQueryHelper;
 import org.eclipse.persistence.jpa.jpql.tools.spi.IEntity;
 import org.eclipse.persistence.jpa.jpql.tools.spi.IMapping;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.j2ee.metadata.model.api.MetadataModelException;
@@ -120,7 +121,7 @@ public class ETCompletionContextResolver implements CompletionContextResolver {
         return results;
     }
     
-     private List<JPACompletionItem> completeJPQLContext(JPACodeCompletionProvider.Context ctx, CCParser.CC nn, CCParser.NNAttr nnattr, List<JPACompletionItem> results) {
+     private List<JPACompletionItem> completeJPQLContext(JPACodeCompletionProvider.Context ctx, @NullAllowed CCParser.CC nn, CCParser.NNAttr nnattr, List<JPACompletionItem> results) {
         String completedMember = nnattr.getName();
 
         if (completedMember == null || "query".equals(completedMember)) { // NOI18N

@@ -40,7 +40,9 @@ import java.util.logging.Logger;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.Element;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.api.lexer.InputAttributes;
@@ -132,6 +134,7 @@ public final class Source implements Lookup.Provider {
      *   if the file doesn't exist.
      * @since 9.2
      */
+    @CheckForNull
     public static Source create (
         FileObject          fileObject, Lookup lkp
     ) {
@@ -476,17 +479,17 @@ public final class Source implements Lookup.Provider {
     private final Lookup context;
     private final String mimeType;
     private final FileObject fileObject;
-    private final Document document;
+    @NullAllowed private final Document document;
 
     private final Set<SourceFlags> flags = Collections.synchronizedSet(EnumSet.noneOf(SourceFlags.class));
     
     private int taskCount;
-    private volatile Parser cachedParser;
+    @NullAllowed private volatile Parser cachedParser;
     private final AtomicReference<ExtendableSourceModificationEvent> sourceModificationEvent = new AtomicReference<>();
     private final ASourceModificationEvent unspecifiedSourceModificationEvent = new ASourceModificationEvent (this, true, -1, -1);
-    private Map<Class<? extends Scheduler>, SchedulerEvent> schedulerEvents;
+    @NullAllowed private Map<Class<? extends Scheduler>, SchedulerEvent> schedulerEvents;
     //GuardedBy(this)
-    private SourceCache     cache;
+    @NullAllowed private SourceCache     cache;
     //GuardedBy(flags)
     private volatile long eventId;
     private volatile boolean listeningOnChanges;
@@ -507,7 +510,7 @@ public final class Source implements Lookup.Provider {
     @SuppressWarnings("LeakingThisInConstructor")
     private Source (
         String              mimeType,
-        Document            document,
+        @NullAllowed Document            document,
         FileObject          fileObject,
         Lookup              context
     ) {
@@ -628,7 +631,7 @@ public final class Source implements Lookup.Provider {
         }
 
         @Override
-        public boolean invalidate(Source source, long id, Snapshot snapshot) {
+        public boolean invalidate(Source source, long id, @NullAllowed Snapshot snapshot) {
             assert source != null;
             synchronized (TaskProcessor.INTERNAL_LOCK) {
                 if (snapshot == null) {
@@ -657,6 +660,7 @@ public final class Source implements Lookup.Provider {
             src.sourceEnv.attachScheduler(sched, attach);
         }
         
+        @CheckForNull
         @Override
         public Parser getParser(Source source) {
             assert source != null;
@@ -768,8 +772,9 @@ public final class Source implements Lookup.Provider {
             }
         }
 
+        @CheckForNull
         @Override
-        public SchedulerEvent getSchedulerEvent (Source source, Class<? extends Scheduler> schedulerType) {
+        public SchedulerEvent getSchedulerEvent (Source source, @NullAllowed Class<? extends Scheduler> schedulerType) {
             if (schedulerType == null) {
                 return null;
             }
@@ -836,8 +841,9 @@ public final class Source implements Lookup.Provider {
             return Snapshot.create(text, lineStartOffsets, source, mimePath, currentToOriginal, originalToCurrent);
         }
 
+        @CheckForNull
         @Override
-        public SourceCache getAndSetCache(Source source, SourceCache sourceCache) {
+        public SourceCache getAndSetCache(Source source, @NullAllowed SourceCache sourceCache) {
             SourceCache origCache = source.cache;
 
             source.cache = sourceCache;

@@ -33,6 +33,8 @@ import java.util.Set;
 import java.util.TreeSet;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileUtil;
 import org.openide.modules.InstalledFileLocator;
 import org.openide.util.Utilities;
@@ -160,7 +162,7 @@ public final class PredefinedSymbols {
         }
     }
 
-    private static String docURLBase;
+    @NullAllowed private static String docURLBase;
 
     private PredefinedSymbols() {
     }
@@ -182,6 +184,7 @@ public final class PredefinedSymbols {
         return SUPERGLOBALS.contains(name);
     }
 
+    @CheckForNull
     public static String getDocumentation(String name) {
         if (docURLBase == null) {
             initDoc();

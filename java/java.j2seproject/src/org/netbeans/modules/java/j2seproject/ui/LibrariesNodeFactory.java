@@ -29,6 +29,7 @@ import java.util.List;
 import javax.swing.Action;
 import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.classpath.JavaClassPathConstants;
@@ -115,6 +116,7 @@ public final class LibrariesNodeFactory implements NodeFactory {
             changeSupport.removeChangeListener(l);
         }
 
+        @CheckForNull
         public Node node(String key) {
             if (key == LIBRARIES) {
                 //Libraries Node

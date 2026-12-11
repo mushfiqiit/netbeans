@@ -28,6 +28,8 @@ import java.io.IOException;
 import java.io.File;
 import java.io.Reader;
 import java.io.FileReader;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
 * Generator of code used for matching the keywords or more generally some
@@ -81,7 +83,7 @@ public class KeywordMatchGenerator {
         return sb.toString();
     }
 
-    protected void initScan(String methodName) {
+    protected void initScan(@NullAllowed String methodName) {
 
         if (methodName == null) {
             methodName = DEFAULT_METHOD_NAME;
@@ -123,6 +125,7 @@ public class KeywordMatchGenerator {
         return ""; // "KWD_"; // NOI18N
     }
 
+    @CheckForNull
     protected String getKwdConstant(String kwd) {
         return kwdConstants.get(kwd);
     }

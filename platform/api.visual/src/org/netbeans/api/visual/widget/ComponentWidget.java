@@ -23,6 +23,7 @@ import java.awt.*;
 import java.awt.geom.AffineTransform;
 import java.awt.event.ComponentEvent;
 import java.awt.event.ComponentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * This widget allows to use an AWT/Swing component in the scene. The widget itself just represents and reserve the place
@@ -44,7 +45,7 @@ public class ComponentWidget extends Widget {
     private boolean componentAdded;
     private boolean widgetAdded;
     private double zoomFactor = Double.MIN_VALUE;
-    private ComponentSceneListener validateListener;
+    @NullAllowed private ComponentSceneListener validateListener;
     private ComponentComponentListener componentListener;
     private boolean componentVisible = false;
 

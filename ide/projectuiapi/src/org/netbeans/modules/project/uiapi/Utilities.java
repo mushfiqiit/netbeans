@@ -32,6 +32,8 @@ import javax.swing.Icon;
 import javax.swing.JFileChooser;
 import javax.swing.JPanel;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.SourceGroup;
 import org.netbeans.spi.project.ui.support.BuildExecutionSupport.Item;
@@ -108,22 +110,22 @@ public class Utilities {
             }
             // XXX may perhaps be useful to provide basic impls of the following, so that e.g.
             // o.n.m.ant.freeform.ActionsTest.testLogicalViewActions can pass w/o test dep on projectui
-            @Override public ContextAwareAction projectCommandAction(String command, String namePattern, Icon icon) {
+            @Override public ContextAwareAction projectCommandAction(String command, String namePattern, @NullAllowed Icon icon) {
                 return new Dummy("projectCommand:" + command);
             }
-            @Override public Action projectSensitiveAction(ProjectActionPerformer performer, String name, Icon icon) {
+            @Override public Action projectSensitiveAction(ProjectActionPerformer performer, String name, @NullAllowed Icon icon) {
                 return new Dummy("projectSensitive");
             }
             @Override public Action mainProjectCommandAction(String command, String name, Icon icon) {
                 return new Dummy("mainProjectCommand:" + command);
             }
-            @Override public Action mainProjectSensitiveAction(ProjectActionPerformer performer, String name, Icon icon) {
+            @Override public Action mainProjectSensitiveAction(ProjectActionPerformer performer, String name, @NullAllowed Icon icon) {
                 return new Dummy("mainProjectSensitive");
             }
-            @Override public Action fileCommandAction(String command, String name, Icon icon) {
+            @Override public Action fileCommandAction(String command, String name, @NullAllowed Icon icon) {
                 return new Dummy("fileCommand:" + command);
             }
-            @Override public Action fileSensitiveAction(FileActionPerformer performer, String name, Icon icon) {
+            @Override public Action fileSensitiveAction(FileActionPerformer performer, String name, @NullAllowed Icon icon) {
                 return new Dummy("fileCommand");
             }
         };
@@ -134,10 +136,11 @@ public class Utilities {
     public static BuildExecutionSupportImplementation getBuildExecutionSupportImplementation() {
         BuildExecutionSupportImplementation instance = Lookup.getDefault().lookup(BuildExecutionSupportImplementation.class);
         return instance != null ? instance : new BuildExecutionSupportImplementation() {
-            public void registerFinishedItem(Item item) {}
-            public void registerRunningItem(Item item) {}
+            public void registerFinishedItem(@NullAllowed Item item) {}
+            public void registerRunningItem(@NullAllowed Item item) {}
             public void addChangeListener(ChangeListener listener) {}
             public void removeChangeListener(ChangeListener listener) {}
+            @CheckForNull
             public Item getLastItem() {return null;}
             public List<Item> getRunningItems() {return Collections.<Item>emptyList();}
         };
@@ -148,7 +151,7 @@ public class Utilities {
     public static ProjectChooserFactory getProjectChooserFactory() {
         ProjectChooserFactory instance = Lookup.getDefault().lookup(ProjectChooserFactory.class);
         return instance != null ? instance : new ProjectChooserFactory() {
-            File projectsFolder;
+            @NullAllowed File projectsFolder;
             @Override public File getProjectsFolder() {
                 return projectsFolder != null ? projectsFolder : FileUtil.normalizeFile(new File(System.getProperty("java.io.tmpdir", "")));
             }
@@ -160,7 +163,7 @@ public class Utilities {
                 jfc.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
                 return jfc;
             }
-            @Override public WizardDescriptor.Panel<WizardDescriptor> createSimpleTargetChooser(Project project, SourceGroup[] folders, WizardDescriptor.Panel<WizardDescriptor> bottomPanel, boolean freeFileExtension) {
+            @Override public WizardDescriptor.Panel<WizardDescriptor> createSimpleTargetChooser(@NullAllowed Project project, SourceGroup[] folders, @NullAllowed WizardDescriptor.Panel<WizardDescriptor> bottomPanel, boolean freeFileExtension) {
                 return new WizardDescriptor.Panel<WizardDescriptor>() {
                     @Override public Component getComponent() {
                         return new JPanel();

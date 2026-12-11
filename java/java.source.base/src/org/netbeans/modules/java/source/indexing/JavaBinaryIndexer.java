@@ -43,7 +43,9 @@ import javax.tools.Diagnostic;
 import javax.tools.DiagnosticListener;
 import javax.tools.JavaFileObject;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.platform.JavaPlatform;
@@ -86,7 +88,7 @@ public class JavaBinaryIndexer extends BinaryIndexer {
         doIndex(context, context.getRootURI(), null);
     }
 
-    static void doIndex(final Context context, URL rootURI, Predicate<ClassFile> accept) {
+    static void doIndex(final Context context, URL rootURI, @NullAllowed Predicate<ClassFile> accept) {
         LOG.log(Level.FINE, "index({0})", rootURI);
         try {
             final ClassIndexManager cim = ClassIndexManager.getDefault();
@@ -307,6 +309,7 @@ public class JavaBinaryIndexer extends BinaryIndexer {
             return content == null || content.length == 0;
         }
 
+        @CheckForNull
         @MimeRegistration(mimeType="", service=BinaryIndexerFactory.class)
         public static Factory register() {
             return NoJavacHelper.hasWorkingJavac() ? new Factory() : null;

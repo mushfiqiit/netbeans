@@ -57,11 +57,13 @@ public final class JsTestingProvider {
                 jsTestingProvider.notifyEnabled(project, enabled);
             }
 
+            @CheckForNull
             @Override
             public NodeList<Node> createNodeList(JsTestingProvider jsTestingProvider, Project project) {
                 return jsTestingProvider.createNodeList(project);
             }
 
+            @CheckForNull
             @Override
             public CustomizerPanelImplementation createCustomizerPanel(JsTestingProvider jsTestingProvider, Project project) {
                 return jsTestingProvider.createCustomizerPanel(project);

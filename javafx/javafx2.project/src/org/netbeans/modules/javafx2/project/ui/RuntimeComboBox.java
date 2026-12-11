@@ -41,6 +41,8 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.ListDataEvent;
 import javax.swing.event.ListDataListener;
 import javax.swing.event.PopupMenuListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.NbBundle;
 
 /**
@@ -298,7 +300,7 @@ public class RuntimeComboBox extends javax.swing.JPanel {
         private final List<T> predefinedList = new ArrayList<T>();
         private final List<T> userList = new ArrayList<T>();
         
-        private T selected = null;
+        @NullAllowed private T selected = null;
         private Action growAction;
 
         RuntimeListModel() {
@@ -336,6 +338,7 @@ public class RuntimeComboBox extends javax.swing.JPanel {
             }
         }
 
+        @CheckForNull
         @Override
         public Object getSelectedItem() {
             return selected;

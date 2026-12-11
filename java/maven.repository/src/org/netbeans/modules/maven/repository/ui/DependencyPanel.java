@@ -46,6 +46,7 @@ import javax.swing.border.Border;
 import javax.swing.tree.TreeSelectionModel;
 import org.apache.maven.artifact.Artifact;
 import org.apache.maven.project.MavenProject;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.embedder.tree.DependencyNode;
 import org.netbeans.modules.maven.embedder.tree.DependencyNodeVisitor;
 import org.netbeans.api.project.FileOwnerQuery;
@@ -84,7 +85,7 @@ public class DependencyPanel extends TopComponent implements MultiViewElement, L
     private static final Logger LOG = Logger.getLogger(DependencyPanel.class.getName());
 
     private Lookup.Result<DependencyNode> result;
-    private JToolBar toolbar;
+    @NullAllowed private JToolBar toolbar;
     private final ExplorerManager explorerManager;
     private final ExplorerManager treeExplorerManager;
     private final boolean includeToolbar;
@@ -466,7 +467,7 @@ public class DependencyPanel extends TopComponent implements MultiViewElement, L
     private static class NodeVisitor implements DependencyNodeVisitor {
         private List<DependencyNode> lst;
         private final List<String> scopes;
-        private DependencyNode root;
+        @NullAllowed private DependencyNode root;
 
         private NodeVisitor(List<String> scopes) {
             this.scopes = scopes;

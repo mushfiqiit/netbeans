@@ -19,6 +19,7 @@
 package org.netbeans.modules.csl.spi;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.Error;
 
 /**
@@ -39,6 +40,7 @@ public interface ErrorFilter {
      * @return A list of the filtered errors or null if the filter doesn't
      * want to participate on the filtering 
      */
+    @CheckForNull
     public List<? extends Error> filter(ParserResult parserResult);
 
     /**
@@ -52,6 +54,7 @@ public interface ErrorFilter {
          * @param featureName The feature name for which the ErrorFilter should be created.
          * @return
          */
+        @CheckForNull
         public ErrorFilter createErrorFilter(String featureName);
     
     }

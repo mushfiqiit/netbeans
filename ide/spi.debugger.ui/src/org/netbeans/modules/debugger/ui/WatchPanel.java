@@ -36,6 +36,7 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Caret;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.DialogBinding;
 import org.netbeans.editor.Utilities;
 import org.netbeans.spi.debugger.ui.EditorContextDispatcher;
@@ -52,7 +53,7 @@ import org.openide.util.RequestProcessor;
  */
 public class WatchPanel {
 
-    private JPanel panel;
+    @NullAllowed private JPanel panel;
     private JTextComponent editorPane;
     private String expression;
 

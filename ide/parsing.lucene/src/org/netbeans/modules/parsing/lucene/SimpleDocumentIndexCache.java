@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.lucene.support.DocumentIndexCache;
 import org.netbeans.modules.parsing.lucene.support.IndexDocument;
 
@@ -41,7 +42,7 @@ public class SimpleDocumentIndexCache implements DocumentIndexCache {
      */
     private boolean disableCache = Boolean.getBoolean("test." + DocumentIndexImpl.class.getName() + ".cacheDisable");   //NOI18N
 
-    private List<IndexDocument> toAdd;
+    @NullAllowed private List<IndexDocument> toAdd;
     private List<String> toRemove;
     private Reference<List<?>[]> dataRef;
 

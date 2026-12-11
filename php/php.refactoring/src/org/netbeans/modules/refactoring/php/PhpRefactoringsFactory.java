@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.refactoring.php;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.refactoring.php.findusages.PhpWhereUsedQueryPlugin;
 import org.netbeans.modules.refactoring.api.*;
 import org.netbeans.modules.refactoring.php.delete.PhpDeleteRefactoringPlugin;
@@ -32,6 +33,7 @@ import org.openide.util.Lookup;
  */
 @org.openide.util.lookup.ServiceProvider(service=org.netbeans.modules.refactoring.spi.RefactoringPluginFactory.class, position=100)
 public class PhpRefactoringsFactory implements RefactoringPluginFactory {
+    @CheckForNull
     @Override
     public RefactoringPlugin createInstance(AbstractRefactoring refactoring) {
         if (refactoring instanceof WhereUsedQuery) {
@@ -44,18 +46,21 @@ public class PhpRefactoringsFactory implements RefactoringPluginFactory {
         return null;
     }
     
+    @CheckForNull
     private RefactoringPlugin createFindUsages(WhereUsedQuery refactoring) {
         Lookup look = refactoring.getRefactoringSource();
         WhereUsedSupport handle = look.lookup(WhereUsedSupport.class);
         return (handle != null) ? new PhpWhereUsedQueryPlugin(refactoring) : null;
     }
 
+    @CheckForNull
     private RefactoringPlugin createRename(RenameRefactoring refactoring) {
         Lookup look = refactoring.getRefactoringSource();
         WhereUsedSupport handle = look.lookup(WhereUsedSupport.class);
         return (handle != null) ? new PhpRenameRefactoringPlugin(refactoring) : null;
     }
 
+    @CheckForNull
     private RefactoringPlugin createDelete(SafeDeleteRefactoring refactoring) {
         Lookup look = refactoring.getRefactoringSource();
         SafeDeleteSupport handle = look.lookup(SafeDeleteSupport.class);

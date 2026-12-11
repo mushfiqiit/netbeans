@@ -20,6 +20,7 @@ package org.netbeans.modules.j2ee.persistence.unit;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
@@ -42,11 +43,11 @@ public class Util {
     /*
      * return all properties for specific provider, except some handled specially
      */
-    public static List<String> getAllPropNames(Provider propCat) {
+    public static List<String> getAllPropNames(@NullAllowed Provider propCat) {
         return PersistenceCfgProperties.getKeys(propCat);
     }
 
-    public static List<String> getPropsNamesExceptGeneral(Provider propCat) {
+    public static List<String> getPropsNamesExceptGeneral(@NullAllowed Provider propCat) {
         List<String> propsList = getAllPropNames(propCat);
         if(propCat != null){
             propsList.remove(propCat.getJdbcDriver());
@@ -65,7 +66,7 @@ public class Util {
      * @param pu persistence unit that contains the properties
      * @return Array of property names
      */
-    public static ArrayList<String> getAvailPropNames(Persistence persistence, Provider propCat, PersistenceUnit pu) {
+    public static ArrayList<String> getAvailPropNames(Persistence persistence, @NullAllowed Provider propCat, PersistenceUnit pu) {
 
         List<String> propsList = getPropsNamesExceptGeneral(propCat);
 

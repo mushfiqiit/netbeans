@@ -20,6 +20,8 @@
 package org.netbeans.modules.xml.dtd.grammar;
 
 import java.util.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Implementation of queriable DTD content models. It is a hungry
@@ -36,6 +38,7 @@ abstract class ContentModel {
      * Caller must filter out <code>ANY</code>, <code>EMPTY</code> and
      * <code>(#PCDATA)</codE> content models.
      */
+    @CheckForNull
     public static final ContentModel parseContentModel(String model) {
 
         if (model == null || model.length() == 0) throw new IllegalArgumentException();
@@ -47,6 +50,7 @@ abstract class ContentModel {
         return parseContentModel(tokens);
     }
 
+    @CheckForNull
     private static ContentModel parseContentModel(PushbackStringTokenizer tokens) {
 
         ContentModel model = null;
@@ -143,6 +147,7 @@ abstract class ContentModel {
     /**
      * @return enumeration&lt;String&gt; or null if document is not valid.
      */
+    @CheckForNull
     public final Enumeration whatCanFollow(Enumeration en) {
         reset();
         Food food = new Food(en);
@@ -363,7 +368,7 @@ abstract class ContentModel {
         // current occurence count
         private int current = 0;
         
-        public MultiplicityGroup (ContentModel model, int min, int max) {
+        public MultiplicityGroup (@NullAllowed ContentModel model, int min, int max) {
             this.peer = model;
             this.min = min;
             this.max = max;
@@ -611,7 +616,7 @@ abstract class ContentModel {
      */
     private static class PushbackStringTokenizer extends StringTokenizer {
         
-        private String pushback = null;
+        @NullAllowed private String pushback = null;
         
         public PushbackStringTokenizer(String tokens, String delim, boolean inc) {
             super(tokens, delim, inc);

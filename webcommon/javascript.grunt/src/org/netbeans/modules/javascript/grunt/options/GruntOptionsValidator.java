@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.javascript.grunt.options;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.common.api.ValidationResult;
 import org.netbeans.modules.web.common.ui.api.ExternalExecutableValidator;
 import org.openide.util.NbBundle;
@@ -38,7 +39,7 @@ public final class GruntOptionsValidator {
     }
 
     @NbBundle.Messages("GruntOptionsValidator.grunt.name=Grunt")
-    public GruntOptionsValidator validateGrunt(String grunt) {
+    public GruntOptionsValidator validateGrunt(@NullAllowed String grunt) {
         String warning = ExternalExecutableValidator.validateCommand(grunt, Bundle.GruntOptionsValidator_grunt_name());
         if (warning != null) {
             result.addWarning(new ValidationResult.Message(GRUNT_PATH, warning));

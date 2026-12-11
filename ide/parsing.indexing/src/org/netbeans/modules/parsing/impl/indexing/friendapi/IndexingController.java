@@ -22,6 +22,7 @@ package org.netbeans.modules.parsing.impl.indexing.friendapi;
 import java.net.URL;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.impl.indexing.RepositoryUpdater;
 
 /**
@@ -36,7 +37,7 @@ public abstract class IndexingController {
 
     public abstract void enterProtectedMode();
 
-    public abstract void exitProtectedMode(Runnable followUpTask);
+    public abstract void exitProtectedMode(@NullAllowed Runnable followUpTask);
 
     public abstract boolean isInProtectedMode();
 

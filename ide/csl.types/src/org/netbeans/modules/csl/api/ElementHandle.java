@@ -80,10 +80,12 @@ public interface ElementHandle {
             this.url = url;
         }
 
+        @CheckForNull
         public FileObject getFileObject() {
             return null;
         }
         
+        @CheckForNull
         public String getMimeType() {
             return null;
         }
@@ -109,6 +111,7 @@ public interface ElementHandle {
             return url;
         }
 
+        @CheckForNull
         public String getIn() {
             return null;
         }

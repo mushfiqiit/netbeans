@@ -23,6 +23,7 @@ import java.awt.event.ActionListener;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JComboBox;
 import javax.swing.JTextField;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.j2ee.persistence.provider.Provider;
 
 /**
@@ -34,10 +35,10 @@ public class PropertyPanel extends javax.swing.JPanel implements ActionListener 
 
     private JTextField valueTextField = null;
     private JComboBox valueComboBox = null;
-    private Provider provider;
+    @NullAllowed private Provider provider;
     
     /** Creates new form PropertyPanel */
-    public PropertyPanel(PropertiesPanel.PropertiesParamHolder propParam, boolean add, String propName, String propValue) {
+    public PropertyPanel(PropertiesPanel.PropertiesParamHolder propParam, boolean add, @NullAllowed String propName, @NullAllowed String propValue) {
         initComponents();
         provider = propParam.getProvider();
         // The comb box only contains the property names that are not defined yet when adding
@@ -65,7 +66,7 @@ public class PropertyPanel extends javax.swing.JPanel implements ActionListener 
         nameComboBox.addActionListener(listener);
     }
 
-    public void addValueComponent(String propName, String propValue) {
+    public void addValueComponent(String propName, @NullAllowed String propValue) {
         valuePanel.removeAll();
         Object possibleValue = PersistenceCfgProperties.getPossiblePropertyValue(provider, propName);
         if (possibleValue == null) {

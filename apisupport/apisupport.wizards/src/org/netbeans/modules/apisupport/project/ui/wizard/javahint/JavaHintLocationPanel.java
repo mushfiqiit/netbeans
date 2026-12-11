@@ -22,6 +22,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.apisupport.project.ui.wizard.common.BasicWizardIterator;
 import org.netbeans.modules.apisupport.project.ui.wizard.common.WizardUtils;
 import org.netbeans.modules.apisupport.project.ui.wizard.javahint.NewJavaHintIterator.DataModel;
@@ -216,6 +217,7 @@ public final class JavaHintLocationPanel extends BasicWizardIterator.Panel {
         className.setText(data.getClassName());
     }
 
+    @CheckForNull
     @Override
     protected HelpCtx getHelp() {
         return null;

@@ -26,6 +26,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * Gathers documents opened by the LSP client.
@@ -70,6 +71,7 @@ public final class OpenedDocuments {
     /**
      * Notify that a document was closed.
      */
+    @CheckForNull
     public Document notifyClosed(String uri) {
         return openedDocuments.remove(uri);
     }

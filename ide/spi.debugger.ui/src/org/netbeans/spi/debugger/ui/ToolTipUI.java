@@ -25,6 +25,8 @@ import javax.swing.BorderFactory;
 import javax.swing.JEditorPane;
 import javax.swing.SwingUtilities;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.Watch;
 import org.netbeans.editor.BaseDocument;
@@ -50,7 +52,7 @@ public final class ToolTipUI {
     private final ExpandableTooltip et;
     private JEditorPane editorPane; // Editor pane the tooltip is showing on
 
-    ToolTipUI(String toolTipText, Expandable expandable, Pinnable pinnable) {
+    ToolTipUI(String toolTipText, @NullAllowed Expandable expandable, Pinnable pinnable) {
         et = new ExpandableTooltip(toolTipText, expandable != null, pinnable != null);
         if (expandable != null) {
             et.addExpansionListener(new ExpansionListener(expandable));
@@ -69,6 +71,7 @@ public final class ToolTipUI {
      * It can be used e.g. to close the tooltip when it's no longer applicable,
      * when the debugger resumes, etc.
      */
+    @CheckForNull
     public ToolTipSupport show(JEditorPane editorPane) {
         EditorUI eui = Utilities.getEditorUI(editorPane);
         if (eui != null) {

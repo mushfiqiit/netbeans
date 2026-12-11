@@ -43,6 +43,7 @@ import javax.lang.model.element.Name;
 import javax.lang.model.element.VariableElement;
 import javax.lang.model.util.ElementFilter;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.GeneratorUtilities;
 import org.netbeans.api.java.source.JavaSource;
@@ -94,6 +95,7 @@ public class FieldForUnusedParam extends AbstractHint {
         return run(compilationInfo, treePath, CaretAwareJavaSourceTaskFactory.getLastPosition(compilationInfo.getFileObject()));
     }
     
+    @CheckForNull
     List<ErrorDescription> run(final CompilationInfo info, TreePath treePath, int offset) {
         cancel.set(false);
         
@@ -224,6 +226,7 @@ public class FieldForUnusedParam extends AbstractHint {
             return existing ? NbBundle.getMessage(FieldForUnusedParam.class, "FIX_AssignToExisting", fieldName) : NbBundle.getMessage(FieldForUnusedParam.class, "FIX_CreateField", fieldName);
         }
 
+        @CheckForNull
         public ChangeInfo implement() throws Exception {
             js.runModificationTask(new Task<WorkingCopy>() {
                 public void run(WorkingCopy wc) throws Exception {

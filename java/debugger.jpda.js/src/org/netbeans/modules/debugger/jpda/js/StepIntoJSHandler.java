@@ -35,6 +35,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.ActionsManager;
 import org.netbeans.api.debugger.ActionsManagerListener;
 import org.netbeans.api.debugger.Breakpoint;
@@ -253,7 +254,7 @@ public class StepIntoJSHandler extends LazyActionsManagerListener implements Pro
             }
         }
         
-        private void setAltCSF(JPDAThread thread) {
+        private void setAltCSF(@NullAllowed JPDAThread thread) {
             try {
                 StackFrame sf;
                 if (thread != null) {

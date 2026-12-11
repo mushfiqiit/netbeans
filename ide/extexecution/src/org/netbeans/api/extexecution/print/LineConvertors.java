@@ -186,6 +186,7 @@ public final class LineConvertors {
                 }
             }
         }
+        @CheckForNull
         public List<ConvertedLine> convert(String line) {
             for (LineConvertor convertor : convertors) {
                 List<ConvertedLine> converted = convertor.convert(line);
@@ -203,11 +204,11 @@ public final class LineConvertors {
 
         private final FileOpenHandler handler;
 
-        private final FileLocator locator;
+        @NullAllowed private final FileLocator locator;
 
         private final Pattern linePattern;
 
-        private final Pattern filePattern;
+        @NullAllowed private final Pattern filePattern;
 
         private final int fileGroup;
 
@@ -218,8 +219,8 @@ public final class LineConvertors {
             this(locator, linePattern, filePattern, 1, 2);
         }
 
-        public FilePatternConvertor(FileLocator locator, Pattern linePattern,
-                Pattern filePattern, int fileGroup, int lineGroup) {
+        public FilePatternConvertor(@NullAllowed FileLocator locator, Pattern linePattern,
+                @NullAllowed Pattern filePattern, int fileGroup, int lineGroup) {
 
             FileOpenHandler candidate = Lookup.getDefault().lookup(FileOpenHandler.class);
             if (candidate != null) {
@@ -235,6 +236,7 @@ public final class LineConvertors {
             this.filePattern = filePattern;
         }
 
+        @CheckForNull
         public List<ConvertedLine> convert(final String line) {
             // Don't try to match lines that are too long - the java.util.regex library
             // throws stack exceptions (101234)
@@ -298,6 +300,7 @@ public final class LineConvertors {
             }
         }
 
+        @CheckForNull
         @Override
         public List<ConvertedLine> convert(String line) {
             Matcher matcher = pattern.matcher(line);

@@ -23,6 +23,8 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import javax.xml.namespace.QName;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.model.pom.ModelList;
 import org.netbeans.modules.maven.model.pom.POMComponent;
 import org.netbeans.modules.maven.model.pom.POMComponentFactory;
@@ -115,6 +117,7 @@ public abstract class POMComponentImpl extends AbstractDocumentComponent<POMComp
      * @param qNameTypeAttributeValue
      * @return
      */
+    @CheckForNull
     protected QName getQName(String qNameTypeAttributeValue) {
         QName ret = null;
         if (qNameTypeAttributeValue != null) {
@@ -158,7 +161,7 @@ public abstract class POMComponentImpl extends AbstractDocumentComponent<POMComp
      * @return
      */
     @Override
-    public void setChildElementText(String propertyName, String text, QName qname) {
+    public void setChildElementText(@NullAllowed String propertyName, @NullAllowed String text, QName qname) {
         List<POMExtensibilityElement> els = getChildren(POMExtensibilityElement.class);
         for (POMExtensibilityElement el : els) {
             if (el.getQName().equals(qname)) {

@@ -25,6 +25,7 @@ import java.nio.charset.Charset;
 import java.security.MessageDigest;
 import java.util.Base64;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 
 
@@ -179,6 +180,6 @@ class WebSocketHandlerClient7 extends AbstractWSHandler7<WebSocketClientImpl> {
     
     private boolean handshakeRed;
     private int version;
-    private String myGeneratedKey;
+    @NullAllowed private String myGeneratedKey;
 
 }

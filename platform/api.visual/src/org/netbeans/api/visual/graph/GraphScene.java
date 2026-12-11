@@ -18,6 +18,8 @@
  */
 package org.netbeans.api.visual.graph;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.model.ObjectScene;
 import org.netbeans.api.visual.widget.Widget;
 import org.netbeans.modules.visual.util.GeomUtil;
@@ -201,6 +203,7 @@ public abstract class GraphScene<N, E> extends ObjectScene {
      * @param edge the edge
      * @return the edge source; null, if edge does not have source attached
      */
+    @CheckForNull
     public final N getEdgeSource (E edge) {
         return edgeSourceNodes.get (edge);
     }
@@ -210,6 +213,7 @@ public abstract class GraphScene<N, E> extends ObjectScene {
      * @param edge the edge
      * @return the edge target; null, if edge does not have target attached
      */
+    @CheckForNull
     public final N getEdgeTarget (E edge) {
         return edgeTargetNodes.get (edge);
     }
@@ -221,7 +225,7 @@ public abstract class GraphScene<N, E> extends ObjectScene {
      * @param allowInputEdges if true, the input edges are included in the collection; if false, the input edges are not included
      * @return the collection of edges
      */
-    public final Collection<E> findNodeEdges (N node, boolean allowOutputEdges, boolean allowInputEdges) {
+    public final Collection<E> findNodeEdges (@NullAllowed N node, boolean allowOutputEdges, boolean allowInputEdges) {
         assert isNode (node) : "Node " + node + " does not exist in the scene";
         ArrayList<E> list = new ArrayList<E> ();
         if (allowInputEdges)

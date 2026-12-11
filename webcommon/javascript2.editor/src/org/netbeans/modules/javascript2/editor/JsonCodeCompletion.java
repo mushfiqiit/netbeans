@@ -29,6 +29,8 @@ import java.util.logging.Logger;
 import javax.swing.ImageIcon;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenHierarchy;
 import org.netbeans.api.lexer.TokenSequence;
@@ -118,6 +120,7 @@ public class JsonCodeCompletion implements CodeCompletionHandler {
                                 return anchor;
                             }
 
+                            @CheckForNull
                             @Override
                             public ElementHandle getElement() {
                                 return null;
@@ -144,6 +147,7 @@ public class JsonCodeCompletion implements CodeCompletionHandler {
                                 return formatter.getText();
                             }
 
+                            @CheckForNull
                             @Override
                             public String getRhsHtml(HtmlFormatter formatter) {
                                 return null;
@@ -154,6 +158,7 @@ public class JsonCodeCompletion implements CodeCompletionHandler {
                                 return ElementKind.PROPERTY;
                             }
 
+                            @CheckForNull
                             @Override
                             public ImageIcon getIcon() {
                                 return null;
@@ -174,6 +179,7 @@ public class JsonCodeCompletion implements CodeCompletionHandler {
                                 return 1;
                             }
 
+                            @CheckForNull
                             @Override
                             public String getCustomInsertTemplate() {
                                 return null;
@@ -194,6 +200,7 @@ public class JsonCodeCompletion implements CodeCompletionHandler {
         return CodeCompletionResult.NONE;
     }
 
+    @CheckForNull
     @Override
     public String document(
             org.netbeans.modules.csl.spi.ParserResult info,
@@ -201,11 +208,13 @@ public class JsonCodeCompletion implements CodeCompletionHandler {
         return null;
     }
 
+    @CheckForNull
     @Override
     public ElementHandle resolveLink(String link, ElementHandle originalHandle) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public String getPrefix(
             org.netbeans.modules.csl.spi.ParserResult info,
@@ -265,16 +274,18 @@ public class JsonCodeCompletion implements CodeCompletionHandler {
         return QueryType.NONE;
     }
 
+    @CheckForNull
     @Override
     public String resolveTemplateVariable(
             String variable,
             org.netbeans.modules.csl.spi.ParserResult info,
             int caretOffset,
             String name,
-            Map parameters) {
+            @NullAllowed Map parameters) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Set<String> getApplicableTemplates(Document doc, int selectionBegin, int selectionEnd) {
         return null;
@@ -284,7 +295,7 @@ public class JsonCodeCompletion implements CodeCompletionHandler {
     public ParameterInfo parameters(
             org.netbeans.modules.csl.spi.ParserResult info,
             int caretOffset,
-            CompletionProposal proposal) {
+            @NullAllowed CompletionProposal proposal) {
         return ParameterInfo.NONE;
     }
 

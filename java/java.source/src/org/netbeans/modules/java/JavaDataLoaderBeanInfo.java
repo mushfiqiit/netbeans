@@ -22,6 +22,7 @@ package org.netbeans.modules.java;
 import java.beans.*;
 import java.awt.Image;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.loaders.MultiFileLoader;
 import org.openide.util.Exceptions;
 import org.openide.util.ImageUtilities;
@@ -32,6 +33,7 @@ import org.openide.util.ImageUtilities;
 */
 public final class JavaDataLoaderBeanInfo extends SimpleBeanInfo {
 
+    @CheckForNull
     public BeanInfo[] getAdditionalBeanInfo () {
         try {
             return new BeanInfo[] { Introspector.getBeanInfo (MultiFileLoader.class) };

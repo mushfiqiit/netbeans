@@ -20,6 +20,7 @@
 package org.openide.loaders;
 
 import java.beans.*;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /** Editor for sorting mode
  * @author Jaroslav Tulach, Jesse Glick
@@ -56,6 +57,7 @@ class SortModeEditor extends PropertyEditorSupport {
     }
 
     /** @return text for the current value (File or Element mode) */
+    @CheckForNull
     @Override
     public String getAsText () {
         Object obj = getValue ();

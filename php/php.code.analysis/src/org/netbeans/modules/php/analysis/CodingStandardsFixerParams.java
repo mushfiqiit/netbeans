@@ -18,45 +18,53 @@
  */
 package org.netbeans.modules.php.analysis;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 public class CodingStandardsFixerParams {
 
-    private String version;
-    private String level;
-    private String config;
-    private String options;
+    @NullAllowed private String version;
+    @NullAllowed private String level;
+    @NullAllowed private String config;
+    @NullAllowed private String options;
 
-    public CodingStandardsFixerParams setVersion(String version) {
+    public CodingStandardsFixerParams setVersion(@NullAllowed String version) {
         this.version = version;
         return this;
     }
 
-    public CodingStandardsFixerParams setLevel(String level) {
+    public CodingStandardsFixerParams setLevel(@NullAllowed String level) {
         this.level = level;
         return this;
     }
 
-    public CodingStandardsFixerParams setConfig(String config) {
+    public CodingStandardsFixerParams setConfig(@NullAllowed String config) {
         this.config = config;
         return this;
     }
 
-    public CodingStandardsFixerParams setOptions(String options) {
+    public CodingStandardsFixerParams setOptions(@NullAllowed String options) {
         this.options = options;
         return this;
     }
 
+    @CheckForNull
     public String getVersion() {
         return version;
     }
 
+    @CheckForNull
     public String getLevel() {
         return level;
     }
 
+    @CheckForNull
     public String getConfig() {
         return config;
     }
 
+    @CheckForNull
     public String getOptions() {
         return options;
     }

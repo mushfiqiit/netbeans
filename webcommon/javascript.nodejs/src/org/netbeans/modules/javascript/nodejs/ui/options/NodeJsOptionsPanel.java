@@ -48,6 +48,7 @@ import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript.nodejs.exec.ExpressExecutable;
 import org.netbeans.modules.javascript.nodejs.exec.NpmExecutable;
 import org.netbeans.modules.javascript.nodejs.ui.NodeJsPathPanel;
@@ -112,13 +113,13 @@ public final class NodeJsOptionsPanel extends JPanel implements ChangeListener {
         changeSupport.removeChangeListener(listener);
     }
 
-    public void setError(String message) {
+    public void setError(@NullAllowed String message) {
         errorLabel.setText(" "); // NOI18N
         errorLabel.setForeground(UIManager.getColor("nb.errorForeground")); // NOI18N
         errorLabel.setText(message);
     }
 
-    public void setWarning(String message) {
+    public void setWarning(@NullAllowed String message) {
         errorLabel.setText(" "); // NOI18N
         errorLabel.setForeground(UIManager.getColor("nb.warningForeground")); // NOI18N
         errorLabel.setText(message);
@@ -128,7 +129,7 @@ public final class NodeJsOptionsPanel extends JPanel implements ChangeListener {
         return nodePanel.getNode();
     }
 
-    public void setNode(String node) {
+    public void setNode(@NullAllowed String node) {
         nodePanel.setNode(node);
     }
 
@@ -137,7 +138,7 @@ public final class NodeJsOptionsPanel extends JPanel implements ChangeListener {
         return nodePanel.getNodeSources();
     }
 
-    public void setNodeSources(String nodeSources) {
+    public void setNodeSources(@NullAllowed String nodeSources) {
         nodePanel.setNodeSources(nodeSources);
     }
 
@@ -169,7 +170,7 @@ public final class NodeJsOptionsPanel extends JPanel implements ChangeListener {
         return npmTextField.getText();
     }
 
-    public void setNpm(String npm) {
+    public void setNpm(@NullAllowed String npm) {
         npmTextField.setText(npm);
     }
 
@@ -185,7 +186,7 @@ public final class NodeJsOptionsPanel extends JPanel implements ChangeListener {
         return expressTextField.getText();
     }
 
-    public void setExpress(String express) {
+    public void setExpress(@NullAllowed String express) {
         expressTextField.setText(express);
     }
 

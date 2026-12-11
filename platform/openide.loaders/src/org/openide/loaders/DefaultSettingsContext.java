@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.util.Enumeration;
 import java.util.Hashtable;
 import javax.naming.*;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.filesystems.FileObject;
 
 /** JNDI context providing DataObject's settings. The context does not support
@@ -41,6 +42,7 @@ final class DefaultSettingsContext implements Context, NameParser {
         env = new Hashtable();
     }
     
+    @CheckForNull
     public Object addToEnvironment(String propName, Object propVal) throws NamingException {
         return null;
     }
@@ -172,6 +174,7 @@ final class DefaultSettingsContext implements Context, NameParser {
         rebind(parse(name), obj);
     }
     
+    @CheckForNull
     public Object removeFromEnvironment(String propName) throws NamingException {
         return null;
     }

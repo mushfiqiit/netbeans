@@ -25,6 +25,7 @@ import java.util.List;
 import javax.swing.text.AbstractDocument;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenHierarchy;
 import org.netbeans.api.lexer.TokenSequence;
@@ -66,6 +67,7 @@ public class TplBracesMatching implements BracesMatcher, BracesMatcherFactory {
         this.context = context;
     }
 
+    @CheckForNull
     @Override
     public int[] findOrigin() throws InterruptedException, BadLocationException {
         int searchOffset = context.getSearchOffset();
@@ -153,6 +155,7 @@ public class TplBracesMatching implements BracesMatcher, BracesMatcherFactory {
                 || t.id() == TplTopTokenId.T_PHP_DEL || t.id() == TplTopTokenId.T_COMMENT;
     }
 
+    @CheckForNull
     @Override
     public int[] findMatches() throws InterruptedException, BadLocationException {
         int[] delims = new int[]{1, 1};
@@ -276,6 +279,7 @@ public class TplBracesMatching implements BracesMatcher, BracesMatcherFactory {
      * @return {@code TplParserResult.Block} where one of sections contain the offset, {@code null} otherwise - if no
      * such block was found
      */
+    @CheckForNull
     private static TplParserResult.Block getBlockForOffset(TplParserResult parserResult, int offset, boolean backwardSearching, int[] delimLengths) {
         Block lastBlock = null;
         int previousBlockOffset = -1;

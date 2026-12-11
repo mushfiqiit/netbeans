@@ -64,7 +64,7 @@ public final class RunProjectValidator {
         "RunProjectValidator.error.startFile.invalid=Start File must be a valid file.",
         "RunProjectValidator.error.startFile.notUnderSiteRoot=Start File must be underneath Site Root directory."
     })
-    public RunProjectValidator validateStartFile(File siteRootFolder, File startFile) {
+    public RunProjectValidator validateStartFile(@NullAllowed File siteRootFolder, @NullAllowed File startFile) {
         if (siteRootFolder == null) {
             result.addWarning(new ValidationResult.Message(SITE_ROOT, Bundle.RunProjectValidator_error_siteRoot_none()));
             return this;
@@ -91,7 +91,7 @@ public final class RunProjectValidator {
         "RunProjectValidator.error.projectUrl.invalidProtocol=Project URL must start with http(s):// or file://.",
         "RunProjectValidator.error.projectUrl.invalid=Project URL is invalid."
     })
-    public RunProjectValidator validateProjectUrl(String projectUrl) {
+    public RunProjectValidator validateProjectUrl(@NullAllowed String projectUrl) {
         if (projectUrl == null || projectUrl.isEmpty()) {
             result.addWarning(new ValidationResult.Message(PROJECT_URL, Bundle.RunProjectValidator_error_projectUrl_missing()));
             return this;

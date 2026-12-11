@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.maven.customizer;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.maven.api.customizer.ModelHandle2;
 import static org.netbeans.modules.maven.customizer.Bundle.*;
 import org.netbeans.spi.project.ui.support.ProjectCustomizer;
@@ -42,6 +43,7 @@ public class CompilePanelProvider implements ProjectCustomizer.CompositeCategory
                 null);
     }
     
+    @CheckForNull
     @Override
     public JComponent createComponent(Category category, Lookup context) {
         MavenProjectPropertiesUiSupport uiSupport = context.lookup(MavenProjectPropertiesUiSupport.class);

@@ -29,6 +29,7 @@ import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.queries.SourceForBinaryQuery;
 import org.netbeans.api.project.Project;
@@ -71,12 +72,14 @@ public final class OutputUtils {
      * @deprecated use {@link #matchStackTraceLine(java.lang.String, org.openide.filesystems.FileObject)}  
      *              or {@link #matchStackTraceLine(java.lang.String, org.netbeans.api.project.Project)} instead.
      */
+    @CheckForNull
     @Deprecated
     public static OutputListener matchStackTraceLine(String line, ClassPath classPath) {
         StacktraceAttributes sa = matchStackTraceLine(line);
         return sa != null ? new ClassPathStacktraceOutputListener(classPath, sa) : null;
     }
     
+    @CheckForNull
     public static OutputListener matchStackTraceLine(String line, Project project) {
         StacktraceAttributes sa = matchStackTraceLine(line);
         if(sa != null) {
@@ -87,6 +90,7 @@ public final class OutputUtils {
         return null;
     }
     
+    @CheckForNull
     public static OutputListener matchStackTraceLine(String line, FileObject fileObject) {
         StacktraceAttributes sa = matchStackTraceLine(line);
         if(sa != null) {
@@ -97,6 +101,7 @@ public final class OutputUtils {
         return null;
     }
     
+    @CheckForNull
     static StacktraceAttributes matchStackTraceLine(String line) {
         if (!line.endsWith(")")) {
             return null; // fast path -> not a stack trace
@@ -127,8 +132,10 @@ public final class OutputUtils {
     
     private abstract static class StacktraceOutputListener implements OutputListener {
         
+        @CheckForNull
         protected abstract ClassPath getClassPath();
         
+        @CheckForNull
         protected StacktraceAttributes getStacktraceAttributes(String line) {
             return matchStackTraceLine(line);
         }
@@ -222,6 +229,7 @@ public final class OutputUtils {
             this.ref = new WeakReference<>(project);
         }
 
+        @CheckForNull
         @Override
         protected ClassPath getClassPath() {
             Project prj = ref.get();
@@ -246,6 +254,7 @@ public final class OutputUtils {
             this.ref = new WeakReference<>(file);
         }
 
+        @CheckForNull
         @Override
         protected ClassPath getClassPath() {
             FileObject fileObject = ref.get();

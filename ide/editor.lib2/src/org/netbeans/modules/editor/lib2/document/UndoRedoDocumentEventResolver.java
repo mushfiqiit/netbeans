@@ -23,6 +23,7 @@ import javax.swing.event.DocumentListener;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.PlainDocument;
 import javax.swing.undo.UndoManager;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Resolver for whether the given document event is currently being undone/redone.
@@ -31,7 +32,7 @@ import javax.swing.undo.UndoManager;
  */
 public abstract class UndoRedoDocumentEventResolver {
     
-    private static UndoRedoDocumentEventResolver resolverChain;
+    @NullAllowed private static UndoRedoDocumentEventResolver resolverChain;
     
     public static synchronized boolean isUndoRedoEvent(DocumentEvent evt) {
         UndoRedoDocumentEventResolver resolver = resolverChain;
@@ -54,7 +55,7 @@ public abstract class UndoRedoDocumentEventResolver {
         register(new SwingUndoRedoResolver());
     }
     
-    private UndoRedoDocumentEventResolver next;
+    @NullAllowed private UndoRedoDocumentEventResolver next;
     
     public UndoRedoDocumentEventResolver() {
     }

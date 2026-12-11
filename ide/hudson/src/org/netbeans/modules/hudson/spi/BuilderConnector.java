@@ -26,6 +26,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.hudson.api.HudsonFolder;
 import org.netbeans.modules.hudson.api.HudsonJob;
 import org.netbeans.modules.hudson.api.HudsonJob.Color;
@@ -211,8 +212,8 @@ public abstract class BuilderConnector {
         private String jobName;
         private String jobUrl;
         private boolean secured;
-        private HudsonJob.Color color;
-        private String displayName;
+        @NullAllowed private HudsonJob.Color color;
+        @NullAllowed private String displayName;
         private boolean buildable;
         private boolean inQueue;
         private int lastBuild;
@@ -247,6 +248,7 @@ public abstract class BuilderConnector {
             this.secured = secured;
         }
 
+        @CheckForNull
         public Color getColor() {
             return color;
         }
@@ -255,6 +257,7 @@ public abstract class BuilderConnector {
             this.color = color;
         }
 
+        @CheckForNull
         public String getDisplayName() {
             return displayName;
         }
@@ -404,10 +407,10 @@ public abstract class BuilderConnector {
     public static final class BuildData {
 
         private int number;
-        private HudsonJobBuild.Result result;
+        @NullAllowed private HudsonJobBuild.Result result;
         private boolean building;
 
-        public BuildData(int number, Result result, boolean building) {
+        public BuildData(int number, @NullAllowed Result result, boolean building) {
             this.number = number;
             this.result = result;
             this.building = building;
@@ -417,6 +420,7 @@ public abstract class BuilderConnector {
             return number;
         }
 
+        @CheckForNull
         public Result getResult() {
             return result;
         }

@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.php.dbgp.packets;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.w3c.dom.Node;
 
 /**
@@ -41,6 +42,7 @@ public abstract class DbgpResponse extends DbgpMessage {
         return getAttribute(getNode(), COMMAND);
     }
 
+    @CheckForNull
     public Error getError() {
         Node error = getChild(getNode(), ERROR);
         if (error == null) {

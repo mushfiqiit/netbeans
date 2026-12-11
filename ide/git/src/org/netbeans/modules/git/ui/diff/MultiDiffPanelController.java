@@ -70,6 +70,8 @@ import javax.swing.event.AncestorListener;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.EditorKit;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.diff.DiffController;
 import org.netbeans.api.diff.StreamSource;
 import org.netbeans.api.queries.FileEncodingQuery;
@@ -156,8 +158,8 @@ public class MultiDiffPanelController implements ActionListener, PropertyChangeL
      * panel that is used for displaying the diff if {@code JSplitPane}
      * is not used
      */
-    private PlaceholderPanel diffViewPanel;
-    private JComponent infoPanelLoadingFromRepo;
+    @NullAllowed private PlaceholderPanel diffViewPanel;
+    @NullAllowed private JComponent infoPanelLoadingFromRepo;
     static final Logger LOG = Logger.getLogger(MultiDiffPanelController.class.getName());
     private DiffFileViewComponent<DiffNode> activeComponent;
     private DiffFileTable fileListComponent;
@@ -168,7 +170,7 @@ public class MultiDiffPanelController implements ActionListener, PropertyChangeL
     private final RequestProcessor.Task refreshNodesRPTask = RP.create(refreshNodesTask);
     private final RequestProcessor.Task changeRPTask = RP.create(changeTask);
     private static final String TEXT_DIFF = "text/x-diff"; //NOI18N
-    private GitProgressSupport multiTextDiffSupport;
+    @NullAllowed private GitProgressSupport multiTextDiffSupport;
     private static final String PROP_SEARCH_CONTAINER = "diff.search.container"; //NOI18N
 
     private boolean dividerSet;
@@ -187,15 +189,15 @@ public class MultiDiffPanelController implements ActionListener, PropertyChangeL
      * @see  #nodes
      */
     private final Map<File, EditorCookie> editorCookies = new HashMap<File, EditorCookie>();
-    private JComponent diffView;
+    @NullAllowed private JComponent diffView;
 
-    private RequestProcessor.Task prepareTask;
-    private DiffPrepareTask dpt;
+    @NullAllowed private RequestProcessor.Task prepareTask;
+    @NullAllowed private DiffPrepareTask dpt;
 
     private Setup currentSetup;
 
-    private GitProgressSupport statusRefreshSupport;
-    private PreferenceChangeListener prefList;
+    @NullAllowed private GitProgressSupport statusRefreshSupport;
+    @NullAllowed private PreferenceChangeListener prefList;
 
     private final Revision revisionOriginalLeft;
     private final Revision revisionOriginalRight;
@@ -217,7 +219,7 @@ public class MultiDiffPanelController implements ActionListener, PropertyChangeL
     private int currentSetupDiffLengthChanged;
     private boolean fileComponentSetSelectedIndexContext;
     private boolean popupAllowed;
-    private DiffViewModeSwitcher diffViewModeSwitcher;
+    @NullAllowed private DiffViewModeSwitcher diffViewModeSwitcher;
 
     public MultiDiffPanelController (VCSContext context, Revision rev1, Revision rev2) {
         this(context, rev1, rev2, false);
@@ -271,7 +273,7 @@ public class MultiDiffPanelController implements ActionListener, PropertyChangeL
         prepareTask.schedule(0);
     }
 
-    private MultiDiffPanelController (VCSContext context, Revision revisionLeft, Revision revisionRight, boolean fixedRevisions) {
+    private MultiDiffPanelController (@NullAllowed VCSContext context, Revision revisionLeft, Revision revisionRight, boolean fixedRevisions) {
         this.context = context;
         this.revisionLeft = revisionOriginalLeft = revisionLeft;
         this.revisionRight = revisionOriginalRight = revisionRight;
@@ -355,7 +357,7 @@ public class MultiDiffPanelController implements ActionListener, PropertyChangeL
         return panel;
     }
 
-    PropertyChangeListener list;
+    @NullAllowed PropertyChangeListener list;
     private void attachListeners() {
         panel.tgbHeadVsWorking.addActionListener(this);
         panel.tgbHeadVsIndex.addActionListener(this);
@@ -709,7 +711,7 @@ public class MultiDiffPanelController implements ActionListener, PropertyChangeL
     @NbBundle.Messages({
         "MSG_DiffPanel.multiTextualDiff.preparing=Preparing textual diff"
     })
-    private void setDiffIndex (Setup selectedSetup, int location, boolean restartPrepareTask) {
+    private void setDiffIndex (@NullAllowed Setup selectedSetup, int location, boolean restartPrepareTask) {
         currentSetup = selectedSetup;
         currentSetupDiffLengthChanged = -1;
 
@@ -878,6 +880,7 @@ public class MultiDiffPanelController implements ActionListener, PropertyChangeL
         return diffViewModeSwitcher;
     }
 
+    @CheckForNull
     private Map.Entry<File, File[]> getSelectedActionRoots () {
         VCSContext ctx = context;
         DiffFileViewComponent<DiffNode> comp = getActiveFileComponent();
@@ -1065,6 +1068,7 @@ public class MultiDiffPanelController implements ActionListener, PropertyChangeL
         return diffMode;
     }
 
+    @CheckForNull
     private Revision getSelectedRevision (JComboBox cmbDiffTree) {
         Object selectedItem = cmbDiffTree.getSelectedItem();
         Revision selection = null;

@@ -26,6 +26,8 @@ import javax.swing.*;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
@@ -52,7 +54,7 @@ public class ConfigureFXMLPanelVisual extends JPanel implements ActionListener, 
     private SourceGroupSupport support;
 
     private boolean ignoreRootCombo;
-    private RequestProcessor.Task updatePackagesTask;
+    @NullAllowed private RequestProcessor.Task updatePackagesTask;
     private static final ComboBoxModel WAIT_MODEL = SourceGroupSupport.getWaitModel();
     private final boolean isMaven;
     
@@ -149,6 +151,7 @@ public class ConfigureFXMLPanelVisual extends JPanel implements ActionListener, 
         updateText();
     }
     
+    @CheckForNull
     public FileObject getLocationFolder() {
         final Object selectedItem  = locationComboBox.getSelectedItem();
         return (selectedItem instanceof SourceGroupProxy) ? ((SourceGroupProxy)selectedItem).getRootFolder() : null;
@@ -166,6 +169,7 @@ public class ConfigureFXMLPanelVisual extends JPanel implements ActionListener, 
         return packageComboBox.getEditor().getItem().toString();
     }
 
+    @CheckForNull
     public String getFXMLName() {
         String text = fxmlNameTextField.getText().trim();
         return text.length() == 0 ? null : text;

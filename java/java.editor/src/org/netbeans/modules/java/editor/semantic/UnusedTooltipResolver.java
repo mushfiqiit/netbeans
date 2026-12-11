@@ -24,6 +24,8 @@ import java.io.IOException;
 import javax.lang.model.element.Element;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.JavaSource;
 import org.netbeans.api.java.source.JavaSource.Phase;
@@ -40,7 +42,8 @@ import static org.netbeans.api.java.source.ui.ElementHeaders.*;
  */
 final class UnusedTooltipResolver implements HighlightAttributeValue<String> {
     
-    public String getValue(JTextComponent component, Document document, Object attributeKey, int startOffset, final int endOffset) {
+    @CheckForNull
+    public String getValue(@NullAllowed JTextComponent component, Document document, Object attributeKey, int startOffset, final int endOffset) {
         try {
             JavaSource js = JavaSource.forDocument(document);
 

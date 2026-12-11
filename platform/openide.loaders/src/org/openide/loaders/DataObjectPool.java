@@ -24,6 +24,8 @@ import java.lang.ref.*;
 import java.util.*;
 import java.util.logging.*;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.*;
 import org.openide.util.*;
 
@@ -144,6 +146,7 @@ implements ChangeListener {
     /** Calls into one loader. Setups security condition to allow DataObject ocnstructor
      * to succeed.
      */
+    @CheckForNull
     public static DataObject handleFindDataObject (DataObject.Factory factory, FileObject fo, Set<? super FileObject> rec) 
     throws java.io.IOException {
         DataObject ret;
@@ -210,10 +213,10 @@ implements ChangeListener {
     //
     // Support for running really atomic actions
     //
-    private Thread atomic;
-    private RequestProcessor privileged;
+    @NullAllowed private Thread atomic;
+    @NullAllowed private RequestProcessor privileged;
     /** the folder that is being modified */
-    private FileObject blocked;
+    @NullAllowed private FileObject blocked;
     public void runAtomicAction (final FileObject target, final FileSystem.AtomicAction action) 
     throws java.io.IOException {
         
@@ -290,7 +293,7 @@ implements ChangeListener {
     /** Ensures it is safe to enter the recognition. 
      * @param fo file object we want to recognize or null if we do not know it
      */
-    private synchronized void enterRecognition (FileObject fo) {
+    private synchronized void enterRecognition (@NullAllowed FileObject fo) {
         // wait till nobody else stops the recognition
         for (;;) {
             if (atomic == null) {
@@ -351,6 +354,7 @@ implements ChangeListener {
     * @param fo the file to check
     * @return data object with fo as primary file or null
     */
+    @CheckForNull
     public DataObject find (FileObject fo) {
         synchronized (this) {
             Item doh = map.get(fo);
@@ -927,7 +931,7 @@ implements ChangeListener {
         /** Setter for the data object. Called immediately as possible.
         * @param dobj the data object for this item
         */
-        public void setDataObject (DataObject dobj) {
+        public void setDataObject (@NullAllowed DataObject dobj) {
             synchronized (DataObjectPool.getPOOL()) {
                 this.obj = new ItemReference (dobj, this);
                 if (dobj != null && !dobj.getPrimaryFile ().isValid()) {
@@ -942,6 +946,7 @@ implements ChangeListener {
         /** Getter for the data object.
         * @return the data object or null
         */
+        @CheckForNull
         DataObject getDataObjectOrNull () {
             synchronized (DataObjectPool.getPOOL()) {
                 while (this.obj == REFERENCE_NOT_SET) {
@@ -1011,7 +1016,7 @@ implements ChangeListener {
         /** Reference to an Item */
         private Item item;
         
-        ItemReference(DataObject dobject, Item item) {
+        ItemReference(@NullAllowed DataObject dobject, Item item) {
             super(dobject, org.openide.util.Utilities.activeReferenceQueue());
             this.item = item;
         }
@@ -1032,19 +1037,19 @@ implements ChangeListener {
         private static final Logger err = Logger.getLogger("org.openide.loaders.DataObject.Validator"); // NOI18N
         
         /** set of all files that should be revalidated */
-        private Set<FileObject> files;
+        @NullAllowed private Set<FileObject> files;
         /** current thread that is in the validator */
-        private Thread current;
+        @NullAllowed private Thread current;
         /** number of threads waiting to enter the validation */
         private int waiters;
         /** Number of calls to enter by current thread minus 1 */
         private int reenterCount;
         /** set of files that has been marked recognized */
-        private Set<FileObject> recognizedFiles;
+        @NullAllowed private Set<FileObject> recognizedFiles;
         /** set with all objects that refused to be discarded */
         private Set<DataObject> refusingObjects;
         /** set of files that has been registered during revalidation */
-        private Set<FileObject> createdFiles;
+        @NullAllowed private Set<FileObject> createdFiles;
 
 	Validator() {}
 
@@ -1320,6 +1325,7 @@ implements ChangeListener {
             arr.add(item);
             return prev;
         }
+        @CheckForNull
         @Override
         public Item remove(Object obj) {
             Item prev = super.remove(obj);

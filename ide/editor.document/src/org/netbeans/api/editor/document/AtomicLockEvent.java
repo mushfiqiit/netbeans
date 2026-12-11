@@ -21,6 +21,7 @@ package org.netbeans.api.editor.document;
 
 import java.util.EventObject;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * Event for atomic lock listener notifications.
@@ -48,6 +49,7 @@ public class AtomicLockEvent extends EventObject {
      * Convenience method to return the atomic lock for the source document
      * @return the atomic lock
      */
+    @CheckForNull
     public AtomicLockDocument getAtomicLock() {
         return LineDocumentUtils.as(getDocument(), AtomicLockDocument.class);
     }

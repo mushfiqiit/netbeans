@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.api.common.classpath.ClassPathSupport;
 import org.netbeans.modules.java.api.common.project.ProjectProperties;
 import org.netbeans.modules.java.j2seproject.J2SEProject;
@@ -41,7 +42,7 @@ public final class MoveToModulePathPanel implements WizardDescriptor.Panel<Wizar
     private final J2SEProject project;
     private final EditableProperties ep;
     private final List<ChangeListener> listeners = new ArrayList<>();
-    private MoveToModulePathPanelGUI gui;
+    @NullAllowed private MoveToModulePathPanelGUI gui;
 
     public MoveToModulePathPanel(J2SEProject project, EditableProperties ep) {
         this.project = project;

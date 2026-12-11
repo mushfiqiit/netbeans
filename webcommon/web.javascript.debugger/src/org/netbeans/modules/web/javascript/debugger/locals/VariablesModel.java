@@ -34,6 +34,8 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.modules.javascript2.debug.NamesTranslator;
 import org.netbeans.modules.javascript2.debug.ui.models.ViewModelSupport;
@@ -184,7 +186,7 @@ public class VariablesModel extends ViewModelSupport implements TreeModel, Exten
         return getProperties(var.getRemoteObject(), ViewScope.DEFAULT, parentNameID);
     }
 
-    private Collection<? extends ScopedRemoteObject> getProperties(RemoteObject prop, ViewScope scope, String parentNameID) {
+    private Collection<? extends ScopedRemoteObject> getProperties(RemoteObject prop, ViewScope scope, @NullAllowed String parentNameID) {
         List<ScopedRemoteObject> res = variablesCache.get(prop);
         if (res != null) {
             return res;
@@ -321,6 +323,7 @@ public class VariablesModel extends ViewModelSupport implements TreeModel, Exten
     }
 
     // TableModel implementation ...............................................
+    @CheckForNull
     @Override
     public Object getValueAt(Object node, String columnID)
             throws UnknownTypeException {
@@ -467,11 +470,11 @@ public class VariablesModel extends ViewModelSupport implements TreeModel, Exten
                         "Scope_With=With" })
     public static class ScopedRemoteObject {
 
-        private RemoteObject var;
+        @NullAllowed private RemoteObject var;
         private ViewScope scope;
         private String objectName;
         private String objectDisplayName;
-        private String parentNameID;
+        @NullAllowed private String parentNameID;
         private long arrayElementIndex; // an array index, or -1 when not an array element.
 
         ScopedRemoteObject(RemoteObject var, Scope sc) {
@@ -502,11 +505,11 @@ public class VariablesModel extends ViewModelSupport implements TreeModel, Exten
             this.objectDisplayName = this.objectName;
         }
 
-        public ScopedRemoteObject(RemoteObject var, String name, ViewScope scope) {
+        public ScopedRemoteObject(@NullAllowed RemoteObject var, String name, ViewScope scope) {
             this(var, name, scope, null, -1);
         }
         
-        ScopedRemoteObject(RemoteObject var, String name, ViewScope scope, String parentNameID, long arrayElementIndex) {
+        ScopedRemoteObject(@NullAllowed RemoteObject var, String name, ViewScope scope, @NullAllowed String parentNameID, long arrayElementIndex) {
             this.var = var;
             this.scope = scope;
             this.objectName = name;
@@ -579,7 +582,7 @@ public class VariablesModel extends ViewModelSupport implements TreeModel, Exten
             }
         }
 
-        private boolean areSameVars(RemoteObject var1, RemoteObject var2) {
+        private boolean areSameVars(@NullAllowed RemoteObject var1, @NullAllowed RemoteObject var2) {
             if (var1 == null && var2 == null) {
                 return true;
             }

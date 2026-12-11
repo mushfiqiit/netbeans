@@ -26,6 +26,8 @@ import java.util.jar.Manifest;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.Module;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.autoupdate.services.*;
 import org.openide.modules.ModuleInfo;
 import org.openide.modules.SpecificationVersion;
@@ -37,22 +39,22 @@ import org.openide.modules.SpecificationVersion;
 public class ModuleItem extends UpdateItemImpl {
     
     private String codeName;
-    private String specificationVersion;
-    private ModuleInfo info;
-    private String author;
-    private String downloadSize;
-    private String homepage;
-    private String category;
-    private Date publishDate;
+    @NullAllowed private String specificationVersion;
+    @NullAllowed private ModuleInfo info;
+    @NullAllowed private String author;
+    @NullAllowed private String downloadSize;
+    @NullAllowed private String homepage;
+    @NullAllowed private String category;
+    @NullAllowed private Date publishDate;
     private boolean isEager;
     private boolean isAutoload;
     private boolean isPreferedUpdate;
-    private String moduleNotification = null;
+    @NullAllowed private String moduleNotification = null;
     
-    private String fragmentHost;
+    @NullAllowed private String fragmentHost;
     
-    private URL distribution;
-    private Manifest manifest;
+    @NullAllowed private URL distribution;
+    @NullAllowed private Manifest manifest;
 
     private UpdateItemDeploymentImpl deployImpl;
     private UpdateLicenseImpl licenseImpl;
@@ -61,20 +63,20 @@ public class ModuleItem extends UpdateItemImpl {
 
     public ModuleItem (
             String codeName,
-            String specificationVersion,
-            URL distribution,
-            String author,
-            String publishDateString,
-            String downloadSize,
-            String homepage,
-            String category,
-            Manifest manifest, 
+            @NullAllowed String specificationVersion,
+            @NullAllowed URL distribution,
+            @NullAllowed String author,
+            @NullAllowed String publishDateString,
+            @NullAllowed String downloadSize,
+            @NullAllowed String homepage,
+            @NullAllowed String category,
+            @NullAllowed Manifest manifest, 
             Boolean isEager,
             Boolean isAutoload,
-            Boolean needsRestart,
-            Boolean isGlobal,
+            @NullAllowed Boolean needsRestart,
+            @NullAllowed Boolean isGlobal,
             Boolean isPrefered,
-            String targetCluster,
+            @NullAllowed String targetCluster,
             UpdateLicenseImpl licenseImpl) {
         this.codeName = codeName;
         this.specificationVersion = specificationVersion;
@@ -105,18 +107,22 @@ public class ModuleItem extends UpdateItemImpl {
         return codeName;
     }
     
+    @CheckForNull
     public String getSpecificationVersion () {
         return specificationVersion;
     }
     
+    @CheckForNull
     public URL getDistribution () {
         return this.distribution;
     }
     
+    @CheckForNull
     public String getAuthor () {
         return author;
     }
     
+    @CheckForNull
     public String getHomepage () {
         return homepage;
     }
@@ -152,15 +158,18 @@ public class ModuleItem extends UpdateItemImpl {
         return info;
     }
     
+    @CheckForNull
     public String getAgreement() {
         return getUpdateLicenseImpl ().getAgreement();
     }
 
+    @CheckForNull
     @Override
     public String getCategory () {
         return category;
     }
     
+    @CheckForNull
     public String getDate () {
         return publishDate == null ? null : Utilities.formatDate(publishDate);
     }
@@ -177,18 +186,20 @@ public class ModuleItem extends UpdateItemImpl {
         return isPreferedUpdate;
     }
     
+    @CheckForNull
     public String getModuleNotification () {
         return moduleNotification;
     }
     
-    void setModuleNotification (String notification) {
+    void setModuleNotification (@NullAllowed String notification) {
         this.moduleNotification = notification;
     }
     
-    public void setFragmentHost(String fhost) {
+    public void setFragmentHost(@NullAllowed String fhost) {
         this.fragmentHost = fhost;
     }
 
+    @CheckForNull
     public String getFragmentHost() {
         return fragmentHost;
     }

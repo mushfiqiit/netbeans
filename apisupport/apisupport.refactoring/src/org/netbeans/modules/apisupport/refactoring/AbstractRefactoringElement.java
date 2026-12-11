@@ -20,7 +20,9 @@
 package org.netbeans.modules.apisupport.refactoring;
 
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.refactoring.spi.RefactoringElementImplementation;
 import org.netbeans.modules.refactoring.spi.SimpleRefactoringElementImplementation;
 import org.openide.cookies.EditorCookie;
@@ -69,8 +71,9 @@ public abstract class AbstractRefactoringElement extends SimpleRefactoringElemen
     protected int[] location() {
         return new int[] {0, 0};
     }
-    private int[] loc; // cached
+    @NullAllowed private int[] loc; // cached
 
+    @CheckForNull
     public PositionBounds getPosition() {
         try {
             DataObject dobj = DataObject.find(getParentFile());

@@ -99,11 +99,11 @@ public interface TestCase {
          */
         public static final Diff NOT_KNOWN = new Diff((String) null, (String) null);
 
-        private final Callable<String> expectedTask;
-        private final Callable<String> actualTask;
+        @NullAllowed private final Callable<String> expectedTask;
+        @NullAllowed private final Callable<String> actualTask;
 
-        private volatile String expected;
-        private volatile String actual;
+        @NullAllowed private volatile String expected;
+        @NullAllowed private volatile String actual;
 
 
         /**

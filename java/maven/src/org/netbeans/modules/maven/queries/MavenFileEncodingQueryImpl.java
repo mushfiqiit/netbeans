@@ -32,6 +32,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.apache.maven.project.MavenProject;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.maven.api.FileUtilities;
 import org.netbeans.modules.maven.NbMavenProjectImpl;
@@ -166,6 +167,7 @@ public class MavenFileEncodingQueryImpl extends  FileEncodingQueryImplementation
         return Charset.defaultCharset();
     }
     
+    @CheckForNull
     private FileObject isWithin(URI[] res, FileObject file) throws MalformedURLException {
         for (URI ur : res) {
             FileObject fo = URLMapper.findFileObject(ur.toURL());

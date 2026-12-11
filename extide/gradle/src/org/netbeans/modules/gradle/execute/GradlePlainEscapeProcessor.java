@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.gradle.execute;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.api.execute.RunConfig;
 import org.netbeans.modules.gradle.api.output.OutputDisplayer;
 import org.netbeans.modules.gradle.api.output.OutputProcessor;
@@ -53,7 +54,7 @@ public class GradlePlainEscapeProcessor implements EscapeProcessor {
 
     final Set<OutputProcessor> processors = new LinkedHashSet<>();
 
-    public GradlePlainEscapeProcessor(InputOutput io, RunConfig cfg, boolean error) {
+    public GradlePlainEscapeProcessor(InputOutput io, @NullAllowed RunConfig cfg, boolean error) {
         this.io = io;
         output = new IODisplayer();
         if (cfg != null) {

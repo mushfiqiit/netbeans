@@ -27,6 +27,7 @@ import java.awt.datatransfer.Transferable;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.debugger.jpda.js.frames.JSStackFrame;
 import javax.swing.Action;
 import org.netbeans.api.debugger.Session;
@@ -105,6 +106,7 @@ public class DebuggingJSActionsProvider implements NodeActionsProviderFilter {
         return action;
     }
 
+    @CheckForNull
     static ActionPerformer getActionPerformer(Action action) {
         // Not a nice way of retrieval of the original action performer:
         try {

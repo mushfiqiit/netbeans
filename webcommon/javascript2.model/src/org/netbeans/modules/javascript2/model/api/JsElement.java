@@ -21,6 +21,7 @@ package org.netbeans.modules.javascript2.model.api;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.ElementHandle;
 import org.netbeans.modules.csl.api.OffsetRange;
 
@@ -71,6 +72,7 @@ public interface JsElement extends ElementHandle {
             return this.id;
         }
 
+        @CheckForNull
         public static  Kind fromId(int id) {
             return LOOKUP.get(id);
         }
@@ -98,5 +100,6 @@ public interface JsElement extends ElementHandle {
 
     boolean isPlatform();
 
+    @CheckForNull
     String getSourceLabel();
 }

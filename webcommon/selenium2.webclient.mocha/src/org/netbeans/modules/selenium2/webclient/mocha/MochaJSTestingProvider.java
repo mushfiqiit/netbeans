@@ -21,6 +21,7 @@ package org.netbeans.modules.selenium2.webclient.mocha;
 import java.io.File;
 import java.net.URL;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.selenium2.webclient.api.Utilities;
 import org.netbeans.modules.selenium2.webclient.mocha.preferences.MochaJSPreferences;
@@ -76,11 +77,13 @@ public class MochaJSTestingProvider implements JsTestingProviderImplementation {
         MochaRunner.runTests(activatedFOs, false);
     }
 
+    @CheckForNull
     @Override
     public FileObject fromServer(Project project, URL serverUrl) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public URL toServer(Project project, FileObject projectFile) {
         return null;
@@ -106,6 +109,7 @@ public class MochaJSTestingProvider implements JsTestingProviderImplementation {
         // noop
     }
 
+    @CheckForNull
     @Override
     public NodeList<Node> createNodeList(Project project) {
         return null;

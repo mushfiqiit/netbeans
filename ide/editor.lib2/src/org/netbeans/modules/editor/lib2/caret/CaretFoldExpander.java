@@ -22,7 +22,9 @@ import java.awt.Point;
 import java.util.List;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Editor caret may request a possible fold(s) expansion upon dot or mark position setting.
@@ -31,8 +33,9 @@ import org.netbeans.api.annotations.common.NonNull;
  */
 public abstract class CaretFoldExpander {
     
-    private static CaretFoldExpander caretFoldExpander;
+    @NullAllowed private static CaretFoldExpander caretFoldExpander;
     
+    @CheckForNull
     public static CaretFoldExpander get() {
         return caretFoldExpander;
     }

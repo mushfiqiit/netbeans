@@ -24,6 +24,8 @@ import java.util.List;
 import java.util.Stack;
 import java.util.logging.Logger;
 import javax.swing.text.BadLocationException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocument;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.lexer.LanguagePath;
@@ -57,13 +59,14 @@ public class XMLLexerFormatter {
     private static final int SPACE_DEFAULT_LEN = SPACE_DEFAULT.length();
     private static final int XML_SPACE_ATTRIBUTE_LEN = XML_SPACE_ATTRIBUTE.length();
 
-    private final LanguagePath languagePath;
+    @NullAllowed private final LanguagePath languagePath;
     private int spacesPerTab = 4;
 
-    public XMLLexerFormatter(LanguagePath languagePath) {
+    public XMLLexerFormatter(@NullAllowed LanguagePath languagePath) {
         this.languagePath = languagePath;
     }
 
+    @CheckForNull
     protected LanguagePath supportedLanguagePath() {
         return languagePath;
     }

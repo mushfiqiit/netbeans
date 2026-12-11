@@ -23,6 +23,7 @@ import java.nio.charset.CharsetDecoder;
 import java.nio.charset.CodingErrorAction;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.search.provider.SearchListener;
 import org.netbeans.modules.search.MatchingObject.Def;
 import org.netbeans.modules.search.ResultView;
@@ -46,6 +47,7 @@ public abstract class AbstractMatcher  {
     public AbstractMatcher() {
     }
     
+    @CheckForNull
     public final Def check(FileObject file, SearchListener listener) {
         long start = System.currentTimeMillis();
         Def def = checkMeasuredInternal(file, listener);
@@ -61,6 +63,7 @@ public abstract class AbstractMatcher  {
         return def;
     }
 
+    @CheckForNull
     protected abstract Def checkMeasuredInternal(FileObject file,
             SearchListener listener);
 

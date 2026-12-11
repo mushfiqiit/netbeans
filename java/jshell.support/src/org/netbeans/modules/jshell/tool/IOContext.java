@@ -19,6 +19,7 @@
 package org.netbeans.modules.jshell.tool;
 
 import java.io.IOException;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * Interface for defining user interaction with the shell.
@@ -29,6 +30,7 @@ abstract class IOContext implements AutoCloseable {
     @Override
     public abstract void close() throws IOException;
 
+    @CheckForNull
     public abstract String readLine(String prompt, String prefix) throws IOException, InputInterruptedException;
 
     public abstract boolean interactiveOutput();

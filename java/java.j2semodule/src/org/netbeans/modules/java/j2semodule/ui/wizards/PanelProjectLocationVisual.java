@@ -26,6 +26,7 @@ import javax.swing.JFileChooser;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.spi.project.ui.support.ProjectChooser;
@@ -316,6 +317,7 @@ public class PanelProjectLocationVisual extends SettingsPanel implements Documen
         return chooser;
     }
     
+    @CheckForNull
     private String validFreeProjectName (final File parentFolder, final String formater, final int index) {
         String name = MessageFormat.format (formater, index);                
         File file = new File (parentFolder, name);
@@ -373,6 +375,7 @@ public class PanelProjectLocationVisual extends SettingsPanel implements Documen
         panel.fireChangeEvent(); // Notify that the panel changed        
     }
 
+    @CheckForNull
     static File getCanonicalFile(File file) {
         try {
             return file.getCanonicalFile();

@@ -60,6 +60,8 @@ import com.sun.source.tree.WhileLoopTree;
 import com.sun.source.util.TreePath;
 import com.sun.source.util.TreePathScanner;
 import com.sun.source.util.TreeScanner;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import org.netbeans.api.java.source.support.ErrorAwareTreeScanner;
 import java.io.IOException;
@@ -200,7 +202,7 @@ public class JavaFixUtilities {
         Supplier<String> lazyNamer;
         if (displayName == null) {
             lazyNamer = new Supplier<String>() {
-                private String dn = null;
+                @NullAllowed private String dn = null;
                 @Override public String get() {
                     if(dn == null) {
                         dn = defaultFixDisplayName(parameters, parametersMulti, to);
@@ -252,6 +254,7 @@ public class JavaFixUtilities {
      * 
      * @since 1.48
      */
+    @CheckForNull
     public static Fix safelyRemoveFromParent(HintContext ctx, String displayName, TreePath what) {
         return RemoveFromParent.canSafelyRemove(ctx.getInfo(), what) ? new RemoveFromParent(displayName, ctx.getInfo(), what, true).toEditorFix() : null;
     }
@@ -354,7 +357,8 @@ public class JavaFixUtilities {
 
     private static final java.util.regex.Pattern SPEC_VERSION = java.util.regex.Pattern.compile("[0-9]+(\\.[0-9]+)+");
 
-    static SpecificationVersion computeSpecVersion(CompilationInfo info, Element el) {
+    @CheckForNull
+    static SpecificationVersion computeSpecVersion(CompilationInfo info, @NullAllowed Element el) {
         if (!Utilities.isJavadocSupported(info)) return null;
 
         DocCommentTree javaDoc = info.getDocTrees().getDocCommentTree(el);
@@ -385,6 +389,7 @@ public class JavaFixUtilities {
         return SourceUtils.getFile(e, copy.getClasspathInfo());
     }
 
+    @CheckForNull
     private static FileObject findRootForFile(final FileObject file, final ClasspathInfo cpInfo) {
         ClassPath cp = ClassPathSupport.createProxyClassPath(
             new ClassPath[] {
@@ -711,6 +716,7 @@ public class JavaFixUtilities {
             this.originalTrees = originalTrees;
         }
 
+        @CheckForNull
         @Override
         public Number visitIdentifier(IdentifierTree node, Void p) {
             String name = node.getName().toString();
@@ -743,6 +749,7 @@ public class JavaFixUtilities {
             return super.visitIdentifier(node, p);
         }
 
+        @CheckForNull
         private Element findEnclosingClass() {
             TreePath findClass = getCurrentPath();
             while (findClass != null && !TreeUtilities.CLASS_TREE_KINDS.contains(findClass.getLeaf().getKind())) {
@@ -768,6 +775,7 @@ public class JavaFixUtilities {
         
         private static final EnumSet<Kind>  COMPLEX_OPS = EnumSet.of(Kind.CONDITIONAL_AND, Kind.CONDITIONAL_OR);
         
+        @CheckForNull
         private Tree handleIdentifier(String name, Tree node) {
             TreePath tp = parameters.get(name);
 
@@ -828,6 +836,7 @@ public class JavaFixUtilities {
             return null;
         }
 
+        @CheckForNull
         @Override
         public Number visitMemberSelect(MemberSelectTree node, Void p) {
             Element e = info.getTrees().getElement(getCurrentPath());
@@ -975,6 +984,7 @@ public class JavaFixUtilities {
             }
         }
 
+        @CheckForNull
         @Override
         public Number visitExpressionStatement(ExpressionStatementTree node, Void p) {
             CharSequence name = Utilities.getWildcardTreeName(node);
@@ -999,6 +1009,7 @@ public class JavaFixUtilities {
             return super.visitLiteral(node, p);
         }
 
+        @CheckForNull
         @Override
         public Number visitBinary(BinaryTree node, Void p) {
             Number left  = scan(node.getLeftOperand(), p);
@@ -1242,6 +1253,7 @@ public class JavaFixUtilities {
             return super.visitTry(node, p);
         }
 
+        @CheckForNull
         @Override
         public Number visitModifiers(ModifiersTree node, Void p) {
             List<AnnotationTree> annotations = new ArrayList<>(node.getAnnotations());
@@ -1376,6 +1388,7 @@ public class JavaFixUtilities {
             return result;
         }
         
+        @CheckForNull
         @SuppressWarnings("unchecked")
         private <T extends Tree> T resolveOptionalValue(T in) {
             if (in != null && Utilities.isMultistatementWildcardTree(in)) {
@@ -1387,6 +1400,7 @@ public class JavaFixUtilities {
             return in;
         }
 
+        @CheckForNull
         private ExpressionTree negate(ExpressionTree original, Tree parent, boolean nullOnPlainNeg) {
             ExpressionTree newTree;
             switch (original.getKind()) {
@@ -1991,6 +2005,7 @@ public class JavaFixUtilities {
             return toMove;
         }
 
+        @CheckForNull
         @Override
         public PositionBounds getPosition() {
             return null;

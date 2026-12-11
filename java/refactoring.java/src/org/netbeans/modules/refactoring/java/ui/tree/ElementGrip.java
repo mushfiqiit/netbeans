@@ -26,6 +26,8 @@ import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.TypeElement;
 import javax.swing.Icon;
 import org.netbeans.api.actions.Openable;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.java.source.TreePathHandle;
@@ -40,10 +42,10 @@ import org.openide.filesystems.FileObject;
 public final class ElementGrip implements Openable {
     private TreePathHandle delegateElementHandle;
     /** used to speed up resolving, TreePathHandle runs lexer; see issue 171652 */
-    private ElementHandle handle;
+    @NullAllowed private ElementHandle handle;
     private String toString;
     private FileObject fileObject;
-    private Icon icon;
+    @NullAllowed private Icon icon;
     
     /**
      * Creates a new instance of ElementGrip
@@ -81,6 +83,7 @@ public final class ElementGrip implements Openable {
         this.fileObject = info.getFileObject();
     }
     
+    @CheckForNull
     public Icon getIcon() {
         return icon;
     }
@@ -90,6 +93,7 @@ public final class ElementGrip implements Openable {
         return toString;
     }
 
+    @CheckForNull
     public ElementGrip getParent() {
         return ElementGripFactory.getDefault().getParent(this);
     }
@@ -98,6 +102,7 @@ public final class ElementGrip implements Openable {
         return delegateElementHandle.resolve(info);
     } 
 
+    @CheckForNull
     public Element resolveElement(CompilationInfo info) {
         return handle == null ? null : handle.resolve(info);
     } 

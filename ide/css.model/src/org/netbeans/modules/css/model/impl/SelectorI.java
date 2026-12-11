@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.css.model.impl;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.lib.api.Node;
 import org.netbeans.modules.css.model.api.Model;
 import org.netbeans.modules.css.model.api.Selector;
@@ -32,7 +33,7 @@ public class SelectorI extends PlainElementI implements Selector {
         super(model);
     }
 
-    public SelectorI(Model model, CharSequence text) {
+    public SelectorI(Model model, @NullAllowed CharSequence text) {
         super(model, text);
     }
 

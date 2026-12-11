@@ -24,6 +24,7 @@ import java.beans.PropertyChangeSupport;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.UiUtils;
 import org.netbeans.modules.php.phing.options.PhingOptions;
 import org.netbeans.modules.php.phing.options.PhingOptionsValidator;
@@ -49,7 +50,7 @@ public class PhingOptionsPanelController extends OptionsPanelController implemen
     private final PropertyChangeSupport propertyChangeSupport = new PropertyChangeSupport(this);
 
     // @GuardedBy("EDT")
-    private PhingOptionsPanel phingOptionsPanel;
+    @NullAllowed private PhingOptionsPanel phingOptionsPanel;
     private volatile boolean changed = false;
     private boolean firstOpening = true;
 

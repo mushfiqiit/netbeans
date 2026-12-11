@@ -21,6 +21,7 @@ package org.netbeans.modules.javascript.v8debug;
 
 import java.util.HashMap;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.lib.v8debug.V8Response;
 import org.netbeans.lib.v8debug.vars.ReferencedValue;
 import org.netbeans.lib.v8debug.vars.V8Value;
@@ -45,6 +46,7 @@ public final class ReferencedValues {
         }
     }
     
+    @CheckForNull
     public V8Value getReferencedValue(long reference) {
         return valuesByReferences.get(reference);
     }

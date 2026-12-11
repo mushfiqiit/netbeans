@@ -24,6 +24,7 @@ import java.net.InetAddress;
 import java.security.PrivilegedAction;
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 
 /**
@@ -47,6 +48,7 @@ class IpAddressUtilsFilter {
     }
     private IpAddressUtilsFilter() {}
     
+    @CheckForNull
     protected static InetAddress pickInetAddress(Iterable<InetAddress> sortedList, IpAddressUtils.IpTypePreference ipTypePref) {
         IpAddressUtils.IpTypePreference pref = getIpTypePreferenceResolved(ipTypePref);
         for (InetAddress ipAddress : sortedList) {

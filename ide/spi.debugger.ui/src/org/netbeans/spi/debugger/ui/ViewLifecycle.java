@@ -20,6 +20,8 @@ package org.netbeans.spi.debugger.ui;
 
 import java.util.LinkedList;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.modules.debugger.ui.views.ViewModelListener;
 import org.netbeans.spi.viewmodel.Models;
@@ -46,6 +48,7 @@ public final class ViewLifecycle {
      * view.
      * @return The current compound model
      */
+    @CheckForNull
     public Models.CompoundModel getModel() {
         return cmul.getCurrentModel();
     }
@@ -88,14 +91,14 @@ public final class ViewLifecycle {
          * compound model. Can be <code>null</code>, when no active debugger engine
          * was found.
          */
-        public void modelUpdated(Models.CompoundModel compoundModel, DebuggerEngine de);
+        public void modelUpdated(@NullAllowed Models.CompoundModel compoundModel, @NullAllowed DebuggerEngine de);
         
     }
     
     static class CompoundModelUpdateListener implements ModelUpdateListener {
         
         private final List<ModelUpdateListener> muls = new LinkedList<ModelUpdateListener>();
-        private CompoundModel currentCompoundModel;
+        @NullAllowed private CompoundModel currentCompoundModel;
 
         public void addModelUpdateListener(ModelUpdateListener mul) {
             synchronized(muls) {
@@ -109,12 +112,13 @@ public final class ViewLifecycle {
             }
         }
         
+        @CheckForNull
         public CompoundModel getCurrentModel() {
             return currentCompoundModel;
         }
 
         @Override
-        public void modelUpdated(CompoundModel compoundModel, DebuggerEngine de) {
+        public void modelUpdated(@NullAllowed CompoundModel compoundModel, @NullAllowed DebuggerEngine de) {
             List<ModelUpdateListener> muls2;
             synchronized(muls) {
                 currentCompoundModel = compoundModel;

@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.parsing.spi;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.parsing.api.Task;
 
 
@@ -47,6 +48,7 @@ public abstract class SchedulerTask extends Task {
      * 
      * @return              {@link Scheduler} for this SchedulerTask.
      */
+    @CheckForNull
     public abstract Class<? extends Scheduler> getSchedulerClass ();
     
     /**

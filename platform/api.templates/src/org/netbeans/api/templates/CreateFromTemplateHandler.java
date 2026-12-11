@@ -25,6 +25,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileUtil;
 
@@ -171,7 +172,7 @@ public abstract class CreateFromTemplateHandler {
      * @param to the target file
      * @throws IOException if an I/O error occurs.
      */
-    public static void copyAttributesFromTemplate(CreateFromTemplateHandler h, FileObject from, FileObject to) throws IOException {
+    public static void copyAttributesFromTemplate(@NullAllowed CreateFromTemplateHandler h, FileObject from, FileObject to) throws IOException {
         // copy attributes; some attributes are filtered by FileSystems API already
         FileUtil.copyAttributes (from, to, (n, v) -> {
             if ("javax.script.ScriptEngine".equals(n) // NOI18N 

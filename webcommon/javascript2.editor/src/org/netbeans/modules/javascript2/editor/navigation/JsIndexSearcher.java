@@ -23,6 +23,8 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectInformation;
 import org.netbeans.api.project.ProjectUtils;
@@ -49,7 +51,7 @@ public class JsIndexSearcher implements IndexSearcher{
 
 
     @Override
-    public Set<? extends Descriptor> getTypes(Project project, String textForQuery, Kind searchType, Helper helper) {
+    public Set<? extends Descriptor> getTypes(@NullAllowed Project project, String textForQuery, Kind searchType, Helper helper) {
         Set<JsDescriptor> result = new HashSet<>();
         final Index index = getIndex(project);
 
@@ -69,7 +71,7 @@ public class JsIndexSearcher implements IndexSearcher{
     }
 
     @Override
-    public Set<? extends Descriptor> getSymbols(Project project, String textForQuery, Kind searchType, Helper helper) {
+    public Set<? extends Descriptor> getSymbols(@NullAllowed Project project, String textForQuery, Kind searchType, Helper helper) {
         Set<JsDescriptor> result = new HashSet<>();
         final Index index = getIndex(project);
 
@@ -84,7 +86,7 @@ public class JsIndexSearcher implements IndexSearcher{
         return result;
     }
 
-    private Index getIndex(Project project) {
+    private Index getIndex(@NullAllowed Project project) {
         Set<String> sourceIds = new HashSet<>();
         Set<String> libraryIds = new HashSet<>();
         Collection<? extends PathRecognizer> lookupAll = Lookup.getDefault().lookupAll(PathRecognizer.class);
@@ -110,8 +112,8 @@ public class JsIndexSearcher implements IndexSearcher{
 
         private final Helper helper;
         private final IndexedElement element;
-        private String projectName;
-        private Icon projectIcon;
+        @NullAllowed private String projectName;
+        @NullAllowed private Icon projectIcon;
 
         public JsDescriptor(Helper helper, IndexedElement element) {
             this.helper = helper;
@@ -129,6 +131,7 @@ public class JsIndexSearcher implements IndexSearcher{
             return element.getName();
         }
 
+        @CheckForNull
         @Override
         public String getOuterName() {
             return null;
@@ -139,6 +142,7 @@ public class JsIndexSearcher implements IndexSearcher{
             return element.getName();
         }
 
+        @CheckForNull
         @Override
         public String getContextName() {
             StringBuilder sb = new StringBuilder();
@@ -153,11 +157,13 @@ public class JsIndexSearcher implements IndexSearcher{
             return null;
         }
 
+        @CheckForNull
         @Override
         public Icon getIcon() {
             return helper.getIcon(element);
         }
 
+        @CheckForNull
         @Override
         public String getProjectName() {
             if (projectName == null) {
@@ -166,6 +172,7 @@ public class JsIndexSearcher implements IndexSearcher{
             return projectName;
         }
 
+        @CheckForNull
         @Override
         public Icon getProjectIcon() {
             if (projectName == null) {

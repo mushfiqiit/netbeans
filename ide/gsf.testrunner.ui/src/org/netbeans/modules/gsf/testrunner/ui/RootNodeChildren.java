@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.gsf.testrunner.ui;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gsf.testrunner.ui.api.TestsuiteNode;
 import java.awt.EventQueue;
 import java.util.ArrayList;
@@ -47,9 +49,9 @@ final class RootNodeChildren extends ChildFactory<TestsuiteNode> {
     /** */
     private volatile int failedSuites;
     /** */
-    private String runningSuiteName;
+    @NullAllowed private String runningSuiteName;
     /** */
-    private TestsuiteNode runningSuiteNode;
+    @NullAllowed private TestsuiteNode runningSuiteNode;
 
     private final TestSession session;
 
@@ -115,7 +117,7 @@ final class RootNodeChildren extends ChildFactory<TestsuiteNode> {
      *                    or {@code ANONYMOUS_SUITE} for anonymous suites
      * @see  ResultDisplayHandler#ANONYMOUS_SUITE
      */
-    void displaySuiteRunning(final String suiteName) {
+    void displaySuiteRunning(@NullAllowed final String suiteName) {
         
         /*
          * Called from the EventDispatch thread.
@@ -156,6 +158,7 @@ final class RootNodeChildren extends ChildFactory<TestsuiteNode> {
 
     /**
      */
+    @CheckForNull
     public TestsuiteNode displayReport(final Report report) {
         assert EventQueue.isDispatchThread();
         
@@ -274,7 +277,7 @@ final class RootNodeChildren extends ChildFactory<TestsuiteNode> {
         return node;
     }
     
-    private void maybeInitializeNewSuiteNode(TestSuite suite) {
+    private void maybeInitializeNewSuiteNode(@NullAllowed TestSuite suite) {
         if (isNewRunningSuite()) {
 //            runningSuiteNode = session.getNodeFactory().createTestSuiteNode(runningSuiteName, filterMask != 0);
             runningSuiteNode = Manager.getInstance().getNodeFactory().createTestSuiteNode(runningSuiteName, filterMask != 0);

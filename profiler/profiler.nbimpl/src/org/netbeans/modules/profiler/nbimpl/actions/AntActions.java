@@ -22,6 +22,7 @@ import java.lang.ref.Reference;
 import java.lang.ref.WeakReference;
 import javax.swing.Action;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.profiler.api.icons.Icons;
 import org.netbeans.modules.profiler.api.icons.ProfilerIcons;
 import org.netbeans.spi.project.ActionProvider;
@@ -67,7 +68,7 @@ public class AntActions {
         mainProjectA = new WeakReference(delegate);
         return delegate;
     }
-    private static Reference<Action> mainProjectA;
+    @NullAllowed private static Reference<Action> mainProjectA;
     
     @Messages({
         "LBL_ProfileProject=Profile"

@@ -68,6 +68,7 @@ class StackLineAnalyser {
         return matcher.find();
     }
 
+    @CheckForNull
     static Link analyse(String line) {
         Matcher matcher = LINE_PATTERN.matcher(line);
         if (matcher.find()) {

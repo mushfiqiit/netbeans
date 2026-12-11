@@ -29,6 +29,8 @@ import java.util.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.openide.loaders.DataNodeUtils;
 import org.openide.awt.*;
 import org.openide.explorer.view.MenuView;
@@ -46,8 +48,8 @@ import org.openide.windows.*;
 */
 public class NewTemplateAction extends NodeAction {
 
-    private static DataObject selectedTemplate;
-    private static DataFolder targetFolder;
+    @NullAllowed private static DataObject selectedTemplate;
+    @NullAllowed private static DataFolder targetFolder;
 
     /** Maximum count of recent templates. */
     private static int MAX_RECENT_ITEMS = 5;
@@ -56,7 +58,7 @@ public class NewTemplateAction extends NodeAction {
      * @param the node that is currently activated
      * @return the wizard or null if the wizard should not be enabled
     */
-    static TemplateWizard getWizard (Node n) {
+    static TemplateWizard getWizard (@NullAllowed Node n) {
         if (n == null) {
             Node[] arr = WindowManager.getDefault ().getRegistry ().getActivatedNodes ();
             if (arr.length == 1) {
@@ -191,7 +193,7 @@ public class NewTemplateAction extends NodeAction {
         return getPopupPresenter (null, this);
     }
     
-    private JMenuItem getPopupPresenter (final Lookup actionContext, Action action) {
+    private JMenuItem getPopupPresenter (@NullAllowed final Lookup actionContext, Action action) {
         Node[] nodes = new Node[0];
         if (actionContext != null) {
             nodes = getNodesFromLookup (actionContext);
@@ -219,10 +221,10 @@ public class NewTemplateAction extends NodeAction {
 
     private class MenuWithRecent extends JMenuPlus {
         private boolean initialized = false;
-        private Node node;
+        @NullAllowed private Node node;
         private boolean canWrite;
         
-        public MenuWithRecent(Node n, boolean writable) {
+        public MenuWithRecent(@NullAllowed Node n, boolean writable) {
             super(); //NewTemplateAction.this.getName());
             Actions.setMenuText(this, NewTemplateAction.this.getName(), false);
             node = n;
@@ -265,8 +267,8 @@ public class NewTemplateAction extends NodeAction {
         }
         
         private class Item extends JMenuItem implements HelpCtx.Provider, ActionListener {
-            DataObject template; // Null means no template -> show the chooser
-            public Item(DataObject template) {
+            @NullAllowed DataObject template; // Null means no template -> show the chooser
+            public Item(@NullAllowed DataObject template) {
                 super();
                 this.template = template;
                 
@@ -302,10 +304,10 @@ public class NewTemplateAction extends NodeAction {
     }
     
     /** Cached content of Templates/Privileged */
-    private DataFolder privilegedListFolder;
+    @NullAllowed private DataFolder privilegedListFolder;
     
     /** Cached content of Templates/Recent */
-    private DataFolder recentListFolder;
+    @NullAllowed private DataFolder recentListFolder;
     
     private boolean recentChanged = true;
     private List<DataObject> recentList = new ArrayList<DataObject> (0);
@@ -332,7 +334,7 @@ public class NewTemplateAction extends NodeAction {
         }
     }
 
-    private void doShowWizard(DataObject template, Node node) {
+    private void doShowWizard(@NullAllowed DataObject template, @NullAllowed Node node) {
         targetFolder = null;
         TemplateWizard wizard = getWizard (node);
 
@@ -355,6 +357,7 @@ public class NewTemplateAction extends NodeAction {
         }
     }
     
+    @CheckForNull
     private DataFolder getRecentFolder () {
         if (recentListFolder == null) {
             FileObject fo = FileUtil.getConfigFile("Templates/Recent"); // NOI18N
@@ -465,7 +468,7 @@ public class NewTemplateAction extends NodeAction {
         return ch.getRootFolder ().new FolderNode (ch);
     }
     
-    private static Node getTemplateRoot (Node n) {
+    private static Node getTemplateRoot (@NullAllowed Node n) {
         RootChildren ch = new RootChildren (n);
         // create the root
         Node help = ch.getRootFolder ().new FolderNode (ch);
@@ -501,8 +504,8 @@ public class NewTemplateAction extends NodeAction {
     /** Actions listener which instantiates the template */
     private static class TemplateActionListener implements NodeAcceptor, DataFilter {
         static final long serialVersionUID =1214995994333505784L;
-        Lookup actionContext;
-        TemplateActionListener(Lookup context) {
+        @NullAllowed Lookup actionContext;
+        TemplateActionListener(@NullAllowed Lookup context) {
             actionContext = context;
         }
         public boolean acceptNodes (Node[] nodes) {
@@ -561,13 +564,13 @@ public class NewTemplateAction extends NodeAction {
         /** node to display templates for or null if current selection
          * should be followed
          */
-        private WeakReference<Node> current;
+        @NullAllowed private WeakReference<Node> current;
         /** weak listener */
         private NodeListener listener = org.openide.nodes.NodeOp.weakNodeListener (this, null);
         
         /** Instance not connected to any node.
          */
-        public RootChildren (Node n) {
+        public RootChildren (@NullAllowed Node n) {
             TopComponent.Registry reg = WindowManager.getDefault ().getRegistry ();
             reg.addPropertyChangeListener (org.openide.util.WeakListeners.propertyChange (this, reg));
             
@@ -944,7 +947,7 @@ public class NewTemplateAction extends NodeAction {
             return delegate.getPopupPresenter (actionContext, this);
         }
 
-        public void resultChanged (org.openide.util.LookupEvent ev) {
+        public void resultChanged (@NullAllowed org.openide.util.LookupEvent ev) {
             getPopupPresenter ();
 //            getMenuPresenter ();
 //            getToolbarPresenter ();

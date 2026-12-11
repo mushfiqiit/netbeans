@@ -23,6 +23,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.fold.FoldType;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenHierarchy;
@@ -130,6 +131,7 @@ public class JadeStructureScanner implements StructureScanner {
         return ranges;
     }
     
+    @CheckForNull
     @Override
     public Configuration getConfiguration() {
         return null;

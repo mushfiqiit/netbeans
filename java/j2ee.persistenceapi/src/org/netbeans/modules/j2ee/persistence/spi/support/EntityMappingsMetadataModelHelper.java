@@ -44,9 +44,9 @@ public class EntityMappingsMetadataModelHelper {
     private final ClassPath moduleSourcePath;
     private final Object modelLock;
 
-    private File persistenceXml;
+    @NullAllowed private File persistenceXml;
 
-    private MetadataModel<EntityMappingsMetadata> model;
+    @NullAllowed private MetadataModel<EntityMappingsMetadata> model;
 
     public static EntityMappingsMetadataModelHelper create(ClassPath bootPath, ClassPath compilePath, ClassPath sourcePath) {
         return new EntityMappingsMetadataModelHelper(bootPath, ClassPath.EMPTY, compilePath, ClassPath.EMPTY, ClassPath.EMPTY, sourcePath, ClassPath.EMPTY);
@@ -63,7 +63,7 @@ public class EntityMappingsMetadataModelHelper {
         modelLock = new Object();
     }
 
-    public synchronized void changePersistenceXml(File newPersistenceXml) {
+    public synchronized void changePersistenceXml(@NullAllowed File newPersistenceXml) {
         persistenceXml = newPersistenceXml;
     }
 

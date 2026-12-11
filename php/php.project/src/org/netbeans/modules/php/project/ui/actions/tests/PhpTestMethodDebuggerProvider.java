@@ -19,6 +19,7 @@
 package org.netbeans.modules.php.project.ui.actions.tests;
 
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.gsf.testrunner.ui.api.TestMethodDebuggerProvider;
 import org.netbeans.modules.php.project.ui.actions.support.TestSingleMethodSupport;
 import org.netbeans.spi.project.SingleMethod;
@@ -47,6 +48,7 @@ public class PhpTestMethodDebuggerProvider extends TestMethodDebuggerProvider {
         return TestSingleMethodSupport.canHandle(activatedNode);
     }
 
+    @CheckForNull
     @Override
     public SingleMethod getTestMethod(Document doc, int caret) {
         return TestSingleMethodSupport.getTestMethod(doc, caret);

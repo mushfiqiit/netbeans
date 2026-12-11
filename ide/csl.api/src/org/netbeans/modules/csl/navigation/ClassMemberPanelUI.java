@@ -36,6 +36,7 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.KeyStroke;
 import javax.swing.event.ChangeEvent;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.BaseDocument;
 import org.netbeans.modules.csl.core.Language;
 import org.netbeans.modules.csl.core.LanguageRegistry;
@@ -86,9 +87,9 @@ public class ClassMemberPanelUI extends javax.swing.JPanel
     private Action[] actions = new Action[0]; // General actions for the panel
     
     private class UpdateFilterState implements Runnable {
-        private final Language language;
+        @NullAllowed private final Language language;
         
-        public UpdateFilterState(Language language) {
+        public UpdateFilterState(@NullAllowed Language language) {
             this.language = language;
         }
         
@@ -135,7 +136,7 @@ public class ClassMemberPanelUI extends javax.swing.JPanel
     };
     
     /** Creates new form ClassMemberPanelUi */
-    public ClassMemberPanelUI(final Language language) {
+    public ClassMemberPanelUI(@NullAllowed final Language language) {
         
         initComponents();
         
@@ -248,7 +249,7 @@ public class ClassMemberPanelUI extends javax.swing.JPanel
         }
     }
     
-    private void doSelectNodes(final ParserResult info, final BaseDocument bd, final int offset) {
+    private void doSelectNodes(@NullAllowed final ParserResult info, @NullAllowed final BaseDocument bd, final int offset) {
         SwingUtilities.invokeLater(new Runnable() {
             public void run() {
                 doSelectNodes0(info, bd, offset);
@@ -256,7 +257,7 @@ public class ClassMemberPanelUI extends javax.swing.JPanel
         });
     }
     
-    private void doSelectNodes0(ParserResult info, BaseDocument bd, int offset) {
+    private void doSelectNodes0(@NullAllowed ParserResult info, @NullAllowed BaseDocument bd, int offset) {
         ElementNode node;
         final ElementNode rootNode = getRootNode();
         if (info != null && rootNode != null) {
@@ -277,7 +278,7 @@ public class ClassMemberPanelUI extends javax.swing.JPanel
     }
 
     public void refresh( final StructureItem description, final FileObject fileObject, 
-            final BaseDocument bd) {
+            @NullAllowed final BaseDocument bd) {
         final ElementNode rootNode = getRootNode();
         
         if ( rootNode != null && rootNode.getFileObject().equals( fileObject) ) {

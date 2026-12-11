@@ -23,6 +23,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -42,8 +43,8 @@ public final class DockerImage implements DockerInstanceEntity {
 
     private final long virtualSize;
 
-    DockerImage(DockerInstance instance, List<String> tags,
-            String id, long created, long size, long virtualSize) {
+    DockerImage(DockerInstance instance, @NullAllowed List<String> tags,
+            @NullAllowed String id, long created, long size, long virtualSize) {
         this.instance = instance;
         this.id = id;
         this.created = created;

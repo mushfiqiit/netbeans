@@ -21,7 +21,9 @@ package org.netbeans.spi.jumpto.type;
 
 import java.util.Collection;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.jumpto.type.TypeProviderAccessor;
 import org.openide.util.Parameters;
@@ -104,14 +106,14 @@ public interface TypeProvider {
      * @since 1.5
      */
     public static final class Context extends Object {
-        private final Project project;
+        @NullAllowed private final Project project;
         private final String text;
         private final SearchType type;
 
         static {
             TypeProviderAccessor.DEFAULT = new TypeProviderAccessor() {
                 @Override
-                public Context createContext(Project p, String text, SearchType t) {
+                public Context createContext(@NullAllowed Project p, String text, @NullAllowed SearchType t) {
                     return new Context(p, text, t);
                 }
 
@@ -141,7 +143,7 @@ public interface TypeProvider {
             };
         }
 
-        Context(Project project, String text, SearchType type) {
+        Context(@NullAllowed Project project, String text, SearchType type) {
             this.project = project;
             this.text = text;
             this.type = type;
@@ -153,6 +155,7 @@ public interface TypeProvider {
          *
          * @return project If not null, the type search is limited to the given project.
          */
+        @CheckForNull
         public Project getProject() { return project; }
 
         /**
@@ -208,7 +211,7 @@ public interface TypeProvider {
          *
          * @param  msg  message
          */
-        public void setMessage(String msg) {
+        public void setMessage(@NullAllowed String msg) {
             message[0] = msg;
         }
 

@@ -20,6 +20,7 @@
 package org.netbeans.editor;
 
 import javax.swing.text.BadLocationException;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
 * Attempt to insert or remove from the guarded block has been done.
@@ -37,7 +38,7 @@ public class GuardedException extends BadLocationException {
 
     static final long serialVersionUID =-8139460534188487509L;
 
-    public GuardedException(String s, int offs) {
+    public GuardedException(@NullAllowed String s, int offs) {
         super (s, offs);
     }
 

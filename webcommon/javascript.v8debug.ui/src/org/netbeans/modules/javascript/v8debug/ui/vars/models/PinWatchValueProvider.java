@@ -21,6 +21,8 @@ package org.netbeans.modules.javascript.v8debug.ui.vars.models;
 import java.util.HashMap;
 import java.util.Map;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Watch;
 import org.netbeans.editor.ext.ToolTipSupport;
 import org.netbeans.lib.v8debug.V8Command;
@@ -61,6 +63,7 @@ public class PinWatchValueProvider implements PinWatchUISupport.ValueProvider,
         return "org.netbeans.modules.javascript2.debug.PIN_VALUE_PROVIDER";     // NOI18N
     }
 
+    @CheckForNull
     @Override
     public String getValue(Watch watch) {
         ValueListeners vl;
@@ -74,6 +77,7 @@ public class PinWatchValueProvider implements PinWatchUISupport.ValueProvider,
         }
     }
 
+    @CheckForNull
     @Override
     public String getEditableValue(Watch watch) {
         ValueListeners vl;
@@ -91,6 +95,7 @@ public class PinWatchValueProvider implements PinWatchUISupport.ValueProvider,
         }
     }
 
+    @CheckForNull
     @Override
     public Action[] getHeadActions(Watch watch) {
         ValueListeners vl;
@@ -129,7 +134,7 @@ public class PinWatchValueProvider implements PinWatchUISupport.ValueProvider,
     }
 
     @Override
-    public void notifyCurrentFrame(CallFrame cf) {
+    public void notifyCurrentFrame(@NullAllowed CallFrame cf) {
         if (cf != null) {
             synchronized (valueListeners) {
                 for (Map.Entry<Watch, ValueListeners> wvl : valueListeners.entrySet()) {
@@ -189,9 +194,9 @@ public class PinWatchValueProvider implements PinWatchUISupport.ValueProvider,
 
     private static final class ValueListeners {
 
-        volatile String valueString = null;
-        volatile V8Value value = null;
-        volatile String valueOnlyString = null;
+        @NullAllowed volatile String valueString = null;
+        @NullAllowed volatile V8Value value = null;
+        @NullAllowed volatile String valueOnlyString = null;
 
         ValueChangeListener listener;
 

@@ -27,6 +27,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.html.lexer.HTMLTokenId;
 import org.netbeans.api.html.lexer.HtmlLexerPlugin;
 import org.netbeans.api.lexer.InputAttributes;
@@ -64,12 +66,12 @@ public final class HtmlLexer implements Lexer<HTMLTokenId> {
         private int lexerSubState;
         private int lexerEmbeddingState;
         private byte customELIndex;
-        private String attribute;
-        private String tag;
-        private String scriptType;
+        @NullAllowed private String attribute;
+        @NullAllowed private String tag;
+        @NullAllowed private String scriptType;
         private boolean quoteType;
 
-        public CompoundState(int lexerState, int lexerSubState, int lexerEmbeddingState, String attributeName, String tagName, String scriptType, byte customELIndex, boolean quoteType) {
+        public CompoundState(int lexerState, int lexerSubState, int lexerEmbeddingState, @NullAllowed String attributeName, @NullAllowed String tagName, @NullAllowed String scriptType, byte customELIndex, boolean quoteType) {
             this.lexerState = lexerState;
             this.lexerSubState = lexerSubState;
             this.lexerEmbeddingState = lexerEmbeddingState;
@@ -204,17 +206,17 @@ public final class HtmlLexer implements Lexer<HTMLTokenId> {
     private int lexerSubState = INIT;
     private int lexerState    = INIT;
 
-    private String attribute;
-    private String tag; //tag name of the current context tag
+    @NullAllowed private String attribute;
+    @NullAllowed private String tag; //tag name of the current context tag
 
     /**
      * Value of the "type" attribute in SCRIPT tag
      */
-    private String scriptType;
+    @NullAllowed private String scriptType;
 
     //tag name with namespace prefix to collection of attributes which should have
     //css class embedding by default
-    private Map<String, Collection<String>> cssClassTagAttrMap;
+    @NullAllowed private Map<String, Collection<String>> cssClassTagAttrMap;
     private String CSS_CLASS_MAP_PROPERTY_KEY = "cssClassTagAttrMap"; //NOI18N //semi api
 
     /** indicated whether we are in a script */
@@ -418,7 +420,7 @@ public final class HtmlLexer implements Lexer<HTMLTokenId> {
         return Character.isWhitespace(character) || character == '@';
     }
 
-    private boolean isJavascriptEventHandlerName(CharSequence attributeName) {
+    private boolean isJavascriptEventHandlerName(@NullAllowed CharSequence attributeName) {
         if(attributeName == null) {
             return false;
         }
@@ -433,7 +435,7 @@ public final class HtmlLexer implements Lexer<HTMLTokenId> {
         return false;
     }
 
-    private boolean isStyleAttributeName(CharSequence chs) {
+    private boolean isStyleAttributeName(@NullAllowed CharSequence chs) {
         if(chs == null) {
             return false;
         }
@@ -488,6 +490,7 @@ public final class HtmlLexer implements Lexer<HTMLTokenId> {
     }
 
 
+    @CheckForNull
     @Override
     public Token<HTMLTokenId> nextToken() {
         int actChar;
@@ -1482,7 +1485,7 @@ public final class HtmlLexer implements Lexer<HTMLTokenId> {
         return token(tokenId, null);
     }
 
-    private Token<HTMLTokenId> token(HTMLTokenId tokenId, TokenPropertyProvider tokenPropertyProvider) {
+    private Token<HTMLTokenId> token(HTMLTokenId tokenId, @NullAllowed TokenPropertyProvider tokenPropertyProvider) {
         if(LOG) {
             if(input.readLength() == 0) {
                 LOGGER.log(Level.INFO, "Found zero length token: "); //NOI18N
@@ -1552,7 +1555,7 @@ public final class HtmlLexer implements Lexer<HTMLTokenId> {
     }
 
     /** @param optimized - first sequence is lowercase, one call to Character.toLowerCase() */
-    private static boolean equals(CharSequence text1, CharSequence text2, boolean ignoreCase, boolean optimized) {
+    private static boolean equals(CharSequence text1, @NullAllowed CharSequence text2, boolean ignoreCase, boolean optimized) {
         if (text1 == text2) {
             return true;
         }
@@ -1577,13 +1580,14 @@ public final class HtmlLexer implements Lexer<HTMLTokenId> {
     private static class HtmlTokenPropertyProvider implements TokenPropertyProvider {
 
         private final String key;
-        private final Object value;
+        @NullAllowed private final Object value;
 
-        HtmlTokenPropertyProvider(String key, Object value) {
+        HtmlTokenPropertyProvider(String key, @NullAllowed Object value) {
             this.key = key;
             this.value = value;
         }
 
+        @CheckForNull
         @Override
         public Object getValue(Token token, Object key) {
             if (this.key.equals(key)) {

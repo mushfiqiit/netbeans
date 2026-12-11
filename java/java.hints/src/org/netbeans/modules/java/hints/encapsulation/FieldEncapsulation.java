@@ -43,6 +43,7 @@ import javax.swing.Action;
 import javax.swing.SwingUtilities;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.JavaSource;
@@ -80,6 +81,7 @@ public class FieldEncapsulation {
     @BooleanOption(displayName = "#LBL_org.netbeans.modules.java.hints.encapsulation.FieldEncapsulation.ALLOW_ENUMS_KEY", tooltip = "#TP_org.netbeans.modules.java.hints.encapsulation.FieldEncapsulation.ALLOW_ENUMS_KEY", defaultValue=ALLOW_ENUMS_DEFAULT)
     static final String ALLOW_ENUMS_KEY = "allow.enums";
 
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.encapsulation.FieldEncapsulation.protectedField", description = "#DESC_org.netbeans.modules.java.hints.encapsulation.FieldEncapsulation.protectedField", category="encapsulation", suppressWarnings={"ProtectedField"}, enabled=false, options=Options.QUERY) //NOI18N
     @UseOptions(ALLOW_ENUMS_KEY)
     @TriggerTreeKind(Kind.VARIABLE)
@@ -89,6 +91,7 @@ public class FieldEncapsulation {
             NbBundle.getMessage(FieldEncapsulation.class, "TXT_ProtectedField"));
     }
 
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.encapsulation.FieldEncapsulation.publicField", description = "#DESC_org.netbeans.modules.java.hints.encapsulation.FieldEncapsulation.publicField", category="encapsulation", suppressWarnings={"PublicField"}, enabled=false, options=Options.QUERY) //NOI18N
     @UseOptions(ALLOW_ENUMS_KEY)
     @TriggerTreeKind(Kind.VARIABLE)
@@ -98,6 +101,7 @@ public class FieldEncapsulation {
             NbBundle.getMessage(FieldEncapsulation.class, "TXT_PublicField"));
     }
 
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.encapsulation.FieldEncapsulation.packageField", description = "#DESC_org.netbeans.modules.java.hints.encapsulation.FieldEncapsulation.packageField", category="encapsulation", suppressWarnings={"PackageVisibleField"}, enabled=false, options=Options.QUERY) //NOI18N
     @UseOptions(ALLOW_ENUMS_KEY)
     @TriggerTreeKind(Kind.VARIABLE)
@@ -107,6 +111,7 @@ public class FieldEncapsulation {
             NbBundle.getMessage(FieldEncapsulation.class, "TXT_PackageField"));
     }
 
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.encapsulation.FieldEncapsulation.privateField", description = "#DESC_org.netbeans.modules.java.hints.encapsulation.FieldEncapsulation.privateField", category="encapsulation", suppressWarnings={"AccessingNonPublicFieldOfAnotherObject"}, enabled=false, options=Options.QUERY) //NOI18N
     @TriggerTreeKind(Kind.MEMBER_SELECT)
     public static ErrorDescription privateField(final HintContext ctx) {
@@ -134,6 +139,7 @@ public class FieldEncapsulation {
                 NbBundle.getMessage(FieldEncapsulation.class, "TXT_OtherPrivateField"));
     }
 
+    @CheckForNull
     private static TypeElement getEnclosingClass (TreePath path, final Trees trees) {
         while (path != null && path.getLeaf().getKind() != Tree.Kind.COMPILATION_UNIT) {
             if (TreeUtilities.CLASS_TREE_KINDS.contains(path.getLeaf().getKind())) {
@@ -144,6 +150,7 @@ public class FieldEncapsulation {
         return null;
     }
 
+    @CheckForNull
     private static ErrorDescription create (final HintContext ctx,
                                             final Visibility visibility,
                                             final String message) {
@@ -196,6 +203,7 @@ public class FieldEncapsulation {
             return NbBundle.getMessage(FieldEncapsulation.class, "FIX_EncapsulateField");
         }
 
+        @CheckForNull
         @Override
         public ChangeInfo implement() throws Exception {
             final FileObject file = handle.getFileObject();
@@ -217,6 +225,7 @@ public class FieldEncapsulation {
             return null;
         }
 
+        @CheckForNull
         public static FileObject getFileObject(JTextComponent comp) {
             if (comp == null) {
                 return null;

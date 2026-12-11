@@ -23,6 +23,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.Documentation;
 import org.netbeans.modules.javascript2.doc.spi.JsDocumentationHolder;
 import org.netbeans.modules.javascript2.doc.spi.JsDocumentationProvider;
@@ -50,6 +51,7 @@ public final class JsDocumentationFallbackHolder extends JsDocumentationHolder {
         return Collections.emptyList();
     }
 
+    @CheckForNull
     @Override
     public Documentation getDocumentation(Node node) {
         return null;

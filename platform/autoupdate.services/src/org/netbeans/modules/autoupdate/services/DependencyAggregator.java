@@ -24,6 +24,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.autoupdate.UpdateUnit;
 import org.openide.modules.Dependency;
 import org.openide.modules.ModuleInfo;
@@ -84,6 +85,7 @@ public class DependencyAggregator extends Object {
         return "DependencyDecorator[" + key.toString () + "]";
     }
     
+    @CheckForNull
     public static Collection<UpdateUnit> getRequested (Dependency dep) {
         switch (dep.getType ()) {
             case Dependency.TYPE_MODULE :

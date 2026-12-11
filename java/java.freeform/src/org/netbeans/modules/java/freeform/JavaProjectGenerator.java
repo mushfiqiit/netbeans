@@ -29,6 +29,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.java.queries.AnnotationProcessingQuery;
 import org.netbeans.api.project.ant.AntArtifact;
@@ -73,13 +75,13 @@ public class JavaProjectGenerator {
      */
     public static final class SourceFolder {
         public SourceFolder() {}
-        public String label;
-        public String type;
+        @NullAllowed public String label;
+        @NullAllowed public String type;
         public String location;
-        public String style;
-        public String includes;
-        public String excludes;
-        public String encoding;
+        @NullAllowed public String style;
+        @NullAllowed public String includes;
+        @NullAllowed public String excludes;
+        @NullAllowed public String encoding;
         public String toString() {
             return "FPG.SF[label=" + label + ",type=" + type + ",location=" + location + ",style=" + style + ",includes=" + includes + ",excludes=" + excludes + ",encoding=" + encoding + "]"; // NOI18N
         }
@@ -93,7 +95,7 @@ public class JavaProjectGenerator {
      *    Source folders without type are read only when type == null.
      * @return list of SourceFolder instances; style value will be always null
      */
-    public static List<SourceFolder> getSourceFolders(AntProjectHelper helper, String type) {
+    public static List<SourceFolder> getSourceFolders(AntProjectHelper helper, @NullAllowed String type) {
         //assert ProjectManager.mutex().isReadAccess() || ProjectManager.mutex().isWriteAccess();
         List<SourceFolder> list = new ArrayList<SourceFolder>();
         Element data = Util.getPrimaryConfigurationData(helper);
@@ -153,7 +155,7 @@ public class JavaProjectGenerator {
      *    Useful for overriding just one type of source folders. Source folders
      *    without type are overriden only when type == null.
      */
-    public static void putSourceFolders(AntProjectHelper helper, List<SourceFolder> sources, String type) {
+    public static void putSourceFolders(AntProjectHelper helper, List<SourceFolder> sources, @NullAllowed String type) {
         //assert ProjectManager.mutex().isWriteAccess();
         Element data = Util.getPrimaryConfigurationData(helper);
         Document doc = data.getOwnerDocument();
@@ -282,7 +284,7 @@ public class JavaProjectGenerator {
      *    Can be null in which case all styles will be overriden.
      *    Useful for overriding just one style of source view.
      */
-    public static void putSourceViews(AntProjectHelper helper, List<SourceFolder> sources, String style) {
+    public static void putSourceViews(AntProjectHelper helper, List<SourceFolder> sources, @NullAllowed String style) {
         //assert ProjectManager.mutex().isWriteAccess();
         Element data = Util.getPrimaryConfigurationData(helper);
         Document doc = data.getOwnerDocument();
@@ -345,6 +347,7 @@ public class JavaProjectGenerator {
      * @param aux AuxiliaryConfiguration instance
      * @return {@link Element} representing JavaCompilationUnit instances or null
      */
+    @CheckForNull
     public static Element getJavaCompilationUnits (final AuxiliaryConfiguration aux) {
         for (String ns : JavaProjectNature.JAVA_NAMESPACES) {
             Element data = aux.getConfigurationFragment(JavaProjectNature.EL_JAVA, ns, true);
@@ -574,10 +577,10 @@ public class JavaProjectGenerator {
      */
     public static final class JavaCompilationUnit {
         public List<String> packageRoots;
-        public List<CP> classpath;
-        public List<String> output;
-        public List<String> javadoc;
-        public String sourceLevel;
+        @NullAllowed public List<CP> classpath;
+        @NullAllowed public List<String> output;
+        @NullAllowed public List<String> javadoc;
+        @NullAllowed public String sourceLevel;
         public boolean isTests;
         public AnnotationProcessing annotationPorocessing;
         
@@ -597,11 +600,11 @@ public class JavaProjectGenerator {
         
         //@NotThreadSafe
         public static final class AnnotationProcessing {
-            public Set<AnnotationProcessingQuery.Trigger> trigger;
-            public String sourceOutput;
-            public String processorPath;
+            @NullAllowed public Set<AnnotationProcessingQuery.Trigger> trigger;
+            @NullAllowed public String sourceOutput;
+            @NullAllowed public String processorPath;
             public List<String> processors;
-            public Map<String,String> processorParams;
+            @NullAllowed public Map<String,String> processorParams;
 
             @Override
             public String toString() {
@@ -623,11 +626,11 @@ public class JavaProjectGenerator {
      * Data in the struct are in the same format as they are stored in XML.
      */
     public static final class Export {
-        public String type;
-        public String location;
-        public String script; // optional
-        public String buildTarget;
-        public String cleanTarget; // optional
+        @NullAllowed public String type;
+        @NullAllowed public String location;
+        @NullAllowed public String script; // optional
+        @NullAllowed public String buildTarget;
+        @NullAllowed public String cleanTarget; // optional
     }
 
     /**
@@ -1001,18 +1004,18 @@ public class JavaProjectGenerator {
      * Data in the struct are in the same format as they are stored in XML.
      */
     public static final class TargetMapping {
-        public String script;
+        @NullAllowed public String script;
         public List<String> targets;
         public String name;
-        public EditableProperties properties;
-        public Context context; // may be null
+        @NullAllowed public EditableProperties properties;
+        @NullAllowed public Context context; // may be null
         
         public static final class Context {
-            public String property;
-            public String format;
-            public String folder;
-            public String pattern; // may be null
-            public String separator; // may be null
+            @NullAllowed public String property;
+            @NullAllowed public String format;
+            @NullAllowed public String folder;
+            @NullAllowed public String pattern; // may be null
+            @NullAllowed public String separator; // may be null
         }
     }
     

@@ -23,6 +23,7 @@ import org.eclipse.persistence.jpa.jpql.tools.spi.IEmbeddable;
 import org.eclipse.persistence.jpa.jpql.tools.spi.IManagedTypeProvider;
 import org.eclipse.persistence.jpa.jpql.tools.spi.IManagedTypeVisitor;
 import org.eclipse.persistence.jpa.jpql.tools.spi.IMapping;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.j2ee.metadata.model.api.support.annotation.PersistentObject;
 import org.netbeans.modules.j2ee.persistence.api.metadata.orm.Attributes;
 import org.netbeans.modules.j2ee.persistence.api.metadata.orm.Basic;
@@ -71,6 +72,7 @@ public class Embeddable extends ManagedType implements IEmbeddable{
         return mappings;
     }
     
+    @CheckForNull
     @Override
     Attributes getAttributes() {
         return null;//TODO embeddable attributes?

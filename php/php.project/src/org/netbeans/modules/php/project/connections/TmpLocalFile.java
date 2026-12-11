@@ -32,6 +32,7 @@ import java.io.OutputStream;
 import java.nio.file.Files;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileUtil;
 
 /**
@@ -69,7 +70,7 @@ public abstract class TmpLocalFile {
      * @param extension file extension, can be {@code null}
      * @return tmp local file or {@code null} if any error occurs.
      */
-    public static TmpLocalFile onDisk(String extension) {
+    public static TmpLocalFile onDisk(@NullAllowed String extension) {
         try {
             return new DiskTmpLocalFile(extension);
         } catch (IOException ex) {
@@ -162,7 +163,7 @@ public abstract class TmpLocalFile {
         private final File file;
 
 
-        public DiskTmpLocalFile(String extension) throws IOException {
+        public DiskTmpLocalFile(@NullAllowed String extension) throws IOException {
             file = FileUtil.normalizeFile(Files.createTempFile("nb-php-remote-tmp-file-", extension != null ? "." + extension : null).toFile()); // NOI18N
             file.deleteOnExit();
         }

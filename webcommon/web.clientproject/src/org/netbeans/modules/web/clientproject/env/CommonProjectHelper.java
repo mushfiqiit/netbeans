@@ -20,6 +20,7 @@ package org.netbeans.modules.web.clientproject.env;
 
 import java.io.File;
 import java.io.IOException;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.project.AuxiliaryConfiguration;
 import org.netbeans.spi.queries.SharabilityQueryImplementation2;
 import org.openide.filesystems.FileObject;
@@ -46,6 +47,7 @@ public abstract class CommonProjectHelper {
 
     public abstract FileObject getProjectDirectory();
 
+    @CheckForNull
     public abstract FileObject resolveFileObject(String sourceFolder);
 
     public abstract void notifyDeleted();

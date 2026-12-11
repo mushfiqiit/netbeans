@@ -103,7 +103,7 @@ public final class JavaActionProvider implements ActionProvider {
     private static final Logger LOG = Logger.getLogger(JavaActionProvider.class.getName());
     private static final FileObject[] EMPTY = new FileObject[0];
 
-    /*test*/ static volatile String unitTestingSupport_fixClasses;
+    /*test*/ @NullAllowed static volatile String unitTestingSupport_fixClasses;
 
     private final Project prj;
     private final UpdateHelper updateHelper;
@@ -112,10 +112,10 @@ public final class JavaActionProvider implements ActionProvider {
     private final Map<String,Action> supportedActions;
     private final List<AntTargetInvocationListener> listeners;
     private final Supplier<? extends JavaPlatform> jpp;
-    private final BiFunction<String,Lookup,Map<String,String>> additionalPropertiesProvider;
-    private final BiFunction<String,Lookup,Set<String>> concealedPropertiesProvider;
+    @NullAllowed private final BiFunction<String,Lookup,Map<String,String>> additionalPropertiesProvider;
+    @NullAllowed private final BiFunction<String,Lookup,Set<String>> concealedPropertiesProvider;
     private final Supplier<? extends Set<? extends CompileOnSaveOperation>> cosOpsProvider;
-    private ActionProviderSupport.UserPropertiesPolicy userPropertiesPolicy;
+    @NullAllowed private ActionProviderSupport.UserPropertiesPolicy userPropertiesPolicy;
 
     private JavaActionProvider(
             @NonNull final Project project,
@@ -191,11 +191,11 @@ public final class JavaActionProvider implements ActionProvider {
         private final String command;
         private final Lookup lkp;
         private boolean doJavaChecks;
-        private Set<? extends CompileOnSaveOperation> cosOpsCache;
-        private ActionProviderSupport.UserPropertiesPolicy userPropertiesPolicy;
-        private final Supplier<? extends JavaPlatform> jpp;
-        private final BiFunction<String,Lookup,Map<String,String>> additionalPropertiesProvider;
-        private final BiFunction<String,Lookup,Set<String>> concealedPropertiesProvider;
+        @NullAllowed private Set<? extends CompileOnSaveOperation> cosOpsCache;
+        @NullAllowed private ActionProviderSupport.UserPropertiesPolicy userPropertiesPolicy;
+        @NullAllowed private final Supplier<? extends JavaPlatform> jpp;
+        @NullAllowed private final BiFunction<String,Lookup,Map<String,String>> additionalPropertiesProvider;
+        @NullAllowed private final BiFunction<String,Lookup,Set<String>> concealedPropertiesProvider;
         private final Supplier<? extends Set<? extends CompileOnSaveOperation>> cosOpsProvider;
         private final Collection<? extends AntTargetInvocationListener> listeners;
         private final Properties properties;
@@ -373,20 +373,21 @@ public final class JavaActionProvider implements ActionProvider {
 
     public abstract static class ScriptAction implements Action {
         private final String command;
-        private final String displayName;
+        @NullAllowed private final String displayName;
         private final Set<ActionProviderSupport.ActionFlag> actionFlags;
-        private volatile BiFunction<Context,Map<String,Object>,Boolean> cosInterceptor;
+        @NullAllowed private volatile BiFunction<Context,Map<String,Object>,Boolean> cosInterceptor;
 
         public static final class Result {
             private static final Result ABORT = new Result(null);
             private static final Result FOLLOW = new Result(null);
 
-            private final ExecutorTask task;
+            @NullAllowed private final ExecutorTask task;
 
             private Result(@NullAllowed final ExecutorTask task) {
                 this.task = task;
             }
 
+            @CheckForNull
             ExecutorTask getTask() {
                 return task;
             }
@@ -565,8 +566,8 @@ public final class JavaActionProvider implements ActionProvider {
         private final Function<String,ClassPath> classpaths;
         private volatile Object[] mainClassServices;
         private Supplier<? extends JavaPlatform> jpp;
-        private BiFunction<String,Lookup,Map<String,String>> additionalPropertiesProvider;
-        private BiFunction<String,Lookup,Set<String>> concealedPropertiesProvider;
+        @NullAllowed private BiFunction<String,Lookup,Map<String,String>> additionalPropertiesProvider;
+        @NullAllowed private BiFunction<String,Lookup,Set<String>> concealedPropertiesProvider;
         private Supplier<? extends Set<? extends CompileOnSaveOperation>> cosOpsProvider;
 
         private Builder(
@@ -930,6 +931,7 @@ public final class JavaActionProvider implements ActionProvider {
             @NonNull final ActionProviderSupport.ModifiedFilesSupport mfs) {
         return new BaseScriptAction(COMMAND_BUILD, true, javaModelSensitive, scanSensitive, enabledInCoS, targets) {
 
+            @CheckForNull
             @Override
             public String[] getTargetNames(Context context) {
                 String[] targets = super.getTargetNames(context);
@@ -998,6 +1000,7 @@ public final class JavaActionProvider implements ActionProvider {
                     || ActionProviderSupport.findSourcesAndPackages(context.getActiveLookup(), testRoots.getRoots()) != null);
             }
 
+            @CheckForNull
             @Override
             public String[] getTargetNames(Context context) {
                 String[] res = super.getTargetNames(context);
@@ -1079,6 +1082,7 @@ public final class JavaActionProvider implements ActionProvider {
                 }
             }
 
+            @CheckForNull
             @Override
             public String[] getTargetNames(Context context) {
                 String[] res = super.getTargetNames(context);
@@ -1205,6 +1209,7 @@ public final class JavaActionProvider implements ActionProvider {
                 return targets;
             }
 
+            @CheckForNull
             private String showMainClassWarning (final FileObject file, final Collection<ElementHandle<TypeElement>> mainClasses) {
                 assert mainClasses != null;
                 String mainClass = null;
@@ -1254,6 +1259,7 @@ public final class JavaActionProvider implements ActionProvider {
                         ActionProviderSupport.findTestSourcesForFiles(getSourceRoots().getRoots(), getTestRoots().getRoots(), context.getActiveLookup()) != null;
             }
 
+            @CheckForNull
             @Override
             public String[] getTargetNames(Context context) {
                 context.setProperty("ignore.failing.tests", "true");  //NOI18N
@@ -1297,6 +1303,7 @@ public final class JavaActionProvider implements ActionProvider {
                 return fos != null && fos.length == 1;
             }
 
+            @CheckForNull
             @Override
             public String[] getTargetNames(Context context) {
                 final FileObject[] files = ActionProviderSupport.findTestSources(getSourceRoots().getRoots(), getTestRoots().getRoots(), context.getActiveLookup(), true);
@@ -1447,6 +1454,7 @@ public final class JavaActionProvider implements ActionProvider {
                 return false;
             }
 
+            @CheckForNull
             @Override
             public String[] getTargetNames(Context context) {
                 String[] res = super.getTargetNames(context);
@@ -1527,6 +1535,7 @@ public final class JavaActionProvider implements ActionProvider {
             @NonNull final ActionProviderSupport.ModifiedFilesSupport mfs,
             @NonNull final Object[] mainClassServices) {
         return new BaseScriptAction(command, true, javaModelSensitive, scanSensitive, enabledInCoS, targets) {
+            @CheckForNull
             @Override
             public String[] getTargetNames(Context context) {
                 String[] targets = super.getTargetNames(context);
@@ -1707,6 +1716,7 @@ public final class JavaActionProvider implements ActionProvider {
             this.initialProps = initialProps;
         }
 
+        @CheckForNull
         @Override
         public String[] getTargetNames(JavaActionProvider.Context context) {
             for (Map.Entry<String,String> e : initialProps.entrySet()) {

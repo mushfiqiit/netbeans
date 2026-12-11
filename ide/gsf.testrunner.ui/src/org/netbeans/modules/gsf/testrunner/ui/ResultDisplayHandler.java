@@ -36,6 +36,8 @@ import javax.swing.BorderFactory;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
 import javax.swing.JSplitPane;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gsf.testrunner.ui.TestRunnerSettings.DividerSettings;
 import org.netbeans.modules.gsf.testrunner.api.Report;
 import org.netbeans.modules.gsf.testrunner.api.TestSession;
@@ -55,7 +57,7 @@ import org.openide.windows.OutputWriter;
  */
 public final class ResultDisplayHandler {
 
-    private static TestResultDisplayHandler.Spi<?> providerInstance = null;
+    @NullAllowed private static TestResultDisplayHandler.Spi<?> providerInstance = null;
 
     public static TestResultDisplayHandler.Spi<?> getProvider() {
         if (providerInstance == null) {
@@ -104,7 +106,7 @@ public final class ResultDisplayHandler {
         }
 
         @Override
-        public void displayMessage(WeakReference<ResultDisplayHandler> token, String message) {
+        public void displayMessage(WeakReference<ResultDisplayHandler> token, @NullAllowed String message) {
             ResultDisplayHandler handler = token.get();
             if (handler != null) {
                 handler.displayMessage(message);
@@ -112,7 +114,7 @@ public final class ResultDisplayHandler {
         }
 
         @Override
-        public void displayMessageSessionFinished(WeakReference<ResultDisplayHandler> token, String message) {
+        public void displayMessageSessionFinished(WeakReference<ResultDisplayHandler> token, @NullAllowed String message) {
             ResultDisplayHandler handler = token.get();
             if (handler != null) {
                 handler.displayMessageSessionFinished(message);
@@ -132,18 +134,18 @@ public final class ResultDisplayHandler {
     private static java.util.ResourceBundle bundle = org.openide.util.NbBundle.getBundle(
             ResultDisplayHandler.class);
     /** */
-    private ResultPanelTree treePanel;
+    @NullAllowed private ResultPanelTree treePanel;
 
     /** */
-    private JSplitPane displayComp;
+    @NullAllowed private JSplitPane displayComp;
 
-    private JComponent outputComponent;
+    @NullAllowed private JComponent outputComponent;
 
-    private InputOutput inOut;
+    @NullAllowed private InputOutput inOut;
 
     private final TestSession session;
 
-    private Lookup l;
+    @NullAllowed private Lookup l;
     
     private StatisticsPanel statisticsPanel;
 
@@ -240,7 +242,7 @@ public final class ResultDisplayHandler {
     //------------------ DISPLAYING OUTPUT ----------------------//
     static final Object[] EMPTY_QUEUE = new Object[0];
     private final Object queueLock = new Object();
-    private volatile Object[] outputQueue;
+    @NullAllowed private volatile Object[] outputQueue;
     private volatile int outputQueueSize = 0;
 
     /**
@@ -283,9 +285,9 @@ public final class ResultDisplayHandler {
      * name of the currently running suite - to be passed to the
      * {@link #treePanel} once it is initialized
      */
-    private String runningSuite;
+    @NullAllowed private String runningSuite;
     private final List<Report> reports = new ArrayList<Report>();
-    private String message;
+    @NullAllowed private String message;
     boolean sessionFinished;
 
     /**
@@ -345,7 +347,7 @@ public final class ResultDisplayHandler {
 
     /**
      */
-    public void displayMessage(final String msg) {
+    public void displayMessage(@NullAllowed final String msg) {
 
         /* Called from the AntLogger's thread */
 
@@ -362,7 +364,7 @@ public final class ResultDisplayHandler {
 
     /**
      */
-    public void displayMessageSessionFinished(final String msg) {
+    public void displayMessageSessionFinished(@NullAllowed final String msg) {
 
         /* Called from the AntLogger's thread */
 
@@ -387,7 +389,7 @@ public final class ResultDisplayHandler {
      * @param  methodName  name of the {@code ResultPanelTree} method
      * @param  param  argument to be passed to the method
      */
-    private void displayInDispatchThread(final Method method, final Object param) {
+    private void displayInDispatchThread(final Method method, @NullAllowed final Object param) {
         assert method != null;
 
         final Method finalMethod = method;
@@ -465,6 +467,7 @@ public final class ResultDisplayHandler {
         this.l = l;
     }
 
+    @CheckForNull
     Lookup getLookup() {
         return l;
     }

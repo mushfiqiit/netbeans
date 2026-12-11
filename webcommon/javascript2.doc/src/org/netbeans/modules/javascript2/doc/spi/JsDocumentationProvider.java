@@ -20,6 +20,7 @@ package org.netbeans.modules.javascript2.doc.spi;
 
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.parsing.api.Snapshot;
 
 /**
@@ -55,6 +56,7 @@ public interface JsDocumentationProvider {
      *
      * @return syntax provider of this documentation tool, can return {@code null) - then is used default SyntaxProvider
      */
+    @CheckForNull
     SyntaxProvider getSyntaxProvider();
 
 }

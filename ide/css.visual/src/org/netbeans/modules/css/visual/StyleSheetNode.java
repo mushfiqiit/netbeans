@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.css.visual;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.visual.spi.Location;
 import org.netbeans.modules.css.visual.spi.RuleHandle;
 import java.beans.PropertyChangeEvent;
@@ -67,7 +68,7 @@ public class StyleSheetNode extends AbstractNode {
      * @param header header of the represented stylesheet.
      * @param filter filter for the subtree of the node.
      */
-    StyleSheetNode(DocumentViewModel model, FileObject stylesheet, Filter filter) {
+    StyleSheetNode(@NullAllowed DocumentViewModel model, FileObject stylesheet, Filter filter) {
         super(new StyleSheetChildren(model, stylesheet, filter), lookup(stylesheet));
         this.styleSheet = stylesheet;
         updateDisplayName();
@@ -111,14 +112,14 @@ public class StyleSheetNode extends AbstractNode {
      */
     static class StyleSheetChildren extends Children.Keys<RuleHandle> implements ChangeListener  {
         
-        private DocumentViewModel model;
+        @NullAllowed private DocumentViewModel model;
         private final FileObject stylesheet;
         private final Project project;
         
         /** Filter of the subtree of the node. */
         private final Filter filter;
 
-        StyleSheetChildren(DocumentViewModel model, FileObject stylesheet, Filter filter) {
+        StyleSheetChildren(@NullAllowed DocumentViewModel model, FileObject stylesheet, Filter filter) {
             this.model = model;
             this.stylesheet = stylesheet;
             this.filter = filter;
@@ -128,7 +129,7 @@ public class StyleSheetNode extends AbstractNode {
             refreshKeys();
         }
 
-        void setModel(DocumentViewModel newModel) {
+        void setModel(@NullAllowed DocumentViewModel newModel) {
             if (model != null) {
                 model.removeChangeListener(this);
             }

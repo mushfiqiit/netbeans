@@ -26,6 +26,8 @@ import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenSequence;
 import org.netbeans.api.xml.lexer.XMLTokenId;
@@ -69,7 +71,7 @@ public class FxModelBuilder implements SequenceContentHandler, ContentLocator.Re
     /**
      * URL of the current source.
      */
-    private URL sourceURL;
+    @NullAllowed private URL sourceURL;
     
     /**
      * Stack of Elements, as they are processed.
@@ -89,7 +91,7 @@ public class FxModelBuilder implements SequenceContentHandler, ContentLocator.Re
     /**
      * The current parsed bean instance.
      */
-    private FxInstance  current;
+    @NullAllowed private FxInstance  current;
 
     /**
      * Collected import declarations.
@@ -395,7 +397,7 @@ public class FxModelBuilder implements SequenceContentHandler, ContentLocator.Re
         }
     }
     
-    private NodeInfo    definitionsNode;
+    @NullAllowed private NodeInfo    definitionsNode;
     
     private List<FxNewInstance> instanceDefinitions = new ArrayList<FxNewInstance>();
     
@@ -1008,6 +1010,7 @@ public class FxModelBuilder implements SequenceContentHandler, ContentLocator.Re
         return m;
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "ERR_mixedContentNotAllowed=Mixed content is not allowed in property elements"
     })
@@ -1084,6 +1087,7 @@ public class FxModelBuilder implements SequenceContentHandler, ContentLocator.Re
      * Processes "import" PI. Checks syntax of the identifier
      * @param data 
      */
+    @CheckForNull
     @NbBundle.Messages({
         "ERR_importNotJavaIdentifier=Imported symbol must be a class or package name.",
         "ERR_importInsideElement=Imports must be at top level, not nested in elements",

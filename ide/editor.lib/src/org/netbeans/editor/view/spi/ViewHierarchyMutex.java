@@ -19,6 +19,10 @@
 
 package org.netbeans.editor.view.spi;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * Mutex that allows only one thread to proceed
  * other threads must wait until the ONE finishes.
@@ -37,11 +41,11 @@ package org.netbeans.editor.view.spi;
 
 public class ViewHierarchyMutex {
 
-    private Thread lockThread;
+    @NullAllowed private Thread lockThread;
 
     private int lockDepth;
     
-    private Thread waitingPriorityThread;
+    @NullAllowed private Thread waitingPriorityThread;
     
     public synchronized void lock() {
         Thread thread = Thread.currentThread();
@@ -118,6 +122,7 @@ public class ViewHierarchyMutex {
      * @return thread that currently holds a lock on the hierarchy or null
      *  if there is currently no thread holding a lock on the hierarchy.
      */
+    @CheckForNull
     public final synchronized Thread getLockThread() {
         return lockThread;
     }

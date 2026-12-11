@@ -32,6 +32,8 @@ import static com.sun.source.tree.Tree.*;
 import com.sun.source.tree.VariableTree;
 import com.sun.source.util.SourcePositions;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreeScanner;
 
 import com.sun.source.doctree.AttributeTree;
@@ -141,7 +143,7 @@ public final class VeryPretty extends JCTree.Visitor implements DocTreeVisitor<V
      * Suppresses printing of variable type. Used when printing parameters for IMPLICIT-param lambdas
      */
     public boolean suppressVariableType;
-    public JCClassDecl enclClass; // the enclosing class.
+    @NullAllowed public JCClassDecl enclClass; // the enclosing class.
     private int indentSize;
     private int prec; // visitor argument: the current precedence level.
     private boolean printingMethodParams;
@@ -151,7 +153,7 @@ public final class VeryPretty extends JCTree.Visitor implements DocTreeVisitor<V
     private int fromOffset = -1;
     private int toOffset = -1;
     private boolean insideAnnotation = false;
-    private JavaTokenId docCommentKind;
+    @NullAllowed private JavaTokenId docCommentKind;
 
     private final Map<Tree, ?> tree2Tag;
     private final Map<Tree, DocCommentTree> tree2Doc;
@@ -167,7 +169,7 @@ public final class VeryPretty extends JCTree.Visitor implements DocTreeVisitor<V
         this(diffContext, cs, null, null, null, null);
     }
 
-    public VeryPretty(DiffContext diffContext, CodeStyle cs, Map<Tree, ?> tree2Tag, Map<Tree, DocCommentTree> tree2Doc, Map<?, int[]> tag2Span, String origText) {
+    public VeryPretty(DiffContext diffContext, CodeStyle cs, @NullAllowed Map<Tree, ?> tree2Tag, Map<Tree, DocCommentTree> tree2Doc, Map<?, int[]> tag2Span, String origText) {
         this(diffContext.context, cs, tree2Tag, tree2Doc, tag2Span, origText);
         this.diffContext = diffContext;
     }
@@ -257,13 +259,13 @@ public final class VeryPretty extends JCTree.Visitor implements DocTreeVisitor<V
         return old;
     }
 
-    public final void print(String s) {
+    public final void print(@NullAllowed String s) {
 	if (s == null)
 	    return;
         out.append(s);
     }           
 
-    public final void print(Name n) {
+    public final void print(@NullAllowed Name n) {
         if (n == null)
             return;
 	out.append(n.toString());
@@ -275,7 +277,7 @@ public final class VeryPretty extends JCTree.Visitor implements DocTreeVisitor<V
         print(n.toString());
     }
 
-    public void print(JCTree t) {
+    public void print(@NullAllowed JCTree t) {
         if (t == null) return;
         blankLines(t, true);
         toLeftMargin();
@@ -295,7 +297,7 @@ public final class VeryPretty extends JCTree.Visitor implements DocTreeVisitor<V
         blankLines(t, false, noMarginAfter);
     }
     
-    private Map<JCTree, Integer> overrideStartPositions;
+    @NullAllowed private Map<JCTree, Integer> overrideStartPositions;
 
     private int getOldPos(JCTree oldT) {
         if (overrideStartPositions != null) {
@@ -310,6 +312,7 @@ public final class VeryPretty extends JCTree.Visitor implements DocTreeVisitor<V
         return TreeInfo.getEndPos(t);
     }
     
+    @CheckForNull
     private java.util.List<? extends StatementTree> getStatements(Tree tree) {
         switch (tree.getKind()) {
             case BLOCK: return ((BlockTree) tree).getStatements();
@@ -590,7 +593,7 @@ public final class VeryPretty extends JCTree.Visitor implements DocTreeVisitor<V
 
     /** Print a package declaration.
      */
-    public void printPackage(JCExpression pid) {
+    public void printPackage(@NullAllowed JCExpression pid) {
         if (pid != null) {
             blankLines(cs.getBlankLinesBeforePackage());
             print("package ");
@@ -3118,13 +3121,13 @@ public final class VeryPretty extends JCTree.Visitor implements DocTreeVisitor<V
 	printBlock(block, stats, bracePlacement, spaceBeforeLeftBrace, true);
     }
 
-    private void printBlock(JCTree tree, List<? extends JCTree> stats, BracePlacement bracePlacement, boolean spaceBeforeLeftBrace, boolean printComments) {
+    private void printBlock(@NullAllowed JCTree tree, List<? extends JCTree> stats, BracePlacement bracePlacement, boolean spaceBeforeLeftBrace, boolean printComments) {
         printBlock(tree, stats, bracePlacement, spaceBeforeLeftBrace, false, printComments);
     }
 
     public int conditionStartHack = (-1);
     
-    private void printBlock(JCTree tree, List<? extends JCTree> stats, BracePlacement bracePlacement, boolean spaceBeforeLeftBrace, boolean members, boolean printComments) {
+    private void printBlock(@NullAllowed JCTree tree, List<? extends JCTree> stats, BracePlacement bracePlacement, boolean spaceBeforeLeftBrace, boolean members, boolean printComments) {
         if (printComments) printPrecedingComments(tree, true);
 	int old = indent();
 	int bcol = old;
@@ -3208,7 +3211,7 @@ public final class VeryPretty extends JCTree.Visitor implements DocTreeVisitor<V
 
     private Set<Tree> precedingCommentsHandled = new HashSet<Tree>();
 
-    private void printPrecedingComments(JCTree tree, boolean printWhitespace) {
+    private void printPrecedingComments(@NullAllowed JCTree tree, boolean printWhitespace) {
         if (!precedingCommentsHandled.add(tree)) {
             return;
         }
@@ -3246,7 +3249,7 @@ public final class VeryPretty extends JCTree.Visitor implements DocTreeVisitor<V
         }
     }
 
-    private void printTrailingComments(JCTree tree, boolean printWhitespace) {
+    private void printTrailingComments(@NullAllowed JCTree tree, boolean printWhitespace) {
         if (trailingCommentsHandled.contains(tree)) return ;
         CommentSet commentSet = commentHandler.getComments(tree);
         java.util.List<Comment> cl = commentSet.getComments(CommentSet.RelativePosition.INLINE);
@@ -3262,7 +3265,7 @@ public final class VeryPretty extends JCTree.Visitor implements DocTreeVisitor<V
         }
     }
 
-    private void printEmptyBlockComments(JCTree tree, boolean printWhitespace) {
+    private void printEmptyBlockComments(@NullAllowed JCTree tree, boolean printWhitespace) {
 //        LinkedList<Comment> comments = new LinkedList<Comment>();
 //        if (cInfo != null) {
 //            int pos = TreeInfo.getEndPos(tree, diffContext.origUnit.endPositions) - 1;
@@ -3542,6 +3545,7 @@ public final class VeryPretty extends JCTree.Visitor implements DocTreeVisitor<V
         }
     }
 
+    @CheckForNull
     public Name fullName(JCTree tree) {
 	switch (tree.getTag()) {
 	case IDENT:

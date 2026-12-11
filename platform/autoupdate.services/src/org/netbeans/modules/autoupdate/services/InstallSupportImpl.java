@@ -40,6 +40,8 @@ import java.util.jar.JarFile;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.Module;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.*;
 import org.netbeans.api.autoupdate.InstallSupport.Installer;
 import org.netbeans.api.autoupdate.InstallSupport.Validator;
@@ -77,13 +79,13 @@ public class InstallSupportImpl {
     private boolean progressRunning = false;
     private static final Logger LOG = Logger.getLogger (InstallSupportImpl.class.getName ());
     
-    private Map<UpdateElementImpl, File> element2Clusters = null;
+    @NullAllowed private Map<UpdateElementImpl, File> element2Clusters = null;
     private final Set<File> downloadedFiles = new HashSet<File> ();
-    private Boolean isGlobal;
+    @NullAllowed private Boolean isGlobal;
     private boolean useUserdirAsFallback;
     private int wasDownloaded = 0;
     
-    private Future<Boolean> runningTask;
+    @NullAllowed private Future<Boolean> runningTask;
     private final Object LOCK = new Object();
 
     private static enum STEP {
@@ -106,14 +108,14 @@ public class InstallSupportImpl {
     private final Map<UpdateElement, Collection<Certificate>> certs = new HashMap<>();
     private List<? extends OperationInfo> infos = null;
     
-    private ExecutorService es = null;
+    @NullAllowed private ExecutorService es = null;
     
     public InstallSupportImpl (InstallSupport installSupport) {
         support = installSupport;
     }
     
     @SuppressWarnings("ThrowableResultIgnored")
-    public boolean doDownload (final ProgressHandle progress/*or null*/, final Boolean isGlobal, final boolean useUserdirAsFallback) throws OperationException {
+    public boolean doDownload (final ProgressHandle progress/*or null*/, @NullAllowed final Boolean isGlobal, final boolean useUserdirAsFallback) throws OperationException {
         this.isGlobal = isGlobal;
         this.useUserdirAsFallback = useUserdirAsFallback;
         
@@ -215,7 +217,7 @@ public class InstallSupportImpl {
     }
 
     @SuppressWarnings("ThrowableResultIgnored")
-    public boolean doValidate (final Validator validator, final ProgressHandle progress/*or null*/) throws OperationException {
+    public boolean doValidate (final Validator validator, @NullAllowed final ProgressHandle progress/*or null*/) throws OperationException {
         assert validator != null;
         Callable<Boolean> validationCallable = new Callable<Boolean>() {
             @Override
@@ -282,8 +284,8 @@ public class InstallSupportImpl {
         return retval;
     }
     
-    private Set<ModuleUpdateElementImpl> affectedModuleImpls = null;
-    private Set<FeatureUpdateElementImpl> affectedFeatureImpls = null; 
+    @NullAllowed private Set<ModuleUpdateElementImpl> affectedModuleImpls = null;
+    @NullAllowed private Set<FeatureUpdateElementImpl> affectedFeatureImpls = null; 
     
     @SuppressWarnings("ThrowableResultIgnored")
     public Boolean doInstall (final Installer installer, final ProgressHandle progress/*or null*/, final boolean forceInstall) throws OperationException {
@@ -498,7 +500,7 @@ public class InstallSupportImpl {
         
     }
 
-    public void doRestart (Restarter restarter, ProgressHandle progress/*or null*/) throws OperationException {
+    public void doRestart (Restarter restarter, @NullAllowed ProgressHandle progress/*or null*/) throws OperationException {
         synchronized(LOCK) {
             assert currentStep != STEP.FINISHED;
             currentStep = STEP.RESTART;
@@ -526,6 +528,7 @@ public class InstallSupportImpl {
             downloadedFiles.clear();
         }
     }
+    @CheckForNull
     public String getCertificate(Installer validator, UpdateElement uElement) {
         Collection<Certificate> certificates = certs.get (uElement);
         if (certificates != null) {
@@ -795,7 +798,7 @@ public class InstallSupportImpl {
         return toUpdateImpl.getDownloadSize();
     }
 
-    private int doValidate (OperationInfo info, ProgressHandle progress, final int verified) throws OperationException {
+    private int doValidate (OperationInfo info, @NullAllowed ProgressHandle progress, final int verified) throws OperationException {
         UpdateElement toUpdateElement = info.getUpdateElement();
         UpdateElementImpl toUpdateImpl = Trampoline.API.impl (toUpdateElement);
         int increment = 0;
@@ -826,7 +829,7 @@ public class InstallSupportImpl {
         return increment;
     }
 
-    private int doValidate (UpdateElementImpl toUpdateImpl, ProgressHandle progress, final int verified) throws OperationException {
+    private int doValidate (UpdateElementImpl toUpdateImpl, @NullAllowed ProgressHandle progress, final int verified) throws OperationException {
         UpdateElement installed = toUpdateImpl.getUpdateUnit ().getInstalled ();
         
         // find target dir
@@ -884,13 +887,14 @@ public class InstallSupportImpl {
     }
 
     private class OpenConnectionListener implements NetworkAccess.NetworkListener {
-        private InputStream stream = null;
+        @NullAllowed private InputStream stream = null;
         int contentLength = -1;
-        private URL source = null;
-        private Exception ex = null;
+        @NullAllowed private URL source = null;
+        @NullAllowed private Exception ex = null;
         public OpenConnectionListener (URL source) {
             this.source = source;
         }
+        @CheckForNull
         public InputStream getInputStream() {
             return stream;
         }
@@ -918,6 +922,7 @@ public class InstallSupportImpl {
         public void notifyException(Exception x) {
             ex = x;
         }
+        @CheckForNull
         public Exception getException() {
             return ex;
         }
@@ -1055,7 +1060,7 @@ public class InstallSupportImpl {
         return increment;
     }
     
-    private int verifyNbm (UpdateElement el, File nbmFile, ProgressHandle progress, int verified) throws OperationException {
+    private int verifyNbm (UpdateElement el, File nbmFile, @NullAllowed ProgressHandle progress, int verified) throws OperationException {
         UpdateElementImpl impl = Trampoline.API.impl(el);
 
         modified.remove(impl);
@@ -1322,6 +1327,7 @@ public class InstallSupportImpl {
 
     }
     
+    @CheckForNull
     private static String relativePath(File f, StringBuilder sb) {
         if (f == null) {
             return null;
@@ -1355,7 +1361,7 @@ public class InstallSupportImpl {
         LOG.log(Level.FINE, "Time stamp changed succcessfully {0}", f);
     }
 
-    private File getTargetCluster(UpdateElement installed, UpdateElementImpl update, Boolean isGlobal, boolean useUserdirAsFallback) throws OperationException {
+    private File getTargetCluster(UpdateElement installed, UpdateElementImpl update, @NullAllowed Boolean isGlobal, boolean useUserdirAsFallback) throws OperationException {
         File cluster = getElement2Clusters ().get (update);
         if (cluster == null) {
             cluster = InstallManager.findTargetDirectory (installed, update, isGlobal, useUserdirAsFallback);

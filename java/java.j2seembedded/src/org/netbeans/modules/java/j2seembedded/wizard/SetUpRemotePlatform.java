@@ -66,7 +66,7 @@ public class SetUpRemotePlatform extends javax.swing.JPanel {
     private static final String HELP_ID = "java.j2seembedded.setup-remote-platform";    //NOI18N
     private static final String ENV_JAVA_HOME = "JAVA_HOME";    //NOI18N    
     private final ChangeSupport cs = new ChangeSupport(this);
-    private String currentDefaultWorkDir;
+    @NullAllowed private String currentDefaultWorkDir;
     private WizardDescriptor wizardDescriptor;
 
     /**
@@ -617,7 +617,7 @@ public class SetUpRemotePlatform extends javax.swing.JPanel {
         private SetUpRemotePlatform ui;
         private boolean valid = false;
         private volatile WizardDescriptor wizardDescriptor;
-        private volatile ConnectionValidator connectionValidator;
+        @NullAllowed private volatile ConnectionValidator connectionValidator;
 
         public Panel() {
             changeSupport = new ChangeSupport(this);
@@ -807,7 +807,7 @@ public class SetUpRemotePlatform extends javax.swing.JPanel {
         private final String jreLocation;
         private final String workingDir;
         private final ConnectionMethod connectionMethod;
-        private final File buildScript;
+        @NullAllowed private final File buildScript;
 
         ConnectionValidator(
             @NonNull final String jreLocation,

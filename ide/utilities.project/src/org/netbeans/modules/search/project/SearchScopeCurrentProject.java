@@ -21,6 +21,8 @@ package org.netbeans.modules.search.project;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectInformation;
@@ -43,9 +45,9 @@ public class SearchScopeCurrentProject extends SearchScopeDefinition {
     private static final int NAME_LENGTH_LIMIT = 30;
     private PropertyChangeListener pcl;
     private boolean applicable = true;
-    private String name = null;
-    private Icon icon;
-    private Project project = null;
+    @NullAllowed private String name = null;
+    @NullAllowed private Icon icon;
+    @NullAllowed private Project project = null;
 
     public SearchScopeCurrentProject() {
         pcl = new PropertyChangeListener() {
@@ -146,6 +148,7 @@ public class SearchScopeCurrentProject extends SearchScopeDefinition {
         project = null;
     }
 
+    @CheckForNull
     @Override
     public Icon getIcon() {
         return icon;

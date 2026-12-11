@@ -36,6 +36,8 @@ import javax.script.ScriptEngine;
 import javax.script.ScriptEngineFactory;
 import javax.script.ScriptEngineManager;
 import javax.script.ScriptException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.scripting.Scripting;
 import org.netbeans.core.network.utils.SimpleObjCache;
 import org.netbeans.core.network.proxy.pac.PacHelperMethods;
@@ -191,7 +193,7 @@ public class NbPacScriptEvaluator implements PacScriptEvaluator {
 
     private final boolean canUseURLCaching;
     private final PacScriptEngine scriptEngine;
-    private final SimpleObjCache<URI,List<Proxy>> resultCache;
+    @NullAllowed private final SimpleObjCache<URI,List<Proxy>> resultCache;
 
     private static final String PAC_PROXY = "PROXY";
     private static final String PAC_DIRECT = "DIRECT";
@@ -279,6 +281,7 @@ public class NbPacScriptEvaluator implements PacScriptEvaluator {
         return this.pacScriptSource;
     }
 
+    @CheckForNull
     private List<Proxy> executeProxyScript(URI uri) {
         try{
             Object jsResult;
@@ -379,6 +382,7 @@ public class NbPacScriptEvaluator implements PacScriptEvaluator {
         }
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "ALLOWED_PAC_ENGINES=GraalVM:js,Graal.js,Nashorn"
     })
@@ -386,7 +390,8 @@ public class NbPacScriptEvaluator implements PacScriptEvaluator {
         return newAllowedPacEngine(null, err);
     }
 
-    public static ScriptEngine newAllowedPacEngine(String allowedEngines, StringBuilder err) {
+    @CheckForNull
+    public static ScriptEngine newAllowedPacEngine(@NullAllowed String allowedEngines, StringBuilder err) {
         if (allowedEngines == null) {
             allowedEngines = Bundle.ALLOWED_PAC_ENGINES();
         }
@@ -499,6 +504,7 @@ public class NbPacScriptEvaluator implements PacScriptEvaluator {
      * @param proxiesString
      * @return
      */
+    @CheckForNull
     private List<Proxy> analyzeResult(URI uri, Object proxiesString) throws PacValidationException {
         if (proxiesString == null) {
             LOGGER.log(Level.FINE, "Null result for {0}", uri);

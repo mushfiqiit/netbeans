@@ -18,6 +18,10 @@
  */
 package org.netbeans.modules.docker.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  *
  * @author Petr Hejl
@@ -26,13 +30,13 @@ public class PortMapping {
 
     private final ExposedPort.Type type;
 
-    private final Integer port;
+    @NullAllowed private final Integer port;
 
-    private final Integer hostPort;
+    @NullAllowed private final Integer hostPort;
 
-    private final String hostAddress;
+    @NullAllowed private final String hostAddress;
 
-    public PortMapping(ExposedPort.Type type, Integer port, Integer hostPort, String hostAddress) {
+    public PortMapping(ExposedPort.Type type, @NullAllowed Integer port, @NullAllowed Integer hostPort, @NullAllowed String hostAddress) {
         this.type = type;
         this.port = port;
         this.hostPort = hostPort;
@@ -43,14 +47,17 @@ public class PortMapping {
         return type;
     }
 
+    @CheckForNull
     public Integer getPort() {
         return port;
     }
 
+    @CheckForNull
     public Integer getHostPort() {
         return hostPort;
     }
 
+    @CheckForNull
     public String getHostAddress() {
         return hostAddress;
     }

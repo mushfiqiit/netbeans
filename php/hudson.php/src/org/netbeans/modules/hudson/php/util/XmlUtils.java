@@ -39,6 +39,7 @@ import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathExpression;
 import javax.xml.xpath.XPathExpressionException;
 import javax.xml.xpath.XPathFactory;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.xml.XMLUtil;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
@@ -91,6 +92,7 @@ public final class XmlUtils {
         }
     }
 
+    @CheckForNull
     public static Node query(Document document, String xpathExpression) {
         try {
             XPath xPath = XPathFactory.newInstance().newXPath();
@@ -123,6 +125,7 @@ public final class XmlUtils {
         node.getFirstChild().setNodeValue(newValue);
     }
 
+    @CheckForNull
     public static String asString(Node node, boolean formatted) {
         try {
             Transformer transformer = TransformerFactory.newInstance().newTransformer();

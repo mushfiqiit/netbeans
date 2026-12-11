@@ -23,6 +23,8 @@ import javax.swing.ImageIcon;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.BaseDocument;
 import org.openide.util.ImageUtilities;
 import org.openide.util.NbBundle;
@@ -38,7 +40,7 @@ final class PropertyElementItem extends AbstractCompletionItem {
     /**
      * type in a printable form
      */
-    private String  propertyType;
+    @NullAllowed private String  propertyType;
     
     /**
      * true, if the type is primitive - different markup
@@ -57,11 +59,11 @@ final class PropertyElementItem extends AbstractCompletionItem {
     private static final String MAP_ICON_RESOURCE = "org/netbeans/modules/javafx2/editor/resources/map-property.png"; // NOI18N
     private static final String SYSTEM_ICON_RESOURCE = "org/netbeans/modules/javafx2/editor/resources/system-property.png"; // NOI18N
     
-    private static ImageIcon ICON;
-    private static ImageIcon MAP_ICON;
-    private static ImageIcon SYSTEM_ICON;
+    @NullAllowed private static ImageIcon ICON;
+    @NullAllowed private static ImageIcon MAP_ICON;
+    @NullAllowed private static ImageIcon SYSTEM_ICON;
 
-    private Callable<String> namespaceCreator;
+    @NullAllowed private Callable<String> namespaceCreator;
     
     public PropertyElementItem(CompletionContext ctx, String text, boolean attribute) {
         super(ctx, text);
@@ -151,6 +153,7 @@ final class PropertyElementItem extends AbstractCompletionItem {
         return 2 + super.getSubstituteText().length();
     }
 
+    @CheckForNull
     @Override
     protected String getRightHtmlText() {
         if (propertyType == null) {

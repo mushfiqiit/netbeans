@@ -30,6 +30,8 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.api.progress.ProgressHandleFactory;
 import org.netbeans.api.project.Project;
@@ -47,12 +49,12 @@ public class DefaultProjectRenamePanel extends javax.swing.JPanel implements Doc
     private final ChangeSupport changeSupport = new ChangeSupport(this);
     private ProgressHandle handle;
     private JComponent progressComponent;
-    private ProgressBar progressBar;
+    @NullAllowed private ProgressBar progressBar;
     
     /**
      * Creates new form DefaultProjectRenamePanel
      */
-    public DefaultProjectRenamePanel(ProgressHandle handle, Project project, String name) {
+    public DefaultProjectRenamePanel(ProgressHandle handle, Project project, @NullAllowed String name) {
         this.project = project;
         this.handle = handle;
         
@@ -304,6 +306,7 @@ public class DefaultProjectRenamePanel extends javax.swing.JPanel implements Doc
         }
     }
     
+    @CheckForNull
     private String computeError() {
         File location = FileUtil.toFile(project.getProjectDirectory().getParent());
         

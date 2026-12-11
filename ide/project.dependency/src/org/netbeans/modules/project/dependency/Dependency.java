@@ -21,6 +21,7 @@ package org.netbeans.modules.project.dependency;
 import java.util.Collections;
 import java.util.List;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Represents a dependency of an artifact. The {@link #getChildren()} artifacts are
@@ -37,14 +38,14 @@ import org.netbeans.api.annotations.common.CheckForNull;
  * @author sdedic
  */
 public final class Dependency {
-    private final ArtifactSpec  artifact;
-    private final ProjectSpec   project;
+    @NullAllowed private final ArtifactSpec  artifact;
+    @NullAllowed private final ProjectSpec   project;
     private final List<Dependency> children;
     private final Scope scope;
-    private Dependency parent;
+    @NullAllowed private Dependency parent;
     final Object data;
 
-    Dependency(ProjectSpec project, ArtifactSpec artifact, List<Dependency> children, Scope scope, Object data) {
+    Dependency(@NullAllowed ProjectSpec project, @NullAllowed ArtifactSpec artifact, List<Dependency> children, @NullAllowed Scope scope, Object data) {
         this.project = project;
         this.artifact = artifact;
         this.children = children;
@@ -126,7 +127,7 @@ public final class Dependency {
      * @param data
      * @return 
      */
-    public static Dependency create(ArtifactSpec artifact, Scope scope, List<Dependency> children, Object data) {
+    public static Dependency create(ArtifactSpec artifact, @NullAllowed Scope scope, List<Dependency> children, Object data) {
         return assignParent(new Dependency(null, artifact, children, scope, data));
     }
     
@@ -139,7 +140,7 @@ public final class Dependency {
      * @param data
      * @return 
      */
-    public static Dependency create(ProjectSpec project, ArtifactSpec artifact, Scope scope, List<Dependency> children, Object data) {
+    public static Dependency create(ProjectSpec project, @NullAllowed ArtifactSpec artifact, @NullAllowed Scope scope, List<Dependency> children, Object data) {
         return assignParent(new Dependency(project, artifact, children, scope, data));
     }
     

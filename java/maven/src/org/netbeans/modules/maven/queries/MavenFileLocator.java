@@ -25,6 +25,8 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.extexecution.print.LineConvertors;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.platform.JavaPlatform;
@@ -48,7 +50,7 @@ import org.openide.filesystems.FileObject;
 @ProjectServiceProvider(service=LineConvertors.FileLocator.class, projectType="org-netbeans-modules-maven")
 public class MavenFileLocator implements LineConvertors.FileLocator {
 
-    private ClassPath classpath;
+    @NullAllowed private ClassPath classpath;
     private final Project project;
     private static final Object LOCK = new Object();
     private static final Logger LOG = Logger.getLogger(MavenFileLocator.class.getName());
@@ -68,6 +70,7 @@ public class MavenFileLocator implements LineConvertors.FileLocator {
         });
     }
 
+    @CheckForNull
     @Override
     public FileObject find(String filename) {
         if (filename == null) {

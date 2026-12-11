@@ -37,6 +37,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.codehaus.plexus.util.FileUtils;
 import org.codehaus.plexus.util.StringUtils;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.java.platform.JavaPlatformManager;
@@ -69,13 +71,13 @@ public final class EndorsedClassPathImpl implements ClassPathImplementation, Fil
     private static final Logger LOG = Logger.getLogger(EndorsedClassPathImpl.class.getName());
     static final RequestProcessor RP = new RequestProcessor(EndorsedClassPathImpl.class);
 
-    private List<? extends PathResourceImplementation> resourcesCache;
+    @NullAllowed private List<? extends PathResourceImplementation> resourcesCache;
     private boolean includeJDKCache;
     private boolean includeFXCache;
     private final PropertyChangeSupport support = new PropertyChangeSupport(this);
     private final NbMavenProjectImpl project;
     private BootClassPathImpl bcp;
-    private String[] current;
+    @NullAllowed private String[] current;
     private final File endorsed;
     private final Map<File,File/*|null*/> endorsed2Repo = new HashMap<File,File>();
 
@@ -191,6 +193,7 @@ public final class EndorsedClassPathImpl implements ClassPathImplementation, Fil
         this.support.removePropertyChangeListener (listener);
     }
 
+    @CheckForNull
     private String[] getBootClasspath() {
         String carg = PluginPropertyUtils.getPluginProperty(project, Constants.GROUP_APACHE_PLUGINS, Constants.PLUGIN_COMPILER, "compilerArgument", "compile", null);
         if (carg != null) {

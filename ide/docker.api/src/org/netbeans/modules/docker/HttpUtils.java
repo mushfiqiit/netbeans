@@ -37,6 +37,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Pair;
 
 /**
@@ -128,6 +129,7 @@ public final class HttpUtils {
         }
     }
 
+    @CheckForNull
     public static Integer getLength(Map<String, String> headers)  throws IOException {
         String value = headers.get("CONTENT-LENGTH"); // NOI18N
         if (value == null) {
@@ -219,7 +221,7 @@ public final class HttpUtils {
         return result;
     }
 
-    private static Charset getCharset(String contentType) {
+    private static Charset getCharset(@NullAllowed String contentType) {
         // FIXME the spec default is ISO-8859-1
         Charset encoding = StandardCharsets.UTF_8;
         if (contentType != null) {

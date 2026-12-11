@@ -170,7 +170,7 @@ public class NodeExecutable {
         return createExecutable(node, project);
     }
 
-    private static NodeExecutable createExecutable(String node, Project project) {
+    private static NodeExecutable createExecutable(String node, @NullAllowed Project project) {
         if (Utilities.isMac()) {
             return new MacNodeExecutable(node, project);
         }
@@ -254,7 +254,7 @@ public class NodeExecutable {
         "NodeExecutable.run=Node.js ({0})",
     })
     @CheckForNull
-    public AtomicReference<Future<Integer>> run(File script, String args) {
+    public AtomicReference<Future<Integer>> run(File script, @NullAllowed String args) {
         assert project != null;
         String projectName = NodeJsUtils.getProjectDisplayName(project);
         AtomicReference<Future<Integer>> taskRef = new AtomicReference<>();
@@ -271,7 +271,7 @@ public class NodeExecutable {
         "NodeExecutable.debug=Node.js ({0})",
     })
     @CheckForNull
-    public AtomicReference<Future<Integer>> debug(File script, String args) {
+    public AtomicReference<Future<Integer>> debug(File script, @NullAllowed String args) {
         assert project != null;
         String projectName = NodeJsUtils.getProjectDisplayName(project);
 
@@ -307,6 +307,7 @@ public class NodeExecutable {
         return taskRef;
     }
 
+    @CheckForNull
     private DebuggerStartModifierFactory getDebuggerStartModifierFactory() {
         NodeJsPreferences prefs = NodeJsSupport.forProject(project).getPreferences();
 
@@ -416,11 +417,11 @@ public class NodeExecutable {
         return workDir;
     }
 
-    private List<String> getRunParams(File script, String args) {
+    private List<String> getRunParams(File script, @NullAllowed String args) {
         return getParams(getScriptArgsParams(script, args));
     }
 
-    private List<String> getDebugParams(File script, String args, DebuggerStartModifier dsm) {
+    private List<String> getDebugParams(File script, @NullAllowed String args, @NullAllowed DebuggerStartModifier dsm) {
         List<String> params = new ArrayList<>();
         if(dsm != null) {
             params.addAll(dsm.getArguments(project.getLookup()));
@@ -433,7 +434,7 @@ public class NodeExecutable {
         return getParams(Collections.singletonList(VERSION_PARAM));
     }
 
-    private List<String> getScriptArgsParams(File script, String args) {
+    private List<String> getScriptArgsParams(File script, @NullAllowed String args) {
         assert script != null;
         List<String> params = new ArrayList<>();
         params.add(script.getAbsolutePath());
@@ -466,7 +467,7 @@ public class NodeExecutable {
         private static final String BASH_COMMAND = "/bin/bash -lc"; // NOI18N
 
 
-        MacNodeExecutable(String nodePath, Project project) {
+        MacNodeExecutable(String nodePath, @NullAllowed Project project) {
             super(nodePath, project);
         }
 
@@ -492,7 +493,7 @@ public class NodeExecutable {
 
         private static final Pattern VERSION_PATTERN = Pattern.compile("^v([\\d\\.]+)$"); // NOI18N
 
-        volatile String version;
+        @NullAllowed volatile String version;
 
 
         @Override
@@ -521,6 +522,7 @@ public class NodeExecutable {
             return version;
         }
 
+        @CheckForNull
         public String parseVersion(String line) {
             Matcher matcher = VERSION_PATTERN.matcher(line);
             if (matcher.matches()) {
@@ -537,7 +539,7 @@ public class NodeExecutable {
         private final List<File> files;
         private final Runnable preExecution;
         private final Runnable postExecution;
-        private LineConvertorImpl executionLineConvertor;
+        @NullAllowed private LineConvertorImpl executionLineConvertor;
 
 
         public LineConvertorFactoryImpl(List<URL> sourceRoots, @NullAllowed DebuggerStartModifier debugStartModifier) {

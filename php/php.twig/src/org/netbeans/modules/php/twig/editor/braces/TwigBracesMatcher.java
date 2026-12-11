@@ -22,6 +22,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import javax.swing.text.BadLocationException;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenSequence;
 import org.netbeans.editor.BaseDocument;
@@ -84,6 +85,7 @@ public final class TwigBracesMatcher implements BracesMatcher {
         return result;
     }
 
+    @CheckForNull
     private int[] findOriginInSequence(TokenSequence<? extends TwigBlockTokenId> ts) {
         int[] result = null;
         ts.move(context.getSearchOffset());
@@ -121,6 +123,7 @@ public final class TwigBracesMatcher implements BracesMatcher {
         return result;
     }
 
+    @CheckForNull
     private int[] findMatchesInTopSequence(TokenSequence<? extends TwigTopTokenId> topTs) {
         assert topTs != null;
         int[] result = null;
@@ -133,6 +136,7 @@ public final class TwigBracesMatcher implements BracesMatcher {
         return result;
     }
 
+    @CheckForNull
     private int[] findMatchesInEmbeddedSequence(TokenSequence<? extends TwigTopTokenId> topTs, TokenSequence<TwigBlockTokenId> embeddedTs) {
         int[] result = null;
         embeddedTs.move(context.getSearchOffset());
@@ -145,6 +149,7 @@ public final class TwigBracesMatcher implements BracesMatcher {
         return result;
     }
 
+    @CheckForNull
     private int[] processMatchers(Token<? extends TwigBlockTokenId> currentToken, TokenSequence<? extends TwigTopTokenId> topTs) {
         int[] result = null;
         for (Matcher matcher : MATCHERS) {
@@ -156,6 +161,7 @@ public final class TwigBracesMatcher implements BracesMatcher {
         return result;
     }
 
+    @CheckForNull
     private static int[] createMatches(List<OffsetRange> offsetRanges) {
         int[] result = null;
         if (!offsetRanges.isEmpty()) {
@@ -173,6 +179,7 @@ public final class TwigBracesMatcher implements BracesMatcher {
 
         boolean matches(Token<? extends TwigBlockTokenId> token);
 
+        @CheckForNull
         int[] findMatches(Token<? extends TwigBlockTokenId> token, TokenSequence<? extends TwigTopTokenId> topTs);
 
     }
@@ -199,6 +206,7 @@ public final class TwigBracesMatcher implements BracesMatcher {
             return IF_TOKEN;
         }
 
+        @CheckForNull
         @Override
         public int[] findMatches(Token<? extends TwigBlockTokenId> token, TokenSequence<? extends TwigTopTokenId> topTs) {
             assert token != null;
@@ -220,6 +228,7 @@ public final class TwigBracesMatcher implements BracesMatcher {
             return END_IF_TOKEN;
         }
 
+        @CheckForNull
         @Override
         public int[] findMatches(Token<? extends TwigBlockTokenId> token, TokenSequence<? extends TwigTopTokenId> topTs) {
             assert token != null;
@@ -241,6 +250,7 @@ public final class TwigBracesMatcher implements BracesMatcher {
             return ELSE_TOKEN;
         }
 
+        @CheckForNull
         @Override
         public int[] findMatches(Token<? extends TwigBlockTokenId> token, TokenSequence<? extends TwigTopTokenId> topTs) {
             assert token != null;
@@ -267,6 +277,7 @@ public final class TwigBracesMatcher implements BracesMatcher {
             return ELSE_IF_TOKEN;
         }
 
+        @CheckForNull
         @Override
         public int[] findMatches(Token<? extends TwigBlockTokenId> token, TokenSequence<? extends TwigTopTokenId> topTs) {
             assert token != null;
@@ -302,6 +313,7 @@ public final class TwigBracesMatcher implements BracesMatcher {
                     && (blockName.equals(token.text().toString()) || (END + blockName).equals(token.text().toString()));
         }
 
+        @CheckForNull
         @Override
         public int[] findMatches(Token<? extends TwigBlockTokenId> token, TokenSequence<? extends TwigTopTokenId> topTs) {
             assert token != null;

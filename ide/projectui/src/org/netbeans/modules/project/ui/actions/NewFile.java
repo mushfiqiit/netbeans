@@ -37,6 +37,7 @@ import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu.Separator;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.project.ui.NewFileWizard;
@@ -81,7 +82,7 @@ public class NewFile extends ProjectAction implements Popup {
     }
 
     @Messages("LBL_NewFileAction_Tooltip=New File...")
-    public NewFile( Lookup context ) {
+    public NewFile( @NullAllowed Lookup context ) {
         super((String) null, LBL_NewFileAction_Name(), null, context);
         putValue("iconBase","org/netbeans/modules/project/ui/resources/newFile.png"); //NOI18N
         putValue(SHORT_DESCRIPTION, LBL_NewFileAction_Tooltip());
@@ -117,7 +118,7 @@ public class NewFile extends ProjectAction implements Popup {
         doPerform( context, null, true );
     }
 
-    private void doPerform( Lookup context, final DataObject template, boolean includeTemplatesWithProjects ) {
+    private void doPerform( @NullAllowed Lookup context, @NullAllowed final DataObject template, boolean includeTemplatesWithProjects ) {
 
         if ( context == null ) {
             context = getLookup();

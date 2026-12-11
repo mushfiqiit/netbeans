@@ -22,6 +22,7 @@ import javax.swing.JButton;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.docker.api.DockerInstance;
 import org.netbeans.modules.docker.ui.UiUtils;
 import org.netbeans.modules.docker.ui.Validations;
@@ -36,7 +37,7 @@ public class TagPanel extends javax.swing.JPanel {
 
     private final JButton actionButton;
 
-    private NotificationLineSupport messageLine;
+    @NullAllowed private NotificationLineSupport messageLine;
 
     /**
      * Creates new form TagPanel

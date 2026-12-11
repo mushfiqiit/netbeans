@@ -30,6 +30,8 @@ import com.sun.jdi.ObjectReference;
 import com.sun.jdi.PrimitiveValue;
 import com.sun.jdi.ReferenceType;
 import com.sun.jdi.Value;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Session;
 import org.netbeans.api.debugger.Watch;
 import org.netbeans.api.debugger.jpda.InvalidExpressionException;
@@ -64,7 +66,7 @@ class JPDAWatchImpl extends AbstractVariable implements JPDAWatch/*, Watch.Provi
 
     private JPDADebuggerImpl    debugger;
     private Watch               watch;
-    private String              exceptionDescription;
+    @NullAllowed private String              exceptionDescription;
     
     
     JPDAWatchImpl (JPDADebuggerImpl debugger, Watch watch, PrimitiveValue v) {
@@ -163,12 +165,13 @@ class JPDAWatchImpl extends AbstractVariable implements JPDAWatch/*, Watch.Provi
     }
      */
     
-    protected void setInnerValue (Value v) {
+    protected void setInnerValue (@NullAllowed Value v) {
         super.setInnerValue (v);
         exceptionDescription = null;
     }
     
-    static EvaluationContext.VariableInfo getInfo(JPDADebuggerImpl debugger, Value v) {
+    @CheckForNull
+    static EvaluationContext.VariableInfo getInfo(JPDADebuggerImpl debugger, @NullAllowed Value v) {
         Session s = debugger.getSession();
         Evaluator e = s.lookupFirst(s.getCurrentLanguage(), Evaluator.class);
         if (e == null) {

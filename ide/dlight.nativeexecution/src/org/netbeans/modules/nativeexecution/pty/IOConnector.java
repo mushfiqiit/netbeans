@@ -22,6 +22,7 @@ import java.awt.Dimension;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.io.IOException;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.nativeexecution.NativeProcessInfo;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 import org.netbeans.modules.nativeexecution.api.HostInfo;
@@ -108,9 +109,9 @@ public final class IOConnector {
 
     private static class ResizeListener implements PropertyChangeListener {
 
-        private Task task = null;
-        private Dimension cells;
-        private Dimension pixels;
+        @NullAllowed private Task task = null;
+        @NullAllowed private Dimension cells;
+        @NullAllowed private Dimension pixels;
         private final boolean pxlsAware;
 
         ResizeListener(final ExecutionEnvironment env, final String tty) throws IOException, CancellationException {

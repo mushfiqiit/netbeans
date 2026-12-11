@@ -44,6 +44,7 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.jumpto.common.AbstractModelFilter;
 import org.netbeans.modules.jumpto.common.CurrentSearch;
 import org.netbeans.modules.jumpto.common.Factory;
@@ -121,11 +122,11 @@ final class ContentProviderImpl implements GoToPanelImpl.ContentProvider {
             return new Filter();
     });
     //@GuardedBy("this")
-    private RequestProcessor.Task task;
+    @NullAllowed private RequestProcessor.Task task;
     //@GuardedBy("this")
-    private Worker running;
+    @NullAllowed private Worker running;
     //threading: accessed only in EDT
-    private Dialog dialog;
+    @NullAllowed private Dialog dialog;
     private volatile SymbolComparator itemsComparator;
 
 
@@ -152,7 +153,7 @@ final class ContentProviderImpl implements GoToPanelImpl.ContentProvider {
     }
 
     @Override
-    public boolean setListModel(GoToPanel<SymbolDescriptor> panel, String text) {
+    public boolean setListModel(GoToPanel<SymbolDescriptor> panel, @NullAllowed String text) {
         enableOK(false);
         final Worker workToCancel;
         final RequestProcessor.Task  taskToCancel;
@@ -293,6 +294,7 @@ final class ContentProviderImpl implements GoToPanelImpl.ContentProvider {
             return NbBundle.getMessage(GoToSymbolAction.class, "MSG_DeclaredIn", item.getOwnerName());
         }
 
+        @CheckForNull
         @Override
         public String getProjectName(@NonNull final SymbolDescriptor item) {
             return item.getProjectName();
@@ -303,11 +305,13 @@ final class ContentProviderImpl implements GoToPanelImpl.ContentProvider {
             return item.getFileDisplayPath();
         }
 
+        @CheckForNull
         @Override
         public Icon getItemIcon(@NonNull final SymbolDescriptor item) {
             return item.getIcon();
         }
 
+        @CheckForNull
         @Override
         public Icon getProjectIcon(@NonNull final SymbolDescriptor item) {
             return item.getProjectIcon();
@@ -328,7 +332,7 @@ final class ContentProviderImpl implements GoToPanelImpl.ContentProvider {
         private final GoToPanel<SymbolDescriptor> panel;
 
         private volatile boolean isCanceled = false;
-        private volatile SymbolProvider current;
+        @NullAllowed private volatile SymbolProvider current;
 
         Worker(
                 @NonNull final String text,

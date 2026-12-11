@@ -49,6 +49,8 @@ import jdk.jshell.execution.Util;
 import jdk.jshell.spi.ExecutionControl;
 import jdk.jshell.spi.ExecutionControlProvider;
 import jdk.jshell.spi.ExecutionEnv;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.platform.JavaPlatform;
 
 /**
@@ -69,7 +71,7 @@ public class LaunchJDIAgent extends JdiExecutionControl
     protected final ObjectInput in;
     protected final ObjectOutput out;
 
-    public LaunchJDIAgent(ObjectOutput out, ObjectInput in, VirtualMachine vm) {
+    public LaunchJDIAgent(ObjectOutput out, ObjectInput in, @NullAllowed VirtualMachine vm) {
         super(out, in);
         this.in = in;
         this.out = out;
@@ -89,8 +91,8 @@ public class LaunchJDIAgent extends JdiExecutionControl
         deathListeners.add(s -> disposeVM());
     }
 
-    protected VirtualMachine vm;
-    private Process process;
+    @NullAllowed protected VirtualMachine vm;
+    @NullAllowed private Process process;
 
     private final Object STOP_LOCK = new Object();
     private boolean userCodeRunning = false;
@@ -143,6 +145,7 @@ public class LaunchJDIAgent extends JdiExecutionControl
      * 
      * @return the target agent's reference
      */
+    @CheckForNull
     protected ObjectReference  getAgentObjectReference() {
         return null;
     }
@@ -157,6 +160,7 @@ public class LaunchJDIAgent extends JdiExecutionControl
         return vm == null;
     }
 
+    @CheckForNull
     @Override
     public String getTargetSpec() {
         return null;
@@ -275,7 +279,7 @@ public class LaunchJDIAgent extends JdiExecutionControl
     }
     
     static class CloseFilter extends FilterOutputStream {
-        volatile LaunchJDIAgent agent;
+        @NullAllowed volatile LaunchJDIAgent agent;
         
         public CloseFilter(OutputStream out) {
             super(out);
@@ -439,6 +443,7 @@ public class LaunchJDIAgent extends JdiExecutionControl
         this.suppressClasspath = b;
     }
 
+    @CheckForNull
     @Override
     public ExecutionControlException getBrokenException() {
         return null;

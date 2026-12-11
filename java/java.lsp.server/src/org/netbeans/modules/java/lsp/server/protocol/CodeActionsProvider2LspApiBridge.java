@@ -32,6 +32,7 @@ import org.eclipse.lsp4j.CodeAction;
 import org.eclipse.lsp4j.CodeActionParams;
 import org.eclipse.lsp4j.MessageParams;
 import org.eclipse.lsp4j.MessageType;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.lsp.LazyCodeAction;
 import org.netbeans.api.lsp.WorkspaceEdit;
 import org.netbeans.modules.java.lsp.server.Utils;
@@ -73,6 +74,7 @@ public class CodeActionsProvider2LspApiBridge extends CodeActionsProvider {
         return CompletableFuture.completedFuture(false);
     }
 
+    @CheckForNull
     @Override
     public Set<String> getSupportedCodeActionKinds() {
         Set<String> supportedCodeActionKinds = new HashSet<>();

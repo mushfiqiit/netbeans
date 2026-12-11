@@ -28,6 +28,8 @@ import java.util.List;
 import java.util.StringTokenizer;
 import java.util.jar.Manifest;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.SuppressWarnings;
 import org.netbeans.modules.maven.api.NbMavenProject;
 import org.netbeans.api.project.Project;
@@ -44,8 +46,8 @@ import org.openide.util.Exceptions;
 @ProjectServiceProvider(service=AccessibilityQueryImplementation.class, projectType="org-netbeans-modules-maven/" + NbMavenProject.TYPE_NBM)
 public class AccessQueryImpl implements AccessibilityQueryImplementation {
     private final Project project;
-    private WeakReference<List<Pattern>> ref;
-    private PropertyChangeListener projectListener;
+    @NullAllowed private WeakReference<List<Pattern>> ref;
+    @NullAllowed private PropertyChangeListener projectListener;
     
     private static final String MANIFEST_PATH = "src/main/nbm/manifest.mf"; //NOI18N
     static final String ATTR_PUBLIC_PACKAGE = "OpenIDE-Module-Public-Packages"; //NOI18N
@@ -59,6 +61,7 @@ public class AccessQueryImpl implements AccessibilityQueryImplementation {
      * @param pkg
      * @return
      */
+    @CheckForNull
     @SuppressWarnings("NP_BOOLEAN_RETURN_NULL")
     @Override public Boolean isPubliclyAccessible(FileObject pkg) {
         FileObject srcdir = org.netbeans.modules.maven.api.FileUtilities.convertStringToFileObject(project.getLookup().lookup(NbMavenProject.class).getMavenProject().getBuild().getSourceDirectory());

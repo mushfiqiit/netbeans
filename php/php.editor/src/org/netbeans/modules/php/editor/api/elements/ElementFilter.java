@@ -27,6 +27,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.editor.api.NameKind;
 import org.netbeans.modules.php.editor.api.NameKind.Exact;
 import org.netbeans.modules.php.editor.api.PhpElementKind;
@@ -134,7 +135,7 @@ public abstract class ElementFilter {
     }
     public static <T extends PhpElement> ElementFilter forExcludedElements(final Collection<T> excludedElements) {
         return new ElementFilter() {
-            private ElementFilter delegate = null;
+            @NullAllowed private ElementFilter delegate = null;
             @Override
             public boolean isAccepted(PhpElement element) {
                 if (delegate == null) {
@@ -286,7 +287,7 @@ public abstract class ElementFilter {
 
     public static ElementFilter forMembersOfType(final TypeElement typeElement) {
         return new ElementFilter() {
-            private ElementFilter filterDelegate = null;
+            @NullAllowed private ElementFilter filterDelegate = null;
             @Override
             public boolean isAccepted(PhpElement element) {
                 if (element instanceof TypeMemberElement) {
@@ -302,7 +303,7 @@ public abstract class ElementFilter {
     }
     public static ElementFilter forMembersOfInterface() {
         return new ElementFilter() {
-            private ElementFilter filterDelegate = null;
+            @NullAllowed private ElementFilter filterDelegate = null;
             @Override
             public boolean isAccepted(PhpElement element) {
                 if (element instanceof TypeMemberElement) {
@@ -318,7 +319,7 @@ public abstract class ElementFilter {
     }
     public static ElementFilter forMembersOfClass() {
         return new ElementFilter() {
-            private ElementFilter filterDelegate = null;
+            @NullAllowed private ElementFilter filterDelegate = null;
             @Override
             public boolean isAccepted(PhpElement element) {
                 if (element instanceof TypeMemberElement) {
@@ -334,7 +335,7 @@ public abstract class ElementFilter {
     }
     public static ElementFilter forMembersOfTypeName(final TypeElement typeElement) {
         return new ElementFilter() {
-            private ElementFilter filterDelegate = null;
+            @NullAllowed private ElementFilter filterDelegate = null;
             @Override
             public boolean isAccepted(PhpElement element) {
                 if (element instanceof TypeMemberElement) {
@@ -349,7 +350,7 @@ public abstract class ElementFilter {
     }
     public static ElementFilter forMembersOfTypeName(final NameKind name) {
         return new ElementFilter() {
-            private ElementFilter filterDelegate = null;
+            @NullAllowed private ElementFilter filterDelegate = null;
             @Override
             public boolean isAccepted(PhpElement element) {
                 if (element instanceof TypeMemberElement) {

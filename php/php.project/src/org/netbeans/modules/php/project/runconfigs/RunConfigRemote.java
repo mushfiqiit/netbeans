@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.php.project.runconfigs;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.modules.php.project.PhpProject;
 import org.netbeans.modules.php.project.ProjectPropertiesSupport;
@@ -46,7 +47,7 @@ public final class RunConfigRemote extends RunConfigWeb<RunConfigRemote> {
 
     private RemoteConfiguration remoteConfiguration;
     private String uploadDirectory;
-    private PhpProjectProperties.UploadFiles uploadFilesType;
+    @NullAllowed private PhpProjectProperties.UploadFiles uploadFilesType;
     private boolean permissionsPreserved;
     private boolean uploadDirectly;
 
@@ -107,7 +108,7 @@ public final class RunConfigRemote extends RunConfigWeb<RunConfigRemote> {
         return uploadFilesType;
     }
 
-    public RunConfigRemote setUploadFilesType(UploadFiles uploadFilesType) {
+    public RunConfigRemote setUploadFilesType(@NullAllowed UploadFiles uploadFilesType) {
         this.uploadFilesType = uploadFilesType;
         return this;
     }

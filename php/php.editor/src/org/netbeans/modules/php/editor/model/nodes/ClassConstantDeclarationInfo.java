@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.php.editor.api.PhpModifiers;
 import org.netbeans.modules.php.editor.api.QualifiedName;
@@ -46,10 +47,10 @@ public class ClassConstantDeclarationInfo extends ASTNodeInfo<Identifier> {
     private static final int ARRAY_CUT_LENGTH = 50;
     private static final String UNKNOWN_VALUE = "?"; //NOI18N
 
-    private final String value;
+    @NullAllowed private final String value;
     private final ConstantDeclaration constantDeclaration;
 
-    ClassConstantDeclarationInfo(Identifier node, final String value, ConstantDeclaration constantDeclaration) {
+    ClassConstantDeclarationInfo(Identifier node, @NullAllowed final String value, ConstantDeclaration constantDeclaration) {
         super(node);
         this.value = value;
         this.constantDeclaration = constantDeclaration;
@@ -90,6 +91,7 @@ public class ClassConstantDeclarationInfo extends ASTNodeInfo<Identifier> {
         return new OffsetRange(name.getStartOffset(), name.getEndOffset());
     }
 
+    @CheckForNull
     public String getValue() {
         return value;
     }

@@ -20,6 +20,7 @@
 package org.netbeans.modules.java.source.parsing;
 
 import javax.swing.text.StyledDocument;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**XXX: maybe not needed anymore
  *
@@ -32,6 +33,7 @@ public interface DocumentProvider {
      *  code.
      *  @return {@link StyledDocument} or null
      */
+    @CheckForNull
     StyledDocument getDocument ();
 
     /**

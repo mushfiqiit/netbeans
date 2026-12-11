@@ -24,6 +24,7 @@ import java.lang.reflect.Modifier;
 import java.util.HashMap;
 import java.util.Arrays;
 import java.util.ArrayList;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
 * Token context defines the environment in which only a limited set
@@ -57,15 +58,15 @@ public class TokenContext {
 
     private final ArrayList tokenCategoryList = new ArrayList();
 
-    private TokenID[] tokenIDs;
+    @NullAllowed private TokenID[] tokenIDs;
 
-    private TokenCategory[] tokenCategories;
+    @NullAllowed private TokenCategory[] tokenCategories;
 
     private TokenContextPath contextPath;
 
-    private TokenContextPath[] allContextPaths;
+    @NullAllowed private TokenContextPath[] allContextPaths;
 
-    private TokenContextPath[] lastContextPathPair;
+    @NullAllowed private TokenContextPath[] lastContextPathPair;
 
     public TokenContext(String namePrefix) {
         this(namePrefix, EMPTY_CHILDREN);

@@ -34,6 +34,7 @@ import java.util.concurrent.TimeoutException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.extexecution.ExecutionDescriptor;
 import org.netbeans.api.extexecution.ExecutionService;
 import org.netbeans.api.extexecution.ExternalProcessBuilder;
@@ -150,6 +151,7 @@ class NbDefaultUnixBrowserImpl extends ExtBrowserImpl {
         }
     }
 
+    @CheckForNull
     private static String detectDefaultWebBrowser() {
         // XXX hotfix for #233047
         // assert !EventQueue.isDispatchThread();
@@ -235,7 +237,7 @@ class NbDefaultUnixBrowserImpl extends ExtBrowserImpl {
 
     static final class OutputProcessorFactory implements ExecutionDescriptor.InputProcessorFactory {
 
-        private volatile String output;
+        @NullAllowed private volatile String output;
 
 
         @Override
@@ -259,6 +261,7 @@ class NbDefaultUnixBrowserImpl extends ExtBrowserImpl {
             });
         }
 
+        @CheckForNull
         public String getOutput() {
             return output;
         }

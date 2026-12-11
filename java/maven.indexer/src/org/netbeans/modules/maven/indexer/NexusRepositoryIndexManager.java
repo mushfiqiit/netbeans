@@ -92,6 +92,7 @@ import org.codehaus.plexus.classworlds.realm.ClassRealm;
 import org.codehaus.plexus.component.repository.ComponentDescriptor;
 import org.codehaus.plexus.component.repository.ComponentRequirement;
 import org.codehaus.plexus.component.repository.exception.ComponentLookupException;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.embedder.EmbedderFactory;
 import org.netbeans.modules.maven.indexer.api.RepositoryInfo;
 import org.netbeans.modules.maven.indexer.api.RepositoryPreferences;
@@ -794,7 +795,7 @@ public final class NexusRepositoryIndexManager implements RepositoryIndexerImple
      * @see DefaultScannerListener
      * @see #artifactDiscovered(ArtifactContext, IndexingContext)
      */
-    private void scanLocalRepo(IndexingContext context, String fromPath, ArtifactScanningListener listener, boolean update) throws IOException {
+    private void scanLocalRepo(IndexingContext context, @NullAllowed String fromPath, ArtifactScanningListener listener, boolean update) throws IOException {
 
         File repositoryDirectory = context.getRepository();
         if (repositoryDirectory == null) {
@@ -993,7 +994,7 @@ public final class NexusRepositoryIndexManager implements RepositoryIndexerImple
         }
     }
    
-    private ResourceFetcher createFetcher(final Wagon wagon, TransferListener listener, AuthenticationInfo authenticationInfo, ProxyInfo proxyInfo) {
+    private ResourceFetcher createFetcher(final Wagon wagon, TransferListener listener, @NullAllowed AuthenticationInfo authenticationInfo, @NullAllowed ProxyInfo proxyInfo) {
         return new WagonFetcher(wagon, listener, authenticationInfo, proxyInfo);
     }
 
@@ -1069,7 +1070,7 @@ public final class NexusRepositoryIndexManager implements RepositoryIndexerImple
     }
 
     // somewhat based on maven-indexer impl (in WagonHelper) prior to removal in maven-indexer 7.0.0
-    private record WagonFetcher(Wagon wagon, TransferListener listener, AuthenticationInfo authenticationInfo, ProxyInfo proxyInfo) implements ResourceFetcher {
+    private record WagonFetcher(Wagon wagon, TransferListener listener, @NullAllowed AuthenticationInfo authenticationInfo, @NullAllowed ProxyInfo proxyInfo) implements ResourceFetcher {
 
         public WagonFetcher {
             Objects.requireNonNull(wagon);

@@ -24,6 +24,7 @@ import java.net.URL;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.parsing.api.Snapshot;
 import org.netbeans.modules.parsing.spi.Parser.Result;
 import org.netbeans.modules.parsing.spi.indexing.Context;
@@ -218,6 +219,7 @@ public final class PHPIndexer extends EmbeddingIndexer {
         public static final String NAME = "php"; // NOI18N
         public static final int VERSION = 40;
 
+        @CheckForNull
         @Override
         public EmbeddingIndexer createIndexer(final Indexable indexable, final Snapshot snapshot) {
 

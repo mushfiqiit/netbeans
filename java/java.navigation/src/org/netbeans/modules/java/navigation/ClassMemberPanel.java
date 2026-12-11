@@ -23,6 +23,7 @@ import java.lang.ref.Reference;
 import java.lang.ref.WeakReference;
 import javax.lang.model.element.Element;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.java.source.TreePathHandle;
@@ -47,13 +48,13 @@ import org.openide.util.lookup.Lookups;
 })
 public class ClassMemberPanel implements NavigatorPanelWithUndo, NavigatorPanelWithToolbar {
 
-    private static volatile ClassMemberPanel INSTANCE;   //Apparently not accessed in event dispatch thread in CaretListeningTask    
+    @NullAllowed private static volatile ClassMemberPanel INSTANCE;   //Apparently not accessed in event dispatch thread in CaretListeningTask    
     private static final RequestProcessor RP = new RequestProcessor(ClassMemberPanel.class.getName(),1);
     //@GuardedBy("ClassMemberPanel.class")
-    private static Reference<FileObject> lastFileRef = null;
+    @NullAllowed private static Reference<FileObject> lastFileRef = null;
 
     //@GuardedBy("this")
-    private ClassMemberPanelUI component;
+    @NullAllowed private ClassMemberPanelUI component;
     
     public ClassMemberPanel() {
     }
@@ -129,6 +130,7 @@ public class ClassMemberPanel implements NavigatorPanelWithUndo, NavigatorPanelW
         return this.component;
     }
     
+    @CheckForNull
     public static ClassMemberPanel getInstance() {
         return INSTANCE;
     }
@@ -144,6 +146,7 @@ public class ClassMemberPanel implements NavigatorPanelWithUndo, NavigatorPanelW
         return getClassMemberPanelUI().getToolbar();
     }
 
+    @CheckForNull
     static synchronized FileObject getLastUsedFile() {
         return lastFileRef == null ? null : lastFileRef.get();
     }

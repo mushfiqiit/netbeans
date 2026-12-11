@@ -33,6 +33,7 @@ import javax.swing.DefaultComboBoxModel;
 import javax.swing.DefaultListModel;
 import javax.swing.JDialog;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.html.editor.lib.api.HtmlVersion;
 import org.netbeans.modules.html.editor.lib.api.model.HtmlModel;
 import org.netbeans.modules.html.editor.lib.api.model.HtmlModelFactory;
@@ -592,6 +593,7 @@ public class SelectorsGroupEditor extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_classPrefixComboBoxActionPerformed
     
+    @CheckForNull
     private String getRule(String ruleType){
         String rule = null;
         if(ruleType.equals(ELEMENT_TYPE)){

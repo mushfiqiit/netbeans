@@ -18,6 +18,10 @@
  */
 package org.netbeans.modules.refactoring.java.ui.instant;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  *
  * @author Ralph Benjamin Ruijs <ralphbenjamin@netbeans.org>
@@ -25,10 +29,10 @@ package org.netbeans.modules.refactoring.java.ui.instant;
 public final class InstantOption {
     
     private final String displayName;
-    private final String tooltip;
+    @NullAllowed private final String tooltip;
     private boolean selected;
 
-    public InstantOption(String displayName, String tooltip, boolean selected) {
+    public InstantOption(String displayName, @NullAllowed String tooltip, boolean selected) {
         this.displayName = displayName;
         this.tooltip = tooltip;
         this.selected = selected;
@@ -45,6 +49,7 @@ public final class InstantOption {
     /**
      * The tooltip of the checkbox in the customizer.
      */
+    @CheckForNull
     public String tooltip() {
         return tooltip;
     }

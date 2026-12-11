@@ -21,6 +21,7 @@ package org.netbeans.modules.refactoring.spi.impl;
 import java.awt.*;
 import javax.swing.*;
 import javax.swing.tree.*;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.awt.HtmlRenderer;
 import org.openide.util.NbBundle;
 
@@ -29,7 +30,7 @@ import org.openide.util.NbBundle;
  */
 public class CheckRenderer extends JPanel implements TreeCellRenderer {
 
-    protected JCheckBox check;
+    @NullAllowed protected JCheckBox check;
     protected HtmlRenderer.Renderer renderer = HtmlRenderer.createRenderer();
     private CheckNode renderedNode;
     private static Dimension checkDim;

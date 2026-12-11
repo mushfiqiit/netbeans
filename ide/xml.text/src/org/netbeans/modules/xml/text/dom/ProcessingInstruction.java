@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.xml.text.dom;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.xml.text.api.dom.XMLSyntaxSupport;
 import org.netbeans.api.lexer.Token;
 
@@ -34,12 +36,12 @@ import org.w3c.dom.Node;
  */
 public final class ProcessingInstruction extends SyntaxNode implements org.w3c.dom.ProcessingInstruction {
     
-    private String target;
-    private String content;
+    @NullAllowed private String target;
+    @NullAllowed private String content;
 
     /** Creates a new instance of ProcessingInstructionImpl */
     public ProcessingInstruction(XMLSyntaxSupport syntax, Token<XMLTokenId> first,
-            int start, int end, String target, String content) {
+            int start, int end, @NullAllowed String target, @NullAllowed String content) {
         super(syntax, first, start, end);
         this.target = target;
         this.content = content;
@@ -52,10 +54,12 @@ public final class ProcessingInstruction extends SyntaxNode implements org.w3c.d
         return Node.PROCESSING_INSTRUCTION_NODE;
     }
     
+    @CheckForNull
     public String getNodeName() {
         return target;
     }
         
+    @CheckForNull
     public String getNodeValue() {
         return content;
     }
@@ -67,11 +71,13 @@ public final class ProcessingInstruction extends SyntaxNode implements org.w3c.d
         throw new ROException();
     }
 
+    @CheckForNull
     @Override
     public String getTarget() {
         return getNodeName();
     }
 
+    @CheckForNull
     @Override
     public String getData() {
         return getNodeValue();

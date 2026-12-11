@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.parsing.spi;
 
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * A service providing information about
  * low memory condition.
@@ -29,7 +31,7 @@ package org.netbeans.modules.parsing.spi;
 public final class LowMemoryWatcher {
 
     //@GuardedBy("LowMemoryWatcher.class")
-    private static LowMemoryWatcher instance;
+    @NullAllowed private static LowMemoryWatcher instance;
 
     private final org.netbeans.modules.parsing.lucene.support.LowMemoryWatcher delegate;
 

@@ -142,7 +142,7 @@ public final class PhpUnit {
     public static final Pattern ERR_LINE_PATTERN = Pattern.compile("\\#(?:\\d+| in) (.+)(?:\\(| on line )(\\d+)(\\):.+)?"); // NOI18N
 
     // #200489
-    private static volatile File suite; // ok if it is fetched more times
+    @NullAllowed private static volatile File suite; // ok if it is fetched more times
 
     private static final ConcurrentMap<PhpModule, PhpUnitVersion> VERSIONS = new ConcurrentHashMap<>();
 
@@ -620,7 +620,7 @@ public final class PhpUnit {
         return testedFileName + PhpUnit.TEST_FILE_SUFFIX;
     }
 
-    public static String makeTestClass(String testedClass) {
+    public static String makeTestClass(@NullAllowed String testedClass) {
         return testedClass + PhpUnit.TEST_CLASS_SUFFIX;
     }
 
@@ -628,7 +628,7 @@ public final class PhpUnit {
         return testedFileName + PhpUnit.SUITE_FILE_SUFFIX;
     }
 
-    public static String makeSuiteClass(String testedClass) {
+    public static String makeSuiteClass(@NullAllowed String testedClass) {
         return testedClass + PhpUnit.SUITE_CLASS_SUFFIX;
     }
 
@@ -717,6 +717,7 @@ public final class PhpUnit {
         return line;
     }
 
+    @CheckForNull
     public static File createConfigurationFile(PhpModule phpModule) {
         // simply get the first test directory
         assert !phpModule.getTestDirectories().isEmpty() : "Test directory must already be set";

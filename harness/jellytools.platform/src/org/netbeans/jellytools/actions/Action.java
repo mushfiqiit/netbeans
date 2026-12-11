@@ -26,6 +26,8 @@ import java.awt.event.ActionListener;
 import javax.swing.KeyStroke;
 import javax.swing.tree.TreePath;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.jellytools.JellyVersion;
 import org.netbeans.jellytools.MainWindowOperator;
 import org.netbeans.jellytools.nodes.Node;
@@ -119,7 +121,7 @@ public class Action {
     /**
      * menu path of current action or null when MENU_MODE is not supported
      */
-    protected String menuPath;
+    @NullAllowed protected String menuPath;
     /**
      * popup menu path of current action or null when POPUP_MODE is not
      * supported
@@ -134,12 +136,12 @@ public class Action {
      * Path to action instance FileObject in layer or null when API_MODE is not
      * supported or systemActionClass is used.
      */
-    protected String layerInstancePath;
+    @NullAllowed protected String layerInstancePath;
 
     /**
      * Array of key strokes or null when SHORTCUT_MODE is not supported.
      */
-    protected KeyStroke[] keystrokes;
+    @NullAllowed protected KeyStroke[] keystrokes;
 
     /**
      * Comparator used as default for all Action instances. It is set in static
@@ -149,7 +151,7 @@ public class Action {
     /**
      * Comparator used for this action instance.
      */
-    private StringComparator comparator;
+    @NullAllowed private StringComparator comparator;
 
     /**
      * creates new Action instance without API_MODE and SHORTCUT_MODE support
@@ -159,7 +161,7 @@ public class Action {
      * @param popupPath action path in popup menu (use null value if popup mode
      * shell is not supported)
      */
-    public Action(String menuPath, String popupPath) {
+    public Action(@NullAllowed String menuPath, @NullAllowed String popupPath) {
         this(menuPath, popupPath, null, (KeyStroke[]) null);
     }
 
@@ -173,7 +175,7 @@ public class Action {
      * @param systemActionClass String class name of SystemAction (use null
      * value if API mode is not supported)
      */
-    public Action(String menuPath, String popupPath, String systemActionClass) {
+    public Action(@NullAllowed String menuPath, @NullAllowed String popupPath, String systemActionClass) {
         this(menuPath, popupPath, systemActionClass, (KeyStroke[]) null);
     }
 
@@ -228,10 +230,11 @@ public class Action {
      * instead.
      */
     @Deprecated
-    public Action(String menuPath, String popupPath, String systemActionClass, Shortcut[] shortcuts) {
+    public Action(String menuPath, String popupPath, @NullAllowed String systemActionClass, Shortcut[] shortcuts) {
         this(menuPath, popupPath, systemActionClass, convertShortcuts(shortcuts));
     }
 
+    @CheckForNull
     private static KeyStroke[] convertShortcuts(Shortcut[] shortcuts) {
         KeyStroke[] keystrokes = null;
         if (shortcuts != null) {
@@ -273,7 +276,7 @@ public class Action {
      * @param popupPath action path in popup menu (use null value if popup mode
      * shell is not supported)
      */
-    public Action(String menuPath, String popupPath, KeyStroke keystroke) {
+    public Action(String menuPath, @NullAllowed String popupPath, KeyStroke keystroke) {
         this(menuPath, popupPath, null, keystroke);
     }
 
@@ -303,7 +306,7 @@ public class Action {
      * @param systemActionClass String class name of SystemAction (use null
      * value if API mode is not supported)
      */
-    public Action(String menuPath, String popupPath, String systemActionClass, KeyStroke keystroke) {
+    public Action(@NullAllowed String menuPath, @NullAllowed String popupPath, @NullAllowed String systemActionClass, KeyStroke keystroke) {
         this(menuPath, popupPath, systemActionClass, new KeyStroke[]{keystroke});
     }
 
@@ -319,7 +322,7 @@ public class Action {
      * @param systemActionClass String class name of SystemAction (use null
      * value if API mode is not supported)
      */
-    public Action(String menuPath, String popupPath, String systemActionClass, KeyStroke[] keystrokes) {
+    public Action(@NullAllowed String menuPath, @NullAllowed String popupPath, @NullAllowed String systemActionClass, @NullAllowed KeyStroke[] keystrokes) {
         this.menuPath = menuPath;
         this.popupPath = popupPath;
         if (systemActionClass == null) {
@@ -1076,6 +1079,7 @@ public class Action {
      *
      * @return String main menu path (or null if not suported)
      */
+    @CheckForNull
     public String getMenuPath() {
         return menuPath;
     }
@@ -1094,6 +1098,7 @@ public class Action {
      *
      * @return an array of KeyStroke objects or null if not defined.
      */
+    @CheckForNull
     public KeyStroke[] getKeyStrokes() {
         if (keystrokes != null) {
             return keystrokes.clone();

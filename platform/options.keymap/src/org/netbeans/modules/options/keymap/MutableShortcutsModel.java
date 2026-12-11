@@ -37,6 +37,7 @@ import javax.swing.KeyStroke;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.text.TextAction;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.core.options.keymap.api.KeyStrokeUtils;
@@ -66,7 +67,7 @@ class MutableShortcutsModel extends ShortcutsFinderImpl implements ShortcutsFind
     /**
      * Current profile
      */
-    private volatile String              currentProfile;
+    @NullAllowed private volatile String              currentProfile;
 
     /**
      * Key: category name. Value = pair of List&lt;ShortcutAction>. The 1st List
@@ -100,9 +101,9 @@ class MutableShortcutsModel extends ShortcutsFinderImpl implements ShortcutsFind
     
     private volatile boolean dirty;
     
-    private List<ChangeListener> chListeners;
+    @NullAllowed private List<ChangeListener> chListeners;
     
-    public MutableShortcutsModel(@NonNull KeymapModel model, ShortcutsFinder master) {
+    public MutableShortcutsModel(@NonNull KeymapModel model, @NullAllowed ShortcutsFinder master) {
         super(model);
         this.master = master == null ? Lookup.getDefault().lookup(ShortcutsFinder.class) : master;
     }
@@ -257,6 +258,7 @@ class MutableShortcutsModel extends ShortcutsFinderImpl implements ShortcutsFind
         }
     }
     
+    @CheckForNull
     public ShortcutAction findActionForShortcut (String shortcut) {
         return findActionForShortcut (shortcut, "", false, null, "");
     }
@@ -296,6 +298,7 @@ class MutableShortcutsModel extends ShortcutsFinderImpl implements ShortcutsFind
         return set;
     }
     
+    @CheckForNull
     private ShortcutAction findActionForShortcut (String shortcut, String category, boolean prefixSearch, Set<ShortcutAction> set, String completeMultikeySC) {
         //search in modified profiles first
         Map<ShortcutAction, Set<String>> map = modifiedProfiles.get(getCurrentProfile());
@@ -342,6 +345,7 @@ class MutableShortcutsModel extends ShortcutsFinderImpl implements ShortcutsFind
         return null;
     }
 
+    @CheckForNull
     protected ShortcutAction findActionForId (String actionId, String category, boolean delegate) {
         // check whether the ID is not a duplicate one -> no action found:
         Iterator it = getItems (category).iterator ();
@@ -450,6 +454,7 @@ class MutableShortcutsModel extends ShortcutsFinderImpl implements ShortcutsFind
      * @param force if true, does not check conflicts; used after user confirmation
      * @return {@code null} for success, or collection of conflicting actions 
      */
+    @CheckForNull
     synchronized Collection<ShortcutAction> revertShortcutsToDefault(ShortcutAction action, boolean force) {
         if (model.isCustomProfile(getCurrentProfile())) {
             return null;
@@ -494,7 +499,7 @@ class MutableShortcutsModel extends ShortcutsFinderImpl implements ShortcutsFind
         setDirty();
     }
 
-    public void removeShortcut (ShortcutAction action, String shortcut) {
+    public void removeShortcut (ShortcutAction action, @NullAllowed String shortcut) {
         Set<String> s = new LinkedHashSet<String> (Arrays.asList (getShortcuts (action)));
         s.remove (shortcut);
         setShortcuts(action, s);
@@ -518,7 +523,7 @@ class MutableShortcutsModel extends ShortcutsFinderImpl implements ShortcutsFind
         return result;
     }
     
-    /* test only */ synchronized Task postApply() {
+    /* test only */ @CheckForNull synchronized Task postApply() {
         if (applyInProgress) {
             return null;
         }
@@ -642,6 +647,7 @@ class MutableShortcutsModel extends ShortcutsFinderImpl implements ShortcutsFind
      * (like Alt+A B). Returns null if text is not parsable, and empty array
      * for empty string.
      */
+    @CheckForNull
     private static KeyStroke[] getKeyStrokes (String keyStrokes, String delim) {
         if (keyStrokes.length () == 0) return new KeyStroke [0];
         StringTokenizer st = new StringTokenizer (keyStrokes, delim);

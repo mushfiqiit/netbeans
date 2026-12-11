@@ -286,9 +286,9 @@ public final class SourceAnalyzerFactory {
         private final URL siblingUrl;
         private final String sourceName;
         private final boolean signatureFiles;
-        private final Set<? super Pair<String,String>> topLevels;
-        private final Set<? super ElementHandle<TypeElement>> newTypes;
-        private final Set<? super ElementHandle<ModuleElement>> newModules;
+        @NullAllowed private final Set<? super Pair<String,String>> topLevels;
+        @NullAllowed private final Set<? super ElementHandle<TypeElement>> newTypes;
+        @NullAllowed private final Set<? super ElementHandle<ModuleElement>> newModules;
         private final Set<Symbol> imports;
         private final Set<Symbol> staticImports;
         private final Set<Symbol> unusedPkgImports;
@@ -299,8 +299,8 @@ public final class SourceAnalyzerFactory {
         private boolean isStaticImport;
         private boolean isPkgImport;
         private State state;
-        private Element enclosingElement = null;
-        private Set<String> rsList;         //List of references from source in case when the source has more top levels or is wrongly packaged
+        @NullAllowed private Element enclosingElement = null;
+        @NullAllowed private Set<String> rsList;         //List of references from source in case when the source has more top levels or is wrongly packaged
         private boolean crossedTopLevel;    //True when the visitor already reached the correctly packaged top level
         private boolean mainMethod;
 

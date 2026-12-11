@@ -36,7 +36,9 @@ import org.apache.maven.artifact.repository.ArtifactRepository;
 import org.apache.maven.artifact.resolver.ArtifactNotFoundException;
 import org.apache.maven.artifact.resolver.ArtifactResolutionException;
 import org.apache.maven.repository.RepositorySystem;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.aggregate.AggregateProgressHandle;
 import org.netbeans.modules.maven.embedder.EmbedderFactory;
 import org.netbeans.modules.maven.embedder.MavenEmbedder;
@@ -63,12 +65,12 @@ public final class Archetype {
     private String artifactId;
     private String groupId;
     private String version;
-    private String name;
-    private String description;
-    private String repository;
+    @NullAllowed private String name;
+    @NullAllowed private String description;
+    @NullAllowed private String repository;
     public final boolean deletable;
-    private Artifact artifact;
-    private Artifact pomArtifact;
+    @NullAllowed private Artifact artifact;
+    @NullAllowed private Artifact pomArtifact;
 
     
     public Archetype(boolean deletable) {
@@ -118,15 +120,16 @@ public final class Archetype {
         return name;
     }
     
-    public void setName(String name) {
+    public void setName(@NullAllowed String name) {
         this.name = name;
     }
     
+    @CheckForNull
     public String getDescription() {
         return description;
     }
     
-    public void setDescription(String description) {
+    public void setDescription(@NullAllowed String description) {
         this.description = description;
     }
     
@@ -134,7 +137,7 @@ public final class Archetype {
      * optional property.
      * @param repo
      */ 
-    public void setRepository(String repo) {
+    public void setRepository(@NullAllowed String repo) {
         repository = repo;
     }
     
@@ -142,6 +145,7 @@ public final class Archetype {
      * optional property.
      * @return 
      */
+    @CheckForNull
     public String getRepository() {
         return repository;
     }
@@ -167,11 +171,13 @@ public final class Archetype {
                     return "jar"; //NOI18N
                 }
 
+                @CheckForNull
                 @Override
                 public String getDirectory() {
                     return null;
                 }
 
+                @CheckForNull
                 @Override
                 public String getClassifier() {
                     return null;

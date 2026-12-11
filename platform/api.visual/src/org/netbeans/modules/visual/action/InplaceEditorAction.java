@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.visual.action;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.action.InplaceEditorProvider;
 import org.netbeans.api.visual.action.WidgetAction;
 import org.netbeans.modules.visual.util.GeomUtil;
@@ -36,10 +38,10 @@ import java.util.EnumSet;
 public final class InplaceEditorAction<C extends JComponent> extends WidgetAction.LockedAdapter implements InplaceEditorProvider.TypedEditorController {
 
     private InplaceEditorProvider<C> provider;
-    private C editor = null;
-    private Widget widget = null;
-    private Rectangle rectangle = null;
-    private InplaceEditorProvider.EditorInvocationType invocationType;
+    @NullAllowed private C editor = null;
+    @NullAllowed private Widget widget = null;
+    @NullAllowed private Rectangle rectangle = null;
+    @NullAllowed private InplaceEditorProvider.EditorInvocationType invocationType;
 
     public InplaceEditorAction(InplaceEditorProvider<C> provider) {
         this.provider = provider;
@@ -258,6 +260,7 @@ public final class InplaceEditorAction<C extends JComponent> extends WidgetActio
         editor.repaint();
     }
 
+    @CheckForNull
     public InplaceEditorProvider.EditorInvocationType getEditorInvocationType () {
         return invocationType;
     }

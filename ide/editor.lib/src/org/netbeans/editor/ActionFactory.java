@@ -62,6 +62,8 @@ import javax.swing.undo.UndoableEdit;
 import javax.swing.text.AbstractDocument;
 import javax.swing.text.View;
 import javax.swing.undo.UndoManager;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.caret.CaretInfo;
 import org.netbeans.api.editor.EditorActionNames;
 import org.netbeans.api.editor.EditorActionRegistration;
@@ -1324,9 +1326,9 @@ public class ActionFactory {
 
         static final long serialVersionUID = 0L;
         
-        private Reference<JEditorPane> paneRef;
+        @NullAllowed private Reference<JEditorPane> paneRef;
         
-        private Reference<JToggleButton> toggleButtonRef;
+        @NullAllowed private Reference<JToggleButton> toggleButtonRef;
 
         public ToggleRectangularSelectionAction() {
             super(EditorActionNames.toggleRectangularSelection);
@@ -1347,10 +1349,12 @@ public class ActionFactory {
             updateState();
         }
         
+        @CheckForNull
         JEditorPane getPane() {
             return (paneRef != null ? paneRef.get() : null);
         }
         
+        @CheckForNull
         JToggleButton getToggleButton() {
             return (toggleButtonRef != null ? toggleButtonRef.get() : null);
         }
@@ -2290,6 +2294,7 @@ public class ActionFactory {
         public void actionPerformed(ActionEvent evt, JTextComponent target) {
         }
 
+        @CheckForNull
         public JMenuItem getPopupMenuItem(JTextComponent target) {
             EditorUI ui = Utilities.getEditorUI(target);
             try {
@@ -2312,13 +2317,13 @@ public class ActionFactory {
 
         static final long serialVersionUID =-3502499718130556526L;
         
-        private JCheckBoxMenuItem item = null;
+        @NullAllowed private JCheckBoxMenuItem item = null;
 
         public ToggleLineNumbersAction() {
             super(BaseKit.toggleLineNumbersAction); // Due to creation from MainMenuAction
         }
 
-        public void actionPerformed(ActionEvent evt, JTextComponent target) {
+        public void actionPerformed(@NullAllowed ActionEvent evt, JTextComponent target) {
             toggleLineNumbers();
         }
         

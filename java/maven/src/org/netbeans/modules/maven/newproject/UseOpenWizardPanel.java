@@ -22,6 +22,7 @@ package org.netbeans.modules.maven.newproject;
 import java.awt.Component;
 import javax.swing.event.ChangeListener;
 import static org.netbeans.modules.maven.newproject.Bundle.*;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.WizardDescriptor;
 import org.openide.util.HelpCtx;
 import org.openide.util.NbBundle.Messages;
@@ -32,7 +33,7 @@ import org.openide.util.NbBundle.Messages;
  */
 public class UseOpenWizardPanel implements WizardDescriptor.Panel {
     
-    private UseOpenPanel component;
+    @NullAllowed private UseOpenPanel component;
     
     /** Creates a new instance of templateWizardPanel */
     public UseOpenWizardPanel() {

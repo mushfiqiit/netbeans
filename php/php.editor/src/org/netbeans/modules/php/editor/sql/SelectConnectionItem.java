@@ -26,6 +26,7 @@ import java.awt.event.KeyEvent;
 import javax.swing.ImageIcon;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.db.explorer.DatabaseConnection;
 import org.netbeans.api.editor.completion.Completion;
 import org.netbeans.editor.Utilities;
@@ -44,7 +45,7 @@ public class SelectConnectionItem implements CompletionItem {
     private static final ImageIcon CONNECTION_ICON = ImageUtilities.loadImageIcon("org/netbeans/modules/php/editor/resources/connection.gif", false); // NOI18N
 
     private Document doc;
-    private DatabaseConnection dbconn;
+    @NullAllowed private DatabaseConnection dbconn;
 
     public SelectConnectionItem(Document doc) {
         this.doc = doc;

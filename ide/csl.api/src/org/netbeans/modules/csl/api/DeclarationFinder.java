@@ -27,6 +27,7 @@ import javax.swing.text.Document;
 
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.spi.ParserResult;
 import org.openide.filesystems.FileObject;
 
@@ -74,11 +75,11 @@ public interface DeclarationFinder {
         public static final DeclarationLocation NONE = new DeclarationLocation(null, -1);
         private final FileObject fileObject;
         private final int offset;
-        private final URL url;
-        private List<AlternativeLocation> alternatives;
+        @NullAllowed private final URL url;
+        @NullAllowed private List<AlternativeLocation> alternatives;
         /** Associated element, if any */
-        private ElementHandle element;
-        private String invalidMessage;
+        @NullAllowed private ElementHandle element;
+        @NullAllowed private String invalidMessage;
 
         public DeclarationLocation(@NonNull final FileObject fileObject, final int offset) {
             this.fileObject = fileObject;

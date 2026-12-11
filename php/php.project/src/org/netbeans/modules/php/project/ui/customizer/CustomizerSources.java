@@ -44,6 +44,8 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.PhpVersion;
 import org.netbeans.modules.php.project.PhpProject;
 import org.netbeans.modules.php.project.ProjectPropertiesSupport;
@@ -352,10 +354,11 @@ public final class CustomizerSources extends JPanel implements SourcesFolderProv
         return webRoot;
     }
 
-    private static boolean isDefaultWebRoot(String webRoot) {
+    private static boolean isDefaultWebRoot(@NullAllowed String webRoot) {
         return webRoot == null || webRoot.trim().length() == 0 || webRoot.equals(".") || DEFAULT_WEB_ROOT.equals(webRoot); // NOI18N
     }
 
+    @CheckForNull
     private File getCopyTargetDir() {
         LocalServer localServer = copyFilesVisual.getLocalServer();
         // #132864

@@ -28,6 +28,7 @@ import javax.swing.JComponent;
 import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.JRadioButtonMenuItem;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.hudson.api.HudsonInstance;
 import org.netbeans.modules.hudson.api.HudsonView;
 import static org.netbeans.modules.hudson.ui.actions.Bundle.*;
@@ -60,7 +61,7 @@ public class ViewSwitcher extends AbstractAction implements ContextAwareAction, 
         return new ViewSwitcher(instances.size() == 1 ? instances.iterator().next() : null);
     }
 
-    private ViewSwitcher(HudsonInstance instance) {
+    private ViewSwitcher(@NullAllowed HudsonInstance instance) {
         super(ViewSwitcher_label());
         this.instance = instance;
     }

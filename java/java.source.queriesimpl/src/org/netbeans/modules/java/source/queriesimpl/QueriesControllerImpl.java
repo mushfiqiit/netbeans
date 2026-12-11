@@ -21,7 +21,9 @@ package org.netbeans.modules.java.source.queriesimpl;
 import java.io.IOException;
 import java.util.List;
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.JavaSource;
 import org.netbeans.api.java.source.ModificationResult;
@@ -42,6 +44,7 @@ import org.openide.util.lookup.ServiceProvider;
 @ServiceProvider(service=QueriesController.class)
 public class QueriesControllerImpl implements QueriesController {
 
+    @CheckForNull
     @Override
     public <R> R runQuery(@NonNull Context<R> ctx) throws QueryException {
         final URL url = ctx.getURL();
@@ -96,7 +99,7 @@ public class QueriesControllerImpl implements QueriesController {
     private static class QueryTask<C extends CompilationController, R> implements Task<C> {
 
         private final Context<R> ctx;
-        private R result;
+        @NullAllowed private R result;
 
         private QueryTask(@NonNull final Context<R> ctx) {
             assert ctx != null;
@@ -108,6 +111,7 @@ public class QueriesControllerImpl implements QueriesController {
             result = ctx.execute(new JavaOperationsImpl<R>(parameter));
         }
 
+        @CheckForNull
         public R getResult() {
             return result;
         }

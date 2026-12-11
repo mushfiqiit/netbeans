@@ -24,6 +24,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.spi.testing.run.TestCase;
 
 public final class TapParser {
@@ -43,10 +44,10 @@ public final class TapParser {
     private final List<TestSuiteVo> testSuites = new ArrayList<>();
     private final List<String> commentLines = new ArrayList<>();
 
-    private TestSuiteVo testSuite = null;
+    @NullAllowed private TestSuiteVo testSuite = null;
     private TestCaseVo testCase = null;
     private int testCaseCount = 0;
-    private State state = null;
+    @NullAllowed private State state = null;
 
 
     public TapParser() {

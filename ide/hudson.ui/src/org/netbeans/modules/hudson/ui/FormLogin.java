@@ -22,6 +22,7 @@ package org.netbeans.modules.hudson.ui;
 import java.net.URL;
 import java.util.prefs.Preferences;
 import javax.swing.JPanel;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.keyring.Keyring;
 import org.netbeans.modules.hudson.api.HudsonManager;
 import org.netbeans.modules.hudson.spi.PasswordAuthorizer;
@@ -48,6 +49,7 @@ public class FormLogin extends JPanel {
     @ServiceProvider(service=PasswordAuthorizer.class, position=1000)
     public static class AuthImpl implements PasswordAuthorizer {
 
+        @CheckForNull
         @Messages({
             "FormLogin.log_in=Log in to Jenkins",
             "# {0} - server location", "# {1} - user name", "FormLogin.password_description=Password for {1} on {0}"

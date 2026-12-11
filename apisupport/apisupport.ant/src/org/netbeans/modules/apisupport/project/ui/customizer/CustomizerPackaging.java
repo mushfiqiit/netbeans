@@ -22,6 +22,7 @@ package org.netbeans.modules.apisupport.project.ui.customizer;
 import java.io.File;
 import javax.swing.JFileChooser;
 import javax.swing.event.DocumentEvent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.apisupport.project.api.UIUtil;
 import org.netbeans.modules.apisupport.project.ui.ApisupportAntUIUtils;
 import org.netbeans.spi.project.support.ant.PropertyUtils;
@@ -90,6 +91,7 @@ final class CustomizerPackaging extends NbPropertyPanel.Single {
         return licenseValue.getText().trim();
     }
     
+    @CheckForNull
     private File getCurrentLicenceFile() {
         File file = null;
         String currentLicence = getCurrentLicence();

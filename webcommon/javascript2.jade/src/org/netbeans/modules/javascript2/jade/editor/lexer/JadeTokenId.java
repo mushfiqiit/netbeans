@@ -22,6 +22,7 @@ import java.util.Collection;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.html.lexer.HTMLTokenId;
 import org.netbeans.api.lexer.InputAttributes;
 import org.netbeans.api.lexer.Language;
@@ -121,7 +122,7 @@ public enum JadeTokenId implements TokenId {
     private final String text;
     private final String primaryCategory;
     
-    JadeTokenId(String text, String primaryCategory) {
+    JadeTokenId(@NullAllowed String text, String primaryCategory) {
         this.text = text;
         this.primaryCategory = primaryCategory;
     }

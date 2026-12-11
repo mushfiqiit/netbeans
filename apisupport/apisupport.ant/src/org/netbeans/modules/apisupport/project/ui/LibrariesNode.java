@@ -40,6 +40,7 @@ import javax.swing.AbstractAction;
 import javax.swing.Action;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.BaseProgressUtils;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
@@ -167,7 +168,7 @@ final class LibrariesNode extends AbstractNode {
 
         private static final String JDK_PLATFORM_NAME = "jdkPlatform"; // NOI18N
         private final NbModuleProject project;
-        private ImageIcon librariesIcon;
+        @NullAllowed private ImageIcon librariesIcon;
 
         LibrariesChildren(final NbModuleProject project) {
             this.project = project;
@@ -643,7 +644,7 @@ final class LibrariesNode extends AbstractNode {
 
         private final ModuleDependency dep;
         private final NbModuleProject project;
-        private URL currectJavadoc;
+        @NullAllowed private URL currectJavadoc;
 
         ShowJavadocAction(final ModuleDependency dep, final NbModuleProject project) {
             super(getMessage("CTL_ShowJavadoc"));

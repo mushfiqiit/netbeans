@@ -54,6 +54,7 @@ public final class SeleniumTestingProvider {
                 seleniumTestingProvider.notifyEnabled(project, enabled);
             }
 
+            @CheckForNull
             @Override
             public CustomizerPanelImplementation createCustomizerPanel(SeleniumTestingProvider seleniumTestingProvider, Project project) {
                 return seleniumTestingProvider.createCustomizerPanel(project);

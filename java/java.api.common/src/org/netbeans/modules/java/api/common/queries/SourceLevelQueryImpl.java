@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.java.api.common.queries;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.java.api.common.util.CommonProjectUtils;
 import org.netbeans.spi.project.support.ant.PropertyEvaluator;
 import org.openide.filesystems.FileObject;
@@ -37,6 +38,7 @@ class SourceLevelQueryImpl implements org.netbeans.spi.java.queries.SourceLevelQ
         this.evaluator = evaluator;
     }
     
+    @CheckForNull
     @Override
     public String getSourceLevel(FileObject javaFile) {
         return SourceLevelQueryImpl2.findSourceLevel(

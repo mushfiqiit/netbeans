@@ -20,6 +20,7 @@ package org.netbeans.modules.java.lsp.server;
 
 import java.io.IOException;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.sendopts.CommandException;
 import org.netbeans.modules.java.lsp.server.debugging.Debugger;
 import org.netbeans.modules.java.lsp.server.protocol.Server;
@@ -32,11 +33,13 @@ import org.openide.util.NbBundle.Messages;
 
 public final class LspArgsProcessor implements ArgsProcessor {
 
+    @NullAllowed
     @Arg(longName="start-java-language-server", defaultValue = "")
     @Description(shortDescription="#DESC_StartJavaLanguageServer")
     @Messages("DESC_StartJavaLanguageServer=Starts the Java Language Server")
     public String lsPort;
 
+    @NullAllowed
     @Arg(longName="start-java-debug-adapter-server", defaultValue = "")
     @Description(shortDescription="#DESC_StartJavaDebugAdapterServer")
     @Messages("DESC_StartJavaDebugAdapterServer=Starts the Java Debug Adapter Server")

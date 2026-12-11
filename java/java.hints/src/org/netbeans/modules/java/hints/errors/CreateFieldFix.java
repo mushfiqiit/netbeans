@@ -27,6 +27,7 @@ import javax.lang.model.element.Modifier;
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.ModificationResult;
 import org.netbeans.api.java.source.Task;
 import org.netbeans.api.java.source.ClasspathInfo;
@@ -80,6 +81,7 @@ public final class CreateFieldFix extends ModificationResultBasedFix implements 
         return NbBundle.getMessage(CreateFieldFix.class, "LBL_FIX_Create_Field", name, inFQN);        
     }
 
+    @CheckForNull
     @Override
     public ChangeInfo implement() throws IOException {
         ModificationResult diff = getModificationResult();

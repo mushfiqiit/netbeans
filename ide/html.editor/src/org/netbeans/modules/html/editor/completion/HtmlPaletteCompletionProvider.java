@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.html.editor.completion;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.TokenId;
 import org.netbeans.modules.html.editor.api.completion.HtmlCompletionItem;
 import java.awt.Color;
@@ -86,7 +88,7 @@ public class HtmlPaletteCompletionProvider implements CompletionProvider {
 
         private int completionExpressionStartOffset = -1;
         private JTextComponent component;
-        private Collection<PaletteCompletionItem> items;
+        @NullAllowed private Collection<PaletteCompletionItem> items;
 
         @Override
         protected void query(final CompletionResultSet resultSet, final Document doc, final int offset) {
@@ -252,6 +254,7 @@ public class HtmlPaletteCompletionProvider implements CompletionProvider {
             this.component = component;
         }
 
+        @CheckForNull
         private TokenSequence getTokenSequence(Document doc, int offset) {
             TokenHierarchy<Document> th = TokenHierarchy.get(doc);
             List<TokenSequence<?>> sequences = th.embeddedTokenSequences(offset, true);

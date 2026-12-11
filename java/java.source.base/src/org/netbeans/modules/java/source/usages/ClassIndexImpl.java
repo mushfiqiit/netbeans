@@ -88,7 +88,7 @@ public abstract class ClassIndexImpl {
     }
 
     public static final ThreadLocal<AtomicBoolean> cancel = new ThreadLocal<AtomicBoolean> ();       
-    public static ClassIndexFactory FACTORY;
+    @NullAllowed public static ClassIndexFactory FACTORY;
     private static final Logger LOG = Logger.getLogger(ClassIndexImpl.class.getName());
     
     private State state = State.NEW;
@@ -129,9 +129,10 @@ public abstract class ClassIndexImpl {
     
     public abstract SourceAnalyzerFactory.StorableAnalyzer getSourceAnalyser ();
     
+    @CheckForNull
     public abstract String getSourceName (String binaryName) throws IOException, InterruptedException;
     
-    public abstract void setDirty (URL url);
+    public abstract void setDirty (@NullAllowed URL url);
     
     public abstract boolean isValid ();
 

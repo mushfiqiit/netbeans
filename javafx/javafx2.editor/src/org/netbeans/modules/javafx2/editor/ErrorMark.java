@@ -19,6 +19,7 @@
 package org.netbeans.modules.javafx2.editor;
 
 import java.util.Arrays;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javafx2.editor.completion.model.FxNode;
 
 /**
@@ -54,7 +55,7 @@ public final class ErrorMark {
     /**
      * Target of the error, possibly null for low-level errors
      */
-    private final FxNode  target;
+    @NullAllowed private final FxNode  target;
     
     public ErrorMark(int offset, int len, String errorType, String message, Object... params) {
         this(null, true, offset, len, errorType, message, params);
@@ -64,7 +65,7 @@ public final class ErrorMark {
         this(null, true, offset, len, errorType, message, params);
     }
 
-    ErrorMark(FxNode target, boolean error, int offset, int len, String errorType, String message, Object... params) {
+    ErrorMark(@NullAllowed FxNode target, boolean error, int offset, int len, String errorType, String message, Object... params) {
         this.target = target;
         this.error = error;
         this.offset = offset;

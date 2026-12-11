@@ -34,6 +34,8 @@ import java.util.Set;
 import java.util.concurrent.Future;
 import java.util.logging.Logger;
 import java.util.logging.Level;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerManager;
@@ -63,17 +65,17 @@ public final class MavenJPDAStart {
      */
     private String transport = "dt_socket"; //NOI18N
     
-    private String name;
+    @NullAllowed private String name;
     
-    private String stopClassName;
+    @NullAllowed private String stopClassName;
     
-    private String stopMethod;
+    @NullAllowed private String stopMethod;
     
-    private ClassPath additionalSourcePath;
+    @NullAllowed private ClassPath additionalSourcePath;
     
     
     private final Project project;
-    private volatile Future<?> lastFuture;
+    @NullAllowed private volatile Future<?> lastFuture;
 
     private MavenJPDAStart(Project p) {
         this.project = p;
@@ -194,7 +196,7 @@ public final class MavenJPDAStart {
 
     private static class Listener extends DebuggerManagerAdapter {
         
-        private MethodBreakpoint breakpoint;
+        @NullAllowed private MethodBreakpoint breakpoint;
         private final Set debuggers = new HashSet();
         
         
@@ -280,6 +282,7 @@ public final class MavenJPDAStart {
         this.transport = transport;
     }
     
+    @CheckForNull
     public String getName() {
         return name;
     }
@@ -292,10 +295,11 @@ public final class MavenJPDAStart {
         return stopClassName;
     }
     
-    public void setStopClassName(String stopClassName) {
+    public void setStopClassName(@NullAllowed String stopClassName) {
         this.stopClassName = stopClassName;
     }
 
+    @CheckForNull
     public String getStopMethod() {
         return stopMethod;
     }
@@ -304,6 +308,7 @@ public final class MavenJPDAStart {
         this.stopMethod = stopMethod;
     }
 
+    @CheckForNull
     public ClassPath getAdditionalSourcePath() {
         return additionalSourcePath;
     }

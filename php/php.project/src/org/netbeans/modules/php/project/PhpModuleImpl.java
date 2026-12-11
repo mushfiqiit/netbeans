@@ -24,6 +24,8 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
@@ -44,7 +46,7 @@ public class PhpModuleImpl implements PhpModule {
     private final PhpProject phpProject;
 
     // @GuardedBy("this")
-    private Lookup lookup;
+    @NullAllowed private Lookup lookup;
 
 
     public PhpModuleImpl(PhpProject phpProject) {
@@ -71,6 +73,7 @@ public class PhpModuleImpl implements PhpModule {
         return ProjectPropertiesSupport.getProjectDirectory(phpProject);
     }
 
+    @CheckForNull
     @Override
     public FileObject getSourceDirectory() {
         return ProjectPropertiesSupport.getSourcesDirectory(phpProject);
@@ -81,8 +84,9 @@ public class PhpModuleImpl implements PhpModule {
         return ProjectPropertiesSupport.getTestDirectories(phpProject, false);
     }
 
+    @CheckForNull
     @Override
-    public FileObject getTestDirectory(FileObject file) {
+    public FileObject getTestDirectory(@NullAllowed FileObject file) {
         return ProjectPropertiesSupport.getTestDirectory(phpProject, file, false);
     }
 

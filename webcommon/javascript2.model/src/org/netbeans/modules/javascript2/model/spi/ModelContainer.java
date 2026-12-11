@@ -21,6 +21,7 @@ package org.netbeans.modules.javascript2.model.spi;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript2.model.ModelAccessor;
 import org.netbeans.modules.javascript2.model.api.Model;
 import org.netbeans.modules.javascript2.types.spi.ParserResult;
@@ -33,7 +34,7 @@ public final class ModelContainer {
 
     private static final Logger LOGGER = Logger.getLogger(ModelContainer.class.getName());
 
-    private Model model;
+    @NullAllowed private Model model;
 
     @NonNull
     public Model getModel(ParserResult info, boolean reload) {

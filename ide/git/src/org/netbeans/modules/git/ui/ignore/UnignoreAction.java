@@ -28,6 +28,7 @@ import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.git.client.GitClient;
 import org.netbeans.libs.git.GitException;
 import org.netbeans.libs.git.progress.FileListener;
@@ -57,6 +58,7 @@ import org.openide.util.actions.SystemAction;
 @NbBundle.Messages("LBL_UnignoreAction_Name=Un&ignore")
 public class UnignoreAction extends MultipleRepositoryAction {
 
+    @CheckForNull
     @Override
     protected Task performAction (File repository, File[] roots, VCSContext context) {
         return unignore(repository, roots);
@@ -79,6 +81,7 @@ public class UnignoreAction extends MultipleRepositoryAction {
         return enabled;
     }
 
+    @CheckForNull
     public Task unignore (File repository, File[] roots) {
         final File[] toUnignore = filterRoots(roots);
         if (toUnignore.length == 0) {

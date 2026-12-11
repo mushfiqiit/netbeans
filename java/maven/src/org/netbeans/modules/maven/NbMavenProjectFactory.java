@@ -22,6 +22,7 @@ package org.netbeans.modules.maven;
 import java.io.File;
 import java.io.IOException;
 import java.util.concurrent.atomic.AtomicBoolean;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.modules.maven.api.NbMavenProject;
@@ -76,6 +77,7 @@ public class NbMavenProjectFactory implements ProjectFactory2 {
         return true;
     }
 
+    @CheckForNull
     public @Override ProjectManager.Result isProject2(FileObject projectDirectory) {
         if (isProject(projectDirectory)) {
             return new ProjectManager.Result(
@@ -85,6 +87,7 @@ public class NbMavenProjectFactory implements ProjectFactory2 {
         return null;
     }
 
+    @CheckForNull
     public @Override Project loadProject(FileObject fileObject, ProjectState projectState) throws IOException { 
         if (!isProject(fileObject)) {
             return null;

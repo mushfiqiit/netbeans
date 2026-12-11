@@ -241,6 +241,7 @@ public final class RemoteUtils {
     }
 
     // #226006 - avoid nb apis, does not work correctly
+    @CheckForNull
     private static ProxyInfo getProxy(Proxy.Type type, String host) {
         assert type != null;
         assert type != Proxy.Type.DIRECT;
@@ -308,6 +309,7 @@ public final class RemoteUtils {
             return username;
         }
 
+        @CheckForNull
         public String getPassword() {
             if (passwordKey == null) {
                 return null;

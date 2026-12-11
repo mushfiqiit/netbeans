@@ -18,6 +18,8 @@
  */
 package org.netbeans.api.visual.widget;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.action.ActionFactory;
 import org.netbeans.api.visual.action.TwoStateHoverProvider;
 import org.netbeans.api.visual.action.WidgetAction;
@@ -64,13 +66,13 @@ public class Scene extends Widget {
     private boolean viewShowing = false;
     private boolean paintEverything = true;
 
-    private Rectangle repaintRegion = null;
+    @NullAllowed private Rectangle repaintRegion = null;
     private HashSet<Widget> repaintWidgets = new HashSet<Widget> ();
 
     private Font defaultFont;
     private LookFeel lookFeel = LookFeel.createDefaultLookFeel ();
     private InputBindings inputBindings = InputBindings.create ();
-    private String activeTool = null;
+    @NullAllowed private String activeTool = null;
     private Rectangle maximumBounds = new Rectangle (Integer.MIN_VALUE / 2, Integer.MIN_VALUE / 2, Integer.MAX_VALUE, Integer.MAX_VALUE);
 
 
@@ -81,7 +83,7 @@ public class Scene extends Widget {
     private WidgetAction.Chain priorActions = new WidgetAction.Chain ();
 
     private Widget focusedWidget = this;
-    private WidgetAction widgetHoverAction;
+    @NullAllowed private WidgetAction widgetHoverAction;
     boolean extendSceneOnly = false;
     private ResourceTable resourceTable = null;
     
@@ -470,7 +472,7 @@ public class Scene extends Widget {
      * Sets a focused widget of the scene.
      * @param focusedWidget the focused widget; if null, then the scene itself is taken as the focused widget
      */
-    public final void setFocusedWidget (Widget focusedWidget) {
+    public final void setFocusedWidget (@NullAllowed Widget focusedWidget) {
         if (focusedWidget == null)
             focusedWidget = this;
         else
@@ -536,6 +538,7 @@ public class Scene extends Widget {
      * Returns an active tool of the scene.
      * @return the active tool; if null, then only default action chain of widgets will be used
      */
+    @CheckForNull
     public final String getActiveTool () {
         return activeTool;
     }

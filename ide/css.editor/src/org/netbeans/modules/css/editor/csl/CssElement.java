@@ -20,6 +20,8 @@ package org.netbeans.modules.css.editor.csl;
 
 import java.util.Collections;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.ElementHandle;
 import org.netbeans.modules.csl.api.ElementKind;
 import org.netbeans.modules.csl.api.Modifier;
@@ -33,14 +35,14 @@ import org.openide.filesystems.FileObject;
  */
 public class CssElement implements ElementHandle {
 
-    private FileObject file;
+    @NullAllowed private FileObject file;
     private CharSequence name;
 
-    public CssElement(CharSequence name) {
+    public CssElement(@NullAllowed CharSequence name) {
         this(null, name);
     }
 
-    public CssElement(FileObject file, CharSequence name) {
+    public CssElement(@NullAllowed FileObject file, CharSequence name) {
         this.file = file;
         this.name = name;
     }
@@ -50,6 +52,7 @@ public class CssElement implements ElementHandle {
         return name.toString();
     }
 
+    @CheckForNull
     @Override
     public FileObject getFileObject() {
         return file;
@@ -60,6 +63,7 @@ public class CssElement implements ElementHandle {
         return CssLanguage.CSS_MIME_TYPE;
     }
 
+    @CheckForNull
     @Override
     public String getIn() {
         return null;
@@ -80,6 +84,7 @@ public class CssElement implements ElementHandle {
         return false;
     }
 
+    @CheckForNull
     @Override
     public OffsetRange getOffsetRange(ParserResult result) {
         return null;

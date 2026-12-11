@@ -28,6 +28,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.java.hints.declarative.Condition.Instanceof;
 import org.openide.filesystems.FileObject;
 
@@ -37,6 +38,7 @@ import org.openide.filesystems.FileObject;
  */
 public class Utilities {
 
+    @CheckForNull
     public static String readFile(FileObject file) {
 
         try (Reader r = new InputStreamReader(file.getInputStream(), StandardCharsets.UTF_8)) {

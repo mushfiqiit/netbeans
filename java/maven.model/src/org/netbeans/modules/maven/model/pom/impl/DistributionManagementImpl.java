@@ -19,6 +19,7 @@
 package org.netbeans.modules.maven.model.pom.impl;
 
 import java.util.*;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.maven.model.pom.*;
 import org.w3c.dom.Element;
 
@@ -39,6 +40,7 @@ public class DistributionManagementImpl extends POMComponentImpl implements Dist
     // attributes
 
     // child elements
+    @CheckForNull
     @Override
     public DeploymentRepository getRepository() {
         List<DeploymentRepository> childs = getChildren(DeploymentRepository.class);
@@ -56,6 +58,7 @@ public class DistributionManagementImpl extends POMComponentImpl implements Dist
         setChild(DeploymentRepository.class, getModel().getPOMQNames().DIST_REPOSITORY.getName(), distRepository, empty);
     }
 
+    @CheckForNull
     @Override
     public DeploymentRepository getSnapshotRepository() {
         List<DeploymentRepository> childs = getChildren(DeploymentRepository.class);

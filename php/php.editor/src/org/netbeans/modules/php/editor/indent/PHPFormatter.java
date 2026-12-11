@@ -22,6 +22,7 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.lexer.TokenHierarchy;
 import org.netbeans.api.lexer.TokenSequence;
 import org.netbeans.editor.BaseDocument;
@@ -82,6 +83,7 @@ public class PHPFormatter implements Formatter {
         return CodeStyle.get((Document) null).getContinuationIndentSize();
     }
 
+    @CheckForNull
     private static String getMimeTypeAtOffset(Document doc, int offset) {
         TokenHierarchy th = TokenHierarchy.get(doc);
         List<TokenSequence<?>> tsl = th.embeddedTokenSequences(offset, false);

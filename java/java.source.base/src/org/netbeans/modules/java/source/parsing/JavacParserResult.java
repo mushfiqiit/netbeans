@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.java.source.parsing;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.modules.java.source.CompilationInfoAccessor;
 import org.netbeans.modules.java.source.JavaSourceAccessor;
@@ -46,6 +47,7 @@ public class JavacParserResult extends Parser.Result {
         return clazz.isInstance(info);
     }
     
+    @CheckForNull
     public <T extends CompilationInfo> T get (final Class<T> clazz) {
         if (supports(clazz)) {
             return clazz.cast(info);

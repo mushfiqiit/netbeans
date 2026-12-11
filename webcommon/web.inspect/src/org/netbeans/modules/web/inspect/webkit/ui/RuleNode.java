@@ -19,6 +19,7 @@
 package org.netbeans.modules.web.inspect.webkit.ui;
 
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.inspect.actions.Resource;
 import org.netbeans.modules.web.inspect.webkit.actions.GoToRuleSourceAction;
 import org.netbeans.modules.web.webkit.debugging.api.css.Rule;
@@ -35,7 +36,7 @@ public class RuleNode extends AbstractNode {
     /** Icon base of the node. */
     static final String ICON_BASE = "org/netbeans/modules/web/inspect/resources/matchedRules.png"; // NOI18N
     /** Preferred action. */
-    private Action preferredAction;
+    @NullAllowed private Action preferredAction;
 
     /**
      * Creates a new {@code RuleNode}.

@@ -30,6 +30,7 @@ import javax.tools.FileObject;
 import javax.tools.JavaFileManager;
 import javax.tools.JavaFileObject;
 import javax.tools.StandardLocation;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.java.source.SourceUtils;
 import org.netbeans.modules.java.source.indexing.JavaIndex;
@@ -91,6 +92,7 @@ final class TreeLoaderOutputFileManager implements JavaFileManager {
         }
     }
 
+    @CheckForNull
     @Override
     public JavaFileObject getJavaFileForInput(Location location, String className, JavaFileObject.Kind kind) throws IOException {
         final Pair<Location,URL> p = baseLocation(location);
@@ -139,6 +141,7 @@ final class TreeLoaderOutputFileManager implements JavaFileManager {
         return tx.createFileObject(location, file, root,null,null);
     }
 
+    @CheckForNull
     @Override
     public FileObject getFileForInput(Location location, String packageName, String relativeName) throws IOException {
         final Pair<Location,URL> p = baseLocation(location);
@@ -160,6 +163,7 @@ final class TreeLoaderOutputFileManager implements JavaFileManager {
             null;
     }
 
+    @CheckForNull
     @Override
     public String inferBinaryName(Location location, JavaFileObject file) {
         if (file instanceof InferableJavaFileObject) {
@@ -198,6 +202,7 @@ final class TreeLoaderOutputFileManager implements JavaFileManager {
         return location == StandardLocation.CLASS_OUTPUT && outputRoot != null;
     }
 
+    @CheckForNull
     @Override
     public ClassLoader getClassLoader(Location location) {
         return null;
@@ -212,6 +217,7 @@ final class TreeLoaderOutputFileManager implements JavaFileManager {
     }
 
     //Modules
+    @CheckForNull
     @Override
     public Location getLocationForModule(Location location, String moduleName) throws IOException {
         if (!hasLocation(location)) {

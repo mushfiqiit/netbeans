@@ -21,6 +21,7 @@ package org.netbeans.modules.project.uiapi;
 
 import javax.swing.Action;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.project.ui.support.FileActionPerformer;
 import org.netbeans.spi.project.ui.support.ProjectActionPerformer;
 import org.openide.util.ContextAwareAction;
@@ -53,21 +54,21 @@ public interface ActionsFactory {
             
     // Actions sensitive to project selection
     
-    public ContextAwareAction projectCommandAction( String command, String namePattern, Icon icon );
+    public ContextAwareAction projectCommandAction( String command, String namePattern, @NullAllowed Icon icon );
     
-    public Action projectSensitiveAction( ProjectActionPerformer performer, String name, Icon icon );
+    public Action projectSensitiveAction( ProjectActionPerformer performer, String name, @NullAllowed Icon icon );
     
     // Actions selection to main project selection
     
     public Action mainProjectCommandAction( String command, String name, Icon icon  );
         
-    public Action mainProjectSensitiveAction( ProjectActionPerformer performer, String name, Icon icon );
+    public Action mainProjectSensitiveAction( ProjectActionPerformer performer, String name, @NullAllowed Icon icon );
     
     // Actions sensitive to file
     
-    public Action fileCommandAction( String command, String name, Icon icon );
+    public Action fileCommandAction( String command, String name, @NullAllowed Icon icon );
     
-    public Action fileSensitiveAction( FileActionPerformer performer, String name, Icon icon);
+    public Action fileSensitiveAction( FileActionPerformer performer, String name, @NullAllowed Icon icon);
 
     public Action renameProjectAction();
 

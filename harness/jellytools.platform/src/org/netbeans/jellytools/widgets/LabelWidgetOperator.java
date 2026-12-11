@@ -18,6 +18,7 @@
  */
 package org.netbeans.jellytools.widgets;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.widget.LabelWidget;
 import org.netbeans.api.visual.widget.Widget;
 import org.netbeans.jellytools.TopComponentOperator;
@@ -103,7 +104,7 @@ public class LabelWidgetOperator extends WidgetOperator {
     private static final class LabelWidgetChooser implements WidgetChooser {
 
         private Operator operator;
-        private String label;
+        @NullAllowed private String label;
 
         public LabelWidgetChooser(Operator operator, String label) {
             this.label = label;

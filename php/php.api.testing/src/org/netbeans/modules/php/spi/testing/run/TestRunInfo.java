@@ -54,7 +54,7 @@ public final class TestRunInfo {
 
     private final SessionType sessionType;
     private final List<FileObject> startFiles;
-    private final String suiteName;
+    @NullAllowed private final String suiteName;
     private final boolean coverageEnabled;
     private final List<TestInfo> initialTests = new CopyOnWriteArrayList<>();
     private final List<TestInfo> customTests = new CopyOnWriteArrayList<>();
@@ -192,6 +192,7 @@ public final class TestRunInfo {
      * @param type type of the parameter
      * @return parameter value or {@code null} if not found
      */
+    @CheckForNull
     public <T> T getParameter(String key, Class<T> type) {
         Parameters.notEmpty("key", key); // NOI18N
         Parameters.notNull("type", type); // NOI18N
@@ -232,7 +233,7 @@ public final class TestRunInfo {
 
         SessionType sessionType;
         List<FileObject> startFiles;
-        String suiteName;
+        @NullAllowed String suiteName;
         boolean coverageEnabled;
 
 
@@ -317,8 +318,8 @@ public final class TestRunInfo {
 
         private final String type;
         private final String name;
-        private final String className;
-        private final String location;
+        @NullAllowed private final String className;
+        @NullAllowed private final String location;
 
 
         /**

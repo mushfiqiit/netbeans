@@ -20,6 +20,7 @@
 package org.netbeans.modules.projectimport.eclipse.core.spi;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * Representation of org.eclipse.wst.common.project.facet.core.xml file.
@@ -45,6 +46,7 @@ public final class Facets {
         return false;
     }
 
+    @CheckForNull
     public Facet getFacet(String name) {
         for (Facet f : installed) {
             if (name.equals(f.getName())) {

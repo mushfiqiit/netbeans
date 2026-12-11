@@ -33,6 +33,8 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.BaseDocument;
 import org.netbeans.editor.GuardedDocument;
 import org.netbeans.modules.editor.NbEditorUtilities;
@@ -101,6 +103,7 @@ public class Utilities {
         return null;
     }
     
+    @CheckForNull
     private static BaseDocument getDocument(final DataObject modelSourceDataObject) throws IOException {
         if (modelSourceDataObject != null && modelSourceDataObject.isValid()) {
             EditorCookie ec = modelSourceDataObject.getLookup().lookup(EditorCookie.class);
@@ -171,7 +174,7 @@ public class Utilities {
         return createModelSource(thisFileObj, null, (BaseDocument)document);
     }
     
-    public static ModelSource createModelSource(final FileObject thisFileObj, final DataObject dobject, final BaseDocument document) {
+    public static ModelSource createModelSource(final FileObject thisFileObj, @NullAllowed final DataObject dobject, @NullAllowed final BaseDocument document) {
         assert thisFileObj != null : "Null file object.";
         final File fl = FileUtil.toFile(thisFileObj);
         boolean editable = (fl != null);// && thisFileObj.canWrite();

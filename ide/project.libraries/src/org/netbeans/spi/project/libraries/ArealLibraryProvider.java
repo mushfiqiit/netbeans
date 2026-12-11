@@ -25,6 +25,7 @@ import java.net.URL;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * Library provider which can define libraries in particular areas.
@@ -71,6 +72,7 @@ public interface ArealLibraryProvider<A extends LibraryStorageArea, L extends Li
      * The implementor is free to show a dialog here.
      * @return a new or existing storage area, or null
      */
+    @CheckForNull
     A createArea();
 
     /**
@@ -79,6 +81,7 @@ public interface ArealLibraryProvider<A extends LibraryStorageArea, L extends Li
      * @return an area whose {@link LibraryStorageArea#getLocation} matches the provided location,
      *         or null if this type of location is not recognized by this provider
      */
+    @CheckForNull
     A loadArea(URL location);
 
     /**

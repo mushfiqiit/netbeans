@@ -22,6 +22,7 @@ import com.sun.jdi.ObjectReference;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.ActionsManager;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.DebuggerManager;
@@ -102,6 +103,7 @@ public class ComponentBreakpointActionProvider extends ActionsProviderSupport {
         
     }
 
+    @CheckForNull
     public static ComponentBreakpoint findBreakpoint (ObjectReference component) {
         Breakpoint[] breakpoints = DebuggerManager.getDebuggerManager().getBreakpoints();
         for (int i = 0; i < breakpoints.length; i++) {

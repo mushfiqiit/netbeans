@@ -23,6 +23,7 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.project.Project;
@@ -49,7 +50,7 @@ import org.openide.filesystems.FileObject;
 public class PersistenceEnvironmentImpl implements PersistenceEnvironment{
         /** Handle to the current project to which this HibernateEnvironment is bound*/
     private Project project;
-    private WeakReference<CustomClassLoader> loaderRef;
+    @NullAllowed private WeakReference<CustomClassLoader> loaderRef;
 
     /**
      * Creates a new hibernate environment for this NetBeans project.

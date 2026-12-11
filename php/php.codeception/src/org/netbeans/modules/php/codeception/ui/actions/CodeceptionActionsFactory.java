@@ -54,7 +54,7 @@ public final class CodeceptionActionsFactory extends AbstractAction implements C
         this(null);
     }
 
-    public CodeceptionActionsFactory(PhpModule phpModule) {
+    public CodeceptionActionsFactory(@NullAllowed PhpModule phpModule) {
         this.phpModule = phpModule;
         setEnabled(phpModule != null);
         putValue(DynamicMenuContent.HIDE_WHEN_DISABLED, true);

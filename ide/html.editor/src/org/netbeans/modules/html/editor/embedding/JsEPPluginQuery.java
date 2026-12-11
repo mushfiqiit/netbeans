@@ -21,6 +21,7 @@ package org.netbeans.modules.html.editor.embedding;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.html.lexer.HTMLTokenId;
 import org.netbeans.api.lexer.TokenSequence;
@@ -38,7 +39,7 @@ import org.openide.util.LookupListener;
  */
 public class JsEPPluginQuery {
 
-    private static JsEPPluginQuery DEFAULT;
+    @NullAllowed private static JsEPPluginQuery DEFAULT;
 
     public static synchronized JsEPPluginQuery getDefault() {
         if (DEFAULT == null) {

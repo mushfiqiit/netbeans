@@ -66,7 +66,7 @@ public final class RepositoryPreferences {
 
     private static final Logger LOG = Logger.getLogger(RepositoryPreferences.class.getName());
 
-    private static RepositoryPreferences instance;
+    @NullAllowed private static RepositoryPreferences instance;
 
     private static final String KEY_DISPLAY_NAME = "name";//NOI18N
     private static final String KEY_PATH = "path";//NOI18N
@@ -88,7 +88,7 @@ public final class RepositoryPreferences {
     private static volatile Instant indexDownloadPauseEnd = Instant.ofEpochMilli(0);
     private final Map<String,RepositoryInfo> infoCache = new HashMap<>();
     private final Map<Object,List<RepositoryInfo>> transients = new LinkedHashMap<>();
-    private RepositoryInfo local;
+    @NullAllowed private RepositoryInfo local;
     private final RepositoryInfo central;
     private final ChangeSupport cs = new ChangeSupport(this);
     
@@ -271,6 +271,7 @@ public final class RepositoryPreferences {
      * if the repository has a mirror, then create a repositoryinfo object for it..
      */
     
+    @CheckForNull
     private RepositoryInfo getMirrorInfo(RepositoryInfo info, MirrorSelector selector, Settings settings) {
         RemoteRepository original = new RemoteRepository.Builder(info.getId(), /* XXX do we even support any other layout?*/"default", info.getRepositoryUrl()).build();
         RemoteRepository mirror = selector.getMirror(original);

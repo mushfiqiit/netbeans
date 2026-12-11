@@ -127,6 +127,7 @@ public abstract class SymfonyVersion {
             return phpModule.getProjectDirectory().getFileObject(TEST_DIR_PATH);
         }
 
+        @CheckForNull
         @Override
         public File getCacheDir() {
             FileObject sourceDirectory = phpModule.getSourceDirectory();
@@ -184,6 +185,7 @@ public abstract class SymfonyVersion {
             return phpModule.getProjectDirectory().getFileObject(TEST_DIR_PATH);
         }
 
+        @CheckForNull
         @Override
         public File getCacheDir() {
             FileObject sourceDirectory = phpModule.getSourceDirectory();

@@ -20,6 +20,7 @@ package org.netbeans.modules.java.j2seplatform.queries;
 
 import java.net.URL;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.java.queries.SourceForBinaryQuery;
 import org.netbeans.spi.java.queries.SourceForBinaryQueryImplementation2;
@@ -32,12 +33,14 @@ import org.openide.util.lookup.ServiceProvider;
 @ServiceProvider(service=SourceForBinaryQueryImplementation2.class) //position = last
 public class DefaultSourceForBinaryQuery implements SourceForBinaryQueryImplementation2 {
 
+    @CheckForNull
     @Override
     public Result findSourceRoots2(@NonNull final URL binaryRoot) {
         final Map<URL,? extends Result> mapping = QueriesCache.getSources().getRoots();
         return mapping.get(binaryRoot);
     }
 
+    @CheckForNull
     @Override
     public SourceForBinaryQuery.Result findSourceRoots(URL binaryRoot) {
         return findSourceRoots2(binaryRoot);

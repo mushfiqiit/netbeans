@@ -34,6 +34,8 @@ import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.ExecutableElement;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.CompilationInfo.CacheClearPolicy;
 import org.netbeans.api.java.source.support.CancellableTreePathScanner;
@@ -65,6 +67,7 @@ public class UnusedAssignmentOrBranch {
     private static final String DEAD_BRANCH_ID = "org.netbeans.modules.java.hints.bugs.UnusedAssignmentOrBranch.deadBranch";    // NOI18N
     private static final Object KEY_COMPUTED_ASSIGNMENTS = new Object();
 
+    @CheckForNull
     private static Pair<Set<Tree>, Set<Element>> computeUsedAssignments(final HintContext ctx) {
         final CompilationInfo info = ctx.getInfo();
         Pair<Set<Tree>, Set<Element>> result = (Pair<Set<Tree>, Set<Element>>) info.getCachedValue(KEY_COMPUTED_ASSIGNMENTS);
@@ -128,6 +131,7 @@ public class UnusedAssignmentOrBranch {
 
     private static final Set<ElementKind> LOCAL_VARIABLES = EnumSet.of(ElementKind.EXCEPTION_PARAMETER, ElementKind.LOCAL_VARIABLE, ElementKind.PARAMETER);
 
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.bugs.UnusedAssignmentOrBranch.unusedAssignment", description = "#DESC_org.netbeans.modules.java.hints.bugs.UnusedAssignmentOrBranch.unusedAssignment", category="bugs", id=UNUSED_ASSIGNMENT_ID, options={Options.QUERY}, suppressWarnings="UnusedAssignment")
     @TriggerPatterns({
         @TriggerPattern("$var = $value"),
@@ -172,7 +176,7 @@ public class UnusedAssignmentOrBranch {
                constr.getParameters().contains(el);
     }
 
-    private static boolean mayHaveSideEffects(HintContext ctx, TreePath path) {
+    private static boolean mayHaveSideEffects(HintContext ctx, @NullAllowed TreePath path) {
         SideEffectVisitor visitor = new SideEffectVisitor(ctx).stopOnUnknownMethods(true);
         Tree culprit = null;
         try {
@@ -184,6 +188,7 @@ public class UnusedAssignmentOrBranch {
         return culprit != null;
     }
     
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.bugs.UnusedAssignmentOrBranch.unusedCompoundAssignment", 
             description = "#DESC_org.netbeans.modules.java.hints.bugs.UnusedAssignmentOrBranch.unusedCompoundAssignment", 
             category="bugs", 
@@ -279,6 +284,7 @@ public class UnusedAssignmentOrBranch {
         return null;
     }
 
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.bugs.UnusedAssignmentOrBranch.deadBranch", description = "#DESC_org.netbeans.modules.java.hints.bugs.UnusedAssignmentOrBranch.deadBranch", category="bugs", id=DEAD_BRANCH_ID, options=Options.QUERY, suppressWarnings="DeadBranch")
     @TriggerTreeKind(Tree.Kind.IF)
     public static List<ErrorDescription> deadBranch(HintContext ctx) {

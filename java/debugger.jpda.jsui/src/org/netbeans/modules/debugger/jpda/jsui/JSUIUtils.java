@@ -19,6 +19,7 @@
 package org.netbeans.modules.debugger.jpda.jsui;
 
 import static org.netbeans.modules.debugger.jpda.js.JSUtils.JS_MIME_TYPE;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.debugger.ui.EditorContextDispatcher;
 import org.openide.filesystems.FileObject;
 import org.openide.text.Line;
@@ -29,6 +30,7 @@ import org.openide.text.Line;
  */
 public class JSUIUtils {
     
+    @CheckForNull
     public static Line getCurrentLine() {
         FileObject fo = EditorContextDispatcher.getDefault().getCurrentFile();
         if (fo == null) {

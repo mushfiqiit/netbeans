@@ -32,6 +32,7 @@ import javax.swing.*;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.table.AbstractTableModel;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.search.RegexpUtil;
 import org.netbeans.api.search.SearchScopeOptions;
 import org.netbeans.modules.search.ui.UiUtils;
@@ -47,7 +48,7 @@ import org.openide.util.NbBundle;
 public final class IgnoreListPanel extends javax.swing.JPanel {
 
     private IgnoredListModel ignoreListModel;
-    private JFileChooser jFileChooser;
+    @NullAllowed private JFileChooser jFileChooser;
 
     /**
      * Creates new form IgnoreListPanel

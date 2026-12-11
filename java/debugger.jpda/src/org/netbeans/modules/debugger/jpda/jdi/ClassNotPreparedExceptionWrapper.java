@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.debugger.jpda.jdi;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 /**
  * Wrapper for ClassNotPreparedException JDI exception.
  * The calling code must count with this exception being thrown.
@@ -29,6 +31,7 @@ public final class ClassNotPreparedExceptionWrapper extends Exception {
         super(ex);
     }
 
+    @CheckForNull
     @Override
     public com.sun.jdi.ClassNotPreparedException getCause() {
         return (com.sun.jdi.ClassNotPreparedException) super.getCause();

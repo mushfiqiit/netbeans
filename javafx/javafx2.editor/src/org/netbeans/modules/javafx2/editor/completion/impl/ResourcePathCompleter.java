@@ -23,6 +23,8 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.source.ClasspathInfo;
@@ -44,12 +46,12 @@ public class ResourcePathCompleter implements Completer, Completer.Factory {
     private CompletionContext   context;
     private String valPrefix;
     private List<CompletionItem> results;
-    private String extMatch;
+    @NullAllowed private String extMatch;
 
     public ResourcePathCompleter() {
     }
 
-    public ResourcePathCompleter(CompletionContext context, boolean resourceRef, String extMatch) {
+    public ResourcePathCompleter(CompletionContext context, boolean resourceRef, @NullAllowed String extMatch) {
         this.context = context;
         this.resourceRef = resourceRef;
         this.results= new ArrayList<CompletionItem>();
@@ -82,7 +84,7 @@ public class ResourcePathCompleter implements Completer, Completer.Factory {
         toCompletionItems(folderName, files);
     }
     
-    private void toCompletionItems(String folderName, Collection<FileObject> files) {
+    private void toCompletionItems(@NullAllowed String folderName, Collection<FileObject> files) {
         for (FileObject f : files) {
             DataObject d;
             try {
@@ -193,7 +195,7 @@ public class ResourcePathCompleter implements Completer, Completer.Factory {
             Collection<FileObject> result,
             Set<String> names, 
             String filesMatch,
-            String extMatch) {
+            @NullAllowed String extMatch) {
         if (cp == null) {
             return result;
         }
@@ -231,6 +233,7 @@ public class ResourcePathCompleter implements Completer, Completer.Factory {
         return false;
     }
 
+    @CheckForNull
     @Override
     public Completer createCompleter(CompletionContext ctx) {
         if (ctx.getType() == CompletionContext.Type.RESOURCE_REF) {

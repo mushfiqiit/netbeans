@@ -47,6 +47,7 @@ import javax.swing.JList;
 import javax.swing.ListCellRenderer;
 import javax.swing.SwingUtilities;
 import javax.swing.text.DefaultFormatter;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.spi.BrandingSupport.BundleKey;
@@ -289,6 +290,7 @@ class SplashUISupport {
                 setSelectedItem(new Value(color));
         }
         
+        @CheckForNull
         public Color getColor() {
             if (getSelectedIndex() == (content.length - 1)) return null;
             return ((Value) getSelectedItem()).color;
@@ -302,8 +304,8 @@ class SplashUISupport {
         // innerclasses ............................................................
         
         public static class Value {
-            String text;
-            Color color;
+            @NullAllowed String text;
+            @NullAllowed Color color;
             
             Value(Color color) {
                 this.color = color;
@@ -317,7 +319,7 @@ class SplashUISupport {
                 text = sb.toString();
             }
             
-            Value(String text, Color color) {
+            Value(@NullAllowed String text, @NullAllowed Color color) {
                 this.text = text;
                 this.color = color;
             }
@@ -325,7 +327,7 @@ class SplashUISupport {
         
         private static class Editor extends JLabel implements ComboBoxEditor {
             
-            private Object value;
+            @NullAllowed private Object value;
             
             Editor() {
                 //setOpaque (false);
@@ -347,6 +349,7 @@ class SplashUISupport {
                 }
             }
             
+            @CheckForNull
             public Object getItem() {
                 return value;
             }

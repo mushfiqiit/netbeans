@@ -40,6 +40,7 @@ import org.eclipse.lsp4j.MessageActionItem;
 import org.eclipse.lsp4j.MessageType;
 import org.eclipse.lsp4j.ShowMessageRequestParams;
 import org.eclipse.lsp4j.services.LanguageClient;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectInformation;
@@ -117,7 +118,7 @@ final class WorkspaceProjects {
      * @param projectCandidates files whose projects should be opened.
      * @return future that yields the opened project instances.
      */
-    CompletableFuture<Project[]> asyncOpenSelectedProjects(List<FileObject> projectCandidates, boolean addWorkspace) {
+    CompletableFuture<Project[]> asyncOpenSelectedProjects(@NullAllowed List<FileObject> projectCandidates, boolean addWorkspace) {
         if (projectCandidates == null || projectCandidates.isEmpty()) {
             return CompletableFuture.completedFuture(new Project[0]);
         }

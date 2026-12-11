@@ -36,6 +36,8 @@ import javax.lang.model.util.ElementScanner6;
 import javax.lang.model.util.Elements;
 import javax.lang.model.util.Types;
 import javax.tools.Diagnostic.Kind;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.annotations.LayerBuilder;
 import org.openide.filesystems.annotations.LayerBuilder.File;
 import org.openide.filesystems.annotations.LayerGeneratingProcessor;
@@ -219,7 +221,7 @@ public class JavaHintsAnnotationProcessor extends LayerGeneratingProcessor {
         annotationFolder.write();
     }
 
-    private String getFQN(TypeElement clazz) {
+    private String getFQN(@NullAllowed TypeElement clazz) {
         return processingEnv.getElementUtils().getBinaryName(clazz).toString();
     }
 
@@ -230,6 +232,7 @@ public class JavaHintsAnnotationProcessor extends LayerGeneratingProcessor {
     static final String ERR_OPTION_MUST_BE_STATIC_FINAL = "The option field must be static final";
     static final String WARN_BUNDLE_KEY_NOT_FOUND = "Bundle key %s not found";
 
+    @CheckForNull
     private static AnnotationMirror findAnnotation(Iterable<? extends AnnotationMirror> annotations, String annotationFQN) {
         for (AnnotationMirror am : annotations) {
             if (((TypeElement) am.getAnnotationType().asElement()).getQualifiedName().contentEquals(annotationFQN)) {
@@ -279,6 +282,7 @@ public class JavaHintsAnnotationProcessor extends LayerGeneratingProcessor {
         return null;
     }
 
+    @CheckForNull
     private AnnotationValue getAttributeValueDescription(AnnotationMirror annotation, String attribute) {
         for (Entry<? extends ExecutableElement, ? extends AnnotationValue> e : processingEnv.getElementUtils().getElementValuesWithDefaults(annotation).entrySet()) {
             if (e.getKey().getSimpleName().contentEquals(attribute)) {

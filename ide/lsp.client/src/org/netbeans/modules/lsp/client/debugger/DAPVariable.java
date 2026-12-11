@@ -22,6 +22,8 @@ import java.util.Arrays;
 import java.util.Map;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.atomic.AtomicReference;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Exceptions;
 
 /**
@@ -31,7 +33,7 @@ public final class DAPVariable {
 
     private final DAPDebugger debugger;
     private final DAPFrame frame;
-    private final DAPVariable parentVariable;
+    @NullAllowed private final DAPVariable parentVariable;
     private final int variableReference;
     private final String name;
     private final String type;
@@ -39,7 +41,7 @@ public final class DAPVariable {
     private final int totalChildren;
     private final AtomicReference<DAPVariable[]> children = new AtomicReference<>();
 
-    DAPVariable(DAPDebugger debugger, DAPFrame frame, DAPVariable parentVariable, int variableReference, String name, String type, String value, int totalChildren) {
+    DAPVariable(DAPDebugger debugger, DAPFrame frame, @NullAllowed DAPVariable parentVariable, int variableReference, String name, String type, String value, int totalChildren) {
         this.debugger = debugger;
         this.frame = frame;
         this.parentVariable = parentVariable;
@@ -54,6 +56,7 @@ public final class DAPVariable {
         return frame;
     }
 
+    @CheckForNull
     public DAPVariable getParent() {
         return parentVariable;
     }

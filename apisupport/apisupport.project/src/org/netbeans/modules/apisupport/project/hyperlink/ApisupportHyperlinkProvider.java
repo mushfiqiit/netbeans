@@ -26,6 +26,7 @@ import java.util.Set;
 import javax.swing.text.AbstractDocument;
 import javax.swing.text.Document;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.lexer.JavaTokenId;
 import org.netbeans.api.java.source.SourceUtils;
@@ -64,6 +65,7 @@ public class ApisupportHyperlinkProvider implements HyperlinkProviderExt {
         return getHyperlinkSpan(doc, offset, type) != null;
     }
 
+    @CheckForNull
     @Override
     public int[] getHyperlinkSpan(Document doc, int offset, HyperlinkType type) {
         return getIdentifierSpan(doc, offset, null);
@@ -79,6 +81,7 @@ public class ApisupportHyperlinkProvider implements HyperlinkProviderExt {
         }
     }
 
+    @CheckForNull
     @Override
     public String getTooltipText(Document doc, int offset, HyperlinkType type) {
         Line ln = getLine(doc, offset);
@@ -88,6 +91,7 @@ public class ApisupportHyperlinkProvider implements HyperlinkProviderExt {
         return null;
     }
     
+    @CheckForNull
     private Line getLine(Document doc, int offset) {
         TokenHierarchy th = TokenHierarchy.get(doc);
         TokenSequence<JavaTokenId> ts = SourceUtils.getJavaTokenSequence(th, offset);
@@ -150,7 +154,8 @@ public class ApisupportHyperlinkProvider implements HyperlinkProviderExt {
     
     private static final Set<JavaTokenId> USABLE_TOKEN_IDS = EnumSet.of(JavaTokenId.STRING_LITERAL);
     
-    public static int[] getIdentifierSpan(Document doc, int offset, Token<JavaTokenId>[] token) {
+    @CheckForNull
+    public static int[] getIdentifierSpan(Document doc, int offset, @NullAllowed Token<JavaTokenId>[] token) {
         FileObject fo = getFileObject(doc);
         if (fo == null) {
             //do nothing if FO is not attached to the document - the goto would not work anyway:

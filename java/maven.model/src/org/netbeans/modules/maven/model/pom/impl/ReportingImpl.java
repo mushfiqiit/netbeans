@@ -19,6 +19,7 @@
 package org.netbeans.modules.maven.model.pom.impl;
 
 import java.util.*;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.maven.model.pom.*;
 import org.w3c.dom.Element;
 
@@ -67,6 +68,7 @@ public class ReportingImpl extends POMComponentImpl implements Reporting {
         remove(plugin, getModel().getPOMQNames().REPORTPLUGINS.getName(), ReportPluginImpl.List.class);
     }
 
+    @CheckForNull
     @Override
     public ReportPlugin findReportPluginById(String groupId, String artifactId) {
         assert groupId != null;
@@ -82,6 +84,7 @@ public class ReportingImpl extends POMComponentImpl implements Reporting {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Boolean isExcludeDefaults() {
         String str = getChildElementText(getModel().getPOMQNames().EXCLUDEDEFAULTS.getQName());

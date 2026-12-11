@@ -40,6 +40,7 @@ import javax.swing.Action;
 import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.xml.namespace.QName;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.modules.maven.model.pom.Activation;
 import org.netbeans.modules.maven.model.pom.ActivationCustom;
@@ -958,7 +959,7 @@ public class POMModelVisitor implements org.netbeans.modules.maven.model.pom.POM
 
 
     @SuppressWarnings("unchecked")
-    private void checkChildString(POMQName qname, String displayName, String value) {
+    private void checkChildString(POMQName qname, String displayName, @NullAllowed String value) {
         POMCutHolder nd = childs.get(qname.getName());
         if (nd == null) {
             nd = new SingleFieldCH(parent, qname, displayName);
@@ -967,7 +968,7 @@ public class POMModelVisitor implements org.netbeans.modules.maven.model.pom.POM
         fillValues(count, nd, value);
     }
 
-    private void checkChildObject(POMQName qname, Class type, String displayName, POMComponent value) {
+    private void checkChildObject(POMQName qname, Class type, String displayName, @NullAllowed POMComponent value) {
         POMCutHolder  nd = childs.get(qname.getName());
         if (nd == null) {
             nd = new SingleObjectCH(parent, qname, displayName, type, configuration);
@@ -977,7 +978,7 @@ public class POMModelVisitor implements org.netbeans.modules.maven.model.pom.POM
     }
 
 
-    private <T extends POMComponent> void checkListObject(POMQName qname, POMQName childName, Class type, String displayName, List<T> values, KeyGenerator<T> keygen) {
+    private <T extends POMComponent> void checkListObject(POMQName qname, POMQName childName, Class type, String displayName, @NullAllowed List<T> values, KeyGenerator<T> keygen) {
         POMCutHolder nd = childs.get(qname.getName());
         if (nd == null) {
             nd = new ListObjectCH<T>(parent, qname, childName, type, keygen, displayName, configuration);
@@ -986,7 +987,7 @@ public class POMModelVisitor implements org.netbeans.modules.maven.model.pom.POM
         fillValues(count, nd, values);
     }
 
-    private void checkStringListObject(POMQName qname, POMQName childName, String displayName, String childDisplayName, List<String> values) {
+    private void checkStringListObject(POMQName qname, POMQName childName, String displayName, String childDisplayName, @NullAllowed List<String> values) {
         POMCutHolder nd = childs.get(qname.getName());
         if (nd == null) {
             nd =  new ListStringCH(parent, qname, childName, displayName, childDisplayName, configuration);
@@ -997,7 +998,7 @@ public class POMModelVisitor implements org.netbeans.modules.maven.model.pom.POM
 
 
 
-    private static void fillValues(int current, POMCutHolder cutHolder, Object value) {
+    private static void fillValues(int current, POMCutHolder cutHolder, @NullAllowed Object value) {
         growToSize(current, cutHolder);
         cutHolder.addCut(value);
     }
@@ -1045,9 +1046,9 @@ public class POMModelVisitor implements org.netbeans.modules.maven.model.pom.POM
     abstract static class POMCutHolder {
         private List cuts = new ArrayList();
 
-        POMCutHolder parent;
-        private POMModel[] models;
-        private POMQNames names;
+        @NullAllowed POMCutHolder parent;
+        @NullAllowed private POMModel[] models;
+        @NullAllowed private POMQNames names;
 
         protected POMCutHolder(POMModel[] source, POMQNames names) {
             models = source;
@@ -1095,7 +1096,7 @@ public class POMModelVisitor implements org.netbeans.modules.maven.model.pom.POM
         }
 
         @SuppressWarnings("unchecked")
-        void addCut(Object obj) {
+        void addCut(@NullAllowed Object obj) {
             cuts.add(obj);
         }
 
@@ -1138,7 +1139,7 @@ public class POMModelVisitor implements org.netbeans.modules.maven.model.pom.POM
     static class SingleObjectCH extends POMCutHolder {
         private Object qname;
         private String display;
-        private Class type;
+        @NullAllowed private Class type;
         private POMModelPanel.Configuration configuration;
 
         SingleObjectCH(POMModel[] models, POMQNames names, POMQName qname, Class type, POMModelPanel.Configuration config) {
@@ -1337,7 +1338,7 @@ public class POMModelVisitor implements org.netbeans.modules.maven.model.pom.POM
 
     private static class ObjectNode extends AbstractNode {
 
-        private String key;
+        @NullAllowed private String key;
         private ObjectNode(Lookup lkp, Children children, String key) {
             super( children, lkp);
             setName(key);
@@ -1496,10 +1497,10 @@ public class POMModelVisitor implements org.netbeans.modules.maven.model.pom.POM
     static class PomChildren extends Children.Keys<POMCutHolder> implements PropertyChangeListener {
         private POMCutHolder parentHolder;
         private POMQNames names;
-        private POMModelVisitor visitor;
+        @NullAllowed private POMModelVisitor visitor;
         private Class type;
         private POMModelPanel.Configuration configuration;
-        private List<POMCutHolder> children;
+        @NullAllowed private List<POMCutHolder> children;
 
         @Override
         public Object clone() {
@@ -1588,7 +1589,7 @@ public class POMModelVisitor implements org.netbeans.modules.maven.model.pom.POM
         private final KeyGenerator<T> keyGenerator;
         private final POMQName childName;
         private final POMModelPanel.Configuration configuration;
-        private List<Lookup> keys;
+        @NullAllowed private List<Lookup> keys;
         public PomListChildren(POMCutHolder holder, POMQNames names, Class type, KeyGenerator<T> generator, POMModelPanel.Configuration configuration, POMQName childName) {          
             this.holder = holder;
             this.names = names;

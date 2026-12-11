@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.j2ee.persistence.api.metadata.orm;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 public interface Id {
 
     public void setName(String value);
@@ -33,6 +35,7 @@ public interface Id {
     
     public void setGeneratedValue(GeneratedValue value);
     
+    @CheckForNull
     public GeneratedValue getGeneratedValue();
     
     public GeneratedValue newGeneratedValue();

@@ -63,6 +63,7 @@ import org.apache.maven.project.MavenProject;
 import org.codehaus.plexus.util.xml.Xpp3Dom;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
@@ -114,8 +115,8 @@ public class GoalsPanel extends javax.swing.JPanel implements ExplorerManager.Pr
     
     private final BeanTreeView treeView;
     private final Object PROJECT_LOCK = new Object();
-    private NbMavenProject current;
-    private Project currentP;
+    @NullAllowed private NbMavenProject current;
+    @NullAllowed private Project currentP;
     private final TapPanel filtersPanel;
     private final Preferences preferences;
 
@@ -572,8 +573,8 @@ public class GoalsPanel extends javax.swing.JPanel implements ExplorerManager.Pr
     private static final class Param {
         final String parameterName;
         final boolean required;
-        String property;
-        String defValue;
+        @NullAllowed String property;
+        @NullAllowed String defValue;
         boolean parameterInModel = false; //calculated from presence of parameterName in <configuration> and property in <properties>
         boolean propertyInModel = false;
 

@@ -21,6 +21,7 @@ package org.netbeans.modules.html.editor.lib;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.Properties;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.html.editor.lib.api.HtmlSource;
 import org.netbeans.modules.html.editor.lib.api.elements.*;
 import org.netbeans.modules.html.editor.lib.api.model.HtmlModel;
@@ -37,9 +38,9 @@ public class XmlSyntaxTreeBuilder {
 
     private static boolean ADD_TEXT_NODES;
     private static boolean FOLLOW_HTML_MODEL;
-    private static HtmlModel MODEL;
+    @NullAllowed private static HtmlModel MODEL;
 
-    public static Node makeUncheckedTree(HtmlSource source, String namespace, Lookup lookup) {
+    public static Node makeUncheckedTree(HtmlSource source, @NullAllowed String namespace, Lookup lookup) {
         Parameters.notNull("source", source);
         Parameters.notNull("lookup", lookup);
 

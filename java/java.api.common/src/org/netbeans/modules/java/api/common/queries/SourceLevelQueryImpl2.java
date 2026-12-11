@@ -134,6 +134,7 @@ class SourceLevelQueryImpl2 implements SourceLevelQueryImplementation2 {
             eval.addPropertyChangeListener(WeakListeners.propertyChange(this, eval));
         }
 
+        @CheckForNull
         @Override
         public String getSourceLevel() {
             return findSourceLevel(eval, platformType);

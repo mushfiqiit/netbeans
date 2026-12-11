@@ -20,6 +20,7 @@
 package org.netbeans.modules.php.api.editor;
 
 import java.util.Collection;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.filesystems.FileObject;
 import org.openide.util.Pair;
 
@@ -59,5 +60,6 @@ public interface EditorSupport {
      * @param offset offset in the file
      * @return {@link PhpElement PHP element}, can be <code>null</code> if not in any
      */
+    @CheckForNull
     PhpBaseElement getElement(FileObject fo, int offset);
 }

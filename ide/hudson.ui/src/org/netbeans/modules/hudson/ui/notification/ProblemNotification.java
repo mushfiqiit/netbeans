@@ -23,6 +23,7 @@ import java.awt.EventQueue;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.hudson.api.HudsonJob;
 import org.netbeans.modules.hudson.api.HudsonJobBuild;
 import org.netbeans.modules.hudson.api.HudsonMavenModuleBuild;
@@ -48,7 +49,7 @@ class ProblemNotification {
     final HudsonJob job;
     private final int build;
     private final boolean failed;
-    private Notification notification;
+    @NullAllowed private Notification notification;
 
     ProblemNotification(HudsonJob job, int build, boolean failed) {
         this.job = job;
@@ -161,7 +162,7 @@ class ProblemNotification {
         }
     }
 
-    public @Override boolean equals(Object obj) {
+    public @Override boolean equals(@NullAllowed Object obj) {
         if (!(obj instanceof ProblemNotification)) {
             return false;
         }

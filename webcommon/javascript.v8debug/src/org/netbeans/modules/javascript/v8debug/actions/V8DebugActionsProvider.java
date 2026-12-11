@@ -27,6 +27,7 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.logging.Logger;
 import static org.netbeans.api.debugger.ActionsManager.*;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.v8debug.V8Command;
 import org.netbeans.lib.v8debug.V8StepAction;
 import org.netbeans.lib.v8debug.commands.Continue;
@@ -133,7 +134,7 @@ public class V8DebugActionsProvider extends ActionsProviderSupport implements V8
     }
 
     @Override
-    public void notifyCurrentFrame(CallFrame cf) {
+    public void notifyCurrentFrame(@NullAllowed CallFrame cf) {
     }
     
     @Override

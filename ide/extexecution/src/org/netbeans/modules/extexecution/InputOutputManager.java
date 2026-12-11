@@ -30,6 +30,8 @@ import java.util.WeakHashMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.extexecution.open.OptionOpenHandler;
 import org.openide.util.Lookup;
 import org.openide.util.NbBundle;
@@ -68,7 +70,8 @@ public final class InputOutputManager {
      * @param name the name of the free tab. Other free tabs are ignored.
      * @return free tab and its current display name or <tt>null</tt>
      */
-    public static InputOutputData getInputOutput(String name, boolean actions, String optionsPath) {
+    @CheckForNull
+    public static InputOutputData getInputOutput(String name, boolean actions, @NullAllowed String optionsPath) {
         InputOutputData result = null;
 
         TreeSet<InputOutputData> candidates = new TreeSet<InputOutputData>(InputOutputData.DISPLAY_NAME_COMPARATOR);
@@ -108,7 +111,8 @@ public final class InputOutputManager {
         return result;
     }
 
-    public static InputOutputData getInputOutput(InputOutput inputOutput) {
+    @CheckForNull
+    public static InputOutputData getInputOutput(@NullAllowed InputOutput inputOutput) {
         InputOutputData result = null;
 
         synchronized (InputOutputManager.class) {
@@ -135,7 +139,7 @@ public final class InputOutputManager {
     }
 
     public static InputOutputData createInputOutput(String originalDisplayName,
-            boolean controlActions, String optionsPath) {
+            boolean controlActions, @NullAllowed String optionsPath) {
 
         synchronized (InputOutputManager.class) {
             String displayName = getNonActiveDisplayName(originalDisplayName);
@@ -231,14 +235,14 @@ public final class InputOutputManager {
 
         private final String displayName;
 
-        private final StopAction stopAction;
+        @NullAllowed private final StopAction stopAction;
 
-        private final RerunAction rerunAction;
+        @NullAllowed private final RerunAction rerunAction;
 
-        private final OptionsAction optionsAction;
+        @NullAllowed private final OptionsAction optionsAction;
 
         public InputOutputData(InputOutput inputOutput, String displayName,
-                StopAction stopAction, RerunAction rerunAction, OptionsAction optionsAction) {
+                @NullAllowed StopAction stopAction, @NullAllowed RerunAction rerunAction, @NullAllowed OptionsAction optionsAction) {
             this.displayName = displayName;
             this.stopAction = stopAction;
             this.rerunAction = rerunAction;
@@ -254,14 +258,17 @@ public final class InputOutputManager {
             return displayName;
         }
 
+        @CheckForNull
         public RerunAction getRerunAction() {
             return rerunAction;
         }
 
+        @CheckForNull
         public StopAction getStopAction() {
             return stopAction;
         }
 
+        @CheckForNull
         public OptionsAction getOptionsAction() {
             return optionsAction;
         }

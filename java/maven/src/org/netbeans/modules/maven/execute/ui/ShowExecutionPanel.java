@@ -33,6 +33,7 @@ import static javax.swing.Action.NAME;
 import static org.netbeans.modules.maven.execute.ui.Bundle.*;
 import javax.swing.tree.TreeSelectionModel;
 import org.apache.maven.execution.ExecutionEvent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.maven.api.ModelUtils;
@@ -65,8 +66,8 @@ public class ShowExecutionPanel extends javax.swing.JPanel implements ExplorerMa
     private final ExplorerManager manager;
     private boolean showPhases = false;
     private boolean showOnlyErrors = false;
-    private Project prj;
-    private RunConfig config;
+    @NullAllowed private Project prj;
+    @NullAllowed private RunConfig config;
 
     /**
      * Creates new form ShowExecutionPanel

@@ -24,6 +24,7 @@ import java.beans.PropertyChangeSupport;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.UiUtils;
 import org.netbeans.modules.php.smarty.editor.utlis.LexerUtils;
 import org.netbeans.spi.options.OptionsPanelController;
@@ -44,7 +45,7 @@ public class SmartyOptionsPanelController extends OptionsPanelController impleme
     public static final String OPTIONS_ID = "Smarty"; //NOI18N
     public static final String OPTIONS_SUB_PATH = UiUtils.FRAMEWORKS_AND_TOOLS_SUB_PATH + "/" + OPTIONS_ID; //NOI18N
 
-    private SmartyOptionsPanel smartyOptionsPanel;
+    @NullAllowed private SmartyOptionsPanel smartyOptionsPanel;
     private volatile boolean changed = false;
 
     @Override

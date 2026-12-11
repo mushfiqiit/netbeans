@@ -29,6 +29,8 @@ import javax.swing.text.BadLocationException;
 import javax.swing.tree.DefaultTreeModel;
 import javax.swing.tree.TreeNode;
 import javax.swing.tree.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.editor.structure.api.DocumentElement;
 import org.netbeans.modules.editor.structure.api.DocumentElementEvent;
 import org.netbeans.modules.editor.structure.api.DocumentElementListener;
@@ -45,7 +47,7 @@ public class TreeNodeAdapter implements TreeNode, DocumentElementListener {
     
     private DocumentElement de;
     private DefaultTreeModel tm;
-    private TreeNode parent;
+    @NullAllowed private TreeNode parent;
     private JTree tree;
     
     private ArrayList children = null; //a list of non-content nodes
@@ -64,7 +66,7 @@ public class TreeNodeAdapter implements TreeNode, DocumentElementListener {
      */
     private boolean firingChange;
     
-    public TreeNodeAdapter(DocumentElement de, DefaultTreeModel tm, JTree tree, TreeNode parent) {
+    public TreeNodeAdapter(DocumentElement de, DefaultTreeModel tm, JTree tree, @NullAllowed TreeNode parent) {
         this.de = de;
         this.tm = tm;
         this.tree = tree;
@@ -109,11 +111,12 @@ public class TreeNodeAdapter implements TreeNode, DocumentElementListener {
         return children.size();
     }
     
-    public int getIndex(TreeNode treeNode) {
+    public int getIndex(@NullAllowed TreeNode treeNode) {
         checkChildrenAdapters();
         return children.indexOf(treeNode);
     }
     
+    @CheckForNull
     public TreeNode getParent() {
         return parent;
     }
@@ -126,6 +129,7 @@ public class TreeNodeAdapter implements TreeNode, DocumentElementListener {
         return de;
     }
     
+    @CheckForNull
     private TreeNodeAdapter getChildTreeNode(DocumentElement de) {
         checkChildrenAdapters();
         Iterator i = children.iterator();

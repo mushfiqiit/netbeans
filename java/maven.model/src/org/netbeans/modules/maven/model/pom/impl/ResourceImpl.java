@@ -20,6 +20,7 @@ package org.netbeans.modules.maven.model.pom.impl;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.maven.model.pom.*;
 import org.netbeans.modules.maven.model.util.ModelImplUtils;
 import org.w3c.dom.Element;
@@ -75,6 +76,7 @@ public class ResourceImpl extends POMComponentImpl implements Resource {
                 getModel().getPOMQNames().TARGETPATH.getQName());
     }
 
+    @CheckForNull
     @Override
     public Boolean isFiltering() {
         String str = getChildElementText(getModel().getPOMQNames().FILTERING.getQName());
@@ -91,6 +93,7 @@ public class ResourceImpl extends POMComponentImpl implements Resource {
                 getModel().getPOMQNames().FILTERING.getQName());
     }
 
+    @CheckForNull
     @Override
     public List<String> getIncludes() {
         List<StringList> lists = getChildren(StringList.class);
@@ -135,6 +138,7 @@ public class ResourceImpl extends POMComponentImpl implements Resource {
         }
     }
 
+    @CheckForNull
     @Override
     public List<String> getExcludes() {
         List<StringList> lists = getChildren(StringList.class);

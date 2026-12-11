@@ -30,6 +30,7 @@ import org.apache.maven.index.ArtifactContext;
 import org.apache.maven.index.ArtifactScanningListener;
 import org.apache.maven.index.ScanningResult;
 import org.apache.maven.index.context.IndexingContext;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.modules.maven.indexer.api.RepositoryInfo;
 import org.netbeans.modules.maven.indexer.api.RepositoryPreferences;
@@ -40,9 +41,9 @@ public class RepositoryIndexerListener implements ArtifactScanningListener, Canc
 
     private final IndexingContext indexingContext;
     private int count;
-    private ProgressHandle handle;
+    @NullAllowed private ProgressHandle handle;
     private final AtomicBoolean canceled = new AtomicBoolean();
-    private final RepositoryInfo ri;
+    @NullAllowed private final RepositoryInfo ri;
     private final Set<File> expectedDirs = new HashSet<>();
     private final Set<File> encounteredDirs = new HashSet<>();
 

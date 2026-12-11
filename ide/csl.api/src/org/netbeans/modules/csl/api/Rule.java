@@ -21,6 +21,7 @@ package org.netbeans.modules.csl.api;
 import java.util.Set;
 import java.util.prefs.Preferences;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /** Represents a rule to be run on the source.
  * Only contains the basic identification and UI properties of the rule. 
@@ -86,6 +87,7 @@ public interface Rule {
          * @param node Preferences node the customizer should work on.
          * @return Component which will be shown in the options dialog.
          */
+        @CheckForNull
         public JComponent getCustomizer(Preferences node);
     }
 

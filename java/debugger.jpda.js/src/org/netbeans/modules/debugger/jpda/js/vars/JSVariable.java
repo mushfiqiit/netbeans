@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.debugger.jpda.js.vars;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.jpda.JPDAClassType;
 import org.netbeans.api.debugger.jpda.JPDADebugger;
 import org.netbeans.api.debugger.jpda.LocalVariable;
@@ -36,7 +38,7 @@ public class JSVariable {
     private final String key;
     private final String value;
     private final boolean expandable;
-    private final ObjectVariable valueObject;
+    @NullAllowed private final ObjectVariable valueObject;
     
     protected JSVariable(JPDADebugger debugger, Variable valueInfoDesc) {
         this.debugger = debugger;
@@ -88,6 +90,7 @@ public class JSVariable {
         return jVars;
     }
     
+    @CheckForNull
     public static JSVariable create(JPDADebugger debugger, LocalVariable lv) {
         Variable valueInfoDesc = DebuggerSupport.getValueInfoDesc(debugger, lv.getName(), lv, false); // NOI18N
         if (valueInfoDesc == null) {
@@ -96,6 +99,7 @@ public class JSVariable {
         return new JSVariable(debugger, valueInfoDesc);
     }
     
+    @CheckForNull
     public static JSVariable createIfScriptObject(JPDADebugger debugger, ObjectVariable ov, String name) {
         JPDAClassType classType = ov.getClassType();
         if (classType == null) {
@@ -124,6 +128,7 @@ public class JSVariable {
     /**
      * @return value object for non-JavaScript values.
      */
+    @CheckForNull
     public ObjectVariable getValueObject() {
         return valueObject;
     }

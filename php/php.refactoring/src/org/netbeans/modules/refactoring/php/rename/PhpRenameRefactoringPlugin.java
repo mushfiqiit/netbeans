@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.spi.support.ModificationResult;
 import org.netbeans.modules.csl.spi.support.ModificationResult.Difference;
 import org.netbeans.modules.refactoring.api.Problem;
@@ -52,6 +53,7 @@ public class PhpRenameRefactoringPlugin extends PhpWhereUsedQueryPlugin {
         super(refactoring);
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "MSG_Error_ElementEmpty=The element name cannot be empty.",
         "MSG_Error_SameName=The element has the same name as before.",
@@ -88,6 +90,7 @@ public class PhpRenameRefactoringPlugin extends PhpWhereUsedQueryPlugin {
         return (RenameRefactoring) refactoring;
     }
 
+    @CheckForNull
     @Override
     public Problem fastCheckParameters() {
         return checkParameters();

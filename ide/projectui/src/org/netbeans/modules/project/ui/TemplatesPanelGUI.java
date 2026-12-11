@@ -63,6 +63,8 @@ import javax.swing.text.Document;
 import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.StyleSheet;
 import javax.swing.tree.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.openide.ErrorManager;
 import org.openide.WizardDescriptor;
@@ -100,9 +102,9 @@ public class TemplatesPanelGUI extends javax.swing.JPanel implements PropertyCha
     
     public static interface Builder extends ActionListener {
 
-        public Children createCategoriesChildren (DataFolder folder, String filterText);
+        public Children createCategoriesChildren (DataFolder folder, @NullAllowed String filterText);
         
-        public Children createTemplatesChildren (DataFolder folder, String filterText);
+        public Children createTemplatesChildren (DataFolder folder, @NullAllowed String filterText);
         
         public String getCategoriesName ();
         
@@ -120,11 +122,11 @@ public class TemplatesPanelGUI extends javax.swing.JPanel implements PropertyCha
     
     private Builder firer;
 
-    private String presetTemplateName = null;
+    @NullAllowed private String presetTemplateName = null;
     private Node pleaseWait;
-    private WizardDescriptor wiz;
+    @NullAllowed private WizardDescriptor wiz;
 
-    private String filterText;
+    @NullAllowed private String filterText;
 
     @Messages("TXT_SelectTemplate=Select Project")
     public TemplatesPanelGUI (Builder firer) {
@@ -172,6 +174,7 @@ public class TemplatesPanelGUI extends javax.swing.JPanel implements PropertyCha
             dobj.getNodeDelegate(), this.firer.createCategoriesChildren(dobj, filterText)));
     }
 
+    @CheckForNull
     private FileObject getCurrentTemplatesFolder() {
         FileObject res = null;
         Node rootNode = ((ExplorerProviderPanel)categoriesPanel).getExplorerManager().getRootContext();
@@ -184,7 +187,7 @@ public class TemplatesPanelGUI extends javax.swing.JPanel implements PropertyCha
         return res;
     }
 
-    public void setSelectedCategoryByName (final String categoryName) {
+    public void setSelectedCategoryByName (@NullAllowed final String categoryName) {
         if (categoryName != null) {
             ((org.netbeans.modules.project.ui.TemplatesPanelGUI.ExplorerProviderPanel) this.categoriesPanel).setSelectedNode(categoryName);
             //expand explicitly selected category
@@ -202,11 +205,12 @@ public class TemplatesPanelGUI extends javax.swing.JPanel implements PropertyCha
         }
     }
     
+    @CheckForNull
     public String getSelectedCategoryName () {
         return ((ExplorerProviderPanel)this.categoriesPanel).getSelectionPath();
     }
     
-    public void setSelectedTemplateByName (final String templateName) {
+    public void setSelectedTemplateByName (@NullAllowed final String templateName) {
         presetTemplateName = templateName;
         final TemplatesPanel tempExplorer = ((TemplatesPanel)this.projectsPanel);
     
@@ -226,10 +230,12 @@ public class TemplatesPanelGUI extends javax.swing.JPanel implements PropertyCha
 
     }
     
+    @CheckForNull
     public String getSelectedTemplateName () {
         return ((TemplatesPanel)this.projectsPanel).getSelectionPath();
     }
     
+    @CheckForNull
     public FileObject getSelectedTemplate () {
         Node[] nodes = ((ExplorerProviderPanel) this.projectsPanel).getSelectedNodes();
         if (nodes != null && nodes.length == 1) {
@@ -258,7 +264,7 @@ public class TemplatesPanelGUI extends javax.swing.JPanel implements PropertyCha
         jLabel3.setLabelFor(null);
     }
 
-    void setWizardDescriptor(WizardDescriptor wiz) {
+    void setWizardDescriptor(@NullAllowed WizardDescriptor wiz) {
         this.wiz = wiz;
     }
 
@@ -490,6 +496,7 @@ public class TemplatesPanelGUI extends javax.swing.JPanel implements PropertyCha
         }
     }
 
+    @CheckForNull
     private URL getDescription (DataObject dobj) {
         //XXX: Some templates are using templateWizardURL others instantiatingWizardURL. What is correct?
         FileObject fo = dobj.getPrimaryFile();
@@ -553,6 +560,7 @@ public class TemplatesPanelGUI extends javax.swing.JPanel implements PropertyCha
             });
         }
         
+        @CheckForNull
         public String getSelectionPath () {
             Node[] selectedNodes = this.manager.getSelectedNodes();
             if (selectedNodes == null || selectedNodes.length != 1) {
@@ -787,7 +795,7 @@ public class TemplatesPanelGUI extends javax.swing.JPanel implements PropertyCha
         }
     }
 
-    void doFinished (FileObject temlatesFolder, String category, String template) {
+    void doFinished (FileObject temlatesFolder, @NullAllowed String category, @NullAllowed String template) {
         assert temlatesFolder != null;
         
         this.categoriesPanel.addPropertyChangeListener(this);                        
@@ -823,6 +831,7 @@ public class TemplatesPanelGUI extends javax.swing.JPanel implements PropertyCha
     }
 
     // encoding support; copied from html/HtmlEditorSupport
+    @CheckForNull
     private static String findEncodingFromURL (InputStream stream) {
         try {
             byte[] arr = new byte[4096];
@@ -841,6 +850,7 @@ public class TemplatesPanelGUI extends javax.swing.JPanel implements PropertyCha
      * @param txt the string to search in (should be in upper case)
      * @return the encoding or null if no has been found
      */
+    @CheckForNull
     private static String findEncoding (String txt) {
         int headLen = txt.indexOf ("</HEAD>"); // NOI18N
         if (headLen == -1) {
@@ -936,6 +946,7 @@ public class TemplatesPanelGUI extends javax.swing.JPanel implements PropertyCha
             textField.setMaximumSize( null );
     }
     
+    @CheckForNull
     private JTextField getQuickSearchField() {
         Component qsComponent = panelFilter.getComponent( 0 );
         if( qsComponent instanceof JComponent ) {

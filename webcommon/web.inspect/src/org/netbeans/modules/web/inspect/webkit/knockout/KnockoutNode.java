@@ -19,6 +19,8 @@
 package org.netbeans.modules.web.inspect.webkit.knockout;
 
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.webkit.debugging.api.debugger.PropertyDescriptor;
 import org.netbeans.modules.web.webkit.debugging.api.debugger.RemoteObject;
 import org.openide.nodes.AbstractNode;
@@ -42,7 +44,7 @@ public class KnockoutNode extends AbstractNode {
     /** Value property of this node. */
     private final ValueProperty valueProperty;
     /** Factory for children of this node. */
-    KnockoutChildFactory childFactory;
+    @NullAllowed KnockoutChildFactory childFactory;
 
     /**
      * Creates a new {@code KnockoutNode} that wraps the given {@code RemoteObject}.
@@ -52,7 +54,7 @@ public class KnockoutNode extends AbstractNode {
      * @param childFactory factory for children of the node (or {@code null}
      * when the node should have no children).
      */
-    private KnockoutNode(String name, RemoteObject remoteObject, KnockoutChildFactory childFactory) {
+    private KnockoutNode(String name, RemoteObject remoteObject, @NullAllowed KnockoutChildFactory childFactory) {
         super(childFactory == null ? Children.LEAF : Children.create(childFactory, true));
         this.childFactory = childFactory;
         this.remoteObject = remoteObject;
@@ -78,6 +80,7 @@ public class KnockoutNode extends AbstractNode {
      * @return {@code KnockoutChildFactory} (possibly {@code null})
      * for the given {@code RemoteObject}
      */
+    @CheckForNull
     static final KnockoutChildFactory childFactoryFor(RemoteObject remoteObject) {
         boolean isLeaf = true;
         if (remoteObject != null) {
@@ -156,7 +159,8 @@ public class KnockoutNode extends AbstractNode {
      * @param remoteObject object whose value should be returned.
      * @return {@code String} value of the given {@code RemoteObject}.
      */
-    private static String valueFor(RemoteObject remoteObject) {
+    @CheckForNull
+    private static String valueFor(@NullAllowed RemoteObject remoteObject) {
         String value;
         if (remoteObject == null) {
             value = null;
@@ -184,14 +188,14 @@ public class KnockoutNode extends AbstractNode {
         private static final String DESCRIPTION = NbBundle.getMessage(
                 ValueProperty.class, "KnockoutNode.valueProperty.description"); // NOI18N
         /** Value of the property. */
-        private String value;
+        @NullAllowed private String value;
 
         /**
          * Creates a new {@code ValueProperty}.
          * 
          * @param value value of the property.
          */
-        ValueProperty(String value) {
+        ValueProperty(@NullAllowed String value) {
             super(NAME, String.class, DISPLAY_NAME, DESCRIPTION);
             this.value = value;
         }
@@ -206,7 +210,7 @@ public class KnockoutNode extends AbstractNode {
          * 
          * @param value new value of this property.
          */
-        void setValueInternal(String value) {
+        void setValueInternal(@NullAllowed String value) {
             this.value = value;
         }
         

@@ -21,6 +21,7 @@ package org.netbeans.modules.php.editor.parser.astnodes;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Represents the try statement
@@ -39,7 +40,7 @@ public class TryStatement extends Statement {
     private ArrayList<CatchClause> catchClauses = new ArrayList<>();
     private final FinallyClause finallyClause;
 
-    private TryStatement(int start, int end, Block tryStatement, CatchClause[] catchClauses, FinallyClause finallyClause) {
+    private TryStatement(int start, int end, Block tryStatement, @NullAllowed CatchClause[] catchClauses, FinallyClause finallyClause) {
         super(start, end);
         if (tryStatement == null) {
             throw new IllegalArgumentException();
@@ -51,7 +52,7 @@ public class TryStatement extends Statement {
         this.finallyClause = finallyClause;
     }
 
-    public TryStatement(int start, int end, Block tryStatement, List<CatchClause> catchClauses, FinallyClause finallyClause) {
+    public TryStatement(int start, int end, Block tryStatement, @NullAllowed List<CatchClause> catchClauses, FinallyClause finallyClause) {
         this(start, end, tryStatement, catchClauses == null ? null : catchClauses.toArray(new CatchClause[0]), finallyClause);
     }
 

@@ -30,6 +30,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.Vector;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Cancellable;
 import org.openide.util.Task;
 
@@ -156,9 +158,9 @@ public final class DebuggerManager implements ContextProvider {
     public static final String                PROP_WATCHES_INIT = "watchesInit"; // NOI18N
     
     
-    private static DebuggerManager            debuggerManager;
-    private Session                           currentSession;
-    private DebuggerEngine                    currentEngine;
+    @NullAllowed private static DebuggerManager            debuggerManager;
+    @NullAllowed private Session                           currentSession;
+    @NullAllowed private DebuggerEngine                    currentEngine;
     private final List<Session>               sessions = new ArrayList<>();
     private final Set                         engines = new HashSet ();
     private final Vector<Breakpoint>          breakpoints = new Vector<>();
@@ -170,7 +172,7 @@ public final class DebuggerManager implements ContextProvider {
     private SessionListener                   sessionListener = new SessionListener ();
     private Vector<DebuggerManagerListener>   listeners = new Vector<>();
     private final Map<String, Vector<DebuggerManagerListener>>                     listenersMap = new HashMap<>();
-    private ActionsManager                    actionsManager = null;
+    @NullAllowed private ActionsManager                    actionsManager = null;
     
     private Lookup                            lookup = new Lookup.MetaInf (null);
     
@@ -211,7 +213,7 @@ public final class DebuggerManager implements ContextProvider {
      * @param service a type of service to look for
      * @return list of services of given type
      */
-    public <T> List<? extends T> lookup(String folder, Class<T> service) {
+    public <T> List<? extends T> lookup(@NullAllowed String folder, Class<T> service) {
         return lookup.lookup (folder, service);
     }
     
@@ -221,7 +223,7 @@ public final class DebuggerManager implements ContextProvider {
      * @param service a type of service to look for
      * @return ne service of given type
      */
-    public <T> T lookupFirst(String folder, Class<T> service) {
+    public <T> T lookupFirst(@NullAllowed String folder, Class<T> service) {
         return lookup.lookupFirst (folder, service);
     }
     
@@ -437,7 +439,7 @@ public final class DebuggerManager implements ContextProvider {
      *
      * @param session a session to be current
      */
-    public void setCurrentSession (Session session) {
+    public void setCurrentSession (@NullAllowed Session session) {
         Session oldSession;
         Session newSession;
         DebuggerEngine oldEngine;
@@ -736,7 +738,7 @@ public final class DebuggerManager implements ContextProvider {
     /**
     * Fires property change.
     */
-    private void firePropertyChange (String name, Object o, Object n) {
+    private void firePropertyChange (String name, @NullAllowed Object o, @NullAllowed Object n) {
         initDebuggerManagerListeners ();
         Vector l = (Vector) listeners.clone ();
         Vector l1;
@@ -845,7 +847,7 @@ public final class DebuggerManager implements ContextProvider {
      *
      * @param breakpoint  a breakpoint that was created
      */
-    private void fireBreakpointCreated (final Breakpoint breakpoint, final DebuggerManagerListener originatingListener) {
+    private void fireBreakpointCreated (final Breakpoint breakpoint, @NullAllowed final DebuggerManagerListener originatingListener) {
         initDebuggerManagerListeners ();
         PropertyChangeEvent ev = new PropertyChangeEvent (
             this, PROP_BREAKPOINTS, null, null
@@ -900,7 +902,7 @@ public final class DebuggerManager implements ContextProvider {
      */
     private void fireBreakpointRemoved (final Breakpoint breakpoint,
                                         boolean ignoreInitBreakpointsListeners,
-                                        DebuggerManagerListener ignoredListener) {
+                                        @NullAllowed DebuggerManagerListener ignoredListener) {
         initDebuggerManagerListeners ();
         PropertyChangeEvent ev = new PropertyChangeEvent (
             this, PROP_BREAKPOINTS, null, null
@@ -957,7 +959,7 @@ public final class DebuggerManager implements ContextProvider {
         initBreakpoints(null);
     }
     
-    private List<Breakpoint> createdBreakpoints;
+    @NullAllowed private List<Breakpoint> createdBreakpoints;
     private final Map<ClassLoader, Set<Breakpoint>> breakpointsByClassLoaders =
             new HashMap<ClassLoader, Set<Breakpoint>>();
     
@@ -965,7 +967,7 @@ public final class DebuggerManager implements ContextProvider {
      * @param newBreakpoint a breakpoint that is to be added if the breakpoints are not yet initialized.
      * @return true if the breakpoints were successfully initialized.
      */
-    private boolean initBreakpoints(Breakpoint newBreakpoint) {
+    private boolean initBreakpoints(@NullAllowed Breakpoint newBreakpoint) {
         // All is under the lock, including DebuggerManagerListener.initBreakpoints()
         // and DebuggerManagerListener.propertyChange(..PROP_BREAKPOINTS_INIT..) calls.
         // Clients should return the breakpoints via that listener, not add them
@@ -1074,6 +1076,7 @@ public final class DebuggerManager implements ContextProvider {
         }
     }
     
+    @CheckForNull
     private static Breakpoint[] getInitialBreakpoints(DebuggerManagerListener dl) {
         Breakpoint[] bps;
         try {
@@ -1505,7 +1508,7 @@ public final class DebuggerManager implements ContextProvider {
     // helper methods ....................................................
 
     private Set<LazyDebuggerManagerListener> loadedListeners;
-    private List<? extends LazyDebuggerManagerListener> listenersLookupList;
+    @NullAllowed private List<? extends LazyDebuggerManagerListener> listenersLookupList;
     private final Object loadedListenersLock = new Object();
     
     private void initDebuggerManagerListeners () {

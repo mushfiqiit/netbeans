@@ -30,6 +30,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.Properties;
 import org.netbeans.api.debugger.jpda.ClassLoadUnloadBreakpoint;
@@ -73,15 +75,17 @@ public class BreakpointsReader implements Properties.Reader, PropertyChangeListe
         };
     }
     
+    @CheckForNull
     synchronized String findCachedClassName(JPDABreakpoint b) {
         return cachedClassNames.get(b);
     }
     
+    @CheckForNull
     synchronized String findCachedSourceRoot(JPDABreakpoint b) {
         return cachedSourceRoots.get(b);
     }
     
-    void storeCachedClassName(JPDABreakpoint b, String className) {
+    void storeCachedClassName(JPDABreakpoint b, @NullAllowed String className) {
         synchronized (this) {
             if (b instanceof LineBreakpoint && !cachedClassNames.containsKey(b)) {
                 // Line breakpoint, class name is cached for the first time.

@@ -20,6 +20,7 @@ package org.netbeans.modules.web.clientproject.ui.wizard;
 
 import java.util.logging.Logger;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.clientproject.spi.SiteTemplateImplementation;
 import org.openide.WizardDescriptor;
 import org.openide.WizardValidationException;
@@ -32,7 +33,7 @@ public class SiteTemplateWizardPanel implements WizardDescriptor.ExtendedAsynchr
     static final Logger LOGGER = Logger.getLogger(SiteTemplateWizardPanel.class.getName());
 
     // @GuardedBy("EDT") - not possible, wizard support calls store() method in EDT as well as in a background thread
-    private volatile SiteTemplateWizard siteTemplateWizard;
+    @NullAllowed private volatile SiteTemplateWizard siteTemplateWizard;
     private volatile WizardDescriptor wizardDescriptor;
 
 

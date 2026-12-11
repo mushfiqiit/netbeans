@@ -31,7 +31,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.concurrent.atomic.AtomicInteger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.modules.java.hints.declarative.Condition.MethodInvocation.ParameterKind;
 import org.netbeans.modules.java.hints.declarative.conditionapi.Context;
@@ -55,6 +57,7 @@ public class MethodInvocationContext {
         ruleUtilities.add(DefaultRuleUtilities.class);
     }
 
+    @CheckForNull
     public Method linkMethod(String methodName, Map<? extends String, ? extends ParameterKind> params) {
         Collection<Class<?>> paramTypes = new LinkedList<>();
 
@@ -194,7 +197,7 @@ public class MethodInvocationContext {
     }
 
     private static final AtomicInteger c = new AtomicInteger();
-    void setCode(String imports, Iterable<? extends String> blocks) {
+    void setCode(@NullAllowed String imports, Iterable<? extends String> blocks) {
         if (!blocks.iterator().hasNext()) return ;
         String className = "RuleUtilities$" + c.getAndIncrement();
         StringBuilder code = new StringBuilder();

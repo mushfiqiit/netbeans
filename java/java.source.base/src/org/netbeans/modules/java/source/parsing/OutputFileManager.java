@@ -38,6 +38,7 @@ import javax.tools.JavaFileManager.Location;
 import javax.tools.JavaFileObject;
 import javax.tools.JavaFileObject.Kind;
 import javax.tools.StandardLocation;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
@@ -66,9 +67,9 @@ public class OutputFileManager extends CachingFileManager {
     private final ClassPath apt;
     private final SiblingProvider siblings;
     private final FileManagerTransaction tx;
-    private final ModuleSourceFileManager moduleSourceFileManager;
-    private Pair<URI,File> cachedClassFolder;
-    private Iterable<Set<Location>> cachedModuleLocations;
+    @NullAllowed private final ModuleSourceFileManager moduleSourceFileManager;
+    @NullAllowed private Pair<URI,File> cachedClassFolder;
+    @NullAllowed private Iterable<Set<Location>> cachedModuleLocations;
 
     /** Creates a new instance of CachingFileManager */
     public OutputFileManager(
@@ -175,6 +176,7 @@ public class OutputFileManager extends CachingFileManager {
         return tx.createFileObject(l, file, activeRoot,null,null);
     }
 
+    @CheckForNull
     @Override
     public javax.tools.FileObject getFileForInput(Location l, String pkgName, String relativeName) {
         final String[] names = FileObjects.getFolderAndBaseName(
@@ -196,6 +198,7 @@ public class OutputFileManager extends CachingFileManager {
         }
     }
 
+    @CheckForNull
     @Override
     public JavaFileObject getJavaFileForInput(Location l, String className, Kind kind) {
         if (kind == JavaFileObject.Kind.CLASS) {
@@ -266,6 +269,7 @@ public class OutputFileManager extends CachingFileManager {
         return cachedModuleLocations;
     }
 
+    @CheckForNull
     @Override
     public Location getLocationForModule(Location location, String moduleName) throws IOException {
         return StreamSupport.stream(
@@ -277,6 +281,7 @@ public class OutputFileManager extends CachingFileManager {
                 .orElse(null);
     }
 
+    @CheckForNull
     @Override
     public Location getLocationForModule(Location location, JavaFileObject fo) throws IOException {
         final URL foUrl = fo.toUri().toURL();
@@ -299,6 +304,7 @@ public class OutputFileManager extends CachingFileManager {
         return ml.getModuleName();
     }
 
+    @CheckForNull
     private File getClassFolderForSource (
             final Location l,
             final javax.tools.FileObject sibling,
@@ -308,6 +314,7 @@ public class OutputFileManager extends CachingFileManager {
                 getClassFolderForSourceImpl(sibling.toUri().toURL());
     }
 
+    @CheckForNull
     private File getClassFolderForSourceImpl (final URL sibling) throws IOException {
         List<ClassPath.Entry> entries = this.scp.entries();
         int eSize = entries.size();
@@ -332,6 +339,7 @@ public class OutputFileManager extends CachingFileManager {
         return null;
     }
 
+    @CheckForNull
     private File getClassFolderForSourceImpl (
             final Location l,
             final String baseName) throws IOException {
@@ -362,6 +370,7 @@ public class OutputFileManager extends CachingFileManager {
 	return null;
     }
         
+    @CheckForNull
     private File getClassFolderForApt(
             final Location l,
             final javax.tools.FileObject sibling,
@@ -371,6 +380,7 @@ public class OutputFileManager extends CachingFileManager {
                 getClassFolderForApt(sibling.toUri().toURL());
     }
 
+    @CheckForNull
     private File getClassFolderForApt(final @NonNull URL surl) {
         for (ClassPath.Entry entry : apt.entries()) {
             if (FileObjects.isParentOf(entry.getURL(), surl)) {
@@ -387,6 +397,7 @@ public class OutputFileManager extends CachingFileManager {
         return null;
     }
 
+    @CheckForNull
     private File getClassFolderForApt(
             final Location l,
             final String baseName) {

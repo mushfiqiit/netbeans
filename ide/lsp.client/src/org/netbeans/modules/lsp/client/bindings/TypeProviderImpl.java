@@ -25,6 +25,7 @@ import org.eclipse.lsp4j.SymbolInformation;
 import org.eclipse.lsp4j.SymbolKind;
 import org.eclipse.lsp4j.WorkspaceSymbol;
 import org.eclipse.lsp4j.jsonrpc.messages.Either;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.jumpto.type.TypeDescriptor;
 import org.netbeans.spi.jumpto.type.TypeProvider;
 import org.openide.filesystems.FileObject;
@@ -91,16 +92,19 @@ public class TypeProviderImpl extends BaseSymbolProvider implements TypeProvider
             return BaseSymbolDescriptor.super.getSymbolName();
         }
 
+        @CheckForNull
         @Override
         public String getProjectName() {
             return BaseSymbolDescriptor.super.getProjectName();
         }
 
+        @CheckForNull
         @Override
         public Icon getProjectIcon() {
             return BaseSymbolDescriptor.super.getProjectIcon();
         }
 
+        @CheckForNull
         @Override
         public FileObject getFileObject() {
             return BaseSymbolDescriptor.super.getFileObject();
@@ -116,11 +120,13 @@ public class TypeProviderImpl extends BaseSymbolProvider implements TypeProvider
             BaseSymbolDescriptor.super.open();
         }
 
+        @CheckForNull
         @Override
         public String getOuterName() {
             return null;
         }
 
+        @CheckForNull
         @Override
         public String getContextName() {
             return null;

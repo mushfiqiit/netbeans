@@ -26,6 +26,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.modules.java.testrunner.GuiUtils;
@@ -41,15 +42,15 @@ public class StepProblemMessage
         implements WizardDescriptor.Panel<WizardDescriptor> {
     
     private final String msg;
-    private final Project project;
-    private JPanel panel;
+    @NullAllowed private final Project project;
+    @NullAllowed private JPanel panel;
 
     /**
      * Creates a new instance of StepProblemMessage.
      * @param project the project or {@code null}.
      * @param message text of the message
      */
-    public StepProblemMessage(Project project, String message) {
+    public StepProblemMessage(@NullAllowed Project project, String message) {
         this.project = project;
         this.msg = message;
     }

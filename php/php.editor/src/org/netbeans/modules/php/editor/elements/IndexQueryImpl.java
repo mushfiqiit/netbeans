@@ -35,6 +35,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.spi.indexing.support.IndexResult;
 import org.netbeans.modules.parsing.spi.indexing.support.QuerySupport;
 import org.netbeans.modules.parsing.spi.indexing.support.QuerySupport.Kind;
@@ -98,13 +99,13 @@ public final class IndexQueryImpl implements ElementQuery.Index {
 
     public static final String FIELD_TOP_LEVEL = PHPIndexer.FIELD_TOP_LEVEL;
     private static final Logger LOG = Logger.getLogger(IndexQueryImpl.class.getName());
-    private static Collection<NamespaceElement> namespacesCache = null;
+    @NullAllowed private static Collection<NamespaceElement> namespacesCache = null;
     private final QuerySupport index;
     private final Set<AliasedName> aliases = new HashSet<>();
     private final AbstractElementQuery extendedQuery = new AbstractElementQuery(QueryScope.VIRTUAL_SCOPE);
 
 
-    private IndexQueryImpl(QuerySupport index, final Model model) {
+    private IndexQueryImpl(QuerySupport index, @NullAllowed final Model model) {
         this.index = index;
         if (model != null) {
             init(model);
@@ -1095,7 +1096,7 @@ public final class IndexQueryImpl implements ElementQuery.Index {
         final Set<TypeElement> usedTraits = getAllUsedTraits(enclosingType);
 
         return new ElementFilter() {
-            private ElementFilter[] subtypesFilters = null;
+            @NullAllowed private ElementFilter[] subtypesFilters = null;
             @Override
             public boolean isAccepted(final PhpElement element) {
                 if (element instanceof TypeMemberElement) {
@@ -1326,7 +1327,7 @@ public final class IndexQueryImpl implements ElementQuery.Index {
         return directTypes;
     }
 
-    private Set<TypeMemberElement> getDirectInheritedClassTypes(QualifiedName superClassName, EnumSet<PhpElementKind> memberKinds, final TypeElement typeElement) {
+    private Set<TypeMemberElement> getDirectInheritedClassTypes(@NullAllowed QualifiedName superClassName, EnumSet<PhpElementKind> memberKinds, final TypeElement typeElement) {
         final Set<TypeMemberElement> classTypes = new LinkedHashSet<>();
         if (superClassName != null && !StringUtils.isEmpty(superClassName.getName())) {
             classTypes.addAll(extendedQuery.getFields(NameKind.exact(superClassName), NameKind.empty()));
@@ -2067,7 +2068,7 @@ public final class IndexQueryImpl implements ElementQuery.Index {
     }
 
     @Override
-    public Set<ClassElement> getClasses(final NameKind query, final Set<AliasedName> aliasedNames, final Trait trait) {
+    public Set<ClassElement> getClasses(final NameKind query, final Set<AliasedName> aliasedNames, @NullAllowed final Trait trait) {
         final Set<ClassElement> retval = new HashSet<>();
         for (final AliasedName aliasedName : aliasedNames) {
             for (final NameKind nextQuery : queriesForAlias(query, aliasedName, PhpElementKind.CLASS)) {
@@ -2121,7 +2122,7 @@ public final class IndexQueryImpl implements ElementQuery.Index {
     }
 
     @Override
-    public Set<NamespaceElement> getNamespaces(final NameKind query, final Set<AliasedName> aliasedNames, final Trait trait) {
+    public Set<NamespaceElement> getNamespaces(final NameKind query, final Set<AliasedName> aliasedNames, @NullAllowed final Trait trait) {
         final Set<NamespaceElement> retval = new HashSet<>();
         for (final AliasedName aliasedName : aliasedNames) {
             final Set<NameKind> queriesForAlias = queriesForAlias(query, aliasedName, PhpElementKind.NAMESPACE_DECLARATION);
@@ -2140,7 +2141,7 @@ public final class IndexQueryImpl implements ElementQuery.Index {
     }
 
     @Override
-    public Set<FunctionElement> getFunctions(final NameKind query, final Set<AliasedName> aliasedNames, final Trait trait) {
+    public Set<FunctionElement> getFunctions(final NameKind query, final Set<AliasedName> aliasedNames, @NullAllowed final Trait trait) {
         final Set<FunctionElement> retval = new HashSet<>();
         for (final AliasedName aliasedName : aliasedNames) {
             for (final NameKind nextQuery : queriesForAlias(query, aliasedName, PhpElementKind.FUNCTION)) {
@@ -2158,7 +2159,7 @@ public final class IndexQueryImpl implements ElementQuery.Index {
     }
 
     @Override
-    public Set<ConstantElement> getConstants(final NameKind query, final Set<AliasedName> aliasedNames, final Trait trait) {
+    public Set<ConstantElement> getConstants(final NameKind query, final Set<AliasedName> aliasedNames, @NullAllowed final Trait trait) {
         final Set<ConstantElement> retval = new HashSet<>();
         for (final AliasedName aliasedName : aliasedNames) {
             for (final NameKind nextQuery : queriesForAlias(query, aliasedName, PhpElementKind.CONSTANT)) {
@@ -2176,7 +2177,7 @@ public final class IndexQueryImpl implements ElementQuery.Index {
     }
 
     @Override
-    public Set<MethodElement> getConstructors(final NameKind typeQuery, final Set<AliasedName> aliasedNames, final Trait trait) {
+    public Set<MethodElement> getConstructors(final NameKind typeQuery, final Set<AliasedName> aliasedNames, @NullAllowed final Trait trait) {
         return getConstructors(typeQuery, aliasedNames, trait, false);
     }
 
@@ -2185,7 +2186,7 @@ public final class IndexQueryImpl implements ElementQuery.Index {
         return getConstructors(typeQuery, aliasedNames, trait, true);
     }
 
-    private Set<MethodElement> getConstructors(NameKind typeQuery, Set<AliasedName> aliasedNames, Trait trait, boolean isAttributeClass) {
+    private Set<MethodElement> getConstructors(NameKind typeQuery, Set<AliasedName> aliasedNames, @NullAllowed Trait trait, boolean isAttributeClass) {
         final Set<MethodElement> retval = new HashSet<>();
         for (final AliasedName aliasedName : aliasedNames) {
             for (final NameKind nextQuery : queriesForAlias(typeQuery, aliasedName, PhpElementKind.CLASS)) {
@@ -2204,7 +2205,7 @@ public final class IndexQueryImpl implements ElementQuery.Index {
     }
 
     @Override
-    public Set<PhpElement> getTopLevelElements(final NameKind query, final Set<AliasedName> aliasedNames, final Trait trait) {
+    public Set<PhpElement> getTopLevelElements(final NameKind query, final Set<AliasedName> aliasedNames, @NullAllowed final Trait trait) {
         final Set<PhpElement> retval = new HashSet<>();
         for (final AliasedName aliasedName : aliasedNames) {
             for (final NameKind nextQuery : queriesForAlias(query, aliasedName, PhpElementKind.CLASS)) {
@@ -2237,7 +2238,7 @@ public final class IndexQueryImpl implements ElementQuery.Index {
     }
 
     @Override
-    public Set<InterfaceElement> getInterfaces(final NameKind query, final Set<AliasedName> aliasedNames, final Trait trait) {
+    public Set<InterfaceElement> getInterfaces(final NameKind query, final Set<AliasedName> aliasedNames, @NullAllowed final Trait trait) {
         final Set<InterfaceElement> retval = new HashSet<>();
         for (final AliasedName aliasedName : aliasedNames) {
             for (final NameKind nextQuery : queriesForAlias(query, aliasedName, PhpElementKind.IFACE)) {
@@ -2295,7 +2296,7 @@ public final class IndexQueryImpl implements ElementQuery.Index {
     }
 
     @Override
-    public Set<TypeElement> getTypes(final NameKind query, final Set<AliasedName> aliasedNames, final Trait trait) {
+    public Set<TypeElement> getTypes(final NameKind query, final Set<AliasedName> aliasedNames, @NullAllowed final Trait trait) {
         final Set<TypeElement> retval = new HashSet<>();
         for (final AliasedName aliasedName : aliasedNames) {
             for (final NameKind nextQuery : queriesForAlias(query, aliasedName, PhpElementKind.CLASS)) {

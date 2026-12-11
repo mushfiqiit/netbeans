@@ -31,6 +31,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.PopupMenuEvent;
 import javax.swing.event.PopupMenuListener;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Quick search toolbar component
@@ -83,7 +84,7 @@ public class AquaQuickSearchComboBar extends AbstractQuickSearchComboBar {
     }
 
     private final class DynamicWidthTF extends JTextField {
-        private Dimension prefWidth;
+        @NullAllowed private Dimension prefWidth;
 
         @Override
         public Dimension getPreferredSize() {

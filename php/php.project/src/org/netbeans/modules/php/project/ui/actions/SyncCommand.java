@@ -19,6 +19,7 @@
 package org.netbeans.modules.php.project.ui.actions;
 
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.project.PhpProject;
 import org.netbeans.modules.php.project.ProjectPropertiesSupport;
 import org.netbeans.modules.php.project.connections.RemoteClient;
@@ -76,7 +77,7 @@ public class SyncCommand extends RemoteCommand implements Displayable {
         };
     }
 
-    void synchronize(FileObject[] files) {
+    void synchronize(@NullAllowed FileObject[] files) {
         RemoteConfiguration remoteConfiguration = RunConfigRemote.forProject(getProject()).getRemoteConfiguration();
         InputOutput remoteLog = getRemoteLog(remoteConfiguration.getDisplayName());
         RemoteClient remoteClient = getRemoteClient(remoteLog);

@@ -21,6 +21,7 @@ package org.netbeans.modules.j2ee.persistence.spi.entitymanagergenerator;
 
 import java.io.IOException;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.JavaSource;
 import org.netbeans.api.java.source.WorkingCopy;
 import org.netbeans.api.project.Project;
@@ -71,6 +72,7 @@ public final class EntityManagerGenerationStrategyResolverFactory {
             this.project = project;
         }
 
+        @CheckForNull
         @Override
         public Class<? extends EntityManagerGenerationStrategy> resolveStrategy(final FileObject target) {
 
@@ -128,6 +130,7 @@ public final class EntityManagerGenerationStrategyResolverFactory {
         }
 
 
+        @CheckForNull
         private PersistenceUnit getPersistenceUnit(FileObject target) {
             PersistenceScope persistenceScope = PersistenceScope.getPersistenceScope(target);
             if (persistenceScope == null) {

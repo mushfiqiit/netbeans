@@ -27,6 +27,7 @@ import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.LayoutStyle;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.project.ui.support.ProjectCustomizer;
 import org.openide.awt.Mnemonics;
 import org.openide.util.NbBundle;
@@ -39,13 +40,13 @@ public class TestingProviderPanel extends JPanel {
     private final PhpProjectProperties uiProps;
     private final String providerIdentifier;
     private final JComponent providerComponent;
-    private final ActionListener originalStoreListener;
-    private final ActionListener originalOkButtonListener;
+    @NullAllowed private final ActionListener originalStoreListener;
+    @NullAllowed private final ActionListener originalOkButtonListener;
 
     // @GuardedBy("EDT")
     private boolean originalCategoryValid;
     // @GuardedBy("EDT")
-    private String originalErrorMessage;
+    @NullAllowed private String originalErrorMessage;
 
 
     TestingProviderPanel(ProjectCustomizer.Category category, PhpProjectProperties uiProps,

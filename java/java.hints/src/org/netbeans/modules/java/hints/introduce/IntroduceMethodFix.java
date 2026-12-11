@@ -63,6 +63,8 @@ import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.swing.JButton;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.GeneratorUtilities;
 import org.netbeans.api.java.source.JavaSource;
@@ -115,6 +117,7 @@ public final class IntroduceMethodFix extends IntroduceFixBase implements Fix {
         return scanner;
     }
 
+    @CheckForNull
     static Fix computeIntroduceMethod(CompilationInfo info, int start, int end, Map<IntroduceKind, String> errorMessage, AtomicBoolean cancel) {
         int[] statements = new int[2];
         TreePathHandle h = validateSelectionForIntroduceMethod(info, start, end, statements);
@@ -340,6 +343,7 @@ public final class IntroduceMethodFix extends IntroduceFixBase implements Fix {
      * @param statementsSpan out; indexes of first and last statement within their parent Block or Case.
      * @return TreePath for the first statement for valid selections, {@code null} otherwise
      */
+    @CheckForNull
     public static TreePathHandle validateSelectionForIntroduceMethod(CompilationInfo ci, int start, int end, int[] statementsSpan) {
         int[] span = TreeUtils.ignoreWhitespaces(ci, Math.min(start, end), Math.max(start, end));
         start = span[0];
@@ -401,7 +405,7 @@ public final class IntroduceMethodFix extends IntroduceFixBase implements Fix {
     private final List<TypeMirrorHandle> additionalLocalTypes;
     private final List<String> additionalLocalNames;
     private final TypeMirrorHandle returnType;
-    private final TreePathHandle returnAssignTo;
+    @NullAllowed private final TreePathHandle returnAssignTo;
     private final boolean declareVariableForReturnValue;
     private final Set<TypeMirrorHandle> thrownTypes;
     private final List<TreePathHandle> exits;
@@ -411,7 +415,7 @@ public final class IntroduceMethodFix extends IntroduceFixBase implements Fix {
     private final List<TreePathHandle> typeVars;
     private final Collection<TargetDescription> targets;
 
-    public IntroduceMethodFix(Source source, TreePathHandle parentBlock, List<TreePathHandle> parameters, List<TypeMirrorHandle> additionalLocalTypes, List<String> additionalLocalNames, TypeMirrorHandle returnType, TreePathHandle returnAssignTo, boolean declareVariableForReturnValue, Set<TypeMirrorHandle> thrownTypes, List<TreePathHandle> exists, boolean exitsFromAllBranches, int from, int to, int duplicatesCount, List<TreePathHandle> typeVars, int offset, Collection<TargetDescription> targets) {
+    public IntroduceMethodFix(Source source, TreePathHandle parentBlock, List<TreePathHandle> parameters, List<TypeMirrorHandle> additionalLocalTypes, List<String> additionalLocalNames, TypeMirrorHandle returnType, @NullAllowed TreePathHandle returnAssignTo, boolean declareVariableForReturnValue, Set<TypeMirrorHandle> thrownTypes, List<TreePathHandle> exists, boolean exitsFromAllBranches, int from, int to, int duplicatesCount, List<TreePathHandle> typeVars, int offset, Collection<TargetDescription> targets) {
         super(source, parentBlock, duplicatesCount, offset);
         this.parameters = parameters;
         this.additionalLocalTypes = additionalLocalTypes;
@@ -436,6 +440,7 @@ public final class IntroduceMethodFix extends IntroduceFixBase implements Fix {
         return "[IntroduceMethod:" + from + ":" + to + "]"; // NOI18N
     }
     
+    @CheckForNull
     public ChangeInfo implement() throws Exception {
         JButton btnOk = new JButton(NbBundle.getMessage(IntroduceHint.class, "LBL_Ok"));
         JButton btnCancel = new JButton(NbBundle.getMessage(IntroduceHint.class, "LBL_Cancel"));
@@ -460,6 +465,7 @@ public final class IntroduceMethodFix extends IntroduceFixBase implements Fix {
         return null;
     }
 
+    @CheckForNull
     @Override
     public ModificationResult getModificationResult() throws ParseException {
         ModificationResult result = null;
@@ -524,11 +530,11 @@ public final class IntroduceMethodFix extends IntroduceFixBase implements Fix {
         /**
          * Return type of the extracted method
          */
-        TypeMirror returnType;
+        @NullAllowed TypeMirror returnType;
         /**
          * One of the exits from the extracted method. All exits have to be of the same type (ensured by the caller).
          */
-        TreePath branchExit;
+        @NullAllowed TreePath branchExit;
         /**
          * Tree for the return type of the extracted method. Used when generating the method and when
          * creating local variables to assign method's result to.
@@ -573,6 +579,7 @@ public final class IntroduceMethodFix extends IntroduceFixBase implements Fix {
             }
         }
         
+        @CheckForNull
         private MethodTree createMethodDefinition(boolean mustStatic) {
             // if all the statements are contained within a Block, get just the block, it will be processed recursively
             List<VariableTree> formalArguments = IntroduceHint.createVariables(copy, parameters, pathToClass, 

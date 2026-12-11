@@ -29,6 +29,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.lexer.TokenHierarchy;
 import org.netbeans.api.lexer.TokenSequence;
 import org.netbeans.modules.java.hints.declarative.Condition.Otherwise;
@@ -77,6 +78,7 @@ class DeclarativeHintsWorker implements Worker {
         return fixes;
     }
 
+    @CheckForNull
     @Messages("FIX_RemoveFromParent=Remove {0} from parent")
     @Override
     public Collection<? extends ErrorDescription> createErrors(HintContext ctx) {

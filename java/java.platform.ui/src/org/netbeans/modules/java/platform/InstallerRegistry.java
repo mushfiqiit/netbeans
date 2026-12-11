@@ -23,6 +23,7 @@ import java.lang.ref.*;
 import java.util.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.java.platform.CustomPlatformInstall;
 import org.netbeans.spi.java.platform.GeneralPlatformInstall;
 
@@ -43,7 +44,7 @@ public class InstallerRegistry {
     private static final Logger LOG = Logger.getLogger(InstallerRegistry.class.getName());
     
     private final Lookup lookup;
-    private final List<GeneralPlatformInstall> platformInstalls;      //Used by unit test
+    @NullAllowed private final List<GeneralPlatformInstall> platformInstalls;      //Used by unit test
     
     InstallerRegistry() {
         this.lookup = Lookups.forPath(INSTALLER_REGISTRY_FOLDER);

@@ -23,6 +23,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.lang.ref.*;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * This file is originally from Retouche, the Java Support 
@@ -51,10 +52,10 @@ public final class TapPanel extends javax.swing.JPanel {
         setLayout ( new TrivialLayout () );
     }
 
-    private static WeakReference<Adap> adapRef = null;
+    @NullAllowed private static WeakReference<Adap> adapRef = null;
 
     static class Adap extends MouseAdapter implements MouseMotionListener {
-        MouseListener other = null;
+        @NullAllowed MouseListener other = null;
 
         public void mouseEntered (MouseEvent e) {
             ( (TapPanel) e.getSource () ).setArmed ( true );

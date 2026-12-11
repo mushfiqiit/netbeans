@@ -21,6 +21,8 @@ package org.netbeans.modules.jshell.env;
 import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.spi.project.FileOwnerQueryImplementation;
 import org.openide.filesystems.FileObject;
@@ -34,11 +36,13 @@ import org.openide.util.lookup.ServiceProvider;
 @ServiceProvider(service = FileOwnerQueryImplementation.class, position = 50)
 public class ShellOwnerQueryImpl implements FileOwnerQueryImplementation {
 
+    @CheckForNull
     @Override
     public Project getOwner(URI file) {
         return getOwner(uri2FileObject(file));
     }
 
+    @CheckForNull
     private static FileObject uri2FileObject(URI u) {
         URL url;
         try {
@@ -51,8 +55,9 @@ public class ShellOwnerQueryImpl implements FileOwnerQueryImplementation {
         return URLMapper.findFileObject(url);
     }
     
+    @CheckForNull
     @Override
-    public Project getOwner(FileObject file) {
+    public Project getOwner(@NullAllowed FileObject file) {
         if (file == null || !"text/x-repl".equals(file.getMIMEType())) {
             return null;
         }

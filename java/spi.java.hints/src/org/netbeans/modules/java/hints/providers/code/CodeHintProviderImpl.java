@@ -40,6 +40,8 @@ import java.util.logging.Logger;
 import java.util.prefs.Preferences;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.hints.providers.code.FSWrapper.ClassWrapper;
 import org.netbeans.modules.java.hints.providers.code.FSWrapper.FieldWrapper;
 import org.netbeans.modules.java.hints.providers.code.FSWrapper.MethodWrapper;
@@ -142,7 +144,7 @@ public class CodeHintProviderImpl implements HintProvider {
         }
     }
 
-    private static HintMetadata fromAnnotation(String id, ClassWrapper clazz, MethodWrapper method, Hint metadata) {
+    private static HintMetadata fromAnnotation(String id, ClassWrapper clazz, @NullAllowed MethodWrapper method, Hint metadata) {
         HintMetadata hm = HintMetadata.Builder.create(id)
                                               .setDescription(metadata.displayName(), metadata.description())
                                               .setCategory(metadata.category())
@@ -157,7 +159,8 @@ public class CodeHintProviderImpl implements HintProvider {
         return hm;
     }
 
-    private static CustomizerProvider createCustomizerProvider(ClassWrapper clazz, MethodWrapper method, String id, Hint hint) {
+    @CheckForNull
+    private static CustomizerProvider createCustomizerProvider(ClassWrapper clazz, @NullAllowed MethodWrapper method, String id, Hint hint) {
         Class<? extends CustomizerProvider> customizerClass = hint.customizerProvider();
 
         if (customizerClass != CustomizerProvider.class) {
@@ -292,8 +295,9 @@ public class CodeHintProviderImpl implements HintProvider {
         }
 
         private final AtomicReference<Method> methodRef = new AtomicReference<>();
-        private Set<FileObject> exceptionThrownFor;
+        @NullAllowed private Set<FileObject> exceptionThrownFor;
 
+        @CheckForNull
         @Override
         public Collection<? extends ErrorDescription> createErrors(org.netbeans.spi.java.hints.HintContext ctx) {
             try {

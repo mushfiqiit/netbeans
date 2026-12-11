@@ -43,6 +43,8 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.text.View;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript.cdnjs.Library;
 import org.netbeans.modules.javascript.cdnjs.LibraryProvider;
 import org.openide.util.NbBundle;
@@ -58,7 +60,7 @@ class SearchPanel extends javax.swing.JPanel {
     private static final int MIN_SEARCH_TEXT_LENGTH = 2;
     private static final RequestProcessor RP = new RequestProcessor(SearchPanel.class.getName(), 3);
     /** The last search term. */
-    private String lastSearchTerm;
+    @NullAllowed private String lastSearchTerm;
 
 
     /**
@@ -159,7 +161,7 @@ class SearchPanel extends javax.swing.JPanel {
      * an empty array is given.
      */
     @NbBundle.Messages({"SearchPanel.message.searchFailed=Search failed :-("})
-    final void updateLibraries(Library[] libraries) {
+    final void updateLibraries(@NullAllowed Library[] libraries) {
         if (libraries == null) {
             messageLabel.setText(Bundle.SearchPanel_message_searchFailed());
             showComponent(messageLabel);
@@ -226,6 +228,7 @@ class SearchPanel extends javax.swing.JPanel {
      * 
      * @return selected library version.
      */
+    @CheckForNull
     Library.Version getSelectedVersion() {
         return fileSelectionPanel.getSelection();
     }

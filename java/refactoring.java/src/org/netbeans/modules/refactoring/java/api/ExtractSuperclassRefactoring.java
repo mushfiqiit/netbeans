@@ -19,6 +19,7 @@
 package org.netbeans.modules.refactoring.java.api;
 
 import javax.lang.model.element.Element;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.java.source.TreePathHandle;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
@@ -39,7 +40,7 @@ public final class ExtractSuperclassRefactoring extends AbstractRefactoring {
     private static final MemberInfo[] EMPTY_MEMBERS = new MemberInfo[0];
     // parameters of the refactoring
     private String scName;
-    private MemberInfo[] members;
+    @NullAllowed private MemberInfo[] members;
     
     /**
      * Creates a new instance of ExtractSuperclassRefactoring 

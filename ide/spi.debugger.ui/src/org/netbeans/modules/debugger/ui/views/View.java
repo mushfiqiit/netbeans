@@ -29,6 +29,7 @@ import javax.swing.JComponent;
 import javax.swing.JToolBar;
 import javax.swing.UIManager;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.ImageUtilities;
 import org.openide.util.NbBundle;
 import org.openide.windows.TopComponent;
@@ -50,16 +51,16 @@ public class View extends TopComponent implements org.openide.util.HelpCtx.Provi
     public static final String SOURCES_VIEW_NAME = "SourcesView";
     public static final String RESULTS_VIEW_NAME = "ResultsView";
     
-    private transient JComponent contentComponent;
-    private transient ViewModelListener viewModelListener;
+    @NullAllowed private transient JComponent contentComponent;
+    @NullAllowed private transient ViewModelListener viewModelListener;
     protected String name; // Store just the name persistently, we'll create the component from that
     protected transient String helpID;
-    protected transient String propertiesHelpID;
+    @NullAllowed protected transient String propertiesHelpID;
     private transient String displayNameResource;
     private transient String toolTipResource;
     private transient boolean isComponentShowing;
     
-    protected View (String icon, String name, String helpID, String propertiesHelpID,
+    protected View (String icon, String name, String helpID, @NullAllowed String propertiesHelpID,
                   String displayNameResource, String toolTipResource) {
         setIcon (ImageUtilities.loadImage (icon));
         // Remember the location of the component when closed.

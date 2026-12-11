@@ -32,6 +32,7 @@ import com.sun.source.tree.Tree.Kind;
 import com.sun.source.util.TreePath;
 import java.nio.charset.Charset;
 import java.util.Enumeration;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.java.source.CompilationController;
@@ -72,6 +73,7 @@ public class JavaToCHyperlinkProvider implements HyperlinkProviderExt {
         return findNext().isHyperlinkPoint(doc, offset, type);
     }
 
+    @CheckForNull
     @Override
     public int[] getHyperlinkSpan(Document doc, int offset, HyperlinkType type) {
         return findNext().getHyperlinkSpan(doc, offset, type);
@@ -177,6 +179,7 @@ public class JavaToCHyperlinkProvider implements HyperlinkProviderExt {
         return mangled.toString();
     }
 
+    @CheckForNull
     @Override
     public String getTooltipText(Document doc, int offset, HyperlinkType type) {
         return findNext().getTooltipText(doc, offset, type);
@@ -202,6 +205,7 @@ public class JavaToCHyperlinkProvider implements HyperlinkProviderExt {
             }
             @Override public void performClickAction(Document doc, int offset, HyperlinkType type) {
             }
+            @CheckForNull
             @Override public String getTooltipText(Document doc, int offset, HyperlinkType type) {
                 return null;
             }

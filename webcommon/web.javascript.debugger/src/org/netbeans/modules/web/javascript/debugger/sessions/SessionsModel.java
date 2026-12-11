@@ -20,6 +20,7 @@
 package org.netbeans.modules.web.javascript.debugger.sessions;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.Session;
 import org.netbeans.modules.javascript2.debug.ui.models.ViewModelSupport;
@@ -40,7 +41,7 @@ import org.openide.util.NbBundle;
 @DebuggerServiceRegistration(path="SessionsView", types=TableModelFilter.class)
 public final class SessionsModel extends ViewModelSupport implements TableModelFilter, Debugger.Listener  {
 
-    private Debugger d;
+    @NullAllowed private Debugger d;
     
     public SessionsModel() {
     }

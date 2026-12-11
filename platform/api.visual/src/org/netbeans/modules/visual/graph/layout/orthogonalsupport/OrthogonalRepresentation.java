@@ -23,6 +23,8 @@ import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.visual.graph.layout.orthogonalsupport.Face.Dart;
 import org.netbeans.modules.visual.graph.layout.orthogonalsupport.MGraph.Edge;
 import org.netbeans.modules.visual.graph.layout.orthogonalsupport.MGraph.Vertex;
@@ -35,7 +37,7 @@ public class OrthogonalRepresentation<N, E> {
 
     private Map<Face, OrthogonalShape> shapes;
     private EmbeddedPlanarGraph<N, E> originalGraph;
-    private Vertex<N> cornerVertex;
+    @NullAllowed private Vertex<N> cornerVertex;
 
     public static <N, E> OrthogonalRepresentation<N, E> createGraph(EmbeddedPlanarGraph<N, E> graph) {
         return new OrthogonalRepresentation<>(graph);
@@ -68,6 +70,7 @@ public class OrthogonalRepresentation<N, E> {
         this.cornerVertex = cornerVertex;
     }
 
+    @CheckForNull
     public Vertex<N> getCornerVertex() {
         return cornerVertex;
     }

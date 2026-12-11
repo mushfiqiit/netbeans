@@ -22,6 +22,7 @@ import java.util.List;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
 import org.eclipse.lsp4j.services.TextDocumentService;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.java.lsp.server.files.OpenedDocuments;
 import org.openide.filesystems.FileObject;
@@ -54,7 +55,7 @@ public interface LspServerState {
      * @param fileCandidates reference / owned files
      * @return opened projects.
      */
-    public default CompletableFuture<Project[]>   asyncOpenSelectedProjects(List<FileObject> fileCandidates) {
+    public default CompletableFuture<Project[]>   asyncOpenSelectedProjects(@NullAllowed List<FileObject> fileCandidates) {
         return asyncOpenSelectedProjects(fileCandidates, true);
     }
     
@@ -70,7 +71,7 @@ public interface LspServerState {
      * @param fileCandidates reference / owned files
      * @return opened projects, in the same order as the input FileObjects.
      */
-    public CompletableFuture<Project[]>   asyncOpenSelectedProjects(List<FileObject> fileCandidates, boolean addWorkspace);
+    public CompletableFuture<Project[]>   asyncOpenSelectedProjects(@NullAllowed List<FileObject> fileCandidates, boolean addWorkspace);
     
     /**
      * Opens project on behalf of a file. This makes the project 'second-class citizen' in LSP: it will be

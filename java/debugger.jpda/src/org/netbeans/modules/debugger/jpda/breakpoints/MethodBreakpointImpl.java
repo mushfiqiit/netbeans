@@ -44,6 +44,8 @@ import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.Breakpoint.VALIDITY;
 import org.netbeans.api.debugger.Session;
@@ -146,6 +148,7 @@ public class MethodBreakpointImpl extends ClassBasedBreakpoint {
         }
     }
     
+    @CheckForNull
     @Override
     protected EventRequest createEventRequest(EventRequest oldRequest) throws InternalExceptionWrapper, VMDisconnectedExceptionWrapper {
         if (oldRequest instanceof BreakpointRequest) {
@@ -519,7 +522,7 @@ public class MethodBreakpointImpl extends ClassBasedBreakpoint {
         }
     }
     
-    private static boolean egualMethodSignatures(String s1, String outerArgsSignature1, String s2) {
+    private static boolean egualMethodSignatures(String s1, @NullAllowed String outerArgsSignature1, String s2) {
         int i = s1.lastIndexOf(")");
         if (i > 0) s1 = s1.substring(0, i);
         i = s2.lastIndexOf(")");
@@ -537,6 +540,7 @@ public class MethodBreakpointImpl extends ClassBasedBreakpoint {
      * @param referenceType Type reference
      * @return Signature of arguments from outer classes or <code>null</code>.
      */
+    @CheckForNull
     private String findOuterArgsSignature(String type, ReferenceType referenceType) {
         int index = type.lastIndexOf('$');
         if (index <= 0) {

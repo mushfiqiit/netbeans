@@ -27,6 +27,7 @@ import java.util.HashMap;
 import java.util.Map;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.impl.indexing.ClusteredIndexables;
 import org.netbeans.modules.parsing.impl.indexing.PathRegistry;
 import org.netbeans.modules.parsing.lucene.support.DocumentIndex2;
@@ -43,7 +44,7 @@ import org.openide.util.Parameters;
  */
 public final class DocumentBasedIndexManager {
 
-    private static DocumentBasedIndexManager instance;
+    @NullAllowed private static DocumentBasedIndexManager instance;
 
     //@GuardedBy("this")
     @org.netbeans.api.annotations.common.SuppressWarnings(

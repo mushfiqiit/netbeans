@@ -28,6 +28,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.prefs.BackingStoreException;
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.NbPreferences;
 
 /**
@@ -69,7 +70,7 @@ public final class InstancePropertiesManager {
 
     private static final Logger LOGGER = Logger.getLogger(InstancePropertiesManager.class.getName());
 
-    private static InstancePropertiesManager manager;
+    @NullAllowed private static InstancePropertiesManager manager;
 
     /** <i>GuardedBy("this")</i> */
     private final Map<Preferences, InstanceProperties> cache = new WeakHashMap<Preferences, InstanceProperties>();
@@ -174,9 +175,9 @@ public final class InstancePropertiesManager {
         private final InstancePropertiesManager manager;
 
         /** <i>GuardedBy("this")</i> */
-        private Preferences prefs;
+        @NullAllowed private Preferences prefs;
 
-        public DefaultInstanceProperties(String id, InstancePropertiesManager manager, Preferences prefs) {
+        public DefaultInstanceProperties(@NullAllowed String id, InstancePropertiesManager manager, Preferences prefs) {
             super(id);
             this.manager = manager;
             this.prefs = prefs;
@@ -233,7 +234,7 @@ public final class InstancePropertiesManager {
         }
 
         @Override
-        public String getString(String key, String def) {
+        public String getString(String key, @NullAllowed String def) {
             synchronized (this) {
                 if (prefs == null) {
                     throw new IllegalStateException("Properties are not valid anymore");

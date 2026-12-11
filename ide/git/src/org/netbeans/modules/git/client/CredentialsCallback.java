@@ -19,6 +19,7 @@
 package org.netbeans.modules.git.client;
 
 import java.util.Arrays;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.git.GitClientCallback;
 import org.netbeans.modules.git.GitModuleConfig;
 import org.netbeans.modules.git.ui.repository.remote.ConnectionSettings;
@@ -33,11 +34,11 @@ import org.openide.util.NbBundle;
 public class CredentialsCallback extends GitClientCallback {
 
     private String username;
-    private char[] password;
-    private String identityFile;
-    private char[] passphrase;
+    @NullAllowed private char[] password;
+    @NullAllowed private String identityFile;
+    @NullAllowed private char[] passphrase;
     private boolean credentialsReady;
-    private String lastUri = null;
+    @NullAllowed private String lastUri = null;
     
     @Override
     public String askQuestion (String uri, String prompt) {

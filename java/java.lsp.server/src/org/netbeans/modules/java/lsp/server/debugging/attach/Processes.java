@@ -32,6 +32,8 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Exceptions;
 import org.openide.util.Utilities;
 
@@ -95,6 +97,7 @@ final class Processes {
             commandLineMethod = infoMethod.getReturnType().getMethod("commandLine"); // NOI18N
         }
 
+        @CheckForNull
         @Override
         @SuppressWarnings("unchecked")
         public ProcessInfo apply(Object processHandle) {
@@ -185,10 +188,10 @@ final class Processes {
     static final class ProcessInfo {
 
         private final long pid;
-        private final String executable;
+        @NullAllowed private final String executable;
         private final String command;
 
-        ProcessInfo(long id, String executable, String command) {
+        ProcessInfo(long id, @NullAllowed String executable, String command) {
             assert command != null;
             this.pid = id;
             this.executable = executable;

@@ -21,6 +21,7 @@ package org.netbeans.modules.gradle.execute;
 import java.util.Collections;
 import java.util.Map;
 import org.gradle.tooling.ConfigurableLauncher;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.api.execute.GradleExecConfiguration;
 import org.openide.util.Exceptions;
 import org.openide.util.NbBundle;
@@ -31,7 +32,7 @@ import org.openide.util.NbBundle;
  */
 public abstract class GradleExecAccessor {
     
-    private static final GradleExecConfiguration hookup = null;
+    @NullAllowed private static final GradleExecConfiguration hookup = null;
     
     private static GradleExecAccessor INSTANCE;
 
@@ -48,7 +49,7 @@ public abstract class GradleExecAccessor {
      * @return new instance
      */
     public abstract GradleExecConfiguration create(
-            String id, String dispName, Map<String, String> projectProps, String cmdline);
+            String id, @NullAllowed String dispName, Map<String, String> projectProps, @NullAllowed String cmdline);
     
     /**
      * Configures launcher with the gradle home.
@@ -67,7 +68,7 @@ public abstract class GradleExecAccessor {
      */
     public abstract GradleExecConfiguration update(
             GradleExecConfiguration conf,
-            String dispName, Map<String, String> projectProps, String cmdline);
+            @NullAllowed String dispName, @NullAllowed Map<String, String> projectProps, @NullAllowed String cmdline);
 
     /**
      * Makes a copy of an existing configuration.

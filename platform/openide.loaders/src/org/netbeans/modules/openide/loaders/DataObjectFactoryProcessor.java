@@ -29,6 +29,8 @@ import javax.lang.model.element.Modifier;
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.ElementFilter;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.annotations.LayerBuilder;
 import org.openide.filesystems.annotations.LayerGeneratingProcessor;
@@ -156,13 +158,14 @@ public class DataObjectFactoryProcessor extends LayerGeneratingProcessor {
 
     }
 // reuse from Action Processor
+    @CheckForNull
     private TypeMirror type(Class<?> type) {
         final TypeElement e = processingEnv.getElementUtils().getTypeElement(type.getCanonicalName());
         return e == null ? null : e.asType();
     }
 
     // reuse from Action Processor
-    private boolean isAssignable(TypeMirror first, TypeMirror snd) {
+    private boolean isAssignable(TypeMirror first, @NullAllowed TypeMirror snd) {
         if (snd == null) {
             return false;
         } else {

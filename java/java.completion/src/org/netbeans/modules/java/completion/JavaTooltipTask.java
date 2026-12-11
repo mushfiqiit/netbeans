@@ -41,6 +41,7 @@ import com.sun.source.util.Trees;
 import java.util.Collections;
 import javax.lang.model.element.AnnotationValue;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.*;
 
@@ -59,20 +60,22 @@ public final class JavaTooltipTask extends BaseTask {
     private static final String SUPER_KEYWORD = "super"; //NOI18N
 
     private int anchorOffset;
-    private List<List<String>> toolTipData;
-    private List<String> toolTipSignatures;
+    @NullAllowed private List<List<String>> toolTipData;
+    @NullAllowed private List<String> toolTipSignatures;
     private int toolTipIndex;
     private int activeSignatureIndex;
     private int toolTipOffset;
 
-    private JavaTooltipTask(final int caretOffset, final Callable<Boolean> cancel) {
+    private JavaTooltipTask(final int caretOffset, @NullAllowed final Callable<Boolean> cancel) {
         super(caretOffset, cancel);
     }
 
+    @CheckForNull
     public List<List<String>> getTooltipData() {
         return toolTipData;
     }
 
+    @CheckForNull
     public List<String> getTooltipSignatures() {
         return toolTipSignatures;
     }
@@ -279,7 +282,7 @@ public final class JavaTooltipTask extends BaseTask {
         }
     }
 
-    private void handleMatchingParams(CompilationInfo info, TypeMirror type, Element activeElement, Iterable<? extends Element> elements, String name, TypeMirror[] argTypes) {
+    private void handleMatchingParams(CompilationInfo info, @NullAllowed TypeMirror type, Element activeElement, Iterable<? extends Element> elements, String name, TypeMirror[] argTypes) {
         List<List<String>> data = new ArrayList<>();
         List<String> signatures = new ArrayList<>();
         Types types = info.getTypes();
@@ -359,7 +362,7 @@ public final class JavaTooltipTask extends BaseTask {
         toolTipSignatures = signatures.isEmpty() ? null : signatures;
     }
 
-    private static boolean isAssignable(Types types, TypeMirror arg, TypeMirror parameter) {
+    private static boolean isAssignable(Types types, TypeMirror arg, @NullAllowed TypeMirror parameter) {
         if(types.isAssignable(arg, parameter)) {
             return true;
         } else if (parameter instanceof TypeVariable) {

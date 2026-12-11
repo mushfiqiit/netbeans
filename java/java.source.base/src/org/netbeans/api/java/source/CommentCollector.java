@@ -19,6 +19,7 @@
 package org.netbeans.api.java.source;
 
 import java.io.IOException;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.lexer.JavaTokenId;
 import org.netbeans.api.lexer.TokenSequence;
 
@@ -28,7 +29,7 @@ import org.netbeans.api.lexer.TokenSequence;
  */
 @Deprecated
 public final class CommentCollector {
-    private static CommentCollector instance = null;
+    @NullAllowed private static CommentCollector instance = null;
 
     /**
      * @deprecated Do not use. Use {@link GeneratorUtilities#importComments(com.sun.source.tree.Tree, com.sun.source.tree.CompilationUnitTree) } instead.

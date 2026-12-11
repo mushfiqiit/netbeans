@@ -34,6 +34,8 @@ import javax.swing.JComponent;
 import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.docker.api.DockerInstance;
 import org.netbeans.modules.docker.api.DockerAction;
 import org.netbeans.modules.docker.api.DockerImage;
@@ -85,11 +87,12 @@ public class BuildImageWizard {
 
     private final RequestProcessor requestProcessor = new RequestProcessor(BuildImageWizard.class);
 
-    private DockerInstance instance;
+    @NullAllowed private DockerInstance instance;
 
-    private FileObject dockerfile;
+    @NullAllowed private FileObject dockerfile;
     private FileSystem fileSystem;
 
+    @CheckForNull
     public DockerInstance getInstance() {
         return instance;
     }
@@ -105,6 +108,7 @@ public class BuildImageWizard {
         }
     }
 
+    @CheckForNull
     public FileObject getDockerfile() {
         return dockerfile;
     }
@@ -259,9 +263,9 @@ public class BuildImageWizard {
 
         private final RequestProcessor requestProcessor;
 
-        private BuildTask buildTask;
+        @NullAllowed private BuildTask buildTask;
 
-        private ActionStateListener listener;
+        @NullAllowed private ActionStateListener listener;
 
         private boolean available = true;
 
@@ -337,7 +341,7 @@ public class BuildImageWizard {
 
     private static class StopAction extends AbstractAction {
 
-        private FutureTask<DockerImage> task;
+        @NullAllowed private FutureTask<DockerImage> task;
 
         @NbBundle.Messages("LBL_Stop=Stop")
         public StopAction() {

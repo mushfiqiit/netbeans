@@ -19,6 +19,7 @@
 
 package org.openide.windows;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.util.Lookup;
 
 /**
@@ -44,6 +45,7 @@ import org.openide.util.Lookup;
  */
 public abstract class IOPosition {
 
+    @CheckForNull
     private static IOPosition find(InputOutput io) {
         if (io instanceof Lookup.Provider) {
             Lookup.Provider p = (Lookup.Provider) io;

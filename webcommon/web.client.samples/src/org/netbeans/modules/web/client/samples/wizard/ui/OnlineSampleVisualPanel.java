@@ -27,6 +27,7 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.modules.web.client.samples.wizard.WizardConstants;
 import org.netbeans.modules.web.client.samples.wizard.iterator.OnlineSiteTemplate;
@@ -96,6 +97,7 @@ public class OnlineSampleVisualPanel extends javax.swing.JPanel {
         listeners.remove(listener);
     }
 
+    @CheckForNull
     public String getErrorMessage() {
         String error = validateProjectName();
         if (error != null) {
@@ -108,6 +110,7 @@ public class OnlineSampleVisualPanel extends javax.swing.JPanel {
         return null;
     }
 
+    @CheckForNull
     @NbBundle.Messages("OnlineSampleVisualPanel.error.name.missing=Project name must be provided.")
     private String validateProjectName() {
         String projectName = getProjectName();
@@ -117,6 +120,7 @@ public class OnlineSampleVisualPanel extends javax.swing.JPanel {
         return null;
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "OnlineSampleVisualPanel.error.location.invalid=Project location is not a valid path.",
         "OnlineSampleVisualPanel.error.location.notWritable=Project folder cannot be created.",
@@ -151,6 +155,7 @@ public class OnlineSampleVisualPanel extends javax.swing.JPanel {
         return null;
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "# {0} - template name",
         "SiteTemplateWizard.template.preparing=Preparing template \"{0}\" for first usage...",

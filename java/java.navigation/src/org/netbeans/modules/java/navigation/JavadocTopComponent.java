@@ -24,6 +24,7 @@ import java.io.Serializable;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ui.ElementJavadoc;
 import org.openide.filesystems.FileObject;
 import org.openide.util.ImageUtilities;
@@ -60,14 +61,14 @@ public final class JavadocTopComponent extends TopComponent {
     }
     
     public void setJavadoc(
-            final FileObject owner,
-            final ElementJavadoc doc){
+            @NullAllowed final FileObject owner,
+            @NullAllowed final ElementJavadoc doc){
         LOGGER.log(Level.FINE, "Setting javadoc: {0}", doc);   //NOI18N
         documentationPane.setData(owner,  doc );
     }
 
     public void clearContent(
-            final FileObject owner) {
+            @NullAllowed final FileObject owner) {
         documentationPane.clearContent(owner);
     }
     

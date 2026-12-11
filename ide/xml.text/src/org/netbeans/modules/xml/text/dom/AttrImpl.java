@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.xml.text.dom;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.xml.text.api.dom.XMLSyntaxSupport;
 import java.util.*;
 import javax.swing.text.BadLocationException;
@@ -89,6 +90,7 @@ public class AttrImpl extends AbstractNode implements org.w3c.dom.Attr, SyntaxEl
         return new NodeListImpl(list);
     }
 
+    @CheckForNull
     @Override
     public SyntaxElement getNext() {
         if (parent == null) {
@@ -102,6 +104,7 @@ public class AttrImpl extends AbstractNode implements org.w3c.dom.Attr, SyntaxEl
         }
     }
 
+    @CheckForNull
     @Override
     public SyntaxElement getPrevious() {
         if (parent == null) {
@@ -138,24 +141,29 @@ public class AttrImpl extends AbstractNode implements org.w3c.dom.Attr, SyntaxEl
     /**
      * Get next sibling for non syntax element text.
      */
+    @CheckForNull
     Node getPreviousSibling(Text text) {
         return null;  //!!! todo
     }
     
+    @CheckForNull
     Node getPreviousSibling(EntityReference ref) {
         return null;
     }
     
     // NOTE:  This method has to be implemented, unless the getChildNodes() method
     // will only return the first child node.
+    @CheckForNull
     Node getNextSibling(Text text) {
         return null;
     }
     
+    @CheckForNull
     Node getNextSibling(EntityReference ref) {
         return null;
     }
     
+    @CheckForNull
     public Node getNextSibling() {
         if (parent == null) {
             return null;
@@ -168,6 +176,7 @@ public class AttrImpl extends AbstractNode implements org.w3c.dom.Attr, SyntaxEl
         }
     }
     
+    @CheckForNull
     public Node getPreviousSibling() {
         if (parent == null) {
             return null;
@@ -180,6 +189,7 @@ public class AttrImpl extends AbstractNode implements org.w3c.dom.Attr, SyntaxEl
         }
     }
     
+    @CheckForNull
     private Node getFirstChildLocked(TokenSequence ts) {
         while (ts.moveNext()) {
             Token<XMLTokenId> t = ts.token();
@@ -207,6 +217,7 @@ public class AttrImpl extends AbstractNode implements org.w3c.dom.Attr, SyntaxEl
         return null;
     }
     
+    @CheckForNull
     public Node getFirstChild() {
         try {
             return syntax.runWithSequence(first, this::getFirstChildLocked);
@@ -216,6 +227,7 @@ public class AttrImpl extends AbstractNode implements org.w3c.dom.Attr, SyntaxEl
         }
     }
     
+    @CheckForNull
     public Node getLastChild() {
         return getFirstChild();
     }
@@ -240,6 +252,7 @@ public class AttrImpl extends AbstractNode implements org.w3c.dom.Attr, SyntaxEl
             char firstChar = '"';
             char lastChar = '\0';
             
+            @CheckForNull
             @Override
             public Object call(TokenSequence ts) throws BadLocationException {
                 Token<XMLTokenId> next = first;
@@ -343,10 +356,12 @@ public class AttrImpl extends AbstractNode implements org.w3c.dom.Attr, SyntaxEl
      * Iterate over children to get value.
      * @return a String never <code>null</code>
      */
+    @CheckForNull
     public String getNodeValue() {
         return getValue();
     }
     
+    @CheckForNull
     private String getValueLocked(TokenSequence ts) {
         StringBuilder sb = new StringBuilder();
         boolean valStarted = false;
@@ -390,6 +405,7 @@ public class AttrImpl extends AbstractNode implements org.w3c.dom.Attr, SyntaxEl
         return XMLTextUtils.replaceEntityStringsWithChars(sb.toString());
     }
     
+    @CheckForNull
     public String getValue() {
         try {
             return syntax.runWithSequence(first, this::getValueLocked);
@@ -403,10 +419,12 @@ public class AttrImpl extends AbstractNode implements org.w3c.dom.Attr, SyntaxEl
         return Node.ATTRIBUTE_NODE;
     }
     
+    @CheckForNull
     public Node getParentNode() {
         return null;  //accordnig to DOM-1 specs
     }
     
+    @CheckForNull
     public Element getOwnerElement() {
 //        ((Tag)parent).retokenizeObject();
         if (parent == null) {
@@ -418,6 +436,7 @@ public class AttrImpl extends AbstractNode implements org.w3c.dom.Attr, SyntaxEl
     /**
      * Get owner document or <code>null</code>
      */
+    @CheckForNull
     public org.w3c.dom.Document getOwnerDocument() {
         Node parent = getOwnerElement();
         if (parent == null) return null;

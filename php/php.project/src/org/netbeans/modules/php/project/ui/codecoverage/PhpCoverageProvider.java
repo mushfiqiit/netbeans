@@ -26,6 +26,8 @@ import java.util.List;
 import java.util.Set;
 import java.util.logging.Logger;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.gsf.codecoverage.api.CoverageManager;
 import org.netbeans.modules.gsf.codecoverage.api.CoverageProvider;
@@ -53,9 +55,9 @@ public final class PhpCoverageProvider implements CoverageProvider {
     private final PhpVisibilityQuery phpVisibilityQuery;
 
     // GuardedBy(this)
-    private Boolean enabled = null;
+    @NullAllowed private Boolean enabled = null;
     // GuardedBy(lock)
-    private Coverage coverage = null;
+    @NullAllowed private Coverage coverage = null;
 
     public PhpCoverageProvider(PhpProject project) {
         assert project != null;
@@ -154,6 +156,7 @@ public final class PhpCoverageProvider implements CoverageProvider {
         }
     }
 
+    @CheckForNull
     @Override
     public FileCoverageDetails getDetails(FileObject fo, Document doc) {
         assert fo != null;
@@ -175,6 +178,7 @@ public final class PhpCoverageProvider implements CoverageProvider {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<FileCoverageSummary> getResults() {
         Coverage cov = getCoverage();
@@ -191,11 +195,13 @@ public final class PhpCoverageProvider implements CoverageProvider {
         return result;
     }
 
+    @CheckForNull
     @Override
     public String getTestAllAction() {
         return null;
     }
 
+    @CheckForNull
     private Coverage getCoverage() {
         Coverage cov;
         synchronized (lock) {

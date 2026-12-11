@@ -32,6 +32,7 @@ import java.util.HashMap;
 import java.util.MissingResourceException;
 import java.util.logging.Level;
 import javax.imageio.IIOException;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.nativeexecution.ConnectionManagerAccessor;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironmentFactory;
@@ -71,6 +72,7 @@ public class HelperUtility {
      * @return the ready-to-use remote path for the utility
      * @throws IOException
      */
+    @CheckForNull
     public final String getPath(final ExecutionEnvironment env) throws IOException {
         HostInfo hinfo;
         try {
@@ -81,6 +83,7 @@ public class HelperUtility {
         return getPath(env, hinfo);
     }
 
+    @CheckForNull
     public final String getPath(final ExecutionEnvironment env, final HostInfo hinfo) throws IOException {
         //one of the stacks when we come here is (see bz#239059):
         /*
@@ -218,6 +221,7 @@ public class HelperUtility {
         return result;
     }
 
+    @CheckForNull
     protected File getLocalFile(final HostInfo hinfo) throws MissingResourceException {
         return null;
     }
@@ -273,6 +277,7 @@ public class HelperUtility {
         }
     }
 
+    @CheckForNull
     private File getLocalFileFromSysProp(HostInfo hostInfo) {
         String osname = hostInfo.getOS().getFamily().cname();
         String platform = hostInfo.getCpuFamily().name().toLowerCase();

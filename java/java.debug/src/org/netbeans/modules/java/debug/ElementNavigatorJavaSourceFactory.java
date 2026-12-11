@@ -20,6 +20,7 @@ package org.netbeans.modules.java.debug;
 
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CancellableTask;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.JavaSource;
@@ -39,7 +40,7 @@ import org.openide.util.Lookup;
 @org.openide.util.lookup.ServiceProvider(service=org.netbeans.api.java.source.JavaSourceTaskFactory.class)
 public final class ElementNavigatorJavaSourceFactory extends LookupBasedJavaSourceTaskFactory {
 
-    private CancellableTask<CompilationInfo> task;
+    @NullAllowed private CancellableTask<CompilationInfo> task;
 
     static ElementNavigatorJavaSourceFactory getInstance() {
         for (JavaSourceTaskFactory tf : Lookup.getDefault().lookupAll(JavaSourceTaskFactory.class)) {
@@ -77,7 +78,7 @@ public final class ElementNavigatorJavaSourceFactory extends LookupBasedJavaSour
         return null;
     }
 
-    public synchronized void setLookup(Lookup l, CancellableTask<CompilationInfo> task) {
+    public synchronized void setLookup(Lookup l, @NullAllowed CancellableTask<CompilationInfo> task) {
         this.task = task;
         super.setLookup(l);
     }

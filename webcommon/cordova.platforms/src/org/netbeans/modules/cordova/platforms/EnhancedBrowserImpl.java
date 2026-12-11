@@ -21,6 +21,7 @@ package org.netbeans.modules.cordova.platforms;
 
 import java.util.logging.Logger;
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.modules.web.browser.api.BrowserSupport;
@@ -39,7 +40,7 @@ public final class EnhancedBrowserImpl implements ClientProjectEnhancedBrowserIm
     private final WebBrowser browser;
     protected BrowserSupport browserSupport;
     private static final Logger LOGGER = Logger.getLogger(EnhancedBrowserImpl.class.getName());
-    private BrowserCustomizer browserCustomizer;
+    @NullAllowed private BrowserCustomizer browserCustomizer;
     private static final String PROJECT_AUTO_REFRESH = "browser.autorefresh"; //NOI18N
     private static final String PROJECT_HIGHLIGHT_SELECTION = "browser.highlightselection"; //NOI18N
     private final ActionProvider actionProvider;

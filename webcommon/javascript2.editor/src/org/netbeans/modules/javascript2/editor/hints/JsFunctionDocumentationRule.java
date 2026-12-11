@@ -26,6 +26,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.prefs.Preferences;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.Hint;
 import org.netbeans.modules.csl.api.HintSeverity;
 import org.netbeans.modules.csl.api.HintsProvider;
@@ -95,6 +97,7 @@ public class JsFunctionDocumentationRule extends JsAstRule {
         return true;
     }
 
+    @CheckForNull
     @Override
     public JComponent getCustomizer(Preferences node) {
         return null;
@@ -129,10 +132,10 @@ public class JsFunctionDocumentationRule extends JsAstRule {
 
         private List<Hint> hints;
         private JsHintsProvider.JsRuleContext context;
-        private final Rule undocumentedParameterRule;
-        private final Rule incorrectDocumentationRule;
+        @NullAllowed private final Rule undocumentedParameterRule;
+        @NullAllowed private final Rule incorrectDocumentationRule;
 
-        private JsFunctionDocumentationVisitor(Rule undocumentedParameterRule, Rule incorrectDocumentationRule) {
+        private JsFunctionDocumentationVisitor(@NullAllowed Rule undocumentedParameterRule, @NullAllowed Rule incorrectDocumentationRule) {
             this.incorrectDocumentationRule = incorrectDocumentationRule;
             this.undocumentedParameterRule = undocumentedParameterRule;
         }

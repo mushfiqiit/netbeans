@@ -21,6 +21,7 @@ package org.netbeans.modules.java.hints.perf;
 
 import com.sun.source.tree.IdentifierTree;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import java.util.Collection;
 import java.util.HashMap;
@@ -49,6 +50,7 @@ import org.openide.util.NbBundle;
 public class ManualArrayCopy {
 
 
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(value="for (int $i = $s; $i < $len; $i++) {\n"+
                               "    $tarr[$i] = $arr[$i];\n" +

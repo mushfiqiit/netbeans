@@ -21,6 +21,7 @@ package org.netbeans.modules.maven.debug;
 import java.awt.Color;
 import java.util.Collections;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.jpda.DebuggerStartException;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.maven.api.Constants;
@@ -52,7 +53,7 @@ public class DebugCheckerOutputFactory implements ContextOutputProcessorFactory 
 
     private static class JPDATrigger implements OutputProcessor {
 
-        private String trigger;
+        @NullAllowed private String trigger;
         private final RunConfig cfg;
 
         public JPDATrigger(String trigger, RunConfig cfg) {

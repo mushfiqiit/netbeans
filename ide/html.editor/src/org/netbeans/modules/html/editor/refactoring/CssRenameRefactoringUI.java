@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.css.refactoring.api.CssRefactoringExtraInfo;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
 import org.netbeans.modules.refactoring.api.Problem;
@@ -82,6 +83,7 @@ public class CssRenameRefactoringUI implements RefactoringUI, RefactoringUIBypas
 	return panel;
     }
 
+    @CheckForNull
     @Override
     public Problem setParameters() {
         extraInfo.setRefactorAll(panel.isRefactorAllOccurances());
@@ -93,6 +95,7 @@ public class CssRenameRefactoringUI implements RefactoringUI, RefactoringUIBypas
 	return refactoring.checkParameters();
     }
 
+    @CheckForNull
     @Override
     public Problem checkParameters() {
 	if (!panel.isUpdateReferences()) {
@@ -114,6 +117,7 @@ public class CssRenameRefactoringUI implements RefactoringUI, RefactoringUIBypas
 	return this.refactoring;
     }
 
+    @CheckForNull
     @Override
     public HelpCtx getHelpCtx() {
 	return null;

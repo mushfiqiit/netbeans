@@ -30,6 +30,7 @@ import javax.swing.Action;
 import javax.swing.JButton;
 import javax.swing.JRootPane;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.modules.debugger.ui.Utils;
 import org.netbeans.spi.debugger.ui.AttachType;
@@ -54,12 +55,12 @@ import org.openide.util.RequestProcessor;
 public final class ConnectAction extends AbstractAction {
 
     private static RequestProcessor computeEnabledRP = new RequestProcessor("ConnectAction is enabled", 1); // NOI18N
-    private RequestProcessor.Task computeEnabledTask;
+    @NullAllowed private RequestProcessor.Task computeEnabledTask;
     private ConnectorPanel cp;
     private DialogDescriptor descr;
-    private Dialog dialog;
+    @NullAllowed private Dialog dialog;
     private JButton bOk;
-    private JButton bCancel;
+    @NullAllowed private JButton bCancel;
     private NotificationLineSupport notificationSupport;
     private volatile boolean lastEnabled = true;
 
@@ -126,7 +127,7 @@ public final class ConnectAction extends AbstractAction {
     private class ConnectListener implements ActionListener, PropertyChangeListener {
         
         ConnectorPanel connectorPanel;
-        Controller controller;
+        @NullAllowed Controller controller;
         
         ConnectListener (ConnectorPanel connectorPanel) {
             this.connectorPanel = connectorPanel;

@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.java.j2seproject.ui.customizer;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.j2seproject.api.J2SECustomPropertySaver;
 import java.awt.Component;
 import java.awt.Cursor;
@@ -85,12 +87,12 @@ public class CustomizerProviderImpl implements CustomizerProvider3, ProjectShara
     }
     
     
-    public void showCustomizer ( String preselectedCategory ) {
+    public void showCustomizer ( @NullAllowed String preselectedCategory ) {
         showCustomizer ( preselectedCategory, null );
     }
     
     @Override
-    public void showCustomizer( final String preselectedCategory, final String preselectedSubCategory ) {        
+    public void showCustomizer( @NullAllowed final String preselectedCategory, @NullAllowed final String preselectedSubCategory ) {        
         Dialog dialog = project2Dialog.get(project);
         if ( dialog != null ) {            
             dialog.setVisible(true);
@@ -232,14 +234,15 @@ public class CustomizerProviderImpl implements CustomizerProvider3, ProjectShara
     
     static final class SubCategoryProvider {
 
-        private String subcategory;
+        @NullAllowed private String subcategory;
 
-        private String category;
+        @NullAllowed private String category;
 
-        SubCategoryProvider(String category, String subcategory) {
+        SubCategoryProvider(@NullAllowed String category, @NullAllowed String subcategory) {
             this.category = category;
             this.subcategory = subcategory;
         }
+        @CheckForNull
         public String getCategory() {
             return category;
         }

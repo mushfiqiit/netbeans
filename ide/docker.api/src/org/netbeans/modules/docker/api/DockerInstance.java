@@ -31,6 +31,7 @@ import java.util.prefs.PreferenceChangeEvent;
 import java.util.prefs.PreferenceChangeListener;
 import java.util.prefs.Preferences;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.docker.DockerEventBus;
@@ -68,20 +69,20 @@ public class DockerInstance {
     private String displayName;
 
     // GuardedBy("this")
-    private File caCertificate;
+    @NullAllowed private File caCertificate;
 
     // GuardedBy("this")
-    private File certificate;
+    @NullAllowed private File certificate;
 
     // GuardedBy("this")
-    private File key;
+    @NullAllowed private File key;
 
     // GuardedBy("this")
-    private Preferences prefs;
+    @NullAllowed private Preferences prefs;
 
     private final DockerEventBus eventBus = new DockerEventBus(this);
 
-    private DockerInstance(String url, String displayName, File caCertificate, File certificate, File key) {
+    private DockerInstance(String url, @NullAllowed String displayName, @NullAllowed File caCertificate, @NullAllowed File certificate, @NullAllowed File key) {
         this.url = url;
         this.displayName = displayName;
         this.caCertificate = caCertificate;
@@ -106,6 +107,7 @@ public class DockerInstance {
         }
     }
 
+    @CheckForNull
     public File getCaCertificateFile() {
         synchronized (this) {
             return caCertificate;

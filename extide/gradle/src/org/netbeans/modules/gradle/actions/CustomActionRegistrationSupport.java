@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.gradle.actions;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.spi.actions.ProjectActionMappingProvider;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -50,7 +52,7 @@ public class CustomActionRegistrationSupport {
 
     final Project project;
     final Map<String, ActionsHolder>  configHolders = new HashMap<>();
-    GradleExecConfiguration config;
+    @NullAllowed GradleExecConfiguration config;
     Map<String, CustomActionMapping> customActions = new TreeMap<>();
     
 
@@ -61,17 +63,17 @@ public class CustomActionRegistrationSupport {
     }
     
     class ActionsHolder {
-        final GradleExecConfiguration config;
+        @NullAllowed final GradleExecConfiguration config;
         final String id;
         Map<String, CustomActionMapping> customActions = new TreeMap<>();
 
-        public ActionsHolder(GradleExecConfiguration config) {
+        public ActionsHolder(@NullAllowed GradleExecConfiguration config) {
             this.config = config;
             this.id = config == null ? GradleExecConfiguration.DEFAULT : config.getId();
         }
     }
     
-    private void loadCustomizedActions(GradleExecConfiguration c) {
+    private void loadCustomizedActions(@NullAllowed GradleExecConfiguration c) {
         String id;
         if (c != null) {
             id = c.getId();
@@ -110,7 +112,7 @@ public class CustomActionRegistrationSupport {
         customActions = nh.customActions;
     }
     
-    public void setActiveConfiguration(GradleExecConfiguration cfg) {
+    public void setActiveConfiguration(@NullAllowed GradleExecConfiguration cfg) {
         if (cfg == null) {
             cfg = ActionToTaskUtils.findProjectConfiguration(project);
         }
@@ -153,10 +155,12 @@ public class CustomActionRegistrationSupport {
         return registerCustomAction(name, displayName, args, ActionMapping.ReloadRule.DEFAULT, true);
     }
 
+    @CheckForNull
     public CustomActionMapping unregisterCustomAction(String name) {
         return customActions.remove(name);
     }
 
+    @CheckForNull
     public CustomActionMapping getCustomAction(String name) {
         return customActions.get(name);
     }
@@ -165,6 +169,7 @@ public class CustomActionRegistrationSupport {
         return Collections.unmodifiableCollection(customActions.values());
     }
 
+    @CheckForNull
     private String getByDisplayName(String displayName) {
         String ret = null;
         for (CustomActionMapping value : customActions.values()) {

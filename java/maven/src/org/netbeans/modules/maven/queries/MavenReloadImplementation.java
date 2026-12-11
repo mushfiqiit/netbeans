@@ -33,6 +33,8 @@ import java.util.logging.Logger;
 import org.apache.maven.artifact.Artifact;
 import org.apache.maven.execution.MavenExecutionRequest;
 import org.apache.maven.project.MavenProject;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.maven.NbMavenProjectImpl;
@@ -85,6 +87,7 @@ public class MavenReloadImplementation implements ProjectReloadImplementation, P
     }
     
     // test only
+    @CheckForNull
     ProjectStateData getLastCachedData() {
         return lastData.get();
     }
@@ -185,7 +188,7 @@ public class MavenReloadImplementation implements ProjectReloadImplementation, P
         return ProjectReload.Quality.RESOLVED;
     }
     
-    private ProjectStateData createStateData(MavenProject mp, Quality q) {
+    private ProjectStateData createStateData(MavenProject mp, @NullAllowed Quality q) {
         ProjectStateData d;
         
         if (q == null) {

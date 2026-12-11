@@ -34,6 +34,8 @@ import javax.swing.text.EditorKit;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.Keymap;
 import javax.swing.text.TextAction;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.editor.BaseAction;
@@ -69,11 +71,13 @@ public final class CslEditorKit extends NbEditorKit {
 
     private static final Logger LOG = Logger.getLogger(CslEditorKit.class.getName());
     
+    @CheckForNull
     public static EditorKit createEditorKitInstance(FileObject f) {
         String mimeType = detectMimeType(f);
         return mimeType != null ? new CslEditorKit(mimeType) : null;
     }
 
+    @CheckForNull
     public static org.netbeans.api.lexer.Language createLexerLanguageInstance(FileObject f) {
         String mimeType = detectMimeType(f);
         if (mimeType != null) {
@@ -195,11 +199,13 @@ public final class CslEditorKit extends NbEditorKit {
 
     private volatile String mimeType;
 
+    @CheckForNull
     private static String detectMimeType(FileObject f) {
         String mimeType = f.getParent().getPath().substring("Editors/".length()); //NOI18N
         return MimePath.validate(mimeType) && mimeType.length() > 0 ? mimeType : null;
     }
 
+    @CheckForNull
     private static Action findAction(Action [] actions, String name) {
         for(Action a : actions) {
             Object nameObj = a.getValue(Action.NAME);
@@ -224,7 +230,7 @@ public final class CslEditorKit extends NbEditorKit {
     @Deprecated
     private final class GsfDefaultKeyTypedAction extends ExtDefaultKeyTypedAction {
         private JTextComponent currentTarget;
-        private String replacedText = null;
+        @NullAllowed private String replacedText = null;
 
         @Override
         public void actionPerformed(ActionEvent evt, JTextComponent target) {
@@ -316,6 +322,7 @@ public final class CslEditorKit extends NbEditorKit {
     private final class GsfInsertBreakAction extends InsertBreakAction {
         static final long serialVersionUID = -1506173310438326380L;
 
+        @CheckForNull
         @Override
         protected Object beforeBreak(JTextComponent target, BaseDocument doc, Caret caret) {
             if (completionSettingEnabled()) {
@@ -363,7 +370,7 @@ public final class CslEditorKit extends NbEditorKit {
      */
     @Deprecated
     private final class GsfDeleteCharAction extends ExtDeleteCharAction {
-        private JTextComponent currentTarget;
+        @NullAllowed private JTextComponent currentTarget;
 
         public GsfDeleteCharAction(String nm, boolean nextChar) {
             super(nm, nextChar);

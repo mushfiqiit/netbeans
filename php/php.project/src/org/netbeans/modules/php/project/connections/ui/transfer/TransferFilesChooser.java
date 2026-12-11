@@ -23,6 +23,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 import javax.swing.JButton;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.project.connections.transfer.TransferFile;
 import org.netbeans.modules.php.project.connections.ui.transfer.tree.TransferSelector;
 import org.openide.DialogDescriptor;
@@ -40,9 +41,9 @@ public final class TransferFilesChooser {
     private final long timestamp;
 
     // @GuardedBy(this)
-    private TransferFilesChooserVisual transferVisual;
+    @NullAllowed private TransferFilesChooserVisual transferVisual;
     // @GuardedBy(this)
-    private TransferFilesChooserPanel transferPanel;
+    @NullAllowed private TransferFilesChooserPanel transferPanel;
 
     private TransferFilesChooser(Set<TransferFile> transferFiles, TransferType transferType, long timestamp) {
         assert transferFiles != null;

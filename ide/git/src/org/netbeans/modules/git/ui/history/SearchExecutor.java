@@ -20,6 +20,8 @@ package org.netbeans.modules.git.ui.history;
 
 import java.awt.EventQueue;
 import java.io.File;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.git.GitException;
 import java.util.*;
 import java.util.logging.Level;
@@ -60,8 +62,8 @@ class SearchExecutor extends GitProgressSupport {
     private final Mode mode;
     private final boolean searchInContext;
     private final String branchName;
-    private String errMessage;
-    private String excludedCommitId;
+    @NullAllowed private String errMessage;
+    @NullAllowed private String excludedCommitId;
     
     enum Mode {
         LOCAL,
@@ -175,6 +177,7 @@ class SearchExecutor extends GitProgressSupport {
         }
     }
     
+    @CheckForNull
     String getErrorMessage () {
         return errMessage;
     }

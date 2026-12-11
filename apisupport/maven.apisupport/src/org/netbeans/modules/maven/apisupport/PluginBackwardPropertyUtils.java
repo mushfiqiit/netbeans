@@ -20,6 +20,7 @@
 package org.netbeans.modules.maven.apisupport;
 
 import org.apache.maven.project.MavenProject;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
@@ -30,6 +31,7 @@ import org.netbeans.modules.maven.model.pom.PluginManagement;
 
 public class PluginBackwardPropertyUtils {
 
+    @CheckForNull
     static String[] getPluginPropertyList(@NonNull Project prj, @NonNull String multiproperty, @NonNull String singleproperty, @NullAllowed String goal) {
         String[] propertielist = PluginPropertyUtils.getPluginPropertyList(prj, MavenNbModuleImpl.GROUPID_APACHE,
                 MavenNbModuleImpl.NBM_PLUGIN, //NOI18N
@@ -43,6 +45,7 @@ public class PluginBackwardPropertyUtils {
 
     }
 
+    @CheckForNull
     static String getPluginProperty(@NonNull Project prj, @NonNull String parameter, @NullAllowed String goal, @NullAllowed String expressionProperty) {
         String propertielist = PluginPropertyUtils.getPluginProperty(prj, MavenNbModuleImpl.GROUPID_APACHE,
                 MavenNbModuleImpl.NBM_PLUGIN, //NOI18N
@@ -66,6 +69,7 @@ public class PluginBackwardPropertyUtils {
         return pluginPropertyBuildable;
     }
 
+    @CheckForNull
     static Plugin findPluginFromBuild(Build bld) {
         Plugin plg = bld.findPluginById(MavenNbModuleImpl.GROUPID_APACHE, MavenNbModuleImpl.NBM_PLUGIN);
         if (plg == null) {
@@ -82,6 +86,7 @@ public class PluginBackwardPropertyUtils {
         return plg;
     }
 
+    @CheckForNull
     static String getPluginVersion(MavenProject prj) {
         String version = PluginPropertyUtils.getPluginVersion(prj, MavenNbModuleImpl.GROUPID_APACHE, MavenNbModuleImpl.NBM_PLUGIN);
         if (version == null) {

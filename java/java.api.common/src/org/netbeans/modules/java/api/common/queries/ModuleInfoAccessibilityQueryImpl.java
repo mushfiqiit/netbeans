@@ -70,14 +70,14 @@ import org.openide.util.WeakListeners;
 final class ModuleInfoAccessibilityQueryImpl implements AccessibilityQueryImplementation2, PropertyChangeListener, FileChangeListener {
     private static final String MODULE_INFO_JAVA = "module-info.java";  //NOI18N
 
-    private final SourceRoots sourceModules;
+    @NullAllowed private final SourceRoots sourceModules;
     private final SourceRoots sources;
-    private final SourceRoots testModules;
+    @NullAllowed private final SourceRoots testModules;
     private final SourceRoots tests;
     private final ChangeSupport listeners;
     private final Set</*@GuardedBy("this")*/File> moduleInfoListeners;
     //@GuardedBy("this")
-    private ExportsCache exportsCache;
+    @NullAllowed private ExportsCache exportsCache;
     //@GuardedBy("this")
     private boolean listensOnRoots;
 

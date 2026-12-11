@@ -36,6 +36,7 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectInformation;
 import org.netbeans.api.project.ProjectManager;
@@ -173,8 +174,8 @@ public class PhysicalView {
         private ProjectInformation pi;
         private SourceGroup group;
         private boolean isProjectDir;
-        private Boolean initialized;
-        private final Node projectDelegateNode;
+        @NullAllowed private Boolean initialized;
+        @NullAllowed private final Node projectDelegateNode;
 
         public GroupNode(Project project, SourceGroup group, boolean isProjectDir, DataFolder dataFolder ) {
             super( dataFolder.getNodeDelegate(),
@@ -479,6 +480,7 @@ public class PhysicalView {
             this.group = group;
         }
         
+        @CheckForNull
         public Node findPath( Node root, Object object ) {
                  
             if ( !( object instanceof FileObject ) ) {

@@ -51,12 +51,13 @@ final class FileObjectCrawler extends Crawler {
 
     private static final char SEPARATOR = '/';  //NOI18N
     private static final Logger LOG = Logger.getLogger(FileObjectCrawler.class.getName());
+    @NullAllowed
     @SuppressWarnings("PackageVisibleField") /*test*/
     static Map<Pair<FileObject,FileObject>,Boolean> mockLinkTypes;
 
     private final FileObject root;
-    private final ClassPath.Entry entry;
-    private final FileObject[] files;
+    @NullAllowed private final ClassPath.Entry entry;
+    @NullAllowed private final FileObject[] files;
 
 
     FileObjectCrawler(

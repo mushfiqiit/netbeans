@@ -28,6 +28,8 @@ import org.json.simple.JSONAware;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.php.api.util.StringUtils;
 import org.netbeans.modules.php.editor.api.elements.ParameterElement;
@@ -66,9 +68,9 @@ public class PropertyHookSignatureItem implements JSONAware {
     private final boolean isRef;
     private final boolean isAttr;
     private final boolean hasBody;
-    private final String paramSig;
+    @NullAllowed private final String paramSig;
 
-    private PropertyHookSignatureItem(String name, int start, int end, int mod, boolean isAttr, boolean isRef, boolean hasBody, String paramSig) {
+    private PropertyHookSignatureItem(String name, int start, int end, int mod, boolean isAttr, boolean isRef, boolean hasBody, @NullAllowed String paramSig) {
         this.name = name;
         this.start = start;
         this.end = end;
@@ -264,6 +266,7 @@ public class PropertyHookSignatureItem implements JSONAware {
         return hasBody;
     }
 
+    @CheckForNull
     public String getParameterSignature() {
         return paramSig;
     }

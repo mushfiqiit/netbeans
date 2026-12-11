@@ -20,6 +20,7 @@ package org.netbeans.modules.java.classpath;
 
 import java.net.URL;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.java.queries.BinaryForSourceQuery;
 import org.netbeans.spi.java.queries.BinaryForSourceQueryImplementation2;
@@ -51,6 +52,7 @@ public abstract class QueriesAccessor {
     }
 
     private static final BinaryForSourceQueryImplementation2<BinaryForSourceQuery.Result> WRAP = new BinaryForSourceQueryImplementation2<BinaryForSourceQuery.Result>() {
+        @CheckForNull
         @Override
         public BinaryForSourceQuery.Result findBinaryRoots2(URL sourceRoot) {
             return null;

@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.docker;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.docker.api.DockerContainer;
 import org.netbeans.modules.docker.api.DockerEntity;
 import org.netbeans.modules.docker.api.DockerTag;
@@ -64,7 +65,7 @@ public final class DockerUtils {
         return repository + ":" + tag;
     }
 
-    public static DockerContainer.Status getContainerStatus(String status) {
+    public static DockerContainer.Status getContainerStatus(@NullAllowed String status) {
         if (status == null) {
             return DockerContainer.Status.STOPPED;
         }

@@ -23,6 +23,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 import javax.swing.ImageIcon;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.ElementHandle;
 import org.netbeans.modules.csl.api.ElementKind;
 import org.netbeans.modules.csl.api.HtmlFormatter;
@@ -103,6 +104,7 @@ public abstract class CPStructureItem implements StructureItem {
         return Collections.emptySet();
     }
 
+    @CheckForNull
     @Override
     public ImageIcon getCustomIcon() {
         return null;

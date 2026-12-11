@@ -24,6 +24,7 @@ import java.util.List;
 import java.util.concurrent.Callable;
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.modules.javafx2.editor.JavaFXEditorUtils;
@@ -84,6 +85,7 @@ public class FxCopyReferenceCompleter implements Completer, Completer.Factory {
         return false;
     }
 
+    @CheckForNull
     @Override
     public Completer createCompleter(CompletionContext ctx) {
         switch (ctx.getType()) {

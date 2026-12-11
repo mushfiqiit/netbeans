@@ -28,6 +28,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.extexecution.ExecutionDescriptor;
 import org.netbeans.modules.css.prep.options.CssPrepOptions;
 import org.netbeans.modules.css.prep.util.FileUtils;
@@ -68,7 +69,7 @@ public class LessExecutable {
     static final String VERSION_PATTERN = "lessc\\s+(\\d+(\\.\\d+)*)"; // NOI18N
 
     // version of the compiler set in ide options
-    private static volatile Version version;
+    @NullAllowed private static volatile Version version;
 
     protected final String lessPath;
 
@@ -95,8 +96,9 @@ public class LessExecutable {
         return new LessExecutable(path);
     }
 
+    @CheckForNull
     @NbBundle.Messages("Less.executable.label=LESS executable")
-    public static String validate(String path) {
+    public static String validate(@NullAllowed String path) {
         return ExternalExecutableValidator.validateCommand(path, Bundle.Less_executable_label());
     }
 
@@ -225,6 +227,7 @@ public class LessExecutable {
         return Collections.singletonList(VERSION_PARAM);
     }
 
+    @CheckForNull
     private String getRelativeRootPath(File inputFile, File outputFile) {
         String relativePath = PropertyUtils.relativizeFile(outputFile.getParentFile(), inputFile.getParentFile());
         assert relativePath != null : "input: " + inputFile + " ==> output: " + outputFile;

@@ -25,6 +25,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.parsing.spi.indexing.support.IndexDocument;
 import org.netbeans.modules.php.editor.CodeUtils;
@@ -61,9 +62,9 @@ import org.openide.util.Union2;
  */
 class FieldElementImpl extends ScopeImpl implements FieldElement.HookedFieldElement {
 
-    private String defaultType;
-    private String defaultFQType;
-    private String className;
+    @NullAllowed private String defaultType;
+    @NullAllowed private String defaultFQType;
+    @NullAllowed private String className;
     private final boolean isAnnotation;
     private final boolean isHooked;
     private final List<? extends PropertyHookScope> propertyHooks;
@@ -79,7 +80,7 @@ class FieldElementImpl extends ScopeImpl implements FieldElement.HookedFieldElem
         this.propertyHooks = List.of();
     }
 
-    FieldElementImpl(Scope inScope, String defaultType, String defaultFQType, SingleFieldDeclarationInfo nodeInfo, boolean isDeprecated, boolean isAnnotation) {
+    FieldElementImpl(Scope inScope, @NullAllowed String defaultType, String defaultFQType, SingleFieldDeclarationInfo nodeInfo, boolean isDeprecated, boolean isAnnotation) {
         super(inScope, nodeInfo, nodeInfo.getAccessModifiers(), nodeInfo.getBlock(), isDeprecated);
         this.defaultType = defaultType;
         this.defaultFQType = defaultFQType;
@@ -95,7 +96,7 @@ class FieldElementImpl extends ScopeImpl implements FieldElement.HookedFieldElem
         this.propertyHooks = List.copyOf(propertyHookScopes);
     }
 
-    FieldElementImpl(Scope inScope, String defaultType, String defaultFQType, PhpDocTypeTagInfo nodeInfo, boolean isAnnotation) {
+    FieldElementImpl(Scope inScope, @NullAllowed String defaultType, @NullAllowed String defaultFQType, PhpDocTypeTagInfo nodeInfo, boolean isAnnotation) {
         super(inScope, nodeInfo, nodeInfo.getAccessModifiers(), null, inScope.isDeprecated());
         this.defaultType = defaultType;
         this.defaultFQType = defaultFQType;
@@ -307,6 +308,7 @@ class FieldElementImpl extends ScopeImpl implements FieldElement.HookedFieldElem
         });
     }
 
+    @CheckForNull
     public AssignmentImpl findAssignment(int offset) {
         FieldAssignmentImpl retval = null;
         Collection<? extends FieldAssignmentImpl> assignments = getAssignments();

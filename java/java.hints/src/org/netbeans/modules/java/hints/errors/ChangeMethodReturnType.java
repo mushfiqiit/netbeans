@@ -32,6 +32,7 @@ import java.util.Set;
 import javax.lang.model.type.ErrorType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.TreeMaker;
 import org.netbeans.api.java.source.TreeUtilities;
@@ -59,6 +60,7 @@ public class ChangeMethodReturnType implements ErrorRule<Void> {
         return CODES;
     }
 
+    @CheckForNull
     @Override
     public List<Fix> run(CompilationInfo info, String diagnosticKey, int offset, TreePath treePath, Data<Void> data) {
         TreePath parentPath = treePath.getParentPath();
@@ -103,6 +105,7 @@ public class ChangeMethodReturnType implements ErrorRule<Void> {
         return Collections.singletonList(new FixImpl(info, method, TypeMirrorHandle.create(targetType), info.getTypeUtilities().getTypeName(targetType).toString()).toEditorFix());
     }
 
+    @CheckForNull
     private TypeMirror purify(CompilationInfo info, TypeMirror targetType) {
         if (targetType != null && targetType.getKind() == TypeKind.ERROR) {
             targetType = info.getTrees().getOriginalType((ErrorType) targetType);

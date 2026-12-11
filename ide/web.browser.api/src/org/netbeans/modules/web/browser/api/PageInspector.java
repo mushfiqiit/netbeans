@@ -19,6 +19,7 @@
 package org.netbeans.modules.web.browser.api;
 
 import java.beans.PropertyChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Lookup;
 
 /**
@@ -30,7 +31,7 @@ public abstract class PageInspector {
     /** Feature ID used by page-inspection when it sends messages through {@code MessageDispatcher}. */
     public static final String MESSAGE_DISPATCHER_FEATURE_ID = "inspect"; // NOI18N
     /** Default {@code PageInspector}. */
-    private static PageInspector DEFAULT;
+    @NullAllowed private static PageInspector DEFAULT;
     
     /** Name of the property that is fired when the page model changes. */
     public static final String PROP_MODEL = "model"; // NOI18N

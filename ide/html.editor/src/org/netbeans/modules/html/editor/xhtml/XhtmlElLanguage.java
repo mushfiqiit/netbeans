@@ -22,6 +22,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Language;
 import org.netbeans.modules.csl.api.Error;
 import org.netbeans.modules.csl.api.*;
@@ -123,8 +125,8 @@ public class XhtmlElLanguage extends DefaultLanguageConfig {
 
     private static class XhtmlELParser extends Parser {
 
-        private HtmlParserResult lastResult;
-        private ParserResult instance;
+        @NullAllowed private HtmlParserResult lastResult;
+        @NullAllowed private ParserResult instance;
 
         public
         @Override
@@ -132,6 +134,7 @@ public class XhtmlElLanguage extends DefaultLanguageConfig {
             instance = new FakeResult(snapshot);
         }
 
+        @CheckForNull
         public
         @Override
         Result getResult(Task task) throws ParseException {

@@ -23,7 +23,9 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.api.project.ui.OpenProjects;
@@ -39,7 +41,7 @@ import org.netbeans.api.project.ui.OpenProjects;
  */
 public abstract class EntityComparator<E> implements Comparator<E> {
 
-    protected final String mainProjectName = getMainProjectName();
+    @NullAllowed protected final String mainProjectName = getMainProjectName();
     protected final
         Collection<String> namesOfOpenProjects = getNamesOfOpenProjects();
 
@@ -53,7 +55,7 @@ public abstract class EntityComparator<E> implements Comparator<E> {
      *          value greater than <code>0</code> if this string is
      *          lexicographically greater than the string argument.
      */
-    protected int compare(String s1, String s2) {
+    protected int compare(@NullAllowed String s1, @NullAllowed String s2) {
         if(s1 == null) s1 = ""; // NOI18N
         if(s2 == null) s2 = ""; // NOI18N
         return s1.compareTo(s2);
@@ -73,7 +75,7 @@ public abstract class EntityComparator<E> implements Comparator<E> {
      * </pre>
      * Note, a lower will be displayed before the rest in the list.
      */
-    protected int compareProjects(String p1Name, String p2Name) {
+    protected int compareProjects(@NullAllowed String p1Name, @NullAllowed String p2Name) {
         if(p1Name == null) p1Name = "";  // NOI18N
         if(p2Name == null) p2Name = "";  // NOI18N
 
@@ -158,6 +160,7 @@ public abstract class EntityComparator<E> implements Comparator<E> {
      * Returns a name of the main project (if any).
      * @return a name if main project exists, otherwise {@code null}.
      */
+    @CheckForNull
     public static String getMainProjectName() {
         final Project mainProject = OpenProjects.getDefault().getMainProject();
         return mainProject == null ? null :

@@ -37,6 +37,8 @@ import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.ListCellRenderer;
 import javax.swing.text.BadLocationException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.editor.BaseDocument;
 import org.netbeans.editor.Utilities;
@@ -228,7 +230,7 @@ public class ExtractInlinedStylePanel extends JPanel implements CustomRefactorin
 
     }
 
-    private void setSelectorType(SelectorType type) {
+    private void setSelectorType(@NullAllowed SelectorType type) {
         if (type == SelectorType.ID) {
             idSelectorTypeRB.setSelected(true);
         } else if (type == SelectorType.CLASS) {
@@ -437,6 +439,7 @@ public class ExtractInlinedStylePanel extends JPanel implements CustomRefactorin
         return new DefaultComboBoxModel(items.toArray(new ExternalStyleSheetItem[0]));
     }
 
+    @CheckForNull
     OffsetRange getSelectedEmbeddedSection() {
         EmbeddedSectionItem selected =
                 (EmbeddedSectionItem) existingEmbeddedSectionsComboBox.getSelectedItem();
@@ -449,7 +452,7 @@ public class ExtractInlinedStylePanel extends JPanel implements CustomRefactorin
         return selected.getFile();
     }
 
-    String getRenderStringFromOffsetRange(final OffsetRange range) {
+    String getRenderStringFromOffsetRange(@NullAllowed final OffsetRange range) {
         if(range == null) {
             return NbBundle.getMessage(ExtractInlinedStylePanel.class, "MSG_SectionCannotDetermineLines"); //NOI18N
         }
@@ -491,10 +494,10 @@ public class ExtractInlinedStylePanel extends JPanel implements CustomRefactorin
 
     private static class EmbeddedSectionItem {
 
-        public OffsetRange range;
+        @NullAllowed public OffsetRange range;
         public String displayName;
 
-        public EmbeddedSectionItem(OffsetRange range, String displayName) {
+        public EmbeddedSectionItem(@NullAllowed OffsetRange range, String displayName) {
             this.range = range;
             this.displayName = displayName;
         }

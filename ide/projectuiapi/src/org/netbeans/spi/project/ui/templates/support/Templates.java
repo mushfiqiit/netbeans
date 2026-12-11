@@ -144,7 +144,7 @@ public class Templates {
      * @param wizardDescriptor a file wizard
      * @param folder a target folder to remember
      */    
-    public static void setTargetFolder( WizardDescriptor wizardDescriptor, FileObject folder ) {
+    public static void setTargetFolder( WizardDescriptor wizardDescriptor, @NullAllowed FileObject folder ) {
         
         if ( wizardDescriptor instanceof TemplateWizard ) {
             if (folder == null) {
@@ -183,7 +183,7 @@ public class Templates {
      * @see TemplateWizard#setTargetName
      * @see ProjectChooserFactory#WIZARD_KEY_TARGET_NAME
      */
-    public static void setTargetName( WizardDescriptor wizardDescriptor, String targetName ) {
+    public static void setTargetName( WizardDescriptor wizardDescriptor, @NullAllowed String targetName ) {
         if ( wizardDescriptor instanceof TemplateWizard ) {                        
             ((TemplateWizard)wizardDescriptor).setTargetName( targetName );
         }
@@ -231,7 +231,7 @@ public class Templates {
      * @deprecated Use {@link #buildSimpleTargetChooser} instead.
      */
     @Deprecated
-    public static WizardDescriptor.Panel<WizardDescriptor> createSimpleTargetChooser(Project project, SourceGroup[] folders, WizardDescriptor.Panel<WizardDescriptor> bottomPanel) {
+    public static WizardDescriptor.Panel<WizardDescriptor> createSimpleTargetChooser(Project project, SourceGroup[] folders, @NullAllowed WizardDescriptor.Panel<WizardDescriptor> bottomPanel) {
         return buildSimpleTargetChooser(project, folders).bottomPanel(bottomPanel).create();
     }
 
@@ -261,7 +261,7 @@ public class Templates {
         final Project project;
         @NonNull
         final SourceGroup[] folders;
-        WizardDescriptor.Panel<WizardDescriptor> bottomPanel;
+        @NullAllowed WizardDescriptor.Panel<WizardDescriptor> bottomPanel;
         boolean freeFileExtension;
         SimpleTargetChooserBuilder(@NullAllowed Project project, @NonNull SourceGroup[] folders) {
             this.project = project;
@@ -272,7 +272,7 @@ public class Templates {
          * @param bottomPanel a custom bottom panel
          * @return this builder
          */
-        public SimpleTargetChooserBuilder bottomPanel(WizardDescriptor.Panel<WizardDescriptor> bottomPanel) {
+        public SimpleTargetChooserBuilder bottomPanel(@NullAllowed WizardDescriptor.Panel<WizardDescriptor> bottomPanel) {
             this.bottomPanel = bottomPanel;
             return this;
         }

@@ -29,6 +29,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.Action;
 import javax.swing.ActionMap;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.actions.FindAction;
 import org.openide.actions.ReplaceAction;
 import org.openide.text.CloneableEditorSupport;
@@ -65,7 +66,7 @@ public abstract class ActionManager<A extends SystemAction, S extends CallbackSy
     /**
      *
      */
-    private Object actionMapKey;
+    @NullAllowed private Object actionMapKey;
     /*
      * Holds class {@code SearchScopeNodeSelection.LookupSensitive}. See Bug
      * #183434.
@@ -187,7 +188,7 @@ public abstract class ActionManager<A extends SystemAction, S extends CallbackSy
         private static final String MAPPED_FIND_ACTION =
                 FindActionManager.class.getName()
                 + " - FindActionImpl";                                  //NOI18N
-        private static FindActionManager instance = null;
+        @NullAllowed private static FindActionManager instance = null;
 
         private FindActionManager() {
             super(FindInFilesAction.Selection.class, FindAction.class);
@@ -226,7 +227,7 @@ public abstract class ActionManager<A extends SystemAction, S extends CallbackSy
         private static final String MAPPED_FIND_ACTION =
                 ReplaceActionManager.class.getName()
                 + " - ReplActionImpl";                                  //NOI18N
-        private static ReplaceActionManager instance = null;
+        @NullAllowed private static ReplaceActionManager instance = null;
 
         private ReplaceActionManager() {
             super(ReplaceInFilesAction.Selection.class, ReplaceAction.class);

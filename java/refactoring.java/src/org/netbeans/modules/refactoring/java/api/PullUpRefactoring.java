@@ -20,6 +20,7 @@ package org.netbeans.modules.refactoring.java.api;
 
 import javax.lang.model.element.Element;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.java.source.TreePathHandle;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
@@ -41,7 +42,7 @@ public final class PullUpRefactoring extends AbstractRefactoring {
 
     // parameters of the refactoring
     private ElementHandle targetType;
-    private MemberInfo[] members;
+    @NullAllowed private MemberInfo[] members;
     
     /** Creates a new instance of PullUpRefactoring 
      * @param sourceType Type the members of which should be pulled up.

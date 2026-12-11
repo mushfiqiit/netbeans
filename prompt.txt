@@ -1,0 +1,3 @@
+In this Apache NetBeans repository, use nullaway-warnings.txt to identify the current NullAway warnings. Inspect the affected source code and add sound nullability annotations to reduce the warnings as much as possible. Follow the project’s existing annotation conventions and NullAway configuration. You may add imports required for annotations, but do not change executable code, behavior, or configuration. Do not suppress warnings or add suppression annotations.
+
+Make your own independent decisions about whether an annotation is justified. Do not ask follow-up questions. After making changes, run nbbuild/nullaway/run-nullaway.sh to check the results, and report the final warning count and any remaining warnings.

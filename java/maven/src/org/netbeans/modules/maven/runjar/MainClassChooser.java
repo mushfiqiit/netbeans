@@ -35,6 +35,8 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.java.source.SourceUtils;
 import org.openide.awt.MouseUtils;
@@ -49,8 +51,8 @@ import org.openide.util.NbBundle.Messages;
  */
 class MainClassChooser extends JPanel {
 
-    private ChangeListener changeListener;
-    private Collection<ElementHandle<TypeElement>> possibleMainClasses;
+    @NullAllowed private ChangeListener changeListener;
+    @NullAllowed private Collection<ElementHandle<TypeElement>> possibleMainClasses;
             
     /** Creates new form MainClassChooser */
     MainClassChooser (FileObject... sourcesRoots) {
@@ -137,6 +139,7 @@ class MainClassChooser extends JPanel {
      *
      * @return name of class or null if no class with the main method is selected
      */    
+    @CheckForNull
     String getSelectedMainClass () {
         if (isValidMainClassName (jMainClassList.getSelectedValue ())) {
             return ((ElementHandle)jMainClassList.getSelectedValue()).getQualifiedName();
@@ -157,7 +160,7 @@ class MainClassChooser extends JPanel {
     
     // Used only from unit tests to suppress check of main method. If value
     // is different from null it will be returned instead.
-    public static Boolean unitTestingSupport_hasMainMethodResult = null;
+    @NullAllowed public static Boolean unitTestingSupport_hasMainMethodResult = null;
     
     /** Checks if given file object contains the main method.
      *

@@ -19,6 +19,8 @@
 package org.netbeans.modules.maven.model.pom.impl;
 
 import java.util.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.model.pom.*;
 import org.w3c.dom.Element;
 
@@ -39,6 +41,7 @@ public class DependencyImpl extends VersionablePOMComponentImpl implements Depen
     // attributes
 
     // child elements
+    @CheckForNull
     @Override
     public java.util.List<Exclusion> getExclusions() {
         ModelList<Exclusion> childs = getChild(ExclusionImpl.List.class);
@@ -78,7 +81,7 @@ public class DependencyImpl extends VersionablePOMComponentImpl implements Depen
     }
 
     @Override
-    public void setType(String type) {
+    public void setType(@NullAllowed String type) {
         setChildElementText(getModel().getPOMQNames().TYPE.getName(), type,
                 getModel().getPOMQNames().TYPE.getQName());
     }
@@ -89,7 +92,7 @@ public class DependencyImpl extends VersionablePOMComponentImpl implements Depen
     }
 
     @Override
-    public void setClassifier(String classifier) {
+    public void setClassifier(@NullAllowed String classifier) {
         setChildElementText(getModel().getPOMQNames().CLASSIFIER.getName(), classifier,
                 getModel().getPOMQNames().CLASSIFIER.getQName());
     }
@@ -100,7 +103,7 @@ public class DependencyImpl extends VersionablePOMComponentImpl implements Depen
     }
 
     @Override
-    public void setScope(String scope) {
+    public void setScope(@NullAllowed String scope) {
         setChildElementText(getModel().getPOMQNames().SCOPE.getName(), scope,
                 getModel().getPOMQNames().SCOPE.getQName());
     }
@@ -116,6 +119,7 @@ public class DependencyImpl extends VersionablePOMComponentImpl implements Depen
                 getModel().getPOMQNames().SYSTEMPATH.getQName());
     }
 
+    @CheckForNull
     @Override
     public Boolean isOptional() {
         String str = getChildElementText(getModel().getPOMQNames().OPTIONAL.getQName());
@@ -132,6 +136,7 @@ public class DependencyImpl extends VersionablePOMComponentImpl implements Depen
                 getModel().getPOMQNames().OPTIONAL.getQName());
     }
 
+    @CheckForNull
     @Override
     public Exclusion findExclusionById(String groupId, String artifactId) {
         assert groupId != null;
@@ -189,6 +194,7 @@ public class DependencyImpl extends VersionablePOMComponentImpl implements Depen
          * @return dependency container that we are operating on, or null if the
          * index for inserting a dependency is not important
          */
+        @CheckForNull
         protected DependencyContainer getDependencyContainer() {
             return null;
         }

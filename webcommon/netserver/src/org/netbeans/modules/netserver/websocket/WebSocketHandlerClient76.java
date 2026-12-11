@@ -23,6 +23,7 @@ import java.nio.ByteBuffer;
 import java.nio.charset.Charset;
 import java.util.Arrays;
 import java.util.Random;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 
 /**
@@ -181,7 +182,7 @@ class WebSocketHandlerClient76 extends WebSocketHandlerClient75 {
     }
     
     private Random myRandom;
-    private String myKey1;
-    private String myKey2;
-    private byte[] myContent;
+    @NullAllowed private String myKey1;
+    @NullAllowed private String myKey2;
+    @NullAllowed private byte[] myContent;
 }

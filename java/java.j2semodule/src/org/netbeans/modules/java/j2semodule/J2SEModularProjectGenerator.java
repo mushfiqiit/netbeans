@@ -27,6 +27,7 @@ import java.util.logging.LogRecord;
 import java.util.logging.Logger;
 
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.project.ProjectManager;
@@ -325,7 +326,7 @@ public class J2SEModularProjectGenerator {
 
     //------------ Used by unit tests -------------------
 
-    private static SpecificationVersion defaultSourceLevel;
+    @NullAllowed private static SpecificationVersion defaultSourceLevel;
                 
     /**
      * Unit test only method. Sets the default source level for tests

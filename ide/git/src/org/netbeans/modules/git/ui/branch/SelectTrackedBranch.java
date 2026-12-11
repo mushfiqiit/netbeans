@@ -25,6 +25,7 @@ import java.beans.PropertyChangeListener;
 import java.io.File;
 import java.util.Collections;
 import javax.swing.JButton;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.git.GitBranch;
 import org.netbeans.modules.git.ui.repository.RevisionDialogController;
 import org.netbeans.modules.git.ui.repository.SelectBranchPanel;
@@ -49,7 +50,7 @@ public final class SelectTrackedBranch {
     private JButton okButton;
     private DialogDescriptor dd;
 
-    public SelectTrackedBranch (File repository, String branchName, String preselectedBranch) {
+    public SelectTrackedBranch (File repository, String branchName, @NullAllowed String preselectedBranch) {
         this.revisionPicker = new RevisionDialogController(repository, new File[0],
                 Collections.<String, GitBranch>emptyMap(), preselectedBranch);
         this.branchName = branchName;

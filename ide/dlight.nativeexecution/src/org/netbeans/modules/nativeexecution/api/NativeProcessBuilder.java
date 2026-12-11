@@ -22,6 +22,7 @@ import java.io.IOException;
 import java.nio.charset.Charset;
 import java.util.concurrent.Callable;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.extexecution.ExecutionService;
 import org.netbeans.modules.nativeexecution.AbstractNativeProcess;
 import org.netbeans.modules.nativeexecution.LocalNativeProcess;
@@ -65,7 +66,7 @@ import org.openide.util.Utilities;
 public final class NativeProcessBuilder implements Callable<Process> {
 
     private final NativeProcessInfo info;
-    private ExternalTerminal externalTerminal = null;
+    @NullAllowed private ExternalTerminal externalTerminal = null;
 
     private NativeProcessBuilder(final ExecutionEnvironment execEnv) {
         info = new NativeProcessInfo(execEnv);
@@ -105,7 +106,7 @@ public final class NativeProcessBuilder implements Callable<Process> {
      * @param executable
      * @return
      */
-    public NativeProcessBuilder setExecutable(String executable) {
+    public NativeProcessBuilder setExecutable(@NullAllowed String executable) {
         info.setExecutable(executable);
         return this;
     }
@@ -300,7 +301,7 @@ public final class NativeProcessBuilder implements Callable<Process> {
      *
      * @see ExternalTerminalProvider
      */
-    public NativeProcessBuilder useExternalTerminal(/*@NullAllowed*/ExternalTerminal terminal) {
+    public NativeProcessBuilder useExternalTerminal(/*@NullAllowed*/@NullAllowed ExternalTerminal terminal) {
         externalTerminal = terminal;
         return this;
     }
@@ -372,7 +373,7 @@ public final class NativeProcessBuilder implements Callable<Process> {
         return this;
     }
 
-    public NativeProcessBuilder setCharset(Charset charset) {
+    public NativeProcessBuilder setCharset(@NullAllowed Charset charset) {
         info.setCharset(charset);
         return this;
     }

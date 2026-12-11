@@ -19,6 +19,8 @@
 package org.netbeans.modules.maven.execute;
 
 import java.io.File;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.api.execute.RunConfig;
 import java.io.IOException;
 import java.io.StringReader;
@@ -102,11 +104,13 @@ public final class ActionToGoalUtils {
         return providers;
     }
 
+    @CheckForNull
     public static RunConfig createRunConfig(String action, NbMavenProjectImpl project, Lookup lookup) {
         return createRunConfig(action, project, null, lookup);
     }
     
-    public static RunConfig createRunConfig(String action, NbMavenProjectImpl project, ProjectConfiguration c, Lookup lookup) {
+    @CheckForNull
+    public static RunConfig createRunConfig(String action, NbMavenProjectImpl project, @NullAllowed ProjectConfiguration c, Lookup lookup) {
         M2ConfigProvider configs = project.getLookup().lookup(M2ConfigProvider.class);
         M2Configuration requested = (c instanceof M2Configuration) ? (M2Configuration)c : configs.getActiveConfiguration();
         RunConfig rc = requested.createConfigForDefaultAction(action, project, lookup);
@@ -170,7 +174,7 @@ public final class ActionToGoalUtils {
     }
  
     private static class PackagingProvider {
-        private String packaging;
+        @NullAllowed private String packaging;
         private final NbMavenProjectImpl project;
 
         public PackagingProvider(NbMavenProjectImpl project) {
@@ -202,7 +206,7 @@ public final class ActionToGoalUtils {
         return am == null || am.getGoals().isEmpty();
     }
 
-    public static boolean isActionEnable(String action, NbMavenProjectImpl project, ProjectConfiguration c, Lookup lookup) {
+    public static boolean isActionEnable(String action, NbMavenProjectImpl project, @NullAllowed ProjectConfiguration c, Lookup lookup) {
         PackagingProvider packProv = new PackagingProvider(project);
         M2ConfigProvider configs = project.getLookup().lookup(M2ConfigProvider.class);
         M2Configuration active = configs.getActiveConfiguration();
@@ -242,6 +246,7 @@ public final class ActionToGoalUtils {
         return false;
     }
 
+    @CheckForNull
     private static NetbeansActionMapping findEnabledAction(MavenActionsProvider activeConfiguration, String action, NbMavenProjectImpl project, PackagingProvider packProv, Lookup lookup) {
         NetbeansActionMapping mapping = activeConfiguration.getMappingForAction(action, project);
         if (activeConfiguration instanceof AbstractMavenActionsProvider) {
@@ -257,7 +262,7 @@ public final class ActionToGoalUtils {
         return null;
     }
 
-    public static NetbeansActionMapping getActiveMapping(String action, Project project, M2Configuration configuration) {
+    public static NetbeansActionMapping getActiveMapping(String action, Project project, @NullAllowed M2Configuration configuration) {
         NetbeansActionMapping na = null;
         if (configuration != null) {
             na = configuration.getMappingForAction(action, project);

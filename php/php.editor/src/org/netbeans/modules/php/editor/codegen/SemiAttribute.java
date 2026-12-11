@@ -36,6 +36,7 @@ import java.util.WeakHashMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.Modifier;
 import org.netbeans.modules.csl.spi.ParserResult;
 import org.netbeans.modules.php.api.util.StringUtils;
@@ -117,7 +118,7 @@ public class SemiAttribute extends DefaultVisitor {
     }
 
     @Override
-    public void scan(ASTNode node) {
+    public void scan(@NullAllowed ASTNode node) {
         if (node == null) {
             return;
         }
@@ -513,6 +514,7 @@ public class SemiAttribute extends DefaultVisitor {
         }
     }
 
+    @CheckForNull
     private ClassElementAttribute getCurrentClassElement() {
         ClassElementAttribute c = null;
         Iterator<DefinitionScope> elements = scopes.descendingIterator();
@@ -610,6 +612,7 @@ public class SemiAttribute extends DefaultVisitor {
         super.visit(node);
     }
 
+    @CheckForNull
     private AttributedElement enterGlobalVariable(String name) {
         AttributedElement g = global.lookup(name, Kind.VARIABLE);
 
@@ -655,6 +658,7 @@ public class SemiAttribute extends DefaultVisitor {
         return contextClassName;
     }
 
+    @CheckForNull
     private String getContextSuperClassName() {
         String contextClassName = null;
         Iterator<DefinitionScope> elements = scopes.descendingIterator();
@@ -747,10 +751,11 @@ public class SemiAttribute extends DefaultVisitor {
         return retval;
     }
 
+    @CheckForNull
     public AttributedElement getElement(ASTNode n) {
         return node2Element.get(n);
     }
-    private Collection<PhpElement> name2ElementCache;
+    @NullAllowed private Collection<PhpElement> name2ElementCache;
 
     public void enterAllIndexedClasses() {
         if (name2ElementCache == null) {
@@ -852,6 +857,7 @@ public class SemiAttribute extends DefaultVisitor {
         return a;
     }
 
+    @CheckForNull
     private static String name(ASTNode n) {
         if (n instanceof Identifier) {
             return ((Identifier) n).getName();
@@ -862,7 +868,7 @@ public class SemiAttribute extends DefaultVisitor {
 
     @CheckForNull
     //TODO converge this method with CodeUtils.extractVariableName()
-    public static String extractVariableName(Variable var) {
+    public static String extractVariableName(@NullAllowed Variable var) {
         String varName = CodeUtils.extractVariableName(var);
         if (varName != null && varName.startsWith("$")) { //NOI18N
             return varName.substring(1);
@@ -870,6 +876,7 @@ public class SemiAttribute extends DefaultVisitor {
         return varName;
     }
 
+    @CheckForNull
     private ClassElementAttribute resolveTypeSimple(Dispatch node) {
         ClassElementAttribute ce = null;
         AttributedElement el = node2Element.get(node.getDispatcher());
@@ -947,7 +954,7 @@ public class SemiAttribute extends DefaultVisitor {
             this(n, name, k, null);
         }
 
-        public AttributedElement(Union2<ASTNode, PhpElement> n, String name, Kind k, AttributedType type) {
+        public AttributedElement(Union2<ASTNode, PhpElement> n, String name, Kind k, @NullAllowed AttributedType type) {
             this.writes = new LinkedList<>();
             this.writesTypes = new LinkedList<>();
             this.writes.add(n);
@@ -990,7 +997,7 @@ public class SemiAttribute extends DefaultVisitor {
             return hash;
         }
 
-        void addWrite(Union2<ASTNode, PhpElement> node, AttributedType type) {
+        void addWrite(Union2<ASTNode, PhpElement> node, @NullAllowed AttributedType type) {
             writes.add(node);
             writesTypes.add(type);
         }
@@ -1085,6 +1092,7 @@ public class SemiAttribute extends DefaultVisitor {
             return true;
         }
 
+        @CheckForNull
         public ClassMemberKind getClassMemberKind() {
             ClassMemberKind retval = null;
             switch (getKind()) {
@@ -1184,6 +1192,7 @@ public class SemiAttribute extends DefaultVisitor {
             enclosedElements = new DefinitionScope(this);
         }
 
+        @CheckForNull
         public AttributedElement lookup(String name, Kind k) {
             AttributedElement el = enclosedElements.lookup(name, k);
             if (el != null) {
@@ -1316,6 +1325,7 @@ public class SemiAttribute extends DefaultVisitor {
             enclosedElements = new DefinitionScope(this);
         }
 
+        @CheckForNull
         public AttributedElement lookup(String name, Kind k) {
             return enclosedElements.lookup(name, k);
         }
@@ -1386,9 +1396,9 @@ public class SemiAttribute extends DefaultVisitor {
         private final Map<Kind, Map<String, AttributedElement>> name2Writes = new EnumMap<>(Kind.class);
         private boolean classScope;
         private boolean functionScope;
-        private AttributedElement thisVar;
+        @NullAllowed private AttributedElement thisVar;
         private ClassElementAttribute enclosingClass;
-        private FunctionElementAttribute enclosingFunction;
+        @NullAllowed private FunctionElementAttribute enclosingFunction;
 
         public DefinitionScope() {
         }
@@ -1406,19 +1416,21 @@ public class SemiAttribute extends DefaultVisitor {
             this.functionScope = enclosingFunction != null;
         }
 
-        public AttributedElement enterWrite(String name, Kind k, ASTNode node) {
+        public AttributedElement enterWrite(String name, Kind k, @NullAllowed ASTNode node) {
             return enterWrite(name, k, node, null);
         }
 
-        public AttributedElement enterWrite(String name, Kind k, ASTNode node, AttributedType type) {
+        public AttributedElement enterWrite(String name, Kind k, @NullAllowed ASTNode node, @NullAllowed AttributedType type) {
             return enterWrite(name, k, Union2.<ASTNode, PhpElement>createFirst(node), type);
         }
 
+        @CheckForNull
         public AttributedElement enterWrite(String name, Kind k, PhpElement el) {
             return enterWrite(name, k, Union2.<ASTNode, PhpElement>createSecond(el), null);
         }
 
-        private AttributedElement enterWrite(String name, Kind k, Union2<ASTNode, PhpElement> node, AttributedType type) {
+        @CheckForNull
+        private AttributedElement enterWrite(String name, Kind k, Union2<ASTNode, PhpElement> node, @NullAllowed AttributedType type) {
             if (k == Kind.VARIABLE && this != global) {
                 //TODO: review
                 if (SUPERGLOBALS.contains(name)) {
@@ -1471,7 +1483,8 @@ public class SemiAttribute extends DefaultVisitor {
             return el;
         }
 
-        public AttributedElement enter(String name, Kind k, AttributedElement el) {
+        @CheckForNull
+        public AttributedElement enter(String name, Kind k, @NullAllowed AttributedElement el) {
             Map<String, AttributedElement> name2El = name2Writes.get(k);
             if (name2El == null) {
                 name2El = new HashMap<>();
@@ -1481,6 +1494,7 @@ public class SemiAttribute extends DefaultVisitor {
             return el;
         }
 
+        @CheckForNull
         public AttributedElement lookup(String name, Kind k) {
             AttributedElement el = null;
             Map<String, AttributedElement> name2El = name2Writes.get(k);

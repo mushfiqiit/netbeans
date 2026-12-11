@@ -19,6 +19,7 @@
 package org.netbeans.modules.java.platform.implspi;
 
 import java.beans.PropertyChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.platform.JavaPlatform;
 
 public interface JavaPlatformProvider {
@@ -27,6 +28,7 @@ public interface JavaPlatformProvider {
 
     public JavaPlatform [] getInstalledPlatforms ();
 
+    @CheckForNull
     public JavaPlatform getDefaultPlatform ();
 
     public void addPropertyChangeListener (PropertyChangeListener listener);

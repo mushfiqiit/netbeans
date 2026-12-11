@@ -24,6 +24,8 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.BadLocationException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenHierarchy;
@@ -291,10 +293,10 @@ public class LatteIndenter extends AbstractIndenter<LatteTopTokenId> {
     private static final class LatteStackItem {
         private StackItemState state;
         private Boolean processed = false;
-        private String macro;
+        @NullAllowed private String macro;
         private int indent;
 
-        private LatteStackItem(StackItemState state, String macro) {
+        private LatteStackItem(StackItemState state, @NullAllowed String macro) {
             assert state != StackItemState.IN_BODY || (state == StackItemState.IN_BODY && !macro.isEmpty());
             this.macro = macro;
             this.state = state;
@@ -306,6 +308,7 @@ public class LatteIndenter extends AbstractIndenter<LatteTopTokenId> {
             this.indent = -1;
         }
 
+        @CheckForNull
         public String getMacro() {
             return macro;
         }

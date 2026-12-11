@@ -21,6 +21,7 @@ package org.netbeans.modules.refactoring.api.impl;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.refactoring.api.RefactoringSession;
 import org.netbeans.modules.refactoring.spi.ModificationResult;
 import org.netbeans.modules.refactoring.spi.RefactoringCommit;
@@ -49,6 +50,7 @@ public abstract class SPIAccessor {
     public abstract Collection getReadOnlyFiles(RefactoringElementsBag bag);
     public abstract ArrayList<Transaction> getCommits(RefactoringElementsBag bag);
     public abstract ArrayList<RefactoringElementImplementation> getFileChanges(RefactoringElementsBag bag);
+    @CheckForNull
     public abstract String getNewFileContent(SimpleRefactoringElementImplementation impl);
     public abstract boolean hasChangesInGuardedBlocks(RefactoringElementsBag bag);
     public abstract boolean hasChangesInReadOnlyFiles(RefactoringElementsBag bag);

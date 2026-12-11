@@ -38,6 +38,8 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 import javax.swing.event.ChangeEvent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.modules.project.dependency.ProjectOperationException;
@@ -94,25 +96,25 @@ public final class Reloader {
     /**
      * Key of the loaded varint
      */
-    private final Collection variantKey;
+    @NullAllowed private final Collection variantKey;
 
     /**
      * Initialized from ProjectReloadInternal, when scheduled.
      */
-    private RequestProcessor reloadProcessor;
-    private Executor reloadExecutor;
+    @NullAllowed private RequestProcessor reloadProcessor;
+    @NullAllowed private Executor reloadExecutor;
 
     /**
      * CancellationException from the cancelled (external) future which will be
      * thrown from ProjectOperationException.
      */
-    private volatile Throwable cancelled;
+    @NullAllowed private volatile Throwable cancelled;
     /**
      * The currently executing load, for possible cancellation of the process.
      */
-    private volatile CompletableFuture<ProjectReloadImplementation.ProjectStateData<?>> currentStage;
+    @NullAllowed private volatile CompletableFuture<ProjectReloadImplementation.ProjectStateData<?>> currentStage;
 
-    private volatile LoadContextImpl currentStageContext;
+    @NullAllowed private volatile LoadContextImpl currentStageContext;
 
     // @GuardedBy(this)
     private ProjectReloadInternal.StateParts parts;
@@ -205,28 +207,28 @@ public final class Reloader {
      */
     public class LoadContextImpl {
         final ProjectReloadImplementation impl;
-        final ProjectReloadImplementation.ProjectStateData origData;
+        @NullAllowed final ProjectReloadImplementation.ProjectStateData origData;
         
         // @GuardedBy(this)
         /**
          * The current clientContext. Cleared after load, together with client context's reference to this Impl.
          */
-        ProjectReloadImplementation.LoadContext clientContext;
+        @NullAllowed ProjectReloadImplementation.LoadContext clientContext;
         
         // @GuardedBy(this)
-        private Cancellable cancellable;
+        @NullAllowed private Cancellable cancellable;
         // @GuardedBy(this)
-        private volatile CancellationException cancel;
+        @NullAllowed private volatile CancellationException cancel;
         /**
          * Last loaded data. Either origData, or the data loaded in this
          * operation before some implementation requested reload
          */
-        ProjectReloadImplementation.ProjectStateData loadedData;
+        @NullAllowed ProjectReloadImplementation.ProjectStateData loadedData;
         
         /**
          * Implementation-specific load context
          */
-        Object contextData;
+        @NullAllowed Object contextData;
         /**
          * True, if the implementation loaded / completed at least once
          */
@@ -242,7 +244,7 @@ public final class Reloader {
         /**
          * Error reported from the implementation
          */
-        volatile Throwable reloadError;
+        @NullAllowed volatile Throwable reloadError;
         
         /**
          * True, if the load failure should be interpreted as ERROR, rather than BROKEN project.
@@ -252,11 +254,11 @@ public final class Reloader {
         /**
          * Partial state requested by the implementation, lazy initialized
          */
-        ProjectReload.ProjectState partialState;
+        @NullAllowed ProjectReload.ProjectState partialState;
         /**
          * Inconsistencies reported by the implementation.
          */
-        Set<Class> inconsistencies;
+        @NullAllowed Set<Class> inconsistencies;
 
         public LoadContextImpl(ProjectReloadImplementation impl, ProjectReload.ProjectState previousState) {
             this.impl = impl;
@@ -284,10 +286,12 @@ public final class Reloader {
             LOG.log(Level.FINER, "{0}: Load context reset for {1}", new Object[] { this, impl});
         }
 
+        @CheckForNull
         public CancellationException getCancelled() {
             return cancel;
         }
         
+        @CheckForNull
         public <T> T getLoadContext() {
             return (T)contextData;
         }
@@ -329,10 +333,12 @@ public final class Reloader {
             return originalState;
         }
 
+        @CheckForNull
         public ProjectReloadImplementation.ProjectStateData getProjectData() {
             return loadedData;
         }
 
+        @CheckForNull
         public ProjectReloadImplementation.ProjectStateData getOriginalData() {
             return origData;
         }
@@ -398,7 +404,7 @@ public final class Reloader {
         }
     }
     
-    public static boolean markInconsistencies(ProjectStateData d, Collection<Class> inc, StateParts parts, Object logMe) {
+    public static boolean markInconsistencies(@NullAllowed ProjectStateData d, @NullAllowed Collection<Class> inc, StateParts parts, Object logMe) {
         boolean requested = false;
         if (d != null) {
             Set<Class> inc2 = ReloadSpiAccessor.get().getInconsistencies(d);
@@ -440,6 +446,7 @@ public final class Reloader {
      * @param variant
      * @return 
      */
+    @CheckForNull
     private CompletableFuture<ProjectState> maybeMakeRetry(Collection variant) {
         // special case: if some of the phases reported ERROR = code error, bail out and do not even try to retry
         if (loadData.stream().anyMatch(ctx -> ctx.reportLoadError)) {
@@ -685,12 +692,12 @@ public final class Reloader {
         }
     }
 
-    private CompletableFuture<ProjectReload.ProjectState> loadStepDone(ProjectStateData<?> state, LoadContextImpl fd, Throwable t) {
+    private CompletableFuture<ProjectReload.ProjectState> loadStepDone(@NullAllowed ProjectStateData<?> state, LoadContextImpl fd, @NullAllowed Throwable t) {
         loadStepDone1(state, fd, t);
         return processOne();
     }
 
-    private void loadStepDone1(ProjectStateData<?> state, LoadContextImpl fd, Throwable t) {
+    private void loadStepDone1(@NullAllowed ProjectStateData<?> state, LoadContextImpl fd, @NullAllowed Throwable t) {
         // record the returned data for subsequent rounds:
         if (t != null) {
             fd.reloadError = t;
@@ -756,7 +763,7 @@ public final class Reloader {
     
     private static final ProjectStateData CANCEL = ProjectStateData.builder(ProjectReload.Quality.NONE).build();
     
-    private ProjectStateData processGeneralError(LoadContextImpl fd, Throwable t) {
+    private ProjectStateData processGeneralError(LoadContextImpl fd, @NullAllowed Throwable t) {
         // synthesize a new ProjectStateData
         ProjectReloadImplementation.ProjectStateBuilder b = ProjectReloadImplementation.ProjectStateData.builder(fd.loadedData == null ? ProjectReload.Quality.NONE : ProjectReload.Quality.BROKEN);
         // ForwardDataChanges refires changes on the last impl-created state data on this fake instance.

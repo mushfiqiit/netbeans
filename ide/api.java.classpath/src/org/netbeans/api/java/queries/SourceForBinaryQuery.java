@@ -25,6 +25,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.classpath.SimplePathResourceImplementation;
 import org.netbeans.modules.java.queries.SFBQImpl2Result;
 import org.netbeans.spi.java.queries.SourceForBinaryQueryImplementation;
@@ -160,7 +161,7 @@ public class SourceForBinaryQuery {
         
         SourceForBinaryQueryImplementation2.Result delegate;
         //@GuardedBy(this)
-        private ChangeListener spiListener;
+        @NullAllowed private ChangeListener spiListener;
         private final ChangeSupport changeSupport;
         
         private Result2 (final  SourceForBinaryQueryImplementation2.Result result) {

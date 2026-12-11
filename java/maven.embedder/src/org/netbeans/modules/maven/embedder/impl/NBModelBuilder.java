@@ -33,6 +33,8 @@ import org.apache.maven.model.building.DefaultModelBuilder;
 import org.apache.maven.model.building.ModelBuildingException;
 import org.apache.maven.model.building.ModelBuildingRequest;
 import org.apache.maven.model.building.ModelBuildingResult;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.embedder.EmbedderFactory;
 import org.netbeans.modules.maven.embedder.MavenEmbedder;
 import org.netbeans.modules.maven.embedder.MavenEmbedder.ModelDescription;
@@ -116,6 +118,7 @@ public class NBModelBuilder extends DefaultModelBuilder {
         }
     }
 
+    @CheckForNull
     public static Set<String> getAllProfiles(Model mdl) {
         InputLocation location = mdl.getLocation(NETBEANS_PROFILES);
         HashSet<String> toRet = new HashSet<>();
@@ -134,6 +137,7 @@ public class NBModelBuilder extends DefaultModelBuilder {
      * @param effective model created by Project Maven Embedder.
      * @return 
      */
+    @CheckForNull
     public static List<ModelDescription> getModelDescriptors(Model effective) {
         InputLocation loc = effective.getLocation(NETBEANS_MODELDESCS);
         if (loc != null && loc.getSource() instanceof ModelInputSource) {
@@ -149,12 +153,12 @@ public class NBModelBuilder extends DefaultModelBuilder {
         final String artifactId;
         final String groupId;
         final String version;
-        File location;
+        @NullAllowed File location;
         final String name;
         final List<String> profileNames;
         final List<String> modules;
 
-        ModelDescImpl(String id, File location, String name, List<String> profileNames, List<String> modules) {
+        ModelDescImpl(String id, @NullAllowed File location, String name, List<String> profileNames, List<String> modules) {
             this.id = id;
             String[] arr = id.split(":");
             assert arr != null && arr.length == 3;

@@ -21,6 +21,7 @@ package org.netbeans.modules.java.hints;
 
 import com.sun.source.util.TreePath;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.java.hints.Hint;
 import org.netbeans.spi.java.hints.TriggerPattern;
 import org.netbeans.spi.java.hints.HintContext;
@@ -37,16 +38,19 @@ import org.openide.util.NbBundle;
 @Hint(displayName = "#DN_org.netbeans.modules.java.hints.ObsoleteCollection", description = "#DESC_org.netbeans.modules.java.hints.ObsoleteCollection", category="code_maturity", suppressWarnings="UseOfObsoleteCollectionType", options=Options.QUERY)
 public class ObsoleteCollection {
 
+    @CheckForNull
     @TriggerPattern (value="java.util.Vector")
     public static ErrorDescription vector (HintContext ctx) {
         return hint(ctx, "java.util.ArrayList");
     }
 
+    @CheckForNull
     @TriggerPattern (value="java.util.Hashtable")
     public static ErrorDescription hashTable (HintContext ctx) {
         return hint(ctx, "java.util.HashMap");
     }
 
+    @CheckForNull
     private static ErrorDescription hint(HintContext ctx, String toCheck) {
         if (ctx.getInfo().getElements().getTypeElement(toCheck) == null) {
             //If the non-obsolete collection is not available (e.g. on a J2ME platform), do not show the warning:

@@ -21,6 +21,8 @@ package org.netbeans.modules.java.lsp.server.protocol;
 import org.eclipse.lsp4j.jsonrpc.validation.NonNull;
 import org.eclipse.xtext.xbase.lib.Pure;
 import org.eclipse.xtext.xbase.lib.util.ToStringBuilder;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.project.ActionProvider;
 import org.netbeans.spi.project.ProjectConfiguration;
 import org.openide.filesystems.FileObject;
@@ -39,9 +41,10 @@ import org.openide.filesystems.FileObject;
 public final class ProjectActionParams {
     @NonNull
     private String action;
-    private String configuration;
-    private Boolean fallbackDefault;
+    @NullAllowed private String configuration;
+    @NullAllowed private Boolean fallbackDefault;
     
+    @CheckForNull
     @Pure
     public String getConfiguration() {
         return configuration;
@@ -71,6 +74,7 @@ public final class ProjectActionParams {
         return b.toString();
     }
 
+    @CheckForNull
     @Pure
     public Boolean getFallbackDefault() {
         return fallbackDefault;

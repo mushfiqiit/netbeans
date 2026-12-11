@@ -36,6 +36,7 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.Caret;
 import javax.swing.text.Document;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.caret.MoveCaretsOrigin;
 import org.netbeans.api.editor.document.LineDocument;
 import org.netbeans.api.editor.document.LineDocumentUtils;
@@ -75,7 +76,7 @@ import org.openide.windows.TopComponent;
 public class ConsoleEditor extends CloneableEditor {
 
     private ShellSession session;
-    private CL cl;
+    @NullAllowed private CL cl;
     private Lookup lookup;
 
     public ConsoleEditor() {
@@ -485,7 +486,7 @@ public class ConsoleEditor extends CloneableEditor {
     
     private class CL implements ConsoleListener, Runnable, PropertyChangeListener, ShellListener {
         private boolean caret;
-        private ShellSession saveSession;
+        @NullAllowed private ShellSession saveSession;
         
         private CL() {
             this.saveSession = session;
@@ -556,8 +557,8 @@ public class ConsoleEditor extends CloneableEditor {
         }
     }
     
-    private ExecutingGlassPanel  executeWaitPanel;
-    private JLabel  initializingPanel;
+    @NullAllowed private ExecutingGlassPanel  executeWaitPanel;
+    @NullAllowed private JLabel  initializingPanel;
     
     private ExecutingGlassPanel prepareWaitPanel() {
         if (executeWaitPanel == null) {
@@ -589,9 +590,9 @@ public class ConsoleEditor extends CloneableEditor {
                 */
     }
     
-    private JComponent progressIndicator;
+    @NullAllowed private JComponent progressIndicator;
     
-    private JLayeredPane lastLayeredPane;
+    @NullAllowed private JLayeredPane lastLayeredPane;
     
     private void removeProgressIndicator() {
         if (lastLayeredPane == null || progressIndicator == null) {
@@ -605,7 +606,7 @@ public class ConsoleEditor extends CloneableEditor {
         
     }
     
-    private void showProgressIndicator(JComponent indicator, int position, String label) {
+    private void showProgressIndicator(JComponent indicator, int position, @NullAllowed String label) {
         removeProgressIndicator();
         try {
             if (pane == null) {
@@ -638,7 +639,7 @@ public class ConsoleEditor extends CloneableEditor {
             "MSG_Evaluating=Evaluating, please wait...",
             "MSG_Initializing=Loading and initializing Java Shell. Please wait..."
     })
-    private void showHourglass(int offset, String label) {
+    private void showHourglass(int offset, @NullAllowed String label) {
         ExecutingGlassPanel panel = prepareWaitPanel();
         panel.setMessage(label);
         showProgressIndicator(panel, offset + 1, label); // the character AFTER the termianting newline; should be on the next line.

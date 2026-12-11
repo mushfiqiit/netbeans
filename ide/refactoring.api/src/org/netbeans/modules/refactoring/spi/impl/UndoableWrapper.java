@@ -28,6 +28,7 @@ import javax.swing.undo.CannotRedoException;
 import javax.swing.undo.CannotUndoException;
 import javax.swing.undo.CompoundEdit;
 import javax.swing.undo.UndoableEdit;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.editor.BaseDocument;
@@ -48,7 +49,7 @@ public class UndoableWrapper implements UndoableEditWrapper {
 
     private AtomicBoolean active = new AtomicBoolean();
     private final Map<BaseDocument, UndoableEditDelegate> docToFirst = new ConcurrentHashMap<>();
-    private RefactoringSession session;
+    @NullAllowed private RefactoringSession session;
 
     public UndoableWrapper() {
     }
@@ -86,7 +87,7 @@ public class UndoableWrapper implements UndoableEditWrapper {
         docToFirst.clear();
     }
 
-    public void setActive(boolean b, RefactoringSession session) {
+    public void setActive(boolean b, @NullAllowed RefactoringSession session) {
         this.session = session;
         active.set(b);
         
@@ -98,9 +99,9 @@ public class UndoableWrapper implements UndoableEditWrapper {
         private CloneableEditorSupport ces;
         private UndoableEdit delegate;
         private CompoundEdit inner;
-        private RefactoringSession session;
+        @NullAllowed private RefactoringSession session;
 
-        private UndoableEditDelegate(UndoableEdit ed, DataObject dob, RefactoringSession session) {
+        private UndoableEditDelegate(UndoableEdit ed, DataObject dob, @NullAllowed RefactoringSession session) {
             undoManager = UndoManager.getDefault();
             ces = dob.getLookup().lookup(CloneableEditorSupport.class);
             //this.delegate = ed;

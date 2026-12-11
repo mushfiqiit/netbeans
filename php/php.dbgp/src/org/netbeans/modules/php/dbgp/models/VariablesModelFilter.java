@@ -25,6 +25,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicReference;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.modules.php.dbgp.models.nodes.AbstractModelNode;
@@ -117,6 +118,7 @@ public class VariablesModelFilter extends ViewModelSupport
     public void clearModel() {
     }
 
+    @CheckForNull
     public static FilterType[] getFilters() {
         return myShowFilters.get();
     }

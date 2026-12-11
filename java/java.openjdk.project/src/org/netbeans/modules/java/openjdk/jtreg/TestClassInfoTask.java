@@ -39,6 +39,8 @@ import javax.lang.model.util.Elements;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CancellableTask;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.CompilationInfo;
@@ -57,10 +59,10 @@ import org.openide.util.lookup.ServiceProvider;
 public final class TestClassInfoTask implements CancellableTask<CompilationController> {
 
     private final int caretPosition;
-    private String packageName;
-    private String className;
-    private String methodName;
-    private FileObject fo;
+    @NullAllowed private String packageName;
+    @NullAllowed private String className;
+    @NullAllowed private String methodName;
+    @NullAllowed private FileObject fo;
 
     /**
      * <b>DO NOT USE!</b> Package private due to use in tests
@@ -96,18 +98,22 @@ public final class TestClassInfoTask implements CancellableTask<CompilationContr
         }
     }
 
+    @CheckForNull
     String getClassName() {
         return className;
     }
 
+    @CheckForNull
     String getMethodName() {
         return methodName;
     }
 
+    @CheckForNull
     String getPackageName() {
         return packageName;
     }
 
+    @CheckForNull
     FileObject getFileObject() {
         return fo;
     }

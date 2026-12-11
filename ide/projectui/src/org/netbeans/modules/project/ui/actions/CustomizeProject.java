@@ -25,6 +25,7 @@ import java.util.Set;
 import javax.swing.Action;
 import javax.swing.JMenuItem;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.project.ui.ExitDialog;
@@ -52,7 +53,7 @@ public class CustomizeProject extends ProjectAction implements Presenter.Popup {
         this( null );
     }
     
-    public CustomizeProject( Lookup context ) {
+    public CustomizeProject( @NullAllowed Lookup context ) {
         super( (String)null, namePattern, namePatternPopup, null, context );
         refresh(getLookup(), true);
     }

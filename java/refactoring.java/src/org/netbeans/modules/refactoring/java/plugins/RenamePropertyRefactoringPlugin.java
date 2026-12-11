@@ -28,6 +28,8 @@ import javax.lang.model.element.Name;
 import javax.lang.model.element.VariableElement;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.util.ElementFilter;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CodeStyle;
 import org.netbeans.api.java.source.CodeStyleUtils;
 import org.netbeans.api.java.source.CompilationController;
@@ -56,9 +58,9 @@ public class RenamePropertyRefactoringPlugin extends JavaRefactoringPlugin {
     private CodeStyle codeStyle;
     private boolean isStatic;
     private boolean isBoolean;
-    private RenameRefactoring getterDelegate;
-    private RenameRefactoring setterDelegate;
-    private RenameRefactoring parameterDelegate;
+    @NullAllowed private RenameRefactoring getterDelegate;
+    @NullAllowed private RenameRefactoring setterDelegate;
+    @NullAllowed private RenameRefactoring parameterDelegate;
 
     /** Creates a new instance of RenamePropertyRefactoringPlugin */
     public RenamePropertyRefactoringPlugin(RenameRefactoring rename) {
@@ -71,6 +73,7 @@ public class RenamePropertyRefactoringPlugin extends JavaRefactoringPlugin {
         return JavaSource.forFileObject(property.getFileObject());
     }
 
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         if (!isRenameProperty()) {
@@ -101,6 +104,7 @@ public class RenamePropertyRefactoringPlugin extends JavaRefactoringPlugin {
         return p = JavaPluginUtils.chainProblems(p, super.checkParameters());
     }
 
+    @CheckForNull
     @Override
     protected Problem fastCheckParameters(CompilationController info) throws IOException {
         if (!isRenameProperty()) {
@@ -171,6 +175,7 @@ public class RenamePropertyRefactoringPlugin extends JavaRefactoringPlugin {
         return p = JavaPluginUtils.chainProblems(p, super.fastCheckParameters(info));
     }
 
+    @CheckForNull
     @Override
     protected Problem preCheck(CompilationController javac) throws IOException {
         if (!isRenameProperty()) {
@@ -199,6 +204,7 @@ public class RenamePropertyRefactoringPlugin extends JavaRefactoringPlugin {
         return p = JavaPluginUtils.chainProblems(p, super.preCheck(javac));
     }
 
+    @CheckForNull
     @Override
     public Problem prepare(RefactoringElementsBag reb) {
         if (!isRenameProperty()) {

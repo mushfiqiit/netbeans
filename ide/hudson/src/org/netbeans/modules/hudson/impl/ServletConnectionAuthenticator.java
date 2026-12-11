@@ -26,6 +26,7 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.hudson.api.ConnectionBuilder;
 import org.netbeans.modules.hudson.spi.PasswordAuthorizer;
 import org.netbeans.modules.hudson.spi.ConnectionAuthenticator;
@@ -46,6 +47,7 @@ public class ServletConnectionAuthenticator implements ConnectionAuthenticator {
 
     public @Override void prepareRequest(URLConnection conn, URL home) {}
 
+    @CheckForNull
     public @Override URLConnection forbidden(URLConnection conn, URL home) {
         for (PasswordAuthorizer aa : Lookup.getDefault().lookupAll(PasswordAuthorizer.class)) {
             String[] auth = aa.authorize(home);

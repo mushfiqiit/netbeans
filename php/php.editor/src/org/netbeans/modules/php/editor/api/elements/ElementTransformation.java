@@ -22,6 +22,7 @@ package org.netbeans.modules.php.editor.api.elements;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.editor.elements.VariableElementImpl;
 
 /**
@@ -29,6 +30,7 @@ import org.netbeans.modules.php.editor.elements.VariableElementImpl;
  * @author rmatous
  */
 public abstract class ElementTransformation<S extends PhpElement> {
+    @CheckForNull
     public abstract S transform(PhpElement element);
 
     public final <T extends PhpElement> Set<S> transform(Set<T> original) {
@@ -44,6 +46,7 @@ public abstract class ElementTransformation<S extends PhpElement> {
 
     public static ElementTransformation<TypeElement> toMemberTypes() {
         return new ElementTransformation<TypeElement>() {
+            @CheckForNull
             @Override
             public TypeElement transform(PhpElement element) {
                 if (element instanceof TypeMemberElement) {
@@ -61,6 +64,7 @@ public abstract class ElementTransformation<S extends PhpElement> {
      */
     public static ElementTransformation<VariableElement> fieldsToVariables() {
         return new ElementTransformation<VariableElement>() {
+            @CheckForNull
             @Override
             public VariableElement transform(PhpElement element) {
                 if (element instanceof FieldElement) {

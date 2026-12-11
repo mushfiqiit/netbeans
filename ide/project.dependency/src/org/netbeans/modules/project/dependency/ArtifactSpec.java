@@ -28,6 +28,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
@@ -118,21 +119,21 @@ public final class ArtifactSpec<T> {
     };
     
     private final VersionKind kind;
-    private final String type;
+    @NullAllowed private final String type;
     private final String groupId;
     private final String artifactId;
-    private final String versionSpec;
-    private final String classifier;
+    @NullAllowed private final String versionSpec;
+    @NullAllowed private final String classifier;
     private final boolean optional;
-    private final URI location;
+    @NullAllowed private final URI location;
     
     // note: tags is NOT a part of hascode / equals, as externally only the classifier
     // is visible, e.g. to the build system.
     private final Set<String> tags;
-    private FileObject localFile;
+    @NullAllowed private FileObject localFile;
     final T data;
 
-    ArtifactSpec(VersionKind kind, String groupId, String artifactId, String versionSpec, String type, String classifier, boolean optional, URI location, FileObject localFile, Set<String> tags, T impl) {
+    ArtifactSpec(VersionKind kind, @NullAllowed String groupId, @NullAllowed String artifactId, @NullAllowed String versionSpec, @NullAllowed String type, @NullAllowed String classifier, boolean optional, @NullAllowed URI location, @NullAllowed FileObject localFile, @NullAllowed Set<String> tags, T impl) {
         this.kind = kind;
         this.groupId = groupId;
         this.artifactId = artifactId;
@@ -158,6 +159,7 @@ public final class ArtifactSpec<T> {
      * 
      * @return local file, if it exists.
      */
+    @CheckForNull
     public FileObject getLocalFile() {
         // It's not locked well, but localFile will eventually become non-null, even though
         // more lookups could be needed under contention.
@@ -197,6 +199,7 @@ public final class ArtifactSpec<T> {
         return tags.contains(tag);
     }
 
+    @CheckForNull
     public URI getLocation() {
         return location;
     }
@@ -205,6 +208,7 @@ public final class ArtifactSpec<T> {
         return kind;
     }
 
+    @CheckForNull
     public String getType() {
         return type;
     }
@@ -217,10 +221,12 @@ public final class ArtifactSpec<T> {
         return artifactId;
     }
 
+    @CheckForNull
     public String getVersionSpec() {
         return versionSpec;
     }
 
+    @CheckForNull
     public String getClassifier() {
         return classifier;
     }
@@ -364,24 +370,24 @@ public final class ArtifactSpec<T> {
         return new Builder(group, artifact, null, null);
     }
     
-    public static final <T> Builder<T> builder(String group, String artifact, String version, T projectData) {
+    public static final <T> Builder<T> builder(@NullAllowed String group, @NullAllowed String artifact, @NullAllowed String version, T projectData) {
         return new Builder(group, artifact, version, projectData);
     }
 
     public final static class Builder<T> {
         private final T data;
-        private final String groupId;
-        private final String artifactId;
-        private String versionSpec;
+        @NullAllowed private final String groupId;
+        @NullAllowed private final String artifactId;
+        @NullAllowed private String versionSpec;
         private VersionKind kind = VersionKind.REGULAR;
-        private String type;
-        private String classifier;
+        @NullAllowed private String type;
+        @NullAllowed private String classifier;
         private boolean optional;
-        private FileObject localFile;
-        private URI location;
-        private Set<String> tags;
+        @NullAllowed private FileObject localFile;
+        @NullAllowed private URI location;
+        @NullAllowed private Set<String> tags;
         
-        public Builder(String groupId, String artifactId, String versionSpec, T data) {
+        public Builder(@NullAllowed String groupId, @NullAllowed String artifactId, @NullAllowed String versionSpec, T data) {
             this.groupId = groupId;
             this.artifactId = artifactId;
             this.versionSpec = versionSpec;
@@ -403,7 +409,7 @@ public final class ArtifactSpec<T> {
             return this;
         }
 
-        public Builder classifier(String classifier) {
+        public Builder classifier(@NullAllowed String classifier) {
             this.classifier = classifier;
             return this;
         }

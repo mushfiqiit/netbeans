@@ -146,7 +146,7 @@ public final class Indexable {
                 URL rootURL,
                 String indexerName,
                 int indexerVersion,
-                IndexFactoryImpl factory,
+                @NullAllowed IndexFactoryImpl factory,
                 boolean followUpJob,
                 boolean checkForEditorModifications,
                 boolean sourceForBinaryRoot,
@@ -244,6 +244,7 @@ public final class Indexable {
             context.attachIndexingSupport(support);
         }
 
+        @CheckForNull
         @Override
         public IndexingSupport context_getAttachedIndexingSupport(Context context) {
             return context.getAttachedIndexingSupport();
@@ -305,6 +306,7 @@ public final class Indexable {
             context.putProperty(propName, value);
         }
 
+        @CheckForNull
         @Override
         public Object getProperty(
                 @NonNull final Context context,
@@ -319,6 +321,7 @@ public final class Indexable {
             return indexable.delegate.isTypeOf(mimeType);
         }
 
+        @CheckForNull
         @Override
         public FileObject getFileObject(
                 @NonNull final Indexable indexable) {

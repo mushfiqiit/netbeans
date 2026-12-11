@@ -43,6 +43,8 @@ import javax.swing.event.ChangeListener;
 import javax.swing.filechooser.FileFilter;
 import javax.swing.filechooser.FileSystemView;
 import javax.swing.filechooser.FileView;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.platform.PlatformSettings;
 import org.netbeans.spi.java.platform.PlatformInstall;
 import org.openide.WizardDescriptor;
@@ -64,7 +66,7 @@ public class LocationChooser extends JFileChooser implements PropertyChangeListe
 
     private static final Dimension PREFERRED_SIZE = new Dimension (600,340);
     
-    private WizardDescriptor.InstantiatingIterator<WizardDescriptor> iterator;
+    @NullAllowed private WizardDescriptor.InstantiatingIterator<WizardDescriptor> iterator;
     private LocationChooser.Panel firer;
     private PlatformFileView platformFileView;
 //    private PlatformAccessory accessory;  Turned off to make the dialog nicer - issue #72608
@@ -156,14 +158,16 @@ public class LocationChooser extends JFileChooser implements PropertyChangeListe
         }
     }
 
+    @CheckForNull
     private WizardDescriptor.InstantiatingIterator<WizardDescriptor> getInstaller () {
         return this.iterator;
     }
     
-    private void setPlatformInstall (PlatformInstall platformInstall) {
+    private void setPlatformInstall (@NullAllowed PlatformInstall platformInstall) {
         this.platformFileView.setPlatformInstall(platformInstall);
     }
     
+    @CheckForNull
     private PlatformInstall getPlatformInstall () {
         return this.platformFileView.getPlatformInstall ();
     }
@@ -239,7 +243,7 @@ public class LocationChooser extends JFileChooser implements PropertyChangeListe
      */
     public static class Panel implements WizardDescriptor.Panel<WizardDescriptor> {
             
-        LocationChooser             component;
+        @NullAllowed LocationChooser             component;
         private final ChangeSupport cs = new ChangeSupport(this);
 
         public LocationChooser getComponent() {
@@ -276,14 +280,16 @@ public class LocationChooser extends JFileChooser implements PropertyChangeListe
         /**
          * Returns the currently selected installer.
          */
+        @CheckForNull
         WizardDescriptor.InstantiatingIterator<WizardDescriptor> getInstallerIterator() {
             return getComponent().getInstaller();
         }
         
-        void setPlatformInstall (PlatformInstall platformInstall) {
+        void setPlatformInstall (@NullAllowed PlatformInstall platformInstall) {
             getComponent().setPlatformInstall(platformInstall);
         }
         
+        @CheckForNull
         PlatformInstall getPlatformInstall () {
             return getComponent().getPlatformInstall();
         }
@@ -335,14 +341,15 @@ public class LocationChooser extends JFileChooser implements PropertyChangeListe
         private static final Icon EMPTY = ImageUtilities.loadImageIcon("org/netbeans/modules/java/platform/resources/empty.gif", false); // NOI18N
         
         private FileSystemView fsv;
-        private Icon lastOriginal;
-        private Icon lastMerged;
-        private PlatformInstall platformInstall;
+        @NullAllowed private Icon lastOriginal;
+        @NullAllowed private Icon lastMerged;
+        @NullAllowed private PlatformInstall platformInstall;
         
         public PlatformFileView( FileSystemView fsv) {
             this.fsv = fsv;            
         }
                 
+        @CheckForNull
         public @Override Icon getIcon(File _f) {
             File f = FileUtil.normalizeFile(_f);
             Icon original = fsv.getSystemIcon(f);
@@ -363,10 +370,11 @@ public class LocationChooser extends JFileChooser implements PropertyChangeListe
             }
         }
         
-        public void setPlatformInstall (PlatformInstall platformInstall) {
+        public void setPlatformInstall (@NullAllowed PlatformInstall platformInstall) {
             this.platformInstall = platformInstall;
         }
         
+        @CheckForNull
         public PlatformInstall getPlatformInstall () {
             return this.platformInstall;
         }
@@ -396,6 +404,7 @@ public class LocationChooser extends JFileChooser implements PropertyChangeListe
             return false;
         }
 
+        @CheckForNull
         private static FileObject convertToValidDir(File f) {
             FileObject fo;
             File testFile = new File( f.getPath() );

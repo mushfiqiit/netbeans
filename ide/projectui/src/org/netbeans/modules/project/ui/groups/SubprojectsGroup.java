@@ -26,6 +26,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.prefs.Preferences;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
@@ -77,7 +79,7 @@ public class SubprojectsGroup extends Group {
     }
 
     @Override
-    protected void findProjects(Set<Project> projects, ProgressHandle h, int start, int end) {
+    protected void findProjects(Set<Project> projects, @NullAllowed ProgressHandle h, int start, int end) {
         assert !SwingUtilities.isEventDispatchThread();
         Project p = projectForPath(prefs().get(KEY_PATH, null));
         if (p != null) {
@@ -85,7 +87,7 @@ public class SubprojectsGroup extends Group {
         }
     }
 
-    private static void visitSubprojects(Project p, Set<Project> projects, boolean main, ProgressHandle h, int[] startEnd) {
+    private static void visitSubprojects(Project p, Set<Project> projects, boolean main, @NullAllowed ProgressHandle h, int[] startEnd) {
         if ((main || !ProjectConvertors.isConvertorProject(p)) && projects.add(p)) {
             if (h != null) {
                 h.progress(progressMessage(p), Math.min(++startEnd[0], startEnd[1]));
@@ -109,6 +111,7 @@ public class SubprojectsGroup extends Group {
         }
     }
 
+    @CheckForNull
     public FileObject getMasterProjectDirectory() {
         String p = prefs().get(KEY_PATH, null);
         if (p != null && p.length() > 0) {

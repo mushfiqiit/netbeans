@@ -22,6 +22,8 @@ package org.netbeans.modules.git.ui.history;
 import java.awt.EventQueue;
 import java.io.File;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.git.GitBranch;
 import org.netbeans.modules.git.ui.actions.MultipleRepositoryAction;
 import org.netbeans.modules.git.ui.repository.RepositoryInfo;
@@ -52,6 +54,7 @@ public class SearchHistoryAction extends MultipleRepositoryAction {
         return ICON_RESOURCE;
     }
     
+    @CheckForNull
     @Override
     protected Task performAction (final File repository, final File[] roots, final VCSContext context) {
         openSearch(repository, roots, Utils.getContextDisplayName(context));
@@ -62,11 +65,11 @@ public class SearchHistoryAction extends MultipleRepositoryAction {
         openSearch(repository, roots, getActiveBranchName(repository), contextName);
     }
     
-    public static void openSearch (final File repository, final File[] roots, final String branchName, final String contextName) {
+    public static void openSearch (final File repository, final File[] roots, @NullAllowed final String branchName, final String contextName) {
         openSearch(repository, roots, branchName, contextName, roots != null && (roots.length == 1 || roots.length > 1 && Utils.shareCommonDataObject(roots)));
     }
     
-    public static void openSearch (final File repository, final File[] roots, final String branchName, final String contextName, final boolean invokeSearch) {
+    public static void openSearch (final File repository, final File[] roots, @NullAllowed final String branchName, final String contextName, final boolean invokeSearch) {
         final String title = NbBundle.getMessage(SearchHistoryTopComponent.class, "LBL_SearchHistoryTopComponent.title", contextName);
         final RepositoryInfo info = RepositoryInfo.getInstance(repository);
         EventQueue.invokeLater(() -> {
@@ -81,7 +84,7 @@ public class SearchHistoryAction extends MultipleRepositoryAction {
         });
     }
     
-    public static void openSearch (final File repository, final File root, final String contextName, final String commitIdFrom, final String commitIdTo) {
+    public static void openSearch (final File repository, final File root, final String contextName, @NullAllowed final String commitIdFrom, final String commitIdTo) {
         final String title = NbBundle.getMessage(SearchHistoryTopComponent.class, "LBL_SearchHistoryTopComponent.title", contextName);
         final RepositoryInfo info = RepositoryInfo.getInstance(repository);
         Mutex.EVENT.readAccess(() -> {
@@ -114,6 +117,7 @@ public class SearchHistoryAction extends MultipleRepositoryAction {
         });
     }
 
+    @CheckForNull
     private static String getActiveBranchName (File repository) {
         GitBranch activeBranch = RepositoryInfo.getInstance(repository).getActiveBranch();
         String branchName = null;

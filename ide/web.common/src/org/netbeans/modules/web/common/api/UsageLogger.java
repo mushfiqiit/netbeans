@@ -39,8 +39,8 @@ import org.openide.util.Parameters;
 public final class UsageLogger {
 
     private final Logger logger;
-    private final Class<?> srcClass;
-    private final String message;
+    @NullAllowed private final Class<?> srcClass;
+    @NullAllowed private final String message;
     // != null if one-time logger; == null if log all messages
     @NullAllowed
     private final AtomicBoolean firstMessageOnly;
@@ -164,8 +164,8 @@ public final class UsageLogger {
 
         final String loggerName;
 
-        Class<?> srcClass;
-        String message;
+        @NullAllowed Class<?> srcClass;
+        @NullAllowed String message;
         boolean firstMessageOnly = true;
 
 

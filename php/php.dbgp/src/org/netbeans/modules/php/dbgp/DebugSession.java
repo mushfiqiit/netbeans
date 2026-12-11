@@ -35,6 +35,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.Session;
@@ -72,7 +74,7 @@ public class DebugSession extends SingleThread {
     private Socket sessionSocket;
     private final AtomicBoolean detachRequest;
     private final AtomicBoolean stopRequest;
-    private Thread sessionThread;
+    @NullAllowed private Thread sessionThread;
     private final List<DbgpCommand> commands;
     private AtomicReference<SessionId> sessionId;
     private AtomicReference<DebuggerEngine> engine;
@@ -219,6 +221,7 @@ public class DebugSession extends SingleThread {
         }
     }
 
+    @CheckForNull
     public DbgpResponse sendSynchronCommand(DbgpCommand command) {
         DbgpResponse retval = null;
         if (canSendSynchronCommand()) {
@@ -243,7 +246,8 @@ public class DebugSession extends SingleThread {
         receiveData(null);
     }
 
-    private DbgpMessage receiveData(DbgpCommand command) throws IOException {
+    @CheckForNull
+    private DbgpMessage receiveData(@NullAllowed DbgpCommand command) throws IOException {
         if (command != null && command.getCommand().equals(StopCommand.COMMAND)) {
             detachRequest.set(true);
         }
@@ -270,7 +274,7 @@ public class DebugSession extends SingleThread {
         "# {1} - Error message",
         "XdebugError=Response from XDebug contains errors:\n\n Code: {0}\n Message: {1}"
     })
-    private void handleMessage(DbgpCommand command, DbgpMessage message)
+    private void handleMessage(@NullAllowed DbgpCommand command, @NullAllowed DbgpMessage message)
             throws IOException {
         if (message == null) {
             return;
@@ -347,7 +351,7 @@ public class DebugSession extends SingleThread {
         return true;
     }
 
-    public void processStatus(Status status, Reason reason, DbgpCommand command) {
+    public void processStatus(Status status, Reason reason, @NullAllowed DbgpCommand command) {
         setStatus(status);
         if (status.isBreak() && reason.isOK()) {
             processBreakStatus();
@@ -423,6 +427,7 @@ public class DebugSession extends SingleThread {
         return myBridge;
     }
 
+    @CheckForNull
     public String getFileName() {
         return myFileName.get();
     }
@@ -442,7 +447,7 @@ public class DebugSession extends SingleThread {
         }
     }
 
-    private synchronized void setSessionThread(Thread thread) {
+    private synchronized void setSessionThread(@NullAllowed Thread thread) {
         sessionThread = thread;
     }
 
@@ -463,6 +468,7 @@ public class DebugSession extends SingleThread {
         }
     }
 
+    @CheckForNull
     private synchronized Thread getSessionThread() {
         return sessionThread;
     }
@@ -503,6 +509,7 @@ public class DebugSession extends SingleThread {
     /**
      * @return the status
      */
+    @CheckForNull
     public Status getStatus() {
         return status.get();
     }
@@ -540,6 +547,7 @@ public class DebugSession extends SingleThread {
      */
     public class IDESessionBridge extends AbstractIDEBridge {
 
+        @CheckForNull
         @Override
         protected DebuggerEngine getEngine() {
             return engine.get();

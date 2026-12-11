@@ -33,6 +33,7 @@ import javax.swing.AbstractAction;
 import javax.swing.Action;
 import javax.swing.JMenu;
 import javax.swing.JMenuItem;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectInformation;
@@ -107,6 +108,7 @@ public class PhpLogicalViewProvider implements LogicalViewProvider {
         return PhpLogicalViewRootNode.createForProject(project);
     }
 
+    @CheckForNull
     @Override
     public Node findPath(Node root, Object target) {
         Project p = root.getLookup().lookup(Project.class);
@@ -169,6 +171,7 @@ public class PhpLogicalViewProvider implements LogicalViewProvider {
         return null;
     }
 
+    @CheckForNull
     private Node findNode(Node start, String[] path) {
         Node found = null;
         try {
@@ -273,6 +276,7 @@ public class PhpLogicalViewProvider implements LogicalViewProvider {
 
             });
             instanceContent.add(project, new InstanceContent.Convertor<PhpProject, DataObject>() {
+                @CheckForNull
                 @Override
                 public DataObject convert(PhpProject obj) {
                     try {

@@ -42,6 +42,8 @@ import javax.swing.UIManager;
 import javax.swing.border.Border;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.editor.bookmarks.BookmarkInfo;
 import org.netbeans.modules.editor.bookmarks.BookmarkManager;
 import org.netbeans.modules.editor.bookmarks.BookmarksPersistence;
@@ -65,15 +67,15 @@ public class BookmarkKeyChooser implements KeyListener, ActionListener {
     private BookmarkKeyChooser() {
     }
 
-    private BookmarkInfo result;
+    @NullAllowed private BookmarkInfo result;
     
-    private Runnable runOnClose;
+    @NullAllowed private Runnable runOnClose;
     
     private Map<Character,BookmarkInfo> key2bookmark;
     
-    private Dialog dialog;
+    @NullAllowed private Dialog dialog;
     
-    private JButton closeButton;
+    @NullAllowed private JButton closeButton;
     
     public void show(Component parent, Runnable runOnClose) {
         this.runOnClose = runOnClose;
@@ -133,6 +135,7 @@ public class BookmarkKeyChooser implements KeyListener, ActionListener {
         dialog.setVisible(true);
     }
     
+    @CheckForNull
     public BookmarkInfo getandClearResult() {
         BookmarkInfo ret = result;
         result = null;

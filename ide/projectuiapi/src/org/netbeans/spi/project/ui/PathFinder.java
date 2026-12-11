@@ -18,6 +18,7 @@
  */
 package org.netbeans.spi.project.ui;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.nodes.Node;
 
 /**
@@ -60,5 +61,6 @@ public interface PathFinder {
     * @param target a target cookie, such as a {@link org.openide.loaders.DataObject}
     * @return a subnode with that cookie, or null
     */
+    @CheckForNull
     Node findPath(Node root, Object target);
 }

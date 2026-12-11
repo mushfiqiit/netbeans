@@ -32,6 +32,7 @@ import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.Set;
 import java.util.TreeSet;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * Lazy implementation of ArrayList
@@ -131,6 +132,7 @@ class LazyArrayList<T> extends ArrayList<T> {
         super.clear();
     }
 
+    @CheckForNull
     @Override
     public T get(int index) {
         LazyEntry<T> le = lazyEntries.remove(index);
@@ -163,6 +165,7 @@ class LazyArrayList<T> extends ArrayList<T> {
         super.add(index, element);
     }
 
+    @CheckForNull
     @Override
     public T remove(int index) {
         LazyEntry<T> le = lazyEntries.remove(index);
@@ -190,6 +193,7 @@ class LazyArrayList<T> extends ArrayList<T> {
             return cursor < size();
         }
 
+        @CheckForNull
         public Object next() {
             if (cursor >= size())
                 throw new NoSuchElementException();
@@ -261,6 +265,7 @@ class LazyArrayList<T> extends ArrayList<T> {
     }
 
     protected abstract static class LazyEntry<T> {
+        @CheckForNull
         protected abstract T get();
     }
 

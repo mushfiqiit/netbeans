@@ -31,6 +31,8 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.Position;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.completion.Completion;
 import org.netbeans.modules.csl.core.GsfHtmlFormatter;
 import org.netbeans.modules.csl.api.CompletionProposal;
@@ -62,17 +64,17 @@ public abstract class GsfCompletionItem implements CompletionItem {
     private static CompletionFormatter FORMATTER = new CompletionFormatter();
 
     /** Cache for looking up tip proposal - usually null (shortlived) */
-    static org.netbeans.modules.csl.api.CompletionProposal tipProposal;
+    @NullAllowed static org.netbeans.modules.csl.api.CompletionProposal tipProposal;
 
-    protected ParserResult info;
-    protected CodeCompletionResult completionResult;
+    @NullAllowed protected ParserResult info;
+    @NullAllowed protected CodeCompletionResult completionResult;
 
     protected static int SMART_TYPE = 1000;
 
     private static class DelegatedItem extends GsfCompletionItem {
         private org.netbeans.modules.csl.api.CompletionProposal item;
-        private Integer spCache = null;
-        private CharSequence stCache = null;
+        @NullAllowed private Integer spCache = null;
+        @NullAllowed private CharSequence stCache = null;
         //private static ImageIcon iconCache[][] = new ImageIcon[2][4];
 
         private DelegatedItem(ParserResult info,
@@ -218,6 +220,7 @@ public abstract class GsfCompletionItem implements CompletionItem {
             return truncateRhs(rhs, length);
         }
 
+        @CheckForNull
         @Override
         public CompletionTask createDocumentationTask() {
             final ElementHandle element = item.getElement();
@@ -240,7 +243,7 @@ public abstract class GsfCompletionItem implements CompletionItem {
         }
 
         @Override
-        protected void substituteText(final JTextComponent c, int offset, int len, String toAdd) {
+        protected void substituteText(final JTextComponent c, int offset, int len, @NullAllowed String toAdd) {
             if (completionResult != null) {
                 completionResult.beforeInsert(item);
 
@@ -254,7 +257,7 @@ public abstract class GsfCompletionItem implements CompletionItem {
             }
         }
 
-        private void defaultSubstituteText(final JTextComponent c, final int offset, final int len, String toAdd) {
+        private void defaultSubstituteText(final JTextComponent c, final int offset, final int len, @NullAllowed String toAdd) {
             final String template = item.getCustomInsertTemplate();
             if (template != null) {
                 final BaseDocument doc = (BaseDocument)c.getDocument();
@@ -426,6 +429,7 @@ public abstract class GsfCompletionItem implements CompletionItem {
         return true;
     }
 
+    @CheckForNull
     public CompletionTask createDocumentationTask() {
         return null;
     }
@@ -452,7 +456,7 @@ public abstract class GsfCompletionItem implements CompletionItem {
         return null;
     }
 
-    protected void substituteText(JTextComponent c, final int offset, final int len, String toAdd) {
+    protected void substituteText(JTextComponent c, final int offset, final int len, @NullAllowed String toAdd) {
         final BaseDocument doc = (BaseDocument)c.getDocument();
         final String text = getInsertPrefix().toString();
         if (text != null) {

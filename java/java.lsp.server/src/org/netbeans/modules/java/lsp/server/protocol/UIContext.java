@@ -31,6 +31,7 @@ import org.eclipse.lsp4j.MessageParams;
 import org.eclipse.lsp4j.MessageType;
 import org.eclipse.lsp4j.ShowMessageRequestParams;
 import org.eclipse.lsp4j.jsonrpc.messages.Either;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.modules.java.lsp.server.input.QuickPickItem;
 import org.netbeans.modules.java.lsp.server.input.ShowInputBoxParams;
@@ -96,6 +97,7 @@ public abstract class UIContext {
     }
     public abstract CompletableFuture<MessageActionItem> showMessageRequest(ShowMessageRequestParams msg);
     public abstract void logMessage(MessageParams msg);
+    @CheckForNull
     public abstract Message showStatusMessage(ShowStatusMessageParams msg);
     
     /**

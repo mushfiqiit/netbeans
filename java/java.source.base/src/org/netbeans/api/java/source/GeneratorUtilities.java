@@ -53,6 +53,8 @@ import com.sun.source.tree.VariableTree;
 import com.sun.source.tree.WildcardTree;
 import com.sun.source.util.SourcePositions;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import org.netbeans.api.java.source.support.ErrorAwareTreeScanner;
 import com.sun.source.util.Trees;
@@ -401,7 +403,7 @@ public final class GeneratorUtilities {
      * @param doc document instance or {@code null}
      * @return 
      */
-    private void moveCommentsAfterOffset(WorkingCopy wc, Tree from, Tree to, int offset, Document doc) {
+    private void moveCommentsAfterOffset(WorkingCopy wc, Tree from, Tree to, int offset, @NullAllowed Document doc) {
         List<Comment> toMove = new LinkedList<>();
         int idx = 0;
         int firstToRemove = -1;
@@ -466,7 +468,7 @@ public final class GeneratorUtilities {
         }
     }
     
-    private static void moveCommentsBeforeOffset(WorkingCopy wc, Tree from, Tree to, int offset, Document doc) {
+    private static void moveCommentsBeforeOffset(WorkingCopy wc, Tree from, Tree to, int offset, @NullAllowed Document doc) {
         List<Comment> toMove = new LinkedList<>();
         int idx = 0;
         for (Comment comment : wc.getTreeUtilities().getComments(from, true)) {
@@ -511,12 +513,12 @@ public final class GeneratorUtilities {
         // controls class members, which are interesting for us
         private boolean       staticFields;
         private boolean       collectNames;
-        private Name          insertedName;
+        @NullAllowed private Name          insertedName;
         
         private Collection<Tree>    revDependencies = new ArrayList<>();
         private Map<Tree, Collection<Name>> dependencies = new HashMap<>();
         private Map<Name, Tree> namedTrees = new HashMap<>();
-        private Tree            member;
+        @NullAllowed private Tree            member;
 
         public FieldRefVisitor(ClassTree clazz, boolean stat) {
             this.clazz = clazz;
@@ -535,10 +537,15 @@ public final class GeneratorUtilities {
         }
 
         // the following Nodes would just confuse the Identifier scanner:
+        @CheckForNull
         @Override public Object visitAnnotatedType(AnnotatedTypeTree node, Object p) { return null; }
+        @CheckForNull
         @Override public Object visitTypeParameter(TypeParameterTree node, Object p) { return null; }
+        @CheckForNull
         @Override public Object visitArrayType(ArrayTypeTree node, Object p) { return null; }
+        @CheckForNull
         @Override public Object visitInstanceOf(InstanceOfTree node, Object p) { return null; }
+        @CheckForNull
         @Override public Object visitBreak(BreakTree node, Object p) { return null; }
         
         @Override public Object visitTypeCast(TypeCastTree node, Object p) {
@@ -555,7 +562,9 @@ public final class GeneratorUtilities {
             return scan(node.getStatement(), p);
         }
 
+        @CheckForNull
         @Override public Object visitAnnotation(AnnotationTree node, Object p) { return null; }
+        @CheckForNull
         @Override public Object visitParameterizedType(ParameterizedTypeTree node, Object p) { return null; }
 
         @Override
@@ -569,6 +578,7 @@ public final class GeneratorUtilities {
             return scan(node.getArguments(), p);
         }
         
+        @CheckForNull
         @Override
         public Object visitIdentifier(IdentifierTree node, Object p) {
             if (!fieldNames.contains(node.getName())) {
@@ -617,6 +627,7 @@ public final class GeneratorUtilities {
             return o;
         }
 
+        @CheckForNull
         @Override
         public Object visitVariable(VariableTree node, Object p) {
             // the other group of fields is not interesting for us.
@@ -834,7 +845,7 @@ public final class GeneratorUtilities {
      * @return the constructor
      * @since 0.20
      */
-    public MethodTree createConstructor(TypeElement clazz, Iterable<? extends VariableElement> fields, ExecutableElement constructor) {
+    public MethodTree createConstructor(TypeElement clazz, Iterable<? extends VariableElement> fields, @NullAllowed ExecutableElement constructor) {
         return createConstructor(clazz, fields, constructor, false);
     }
     
@@ -848,11 +859,11 @@ public final class GeneratorUtilities {
      * @return the constructor
      * @since 0.126
      */
-    public MethodTree createDefaultConstructor(TypeElement clazz, Iterable<? extends VariableElement> fields, ExecutableElement constructor) {
+    public MethodTree createDefaultConstructor(TypeElement clazz, Iterable<? extends VariableElement> fields, @NullAllowed ExecutableElement constructor) {
         return createConstructor(clazz, fields, constructor, true);
     }
 
-    private MethodTree createConstructor(TypeElement clazz, Iterable<? extends VariableElement> fields, ExecutableElement constructor, boolean isDefault) {
+    private MethodTree createConstructor(TypeElement clazz, Iterable<? extends VariableElement> fields, @NullAllowed ExecutableElement constructor, boolean isDefault) {
         assert clazz != null && fields != null;
         TreeMaker make = copy.getTreeMaker();
         CodeStyle cs = DiffContext.getCodeStyle(copy);
@@ -1518,7 +1529,7 @@ public final class GeneratorUtilities {
      * @return the new tree containing simple names (QualIdents). Imports for
      *         them will be added during task commit.
      */
-    public <T extends Tree> T importFQNs(T original) {
+    public <T extends Tree> T importFQNs(@NullAllowed T original) {
         return TranslateIdentifier.importFQNs(copy, original);
     }
 
@@ -1620,7 +1631,7 @@ public final class GeneratorUtilities {
      * @param preceding true iff preceding comments should be copied
      * @since 0.51
      */
-    public void copyComments(Tree source, Tree target, boolean preceding) {
+    public void copyComments(@NullAllowed Tree source, @NullAllowed Tree target, boolean preceding) {
         CommentHandlerService handler = CommentHandlerService.instance(copy.impl.getJavacTask().getContext());
         CommentSetImpl s = handler.getComments(source);
 
@@ -1892,6 +1903,7 @@ public final class GeneratorUtilities {
         return method;
     }
 
+    @CheckForNull
     private static Object defaultValue(TypeMirror type) {
         switch(type.getKind()) {
             case BOOLEAN:
@@ -2057,7 +2069,7 @@ public final class GeneratorUtilities {
         return tm.MemberSelect(qualIdentFor(name.substring(0, lastDot)), elements.getName(name.substring(lastDot + 1)));
     }
 
-    private Map<String, Object> createBindings(TypeElement clazz, ExecutableElement element) {
+    private Map<String, Object> createBindings(@NullAllowed TypeElement clazz, ExecutableElement element) {
         CodeStyle cs = DiffContext.getCodeStyle(copy);       
         Map<String, Object> bindings = new HashMap<>();
         if (clazz != null) {
@@ -2139,6 +2151,7 @@ public final class GeneratorUtilities {
         return ""; //NOI18N
     }
 
+    @CheckForNull
     private static String[] correspondingGSNames(Tree member) {
         if (isSetter(member)) {
             String name = name(member);
@@ -2352,7 +2365,7 @@ public final class GeneratorUtilities {
     private static final String CLASS_KIND = "class_kind"; //NOI18N
     private static final String SCRIPT_ENGINE_ATTR = "javax.script.ScriptEngine"; //NOI18N    
     private static final String STRING_OUTPUT_MODE_ATTR = "com.sun.script.freemarker.stringOut"; //NOI18N
-    private static ScriptEngineManager manager;
+    @NullAllowed private static ScriptEngineManager manager;
 
     private static String readFromTemplate(String pathToTemplate, Map<String, Object> values) throws IOException, ScriptException {
         FileObject template = FileUtil.getConfigFile(pathToTemplate);

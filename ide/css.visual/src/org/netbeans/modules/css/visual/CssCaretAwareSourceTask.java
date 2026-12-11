@@ -25,6 +25,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JEditorPane;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.modules.css.lib.api.CssParserResult;
 import org.netbeans.modules.css.model.api.Model;
@@ -181,6 +182,7 @@ public final class CssCaretAwareSourceTask extends ParserResultTask<CssParserRes
         }
     }
 
+    @CheckForNull
     private Rule findRuleAtOffset(final Snapshot snapshot, Model model, int documentOffset) {
         final int astOffset = snapshot.getEmbeddedOffset(documentOffset);
         if (astOffset == -1) {

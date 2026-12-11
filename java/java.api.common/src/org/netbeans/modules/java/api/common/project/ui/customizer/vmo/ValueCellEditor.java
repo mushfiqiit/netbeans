@@ -19,6 +19,7 @@
 package org.netbeans.modules.java.api.common.project.ui.customizer.vmo;
 
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.NbBundle;
 
 import javax.swing.*;
@@ -41,9 +42,9 @@ public class ValueCellEditor extends AbstractCellEditor implements TableCellRend
     private JLabel label;
     private JCheckBox booleanLabel;
     private static final String EMPTY_TEXT = ""; //NOI18N
-    private JComponent currentEditor;
+    @NullAllowed private JComponent currentEditor;
     private int editedRow, editedColumn;
-    private SoftReference<JTable> lastTable;    
+    @NullAllowed private SoftReference<JTable> lastTable;    
     private static final String DEFAULT_USER_PROPERTY_NAME_VALUE =
             NbBundle.getMessage(ValueCellEditor.class, "ValueCellEditor.virtualUserProperty.name"); //NOI18N
     private static final String DEFAULT_USER_PROPERTY_TEXT =

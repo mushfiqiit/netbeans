@@ -58,6 +58,8 @@ import org.codehaus.plexus.util.xml.pull.EntityReplacementMap;
 import org.codehaus.plexus.util.xml.pull.MXParser;
 import org.codehaus.plexus.util.xml.pull.XmlPullParser;
 import org.codehaus.plexus.util.xml.pull.XmlPullParserException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.AtomicLockDocument;
 import org.netbeans.api.editor.document.LineDocument;
 import org.netbeans.api.editor.document.LineDocumentUtils;
@@ -198,20 +200,20 @@ public class MavenProxySupport {
     }
     
     public static final class ProxyResult {
-        private final Proxy proxy;
-        private final String toolProxy;
-        private final String proxyHost;
+        @NullAllowed private final Proxy proxy;
+        @NullAllowed private final String toolProxy;
+        @NullAllowed private final String proxyHost;
         private final String proxySpec;
         private final int proxyPort;
         private final Settings mavenSettings;
         private final boolean nonDefaultPort;
         private volatile Status status;
         TextInfo textInfo;
-        FileObject settingsDir;
+        @NullAllowed FileObject settingsDir;
         String settingsFileName = FILENAME_SETTINGS;
-        IOException exception;
+        @NullAllowed IOException exception;
         
-        public ProxyResult(Status status, Proxy proxy) {
+        public ProxyResult(Status status, @NullAllowed Proxy proxy) {
             this.status = status;
             this.proxy = proxy;
             this.toolProxy = null;
@@ -222,7 +224,7 @@ public class MavenProxySupport {
             this.nonDefaultPort = false;
         }
         
-        public ProxyResult(Status status, Proxy proxy, String toolProxy, String proxySpec, String proxyHost, int proxyPort, boolean nonDefault, Settings mavenSettings) {
+        public ProxyResult(Status status, @NullAllowed Proxy proxy, @NullAllowed String toolProxy, String proxySpec, @NullAllowed String proxyHost, int proxyPort, boolean nonDefault, Settings mavenSettings) {
             this.status = status;
             this.proxy = proxy;
             this.toolProxy = toolProxy;
@@ -237,10 +239,12 @@ public class MavenProxySupport {
             return status;
         }
 
+        @CheckForNull
         public Proxy getProxy() {
             return proxy;
         }
 
+        @CheckForNull
         public String getToolProxy() {
             return toolProxy;
         }
@@ -249,10 +253,12 @@ public class MavenProxySupport {
             return proxySpec;
         }
 
+        @CheckForNull
         public IOException getException() {
             return exception;
         }
 
+        @CheckForNull
         @NbBundle.Messages({
             "# {0} - settings directory name",
             "ERR_CannotCreateSettingsDir=Could not create settings directory: {0}",
@@ -624,13 +630,13 @@ public class MavenProxySupport {
      * a method chain. Should be constructed for each new check separately.
      */
     private class Processor {
-        Proxy publicProxy;
-        String publicProxyHost;
+        @NullAllowed Proxy publicProxy;
+        @NullAllowed String publicProxyHost;
         int publicProxyPort;
         int publicProxyNonDefaultPort;
         
-        String proxyAuthority;
-        String proxyHost;
+        @NullAllowed String proxyAuthority;
+        @NullAllowed String proxyHost;
         String publicProxySpec;
         
         int proxyPort;
@@ -935,7 +941,7 @@ public class MavenProxySupport {
     static class TagInfo {
         String tagName;
         LineAndColumn  startTag;
-        String  content;
+        @NullAllowed String  content;
         LineAndColumn  endTag;
 
         public TagInfo(String tagName, LineAndColumn start) {
@@ -950,9 +956,9 @@ public class MavenProxySupport {
     }
     
     static class TextInfo {
-        LineAndColumn firstTag;
-        LineAndColumn firstProxyTag;
-        LineAndColumn proxiesEndTag;
+        @NullAllowed LineAndColumn firstTag;
+        @NullAllowed LineAndColumn firstProxyTag;
+        @NullAllowed LineAndColumn proxiesEndTag;
         List<ProxyInfo> proxyTags = new ArrayList<>();
     }
 
@@ -964,7 +970,7 @@ public class MavenProxySupport {
         
         private TextInfo textInfo = new TextInfo();
         private LinkedList<TagInfo> tagStack = new LinkedList<>();
-        private ProxyInfo current;
+        @NullAllowed private ProxyInfo current;
         private int state = UNKNOWN;
 
         private final Field posStartField;

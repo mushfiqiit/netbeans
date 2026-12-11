@@ -19,6 +19,8 @@
 package org.netbeans.modules.intent;
 
 import java.util.concurrent.CountDownLatch;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.intent.Result;
 import org.openide.util.Parameters;
 
@@ -30,9 +32,10 @@ public final class SettableResult implements Result {
 
     private final CountDownLatch latch = new CountDownLatch(1);
 
-    private Object result = null;
-    private Exception exception = null;
+    @NullAllowed private Object result = null;
+    @NullAllowed private Exception exception = null;
 
+    @CheckForNull
     public Object getResult() {
         try {
             latch.await();
@@ -43,6 +46,7 @@ public final class SettableResult implements Result {
         return result;
     }
 
+    @CheckForNull
     public synchronized Exception getException() {
         try {
             latch.await();
@@ -54,7 +58,7 @@ public final class SettableResult implements Result {
     }
 
     @Override
-    public synchronized void setResult(Object result) {
+    public synchronized void setResult(@NullAllowed Object result) {
         this.result = result;
         latch.countDown();
     }

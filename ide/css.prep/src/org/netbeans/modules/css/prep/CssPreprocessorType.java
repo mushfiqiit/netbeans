@@ -25,6 +25,8 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.prep.less.LessCssPreprocessor;
 import org.netbeans.modules.css.prep.options.CssPrepOptions;
 import org.netbeans.modules.css.prep.preferences.CssPreprocessorPreferences;
@@ -134,8 +136,9 @@ public enum CssPreprocessorType {
         return extensions;
     }
 
-    private static Map<String, CssPreprocessorType> mime2filetypeMap;
+    @NullAllowed private static Map<String, CssPreprocessorType> mime2filetypeMap;
 
+    @CheckForNull
     public static synchronized CssPreprocessorType find(String mimeType) {
         if(mime2filetypeMap == null) {
             mime2filetypeMap = new HashMap<>();

@@ -27,6 +27,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.prefs.PreferenceChangeEvent;
 import java.util.prefs.PreferenceChangeListener;
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.modules.html.editor.api.HtmlKit;
 import org.netbeans.modules.html.editor.refactoring.api.ExtractInlinedStyleRefactoring;
@@ -48,7 +50,7 @@ public class HtmlPreferences {
     private static boolean isPaletteCompletionEnabled;
 
     //extract inlined style panel preferences
-    private static SelectorType selectorType;
+    @NullAllowed private static SelectorType selectorType;
     private static final String SELECTOR_TYPE_PROPERTY_NAME = "extractInlinedStylePanelSelectorType"; //NOI18N
     private static SelectorType SELECTOR_TYPE_DEFAULT = SelectorType.ID;
 
@@ -56,7 +58,7 @@ public class HtmlPreferences {
     private static final String SECTION_MODE_PROPERTY_NAME = "extractInlinedStylePanelSectionMode"; //NOI18N
     private static Mode SECTION_MODE_DEFAULT = Mode.refactorToExistingEmbeddedSection;
 
-    private static String mimetypesWithEnabledHtmlErrorChecking;
+    @NullAllowed private static String mimetypesWithEnabledHtmlErrorChecking;
     private static final String mimetypesWithEnabledHtmlErrorChecking_key = "mimetypesWithEnabledHtmlErrorChecking"; //NOI18N
     private static String mimetypesWithEnabledHtmlErrorChecking_default = ""; //NOI18N
     private static String mimetypesDelimiter = ";"; //NOI18N
@@ -149,6 +151,7 @@ public class HtmlPreferences {
         return autoPopupEndTagAutoCompletion;
     }
 
+    @CheckForNull
     public static SelectorType extractInlinedStylePanelSelectorType() {
         lazyIntialize();
         return selectorType;

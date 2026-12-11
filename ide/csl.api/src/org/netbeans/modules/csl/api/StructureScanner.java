@@ -24,6 +24,7 @@ import java.util.List;
 import java.util.Map;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.spi.ParserResult;
 import org.netbeans.api.editor.fold.FoldType;
 import org.netbeans.spi.editor.fold.FoldTypeProvider;
@@ -81,7 +82,7 @@ public interface StructureScanner {
     public static final class Configuration {
         private final boolean sortable;
         private final boolean filterable;
-        private Component customFilter;
+        @NullAllowed private Component customFilter;
         private int expandDepth = -1;
 
         /**
@@ -126,6 +127,7 @@ public interface StructureScanner {
          * 
          * @return the customFilter
          */
+        @CheckForNull
         public Component getCustomFilter() {
             return customFilter;
         }

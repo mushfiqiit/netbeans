@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.gradle.java.queries;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.api.NbGradleProject;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
@@ -46,7 +48,7 @@ import org.openide.filesystems.FileObject;
  */
 public class GradleFileLocator implements LineConvertors.FileLocator {
 
-    private ClassPath classpath;
+    @NullAllowed private ClassPath classpath;
     private final Project project;
     private static final Object LOCK = new Object();
     private static final Logger LOG = Logger.getLogger(GradleFileLocator.class.getName());
@@ -66,6 +68,7 @@ public class GradleFileLocator implements LineConvertors.FileLocator {
         });
     }
 
+    @CheckForNull
     @Override
     public FileObject find(String filename) {
         if (filename == null) {

@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.maven.model.pom.impl;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.model.pom.POMModel;
 import org.netbeans.modules.maven.model.pom.POMQName;
 import org.netbeans.modules.maven.model.pom.POMQNames;
@@ -49,7 +50,7 @@ public abstract class VersionablePOMComponentImpl extends POMComponentImpl imple
     }
 
     @Override
-    public void setGroupId(String groupId) {
+    public void setGroupId(@NullAllowed String groupId) {
         setChildElementText(getModel().getPOMQNames().GROUPID.getName(), groupId,
                 getModel().getPOMQNames().GROUPID.getQName());
     }
@@ -60,7 +61,7 @@ public abstract class VersionablePOMComponentImpl extends POMComponentImpl imple
     }
 
     @Override
-    public void setArtifactId(String artifactId) {
+    public void setArtifactId(@NullAllowed String artifactId) {
         setChildElementText(getModel().getPOMQNames().ARTIFACTID.getName(), artifactId,
                 getModel().getPOMQNames().ARTIFACTID.getQName());
     }
@@ -71,7 +72,7 @@ public abstract class VersionablePOMComponentImpl extends POMComponentImpl imple
     }
 
     @Override
-    public void setVersion(String version) {
+    public void setVersion(@NullAllowed String version) {
         setChildElementText(getModel().getPOMQNames().VERSION.getName(), version,
                 getModel().getPOMQNames().VERSION.getQName());
     }

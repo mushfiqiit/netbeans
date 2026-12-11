@@ -51,6 +51,8 @@ import javax.swing.SwingUtilities;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.lexer.JavaTokenId;
 import org.netbeans.api.java.source.Task;
 import org.netbeans.api.java.source.CompilationInfo;
@@ -92,6 +94,7 @@ public class AssignResultToVariable extends AbstractHint {
         return EnumSet.of(Kind.METHOD_INVOCATION, Kind.NEW_CLASS, Kind.BLOCK);
     }
 
+    @CheckForNull
     public List<ErrorDescription> run(CompilationInfo info, TreePath treePath) {
         try {
             int offset = CaretAwareJavaSourceTaskFactory.getLastPosition(info.getFileObject());
@@ -219,6 +222,7 @@ public class AssignResultToVariable extends AbstractHint {
         return offset;
     }
 
+    @CheckForNull
     private StatementTree findExactStatement(CompilationInfo info, BlockTree block, int offset, boolean start) {
         if (offset == (-1)) return null;
         
@@ -236,6 +240,7 @@ public class AssignResultToVariable extends AbstractHint {
         return null;
     }
 
+    @CheckForNull
     private StatementTree findMatchingMethodInvocation(CompilationInfo info, BlockTree block, int offset) {
         for (StatementTree t : block.getStatements()) {
             if (t.getKind() != Kind.EXPRESSION_STATEMENT) continue;
@@ -256,6 +261,7 @@ public class AssignResultToVariable extends AbstractHint {
         return null;
     }
 
+    @CheckForNull
     private StatementTree findStatementForgiving(CompilationInfo info, BlockTree block, int offset) {
         //<method-call>()|;
         StatementTree found = findMatchingMethodInvocation(info, block, offset);
@@ -312,7 +318,7 @@ public class AssignResultToVariable extends AbstractHint {
         private FileObject file;
         private Document doc;
         private TreePathHandle tph;
-        private Position pos;
+        @NullAllowed private Position pos;
         private TypeMirrorHandle typeHandle;
         
         public FixImpl(FileObject file, Document doc, TreePathHandle tph, TypeMirrorHandle typeHandle) {
@@ -344,6 +350,7 @@ public class AssignResultToVariable extends AbstractHint {
             }
         }
 
+        @CheckForNull
         public ChangeInfo implement() {
            try {
                 final String[] name = new String[1];

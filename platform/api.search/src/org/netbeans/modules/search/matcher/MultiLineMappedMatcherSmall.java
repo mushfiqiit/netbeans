@@ -31,6 +31,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.queries.FileEncodingQuery;
 import org.netbeans.api.search.SearchPattern;
 import org.netbeans.api.search.provider.SearchListener;
@@ -60,6 +61,7 @@ public class MultiLineMappedMatcherSmall extends AbstractMatcher {
         this.pattern = TextRegexpUtil.makeTextPattern(searchPattern);
     }
 
+    @CheckForNull
     @Override
     protected Def checkMeasuredInternal(FileObject fo,
             SearchListener listener) {
@@ -118,6 +120,7 @@ public class MultiLineMappedMatcherSmall extends AbstractMatcher {
      * @param cb Character buffer.
      * @param fo File object.
      */
+    @CheckForNull
     private List<TextDetail> matchWholeFile(CharSequence cb, FileObject fo)
             throws DataObjectNotFoundException {
 

@@ -32,6 +32,7 @@ import java.util.logging.Logger;
 import java.util.regex.Pattern;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.AtomicLockDocument;
@@ -416,6 +417,7 @@ public class JsFormatter implements Formatter {
         }
     }
 
+    @CheckForNull
     private FormatToken wrapLine(FormatContext formatContext, CodeStyle.Holder codeStyle, FormatContext.LineWrap lastWrap,
             int initialIndent, int continuationIndent, Stack<FormatContext.ContinuationBlock> continuations) {
         // we dont have to remove trailing spaces as indentation will fix it
@@ -437,6 +439,7 @@ public class JsFormatter implements Formatter {
         return indentationEnd;
     }
 
+    @CheckForNull
     private FormatToken wrapOnEol(List<FormatToken> tokens, FormatContext formatContext, int index,
             CodeStyle.Holder codeStyle, int initialIndent, int continuationIndent,
             Stack<FormatContext.ContinuationBlock> continuations, int segmentAddition) {
@@ -1315,7 +1318,7 @@ public class JsFormatter implements Formatter {
 
     // contains all eols in case of multiple empty lines
     // including tokenAfterEol
-    private static List<FormatToken> getExtendedTokenAfterEol(FormatToken tokenAfterEol) {
+    private static List<FormatToken> getExtendedTokenAfterEol(@NullAllowed FormatToken tokenAfterEol) {
         List<FormatToken> eols = new ArrayList<>(2);
         eols.add(tokenAfterEol);
         for (FormatToken current = tokenAfterEol; current != null && (current.getKind() == FormatToken.Kind.EOL
@@ -1335,6 +1338,7 @@ public class JsFormatter implements Formatter {
                 || token.getKind() == FormatToken.Kind.ELSE_IF_AFTER_BLOCK_START;
     }
 
+    @CheckForNull
     private static CodeStyle.WrapStyle getLineWrap(List<FormatToken> tokens, int index,
             FormatContext context, CodeStyle.Holder codeStyle, boolean skipWitespace) {
         FormatToken token = tokens.get(index);
@@ -1386,6 +1390,7 @@ public class JsFormatter implements Formatter {
         return end;
     }
 
+    @CheckForNull
     private static CodeStyle.WrapStyle getLineWrap(FormatToken token, FormatContext context, CodeStyle.Holder codeStyle) {
         switch (token.getKind()) {
             case AFTER_STATEMENT:
@@ -1822,7 +1827,7 @@ public class JsFormatter implements Formatter {
     }
 
     private boolean isContinuation(Document doc, int offset, int bracketBalance,
-            boolean continued, int bracketBalanceDelta, IndentContext.BlockDescription block) throws BadLocationException {
+            boolean continued, int bracketBalanceDelta, @NullAllowed IndentContext.BlockDescription block) throws BadLocationException {
         LineDocument ld = LineDocumentUtils.as(doc, LineDocument.class);
         if (ld == null) {
             return false;
@@ -2222,7 +2227,7 @@ public class JsFormatter implements Formatter {
         }
     }
 
-    private int getTokenBalance(IndentContext context, TokenSequence<? extends JsTokenId> ts, int begin, int end, boolean includeKeywords, boolean indentOnly) {
+    private int getTokenBalance(IndentContext context, @NullAllowed TokenSequence<? extends JsTokenId> ts, int begin, int end, boolean includeKeywords, boolean indentOnly) {
         int balance = 0;
         Document doc = context.getDocument();
 
@@ -2540,6 +2545,7 @@ public class JsFormatter implements Formatter {
         return 0;
     }
 
+    @CheckForNull
     private Token<? extends JsTokenId> getFirstToken(IndentContext context, int offset) throws BadLocationException {
         Document doc = context.getDocument();
         LineDocument ld = LineDocumentUtils.as(doc, LineDocument.class);

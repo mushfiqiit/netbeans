@@ -25,6 +25,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.Map;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.debugger.registry.ContextAwareServiceHandler;
 import org.netbeans.spi.debugger.ContextAwareSupport;
 import org.netbeans.spi.debugger.ContextAwareService;
@@ -83,9 +84,9 @@ public abstract class LazyActionsManagerListener extends ActionsManagerAdapter {
 
     static class ContextAware extends LazyActionsManagerListener implements ContextAwareService<LazyActionsManagerListener> {
 
-        private String serviceName;
+        @NullAllowed private String serviceName;
 
-        private ContextAware(String serviceName) {
+        private ContextAware(@NullAllowed String serviceName) {
             this.serviceName = serviceName;
         }
 

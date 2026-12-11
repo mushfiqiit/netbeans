@@ -30,6 +30,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.NbMavenProjectImpl;
 import org.netbeans.modules.maven.api.NbMavenProject;
 import org.netbeans.api.java.queries.JavadocForBinaryQuery;
@@ -84,6 +86,7 @@ public class MavenForBinaryQueryImpl extends AbstractMavenForBinaryQueryImpl {
         });
     }
 
+    @CheckForNull
     public @Override SourceForBinaryQueryImplementation2.Result findSourceRoots2(URL url) {
         synchronized (map) {
             BinResult toReturn = map.get(url.toString());
@@ -115,6 +118,7 @@ public class MavenForBinaryQueryImpl extends AbstractMavenForBinaryQueryImpl {
      * @return a result object encapsulating the roots and permitting changes to
      *         be listened to, or null if the binary root is not recognized
      */
+    @CheckForNull
     public @Override JavadocForBinaryQuery.Result findJavadoc(URL url) {
         if (checkURL(url) != -1) {
             return new DocResult(url);
@@ -151,8 +155,8 @@ public class MavenForBinaryQueryImpl extends AbstractMavenForBinaryQueryImpl {
     private class BinResult implements SourceForBinaryQueryImplementation2.Result  {
         private URL url;
         private final List<ChangeListener> listeners;
-        private FileObject[] results;
-        private FileObject[] cached = null;
+        @NullAllowed private FileObject[] results;
+        @NullAllowed private FileObject[] cached = null;
         
         public BinResult(URL urlParam) {
             url = urlParam;
@@ -177,6 +181,7 @@ public class MavenForBinaryQueryImpl extends AbstractMavenForBinaryQueryImpl {
             return results;
         }
         
+        @CheckForNull
         public FileObject[] getCached() {
             return cached;
         }
@@ -214,7 +219,7 @@ public class MavenForBinaryQueryImpl extends AbstractMavenForBinaryQueryImpl {
     
     private class DocResult implements JavadocForBinaryQuery.Result  {
         private URL url;
-        private URL[] results;
+        @NullAllowed private URL[] results;
         private final List<ChangeListener> listeners;
         
         public DocResult(URL urlParam) {

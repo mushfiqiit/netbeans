@@ -21,6 +21,8 @@ package org.netbeans.modules.j2ee.persistence.wizard.fromdb;
 
 import java.util.Map;
 import java.util.WeakHashMap;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 
 /**
@@ -44,13 +46,14 @@ public class TableSource {
     private final Type type;
     private final String name;
 
+    @CheckForNull
     public static TableSource get(Project project) {
         synchronized (TableSource.class) {
             return PROJECT_TO_SOURCE.get(project);
         }
     }
 
-    public static void put(Project project, TableSource tableSource) {
+    public static void put(Project project, @NullAllowed TableSource tableSource) {
         synchronized (TableSource.class) {
             PROJECT_TO_SOURCE.put(project, tableSource);
         }

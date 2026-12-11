@@ -24,6 +24,8 @@ import javax.swing.event.DocumentListener;
 import javax.swing.text.AttributeSet;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.settings.FontColorSettings;
 import org.netbeans.lib.editor.util.swing.DocumentUtilities;
@@ -60,9 +62,9 @@ implements ReleasableHighlightsContainer, DocumentListener, LookupListener
     
     private final CharSequence docText;
     
-    private AttributeSet indentAttrs;
+    @NullAllowed private AttributeSet indentAttrs;
     
-    private AttributeSet trailingAttrs;
+    @NullAllowed private AttributeSet trailingAttrs;
     
     private boolean active;
     
@@ -227,7 +229,7 @@ implements ReleasableHighlightsContainer, DocumentListener, LookupListener
     }
 
     @Override
-    public void resultChanged(LookupEvent ev) {
+    public void resultChanged(@NullAllowed LookupEvent ev) {
         FontColorSettings fcs = result.allInstances().iterator().next();
         synchronized (this) {
             if (!customAttrs) {
@@ -253,7 +255,7 @@ implements ReleasableHighlightsContainer, DocumentListener, LookupListener
         
         private int hltEndOffset;
         
-        private AttributeSet hltAttrs;
+        @NullAllowed private AttributeSet hltAttrs;
         
         private int state;
         
@@ -387,6 +389,7 @@ implements ReleasableHighlightsContainer, DocumentListener, LookupListener
             return hltEndOffset;
         }
 
+        @CheckForNull
         @Override
         public AttributeSet getAttributes() {
             return hltAttrs;

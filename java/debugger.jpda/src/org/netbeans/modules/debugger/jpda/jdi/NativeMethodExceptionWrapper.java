@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.debugger.jpda.jdi;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 /**
  * Wrapper for NativeMethodException JDI exception.
  * The calling code must count with this exception being thrown.
@@ -29,6 +31,7 @@ public final class NativeMethodExceptionWrapper extends Exception {
         super(ex);
     }
 
+    @CheckForNull
     @Override
     public com.sun.jdi.NativeMethodException getCause() {
         return (com.sun.jdi.NativeMethodException) super.getCause();

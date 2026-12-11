@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.javascript.jstestdriver;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript.jstestdriver.ui.nodes.JSTestDriverTestRunnerNodeFactory;
 import org.netbeans.modules.javascript.jstestdriver.ui.nodes.JumpToCallStackAction;
 import java.io.File;
@@ -88,13 +90,13 @@ import org.openide.windows.OutputListener;
 )
 public class JSTestDriverSupport {
 
-    private static JSTestDriverSupport def;
+    @NullAllowed private static JSTestDriverSupport def;
     private static final Logger LOGGER = Logger.getLogger(JSTestDriverSupport.class.getName());
     private static final Logger USG_LOGGER = Logger.getLogger("org.netbeans.ui.metrics.jstestdriver"); // NOI18N
     private RequestProcessor RP = new RequestProcessor("js-test-driver server", 5); //NOI18N
     private AbstractLookup projectContext;
     private InstanceContent lookupContent;
-    private List<WebBrowserPane> integratedBrowserPanes;
+    @NullAllowed private List<WebBrowserPane> integratedBrowserPanes;
     
     public static synchronized JSTestDriverSupport getDefault() {
         if (def == null) {
@@ -103,7 +105,7 @@ public class JSTestDriverSupport {
         return def;
     }
 
-    private JsTestDriver testDriver;
+    @NullAllowed private JsTestDriver testDriver;
     private volatile boolean starting = false;
     
     private JSTestDriverSupport() {
@@ -111,6 +113,7 @@ public class JSTestDriverSupport {
         projectContext = new AbstractLookup(lookupContent);
     }
 
+    @CheckForNull
     private synchronized JsTestDriver getJsTestDriver() {
         if (testDriver == null) {
             if (!isConfiguredProperly()) {
@@ -175,7 +178,7 @@ public class JSTestDriverSupport {
         }
     }
 
-    public void start(final ServerListener l) {
+    public void start(@NullAllowed final ServerListener l) {
         assert !isRunning();
         JsTestDriver td = getJsTestDriver();
         if (td == null) {
@@ -359,6 +362,7 @@ public class JSTestDriverSupport {
         // XXX: exact this algorithm is also in 
         // org.netbeans.modules.web.webkit.tooling.console.BrowserConsoleLogger.java
         // keep them in sync
+        @CheckForNull
         @Override
         public List<ConvertedLine> convert(String line) {
             // pattern is "at ...... (file:line:column)"
@@ -412,6 +416,7 @@ public class JSTestDriverSupport {
             return res;
         }
         
+        @CheckForNull
         private List<ConvertedLine> convertLineURL(String line) {
             int u1 = line.indexOf("http://");   // NOI18N
             if (u1 < 0) {
@@ -502,6 +507,7 @@ public class JSTestDriverSupport {
             }
         }
         
+        @CheckForNull
         private Line getLine() {
             LineCookie result = null;
             try {
@@ -665,7 +671,7 @@ public class JSTestDriverSupport {
 
     }
 
-    public static void logUsage(Class srcClass, String message, Object[] params) {
+    public static void logUsage(Class srcClass, String message, @NullAllowed Object[] params) {
         Parameters.notNull("message", message); // NOI18N
 
         LogRecord logRecord = new LogRecord(Level.INFO, message);
@@ -692,6 +698,7 @@ public class JSTestDriverSupport {
             projectDir = FileUtil.toFile(project.getProjectDirectory());
         }
 
+        @CheckForNull
         @Override
         public Pair<File, int[]> parseLocation(String callStack) {
             Matcher matcher = FILE_LINE_PATTERN.matcher(callStack);

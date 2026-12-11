@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.gradle.execute;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.loaders.GradleDaemon;
 import org.netbeans.modules.gradle.api.GradleBaseProject;
 import org.netbeans.modules.gradle.api.execute.GradleCommandLine;
@@ -83,14 +84,14 @@ import org.openide.windows.InputOutput;
  */
 public final class GradleDaemonExecutor extends AbstractGradleExecutor {
     private static final boolean DEBUG_GRADLE_BUILD_ACTION = Boolean.getBoolean("netbeans.debug.gradle.build.action"); //NOI18N
-    private CancellationTokenSource cancelTokenSource;
+    @NullAllowed private CancellationTokenSource cancelTokenSource;
     private static final Logger LOGGER = Logger.getLogger(GradleDaemonExecutor.class.getName());
     private static final String JAVA_HOME = "JAVA_HOME";    // NOI18N
 
     private final ProgressHandle handle;
-    private InputStream inStream;
-    private OutputStream outStream;
-    private OutputStream errStream;
+    @NullAllowed private InputStream inStream;
+    @NullAllowed private OutputStream outStream;
+    @NullAllowed private OutputStream errStream;
     private boolean cancelling;
     private GradleTask gradleTask;
     
@@ -298,7 +299,7 @@ public final class GradleDaemonExecutor extends AbstractGradleExecutor {
     }
 
     @NbBundle.Messages({"# {0} - JAVA_HOME", "# {1} - Java platform path", "MSG_JAVA_HOME_EnvWarning=Warning: {0} environment variable is replaced with the current Java platform path {1}."})
-    private boolean setPlatformAndEnv(BuildLauncher buildLauncher, GradleJavaPlatformProvider platformProvider, String runEnvironment) {
+    private boolean setPlatformAndEnv(BuildLauncher buildLauncher, GradleJavaPlatformProvider platformProvider, @NullAllowed String runEnvironment) {
         String javaHome = null;
         if (platformProvider != null) {
             try {
@@ -462,7 +463,7 @@ public final class GradleDaemonExecutor extends AbstractGradleExecutor {
     private static final class GradleTask extends ExecutorTask {
 
         private final ExecutorTask delegate;
-        private volatile Integer result;
+        @NullAllowed private volatile Integer result;
         // is 0 when wrapper or delegate finished
         private final CountDownLatch doneSignal = new CountDownLatch(1);
         

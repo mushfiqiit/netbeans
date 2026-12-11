@@ -20,6 +20,7 @@ package org.netbeans.modules.java.hints.introduce;
 
 import javax.swing.Action;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.TreePathHandle;
 import org.netbeans.modules.refactoring.api.ui.RefactoringActionsFactory;
 import org.netbeans.modules.refactoring.java.api.ui.JavaRefactoringActionsFactory;
@@ -47,6 +48,7 @@ public final class IntroduceParameterFix implements Fix {
         return NbBundle.getMessage(IntroduceParameterFix.class, "FIX_IntroduceParameter"); // NOI18N
     }
 
+    @CheckForNull
     @Override
     public ChangeInfo implement() throws Exception {
         SwingUtilities.invokeLater(new Runnable() {

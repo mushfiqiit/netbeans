@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.html.knockout;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.html.knockout.api.KODataBindTokenId;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.spi.lexer.Lexer;
@@ -116,6 +117,7 @@ public class KODataBindLexer implements Lexer<KODataBindTokenId> {
         }
     }
 
+    @CheckForNull
     @Override
     public Token<KODataBindTokenId> nextToken() {
         int c;

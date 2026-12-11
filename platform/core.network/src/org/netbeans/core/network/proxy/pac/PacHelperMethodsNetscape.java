@@ -13,6 +13,8 @@
  */
 package org.netbeans.core.network.proxy.pac;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 /**
  * Netscape's original PAC script helper functions. In their original
  * document, Netscape defined 12 helper functions which should be available
@@ -127,6 +129,7 @@ public interface PacHelperMethodsNetscape {
      * @param host
      * @return 
      */
+    @CheckForNull
     public String dnsResolve(String host);
 
     /**

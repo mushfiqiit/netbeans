@@ -18,6 +18,8 @@
  */
 package org.netbeans.api.visual.widget;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.anchor.Anchor;
 import org.netbeans.api.visual.anchor.AnchorShape;
 import org.netbeans.api.visual.anchor.PointShape;
@@ -114,8 +116,8 @@ public class ConnectionWidget extends Widget {
     private ConnectionWidgetLayout connectionWidgetLayout;
     private Stroke stroke;
     private boolean paintControlPoints;
-    private Color lineColor;
-    private Cursor controlPointsCursor;
+    @NullAllowed private Color lineColor;
+    @NullAllowed private Cursor controlPointsCursor;
     private int controlPointCutDistance;
 
     private Anchor.Entry sourceEntry;
@@ -178,6 +180,7 @@ public class ConnectionWidget extends Widget {
      * Returns line color of the widget.
      * @return the line color; null if no line color is specified
      */
+    @CheckForNull
     public final Color getLineColor () {
         return lineColor;
     }
@@ -214,6 +217,7 @@ public class ConnectionWidget extends Widget {
      * @return the cursor
      * @since 2.3
      */
+    @CheckForNull
     public final Cursor getControlPointsCursor () {
         return controlPointsCursor;
     }
@@ -280,7 +284,7 @@ public class ConnectionWidget extends Widget {
      * Sets a target anchor of the connection widget.
      * @param targetAnchor the target anchor
      */
-    public final void setTargetAnchor (Anchor targetAnchor) {
+    public final void setTargetAnchor (@NullAllowed Anchor targetAnchor) {
         if (this.targetAnchor != null)
             this.targetAnchor.removeEntry (targetEntry);
         this.targetAnchor = targetAnchor;
@@ -747,6 +751,7 @@ public class ConnectionWidget extends Widget {
      * @return the cursor
      * @since 2.3
      */
+    @CheckForNull
     protected Cursor getCursorAt (Point localLocation) {
         if (paintControlPoints) {
             Cursor pointsCursor = getControlPointsCursor ();
@@ -890,7 +895,7 @@ public class ConnectionWidget extends Widget {
         }
     }
 
-    private GeneralPath addToPath (GeneralPath path, int x, int y) {
+    private GeneralPath addToPath (@NullAllowed GeneralPath path, int x, int y) {
         if (path == null) {
             path = new GeneralPath ();
             path.moveTo (x, y);

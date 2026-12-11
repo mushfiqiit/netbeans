@@ -32,7 +32,7 @@ import org.openide.util.Parameters;
  */
 public class Hint {
     private final String description;
-    private final List<HintFix> fixes;
+    @NullAllowed private final List<HintFix> fixes;
     private final FileObject file;
     private final OffsetRange range;
     private final Rule rule;

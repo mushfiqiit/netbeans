@@ -24,6 +24,7 @@ import javax.lang.model.element.TypeElement;
 import javax.swing.JPanel;
 import javax.swing.event.ChangeListener;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.ElementHandle;
 import org.openide.filesystems.FileObject;
 
@@ -58,6 +59,7 @@ public class MainClassWarning extends JPanel {
      *
      * @return name of class or null if no class with the main method is selected
      */ 
+    @CheckForNull
     public String getSelectedMainClass () {
         return ((MainClassChooser)jPanel1).getSelectedMainClass ();
     }

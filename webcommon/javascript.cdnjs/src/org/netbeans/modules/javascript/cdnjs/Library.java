@@ -21,6 +21,8 @@ package org.netbeans.modules.javascript.cdnjs;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Library.
@@ -29,11 +31,11 @@ import java.util.List;
  */
 public final class Library {
     /** Name of this library. */
-    private String name;
+    @NullAllowed private String name;
     /** Description of this library. */
-    private String description;
+    @NullAllowed private String description;
     /** Home page of this library. */
-    private String homePage;
+    @NullAllowed private String homePage;
     /** Versions of this library. */
     private Version[] versions;
 
@@ -48,7 +50,7 @@ public final class Library {
      * 
      * @param name name of the library.
      */
-    void setName(String name) {
+    void setName(@NullAllowed String name) {
         this.name = name;
     }
 
@@ -57,7 +59,7 @@ public final class Library {
      * 
      * @param description description of the library.
      */
-    void setDescription(String description) {
+    void setDescription(@NullAllowed String description) {
         this.description = description;
     }
 
@@ -66,7 +68,7 @@ public final class Library {
      * 
      * @param homePage home page of the library.
      */
-    void setHomePage(String homePage) {
+    void setHomePage(@NullAllowed String homePage) {
         this.homePage = homePage;
     }
 
@@ -93,6 +95,7 @@ public final class Library {
      * 
      * @return description of this library.
      */
+    @CheckForNull
     public String getDescription() {
         return description;
     }
@@ -102,6 +105,7 @@ public final class Library {
      * 
      * @return home page of this library.
      */
+    @CheckForNull
     public String getHomePage() {
         return homePage;
     }
@@ -125,11 +129,11 @@ public final class Library {
         /** Whether this version is already part of the project. */
         private final boolean persisted;
         /** Name or number of the version. */
-        private String name;
+        @NullAllowed private String name;
         /** Files of this version (relative path as specified in CDNJS meta-data). */
         private String[] files;
         /** Local files of this version (relative path from project's folder). */
-        private String[] localFiles;
+        @NullAllowed private String[] localFiles;
 
         /**
         * Creates a new {@code Version}.
@@ -164,7 +168,7 @@ public final class Library {
          * 
          * @param name name of the version.
          */
-        void setName(String name) {
+        void setName(@NullAllowed String name) {
             this.name = name;
         }
 
@@ -174,7 +178,7 @@ public final class Library {
          * @param files files of the version.
          * @param localFiles local files of the version (can be {@code null}).
          */
-        void setFileInfo(String[] files, String[] localFiles) {
+        void setFileInfo(String[] files, @NullAllowed String[] localFiles) {
             assert (localFiles == null || files.length == localFiles.length);
             this.files = files;
             this.localFiles = localFiles;

@@ -24,6 +24,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.projectimport.eclipse.core.Workspace.Variable;
 import org.netbeans.modules.projectimport.eclipse.core.spi.Facets;
 import org.openide.util.Utilities;
@@ -90,6 +91,7 @@ final class ProjectParser {
         return XMLUtil.findElement(projectDescriptionEl, "name", null).getTextContent(); //NOI18N
     }
     
+    @CheckForNull
     public static Facets readProjectFacets(File projectDir, Set<String> natures) throws IOException {
         if (!natures.contains("org.eclipse.wst.common.project.facet.core.nature")) { // NOI18N
             return null;

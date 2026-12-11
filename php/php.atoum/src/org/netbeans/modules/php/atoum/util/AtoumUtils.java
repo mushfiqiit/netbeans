@@ -20,6 +20,7 @@
 package org.netbeans.modules.php.atoum.util;
 
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.executable.PhpExecutableValidator;
 import org.openide.util.NbBundle;
 
@@ -30,7 +31,7 @@ public final class AtoumUtils {
 
     @NbBundle.Messages("AtoumUtils.atoum.label=atoum file")
     @CheckForNull
-    public static String validateAtoumPath(String atoumPath) {
+    public static String validateAtoumPath(@NullAllowed String atoumPath) {
         return PhpExecutableValidator.validateCommand(atoumPath, Bundle.AtoumUtils_atoum_label());
     }
 

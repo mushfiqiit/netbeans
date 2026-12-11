@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.html.knockout;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.html.lexer.HtmlLexerPlugin;
 
@@ -28,8 +30,9 @@ import org.netbeans.api.html.lexer.HtmlLexerPlugin;
 @MimeRegistration(mimeType = "text/html", service = HtmlLexerPlugin.class)
 public class KOHtmlLexerPlugin extends HtmlLexerPlugin {
 
+    @CheckForNull
     @Override
-    public String createAttributeEmbedding(String elementName, String attributeName) {
+    public String createAttributeEmbedding(@NullAllowed String elementName, @NullAllowed String attributeName) {
         return KOUtils.KO_DATA_BIND_ATTR_NAME.equalsIgnoreCase(attributeName)
                 || KOUtils.KO_PARAMS_ATTR_NAME.equalsIgnoreCase(attributeName)
                         ? KOUtils.KO_DATA_BIND_MIMETYPE

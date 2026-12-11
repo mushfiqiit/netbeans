@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.java.lsp.server.explorer;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.lsp.server.explorer.api.TreeViewService;
 import java.io.IOException;
 import java.net.URI;
@@ -59,7 +61,7 @@ public class LspTreeViewServiceImpl implements TreeViewService, LanguageClientAw
      */
     private final TreeNodeRegistryImpl treeService;
 
-    private NbCodeLanguageClient langClient;
+    @NullAllowed private NbCodeLanguageClient langClient;
 
     public LspTreeViewServiceImpl(Lookup sessionLookup) {
         this.sessionLookup = sessionLookup;
@@ -192,6 +194,7 @@ public class LspTreeViewServiceImpl implements TreeViewService, LanguageClientAw
         return CompletableFuture.completedFuture(treeService.imageContents(uri));
     }
 
+    @CheckForNull
     @Override
     public CompletableFuture<int[]> findPath(FindPathParams params) {
         Object toSelect = params.getSelectData();

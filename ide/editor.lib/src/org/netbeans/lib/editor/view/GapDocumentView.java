@@ -35,6 +35,7 @@ import javax.swing.text.JTextComponent;
 import javax.swing.text.Position.Bias;
 import javax.swing.text.View;
 import javax.swing.text.ViewFactory;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.view.spi.EstimatedSpanView;
 import org.netbeans.editor.view.spi.LockView;
 import org.netbeans.editor.view.spi.ViewLayoutQueue;
@@ -103,7 +104,7 @@ public class GapDocumentView extends GapBoxView {
      * in the view could cause the offset gap to move
      * back and forth affecting the view performance.
      */
-    private ChildrenUpdateTask childrenUpdateTask;
+    @NullAllowed private ChildrenUpdateTask childrenUpdateTask;
     
     /**
      * Last allocation assigned to this view.
@@ -128,7 +129,7 @@ public class GapDocumentView extends GapBoxView {
     
     private boolean pendingUpdate;
     
-    private DocumentListener earlyDocListener;
+    @NullAllowed private DocumentListener earlyDocListener;
     
     private int damageRangeStartOffset;
     private int damageRangeEndOffset;
@@ -139,7 +140,7 @@ public class GapDocumentView extends GapBoxView {
     /**
      * Cached viewport instance or null.
      */
-    private JViewport viewport;
+    @NullAllowed private JViewport viewport;
 
     /**
      * Construct a view intended to cover the whole document.
@@ -393,7 +394,7 @@ public class GapDocumentView extends GapBoxView {
         return lowerIndexMarked;
     }
         
-    protected void processRepaint(ViewLayoutState.Parent lsParent) {
+    protected void processRepaint(@NullAllowed ViewLayoutState.Parent lsParent) {
         int firstRepaintChildIndex = getChildren().getFirstRepaintChildIndex();
         if (firstRepaintChildIndex >= 0 && firstRepaintChildIndex < getViewCount()) {
             double repY = getChildren().getMajorAxisOffset(firstRepaintChildIndex);

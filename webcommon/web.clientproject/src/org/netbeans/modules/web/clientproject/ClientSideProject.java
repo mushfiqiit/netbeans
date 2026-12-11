@@ -40,6 +40,7 @@ import java.util.logging.Logger;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.classpath.GlobalPathRegistry;
@@ -138,13 +139,13 @@ public class ClientSideProject implements Project {
     private final Lookup lookup;
     private final CallbackImpl callbackImpl = new CallbackImpl();
     private final ClientSideProjectBrowserProvider projectBrowserProvider;
-    volatile String name;
-    private volatile ClassPath sourcePath;
-    volatile ClassPathProviderImpl.PathImpl pathImpl;
+    @NullAllowed volatile String name;
+    @NullAllowed private volatile ClassPath sourcePath;
+    @NullAllowed volatile ClassPathProviderImpl.PathImpl pathImpl;
     // @GuardedBy("mutex & this")
-    ClientProjectEnhancedBrowserImplementation projectEnhancedBrowserImpl;
+    @NullAllowed ClientProjectEnhancedBrowserImplementation projectEnhancedBrowserImpl;
     // @GuardedBy("mutex & this")
-    WebBrowser projectWebBrowser;
+    @NullAllowed WebBrowser projectWebBrowser;
 
     final PlatformProvidersListener platformProvidersListener = new PlatformProvidersListenerImpl();
 
@@ -253,6 +254,7 @@ public class ClientSideProject implements Project {
         });
     }
 
+    @CheckForNull
     public static ClientProjectEnhancedBrowserImplementation createEnhancedBrowserImpl(Project p, WebBrowser wb) {
         for (ClientProjectEnhancedBrowserProvider provider : p.getLookup().lookupAll(ClientProjectEnhancedBrowserProvider.class)) {
             ClientProjectEnhancedBrowserImplementation impl = provider.getEnhancedBrowser(wb);
@@ -283,6 +285,7 @@ public class ClientSideProject implements Project {
         });
     }
 
+    @CheckForNull
     private RefreshOnSaveListener getRefreshOnSaveListener() {
         ClientProjectEnhancedBrowserImplementation ebi = getEnhancedBrowserImpl();
         if (ebi != null) {
@@ -423,6 +426,7 @@ public class ClientSideProject implements Project {
         return startFile;
     }
 
+    @CheckForNull
     public String getSelectedBrowser() {
         String s = getEvaluator().getProperty(ClientSideProjectConstants.PROJECT_SELECTED_BROWSER);
         return s;
@@ -655,7 +659,7 @@ public class ClientSideProject implements Project {
         private FileChangeListener siteRootChangesListener;
 
         // @GuardedBy("this")
-        private File siteRootFolder;
+        @NullAllowed private File siteRootFolder;
 
 
         public OpenHookImpl(ClientSideProject project) {
@@ -872,6 +876,7 @@ public class ClientSideProject implements Project {
 
     private final class ProjectWebRootProviderImpl implements ProjectWebRootProvider {
 
+        @CheckForNull
         @Override
         public FileObject getWebRoot(FileObject file) {
             FileObject siteRoot = getSiteRootFolder();
@@ -904,7 +909,7 @@ public class ClientSideProject implements Project {
 
         private final ClientSideProject project;
         // @GuardedBy("this")
-        private SearchInfo delegate = null;
+        @NullAllowed private SearchInfo delegate = null;
 
 
         public ProjectSearchInfo(ClientSideProject project) {
@@ -995,6 +1000,7 @@ public class ClientSideProject implements Project {
 
         private final class PropertiesImpl implements ClientSideModule.Properties {
 
+            @CheckForNull
             @Override
             public FileObject getStartFile() {
                 File startFile = getProjectProperties().getResolvedStartFile();
@@ -1051,11 +1057,13 @@ public class ClientSideProject implements Project {
 
     private final class ProjectDirectoriesProviderImpl implements ProjectDirectoriesProvider {
 
+        @CheckForNull
         @Override
         public FileObject getTestDirectory(boolean showFileChooser) {
             return ClientSideProject.this.getTestsFolder(showFileChooser);
         }
 
+        @CheckForNull
         @Override
         public FileObject getTestSeleniumDirectory(boolean showFileChooser) {
             return ClientSideProject.this.getTestsSeleniumFolder(showFileChooser);
@@ -1071,7 +1079,7 @@ public class ClientSideProject implements Project {
         }
 
         @Override
-        public void propertyChanged(Project project, PlatformProvider platformProvider, PropertyChangeEvent event) {
+        public void propertyChanged(@NullAllowed Project project, PlatformProvider platformProvider, PropertyChangeEvent event) {
             if (ClientSideProject.this.equals(project)) {
                 LOGGER.log(Level.FINE, "Processing platform provider event {0}", event);
                 String propertyName = event.getPropertyName();
@@ -1156,7 +1164,7 @@ public class ClientSideProject implements Project {
             }
         }
 
-        private void saveRunProperties(final String runAs, final Boolean runBrowser) {
+        private void saveRunProperties(@NullAllowed final String runAs, @NullAllowed final Boolean runBrowser) {
             RequestProcessor.getDefault().post(new Runnable() {
                 @Override
                 public void run() {

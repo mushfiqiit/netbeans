@@ -20,6 +20,7 @@ package org.netbeans.modules.selenium2.webclient.mocha.preferences;
 
 import java.util.prefs.Preferences;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.spi.project.support.ant.PropertyUtils;
@@ -53,7 +54,7 @@ public final class MochaJSPreferences {
         return resolvePath(project, getPreferences(project).get(MOCHA_DIR, null));
     }
 
-    public static void setMochaDir(Project project, String installDir) {
+    public static void setMochaDir(Project project, @NullAllowed String installDir) {
         getPreferences(project).put(MOCHA_DIR, installDir);
     }
     
@@ -73,6 +74,7 @@ public final class MochaJSPreferences {
         getPreferences(project).putBoolean(AUTO_WATCH, autoWatch);
     }
 
+    @CheckForNull
     private static String resolvePath(Project project, String filePath) {
         if (filePath == null
                 || filePath.trim().isEmpty()) {

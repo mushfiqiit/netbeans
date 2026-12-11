@@ -24,6 +24,7 @@ import org.apache.lucene.index.IndexReader;
 import org.apache.lucene.index.TermsEnum;
 import org.apache.lucene.search.Query;
 import org.apache.lucene.util.BytesRef;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.modules.parsing.lucene.support.Convertor;
 import org.netbeans.modules.parsing.lucene.support.Index;
@@ -91,6 +92,7 @@ class Convertors {
             this.delegate = convertor;
         }
 
+        @CheckForNull
         @Override
         public T convert(@NonNull final TermsEnum terms) {
             try {
@@ -124,6 +126,7 @@ class Convertors {
             this.delegate = convertor;
         }
 
+        @CheckForNull
         @Override
         public T convert(TermsEnum terms) {
             try {

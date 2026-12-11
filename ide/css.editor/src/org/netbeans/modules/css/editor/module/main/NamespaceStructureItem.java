@@ -22,6 +22,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 import javax.swing.ImageIcon;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.ElementHandle;
 import org.netbeans.modules.csl.api.ElementKind;
 import org.netbeans.modules.csl.api.HtmlFormatter;
@@ -108,6 +109,7 @@ public class NamespaceStructureItem implements StructureItem {
         return handle.to();
     }
 
+    @CheckForNull
     @Override
     public ImageIcon getCustomIcon() {
         return null;

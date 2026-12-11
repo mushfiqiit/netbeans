@@ -30,6 +30,7 @@ import javax.swing.text.Position;
 import javax.swing.text.Segment;
 import javax.swing.text.TabExpander;
 import javax.swing.text.View;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * Context used for rendering of a view.
@@ -60,6 +61,7 @@ public abstract class ViewRenderingContext {
      * Find instance of the <code>ViewRenderingContext</code>
      * for the given view.
      */
+    @CheckForNull
     public static synchronized ViewRenderingContext obtainContext(View v) {
        // return org.netbeans.lib.editor.view.PaintContextResolver.get(v);
         return null;

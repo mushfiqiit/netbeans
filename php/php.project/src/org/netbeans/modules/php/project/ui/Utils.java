@@ -35,6 +35,7 @@ import javax.swing.MutableComboBoxModel;
 import javax.swing.UIManager;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.modules.php.api.PhpVersion;
@@ -130,6 +131,7 @@ public final class Utils {
     /**
      * @return the selected file or <code>null</code>.
      */
+    @CheckForNull
     public static File browseFileAction(String dirKey, String title) {
         return browseAction(dirKey, title, true, null);
     }
@@ -137,6 +139,7 @@ public final class Utils {
     /**
      * @return the selected file or <code>null</code>.
      */
+    @CheckForNull
     public static File browseFileAction(String dirKey, String title, File workDir) {
         return browseAction(dirKey, title, true, workDir);
     }
@@ -144,6 +147,7 @@ public final class Utils {
     /**
      * @return the selected folder or <code>null</code>.
      */
+    @CheckForNull
     public static File browseLocationAction(String dirKey, String title) {
         return browseAction(dirKey, title, false, null);
     }
@@ -151,11 +155,13 @@ public final class Utils {
     /**
      * @return the selected folder or <code>null</code>.
      */
+    @CheckForNull
     public static File browseLocationAction(String dirKey, String title, File workDir) {
         return browseAction(dirKey, title, false, workDir);
     }
 
-    private static File browseAction(String dirKey, String title, boolean filesOnly, File workDir) {
+    @CheckForNull
+    private static File browseAction(String dirKey, String title, boolean filesOnly, @NullAllowed File workDir) {
         FileChooserBuilder builder = new FileChooserBuilder(dirKey)
                 .setTitle(title);
         if (workDir != null) {
@@ -175,7 +181,7 @@ public final class Utils {
     }
 
     public static void browseLocalServerAction(final JComboBox<LocalServer> localServerComboBox,
-            final MutableComboBoxModel<LocalServer> localServerComboBoxModel, String newSubfolderName, String title, String dirKey) {
+            final MutableComboBoxModel<LocalServer> localServerComboBoxModel, @NullAllowed String newSubfolderName, String title, String dirKey) {
         File preselected = null;
         LocalServer ls = (LocalServer) localServerComboBox.getSelectedItem();
         if (ls.getDocumentRoot() != null && ls.getDocumentRoot().length() > 0) {
@@ -226,6 +232,7 @@ public final class Utils {
         return selectedFile;
     }
 
+    @CheckForNull
     public static String validateTestSources(PhpProject project, String testDirPath) {
         if (!StringUtils.hasText(testDirPath)) {
             return NbBundle.getMessage(Utils.class, "MSG_FolderEmpty");
@@ -250,6 +257,7 @@ public final class Utils {
         return null;
     }
 
+    @CheckForNull
     public static String warnTestSources(PhpProject project, String testDirPath) {
         File testSourcesFile = new File(testDirPath);
         FileObject testSourcesFo = FileUtil.toFileObject(testSourcesFile);
@@ -259,6 +267,7 @@ public final class Utils {
         return null;
     }
 
+    @CheckForNull
     public static File getCanonicalFile(File file) {
         try {
             return file.getCanonicalFile();
@@ -324,6 +333,7 @@ public final class Utils {
      * @return localized error message in case of error, <code>null</code> otherwise.
      * @see #validateProjectDirectory(java.io.File, java.lang.String, boolean, boolean)
      */
+    @CheckForNull
     public static String validateProjectDirectory(String projectPath, String type, boolean allowNonEmpty,
             boolean allowInRoot) {
         return validateProjectDirectory(new File(projectPath), type, allowNonEmpty, allowInRoot);
@@ -339,6 +349,7 @@ public final class Utils {
      *                     (this parameter is taken into account only for *NIX OS).
      * @return localized error message in case of error, <code>null</code> otherwise.
      */
+    @CheckForNull
     public static String validateProjectDirectory(File project, String type, boolean allowNonEmpty,
             boolean allowInRoot) {
         assert project != null;
@@ -392,6 +403,7 @@ public final class Utils {
      * @return <code>true</code> if the directories are "independent".
      * @see #subdirectories(java.lang.String, java.lang.String)
      */
+    @CheckForNull
     public static String validateSourcesAndCopyTarget(String sources, String copyTarget) {
         if (subdirectories(sources, copyTarget)) {
             return NbBundle.getMessage(Utils.class, "MSG_SourcesEqualCopyTarget");
@@ -425,7 +437,8 @@ public final class Utils {
      * @return an error message in case that the text contains non-ASCII characters, <code>null</code> otherwise.
      * @see #isAsciiPrintable(char)
      */
-    public static String validateAsciiText(String text, String propertyName) {
+    @CheckForNull
+    public static String validateAsciiText(@NullAllowed String text, String propertyName) {
         assert propertyName != null;
         if (text == null) {
             return null;
@@ -493,6 +506,7 @@ public final class Utils {
      * @param preselected the preselected value, can be null.
      * @return the relative path to folder or <code>null</code> if nothing selected.
      */
+    @CheckForNull
     public static String browseFolderFile(PhpVisibilityQuery phpVisibilityQuery, FileObject folder, String preselected) throws FileNotFoundException {
         if (folder == null) {
             throw new FileNotFoundException();
@@ -522,6 +536,7 @@ public final class Utils {
      * @param preselected the preselected value, can be null.
      * @return the relative path to folder or <code>null</code> if nothing selected.
      */
+    @CheckForNull
     public static String browseSourceFile(PhpProject project, String preselected) {
         return browseSource(project, preselected, false);
     }
@@ -544,10 +559,12 @@ public final class Utils {
      * @param preselected the preselected value, can be null.
      * @return the relative path to folder or <code>null</code> if nothing selected.
      */
+    @CheckForNull
     public static String browseSourceFolder(PhpProject project, String preselected) {
         return browseSource(project, preselected, true);
     }
 
+    @CheckForNull
     private static String browseSource(PhpProject project, String preselected, boolean selectDirectory) {
         FileObject rootFolder = ProjectPropertiesSupport.getSourcesDirectory(project);
         assert rootFolder != null;
@@ -565,6 +582,7 @@ public final class Utils {
         return browseFolder(project, folder, preselected, true);
     }
 
+    @CheckForNull
     private static String browseFolder(PhpProject project, FileObject rootFolder, String preselected, boolean selectDirectory) {
         FileObject selected = BrowseFolders.showDialog(PhpVisibilityQuery.forProject(project), new FileObject[] {rootFolder},
                 selectDirectory ? DataFolder.class : DataObject.class, securePreselected(preselected, !selectDirectory));
@@ -574,6 +592,7 @@ public final class Utils {
         return null;
     }
 
+    @CheckForNull
     private static String securePreselected(String preselected, boolean removeExtension) {
         if (preselected == null) {
             return null;
@@ -608,7 +627,7 @@ public final class Utils {
             this(null);
         }
 
-        public PhpVersionComboBoxModel(PhpVersion preselected) {
+        public PhpVersionComboBoxModel(@NullAllowed PhpVersion preselected) {
             super(PhpVersion.values());
 
             if (preselected != null) {

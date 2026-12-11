@@ -38,6 +38,8 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.api.queries.VisibilityQuery;
 import org.netbeans.modules.web.clientproject.ClientSideProject;
@@ -86,7 +88,7 @@ public class CreateSiteTemplate extends javax.swing.JPanel implements ExplorerMa
     private ExplorerManager manager;
     private WizardPanel wp;
 
-    public CreateSiteTemplate(FileObject root, FileObject externalSiteRoot, WizardPanel wp) {
+    public CreateSiteTemplate(FileObject root, @NullAllowed FileObject externalSiteRoot, WizardPanel wp) {
         this.root = root;
         this.manager = new ExplorerManager();
         this.wp = wp;
@@ -273,7 +275,7 @@ public class CreateSiteTemplate extends javax.swing.JPanel implements ExplorerMa
 
         private final CreateSiteTemplate comp;
         private final ChangeSupport sup = new ChangeSupport(this);
-        private WizardDescriptor wd;
+        @NullAllowed private WizardDescriptor wd;
 
         public WizardPanel(ClientSideProject p) {
             FileObject siteRoot = p.getSiteRootFolder();
@@ -360,6 +362,7 @@ public class CreateSiteTemplate extends javax.swing.JPanel implements ExplorerMa
             });
         }
 
+        @CheckForNull
         @NbBundle.Messages({
             "# {0} - template name",
             "CreateSiteTemplate.info.templateCreating=Creating template {0}...",
@@ -584,7 +587,7 @@ public class CreateSiteTemplate extends javax.swing.JPanel implements ExplorerMa
 
         private Boolean checked = Boolean.TRUE;
         private OurFilteredNode node;
-        private JComponent comp;
+        @NullAllowed private JComponent comp;
 
         @Override
         public boolean isCheckable() {

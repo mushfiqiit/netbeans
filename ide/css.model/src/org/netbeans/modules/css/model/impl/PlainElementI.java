@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.css.model.impl;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.lib.api.Node;
 import org.netbeans.modules.css.model.api.Model;
 import org.netbeans.modules.css.model.api.PlainElement;
@@ -28,14 +29,14 @@ import org.netbeans.modules.css.model.api.PlainElement;
  */
 public class PlainElementI extends ModelElement implements PlainElement {
 
-    private CharSequence content;
+    @NullAllowed private CharSequence content;
     private final ModelElementListener emptyElementListener = new ModelElementListener.Adapter();
 
     public PlainElementI(Model model) {
         super(model);
     }
 
-    public PlainElementI(Model model, CharSequence text) {
+    public PlainElementI(Model model, @NullAllowed CharSequence text) {
         super(model);
         this.content = text;
     }
@@ -51,7 +52,7 @@ public class PlainElementI extends ModelElement implements PlainElement {
     }
 
     @Override
-    public void setContent(CharSequence content) {
+    public void setContent(@NullAllowed CharSequence content) {
         this.content = content;
         fireElementChanged();
     }

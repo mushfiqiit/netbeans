@@ -22,6 +22,7 @@ package org.netbeans.spi.quicksearch;
 import java.util.List;
 import javax.swing.KeyStroke;
 import org.netbeans.api.annotations.common.CheckReturnValue;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.quicksearch.CategoryResult;
 import org.netbeans.modules.quicksearch.ResultsModel;
     
@@ -94,7 +95,7 @@ public final class SearchResponse {
      * SearchProvider.evaluate(...) immediately if false is returned.
      */
     @CheckReturnValue public boolean addResult(Runnable action, String htmlDisplayName,
-                            String displayHint, List <? extends KeyStroke> shortcut) {
+                            @NullAllowed String displayHint, @NullAllowed List <? extends KeyStroke> shortcut) {
         return catResult.addItem(
                 new ResultsModel.ItemResult(catResult, sRequest, action,
                 htmlDisplayName, shortcut, displayHint));

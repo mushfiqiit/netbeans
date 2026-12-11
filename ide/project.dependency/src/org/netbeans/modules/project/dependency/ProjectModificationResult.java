@@ -26,6 +26,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 import org.netbeans.api.actions.Savable;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lsp.WorkspaceEdit;
 import org.netbeans.modules.project.dependency.impl.ProjectModificationResultImpl;
 import org.netbeans.modules.project.dependency.impl.WorkspaceEditAdapter;
@@ -72,7 +73,7 @@ public final class ProjectModificationResult implements ModificationResult {
         return wrapEdits().getResultingSource(file);
     }
     
-    private WorkspaceEditAdapter wrapEdits;
+    @NullAllowed private WorkspaceEditAdapter wrapEdits;
     
     WorkspaceEditAdapter wrapEdits() {
         if (wrapEdits == null) {

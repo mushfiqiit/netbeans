@@ -26,6 +26,7 @@ import com.sun.source.tree.Tree;
 import com.sun.source.tree.TypeParameterTree;
 import com.sun.source.tree.VariableTree;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import java.util.Collections;
 import javax.lang.model.element.Element;
@@ -65,6 +66,7 @@ import static org.netbeans.modules.java.hints.bugs.Bundle.*;
 })
 public class CloneAndCloneable {
     
+    @CheckForNull
     @TriggerPattern("$mods$ $type clone() throws $exc$ { $stmts$; }") // NOI18N
     @Hint(category = "bugs",
           displayName = "#DN_CloneAndCloneable_cloneWithoutSuperClone", // NOI18N
@@ -97,6 +99,7 @@ public class CloneAndCloneable {
         private final CompilationInfo info;
         private final ExecutableElement superClone;
 
+        @CheckForNull
         @Override
         public Boolean reduce(Boolean r1, Boolean r2) {
             return (r1 == Boolean.TRUE || r2 == Boolean.TRUE) ? Boolean.TRUE : null;
@@ -122,6 +125,7 @@ public class CloneAndCloneable {
         
     }
     
+    @CheckForNull
     @TriggerPattern("$mods$ $type clone() throws $exc$ { $stmts$; }") // NOI18N
     @Hint(category = "bugs",
           displayName = "#DN_CloneAndCloneable_cloneWithoutThrows", // NOI18N
@@ -194,6 +198,7 @@ public class CloneAndCloneable {
         }
     }
     
+    @CheckForNull
     @TriggerPattern("$mods$ $type clone() throws $exc$ { $stmts$; }") // NOI18N
     @Hint(category = "bugs",
           displayName = "#DN_CloneAndCloneable_cloneInNonCloneableClass", // NOI18N
@@ -256,6 +261,7 @@ public class CloneAndCloneable {
         return ee.getParameters().isEmpty() && ee.getSimpleName().contentEquals("clone"); // NOI18N
     }
     
+    @CheckForNull
     @Hint(category = "bugs",
           displayName = "#DN_CloneAndCloneable_cloneableWithoutClone", // NOI18N
           description = "#DESC_CloneAndCloneable_cloneableWithoutClone", // NOI18N

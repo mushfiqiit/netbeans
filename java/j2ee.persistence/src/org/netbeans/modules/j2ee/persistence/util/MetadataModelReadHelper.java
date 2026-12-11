@@ -22,6 +22,7 @@ package org.netbeans.modules.j2ee.persistence.util;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.j2ee.metadata.model.api.MetadataModel;
 import org.netbeans.modules.j2ee.metadata.model.api.MetadataModelAction;
 import org.openide.util.ChangeSupport;
@@ -151,7 +152,7 @@ public class MetadataModelReadHelper<T, R> {
     private Reader reader;
     private volatile State state = State.IDLE;
     private volatile R result;
-    private volatile ExecutionException executionException;
+    @NullAllowed private volatile ExecutionException executionException;
 
     private static RequestProcessor RP = new RequestProcessor(MetadataModelReadHelper.class.getName(), 100);//100 will work rarely, in general it's used only once and only multile reinvocation of the dialog may cause problems
     /**

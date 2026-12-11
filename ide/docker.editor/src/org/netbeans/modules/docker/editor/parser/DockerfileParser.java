@@ -20,6 +20,7 @@ package org.netbeans.modules.docker.editor.parser;
 
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.api.Snapshot;
 import org.netbeans.modules.parsing.api.Task;
 import org.netbeans.modules.parsing.spi.ParseException;
@@ -31,7 +32,7 @@ import org.netbeans.modules.parsing.spi.SourceModificationEvent;
  * @author Tomas Zezula
  */
 public final class DockerfileParser extends Parser {
-    private Snapshot current;
+    @NullAllowed private Snapshot current;
 
     public DockerfileParser() {
     }

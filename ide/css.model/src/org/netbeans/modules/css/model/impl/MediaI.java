@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.css.model.impl;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.lib.api.Node;
 import org.netbeans.modules.css.model.api.Media;
 import org.netbeans.modules.css.model.api.MediaBody;
@@ -33,7 +35,7 @@ import org.openide.util.CharSequences;
 public class MediaI extends ModelElement implements Media {
 
     private MediaQueryList mediaQueryList;
-    private MediaBody mediaBody;
+    @NullAllowed private MediaBody mediaBody;
     
     
     private final ModelElementListener elementListener = new ModelElementListener.Adapter() {
@@ -87,6 +89,7 @@ public class MediaI extends ModelElement implements Media {
         setElement(mediaQueryList);
     }
 
+    @CheckForNull
     @Override
     public MediaBody getMediaBody() {
         return mediaBody;

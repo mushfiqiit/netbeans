@@ -50,6 +50,8 @@ import org.eclipse.lsp4j.TextDocumentEdit;
 import org.eclipse.lsp4j.TextEdit;
 import org.eclipse.lsp4j.WorkspaceEdit;
 import org.eclipse.lsp4j.jsonrpc.messages.Either;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.queries.FileEncodingQuery;
 import org.netbeans.modules.lsp.client.LSPBindings;
 import org.netbeans.modules.lsp.client.Utils;
@@ -102,21 +104,25 @@ public class Refactoring {
             this.params = params;
         }
 
+        @CheckForNull
         @Override
         public Problem preCheck() {
             return null;
         }
 
+        @CheckForNull
         @Override
         public Problem checkParameters() {
             return null;
         }
 
+        @CheckForNull
         @Override
         public Problem fastCheckParameters() {
             return null;
         }
 
+        @CheckForNull
         @Override
         public Problem prepare(RefactoringElementsBag refactoringElements) {
             BiConsumer<LSPBindings, List<? extends Location>> handleResult = (server, usages) -> {
@@ -175,21 +181,25 @@ public class Refactoring {
             this.params = params;
         }
 
+        @CheckForNull
         @Override
         public Problem preCheck() {
             return null;
         }
 
+        @CheckForNull
         @Override
         public Problem checkParameters() {
             return null;
         }
 
+        @CheckForNull
         @Override
         public Problem fastCheckParameters() {
             return null;
         }
 
+        @CheckForNull
         @Override
         public Problem prepare(RefactoringElementsBag refactoringElements) {
             BiConsumer<LSPBindings, WorkspaceEdit> handleResult = (server, edit) -> {
@@ -311,6 +321,7 @@ public class Refactoring {
             return getProblem();
         }
 
+        @CheckForNull
         private Difference textEdit2Difference(FileObject file, TextEdit edit) {
             if (file != null) {
                 try {
@@ -340,7 +351,7 @@ public class Refactoring {
     protected static class RefactoringBase implements Environment {
         private final AtomicBoolean cancel = new AtomicBoolean();
         private final List<Runnable> cancelCallbacks = new ArrayList<>();
-        private Problem problem;
+        @NullAllowed private Problem problem;
 
         public void cancelRequest() {
             cancel.set(true);
@@ -380,6 +391,7 @@ public class Refactoring {
             problem = current;
         }
 
+        @CheckForNull
         protected Problem getProblem() {
             return problem;
         }
@@ -390,9 +402,9 @@ public class Refactoring {
 
         private final String annotatedLine;
         private final FileObject file;
-        private final PositionBounds bounds;
+        @NullAllowed private final PositionBounds bounds;
 
-        public LSPRefactoringElementImpl(String annotatedLine, FileObject file, PositionBounds bounds) {
+        public LSPRefactoringElementImpl(String annotatedLine, FileObject file, @NullAllowed PositionBounds bounds) {
             this.annotatedLine = annotatedLine;
             this.file = file;
             this.bounds = bounds;
@@ -425,6 +437,7 @@ public class Refactoring {
             return file;
         }
 
+        @CheckForNull
         @Override
         public PositionBounds getPosition() {
             return bounds;
@@ -496,6 +509,7 @@ public class Refactoring {
             return fo;
         }
 
+        @CheckForNull
         @Override
         public PositionBounds getPosition() {
             return null;
@@ -577,6 +591,7 @@ public class Refactoring {
             return URLMapper.findFileObject(res);
         }
 
+        @CheckForNull
         @Override
         public PositionBounds getPosition() {
             return null;
@@ -617,7 +632,7 @@ public class Refactoring {
             return getText();
         }
 
-        private FileObject target;
+        @NullAllowed private FileObject target;
 
         @Override
         public void performChange() {
@@ -672,6 +687,7 @@ public class Refactoring {
             return Pair.of(existing, path.toString());
         }
 
+        @CheckForNull
         @Override
         public PositionBounds getPosition() {
             return null;
@@ -687,6 +703,7 @@ public class Refactoring {
     @ServiceProvider(service=RefactoringPluginFactory.class)
     public static class FactoryImpl implements RefactoringPluginFactory {
 
+        @CheckForNull
         @Override
         public RefactoringPlugin createInstance(AbstractRefactoring refactoring) {
             if (refactoring instanceof WhereUsedQuery) {

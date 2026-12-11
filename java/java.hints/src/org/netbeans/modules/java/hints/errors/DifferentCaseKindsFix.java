@@ -27,6 +27,7 @@ import com.sun.source.util.TreePath;
 import java.util.Collections;
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.modules.java.hints.Feature;
 import org.netbeans.modules.java.hints.spi.ErrorRule;
@@ -50,6 +51,7 @@ public class DifferentCaseKindsFix implements ErrorRule<Void> {
         return ERROR_CODES;
     }
 
+    @CheckForNull
     @Override
     public List<Fix> run(CompilationInfo info, String diagnosticKey, int offset, TreePath treePath, Data<Void> data) {
         if (!Feature.SWITCH_EXPRESSIONS.isEnabled(info)) {

@@ -20,6 +20,7 @@ package org.netbeans.modules.refactoring.plugins;
 
 import java.io.IOException;
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.refactoring.api.Problem;
 import org.netbeans.modules.refactoring.api.SafeDeleteRefactoring;
 import org.netbeans.modules.refactoring.spi.BackupFacility;
@@ -49,11 +50,13 @@ public class FileDeletePlugin implements RefactoringPlugin {
         this.refactoring = refactoring;
     }
     
+    @CheckForNull
     @Override
     public Problem preCheck() {
         return null;
     }
     
+    @CheckForNull
     @Override
     public Problem prepare(RefactoringElementsBag elements) {
         for (FileObject fo: refactoring.getRefactoringSource().lookupAll(FileObject.class)) {
@@ -62,11 +65,13 @@ public class FileDeletePlugin implements RefactoringPlugin {
         return null;
     }
     
+    @CheckForNull
     @Override
     public Problem fastCheckParameters() {
         return null;
     }
         
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         return null;

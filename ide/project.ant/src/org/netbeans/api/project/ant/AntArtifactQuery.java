@@ -22,6 +22,7 @@ package org.netbeans.api.project.ant;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.spi.project.ant.AntArtifactProvider;
 import org.netbeans.spi.project.ant.AntArtifactQueryImplementation;
@@ -44,6 +45,7 @@ public class AntArtifactQuery {
      * @param file a file which might be built by some Ant target
      * @return an Ant artifact object describing it, or null if it is not recognized
      */
+    @CheckForNull
     public static AntArtifact findArtifactFromFile(File file) {
         if (!file.equals(FileUtil.normalizeFile(file))) {
             throw new IllegalArgumentException("Parameter file was not "+  // NOI18N
@@ -66,6 +68,7 @@ public class AntArtifactQuery {
      * @return an artifact produced by that project with the specified target,
      *         or null if none such can be found
      */
+    @CheckForNull
     public static AntArtifact findArtifactByID(Project p, String id) {
         AntArtifactProvider prov = p.getLookup().lookup(AntArtifactProvider.class);
         if (prov == null) {

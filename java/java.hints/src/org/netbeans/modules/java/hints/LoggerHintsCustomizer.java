@@ -24,6 +24,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  *
@@ -213,6 +214,7 @@ public class LoggerHintsCustomizer extends javax.swing.JPanel {
         p.put(CUSTOM_LOGGERS, sb.toString());
     }
 
+    @CheckForNull
     private List<String> loadLoggersFromPrefs() {
         String loggers = p.get(CUSTOM_LOGGERS, null);
         if (loggers == null || loggers.equals("")) {

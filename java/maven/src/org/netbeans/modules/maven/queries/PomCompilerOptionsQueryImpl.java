@@ -28,6 +28,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.NbMavenProjectImpl;
 import org.netbeans.modules.maven.api.Constants;
 import org.netbeans.modules.maven.api.NbMavenProject;
@@ -72,7 +73,7 @@ public final class PomCompilerOptionsQueryImpl implements CompilerOptionsQueryIm
         private static final String ARG_PARAMETERS = "-parameters"; // NOI18N
         private final ChangeSupport cs;
         //@GuardedBy("this")
-        private List<String> cache;
+        @NullAllowed private List<String> cache;
 
         //@GuardedBy("this")
         private final NbMavenProjectImpl proj;

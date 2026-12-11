@@ -31,6 +31,7 @@ import java.util.logging.Logger;
 import javax.swing.JPanel;
 import javax.swing.event.PopupMenuEvent;
 import javax.swing.event.PopupMenuListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.refactoring.java.callhierarchy.CallHierarchyModel.HierarchyType;
 import org.netbeans.modules.refactoring.java.callhierarchy.CallHierarchyModel.Scope;
 import org.openide.explorer.ExplorerManager;
@@ -50,7 +51,7 @@ import org.openide.windows.WindowManager;
  */
 final class CallHierarchyTopComponent extends TopComponent implements ExplorerManager.Provider {
 
-    private static CallHierarchyTopComponent instance;
+    @NullAllowed private static CallHierarchyTopComponent instance;
     /** path to the icon used by the component and its open action */
     static final String ICON_PATH = "org/netbeans/modules/refactoring/java/resources/callhierarchy.png"; // NOI18N
 
@@ -58,7 +59,7 @@ final class CallHierarchyTopComponent extends TopComponent implements ExplorerMa
     
     private final ExplorerManager manager;
     private final ExplorerManager managerCtx = new ExplorerManager();
-    private CallHierarchyModel model;
+    @NullAllowed private CallHierarchyModel model;
 
     private CallHierarchyTopComponent() {
         manager = new ExplorerManager();

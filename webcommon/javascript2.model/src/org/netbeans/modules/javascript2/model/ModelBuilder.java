@@ -20,6 +20,7 @@ package org.netbeans.modules.javascript2.model;
 
 import com.oracle.js.parser.ir.FunctionNode;
 import java.util.Stack;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.spi.ParserResult;
 import org.netbeans.modules.javascript2.model.api.JsObject;
 import org.netbeans.modules.javascript2.model.api.JsWith;
@@ -36,7 +37,7 @@ public final class ModelBuilder {
     private final Stack<DeclarationScopeImpl> functionStack;
     private int anonymObjectCount;
     private int withObjectCount;
-    private JsWith currentWith;
+    @NullAllowed private JsWith currentWith;
 
     public static final String WITH_OBJECT_NAME_START = "With$"; //NOI18N
     public static final String ANONYMOUS_OBJECT_NAME_START = "Anonym$"; //NOI18N
@@ -84,7 +85,7 @@ public final class ModelBuilder {
     /**
      * @param currentScope the currentScope to set
      */
-    void setCurrentObject(JsObjectImpl object) {
+    void setCurrentObject(@NullAllowed JsObjectImpl object) {
         this.stack.push(object);
         if (object instanceof DeclarationScopeImpl) {
             this.functionStack.push((DeclarationScopeImpl)object);

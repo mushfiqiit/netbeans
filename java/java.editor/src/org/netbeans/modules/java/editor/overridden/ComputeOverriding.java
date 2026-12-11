@@ -44,6 +44,7 @@ import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.ElementFilter;
 import javax.lang.model.util.Elements;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.java.source.SourceUtils;
@@ -64,6 +65,7 @@ public class ComputeOverriding {
         this.cancel = cancel;
     }
     
+    @CheckForNull
     public static AnnotationType detectOverrides(CompilationInfo info, TypeElement type, ExecutableElement ee, List<ElementDescription> result) {
         Map<ElementHandle<ExecutableElement>, List<ElementDescription>> method2Overriding = compute(info, ElementHandle.create(type), new AtomicBoolean());
         List<ElementDescription> res = method2Overriding.get(ElementHandle.create(ee));
@@ -85,6 +87,7 @@ public class ComputeOverriding {
         return null;
     }
     
+    @CheckForNull
     public Map<ElementHandle<? extends Element>, List<ElementDescription>> process(CompilationInfo info) {
         IsOverriddenVisitor v = new IsOverriddenVisitor(info, cancel);
         CompilationUnitTree unit = info.getCompilationUnit();
@@ -156,6 +159,7 @@ public class ComputeOverriding {
         }
     }
 
+    @CheckForNull
     private static Map<ElementHandle<ExecutableElement>, List<ElementDescription>> compute(CompilationInfo info, ElementHandle<TypeElement> forType, AtomicBoolean cancel) {
         DataHolder data = getDataFromCache(info);
         Map<ElementHandle<ExecutableElement>, List<ElementDescription>> result = data.data.get(forType);

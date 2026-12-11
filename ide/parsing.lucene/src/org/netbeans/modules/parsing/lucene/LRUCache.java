@@ -27,6 +27,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.concurrent.locks.ReadWriteLock;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 
 /**
@@ -63,6 +64,7 @@ final class LRUCache<K,V extends Evictable> {
         }
     }
 
+    @CheckForNull
     public V get(final K key) {
         assert key != null;
         this.lock.readLock().lock();
@@ -73,6 +75,7 @@ final class LRUCache<K,V extends Evictable> {
         }
     }
 
+    @CheckForNull
     public V remove (final K key) {
         assert key != null;
         this.lock.writeLock().lock();

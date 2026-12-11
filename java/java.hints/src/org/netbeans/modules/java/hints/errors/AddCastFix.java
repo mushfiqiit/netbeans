@@ -24,6 +24,7 @@ import com.sun.source.tree.ConditionalExpressionTree;
 import com.sun.source.tree.ExpressionTree;
 import com.sun.source.util.TreePath;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.JavaSource;
 import org.netbeans.api.java.source.TreeMaker;
@@ -39,11 +40,11 @@ import org.openide.util.NbBundle;
  */
 final class AddCastFix extends JavaFix {
     
-    private JavaSource js;
+    @NullAllowed private JavaSource js;
     private String treeName;
     private String type;
     private final TypeMirrorHandle<TypeMirror> targetType;
-    private final TreePathHandle idealTypeTree;
+    @NullAllowed private final TreePathHandle idealTypeTree;
     
     public AddCastFix(CompilationInfo info, TreePath expression, TreePath idealTypeTree, TypeMirror targetType) {
         super(info, expression);

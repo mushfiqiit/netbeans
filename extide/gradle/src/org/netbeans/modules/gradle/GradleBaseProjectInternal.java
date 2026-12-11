@@ -21,6 +21,8 @@ package org.netbeans.modules.gradle;
 import java.io.File;
 import java.util.Collections;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.spi.GradleFiles;
 import org.netbeans.modules.gradle.spi.ProjectInfoExtractor;
 import org.openide.util.lookup.ServiceProvider;
@@ -45,7 +47,7 @@ public class GradleBaseProjectInternal {
     /**
      * Gradle home directory
      */
-    private final File gradleHome;
+    @NullAllowed private final File gradleHome;
 
     /**
      * Returns version of Gradle that has loaded the project information. Returns 
@@ -59,11 +61,12 @@ public class GradleBaseProjectInternal {
      * Returns the gradle home directory. May return {@code null}.
      * @return gradle home directory, or {@code null}.
      */
+    @CheckForNull
     public File getGradleHome() {
         return gradleHome;
     }
 
-    GradleBaseProjectInternal(String gradleVersion, File gradleHome) {
+    GradleBaseProjectInternal(String gradleVersion, @NullAllowed File gradleHome) {
         this.gradleVersion = gradleVersion;
         this.gradleHome = gradleHome;
     }

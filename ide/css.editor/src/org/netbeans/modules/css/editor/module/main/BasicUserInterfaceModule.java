@@ -20,6 +20,7 @@ package org.netbeans.modules.css.editor.module.main;
 
 import java.util.Arrays;
 import java.util.Collection;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.editor.module.spi.CssEditorModule;
 import org.netbeans.modules.css.editor.module.spi.EditorFeatureContext;
 import org.netbeans.modules.css.lib.api.CssModule;
@@ -56,7 +57,7 @@ public class BasicUserInterfaceModule extends ExtCssEditorModule implements CssM
                 "repeat-index"}); //NOI18N
     private static final String PROPERTIES_DEFINITION_PATH =
             "org/netbeans/modules/css/editor/module/main/properties/basic_user_interface"; //NOI18N
-    private static Collection<PropertyDefinition> propertyDescriptors;
+    @NullAllowed private static Collection<PropertyDefinition> propertyDescriptors;
 
     @Override
     public Collection<String> getPseudoClasses(EditorFeatureContext context) {

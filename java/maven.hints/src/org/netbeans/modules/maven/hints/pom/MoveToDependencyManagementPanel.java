@@ -27,6 +27,7 @@ import java.util.List;
 import javax.swing.Action;
 import javax.swing.SwingUtilities;
 import javax.swing.tree.TreeSelectionModel;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.maven.api.NbMavenProject;
 import org.netbeans.modules.maven.embedder.MavenEmbedder;
@@ -200,6 +201,7 @@ public final class MoveToDependencyManagementPanel extends javax.swing.JPanel im
         }
     }
 
+    @CheckForNull
     FileObject getSelectedPomFile() {
         Node[] nds = explorerManager.getSelectedNodes();
         if (nds.length > 0) {

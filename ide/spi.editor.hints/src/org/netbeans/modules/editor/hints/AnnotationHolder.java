@@ -61,6 +61,8 @@ import javax.swing.text.Element;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.Position;
 import javax.swing.text.StyledDocument;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
@@ -125,7 +127,7 @@ public final class AnnotationHolder implements ChangeListener, DocumentListener 
     //@GuardedBy(AWT)
     private final Set<JEditorPane> openedComponents;
     private FileObject file;
-    private DataObject od;
+    @NullAllowed private DataObject od;
     private final BaseDocument doc;
 
     private static Map<DataObject, AnnotationHolder> file2Holder = new HashMap<DataObject, AnnotationHolder>();
@@ -186,6 +188,7 @@ public final class AnnotationHolder implements ChangeListener, DocumentListener 
         }
     }
 
+    @CheckForNull
     public static synchronized AnnotationHolder getInstance(FileObject file) {
         if (file == null)
             return null;
@@ -294,9 +297,9 @@ public final class AnnotationHolder implements ChangeListener, DocumentListener 
     }
 
     private static class ToDo {
-        private final Position lineStart;
+        @NullAllowed private final Position lineStart;
         private final ParseErrorAnnotation a;
-        public ToDo(Position lineStart, ParseErrorAnnotation a) {
+        public ToDo(@NullAllowed Position lineStart, ParseErrorAnnotation a) {
             this.lineStart = lineStart;
             this.a = a;
         }
@@ -320,7 +323,7 @@ public final class AnnotationHolder implements ChangeListener, DocumentListener 
     }
     
     private static final RequestProcessor ATTACHING_THREAD = new RequestProcessor(AnnotationHolder.class.getName(), 1, false, false);
-    private List<ToDo> todo;
+    @NullAllowed private List<ToDo> todo;
     private final Object todoLock = new Object();
     private final Task ATTACHER = ATTACHING_THREAD.create(new Runnable() {
         @Override public void run() {
@@ -686,7 +689,7 @@ public final class AnnotationHolder implements ChangeListener, DocumentListener 
         return errors;
     }
 
-    private List<ErrorDescription> getErrorsForLine(Position line, boolean create) {
+    private List<ErrorDescription> getErrorsForLine(@NullAllowed Position line, boolean create) {
         List<ErrorDescription> errors = line2Errors.get(line);
 
         if (errors == null && create) {
@@ -803,6 +806,7 @@ public final class AnnotationHolder implements ChangeListener, DocumentListener 
         attachAnnotation(line, pea, synchronous);   
     }
 
+    @CheckForNull
     public Pair<FixData, String> buildUpFixDataForLine(int caretLine) {
         try {
             Position line = getPosition(caretLine, false);
@@ -1197,6 +1201,7 @@ public final class AnnotationHolder implements ChangeListener, DocumentListener 
         }
     }
 
+    @CheckForNull
     private synchronized Position getPosition(int lineNumber, boolean create) throws BadLocationException {
         try {
             while (true) {
@@ -1448,6 +1453,7 @@ public final class AnnotationHolder implements ChangeListener, DocumentListener 
         }
     }
 
+        @CheckForNull
         public static String resolveWarnings(final Document document, final int startOffset, final int endOffset) {
             final Object source = document.getProperty(Document.StreamDescriptionProperty);
 
@@ -1542,7 +1548,7 @@ public final class AnnotationHolder implements ChangeListener, DocumentListener 
         
     private static final class TooltipResolver implements HighlightAttributeValue<String> {
 
-        public String getValue(final JTextComponent component, final Document document, Object attributeKey, final int startOffset, final int endOffset) {
+        public String getValue(@NullAllowed final JTextComponent component, final Document document, Object attributeKey, final int startOffset, final int endOffset) {
             return resolveWarnings(document, startOffset, endOffset) + NbBundle.getMessage(AnnotationHolder.class, "LBL_shortcut_promotion");
         }
 

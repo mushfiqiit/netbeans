@@ -30,6 +30,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.gradle.api.execute.GradleExecConfiguration;
 import org.netbeans.modules.gradle.execute.GradleExecAccessor;
@@ -91,7 +92,7 @@ public class ConfigurationSnapshot {
         return activeConfiguration;
     }
 
-    public void setActiveConfiguration(GradleExecConfiguration ac) {
+    public void setActiveConfiguration(@NullAllowed GradleExecConfiguration ac) {
         // maybe the original instance, so find a copy
         for (GradleExecConfiguration c : configurations) {
             if ((c.isDefault() && ac == null) ||
@@ -144,7 +145,7 @@ public class ConfigurationSnapshot {
         return configurations;
     }
     
-    public GradleExecConfiguration createNew(String id) {
+    public GradleExecConfiguration createNew(@NullAllowed String id) {
         int maxId = -1;
         // find the highest user-number
         for (GradleExecConfiguration c : configurations) {
@@ -207,7 +208,7 @@ public class ConfigurationSnapshot {
         return sharedConfigs.contains(c.getId());
     }
     
-    public boolean updateConfiguration(GradleExecConfiguration c, String dispName, Map<String, String> properties, String args) {
+    public boolean updateConfiguration(GradleExecConfiguration c, @NullAllowed String dispName, @NullAllowed Map<String, String> properties, @NullAllowed String args) {
         boolean ch = !(
                     Objects.equals(dispName, c.getName()) &&
                     Objects.equals(properties, c.getProjectProperties()) &&

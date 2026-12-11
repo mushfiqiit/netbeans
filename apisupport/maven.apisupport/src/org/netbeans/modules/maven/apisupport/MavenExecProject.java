@@ -21,6 +21,7 @@ package org.netbeans.modules.maven.apisupport;
 
 import java.io.IOException;
 import java.util.Arrays;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.modules.apisupport.project.spi.ExecProject;
@@ -42,6 +43,7 @@ public class MavenExecProject implements ExecProject {
         this.p = p;
     }
 
+    @CheckForNull
     @Messages({"# {0} - project display name", "MavenExecProject_run=Run {0}"})
     @Override public Task execute(String... args) throws IOException {
         Project app = MavenNbModuleImpl.findAppProject(p);

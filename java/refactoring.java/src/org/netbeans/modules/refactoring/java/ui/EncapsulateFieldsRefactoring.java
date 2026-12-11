@@ -23,6 +23,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.Set;
 import javax.lang.model.element.Modifier;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.TreePathHandle;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
 import org.openide.util.lookup.Lookups;
@@ -164,8 +165,8 @@ public final class EncapsulateFieldsRefactoring extends AbstractRefactoring {
      */
     public static final class EncapsulateFieldInfo {
         TreePathHandle field;
-        String getterName;
-        String setterName;
+        @NullAllowed String getterName;
+        @NullAllowed String setterName;
         
         /**
          * Creates an instance of Encapsulate Field Info
@@ -173,7 +174,7 @@ public final class EncapsulateFieldsRefactoring extends AbstractRefactoring {
          * @param getterName 
          * @param setterName 
          */
-        public EncapsulateFieldInfo(TreePathHandle field, String getterName, String setterName) {
+        public EncapsulateFieldInfo(TreePathHandle field, @NullAllowed String getterName, @NullAllowed String setterName) {
             this.field = field;
             this.getterName = getterName;
             this.setterName = setterName;

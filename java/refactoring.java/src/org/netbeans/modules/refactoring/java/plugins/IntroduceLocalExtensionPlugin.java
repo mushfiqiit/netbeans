@@ -25,6 +25,7 @@ import java.util.Set;
 import javax.lang.model.element.Element;
 import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.Modifier;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.*;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
 import org.netbeans.modules.refactoring.api.Problem;
@@ -49,6 +50,7 @@ public final class IntroduceLocalExtensionPlugin extends JavaRefactoringPlugin {
         this.treePathHandle = refactoring.getRefactoringSource().lookup(TreePathHandle.class);
     }
 
+    @CheckForNull
     @Override
     protected JavaSource getJavaSource(Phase p) {
         switch (p) {
@@ -61,6 +63,7 @@ public final class IntroduceLocalExtensionPlugin extends JavaRefactoringPlugin {
         return null;
     }
 
+    @CheckForNull
     @Override
     protected Problem preCheck(CompilationController info) throws IOException {
         fireProgressListenerStart(AbstractRefactoring.PRE_CHECK, 4);
@@ -84,6 +87,7 @@ public final class IntroduceLocalExtensionPlugin extends JavaRefactoringPlugin {
         return preCheckProblem;
     }
 
+    @CheckForNull
     @Override
     public Problem fastCheckParameters() {
         Problem fastCheckProblem = null;
@@ -126,6 +130,7 @@ public final class IntroduceLocalExtensionPlugin extends JavaRefactoringPlugin {
         return set;
     }
     
+    @CheckForNull
     @Override
     public Problem prepare(RefactoringElementsBag refactoringElements) {
         Set<FileObject> a = getRelevantFiles();

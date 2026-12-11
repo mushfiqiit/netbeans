@@ -20,6 +20,8 @@
 package org.netbeans.modules.projectimport.eclipse.core;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.projectimport.eclipse.core.spi.DotClassPathEntry;
 
 /**
@@ -29,9 +31,9 @@ import org.netbeans.modules.projectimport.eclipse.core.spi.DotClassPathEntry;
  */
 public final class DotClassPath {
 
-    private DotClassPathEntry output;
+    @NullAllowed private DotClassPathEntry output;
     
-    private DotClassPathEntry jreContainer;
+    @NullAllowed private DotClassPathEntry jreContainer;
     
     private List<DotClassPathEntry> sourceRoots;
     private List<DotClassPathEntry> classpath;
@@ -39,8 +41,8 @@ public final class DotClassPath {
     
     public DotClassPath(List<DotClassPathEntry> classpath, 
             List<DotClassPathEntry> sources, 
-            DotClassPathEntry output,
-            DotClassPathEntry jre) {
+            @NullAllowed DotClassPathEntry output,
+            @NullAllowed DotClassPathEntry jre) {
         this.sourceRoots = sources;
         this.classpath = classpath;
         this.output = output;
@@ -48,6 +50,7 @@ public final class DotClassPath {
         
     }
     
+    @CheckForNull
     public DotClassPathEntry getOutput() {
         return output;
     }
@@ -74,6 +77,7 @@ public final class DotClassPath {
      *
      * @see #getEntries()
      */
+    @CheckForNull
     public DotClassPathEntry getJREContainer() {
         return jreContainer;
     }

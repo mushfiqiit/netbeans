@@ -20,6 +20,7 @@ package org.netbeans.modules.java.hints.infrastructure;
 
 import java.util.List;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.java.source.CompilationInfo;
@@ -52,6 +53,7 @@ public class ErrorPositionRefresherHelper extends PositionRefresherHelper<Docume
         return true;
     }
 
+    @CheckForNull
     @Override
     public List<ErrorDescription> getErrorDescriptionsAt(CompilationInfo info, Context context, Document doc) throws Exception {
         DocumentVersionImpl upToDateDocumentVersion = getUpToDateDocumentVersion(context, doc);

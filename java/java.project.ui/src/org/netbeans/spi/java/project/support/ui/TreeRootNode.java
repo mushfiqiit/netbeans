@@ -38,6 +38,7 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.api.java.queries.AccessibilityQuery;
 import org.netbeans.api.project.SourceGroup;
@@ -183,6 +184,7 @@ final class TreeRootNode extends FilterNode implements PropertyChangeListener {
             this.reduced = reduced;
         }
         
+        @CheckForNull
         @Override
         public Node findPath(Node rootNode, Object o) {
             FileObject fo;
@@ -203,6 +205,7 @@ final class TreeRootNode extends FilterNode implements PropertyChangeListener {
             }
         }
 
+        @CheckForNull
         private Node findPathPlain(FileObject fo, FileObject groupRoot, Node rootNode) {
             FileObject folder = fo.isFolder() ? fo : fo.getParent();
             String relPath = FileUtil.getRelativePath(groupRoot, folder);
@@ -231,6 +234,7 @@ final class TreeRootNode extends FilterNode implements PropertyChangeListener {
             return null;
         }
 
+        @CheckForNull
         private Node findPathReduced(FileObject fo, Node n) {
             FileObject f = n.getLookup().lookup(FileObject.class);
             if (f == fo) {
@@ -390,15 +394,15 @@ final class TreeRootNode extends FilterNode implements PropertyChangeListener {
         
         private static final @StaticResource String PUBLIC_PACKAGE_BADGE = "org/netbeans/spi/java/project/support/ui/publicBadge.gif";    //NOI18N
         private static final @StaticResource String PRIVATE_PACKAGE_BADGE = "org/netbeans/spi/java/project/support/ui/privateBadge.gif";  //NOI18N
-        private static Image unlockBadge;
-        private static Image lockBadge;
+        @NullAllowed private static Image unlockBadge;
+        @NullAllowed private static Image lockBadge;
 
         /** Non-null only in reduced mode. */
-        private final DataFolder parent;
+        @NullAllowed private final DataFolder parent;
         /** Non-null only in reduced mode. */
         private final SourceGroup g;
         
-        private Action[] actions;
+        @NullAllowed private Action[] actions;
         private final Action testPackageAction;
         
         public PackageFilterNode(final Node origNode) {

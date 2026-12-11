@@ -21,6 +21,7 @@ package org.netbeans.modules.project.ui.actions;
 
 import javax.swing.AbstractAction;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /** Basic action. Serves as a base class for all projects specific
  * actions.
@@ -31,7 +32,7 @@ abstract class BasicAction extends AbstractAction {
 
     protected BasicAction() {}
 
-    protected BasicAction( String displayName, Icon icon ) {
+    protected BasicAction( @NullAllowed String displayName, @NullAllowed Icon icon ) {
         if ( displayName != null ) {
             setDisplayName( displayName );
         }

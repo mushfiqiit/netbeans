@@ -28,6 +28,7 @@ import java.util.NoSuchElementException;
 import java.util.Set;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.gradle.loaders.BuildPropertiesImplementation;
 
@@ -76,6 +77,7 @@ public final class BuildPropertiesSupport {
      * @param p the project
      * @return instance of {@link BuildPropertiesSupport} for the project, or {@code null}.
      */
+    @CheckForNull
     public static BuildPropertiesSupport get(Project p) {
         NbGradleProject nbgp = NbGradleProject.get(p);
         if (nbgp == null) {
@@ -101,6 +103,7 @@ public final class BuildPropertiesSupport {
      * @param propertyPath path to the property
      * @return Property instance or {@code null}
      */
+    @CheckForNull
     public Property findExtensionProperty(String extensionName, String propertyPath) {
         for (BuildPropertiesImplementation impl : impls) {
             Property p = impl.findProperty(new Property(null, EXTENSION, extensionName, PropertyKind.MAP, null, null), propertyPath);
@@ -119,6 +122,7 @@ public final class BuildPropertiesSupport {
      * @return Property instance or {@code null}
      * @see #findExtensionProperty(java.lang.String, java.lang.String) 
      */
+    @CheckForNull
     public Property findTaskProperty(String taskName, String propertyPath) {
         for (BuildPropertiesImplementation impl : impls) {
             Property p = impl.findProperty(new Property(null, TASK, taskName, PropertyKind.MAP, null, null), propertyPath);
@@ -144,7 +148,7 @@ public final class BuildPropertiesSupport {
         }
         class It implements Iterator<Property> {
             Iterator<BuildPropertiesImplementation> containers = impls.iterator();
-            Iterator<Property> del;
+            @NullAllowed Iterator<Property> del;
 
             @Override
             public boolean hasNext() {

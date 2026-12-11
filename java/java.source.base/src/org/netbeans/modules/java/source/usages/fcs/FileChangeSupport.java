@@ -22,6 +22,7 @@ package org.netbeans.modules.java.source.usages.fcs;
 import java.io.File;
 import java.util.Map;
 import java.util.WeakHashMap;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 import java.lang.ref.WeakReference;
 import java.util.HashMap;
@@ -100,7 +101,7 @@ public final class FileChangeSupport {
     private static final class Holder extends WeakReference<FileChangeSupportListener> implements FileChangeListener, Runnable {
         
         private final File path;
-        private FileObject current;
+        @NullAllowed private FileObject current;
         private File currentF;
         
         public Holder(FileChangeSupportListener listener, File path) {
@@ -142,7 +143,7 @@ public final class FileChangeSupport {
             }
         }
 
-        private void someChange(FileObject modified) {
+        private void someChange(@NullAllowed FileObject modified) {
             FileChangeSupportListener listener;
             FileObject oldCurrent, nueCurrent;
             File oldCurrentF, nueCurrentF;

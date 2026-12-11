@@ -19,6 +19,7 @@
 package org.netbeans.modules.maven.model.pom.impl;
 
 import java.util.Collections;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.maven.model.pom.*;
 import org.w3c.dom.Element;
 
@@ -110,6 +111,7 @@ public class ContributorImpl extends POMComponentImpl implements Contributor {
                 getModel().getPOMQNames().TIMEZONE.getQName());
     }
 
+    @CheckForNull
     @Override
     public java.util.List<String> getRoles() {
         StringList list = getRolesList();
@@ -141,6 +143,7 @@ public class ContributorImpl extends POMComponentImpl implements Contributor {
         }
     }
 
+    @CheckForNull
     private StringList getRolesList() {
         java.util.List<StringList> lists = getChildren(StringList.class);
         for (StringList list : lists) {

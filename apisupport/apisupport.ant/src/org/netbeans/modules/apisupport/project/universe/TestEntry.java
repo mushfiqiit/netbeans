@@ -24,6 +24,7 @@ import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.apisupport.project.NbModuleProject;
@@ -62,6 +63,7 @@ public final class TestEntry {
      * @param jarFile input file with tests
      * @return null when the file is not jarfile with tests
      */
+    @CheckForNull
     public static TestEntry get(File jarFile) {
         if (jarFile.getName().equals("tests.jar")) { // NOI18N
             // testtype/cluster/codenamebase/tests.jar
@@ -103,6 +105,7 @@ public final class TestEntry {
     /** Get source dir with tests.
      *  @return null if source dir was not located 
      */
+    @CheckForNull
     public URL getSrcDir() throws IOException {
         String nborgPath = getNetBeansOrgPath();
         if (nborgPath != null) {
@@ -139,6 +142,7 @@ public final class TestEntry {
         return null;
     }
     
+    @CheckForNull
     File getNBRoot() {
         File rootDir = getTestDistRoot();
         if (rootDir == null)
@@ -152,6 +156,7 @@ public final class TestEntry {
         return nbroot;
     } 
     
+    @CheckForNull
     public String getNetBeansOrgPath () throws IOException {
         File nbroot =  getNBRoot();
         if (nbroot != null && ModuleList.isNetBeansOrg(nbroot) ) {
@@ -173,6 +178,7 @@ public final class TestEntry {
      *  Get project for TestEntry
      *  @return null when project was not found
      */
+    @CheckForNull
     public Project getProject() {
         try {
             URL  url = getSrcDir();

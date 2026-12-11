@@ -24,6 +24,8 @@ import java.net.URL;
 import java.util.*;
 import java.util.logging.Logger;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.source.TreePathHandle;
 import org.netbeans.api.queries.VisibilityQuery;
@@ -53,11 +55,11 @@ public class MoveClassesUI implements RefactoringUI, RefactoringUIBypass {
     
     private List<FileObject> resources;
     private Set<FileObject> javaObjects;
-    private MoveClassPanel panel;
+    @NullAllowed private MoveClassPanel panel;
     private MoveRefactoring refactoring;
     private String targetPkgName = ""; //NOI18N
     private boolean disable;
-    private FileObject targetFolder;
+    @NullAllowed private FileObject targetFolder;
     private PasteType pasteType;
     
     static final String getString(String key) {
@@ -68,7 +70,7 @@ public class MoveClassesUI implements RefactoringUI, RefactoringUIBypass {
         this(javaObjects, null, null);
     }
 
-    public MoveClassesUI(Set<FileObject> javaObjects, FileObject targetFolder, PasteType paste) {
+    public MoveClassesUI(Set<FileObject> javaObjects, @NullAllowed FileObject targetFolder, PasteType paste) {
         this.disable = targetFolder != null;
         this.targetFolder = targetFolder;
         this.javaObjects=javaObjects;
@@ -134,6 +136,7 @@ public class MoveClassesUI implements RefactoringUI, RefactoringUIBypass {
         return targetPkgName.trim().length() == 0 ? getString ("LBL_DefaultPackage") : targetPkgName.trim ();
     }
     
+    @CheckForNull
     private Problem setParameters(boolean checkOnly) {
         if (panel==null) {
             return null;
@@ -156,11 +159,13 @@ public class MoveClassesUI implements RefactoringUI, RefactoringUIBypass {
         }
     }
     
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         return setParameters(true);
     }
     
+    @CheckForNull
     @Override
     public Problem setParameters() {
         return setParameters(false);

@@ -39,6 +39,7 @@ import java.util.stream.Collectors;
 import javax.swing.Icon;
 import javax.swing.event.ChangeListener;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.project.Project;
@@ -79,7 +80,7 @@ public class JDKProject implements Project {
     private final List<Root> roots;
     private final URI fakeOutput;
             final ModuleRepository moduleRepository;
-            final ModuleDescription currentModule;
+            @NullAllowed final ModuleDescription currentModule;
     private final PropertyEvaluator evaluator;
             final MapPropertyProvider properties;
             final ProviderImpl configurations;
@@ -280,15 +281,15 @@ public class JDKProject implements Project {
         public final String relPath;
         public final String displayName;
         public final RootKind kind;
-        public final Pattern includes;
-        public final Pattern excludes;
+        @NullAllowed public final Pattern includes;
+        @NullAllowed public final Pattern excludes;
         private final PropertyEvaluator evaluator;
-        private URL location;
+        @NullAllowed private URL location;
         private final ChangeSupport cs = new ChangeSupport(this);
-        private Root(String relPath, String displayName, RootKind kind, PropertyEvaluator evaluator, Pattern excludes) {
+        private Root(String relPath, String displayName, RootKind kind, PropertyEvaluator evaluator, @NullAllowed Pattern excludes) {
             this(relPath, displayName, kind, evaluator, null, excludes);
         }
-        private Root(String relPath, String displayName, RootKind kind, PropertyEvaluator evaluator, Pattern includes, Pattern excludes) {
+        private Root(String relPath, String displayName, RootKind kind, PropertyEvaluator evaluator, @NullAllowed Pattern includes, @NullAllowed Pattern excludes) {
             this.relPath = relPath;
             this.displayName = displayName;
             this.kind = kind;
@@ -406,6 +407,7 @@ public class JDKProject implements Project {
             return isJDKProject(projectDirectory);
         }
 
+        @CheckForNull
         @Override
         public Project loadProject(FileObject projectDirectory, ProjectState state) throws IOException {
             if (isProject(projectDirectory)) {
@@ -423,6 +425,7 @@ public class JDKProject implements Project {
             return null;
         }
 
+        @CheckForNull
         private Project loadModularProject(FileObject projectDirectory) {
             try {
                 ModuleRepository repository = ModuleDescription.getModules(projectDirectory);

@@ -25,6 +25,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.TreeUtilities;
 import org.netbeans.modules.java.hints.spi.ErrorRule;
@@ -88,6 +89,7 @@ public class ClassNameMismatch implements ErrorRule<Void> {
             return Bundle.FIX_ChangeFileName(newName + "." + toRename.getExt());
         }
 
+        @CheckForNull
         @Override
         public ChangeInfo implement() throws Exception {
             DataObject.find(toRename).rename(newName);

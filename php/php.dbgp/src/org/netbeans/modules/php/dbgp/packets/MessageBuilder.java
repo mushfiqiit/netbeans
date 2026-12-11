@@ -20,6 +20,7 @@ package org.netbeans.modules.php.dbgp.packets;
 
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.dbgp.packets.DbgpStream.StreamType;
 import org.w3c.dom.Node;
 
@@ -34,6 +35,7 @@ final class MessageBuilder {
     private MessageBuilder() {
     }
 
+    @CheckForNull
     static DbgpMessage createStream(Node node) {
         Node attr = node.getAttributes().getNamedItem(TYPE);
         assert attr != null;

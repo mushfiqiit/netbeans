@@ -18,6 +18,7 @@
  */
 package org.netbeans.api.java.platform;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.DialogDescriptor;
 import org.openide.DialogDisplayer;
 import org.openide.util.HelpCtx;
@@ -37,7 +38,7 @@ public final class PlatformsCustomizer {
      * @param  platform which should be selected, may be null
      * @return boolean for future extension, currently always true
      */
-    public static boolean showCustomizer (JavaPlatform platform) {
+    public static boolean showCustomizer (@NullAllowed JavaPlatform platform) {
         org.netbeans.modules.java.platform.ui.PlatformsCustomizer  customizer =
                 new org.netbeans.modules.java.platform.ui.PlatformsCustomizer (platform);
         javax.swing.JButton close = new javax.swing.JButton(NbBundle.getMessage(PlatformsCustomizer.class,"CTL_Close"));

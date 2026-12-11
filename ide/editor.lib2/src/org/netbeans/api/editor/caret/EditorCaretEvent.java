@@ -19,6 +19,7 @@
 package org.netbeans.api.editor.caret;
 
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Notification event about changes in editor caret.
@@ -32,9 +33,9 @@ public final class EditorCaretEvent extends java.util.EventObject {
     
     private final int affectedEndOffset;
     
-    private final MoveCaretsOrigin origin;
+    @NullAllowed private final MoveCaretsOrigin origin;
     
-    EditorCaretEvent(EditorCaret source, int affectedStartOffset, int affectedEndOffset, MoveCaretsOrigin origin) {
+    EditorCaretEvent(EditorCaret source, int affectedStartOffset, int affectedEndOffset, @NullAllowed MoveCaretsOrigin origin) {
         super(source);
         this.affectedStartOffset = affectedStartOffset;
         this.affectedEndOffset = affectedEndOffset;

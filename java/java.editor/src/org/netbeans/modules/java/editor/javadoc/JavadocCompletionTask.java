@@ -62,6 +62,7 @@ import javax.lang.model.type.TypeVariable;
 import javax.lang.model.util.Elements;
 import javax.lang.model.util.Types;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.lexer.JavaTokenId;
@@ -98,7 +99,8 @@ public class JavadocCompletionTask<T> extends UserTask {
         T createNameItem(String name, int startOffset);
         T createJavadocExecutableItem(CompilationInfo info, ExecutableElement e, ExecutableType et, int startOffset, boolean isInherited, boolean isDeprecated);
         T createJavadocTypeItem(CompilationInfo info, TypeElement elem, int startOffset, boolean isDeprecated);
-        T createJavaTypeItem(CompilationInfo info, TypeElement elem, DeclaredType type, int startOffset, ReferencesCount referencesCount, boolean isDeprecated, boolean smartType);
+        T createJavaTypeItem(CompilationInfo info, TypeElement elem, DeclaredType type, int startOffset, @NullAllowed ReferencesCount referencesCount, boolean isDeprecated, boolean smartType);
+        @CheckForNull
         T createLazyTypeItem(ElementHandle<TypeElement> handle, EnumSet<ElementKind> kinds, int startOffset, ReferencesCount referencesCount, Source source);
         T createJavaVariableItem(CompilationInfo info, VariableElement elem, TypeMirror type, int startOffset, boolean isInherited, boolean isDeprecated);
         T createPackageItem(String pkgFQN, int startOffset);
@@ -114,11 +116,11 @@ public class JavadocCompletionTask<T> extends UserTask {
     private final int caretOffset;
     private final ItemFactory<T> factory;
     private final boolean isAllQueryType;
-    private final Callable<Boolean> cancel;
+    @NullAllowed private final Callable<Boolean> cancel;
     private int anchorOffset = -1;
     private boolean hasAdditionalItems = false;
 
-    private JavadocCompletionTask(int caretOffset, ItemFactory<T> factory, boolean isAllQueryType, Callable<Boolean> cancel) {
+    private JavadocCompletionTask(int caretOffset, ItemFactory<T> factory, boolean isAllQueryType, @NullAllowed Callable<Boolean> cancel) {
         this.caretOffset = caretOffset;
         this.factory = factory;
         this.isAllQueryType = isAllQueryType;
@@ -240,7 +242,7 @@ public class JavadocCompletionTask<T> extends UserTask {
         }
     }
 
-    void resolveBlockTag(DocTreePath tag, JavadocContext jdctx) {
+    void resolveBlockTag(@NullAllowed DocTreePath tag, JavadocContext jdctx) {
         int pos;
         String prefix;
         if (tag != null) {
@@ -254,7 +256,7 @@ public class JavadocCompletionTask<T> extends UserTask {
         anchorOffset = pos;
     }
 
-    void resolveInlineTag(DocTreePath tag, JavadocContext jdctx) {
+    void resolveInlineTag(@NullAllowed DocTreePath tag, JavadocContext jdctx) {
         int pos;
         String prefix;
         if (tag != null) {
@@ -595,7 +597,7 @@ public class JavadocCompletionTask<T> extends UserTask {
         }
     }
 
-    private void completeClassOrPkg(String fqn, String prefix, int substitutionOffset, JavadocContext jdctx) {
+    private void completeClassOrPkg(@NullAllowed String fqn, String prefix, int substitutionOffset, JavadocContext jdctx) {
         String pkgPrefix;
         if (fqn == null) {
             pkgPrefix = prefix;
@@ -619,7 +621,7 @@ public class JavadocCompletionTask<T> extends UserTask {
         }
     }
 
-    private void completeThrowsOrPkg(String fqn, String prefix, int substitutionOffset, JavadocContext jdctx) {
+    private void completeThrowsOrPkg(@NullAllowed String fqn, String prefix, int substitutionOffset, JavadocContext jdctx) {
         final Elements elements = jdctx.javac.getElements();
         final Set<Element> excludes = new HashSet<Element>();
         String pkgPrefix;
@@ -668,6 +670,7 @@ public class JavadocCompletionTask<T> extends UserTask {
         }
     }
 
+    @CheckForNull
     private DeclaredType findDeclaredType(CharSequence fqn, Elements elements) {
         TypeElement re = elements.getTypeElement(fqn);
         if (re != null) {
@@ -697,7 +700,7 @@ public class JavadocCompletionTask<T> extends UserTask {
         }
     }
 
-    private void addMembers(final JavadocContext env, final String prefix, final int substitutionOffset, final TypeMirror type, final Element elem, final EnumSet<ElementKind> kinds, final DeclaredType baseType) {
+    private void addMembers(final JavadocContext env, final String prefix, final int substitutionOffset, final TypeMirror type, final Element elem, final EnumSet<ElementKind> kinds, @NullAllowed final DeclaredType baseType) {
         //        Set<? extends TypeMirror> smartTypes = /*queryType == COMPLETION_QUERY_TYPE ? env.getSmartTypes() :*/ null;
         final CompilationInfo controller = env.javac;
         final Trees trees = controller.getTrees();
@@ -941,7 +944,7 @@ public class JavadocCompletionTask<T> extends UserTask {
         }
     }
 
-    private TypeMirror asMemberOf(Element element, TypeMirror type, Types types) {
+    private TypeMirror asMemberOf(Element element, @NullAllowed TypeMirror type, Types types) {
         TypeMirror ret = element.asType();
         TypeMirror enclType = element.getEnclosingElement().asType();
         if (enclType.getKind() == TypeKind.DECLARED) {
@@ -957,7 +960,7 @@ public class JavadocCompletionTask<T> extends UserTask {
         return ret;
     }
 
-    private void addTypes(EnumSet<ElementKind> kinds, DeclaredType baseType, Set<? extends Element> toExclude, String prefix, int substitutionOffset, JavadocContext jdctx) {
+    private void addTypes(EnumSet<ElementKind> kinds, @NullAllowed DeclaredType baseType, Set<? extends Element> toExclude, String prefix, int substitutionOffset, JavadocContext jdctx) {
         if (isAllQueryType) {
             if (baseType == null) {
                 addAllTypes(jdctx, kinds, toExclude, prefix, substitutionOffset);
@@ -976,7 +979,7 @@ public class JavadocCompletionTask<T> extends UserTask {
         }
     }
 
-    private void addLocalAndImportedTypes(final JavadocContext env, final EnumSet<ElementKind> kinds, final DeclaredType baseType, final Set<? extends Element> toExclude, final String prefix, int substitutionOffset) {
+    private void addLocalAndImportedTypes(final JavadocContext env, final EnumSet<ElementKind> kinds, @NullAllowed final DeclaredType baseType, final Set<? extends Element> toExclude, final String prefix, int substitutionOffset) {
         final CompilationInfo controller = env.javac;
         final Trees trees = controller.getTrees();
         final Elements elements = controller.getElements();
@@ -1041,7 +1044,7 @@ public class JavadocCompletionTask<T> extends UserTask {
         }
     }
 
-    private void addInnerClasses(TypeElement te, EnumSet<ElementKind> kinds, DeclaredType baseType, Set<? extends Element> toExclude, String prefix, int substitutionOffset, JavadocContext jdctx) {
+    private void addInnerClasses(TypeElement te, EnumSet<ElementKind> kinds, @NullAllowed DeclaredType baseType, Set<? extends Element> toExclude, String prefix, int substitutionOffset, JavadocContext jdctx) {
         CompilationInfo controller = jdctx.javac;
         Element srcEl = jdctx.handle.resolve(controller);
         Elements elements = controller.getElements();
@@ -1060,7 +1063,7 @@ public class JavadocCompletionTask<T> extends UserTask {
         }
     }
 
-    private void addPackageContent(PackageElement pe, EnumSet<ElementKind> kinds, DeclaredType baseType, Set<? extends Element> toExclude, String prefix, int substitutionOffset, JavadocContext jdctx) {
+    private void addPackageContent(PackageElement pe, EnumSet<ElementKind> kinds, @NullAllowed DeclaredType baseType, Set<? extends Element> toExclude, String prefix, int substitutionOffset, JavadocContext jdctx) {
         CompilationInfo controller = jdctx.javac;
         Element srcEl = jdctx.handle.resolve(controller);
         Elements elements = controller.getElements();
@@ -1080,7 +1083,7 @@ public class JavadocCompletionTask<T> extends UserTask {
         }
     }
 
-    private boolean isOfKindAndType(TypeMirror type, Element e, EnumSet<ElementKind> kinds, TypeMirror base, Scope scope, Trees trees, Types types) {
+    private boolean isOfKindAndType(TypeMirror type, Element e, EnumSet<ElementKind> kinds, @NullAllowed TypeMirror base, Scope scope, Trees trees, Types types) {
         if (type.getKind() != TypeKind.ERROR && kinds.contains(e.getKind())) {
             if (base == null) {
                 return true;
@@ -1343,10 +1346,10 @@ public class JavadocCompletionTask<T> extends UserTask {
         private DocCommentTree comment;
         private DocSourcePositions positions;
         private TokenSequence<JavadocTokenId> jdts;
-        private TokenSequence<JavaTokenId> javats;
+        @NullAllowed private TokenSequence<JavaTokenId> javats;
         private Document doc;
-        private ReferencesCount count;
-        private TreePath javadocFor;
+        @NullAllowed private ReferencesCount count;
+        @NullAllowed private TreePath javadocFor;
 
         private JavadocContext(CompilationInfo javac) {
             this.javac = javac;

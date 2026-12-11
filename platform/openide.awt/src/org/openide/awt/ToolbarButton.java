@@ -19,6 +19,7 @@
 package org.openide.awt;
 
 import java.awt.event.MouseEvent;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * An implementation of a toolbar button.
@@ -34,7 +35,7 @@ public class ToolbarButton extends javax.swing.JButton {
     public ToolbarButton() {
     }
 
-    public ToolbarButton(javax.swing.Icon icon) {
+    public ToolbarButton(@NullAllowed javax.swing.Icon icon) {
         super(icon);
     }
 

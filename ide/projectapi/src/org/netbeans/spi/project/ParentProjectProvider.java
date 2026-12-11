@@ -18,6 +18,7 @@
  */
 package org.netbeans.spi.project;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 
 /**
@@ -35,6 +36,7 @@ public interface ParentProjectProvider {
      * 
      * @return the immediate parent if exists of <code>null</code>
      */
+    @CheckForNull
     Project getPartentProject();
 
 }

@@ -28,6 +28,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.ColoringAttributes;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.csl.api.SemanticAnalyzer;
@@ -121,7 +122,7 @@ public class SemanticAnalysis extends SemanticAnalyzer {
     private volatile boolean cancelled;
     private boolean checkIfResolveDeprecatedElements = true;
     private boolean isResolveDeprecatedElements = false;
-    private Map<OffsetRange, Set<ColoringAttributes>> semanticHighlights;
+    @NullAllowed private Map<OffsetRange, Set<ColoringAttributes>> semanticHighlights;
 
     public SemanticAnalysis() {
         semanticHighlights = null;
@@ -227,7 +228,7 @@ public class SemanticAnalysis extends SemanticAnalyzer {
         private final Snapshot snapshot;
         private final Model model;
         private final Program program;
-        private Set<QualifiedName> deprecatedTypes;
+        @NullAllowed private Set<QualifiedName> deprecatedTypes;
         // last visited type declaration
         private TypeInfo typeInfo;
 
@@ -329,7 +330,7 @@ public class SemanticAnalysis extends SemanticAnalyzer {
         }
 
         @Override
-        public void scan(ASTNode node) {
+        public void scan(@NullAllowed ASTNode node) {
             if (!isCancelled()) {
                 super.scan(node);
             }

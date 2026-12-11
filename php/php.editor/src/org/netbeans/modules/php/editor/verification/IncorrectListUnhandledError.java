@@ -21,6 +21,7 @@ package org.netbeans.modules.php.editor.verification;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.Error;
 import org.netbeans.modules.csl.spi.support.CancelSupport;
 import org.netbeans.modules.php.editor.parser.PHPParseResult;
@@ -95,7 +96,7 @@ public class IncorrectListUnhandledError extends UnhandledErrorRule {
             checkMixedList(elements, null, type, true);
         }
 
-        private void checkMixedList(List<ArrayElement> elements, Expression key, ListVariable.SyntaxType firstSyntaxType, boolean root) {
+        private void checkMixedList(List<ArrayElement> elements, @NullAllowed Expression key, ListVariable.SyntaxType firstSyntaxType, boolean root) {
             Expression firstKey = key;
             boolean first = root;
             for (ArrayElement element : elements) {

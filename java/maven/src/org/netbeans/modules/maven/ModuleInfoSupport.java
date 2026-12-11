@@ -36,6 +36,8 @@ import java.util.stream.Collectors;
 import javax.lang.model.element.ModuleElement;
 import org.apache.maven.artifact.Artifact;
 import org.apache.maven.project.MavenProject;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.JavaSource;
 import org.netbeans.api.java.source.SourceUtils;
 import org.netbeans.api.java.source.TreeMaker;
@@ -59,7 +61,7 @@ public class ModuleInfoSupport {
         
     private final DependencyType type;
     private final NbMavenProjectImpl project;
-    private FileObject moduleInfo;
+    @NullAllowed private FileObject moduleInfo;
     
     private final Set<String> declaredModules = new HashSet<>();
     
@@ -110,7 +112,7 @@ public class ModuleInfoSupport {
         populateDeclaredModules(moduleInfo);
     }
     
-    private synchronized void populateDeclaredModules(final FileObject moduleInfo) {        
+    private synchronized void populateDeclaredModules(@NullAllowed final FileObject moduleInfo) {        
         declaredModules.clear();
         if(moduleInfo != null) {
             Set<String> dm = getDeclaredModules(moduleInfo);
@@ -127,12 +129,14 @@ public class ModuleInfoSupport {
         return declaredModules != null ? !declaredModules.contains(name) : true;
     }
     
+    @CheckForNull
     private FileObject getModuleInfo() {
         MavenProject mp = project.getOriginalMavenProject();
         Collection<String> roots = type == DependencyType.TEST ? mp.getTestCompileSourceRoots() : mp.getCompileSourceRoots();
         return getModuleInfo(roots);
     }
     
+    @CheckForNull
     static FileObject getModuleInfo(Collection<String> sourceRoots) {
         // XXX cash me ?
         FileObject moduleInfo = null;
@@ -146,6 +150,7 @@ public class ModuleInfoSupport {
         return moduleInfo;
     }
     
+    @CheckForNull
     static Set<String> getDeclaredModules(NbMavenProjectImpl project) {
         FileObject moduleInfo = getModuleInfo(project.getOriginalMavenProject().getCompileSourceRoots());
         return moduleInfo != null ? getDeclaredModules(moduleInfo) : null;
@@ -190,7 +195,7 @@ public class ModuleInfoSupport {
                           .entrySet().forEach((e) -> addRequires(getModuleInfo(getRoots(mp, e.getKey())), e.getValue()));
     }
     
-    private static void addRequires(FileObject moduleInfo, Collection<? extends Artifact> artifacts) {
+    private static void addRequires(@NullAllowed FileObject moduleInfo, Collection<? extends Artifact> artifacts) {
         RP.post(() -> {
             if(moduleInfo != null) {
                 Set<String> declaredModules = getDeclaredModules(moduleInfo);

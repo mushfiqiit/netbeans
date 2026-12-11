@@ -19,6 +19,7 @@
 package org.netbeans.modules.css.model.api;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  *
@@ -26,6 +27,7 @@ import java.util.List;
  */
 public interface WebkitKeyframes extends Element {
     
+    @CheckForNull
     public AtRuleId getAtRuleId();
     
     public List<WebkitKeyframesBlock> getKeyFramesBlocks();

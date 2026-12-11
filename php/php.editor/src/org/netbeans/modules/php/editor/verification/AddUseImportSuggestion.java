@@ -24,6 +24,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 import javax.swing.text.BadLocationException;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.editor.BaseDocument;
 import org.netbeans.modules.csl.api.EditList;
@@ -135,7 +136,7 @@ public class AddUseImportSuggestion extends SuggestionRule {
         }
 
         @Override
-        public void scan(ASTNode node) {
+        public void scan(@NullAllowed ASTNode node) {
             if (CancelSupport.getDefault().isCancelled()) {
                 return;
             }
@@ -215,7 +216,7 @@ public class AddUseImportSuggestion extends SuggestionRule {
             super.visit(node);
         }
 
-        private void addImportHints(FullyQualifiedElement idxElement, final QualifiedName nodeName, NamespaceDeclaration currenNamespace, ASTNode node) {
+        private void addImportHints(FullyQualifiedElement idxElement, final QualifiedName nodeName, @NullAllowed NamespaceDeclaration currenNamespace, ASTNode node) {
             if (CancelSupport.getDefault().isCancelled()) {
                 return;
             }

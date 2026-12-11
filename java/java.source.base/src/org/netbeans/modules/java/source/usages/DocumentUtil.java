@@ -52,7 +52,9 @@ import org.apache.lucene.search.PrefixQuery;
 import org.apache.lucene.search.Query;
 import org.apache.lucene.search.TermQuery;
 import org.apache.lucene.search.WildcardQuery;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ClassIndex;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.modules.java.source.ElementHandleAccessor;
@@ -179,11 +181,13 @@ public class DocumentUtil {
     }
 
     //Document field getters
+    @CheckForNull
     static String getBinaryName (final Document doc) {
         return getBinaryName(doc, null);
     }
 
-    static String getBinaryName (final Document doc, final ElementKind[] kind) {
+    @CheckForNull
+    static String getBinaryName (final Document doc, @NullAllowed final ElementKind[] kind) {
         assert doc != null;
         final IndexableField pkgField = doc.getField(FIELD_PACKAGE_NAME);
         final IndexableField snField = doc.getField (FIELD_BINARY_NAME);
@@ -209,6 +213,7 @@ public class DocumentUtil {
         return  pkg + BinaryName.PKG_SEPARATOR + snName;   //NO I18N
     }
 
+    @CheckForNull
     public static String getSimpleBinaryName (final Document doc) {
         assert doc != null;
         IndexableField field = doc.getField(FIELD_BINARY_NAME);
@@ -220,6 +225,7 @@ public class DocumentUtil {
         }
     }
     
+    @CheckForNull
     public static String getSimpleName(final Document doc) {
         final IndexableField field = doc.getField(FIELD_SIMPLE_NAME);
         return field == null ?
@@ -245,6 +251,7 @@ public class DocumentUtil {
         }
     }
 
+    @CheckForNull
     static String getPackageName (final Document doc) {
         assert doc != null;
         IndexableField field = doc.getField(FIELD_PACKAGE_NAME);
@@ -491,6 +498,7 @@ public class DocumentUtil {
             this.roots = roots;
         }
 
+        @CheckForNull
         @Override
         public FileObject convert (final Document doc) {
             final String binaryName = getBinaryName(doc, kindHolder);            
@@ -501,6 +509,7 @@ public class DocumentUtil {
                         convertType(binaryName);
         }
 
+        @CheckForNull
         private FileObject convertType(@NonNull final String value) {
             FileObject result = resolveFile (value);
             if (result != null) {
@@ -528,6 +537,7 @@ public class DocumentUtil {
             return null;
         }
 
+        @CheckForNull
         private FileObject resolveFile (String classBinaryName) {
             assert classBinaryName != null;
             classBinaryName = classBinaryName.replace('.', '/');    //NOI18N
@@ -611,6 +621,7 @@ public class DocumentUtil {
             this.supportedElements = EnumSet.of(supportedElement, rest);
         }
 
+        @CheckForNull
         @Override
         public ElementHandle<T> convert (final Document doc) {
             final String binaryName = getBinaryName(doc, kindHolder);
@@ -626,6 +637,7 @@ public class DocumentUtil {
 
     private static class BinaryNameConvertor implements Convertor<Document,String> {
 
+        @CheckForNull
         @Override
         public String convert (final Document doc) {
             return getBinaryName(doc, null);
@@ -634,6 +646,7 @@ public class DocumentUtil {
 
     private static class SourceNameConvertor implements Convertor<Document,String> {
 
+        @CheckForNull
         @Override
         public String convert(Document doc) {
             IndexableField field = doc.getField(FIELD_SOURCE);

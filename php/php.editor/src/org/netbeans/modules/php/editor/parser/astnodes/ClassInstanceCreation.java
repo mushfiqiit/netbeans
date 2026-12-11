@@ -50,9 +50,9 @@ public class ClassInstanceCreation extends Expression implements Attributed {
     private final String fileName;
     private final int classCounter;
     private final int classStartOffset;
-    private Expression superClass;
+    @NullAllowed private Expression superClass;
     private final List<Expression> interfaces = new ArrayList<>();
-    private Block body;
+    @NullAllowed private Block body;
     private final List<Attribute> attributes = new ArrayList<>();
 
     // ctor

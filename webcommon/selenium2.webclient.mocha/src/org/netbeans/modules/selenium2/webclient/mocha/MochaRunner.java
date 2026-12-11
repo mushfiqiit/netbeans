@@ -319,9 +319,9 @@ public class MochaRunner {
     private static class OutputLineConvertor implements LineConvertor {
         private final TestRunnerReporter testRunnerReporter;
         private final RunInfo runInfo;
-        private Runnable debuggerStartTask;
+        @NullAllowed private Runnable debuggerStartTask;
 
-        public OutputLineConvertor(TestRunnerReporter testRunnerReporter, RunInfo runInfo, Runnable debuggerStartTask) {
+        public OutputLineConvertor(TestRunnerReporter testRunnerReporter, RunInfo runInfo, @NullAllowed Runnable debuggerStartTask) {
             this.testRunnerReporter = testRunnerReporter;
             this.runInfo = runInfo;
             this.debuggerStartTask = debuggerStartTask;

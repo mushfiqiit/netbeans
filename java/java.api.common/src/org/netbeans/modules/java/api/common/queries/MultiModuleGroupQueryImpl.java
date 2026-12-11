@@ -35,6 +35,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.project.SourceGroup;
 import org.netbeans.api.project.Sources;
@@ -158,6 +159,7 @@ class MultiModuleGroupQueryImpl implements MultiModuleGroupQuery, ChangeListener
         }
     }
     
+    @CheckForNull
     public MultiModuleGroupQuery.Result findModuleInfo(SourceGroup grp) {
         MultiModuleGroupQuery.Result res;
         

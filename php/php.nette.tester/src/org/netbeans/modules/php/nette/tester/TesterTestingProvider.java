@@ -21,6 +21,7 @@ package org.netbeans.modules.php.nette.tester;
 import java.io.File;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.api.editor.PhpType.Method;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.api.util.FileUtils;
@@ -112,6 +113,7 @@ public final class TesterTestingProvider implements PhpTestingProvider {
         return true;
     }
 
+    @CheckForNull
     @Override
     public Locations.Line parseFileFromOutput(String line) {
         Pair<String, Integer> fileLine = TapParser.getFileLine(line);

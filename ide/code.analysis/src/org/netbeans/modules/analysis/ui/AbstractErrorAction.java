@@ -28,6 +28,8 @@ import java.util.LinkedList;
 import java.util.List;
 import javax.swing.AbstractAction;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.editor.hints.ErrorDescription;
 import org.openide.cookies.OpenCookie;
 import org.openide.nodes.Node;
@@ -53,7 +55,7 @@ public abstract class AbstractErrorAction extends AbstractAction implements Prop
 
     private boolean selecting;
 
-    public void actionPerformed(ActionEvent e) {
+    public void actionPerformed(@NullAllowed ActionEvent e) {
         if (currentSubsequentNodes.isEmpty()) {
             //should not happen
             updateEnabled();
@@ -143,6 +145,7 @@ public abstract class AbstractErrorAction extends AbstractAction implements Prop
         }
     }
 
+    @CheckForNull
     protected abstract Node findSubsequentNode(Node from);
 
     public void propertyChange(PropertyChangeEvent evt) {

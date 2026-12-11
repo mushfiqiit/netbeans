@@ -42,6 +42,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.eclipse.lsp4j.CodeAction;
 import org.eclipse.lsp4j.CodeActionParams;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.html.boot.spi.Fn;
 import org.netbeans.html.presenters.spi.ProtoPresenter;
 import org.netbeans.html.presenters.spi.ProtoPresenterBuilder;
@@ -60,7 +61,7 @@ public class WebView implements Closeable {
     private final Consumer<Page> viewer;
     private final String app;
     private Runnable onPageLoad;
-    private String id;
+    @NullAllowed private String id;
 
     public WebView(Consumer<Page> viewer) {
         this.viewer = viewer;
@@ -90,7 +91,7 @@ public class WebView implements Closeable {
         Server.SESSIONS.remove(this.id);
     }
 
-    private String getText(URL page, String id) throws IOException {
+    private String getText(URL page, @NullAllowed String id) throws IOException {
         StringBuilder sb = new StringBuilder();
         try (Reader is = new InputStreamReader(page.openStream())) {
             int state = id != null ? 0 : 1000;
@@ -126,7 +127,7 @@ public class WebView implements Closeable {
         return sb.toString();
     }
 
-    private void emitScript(StringBuilder sb, String id) throws IOException {
+    private void emitScript(StringBuilder sb, @NullAllowed String id) throws IOException {
         
         sb.append("<script id='exec' type='text/javascript'>\n"
                 + "const vscode = acquireVsCodeApi();\n"
@@ -162,7 +163,7 @@ public class WebView implements Closeable {
         return ret;
     }
 
-    private String createCallbackFn(String id) {
+    private String createCallbackFn(@NullAllowed String id) {
         return "this.toBrwsrSrvr = function(name, a1, a2, a3, a4) {\n"
              + "  vscode.postMessage({\n"
              + "    command: 'command',\n"
@@ -232,9 +233,9 @@ public class WebView implements Closeable {
 
     private static final class Command implements Executor, ThreadFactory {
         private final WebView webView;
-        private final String id;
+        @NullAllowed private final String id;
         private final Executor RUN;
-        private Thread RUNNER;
+        @NullAllowed private Thread RUNNER;
         private NbCodeLanguageClient client;
         private final ProtoPresenter presenter;
 

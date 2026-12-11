@@ -27,6 +27,8 @@ import java.util.Iterator;
 import java.util.Map.Entry;
 import java.util.Properties;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 
@@ -63,7 +65,7 @@ public final class J2SEProjectConfigurations {
      * @since 1.29
      */
     public static void createConfigurationFiles(Project prj, String configName, 
-            final EditableProperties sharedProps, final EditableProperties privateProps) throws IOException, IllegalArgumentException {
+            @NullAllowed final EditableProperties sharedProps, @NullAllowed final EditableProperties privateProps) throws IOException, IllegalArgumentException {
         
         if (prj == null || configName == null || "".equals(configName)) {
             throw new IllegalArgumentException();
@@ -107,7 +109,7 @@ public final class J2SEProjectConfigurations {
         createConfigurationFiles(prj, configName, props2EditableProps(sharedProps), props2EditableProps(privateProps));
     }
 
-    private static void generateConfig(FileObject prjDir, String cfgFilePath, EditableProperties propsToWrite) throws IOException {
+    private static void generateConfig(FileObject prjDir, String cfgFilePath, @NullAllowed EditableProperties propsToWrite) throws IOException {
         
         if (propsToWrite == null) {
             // do not create anything if props is null
@@ -128,6 +130,7 @@ public final class J2SEProjectConfigurations {
         
     }
 
+    @CheckForNull
     private static EditableProperties props2EditableProps(Properties props) {
         if (props == null) {
             return null;

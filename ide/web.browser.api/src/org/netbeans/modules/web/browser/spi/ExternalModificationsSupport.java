@@ -23,6 +23,7 @@ import java.io.OutputStream;
 import java.net.URL;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.StyledDocument;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ui.OpenProjects;
 import org.netbeans.modules.web.browser.Helper;
@@ -58,7 +59,7 @@ public final class ExternalModificationsSupport {
      *   difference from url param is that currentBrowserURL can be index.html
      *   while url might be some.js file on which index.html depends
      */
-    public static synchronized void handle(String url, String type, String content, URL currentBrowserURL) {
+    public static synchronized void handle(String url, String type, String content, @NullAllowed URL currentBrowserURL) {
         Helper.urlBeingRefreshedFromBrowser.set(currentBrowserURL != null ? currentBrowserURL.toExternalForm() : null);
         try {
         URL u = WebUtils.stringToUrl(url);

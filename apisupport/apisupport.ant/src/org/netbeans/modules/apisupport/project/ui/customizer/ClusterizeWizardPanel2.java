@@ -23,16 +23,17 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.WizardDescriptor;
 import org.openide.util.HelpCtx;
 import org.openide.util.NbBundle;
 
 class ClusterizeWizardPanel2
 implements WizardDescriptor.Panel<Clusterize>, PropertyChangeListener {
-    private Component component;
+    @NullAllowed private Component component;
     Clusterize settings;
     private boolean valid;
-    private ChangeListener listener;
+    @NullAllowed private ChangeListener listener;
 
     ClusterizeWizardPanel2() {
     }
@@ -88,7 +89,7 @@ implements WizardDescriptor.Panel<Clusterize>, PropertyChangeListener {
     }
 
     @Override
-    public void propertyChange(PropertyChangeEvent evt) {
+    public void propertyChange(@NullAllowed PropertyChangeEvent evt) {
         if (settings == null) {
             setValid(false);
             return;

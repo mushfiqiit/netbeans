@@ -25,6 +25,8 @@ import java.util.Arrays;
 import java.util.Base64;
 import java.util.List;
 import java.util.Locale;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.Session;
 import org.netbeans.modules.php.dbgp.DebugSession;
@@ -65,7 +67,7 @@ public class Property extends BaseMessageChildElement {
         return getAttribute(NAME);
     }
 
-    public void setName(String value) {
+    public void setName(@NullAllowed String value) {
         Node node = getNode();
         if (node instanceof Element) {
             Element element = (Element) node;
@@ -117,6 +119,7 @@ public class Property extends BaseMessageChildElement {
         return getAttribute(FACET);
     }
 
+    @CheckForNull
     public Encoding getEncoding() {
         String enc = getAttribute(ENCODING);
         return Encoding.forString(enc);
@@ -219,6 +222,7 @@ public class Property extends BaseMessageChildElement {
             return super.toString().toLowerCase(Locale.US);
         }
 
+        @CheckForNull
         static Encoding forString(String str) {
             Encoding[] encodings = Encoding.values();
             for (Encoding encoding : encodings) {

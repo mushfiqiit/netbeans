@@ -28,6 +28,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ClassIndex.NameKind;
 import org.netbeans.api.java.source.ClassIndex.SearchScope;
 import org.netbeans.api.java.source.ClasspathInfo;
@@ -47,7 +48,7 @@ import org.openide.util.NbBundle;
 public class EntityWizardPanel extends javax.swing.JPanel {
     
     private Project project;
-    private FileObject targetFolder;
+    @NullAllowed private FileObject targetFolder;
     private ChangeListener listener;
     //private PersistenceUnit persistenceUnit;
     

@@ -31,6 +31,8 @@ import java.util.logging.Logger;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.api.lexer.TokenHierarchy;
@@ -83,6 +85,7 @@ public final class TypedTextInterceptorsManager {
          *
          * @return [0] == insertionText, [1] == new caret position (!) within [0]
          */
+        @CheckForNull
         public Object [] textTyped() {
             Object [] data = null;
 
@@ -153,9 +156,9 @@ public final class TypedTextInterceptorsManager {
 
     private static final Logger LOG = Logger.getLogger(TypedTextInterceptorsManager.class.getName());
     
-    private static TypedTextInterceptorsManager instance;
+    @NullAllowed private static TypedTextInterceptorsManager instance;
 
-    private Transaction transaction = null;
+    @NullAllowed private Transaction transaction = null;
     private final Map<MimePath, Reference<Collection<TypedTextInterceptor>>> cache = new WeakHashMap<MimePath, Reference<Collection<TypedTextInterceptor>>>();
     
     private TypedTextInterceptorsManager() {

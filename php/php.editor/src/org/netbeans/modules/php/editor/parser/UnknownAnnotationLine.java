@@ -20,6 +20,7 @@ package org.netbeans.modules.php.editor.parser;
 
 import java.util.Collections;
 import java.util.Map;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.php.spi.annotation.AnnotationParsedLine;
 import org.openide.util.Parameters;
@@ -31,9 +32,9 @@ import org.openide.util.Parameters;
 public class UnknownAnnotationLine implements AnnotationParsedLine {
 
     private final String name;
-    private final String description;
+    @NullAllowed private final String description;
 
-    public UnknownAnnotationLine(final String name, final String description) {
+    public UnknownAnnotationLine(final String name, @NullAllowed final String description) {
         Parameters.notNull("name", name); //NOI18N
         this.name = name;
         this.description = description;

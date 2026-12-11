@@ -39,6 +39,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.EditorActionRegistration;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.CompilationInfo;
@@ -144,6 +145,7 @@ public final class GoToImplementation extends BaseAction {
         }
     }
     
+    @CheckForNull
     static Element resolveTarget(CompilationInfo info, Document doc, int caretPos, AtomicBoolean onDeclaration) {
         Context context = GoToSupport.resolveContext(info, doc, caretPos, false, false);
 

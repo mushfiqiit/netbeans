@@ -18,12 +18,15 @@
  */
 package org.netbeans.modules.html.editor.lib.api.elements;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 /**
  *
  * @author marekfukala
  */
 public interface CloseTag extends Named {
     
+    @CheckForNull
     public OpenTag matchingOpenTag();
     
 }

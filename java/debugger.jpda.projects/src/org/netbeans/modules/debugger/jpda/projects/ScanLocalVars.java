@@ -30,6 +30,8 @@ import com.sun.source.tree.StatementTree;
 import com.sun.source.tree.Tree;
 import com.sun.source.tree.VariableTree;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import java.util.EnumSet;
 import java.util.HashSet;
@@ -64,7 +66,7 @@ final class ScanLocalVars extends ErrorAwareTreePathScanner<Void, Void> {
     
     private final Set<VariableElement> declaredVariables = new HashSet<>();
     private final Set<VariableElement> referencedVariables = new LinkedHashSet<>();
-    private final StatementTree lastStatement;
+    @NullAllowed private final StatementTree lastStatement;
     private final Set<TypeMirror> returnTypes = new HashSet<>();
     
     /**
@@ -72,7 +74,7 @@ final class ScanLocalVars extends ErrorAwareTreePathScanner<Void, Void> {
      */
     private int nesting;
 
-    public ScanLocalVars(CompilationInfo info, StatementTree lastStatement) {
+    public ScanLocalVars(CompilationInfo info, @NullAllowed StatementTree lastStatement) {
         this.info = info;
         this.lastStatement = lastStatement;
     }
@@ -165,6 +167,7 @@ final class ScanLocalVars extends ErrorAwareTreePathScanner<Void, Void> {
         return referencedVariables;
     }
 
+    @CheckForNull
     String getReturnType() {
         if (returnTypes.isEmpty()) {
             return null;
@@ -173,6 +176,7 @@ final class ScanLocalVars extends ErrorAwareTreePathScanner<Void, Void> {
         }
     }
 
+    @CheckForNull
     TypeMirror getReturnTypeMirror() {
         if (returnTypes.isEmpty()) {
             return null;

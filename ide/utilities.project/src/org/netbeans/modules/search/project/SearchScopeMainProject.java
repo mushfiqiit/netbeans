@@ -20,6 +20,7 @@
 package org.netbeans.modules.search.project;
 
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectInformation;
 import org.netbeans.api.project.ProjectUtils;
@@ -82,6 +83,7 @@ final class SearchScopeMainProject extends AbstractProjectSearchScope {
         return 100;
     }
 
+    @CheckForNull
     @Override
     public Icon getIcon() {
         Project p = OpenProjects.getDefault().getMainProject();

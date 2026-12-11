@@ -144,7 +144,7 @@ public class ProjectConfigurations {
         private final PropertyEvaluator eval;
         private final UpdateHelper updateHelper;
         private final Set<String> configurationsAffectActions;
-        private Runnable customizerAction;
+        @NullAllowed private Runnable customizerAction;
 
         private ConfigurationProviderBuilder(
                 @NonNull final Project project,
@@ -262,7 +262,7 @@ public class ProjectConfigurations {
         private final PropertyEvaluator eval;
         private final UpdateHelper updateHelper;
         private final Set<String> configurationsAffectActions;
-        private final Runnable customizerAction;
+        @NullAllowed private final Runnable customizerAction;
         private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
         private final FileChangeListener fcl = new FileChangeAdapter() {
             @Override
@@ -307,7 +307,7 @@ public class ProjectConfigurations {
             }
         };
         private final FileChangeListener fclWeak;
-        private FileObject configDir;
+        @NullAllowed private FileObject configDir;
         private volatile Map<String,Configuration> configs;
         private FileObject nbp;
 

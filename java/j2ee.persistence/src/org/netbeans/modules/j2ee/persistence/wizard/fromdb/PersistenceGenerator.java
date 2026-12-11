@@ -21,6 +21,8 @@ package org.netbeans.modules.j2ee.persistence.wizard.fromdb;
 
 import java.io.IOException;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.aggregate.ProgressContributor;
 import org.openide.WizardDescriptor;
 import org.openide.filesystems.FileObject;
@@ -56,12 +58,13 @@ public interface PersistenceGenerator {
      */
     void generateBeans(final ProgressPanel progressPanel,
             final RelatedCMPHelper helper,
-            final FileObject dbschemaFile,
+            @NullAllowed final FileObject dbschemaFile,
             final ProgressContributor progressContributor) throws IOException;
     
     /**
      * @return a set of <code>FileObject</code>s representing 
      * the generated classes or an empty set if no classes were generated, never null.
      */ 
+    @CheckForNull
     Set<FileObject> createdObjects();
 }

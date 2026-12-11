@@ -23,6 +23,7 @@ import java.net.MalformedURLException;
 import java.util.Collections;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.CompletionProposal;
 import org.netbeans.modules.php.api.editor.PhpBaseElement;
 import org.netbeans.modules.php.api.editor.PhpVariable;
@@ -72,6 +73,7 @@ public final class PhpElementCompletionItem {
             return true;
         }
 
+        @CheckForNull
         private static String getFileNameUrl(PhpVariable variable) {
             FileObject file = variable.getFile();
             if (file != null && file.isValid()) {

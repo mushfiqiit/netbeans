@@ -32,6 +32,7 @@ import javax.swing.JTable;
 import javax.swing.KeyStroke;
 import javax.swing.ListSelectionModel;
 import javax.swing.table.AbstractTableModel;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.spi.customizer.SelectedItemsTablePersister;
 
 
@@ -39,7 +40,7 @@ public final class SelectedItemsTable extends JTable {
 
     private static final int CHECKBOX_WIDTH = new JCheckBox().getWidth();
 
-    public SelectedItemsTable(SelectedItemsTableModel model) {
+    public SelectedItemsTable(@NullAllowed SelectedItemsTableModel model) {
         super(model);
 
         getColumnModel().getColumn(0).setMaxWidth(CHECKBOX_WIDTH + 20);

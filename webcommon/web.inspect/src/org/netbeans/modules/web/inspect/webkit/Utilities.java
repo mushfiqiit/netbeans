@@ -33,6 +33,8 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.BadLocationException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.css.lib.api.CssParserResult;
 import org.netbeans.modules.css.model.api.AtRule;
@@ -204,7 +206,7 @@ public class Utilities {
      */
     private static org.netbeans.modules.css.model.api.Rule findRuleInStyleSheet0(
             final Model sourceModel, StyleSheet styleSheet,
-            final String selector, final String mediaQuery,
+            final String selector, @NullAllowed final String mediaQuery,
             final Set<String> properties, final int sourceLine,
             final int startOffset) {
         final org.netbeans.modules.css.model.api.Rule[] result =
@@ -412,6 +414,7 @@ public class Utilities {
      * @return value of the property or {@code null} when there is no
      * property with the specified name in the given rule.
      */
+    @CheckForNull
     private static String propertyValue(org.netbeans.modules.css.model.api.Rule rule, String propertyName) {
         String propertyValue = null;
         Declarations declarations = rule.getDeclarations();
@@ -447,6 +450,7 @@ public class Utilities {
      * @param rule rule to find.
      * @return node that represents the rule or {@code null}.
      */
+    @CheckForNull
     public static Node findRule(Node root, Rule rule) {
         Rule candidate = root.getLookup().lookup(Rule.class);
         if (candidate != null && Objects.equals(rule.getId(), candidate.getId())
@@ -498,7 +502,7 @@ public class Utilities {
      * @param project project owning the resource.
      * @return relative name of the resource.
      */
-    public static String relativeResourceName(String resourceUrl, Project project) {
+    public static String relativeResourceName(String resourceUrl, @NullAllowed Project project) {
         String name = resourceUrl;
         if (project != null) {
             FileObject fob = new Resource(project, resourceUrl).toFileObject();
@@ -559,6 +563,7 @@ public class Utilities {
      * @return source node with the specified ID or {@code null}
      * if such a node doesn't exist.
      */
+    @CheckForNull
     private static org.netbeans.modules.html.editor.lib.api.elements.Node findElementByID(org.netbeans.modules.html.editor.lib.api.elements.Node root, String id) {
         org.netbeans.modules.html.editor.lib.api.elements.Node result = null;
         if (root instanceof OpenTag) {
@@ -588,6 +593,7 @@ public class Utilities {
      * @return source node with the specified tag name or {@code null}
      * if such node doesn't exist.
      */
+    @CheckForNull
     private static org.netbeans.modules.html.editor.lib.api.elements.Node findElementByTagName(org.netbeans.modules.html.editor.lib.api.elements.Node root, String tagName) {
         org.netbeans.modules.html.editor.lib.api.elements.Node result = null;
         if (root instanceof OpenTag) {

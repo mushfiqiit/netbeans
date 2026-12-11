@@ -31,6 +31,7 @@ import java.util.Collections;
 import java.util.prefs.Preferences;
 import javax.lang.model.type.TypeMirror;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.TreeMaker;
 import org.netbeans.api.java.source.TreePathHandle;
@@ -62,6 +63,7 @@ public class WrongStringComparison {
             static final String STRING_LITERALS_FIRST = "string-literals-first"; //NOI18N
     private static final String STRING_TYPE = "java.lang.String";  // NOI18N
 
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(value="$left == $right", constraints={@ConstraintVariableType(variable="$left", type=STRING_TYPE),
                                                               @ConstraintVariableType(variable="$right", type=STRING_TYPE)}),

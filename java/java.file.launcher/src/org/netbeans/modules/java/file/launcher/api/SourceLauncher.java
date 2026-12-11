@@ -23,6 +23,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.file.launcher.SingleSourceFileUtil;
 import org.netbeans.modules.java.file.launcher.queries.MultiSourceRootProvider;
 import org.openide.filesystems.FileObject;
@@ -118,7 +119,7 @@ public final class SourceLauncher {
         return joinedOptions.entrySet().stream().map(e -> e.getKey() + (e.getValue() != null ? " " + e.getValue() : "")).collect(Collectors.joining(" "));
     }
 
-    private static String mergePaths(String oldPath, String newPath) {
+    private static String mergePaths(@NullAllowed String oldPath, String newPath) {
         if (oldPath == null) {
             return newPath;
         }

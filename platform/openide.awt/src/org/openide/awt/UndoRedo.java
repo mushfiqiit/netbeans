@@ -24,6 +24,7 @@ import javax.swing.UIManager;
 
 import javax.swing.event.*;
 import javax.swing.undo.*;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.util.ChangeSupport;
 import org.openide.util.Lookup;
 import org.openide.util.Utilities;
@@ -387,6 +388,7 @@ public interface UndoRedo {
             cs.fireChange();
         }
 
+        @CheckForNull
         @Override
         protected UndoableEdit lastEdit() {
             int count = edits.size();

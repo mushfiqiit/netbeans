@@ -25,6 +25,7 @@ import java.io.OutputStream;
 import java.util.AbstractMap;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Similar to {@link java.util.Properties} but designed to retain additional
@@ -122,7 +123,7 @@ public final class EditableProperties extends AbstractMap<String,String> impleme
      * @param key a property name; cannot be null nor empty
      * @return the property value, or null if it was not defined
      */
-    public String getProperty(String key) {
+    public String getProperty(@NullAllowed String key) {
         return delegate.getProperty(key);
     }
     
@@ -133,7 +134,7 @@ public final class EditableProperties extends AbstractMap<String,String> impleme
      * @param value the desired value; cannot be null
      * @return previous value of the property or null if there was not any
      */
-    public String setProperty(String key, String value) {
+    public String setProperty(@NullAllowed String key, @NullAllowed String value) {
         return delegate.setProperty(key, value);
     }
 

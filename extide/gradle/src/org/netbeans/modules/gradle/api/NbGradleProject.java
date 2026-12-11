@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.gradle.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.gradle.spi.WatchedResourceProvider;
 import org.netbeans.modules.gradle.NbGradleProjectImpl;
 import java.awt.Image;
@@ -136,15 +137,15 @@ public final class NbGradleProject {
     @StaticResource
     private static final String WARNING_BADGE = "org/netbeans/modules/gradle/resources/warning-badge.png"; //NOI18
 
-    private static Icon warningIcon;
+    @NullAllowed private static Icon warningIcon;
     public static final String CODENAME_BASE = "org.netbeans.modules.gradle";
 
     private final NbGradleProjectImpl project;
     private final PropertyChangeSupport support;
     private final Set<File> resources = new HashSet<>();
 
-    private Preferences privatePrefs;
-    private Preferences sharedPrefs;
+    @NullAllowed private Preferences privatePrefs;
+    @NullAllowed private Preferences sharedPrefs;
 
     static {
         AccessorImpl impl = new AccessorImpl();
@@ -184,8 +185,8 @@ public final class NbGradleProject {
         }
 
         @Override
-        public GradleReport createReport(GradleReport.Severity severity, String errorClass, String location, int line, String message, 
-                GradleReport causedBy, String[] traceLines) {
+        public GradleReport createReport(GradleReport.Severity severity, @NullAllowed String errorClass, @NullAllowed String location, int line, @NullAllowed String message, 
+                @NullAllowed GradleReport causedBy, String[] traceLines) {
             return new GradleReport(severity, errorClass, location, line, message, causedBy, traceLines);
         }
 
@@ -215,7 +216,7 @@ public final class NbGradleProject {
         return project.getGradleProject().getLookup().lookup(clazz);
     }
     
-    private transient volatile Lookup lookupProxy;
+    @NullAllowed private transient volatile Lookup lookupProxy;
     
     /**
      * Returns a Lookup that tracks potential project reloads. Always delegates to the latest
@@ -315,7 +316,7 @@ public final class NbGradleProject {
     public static final class LoadOptions {
         private final Quality aim;
         private boolean force;
-        private String description;
+        @NullAllowed private String description;
         private boolean ignoreCache;
         private boolean interactive;
         private boolean offline;
@@ -364,7 +365,7 @@ public final class NbGradleProject {
          * @param desc description
          * @return this options object
          */
-        public LoadOptions setDescription(String desc) {
+        public LoadOptions setDescription(@NullAllowed String desc) {
             this.description = desc;
             return this;
         }
@@ -407,6 +408,7 @@ public final class NbGradleProject {
         /**
          * @return description of the operation that initiated the load
          */
+        @CheckForNull
         public String getDescription() {
             return description;
         }
@@ -513,7 +515,7 @@ public final class NbGradleProject {
         support.addPropertyChangeListener(propertyChangeListener);
     }
 
-    public void removePropertyChangeListener(PropertyChangeListener propertyChangeListener) {
+    public void removePropertyChangeListener(@NullAllowed PropertyChangeListener propertyChangeListener) {
         support.removePropertyChangeListener(propertyChangeListener);
     }
 
@@ -527,7 +529,7 @@ public final class NbGradleProject {
      * @return the watcher of the project or {@code null} if the given project
      *         is not a Gradle project.
      */
-    public static NbGradleProject get(Project project) {
+    public static NbGradleProject get(@NullAllowed Project project) {
         return project instanceof NbGradleProjectImpl ? ((NbGradleProjectImpl) project).getProjectWatcher() : null;
     }
     
@@ -581,7 +583,7 @@ public final class NbGradleProject {
      * @param project
      * @param l
      */
-    public static void removePropertyChangeListener(Project project, PropertyChangeListener l) {
+    public static void removePropertyChangeListener(Project project, @NullAllowed PropertyChangeListener l) {
         if (project instanceof NbGradleProjectImpl) {
             ((NbGradleProjectImpl) project).getProjectWatcher().removePropertyChangeListener(l);
         } else {

@@ -26,6 +26,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 import javax.swing.ImageIcon;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.lib.editor.util.CharSequenceUtilities;
 import org.netbeans.modules.csl.api.ElementHandle;
 import org.netbeans.modules.csl.api.ElementKind;
@@ -113,6 +114,7 @@ public class TwigStructureItem implements StructureItem {
         return item.getOffset() + item.getLength();
     }
 
+    @CheckForNull
     @Override
     public ImageIcon getCustomIcon() {
         return null;

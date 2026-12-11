@@ -26,6 +26,8 @@ import java.util.logging.Logger;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenId;
 import org.netbeans.api.lexer.TokenSequence;
@@ -78,6 +80,7 @@ public class XMLCompletionQuery {
      * @param support syntax-support that will be used during resolving of the query.
      * @return result of the query or null if there's no result.
      */
+    @CheckForNull
     public List<CompletionItem> query(JTextComponent component, int offset, XMLSyntaxSupport sup) {        
         BaseDocument doc = (BaseDocument)component.getDocument();
         if (doc == null) return null;
@@ -282,6 +285,7 @@ public class XMLCompletionQuery {
         return translateEntityRefs(res);
     }
     
+    @CheckForNull
     private List queryElements(SyntaxQueryHelper helper, Document doc, XMLSyntaxSupport sup) {
         try {
             GrammarQuery performer = getPerformer(doc, sup);
@@ -304,6 +308,7 @@ public class XMLCompletionQuery {
         return translateAttributes(res, helper.isBoundary());
     }
     
+    @CheckForNull
     private List<CompletionItem> queryValues(SyntaxQueryHelper helper, Document doc, XMLSyntaxSupport sup) {
         try {
             Enumeration res = getPerformer(doc, sup).queryValues(helper.getContext());
@@ -356,6 +361,7 @@ public class XMLCompletionQuery {
         }
     }
     
+    @CheckForNull
     private List<CompletionItem> queryNotations(SyntaxQueryHelper helper, Document doc, XMLSyntaxSupport sup) {  //!!! to be implemented
         Enumeration res = getPerformer(doc, sup).queryNotations(helper.getContext().getCurrentPrefix());
         return null;
@@ -410,6 +416,7 @@ public class XMLCompletionQuery {
         return result;
     }
     
+    @CheckForNull
     private static String shouldCloseTagLocked(TokenSequence ts) {
         int offset = ts.offset();
         if (!ts.movePrevious()) {
@@ -453,6 +460,7 @@ public class XMLCompletionQuery {
         return tagName;
     }
     
+    @CheckForNull
     static String shouldCloseTag(SyntaxQueryHelper helper, Document doc, XMLSyntaxSupport sup) {
         try {
             return sup.runWithSequence(helper.getOffset(), XMLCompletionQuery::shouldCloseTagLocked);
@@ -494,6 +502,7 @@ public class XMLCompletionQuery {
         return false;
     }
     
+    @CheckForNull
     public static String getTokenTagName(Token token) {
         if (token == null) return null;
 
@@ -542,7 +551,7 @@ public class XMLCompletionQuery {
     }
 
     
-    private List<CompletionItem> translateValues(Enumeration values, int delLen, String suffix) {
+    private List<CompletionItem> translateValues(Enumeration values, int delLen, @NullAllowed String suffix) {
         List<CompletionItem> result = new ArrayList<CompletionItem>(3);
         int i = 0;
         while (values.hasMoreElements()) {

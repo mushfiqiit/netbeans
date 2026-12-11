@@ -28,6 +28,8 @@ import java.util.List;
 import javax.swing.AbstractAction;
 import javax.swing.Action;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.maven.NbMavenProjectImpl;
@@ -57,7 +59,7 @@ public class RunCustomMavenAction extends AbstractAction implements ContextAware
 //    public static ContextAwareAction instance() {
 //        return (ContextAwareAction) Actions.forID(CATEGORY, ID);
 //    }
-    private NbMavenProjectImpl prj;
+    @NullAllowed private NbMavenProjectImpl prj;
     private final String action;
     private FileObject[] fos;
     
@@ -198,6 +200,7 @@ public class RunCustomMavenAction extends AbstractAction implements ContextAware
         return false;
     }
     
+    @CheckForNull
     public static String actionDeclarationIconPath(String action) {
         String fsAction = action.replace("/", ""); //#236336 slash is evil
         FileObject root = FileUtil.getConfigRoot();
@@ -218,6 +221,7 @@ public class RunCustomMavenAction extends AbstractAction implements ContextAware
     }    
     
     
+    @CheckForNull
     public static Icon actionDeclarationIcon(String action) {
         String s = actionDeclarationIconPath(action);
         if (s != null) {

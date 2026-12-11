@@ -22,6 +22,8 @@ package org.netbeans.modules.j2ee.persistenceapi.metadata.orm.annotation;
 import java.util.Map;
 import javax.lang.model.element.AnnotationMirror;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.j2ee.metadata.model.api.support.annotation.AnnotationModelHelper;
 import org.netbeans.modules.j2ee.metadata.model.api.support.annotation.JavaContextListener;
 import org.netbeans.modules.j2ee.metadata.model.api.support.annotation.PersistentObject;
@@ -32,10 +34,10 @@ public class EmbeddableImpl extends PersistentObject implements Embeddable, Java
     private final EntityMappingsImpl root;
 
     // persistent
-    private String class2;
+    @NullAllowed private String class2;
 
     // transient: set to null in javaContextLeft()
-    private EmbeddableAttributesImpl attributes;
+    @NullAllowed private EmbeddableAttributesImpl attributes;
 
     public EmbeddableImpl(AnnotationModelHelper helper, EntityMappingsImpl root, TypeElement typeElement) {
         super(helper, typeElement);
@@ -68,6 +70,7 @@ public class EmbeddableImpl extends PersistentObject implements Embeddable, Java
         throw new UnsupportedOperationException("This operation is not implemented yet."); // NOI18N
     }
 
+    @CheckForNull
     public String getClass2() {
         return class2;
     }

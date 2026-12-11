@@ -31,6 +31,7 @@ import javax.lang.model.element.Modifier;
 import javax.swing.*;
 import javax.swing.event.ChangeListener;
 import javax.swing.plaf.UIResource;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.TreePathHandle;
 import org.netbeans.api.java.source.ui.ElementIcons;
@@ -300,7 +301,7 @@ public class WhereUsedPanelMethod extends WhereUsedPanel.WhereUsedInnerPanel {
         return EMPTY_IMAGE_ICON;
     }
     
-    private static EmptyImageIcon EMPTY_IMAGE_ICON;
+    @NullAllowed private static EmptyImageIcon EMPTY_IMAGE_ICON;
     private static class EmptyImageIcon implements Icon {
         private static final int WIDTH = 16;
         private static final int HEIGHT = 16;

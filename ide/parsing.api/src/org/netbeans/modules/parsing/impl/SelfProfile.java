@@ -22,6 +22,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.DataOutputStream;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.implspi.ProfilerSupport;
 import org.openide.util.Exceptions;
 import org.openide.util.Lookup;
@@ -33,7 +34,7 @@ import org.openide.util.Lookup;
 final class SelfProfile {
     private static final Logger LOG = Logger.getLogger(SelfProfile.class.getName());
     
-    private final ProfilerSupport profiler;
+    @NullAllowed private final ProfilerSupport profiler;
     private final long time;
     private volatile boolean profiling;
 

@@ -19,6 +19,7 @@
 package org.netbeans.modules.java.openjdk.project.customizer;
 
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.java.openjdk.project.JDKProject;
 import org.netbeans.modules.java.openjdk.project.Settings;
 import org.netbeans.spi.project.ui.support.ProjectCustomizer;
@@ -137,6 +138,7 @@ public class BuildCategory extends javax.swing.JPanel {
     @ProjectCustomizer.CompositeCategoryProvider.Registration(projectType=JDKProject.PROJECT_KEY, position=100)
     public static ProjectCustomizer.CompositeCategoryProvider createCategoryProvider() {
         return new ProjectCustomizer.CompositeCategoryProvider() {
+            @CheckForNull
             @Override
             public ProjectCustomizer.Category createCategory(Lookup context) {
                 if (context.lookup(Settings.class) != null)

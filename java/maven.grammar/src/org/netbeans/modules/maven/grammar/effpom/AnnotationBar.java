@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.maven.grammar.effpom;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.*;
 import org.netbeans.editor.Utilities;
 import org.openide.text.*;
@@ -94,7 +96,7 @@ public final class AnnotationBar extends JComponent implements Accessible, Prope
      * @thread it is accesed from multiple threads all mutations
      * and iterations must be under elementAnnotations lock,
      */
-    private Map<Integer, Location> elementAnnotations;
+    @NullAllowed private Map<Integer, Location> elementAnnotations;
 
     private Color backgroundColor = Color.GRAY.brighter();
     private Color foregroundColor = Color.BLACK;
@@ -103,17 +105,17 @@ public final class AnnotationBar extends JComponent implements Accessible, Prope
     /**
      * Revision associated with caret line.
      */
-    private String recentLocationName;
+    @NullAllowed private String recentLocationName;
     
     /**
      * Request processor to create threads that may be cancelled.
      */
-    static RequestProcessor requestProcessor = null;
+    @NullAllowed static RequestProcessor requestProcessor = null;
     
     /**
      * Latest annotation comment fetching task launched.
      */
-    private RequestProcessor.Task latestAnnotationTask = null;
+    @NullAllowed private RequestProcessor.Task latestAnnotationTask = null;
 
 
 
@@ -160,7 +162,7 @@ public final class AnnotationBar extends JComponent implements Accessible, Prope
         return doc;
     }
 
-    private MouseListener mouseListener;
+    @NullAllowed private MouseListener mouseListener;
     /**
      * Registers "close" popup menu, tooltip manager // NOI18N
      * and repaint on documet change manager.
@@ -472,6 +474,7 @@ public final class AnnotationBar extends JComponent implements Accessible, Prope
     /**
      * Presents commit message as tooltips.
      */
+    @CheckForNull
     @Override
     @Messages({
         "AnnBar.Line=Line:{0}", 
@@ -517,6 +520,7 @@ public final class AnnotationBar extends JComponent implements Accessible, Prope
      * @param line
      * @return found AnnotateLine or <code>null</code>
      */
+    @CheckForNull
     private Location getAnnotateLine(int line) {
         if (elementAnnotations != null) {
             return  elementAnnotations.get(line);

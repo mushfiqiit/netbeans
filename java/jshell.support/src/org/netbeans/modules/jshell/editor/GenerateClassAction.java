@@ -22,6 +22,7 @@ import java.awt.event.ActionEvent;
 import javax.swing.JButton;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorActionRegistration;
 import org.netbeans.api.editor.document.EditorDocumentUtils;
 import org.netbeans.api.project.Project;
@@ -74,7 +75,7 @@ public class GenerateClassAction extends ShellActionBase {
         "BTN_OK=Copy",
         "ERROR_NoClassTemplate=Class template not found; chech Templates in Tools menu."
     })
-    private void doGenerateForSession(JTextComponent target, ShellSession s, FileObject anchor) {
+    private void doGenerateForSession(JTextComponent target, ShellSession s, @NullAllowed FileObject anchor) {
         Project p = s.getEnv().getProject();
         String n = (String)target.getClientProperty(CLASSNAME_PROPERTY);
         if (anchor == null) {

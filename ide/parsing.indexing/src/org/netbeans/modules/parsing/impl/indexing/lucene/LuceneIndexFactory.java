@@ -25,6 +25,7 @@ import java.util.HashMap;
 import java.util.Map;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.impl.indexing.ClusteredIndexables;
 import org.netbeans.modules.parsing.impl.indexing.IndexFactoryImpl;
 import org.netbeans.modules.parsing.impl.indexing.TransientUpdateSupport;
@@ -48,7 +49,7 @@ public final class LuceneIndexFactory implements IndexFactoryImpl {
     
     private static final int VERSION = 2;
     //@GuardedBy("LuceneIndexFactory.class")
-    private static LuceneIndexFactory instance;
+    @NullAllowed private static LuceneIndexFactory instance;
     //@GuardedBy("indexes")
     private final Map<URL,LayeredDocumentIndex> indexes = new HashMap<URL, LayeredDocumentIndex>();
     //@GuardedBy("indexes")

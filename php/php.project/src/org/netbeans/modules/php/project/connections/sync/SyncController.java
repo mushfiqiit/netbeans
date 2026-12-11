@@ -36,6 +36,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.api.project.ProjectManager;
@@ -118,6 +119,7 @@ public final class SyncController implements Cancellable {
         });
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "# {0} - project name",
         "SyncController.fetching.project=Fetching {0} files",
@@ -182,7 +184,7 @@ public final class SyncController implements Cancellable {
         return localFiles;
     }
 
-    void showPanel(final SyncItems items, final SyncResultProcessor resultProcessor) {
+    void showPanel(@NullAllowed final SyncItems items, final SyncResultProcessor resultProcessor) {
         if (cancelled || items == null) {
             if (items != null) {
                 items.cleanup();
@@ -482,7 +484,7 @@ public final class SyncController implements Cancellable {
             timeStamps.setSyncTimestamp(transferFile);
         }
 
-        private boolean copyContent(TmpLocalFile source, File target) throws IOException {
+        private boolean copyContent(@NullAllowed TmpLocalFile source, File target) throws IOException {
             if (source == null) {
                 // no tmp files
                 return true;

@@ -21,6 +21,7 @@ package org.netbeans.modules.javascript2.model;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript2.model.api.JsObject;
 import org.netbeans.modules.javascript2.model.spi.FunctionInterceptor;
 import org.netbeans.modules.javascript2.model.spi.ModelInterceptor;
@@ -60,7 +61,7 @@ public final class ModelExtender {
 
     private static ModelExtender instance;
 
-    private List<JsObject> extendingObjects;
+    @NullAllowed private List<JsObject> extendingObjects;
 
     private ModelExtender() {
         super();

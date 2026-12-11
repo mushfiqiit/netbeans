@@ -20,6 +20,7 @@ package org.netbeans.modules.java.api.common.project.ui.customizer.vmo;
 
 import java.util.AbstractMap;
 import java.util.Map;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * @author Rastislav Komara
@@ -136,7 +137,7 @@ public abstract class OptionValue<V> {
             this(null, null);
         }
 
-        public StringPair(String name, String value) {
+        public StringPair(@NullAllowed String name, String value) {
             super(KIND);
             setValue(new AbstractMap.SimpleEntry<java.lang.String,java.lang.String>(name, value));            
         }

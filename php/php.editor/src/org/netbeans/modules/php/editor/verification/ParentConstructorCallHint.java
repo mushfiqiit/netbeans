@@ -22,6 +22,8 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.BaseDocument;
 import org.netbeans.modules.csl.api.Hint;
 import org.netbeans.modules.csl.api.OffsetRange;
@@ -93,6 +95,7 @@ public class ParentConstructorCallHint extends HintRule {
         }
     }
 
+    @CheckForNull
     private MethodScope extractOverriddenConstructor(ClassScope classScope) {
         MethodScope result = null;
         Set<ClassScope> recursionDetection = new HashSet<>();
@@ -104,7 +107,8 @@ public class ParentConstructorCallHint extends HintRule {
         return result;
     }
 
-    private MethodScope extractConstructor(ClassScope classScope) {
+    @CheckForNull
+    private MethodScope extractConstructor(@NullAllowed ClassScope classScope) {
         MethodScope result = null;
         if (classScope != null) {
             result = ModelUtils.getFirst(classScope.getDeclaredConstructors());

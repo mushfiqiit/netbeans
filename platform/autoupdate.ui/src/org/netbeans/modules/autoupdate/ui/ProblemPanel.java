@@ -27,6 +27,7 @@ import java.util.prefs.Preferences;
 import javax.swing.JButton;
 import javax.swing.JFileChooser;
 import javax.swing.JTextPane;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.OperationException;
 import org.netbeans.api.autoupdate.UpdateElement;
 import org.netbeans.api.options.OptionsDisplayer;
@@ -48,7 +49,7 @@ public class ProblemPanel extends javax.swing.JPanel {
     private String problem;
     private JButton [] buttons = null;
     private boolean isWarning = false;
-    private OperationException ex;
+    @NullAllowed private OperationException ex;
 
     public ProblemPanel(OperationException ex, boolean warning, JButton... buttons) {
         this (ex, null, null, warning, buttons);
@@ -66,7 +67,7 @@ public class ProblemPanel extends javax.swing.JPanel {
         this (null, null, problemDescription, true, buttons);
     }
 
-    private ProblemPanel (OperationException ex, UpdateElement culprit, String problemDescription, boolean warning, JButton... buttons) {
+    private ProblemPanel (@NullAllowed OperationException ex, UpdateElement culprit, String problemDescription, boolean warning, JButton... buttons) {
         this.ex = ex;
         this.buttons = buttons;
         this.isWarning = warning;

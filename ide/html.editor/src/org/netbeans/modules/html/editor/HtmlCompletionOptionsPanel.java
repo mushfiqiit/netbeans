@@ -35,6 +35,7 @@ import javax.swing.JCheckBox;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
 import javax.swing.LayoutStyle;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.options.editor.spi.PreferencesCustomizer;
 import org.openide.util.HelpCtx;
 import org.openide.util.NbBundle;
@@ -221,7 +222,7 @@ public class HtmlCompletionOptionsPanel extends JPanel {
 
         private final Preferences preferences;
         private static final String CUSTOMIZER_NAME = "htmlCodeCompletionPreferencesCustomizer"; //NOI18N
-        private HtmlCompletionOptionsPanel component;
+        @NullAllowed private HtmlCompletionOptionsPanel component;
 
         private CodeCompletionPreferencesCustomizer(Preferences p) {
             preferences = p;

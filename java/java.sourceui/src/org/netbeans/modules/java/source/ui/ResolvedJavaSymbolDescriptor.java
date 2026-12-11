@@ -38,7 +38,7 @@ import org.openide.filesystems.FileObject;
 final class ResolvedJavaSymbolDescriptor extends JavaSymbolDescriptorBase {
 
     private final String simpleName;
-    private final String simpleNameSuffix;
+    @NullAllowed private final String simpleNameSuffix;
     private final ElementHandle<?> me;
     private final ElementKind kind;
     private final Set<Modifier> modifiers;

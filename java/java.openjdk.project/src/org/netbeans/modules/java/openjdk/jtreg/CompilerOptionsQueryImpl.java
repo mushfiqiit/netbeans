@@ -22,6 +22,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.java.queries.CompilerOptionsQueryImplementation;
 import org.openide.filesystems.FileObject;
 import org.openide.util.lookup.ServiceProvider;
@@ -29,6 +30,7 @@ import org.openide.util.lookup.ServiceProvider;
 @ServiceProvider(service=CompilerOptionsQueryImplementation.class, position=9999)
 public class CompilerOptionsQueryImpl implements CompilerOptionsQueryImplementation {
 
+    @CheckForNull
     @Override
     public Result getOptions(FileObject file) {
         TestRootDescription rootDesc = TestRootDescription.findRootDescriptionFor(file);

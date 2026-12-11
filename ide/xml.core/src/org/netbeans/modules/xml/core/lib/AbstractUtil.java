@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.xml.core.lib;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.ErrorManager;
 import org.openide.util.Lookup;
 import org.openide.util.NbBundle;
@@ -41,7 +43,7 @@ import java.util.MissingResourceException;
  */
 public abstract class AbstractUtil {
     /** Instance package ErrorManager. */
-    private ErrorManager packageErrorManager;
+    @NullAllowed private ErrorManager packageErrorManager;
     /** Default debug severity used with ErrorManager. */
     private static final int DEBUG_SEVERITY = ErrorManager.INFORMATIONAL;
     
@@ -101,6 +103,7 @@ public abstract class AbstractUtil {
      * (masking) or of entry miss at all.
      * @throws MissingResourceException on invalid color syntax
      */
+    @CheckForNull
     public final Color getColor(String key) {
         String raw = null;
         try {

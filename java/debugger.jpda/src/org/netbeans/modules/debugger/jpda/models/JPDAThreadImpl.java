@@ -62,6 +62,8 @@ import java.util.concurrent.locks.ReentrantReadWriteLock;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.Session;
 import org.netbeans.api.debugger.jpda.CallStackFrame;
@@ -143,10 +145,10 @@ public final class JPDAThreadImpl implements JPDAThread, Customizer, BeanContext
     private boolean             suspendRequested;
     private boolean             initiallySuspended;
     private int                 suspendCount;
-    private Operation           currentOperation;
-    private List<Operation>     lastOperations;
+    @NullAllowed private Operation           currentOperation;
+    @NullAllowed private List<Operation>     lastOperations;
     private boolean             doKeepLastOperations;
-    private ReturnVariableImpl  returnVariable;
+    @NullAllowed private ReturnVariableImpl  returnVariable;
     private PropertyChangeSupport pch = new PropertyChangeSupport(this);
     private PropertyChangeSupport operationsPch = new PropertyChangeSupport(this);
     // There's a caching mechanism in ThreadReferenceImpl in JDK 7
@@ -157,23 +159,23 @@ public final class JPDAThreadImpl implements JPDAThread, Customizer, BeanContext
     private int                 cachedFramesFrom = -1;
     private int                 cachedFramesTo = -1;
     private final Object        cachedFramesLock = new Object();
-    private JPDABreakpoint      currentBreakpoint;
-    private JPDABreakpointEvent breakpointEvent;
+    @NullAllowed private JPDABreakpoint      currentBreakpoint;
+    @NullAllowed private JPDABreakpointEvent breakpointEvent;
     private String              threadName;
     private final Object        lockerThreadsLock = new Object();
     //private Map<JPDAThread, Variable> lockerThreads;
     //private Map<ThreadReference, ObjectReference> lockerThreads2;
-    private ObjectReference     lockerThreadsMonitor;
-    private List<JPDAThread>    lockerThreadsList;
-    private List<ThreadReference> resumedBlockingThreads;
+    @NullAllowed private ObjectReference     lockerThreadsMonitor;
+    @NullAllowed private List<JPDAThread>    lockerThreadsList;
+    @NullAllowed private List<ThreadReference> resumedBlockingThreads;
     private final Object        stepBreakpointLock = new Object();
     /** Step in some thread got suspended by this breakpoint hit in this thread. */
-    private JPDABreakpoint      stepSuspendedByBreakpoint;
+    @NullAllowed private JPDABreakpoint      stepSuspendedByBreakpoint;
     /** A set of threads in which a step is pending and which got suspended
      *  by a breakpoint hit in this thread. */
-    private Set<JPDAThreadImpl> suspendedSteppingThreads;
+    @NullAllowed private Set<JPDAThreadImpl> suspendedSteppingThreads;
     /** A set of threads which hit breakpoints that suspended a step in this thread. */
-    private Set<JPDAThreadImpl> steppingSuspendedByBptsInThreads;
+    @NullAllowed private Set<JPDAThreadImpl> steppingSuspendedByBptsInThreads;
     private VirtualMachine      vm;
     /** Lock under which we're safe to suspend this thread for the purpose of checking for monitors. */
     private final Object        suspendToCheckForMonitorsLock = new Object();
@@ -235,6 +237,7 @@ public final class JPDAThreadImpl implements JPDAThread, Customizer, BeanContext
     *
     * @return parent thread group.
     */
+    @CheckForNull
     @Override
     public JPDAThreadGroup getParentThreadGroup () {
         try {
@@ -296,6 +299,7 @@ public final class JPDAThreadImpl implements JPDAThread, Customizer, BeanContext
         return -1;
     }
 
+    @CheckForNull
     public Method getTopMethod() {
         accessLock.readLock().lock();
         try {
@@ -327,7 +331,7 @@ public final class JPDAThreadImpl implements JPDAThread, Customizer, BeanContext
         return currentOperation;
     }
     
-    public synchronized void setCurrentOperation(Operation operation) { // Set the current operation for the default stratum.
+    public synchronized void setCurrentOperation(@NullAllowed Operation operation) { // Set the current operation for the default stratum.
         this.currentOperation = operation;
         fireOperationsChanged(PROP_OPERATIONS_SET);
     }
@@ -377,6 +381,7 @@ public final class JPDAThreadImpl implements JPDAThread, Customizer, BeanContext
         }
     }
     
+    @CheckForNull
     public synchronized JPDABreakpointEvent getCurrentBreakpointEvent() {
         return breakpointEvent;
     }
@@ -1211,10 +1216,12 @@ public final class JPDAThreadImpl implements JPDAThread, Customizer, BeanContext
         }
     }
 
+    @CheckForNull
     public PropertyChangeEvent notifySuspended(boolean doFire, boolean explicitelyPaused) {
         return notifySuspended(doFire, explicitelyPaused, true);
     }
 
+    @CheckForNull
     private PropertyChangeEvent notifySuspended(boolean doFire, boolean explicitelyPaused, boolean verifyStatusAndName) {
         if (loggerS.isLoggable(Level.FINE)) {
             loggerS.fine("["+threadName+"]: "+"notifySuspended(doFire = "+doFire+", explicitelyPaused = "+explicitelyPaused+")");
@@ -1293,13 +1300,13 @@ public final class JPDAThreadImpl implements JPDAThread, Customizer, BeanContext
         pch.firePropertyChange(event);
     }
 
-    private SingleThreadWatcher watcher = null;
+    @NullAllowed private SingleThreadWatcher watcher = null;
     
     private boolean methodInvoking;
     private boolean methodInvokingDisabledUntilResumed;
     private boolean resumedToFinishMethodInvocation;
     private boolean unsuspendedStateWhenInvoking;
-    private List<StepRequest> stepsDeletedDuringMethodInvoke;
+    @NullAllowed private List<StepRequest> stepsDeletedDuringMethodInvoke;
     
     public void notifyMethodInvoking() throws PropertyVetoException {
         SingleThreadWatcher watcherToDestroy = null;
@@ -1557,7 +1564,7 @@ public final class JPDAThreadImpl implements JPDAThread, Customizer, BeanContext
 
     private boolean inStep = false;
 
-    public void setInStep(boolean inStep, EventRequest stepRequest) {
+    public void setInStep(boolean inStep, @NullAllowed EventRequest stepRequest) {
         SingleThreadWatcher watcherToDestroy = null;
         this.inStep = inStep;
         watcherToDestroy = watcher;
@@ -1631,6 +1638,7 @@ public final class JPDAThreadImpl implements JPDAThread, Customizer, BeanContext
      *
      * @return monitor this thread is waiting on
      */
+    @CheckForNull
     @Override
     public ObjectVariable getContendedMonitor () {
         if (!VirtualMachineWrapper.canGetCurrentContendedMonitor0(vm)) {
@@ -1764,11 +1772,12 @@ public final class JPDAThreadImpl implements JPDAThread, Customizer, BeanContext
         return threadReference;
     }
     
+    @CheckForNull
     public synchronized ReturnVariableImpl getReturnVariable() {
         return returnVariable;
     }
     
-    public synchronized void setReturnVariable(ReturnVariableImpl returnVariable) {
+    public synchronized void setReturnVariable(@NullAllowed ReturnVariableImpl returnVariable) {
         this.returnVariable = returnVariable;
     }
     
@@ -1873,6 +1882,7 @@ public final class JPDAThreadImpl implements JPDAThread, Customizer, BeanContext
      * @param mi com.sun.jdi.MonitorInfo
      * @return monitor info
      */
+    @CheckForNull
     private MonitorInfo createMonitorInfo(com.sun.jdi.MonitorInfo mi) {
         try {
             int depth = MonitorInfoWrapper.stackDepth(mi);
@@ -2031,7 +2041,7 @@ public final class JPDAThreadImpl implements JPDAThread, Customizer, BeanContext
     }
     
     private Pair<List<JPDAThread>, List<JPDAThread>> updateLockerThreads(
-            Map<ThreadReference, ObjectReference> lockedThreadsWithMonitors,
+            @NullAllowed Map<ThreadReference, ObjectReference> lockedThreadsWithMonitors,
             ObjectReference waitingMonitor) throws InternalExceptionWrapper,
                                                    VMDisconnectedExceptionWrapper,
                                                    ObjectCollectedExceptionWrapper,
@@ -2057,6 +2067,7 @@ public final class JPDAThreadImpl implements JPDAThread, Customizer, BeanContext
         return Pair.of(oldLockerThreadsList, newLockerThreadsList);
     }
 
+    @CheckForNull
     private static Map<ThreadReference, ObjectReference> findLockPath(VirtualMachine vm, ThreadReference tr,
                                                                       final boolean suspendedAll,
                                                                       ObjectReference waitingMonitor) throws IncompatibleThreadStateException,
@@ -2099,6 +2110,7 @@ public final class JPDAThreadImpl implements JPDAThread, Customizer, BeanContext
         }
     }
 
+    @CheckForNull
     public synchronized List<JPDAThread> getLockerThreads() {
         return lockerThreadsList;
     }
@@ -2338,6 +2350,7 @@ public final class JPDAThreadImpl implements JPDAThread, Customizer, BeanContext
         //return oldBp != null;
     }
     
+    @CheckForNull
     private JPDABreakpoint removeSuspendedByBreakpoint() {
         JPDABreakpoint brkp = null;
         Set<JPDAThreadImpl> steppingThreads = null;
@@ -2432,10 +2445,10 @@ public final class JPDAThreadImpl implements JPDAThread, Customizer, BeanContext
     }
 
     private final Object pendingActionsLock = new Object();
-    private Object pendingAction;
-    private Variable pendingVariable;
+    @NullAllowed private Object pendingAction;
+    @NullAllowed private Variable pendingVariable;
 
-    public void setPendingAction(Object action) {
+    public void setPendingAction(@NullAllowed Object action) {
         synchronized (pendingActionsLock) {
             if (logger.isLoggable(Level.FINE)) {
                 logger.log(Level.FINE, "{0} setPendingAction({1})", new Object[]{threadName, action});
@@ -2445,6 +2458,7 @@ public final class JPDAThreadImpl implements JPDAThread, Customizer, BeanContext
         }
     }
 
+    @CheckForNull
     public Object getPendingAction() {
         synchronized (pendingActionsLock) {
             return pendingAction;

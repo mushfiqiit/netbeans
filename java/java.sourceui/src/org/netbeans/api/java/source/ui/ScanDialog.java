@@ -28,6 +28,7 @@ import javax.swing.JLabel;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.java.source.ClasspathInfo;
 import org.netbeans.api.java.source.JavaSource;
@@ -74,7 +75,7 @@ public class ScanDialog {
             
             class AL implements ActionListener {
                 
-                private Dialog dialog;
+                @NullAllowed private Dialog dialog;
                 private Future<Void> monitor;
                 
                 public synchronized void start (final Future<Void> monitor) {

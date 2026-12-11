@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.j2ee.persistence.spi.entitymanagergenerator;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.j2ee.persistence.action.*;
 import com.sun.source.tree.ClassTree;
 import org.netbeans.api.java.source.TreeMaker;
@@ -41,7 +42,7 @@ public interface EntityManagerGenerationStrategy {
 
     void setGenUtils(GenerationUtils genUtils);
 
-    void setPersistenceUnit(PersistenceUnit persistenceUnit);
+    void setPersistenceUnit(@NullAllowed PersistenceUnit persistenceUnit);
 
     void setGenerationOptions(GenerationOptions generationOptions);
 

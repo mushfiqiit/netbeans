@@ -19,6 +19,8 @@
 package org.netbeans.modules.profiler.nbimpl.project;
 
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 import org.openide.util.Lookup;
 
@@ -50,7 +52,7 @@ public final class AntProjectSupport {
     public static final int TARGET_PROFILE_TEST_SINGLE = 4;
     
     
-    private static AntProjectSupport DEFAULT;
+    @NullAllowed private static AntProjectSupport DEFAULT;
     
     private final AntProjectSupportProvider provider;
     
@@ -59,6 +61,7 @@ public final class AntProjectSupport {
      * 
      * @return build script of a project
      */
+    @CheckForNull
     public FileObject getProjectBuildScript() {
         return provider.getProjectBuildScript();
     }
@@ -69,6 +72,7 @@ public final class AntProjectSupport {
      * @param buildFileName file name of the build script
      * @return build script according to provided file name
      */
+    @CheckForNull
     public FileObject getProjectBuildScript(String buildFileName) {
         return provider.getProjectBuildScript(buildFileName);
     }

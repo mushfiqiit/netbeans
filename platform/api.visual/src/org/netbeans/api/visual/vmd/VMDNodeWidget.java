@@ -18,6 +18,8 @@
  */
 package org.netbeans.api.visual.vmd;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.action.WidgetAction;
 import org.netbeans.api.visual.anchor.Anchor;
 import org.netbeans.api.visual.anchor.AnchorFactory;
@@ -218,7 +220,7 @@ public class VMDNodeWidget extends Widget implements StateModel.Listener, VMDMin
      * Sets a node type (secondary name).
      * @param nodeType the node type
      */
-    public void setNodeType (String nodeType) {
+    public void setNodeType (@NullAllowed String nodeType) {
         typeWidget.setLabel (nodeType != null ? "[" + nodeType + "]" : null);
     }
 
@@ -248,7 +250,7 @@ public class VMDNodeWidget extends Widget implements StateModel.Listener, VMDMin
      * @param nodeType the node type (secondary name)
      * @param glyphs the node glyphs
      */
-    public void setNodeProperties (Image image, String nodeName, String nodeType, List<Image> glyphs) {
+    public void setNodeProperties (Image image, String nodeName, @NullAllowed String nodeType, List<Image> glyphs) {
         setNodeImage (image);
         setNodeName (nodeName);
         setNodeType (nodeType);
@@ -276,6 +278,7 @@ public class VMDNodeWidget extends Widget implements StateModel.Listener, VMDMin
      * @param anchor the original pin anchor from which the extended anchor is created
      * @return the extended pin anchor, the returned anchor is cached and returns a single extended pin anchor instance of each original pin anchor
      */
+    @CheckForNull
     public Anchor createAnchorPin (Anchor anchor) {
         Anchor proxyAnchor = proxyAnchorCache.get (anchor);
         if (proxyAnchor == null) {

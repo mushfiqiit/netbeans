@@ -39,6 +39,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.*;
 import org.openide.modules.Places;
 import org.openide.util.EditableProperties;
@@ -59,15 +60,15 @@ final class OptionsExportModel {
     /** Target userdir for import. */
     private final File targetUserdir = Places.getUserDirectory();
     /** Source of export/import (zip file or userdir). */
-    private File source;
+    @NullAllowed private File source;
     /** List of categories. */
     private List<Category> categories;
     /** Cache of paths relative to source root. */
-    List<String> relativePaths;
+    @NullAllowed List<String> relativePaths;
     /** Include patterns. */
-    private Set<String> includePatterns;
+    @NullAllowed private Set<String> includePatterns;
     /** Exclude patterns. */
-    private Set<String> excludePatterns;
+    @NullAllowed private Set<String> excludePatterns;
     /** Properties currently being copied. */
     private EditableProperties currentProperties;
     /** List of ignored folders in userdir. It speeds up folder scanning. */

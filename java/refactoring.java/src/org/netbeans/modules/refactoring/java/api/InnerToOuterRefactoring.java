@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.refactoring.java.api;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.TreePathHandle;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
 import org.openide.util.lookup.Lookups;
@@ -38,7 +39,7 @@ public final class InnerToOuterRefactoring extends AbstractRefactoring {
 
     // parameters of the refactoring
     private String className;
-    private String referenceName;
+    @NullAllowed private String referenceName;
     
     /**
      * Creates a new instance of InnerToOuterRefactoring.
@@ -85,7 +86,7 @@ public final class InnerToOuterRefactoring extends AbstractRefactoring {
      * outer class. Can be set to null which indicates that no field should be generated.
      * @param referenceName Name of the field or null if no field should be generated.
      */ 
-    public void setReferenceName(String referenceName) {
+    public void setReferenceName(@NullAllowed String referenceName) {
         this.referenceName = referenceName;
     }
 }

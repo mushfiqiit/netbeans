@@ -22,6 +22,7 @@ package org.netbeans.modules.php.project.classpath;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.project.api.PhpSourcePath;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileUtil;
@@ -36,7 +37,7 @@ public final class CommonPhpSourcePath {
     private static final Logger LOGGER = Logger.getLogger(CommonPhpSourcePath.class.getName());
 
     // GuardedBy(CommonPhpSourcePath.class)
-    private static List<FileObject> internalFolders = null;
+    @NullAllowed private static List<FileObject> internalFolders = null;
 
     private CommonPhpSourcePath() {
     }

@@ -20,6 +20,7 @@
 package org.netbeans.modules.maven.indexer.spi;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.indexer.api.RepositoryInfo;
 import org.netbeans.modules.maven.indexer.api.RepositoryQueries;
 
@@ -36,6 +37,6 @@ public interface ClassUsageQuery {
      * @param repos repositories of this type to search in
      * @return result object with a list of usages
      */
-    ResultImplementation<RepositoryQueries.ClassUsage> findClassUsages(String className, List<RepositoryInfo> repos);
+    ResultImplementation<RepositoryQueries.ClassUsage> findClassUsages(String className, @NullAllowed List<RepositoryInfo> repos);
 
 }

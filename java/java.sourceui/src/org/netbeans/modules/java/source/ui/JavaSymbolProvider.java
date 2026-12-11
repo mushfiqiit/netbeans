@@ -119,9 +119,9 @@ public class JavaSymbolProvider implements SymbolProvider {
                 Cache.create(textToSearch, st) :
                 null;
             doComputeSymbols(st, textToSearch, new ResultHandler() {
-                private FileObject root;
-                private ProjectInformation projectInfo;
-                private ClassIndexImpl ci;
+                @NullAllowed private FileObject root;
+                @NullAllowed private ProjectInformation projectInfo;
+                @NullAllowed private ClassIndexImpl ci;
                 @Override
                 public void setHighlightText(String text) {
                     result.setHighlightText(text);
@@ -539,7 +539,7 @@ public class JavaSymbolProvider implements SymbolProvider {
     }
 
     private static final class Cache {
-        private static Cache instance;
+        @NullAllowed private static Cache instance;
 
         private final String text;
         private final SearchType type;

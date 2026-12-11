@@ -31,6 +31,7 @@ import javax.swing.JTextField;
 import javax.swing.LayoutStyle.ComponentPlacement;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.modules.php.project.PhpProject;
 import org.openide.DialogDescriptor;
@@ -46,7 +47,7 @@ public class BrowseTestSources extends JPanel {
     private static final long serialVersionUID = 1463321897654268L;
 
     private final PhpProject phpProject;
-    private final String info;
+    @NullAllowed private final String info;
 
     private volatile DialogDescriptor dialogDescriptor;
     private volatile NotificationLineSupport notificationLineSupport;
@@ -57,7 +58,7 @@ public class BrowseTestSources extends JPanel {
         this(phpProject, title, null);
     }
 
-    public BrowseTestSources(PhpProject phpProject, String title, String info) {
+    public BrowseTestSources(PhpProject phpProject, String title, @NullAllowed String info) {
         assert EventQueue.isDispatchThread();
         assert phpProject != null;
         assert title != null;

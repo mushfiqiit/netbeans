@@ -19,6 +19,8 @@
 package org.netbeans.modules.php.project.runconfigs;
 
 import java.io.File;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.project.util.PhpProjectUtils;
 
 /**
@@ -28,7 +30,7 @@ abstract class BaseRunConfig<T extends BaseRunConfig<?>> {
 
     protected File indexParentDir;
     protected String indexRelativePath;
-    protected String arguments;
+    @NullAllowed protected String arguments;
 
 
     BaseRunConfig() {
@@ -42,13 +44,14 @@ abstract class BaseRunConfig<T extends BaseRunConfig<?>> {
 
     //~ Getters & setters
 
+    @CheckForNull
     public String getArguments() {
         return arguments;
     }
 
     // XXX is there a better way?
     @SuppressWarnings("unchecked")
-    public T setArguments(String arguments) {
+    public T setArguments(@NullAllowed String arguments) {
         this.arguments = arguments;
         return (T) this;
     }

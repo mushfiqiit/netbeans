@@ -21,6 +21,7 @@ package org.netbeans.modules.php.editor.codegen.ui;
 import java.awt.Image;
 import java.util.Enumeration;
 import javax.swing.tree.DefaultMutableTreeNode;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.editor.api.PhpElementKind;
 import org.netbeans.modules.php.editor.codegen.Property;
 import org.netbeans.modules.php.editor.parser.astnodes.BodyDeclaration;
@@ -43,11 +44,11 @@ public abstract class CheckNode extends DefaultMutableTreeNode {
         this(null);
     }
 
-    public CheckNode(Object userObject) {
+    public CheckNode(@NullAllowed Object userObject) {
         this(userObject, true, false);
     }
 
-    public CheckNode(Object userObject, boolean allowsChildren, boolean isSelected) {
+    public CheckNode(@NullAllowed Object userObject, boolean allowsChildren, boolean isSelected) {
         super(userObject, allowsChildren);
         this.isSelected = isSelected;
         setSelectionMode(DIG_IN_SELECTION);
@@ -81,7 +82,7 @@ public abstract class CheckNode extends DefaultMutableTreeNode {
 
     public static class CGSClassNode extends CheckNode {
 
-        public CGSClassNode(String className) {
+        public CGSClassNode(@NullAllowed String className) {
             super(className, true, false);
         }
 

@@ -34,6 +34,8 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.gradle.api.GradleBaseProject;
 import org.netbeans.modules.gradle.api.GradleConfiguration;
@@ -60,22 +62,22 @@ public final class GradleDependencyResult implements DependencyResult, PropertyC
     private final Project gradleProject;
     private final Dependency root;
     private boolean valid = true;
-    private final GradleScopes scopes;
+    @NullAllowed private final GradleScopes scopes;
 
     // @GuardedBy(this)
-    PropertyChangeListener wL;
+    @NullAllowed PropertyChangeListener wL;
     // @GuardedBy(this)
-    private List<ChangeListener> listeners;
+    @NullAllowed private List<ChangeListener> listeners;
     // @GuardedBy(this)
-    private List<ChangeListener> sourceListeners;
+    @NullAllowed private List<ChangeListener> sourceListeners;
     // @GuardedBy(this)
-    private Collection<ArtifactSpec> problems;
+    @NullAllowed private Collection<ArtifactSpec> problems;
     // DWs are kept by document
     private Map<FileObject, DW> documentWatchers = new HashMap<>();
     
-    private final FileObject projectFile;
+    @NullAllowed private final FileObject projectFile;
 
-    public GradleDependencyResult(Project gradleProject, GradleScopes scopes, Dependency root) {
+    public GradleDependencyResult(Project gradleProject, @NullAllowed GradleScopes scopes, Dependency root) {
         this.gradleProject = gradleProject;
         this.scopes = scopes;
         this.root = root;
@@ -99,6 +101,7 @@ public final class GradleDependencyResult implements DependencyResult, PropertyC
         return valid;
     }
 
+    @CheckForNull
     @Override
     public ProjectScopes getScopes() {
         return scopes;
@@ -156,7 +159,7 @@ public final class GradleDependencyResult implements DependencyResult, PropertyC
     }
 
     // @GuardedBy(this)
-    private DependencyText.Mapping  sourceMapping;
+    @NullAllowed private DependencyText.Mapping  sourceMapping;
     
     static DependencyText.Mapping computeTextMappings(NbGradleProject gp, GradleBaseProject gbp, List<Dependency> children, boolean matchScopes) throws IOException {
         Collection<String> cfgNames = gbp.getConfigurations().keySet();
@@ -198,8 +201,9 @@ public final class GradleDependencyResult implements DependencyResult, PropertyC
         return ts.mapDependencies(children);
     }
 
+    @CheckForNull
     @Override
-    public SourceLocation getDeclarationRange(Dependency d, String part) throws IOException {
+    public SourceLocation getDeclarationRange(Dependency d, @NullAllowed String part) throws IOException {
         DependencyText.Mapping  mapping;
         DependencyText.Part p = null;
         
@@ -220,7 +224,8 @@ public final class GradleDependencyResult implements DependencyResult, PropertyC
         return getDeclarationRange0(mapping, d, part);
     }
     
-    private SourceLocation getDeclarationRange0(DependencyText.Mapping mapping, Dependency d, String part) {
+    @CheckForNull
+    private SourceLocation getDeclarationRange0(DependencyText.Mapping mapping, Dependency d, @NullAllowed String part) {
         Dependency direct = d;
         // there's the special case with CONTAINER part for all the dependencies.
         if (d != null) {
@@ -235,7 +240,7 @@ public final class GradleDependencyResult implements DependencyResult, PropertyC
         return partToLocation(direct == d ? null : direct, found);
     }
     
-    private SourceLocation partToLocation(Dependency rootDep, DependencyText.Part p) {
+    private SourceLocation partToLocation(@NullAllowed Dependency rootDep, DependencyText.Part p) {
         return new SourceLocation(projectFile, p.startPos, p.endPos, rootDep);
     }
 
@@ -255,20 +260,20 @@ public final class GradleDependencyResult implements DependencyResult, PropertyC
     }
     
     static class Info {
-        final GradleConfiguration config;
+        @NullAllowed final GradleConfiguration config;
         final GradleDependency gradleDependency;
 
-        public Info(GradleConfiguration config, GradleDependency gradleDependency) {
+        public Info(@NullAllowed GradleConfiguration config, GradleDependency gradleDependency) {
             this.config = config;
             this.gradleDependency = gradleDependency;
         }
     }
 
     class DW implements DocumentListener {
-        final Document doc;
+        @NullAllowed final Document doc;
         final FileObject file;
 
-        public DW(FileObject file, Document doc) {
+        public DW(FileObject file, @NullAllowed Document doc) {
             this.file = file;
             this.doc = doc;
         }

@@ -25,6 +25,7 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.editor.BaseDocument;
@@ -146,6 +147,7 @@ final class ValueClassItem extends SimpleClassItem {
     
     @MimeRegistration(mimeType=JavaFXEditorUtils.FXML_MIME_TYPE, service=ClassItemFactory.class)
     public static class Factory implements ClassItemFactory {
+        @CheckForNull
         @Override
         public CompletionItem convert(TypeElement elem, CompletionContext ctx, int priorityHint) {
             CompilationInfo ci = ctx.getCompilationInfo();

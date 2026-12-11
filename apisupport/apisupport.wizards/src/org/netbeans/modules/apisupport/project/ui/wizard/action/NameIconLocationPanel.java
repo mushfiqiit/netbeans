@@ -29,6 +29,7 @@ import javax.swing.JTextField;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.modules.apisupport.project.api.UIUtil;
 import org.netbeans.modules.apisupport.project.ui.wizard.common.CreatedModifiedFiles;
@@ -52,8 +53,8 @@ final class NameIconLocationPanel extends BasicWizardIterator.Panel {
     private final DataModel data;
     private final DocumentListener updateListener;
     
-    private File smallIconPath;
-    private File largeIconPath;
+    @NullAllowed private File smallIconPath;
+    @NullAllowed private File largeIconPath;
     
     /** Creates new NameIconLocationPanel */
     public NameIconLocationPanel(final WizardDescriptor setting, final DataModel data) {

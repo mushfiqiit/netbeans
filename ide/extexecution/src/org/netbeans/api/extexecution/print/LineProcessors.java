@@ -98,13 +98,13 @@ public final class LineProcessors {
 
         private final OutputWriter out;
 
-        private final LineConvertor convertor;
+        @NullAllowed private final LineConvertor convertor;
 
         private final boolean resetEnabled;
 
         private boolean closed;
 
-        public PrintingLineProcessor(OutputWriter out, LineConvertor convertor, boolean resetEnabled) {
+        public PrintingLineProcessor(OutputWriter out, @NullAllowed LineConvertor convertor, boolean resetEnabled) {
             assert out != null;
 
             this.out = out;

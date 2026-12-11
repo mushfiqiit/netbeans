@@ -50,9 +50,9 @@ public final class NodeJsPreferences {
     private final Project project;
 
     // @GuardedBy("this")
-    private Preferences privatePreferences;
+    @NullAllowed private Preferences privatePreferences;
     // @GuardedBy("this")
-    private Preferences sharedPreferences;
+    @NullAllowed private Preferences sharedPreferences;
 
 
     public NodeJsPreferences(Project project) {

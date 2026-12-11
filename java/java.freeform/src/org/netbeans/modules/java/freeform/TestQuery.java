@@ -24,6 +24,7 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.java.queries.MultipleRootsUnitTestForSourceQueryImplementation;
 import org.netbeans.spi.project.AuxiliaryConfiguration;
 import org.netbeans.spi.project.support.ant.AntProjectHelper;
@@ -56,6 +57,7 @@ final class TestQuery implements MultipleRootsUnitTestForSourceQueryImplementati
         this.aux = aux;
     }
 
+    @CheckForNull
     public URL[] findUnitTests(FileObject source) {
         URL[][] data = findSourcesAndTests();
         URL sourceURL = source.toURL();
@@ -66,6 +68,7 @@ final class TestQuery implements MultipleRootsUnitTestForSourceQueryImplementati
         }
     }
 
+    @CheckForNull
     public URL[] findSources(FileObject unitTest) {
         URL[][] data = findSourcesAndTests();
         URL testURL = unitTest.toURL();

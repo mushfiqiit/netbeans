@@ -24,6 +24,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import javax.swing.JEditorPane;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.debugger.ContextAwareService;
 import org.netbeans.spi.debugger.ContextAwareSupport;
 import org.netbeans.spi.debugger.ContextProvider;
@@ -36,8 +37,8 @@ import org.netbeans.spi.debugger.ui.CodeEvaluator.EvaluatorService;
 public class EvaluatorServiceContextAware extends EvaluatorService implements ContextAwareService<EvaluatorService> {
     
     private final String serviceName;
-    private ContextProvider context;
-    private EvaluatorService delegate;
+    @NullAllowed private ContextProvider context;
+    @NullAllowed private EvaluatorService delegate;
     
     public EvaluatorServiceContextAware(String serviceName) {
         this.serviceName = serviceName;

@@ -27,6 +27,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.TreeSet;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 public class ReflectionInfo implements Comparable<ReflectionInfo> {
 
@@ -34,7 +35,7 @@ public class ReflectionInfo implements Comparable<ReflectionInfo> {
 
     private final String propertyName;
 
-    private ReflectionInfo(Integer index, String propertyName) {
+    private ReflectionInfo(Integer index, @NullAllowed String propertyName) {
         this.index = index;
         this.propertyName = propertyName;
     }

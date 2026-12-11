@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.extbrowser;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.awt.HtmlBrowser;
 import org.openide.execution.NbProcessDescriptor;
 import org.openide.util.NbBundle;
@@ -89,6 +90,7 @@ public class ChromiumBrowser extends ExtWebBrowser implements PropertyChangeList
      *
      * @return process descriptor that allows to start browser.
      */
+    @CheckForNull
     @Override
     protected NbProcessDescriptor defaultBrowserExecutable() {
         File file = null;

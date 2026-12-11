@@ -26,6 +26,7 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 
 /**
@@ -42,7 +43,7 @@ public class IgnoreFileFilter implements FileFilter {
 
     private final List<IgnorePattern> patterns = new ArrayList<>();
 
-    public IgnoreFileFilter(FileObject buildContext, FileObject dockerfile, char separator) throws IOException {
+    public IgnoreFileFilter(FileObject buildContext, @NullAllowed FileObject dockerfile, char separator) throws IOException {
         this.buildContext = buildContext;
         if (dockerfile != null) {
             this.dockerfile = dockerfile;

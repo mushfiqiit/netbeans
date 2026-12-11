@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.gradle.options;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.spi.GradleSettings;
 import java.beans.PropertyChangeListener;
 import javax.swing.JComponent;
@@ -41,7 +42,7 @@ import org.openide.util.Lookup;
 )
 public class GradleOptionsController extends OptionsPanelController {
 
-    private SettingsPanel panel;
+    @NullAllowed private SettingsPanel panel;
 
     @Override
     public void update() {

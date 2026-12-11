@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.php.dbgp.packets;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.dbgp.DebugSession;
 import org.netbeans.modules.php.dbgp.breakpoints.AbstractBreakpoint;
 import org.netbeans.modules.php.dbgp.packets.BrkpntSetCommand.State;
@@ -41,13 +43,14 @@ public class BrkpntSetResponse extends DbgpResponse {
         return getAttribute(getNode(), ID);
     }
 
+    @CheckForNull
     public State getState() {
         String state = getAttribute(getNode(), STATE);
         return State.forString(state);
     }
 
     @Override
-    public void process(DebugSession session, DbgpCommand command) {
+    public void process(DebugSession session, @NullAllowed DbgpCommand command) {
         if (!(command instanceof BrkpntSetCommand)) {
             return;
         }

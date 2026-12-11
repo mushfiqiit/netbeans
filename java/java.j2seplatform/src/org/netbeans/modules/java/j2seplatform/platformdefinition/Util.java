@@ -186,7 +186,7 @@ public class Util {
          return getSpecificationVersion(version);
     }
 
-    public static SpecificationVersion getSpecificationVersion(String version) {
+    public static SpecificationVersion getSpecificationVersion(@NullAllowed String version) {
          if (version == null) {
              version = "1.1";
          }
@@ -197,7 +197,7 @@ public class Util {
         return findTool (toolName, installFolders, null);
     }
 
-    public static FileObject findTool (String toolName, Collection<FileObject> installFolders, String archFolderName) {
+    public static FileObject findTool (String toolName, Collection<FileObject> installFolders, @NullAllowed String archFolderName) {
         assert toolName != null;
         return installFolders.stream()
                 .flatMap((f) -> TOOLS_VARIANTS.stream().map((p) -> p.apply(f)))
@@ -215,7 +215,8 @@ public class Util {
      * @param extPath a native-format path for e.g. jre/lib/ext
      * @return a native-format classpath for extension JARs and ZIPs found in it
      */
-    public static String getExtensions (String extPath) {
+    @CheckForNull
+    public static String getExtensions (@NullAllowed String extPath) {
         if (extPath == null) {
             return null;
         }
@@ -334,6 +335,7 @@ public class Util {
         return value;
     }
 
+    @CheckForNull
     public static String removeNBArtifacts(
             @NonNull final String key,
             @NullAllowed String value) {
@@ -387,7 +389,7 @@ public class Util {
         return p;
     }
 
-    private static String filterProbe (String v, final String probePath) {
+    private static String filterProbe (String v, @NullAllowed final String probePath) {
         if (v != null) {
             final String[] pes = PropertyUtils.tokenizePath(v);
             final StringBuilder sb = new StringBuilder ();

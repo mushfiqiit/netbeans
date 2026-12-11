@@ -52,6 +52,8 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.plaf.UIResource;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ClassIndex;
 import org.netbeans.api.java.source.ClassIndex.NameKind;
 import org.netbeans.api.java.source.ClassIndex.SearchScope;
@@ -87,7 +89,7 @@ public class AddPropertyPanel extends javax.swing.JPanel {
     private final TypeElement readOnlyProperty;
     private final TypeElement property;
     private long time;
-    private String oldText;
+    @NullAllowed private String oldText;
     
     
     public AddPropertyPanel(CompilationController javac, Scope scope, List<String> existingFields, JButton okButton) {
@@ -131,7 +133,7 @@ public class AddPropertyPanel extends javax.swing.JPanel {
     }
 
     private static final RequestProcessor RP = new RequestProcessor ("AddFxProperty-RequestProcessor",1);      //NOI18N
-    private Worker running;
+    @NullAllowed private Worker running;
     private RequestProcessor.Task task;
     private void updateType() {
         time = System.currentTimeMillis();
@@ -212,6 +214,7 @@ public class AddPropertyPanel extends javax.swing.JPanel {
         errorLabel.setVisible(error != null || warning != null);
     }
     
+    @CheckForNull
     private String resolveError() {
         if (nameTextField.getText().length() == 0) {
             return NbBundle.getMessage(AddPropertyPanel.class, "ERR_FieldIsEmpty");
@@ -652,7 +655,8 @@ public class AddPropertyPanel extends javax.swing.JPanel {
         }
     }
     
-    private static Icon CLASS_IMAGE_ICON;
+    @NullAllowed private static Icon CLASS_IMAGE_ICON;
+    @CheckForNull
     private static Icon getClassIcon() {
         if (CLASS_IMAGE_ICON == null) {
             CLASS_IMAGE_ICON = ElementIcons.getElementIcon(ElementKind.CLASS, EnumSet.noneOf(Modifier.class));
@@ -667,7 +671,7 @@ public class AddPropertyPanel extends javax.swing.JPanel {
         return EMPTY_IMAGE_ICON;
     }
     
-    private static EmptyImageIcon EMPTY_IMAGE_ICON;
+    @NullAllowed private static EmptyImageIcon EMPTY_IMAGE_ICON;
     private static class EmptyImageIcon implements Icon {
         private static final int WIDTH = 16;
         private static final int HEIGHT = 16;
@@ -805,6 +809,7 @@ public class AddPropertyPanel extends javax.swing.JPanel {
             }
         }
 
+        @CheckForNull
         @SuppressWarnings("unchecked")
         private List<? extends String> getTypeNames(String text, int[] retry) {
             List<String> items = new ArrayList<String>();

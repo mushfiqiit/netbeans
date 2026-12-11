@@ -27,6 +27,7 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.projectapi.AuxiliaryConfigBasedPreferencesProvider;
@@ -69,6 +70,7 @@ public class ProjectUtils {
      * @return the active configuration, or {@code null} if configurations are not supported.
      * @since 1.89
      */
+    @CheckForNull
     public ProjectConfiguration getActiveConfiguration(@NonNull Project p) {
         ProjectConfigurationProvider pcp = p.getLookup().lookup(ProjectConfigurationProvider.class);
         if (pcp == null) {
@@ -192,7 +194,7 @@ public class ProjectUtils {
      *         a cycle but would have one if the candidate were added as a subproject
      * @see <a href="https://bz.apache.org/netbeans/show_bug.cgi?id=43845">Issue #43845</a>
      */
-    public static boolean hasSubprojectCycles(final Project master, final Project candidate) {
+    public static boolean hasSubprojectCycles(final Project master, @NullAllowed final Project candidate) {
         return ProjectManager.mutex().readAccess(new Mutex.Action<Boolean>() {
             @Override
             public Boolean run() {
@@ -276,6 +278,7 @@ public class ProjectUtils {
      * @return the immediate parent of the given project if known or <code>null</code>.
      * @since 1.79
      */
+    @CheckForNull
     public static Project parentOf(@NonNull Project project) {
         ParentProjectProvider pvd = project.getLookup().lookup(ParentProjectProvider.class);
         return pvd != null ? pvd.getPartentProject() : null;

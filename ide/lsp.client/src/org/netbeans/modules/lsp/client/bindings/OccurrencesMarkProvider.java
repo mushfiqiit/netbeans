@@ -28,6 +28,7 @@ import java.util.WeakHashMap;
 import java.util.stream.Collectors;
 import javax.swing.text.Document;
 import javax.swing.text.StyledDocument;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.editor.errorstripe.privatespi.Mark;
 import org.netbeans.modules.editor.errorstripe.privatespi.MarkProvider;
 import org.netbeans.modules.editor.errorstripe.privatespi.Status;
@@ -60,7 +61,7 @@ public class OccurrencesMarkProvider extends MarkProvider {
         return Collections.unmodifiableList(occurrences);
     }
 
-    public void setOccurrences(final Document doc, final List<int[]> bag, final Color color, final String tooltip) {
+    public void setOccurrences(final Document doc, @NullAllowed final List<int[]> bag, final Color color, final String tooltip) {
 
         List<Mark> old;
 

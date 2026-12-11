@@ -18,6 +18,7 @@
  */
 package org.netbeans.jellytools;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.jellytools.actions.SaveAsTemplateAction;
 import org.netbeans.jellytools.nodes.Node;
 import org.netbeans.jemmy.JemmyException;
@@ -31,8 +32,8 @@ import org.netbeans.jemmy.operators.JTreeOperator;
 public class SaveAsTemplateOperator extends NbDialogOperator {
 
     /** Components operators. */
-    private JTreeOperator _tree;
-    private JLabelOperator _lblSelectTheCategory;
+    @NullAllowed private JTreeOperator _tree;
+    @NullAllowed private JLabelOperator _lblSelectTheCategory;
     
     /** Creates new instance of SaveAsTemplateOperator. It waits for dialog
      * with title "Save As Template".

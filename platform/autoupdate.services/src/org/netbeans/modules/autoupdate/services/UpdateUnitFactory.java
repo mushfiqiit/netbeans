@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.autoupdate.services;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.autoupdate.updateprovider.NativeComponentItem;
 import org.netbeans.modules.autoupdate.updateprovider.FeatureItem;
 import org.netbeans.modules.autoupdate.updateprovider.UpdateItemImpl;
@@ -63,7 +64,7 @@ public class UpdateUnitFactory {
     private final Logger log = Logger.getLogger (this.getClass ().getName ());
     private static final DateFormat FMT = new SimpleDateFormat ("mm:ss:SS"); // NOI18N
     private static long runTime = -1;
-    private Set<String> scheduledForRestartUE = null;
+    @NullAllowed private Set<String> scheduledForRestartUE = null;
     private Set<String> scheduledForRestartUU = null;
     
     public static final String UNSORTED_CATEGORY = NbBundle.getMessage (UpdateUnitFactory.class, "UpdateUnitFactory_Unsorted_Category");
@@ -309,7 +310,7 @@ public class UpdateUnitFactory {
         return uu;
     }
     
-    private void resetRunTime (String msg) {
+    private void resetRunTime (@NullAllowed String msg) {
         if (log.isLoggable (Level.FINE)) {
             if (msg != null) {
                 log.log (Level.FINE, "|=== " + msg + " ===|"); // NOI18N

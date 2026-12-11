@@ -23,6 +23,8 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.WeakHashMap;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Bookmarks for a project consist of bookmarks for all URLs (where the bookmarks exist)
@@ -32,7 +34,7 @@ import java.util.WeakHashMap;
  */
 public final class ProjectBookmarks {
     
-    private final URI projectURI;
+    @NullAllowed private final URI projectURI;
 
     private volatile int lastBookmarkId;
 
@@ -63,7 +65,7 @@ public final class ProjectBookmarks {
      */
     private String projectDisplayName;
     
-    public ProjectBookmarks(URI projectURI) {
+    public ProjectBookmarks(@NullAllowed URI projectURI) {
         this.projectURI = projectURI;
         relativeURI2FileBookmarks = new HashMap<URI, FileBookmarks>();
         if (projectURI == null) { // Mark loaded (in future remove this if persistent storage would exist)
@@ -96,6 +98,7 @@ public final class ProjectBookmarks {
         this.modified = modified;
     }
 
+    @CheckForNull
     public URI getProjectURI() {
         return projectURI;
     }
@@ -122,6 +125,7 @@ public final class ProjectBookmarks {
         lastBookmarkId = Math.max(lastBookmarkId, bookmarkId);
     }
 
+    @CheckForNull
     public FileBookmarks getFileBookmarks(URI relativeURI) {
         return relativeURI2FileBookmarks.get(relativeURI);
     }

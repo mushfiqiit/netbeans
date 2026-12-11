@@ -45,6 +45,7 @@ import javax.swing.event.ListSelectionListener;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableCellRenderer;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.classpath.GlobalPathRegistry;
 import org.netbeans.api.java.platform.JavaPlatform;
@@ -73,7 +74,7 @@ import org.openide.util.Exceptions;
  * @author sdedic
  */
 public class ClassNameList extends javax.swing.JPanel implements Runnable {
-    private ClasspathInfo       classpathInfo;
+    @NullAllowed private ClasspathInfo       classpathInfo;
     private boolean             ordered;
     private DefaultTableModel   model;
     private List<ChangeListener>    listeners = new ArrayList<>();
@@ -474,7 +475,7 @@ public class ClassNameList extends javax.swing.JPanel implements Runnable {
         fireStateChange();
     }//GEN-LAST:event_btnDownActionPerformed
 
-    private CompilationController controller;
+    @NullAllowed private CompilationController controller;
     
     private Customizer customizer = new Customizer() {
         @Override

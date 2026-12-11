@@ -20,6 +20,7 @@
 package org.netbeans.core.multiview;
 
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Lookup;
 import java.util.*;
 import javax.swing.ActionMap;
@@ -91,7 +92,7 @@ class MultiViewTopComponentLookup extends Lookup {
         
         private final Lookup.Result delegate;
         private final List<LookupListener> listeners = new ArrayList<>();
-        private Collection lastResults;
+        @NullAllowed private Collection lastResults;
         
         public ExclusionResult(Lookup.Result delegate) {
             this.delegate = delegate;

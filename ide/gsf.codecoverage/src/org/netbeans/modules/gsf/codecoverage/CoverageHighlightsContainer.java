@@ -33,6 +33,8 @@ import javax.swing.text.JTextComponent;
 import javax.swing.text.Position;
 import javax.swing.text.SimpleAttributeSet;
 import javax.swing.text.StyleConstants;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.settings.AttributesUtilities;
@@ -56,20 +58,20 @@ import org.openide.util.WeakListeners;
  */
 public class CoverageHighlightsContainer extends AbstractHighlightsContainer implements DocumentListener {
 
-    private AttributeSet covered;
-    private AttributeSet uncovered;
-    private AttributeSet inferred;
-    private AttributeSet partial;
-    private List<Position> lastPositions;
-    private List<CoverageType> lastTypes;
+    @NullAllowed private AttributeSet covered;
+    @NullAllowed private AttributeSet uncovered;
+    @NullAllowed private AttributeSet inferred;
+    @NullAllowed private AttributeSet partial;
+    @NullAllowed private List<Position> lastPositions;
+    @NullAllowed private List<CoverageType> lastTypes;
     private boolean enabled;
     private boolean listening;
     private final JTextComponent component;
     private final BaseDocument doc;
     private final String mimeType;
     private long version = 0;
-    private FileObject fileObject;
-    private Project project;
+    @NullAllowed private FileObject fileObject;
+    @NullAllowed private Project project;
 
     private static final String COLORING_COVERED = "coverage-covered"; //NOI18N
     private static final String COLORING_UNCOVERED = "coverage-uncovered"; //NOI18N
@@ -123,6 +125,7 @@ public class CoverageHighlightsContainer extends AbstractHighlightsContainer imp
         return new Highlights(0, startOffset, endOffset, details);
     }
 
+    @CheckForNull
     private static Color getColoring(FontColorSettings fcs, String tokenName) {
         AttributeSet as = fcs.getFontColors(tokenName);
         if (as != null) {
@@ -268,7 +271,7 @@ public class CoverageHighlightsContainer extends AbstractHighlightsContainer imp
         private final int endOffsetBoundary;
         private int startOffset;
         private int endOffset;
-        private AttributeSet attributeSet;
+        @NullAllowed private AttributeSet attributeSet;
         private boolean finished = false;
         private int index;
 
@@ -404,6 +407,7 @@ public class CoverageHighlightsContainer extends AbstractHighlightsContainer imp
             }
         }
 
+        @CheckForNull
         @Override
         public AttributeSet getAttributes() {
             synchronized (CoverageHighlightsContainer.this) {

@@ -26,6 +26,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.ColoringAttributes;
 import org.netbeans.modules.csl.api.Modifier;
 import org.netbeans.modules.csl.api.OccurrencesFinder;
@@ -49,7 +50,7 @@ import org.netbeans.modules.parsing.spi.SchedulerEvent;
  */
 public class OccurrencesFinderImpl extends OccurrencesFinder<JsParserResult> {
 
-    private Map<OffsetRange, ColoringAttributes> range2Attribs;
+    @NullAllowed private Map<OffsetRange, ColoringAttributes> range2Attribs;
     private int caretPosition;
     private volatile boolean cancelled;
 

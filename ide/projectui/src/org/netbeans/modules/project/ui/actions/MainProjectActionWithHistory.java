@@ -30,6 +30,7 @@ import javax.swing.JPopupMenu;
 import javax.swing.JSeparator;
 import javax.swing.event.PopupMenuEvent;
 import javax.swing.event.PopupMenuListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.project.ui.support.BuildExecutionSupport;
 import org.netbeans.spi.project.ui.support.ProjectActionPerformer;
 import org.openide.awt.DropDownButtonFactory;
@@ -48,11 +49,11 @@ public class MainProjectActionWithHistory extends MainProjectAction implements P
 //    }
     private final String command;
 
-    public MainProjectActionWithHistory(String command, String name, Icon icon) {
+    public MainProjectActionWithHistory(String command, String name, @NullAllowed Icon icon) {
         this(command, null, name, icon, null);
     }
 
-    private MainProjectActionWithHistory(String command, ProjectActionPerformer performer, String name, Icon icon, Lookup lookup) {
+    private MainProjectActionWithHistory(String command, @NullAllowed ProjectActionPerformer performer, String name, @NullAllowed Icon icon, Lookup lookup) {
         super(command, performer, name, icon, lookup);
         this.command = command;
     }

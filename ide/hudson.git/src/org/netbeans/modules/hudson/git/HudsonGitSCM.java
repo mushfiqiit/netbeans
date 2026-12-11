@@ -59,6 +59,7 @@ public class HudsonGitSCM implements HudsonSCM {
 
     private static final Logger LOG = Logger.getLogger(HudsonGitSCM.class.getName());
 
+    @CheckForNull
     @Messages({
         "# {0} - original URL", "# {1} - replacement URL", "ro_replacement=Replacing {0} with {1} in Jenkins configuration.",
         "# {0} - repository location", "warning.local_repo={0} will only be accessible from a Jenkins server on the same machine."
@@ -80,6 +81,7 @@ public class HudsonGitSCM implements HudsonSCM {
                 // XXX consider <clean>true</clean> (though it does not seem to work)
                 HudsonSCMHelper.addTrigger(doc);
             }
+            @CheckForNull
             @Override public ConfigurationStatus problems() {
                 if (origin == null) {
                     return ConfigurationStatus.withWarning(warning_local_repo(replacement));
@@ -92,10 +94,12 @@ public class HudsonGitSCM implements HudsonSCM {
         };
     }
 
+    @CheckForNull
     @Override public String translateWorkspacePath(HudsonJob job, String workspacePath, File localRoot) {
         return null; // XXX
     }
 
+    @CheckForNull
     @Override public List<? extends HudsonJobChangeItem> parseChangeSet(HudsonJobBuild build) {
         final Element changeSet;
         try {
@@ -127,6 +131,7 @@ public class HudsonGitSCM implements HudsonSCM {
                     @Override public EditType getEditType() {
                         return EditType.valueOf(Utilities.xpath("editType", fileXML));
                     }
+                    @CheckForNull
                     @Override public OutputListener hyperlink() {
                         return null; // XXX no idea how to look up remote content from a Git URL generally
                     }

@@ -24,6 +24,7 @@ import javax.swing.JTextField;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.modules.apisupport.project.api.UIUtil;
 import org.netbeans.modules.apisupport.project.ui.wizard.common.BasicWizardIterator;
@@ -39,7 +40,7 @@ import org.openide.util.NbBundle;
 final class OptionsPanel extends BasicWizardIterator.Panel {
     
     private final DataModel data;
-    private DocumentListener updateListener;
+    @NullAllowed private DocumentListener updateListener;
     
     /** Creates new NameAndLocationPanel */
     public OptionsPanel(final WizardDescriptor setting, final DataModel data) {

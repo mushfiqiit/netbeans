@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.gradle.java.classpath;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.java.api.GradleJavaSourceSet;
 import org.netbeans.modules.gradle.java.api.GradleJavaProject;
 import org.netbeans.api.project.Project;
@@ -29,13 +31,14 @@ import org.netbeans.api.project.Project;
  */
 abstract class AbstractSourceSetClassPathImpl extends AbstractGradleClassPathImpl {
 
-    private final String sourceSetName;
+    @NullAllowed private final String sourceSetName;
 
-    public AbstractSourceSetClassPathImpl(Project proj, String sourceSetName) {
+    public AbstractSourceSetClassPathImpl(Project proj, @NullAllowed String sourceSetName) {
         super(proj);
         this.sourceSetName = sourceSetName;
     }
 
+    @CheckForNull
     public GradleJavaSourceSet getSourceSet() {
         GradleJavaProject prj = GradleJavaProject.get(project);
         return prj != null ? prj.getSourceSets().get(sourceSetName) : null;

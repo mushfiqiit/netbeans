@@ -20,6 +20,8 @@
 package org.netbeans.modules.javascript.v8debug.vars;
 
 import java.util.Objects;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.v8debug.V8Scope;
 import org.netbeans.lib.v8debug.vars.V8Value;
 
@@ -40,16 +42,16 @@ public class Variable {
     private final String name;
     private final long ref;
     private V8Value value;
-    private final V8Scope scope;
-    private String valueLoadError;
+    @NullAllowed private final V8Scope scope;
+    @NullAllowed private String valueLoadError;
     private boolean hasIncompleteValue;
     
     public Variable(Kind kind, String name, long ref, V8Value value, boolean incompleteValue) {
         this(kind, name, ref, value, incompleteValue, null);
     }
     
-    public Variable(Kind kind, String name, long ref, V8Value value, boolean incompleteValue,
-                    V8Scope scope) {
+    public Variable(Kind kind, String name, long ref, @NullAllowed V8Value value, boolean incompleteValue,
+                    @NullAllowed V8Scope scope) {
         this.kind = kind;
         this.name = name;
         this.ref = ref;
@@ -91,6 +93,7 @@ public class Variable {
     }
     
     /** Variable's scope or <code>null</code>. */
+    @CheckForNull
     public V8Scope getScope() {
         return scope;
     }

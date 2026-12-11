@@ -23,6 +23,8 @@ import java.beans.PropertyChangeEvent;
 import java.util.Collections;
 import java.util.Set;
 import java.util.WeakHashMap;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerManager;
@@ -142,7 +144,7 @@ public class TakeScreenshotActionProvider extends ActionsProviderSupport {
         return ph;
     }
 
-    private DebuggerManagerAdapter enableListener = null;
+    @NullAllowed private DebuggerManagerAdapter enableListener = null;
     
     private void addEngineListener() {
         if (enableListener != null) {
@@ -205,6 +207,7 @@ public class TakeScreenshotActionProvider extends ActionsProviderSupport {
             }
         }
         
+        @CheckForNull
         private ComponentInfo findComponentInfo(ComponentInfo ci, ObjectReference oc) {
             if (ci instanceof JavaComponentInfo) {
                 ObjectReference or = ((JavaComponentInfo) ci).getComponent();

@@ -30,6 +30,7 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.modules.java.hints.spi.ErrorRule;
 import org.netbeans.modules.java.hints.spi.ErrorRule.Data;
@@ -91,9 +92,9 @@ public class CreatorBasedLazyFixList implements LazyFixList {
         return computed;
     }
     
-    private ErrorRule<?> currentRule;
+    @NullAllowed private ErrorRule<?> currentRule;
     
-    private synchronized void setCurrentRule(ErrorRule currentRule) {
+    private synchronized void setCurrentRule(@NullAllowed ErrorRule currentRule) {
         this.currentRule = currentRule;
     }
     

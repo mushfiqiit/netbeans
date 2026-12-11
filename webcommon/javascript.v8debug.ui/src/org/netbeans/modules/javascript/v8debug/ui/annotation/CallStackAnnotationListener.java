@@ -26,6 +26,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.DebuggerManagerAdapter;
@@ -55,7 +56,7 @@ public final class CallStackAnnotationListener extends DebuggerManagerAdapter
     
     private final List<Annotation> annotations = new ArrayList<>();
     private final Map<V8Debugger, V8Debugger.Listener> dbgListeners = new HashMap<>();
-    private volatile V8Debugger currentV8Dbg;
+    @NullAllowed private volatile V8Debugger currentV8Dbg;
     private final RequestProcessor annotationProcessor = new RequestProcessor(CallStackAnnotationListener.class);
     
     @Override
@@ -178,7 +179,7 @@ public final class CallStackAnnotationListener extends DebuggerManagerAdapter
         }
 
         @Override
-        public void notifyCurrentFrame(CallFrame cf) {
+        public void notifyCurrentFrame(@NullAllowed CallFrame cf) {
             if (cf == null) {
                 return ;
             }
@@ -197,9 +198,9 @@ public final class CallStackAnnotationListener extends DebuggerManagerAdapter
     
     private final class AnnotateTask implements Runnable {
         
-        private final V8Debugger dbg;
+        @NullAllowed private final V8Debugger dbg;
         
-        public AnnotateTask(V8Debugger dbg) {
+        public AnnotateTask(@NullAllowed V8Debugger dbg) {
             this.dbg = dbg;
         }
 

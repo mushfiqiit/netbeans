@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.css.model.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 /**
  *
  * @author marekfukala
@@ -32,6 +34,7 @@ public interface Media extends Element {
      * @return 
      * @since 1.20
      */
+    @CheckForNull
     public MediaBody getMediaBody();
     
     /**

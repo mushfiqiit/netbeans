@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.gradle.java.output;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.api.execute.RunConfig;
 import org.netbeans.modules.gradle.api.output.OutputDisplayer;
 import org.netbeans.modules.gradle.api.output.OutputProcessor;
@@ -56,7 +57,7 @@ public final class JavaCompilerProcessorFactory implements OutputProcessorFactor
 
         private static final Pattern STACKTRACE_PATTERN = Pattern.compile("(.*)at ((\\w[\\w\\.]*)/)?(\\w[\\w\\.\\$<>]*)\\((\\w+)\\.java\\:([0-9]+)\\)(.*)");
         private static final IOColors.OutputType OUT_TYPE = IOColors.OutputType.ERROR;
-        private final Project project;
+        @NullAllowed private final Project project;
         private final ClassPath classPath;
 
         // Used in unittest only

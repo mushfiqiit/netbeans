@@ -29,6 +29,7 @@ import java.util.Map;
 import java.util.logging.Logger;
 import javax.swing.Action;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.core.multiview.MultiViewModel.ActionRequestObserverFactory;
 import org.netbeans.core.spi.multiview.CloseOperationHandler;
 import org.netbeans.core.spi.multiview.MultiViewDescription;
@@ -264,6 +265,7 @@ public final class MultiViewCloneableTopComponent extends CloneableTopComponent
         return this;
     }    
     
+    @CheckForNull
     public javax.swing.JEditorPane getEditorPane() {
         if (peer == null || peer.model == null) {
             return null;
@@ -278,6 +280,7 @@ public final class MultiViewCloneableTopComponent extends CloneableTopComponent
         return null;
     }
     
+    @CheckForNull
     private MultiViewElement findPaneElement() {
         MultiViewElement el = peer.model.getActiveElement(false);
         if (el != null && el.getVisualRepresentation() instanceof CloneableEditorSupport.Pane) {
@@ -432,11 +435,13 @@ public final class MultiViewCloneableTopComponent extends CloneableTopComponent
         }
         
         /** replace as null - should not be stored and read..*/
+        @CheckForNull
         public Object writeReplace() throws ObjectStreamException {
             return null;
         }
 
         /** Resolve as null -should not be stored and read..*/
+        @CheckForNull
         public Object readResolve() throws ObjectStreamException {
             return null;
         }

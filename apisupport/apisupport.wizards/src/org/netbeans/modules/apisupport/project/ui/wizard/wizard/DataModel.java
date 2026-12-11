@@ -29,6 +29,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.api.ManifestManager;
 import org.netbeans.modules.apisupport.project.ui.wizard.common.CreatedModifiedFiles;
 import org.netbeans.modules.apisupport.project.api.Util;
@@ -45,7 +46,7 @@ import org.openide.util.Exceptions;
  */
 final class DataModel extends BasicWizardIterator.BasicDataModel {
     
-    private CreatedModifiedFiles cmf;
+    @NullAllowed private CreatedModifiedFiles cmf;
     
     // first panel data (Wizard Type)
     private boolean branching;
@@ -54,9 +55,9 @@ final class DataModel extends BasicWizardIterator.BasicDataModel {
     
     // second panel data (Name, Icon and Location)
     private String prefix;
-    private String displayName;
+    @NullAllowed private String displayName;
     private String category;
-    private File origIconPath;
+    @NullAllowed private File origIconPath;
     
     DataModel(final WizardDescriptor wiz) {
         super(wiz);
@@ -293,7 +294,7 @@ final class DataModel extends BasicWizardIterator.BasicDataModel {
         this.category = category;
     }
     
-    void setIcon(File origIconPath) {
+    void setIcon(@NullAllowed File origIconPath) {
         reset();
         this.origIconPath = origIconPath;
     }

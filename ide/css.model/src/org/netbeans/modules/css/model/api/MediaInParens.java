@@ -18,8 +18,11 @@
  */
 package org.netbeans.modules.css.model.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 public interface MediaInParens extends Element {
 
+    @CheckForNull
     public MediaExpression getMediaExpression();
 
     public void setMediaExpression(MediaExpression mediaType);

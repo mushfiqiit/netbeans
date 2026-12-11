@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.j2ee.persistence.jpqleditor.completion;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.j2ee.persistence.editor.completion.*;
 import java.io.IOException;
 import java.util.*;
@@ -86,13 +87,13 @@ public class JPQLEditorCodeCompletionProvider implements CompletionProvider {
 
     class JPACodeCompletionQuery extends AsyncCompletionQuery {
 
-        private List<JPACompletionItem> results;
+        @NullAllowed private List<JPACompletionItem> results;
         private byte hasAdditionalItems = 0; //no additional items
         private int anchorOffset;
         private JTextComponent component;
         private int queryType;
         private int caretOffset;
-        private String filterPrefix;
+        @NullAllowed private String filterPrefix;
         private boolean hasTask;
 
         public JPACodeCompletionQuery(int queryType, JTextComponent component, int caretOffset, boolean hasTask) {

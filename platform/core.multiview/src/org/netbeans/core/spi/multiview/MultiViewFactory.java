@@ -31,6 +31,8 @@ import javax.swing.AbstractAction;
 import javax.swing.Action;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.core.api.multiview.MultiViews;
 import org.netbeans.core.multiview.ContextAwareDescription;
 import org.netbeans.core.multiview.MultiViewCloneableTopComponent;
@@ -165,7 +167,7 @@ public final class MultiViewFactory {
      * @param discardAction will be performed when the CloseOperationHandler decides that the nonsaved data shall be discarded
      */
     
-    public static CloseOperationState createUnsafeCloseState(String warningId, Action proceedAction, Action discardAction) {
+    public static CloseOperationState createUnsafeCloseState(String warningId, @NullAllowed Action proceedAction, @NullAllowed Action discardAction) {
         return new CloseOperationState(false, 
                         (warningId == null ? "" : warningId),
                         (proceedAction == null ? NOOP_CLOSE_ACTION : proceedAction),
@@ -351,9 +353,9 @@ public final class MultiViewFactory {
     private static final class MapMVD implements
     MultiViewDescription, ContextAwareDescription , SourceCheckDescription {
         private final Map<String, Object> map;
-        private final Lookup context;
+        @NullAllowed private final Lookup context;
 	private boolean isSplitDescription;
-        public MapMVD(Map<String, Object> map, Lookup context, boolean isSplitDescription) {
+        public MapMVD(Map<String, Object> map, @NullAllowed Lookup context, boolean isSplitDescription) {
             this.map = map;
             this.context = context;
 	    this.isSplitDescription = isSplitDescription;
@@ -383,6 +385,7 @@ public final class MultiViewFactory {
             return get("displayName", String.class);
         }
 
+        @CheckForNull
         @Override
         public Image getIcon() {
             if (!map.containsKey("iconBase")) {

@@ -28,6 +28,8 @@ import java.net.MalformedURLException;
 import javax.swing.SwingUtilities;
 import java.util.Set;
 import java.util.HashSet;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /** Registry of all annotation types. This is singleton and it also keeps
  * the settings whether the annotation types which are not active are
@@ -79,13 +81,13 @@ public class AnnotationTypes {
     private boolean loadingInProgress = false;
     
     /** Loader for loading annotation types from a storage*/
-    private Loader loader = null;
+    @NullAllowed private Loader loader = null;
     
     /** URL to the default glyph icon */
-    private static URL defaultGlyphIcon = null;
+    @NullAllowed private static URL defaultGlyphIcon = null;
 
     /** Single instance of this class */
-    private static AnnotationTypes annoTypes = null;
+    @NullAllowed private static AnnotationTypes annoTypes = null;
     
     private AnnotationTypes() {
         properties = new HashMap(5*4/3);
@@ -235,6 +237,7 @@ public class AnnotationTypes {
     }
     
     /** Gets property for appropriate string value */
+    @CheckForNull
     private Object getProp(String prop){
         return properties.get(prop);
     }
@@ -262,7 +265,7 @@ public class AnnotationTypes {
     }
 
     /** Fire property change to registered listeners. */
-    protected final void firePropertyChange(String propertyName, Object oldValue, Object newValue) {
+    protected final void firePropertyChange(String propertyName, @NullAllowed Object oldValue, Object newValue) {
         support.firePropertyChange(this, propertyName, oldValue, newValue);
     }
 

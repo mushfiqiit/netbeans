@@ -21,6 +21,7 @@ package org.netbeans.modules.html.editor.lib.api;
 import java.io.IOException;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.api.Snapshot;
 import org.openide.cookies.EditorCookie;
 import org.openide.filesystems.FileObject;
@@ -34,7 +35,7 @@ import org.openide.util.Exceptions;
 public final class HtmlSource {
 
     private CharSequence sourceCode;
-    private Snapshot snapshot;
+    @NullAllowed private Snapshot snapshot;
     private FileObject sourceFileObject;
 
     public HtmlSource(CharSequence sourceCode) {
@@ -49,7 +50,7 @@ public final class HtmlSource {
         this.snapshot = snapshot;
     }
     
-    public HtmlSource(CharSequence sourceCode, Snapshot snapshot, FileObject sourceFileObject) {
+    public HtmlSource(CharSequence sourceCode, @NullAllowed Snapshot snapshot, FileObject sourceFileObject) {
         this.sourceCode = sourceCode;
         this.snapshot = snapshot;
         this.sourceFileObject = sourceFileObject;

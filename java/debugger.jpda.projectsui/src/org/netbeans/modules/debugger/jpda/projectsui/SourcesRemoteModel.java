@@ -31,6 +31,7 @@ import javax.swing.JFileChooser;
 import javax.swing.KeyStroke;
 import javax.swing.filechooser.FileFilter;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Properties;
 import org.netbeans.api.java.classpath.GlobalPathRegistry;
 import org.netbeans.api.java.classpath.GlobalPathRegistryEvent;
@@ -75,7 +76,7 @@ NodeActionsProvider {
     private int[]                   sourcePathPermutation;
     private Properties              sourcesProperties = Properties.
         getDefault ().getProperties ("debugger").getProperties ("sources");
-    private GlobalPathRegistryListener globalRegistryListener;
+    @NullAllowed private GlobalPathRegistryListener globalRegistryListener;
 
 
     public SourcesRemoteModel () {
@@ -411,7 +412,7 @@ NodeActionsProvider {
         return original.getShortDescription(node);
     }
 
-    public synchronized void reorderOriginalSourceRoots(int[] permutation) {
+    public synchronized void reorderOriginalSourceRoots(@NullAllowed int[] permutation) {
         String[] srcRoots = sortedOriginalSourceRoots;
         if (permutation == null) {
             // Restting the order to the original
@@ -470,7 +471,7 @@ NodeActionsProvider {
 
     // innerclasses ............................................................
 
-    private JFileChooser newSourceFileChooser;
+    @NullAllowed private JFileChooser newSourceFileChooser;
 
     private final Action NEW_SOURCE_ROOT_ACTION = new AbstractAction(
             NbBundle.getMessage(SourcesRemoteModel.class, "CTL_SourcesModel_Action_AddSrc")) {

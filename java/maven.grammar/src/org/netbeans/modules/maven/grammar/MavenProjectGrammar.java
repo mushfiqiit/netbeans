@@ -56,6 +56,8 @@ import org.jdom2.Document;
 import org.jdom2.Element;
 import org.jdom2.JDOMException;
 import org.jdom2.input.SAXBuilder;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.modules.maven.api.Constants;
@@ -118,7 +120,7 @@ public class MavenProjectGrammar extends AbstractSchemaBasedGrammar {
     }
     
     @Override
-    protected List<GrammarResult> getDynamicCompletion(String path, HintContext hintCtx, org.jdom2.Element parent) {
+    protected List<GrammarResult> getDynamicCompletion(String path, HintContext hintCtx, @NullAllowed org.jdom2.Element parent) {
         List<GrammarResult> result = new ArrayList<>();
         if (path.endsWith("plugins/plugin/configuration") || //NOI18N
             path.endsWith("plugins/plugin/executions/execution/configuration")) { //NOI18N
@@ -318,6 +320,7 @@ public class MavenProjectGrammar extends AbstractSchemaBasedGrammar {
         return toReturn;
     }
 
+    @CheckForNull
     private List<GrammarResult> collectPluginParams(ArtifactInfoHolder info, HintContext hintCtx) {
         Set<PluginIndexManager.ParameterDetail> params;
         if (info.getGroupId() == null || info.getArtifactId() == null || info.getVersion() == null) {
@@ -345,8 +348,9 @@ public class MavenProjectGrammar extends AbstractSchemaBasedGrammar {
     }
 
 
+    @CheckForNull
     @Override
-    protected Enumeration<GrammarResult> getDynamicValueCompletion(String path, HintContext virtualTextCtx, Element el) {
+    protected Enumeration<GrammarResult> getDynamicValueCompletion(String path, HintContext virtualTextCtx, @NullAllowed Element el) {
         if (virtualTextCtx.getCurrentPrefix().length() > 0) {
             String prefix = virtualTextCtx.getCurrentPrefix();
             if (prefix.lastIndexOf("${") > prefix.lastIndexOf("}")) {
@@ -735,6 +739,7 @@ public class MavenProjectGrammar extends AbstractSchemaBasedGrammar {
         return repos;
 
     }
+    @CheckForNull
     private Document loadDocument(ArtifactInfoHolder info, MavenEmbedder embedder) {
         if (info.getArtifactId() != null && info.getGroupId() != null && info.getVersion() != null) {
             Artifact art = embedder.createArtifact(info.getGroupId(), info.getArtifactId(), info.getVersion(), null, "jar"); //NOI18N
@@ -813,6 +818,7 @@ public class MavenProjectGrammar extends AbstractSchemaBasedGrammar {
         return Collections.enumeration(toReturn);
     }
 
+    @CheckForNull
     private Enumeration<GrammarResult> collectGoals(ArtifactInfoHolder info, HintContext virtualTextCtx) {
 
         if (info.getGroupId() == null || info.getArtifactId() == null || info.getVersion() == null) {
@@ -842,10 +848,11 @@ public class MavenProjectGrammar extends AbstractSchemaBasedGrammar {
 
     
     private static class ArtifactInfoHolder  {
-        private String artifactId;
-        private String groupId;
-        private String version;
+        @NullAllowed private String artifactId;
+        @NullAllowed private String groupId;
+        @NullAllowed private String version;
         
+        @CheckForNull
         public String getArtifactId() {
             return artifactId;
         }
@@ -854,6 +861,7 @@ public class MavenProjectGrammar extends AbstractSchemaBasedGrammar {
             this.artifactId = artifactId;
         }
         
+        @CheckForNull
         public String getGroupId() {
             return groupId;
         }
@@ -862,11 +870,12 @@ public class MavenProjectGrammar extends AbstractSchemaBasedGrammar {
             this.groupId = groupId;
         }
         
+        @CheckForNull
         public String getVersion() {
             return version;
         }
         
-        public void setVersion(String version) {
+        public void setVersion(@NullAllowed String version) {
             this.version = version;
         }
 

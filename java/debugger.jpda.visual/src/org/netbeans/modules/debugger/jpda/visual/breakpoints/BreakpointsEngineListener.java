@@ -26,6 +26,7 @@ import java.util.IdentityHashMap;
 import java.util.Map;
 import java.util.logging.Logger;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerManager;
@@ -56,9 +57,9 @@ implements PropertyChangeListener, DebuggerManagerListener {
     private static final Logger logger = Logger.getLogger(BreakpointsEngineListener.class.getName());
 
     private JPDADebuggerImpl        debugger;
-    private SourcePath           engineContext;
+    @NullAllowed private SourcePath           engineContext;
     private boolean                 started = false;
-    private Session                 session;
+    @NullAllowed private Session                 session;
 
 
     public BreakpointsEngineListener (ContextProvider lookupProvider) {

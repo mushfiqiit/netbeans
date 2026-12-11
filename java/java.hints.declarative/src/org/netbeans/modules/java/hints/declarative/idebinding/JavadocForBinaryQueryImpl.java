@@ -22,6 +22,8 @@ package org.netbeans.modules.java.hints.declarative.idebinding;
 import java.io.File;
 import java.net.URL;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.queries.JavadocForBinaryQuery.Result;
 import org.netbeans.modules.java.hints.declarative.MethodInvocationContext;
 import org.netbeans.spi.java.queries.JavadocForBinaryQueryImplementation;
@@ -36,6 +38,7 @@ import org.openide.util.lookup.ServiceProvider;
 @ServiceProvider(service=JavadocForBinaryQueryImplementation.class)
 public class JavadocForBinaryQueryImpl implements JavadocForBinaryQueryImplementation {
 
+    @CheckForNull
     @Override
     public Result findJavadoc(URL binaryRoot) {
         if (javadocRoot != null && MethodInvocationContext.apiJarURL().equals(binaryRoot)) {
@@ -45,7 +48,7 @@ public class JavadocForBinaryQueryImpl implements JavadocForBinaryQueryImplement
         return null;
     }
 
-    private static final URL javadocRoot;
+    @NullAllowed private static final URL javadocRoot;
 
     static {
         File javadoc = InstalledFileLocator.getDefault().locate("docs/org-netbeans-modules-jackpot30-file.zip", "org-netbeans-modules-jackpot30-file", true);

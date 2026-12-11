@@ -36,6 +36,8 @@ import javax.lang.model.type.IntersectionType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.type.TypeVariable;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.classfile.ByteCodes;
 import org.netbeans.modules.classfile.CPClassInfo;
 import org.netbeans.modules.classfile.CPFieldInfo;
@@ -58,7 +60,7 @@ public class ClassFileUtil {
     }
     
     
-    public static boolean accessesFiledOrMethod (final String[] fieldInfo, final String[] methodInfo, final Code c, final ConstantPool cp) {                
+    public static boolean accessesFiledOrMethod (@NullAllowed final String[] fieldInfo, @NullAllowed final String[] methodInfo, final Code c, final ConstantPool cp) {                
         BytecodeDecoder bd = new BytecodeDecoder (c.getByteCodes());
         for (byte[] iw : bd) {
             switch (((int)iw[0]&0xff)) {
@@ -99,7 +101,7 @@ public class ClassFileUtil {
         return false;
     }
     
-    public static boolean accessesFiledOrMethod (final String[] fieldInfo, final String[] methodInfo, final Method m) {
+    public static boolean accessesFiledOrMethod (@NullAllowed final String[] fieldInfo, @NullAllowed final String[] methodInfo, final Method m) {
         Code c = m.getCode();
         if (c != null) {
             ConstantPool cp = m.getClassFile().getConstantPool();
@@ -315,6 +317,7 @@ public class ClassFileUtil {
      * Returns ClassName for jvmType which represents a classref
      * otherwise it returns null;
      */
+    @CheckForNull
     public static ClassName getType (final String jvmTypeId) {
         //Both L... (classref) and [L... (array of classref) are important 
         if (jvmTypeId.length()<2) {
@@ -332,6 +335,7 @@ public class ClassFileUtil {
         return null;
     }
     
+    @CheckForNull
     public static ClassName getType (final CPClassInfo ci) {
         String type = ci.getName();
         if (type.charAt(0)=='[') {  //NOI18N

@@ -24,6 +24,8 @@ import java.io.Serializable;
 import java.util.Collections;
 import java.util.Objects;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.GradleModuleFileCache21;
 
 /**
@@ -70,14 +72,14 @@ public abstract class GradleDependency implements Serializable, Comparable<Gradl
      */
     public static final class ModuleDependency extends GradleDependency {
 
-        final Set<File> artifacts;
-        Set<File> sources;
-        Set<File> javadoc;
+        @NullAllowed final Set<File> artifacts;
+        @NullAllowed Set<File> sources;
+        @NullAllowed Set<File> javadoc;
         String group;
         String name;
         String version;
 
-        ModuleDependency(String id, Set<File> artifacts) {
+        ModuleDependency(String id, @NullAllowed Set<File> artifacts) {
             super(id);
             this.artifacts = artifacts;
             String[] parts = GradleModuleFileCache21.gavSplit(id);
@@ -166,7 +168,7 @@ public abstract class GradleDependency implements Serializable, Comparable<Gradl
     public static final class ProjectDependency extends GradleDependency {
 
         final File path;
-        String description;
+        @NullAllowed String description;
 
         ProjectDependency(String id, File path) {
             super(id);
@@ -268,12 +270,13 @@ public abstract class GradleDependency implements Serializable, Comparable<Gradl
      */
     public static final class UnresolvedDependency extends GradleDependency {
 
-        String problem;
+        @NullAllowed String problem;
 
         UnresolvedDependency(String id) {
             super(id);
         }
 
+        @CheckForNull
         public String getProblem() {
             return problem;
         }

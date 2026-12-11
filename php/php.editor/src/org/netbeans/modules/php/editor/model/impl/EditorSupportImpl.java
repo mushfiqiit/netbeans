@@ -25,6 +25,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.parsing.api.ParserManager;
 import org.netbeans.modules.parsing.api.ResultIterator;
 import org.netbeans.modules.parsing.api.Source;
@@ -146,6 +147,7 @@ public class EditorSupportImpl implements EditorSupport {
         return retval;
     }
 
+    @CheckForNull
     @Override
     public PhpBaseElement getElement(FileObject fo, final int offset) {
         Source source = Source.create(fo);
@@ -190,6 +192,7 @@ public class EditorSupportImpl implements EditorSupport {
         return phpBaseElement;
     }
 
+    @CheckForNull
     private PhpType getPhpType(TypeScope typeScope) {
         PhpType phpType = null;
         if (typeScope instanceof ClassScope) {

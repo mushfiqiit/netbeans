@@ -21,6 +21,7 @@ package org.netbeans.modules.php.project.connections.common;
 
 import java.net.InetAddress;
 import java.net.UnknownHostException;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.api.util.StringUtils;
 import org.netbeans.modules.php.project.connections.transfer.TransferFile;
 import org.openide.util.NbBundle;
@@ -38,6 +39,7 @@ public final class RemoteValidator {
     private RemoteValidator() {
     }
 
+    @CheckForNull
     public static String validateIp(String externalIp) {
         try {
             InetAddress.getAllByName(externalIp);
@@ -47,6 +49,7 @@ public final class RemoteValidator {
         return null;
     }
 
+    @CheckForNull
     public static String validateHost(String host) {
         if (!StringUtils.hasText(host)) {
             return NbBundle.getMessage(RemoteValidator.class, "MSG_NoHostName");
@@ -56,6 +59,7 @@ public final class RemoteValidator {
         return null;
     }
 
+    @CheckForNull
     public static String validateUser(String username) {
         if (!StringUtils.hasText(username)) {
             return NbBundle.getMessage(RemoteValidator.class, "MSG_NoUserName");
@@ -63,6 +67,7 @@ public final class RemoteValidator {
         return null;
     }
 
+    @CheckForNull
     public static String validatePort(String port) {
         String err = null;
         try {
@@ -76,6 +81,7 @@ public final class RemoteValidator {
         return err;
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "MSG_TimeoutNotNumeric=Timeout must be a number.",
         "MSG_TimeoutNotPositive=Timeout must be higher than or equal to 0."
@@ -89,6 +95,7 @@ public final class RemoteValidator {
      * @param keepAliveInterval value to be validated
      * @return error message or {@code null} if keep-alive interval is correct
      */
+    @CheckForNull
     @NbBundle.Messages({
         "MSG_KeepAliveNotNumeric=Keep-alive interval must be a number.",
         "MSG_KeepAliveNotPositive=Keep-alive interval must be higher than or equal to 0."
@@ -97,6 +104,7 @@ public final class RemoteValidator {
         return validatePositiveNumber(keepAliveInterval, Bundle.MSG_KeepAliveNotPositive(), Bundle.MSG_KeepAliveNotNumeric());
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "RemoteValidator.error.uploadDirectory.missing=Upload directory must be specified.",
         "# {0} - remote path separator",
@@ -123,6 +131,7 @@ public final class RemoteValidator {
      * @param errorNotNumeric error used if input is not number
      * @return error message or {@code null} if input is positive number
      */
+    @CheckForNull
     static String validatePositiveNumber(String number, String errorNotPositive, String errorNotNumeric) {
         String err = null;
         try {

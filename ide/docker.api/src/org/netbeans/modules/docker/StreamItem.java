@@ -19,6 +19,7 @@
 package org.netbeans.modules.docker;
 
 import java.nio.ByteBuffer;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  *
@@ -47,6 +48,7 @@ public class StreamItem {
 
     public static interface Fetcher {
 
+        @CheckForNull
         StreamItem fetch();
 
     }

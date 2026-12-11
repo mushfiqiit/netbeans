@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.css.model.impl;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.lib.api.Node;
 import org.netbeans.modules.css.model.api.Declarations;
 import org.netbeans.modules.css.model.api.Model;
@@ -30,8 +32,8 @@ import org.netbeans.modules.css.model.api.WebkitKeyframesBlock;
  */
 public class WebkitKeyframesBlockI extends ModelElement implements WebkitKeyframesBlock {
 
-    private WebkitKeyframeSelectors selectors;
-    private Declarations declarations;
+    @NullAllowed private WebkitKeyframeSelectors selectors;
+    @NullAllowed private Declarations declarations;
     
     private final ModelElementListener elementListener = new ModelElementListener.Adapter() {
 
@@ -67,11 +69,13 @@ public class WebkitKeyframesBlockI extends ModelElement implements WebkitKeyfram
         return WebkitKeyframesBlock.class;
     }
 
+    @CheckForNull
     @Override
     public WebkitKeyframeSelectors getSelectors() {
         return selectors;
     }
 
+    @CheckForNull
     @Override
     public Declarations getDeclarations() {
         return declarations;

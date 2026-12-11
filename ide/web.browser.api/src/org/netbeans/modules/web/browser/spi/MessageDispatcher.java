@@ -20,6 +20,7 @@ package org.netbeans.modules.web.browser.spi;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Dispatcher of messages from a web-browser pane to features implemented
@@ -47,7 +48,7 @@ public class MessageDispatcher {
      * 
      * @param listener listener to unregister.
      */
-    public void removeMessageListener(MessageListener listener) {
+    public void removeMessageListener(@NullAllowed MessageListener listener) {
         synchronized(listeners) {
             listeners.remove(listener);
         }

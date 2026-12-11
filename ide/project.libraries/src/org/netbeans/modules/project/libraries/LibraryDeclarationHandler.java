@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.project.libraries;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.xml.sax.*;
 
 public interface LibraryDeclarationHandler {
@@ -59,7 +60,7 @@ public interface LibraryDeclarationHandler {
      * @param meta attributes
      *
      */
-    public void handle_description(final java.lang.String data, final Attributes meta) throws SAXException;
+    public void handle_description(@NullAllowed final java.lang.String data, final Attributes meta) throws SAXException;
     
     /**
      * A container element start event handling method.
@@ -80,7 +81,7 @@ public interface LibraryDeclarationHandler {
      * @param meta attributes
      *
      */
-    public void handle_resource(final java.net.URL data, final Attributes meta) throws SAXException;
+    public void handle_resource(@NullAllowed final java.net.URL data, final Attributes meta) throws SAXException;
 
     /**
      * A data element event handling method.
@@ -90,9 +91,9 @@ public interface LibraryDeclarationHandler {
      */
     public void handle_name(final java.lang.String data, final Attributes meta) throws SAXException;
 
-    public void handle_localizingBundle (final String data, final Attributes meta) throws SAXException;
+    public void handle_localizingBundle (@NullAllowed final String data, final Attributes meta) throws SAXException;
 
-    public void handle_displayName (String data, Attributes meta) throws SAXException;
+    public void handle_displayName (@NullAllowed String data, Attributes meta) throws SAXException;
 
     public void start_properties(final Attributes meta) throws SAXException;
     
@@ -102,6 +103,6 @@ public interface LibraryDeclarationHandler {
     
     public void end_property() throws SAXException;
     
-    public void handle_value (String data, Attributes meta) throws SAXException;
+    public void handle_value (@NullAllowed String data, Attributes meta) throws SAXException;
 }
 

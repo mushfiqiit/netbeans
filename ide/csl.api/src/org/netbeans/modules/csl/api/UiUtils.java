@@ -34,6 +34,8 @@ import javax.swing.SwingUtilities;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.TokenHierarchy;
 import org.netbeans.api.lexer.TokenSequence;
 import org.netbeans.api.progress.BaseProgressUtils;
@@ -104,12 +106,13 @@ public final class UiUtils {
         return doOpen(fo, offset);
     }
 
-    public static ImageIcon getElementIcon( ElementKind elementKind, Collection<Modifier> modifiers ) {
+    public static ImageIcon getElementIcon( ElementKind elementKind, @NullAllowed Collection<Modifier> modifiers ) {
         return Icons.getElementIcon(elementKind, modifiers);
     }
 
 
 
+    @CheckForNull
     public static KeystrokeHandler getBracketCompletion(final Document doc, final int offset) {
         final AtomicReference<KeystrokeHandler> ref = new AtomicReference<KeystrokeHandler>();
         doc.render(new Runnable() {

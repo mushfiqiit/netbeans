@@ -24,6 +24,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.debugger.jpda.visual.spi.ComponentInfo;
 import org.netbeans.spi.navigator.NavigatorPanel;
 import org.openide.explorer.ExplorerManager;
@@ -42,7 +43,7 @@ public class ComponentHierarchy extends JPanel implements NavigatorPanel, Explor
     
     private static final Logger logger = Logger.getLogger(ComponentHierarchy.class.getName());
     
-    private static ComponentHierarchy CH;
+    @NullAllowed private static ComponentHierarchy CH;
     
     private TreeView treeView;
     private Lookup lookup;

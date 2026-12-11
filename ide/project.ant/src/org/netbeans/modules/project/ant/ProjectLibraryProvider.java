@@ -51,6 +51,7 @@ import java.util.regex.Pattern;
 import javax.swing.JFileChooser;
 import javax.swing.event.ChangeListener;
 import javax.swing.filechooser.FileFilter;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
@@ -118,9 +119,9 @@ public class ProjectLibraryProvider implements ArealLibraryProvider<ProjectLibra
     private static final String PROP_PREFIX = "prop-";  //NOI18N
 
     private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
-    private AntProjectListener apl;
+    @NullAllowed private AntProjectListener apl;
 
-    public static ProjectLibraryProvider INSTANCE;
+    @NullAllowed public static ProjectLibraryProvider INSTANCE;
     
     private volatile boolean listening = true;
     private final Map<ProjectLibraryArea,Reference<LP>> providers = new HashMap<ProjectLibraryArea,Reference<LP>>();
@@ -179,6 +180,7 @@ public class ProjectLibraryProvider implements ArealLibraryProvider<ProjectLibra
         return areas;
     }
 
+    @CheckForNull
     public ProjectLibraryArea createArea() {
         JFileChooser jfc = new JFileChooser(); // XXX remember last-selected dir
         jfc.setApproveButtonText(NbBundle.getMessage(ProjectLibraryProvider.class, "ProjectLibraryProvider.open_or_create"));
@@ -201,6 +203,7 @@ public class ProjectLibraryProvider implements ArealLibraryProvider<ProjectLibra
         return null;
     }
 
+    @CheckForNull
     public ProjectLibraryArea loadArea(URL location) {
         if (location.getProtocol().equals("file") && location.getPath().endsWith(".properties")) { // NOI18N
             try {
@@ -368,7 +371,7 @@ public class ProjectLibraryProvider implements ArealLibraryProvider<ProjectLibra
         final File mainPropertiesFile;
         /** similar to {@link #mainPropertiesFile} but for *-private.properties; null if main is not *.properties */
         final File privatePropertiesFile;
-        private Map<String,String> properties;
+        @NullAllowed private Map<String,String> properties;
         Definitions(File mainPropertiesFile) {
             this.mainPropertiesFile = mainPropertiesFile;
             String suffix = ".properties"; // NOI18N
@@ -405,6 +408,7 @@ public class ProjectLibraryProvider implements ArealLibraryProvider<ProjectLibra
         }
     }
     
+    @CheckForNull
     private static Definitions findDefinitions(AntProjectHelper helper) {
         String text = getLibrariesLocationText(helper.createAuxiliaryConfiguration());
         if (text != null) {
@@ -416,6 +420,7 @@ public class ProjectLibraryProvider implements ArealLibraryProvider<ProjectLibra
         return null;
     }
 
+    @CheckForNull
     public static File getLibrariesLocation(AuxiliaryConfiguration aux, File projectFolder) {
         String text = getLibrariesLocationText(aux);
         if (text != null) {
@@ -610,6 +615,7 @@ public class ProjectLibraryProvider implements ArealLibraryProvider<ProjectLibra
     }
 
     /** for jar uri this method returns path wihtin jar or null*/
+    @CheckForNull
     private static String getJarFolder(URI uri) {
         String u = uri.toString();
         int index = u.indexOf("!/"); //NOI18N
@@ -620,7 +626,7 @@ public class ProjectLibraryProvider implements ArealLibraryProvider<ProjectLibra
     }
     
     /** append path to given jar root uri */
-    private static URI appendJarFolder(URI u, String jarFolder) {
+    private static URI appendJarFolder(URI u, @NullAllowed String jarFolder) {
         try {
             if (u.isAbsolute()) {
                 return new URI("jar:" + u.toString() + "!/" + (jarFolder == null ? "" : jarFolder.replace('\\', '/'))); // NOI18N
@@ -679,12 +685,12 @@ public class ProjectLibraryProvider implements ArealLibraryProvider<ProjectLibra
         final String type;
         String name;
         String description;
-        String displayName;
+        @NullAllowed String displayName;
         Map<String,List<URI>> contents;
         private Map<String,String> properties;
         final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
         
-        static Field libraryImplField;
+        @NullAllowed static Field libraryImplField;
         static {
             try {
                 libraryImplField = Library.class.getDeclaredField("impl"); //NOI18N
@@ -696,6 +702,7 @@ public class ProjectLibraryProvider implements ArealLibraryProvider<ProjectLibra
                     exc);
             }
         }
+        @CheckForNull
         private String getGlobalLibBundle(Library lib) {
             if (libraryImplField != null) {
                 try {
@@ -743,6 +750,7 @@ public class ProjectLibraryProvider implements ArealLibraryProvider<ProjectLibra
             return description;
         }
 
+        @CheckForNull
         public String getLocalizingBundle() {
             Library lib = LibraryManager.getDefault().getLibrary(name);
             if (lib != null) {
@@ -751,6 +759,7 @@ public class ProjectLibraryProvider implements ArealLibraryProvider<ProjectLibra
             return null;
         }
 
+        @CheckForNull
         @Override
         public String getDisplayName() {
             return displayName;
@@ -783,7 +792,7 @@ public class ProjectLibraryProvider implements ArealLibraryProvider<ProjectLibra
             throw new UnsupportedOperationException(); // XXX will anyone call this?
         }
 
-        public void setDescription(String text) {
+        public void setDescription(@NullAllowed String text) {
             //NOP - dsescriptions are not supported
         }
 
@@ -861,7 +870,7 @@ public class ProjectLibraryProvider implements ArealLibraryProvider<ProjectLibra
             }
         }
 
-        public void setLocalizingBundle(String resourceName) {
+        public void setLocalizingBundle(@NullAllowed String resourceName) {
             throw new UnsupportedOperationException();
         }
 
@@ -1155,7 +1164,7 @@ public class ProjectLibraryProvider implements ArealLibraryProvider<ProjectLibra
     /**
      * Stores given libraries location in given project.
      */
-    public static void setLibrariesLocation(AntProjectHelper helper, String librariesDefinition) {
+    public static void setLibrariesLocation(AntProjectHelper helper, @NullAllowed String librariesDefinition) {
         //TODO do we need to create new auxiliary configuration instance? feels like a hack, we should be
         // using the one from the project's lookup.  
         if (librariesDefinition == null) {
@@ -1318,7 +1327,7 @@ public class ProjectLibraryProvider implements ArealLibraryProvider<ProjectLibra
      * @param extension can be null for folder
      * @return new file name without extension
      */
-    private static String getUniqueName(FileObject baseFolder, String nameFileName, String extension) {
+    private static String getUniqueName(FileObject baseFolder, String nameFileName, @NullAllowed String extension) {
         assert baseFolder != null;
         int suffix = 2;
         String name = nameFileName;  //NOI18N

@@ -19,6 +19,8 @@
 
 package org.netbeans.api.maven.archetype;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 /**
  * Information about one project to be created.
  * 
@@ -78,6 +80,7 @@ public final class ProjectInfo {
      * @return 
      * @since 1.0
      */
+    @CheckForNull
     public String getPackageName() {
         return delegate.packageName;
     }

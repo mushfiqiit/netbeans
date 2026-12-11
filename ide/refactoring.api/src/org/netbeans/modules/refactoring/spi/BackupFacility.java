@@ -33,6 +33,7 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileUtil;
 import org.openide.util.Lookup;
@@ -80,7 +81,7 @@ public abstract class BackupFacility {
     private BackupFacility() {
     }
     
-    private static BackupFacility defaultInstance;
+    @NullAllowed private static BackupFacility defaultInstance;
     
     /**
      * does beckup
@@ -161,7 +162,7 @@ public abstract class BackupFacility {
         
         private class BackupEntry {
             private File file;
-            private URI path;
+            @NullAllowed private URI path;
         }
         
         /** Creates a new instance of BackupFacility */

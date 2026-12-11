@@ -27,6 +27,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.Action;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.api.progress.ProgressHandleFactory;
 import org.netbeans.libs.git.GitException;
@@ -49,16 +51,16 @@ public abstract class GitProgressSupport implements Runnable, Cancellable {
 
     private ProgressHandle progressHandle = null;
     private String displayName = ""; // NOI18N
-    private String originalDisplayName;
+    @NullAllowed private String originalDisplayName;
     private File repositoryRoot;
     private RequestProcessor.Task task;
-    private GitClient gitClient;
-    private OutputLogger logger;
+    @NullAllowed private GitClient gitClient;
+    @NullAllowed private OutputLogger logger;
     private final ProgressMonitorImpl progressMonitor = new ProgressMonitorImpl();
     private boolean error;
     private int steps;
     private int unitsProcessed;
-    private ProgressDelegate progress;
+    @NullAllowed private ProgressDelegate progress;
 
     public GitProgressSupport () {
         this(1);
@@ -68,7 +70,7 @@ public abstract class GitProgressSupport implements Runnable, Cancellable {
         this.steps = steps;
     }
     
-    public RequestProcessor.Task start (RequestProcessor rp, File repositoryRoot, String displayName) {
+    public RequestProcessor.Task start (RequestProcessor rp, @NullAllowed File repositoryRoot, @NullAllowed String displayName) {
         this.error = false;
         this.originalDisplayName = displayName;
         setDisplayName(displayName);
@@ -218,7 +220,7 @@ public abstract class GitProgressSupport implements Runnable, Cancellable {
         return repositoryRoot;
     }
 
-    public void setProgress (String progressMessage) {
+    public void setProgress (@NullAllowed String progressMessage) {
         if (progressHandle != null) {
             setProgressMessage(progressHandle, progressMessage == null ? displayName
                     : NbBundle.getMessage(GitProgressSupport.class, "LBL_Progress", new Object[] { displayName, progressMessage })); // NOI18N
@@ -271,7 +273,7 @@ public abstract class GitProgressSupport implements Runnable, Cancellable {
     
     private final class ProgressMonitorImpl extends ProgressMonitor {
         private int currentTaskTotalUnits;
-        private String currentTaskTitle;
+        @NullAllowed private String currentTaskTitle;
         private int currentTaskWorked;
 
         @Override
@@ -349,7 +351,7 @@ public abstract class GitProgressSupport implements Runnable, Cancellable {
     }
 
     public class DefaultFileListener implements FileListener {
-        String lastNotified;
+        @NullAllowed String lastNotified;
         private final File[] roots;
 
         public DefaultFileListener (File[] roots) {
@@ -397,13 +399,14 @@ public abstract class GitProgressSupport implements Runnable, Cancellable {
             return directChildPath;
         }
 
+        @CheckForNull
         private File getDirectChild (File file, File root) {
             return (file.equals(root) || root.equals(file.getParentFile())) ? file : null;
         }
     }
     
     public abstract static class NoOutputLogging extends GitProgressSupport {
-        OutputLogger logger;
+        @NullAllowed OutputLogger logger;
                 
         @Override
         public final OutputLogger getLogger () {

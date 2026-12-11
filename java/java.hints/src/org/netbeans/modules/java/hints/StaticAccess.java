@@ -35,6 +35,7 @@ import javax.lang.model.element.Name;
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.java.source.WorkingCopy;
@@ -57,6 +58,7 @@ public class StaticAccess {
     
     static final String SUPPRESS_WARNINGS_KEY = "static-access";
     
+    @CheckForNull
     protected static Fix computeFixes(CompilationInfo info, TreePath treePath, int[] bounds, int[] kind, String[] simpleName) {
         if (treePath.getLeaf().getKind() != Kind.MEMBER_SELECT) {
             return null;
@@ -140,6 +142,7 @@ public class StaticAccess {
         return type == null || type.getKind() == TypeKind.ERROR;
     }
     
+    @CheckForNull
     @TriggerTreeKind(Kind.MEMBER_SELECT)
     public static List<ErrorDescription> run(HintContext ctx) {
         CompilationInfo compilationInfo = ctx.getInfo();

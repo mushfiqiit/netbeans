@@ -25,6 +25,8 @@ import javax.swing.text.Element;
 import javax.swing.text.AttributeSet;
 import javax.swing.text.Position;
 import javax.swing.text.SimpleAttributeSet;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Line element implementation.
@@ -51,9 +53,9 @@ final class LineElement implements Element, Position {
     private final Position endPos;
     
     /** Attributes of this line element */
-    private AttributeSet attributes = null;
+    @NullAllowed private AttributeSet attributes = null;
     
-    private Syntax.StateInfo syntaxStateInfo;
+    @NullAllowed private Syntax.StateInfo syntaxStateInfo;
 
     LineElement(LineRootElement root, Position startPos, Position endPos) {
         assert(startPos != null);
@@ -113,6 +115,7 @@ final class LineElement implements Element, Position {
         return 0;
     }
 
+    @CheckForNull
     public Element getElement(int index) {
         return null;
     }
@@ -121,6 +124,7 @@ final class LineElement implements Element, Position {
         return true;
     }
     
+    @CheckForNull
     Syntax.StateInfo getSyntaxStateInfo() {
         return syntaxStateInfo;
     }

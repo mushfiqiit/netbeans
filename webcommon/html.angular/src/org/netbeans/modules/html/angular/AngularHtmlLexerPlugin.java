@@ -19,6 +19,8 @@
 package org.netbeans.modules.html.angular;
 
 //import org.netbeans.api.editor.mimelookup.MimeRegistration;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.html.lexer.HtmlLexerPlugin;
 import org.netbeans.modules.html.angular.model.Directive;
@@ -46,8 +48,9 @@ public class AngularHtmlLexerPlugin extends HtmlLexerPlugin {
         return Constants.JAVASCRIPT_MIMETYPE; //NOI18N
     }
 
+    @CheckForNull
     @Override
-    public String createAttributeEmbedding(String elementName, String attributeName) {
+    public String createAttributeEmbedding(@NullAllowed String elementName, @NullAllowed String attributeName) {
         //TODO take the element into account!
         Directive directive = Directive.getDirective(attributeName);
         if(directive != null) {

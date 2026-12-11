@@ -36,6 +36,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import org.eclipse.lsp4j.debug.Source;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.modules.java.lsp.server.URITranslator;
 import org.openide.filesystems.FileObject;
@@ -74,6 +75,7 @@ public final class NbSourceProvider {
         });
     }
 
+    @CheckForNull
     public String getSourceContents(URI uri) {
         LOG.log(Level.INFO, "SourceContent {0}", uri);
         URL url;
@@ -114,6 +116,7 @@ public final class NbSourceProvider {
     /**
      * Find the source mapping for the specified source file name.
      */
+    @CheckForNull
     public static Source convertDebuggerSourceToClient(String fullyQualifiedName, String sourceName, String relativeSourcePath,
             DebugAdapterContext context) throws URISyntaxException {
         NbSourceProvider sourceProvider = context.getSourceProvider();

@@ -24,6 +24,8 @@ import java.util.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.BadLocationException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.fold.FoldType;
 import org.netbeans.editor.BaseDocument;
 import org.netbeans.editor.Utilities;
@@ -61,7 +63,7 @@ public class HtmlStructureScanner implements StructureScanner {
     private static final boolean LOG = LOGGER.isLoggable(Level.FINE);
     private static final long MAX_SNAPSHOT_SIZE = 4 * 1024 * 1024;
     
-    private Reference<Pair<ParserResult, List<HtmlStructureItem>>> cache;
+    @NullAllowed private Reference<Pair<ParserResult, List<HtmlStructureItem>>> cache;
     
     private static boolean isOfSupportedSize(ParserResult info) {
         Snapshot snapshot = info.getSnapshot();
@@ -180,6 +182,7 @@ public class HtmlStructureScanner implements StructureScanner {
         return folds;
     }
 
+    @CheckForNull
     private OffsetRange convertAndCheck(int embeddedFrom, int embeddedTo, Snapshot snapshot, Lines lines, int maxLen) throws BadLocationException {
         if(embeddedFrom == -1 || embeddedTo == -1) {
             return null;

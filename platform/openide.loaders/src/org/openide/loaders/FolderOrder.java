@@ -25,6 +25,7 @@ import java.lang.ref.SoftReference;
 import java.io.IOException;
 import java.util.*;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.*;
 import org.openide.filesystems.FileSystem.AtomicAction;
 import org.openide.loaders.DataFolder.SortMode;
@@ -53,13 +54,13 @@ final class FolderOrder extends Object implements Comparator<Object> {
     
 
     /** map of names of primary files of objects to their index or null */
-    private Map<String,Integer> order;
+    @NullAllowed private Map<String,Integer> order;
     /** file to store data in */
     private FileObject folder;
     /** a reference to sort mode of this folder order */
-    private SortMode sortMode;
+    @NullAllowed private SortMode sortMode;
     /** previous value of the order */
-    private Object previous;
+    @NullAllowed private Object previous;
 
     /** Constructor.
     * @param folder the folder to create order for
@@ -271,7 +272,7 @@ final class FolderOrder extends Object implements Comparator<Object> {
     /** Reads the values from the object o
      * @param o value of attribute EA_ORDER
      */
-    private void doRead (Object o) {
+    private void doRead (@NullAllowed Object o) {
         if (o == null) {
             order = null;
             return;

@@ -32,6 +32,7 @@ import com.sun.source.tree.UnaryTree;
 import com.sun.source.util.SourcePositions;
 import com.sun.source.util.TreePath;
 import java.util.Collections;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.lexer.JavaTokenId;
 import org.netbeans.api.java.source.CodeStyle;
 import org.netbeans.api.java.source.CodeStyle.BracesGenerationStyle;
@@ -85,6 +86,7 @@ public class Ifs {
             defaultValue=SHOW_ELSE_MISSING_DEFAULT)
     static final String SHOW_ELSE_MISSING = "show.noelse";
 
+    @CheckForNull
     @Hint(id="org.netbeans.modules.java.hints.suggestions.InvertIf", displayName = "#DN_InvertIf", description = "#DESC_InvertIf", category = "suggestions", hintKind= Hint.Kind.ACTION)
     @UseOptions(SHOW_ELSE_MISSING)
     @TriggerPattern(value = "if ($cond) $then; else $else$;")
@@ -208,6 +210,7 @@ public class Ifs {
     }
 
     //TODO: does not produce correctly formatted output (change testJoinIfs1 from assertOutput to assertVerbatimOutput):
+    @CheckForNull
     @Hint(displayName="#DN_JoinElseIf", description="#DESC_JoinElseIf", category="suggestions", hintKind=Hint.Kind.ACTION)
     @TriggerPattern("if ($cond1) $then1; else { if ($cond2) $then2; else $else$; }")
     @Messages({"ERR_JoinElseIf=",
@@ -235,6 +238,7 @@ public class Ifs {
         }
     }
 
+    @CheckForNull
     @Hint(displayName="#DN_ToOrIf", description="#DESC_ToOrIf", category="suggestions", hintKind=Hint.Kind.ACTION)
     @TriggerPattern("if ($cond1) $then; else if ($cond2) $then; else $else$;")
     @Messages({"ERR_ToOrIf=",
@@ -247,6 +251,7 @@ public class Ifs {
         return ErrorDescriptionFactory.forSpan(ctx, ctx.getCaretLocation(), ctx.getCaretLocation(), Bundle.ERR_ToOrIf(), JavaFixUtilities.rewriteFix(ctx, Bundle.FIX_ToOrIf(), ctx.getPath(), "if ($cond1 || $cond2) $then; else $else$;"));
     }
     
+    @CheckForNull
     @Hint(displayName="#DN_splitIfCondition", description="#DESC_splitIfCondition", category="suggestions", hintKind=Hint.Kind.ACTION)
     @TriggerPattern("if ($cond1 || $cond2) $then; else $else$;")
     public static ErrorDescription splitIfCondition(HintContext ctx) {
@@ -288,6 +293,7 @@ public class Ifs {
         return false;
     }
 
+    @CheckForNull
     @Hint(id="org.netbeans.modules.java.hints.suggestions.Tiny.mergeIfs", displayName = "#DN_org.netbeans.modules.java.hints.suggestions.Tiny.mergeIfs", description = "#DESC_org.netbeans.modules.java.hints.suggestions.Tiny.mergeIfs", category="suggestions", hintKind=org.netbeans.spi.java.hints.Hint.Kind.ACTION, severity=Severity.HINT)
     @TriggerPattern(value="if ($firstCondition) if ($secondCondition) $body;")
     public static ErrorDescription mergeIfs(HintContext ctx) {
@@ -302,6 +308,7 @@ public class Ifs {
         return ErrorDescriptionFactory.forName(ctx, ctx.getPath(), Bundle.ERR_org_netbeans_modules_java_hints_suggestions_Tiny_mergeIfs(), f);
     }
     
+    @CheckForNull
     @Hint(id="org.netbeans.modules.java.hints.suggestions.Tiny.extractIf", displayName = "#DN_org.netbeans.modules.java.hints.suggestions.Tiny.extractIf", description = "#DESC_org.netbeans.modules.java.hints.suggestions.Tiny.extractIf", category="suggestions", hintKind=org.netbeans.spi.java.hints.Hint.Kind.ACTION, severity=Severity.HINT)
     @TriggerPattern(value="if ($firstCondition && $secondCondition) $body;")
     public static ErrorDescription extractIf(HintContext ctx) {

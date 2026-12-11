@@ -30,6 +30,8 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 import org.netbeans.modules.nativeexecution.jsch.MeasurableSocketFactory;
 import org.netbeans.modules.nativeexecution.jsch.MeasurableSocketFactory.IOListener;
@@ -159,6 +161,7 @@ public final class RemoteStatistics implements Callable<Boolean> {
         return unnamed.equals(stopped);
     }
 
+    @CheckForNull
     public static ActivityID startChannelActivity(CharSequence category, CharSequence... args) {
         if (!COLLECT_STATISTICS) {
             return null;
@@ -166,11 +169,11 @@ public final class RemoteStatistics implements Callable<Boolean> {
         return currentStatRef.get().stat.startChannelActivity(category, args);
     }
 
-    public static void stopChannelActivity(RemoteStatistics.ActivityID activityID) {
+    public static void stopChannelActivity(@NullAllowed RemoteStatistics.ActivityID activityID) {
         stopChannelActivity(activityID, 0);
     }
 
-    public static void stopChannelActivity(RemoteStatistics.ActivityID activityID, long supposedTraffic) {
+    public static void stopChannelActivity(@NullAllowed RemoteStatistics.ActivityID activityID, long supposedTraffic) {
         if (!COLLECT_STATISTICS) {
             return;
         }
@@ -307,10 +310,10 @@ public final class RemoteStatistics implements Callable<Boolean> {
 
         private final String name;
         private final int quietPostPeriodMillis;
-        private final Task task;
+        @NullAllowed private final Task task;
         private final RemoteMeasurements stat;
 
-        public RemoteMeasurementsRef(String name, RemoteMeasurements stat, Task task, int quietPostPeriodMillis) {
+        public RemoteMeasurementsRef(String name, RemoteMeasurements stat, @NullAllowed Task task, int quietPostPeriodMillis) {
             this.name = name + "_" + System.currentTimeMillis(); // NOI18N
             this.task = task;
             this.stat = stat;

@@ -20,15 +20,16 @@ package org.netbeans.api.java.source.ui.snippet;
 
 import java.util.List;
 import java.util.Objects;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 public class MarkupTag {
 
     private String tagName;
-    private List<MarkupTagAttribute> markUpTagAttributes;
+    @NullAllowed private List<MarkupTagAttribute> markUpTagAttributes;
     private boolean isTagApplicableToNextLine;
 
 
-    public MarkupTag(String tagName, List<MarkupTagAttribute> markUpTagAttributes, boolean isTagApplicableToNextLine) {
+    public MarkupTag(String tagName, @NullAllowed List<MarkupTagAttribute> markUpTagAttributes, boolean isTagApplicableToNextLine) {
         this.tagName = tagName;
         this.markUpTagAttributes = markUpTagAttributes;
         this.isTagApplicableToNextLine = isTagApplicableToNextLine;

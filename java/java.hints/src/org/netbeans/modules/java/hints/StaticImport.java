@@ -40,6 +40,8 @@ import javax.lang.model.type.DeclaredType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.Types;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.GeneratorUtilities;
 import org.netbeans.api.java.source.TreeMaker;
@@ -83,6 +85,7 @@ public class StaticImport {
     
     private static final Set<ElementKind> SUPPORTED_TYPES = EnumSet.of(ElementKind.METHOD, ElementKind.ENUM_CONSTANT, ElementKind.FIELD);
 
+    @CheckForNull
     @TriggerTreeKind(Kind.MEMBER_SELECT)
     public static List<ErrorDescription> run(HintContext ctx) {
         CompilationInfo info = ctx.getInfo();
@@ -146,7 +149,7 @@ public class StaticImport {
 
     public static final class FixImpl extends JavaFix {
 
-        private final String fqn;
+        @NullAllowed private final String fqn;
         private final String sn;
 
         /**
@@ -154,7 +157,7 @@ public class StaticImport {
          * @param fqn to static import, or null to not perform any imports
          * @param sn simple name
          */
-        public FixImpl(TreePathHandle handle, String fqn, String sn) {
+        public FixImpl(TreePathHandle handle, @NullAllowed String fqn, String sn) {
             super(handle, "\uFFFFa");
             this.fqn = fqn;
             this.sn = sn;

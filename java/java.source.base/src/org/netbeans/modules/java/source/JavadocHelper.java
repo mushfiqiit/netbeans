@@ -137,7 +137,7 @@ public class JavadocHelper {
      * @since 0.138
      */
     public static final class RemoteJavadocException extends Exception {
-        private final URL root;
+        @NullAllowed private final URL root;
 
         /**
          * Creates a new RemoteJavadocException.
@@ -191,8 +191,8 @@ public class JavadocHelper {
             })));
         private final List<? extends URL> urls;
         private final AtomicReference<InputStream> stream = new AtomicReference<InputStream>();
-        private URI jdocRoot = null;
-        private byte[] cache;
+        @NullAllowed private URI jdocRoot = null;
+        @NullAllowed private byte[] cache;
         /**
          * Creates a text stream from a given URL with no preopened stream.
          * @param url a URL
@@ -215,7 +215,7 @@ public class JavadocHelper {
             this.urls = Collections.unmodifiableList(tmpUrls);
         }
 
-        TextStream(@NonNull final Collection<? extends URL> urls, @NonNull final URL root, InputStream stream) {
+        TextStream(@NonNull final Collection<? extends URL> urls, @NonNull final URL root, @NullAllowed InputStream stream) {
             this(urls);
             try {
                 this.jdocRoot = root.toURI();
@@ -470,6 +470,7 @@ public class JavadocHelper {
      * @param cancel a Callable to signal cancel request
      * @return the javadoc page or null when the javadoc is not available.
      */
+    @CheckForNull
     public static TextStream getJavadoc(Element element, final @NullAllowed Callable<Boolean> cancel) {
         return getJavadoc(element, true, cancel);
     }
@@ -484,6 +485,7 @@ public class JavadocHelper {
      * @param cancel a Callable to signal cancel request
      * @return the javadoc page or null when the javadoc is not available.
      */
+    @CheckForNull
     public static TextStream getJavadoc(Element element, boolean allowRemoteJavadoc, final @NullAllowed Callable<Boolean> cancel) {
         try {
             final List<TextStream> res = getJavadoc(
@@ -530,6 +532,7 @@ public class JavadocHelper {
      * @param element to find the Javadoc for
      * @return the javadoc page or null when the javadoc is not available.
      */
+    @CheckForNull
     public static TextStream getJavadoc(Element element) {
         return getJavadoc(element, null);
     }
@@ -583,7 +586,7 @@ public class JavadocHelper {
     }
 
     @org.netbeans.api.annotations.common.SuppressWarnings(value="DMI_COLLECTION_OF_URLS", justification="URLs have never host part")
-    private static List<TextStream> doGetJavadoc(final Element element, final RemoteJavadocPolicy remoteJavadocPolicy, final Callable<Boolean> cancel) throws RemoteJavadocException {
+    private static List<TextStream> doGetJavadoc(final Element element, final RemoteJavadocPolicy remoteJavadocPolicy, @NullAllowed final Callable<Boolean> cancel) throws RemoteJavadocException {
         if (element == null) {
             throw new IllegalArgumentException("Cannot pass null as an argument of the SourceUtils.getJavadoc"); // NOI18N
         }
@@ -690,6 +693,7 @@ public class JavadocHelper {
 
     private static final String PACKAGE_SUMMARY = "package-summary"; // NOI18N
 
+    @CheckForNull
     private static String moduleNameFor(Element element) {
         Element e = element;
         while (e != null && e.getKind() != ElementKind.MODULE) {
@@ -709,7 +713,7 @@ public class JavadocHelper {
     @NonNull
     private static List<TextStream> findJavadoc(
             @NonNull final URL classFile,
-            final String moduleName,
+            @NullAllowed final String moduleName,
             @NonNull final String pkgName,
             @NonNull final String pageName,
             @NonNull final Collection<? extends CharSequence> fragment,

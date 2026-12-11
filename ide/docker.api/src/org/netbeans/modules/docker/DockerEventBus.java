@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.docker.api.DockerInstance;
 import org.netbeans.modules.docker.api.DockerAction;
 import org.netbeans.modules.docker.api.DockerEvent;
@@ -52,9 +53,9 @@ public class DockerEventBus implements Closeable, DockerEvent.Listener, Connecti
 
     private final List<DockerEvent.Listener> containerListeners = new ArrayList<>();
 
-    private Endpoint endpoint;
+    @NullAllowed private Endpoint endpoint;
 
-    private DockerEvent lastEvent;
+    @NullAllowed private DockerEvent lastEvent;
 
     private boolean stop;
 

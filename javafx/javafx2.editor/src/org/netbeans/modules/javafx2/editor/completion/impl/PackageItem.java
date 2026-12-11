@@ -19,6 +19,7 @@
 package org.netbeans.modules.javafx2.editor.completion.impl;
 
 import javax.swing.ImageIcon;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.ImageUtilities;
 
 /**
@@ -28,7 +29,7 @@ import org.openide.util.ImageUtilities;
 final class PackageItem extends AbstractCompletionItem {
     private static final String PACKAGE = "org/netbeans/modules/javafx2/editor/resources/package.gif"; // NOI18N
     private static final String PACKAGE_COLOR = "<font color=#005600>"; //NOI18N
-    private static ImageIcon icon;
+    @NullAllowed private static ImageIcon icon;
     
     private String  fqn;
     

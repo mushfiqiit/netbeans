@@ -24,6 +24,7 @@ import java.net.URI;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.maven.NbMavenProjectImpl;
 import org.netbeans.spi.java.queries.MultipleRootsUnitTestForSourceQueryImplementation;
@@ -47,6 +48,7 @@ public class MavenTestForSourceImpl implements MultipleRootsUnitTestForSourceQue
     }
 
 
+    @CheckForNull
     @Override
     public URL[] findUnitTests(FileObject fileObject) {
         try {
@@ -66,6 +68,7 @@ public class MavenTestForSourceImpl implements MultipleRootsUnitTestForSourceQue
         return null;
     }
 
+    @CheckForNull
     @Override
     public URL[] findSources(FileObject fileObject) {
         try {

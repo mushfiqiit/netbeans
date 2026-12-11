@@ -98,6 +98,7 @@ public final class ClassPath {
             public ClassPath createClassPath(ClassPathImplementation spiClasspath) {
                 return new ClassPath(spiClasspath);
             }
+            @CheckForNull
             public ClassPathImplementation getClassPathImpl(ClassPath cp) {
                 return cp == null ? null : cp.impl;
             }
@@ -214,7 +215,7 @@ public final class ClassPath {
 
     private final ClassPathImplementation impl;
     private final Throwable caller;
-    private FileObject[] rootsCache;
+    @NullAllowed private FileObject[] rootsCache;
     /**
      * Associates entry roots with the matching filter, if there is one.
      * XXX not quite right since we could have the same root added twice with two different
@@ -223,8 +224,8 @@ public final class ClassPath {
     private Map<FileObject,FilteringPathResourceImplementation> root2Filter = new WeakHashMap<FileObject,FilteringPathResourceImplementation>();
     private PropertyChangeListener pListener;
     private final List<Object[]> weakPListeners = new LinkedList<Object[]>();   //todo: Replace with Pair<PathResourceImplementation,PropertyChangeListener> when Pair available
-    private RootsListener rootsListener;
-    private List<ClassPath.Entry> entriesCache;
+    @NullAllowed private RootsListener rootsListener;
+    @NullAllowed private List<ClassPath.Entry> entriesCache;
     private long invalidEntries;    //Lamport ordering of events
     private long invalidRoots;      //Lamport ordering of events
 
@@ -265,6 +266,7 @@ public final class ClassPath {
         return roots;
     }
 
+    @CheckForNull
     private File getFile(final ClassPath.Entry entry) {
         URL url = entry.getURL();
         if ("jar".equals(url.getProtocol())) { //NOI18N
@@ -540,7 +542,7 @@ public final class ClassPath {
      * if the resource is not within the ClassPath contents.
      * @param resource resource to find root for.
      */
-    public final @CheckForNull FileObject findOwnerRoot(FileObject resource) {
+    public final @CheckForNull FileObject findOwnerRoot(@NullAllowed FileObject resource) {
 	FileObject[] roots = getRoots();
         Set<FileObject> rootsSet = new HashSet<FileObject>(Arrays.asList(roots));
         for (FileObject f = resource; f != null; f = f.getParent()) {
@@ -604,7 +606,7 @@ public final class ClassPath {
      * Removes the listener registered by {@link #addPropertyChangeListener(java.beans.PropertyChangeListener) }.
      * @param l a listener to remove
      */
-    public final void removePropertyChangeListener(PropertyChangeListener l) {        
+    public final void removePropertyChangeListener(@NullAllowed PropertyChangeListener l) {        
         propSupport.removePropertyChangeListener(l);        
     }
 
@@ -685,7 +687,7 @@ public final class ClassPath {
      * @param oldV old value
      * @param newV new value
      */
-    final void firePropertyChange(final String what, final Object oldV, final Object newV, final Object propagationId) {	
+    final void firePropertyChange(final String what, @NullAllowed final Object oldV, final Object newV, final Object propagationId) {	
         final PropertyChangeEvent event = new PropertyChangeEvent (this, what, oldV, newV);
         event.setPropagationId(propagationId);
 	propSupport.firePropertyChange(event);
@@ -868,8 +870,8 @@ public final class ClassPath {
                         
         private final URL url;
         private final AtomicReference<FileObject> root;
-        private volatile IOException lastError;
-        private FilteringPathResourceImplementation filter;
+        @NullAllowed private volatile IOException lastError;
+        @NullAllowed private FilteringPathResourceImplementation filter;
         /*unit test*/ final AtomicReference<Boolean> isDataResult;
 
         /**
@@ -888,6 +890,7 @@ public final class ClassPath {
          * the method may return null.
          * @return classpath entry root folder
          */
+        @CheckForNull
         public  FileObject  getRoot() {
             FileObject _root = root.get();
             if (_root != null && _root.isValid()) {
@@ -990,6 +993,7 @@ public final class ClassPath {
          * null, if the <code>getRoot()</code> would return a FileObject.
          * @return error condition for this Entry or null if the Entry is OK.
          */
+        @CheckForNull
         public IOException getError() {
             IOException error = this.lastError;
             this.lastError = null;
@@ -1311,7 +1315,7 @@ public final class ClassPath {
 
 
     private class SPIListener implements PropertyChangeListener {
-        private Object propIncludesPropagationId;
+        @NullAllowed private Object propIncludesPropagationId;
         public void propertyChange(PropertyChangeEvent evt) {
             String prop = evt.getPropertyName();
             if (ClassPathImplementation.PROP_RESOURCES.equals(prop) || PathResourceImplementation.PROP_ROOTS.equals(prop)) {
@@ -1363,6 +1367,7 @@ public final class ClassPath {
     }
 
 
+    @CheckForNull
     private synchronized RootsListener getRootsListener () {
         return this.rootsListener;
     }

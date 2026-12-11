@@ -28,7 +28,9 @@ import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.logging.Logger;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.NbMavenProjectImpl;
 import org.netbeans.modules.maven.api.customizer.ModelHandle2;
 import org.netbeans.modules.maven.customizer.RunJarPanel;
@@ -122,7 +124,7 @@ public final class MavenExecuteUtils {
         private boolean currentProfile;
         
         private String vmParams;
-        private String appParams;
+        @NullAllowed private String appParams;
         private String workDir;
         private String mainClass;
         
@@ -238,6 +240,7 @@ public final class MavenExecuteUtils {
             return vmParams;
         }
 
+        @CheckForNull
         public String getAppParams() {
             return appParams;
         }
@@ -470,7 +473,7 @@ public final class MavenExecuteUtils {
      * @param line original line
      * @return line split into individual arguments.
      */
-    public static String[] splitCommandLine(String line) {
+    public static String[] splitCommandLine(@NullAllowed String line) {
         if (line == null) {
             return new String[0];
         }
@@ -485,7 +488,7 @@ public final class MavenExecuteUtils {
         return result.toArray(new String[0]);
     }
 
-    private static boolean isNullOrEmpty(String s) {
+    private static boolean isNullOrEmpty(@NullAllowed String s) {
         return s == null || s.trim().isEmpty();
     }
     
@@ -506,6 +509,7 @@ public final class MavenExecuteUtils {
      * @param mapp action mapping.
      * @return 
      */
+    @CheckForNull
     public static String doesNotSpecifyCustomExecArgs(NetbeansActionMapping  mapp) {
         return doesNotSpecifyCustomExecArgs(true, mapp.getProperties());
     }
@@ -521,6 +525,7 @@ public final class MavenExecuteUtils {
     /**
      * The inexact match is used from RunJarStartupArgs
      */
+    @CheckForNull
     public static String doesNotSpecifyCustomExecArgs(boolean exact, Map<? extends String, ? extends String> props) {
         String execArgs = props.get(RUN_PARAMS);
         String replacedMainClass = props.get(RUN_MAIN_CLASS);
@@ -670,7 +675,7 @@ public final class MavenExecuteUtils {
      * @param argline
      * @return
      */
-    public static String[] splitAll(String argline, boolean filterClassPath) {
+    public static String[] splitAll(@NullAllowed String argline, boolean filterClassPath) {
         String jvm = argline == null ? null : splitJVMParams(argline, false);
         String mainClazz = argline == null ? null : splitMainClass(argline);
         String args = argline == null ? null : splitParams(argline);
@@ -761,7 +766,7 @@ public final class MavenExecuteUtils {
     public static Iterable<String> propertySplitter(String line, boolean outputQuotes) {
         class SplitIt implements Iterator<String> {
             private final PropertySplitter spl = new PropertySplitter(line);
-            private String nextPair;
+            @NullAllowed private String nextPair;
 
             public SplitIt() {
                 spl.setSeparator(' ');

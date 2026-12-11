@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.parsing.impl;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.parsing.spi.Scheduler;
 import org.netbeans.modules.parsing.spi.SchedulerEvent;
 import org.netbeans.modules.parsing.spi.SourceModificationEvent;
@@ -52,5 +53,6 @@ public abstract class SchedulerAccessor {
         INSTANCE = instance;
     }
 
+    @CheckForNull
     public abstract SchedulerEvent createSchedulerEvent (Scheduler scheduler, SourceModificationEvent event);
 }

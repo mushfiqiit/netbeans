@@ -31,6 +31,7 @@ import java.util.regex.Pattern;
 import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.docker.api.DockerAction;
 import org.netbeans.modules.docker.api.DockerInstance;
 import org.netbeans.modules.docker.api.DockerSupport;
@@ -382,6 +383,7 @@ public class DockerConnectionPanel implements WizardDescriptor.ExtendedAsynchron
         });
     }
 
+    @CheckForNull
     private static File getDefaultSocket() {
         File file = new File("/var/run/docker.sock"); // NOI18N
         if (file.exists()) {
@@ -440,6 +442,7 @@ public class DockerConnectionPanel implements WizardDescriptor.ExtendedAsynchron
         return url;
     }
 
+    @CheckForNull
     private static String getDefaultCertificatePath() {
         String certPath = null;
         String envPath = System.getenv("DOCKER_CERT_PATH"); // NOI18N

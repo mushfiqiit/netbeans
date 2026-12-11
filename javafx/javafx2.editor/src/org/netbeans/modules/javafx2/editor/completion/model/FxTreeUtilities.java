@@ -23,6 +23,7 @@ import java.util.Collections;
 import java.util.Deque;
 import java.util.LinkedList;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenHierarchy;
 import org.netbeans.api.lexer.TokenSequence;
@@ -130,7 +131,7 @@ public final class FxTreeUtilities {
         );
     }
     
-    public int[] findAttributePos(FxNode node, String uri, String name, boolean value) {
+    public int[] findAttributePos(FxNode node, @NullAllowed String uri, String name, boolean value) {
         NodeInfo ni = accessor.i(node);
         if (!ni.isElement()) {
             throw new IllegalArgumentException();

@@ -20,6 +20,7 @@ package org.netbeans.modules.php.dbgp.packets;
 
 import java.util.LinkedList;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.Watch;
 import org.netbeans.modules.php.dbgp.DebugSession;
@@ -54,7 +55,7 @@ public class StackGetResponse extends DbgpResponse {
     }
 
     @Override
-    public void process(DebugSession session, DbgpCommand command) {
+    public void process(DebugSession session, @NullAllowed DbgpCommand command) {
         if (!(command instanceof StackGetCommand)) {
             return;
         }

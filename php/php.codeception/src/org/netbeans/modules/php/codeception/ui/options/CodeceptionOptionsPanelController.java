@@ -25,6 +25,7 @@ import javax.swing.JComponent;
 import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.UiUtils;
 import org.netbeans.modules.php.api.validation.ValidationResult;
 import org.netbeans.modules.php.codeception.options.CodeceptionOptions;
@@ -49,7 +50,7 @@ public final class CodeceptionOptionsPanelController extends OptionsPanelControl
     private final PropertyChangeSupport propertyChangeSupport = new PropertyChangeSupport(this);
 
     // @GuardedBy("EDT")
-    private CodeceptionOptionsPanel codeceptionOptionsPanel = null;
+    @NullAllowed private CodeceptionOptionsPanel codeceptionOptionsPanel = null;
     private volatile boolean changed = false;
     private boolean firstOpening = true;
 

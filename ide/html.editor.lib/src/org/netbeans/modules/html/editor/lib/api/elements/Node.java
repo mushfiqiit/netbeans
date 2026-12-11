@@ -19,6 +19,7 @@
 package org.netbeans.modules.html.editor.lib.api.elements;
 
 import java.util.Collection;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 
 /**
@@ -31,6 +32,7 @@ public interface Node extends Element {
     
     public Collection<Element> children(ElementType type);
     
+    @CheckForNull
     public Collection<Element> children(ElementFilter filter);
     
     public <T extends Element> Collection<T> children(Class<T> type);

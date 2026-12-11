@@ -27,6 +27,8 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.prefs.PreferenceChangeEvent;
 import java.util.prefs.PreferenceChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.core.IDESettings;
 import org.netbeans.modules.extbrowser.ExtWebBrowser;
 import org.netbeans.modules.extbrowser.PrivateBrowserFamilyId;
@@ -64,8 +66,8 @@ public final class WebBrowsers {
     
     //private WebBrowserFactories fact;
     private PropertyChangeSupport sup = new PropertyChangeSupport(this);
-    private PropertyChangeListener l;
-    private FileChangeListener lis;
+    @NullAllowed private PropertyChangeListener l;
+    @NullAllowed private FileChangeListener lis;
     private PreferenceChangeListener lis2;
     
     static final String DEFAULT = "default"; // NOI18N
@@ -152,6 +154,7 @@ public final class WebBrowsers {
      * Get default embedded browser.
      * @return can be null if none installed
      */
+    @CheckForNull
     public WebBrowser getEmbedded() {
         for (WebBrowserFactoryDescriptor desc : getFactories(true)) {
             if (desc.getBrowserFamily() != BrowserFamilyId.JAVAFX_WEBVIEW) {

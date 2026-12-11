@@ -29,6 +29,7 @@ import javax.swing.text.Element;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.View;
 import javax.swing.text.ViewFactory;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.BaseTextUI;
 import org.netbeans.editor.EditorUI;
 import org.netbeans.lib.editor.view.GapDocumentView;
@@ -46,7 +47,7 @@ implements PropertyChangeListener {
         = Boolean.getBoolean("netbeans.debug.editor.view.rebuild"); // NOI18N
 
     /** Editor UI listening to */
-    private EditorUI editorUI;
+    @NullAllowed private EditorUI editorUI;
     
     private int collapsedFoldStartOffset;
     

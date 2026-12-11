@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Deque;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.editor.BaseDocument;
 import org.netbeans.modules.csl.api.Hint;
 import org.netbeans.modules.csl.api.OffsetRange;
@@ -120,6 +121,7 @@ public class TooManyReturnStatementsHint extends HintRule {
             }
         }
 
+        @CheckForNull
         @NbBundle.Messages("TooManyReturnStatementsHintText=Too Many Return Statements")
         private Hint createHint(ReturnStatement node) {
             Hint result = null;

@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.visual.action;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.action.ConnectDecorator;
 import org.netbeans.api.visual.action.ConnectProvider;
 import org.netbeans.api.visual.action.WidgetAction;
@@ -46,8 +47,8 @@ public class ConnectAction extends WidgetAction.LockedAdapter {
 
     private ConnectionWidget connectionWidget = null;
     private Widget sourceWidget = null;
-    private Widget targetWidget = null;
-    private Point startingPoint = null;
+    @NullAllowed private Widget targetWidget = null;
+    @NullAllowed private Point startingPoint = null;
 
     public ConnectAction (ConnectDecorator decorator, Widget interractionLayer, ConnectProvider provider) {
         this.decorator = decorator;

@@ -30,16 +30,17 @@ import org.eclipse.persistence.jpa.jpql.tools.spi.IConstructor;
 import org.eclipse.persistence.jpa.jpql.tools.spi.IType;
 import org.eclipse.persistence.jpa.jpql.tools.spi.ITypeDeclaration;
 import org.eclipse.persistence.jpa.jpql.tools.spi.ITypeRepository;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
  * @author sp153251
  */
 public class Constructor implements IConstructor{
-    private final ExecutableElement nbConstructor;
+    @NullAllowed private final ExecutableElement nbConstructor;
     private final java.lang.reflect.Constructor <?> jConstructor;
     private final IType owner;
-    private ITypeDeclaration[] parameterTypes;
+    @NullAllowed private ITypeDeclaration[] parameterTypes;
 
     public Constructor(IType owner, ExecutableElement constructor){
         assert constructor.getKind() == ElementKind.CONSTRUCTOR;

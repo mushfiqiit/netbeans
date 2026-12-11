@@ -22,13 +22,15 @@ import java.util.Objects;
 import org.eclipse.lsp4j.MessageParams;
 import org.eclipse.lsp4j.MessageType;
 import org.eclipse.xtext.xbase.lib.Pure;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
  * @author sdedic
  */
 public class ShowStatusMessageParams extends MessageParams {
-    private Integer timeout;
+    @NullAllowed private Integer timeout;
 
     public ShowStatusMessageParams() {
     }
@@ -42,6 +44,7 @@ public class ShowStatusMessageParams extends MessageParams {
         this.timeout = timeout;
     }
 
+    @CheckForNull
     @Pure
     public Integer getTimeout() {
         return timeout;

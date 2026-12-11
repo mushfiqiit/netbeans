@@ -21,6 +21,8 @@ package org.netbeans.modules.php.phpunit.coverage;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.spi.testing.coverage.Coverage;
 import org.netbeans.modules.php.spi.testing.coverage.FileMetrics;
 
@@ -31,8 +33,8 @@ public final class CoverageImpl implements Coverage {
 
     private final List<File> files = new ArrayList<>();
     private long generated = -1;
-    private String phpUnitVersion;
-    private CoverageMetricsImpl metrics;
+    @NullAllowed private String phpUnitVersion;
+    @NullAllowed private CoverageMetricsImpl metrics;
 
 
     public long getGenerated() {
@@ -44,6 +46,7 @@ public final class CoverageImpl implements Coverage {
         this.generated = generated;
     }
 
+    @CheckForNull
     public String getPhpUnitVersion() {
         return phpUnitVersion;
     }
@@ -53,6 +56,7 @@ public final class CoverageImpl implements Coverage {
         this.phpUnitVersion = phpUnitVersion;
     }
 
+    @CheckForNull
     CoverageMetricsImpl getMetrics() {
         return metrics;
     }
@@ -80,7 +84,7 @@ public final class CoverageImpl implements Coverage {
         private final String path;
         private final List<ClassImpl> classes = new ArrayList<>();
         private final List<Line> lines = new ArrayList<>();
-        private FileMetrics metrics;
+        @NullAllowed private FileMetrics metrics;
 
 
         public FileImpl(String path) {
@@ -93,6 +97,7 @@ public final class CoverageImpl implements Coverage {
             return path;
         }
 
+        @CheckForNull
         @Override
         public FileMetrics getMetrics() {
             return metrics;
@@ -129,7 +134,7 @@ public final class CoverageImpl implements Coverage {
 
         private final String name;
         private final String namespace;
-        private ClassMetricsImpl metrics;
+        @NullAllowed private ClassMetricsImpl metrics;
 
 
         public ClassImpl(String name, String namespace) {
@@ -148,6 +153,7 @@ public final class CoverageImpl implements Coverage {
             return namespace;
         }
 
+        @CheckForNull
         ClassMetricsImpl getMetrics() {
             return metrics;
         }

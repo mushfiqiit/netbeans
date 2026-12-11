@@ -39,6 +39,8 @@ import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.type.UnionType;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.TypeMirrorHandle;
 import org.netbeans.api.java.source.WorkingCopy;
@@ -103,6 +105,7 @@ public class BroadCatchBlock {
     static final String DEFAULT_GENERIC_LIST = ""; // NOI18N
     static final String DEFAULT_UMBRELLA_LIST = "java.io.IOException, java.sql.SqlException"; // NOI18N
     
+    @CheckForNull
     @Hint(
       displayName = "#DN_BroadCatch",
       description = "#DESC_BroadCatch",
@@ -154,7 +157,7 @@ public class BroadCatchBlock {
             initGenericQNames(ctx.getPreferences().get(UseSpecificCatch.OPTION_EXCEPTION_LIST, "")); // NOI18N
         }
         
-        private void addErrorDescription(ErrorDescription desc) {
+        private void addErrorDescription(@NullAllowed ErrorDescription desc) {
             if (desc == null) {
                 return;
             }
@@ -306,7 +309,8 @@ public class BroadCatchBlock {
             return true;
         }
         
-        private ErrorDescription processCaughtException(TypeMirror excType, List<? extends TypeMirror> alternatives) {
+        @CheckForNull
+        private ErrorDescription processCaughtException(TypeMirror excType, @NullAllowed List<? extends TypeMirror> alternatives) {
             TypeElement excElement = (TypeElement)info.getTypes().asElement(excType);
             if (excElement == null) {
                 return null;

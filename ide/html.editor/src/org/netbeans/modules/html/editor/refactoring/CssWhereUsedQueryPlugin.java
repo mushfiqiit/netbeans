@@ -24,6 +24,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.csl.api.ElementKind;
@@ -66,11 +67,13 @@ public class CssWhereUsedQueryPlugin implements RefactoringPlugin {
         this.refactoring = refactoring;
     }
 
+    @CheckForNull
     @Override
     public Problem preCheck() {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Problem prepare(final RefactoringElementsBag refactoringElements) {
         if (cancelled) {
@@ -184,11 +187,13 @@ public class CssWhereUsedQueryPlugin implements RefactoringPlugin {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Problem fastCheckParameters() {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         return null;

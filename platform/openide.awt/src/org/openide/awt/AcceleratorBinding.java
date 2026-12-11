@@ -23,6 +23,7 @@ import java.util.Collection;
 import javax.swing.Action;
 import javax.swing.KeyStroke;
 import javax.swing.text.Keymap;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 import org.openide.util.Lookup;
 import org.openide.util.LookupEvent;
@@ -85,7 +86,7 @@ public abstract class AcceleratorBinding {
         }
 
         @Override
-        public void resultChanged(LookupEvent ev) {
+        public void resultChanged(@NullAllowed LookupEvent ev) {
             all = result.allInstances();
         }
     }

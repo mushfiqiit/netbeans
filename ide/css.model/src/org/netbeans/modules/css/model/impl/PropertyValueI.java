@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.css.model.impl;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.lib.api.Node;
 import org.netbeans.modules.css.model.api.Expression;
 import org.netbeans.modules.css.model.api.Model;
@@ -29,7 +30,7 @@ import org.netbeans.modules.css.model.api.PropertyValue;
  */
 public class PropertyValueI extends ModelElement implements PropertyValue {
 
-    private Expression expression;
+    @NullAllowed private Expression expression;
     
     private final ModelElementListener elementListener = new ModelElementListener.Adapter() {
 

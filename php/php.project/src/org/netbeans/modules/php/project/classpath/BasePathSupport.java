@@ -20,6 +20,7 @@
 package org.netbeans.modules.php.project.classpath;
 
 import java.io.File;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.project.support.ant.PropertyUtils;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileUtil;
@@ -39,7 +40,7 @@ public abstract class BasePathSupport {
         private final boolean broken;
         protected String property;
 
-        private Item(Type type, String filePath, String property, boolean broken) {
+        private Item(Type type, @NullAllowed String filePath, String property, boolean broken) {
             this.type = type;
             this.filePath = filePath;
             this.property = property;
@@ -55,7 +56,7 @@ public abstract class BasePathSupport {
         }
 
         // folder
-        public static Item create(String filePath, String property) {
+        public static Item create(String filePath, @NullAllowed String property) {
             if (filePath == null) {
                 throw new IllegalArgumentException("filePath must not be null");
             }
@@ -63,7 +64,7 @@ public abstract class BasePathSupport {
         }
 
         // broken folder
-        public static Item createBroken(String filePath, String property) {
+        public static Item createBroken(@NullAllowed String filePath, String property) {
             if (property == null) {
                 throw new IllegalArgumentException("property must not be null in broken items");
             }

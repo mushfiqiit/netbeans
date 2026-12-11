@@ -53,7 +53,7 @@ public final class Connector {
      */
     public static final class Properties {
         
-        private final String hostName;
+        @NullAllowed private final String hostName;
         private final int port;
         private final List<String> localPaths;
         private final List<String> serverPaths;

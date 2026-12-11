@@ -23,6 +23,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.undo.UndoableEdit;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.editor.BaseDocument;
 import org.netbeans.editor.InvalidMarkException;
 import org.netbeans.editor.Mark;
@@ -66,6 +67,7 @@ public abstract class EditorPackageAccessor {
     public abstract UndoableEdit BaseDocument_markAtomicEditsNonSignificant(BaseDocument doc);
     public abstract void BaseDocument_clearAtomicEdits(BaseDocument doc);
     public abstract MarkVector BaseDocument_getMarksStorage(BaseDocument doc);
+    @CheckForNull
     public abstract Mark BaseDocument_getMark(BaseDocument doc, MultiMark multiMark);
     public abstract void Mark_insert(Mark mark, BaseDocument doc, int pos) throws InvalidMarkException, BadLocationException;
     public abstract void ActionFactory_reformat(Reformat formatter, Document doc, int startPos, int endPos, AtomicBoolean canceled) throws BadLocationException;

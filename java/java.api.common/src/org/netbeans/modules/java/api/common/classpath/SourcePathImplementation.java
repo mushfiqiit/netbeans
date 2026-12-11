@@ -29,6 +29,8 @@ import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import java.net.URI;
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.api.common.SourceRoots;
 import org.netbeans.modules.java.api.common.project.ProjectProperties;
 import org.netbeans.spi.java.classpath.ClassPathImplementation;
@@ -57,11 +59,11 @@ final class SourcePathImplementation implements ClassPathImplementation, Propert
     private static final String BUILD_GENERATED_DIR = "build.generated.sources.dir"; // NOI18N
 
     private final PropertyChangeSupport support = new PropertyChangeSupport(this);
-    private List<PathResourceImplementation> resources;
+    @NullAllowed private List<PathResourceImplementation> resources;
     private final SourceRoots sourceRoots;
     private final AntProjectHelper projectHelper;
     private final PropertyEvaluator evaluator;
-    private File buildGeneratedDir = null;
+    @NullAllowed private File buildGeneratedDir = null;
     private final FileChangeListener buildGeneratedDirListener = new FileChangeAdapter() {
         public @Override void fileFolderCreated(FileEvent fe) {
             // XXX could do this asynch like SourceRootScannerTask, but would need to do synch during unit test
@@ -108,7 +110,7 @@ final class SourcePathImplementation implements ClassPathImplementation, Propert
             class PRI implements FilteringPathResourceImplementation, PropertyChangeListener {
 
                 PropertyChangeSupport pcs = new PropertyChangeSupport(PRI.this);
-                PathMatcher matcher;
+                @NullAllowed PathMatcher matcher;
 
                 PRI() {
                     evaluator.addPropertyChangeListener(WeakListeners.propertyChange(PRI.this, evaluator));
@@ -127,6 +129,7 @@ final class SourcePathImplementation implements ClassPathImplementation, Propert
                     return matcher.matches(resource, true);
                 }
 
+                @CheckForNull
                 public ClassPathImplementation getContent() {
                     return null;
                 }
@@ -201,6 +204,7 @@ final class SourcePathImplementation implements ClassPathImplementation, Propert
         }
     }
 
+    @CheckForNull
     private File getBuildGeneratedDir() {
         final String buildGeneratedDirS = evaluator.getProperty(BUILD_GENERATED_DIR);
         final File _buildGeneratedDir = buildGeneratedDirS == null ? null : projectHelper.resolveFile(buildGeneratedDirS);

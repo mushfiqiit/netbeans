@@ -26,6 +26,8 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.logging.Level;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 import org.netbeans.modules.nativeexecution.api.HostInfo;
 import org.netbeans.modules.nativeexecution.api.HostInfo.CpuFamily;
@@ -44,6 +46,7 @@ public class WindowsHostInfoProvider implements HostInfoProvider {
 
     private static final java.util.logging.Logger log = Logger.getInstance();
 
+    @CheckForNull
     @Override
     public HostInfo getHostInfo(ExecutionEnvironment execEnv) throws IOException, InterruptedException {
         // Windows is supported for localhosts only.
@@ -83,12 +86,12 @@ public class WindowsHostInfoProvider implements HostInfoProvider {
         private final String osName;
         private final CpuFamily cpuFamily;
         private final int cpuNum;
-        private final String hostname;
-        private final String shell;
+        @NullAllowed private final String hostname;
+        @NullAllowed private final String shell;
         private File tmpDirFile;
-        private String tmpDir;
-        private File userDirFile;
-        private String userDir;
+        @NullAllowed private String tmpDir;
+        @NullAllowed private File userDirFile;
+        @NullAllowed private String userDir;
         private Map<String, String> environment;
 
         HostInfoImpl() {
@@ -275,21 +278,25 @@ public class WindowsHostInfoProvider implements HostInfoProvider {
             return osFamily;
         }
 
+        @CheckForNull
         @Override
         public String getHostname() {
             return hostname;
         }
 
+        @CheckForNull
         @Override
         public String getShell() {
             return shell;
         }
 
+        @CheckForNull
         @Override
         public String getLoginShell() {
             return shell;
         }
 
+        @CheckForNull
         @Override
         public String getTempDir() {
             return tmpDir;
@@ -300,11 +307,13 @@ public class WindowsHostInfoProvider implements HostInfoProvider {
             return tmpDirFile;
         }
 
+        @CheckForNull
         @Override
         public String getUserDir() {
             return userDir;
         }
 
+        @CheckForNull
         @Override
         public File getUserDirFile() {
             return userDirFile;
@@ -345,7 +354,7 @@ public class WindowsHostInfoProvider implements HostInfoProvider {
             return new String[0]; // no implementation for Windows so far
         }
 
-        private boolean checkForNonLatin(String str) {
+        private boolean checkForNonLatin(@NullAllowed String str) {
             if (str == null) {
                 // NULL is OK?
                 return true;

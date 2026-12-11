@@ -23,6 +23,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Set;
 import javax.swing.JLabel;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.api.NbGradleProject;
 import org.openide.awt.Notification;
 import org.openide.awt.NotificationDisplayer;
@@ -34,7 +35,7 @@ import org.openide.awt.NotificationDisplayer;
 public class GradleProjectErrorNotifications {
     private final Set<Notification> notifictions = new HashSet<>();
 
-    public synchronized void openNotification(String title, String problem, String details) {
+    public synchronized void openNotification(String title, @NullAllowed String problem, String details) {
         StringBuilder sb = new StringBuilder(details.length());
         sb.append("<html>");                                 //NOI18N
         String[] lines = details.split("\n");                //NOI18N

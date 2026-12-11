@@ -33,6 +33,8 @@ import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.KeyStroke;
 import javax.swing.text.BadLocationException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenSequence;
@@ -221,6 +223,7 @@ public class ImportModulePanel extends javax.swing.JPanel {
     // End of variables declaration//GEN-END:variables
 
 
+    @CheckForNull
     public String getSelected() {
         TypeDescription typeDescription = ((TypeDescription) jList1.getSelectedValue());
         return typeDescription == null ? null : typeDescription.qualifiedName;
@@ -249,7 +252,7 @@ public class ImportModulePanel extends javax.swing.JPanel {
      * TODO: @param packageImport, useFqn - both unused (maybe could be misused to decide whether
      * generate just one line before or at the top of the file after PHP_OPENTAG
      */
-    private void importModule(String importCode, boolean importInPreviousLine, boolean useFqn) {
+    private void importModule(@NullAllowed String importCode, boolean importInPreviousLine, boolean useFqn) {
         PopupUtil.hidePopup();
 
         int basePosition = importInPreviousLine ? position : -1;

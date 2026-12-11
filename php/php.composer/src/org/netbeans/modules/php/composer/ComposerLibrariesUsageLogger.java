@@ -21,6 +21,7 @@ package org.netbeans.modules.php.composer;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.util.Map;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.composer.files.ComposerJson;
@@ -36,7 +37,7 @@ public final class ComposerLibrariesUsageLogger implements PropertyChangeListene
     private final Project project;
 
     // @GuardedBy("this")
-    private ComposerJson composerJson;
+    @NullAllowed private ComposerJson composerJson;
 
 
     private ComposerLibrariesUsageLogger(Project project) {

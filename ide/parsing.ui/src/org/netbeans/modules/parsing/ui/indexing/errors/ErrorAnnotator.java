@@ -33,7 +33,9 @@ import java.util.WeakHashMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.api.fileinfo.NonRecursiveFolder;
 import org.netbeans.api.java.classpath.ClassPath;
@@ -88,6 +90,7 @@ public class ErrorAnnotator extends AnnotationProvider implements FileAnnotation
         return null;
     }
 
+    @CheckForNull
     @Override
     public Image annotateIcon(Image icon, int iconType, Set<? extends FileObject> files) {
         if (!Utilities.isBadgesEnabled()) {
@@ -255,7 +258,7 @@ public class ErrorAnnotator extends AnnotationProvider implements FileAnnotation
     }
 
     private long cumulativeTime;
-    private Collection<FileObject> toProcess = null;
+    @NullAllowed private Collection<FileObject> toProcess = null;
 
     private final RequestProcessor WORKER_THREAD = new RequestProcessor("ErrorAnnotator worker", 1);
     private final RequestProcessor.Task WORKER = WORKER_THREAD.create(new Runnable() {

@@ -26,6 +26,8 @@ import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
 import javax.swing.AbstractAction;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.UiUtils;
 import org.netbeans.spi.editor.hints.ErrorDescription;
 import org.openide.nodes.FilterNode.Children;
@@ -57,7 +59,7 @@ public class NextError extends AbstractAction implements PropertyChangeListener 
         return enabled;
     }
 
-    public void actionPerformed(ActionEvent e) {
+    public void actionPerformed(@NullAllowed ActionEvent e) {
         Node node = getNextMeaningfullNode();
         
         if (node == null) {
@@ -92,6 +94,7 @@ public class NextError extends AbstractAction implements PropertyChangeListener 
         fireEnabledChanged();
     }
     
+    @CheckForNull
     private Node getNextMeaningfullNode() {
         if (comp.nodesForNext == null) {
             comp.nodesForNext = new LinkedList<Node>();

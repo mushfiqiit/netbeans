@@ -49,6 +49,7 @@ abstract class AbstractMavenForBinaryQueryImpl implements SourceForBinaryQueryIm
     protected AbstractMavenForBinaryQueryImpl() {
     }
 
+    @CheckForNull
     public @Override SourceForBinaryQuery.Result findSourceRoots(URL url) {
         return findSourceRoots2(url);
     }

@@ -28,6 +28,7 @@ import java.util.Map;
 import javax.lang.model.element.VariableElement;
 import javax.lang.model.type.TypeMirror;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Parameters;
 
 //XXX: patterns as TreePath
@@ -39,7 +40,7 @@ public class Pattern {
 
     final Collection<? extends TreePath> pattern;
     final Map<String, TypeMirror> variable2Type;
-    final Collection<? extends VariableElement> remappable;
+    @NullAllowed final Collection<? extends VariableElement> remappable;
     final boolean allowRemapToTrees;
 
     /**Creates a simple pattern. Tree nodes that are semantically equivalent
@@ -124,7 +125,7 @@ public class Pattern {
         return result;
     }
     
-    private Pattern(Collection<? extends TreePath> pattern, Map<String, TypeMirror> variable2Type, Collection<? extends VariableElement> remappable, boolean allowRemapToTrees) {
+    private Pattern(Collection<? extends TreePath> pattern, @NullAllowed Map<String, TypeMirror> variable2Type, @NullAllowed Collection<? extends VariableElement> remappable, boolean allowRemapToTrees) {
         this.pattern = pattern;
         this.variable2Type = variable2Type;
         this.remappable = remappable;

@@ -41,6 +41,8 @@ import javax.lang.model.element.Element;
 import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.ExecutableElement;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.modules.java.hints.spi.AbstractHint;
 import org.netbeans.spi.editor.hints.ErrorDescription;
@@ -67,6 +69,7 @@ public class SuspiciousNamesCombination extends AbstractHint {
         return EnumSet.of(Kind.METHOD_INVOCATION, Kind.ASSIGNMENT, Kind.VARIABLE);
     }
 
+    @CheckForNull
     public List<ErrorDescription> run(CompilationInfo info, TreePath treePath) {
         switch (treePath.getLeaf().getKind()) {
             case METHOD_INVOCATION:
@@ -121,6 +124,7 @@ public class SuspiciousNamesCombination extends AbstractHint {
     
     
     
+    @CheckForNull
     private List<ErrorDescription> handleMethodInvocation(CompilationInfo info, TreePath treePath) {
         Element el = info.getTrees().getElement(treePath);
         
@@ -156,6 +160,7 @@ public class SuspiciousNamesCombination extends AbstractHint {
         return result;
     }
     
+    @CheckForNull
     private List<ErrorDescription> handleAssignment(CompilationInfo info, TreePath treePath) {
         AssignmentTree at = (AssignmentTree) treePath.getLeaf();
         
@@ -174,6 +179,7 @@ public class SuspiciousNamesCombination extends AbstractHint {
         return null;
     }
     
+    @CheckForNull
     private List<ErrorDescription> handleVariable(CompilationInfo info, TreePath treePath) {
         VariableTree vt = (VariableTree) treePath.getLeaf();
         
@@ -196,6 +202,7 @@ public class SuspiciousNamesCombination extends AbstractHint {
         return null;
     }
     
+    @CheckForNull
     static String getName(ExpressionTree et) {
         if (et == null)
             return null;
@@ -212,7 +219,7 @@ public class SuspiciousNamesCombination extends AbstractHint {
         }
     }
     
-    private boolean isConflicting(CompilationInfo info, String declarationName, String actualName) {
+    private boolean isConflicting(CompilationInfo info, @NullAllowed String declarationName, @NullAllowed String actualName) {
         if (declarationName == null || actualName == null)
             return false;
         

@@ -24,6 +24,7 @@ import java.util.ResourceBundle;
 import java.util.logging.Logger;
 import javax.swing.Action;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Lookup;
 import org.openide.util.NbBundle;
 
@@ -45,9 +46,9 @@ public final class EditorImplementation {
     private static final Logger LOG = Logger.getLogger(EditorImplementation.class.getName());
     private static final EditorImplementationProvider DEFAULT = new DefaultImplementationProvider();
     
-    private static EditorImplementation instance = null;
+    @NullAllowed private static EditorImplementation instance = null;
     
-    private static EditorImplementationProvider externalProvider = null;
+    @NullAllowed private static EditorImplementationProvider externalProvider = null;
     private Lookup.Result<EditorImplementationProvider> result = null;
     
     /** Returns currently registered provider */

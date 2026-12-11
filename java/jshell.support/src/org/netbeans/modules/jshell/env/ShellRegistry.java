@@ -34,6 +34,8 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.nbjshell.LaunchJDIAgent;
 import jdk.jshell.spi.ExecutionControlProvider;
 import org.netbeans.api.java.classpath.ClassPath;
@@ -112,7 +114,7 @@ public class ShellRegistry {
      */
     private Map<Project, JShellEnvironment>     projectSessions = new HashMap<>();
     private Map<FileObject, Reference<JShellEnvironment>>  fileIndex = new HashMap<>();
-    private JShellEnvironment                   defaultSession;
+    @NullAllowed private JShellEnvironment                   defaultSession;
     private final Collection<ShellListener>           shellListeners= new ArrayList<>();
     
     private void fireEnvCreated(JShellEnvironment env) {
@@ -219,6 +221,7 @@ public class ShellRegistry {
         return s;
     }
     
+    @CheckForNull
     public Project findProject(FileObject consoleFile) {
         synchronized (this) {
             Reference<JShellEnvironment> refEnv = fileIndex.get(consoleFile);
@@ -248,7 +251,8 @@ public class ShellRegistry {
         }
     }
     
-    public JShellEnvironment get(FileObject consoleFile) {
+    @CheckForNull
+    public JShellEnvironment get(@NullAllowed FileObject consoleFile) {
         synchronized (this) {
             Reference<JShellEnvironment> ref = fileIndex.get(consoleFile);
             return ref == null ? null : ref.get();
@@ -319,6 +323,7 @@ public class ShellRegistry {
      * @param f
      * @return 
      */
+    @CheckForNull
     public JShellEnvironment getOwnerEnvironment(FileObject f) {
         if (trashRoot == null || !FileUtil.isParentOf(trashRoot, f)) {
             return null;
@@ -348,7 +353,7 @@ public class ShellRegistry {
     }
     
     private static class LaunchJShellEnv extends JShellEnvironment {
-        private JavaPlatform platform;
+        @NullAllowed private JavaPlatform platform;
         
         public LaunchJShellEnv(Project project, String displayName) {
             super(project, displayName);
@@ -447,7 +452,7 @@ public class ShellRegistry {
         }
     }
     
-    public Collection<JShellEnvironment> openedShells(Project filter) {
+    public Collection<JShellEnvironment> openedShells(@NullAllowed Project filter) {
         Collection<JShellEnvironment> ret;
         synchronized (this) {
             ret = new ArrayList<>(fileIndex.size());

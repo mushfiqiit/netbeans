@@ -21,6 +21,8 @@ package org.netbeans.modules.java.api.common.project.ui;
 
 import java.beans.PropertyChangeListener;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileUtil;
 import org.netbeans.api.project.SourceGroup;
@@ -37,8 +39,8 @@ final class LibrariesSourceGroup implements SourceGroup {
 
     private final FileObject root;
     private final String displayName;
-    private final Icon icon;
-    private final Icon openIcon;
+    @NullAllowed private final Icon icon;
+    @NullAllowed private final Icon openIcon;
 
     /**
      * Creates new LibrariesSourceGroup
@@ -56,7 +58,7 @@ final class LibrariesSourceGroup implements SourceGroup {
      * @param icon closed icon
      * @param openIcon opened icon
      */          
-    LibrariesSourceGroup (FileObject root, String displayName, Icon icon, Icon openIcon) {
+    LibrariesSourceGroup (FileObject root, String displayName, @NullAllowed Icon icon, @NullAllowed Icon openIcon) {
         Parameters.notNull("root", root);   //NOI18N
         assert root.isFolder() : "Root: " + FileUtil.getFileDisplayName(root) +" has to be a folder.";  //NOI18N
         this.root = root;
@@ -78,6 +80,7 @@ final class LibrariesSourceGroup implements SourceGroup {
         return this.displayName;
     }
 
+    @CheckForNull
     public Icon getIcon(boolean opened) {
         return opened ? openIcon : icon;
     }

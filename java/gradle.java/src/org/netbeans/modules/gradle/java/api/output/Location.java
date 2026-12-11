@@ -20,6 +20,8 @@ package org.netbeans.modules.gradle.java.api.output;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 
 /**
@@ -108,7 +110,7 @@ public final class Location {
         this.lineNum = loc.lineNum;
     }
 
-    private Location(String fileName, String[] classNames, String target) {
+    private Location(String fileName, String[] classNames, @NullAllowed String target) {
         this.fileName = fileName;
         this.target = target;
         this.classNames = classNames;
@@ -181,6 +183,7 @@ public final class Location {
 
     private static final Pattern CALLSTACK_ITEM_PARSER = Pattern.compile("(.*)at (\\w[\\w\\.\\$<>]*)\\.(\\w+)\\((\\w+)\\.java\\:([0-9]+)\\)");
 
+    @CheckForNull
     public static final Location locationFromCallStackItem(String item) {
         Matcher m = CALLSTACK_ITEM_PARSER.matcher(item);
         if (m.matches()) {
@@ -204,6 +207,7 @@ public final class Location {
     }
 
     public interface Finder {
+        @CheckForNull
         FileObject findFileObject(Location loc);
     }
 }

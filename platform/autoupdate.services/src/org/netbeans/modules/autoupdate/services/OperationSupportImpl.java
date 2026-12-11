@@ -31,6 +31,7 @@ import java.util.logging.Logger;
 import org.netbeans.InvalidException;
 import org.netbeans.Module;
 import org.netbeans.ModuleManager;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.*;
 import org.netbeans.api.autoupdate.InstallSupport.Installer;
 import org.netbeans.api.autoupdate.InstallSupport.Validator;
@@ -87,7 +88,7 @@ public abstract class OperationSupportImpl {
     
     public abstract Boolean doOperation(ProgressHandle progress/*or null*/, OperationContainer<?> container) throws OperationException;
     public abstract void doCancel () throws OperationException;
-    public abstract void doRestart (Restarter restarter, ProgressHandle progress) throws OperationException;
+    public abstract void doRestart (@NullAllowed Restarter restarter, @NullAllowed ProgressHandle progress) throws OperationException;
     public abstract void doRestartLater (Restarter restarter);
             
     /** Creates a new instance of OperationContainer */
@@ -95,8 +96,8 @@ public abstract class OperationSupportImpl {
     }
     
     private static class ForEnable extends OperationSupportImpl {
-        private Collection<File> controlFileForEnable = null;
-        private Collection<UpdateElement> affectedModules = null;
+        @NullAllowed private Collection<File> controlFileForEnable = null;
+        @NullAllowed private Collection<UpdateElement> affectedModules = null;
         @Override 
         public synchronized Boolean doOperation(ProgressHandle progress,
                 OperationContainer<?> container) throws OperationException {
@@ -184,7 +185,7 @@ public abstract class OperationSupportImpl {
         }
 
         @Override
-        public void doRestart (Restarter restarter, ProgressHandle progress) throws OperationException {
+        public void doRestart (@NullAllowed Restarter restarter, @NullAllowed ProgressHandle progress) throws OperationException {
             if (controlFileForEnable != null) {
                 // write files marked to enable into a temp file
                 // Updater will handle it
@@ -202,7 +203,7 @@ public abstract class OperationSupportImpl {
         }
 
         @Override
-        public void doRestartLater (Restarter restarter) {
+        public void doRestartLater (@NullAllowed Restarter restarter) {
             if (controlFileForEnable != null) {
                 // write files marked to enable into a temp file
                 // Updater will handle it
@@ -220,7 +221,7 @@ public abstract class OperationSupportImpl {
     
     private static class ForDisable extends OperationSupportImpl {
         private Collection<File> controlFileForDisable = null;
-        private Collection<UpdateElement> affectedModules = null;
+        @NullAllowed private Collection<UpdateElement> affectedModules = null;
         @Override
         public synchronized Boolean doOperation(ProgressHandle progress,
                 OperationContainer<?> container) throws OperationException {
@@ -271,7 +272,7 @@ public abstract class OperationSupportImpl {
         }
 
         @Override
-        public void doRestart (Restarter restarter, ProgressHandle progress) throws OperationException {
+        public void doRestart (@NullAllowed Restarter restarter, @NullAllowed ProgressHandle progress) throws OperationException {
             // write files marked to delete (files4remove) into temp file
             // Updater will handle it
             Utilities.writeFileMarkedForDisable (controlFileForDisable);
@@ -284,7 +285,7 @@ public abstract class OperationSupportImpl {
         }
 
         @Override
-        public void doRestartLater (Restarter restarter) {
+        public void doRestartLater (@NullAllowed Restarter restarter) {
             // write files marked to delete (files4remove) into temp file
             // Updater will handle it
             Utilities.writeFileMarkedForDisable (controlFileForDisable);
@@ -368,7 +369,7 @@ public abstract class OperationSupportImpl {
         }
 
         @Override
-        public void doRestart (Restarter restarter, ProgressHandle progress) throws OperationException {
+        public void doRestart (@NullAllowed Restarter restarter, @NullAllowed ProgressHandle progress) throws OperationException {
             throw new UnsupportedOperationException ("Not supported yet.");
         }
 
@@ -381,7 +382,7 @@ public abstract class OperationSupportImpl {
     
     private static class ForUninstall extends OperationSupportImpl {
         private Collection<File> files4remove = null;
-        private Collection<UpdateElement> affectedModules = null;
+        @NullAllowed private Collection<UpdateElement> affectedModules = null;
         @Override
         public synchronized Boolean doOperation(ProgressHandle progress,
                 OperationContainer<?> container) throws OperationException {
@@ -444,7 +445,7 @@ public abstract class OperationSupportImpl {
         }
 
         @Override
-        public void doRestart (Restarter restarter, ProgressHandle progress) throws OperationException {
+        public void doRestart (@NullAllowed Restarter restarter, @NullAllowed ProgressHandle progress) throws OperationException {
             // write files marked to delete (files4remove) into temp file
             // Updater will handle it
             Utilities.writeFileMarkedForDelete (files4remove);
@@ -457,7 +458,7 @@ public abstract class OperationSupportImpl {
         }
 
         @Override
-        public void doRestartLater (Restarter restarter) {
+        public void doRestartLater (@NullAllowed Restarter restarter) {
             // write files marked to delete (files4remove) into temp file
             // Updater will handle it
             Utilities.writeFileMarkedForDelete (files4remove);
@@ -542,7 +543,7 @@ public abstract class OperationSupportImpl {
         }
 
         @Override
-        public void doRestart (Restarter restarter, ProgressHandle progress) throws OperationException {
+        public void doRestart (@NullAllowed Restarter restarter, @NullAllowed ProgressHandle progress) throws OperationException {
             throw new UnsupportedOperationException ("Not supported yet.");
         }
 
@@ -577,7 +578,7 @@ public abstract class OperationSupportImpl {
         }
 
         @Override
-        public void doRestart (Restarter restarter, ProgressHandle progress) throws OperationException {
+        public void doRestart (@NullAllowed Restarter restarter, @NullAllowed ProgressHandle progress) throws OperationException {
             throw new UnsupportedOperationException ("Not supported yet.");
         }
 
@@ -589,7 +590,7 @@ public abstract class OperationSupportImpl {
     }
     
     private static class ForCustomInstall extends OperationSupportImpl {
-        private Collection<UpdateElement> affectedModules = null;
+        @NullAllowed private Collection<UpdateElement> affectedModules = null;
 
         @Override
         public synchronized Boolean doOperation(ProgressHandle progress,
@@ -650,7 +651,7 @@ public abstract class OperationSupportImpl {
         }
 
         @Override
-        public void doRestart (Restarter restarter, ProgressHandle progress) throws OperationException {
+        public void doRestart (@NullAllowed Restarter restarter, @NullAllowed ProgressHandle progress) throws OperationException {
             markForRestart();
             LifecycleManager.getDefault ().exit ();
             // if exit&restart fails => use restart later as fallback
@@ -658,7 +659,7 @@ public abstract class OperationSupportImpl {
         }
 
         @Override
-        public void doRestartLater (Restarter restarter) {
+        public void doRestartLater (@NullAllowed Restarter restarter) {
             // shedule module for restart
             markForRestart();
             if(affectedModules!=null) {
@@ -670,7 +671,7 @@ public abstract class OperationSupportImpl {
     }
 
     private static class ForCustomUninstall extends OperationSupportImpl {
-        private Collection<UpdateElement> affectedModules = null;
+        @NullAllowed private Collection<UpdateElement> affectedModules = null;
         @Override
         public synchronized Boolean doOperation(ProgressHandle progress,
                 OperationContainer<?> container) throws OperationException {
@@ -722,7 +723,7 @@ public abstract class OperationSupportImpl {
         }
 
         @Override
-        public void doRestart (Restarter restarter, ProgressHandle progress) throws OperationException {
+        public void doRestart (@NullAllowed Restarter restarter, @NullAllowed ProgressHandle progress) throws OperationException {
             markForRestart();
             LifecycleManager.getDefault ().exit ();
             // if exit&restart fails => use restart later as fallback
@@ -730,7 +731,7 @@ public abstract class OperationSupportImpl {
         }
 
         @Override
-        public void doRestartLater (Restarter restarter) {
+        public void doRestartLater (@NullAllowed Restarter restarter) {
             // shedule module for restart
             markForRestart();
             if(affectedModules!=null) {

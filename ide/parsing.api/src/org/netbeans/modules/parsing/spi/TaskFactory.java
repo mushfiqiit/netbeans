@@ -20,6 +20,7 @@
 package org.netbeans.modules.parsing.spi;
 
 import java.util.Collection;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.modules.parsing.api.Snapshot;
 
@@ -39,6 +40,7 @@ public abstract class TaskFactory {
      *
      * @return New {@link SchedulerTask}s for the given {@link Snapshot}.
      */
+    @CheckForNull
     public abstract Collection<? extends SchedulerTask> create (Snapshot snapshot);
 
 }

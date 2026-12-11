@@ -22,6 +22,7 @@ package org.netbeans.modules.web.common.taginfo;
 import java.util.Collection;
 import java.util.Map;
 import java.util.TreeMap;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  *
@@ -43,6 +44,7 @@ public class TagMetadata {
         return attrMap.values();
     }
 
+    @CheckForNull
     public TagAttrMetadata getAttribute(String name){
         return attrMap.get(name);
     }

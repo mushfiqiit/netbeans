@@ -23,6 +23,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenHierarchy;
 import org.netbeans.api.lexer.TokenSequence;
@@ -149,6 +150,7 @@ public class NodeJsCodeCompletion implements CompletionProvider {
         return result.isEmpty() ? Collections.<CompletionProposal>emptyList(): result;
     }
 
+    @CheckForNull
     @Override
     public String getHelpDocumentation(ParserResult info, ElementHandle element) {
         if (element instanceof NodeJsElement) {

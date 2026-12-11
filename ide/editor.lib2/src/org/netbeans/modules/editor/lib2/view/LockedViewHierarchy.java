@@ -22,6 +22,7 @@ import java.awt.Rectangle;
 import java.awt.Shape;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 
 /**
@@ -109,6 +110,7 @@ public final class LockedViewHierarchy {
      * @param bias
      * @return shape corresponding to given offset.
      */
+    @CheckForNull
     public Shape modelToView(int offset, Position.Bias bias) {
         checkValid();
         return impl.modelToView(docView, offset, bias);

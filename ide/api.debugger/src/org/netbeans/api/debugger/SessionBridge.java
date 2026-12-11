@@ -29,6 +29,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArraySet;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.debugger.DebuggerServiceRegistration;
 
 /**
@@ -47,7 +48,7 @@ import org.netbeans.spi.debugger.DebuggerServiceRegistration;
  */
 public final class SessionBridge {
     
-    private static SessionBridge instance;
+    @NullAllowed private static SessionBridge instance;
     
     private final Map<String, Set<SessionChanger>> sessionChangers = new HashMap<String, Set<SessionChanger>>();
     private final List<SessionChanger> lookupSessionChangers;

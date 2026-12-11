@@ -45,6 +45,7 @@ import javax.xml.xpath.XPathFactory;
 
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.classpath.JavaClassPathConstants;
 import org.netbeans.api.java.platform.JavaPlatform;
@@ -163,7 +164,7 @@ public final class JFXProjectUtils {
      * @param IDE java platform name
      * @return callback entries
      */
-    public static Map<String,List<String>/*|null*/> getJSCallbacks(String platformName) {
+    public static Map<String,List<String>/*|null*/> getJSCallbacks(@NullAllowed String platformName) {
         final String[][] c = {
             {"onDeployError", "app", "mismatchEvent"}, // NOI18N
             {"onGetNoPluginMessage", "app"}, // NOI18N
@@ -296,6 +297,7 @@ public final class JFXProjectUtils {
      * @param classType return only classes of this type
      * @return set of class names
      */
+    @CheckForNull
     public static Set<String> getAppClassNamesInJar(@NonNull FileObject jarFile, final String classType, final String fxrtJarPath) {
         final File jarF = FileUtil.toFile(jarFile);
         if (jarF == null) {
@@ -470,6 +472,7 @@ public final class JFXProjectUtils {
      * @param prj the project to check
      * @return string value of JFXProjectProperties.RunAsType type or null meaning JFXProjectProperties.RunAsType.STANDALONE
      */
+    @CheckForNull
     public static String getFXProjectRunAs(@NonNull final Project prj) {
         final J2SEPropertyEvaluator ep = prj.getLookup().lookup(J2SEPropertyEvaluator.class);
         if (ep == null) {
@@ -487,6 +490,7 @@ public final class JFXProjectUtils {
      * @param targetFO file whose location will be determined with respect to sourceFO
      * @return string relative path leading from sourceFO to targetFO
      */
+    @CheckForNull
     public static String getRelativePath(@NonNull final FileObject sourceFO, @NonNull final FileObject targetFO) {
         String path = ""; //NOI18N
         FileObject src = sourceFO;
@@ -555,6 +559,7 @@ public final class JFXProjectUtils {
      * @param relPath relative path related to sourceDir
      * @return FileObject or null
      */
+    @CheckForNull
     public static FileObject getFileObject(@NonNull final FileObject sourceDir, @NonNull final String relPath) {
         String split[] = relPath.split("[\\\\/]+"); //NOI18N
         FileObject src = sourceDir;
@@ -594,7 +599,7 @@ public final class JFXProjectUtils {
      * @param preloader
      * @throws MissingResourceException 
      */
-    static void initializeJavaFXProperties(@NonNull EditableProperties ep, @NonNull WizardType type, String targetPlatformName, @NonNull String mainClass, String preloader) throws MissingResourceException {
+    static void initializeJavaFXProperties(@NonNull EditableProperties ep, @NonNull WizardType type, @NullAllowed String targetPlatformName, @NonNull String mainClass, @NullAllowed String preloader) throws MissingResourceException {
         ep.setProperty(JFXProjectProperties.JAVAFX_ENABLED, TRUE); // NOI18N
         ep.setComment(JFXProjectProperties.JAVAFX_ENABLED, new String[]{"# " + NbBundle.getMessage(JFXProjectUtils.class, "COMMENT_javafx")}, false); // NOI18N
         ep.setProperty("jnlp.enabled", FALSE); // NOI18N
@@ -679,7 +684,7 @@ public final class JFXProjectUtils {
      * @param project
      * @throws IOException 
      */
-    public static void resetJavaFXProjectProperties(@NonNull final Project project, @NonNull final WizardType type, final String targetPlatformName, @NonNull final String mainClass, final String preloader) throws IOException {
+    public static void resetJavaFXProjectProperties(@NonNull final Project project, @NonNull final WizardType type, @NullAllowed final String targetPlatformName, @NonNull final String mainClass, final String preloader) throws IOException {
         final EditableProperties ep = new EditableProperties(true);
         final FileObject projPropsFO = project.getProjectDirectory().getFileObject(AntProjectHelper.PROJECT_PROPERTIES_PATH);
         try {
@@ -973,6 +978,7 @@ public final class JFXProjectUtils {
      * @return
      * @throws IOException 
      */
+    @CheckForNull
     public static FileObject updateJfxImpl(final @NonNull Project proj) throws IOException {
         final FileObject projDir = proj.getProjectDirectory();
         final List<FileObject> updates = new ArrayList<FileObject>();
@@ -1444,6 +1450,7 @@ public final class JFXProjectUtils {
      * @param ep EditableProperties
      * @return collection of artifacts or null
      */
+    @CheckForNull
     public static Set<String> getUpdatedExtensionProperty(@NonNull final EditableProperties ep) throws IllegalArgumentException {
         boolean propertyNeeded = JFXProjectProperties.isTrue(ep.getProperty(JFXProjectProperties.JAVAFX_ENABLED)) ||
                 JFXProjectProperties.isTrue(ep.getProperty(JFXProjectProperties.JAVASE_KEEP_JFXRT_ON_CLASSPATH));
@@ -1467,7 +1474,7 @@ public final class JFXProjectUtils {
      * @param set2
      * @return true if the two sets represent equal existence and values of path properties
      */
-    public static boolean pathPropertiesEqual(Set<String> set1, Set<String> set2) {
+    public static boolean pathPropertiesEqual(@NullAllowed Set<String> set1, @NullAllowed Set<String> set2) {
         if(set1 == null && set2 == null) {
             return true;
         }

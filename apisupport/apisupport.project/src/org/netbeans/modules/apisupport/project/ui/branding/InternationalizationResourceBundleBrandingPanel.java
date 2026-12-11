@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.apisupport.project.ui.branding;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.spi.BrandingSupport;
 import org.netbeans.modules.apisupport.project.spi.BrandingModel;
 import java.awt.Component;
@@ -93,16 +95,16 @@ public class InternationalizationResourceBundleBrandingPanel extends AbstractBra
     private static final String WAIT_ICON_PATH =
             "org/netbeans/modules/apisupport/project/suite/resources/wait.png"; // NOI18N
 
-    private RequestProcessor.Task refreshTask = null;
+    @NullAllowed private RequestProcessor.Task refreshTask = null;
     private RequestProcessor RPforRefresh = new RequestProcessor(InternationalizationResourceBundleBrandingPanel.class.getName() + " - refresh", 1); // NOI18N
 
     private EditRBAction editRBAction = SystemAction.get (EditRBAction.class);
     private OpenRBAction openRBAction = SystemAction.get (OpenRBAction.class);
     private ExpandAllAction expandAllAction = SystemAction.get (ExpandAllAction.class);
 
-    private String searchString = null;
+    @NullAllowed private String searchString = null;
     private SearchListener searchListener = new SearchListener();
-    private RequestProcessor.Task searchTask = null;
+    @NullAllowed private RequestProcessor.Task searchTask = null;
     private RequestProcessor RPforSearch = new RequestProcessor(InternationalizationResourceBundleBrandingPanel.class.getName() + " - search", 1); // NOI18N
 
     private BrandingModel branding;
@@ -331,6 +333,7 @@ public class InternationalizationResourceBundleBrandingPanel extends AbstractBra
         }
     }
 
+    @CheckForNull
     private String retrieveSearchField () {
         String value = searchField.getText().trim().toLowerCase();
         if (value.equalsIgnoreCase("")) {
@@ -339,7 +342,7 @@ public class InternationalizationResourceBundleBrandingPanel extends AbstractBra
         return value;
     }
 
-    private boolean searchFieldEquals (String value1) {
+    private boolean searchFieldEquals (@NullAllowed String value1) {
         String value2 = retrieveSearchField();
         if (null==value1 && null==value2)
             return true;
@@ -558,8 +561,8 @@ public class InternationalizationResourceBundleBrandingPanel extends AbstractBra
         private String key;
         private String bundlepath;
         private String codenamebase;
-        private String cachedDisplayName;
-        private String cachedHtmlDisplayName;
+        @NullAllowed private String cachedDisplayName;
+        @NullAllowed private String cachedHtmlDisplayName;
 
         public KeyNode(Node orig, String bundlepath, String codenamebase) {
             this (orig, bundlepath, codenamebase, new InstanceContent());

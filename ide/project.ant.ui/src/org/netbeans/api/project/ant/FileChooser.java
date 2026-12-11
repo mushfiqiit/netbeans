@@ -24,6 +24,8 @@ import java.io.IOException;
 import java.net.URI;
 import java.net.URL;
 import javax.swing.JFileChooser;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.libraries.LibraryManager;
@@ -46,7 +48,7 @@ import org.openide.util.Utilities;
  */
 public final class FileChooser extends JFileChooser {
 
-    private FileChooserAccessory accessory;
+    @NullAllowed private FileChooserAccessory accessory;
 
     /**
      * Create chooser for given AntProjectHelper. Standard file chooser is shown
@@ -80,7 +82,7 @@ public final class FileChooser extends JFileChooser {
      *  of copying selected files there; can be null in which case copying option
      *  is disabled
      */
-    public FileChooser(File baseFolder, File sharedLibrariesFolder) {
+    public FileChooser(@NullAllowed File baseFolder, @NullAllowed File sharedLibrariesFolder) {
         super();
         if (baseFolder != null) {
             accessory = new FileChooserAccessory(this, baseFolder, sharedLibrariesFolder, sharedLibrariesFolder != null);
@@ -151,6 +153,7 @@ public final class FileChooser extends JFileChooser {
      * array corresponds to items in array returned from {@link #getSelectedPaths}
      * @since org.netbeans.modules.project.ant/1 1.22
      */
+    @CheckForNull
     public String[] getSelectedPathVariables() {
         if (accessory != null) {
             if (accessory.isVariableBased()) {

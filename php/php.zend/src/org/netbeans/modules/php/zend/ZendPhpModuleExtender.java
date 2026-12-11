@@ -26,6 +26,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.executable.InvalidPhpExecutableException;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.spi.framework.PhpModuleExtender;
@@ -40,7 +42,7 @@ import org.openide.util.NbBundle;
  */
 public class ZendPhpModuleExtender extends PhpModuleExtender {
     //@GuardedBy(this)
-    private NewProjectConfigurationPanel panel = null;
+    @NullAllowed private NewProjectConfigurationPanel panel = null;
 
     @Override
     public Set<FileObject> extend(PhpModule phpModule) throws ExtendingException {
@@ -104,6 +106,7 @@ public class ZendPhpModuleExtender extends PhpModuleExtender {
         return getPanel();
     }
 
+    @CheckForNull
     @Override
     public HelpCtx getHelp() {
         return null;
@@ -114,6 +117,7 @@ public class ZendPhpModuleExtender extends PhpModuleExtender {
         return getErrorMessage() == null;
     }
 
+    @CheckForNull
     @Override
     public String getErrorMessage() {
         try {
@@ -124,6 +128,7 @@ public class ZendPhpModuleExtender extends PhpModuleExtender {
         return getPanel().getErrorMessage();
     }
 
+    @CheckForNull
     @Override
     public String getWarningMessage() {
         return getPanel().getWarningMessage();

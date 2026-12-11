@@ -21,6 +21,8 @@ package org.netbeans.modules.apisupport.project.universe;
 
 import java.io.File;
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.ApisupportAntUtils;
 import org.netbeans.modules.apisupport.project.api.ManifestManager;
 import org.openide.filesystems.FileUtil;
@@ -36,15 +38,15 @@ final class NetBeansOrgEntry extends AbstractEntryWithSources {
     private final String releaseVersion;
     private final String[] providedTokens;
     private final ManifestManager.PackageExport[] publicPackages;
-    private final String[] friends;
+    @NullAllowed private final String[] friends;
     private final boolean deprecated;
-    private URL javadoc;
-    private File sourceLocation;
+    @NullAllowed private URL javadoc;
+    @NullAllowed private File sourceLocation;
     
     public NetBeansOrgEntry(File nball, String cnb, String path, File cluster,
             String module, String cpext, String releaseVersion,
             String[] providedTokens, ManifestManager.PackageExport[] publicPackages,
-            String[] friends, boolean deprecated, String src) {
+            @NullAllowed String[] friends, boolean deprecated, String src) {
         super(src);
         this.nball = nball;
         this.cnb = cnb;
@@ -109,7 +111,8 @@ final class NetBeansOrgEntry extends AbstractEntryWithSources {
         return "NetBeansOrgEntry[" + getSourceLocation() + "]"; // NOI18N
     }
 
-    public URL getJavadoc(final NbPlatform platform) {
+    @CheckForNull
+    public URL getJavadoc(@NullAllowed final NbPlatform platform) {
         if (javadoc == null)
             javadoc = findJavadocForNetBeansOrgModules(this, ModuleList.findNetBeansOrgDestDir(nball));
         return javadoc;
@@ -118,6 +121,7 @@ final class NetBeansOrgEntry extends AbstractEntryWithSources {
     /**
      * Find Javadoc URL for NetBeans.org modules. May return <code>null</code>.
      */
+    @CheckForNull
     static URL findJavadocForNetBeansOrgModules(final ModuleEntry entry, File destDir) {
         File nbOrg = null;
         if (destDir.getParent() != null) {

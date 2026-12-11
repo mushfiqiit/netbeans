@@ -22,6 +22,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Collection;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 
 /**
@@ -39,7 +41,7 @@ public interface PersistentSnippets {
      * 
      * @return FileObjects which store sources for saved stuff
      */
-    public Collection<FileObject>   getSavedClasses(String folderName);
+    public Collection<FileObject>   getSavedClasses(@NullAllowed String folderName);
     
     /**
      * Creates a folder to store the class(es). If name exists, the existing name
@@ -48,6 +50,7 @@ public interface PersistentSnippets {
      * @param name 
      * @return folder to save classes into.
      */
+    @CheckForNull
     public FileObject               savedClassFolder(String name);
     
     /**
@@ -57,11 +60,13 @@ public interface PersistentSnippets {
      * @param contents
      * @return 
      */
+    @CheckForNull
     public FileObject               saveClass(
                                         String name, 
                                         String description, 
                                         InputStream contents) throws IOException;
     
+    @CheckForNull
     public String                   getDescription(FileObject saved);
     public void                     setDescription(FileObject saved, String desc);
     

@@ -21,6 +21,7 @@ package org.netbeans.modules.jshell.support;
 import java.util.List;
 import javax.swing.event.ChangeListener;
 import jdk.jshell.Snippet;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -51,7 +52,7 @@ public interface ShellHistory {
         private final boolean         shellCommand;
         private final String          contents;
 
-        public Item(Snippet.Kind kind, boolean shellCommand, String contents) {
+        public Item(@NullAllowed Snippet.Kind kind, boolean shellCommand, String contents) {
             this.kind = kind;
             this.shellCommand = shellCommand;
             this.contents = contents;

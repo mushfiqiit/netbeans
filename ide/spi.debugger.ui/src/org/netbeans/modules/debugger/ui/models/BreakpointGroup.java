@@ -27,6 +27,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerManager;
@@ -49,14 +51,14 @@ public class BreakpointGroup {
     static final String PROP_FROM_OPEN_PROJECTS = "fromOpenProjects";       // NOI18N
     static final String PROP_FROM_CURRENT_SESSION_PROJECTS = "fromCurrentSessionProjects";  // NOI18N
 
-    private BreakpointGroup parent;
+    @NullAllowed private BreakpointGroup parent;
     private String name;
     private Object id;
     private Group group;
     private List<Breakpoint> breakpoints = new ArrayList<Breakpoint>();
     private List<BreakpointGroup> groups = new ArrayList<BreakpointGroup>();
 
-    BreakpointGroup(Object id, String name, Group group) {
+    BreakpointGroup(Object id, @NullAllowed String name, Group group) {
         this.id = id;
         this.name = name;
         this.group = group;
@@ -367,7 +369,7 @@ public class BreakpointGroup {
         return groupsAndBreakpoints.toArray();
     }
 
-    private static boolean isOpened(Project[] projects,
+    private static boolean isOpened(@NullAllowed Project[] projects,
                                     Set<Project> openedProjectsCache,
                                     Set<Project> closedProjectsCache,
                                     Map<Project, Set<? extends Project>> subProjects) {
@@ -432,7 +434,7 @@ public class BreakpointGroup {
         return false;
     }
 
-    private static boolean contains(Set<Project> openProjects, Project[] projects) {
+    private static boolean contains(Set<Project> openProjects, @NullAllowed Project[] projects) {
         if (projects != null && projects.length > 0) {
             boolean contains = false;
             for (Project p : projects) {
@@ -466,6 +468,7 @@ public class BreakpointGroup {
         return name;
     }
 
+    @CheckForNull
     private static Set<Project> getCurrentSessionProjects() {
         Session currentSession = DebuggerManager.getDebuggerManager().getCurrentSession();
         if (currentSession == null) {

@@ -24,6 +24,8 @@ import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.EnumSet;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.ElementHandle;
 import org.netbeans.modules.csl.api.ElementKind;
 import org.netbeans.modules.csl.api.Modifier;
@@ -73,14 +75,14 @@ public abstract class PhpElementImpl implements PhpElement {
     }
 
     private static final String CLUSTER_URL = "cluster:"; // NOI18N
-    private static String clusterUrl = null;
+    @NullAllowed private static String clusterUrl = null;
     private final String name;
-    private final String in;
+    @NullAllowed private final String in;
     private final String fileUrl;
     private final int offset;
     private final ElementQuery elementQuery;
     //@GuardedBy("this")
-    private FileObject fileObject;
+    @NullAllowed private FileObject fileObject;
     private final boolean isDeprecated;
 
     public static PhpElementImpl create(final String variableName, final String in, final int offset, final FileObject fo, final PhpElementKind kind) {
@@ -104,7 +106,7 @@ public abstract class PhpElementImpl implements PhpElement {
     }
 
 
-    PhpElementImpl(final String name, final String in, final String fileUrl, final int offset, final ElementQuery elementQuery, boolean isDeprecated) {
+    PhpElementImpl(final String name, @NullAllowed final String in, @NullAllowed final String fileUrl, final int offset, @NullAllowed final ElementQuery elementQuery, boolean isDeprecated) {
         this.name = name;
         this.in = in;
         this.fileUrl = fileUrl == null ? "" : fileUrl;
@@ -146,6 +148,7 @@ public abstract class PhpElementImpl implements PhpElement {
         return elementQuery;
     }
 
+    @CheckForNull
     @Override
     public synchronized FileObject getFileObject() {
         String urlStr = fileUrl;
@@ -155,10 +158,11 @@ public abstract class PhpElementImpl implements PhpElement {
         return fileObject;
     }
 
-    public synchronized void setFileObject(FileObject fileObject) {
+    public synchronized void setFileObject(@NullAllowed FileObject fileObject) {
         this.fileObject = fileObject;
     }
 
+    @CheckForNull
     public static FileObject resolveFileObject(final String urlStr) {
         String url = urlStr;
         if (url.startsWith(CLUSTER_URL)) {
@@ -169,6 +173,7 @@ public abstract class PhpElementImpl implements PhpElement {
     }
 
     /** Get the FileObject corresponding to a URL returned from the index. */
+    @CheckForNull
     public static FileObject toFileObject(String urlStr) {
         try {
             URL url = new URL(urlStr);
@@ -180,6 +185,7 @@ public abstract class PhpElementImpl implements PhpElement {
         return null;
     }
 
+    @CheckForNull
     private static String getClusterUrl() {
         String retval = null;
         if (retval == null) {
@@ -207,6 +213,7 @@ public abstract class PhpElementImpl implements PhpElement {
         return name;
     }
 
+    @CheckForNull
     @Override
     public final String getIn() {
         return in;

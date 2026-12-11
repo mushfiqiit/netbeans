@@ -29,6 +29,7 @@ import javax.swing.Icon;
 import javax.swing.JButton;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.git.GitBranch;
 import org.netbeans.modules.git.GitModuleConfig;
 import org.netbeans.modules.git.ui.repository.RepositoryInfo;
@@ -52,9 +53,9 @@ public abstract class AbstractCheckoutRevision implements DocumentListener, Acti
     private JButton okButton;
     private DialogDescriptor dd;
     private boolean revisionValid = false;
-    private String msgInvalidName;
+    @NullAllowed private String msgInvalidName;
     private boolean branchNameRecommended = true;
-    private String branchName;
+    @NullAllowed private String branchName;
     private final Map<String, GitBranch> branches;
     private final Icon ICON_ERROR = org.openide.util.ImageUtilities.loadIcon("org/netbeans/modules/git/resources/icons/info.png"); //NOI18N
     private boolean autoSelectedCreateBranch = true;
@@ -244,7 +245,7 @@ public abstract class AbstractCheckoutRevision implements DocumentListener, Acti
         }
     }
 
-    private void setErrorMessage (String message) {
+    private void setErrorMessage (@NullAllowed String message) {
         panel.lblError.setText(message);
         if (message == null || message.isEmpty()) {
             panel.lblError.setIcon(null);

@@ -21,6 +21,7 @@ package org.netbeans.modules.css.editor.csl;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.Error;
 import org.netbeans.modules.csl.api.Severity;
 import org.netbeans.modules.csl.spi.DefaultError;
@@ -33,7 +34,7 @@ import org.openide.filesystems.FileObject;
  */
 public class CssErrorFactory {
 
-    public static FilterableError createError(String key, String displayName, String description, FileObject file, int start, int end, boolean lineError, Severity severity, Collection<FilterableError.SetFilterAction> enableFilter, FilterableError.SetFilterAction disableFilter) {
+    public static FilterableError createError(String key, String displayName, String description, FileObject file, int start, int end, boolean lineError, Severity severity, Collection<FilterableError.SetFilterAction> enableFilter, @NullAllowed FilterableError.SetFilterAction disableFilter) {
         return new CssDefaultError(key, displayName, description, file, start, end, lineError, severity, enableFilter, disableFilter);
     }
     

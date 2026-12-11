@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.html.editor.lib.api.model;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.html.editor.lib.api.HtmlVersion;
 
 /**
@@ -28,6 +29,7 @@ import org.netbeans.modules.html.editor.lib.api.HtmlVersion;
  */
 public interface HtmlModelProvider {
     
+    @CheckForNull
     public HtmlModel getModel(HtmlVersion version);
     
 }

@@ -59,6 +59,8 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenSequence;
 import org.netbeans.modules.javascript2.lexer.api.JsTokenId;
@@ -111,6 +113,7 @@ public class JsFormatVisitor extends NodeVisitor<LexicalContext> {
         }
     }
 
+    @CheckForNull
     @Override
     public Node leaveBlock(Block block) {
         if (isScript(block)
@@ -360,6 +363,7 @@ public class JsFormatVisitor extends NodeVisitor<LexicalContext> {
         return false;
     }
 
+    @CheckForNull
     @Override
     public Node leaveIfNode(IfNode ifNode) {
         return null;
@@ -523,6 +527,7 @@ public class JsFormatVisitor extends NodeVisitor<LexicalContext> {
         return false;
     }
 
+    @CheckForNull
     @Override
     public Node leaveFunctionNode(FunctionNode functionNode) {
         leaveBlock(functionNode.getBody());
@@ -984,7 +989,7 @@ public class JsFormatVisitor extends NodeVisitor<LexicalContext> {
     }
 
     // handles both standard and arrow functions
-    private void handleFunctionParameters(FunctionNode functionNode, FormatToken leftParen) {
+    private void handleFunctionParameters(FunctionNode functionNode, @NullAllowed FormatToken leftParen) {
         if (leftParen != null) {
             // remove original paren marks
             FormatToken mark = leftParen.next();
@@ -1091,7 +1096,7 @@ public class JsFormatVisitor extends NodeVisitor<LexicalContext> {
 
     @SuppressWarnings({"NestedAssignment", "AssertWithSideEffects"})
     private void handleVirtualBlock(Block block, FormatToken.Kind indentationInc,
-            FormatToken.Kind indentationDec, FormatToken.Kind afterBlock, boolean markStatements) {
+            FormatToken.Kind indentationDec, @NullAllowed FormatToken.Kind afterBlock, boolean markStatements) {
 
         assert isVirtual(block) : block;
 
@@ -1397,6 +1402,7 @@ public class JsFormatVisitor extends NodeVisitor<LexicalContext> {
      * @param block case block
      * @return format token
      */
+    @CheckForNull
     private FormatToken getCaseEndToken(int start, int finish) {
         ts.move(finish);
 

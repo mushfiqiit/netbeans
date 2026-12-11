@@ -25,6 +25,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JEditorPane;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.queries.UnitTestForSourceQuery;
 import org.netbeans.api.java.source.JavaSource;
 import org.netbeans.api.project.FileOwnerQuery;
@@ -74,6 +75,7 @@ public class TestSingleMethodSupport {
         return false;
     }
     
+    @CheckForNull
     public static SingleMethod getTestMethod(Document doc, int cursor){
         SingleMethod sm = null;
         if (doc != null){

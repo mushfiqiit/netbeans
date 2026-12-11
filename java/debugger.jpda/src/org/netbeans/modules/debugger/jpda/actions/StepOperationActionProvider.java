@@ -22,6 +22,7 @@ import java.beans.PropertyChangeListener;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.ActionsManager;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.jpda.JPDAStep;
@@ -79,7 +80,7 @@ public class StepOperationActionProvider extends JPDADebuggerActionProvider {
         });
     }
 
-    static void doAction (JPDADebugger debugger, PropertyChangeListener listener) {
+    static void doAction (JPDADebugger debugger, @NullAllowed PropertyChangeListener listener) {
         JPDAStep step = debugger.createJPDAStep(JPDAStep.STEP_OPERATION, JPDAStep.STEP_OVER);
         step.addStep(debugger.getCurrentThread());
         if (listener != null) {

@@ -26,6 +26,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.html.lexer.HTMLTokenId;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenHierarchy;
@@ -96,11 +97,13 @@ public class AngularJsCodeCompletion implements CompletionProvider {
         return result;
     }
 
+    @CheckForNull
     @Override
     public String getHelpDocumentation(ParserResult info, ElementHandle element) {
         return null;
     }
     
+    @CheckForNull
     private TokenSequence<HTMLTokenId> getHtmlTs(CodeCompletionContext ccContext) {
         final Document document = ccContext.getParserResult().getSnapshot().getSource().getDocument(false);
         TokenSequence<HTMLTokenId> result = null;

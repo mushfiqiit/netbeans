@@ -29,6 +29,7 @@ import java.util.Set;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.api.project.SourceGroup;
@@ -48,7 +49,7 @@ public class NewConfigFileWizardIterator implements WizardDescriptor.Asynchronou
 
     private WizardDescriptor descriptor;
     private WizardDescriptor.Panel<WizardDescriptor>[] panels;
-    private InstallJasmineWizardDescriptorPanel jasmineWizardPanel;
+    @NullAllowed private InstallJasmineWizardDescriptorPanel jasmineWizardPanel;
     private int index;
 
 

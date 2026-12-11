@@ -19,6 +19,8 @@
 package org.netbeans.modules.git.ui.push;
 
 import java.text.MessageFormat;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.git.GitBranch;
 import org.netbeans.libs.git.GitTag;
 import org.netbeans.modules.git.options.AnnotationColorProvider;
@@ -100,6 +102,7 @@ public abstract class PushMapping extends ItemSelector.Item {
 
     public abstract String getRefSpec ();
 
+    @CheckForNull
     String getInfoMessage () {
         return null;
     }
@@ -149,7 +152,7 @@ public abstract class PushMapping extends ItemSelector.Item {
     public static final class PushBranchMapping extends PushMapping {
         private final GitBranch localBranch;
         private final String remoteBranchName;
-        private final String remoteBranchId;
+        @NullAllowed private final String remoteBranchId;
         
         /**
          * Denotes a branch to be deleted in a remote repository
@@ -168,11 +171,11 @@ public abstract class PushMapping extends ItemSelector.Item {
             this.remoteBranchId = remoteBranchId;
         }
         
-        public PushBranchMapping (String remoteBranchName, String remoteBranchId, GitBranch localBranch, boolean conflict, boolean preselected) {
+        public PushBranchMapping (String remoteBranchName, @NullAllowed String remoteBranchId, GitBranch localBranch, boolean conflict, boolean preselected) {
             this(remoteBranchName, remoteBranchId, localBranch, conflict, preselected, false);
         }
         
-        public PushBranchMapping (String remoteBranchName, String remoteBranchId, GitBranch localBranch, boolean conflict, boolean preselected, boolean updateNeeded) {
+        public PushBranchMapping (String remoteBranchName, @NullAllowed String remoteBranchId, GitBranch localBranch, boolean conflict, boolean preselected, boolean updateNeeded) {
             super(localBranch.getName(), localBranch.getId(), 
                     remoteBranchName, 
                     conflict,
@@ -187,10 +190,12 @@ public abstract class PushMapping extends ItemSelector.Item {
             return remoteBranchName == null ? localBranch.getName() : remoteBranchName;
         }
 
+        @CheckForNull
         public String getRemoteRepositoryBranchHeadId () {
             return remoteBranchId;
         }
 
+        @CheckForNull
         public String getLocalRepositoryBranchHeadId () {
             return localBranch == null ? null : localBranch.getId();
         }
@@ -208,6 +213,7 @@ public abstract class PushMapping extends ItemSelector.Item {
             }
         }
         
+        @CheckForNull
         @Override
         @NbBundle.Messages({
             "# {0} - branch name",
@@ -273,6 +279,7 @@ public abstract class PushMapping extends ItemSelector.Item {
             }
         }
 
+        @CheckForNull
         @Override
         @NbBundle.Messages({
             "# {0} - tag name",

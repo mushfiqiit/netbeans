@@ -18,6 +18,7 @@
  */
 package org.netbeans.api.visual.action;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.visual.widget.ConnectionWidget;
 
 import java.util.List;
@@ -38,6 +39,7 @@ public interface MoveControlPointProvider {
      * @param suggestedLocation the suggested location (by an user) of a control point specified by its index
      * @return the list of new control points of the connection widget
      */
+    @CheckForNull
     List<Point> locationSuggested (ConnectionWidget connectionWidget, int index, Point suggestedLocation);
 
 }

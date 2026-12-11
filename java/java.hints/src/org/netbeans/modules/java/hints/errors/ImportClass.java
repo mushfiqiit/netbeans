@@ -48,6 +48,7 @@ import javax.lang.model.element.Element;
 import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.TypeElement;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.mimelookup.MimePath;
@@ -332,12 +333,13 @@ public final class ImportClass implements ErrorRule<Void>{
     }
     
     private boolean cancelled;
-    private ComputeImports compImports;
+    @NullAllowed private ComputeImports compImports;
     
-    private synchronized void setComputeImports(ComputeImports compImports) {
+    private synchronized void setComputeImports(@NullAllowed ComputeImports compImports) {
         this.compImports = compImports;
     }
     
+    @CheckForNull
     public ComputeImports getCandidateFQNs(CompilationInfo info, FileObject file, String simpleName, Data<Void> data) {
             //compute imports:
             ComputeImports imp = new ComputeImports(info);
@@ -380,6 +382,7 @@ public final class ImportClass implements ErrorRule<Void>{
         
         private boolean needsChange;
         
+        @CheckForNull
         public ChangeInfo implement() throws IOException {
             JavaSource js = JavaSource.forFileObject(file);            
             
@@ -537,7 +540,7 @@ public final class ImportClass implements ErrorRule<Void>{
         private final @NullAllowed String suffix;
         private final boolean statik;
         private final boolean doOrganize;
-        String requiresModName;
+        @NullAllowed String requiresModName;
         boolean moduleAdded;
         int round;
         

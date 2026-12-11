@@ -30,6 +30,7 @@ import java.util.logging.Logger;
 import javax.security.auth.login.Configuration;
 import org.json.simple.JSONObject;
 import org.json.simple.JSONValue;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.extexecution.ExecutionDescriptor;
 import org.netbeans.api.extexecution.ExecutionService;
 import org.netbeans.api.extexecution.ExternalProcessBuilder;
@@ -49,7 +50,7 @@ import org.openide.windows.IOProvider;
 public class JsTestDriverImpl implements JsTestDriverImplementation {
 
     private boolean running = false;
-    private Future task;
+    @NullAllowed private Future task;
     private boolean externallyStarted;
     private static final Logger LOGGER = Logger.getLogger(JsTestDriverImpl.class.getName());
     private static RequestProcessor RP = new RequestProcessor("re-fire js-test-driver events");

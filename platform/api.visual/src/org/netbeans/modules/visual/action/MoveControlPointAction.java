@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.visual.action;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.action.MoveControlPointProvider;
 import org.netbeans.api.visual.action.WidgetAction;
 import org.netbeans.api.visual.widget.ConnectionWidget;
@@ -32,14 +33,14 @@ import java.awt.event.MouseEvent;
 public final class MoveControlPointAction extends WidgetAction.LockedAdapter {
 
     private MoveControlPointProvider provider;
-    private ConnectionWidget.RoutingPolicy routingPolicy;
+    @NullAllowed private ConnectionWidget.RoutingPolicy routingPolicy;
 
-    private ConnectionWidget movingWidget = null;
-    private Point controlPointLocation;
+    @NullAllowed private ConnectionWidget movingWidget = null;
+    @NullAllowed private Point controlPointLocation;
     private int controlPointIndex;
     private Point lastLocation = null;
 
-    public MoveControlPointAction (MoveControlPointProvider provider, ConnectionWidget.RoutingPolicy routingPolicy) {
+    public MoveControlPointAction (MoveControlPointProvider provider, @NullAllowed ConnectionWidget.RoutingPolicy routingPolicy) {
         this.provider = provider;
         this.routingPolicy = routingPolicy;
     }

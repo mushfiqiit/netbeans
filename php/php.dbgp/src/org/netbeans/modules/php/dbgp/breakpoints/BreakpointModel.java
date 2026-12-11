@@ -20,6 +20,7 @@ package org.netbeans.modules.php.dbgp.breakpoints;
 
 import java.util.Map;
 import java.util.WeakHashMap;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.DebuggerManager;
@@ -251,6 +252,7 @@ public class BreakpointModel extends ViewModelSupport implements NodeModel {
         }
     }
 
+    @CheckForNull
     public AbstractBreakpoint getCurrentBreakpoint(DebugSession session) {
         synchronized (myCurrentBreakpoints) {
             return myCurrentBreakpoints.get(session);

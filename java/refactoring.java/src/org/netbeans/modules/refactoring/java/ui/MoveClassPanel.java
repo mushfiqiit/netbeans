@@ -42,6 +42,8 @@ import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.plaf.UIResource;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.java.source.CancellableTask;
@@ -80,9 +82,9 @@ public final class MoveClassPanel extends JPanel implements ActionListener, Docu
     private Project project;
     private ChangeListener parent;
     private FileObject fo;
-    private SourceGroup[] groups;
+    @NullAllowed private SourceGroup[] groups;
     private String startPackage;
-    private String newName;
+    @NullAllowed private String newName;
     private String bypassLine;
     private final boolean toType;
     
@@ -107,7 +109,7 @@ public final class MoveClassPanel extends JPanel implements ActionListener, Docu
         this(parent, startPackage, headLine, bypassLine, f, null, true);
     }
     
-    public MoveClassPanel(final ChangeListener parent, String startPackage, String headLine, String bypassLine, FileObject f, String newName, boolean toType) {
+    public MoveClassPanel(final ChangeListener parent, String startPackage, String headLine, String bypassLine, FileObject f, @NullAllowed String newName, boolean toType) {
         this.fo = f;
         this.parent = parent;
         this.newName = newName;
@@ -627,6 +629,7 @@ private void bypassRefactoringCheckBoxItemStateChanged(java.awt.event.ItemEvent 
         return newNameField.getText();
     }
 
+    @CheckForNull
     public TreePathHandle getTargetClass() {
         final Object selectedItem = typeCombobox.getSelectedItem();
         if(typeCheckBox.isSelected() && selectedItem instanceof ClassItem) {

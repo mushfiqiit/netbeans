@@ -32,6 +32,8 @@ import java.util.List;
 import java.util.StringTokenizer;
 import javax.swing.JButton;
 import javax.swing.JScrollPane;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.SourceGroup;
 import org.netbeans.api.queries.VisibilityQuery;
@@ -139,6 +141,7 @@ public class BrowseFolders extends javax.swing.JPanel implements ExplorerManager
     private javax.swing.JLabel jLabel1;
     // End of variables declaration//GEN-END:variables
         
+    @CheckForNull
     public static FileObject showDialog( SourceGroup[] folders, Project project, String preselectedFileName ) {
         
         BrowseFolders bf = new BrowseFolders( folders, project, preselectedFileName );
@@ -340,7 +343,7 @@ public class BrowseFolders extends javax.swing.JPanel implements ExplorerManager
             
         private BrowseFolders browsePanel;
         
-        private FileObject result;
+        @NullAllowed private FileObject result;
         
         public OptionsListener( BrowseFolders browsePanel ) {
             this.browsePanel = browsePanel;
@@ -367,6 +370,7 @@ public class BrowseFolders extends javax.swing.JPanel implements ExplorerManager
             }
         }
         
+        @CheckForNull
         public FileObject getResult() {
             return result;
         }

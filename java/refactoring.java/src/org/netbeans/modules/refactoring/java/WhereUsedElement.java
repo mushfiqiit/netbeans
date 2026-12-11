@@ -27,6 +27,8 @@ import javax.lang.model.element.Element;
 import javax.lang.model.element.ElementKind;
 import javax.swing.Icon;
 import javax.swing.text.Position.Bias;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.TreeUtilities;
 import org.netbeans.modules.refactoring.java.plugins.JavaWhereUsedQueryPlugin;
@@ -58,14 +60,14 @@ public class WhereUsedElement extends SimpleRefactoringElementImplementation imp
     private final String htmlText;
     private final String elementText;
     private final FileObject parentFile;
-    private final JavaWhereUsedFilters.ReadWrite access;
+    @NullAllowed private final JavaWhereUsedFilters.ReadWrite access;
     private final boolean inComment;
     private final boolean inImport;
     private final boolean inPlatform;
     private final boolean inDependency;
     private final boolean inTestclass;
 
-    public WhereUsedElement(PositionBounds bounds, String htmlText, String elementText, FileObject parentFile, TreePath tp, CompilationInfo info, ReadWrite access, boolean inTestclass, boolean inPlatform, boolean inDependency, boolean inComment, boolean inImport) {
+    public WhereUsedElement(PositionBounds bounds, String htmlText, String elementText, FileObject parentFile, @NullAllowed TreePath tp, CompilationInfo info, @NullAllowed ReadWrite access, boolean inTestclass, boolean inPlatform, boolean inDependency, boolean inComment, boolean inImport) {
         this.bounds = bounds;
         this.htmlText = htmlText;
         this.elementText = elementText;
@@ -146,6 +148,7 @@ public class WhereUsedElement extends SimpleRefactoringElementImplementation imp
         return parentFile;
     }
 
+    @CheckForNull
     public JavaWhereUsedFilters.ReadWrite getAccess() {
         return access;
     }
@@ -163,7 +166,7 @@ public class WhereUsedElement extends SimpleRefactoringElementImplementation imp
     }
     
     @SuppressWarnings({"NestedAssignment", "AssignmentToMethodParameter"})
-    public static WhereUsedElement create(CompilationInfo compiler, TreePath tree, JavaWhereUsedFilters.ReadWrite access, boolean inTest, boolean inPlatform, boolean inDependency, AtomicBoolean inImport) {
+    public static WhereUsedElement create(CompilationInfo compiler, TreePath tree, @NullAllowed JavaWhereUsedFilters.ReadWrite access, boolean inTest, boolean inPlatform, boolean inDependency, AtomicBoolean inImport) {
         CompilationUnitTree unit = tree.getCompilationUnit();
         CharSequence content = compiler.getSnapshot().getText();
         SourcePositions sp = compiler.getTrees().getSourcePositions();
@@ -372,6 +375,7 @@ public class WhereUsedElement extends SimpleRefactoringElementImplementation imp
                 compiler.getFileObject(), null, compiler, null, inTest, inPlatform, inDependency, true, false);
     }
     
+    @CheckForNull
     private static TreePath getEnclosingImportTree(TreePath tp) {
         while(tp != null) {
             Tree tree = tp.getLeaf();

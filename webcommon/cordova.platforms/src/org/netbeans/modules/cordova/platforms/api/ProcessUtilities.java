@@ -24,6 +24,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.Arrays;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.extexecution.ProcessBuilder;
 import org.openide.util.Exceptions;
 import org.openide.util.RequestProcessor;
@@ -40,7 +41,7 @@ public final class ProcessUtilities {
     
     private static final RequestProcessor RP = new RequestProcessor(ProcessUtilities.class.getName(), 20);
 
-    private static InputOutput io;
+    @NullAllowed private static InputOutput io;
     
     static {
         boolean logger = Boolean.parseBoolean(System.getProperty("mobile.platforms.logger", "false"));

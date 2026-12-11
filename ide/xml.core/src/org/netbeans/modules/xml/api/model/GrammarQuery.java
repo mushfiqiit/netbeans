@@ -20,6 +20,7 @@
 package org.netbeans.modules.xml.api.model;
 
 import java.util.Enumeration;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * A query interface returning possible fenomens as given by document grammar.
@@ -103,6 +104,7 @@ public interface GrammarQuery {
      * @param parentNodeCtx context for which default is queried
      * @return default value or <code>null</code>
      */
+    @CheckForNull
     GrammarResult queryDefault(HintContext parentNodeCtx);
 
     /**
@@ -135,6 +137,7 @@ public interface GrammarQuery {
      * @param ctx the hint context node
      * @return a Component which can be used to customize the context node
      */
+    @CheckForNull
     java.awt.Component getCustomizer(HintContext nodeCtx);
     
     /**
@@ -149,5 +152,6 @@ public interface GrammarQuery {
      * @param ctx the hint context node
      * @return an array of properties for this context
      */
+    @CheckForNull
     org.openide.nodes.Node.Property<?>[] getProperties(HintContext nodeCtx);
 }

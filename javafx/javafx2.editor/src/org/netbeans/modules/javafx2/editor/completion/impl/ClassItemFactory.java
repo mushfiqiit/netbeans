@@ -19,6 +19,7 @@
 package org.netbeans.modules.javafx2.editor.completion.impl;
 
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.editor.completion.CompletionItem;
 import org.netbeans.spi.editor.mimelookup.MimeLocation;
 
@@ -31,5 +32,6 @@ import org.netbeans.spi.editor.mimelookup.MimeLocation;
  */
 @MimeLocation(subfolderName="completion")
 public interface ClassItemFactory {
+    @CheckForNull
     public CompletionItem   convert(TypeElement elem, CompletionContext ctx, int priorityHint);
 }

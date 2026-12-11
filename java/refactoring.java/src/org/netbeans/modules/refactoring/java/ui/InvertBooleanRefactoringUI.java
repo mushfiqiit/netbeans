@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.refactoring.java.ui;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.refactoring.java.api.InvertBooleanRefactoring;
 import com.sun.source.tree.Tree;
 import com.sun.source.util.TreePath;
@@ -83,12 +84,14 @@ public class InvertBooleanRefactoringUI implements RefactoringUI, JavaRefactorin
         return panel;
     }
 
+    @CheckForNull
     @Override
     public Problem setParameters() {
         refactoring.setNewName(panel.getNewName());
         return refactoring.checkParameters();
     }
 
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         refactoring.setNewName(panel.getNewName());
@@ -110,6 +113,7 @@ public class InvertBooleanRefactoringUI implements RefactoringUI, JavaRefactorin
         return new HelpCtx(InvertBooleanRefactoringUI.class);
     }
 
+    @CheckForNull
     @Override
     public RefactoringUI create(CompilationInfo info, TreePathHandle[] handles, FileObject[] files, NonRecursiveFolder[] packages) {
         assert handles.length == 1;

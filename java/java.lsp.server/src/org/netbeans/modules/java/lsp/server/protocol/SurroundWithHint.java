@@ -55,6 +55,8 @@ import org.eclipse.lsp4j.CodeActionParams;
 import org.eclipse.lsp4j.Range;
 import org.eclipse.lsp4j.TextEdit;
 import org.eclipse.lsp4j.WorkspaceEdit;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.CompilationInfo;
@@ -170,7 +172,7 @@ public final class SurroundWithHint extends CodeActionsProvider {
         return true;
     }
 
-    private static String convert(String s, AtomicInteger last) {
+    private static String convert(String s, @NullAllowed AtomicInteger last) {
         StringBuilder sb = new StringBuilder();
         Matcher matcher = SNIPPET_VAR_PATTERN.matcher(s);
         int idx = 0;
@@ -281,6 +283,7 @@ public final class SurroundWithHint extends CodeActionsProvider {
                 LinkedList<VariableTree> varList = new LinkedList<>();
                 ErrorAwareTreePathScanner scanner = new ErrorAwareTreePathScanner() {
                     private int cnt = 0;
+                    @CheckForNull
                     @Override
                     public Object visitIdentifier(IdentifierTree node, Object p) {
                         Element e = trees.getElement(getCurrentPath());

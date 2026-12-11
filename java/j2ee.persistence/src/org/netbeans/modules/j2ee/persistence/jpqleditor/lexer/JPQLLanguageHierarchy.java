@@ -20,6 +20,7 @@ package org.netbeans.modules.j2ee.persistence.jpqleditor.lexer;
 
 
 import java.util.*;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.lexer.LanguageHierarchy;
 import org.netbeans.spi.lexer.Lexer;
 import org.netbeans.spi.lexer.LexerRestartInfo;
@@ -32,7 +33,7 @@ import org.netbeans.spi.lexer.LexerRestartInfo;
 public class JPQLLanguageHierarchy extends LanguageHierarchy<JPQLTokenId> {
 
     private static Collection<JPQLTokenId> tokens;
-    private static Map<Integer, JPQLTokenId> idToToken;
+    @NullAllowed private static Map<Integer, JPQLTokenId> idToToken;
 
     private static void init() {
         tokens = EnumSet.allOf(JPQLTokenId.class);

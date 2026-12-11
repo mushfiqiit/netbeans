@@ -20,6 +20,7 @@
 package org.netbeans.modules.csl.spi;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.Error;
 import org.netbeans.modules.parsing.api.Snapshot;
 import org.netbeans.modules.parsing.spi.Parser;
@@ -30,7 +31,7 @@ import org.netbeans.modules.parsing.spi.Parser;
  */
 public abstract class ParserResult extends Parser.Result {
 
-    protected ParserResult(Snapshot snapshot) {
+    protected ParserResult(@NullAllowed Snapshot snapshot) {
         super(snapshot);
     }
 

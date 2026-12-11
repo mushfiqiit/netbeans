@@ -22,6 +22,8 @@ import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import java.util.List;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.web.browser.api.Page;
 import org.openide.nodes.Node;
@@ -49,6 +51,7 @@ public abstract class PageModel extends Page {
      * 
      * @return document node.
      */
+    @CheckForNull
     @Override
     public abstract Node getDocumentNode();
 
@@ -73,6 +76,7 @@ public abstract class PageModel extends Page {
      * @return selector of the selected rule or {@code null} when no rule
      * is selected.
      */
+    @CheckForNull
     public abstract String getSelectedSelector();
 
     /**
@@ -89,7 +93,7 @@ public abstract class PageModel extends Page {
      * @param selector selector of a highlighted rule or {@code null}
      * when there is no such rule.
      */
-    public abstract void setHighlightedSelector(String selector);
+    public abstract void setHighlightedSelector(@NullAllowed String selector);
 
     /**
      * Returns (the selector of) the highlighted rule.
@@ -97,6 +101,7 @@ public abstract class PageModel extends Page {
      * @return selector of the highlighted rule or {@code null}
      * when there is no such rule.
      */
+    @CheckForNull
     public abstract String getHighlightedSelector();
 
     /**
@@ -186,7 +191,7 @@ public abstract class PageModel extends Page {
      * @param oldValue old value of the property or {@code null}.
      * @param newValue new value of the property or {@code null}.
      */
-    protected final void firePropertyChange(String propName, Object oldValue, Object newValue) {
+    protected final void firePropertyChange(String propName, @NullAllowed Object oldValue, Object newValue) {
         propChangeSupport.firePropertyChange(propName, oldValue, newValue);
     }
 

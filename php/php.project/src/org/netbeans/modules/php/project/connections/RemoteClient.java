@@ -39,6 +39,8 @@ import java.util.TreeSet;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.FileUtils;
 import org.netbeans.modules.php.api.util.StringUtils;
 import org.netbeans.modules.php.project.PhpVisibilityQuery;
@@ -93,7 +95,7 @@ public final class RemoteClient implements Cancellable {
 
     private volatile String baseRemoteDirectory;
     private volatile boolean cancelled = false;
-    private volatile OperationMonitor operationMonitor;
+    @NullAllowed private volatile OperationMonitor operationMonitor;
 
     /**
      * @see RemoteClient#RemoteClient(org.netbeans.modules.php.project.connections.spi.RemoteConfiguration, org.openide.windows.InputOutput, java.lang.String, boolean)
@@ -165,7 +167,7 @@ public final class RemoteClient implements Cancellable {
         return operationMonitor;
     }
 
-    public void setOperationMonitor(OperationMonitor operationMonitor) {
+    public void setOperationMonitor(@NullAllowed OperationMonitor operationMonitor) {
         this.operationMonitor = operationMonitor;
     }
 
@@ -526,6 +528,7 @@ public final class RemoteClient implements Cancellable {
         return moved;
     }
 
+    @CheckForNull
     public synchronized TransferFile listFile(FileObject baseLocalDir, FileObject file) throws RemoteException {
         ensureConnected();
 
@@ -900,6 +903,7 @@ public final class RemoteClient implements Cancellable {
         return moved;
     }
 
+    @CheckForNull
     private FileObject ensureTargetExists(File target) {
         if (target.exists()) {
             // exists
@@ -1403,12 +1407,12 @@ public final class RemoteClient implements Cancellable {
      * This class is thread-safe.
      */
     public static final class AdvancedProperties {
-        private final InputOutput io;
+        @NullAllowed private final InputOutput io;
         private final String additionalInitialSubdirectory;
         private final boolean preservePermissions;
         private final boolean uploadDirectly;
-        private final OperationMonitor operationMonitor;
-        private final PhpVisibilityQuery phpVisibilityQuery;
+        @NullAllowed private final OperationMonitor operationMonitor;
+        @NullAllowed private final PhpVisibilityQuery phpVisibilityQuery;
 
         /**
          * Create advanced properties for a {@link RemoteClient}.
@@ -1455,6 +1459,7 @@ public final class RemoteClient implements Cancellable {
          * Displays all the commands received from server.
          * @return {@link InputOutput}, the displayer of protocol commands, can be <code>null</code>.
          */
+        @CheckForNull
         public InputOutput getInputOutput() {
             return io;
         }
@@ -1478,6 +1483,7 @@ public final class RemoteClient implements Cancellable {
          * Get {@link OperationMonitor monitor of commands}.
          * @return {@link OperationMonitor monitor of commands}, can be <code>null</code>.
          */
+        @CheckForNull
         public OperationMonitor getOperationMonitor() {
             return operationMonitor;
         }
@@ -1590,12 +1596,12 @@ public final class RemoteClient implements Cancellable {
     }
 
     private static final class AdvancedPropertiesBuilder {
-        InputOutput io;
+        @NullAllowed InputOutput io;
         String additionalInitialSubdirectory;
         boolean preservePermissions = false;
         boolean uploadDirectly = false;
-        OperationMonitor operationMonitor;
-        PhpVisibilityQuery phpVisibilityQuery;
+        @NullAllowed OperationMonitor operationMonitor;
+        @NullAllowed PhpVisibilityQuery phpVisibilityQuery;
 
         AdvancedPropertiesBuilder() {
         }
@@ -1641,9 +1647,9 @@ public final class RemoteClient implements Cancellable {
     }
 
     private static final class DownloadAtomicAction implements AtomicAction {
-        private final Runnable runnable;
+        @NullAllowed private final Runnable runnable;
 
-        public DownloadAtomicAction(Runnable runnable) {
+        public DownloadAtomicAction(@NullAllowed Runnable runnable) {
             this.runnable = runnable;
         }
 

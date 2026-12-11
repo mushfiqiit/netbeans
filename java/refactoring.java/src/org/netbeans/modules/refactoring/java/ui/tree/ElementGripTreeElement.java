@@ -20,6 +20,7 @@
 package org.netbeans.modules.refactoring.java.ui.tree;
 
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.refactoring.java.ui.UIUtilities;
 import org.netbeans.modules.refactoring.spi.ui.TreeElement;
 import org.netbeans.modules.refactoring.spi.ui.TreeElementFactory;
@@ -49,6 +50,7 @@ public class ElementGripTreeElement implements TreeElement {
         }
     }
 
+    @CheckForNull
     @Override
     public Icon getIcon() {
         return element.getIcon();

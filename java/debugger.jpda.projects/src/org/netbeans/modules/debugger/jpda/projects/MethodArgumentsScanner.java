@@ -29,6 +29,8 @@ import com.sun.source.tree.Tree;
 import com.sun.source.tree.TypeParameterTree;
 import com.sun.source.tree.VariableTree;
 import com.sun.source.util.SourcePositions;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreeScanner;
 import java.util.List;
 import javax.tools.Diagnostic;
@@ -48,7 +50,7 @@ class MethodArgumentsScanner extends ErrorAwareTreeScanner<MethodArgument[], Obj
     private boolean methodInvocation;
     private ASTOperationCreationDelegate positionDelegate;
     
-    private MethodArgument[] arguments;
+    @NullAllowed private MethodArgument[] arguments;
     
     /** Creates a new instance of MethodArgumentsScanner */
     public MethodArgumentsScanner(int offset, CompilationUnitTree tree,
@@ -137,6 +139,7 @@ class MethodArgumentsScanner extends ErrorAwareTreeScanner<MethodArgument[], Obj
         //return composeArguments(args, argTypes);
     }
     
+    @CheckForNull
     MethodArgument[] getArguments() {
         return arguments;
     }

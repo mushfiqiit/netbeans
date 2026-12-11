@@ -20,6 +20,8 @@
 package org.netbeans.api.autoupdate;
 
 import java.awt.Image;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.UpdateUnitProvider.CATEGORY;
 import org.netbeans.modules.autoupdate.services.UpdateElementImpl;
 import org.netbeans.modules.autoupdate.services.UpdateManagerImpl;
@@ -94,6 +96,7 @@ public final class UpdateElement {
      * 
      * @return notification text or null
      */
+    @CheckForNull
     public String getNotification () {
         return impl.getNotification();
     }
@@ -137,6 +140,7 @@ public final class UpdateElement {
         return provider != null ? provider.getSourceDescription() : ProviderCategory.forValue(CATEGORY.COMMUNITY).getDisplayName();
     }
     
+    @CheckForNull
     private UpdateUnitProvider getUpdateUnitProvider() {
         return UpdateManagerImpl.getInstance().getUpdateUnitProvider(getSource());
     }
@@ -145,6 +149,7 @@ public final class UpdateElement {
      * 
      * @return name or null
      */
+    @CheckForNull
     public String getAuthor () {
         return impl.getAuthor ();
     }
@@ -153,6 +158,7 @@ public final class UpdateElement {
      * 
      * @return String or null
      */
+    @CheckForNull
     public String getHomepage () {
         return impl.getHomepage ();
     }
@@ -188,6 +194,7 @@ public final class UpdateElement {
      * @return String or null
      * @since 1.33
      */
+    @CheckForNull
     public String getLicenseId () {                
         return impl.getLicenseId ();
     }
@@ -196,12 +203,13 @@ public final class UpdateElement {
      * 
      * @return String or null
      */
+    @CheckForNull
     public String getLicence () {                
         return impl.getLicence ();
     }
     
     @Override
-    public boolean equals(Object obj) {
+    public boolean equals(@NullAllowed Object obj) {
         if (obj == null)
             return false;
         if (getClass() != obj.getClass())

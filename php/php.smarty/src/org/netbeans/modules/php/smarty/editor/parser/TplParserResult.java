@@ -24,6 +24,8 @@ package org.netbeans.modules.php.smarty.editor.parser;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.csl.api.Severity;
 import org.netbeans.modules.csl.spi.ParserResult;
@@ -132,6 +134,7 @@ public class TplParserResult extends ParserResult {
             return Severity.ERROR;
         }
 
+        @CheckForNull
         @Override
         public Object[] getParameters() {
             return null;
@@ -142,9 +145,9 @@ public class TplParserResult extends ParserResult {
 
         private final String function;
         private final OffsetRange offset;
-        private final String text;
+        @NullAllowed private final String text;
 
-        public Section(String function, OffsetRange offset, String text) {
+        public Section(String function, OffsetRange offset, @NullAllowed String text) {
             this.function = function;
             this.offset = offset;
             this.text = text;
@@ -158,6 +161,7 @@ public class TplParserResult extends ParserResult {
             return offset;
         }
 
+        @CheckForNull
         public String getText() {
             return text;
         }

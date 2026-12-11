@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.git.ui.history;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.windows.TopComponent;
 import org.openide.util.NbBundle;
 import org.openide.util.HelpCtx;
@@ -56,7 +57,7 @@ public class SearchHistoryTopComponent extends TopComponent {
         shp.setSearchCriteria(showCriteria);
     }
 
-    void setSearchCommitFrom (String commitId) {
+    void setSearchCommitFrom (@NullAllowed String commitId) {
         if (commitId != null) {
             scp.tfFrom.setText(commitId);
         }
@@ -68,7 +69,7 @@ public class SearchHistoryTopComponent extends TopComponent {
         }
     }
     
-    void setBranch (String branch) {
+    void setBranch (@NullAllowed String branch) {
         if (branch != null) {
             shp.setBranch(branch);
             if (GitModuleConfig.getDefault().isSearchOnlyCurrentBranchEnabled()) {

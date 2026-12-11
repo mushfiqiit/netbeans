@@ -27,6 +27,8 @@ import java.util.prefs.Preferences;
 import javax.swing.JComponent;
 import javax.swing.text.Document;
 import org.apache.maven.artifact.versioning.ComparableVersion;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.editor.NbEditorUtilities;
 import org.netbeans.modules.maven.api.Constants;
@@ -76,7 +78,7 @@ public class UpdateDependencyHint implements POMErrorFixProvider {
     static final String KEY_NO_MAJOR_UPGRADE = "no_major_upgrade";
 
     private boolean noMajorUpgrde;
-    private UpdateDependencyHintCustomizer customizer;
+    @NullAllowed private UpdateDependencyHintCustomizer customizer;
 
     @Override
     public List<ErrorDescription> getErrorsForDocument(POMModel model, Project prj) {
@@ -216,6 +218,7 @@ public class UpdateDependencyHint implements POMErrorFixProvider {
         }
     }
 
+    @CheckForNull
     private static String getTextOrNull(POMComponent comp, POMQName name) {
         String text = comp.getChildElementText(name.getQName());
         return text != null && !text.isBlank() ? text : null;
@@ -302,6 +305,7 @@ public class UpdateDependencyHint implements POMErrorFixProvider {
         return config.getPreferences().getBoolean(KEY_NO_MAJOR_UPGRADE, false);
     }
 
+    @CheckForNull
     @Override
     public String getSavedValue(JComponent customizer, String key) {
         if (KEY_NO_MAJOR_UPGRADE.equals(key) && customizer instanceof UpdateDependencyHintCustomizer hintCustomizer) {

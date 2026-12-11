@@ -28,6 +28,7 @@ import java.util.function.Supplier;
 import org.eclipse.lsp4j.debug.StoppedEventArguments;
 
 import org.eclipse.lsp4j.debug.ThreadEventArguments;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.DebuggerManagerAdapter;
@@ -185,6 +186,7 @@ public final class NbThreads {
      * Get thread by its ID.
      * @return the thread, or <code>null</code> when no thread with that ID exists.
      */
+    @CheckForNull
     public DVThread getThread(int id) {
         synchronized (threads) {
             return threads.get(id);
@@ -206,6 +208,7 @@ public final class NbThreads {
         return id;
     }
 
+    @CheckForNull
     private JPDAThread getJPDAThread(DVThread dvThread) {
         // JPDA implementation implements Supplier.
         if (dvThread instanceof Supplier) {

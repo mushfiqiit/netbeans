@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.parsing.lucene.support;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 /**
  * A convertor used by the {@link Index} to convert user types
  * into or from lucene Documents, Queries, Terms.
@@ -32,5 +34,6 @@ public interface Convertor<P,R> {
      * @param p the object to be converted
      * @return the result of conversion
      */
+    @CheckForNull
     R convert (P p);
 }

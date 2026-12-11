@@ -37,6 +37,8 @@ import javax.swing.text.JTextComponent;
 import com.sun.source.tree.Scope;
 import com.sun.source.util.Trees;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.ElementHandle;
@@ -60,21 +62,21 @@ import org.netbeans.spi.editor.completion.LazyCompletionItem;
  */
 public abstract class LazyJavaCompletionItem<T extends Element> extends JavaCompletionItem.WhiteListJavaCompletionItem<T> implements LazyCompletionItem {
 
-    public static JavaCompletionItem createTypeItem(ElementHandle<TypeElement> handle, EnumSet<ElementKind> kinds, int substitutionOffset, ReferencesCount referencesCount, Source source, boolean insideNew, boolean addTypeVars, boolean afterExtends, WhiteListQuery.WhiteList whiteList) {
+    public static JavaCompletionItem createTypeItem(ElementHandle<TypeElement> handle, EnumSet<ElementKind> kinds, int substitutionOffset, ReferencesCount referencesCount, Source source, boolean insideNew, boolean addTypeVars, boolean afterExtends, @NullAllowed WhiteListQuery.WhiteList whiteList) {
         return new TypeItem(handle, kinds, substitutionOffset, referencesCount, source, insideNew, addTypeVars, afterExtends, whiteList);
     }
 
-    public static JavaCompletionItem createStaticMemberItem(ElementHandle<TypeElement> handle, String name, int substitutionOffset, boolean addSemicolon, ReferencesCount referencesCount, Source source, boolean smartType, WhiteListQuery.WhiteList whiteList) {
+    public static JavaCompletionItem createStaticMemberItem(ElementHandle<TypeElement> handle, String name, int substitutionOffset, boolean addSemicolon, ReferencesCount referencesCount, Source source, boolean smartType, @NullAllowed WhiteListQuery.WhiteList whiteList) {
         return new StaticMemberItem(handle, name, substitutionOffset, addSemicolon, referencesCount, source, smartType, whiteList);
     }
 
-    private LazyJavaCompletionItem(int substitutionOffset, ElementHandle<? extends Element> handle, Source source, WhiteListQuery.WhiteList whiteList) {
+    private LazyJavaCompletionItem(int substitutionOffset, ElementHandle<? extends Element> handle, Source source, @NullAllowed WhiteListQuery.WhiteList whiteList) {
         super(substitutionOffset, handle, whiteList);
         this.source = source;
     }
 
     private Source source;
-    private JavaCompletionItem delegate = null;
+    @NullAllowed private JavaCompletionItem delegate = null;
 
     @Override
     public boolean accept() {
@@ -103,8 +105,10 @@ public abstract class LazyJavaCompletionItem<T extends Element> extends JavaComp
         return delegate != null;
     }
 
+    @CheckForNull
     protected abstract JavaCompletionItem getDelegate(CompilationInfo info, Scope scope, T t);
     
+    @CheckForNull
     protected JavaCompletionItem getDelegate() {
         return delegate;
     }
@@ -138,6 +142,7 @@ public abstract class LazyJavaCompletionItem<T extends Element> extends JavaComp
         }
     }
 
+    @CheckForNull
     @Override
     public CompletionTask createDocumentationTask() {
         if (delegate != null) {
@@ -146,6 +151,7 @@ public abstract class LazyJavaCompletionItem<T extends Element> extends JavaComp
         return null;
     }
 
+    @CheckForNull
     @Override
     public CompletionTask createToolTipTask() {
         if (delegate != null) {
@@ -166,7 +172,7 @@ public abstract class LazyJavaCompletionItem<T extends Element> extends JavaComp
         private CharSequence sortText;
         private ReferencesCount referencesCount;
 
-        private TypeItem(ElementHandle<TypeElement> handle, EnumSet<ElementKind> kinds, int substitutionOffset, ReferencesCount referencesCount, Source source, boolean insideNew, boolean addTypeVars, boolean afterExtends, WhiteListQuery.WhiteList whiteList) {
+        private TypeItem(ElementHandle<TypeElement> handle, EnumSet<ElementKind> kinds, int substitutionOffset, ReferencesCount referencesCount, Source source, boolean insideNew, boolean addTypeVars, boolean afterExtends, @NullAllowed WhiteListQuery.WhiteList whiteList) {
             super(substitutionOffset, handle, source, whiteList);
             this.kinds = kinds;
             this.insideNew = insideNew;
@@ -180,6 +186,7 @@ public abstract class LazyJavaCompletionItem<T extends Element> extends JavaComp
             this.referencesCount = referencesCount;
         }
 
+        @CheckForNull
         @Override
         protected JavaCompletionItem getDelegate(CompilationInfo info, Scope scope, TypeElement te) {
             Elements elements = info.getElements();
@@ -243,7 +250,7 @@ public abstract class LazyJavaCompletionItem<T extends Element> extends JavaComp
         private CharSequence sortText;
         private final boolean smartType;
 
-        private StaticMemberItem(ElementHandle<TypeElement> handle, String name, int substitutionOffset, boolean addSemicolon, ReferencesCount referencesCount, Source source, boolean smartType, WhiteListQuery.WhiteList whiteList) {
+        private StaticMemberItem(ElementHandle<TypeElement> handle, String name, int substitutionOffset, boolean addSemicolon, ReferencesCount referencesCount, Source source, boolean smartType, @NullAllowed WhiteListQuery.WhiteList whiteList) {
             super(substitutionOffset, handle, source, whiteList);
             this.name = name;
             this.sortText = new LazySortText(this.name, handle.getQualifiedName(), handle, referencesCount);
@@ -251,6 +258,7 @@ public abstract class LazyJavaCompletionItem<T extends Element> extends JavaComp
             this.smartType = smartType;
         }
 
+        @CheckForNull
         @Override
         protected JavaCompletionItem getDelegate(CompilationInfo info, Scope scope, TypeElement te) {
             Elements elements = info.getElements();

@@ -31,6 +31,8 @@ import java.util.logging.Logger;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.api.lexer.TokenHierarchy;
@@ -89,6 +91,7 @@ public final class CamelCaseInterceptorsManager {
             return false;
         }
 
+        @CheckForNull
         public Object[] change() {
             Object [] data = null;
 
@@ -158,9 +161,9 @@ public final class CamelCaseInterceptorsManager {
 
     private static final Logger LOG = Logger.getLogger(CamelCaseInterceptorsManager.class.getName());
     
-    private static CamelCaseInterceptorsManager instance;
+    @NullAllowed private static CamelCaseInterceptorsManager instance;
 
-    private Transaction transaction = null;
+    @NullAllowed private Transaction transaction = null;
     private final Map<MimePath, Reference<Collection<CamelCaseInterceptor>>> cache = new WeakHashMap<>();
     
     private CamelCaseInterceptorsManager() {

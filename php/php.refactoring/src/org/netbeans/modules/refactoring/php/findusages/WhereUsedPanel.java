@@ -34,6 +34,8 @@ import javax.swing.ListCellRenderer;
 import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeListener;
 import javax.swing.plaf.UIResource;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.Modifier;
 import org.netbeans.modules.php.editor.api.PhpElementKind;
 import org.netbeans.modules.php.editor.api.PhpModifiers;
@@ -71,9 +73,10 @@ public class WhereUsedPanel extends JPanel implements CustomRefactoringPanel {
         elementComboBox.setRenderer(new ModelElementRenderer());
     }
     private boolean initialized = false;
-    private String methodDeclaringSuperClass = null;
-    private String methodDeclaringClass = null;
+    @NullAllowed private String methodDeclaringSuperClass = null;
+    @NullAllowed private String methodDeclaringClass = null;
 
+    @CheckForNull
     String getMethodDeclaringClass() {
         return isMethodFromBaseClass() ? methodDeclaringSuperClass : methodDeclaringClass;
     }
@@ -166,6 +169,7 @@ public class WhereUsedPanel extends JPanel implements CustomRefactoringPanel {
         }
     }
 
+    @CheckForNull
     private String bundleKeyForLabel() {
         String bundleKey = null;
         switch (usage.getKind()) {

@@ -20,6 +20,7 @@ package org.netbeans.modules.css.editor;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.Error;
 import org.netbeans.modules.csl.spi.ErrorFilter;
 import org.netbeans.modules.csl.spi.ParserResult;
@@ -51,6 +52,7 @@ public class CssErrorFilterFactory implements ErrorFilter.Factory {
         }
     };
     
+    @CheckForNull
     @Override
     public ErrorFilter createErrorFilter(String featureName) {
         return ErrorFilter.FEATURE_TASKLIST.equals(featureName) ? INSTANCE : null;

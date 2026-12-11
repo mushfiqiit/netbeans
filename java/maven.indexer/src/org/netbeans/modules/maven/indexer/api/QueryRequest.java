@@ -25,6 +25,7 @@ import java.util.List;
 import java.util.Observable;
 import java.util.Observer;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Observable query request to be passed to
@@ -119,7 +120,7 @@ public final class QueryRequest extends Observable {
      * @param newResults
      * @param queryFinished
      */
-    public void addResults(List<NBVersionInfo> newResults, boolean queryFinished) {
+    public void addResults(@NullAllowed List<NBVersionInfo> newResults, boolean queryFinished) {
         synchronized (results) {
             if (null!=newResults) results.addAll(newResults);
             if (queryFinished) {

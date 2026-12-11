@@ -28,6 +28,7 @@ import java.util.WeakHashMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.java.queries.SourceForBinaryQuery.Result;
 import org.netbeans.api.project.Project;
@@ -111,6 +112,7 @@ public class SourceForBinaryQueryImpl implements SourceForBinaryQueryImplementat
         return null;
     }
 
+    @CheckForNull
     private URL checkForBinaryRoot(String ext, String prefix) {
         if (ext.endsWith(prefix + ".jar!/")) { // NOI18N
             try {

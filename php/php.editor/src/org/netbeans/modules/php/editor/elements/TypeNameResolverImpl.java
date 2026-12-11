@@ -23,6 +23,8 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import java.util.StringTokenizer;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.editor.api.AliasedName;
 import org.netbeans.modules.php.editor.api.QualifiedName;
 import org.netbeans.modules.php.editor.api.elements.TypeNameResolver;
@@ -64,7 +66,7 @@ public abstract class TypeNameResolverImpl implements TypeNameResolver {
         };
     }
 
-    public static TypeNameResolver forFullyQualifiedName(final Scope scope, final int offset) {
+    public static TypeNameResolver forFullyQualifiedName(@NullAllowed final Scope scope, final int offset) {
         return new FullyQualifiedTypeNameResolver(scope, offset);
     }
 
@@ -91,10 +93,10 @@ public abstract class TypeNameResolverImpl implements TypeNameResolver {
 
 
     private abstract static class BaseTypeNameResolver extends TypeNameResolverImpl {
-        private final Scope scope;
+        @NullAllowed private final Scope scope;
         private final int offset;
 
-        public BaseTypeNameResolver(final Scope scope, final int offset) {
+        public BaseTypeNameResolver(@NullAllowed final Scope scope, final int offset) {
             this.scope = scope;
             this.offset = offset;
         }
@@ -133,6 +135,7 @@ public abstract class TypeNameResolverImpl implements TypeNameResolver {
             return result;
         }
 
+        @CheckForNull
         private NamespaceScope retrieveNamespaceScope() {
             NamespaceScope result = null;
             Scope inScope = scope;
@@ -152,7 +155,7 @@ public abstract class TypeNameResolverImpl implements TypeNameResolver {
 
     private static class FullyQualifiedTypeNameResolver extends BaseTypeNameResolver {
 
-        public FullyQualifiedTypeNameResolver(final Scope scope, final int offset) {
+        public FullyQualifiedTypeNameResolver(@NullAllowed final Scope scope, final int offset) {
             super(scope, offset);
         }
 
@@ -232,7 +235,7 @@ public abstract class TypeNameResolverImpl implements TypeNameResolver {
 
     private interface QualifiedTypeNameResolver {
 
-        QualifiedName resolveForUseScope(final QualifiedName fullyQualifiedName, final UseScope matchedUseScope);
+        QualifiedName resolveForUseScope(final QualifiedName fullyQualifiedName, @NullAllowed final UseScope matchedUseScope);
 
     }
 
@@ -261,7 +264,7 @@ public abstract class TypeNameResolverImpl implements TypeNameResolver {
         }
 
         @Override
-        public QualifiedName resolveForUseScope(final QualifiedName fullyQualifiedName, final UseScope matchedUseScope) {
+        public QualifiedName resolveForUseScope(final QualifiedName fullyQualifiedName, @NullAllowed final UseScope matchedUseScope) {
             int skipLength = FullyQualifiedNameProcessor.countSkipLength(matchedUseScope);
             return QualifiedName.create(fullyQualifiedName.toString().substring(skipLength));
         }
@@ -276,6 +279,7 @@ public abstract class TypeNameResolverImpl implements TypeNameResolver {
             return result;
         }
 
+        @CheckForNull
         private UseScope getMatchedUseScopeForNonFullyQualifiedName(final QualifiedName nonFullyQualifiedName, final NamespaceScope namespaceScope) {
             UseScope result = null;
             String firstSegmentName = nonFullyQualifiedName.getSegments().getFirst();
@@ -315,7 +319,7 @@ public abstract class TypeNameResolverImpl implements TypeNameResolver {
         }
 
         @Override
-        public QualifiedName resolveForUseScope(final QualifiedName fullyQualifiedName, final UseScope matchedUseScope) {
+        public QualifiedName resolveForUseScope(final QualifiedName fullyQualifiedName, @NullAllowed final UseScope matchedUseScope) {
             QualifiedName result = fullyQualifiedName;
             if (matchedUseScope != null) {
                 int skipLength = FullyQualifiedNameProcessor.countSkipLength(matchedUseScope);
@@ -348,7 +352,7 @@ public abstract class TypeNameResolverImpl implements TypeNameResolver {
         private final int offset;
         private final QualifiedTypeNameResolver qualifiedTypeNameResolver;
 
-        public static int countSkipLength(final UseScope matchedUseElement) {
+        public static int countSkipLength(@NullAllowed final UseScope matchedUseElement) {
             int result = NamespaceDeclarationInfo.NAMESPACE_SEPARATOR.length();
             if (matchedUseElement != null) {
                 List<String> segments = createSegments(matchedUseElement);
@@ -409,6 +413,7 @@ public abstract class TypeNameResolverImpl implements TypeNameResolver {
             return qualifiedTypeNameResolver.resolveForUseScope(fullyQualifiedName, matchedUseScope);
         }
 
+        @CheckForNull
         private UseScope getMatchedUseScopeForFullyQualifiedName(final QualifiedName fullyQualifiedName, final Collection<? extends UseScope> declaredUses) {
             UseScope result = null;
             String firstSegmentName = fullyQualifiedName.getSegments().getFirst();

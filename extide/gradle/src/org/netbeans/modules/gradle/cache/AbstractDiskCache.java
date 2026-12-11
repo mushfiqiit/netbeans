@@ -31,6 +31,8 @@ import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 import static java.util.logging.Level.*;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.options.GradleExperimentalSettings;
 
 /**
@@ -41,7 +43,7 @@ public abstract class AbstractDiskCache<K, T extends Serializable> {
 
     private static final Logger LOG = Logger.getLogger(AbstractDiskCache.class.getName());
     protected K key;
-    private WeakReference<CacheEntry<T>> entryRef;
+    @NullAllowed private WeakReference<CacheEntry<T>> entryRef;
 
     protected AbstractDiskCache() {}
     
@@ -79,6 +81,7 @@ public abstract class AbstractDiskCache<K, T extends Serializable> {
         }
     }
 
+    @CheckForNull
     protected final synchronized CacheEntry<T> loadEntry() {
         CacheEntry<T> ret = entryRef != null ? entryRef.get() : null;
         if (ret == null && !GradleExperimentalSettings.getDefault().isCacheDisabled()) {
@@ -88,6 +91,7 @@ public abstract class AbstractDiskCache<K, T extends Serializable> {
         return ret;
     }
 
+    @CheckForNull
     @SuppressWarnings("unchecked")
     protected CacheEntry<T> doLoadEntry() {
         CacheEntry<T> ret = null;
@@ -129,8 +133,8 @@ public abstract class AbstractDiskCache<K, T extends Serializable> {
         int version;
 
         long timestamp;
-        Set<File> sourceFiles;
-        T data;
+        @NullAllowed Set<File> sourceFiles;
+        @NullAllowed T data;
 
         protected CacheEntry() {
         }
@@ -159,6 +163,7 @@ public abstract class AbstractDiskCache<K, T extends Serializable> {
             return ret;
         }
 
+        @CheckForNull
         public T getData() {
             return data;
         }

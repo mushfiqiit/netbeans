@@ -21,6 +21,7 @@ package org.netbeans.modules.jumpto.file;
 
 import java.util.prefs.BackingStoreException;
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Exceptions;
 import org.openide.util.NbPreferences;
 
@@ -37,7 +38,7 @@ public class FileSearchOptions  {
     private static final String WIDTH = "width"; // NOI18N
     private static final String HEIGHT = "height"; // NOI18N
 
-    private static Preferences node;
+    @NullAllowed private static Preferences node;
 
     public static boolean getCaseSensitive() {
         return getNode().getBoolean(CASE_SENSITIVE, false);

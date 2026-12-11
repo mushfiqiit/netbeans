@@ -35,6 +35,8 @@ import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.tools.Diagnostic;
 import javax.tools.JavaFileObject;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.GeneratorUtilities;
 import org.netbeans.api.java.source.SourceUtils;
@@ -80,6 +82,7 @@ import org.openide.util.NbBundle;
     "FIX_ReplaceWithNewArray=Replace with new {0}[]"
 })
 public class SuspiciousToArray {
+    @CheckForNull
     @TriggerPattern(value = "$c.toArray($arr)", constraints = @ConstraintVariableType(variable = "$c", type = "java.util.Collection"))
     public static ErrorDescription run(HintContext ctx) {
         TreePath expr = ctx.getPath();
@@ -183,10 +186,10 @@ public class SuspiciousToArray {
     
     private static class ChangeArrayTypeFix extends JavaFix {
         private final TypeMirrorHandle ctype;
-        private final TreePathHandle colReference;
+        @NullAllowed private final TreePathHandle colReference;
         private final String typeName;
 
-        public ChangeArrayTypeFix(TreePathHandle handle, TreePathHandle colReference, TypeMirrorHandle ctype, String typeName) {
+        public ChangeArrayTypeFix(TreePathHandle handle, @NullAllowed TreePathHandle colReference, TypeMirrorHandle ctype, String typeName) {
             super(handle);
             this.ctype = ctype;
             this.typeName = typeName;

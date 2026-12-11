@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.java.j2seplatform.platformdefinition;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.java.platform.JavaPlatformManager;
 import org.netbeans.spi.java.queries.SourceLevelQueryImplementation;
@@ -33,6 +34,7 @@ public class J2SEPlatformSourceLevelQueryImpl implements SourceLevelQueryImpleme
     public J2SEPlatformSourceLevelQueryImpl() {
     }
 
+    @CheckForNull
     public String getSourceLevel(org.openide.filesystems.FileObject javaFile) {
         try {
         } catch (Exception e) {}

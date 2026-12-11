@@ -28,6 +28,8 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.java.queries.UnitTestForSourceQuery;
@@ -58,9 +60,9 @@ public final class JavaUtils {
     /** <!-- PENDING --> */
     private boolean sourceGroupsOnly = true;
     /** <!-- PENDING --> */
-    private SourceGroup[] javaSourceGroups;
+    @NullAllowed private SourceGroup[] javaSourceGroups;
     /** <!-- PENDING --> */
-    private Map<SourceGroup,Object[]> sourcesToTestsMap;
+    @NullAllowed private Map<SourceGroup,Object[]> sourcesToTestsMap;
     /** <!-- PENDING --> */
     private Map<FileObject,Object> foldersToSourceGroupsMap;
     /**
@@ -138,6 +140,7 @@ public final class JavaUtils {
      * @return  the found {@literal SourceGroup}, or {@literal null} if the given
      *          file does not belong to any Java source group
      */
+    @CheckForNull
     private static SourceGroup findSourceGroup(FileObject file) {
         final Project project = FileOwnerQuery.getOwner(file);
         if (project == null) {
@@ -227,6 +230,7 @@ public final class JavaUtils {
     }
     
     /** <!-- PENDING --> */
+    @CheckForNull
     static FileObject findTestsRoot(Project project) {
         final SourceGroup[] sourceGroups
                 = new JavaUtils(project).getJavaSourceGroups();
@@ -581,6 +585,7 @@ public final class JavaUtils {
      *          or the preferred one (of the passed targets) if the two
      *          are equal
      */
+    @CheckForNull
     private static Object chooseTarget(Object target1, Object target2) {
         final boolean isGroup1 = target1 instanceof SourceGroup;
         final boolean isGroup2 = target2 instanceof SourceGroup;
@@ -825,6 +830,7 @@ public final class JavaUtils {
      *          or <code>null</code> if no matching <code>SourceGroup</code>
      *          was found
      */
+    @CheckForNull
     private static SourceGroup findSourceGroup(SourceGroup[] sourceGroups,
                                                FileObject rootFolder) {
         for (int i = 0; i < sourceGroups.length; i++) {

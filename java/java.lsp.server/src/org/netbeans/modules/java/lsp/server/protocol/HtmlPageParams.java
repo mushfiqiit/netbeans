@@ -21,18 +21,21 @@ package org.netbeans.modules.java.lsp.server.protocol;
 import java.util.Map;
 import java.util.Objects;
 import org.eclipse.xtext.xbase.lib.Pure;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 public class HtmlPageParams  {
-    private String id;
+    @NullAllowed private String id;
     private String text;
     private boolean pause;
-    private Map<String, String> resources;
+    @NullAllowed private Map<String, String> resources;
 
-    public HtmlPageParams(String id, String text) {
+    public HtmlPageParams(@NullAllowed String id, String text) {
         this.id = id;
         this.text = text;
     }
 
+    @CheckForNull
     @Pure
     public String getId() {
         return id;
@@ -62,6 +65,7 @@ public class HtmlPageParams  {
         return this;
     }
 
+    @CheckForNull
     @Pure
     public Map<String, String> getResources() {
         return resources;

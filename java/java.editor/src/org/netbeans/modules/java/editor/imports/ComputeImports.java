@@ -65,6 +65,7 @@ import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.ElementFilter;
 import javax.lang.model.util.Types;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
@@ -138,6 +139,7 @@ public final class ComputeImports {
             visitor.cancel();
     }
     
+    @CheckForNull
     public Set<String> getMethodFQNs(String simpleName) {
         return possibleMethodFQNs.get(simpleName);
     }
@@ -146,10 +148,12 @@ public final class ComputeImports {
         return cancelled;
     }
     
+    @CheckForNull
     public List<Element> getCandidates(String simpleName) {
         return candidates.get(simpleName);
     }
     
+    @CheckForNull
     public List<Element> getRawCandidates(String simpleName) {
         return notFilteredCandidates.get(simpleName);
     }
@@ -217,9 +221,9 @@ public final class ComputeImports {
         return computeCandidatesEx(forcedUnresolved).getSimpleCandidates();
     }
     
-    private TreeVisitorImpl visitor;
+    @NullAllowed private TreeVisitorImpl visitor;
     
-    private synchronized void setVisitor(TreeVisitorImpl visitor) {
+    private synchronized void setVisitor(@NullAllowed TreeVisitorImpl visitor) {
         this.visitor = visitor;
     }
     
@@ -742,7 +746,7 @@ public final class ComputeImports {
             }
         }
         
-        private Scope topLevelScope;
+        @NullAllowed private Scope topLevelScope;
         
         private Scope getScope() {
             if (topLevelScope == null) {

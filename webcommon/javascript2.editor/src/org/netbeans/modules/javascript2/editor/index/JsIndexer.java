@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.javascript2.editor.index;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.javascript2.model.api.IndexedElement;
 import java.io.IOException;
 import java.net.URL;
@@ -350,6 +351,7 @@ public class JsIndexer extends EmbeddingIndexer {
 
         private static final ThreadLocal<Collection<Runnable>> postScanTasks = new ThreadLocal<>();
 
+        @CheckForNull
         @Override
         public EmbeddingIndexer createIndexer(final Indexable indexable, final Snapshot snapshot) {
             if (isIndexable(indexable, snapshot)) {

@@ -20,6 +20,8 @@ package org.netbeans.modules.editor.bookmarks;
 
 import java.lang.ref.Reference;
 import java.util.Comparator;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 import org.openide.text.Annotation;
 import org.openide.util.NbBundle;
@@ -62,7 +64,7 @@ public final class BookmarkInfo {
 
     private FileBookmarks fileBookmarks;
     
-    private Reference<Annotation> annotationRef;
+    @NullAllowed private Reference<Annotation> annotationRef;
     
     private BookmarkInfo(int id, String name, int lineIndex, String key) {
         this.id = id;
@@ -159,6 +161,7 @@ public final class BookmarkInfo {
         this.annotationRef = annotationRef;
     }
 
+    @CheckForNull
     public Annotation getAnnotation() {
         return (annotationRef != null) ? annotationRef.get() : null;
     }

@@ -21,6 +21,8 @@ package org.netbeans.modules.editor.lib.drawing;
 
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.BaseDocument;
 import org.netbeans.editor.InvalidMarkException;
 import org.netbeans.editor.Utilities;
@@ -47,15 +49,15 @@ public final class MarkChain {
     /** If this chain uses draw marks, then this is the name for the draw layer
     * that will be used for the marks
     */
-    protected String layerName;
+    @NullAllowed protected String layerName;
 
     /** The mark created by addMark() method is stored in this variable. In case
      * the mark was not created, because there already was some on this position,
      * the already existing mark is returned. */
-    private ChainDrawMark recentlyAddedMark;
+    @NullAllowed private ChainDrawMark recentlyAddedMark;
     
     /** Construct chain using draw marks */
-    public MarkChain(BaseDocument doc, String layerName) {
+    public MarkChain(BaseDocument doc, @NullAllowed String layerName) {
         this.doc = doc;
         this.layerName = layerName;
     }
@@ -191,6 +193,7 @@ public final class MarkChain {
     /** The mark created by addMark() method is returned by this method. In case
      * the mark was not created, because there already was some on requested position,
      * the already existing mark is returned. */
+    @CheckForNull
     public ChainDrawMark getAddedMark() {
         return recentlyAddedMark;
     }

@@ -228,6 +228,7 @@ public final class ArtifactMultiViewFactory implements ArtifactViewerFactory {
     
     private static final String MAVEN_TC_PROPERTY = "mvn_tc_id";
 
+    @CheckForNull
     private static TopComponent findExistingTc(Artifact artifact) {
         String id = getTcId(artifact);
         Set<TopComponent> tcs = WindowManager.getDefault().getRegistry().getOpened();

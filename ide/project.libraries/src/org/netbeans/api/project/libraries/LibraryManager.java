@@ -63,9 +63,9 @@ public final class LibraryManager {
      */
     public static final String PROP_LIBRARIES = "libraries"; //NOI18N
 
-    private static LibraryManager instance;
+    @NullAllowed private static LibraryManager instance;
 
-    private Lookup.Result<LibraryProvider> result;
+    @NullAllowed private Lookup.Result<LibraryProvider> result;
     private final Collection<LibraryProvider> currentStorages = new ArrayList<LibraryProvider>();
     private final PropertyChangeListener plistener = new PropertyChangeListener() {
         public void propertyChange(PropertyChangeEvent evt) {
@@ -88,12 +88,12 @@ public final class LibraryManager {
     private static Lookup.Result<ArealLibraryProvider> areaProvidersLookupResult = null;
     private static Collection<? extends ArealLibraryProvider> currentAreaProviders = new ArrayList<ArealLibraryProvider>();
 
-    private Collection<Library> cache;
+    @NullAllowed private Collection<Library> cache;
     /** null for default manager */
     private final ArealLibraryProvider alp;
     /** null for default manager */
     private final LibraryStorageArea area;
-    private LookupListener lookupListener;
+    @NullAllowed private LookupListener lookupListener;
     /**Event lamport's clock**/
     private long eventId;
 

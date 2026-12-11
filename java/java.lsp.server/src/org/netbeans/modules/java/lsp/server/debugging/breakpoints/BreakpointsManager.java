@@ -30,6 +30,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Breakpoint;
 
 import org.netbeans.api.debugger.DebuggerManager;
@@ -184,7 +186,7 @@ public final class BreakpointsManager {
         }
     }
 
-    public void notifyBreakpointHit(int threadId, Breakpoint currentBreakpoint) {
+    public void notifyBreakpointHit(int threadId, @NullAllowed Breakpoint currentBreakpoint) {
         if (currentBreakpoint != null) {
             hitBreakpoints.put(threadId, currentBreakpoint);
         } else {
@@ -192,6 +194,7 @@ public final class BreakpointsManager {
         }
     }
 
+    @CheckForNull
     public Variable getExceptionOn(int threadId) {
         return exceptionsByThreads.get(threadId);
     }

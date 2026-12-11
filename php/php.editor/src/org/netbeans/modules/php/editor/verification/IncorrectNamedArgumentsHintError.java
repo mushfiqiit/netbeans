@@ -24,6 +24,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.Hint;
 import org.netbeans.modules.csl.api.HintFix;
 import org.netbeans.modules.csl.api.OffsetRange;
@@ -144,7 +145,7 @@ public class IncorrectNamedArgumentsHintError extends HintErrorRule {
             super.visit(node);
         }
 
-        private void processArguments(List<Expression> arguments) {
+        private void processArguments(@NullAllowed List<Expression> arguments) {
             if (arguments == null) {
                 // attribute parameters can be null (e.g. #[A])
                 return;

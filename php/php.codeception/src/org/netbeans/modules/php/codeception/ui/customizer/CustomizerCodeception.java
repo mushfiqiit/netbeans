@@ -33,6 +33,7 @@ import javax.swing.JTextField;
 import javax.swing.LayoutStyle;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.api.validation.ValidationResult;
 import org.netbeans.modules.php.codeception.preferences.CodeceptionPreferences;
@@ -93,7 +94,7 @@ public final class CustomizerCodeception extends JPanel implements HelpCtx.Provi
         CodeceptionPreferences.setAskForAdditionalParameters(phpModule, askForAdditionalParametersCheckBox.isSelected());
     }
 
-    private void initFile(boolean enabled, String file, JCheckBox checkBox, JTextField textField) {
+    private void initFile(boolean enabled, @NullAllowed String file, JCheckBox checkBox, JTextField textField) {
         checkBox.setSelected(enabled);
         textField.setText(file);
     }

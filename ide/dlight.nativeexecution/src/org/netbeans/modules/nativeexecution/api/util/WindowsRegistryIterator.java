@@ -20,6 +20,7 @@ package org.netbeans.modules.nativeexecution.api.util;
 
 import java.util.Iterator;
 import java.util.NoSuchElementException;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * A helper utility class for reading from Windows registry.
@@ -149,6 +150,7 @@ public final class WindowsRegistryIterator implements Iterator<String[]> {
      * @return - <code>null</code> if query with the current parameters fails,
      * reg.exe output otherwise.
      */
+    @CheckForNull
     @Override
     public String[] next() {
         if (!hasNext()) {

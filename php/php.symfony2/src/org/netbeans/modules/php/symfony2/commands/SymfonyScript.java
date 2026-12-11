@@ -35,6 +35,7 @@ import java.util.concurrent.Future;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.extexecution.ExecutionDescriptor;
 import org.netbeans.modules.php.api.executable.PhpExecutable;
 import org.netbeans.modules.php.api.executable.PhpExecutableValidator;
@@ -110,8 +111,9 @@ public final class SymfonyScript {
         return null;
     }
 
+    @CheckForNull
     @Messages("SymfonyScript.script.label=Symfony console")
-    public static String validate(String command) {
+    public static String validate(@NullAllowed String command) {
         return PhpExecutableValidator.validateCommand(command, Bundle.SymfonyScript_script_label());
     }
 
@@ -123,13 +125,14 @@ public final class SymfonyScript {
         runCommand(phpModule, CACHE_WARMUP_COMMAND, null);
     }
 
-    public void runCommand(PhpModule phpModule, List<String> parameters, Runnable postExecution) {
+    public void runCommand(PhpModule phpModule, List<String> parameters, @NullAllowed Runnable postExecution) {
         createExecutable(phpModule)
                 .displayName(getDisplayName(phpModule))
                 .additionalParameters(getAllParameters(parameters))
                 .run(getDescriptor(postExecution));
     }
 
+    @CheckForNull
     public List<SymfonyCommandVO> getCommands(PhpModule phpModule) {
         File tmpFile;
         try {
@@ -202,7 +205,7 @@ public final class SymfonyScript {
         return allParams;
     }
 
-    private ExecutionDescriptor getDescriptor(Runnable postExecution) {
+    private ExecutionDescriptor getDescriptor(@NullAllowed Runnable postExecution) {
         ExecutionDescriptor executionDescriptor = PhpExecutable.DEFAULT_EXECUTION_DESCRIPTOR
                 .optionsPath(SymfonyOptionsPanelController.getOptionsPath())
                 .inputVisible(true);

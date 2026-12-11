@@ -21,6 +21,7 @@ package org.netbeans.modules.web.clientproject.env;
 import java.io.File;
 import java.io.IOException;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.Sources;
 import org.netbeans.spi.project.AuxiliaryConfiguration;
@@ -37,6 +38,7 @@ public abstract class Env {
 
     public abstract JComponent createLicenseHeaderCustomizerPanel(ProjectCustomizer.Category category, Licenses licenseSupport);
 
+    @CheckForNull
     public abstract String relativizeFile(File base, File relative);
     
     public abstract References newReferenceHelper(CommonProjectHelper helper, AuxiliaryConfiguration configuration, Values eval);

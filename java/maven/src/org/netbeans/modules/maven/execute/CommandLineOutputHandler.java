@@ -107,15 +107,15 @@ public class CommandLineOutputHandler extends AbstractOutputHandler {
 
     private final InputOutput inputOutput;
     private final OutputWriter stdOut;
-    private String currentProject;
-    private String currentTag;
-    Task outTask;
+    @NullAllowed private String currentProject;
+    @NullAllowed private String currentTag;
+    @NullAllowed Task outTask;
     private Input inp;
     private final ProgressHandle handle;
     /** {@link MavenProject#getName} of first project in reactor to fail, if any */
-    String firstFailure;
+    @NullAllowed String firstFailure;
     private final JSONParser parser;
-    private ContextImpl contextImpl;
+    @NullAllowed private ContextImpl contextImpl;
     //the depth is as follows
     //Session -> Project -> [Fork -> ForkedProject] -> Mojo                
     private final ExecutionEventObject.Tree executionTree = new ExecutionEventObject.Tree(null, null);
@@ -125,7 +125,7 @@ public class CommandLineOutputHandler extends AbstractOutputHandler {
     private boolean addMojoFold = false;
     private boolean addProjectFold = false;
     private boolean foldsBroken;
-    private URL[] mavencoreurls;
+    @NullAllowed private URL[] mavencoreurls;
 
     public CommandLineOutputHandler(InputOutput io, Project proj, ProgressHandle hand, RunConfig config, boolean createVisitorContext) {
         super(proj, hand, config, createVisitorContext ? new OutputVisitor(new ContextImpl()) : new OutputVisitor());
@@ -196,7 +196,7 @@ public class CommandLineOutputHandler extends AbstractOutputHandler {
         }
     }
 
-    private void mergeClasspath(ExecMojo exec, URL[] coreurls) {
+    private void mergeClasspath(ExecMojo exec, @NullAllowed URL[] coreurls) {
         if (coreurls != null) {
             URL[] urls = exec.getClasspathURLs();
             if (urls == null) {
@@ -221,6 +221,7 @@ public class CommandLineOutputHandler extends AbstractOutputHandler {
             str = new BufferedReader(new InputStreamReader(instream, getPreferredCharset()));
         }
 
+        @CheckForNull
         private String readLine() throws IOException {
             char[] char1 = new char[1];
             boolean isReady = true;
@@ -391,6 +392,7 @@ public class CommandLineOutputHandler extends AbstractOutputHandler {
             }
         }
 
+        @CheckForNull
         private ExecutionEventObject parseExecEvent(String line) {
             String jsonContent = line.substring(INFO_NETBEANS_EXEC_EVENT.length());
             try {
@@ -437,7 +439,7 @@ public class CommandLineOutputHandler extends AbstractOutputHandler {
             }
         }
        
-        private void processExecEvent(ExecutionEventObject obj) {
+        private void processExecEvent(@NullAllowed ExecutionEventObject obj) {
             if (obj == null) {
                 return;
             }
@@ -641,6 +643,7 @@ public class CommandLineOutputHandler extends AbstractOutputHandler {
     }
 
 
+    @CheckForNull
     ResumeFromFinder createResumeFromFinder() {
         if (contextImpl == null) {
             if (firstFailure != null) {
@@ -777,7 +780,7 @@ public class CommandLineOutputHandler extends AbstractOutputHandler {
     
    public static class ContextImpl implements OutputVisitor.Context {
 
-        private Project currentProject;
+        @NullAllowed private Project currentProject;
         private ExecutionEventObject.Tree executionTree;
 
         ContextImpl() {

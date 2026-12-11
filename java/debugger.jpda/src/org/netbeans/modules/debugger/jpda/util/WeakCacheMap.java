@@ -27,6 +27,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.debugger.jpda.util.WeakCacheMap.KeyedValue;
 
 /**
@@ -72,6 +73,7 @@ public final class WeakCacheMap<K, V extends KeyedValue<K>> extends AbstractMap<
         return false;
     }
 
+    @CheckForNull
     @Override
     public V get(Object key) {
         Integer hash = key.hashCode();
@@ -99,6 +101,7 @@ public final class WeakCacheMap<K, V extends KeyedValue<K>> extends AbstractMap<
         }
     }
 
+    @CheckForNull
     @Override
     public V put(K key, V value) {
         Integer hash = key.hashCode();
@@ -132,6 +135,7 @@ public final class WeakCacheMap<K, V extends KeyedValue<K>> extends AbstractMap<
         return existingv;
     }
 
+    @CheckForNull
     @Override
     public V remove(Object key) {
         Integer hash = key.hashCode();

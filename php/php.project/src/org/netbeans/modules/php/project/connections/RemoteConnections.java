@@ -33,6 +33,7 @@ import java.util.prefs.BackingStoreException;
 import java.util.prefs.Preferences;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.validation.ValidationResult;
 import org.netbeans.modules.php.project.connections.ConfigManager.Configuration;
 import org.netbeans.modules.php.project.connections.api.RemotePreferences;
@@ -98,7 +99,7 @@ public final class RemoteConnections {
      * @param configName configuration name to be preselected, can be <code>null</code>.
      * @return <code>true</code> if there are changes in remote configurations.
      */
-    public boolean openManager(RemoteConfiguration remoteConfiguration) {
+    public boolean openManager(@NullAllowed RemoteConfiguration remoteConfiguration) {
         RemoteConnectionsPanel panel = createPanel();
         // original remote configurations
         final List<RemoteConfiguration> remoteConfigurations = getRemoteConfigurations();
@@ -225,6 +226,7 @@ public final class RemoteConnections {
     }
 
     /** Can be null. */
+    @CheckForNull
     public RemoteConfiguration createRemoteConfiguration(String type, ConfigManager.Configuration configuration) {
         assert type != null;
         for (RemoteConnectionProvider provider : getConnectionProviders()) {

@@ -26,6 +26,7 @@ import java.util.List;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.View;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.editor.util.ListenerList;
 
 /**
@@ -75,7 +76,7 @@ public abstract class EditorViewFactory {
     
     private JTextComponent component;
 
-    private ViewBuilder viewBuilder;
+    @NullAllowed private ViewBuilder viewBuilder;
 
     private final ListenerList<EditorViewFactoryListener> listenerList = new ListenerList<EditorViewFactoryListener>();
 
@@ -267,7 +268,7 @@ public abstract class EditorViewFactory {
         }
     }
     
-    void setViewBuilder(ViewBuilder viewBuilder) {
+    void setViewBuilder(@NullAllowed ViewBuilder viewBuilder) {
         this.viewBuilder = viewBuilder;
     }
 

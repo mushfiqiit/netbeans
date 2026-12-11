@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.editor.lib;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.editor.BaseDocument;
 
 /**
@@ -26,5 +27,6 @@ import org.netbeans.editor.BaseDocument;
  * @author vita
  */
 public interface BaseDocument_PropertyHandler extends BaseDocument.PropertyEvaluator {
+    @CheckForNull
     public Object setValue(Object value);
 }

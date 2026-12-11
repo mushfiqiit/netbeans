@@ -42,6 +42,8 @@ import javax.swing.UIManager;
 import javax.swing.border.EmptyBorder;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.browser.api.BrowserFamilyId;
 import org.netbeans.modules.web.browser.api.WebBrowser;
 import org.netbeans.modules.web.browser.spi.ProjectBrowserProvider;
@@ -56,12 +58,12 @@ import org.openide.util.NbBundle;
  */
 public class BrowserMenu implements ChangeListener {
 
-    private final ProjectBrowserProvider browserProvider;
+    @NullAllowed private final ProjectBrowserProvider browserProvider;
     private final Collection<WebBrowser> browsers;
     private final SelectionListFactory factory;
     private final SelectionModel selModel;
     private JPopupMenu popup;
-    private WebBrowser selectedBrowser;
+    @NullAllowed private WebBrowser selectedBrowser;
     private final ChangeSupport changeSupport = new ChangeSupport( this );
     private static final boolean windowsLaF = "Windows".equals( UIManager.getLookAndFeel().getID() ); //NOI18N
     static final boolean GTK = "GTK".equals( UIManager.getLookAndFeel().getID() ); //NOI18N
@@ -75,7 +77,7 @@ public class BrowserMenu implements ChangeListener {
         this( browsers, selectedBrowser, null );
     }
 
-    private BrowserMenu( Collection<WebBrowser> browsers, WebBrowser selectedBrowser, ProjectBrowserProvider provider ) {
+    private BrowserMenu( Collection<WebBrowser> browsers, @NullAllowed WebBrowser selectedBrowser, @NullAllowed ProjectBrowserProvider provider ) {
         this.browsers = browsers;
         this.browserProvider = provider;
         this.selectedBrowser = selectedBrowser;
@@ -166,6 +168,7 @@ public class BrowserMenu implements ChangeListener {
         changeSupport.fireChange();
     }
 
+    @CheckForNull
     private JComponent createList( List<ListItemImpl> items, boolean nbIntegrationOnly ) {
         if( items.isEmpty() )
             return null;
@@ -185,7 +188,7 @@ public class BrowserMenu implements ChangeListener {
         return list.getComponent();
     }
 
-    private void addSection( JPanel contentPanel, List<ListItemImpl> items, String header, int column, JComponent bottomPart, boolean isLast ) {
+    private void addSection( JPanel contentPanel, List<ListItemImpl> items, String header, int column, @NullAllowed JComponent bottomPart, boolean isLast ) {
         if( items.isEmpty() )
             return;
 
@@ -237,6 +240,7 @@ public class BrowserMenu implements ChangeListener {
         return label;
     }
 
+    @CheckForNull
     private JComponent createConfigureButton() {
         if( null == browserProvider || !browserProvider.hasCustomizer() )
             return null;
@@ -289,6 +293,7 @@ public class BrowserMenu implements ChangeListener {
         changeSupport.removeChangeListener( listener );
     }
 
+    @CheckForNull
     public WebBrowser getSelectedBrowser() {
         return selectedBrowser;
     }

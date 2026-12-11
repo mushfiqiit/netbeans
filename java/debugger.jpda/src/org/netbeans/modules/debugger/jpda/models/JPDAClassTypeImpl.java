@@ -40,6 +40,7 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.jpda.ClassVariable;
 import org.netbeans.api.debugger.jpda.Field;
 import org.netbeans.api.debugger.jpda.InvalidExpressionException;
@@ -126,6 +127,7 @@ public class JPDAClassTypeImpl implements JPDAClassType {
         return new AbstractObjectVariable(debugger, cl, "Loader "+getName());
     }
     
+    @CheckForNull
     @Override
     public Super getSuperClass() {
         if (classType instanceof ClassType) {

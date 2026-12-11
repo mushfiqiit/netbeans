@@ -28,6 +28,8 @@ import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.jpda.JPDAClassType;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
@@ -53,7 +55,7 @@ public class FirstSourceURLProvider extends SourcePathProvider {
     
     private final ContextProvider contextProvider;
     private SourcePathProvider sourcePath;
-    private Set<FileObject> rootDirs;
+    @NullAllowed private Set<FileObject> rootDirs;
     private final Object rootDirsLock = new Object();
     
     public FirstSourceURLProvider(ContextProvider contextProvider) {
@@ -65,6 +67,7 @@ public class FirstSourceURLProvider extends SourcePathProvider {
      * @param relativePath
      * @return relative path or null if does match
      */
+    @CheckForNull
     private String getRelativePath(String relativePath) {
         if (relativePath.startsWith(pathPrefixJdk)) {
             return relativePath.substring(pathPrefixJdk.length());
@@ -103,6 +106,7 @@ public class FirstSourceURLProvider extends SourcePathProvider {
         return clazz.getName().startsWith(JSUtils.NASHORN_SCRIPT_JDK) || clazz.getName().startsWith(JSUtils.NASHORN_SCRIPT_EXT);
     }
     
+    @CheckForNull
     public String getURL(JPDAClassType clazz, String stratum) {
         if (!(stratum == null || JSUtils.JS_STRATUM.equals(stratum)) ||
             !isNashornScript(clazz)) {
@@ -200,6 +204,7 @@ public class FirstSourceURLProvider extends SourcePathProvider {
         return fo;
     }
     
+    @CheckForNull
     private Project getProject(FileObject fo) {
         FileObject f = fo;
         while (f != null) {

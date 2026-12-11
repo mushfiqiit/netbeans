@@ -20,6 +20,7 @@
 package org.netbeans.modules.maven.osgi;
 
 import java.util.StringTokenizer;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.maven.api.NbMavenProject;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.maven.api.PluginPropertyUtils;
@@ -46,6 +47,7 @@ public class AccessQueryImpl implements AccessibilityQueryImplementation {
      * @param pkg
      * @return
      */
+    @CheckForNull
     @Override
     public Boolean isPubliclyAccessible(FileObject pkg) {
         FileObject srcdir = org.netbeans.modules.maven.api.FileUtilities.convertStringToFileObject(prj.getLookup().lookup(NbMavenProject.class).getMavenProject().getBuild().getSourceDirectory());
@@ -60,6 +62,7 @@ public class AccessQueryImpl implements AccessibilityQueryImplementation {
         return null;
     }
 
+    @CheckForNull
     private Boolean check(String value) {
         String[] exps = PluginPropertyUtils.getPluginPropertyList(prj,
                 OSGiConstants.GROUPID_FELIX, OSGiConstants.ARTIFACTID_BUNDLE_PLUGIN,

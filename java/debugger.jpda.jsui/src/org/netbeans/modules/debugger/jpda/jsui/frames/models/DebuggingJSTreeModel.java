@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.debugger.jpda.jsui.frames.models;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.debugger.jpda.js.frames.JSStackFrame;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -61,6 +62,7 @@ public class DebuggingJSTreeModel implements TreeModelFilter {
         return children;
     }
     
+    @CheckForNull
     static Object[] createChildrenWithJSStack(Object[] children) {
         boolean isJSStack = false;
         for (int i = 0; i < children.length; i++) {

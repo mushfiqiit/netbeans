@@ -22,6 +22,8 @@ import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.search.SearchRoot;
 import org.netbeans.api.search.provider.SearchInfo;
 import org.netbeans.api.search.provider.SearchListener;
@@ -43,14 +45,14 @@ public class BasicComposition extends SearchComposition<MatchingObject.Def> {
 
     private SearchInfo searchInfo;
     private AbstractMatcher matcher;
-    private SearchResultsDisplayer<MatchingObject.Def> displayer = null;
+    @NullAllowed private SearchResultsDisplayer<MatchingObject.Def> displayer = null;
     private BasicSearchCriteria basicSearchCriteria;
     private Presenter presenter;
-    private String scopeDisplayName;
+    @NullAllowed private String scopeDisplayName;
     AtomicBoolean terminated = new AtomicBoolean(false);
 
     public BasicComposition(SearchInfo searchInfo, AbstractMatcher matcher,
-            BasicSearchCriteria basicSearchCriteria, String scopeDisplayName) {
+            BasicSearchCriteria basicSearchCriteria, @NullAllowed String scopeDisplayName) {
 
         this.searchInfo = searchInfo;
         this.matcher = matcher;
@@ -105,6 +107,7 @@ public class BasicComposition extends SearchComposition<MatchingObject.Def> {
         return displayer;
     }
 
+    @CheckForNull
     public SearchResultsDisplayer<Def> getDisplayer() {
         return displayer;
     }
@@ -137,10 +140,10 @@ public class BasicComposition extends SearchComposition<MatchingObject.Def> {
         private static final String PREFIX =
                 UiUtils.getText("LBL_ScopeLastName");                   //NOI18N
         private SearchInfo searchInfo;
-        private String lastScopeDisplayName;
+        @NullAllowed private String lastScopeDisplayName;
 
         public LastScopeDefinition(SearchInfo lastSearchInfo,
-                String lastScopeDisplayName) {
+                @NullAllowed String lastScopeDisplayName) {
             this.searchInfo = lastSearchInfo;
             this.lastScopeDisplayName = normalizeTitle(lastScopeDisplayName);
         }
@@ -175,7 +178,8 @@ public class BasicComposition extends SearchComposition<MatchingObject.Def> {
         public void clean() {
         }
 
-        private String normalizeTitle(String title) {
+        @CheckForNull
+        private String normalizeTitle(@NullAllowed String title) {
             if (title == null || title.equals(PREFIX)) {
                 return null;
             } else if (title.startsWith(PREFIX + ": ")) {               //NOI18N
@@ -194,6 +198,7 @@ public class BasicComposition extends SearchComposition<MatchingObject.Def> {
         return matcher;
     }
 
+    @CheckForNull
     public String getScopeDisplayName() {
         return scopeDisplayName;
     }

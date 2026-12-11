@@ -27,6 +27,8 @@ import javax.swing.SwingUtilities;
 import javax.swing.text.AttributeSet;
 import javax.swing.text.Document;
 import javax.swing.text.StyleConstants;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.api.editor.settings.AttributesUtilities;
@@ -55,7 +57,7 @@ public final class ReadOnlyFilesHighlighting extends AbstractHighlightsContainer
     
     private final Document document;
 
-    private final AttributeSet attribs;
+    @NullAllowed private final AttributeSet attribs;
 
     private boolean fileReadOnly;
     
@@ -178,6 +180,7 @@ public final class ReadOnlyFilesHighlighting extends AbstractHighlightsContainer
         return o == null ? "null" : o.getClass().getName() + "@" + Integer.toHexString(System.identityHashCode(o)); //NOI18N
     }
 
+    @CheckForNull
     private static FileObject fileFromDoc(Document d) {
         Object streamDescription = d.getProperty(Document.StreamDescriptionProperty);
         if (d instanceof FileObject) {

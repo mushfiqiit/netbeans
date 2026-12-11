@@ -33,6 +33,7 @@ import java.util.StringTokenizer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenHierarchy;
@@ -175,6 +176,7 @@ public class ModelUtils {
         return result;
     }
 
+    @CheckForNull
     public static JsObject findJsObject(JsObject object, int offset) {
         HashSet<String> visited = new HashSet<>();
         return findJsObject(object, offset, visited);
@@ -186,6 +188,7 @@ public class ModelUtils {
         }
     }
 
+    @CheckForNull
     public static JsObject findJsObject(JsObject object, int offset, Set<String> visited) {
         JsObjectImpl jsObject = (JsObjectImpl)object;
         visited.add(jsObject.getFullyQualifiedName());
@@ -300,6 +303,7 @@ public class ModelUtils {
         return result;
     }
 
+    @CheckForNull
     public static DeclarationScope getDeclarationScope(DeclarationScope scope, int offset) {
 
         DeclarationScopeImpl dScope = (DeclarationScopeImpl)scope;
@@ -344,7 +348,7 @@ public class ModelUtils {
      * @param inScope
      * @return
      */
-    public static Collection<? extends JsObject> getVariables(DeclarationScope inScope) {
+    public static Collection<? extends JsObject> getVariables(@NullAllowed DeclarationScope inScope) {
         HashMap<String, JsObject> result = new HashMap<>();
         while (inScope != null) {
             for (JsObject object : ((JsObject)inScope).getProperties().values()) {
@@ -372,6 +376,7 @@ public class ModelUtils {
         return result.values();
     }
 
+    @CheckForNull
     public static JsObject getScopeVariable(DeclarationScope inScope, String name) {
         for( DeclarationScope curScope = inScope; curScope != null; curScope = curScope.getParentScope()) {
             JsObject prop = ((JsObject)curScope).getProperty(name);
@@ -400,7 +405,8 @@ public class ModelUtils {
         return  getVariables(scope);
     }
 
-    public static JsObject getJsObjectByName(DeclarationScope inScope, String simpleName) {
+    @CheckForNull
+    public static JsObject getJsObjectByName(@NullAllowed DeclarationScope inScope, String simpleName) {
         Collection<? extends JsObject> variables = ModelUtils.getVariables(inScope);
         for (JsObject jsObject : variables) {
             if (simpleName.equals(jsObject.getName())) {
@@ -410,6 +416,7 @@ public class ModelUtils {
         return null;
     }
 
+    @CheckForNull
     private static Collection<TypeUsage> tryResolveWindowProperty(Model model, Index jsIndex, String name) {
         // since issue #215863
         String fqn = null;
@@ -1328,7 +1335,7 @@ public class ModelUtils {
         return object;
     }
 
-    public static Collection<TypeUsage> resolveTypes(Collection<? extends TypeUsage> unresolved, Model model, Index jsIndex, boolean includeAllPossible) {
+    public static Collection<TypeUsage> resolveTypes(Collection<? extends TypeUsage> unresolved, Model model, @NullAllowed Index jsIndex, boolean includeAllPossible) {
         //assert !SwingUtilities.isEventDispatchThread() : "Type resolution may block AWT due to index search";
         Collection<TypeUsage> types = new ArrayList<>(unresolved);
         if (types.size() == 1 && types.iterator().next().isResolved()) {
@@ -1408,7 +1415,7 @@ public class ModelUtils {
     }
 
     private static int deepRA = 0;
-    private static void resolveAssignments(Model model, Index jsIndex, String fqn, int offset, List<TypeUsage> resolved) {
+    private static void resolveAssignments(Model model, @NullAllowed Index jsIndex, String fqn, int offset, List<TypeUsage> resolved) {
         Set<String> alreadyProcessed = new HashSet<>();
         deepRA = 0;
         for(TypeUsage type : resolved) {
@@ -1417,7 +1424,7 @@ public class ModelUtils {
         resolveAssignments(model, jsIndex, fqn, offset, resolved, alreadyProcessed);
     }
 
-    private static void resolveAssignments(Model model, Index jsIndex, String fqn, int offset,  List<TypeUsage> resolved, Set<String> alreadyProcessed) {
+    private static void resolveAssignments(Model model, @NullAllowed Index jsIndex, String fqn, int offset,  List<TypeUsage> resolved, Set<String> alreadyProcessed) {
         if (!alreadyProcessed.contains(fqn)) {
             alreadyProcessed.add(fqn);
             deepRA++;
@@ -1490,6 +1497,7 @@ public class ModelUtils {
         }
     }
 
+    @CheckForNull
     public static JsObject findObjectForOffset(String name, int offset, Model model) {
         for (JsObject object : model.getVariables(offset)) {
             if (object.getName().equals(name)) {

@@ -27,6 +27,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.prefs.BackingStoreException;
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.hudson.api.HudsonChangeListener;
 import org.netbeans.modules.hudson.api.HudsonInstance;
 import static org.netbeans.modules.hudson.constants.HudsonInstanceConstants.*;
@@ -46,9 +48,9 @@ public class HudsonManagerImpl {
     private static final RequestProcessor RP = new RequestProcessor(HudsonManagerImpl.class);
     
     /** The only instance of the hudson manager implementation in the system */
-    private static HudsonManagerImpl defaultInstance;
+    @NullAllowed private static HudsonManagerImpl defaultInstance;
     
-    private Map<String, HudsonInstanceImpl> instances;
+    @NullAllowed private Map<String, HudsonInstanceImpl> instances;
     private final List<HudsonChangeListener> listeners = new ArrayList<HudsonChangeListener>();
     private final Collection<? extends HudsonManagerAgent> agents;
     
@@ -68,7 +70,8 @@ public class HudsonManagerImpl {
         return defaultInstance;
     }
     
-    public HudsonInstanceImpl addInstance(final HudsonInstanceImpl instance) {
+    @CheckForNull
+    public HudsonInstanceImpl addInstance(@NullAllowed final HudsonInstanceImpl instance) {
         synchronized (this) {
             if (null == instance
                     || null != getInstancesMap().get(instance.getUrl())) {
@@ -85,6 +88,7 @@ public class HudsonManagerImpl {
         return instance;
     }
     
+    @CheckForNull
     public HudsonInstanceImpl removeInstance(HudsonInstanceImpl instance) {
         synchronized (this) {
             if (null == instance || null == getInstancesMap().get(
@@ -120,6 +124,7 @@ public class HudsonManagerImpl {
         return Arrays.asList(getInstancesMap().values().toArray(new HudsonInstanceImpl[] {}));
     }
     
+    @CheckForNull
     public HudsonInstance getInstanceByName(String name) {
         for (HudsonInstance h : getInstances()) {
             if (h.getName().equals(name))

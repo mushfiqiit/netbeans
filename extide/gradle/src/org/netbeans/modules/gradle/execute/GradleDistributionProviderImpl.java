@@ -33,6 +33,8 @@ import java.util.prefs.PreferenceChangeEvent;
 import java.util.prefs.PreferenceChangeListener;
 import javax.swing.event.ChangeListener;
 import org.gradle.internal.impldep.com.google.common.base.Objects;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.gradle.NbGradleProjectImpl;
 import org.netbeans.modules.gradle.api.NbGradleProject;
@@ -72,7 +74,7 @@ public class GradleDistributionProviderImpl implements GradleDistributionProvide
     };
 
     final NbGradleProjectImpl project;
-    private GradleDistribution dist;
+    @NullAllowed private GradleDistribution dist;
     private final PropertyChangeListener pcl;
 
     public GradleDistributionProviderImpl(Project project) {
@@ -91,6 +93,7 @@ public class GradleDistributionProviderImpl implements GradleDistributionProvide
         NbGradleProject.addPropertyChangeListener(project, WeakListeners.propertyChange(pcl, project));
     }
 
+    @CheckForNull
     @Override
     public GradleDistribution getGradleDistribution() {
         if (dist == null) {
@@ -125,6 +128,7 @@ public class GradleDistributionProviderImpl implements GradleDistributionProvide
         NbGradleProject.fireGradleProjectReload(project);
     }
 
+    @CheckForNull
     private URI getWrapperDistributionURI() {
         URI ret = null;
         try {

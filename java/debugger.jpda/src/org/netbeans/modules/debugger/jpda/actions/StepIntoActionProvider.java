@@ -31,6 +31,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.concurrent.locks.Lock;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.ActionsManager;
 import org.netbeans.api.debugger.jpda.CallStackFrame;
 import org.netbeans.spi.debugger.ContextProvider;
@@ -63,7 +64,7 @@ public class StepIntoActionProvider extends JPDADebuggerActionProvider {
     public static final String ACTION_SMART_STEP_INTO = "smartStepInto";
 
     private final StepIntoNextMethod stepInto;
-    private JPDAMethodChooserFactory mcf;
+    @NullAllowed private JPDAMethodChooserFactory mcf;
 
     static final Map<ContextProvider, Reference<StepIntoActionProvider>> instanceByContext
             = new WeakHashMap<ContextProvider, Reference<StepIntoActionProvider>>();
@@ -108,7 +109,7 @@ public class StepIntoActionProvider extends JPDADebuggerActionProvider {
         });
     }
     
-    void runAction(Object action, boolean doResume, Lock lock,
+    void runAction(Object action, boolean doResume, @NullAllowed Lock lock,
                    Boolean steppingFromFilteredLocation,
                    Boolean steppingFromCompoundFilteredLocation) {
         if (ActionsManager.ACTION_STEP_INTO.equals(action) && doMethodSelection()) {

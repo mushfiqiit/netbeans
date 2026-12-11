@@ -40,6 +40,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 import javax.tools.Diagnostic;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorActionNames;
 import org.netbeans.api.editor.EditorActionRegistration;
 import org.netbeans.api.java.source.*;
@@ -73,6 +75,7 @@ import org.openide.util.NbBundle;
 @Hint(displayName = "#DN_org.netbeans.modules.java.hints.OrganizeMembers", description = "#DESC_org.netbeans.modules.java.hints.OrganizeMembers", category = "class_structure", enabled = false)
 public class OrganizeMembers {
 
+    @CheckForNull
     @TriggerTreeKind({Kind.CLASS, Kind.RECORD, Kind.ENUM})
     public static ErrorDescription checkMembers(final HintContext context) {
         for (Diagnostic<?> d : context.getInfo().getDiagnostics()) {
@@ -175,7 +178,7 @@ public class OrganizeMembers {
         copy.rewrite(clazz, changed);
     }
     
-    private static boolean checkGuarded(Document doc, List<? extends Difference> diffs) {
+    private static boolean checkGuarded(@NullAllowed Document doc, List<? extends Difference> diffs) {
         if (doc instanceof GuardedDocument guardedDocument) {
             MarkBlockChain chain = guardedDocument.getGuardedBlockChain();
             for (Difference diff : diffs) {

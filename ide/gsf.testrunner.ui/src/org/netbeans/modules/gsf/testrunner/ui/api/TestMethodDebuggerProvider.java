@@ -21,6 +21,8 @@ package org.netbeans.modules.gsf.testrunner.ui.api;
 import java.util.Arrays;
 import javax.swing.JEditorPane;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.modules.gsf.testrunner.api.CommonUtils;
 import org.netbeans.spi.project.ActionProvider;
@@ -41,7 +43,7 @@ import org.openide.util.lookup.Lookups;
 public abstract class TestMethodDebuggerProvider {
     
     private final String command = SingleMethod.COMMAND_DEBUG_SINGLE_METHOD;
-    private RequestProcessor.Task singleMethodTask;
+    @NullAllowed private RequestProcessor.Task singleMethodTask;
     private SingleMethod singleMethod;
     
     /**
@@ -57,6 +59,7 @@ public abstract class TestMethodDebuggerProvider {
      * @param caret the position of the caret
      * @return the SingleMethod representing the method in the document containing the caret, {@code null} otherwise
      */
+    @CheckForNull
     public abstract SingleMethod getTestMethod(Document doc, int caret);
     
     /**

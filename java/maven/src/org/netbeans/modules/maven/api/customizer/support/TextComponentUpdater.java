@@ -27,6 +27,8 @@ import javax.swing.event.AncestorListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import static org.netbeans.modules.maven.api.customizer.support.Bundle.*;
 
 /**
@@ -47,7 +49,9 @@ public abstract class TextComponentUpdater implements DocumentListener, Ancestor
         this.label = label;
     }
     
+    @CheckForNull
     public abstract String getValue();
+    @CheckForNull
     public abstract String getDefaultValue();
     public abstract void setValue(String value);
 
@@ -102,7 +106,7 @@ public abstract class TextComponentUpdater implements DocumentListener, Ancestor
     public void ancestorMoved(AncestorEvent event) {
     }
     
-    private void setTextFieldValue(String value, String projectValue, JTextComponent field) {
+    private void setTextFieldValue(@NullAllowed String value, @NullAllowed String projectValue, JTextComponent field) {
         if (value != null) {
             field.setText(value);
             component.setToolTipText(null);

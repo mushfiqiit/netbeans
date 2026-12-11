@@ -20,6 +20,7 @@
 package org.netbeans.jellytools.properties.editors;
 
 import javax.swing.JDialog;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.jellytools.NbDialogOperator;
 import org.netbeans.jemmy.JemmyException;
 import org.netbeans.jemmy.operators.*;
@@ -28,8 +29,8 @@ import org.netbeans.jemmy.operators.*;
 /** Class implementing all necessary methods for handling Dimension Custom Editor */
 public class DimensionCustomEditorOperator extends NbDialogOperator {
 
-    JTextFieldOperator _txtFieldWidth;
-    JTextFieldOperator _txtFieldHeight;
+    @NullAllowed JTextFieldOperator _txtFieldWidth;
+    @NullAllowed JTextFieldOperator _txtFieldHeight;
 
     /** Creates a new instance of DimensionCustomEditorOperator
      * @param title String title of custom editor */    

@@ -45,6 +45,8 @@ import org.eclipse.lsp4j.debug.OutputEventArguments;
 import org.eclipse.lsp4j.debug.Source;
 import org.eclipse.lsp4j.debug.TerminatedEventArguments;
 import org.eclipse.lsp4j.jsonrpc.messages.ResponseErrorCode;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.java.source.ClasspathInfo;
@@ -311,7 +313,8 @@ public final class NbLaunchRequestHandler {
         return resultFuture;
     }
 
-    private static FileObject getFileObject(String filePath) {
+    @CheckForNull
+    private static FileObject getFileObject(@NullAllowed String filePath) {
         File ioFile = null;
         if (filePath != null) {
             ioFile = new File(filePath);

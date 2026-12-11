@@ -20,6 +20,7 @@ package org.netbeans.modules.editor.lib2.view;
 
 import java.util.EventObject;
 import javax.swing.event.DocumentEvent;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * View hierarchy event describing view rebuilding or view re-measurement change in view hierarchy.
@@ -83,6 +84,7 @@ public final class ViewHierarchyEvent extends EventObject {
      *
      * @return document event or null.
      */
+    @CheckForNull
     public DocumentEvent documentEvent() {
         return change.documentEvent();
     }

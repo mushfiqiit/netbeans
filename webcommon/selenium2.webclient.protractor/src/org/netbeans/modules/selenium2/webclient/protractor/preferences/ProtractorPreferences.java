@@ -22,6 +22,7 @@ import java.io.File;
 import java.util.prefs.PreferenceChangeListener;
 import java.util.prefs.Preferences;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.spi.project.ProjectServiceProvider;
@@ -42,7 +43,7 @@ public final class ProtractorPreferences {
     private final Project project;
 
     // @GuardedBy("this")
-    private Preferences preferences;
+    @NullAllowed private Preferences preferences;
 
 
     public ProtractorPreferences(Project project) {
@@ -63,7 +64,7 @@ public final class ProtractorPreferences {
         return resolvePath(project, getPreferences(project).get(PROTRACTOR, null));
     }
 
-    public static void setProtractor(Project project, String protractor) {
+    public static void setProtractor(Project project, @NullAllowed String protractor) {
         getPreferences(project).put(PROTRACTOR, relativizePath(project, protractor));
     }
 
@@ -72,7 +73,7 @@ public final class ProtractorPreferences {
         return resolvePath(project, getPreferences(project).get(USER_CONFIGURATION_FILE, null));
     }
 
-    public static void setUserConfigurationFile(Project project, String userConfigurationFile) {
+    public static void setUserConfigurationFile(Project project, @NullAllowed String userConfigurationFile) {
         getPreferences(project).put(USER_CONFIGURATION_FILE, relativizePath(project, userConfigurationFile));
     }
 
@@ -98,7 +99,7 @@ public final class ProtractorPreferences {
         return preferences;
     }
 
-    private static String relativizePath(Project project, String filePath) {
+    private static String relativizePath(Project project, @NullAllowed String filePath) {
         if (filePath == null
                 || filePath.trim().isEmpty()) {
             return ""; // NOI18N
@@ -113,6 +114,7 @@ public final class ProtractorPreferences {
         return path;
     }
 
+    @CheckForNull
     private static String resolvePath(Project project, String filePath) {
         if (filePath == null
                 || filePath.trim().isEmpty()) {

@@ -26,7 +26,9 @@ import java.util.concurrent.Callable;
 import javax.swing.text.Document;
 import javax.swing.text.AbstractDocument;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenHierarchy;
 import org.netbeans.api.lexer.TokenSequence;
@@ -48,6 +50,7 @@ import org.openide.filesystems.FileObject;
 
 public class EnvCompletionHandler implements CodeCompletionHandler2 {
 
+    @CheckForNull
     @Override
     public Documentation documentElement(ParserResult info, ElementHandle element, Callable<Boolean> cancel) {
         return null;
@@ -107,16 +110,19 @@ public class EnvCompletionHandler implements CodeCompletionHandler2 {
         return new DefaultCompletionResult(completionProposals, false);
     }
 
+    @CheckForNull
     @Override
     public String document(ParserResult info, ElementHandle element) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public ElementHandle resolveLink(String link, ElementHandle originalHandle) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public String getPrefix(ParserResult info, int caretOffset, boolean upToOffset) {
         return PrefixResolver.create(info, caretOffset).resolve();
@@ -132,18 +138,20 @@ public class EnvCompletionHandler implements CodeCompletionHandler2 {
         return result;
     }
 
+    @CheckForNull
     @Override
-    public String resolveTemplateVariable(String variable, ParserResult info, int caretOffset, String name, Map parameters) {
+    public String resolveTemplateVariable(String variable, ParserResult info, int caretOffset, String name, @NullAllowed Map parameters) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Set<String> getApplicableTemplates(Document doc, int selectionBegin, int selectionEnd) {
         return null;
     }
 
     @Override
-    public ParameterInfo parameters(ParserResult info, int caretOffset, CompletionProposal proposal) {
+    public ParameterInfo parameters(ParserResult info, int caretOffset, @NullAllowed CompletionProposal proposal) {
         return ParameterInfo.NONE;
     }
 
@@ -165,6 +173,7 @@ public class EnvCompletionHandler implements CodeCompletionHandler2 {
             this.offset = offset;
         }
 
+        @CheckForNull
         private String resolve() {
             AbstractDocument doc = (AbstractDocument) info.getSnapshot().getSource().getDocument(false);
             doc.readLock();

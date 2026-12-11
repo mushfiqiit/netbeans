@@ -19,6 +19,7 @@
 package org.netbeans.modules.git.ui.actions;
 
 import java.util.concurrent.Callable;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.libs.git.GitException;
 import org.netbeans.modules.git.client.ProgressDelegate;
 
@@ -54,6 +55,7 @@ public abstract class ActionProgressSupport {
         }
     }
 
+    @CheckForNull
     protected abstract Callable<ActionProgress> getNextAction ();
 
     public static interface GitProgressSupportDelegate {

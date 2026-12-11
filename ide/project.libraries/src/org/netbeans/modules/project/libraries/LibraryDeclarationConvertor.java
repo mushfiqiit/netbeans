@@ -19,11 +19,14 @@
 
 package org.netbeans.modules.project.libraries;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.xml.sax.*;
 
 public interface LibraryDeclarationConvertor {
 
-    public java.net.URL parseResource(final java.lang.String data) throws SAXException;
+    @CheckForNull
+    public java.net.URL parseResource(@NullAllowed final java.lang.String data) throws SAXException;
 
 }
 

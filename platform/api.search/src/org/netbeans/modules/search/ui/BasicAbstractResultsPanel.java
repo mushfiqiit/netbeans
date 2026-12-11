@@ -30,6 +30,7 @@ import javax.accessibility.AccessibleContext;
 import javax.swing.JButton;
 import javax.swing.JToggleButton;
 import javax.swing.UIManager;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.modules.search.BasicComposition;
 import org.netbeans.modules.search.BasicSearchCriteria;
@@ -69,7 +70,7 @@ public abstract class BasicAbstractResultsPanel
     protected ResultModel resultModel;
     protected JToggleButton btnTreeView;
     protected JToggleButton btnFlatView;
-    protected JButton showDetailsButton;
+    @NullAllowed protected JButton showDetailsButton;
     protected boolean details;
     protected BasicComposition composition;
     protected final ResultsOutlineSupport resultsOutlineSupport;

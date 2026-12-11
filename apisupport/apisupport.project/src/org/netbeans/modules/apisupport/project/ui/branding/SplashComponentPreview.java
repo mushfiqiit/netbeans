@@ -43,18 +43,18 @@ import org.netbeans.api.annotations.common.NullAllowed;
  * @author Radek Matous
  */
 class SplashComponentPreview extends JLabel {
-    private FontMetrics fm;
+    @NullAllowed private FontMetrics fm;
     private Rectangle view;
-    private Color color_text;
-    private Color color_bar;
-    private Color color_edge;
-    private Color color_corner;
+    @NullAllowed private Color color_text;
+    @NullAllowed private Color color_bar;
+    @NullAllowed private Color color_edge;
+    @NullAllowed private Color color_corner;
     
     private boolean draw_bar;
     
     @NullAllowed Image image;
     private Rectangle dirty = new Rectangle();
-    private String text;
+    @NullAllowed private String text;
     private Rectangle rect = new Rectangle();
     private Rectangle bar = new Rectangle();
     private Rectangle bar_inc = new Rectangle();
@@ -130,16 +130,16 @@ class SplashComponentPreview extends JLabel {
         color_corner = color;
     }
     
-    void setColorEdge(final Color color) throws NumberFormatException {
+    void setColorEdge(@NullAllowed final Color color) throws NumberFormatException {
         color_edge = color;
     }
 
     
-    void setTextColor(final Color color) throws NumberFormatException {
+    void setTextColor(@NullAllowed final Color color) throws NumberFormatException {
         color_text = color;
     }
     
-    void setColorBar(final Color color) throws NumberFormatException {
+    void setColorBar(@NullAllowed final Color color) throws NumberFormatException {
         color_bar = color;
     }
     

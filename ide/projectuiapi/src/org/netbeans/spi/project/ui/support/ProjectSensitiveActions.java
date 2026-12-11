@@ -21,6 +21,7 @@ package org.netbeans.spi.project.ui.support;
 
 import javax.swing.Action;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.project.uiapi.Utilities;
 
 /**
@@ -46,7 +47,7 @@ public class ProjectSensitiveActions {
      * @param icon icon of the action (or null)
      * @return an action sensitive to the current project
      */    
-    public static /* TBD: declare as ContextAwareAction */Action projectCommandAction( String command, String namePattern, Icon icon ) {
+    public static /* TBD: declare as ContextAwareAction */Action projectCommandAction( String command, String namePattern, @NullAllowed Icon icon ) {
         return Utilities.getActionsFactory().projectCommandAction( command, namePattern, icon );
     }
     
@@ -67,7 +68,7 @@ public class ProjectSensitiveActions {
      * @param icon icon of the action (XXX or null?)
      * @return an action sensitive to the current project
      */    
-    public static Action projectSensitiveAction( ProjectActionPerformer performer, String namePattern, Icon icon ) {
+    public static Action projectSensitiveAction( ProjectActionPerformer performer, String namePattern, @NullAllowed Icon icon ) {
         return Utilities.getActionsFactory().projectSensitiveAction( performer, namePattern, icon );
     }
     

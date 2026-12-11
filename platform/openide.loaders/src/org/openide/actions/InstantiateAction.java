@@ -22,6 +22,7 @@ package org.openide.actions;
 
 import java.io.IOException;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.loaders.DataObject;
 import org.openide.nodes.Node;
 import org.openide.util.*;
@@ -79,6 +80,7 @@ public class InstantiateAction extends NodeAction {
     * @exception IOException on I/O error
     * @see DataObject#createFromTemplate
     */
+    @CheckForNull
     public static Set<DataObject> instantiateTemplate(DataObject obj)
     throws IOException {
         // Create component for for file name input

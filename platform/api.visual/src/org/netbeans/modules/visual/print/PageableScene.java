@@ -25,6 +25,7 @@ import java.awt.print.PageFormat;
 import java.awt.print.Pageable;
 import java.awt.print.Printable;
 import java.awt.print.PrinterException;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.print.ScenePrinter.ScaleStrategy;
 import org.netbeans.api.visual.widget.Scene;
 
@@ -45,7 +46,7 @@ public class PageableScene implements Pageable, Printable {
     private PageFormat mFormat;
     private final boolean selectedOnly;
     private final boolean visibleOnly;
-    private Rectangle region = null;
+    @NullAllowed private Rectangle region = null;
 
     /**
      * Creates an instance of a PageableScene used with a PrinterJob to print the 
@@ -70,9 +71,9 @@ public class PageableScene implements Pageable, Printable {
      * is only used when the scale strategy is ScaleStrategy.SCALE_PERCENT. Otherwise
      * it is ignored.
      */
-    public PageableScene(Scene scene, PageFormat format, ScaleStrategy scaleType,
+    public PageableScene(Scene scene, @NullAllowed PageFormat format, ScaleStrategy scaleType,
             double scaleX, double scaleY,
-            boolean selectedOnly, boolean visibleOnly, Rectangle region) {
+            boolean selectedOnly, boolean visibleOnly, @NullAllowed Rectangle region) {
 
         this.scene = scene;
         this.selectedOnly = selectedOnly;

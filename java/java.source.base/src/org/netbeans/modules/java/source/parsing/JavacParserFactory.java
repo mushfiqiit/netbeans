@@ -24,6 +24,8 @@ import java.util.Collections;
 import java.util.logging.Level;
 import java.util.logging.LogRecord;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.modules.java.source.NoJavacHelper;
@@ -48,6 +50,7 @@ public class JavacParserFactory extends ParserFactory {
         LOG.fine("JavacParserFactory created: " + this);
     }
     
+    @CheckForNull
     @Override
     public JavacParser createParser(final Collection<Snapshot> snapshots) {
         if (!NoJavacHelper.hasWorkingJavac())
@@ -75,7 +78,7 @@ public class JavacParserFactory extends ParserFactory {
         return parser;
     }
 
-    public JavacParser createPrivateParser (final Snapshot snapshot) {
+    public JavacParser createPrivateParser (@NullAllowed final Snapshot snapshot) {
         return new JavacParser(snapshot != null && snapshot.getSource().getFileObject() != null ? Collections.singletonList(snapshot) : Collections.emptyList(), true);
     }
     

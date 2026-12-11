@@ -30,6 +30,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.logging.Logger;
 import java.util.logging.Level;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.DebuggerManagerAdapter;
@@ -58,13 +60,13 @@ public class JPDAStart implements Runnable {
      */
     private String transport = "dt_socket"; //NOI18N
     
-    private String name;
+    @NullAllowed private String name;
     
-    private String stopClassName;
+    @NullAllowed private String stopClassName;
     
-    private String stopMethod;
+    @NullAllowed private String stopMethod;
     
-    private ClassPath additionalSourcePath;
+    @NullAllowed private ClassPath additionalSourcePath;
     
     
     private final Object[] lock = new Object[3];
@@ -201,7 +203,7 @@ public class JPDAStart implements Runnable {
     
     private static class Listener extends DebuggerManagerAdapter {
         
-        private MethodBreakpoint breakpoint;
+        @NullAllowed private MethodBreakpoint breakpoint;
         private final Set<JPDADebugger> debuggers = new HashSet<>();
         
         
@@ -287,6 +289,7 @@ public class JPDAStart implements Runnable {
         this.transport = transport;
     }
     
+    @CheckForNull
     public String getName() {
         return name;
     }
@@ -295,6 +298,7 @@ public class JPDAStart implements Runnable {
         this.name = name;
     }
     
+    @CheckForNull
     public String getStopClassName() {
         return stopClassName;
     }
@@ -303,6 +307,7 @@ public class JPDAStart implements Runnable {
         this.stopClassName = stopClassName;
     }
 
+    @CheckForNull
     public String getStopMethod() {
         return stopMethod;
     }
@@ -311,6 +316,7 @@ public class JPDAStart implements Runnable {
         this.stopMethod = stopMethod;
     }
 
+    @CheckForNull
     public ClassPath getAdditionalSourcePath() {
         return additionalSourcePath;
     }

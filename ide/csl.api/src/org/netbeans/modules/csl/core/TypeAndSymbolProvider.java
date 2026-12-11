@@ -24,6 +24,8 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.csl.api.ElementHandle;
 import org.netbeans.modules.csl.api.IndexSearcher;
@@ -133,7 +135,8 @@ public class TypeAndSymbolProvider {
         this.typeProvider = typeProvider;
     }
 
-    protected final Set<? extends IndexSearcher.Descriptor> compute(String text, SearchType searchType, Project project) {
+    @CheckForNull
+    protected final Set<? extends IndexSearcher.Descriptor> compute(String text, SearchType searchType, @NullAllowed Project project) {
         resume();
 
         if (LOG.isLoggable(Level.FINE)) {
@@ -267,6 +270,7 @@ public class TypeAndSymbolProvider {
             return delegated.getSimpleName();
         }
 
+        @CheckForNull
         @Override
         public String getOuterName() {
             return delegated.getOuterName();
@@ -277,6 +281,7 @@ public class TypeAndSymbolProvider {
             return delegated.getTypeName();
         }
 
+        @CheckForNull
         @Override
         public String getContextName() {
             String s = delegated.getContextName();
@@ -287,21 +292,25 @@ public class TypeAndSymbolProvider {
             }
         }
 
+        @CheckForNull
         @Override
         public Icon getIcon() {
             return delegated.getIcon();
         }
 
+        @CheckForNull
         @Override
         public String getProjectName() {
             return delegated.getProjectName();
         }
 
+        @CheckForNull
         @Override
         public Icon getProjectIcon() {
             return delegated.getProjectIcon();
         }
 
+        @CheckForNull
         @Override
         public FileObject getFileObject() {
             return delegated.getFileObject();
@@ -349,21 +358,25 @@ public class TypeAndSymbolProvider {
             this.delegated = delegated;
         }
 
+        @CheckForNull
         @Override
         public Icon getIcon() {
             return delegated.getIcon();
         }
 
+        @CheckForNull
         @Override
         public String getProjectName() {
             return delegated.getProjectName();
         }
 
+        @CheckForNull
         @Override
         public Icon getProjectIcon() {
             return delegated.getProjectIcon();
         }
 
+        @CheckForNull
         @Override
         public FileObject getFileObject() {
             return delegated.getFileObject();

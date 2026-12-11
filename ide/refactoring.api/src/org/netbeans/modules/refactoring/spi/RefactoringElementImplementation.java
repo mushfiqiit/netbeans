@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.refactoring.spi;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.modules.refactoring.api.RefactoringElement;
 import org.netbeans.modules.refactoring.api.RefactoringSession;
@@ -112,6 +113,7 @@ public interface RefactoringElementImplementation {
     /** Returns position bounds of the text to be affected by this refactoring element.
      * @return position bounds
      */
+    @CheckForNull
     PositionBounds getPosition();
     
     /** Returns the status of this refactoring element (whether it is a normal element,

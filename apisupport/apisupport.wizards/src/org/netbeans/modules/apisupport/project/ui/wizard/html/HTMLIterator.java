@@ -28,6 +28,8 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.templates.TemplateRegistration;
 import org.netbeans.modules.apisupport.project.api.UIUtil;
@@ -59,7 +61,7 @@ import org.openide.util.NbBundle.Messages;
 @Messages("template_html=Portable HTML UI")
 public final class HTMLIterator extends BasicWizardIterator {
 
-    private HTMLIterator.DataModel data;
+    @NullAllowed private HTMLIterator.DataModel data;
     
     @Override
     public Set instantiate() throws IOException {
@@ -82,9 +84,9 @@ public final class HTMLIterator extends BasicWizardIterator {
     }
     
     static final class DataModel extends BasicWizardIterator.BasicDataModel {
-        private String name;
-        private String icon;
-        private String mode;
+        @NullAllowed private String name;
+        @NullAllowed private String icon;
+        @NullAllowed private String mode;
         private boolean opened = false;
         private boolean keepPrefSize = false;
         private boolean slidingNotAllowed = false;
@@ -92,13 +94,13 @@ public final class HTMLIterator extends BasicWizardIterator {
         private boolean draggingNotAllowed = false;
         private boolean undockingNotAllowed = false;
         private boolean maximizationNotAllowed = false;
-        private Map<String,String> newModes;
-        private Set<String> existingModes;
+        @NullAllowed private Map<String,String> newModes;
+        @NullAllowed private Set<String> existingModes;
         private boolean ignorePreviousRun = true;
         
         private CreatedModifiedFiles files;
 
-        FileSystem sfs;
+        @NullAllowed FileSystem sfs;
         
         DataModel(WizardDescriptor wiz) {
             super(wiz);
@@ -112,6 +114,7 @@ public final class HTMLIterator extends BasicWizardIterator {
             this.setFiles(files);
         }
         
+        @CheckForNull
         public String getName() {
             return name;
         }
@@ -128,14 +131,16 @@ public final class HTMLIterator extends BasicWizardIterator {
             this.files = files;
         }
 
+        @CheckForNull
         public String getIcon() {
             return icon;
         }
 
-        public void setIcon(String icon) {
+        public void setIcon(@NullAllowed String icon) {
             this.icon = icon;
         }
 
+        @CheckForNull
         public String getMode() {
             return mode;
         }
@@ -156,6 +161,7 @@ public final class HTMLIterator extends BasicWizardIterator {
             return existingModes != null && existingModes.contains(name);
         }
     
+        @CheckForNull
         Map<String,String> getNewModes() {
             if (newModes == null) {
                 return null;
@@ -316,7 +322,7 @@ public final class HTMLIterator extends BasicWizardIterator {
         model.setCreatedModifiedFiles(fileChanges);
     }
 
-    private static String getRelativePath(String rootpath, String fullyQualifiedPackageName,
+    private static String getRelativePath(@NullAllowed String rootpath, String fullyQualifiedPackageName,
             String prefix, String postfix) {
         StringBuilder sb = new StringBuilder();
         

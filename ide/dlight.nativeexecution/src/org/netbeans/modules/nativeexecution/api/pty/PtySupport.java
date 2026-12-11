@@ -19,6 +19,7 @@
 package org.netbeans.modules.nativeexecution.api.pty;
 
 import java.io.IOException;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.nativeexecution.ExProcessInfoProvider;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 import org.netbeans.modules.nativeexecution.api.HostInfo;
@@ -56,6 +57,7 @@ public final class PtySupport {
      * @return Pty that is currently associated with the process or <tt>null</tt>
      * if ptocess was started in non-pty mode.
      */
+    @CheckForNull
     public static String getTTY(NativeProcess process) {
         if (process instanceof ExProcessInfoProvider) {
             return ((ExProcessInfoProvider) process).getTTY();

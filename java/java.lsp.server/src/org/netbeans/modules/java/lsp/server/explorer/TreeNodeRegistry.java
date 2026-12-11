@@ -24,6 +24,7 @@ import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.Set;
 import java.util.concurrent.CompletionStage;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.lsp.server.explorer.api.NodeChangeType;
 import org.netbeans.modules.java.lsp.server.explorer.api.ResourceData;
 import org.openide.nodes.Node;
@@ -51,17 +52,17 @@ public interface TreeNodeRegistry {
         /**
          * Base URL of the image, if it could be extracted from the Image object.
          */
-        public URI          baseURI;
+        @NullAllowed public URI          baseURI;
         
         /**
          * URLs(?) of additional image constituents.
          */
-        public String[]     composition;
+        @NullAllowed public String[]     composition;
         
-        public String       contentType;
-        public byte[]       imageData;
+        @NullAllowed public String       contentType;
+        @NullAllowed public byte[]       imageData;
 
-        public ImageDataOrIndex(URI imageURI) {
+        public ImageDataOrIndex(@NullAllowed URI imageURI) {
             this.baseURI = imageURI;
         }
 
@@ -84,7 +85,7 @@ public interface TreeNodeRegistry {
             return this;
         }
         
-        public ImageDataOrIndex imageData(String contentType, byte[] imageData) {
+        public ImageDataOrIndex imageData(String contentType, @NullAllowed byte[] imageData) {
             this.contentType = contentType;
             this.imageData = imageData;
             return this;

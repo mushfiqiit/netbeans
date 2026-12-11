@@ -46,6 +46,8 @@ import javax.lang.model.element.Modifier;
 import javax.lang.model.element.Name;
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.TreeMaker;
 import org.netbeans.api.java.source.WorkingCopy;
@@ -80,7 +82,7 @@ import org.netbeans.api.java.source.WorkingCopy;
         return ls;
     }
 
-    private static ProspectiveOperation handleCompoundAssignementReducer(TreeMaker tm, ExpressionTree expr, OperationType operationType, PreconditionsChecker precond, WorkingCopy workingCopy, List<ProspectiveOperation> ls, ProspectiveOperation redOp) {
+    private static ProspectiveOperation handleCompoundAssignementReducer(TreeMaker tm, ExpressionTree expr, OperationType operationType, PreconditionsChecker precond, WorkingCopy workingCopy, List<ProspectiveOperation> ls, @NullAllowed ProspectiveOperation redOp) {
         //this variable will be removed at a later stage.
         VariableTree var = tm.Variable(tm.Modifiers(EnumSet.noneOf(Modifier.class)), "dummyVar18912", tm.Type("Object"), ((CompoundAssignmentTree) expr).getExpression());
         ProspectiveOperation map = new ProspectiveOperation(var, operationType.MAP, precond.getInnerVariables(), workingCopy, precond.getVarToName());
@@ -93,7 +95,7 @@ import org.netbeans.api.java.source.WorkingCopy;
         return redOp;
     }
 
-    private static ProspectiveOperation handlePreOrPostFixReducer(ExpressionTree expr, WorkingCopy workingCopy, TreeMaker tm, OperationType operationType, PreconditionsChecker precond, List<ProspectiveOperation> ls, ProspectiveOperation redOp) {
+    private static ProspectiveOperation handlePreOrPostFixReducer(ExpressionTree expr, WorkingCopy workingCopy, TreeMaker tm, OperationType operationType, PreconditionsChecker precond, List<ProspectiveOperation> ls, @NullAllowed ProspectiveOperation redOp) {
         ExpressionTree reducing = ((UnaryTree) expr).getExpression();
         ProspectiveOperation map;
         if (isInteger(reducing, workingCopy) || isLong(reducing, workingCopy) || isChar(reducing, workingCopy)) {
@@ -189,16 +191,16 @@ import org.netbeans.api.java.source.WorkingCopy;
         return null;
     }
 
-    private boolean isString(ExpressionTree reducingVariable) {
+    private boolean isString(@NullAllowed ExpressionTree reducingVariable) {
         TypeMirror tm = this.workingCopy.getTrees().getTypeMirror(TreePath.getPath(this.workingCopy.getCompilationUnit(), this.reducingVariable));
         return tm != null && tm.toString().equals("java.lang.String");
     }
 
-    private static boolean isInteger(ExpressionTree reducingVariable, CompilationInfo workingCopy) {
+    private static boolean isInteger(@NullAllowed ExpressionTree reducingVariable, CompilationInfo workingCopy) {
         return isType(reducingVariable, workingCopy, "java.lang.Integer");
     }
 
-    private static boolean isType(ExpressionTree reducingVariable, CompilationInfo workingCopy, String fqn) {
+    private static boolean isType(@NullAllowed ExpressionTree reducingVariable, CompilationInfo workingCopy, String fqn) {
         TypeMirror tm = workingCopy.getTrees().getTypeMirror(TreePath.getPath(workingCopy.getCompilationUnit(), reducingVariable));
         TypeElement typeEl = workingCopy.getElements().getTypeElement(fqn);
         if (typeEl != null) {
@@ -364,13 +366,13 @@ import org.netbeans.api.java.source.WorkingCopy;
     }
     private OperationType opType;
     private Tree correspondingTree;
-    private final Set<Name> innerLoopVariables;
+    @NullAllowed private final Set<Name> innerLoopVariables;
     private final TreeMaker treeMaker;
     private final CompilationInfo workingCopy;
     private final Map<Name, String> varToType;
-    private ExpressionTree reducingVariable;
+    @NullAllowed private ExpressionTree reducingVariable;
 
-    private ProspectiveOperation(Tree tree, OperationType operationType, Set<Name> innerLoopVariables, WorkingCopy workingCopy, Map<Name, String> varToType) {
+    private ProspectiveOperation(Tree tree, OperationType operationType, @NullAllowed Set<Name> innerLoopVariables, WorkingCopy workingCopy, Map<Name, String> varToType) {
         this.opType = operationType;
         this.correspondingTree = tree;
         this.innerLoopVariables = innerLoopVariables;
@@ -402,6 +404,7 @@ import org.netbeans.api.java.source.WorkingCopy;
         }
     }
 
+    @CheckForNull
     private static List<ProspectiveOperation> mergeRecursivellyIntoComposableOperations(List<ProspectiveOperation> ls) {
         for ( int i = ls.size() - 1; i > 0; i--) {
             ProspectiveOperation current = ls.get(i);
@@ -612,6 +615,7 @@ import org.netbeans.api.java.source.WorkingCopy;
     }
     Set<Name> neededVariables;
 
+    @CheckForNull
     public String getTypeForVar(Name varName) {
         return this.varToType.get(varName);
     }
@@ -631,7 +635,7 @@ import org.netbeans.api.java.source.WorkingCopy;
         }
         return this.neededVariables;
     }
-    Set<Name> availableVariables;
+    @NullAllowed Set<Name> availableVariables;
 
     public Boolean areAvailableVariables(Set<Name> needed) {
         Set<Name> available = this.getAvailableVariables();

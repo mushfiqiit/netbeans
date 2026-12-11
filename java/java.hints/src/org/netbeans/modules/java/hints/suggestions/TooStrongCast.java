@@ -40,6 +40,8 @@ import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.ArrayType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.TreePathHandle;
 import org.netbeans.api.java.source.TypeMirrorHandle;
@@ -83,6 +85,7 @@ import static org.netbeans.modules.java.hints.suggestions.Bundle.*;
         "TEXT_TooStrongCastListLast={0} or {1}"
 })
 public class TooStrongCast {
+    @CheckForNull
     @Hint(
         category = "abstraction",
         displayName = "#DN_TooStrongCast",
@@ -280,6 +283,7 @@ public class TooStrongCast {
         return false;
     }
 
+    @CheckForNull
     private static ErrorDescription reportUselessCast(HintContext ctx, TypeCastTree tct, 
             CharSequence currentTypeName, CompilationInfo info, ExpectedTypeResolver exp,
             TypeMirror castType) {
@@ -317,6 +321,7 @@ public class TooStrongCast {
      * @param useless
      * @return 
      */
+    @CheckForNull
     private static TreePath findBinaryParent(TreePath path) {
         O: while (path != null) {
             Tree l = path.getLeaf();
@@ -349,7 +354,7 @@ public class TooStrongCast {
      * @param casteeType
      * @return 
      */
-    private static boolean checkAmbiguous(CompilationInfo info, final TreePath parentExec, int argIndex, TypeMirror casteeType, TreePath realArgTree) {
+    private static boolean checkAmbiguous(CompilationInfo info, final TreePath parentExec, int argIndex, @NullAllowed TypeMirror casteeType, TreePath realArgTree) {
         CharSequence altType = info.getTypeUtilities().getTypeName(casteeType, TypeUtilities.TypeNameOptions.PRINT_FQN);
         String prefix = null;
         if (casteeType != null && !(casteeType.getKind() == TypeKind.NULL || casteeType.getKind() == TypeKind.INTERSECTION)) {

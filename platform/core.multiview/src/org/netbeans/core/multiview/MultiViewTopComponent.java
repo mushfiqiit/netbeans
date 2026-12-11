@@ -27,6 +27,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.core.api.multiview.MultiViewPerspective;
 import org.netbeans.core.multiview.MultiViewModel.ActionRequestObserverFactory;
 import org.netbeans.core.spi.multiview.CloseOperationHandler;
@@ -157,7 +159,7 @@ public final class MultiViewTopComponent
      * underlying TopComponent. See MVTCTest.testFix_132948_MoreActionsOfSameClass
      * for details. */
     
-    private Action[] superActions4Tests = null;
+    @NullAllowed private Action[] superActions4Tests = null;
     
     void setSuperActions (Action[] acts) {
         superActions4Tests = acts;
@@ -360,11 +362,13 @@ public final class MultiViewTopComponent
         }
         
         /** replace as null - should not be stored and read..*/
+        @CheckForNull
         public Object writeReplace() throws ObjectStreamException {
             return null;
         }
 
         /** Resolve as null -should not be stored and read..*/
+        @CheckForNull
         public Object readResolve() throws ObjectStreamException {
             return null;
         }

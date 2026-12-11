@@ -72,7 +72,7 @@ public final class MethodElementImpl extends PhpElementImpl implements MethodEle
             final int offset,
             final int flags,
             final String fileUrl,
-            final ElementQuery elementQuery,
+            @NullAllowed final ElementQuery elementQuery,
             final BaseFunctionElementSupport.Parameters parameters,
             final BaseFunctionElementSupport.ReturnTypes returnTypes,
             final boolean isDeprecated) {
@@ -209,6 +209,7 @@ public final class MethodElementImpl extends PhpElementImpl implements MethodEle
         return retval;
     }
 
+    @CheckForNull
     private static MethodElement fromSignature(final TypeElement type, final NameKind query,
             final IndexQueryImpl indexScopeQuery, final Signature sig) {
         Parameters.notNull("NameKind query: can't be null", query);
@@ -489,7 +490,7 @@ public final class MethodElementImpl extends PhpElementImpl implements MethodEle
     private static final class ParametersFromSignature implements BaseFunctionElementSupport.Parameters {
         private final MethodSignatureParser methodSignatureParser;
         //@GuardedBy("this")
-        private List<ParameterElement> retrievedParameters = null;
+        @NullAllowed private List<ParameterElement> retrievedParameters = null;
 
         public ParametersFromSignature(MethodSignatureParser methodSignatureParser) {
             this.methodSignatureParser = methodSignatureParser;
@@ -507,7 +508,7 @@ public final class MethodElementImpl extends PhpElementImpl implements MethodEle
     private static final class ReturnTypesFromSignature implements BaseFunctionElementSupport.ReturnTypes {
         private final MethodSignatureParser methodSignatureParser;
         //@GuardedBy("this")
-        private Set<TypeResolver> retrievedReturnTypes = null;
+        @NullAllowed private Set<TypeResolver> retrievedReturnTypes = null;
         private final boolean isUnionType;
         private final boolean isIntersectionType;
         @NullAllowed

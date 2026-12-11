@@ -24,6 +24,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.editor.bookmarks.BookmarkInfo;
 import org.netbeans.modules.editor.bookmarks.BookmarkManager;
@@ -109,7 +111,8 @@ public final class BookmarksNodeTree {
         return bookmarkNodes;
     }
     
-    public Node findFirstBookmarkNode(ProjectBookmarks projectBookmarks, FileObject fo) {
+    @CheckForNull
+    public Node findFirstBookmarkNode(@NullAllowed ProjectBookmarks projectBookmarks, FileObject fo) {
         if (rootNode != null) {
             List<Node> projectNodes = rootNode.getChildren().snapshot();
             for (Node pNode : projectNodes) {

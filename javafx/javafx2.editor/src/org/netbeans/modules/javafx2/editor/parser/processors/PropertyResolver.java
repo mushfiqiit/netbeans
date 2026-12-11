@@ -21,6 +21,7 @@ package org.netbeans.modules.javafx2.editor.parser.processors;
 import java.util.Iterator;
 import java.util.Set;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.java.source.TypeMirrorHandle;
 import org.netbeans.api.lexer.Token;
@@ -53,7 +54,7 @@ public class PropertyResolver extends FxNodeVisitor.ModelTreeTraversal implement
     private BuildEnvironment    env;
     private FxInstance  currentInstance;
     private FxBean  beanInfo;
-    private ImportProcessor importer;
+    @NullAllowed private ImportProcessor importer;
     
     public PropertyResolver() {
     }

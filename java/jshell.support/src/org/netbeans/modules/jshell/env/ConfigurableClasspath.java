@@ -24,6 +24,7 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.java.classpath.ClassPathImplementation;
 import org.netbeans.spi.java.classpath.PathResourceImplementation;
 import org.netbeans.spi.java.classpath.support.ClassPathSupport;
@@ -36,8 +37,8 @@ import org.openide.filesystems.URLMapper;
  * @author sdedic
  */
 final class ConfigurableClasspath implements ClassPathImplementation {
-    private List<FileObject>    classpathResources;
-    private List<PathResourceImplementation>    resCache;
+    @NullAllowed private List<FileObject>    classpathResources;
+    @NullAllowed private List<PathResourceImplementation>    resCache;
     private PropertyChangeSupport   propSupport = new PropertyChangeSupport(this);
     
     public void append(FileObject resource) {

@@ -31,6 +31,7 @@ import java.util.Set;
 import javax.swing.Action;
 import javax.swing.SwingUtilities;
 import org.apache.lucene.search.BooleanQuery;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.modules.maven.indexer.api.NBVersionInfo;
 import org.netbeans.modules.maven.indexer.api.QueryField;
@@ -66,7 +67,7 @@ public class FindResultsNode extends AbstractNode {
     
     private static final RequestProcessor queryRP = new RequestProcessor(FindResultsNode.class.getName(), 10);
     private final QueryRequest queryRequest;
-    private String toAppend;
+    @NullAllowed private String toAppend;
     private final HtmlDisplayNameChanger changer = new HtmlDisplayNameChanger();
 
     FindResultsNode(QueryRequest request) {
@@ -123,7 +124,7 @@ public class FindResultsNode extends AbstractNode {
     // XXX clumsy, use a real key instead (NBGroupInfo?) and replace no results/too general nodes with status line notifications
     private static class FindResultsChildren extends ChildFactory.Detachable<Node> {
 
-        private List<Node> nodes;
+        @NullAllowed private List<Node> nodes;
         private final List<QueryField> fields;
         private final List<RepositoryInfo> infos;
         private final HtmlDisplayNameChanger changer;
@@ -250,7 +251,7 @@ public class FindResultsNode extends AbstractNode {
 
     private static class ArtifactNode extends AbstractNode {
 
-        private List<NBVersionInfo> versionInfos;
+        @NullAllowed private List<NBVersionInfo> versionInfos;
         private ArtifactNodeChildren myChildren;
 
         public ArtifactNode(String name, List<NBVersionInfo> list) {

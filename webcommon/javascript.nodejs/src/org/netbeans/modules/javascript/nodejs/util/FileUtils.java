@@ -97,6 +97,7 @@ public final class FileUtils {
         return path;
     }
 
+    @CheckForNull
     public static String resolvePath(Project project, String filePath) {
         if (!StringUtils.hasText(filePath)) {
             return null;

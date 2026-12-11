@@ -44,6 +44,8 @@ import javax.lang.model.util.Elements;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.queries.UnitTestForSourceQuery;
@@ -66,7 +68,7 @@ import org.openide.util.lookup.ServiceProvider;
 public final class TestClassInfoTask implements Task<CompilationController> {
 
     private final int caretPosition;
-    private SingleMethod singleMethod;
+    @NullAllowed private SingleMethod singleMethod;
 
     private static final String JUNIT4_ANNOTATION = "org.junit.Test"; //NOI18N
     private static final String JUNIT5_NESTED_ANNOTATION = "org.junit.jupiter.api.Nested"; //NOI18N
@@ -119,6 +121,7 @@ public final class TestClassInfoTask implements Task<CompilationController> {
         return Collections.emptyList();
     }
 
+    @CheckForNull
     SingleMethod getSingleMethod() {
         return singleMethod;
     }
@@ -185,6 +188,7 @@ public final class TestClassInfoTask implements Task<CompilationController> {
         }
     }
 
+    @CheckForNull
     private static NestedClass getNestedClass(CompilationInfo ci, TypeElement te) {
         List<String> nesting = new ArrayList<>();
         Element currentElement = te;
@@ -283,6 +287,7 @@ public final class TestClassInfoTask implements Task<CompilationController> {
     @ServiceProvider(service=UsedDetector.Factory.class)
     public static final class UsedDetectorImpl implements UsedDetector.Factory {
 
+        @CheckForNull
         @Override
         public UsedDetector create(CompilationInfo info) {
             if (isTestSource(info.getFileObject())) {

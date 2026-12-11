@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.io.Reader;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.FileUtils;
 import org.netbeans.modules.php.codeception.coverage.CoverageImpl.ClassImpl;
 import org.netbeans.modules.php.codeception.coverage.CoverageImpl.FileImpl;
@@ -48,7 +49,7 @@ public final class CodeceptionCoverageLogParser extends DefaultHandler {
     private final CoverageImpl coverage;
 
     private FileImpl file; // actual file
-    private ClassImpl clazz; // actual class
+    @NullAllowed private ClassImpl clazz; // actual class
     private Content content = null;
 
 

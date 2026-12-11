@@ -30,6 +30,7 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.parsing.spi.indexing.support.IndexResult;
 import org.netbeans.modules.parsing.spi.indexing.support.QuerySupport;
@@ -62,17 +63,17 @@ public final class GsfTaskProvider extends PushTaskScanner  {
 
     private static final Logger LOG = Logger.getLogger(GsfTaskProvider.class.getName());
     
-    private static GsfTaskProvider INSTANCE;
+    @NullAllowed private static GsfTaskProvider INSTANCE;
 
-    private Callback callback;
-    private TaskScanningScope scope;
+    @NullAllowed private Callback callback;
+    @NullAllowed private TaskScanningScope scope;
 
     public GsfTaskProvider () {
         this(null);
         INSTANCE = this;
     }
 
-    private GsfTaskProvider (String languageList) {
+    private GsfTaskProvider (@NullAllowed String languageList) {
         super (
             NbBundle.getMessage (GsfTaskProvider.class, "GsfTasks"), //NOI18N
             NbBundle.getMessage (GsfTaskProvider.class, "GsfTasksDesc"), //NOI18N
@@ -183,8 +184,8 @@ public final class GsfTaskProvider extends PushTaskScanner  {
     }
 
     private static final class Work implements Runnable {
-        private final FileObject file;
-        private final Project project;
+        @NullAllowed private final FileObject file;
+        @NullAllowed private final Project project;
         private final Callback callback;
         private final AtomicBoolean canceled = new AtomicBoolean();
 

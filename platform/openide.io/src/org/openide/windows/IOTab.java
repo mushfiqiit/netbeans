@@ -20,6 +20,7 @@
 package org.openide.windows;
 
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.util.Lookup;
 
 /**
@@ -43,6 +44,7 @@ import org.openide.util.Lookup;
  * @author Tomas Holy
  */
 public abstract class IOTab {
+    @CheckForNull
     private static IOTab find(InputOutput io) {
         if (io instanceof Lookup.Provider) {
             Lookup.Provider p = (Lookup.Provider) io;
@@ -56,6 +58,7 @@ public abstract class IOTab {
      * @param io IO to operate on
      * @return current tab icon or null if not supported
      */
+    @CheckForNull
     public static Icon getIcon(InputOutput io) {
         IOTab iot = find(io);
         return iot != null ? iot.getIcon() : null;
@@ -78,6 +81,7 @@ public abstract class IOTab {
      * @param io IO to operate on
      * @return current tool tip text or null if not supported
      */
+    @CheckForNull
     public static String getToolTipText(InputOutput io) {
         IOTab iot = find(io);
         return iot != null ? iot.getToolTipText() : null;

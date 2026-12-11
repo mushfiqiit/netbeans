@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.html.angular.model;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.javascript2.model.api.JsArray;
 import org.netbeans.modules.javascript2.model.api.JsElement;
 import org.netbeans.modules.javascript2.model.api.JsObject;
@@ -30,6 +31,7 @@ public class ModelUtils {
     // TODO this class shouldnot be there. The model utils should be a part
     // of the editor API. This is copy paste from ModelUtils
     
+    @CheckForNull
     public static JsObject findJsObject(JsObject object, int offset) {
         JsObject jsObject = object;
         JsObject result = null;

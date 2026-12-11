@@ -21,6 +21,7 @@ package org.netbeans.modules.java.j2seproject;
 
 import java.io.IOException;
 import javax.swing.JButton;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.modules.java.api.common.ant.UpdateImplementation;
@@ -54,7 +55,7 @@ public class UpdateProjectImpl implements UpdateImplementation {
     private final AuxiliaryConfiguration cfg;
     private boolean alreadyAskedInWriteAccess;
     private volatile boolean silentUpdate;
-    private Boolean isCurrent;
+    @NullAllowed private Boolean isCurrent;
     private Element cachedElement;
 
     /**

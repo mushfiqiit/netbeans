@@ -81,13 +81,13 @@ public class CompilationInfo {
     //ended or when reschedulable task leaved run method to verify confinement
     private boolean invalid;
     //@GuarderBy(this)
-    private Trees trees;
+    @NullAllowed private Trees trees;
     //@GuarderBy(this)
-    private ElementUtilities elementUtilities;
+    @NullAllowed private ElementUtilities elementUtilities;
     //@GuarderBy(this)
-    private TreeUtilities treeUtilities;
+    @NullAllowed private TreeUtilities treeUtilities;
     //@GuarderBy(this)
-    private TypeUtilities typeUtilities;
+    @NullAllowed private TypeUtilities typeUtilities;
     //@NotThreadSafe
     private JavaSource javaSource;
     
@@ -480,6 +480,7 @@ public class CompilationInfo {
      *         in phase {@link JavaSource.Phase#ELEMENTS_RESOLVED} or higher.
      * @throws IllegalStateException is thrown when the {@link JavaSource} was created with no files
      */
+    @CheckForNull
     ModuleElement getModule() {
         //preconditions checked by getTopLevelElements or getCompilationUnit:
         if (this.impl.isClassFile()) {

@@ -41,6 +41,7 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 import javax.lang.model.SourceVersion;
 import javax.tools.JavaFileObject;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
@@ -62,16 +63,16 @@ public class CachingArchive implements Archive, FileChangeListener {
 
     private final File archiveFile;
     private final boolean keepOpened;
-    private final String pathToRootInArchive;
+    @NullAllowed private final String pathToRootInArchive;
     private ZipFile zipFile;
 
     //@GuardedBy("this")
-    byte[] names;// = new byte[16384];
+    @NullAllowed byte[] names;// = new byte[16384];
     private int nameOffset = 0;
     static final int[] EMPTY = new int[0];
     //@GuardedBy("this")
-    private Map<String, Folder> folders;
-    private volatile Boolean multiRelease;
+    @NullAllowed private Map<String, Folder> folders;
+    @NullAllowed private volatile Boolean multiRelease;
 
         // Constructors ------------------------------------------------------------
 
@@ -160,7 +161,7 @@ public class CachingArchive implements Archive, FileChangeListener {
     }
 
     @Override
-    public JavaFileObject create (final String relativePath, final JavaFileFilterImplementation filter) {
+    public JavaFileObject create (final String relativePath, @NullAllowed final JavaFileFilterImplementation filter) {
         throw new UnsupportedOperationException("Write into archives not supported");   //NOI18N
     }
 
@@ -172,6 +173,7 @@ public class CachingArchive implements Archive, FileChangeListener {
         multiRelease = null;
     }
 
+    @CheckForNull
     @Override
     public JavaFileObject getFile(final @NonNull String name) {
         Map<String, Folder> folders = doInit();
@@ -201,6 +203,7 @@ public class CachingArchive implements Archive, FileChangeListener {
         }
     }
 
+    @CheckForNull
     @Override
     public URI getDirectory(String dirName) throws IOException {
         Map<String, Folder> folders = doInit();
@@ -263,6 +266,7 @@ public class CachingArchive implements Archive, FileChangeListener {
         return zipFile;
     }
 
+    @CheckForNull
     protected String getPathToRoot(short flags) {
         return pathToRootInArchive;
     }
@@ -416,6 +420,7 @@ public class CachingArchive implements Archive, FileChangeListener {
         return map;
     }
 
+    @CheckForNull
     private synchronized String getString(int off, int len) {
         if (names == null) {
             return null;
@@ -429,6 +434,7 @@ public class CachingArchive implements Archive, FileChangeListener {
         return (((long)higher) << 32) | (((long) lower) & 0xFFFFFFFFL);
     }
 
+    @CheckForNull
     private JavaFileObject create(
             final @NonNull String pkg,
             final @NonNull Folder f,

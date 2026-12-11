@@ -26,6 +26,8 @@ import java.lang.annotation.Target;
 import java.util.Map;
 import javax.swing.JComponent;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.debugger.ui.registry.DebuggerProcessor;
 import org.netbeans.spi.debugger.ContextAwareService;
 import org.netbeans.spi.debugger.ContextAwareSupport;
@@ -79,6 +81,7 @@ public abstract class AttachType {
      * @return Controller implementation or <code>null</code>.
      * @since 2.14
      */
+    @CheckForNull
     public Controller getController() {
         return null;
     }
@@ -117,16 +120,16 @@ public abstract class AttachType {
     static class ContextAware extends AttachType implements ContextAwareService<AttachType> {
 
         private String serviceName;
-        private String displayName;
-        private ContextProvider context;
-        private AttachType delegate;
+        @NullAllowed private String displayName;
+        @NullAllowed private ContextProvider context;
+        @NullAllowed private AttachType delegate;
 
-        private ContextAware(String serviceName, String displayName) {
+        private ContextAware(String serviceName, @NullAllowed String displayName) {
             this.serviceName = serviceName;
             this.displayName = displayName;
         }
 
-        private ContextAware(String serviceName, String displayName, ContextProvider context) {
+        private ContextAware(String serviceName, @NullAllowed String displayName, ContextProvider context) {
             this.serviceName = serviceName;
             this.displayName = displayName;
             this.context = context;
@@ -162,6 +165,7 @@ public abstract class AttachType {
             return getDelegate().getCustomizer();
         }
 
+        @CheckForNull
         @Override
         public Controller getController() {
             return getDelegate().getController();

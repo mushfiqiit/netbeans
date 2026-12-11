@@ -37,6 +37,7 @@ import javax.swing.JSplitPane;
 import javax.swing.SwingUtilities;
 import javax.swing.event.AncestorEvent;
 import javax.swing.event.AncestorListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.modules.gsf.testrunner.api.Report;
 import org.netbeans.modules.gsf.testrunner.api.TestSession;
@@ -71,7 +72,7 @@ public final class Manager {
      * Strong references to the singleton are kept in instances of
      * {@link JUnitOutputReader JUnitOutputReader}.
      */
-    private static Reference<Manager> instanceRef;
+    @NullAllowed private static Reference<Manager> instanceRef;
 
     /**
      * The current test sessions.
@@ -91,12 +92,12 @@ public final class Manager {
     private Notification bubbleNotification = null;
     private final RequestProcessor.Task bubbleTask;
     private final RequestProcessor RP = new RequestProcessor(Manager.class.getName(), 1, true);
-    private TestRunnerNodeFactory nodeFactory;
+    @NullAllowed private TestRunnerNodeFactory nodeFactory;
 
     /**
      * The line handler to use for printing output.
      */
-    private OutputLineHandler lineHandler;
+    @NullAllowed private OutputLineHandler lineHandler;
 
     private static final OutputLineHandler DEFAULT_LINE_HANDLER = new OutputLineHandler() {
 
@@ -361,7 +362,7 @@ public final class Manager {
      * @param  message  message to be displayed
      */
     private void displayMessage(final TestSession session,
-                                final String message,
+                                @NullAllowed final String message,
                                 final boolean sessionEnd) {
         
         /* Called from the AntLogger's thread */
@@ -449,9 +450,9 @@ public final class Manager {
      *
      */
     private class Displayer implements Runnable {
-        private final TestResultDisplayHandler displayHandler;
+        @NullAllowed private final TestResultDisplayHandler displayHandler;
         private final boolean promote;
-        Displayer(final TestResultDisplayHandler displayHandler,
+        Displayer(@NullAllowed final TestResultDisplayHandler displayHandler,
                   final boolean promote) {
             this.displayHandler = displayHandler;
             this.promote = promote;
@@ -543,7 +544,7 @@ public final class Manager {
     }
 
     /** */
-    private Map<TestSession,Boolean> displaysMap;
+    @NullAllowed private Map<TestSession,Boolean> displaysMap;
 
     /**
      */

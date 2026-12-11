@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.maven.junit.ui;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.gsf.testrunner.ui.api.TestRunnerNodeFactory;
 import org.netbeans.modules.gsf.testrunner.api.TestSession;
@@ -35,10 +36,10 @@ import org.openide.nodes.Node;
  * @author answer
  */
 public class MavenJUnitTestRunnerNodeFactory extends TestRunnerNodeFactory {
-    private final TestSession session;
+    @NullAllowed private final TestSession session;
     private final Project project;
 
-    public MavenJUnitTestRunnerNodeFactory(TestSession session, Project project) {
+    public MavenJUnitTestRunnerNodeFactory(@NullAllowed TestSession session, Project project) {
         this.session = session;
         this.project = project;
     }

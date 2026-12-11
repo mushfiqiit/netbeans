@@ -28,6 +28,8 @@ import java.util.logging.Logger;
 import javax.swing.AbstractAction;
 import javax.swing.Action;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.completion.Completion;
 import org.netbeans.modules.csl.api.CodeCompletionHandler;
 import org.netbeans.modules.csl.api.CodeCompletionHandler2;
@@ -48,15 +50,15 @@ import org.openide.util.Exceptions;
  * @author Tor Norbye
  */
 public class GsfCompletionDoc implements CompletionDocumentation {
-    private String content = null;
-    private URL docURL = null;
+    @NullAllowed private String content = null;
+    @NullAllowed private URL docURL = null;
     private AbstractAction goToSource = null;
     private ElementHandle elementHandle;
     private Language language;
     private ParserResult controller;
     private Callable<Boolean> cancel;
 
-    private GsfCompletionDoc(final ParserResult controller, final ElementHandle elementHandle, URL url, Callable<Boolean> cancel) {
+    private GsfCompletionDoc(final ParserResult controller, final ElementHandle elementHandle, @NullAllowed URL url, Callable<Boolean> cancel) {
         this.controller = controller;
         this.language = LanguageRegistry.getInstance().getLanguageByMimeType(controller.getSnapshot().getMimeType());
         this.cancel = cancel;
@@ -103,6 +105,7 @@ public class GsfCompletionDoc implements CompletionDocumentation {
         }
     }
 
+    @CheckForNull
     public static final GsfCompletionDoc create(ParserResult controller,
         ElementHandle elementHandle, Callable<Boolean> cancel) {
         GsfCompletionDoc doc = new GsfCompletionDoc(controller, elementHandle, null, cancel);
@@ -117,6 +120,7 @@ public class GsfCompletionDoc implements CompletionDocumentation {
         return docURL;
     }
 
+    @CheckForNull
     @Override
     public CompletionDocumentation resolveLink(String link) {
         if (link.startsWith("www.")) {

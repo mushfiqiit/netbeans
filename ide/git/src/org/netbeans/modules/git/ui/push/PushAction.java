@@ -37,6 +37,7 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JButton;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.git.GitBranch;
 import org.netbeans.modules.git.client.GitClient;
 import org.netbeans.libs.git.GitException;
@@ -150,7 +151,7 @@ public class PushAction extends SingleRepositoryAction {
     }
     
     public Task push (File repository, String target, Collection<PushMapping> pushMappins,
-            List<String> fetchRefSpecs, String remoteNameToUpdate) {
+            List<String> fetchRefSpecs, @NullAllowed String remoteNameToUpdate) {
         return push(repository, target, pushMappins, fetchRefSpecs, remoteNameToUpdate, Collections.singleton(repository), false);
     }
     
@@ -199,7 +200,7 @@ public class PushAction extends SingleRepositoryAction {
                 + "Do you want to continue pushing?"
     })
     Task push (final File repository, final String target, final Collection<PushMapping> pushMappins,
-            final List<String> fetchRefSpecs, final String remoteNameToUpdate,
+            final List<String> fetchRefSpecs, @NullAllowed final String remoteNameToUpdate,
             final Set<File> toPushRepositories, final boolean allowSync) {
         GitProgressSupport supp = new GitProgressSupport() {
             @Override
@@ -460,7 +461,7 @@ public class PushAction extends SingleRepositoryAction {
                 return context;
             }
 
-            private List<GitRevisionInfo> addRevisions (GitClient client, Set<String> visitedRevisions, String remoteRevisionId, String localRevisionId) throws GitException {
+            private List<GitRevisionInfo> addRevisions (GitClient client, Set<String> visitedRevisions, @NullAllowed String remoteRevisionId, @NullAllowed String localRevisionId) throws GitException {
                 List<GitRevisionInfo> list = new LinkedList<GitRevisionInfo>();
                 SearchCriteria crit = null;
                 if (localRevisionId == null) {

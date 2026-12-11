@@ -38,6 +38,8 @@ import java.util.TreeMap;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.ModificationResult;
 import org.netbeans.api.java.source.ModificationResult.Difference;
@@ -95,6 +97,7 @@ public abstract class AbstractApplyHintsRefactoringPlugin extends ProgressProvid
         cancel.set(true);
     }
 
+    @CheckForNull
     protected final Problem messagesToProblem(Collection<MessageImpl> problems) throws IllegalStateException {
         Problem current = null;
 
@@ -248,7 +251,7 @@ public abstract class AbstractApplyHintsRefactoringPlugin extends ProgressProvid
         private String displayText;
         private FileObject parentFile;
         private ModificationResult modification;
-        private WeakReference<String> newFileContent;
+        @NullAllowed private WeakReference<String> newFileContent;
         private final Set<ModificationResult> enabledResults;
 
         private ModificationResultElement(FileObject parentFile, JavaFix jf, ModificationResult modification, Set<ModificationResult> enabledResults) {
@@ -305,6 +308,7 @@ public abstract class AbstractApplyHintsRefactoringPlugin extends ProgressProvid
             return parentFile;
         }
 
+        @CheckForNull
         @Override
         protected String getNewFileContent() {
             if (!isEnabled()) {
@@ -336,7 +340,7 @@ public abstract class AbstractApplyHintsRefactoringPlugin extends ProgressProvid
         private final Collection<? extends ModificationResult> completeModificationResult;
         
         private Transaction delegate;
-        private ProgressSupport progressSupport;
+        @NullAllowed private ProgressSupport progressSupport;
         private final ProgressListener listener;
 
         public DelegatingTransaction(Set<ModificationResult> enabled, Map<FileObject, Map<JavaFix, ModificationResult>> file2Fixes2Changes, Map<FileObject, Set<FileObject>> affectedFiles, Collection<? extends ModificationResult> completeModificationResult) {

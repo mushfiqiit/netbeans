@@ -29,6 +29,8 @@ import javax.swing.DefaultListModel;
 import javax.swing.JComboBox;
 import javax.swing.SwingUtilities;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.db.explorer.ConnectionManager;
 import org.netbeans.api.db.explorer.DatabaseConnection;
 import org.netbeans.api.project.FileOwnerQuery;
@@ -609,7 +611,7 @@ public class PersistenceUnitPanel extends SectionInnerPanel {
         }
     }
     
-    private void setDataSource(String name) {
+    private void setDataSource(@NullAllowed String name) {
         
         String jndiName = name;
         
@@ -663,6 +665,7 @@ public class PersistenceUnitPanel extends SectionInnerPanel {
         }
     }
     
+    @CheckForNull
     private DatabaseConnection getSelectedConnection(){
         DatabaseConnection connection = null;
         if (jdbcComboBox.getSelectedItem() instanceof DatabaseConnection){

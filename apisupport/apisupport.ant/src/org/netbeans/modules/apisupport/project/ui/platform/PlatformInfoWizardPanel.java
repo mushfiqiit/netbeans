@@ -20,6 +20,7 @@
 package org.netbeans.modules.apisupport.project.ui.platform;
 
 import java.awt.Component;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.api.BasicWizardPanel;
 import org.openide.WizardDescriptor;
 import org.openide.util.HelpCtx;
@@ -33,9 +34,9 @@ import org.openide.util.HelpCtx;
 final class PlatformInfoWizardPanel extends BasicWizardPanel {
 
     /** Representing visual component for this step. */
-    private PlatformInfoVisualPanel visualPanel;
+    @NullAllowed private PlatformInfoVisualPanel visualPanel;
     
-    public PlatformInfoWizardPanel(WizardDescriptor settings) {
+    public PlatformInfoWizardPanel(@NullAllowed WizardDescriptor settings) {
         super(settings);
     }
 

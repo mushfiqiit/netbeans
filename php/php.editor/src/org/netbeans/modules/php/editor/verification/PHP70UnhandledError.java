@@ -24,6 +24,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.spi.support.CancelSupport;
 import org.netbeans.modules.php.api.PhpVersion;
 import org.netbeans.modules.php.editor.CodeUtils;
@@ -315,7 +316,7 @@ public class PHP70UnhandledError extends UnhandledErrorRule {
             }
         }
 
-        private void checkReturnType(Expression returnType) {
+        private void checkReturnType(@NullAllowed Expression returnType) {
             if (returnType != null) {
                 createError(returnType);
             }

@@ -270,6 +270,7 @@ public class J2SEActionProvider extends BaseActionProvider {
         return supportedActions;
     }
 
+    @CheckForNull
     @Override
     public String[] getTargetNames(String command, Lookup context, Properties p, boolean doJavaChecks) throws IllegalArgumentException {
         String names[] = super.getTargetNames(command, context, p, doJavaChecks);
@@ -462,8 +463,8 @@ public class J2SEActionProvider extends BaseActionProvider {
         private final Queue<Runnable> deferred = new ArrayDeque<>();
         //@GuardedBy("this")
         private byte deferredGuard; //0 - unset, 1 - pending, 2 - set
-        private volatile Object targetCache;
-        private volatile Object updatedFSProp;
+        @NullAllowed private volatile Object targetCache;
+        @NullAllowed private volatile Object updatedFSProp;
 
         private CosAction(
                 @NonNull final J2SEActionProvider owner,
@@ -500,6 +501,7 @@ public class J2SEActionProvider extends BaseActionProvider {
             return isEnabled();
         }
 
+        @CheckForNull
         @Override
         public Boolean performAction(Context ctx) throws IOException {
             switch (ctx.getOperation()) {
@@ -980,6 +982,7 @@ public class J2SEActionProvider extends BaseActionProvider {
     @ServiceProvider(service = CompileOnSaveAction.Provider.class, position = 10_000)
     public static final class Provider implements CompileOnSaveAction.Provider {
 
+        @CheckForNull
         @Override
         public CompileOnSaveAction forRoot(URL root) {
             try {

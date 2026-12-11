@@ -19,6 +19,7 @@
 package org.netbeans.modules.refactoring.java.ui;
 import com.sun.source.tree.ClassTree;
 import com.sun.source.tree.Tree;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import java.awt.Component;
 import java.awt.event.ItemEvent;
@@ -64,10 +65,10 @@ public class RenamePanel extends JPanel implements CustomRefactoringPanel {
     private static final Logger LOG = Logger.getLogger(RenamePanel.class.getName());
     private final transient String oldName;
     private final transient ChangeListener parent;
-    private final transient TreePathHandle handle;
+    @NullAllowed private final transient TreePathHandle handle;
     
     /** Creates new form RenamePanelName */
-    public RenamePanel(TreePathHandle handle, String oldName, ChangeListener parent, String name, boolean editable, boolean showUpdateReferences) {
+    public RenamePanel(@NullAllowed TreePathHandle handle, String oldName, ChangeListener parent, String name, boolean editable, boolean showUpdateReferences) {
         setName(name);
         this.oldName = oldName;
         this.parent = parent;
@@ -193,7 +194,7 @@ public class RenamePanel extends JPanel implements CustomRefactoringPanel {
     private class TestClassMethodsVisitor extends ErrorAwareTreePathScanner<Void, Void> {
 
 	private CompilationInfo info;
-	private List<ExecutableElement> testClassMethods;
+	@NullAllowed private List<ExecutableElement> testClassMethods;
 
 	public TestClassMethodsVisitor(CompilationInfo info) {
 	    this.info = info;

@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.php.dbgp.breakpoints;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.dbgp.DebugSession;
 import org.netbeans.modules.php.dbgp.packets.BrkpntSetCommand;
 
@@ -43,6 +44,7 @@ public class FunctionBreakpoint extends AbstractBreakpoint {
             return myType;
         }
 
+        @CheckForNull
         public static Type forType(BrkpntSetCommand.Types type) {
             Type[] types = Type.values();
             for (Type typ : types) {
@@ -53,6 +55,7 @@ public class FunctionBreakpoint extends AbstractBreakpoint {
             return null;
         }
 
+        @CheckForNull
         public static Type forString(String str) {
             for (Type type : Type.values()) {
                 if (type.toString().equals(str)) {

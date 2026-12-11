@@ -23,6 +23,7 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.visual.widget.Scene;
 import org.netbeans.modules.visual.export.Scene2Image;
 
@@ -112,6 +113,7 @@ public final class SceneExporter {
      * @throws java.io.IOException If for some reason the file cannot be written, 
      * an IOExeption will be thrown.
      */
+    @CheckForNull
     public static ArrayList<WidgetPolygonalCoordinates> createImageMap(Scene scene, File file, ImageType imageType, ZoomType zoomType,
             boolean visibleAreaOnly,
             boolean selectedOnly,
@@ -157,6 +159,7 @@ public final class SceneExporter {
      * @throws java.io.IOException If for some reason the file cannot be written, 
      * an IOExeption will be thrown.
      */
+    @CheckForNull
     public static BufferedImage createImage(Scene scene, File file, ImageType imageType, ZoomType zoomType,
             boolean visibleAreaOnly,
             boolean selectedOnly,

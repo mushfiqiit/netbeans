@@ -21,6 +21,7 @@ package org.netbeans.modules.php.editor.index;
 
 import java.util.Collections;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.modules.csl.api.ElementHandle;
 import org.netbeans.modules.csl.api.ElementKind;
@@ -53,6 +54,7 @@ public abstract class PHPElement implements Element {
         return false;
     }
 
+    @CheckForNull
     @Override
     public FileObject getFileObject() {
         return null;
@@ -63,6 +65,7 @@ public abstract class PHPElement implements Element {
         return Collections.emptySet();
     }
 
+    @CheckForNull
     @Override
     public String getIn() {
         return null;

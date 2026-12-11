@@ -27,6 +27,7 @@ import javax.swing.DefaultComboBoxModel;
 import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.docker.api.DockerInstance;
 import org.netbeans.modules.docker.api.DockerSupport;
 import org.netbeans.modules.docker.ui.UiUtils;
@@ -97,7 +98,7 @@ public class BuildInstanceVisual extends javax.swing.JPanel {
         return ((DockerInstanceWrapper) item).getInstance();
     }
 
-    public void setInstance(DockerInstance instance) {
+    public void setInstance(@NullAllowed DockerInstance instance) {
         if (instance == null) {
             return;
         }

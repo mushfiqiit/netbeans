@@ -22,6 +22,7 @@ package org.netbeans.modules.java.hints.spiimpl.pm;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -36,7 +37,7 @@ public class NFA<I, R> {
 
     private final State startingStateObject;
 
-    private NFA(int startingState, int stateCount, Set<I> inputs, Map<Key<I>, State> transitionTable, Map<Integer, R> finalStates) {
+    private NFA(int startingState, int stateCount, @NullAllowed Set<I> inputs, Map<Key<I>, State> transitionTable, Map<Integer, R> finalStates) {
         this.startingState = startingState;
         this.stateCount = stateCount;
         this.transitionTable = transitionTable;
@@ -90,7 +91,7 @@ public class NFA<I, R> {
         return result;
     }
 
-    public static <I, R> NFA<I, R> create(int startingState, int stateCount, Set<I> inputs, Map<Key<I>, State> transitionTable, Map<Integer, R> finalStates) {
+    public static <I, R> NFA<I, R> create(int startingState, int stateCount, @NullAllowed Set<I> inputs, Map<Key<I>, State> transitionTable, Map<Integer, R> finalStates) {
         return new NFA<>(startingState, stateCount, inputs, transitionTable, finalStates);
     }
 

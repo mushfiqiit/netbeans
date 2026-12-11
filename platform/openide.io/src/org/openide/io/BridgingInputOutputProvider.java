@@ -28,6 +28,8 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.io.Hyperlink;
 import org.netbeans.api.io.OutputColor;
 import org.netbeans.api.io.ShowOperation;
@@ -115,7 +117,7 @@ public final class BridgingInputOutputProvider
 
     @Override
     public void print(InputOutput io, OutputWriter writer, String text,
-            Hyperlink link, OutputColor outputColor, boolean printLineEnd) {
+            @NullAllowed Hyperlink link, @NullAllowed OutputColor outputColor, boolean printLineEnd) {
 
         Color awtColor = outputColorToAwtColor(io, outputColor);
         OutputListener listener = hyperlinkToOutputListener(link);
@@ -206,6 +208,7 @@ public final class BridgingInputOutputProvider
         return io.isClosed();
     }
 
+    @CheckForNull
     @Override
     public Position getCurrentPosition(InputOutput io, OutputWriter writer) {
         if (IOPosition.isSupported(io)) {
@@ -220,6 +223,7 @@ public final class BridgingInputOutputProvider
         position.scrollTo();
     }
 
+    @CheckForNull
     @Override
     public FoldHandle startFold(InputOutput io, OutputWriter writer,
             boolean expanded) {
@@ -256,6 +260,7 @@ public final class BridgingInputOutputProvider
         fold.setExpanded(expanded);
     }
 
+    @CheckForNull
     @Override
     public String getIODescription(InputOutput io) {
         if (IOTab.isSupported(io)) {
@@ -279,7 +284,7 @@ public final class BridgingInputOutputProvider
      * @return The wrapping output listener.
      */
     private static OutputListener hyperlinkToOutputListener(
-            final Hyperlink link) {
+            @NullAllowed final Hyperlink link) {
 
         if (link == null) {
             return null;
@@ -297,8 +302,9 @@ public final class BridgingInputOutputProvider
      *
      * @return Appropriate color, or null if default color should be used.
      */
+    @CheckForNull
     private static Color outputColorToAwtColor(InputOutput io,
-            OutputColor color) {
+            @NullAllowed OutputColor color) {
 
         if (color == null) {
             return null;

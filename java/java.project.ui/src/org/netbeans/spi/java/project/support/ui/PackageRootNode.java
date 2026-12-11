@@ -32,7 +32,9 @@ import java.util.Set;
 import java.util.concurrent.atomic.AtomicReference;
 import javax.swing.Action;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.api.project.SourceGroup;
 import static org.netbeans.spi.java.project.support.ui.Bundle.*;
@@ -77,8 +79,8 @@ final class PackageRootNode extends AbstractNode implements Runnable, FileStatus
 
     private final FileObject file;
     private final Set<FileObject> files;
-    private FileStatusListener fileSystemListener;
-    private RequestProcessor.Task task;
+    @NullAllowed private FileStatusListener fileSystemListener;
+    @NullAllowed private RequestProcessor.Task task;
     private volatile boolean iconChange;
     private volatile boolean nameChange;
     
@@ -354,6 +356,7 @@ final class PackageRootNode extends AbstractNode implements Runnable, FileStatus
             this.group = group;
         }
         
+        @CheckForNull
         @Override
         public Node findPath( Node root, Object object ) {
             FileObject fo;

@@ -34,6 +34,8 @@ import javax.swing.LayoutStyle.ComponentPlacement;
 import javax.swing.UIManager;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.csl.spi.GsfUtilities;
@@ -66,7 +68,7 @@ public class CoverageSideBar extends javax.swing.JPanel {
     private static final String COVERAGE_SIDEBAR_PROP = "coverageSideBar"; // NOI18N
     private static final String COVERAGE_SIDEBAR_FOCUS = "coverageSideBarFocus"; // NOI18N
     private static final String FOCUS_KEY_BINDING = "control shift F11";
-    private final FileObject fileForDocument;
+    @NullAllowed private final FileObject fileForDocument;
     private boolean enabled;
 
     /**
@@ -114,7 +116,7 @@ public class CoverageSideBar extends javax.swing.JPanel {
         return (CoverageSideBar) target.getClientProperty(COVERAGE_SIDEBAR_PROP);
     }
 
-    public void setCoverage(FileCoverageDetails details) {
+    public void setCoverage(@NullAllowed FileCoverageDetails details) {
         if (details != null) {
             FileCoverageSummary summary = details.getSummary();
             float coverage = summary.getCoveragePercentage();
@@ -355,6 +357,7 @@ public class CoverageSideBar extends javax.swing.JPanel {
         return false;
     }
 
+    @CheckForNull
     private Project getProject() {
         if (fileForDocument != null) {
             Project project = FileOwnerQuery.getOwner(fileForDocument);
@@ -364,6 +367,7 @@ public class CoverageSideBar extends javax.swing.JPanel {
         return null;
     }
 
+    @CheckForNull
     private CoverageProvider getProvider() {
         Project project = getProject();
         if (project != null) {

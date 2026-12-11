@@ -30,6 +30,7 @@ import java.util.Objects;
 import javax.swing.AbstractAction;
 import javax.swing.Action;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.javascript.bower.file.BowerJson;
@@ -92,7 +93,7 @@ public final class BowerLibraries {
         private final ChangeSupport changeSupport = new ChangeSupport(this);
 
         // @GuardedBy("thread")
-        private Node bowerLibrariesNode;
+        @NullAllowed private Node bowerLibrariesNode;
 
 
         BowerLibrariesNodeList(Project project) {
@@ -258,7 +259,7 @@ public final class BowerLibraries {
             "# {2} - library type",
             "BowerLibrariesChildren.description.long={0}: {1} ({2})",
         })
-        private List<BowerLibraryInfo> getKeys(java.util.Map<String, String> dependencies, String badge, String libraryType) {
+        private List<BowerLibraryInfo> getKeys(java.util.Map<String, String> dependencies, @NullAllowed String badge, String libraryType) {
             if (dependencies.isEmpty()) {
                 return Collections.emptyList();
             }
@@ -276,7 +277,7 @@ public final class BowerLibraries {
             return keys;
         }
 
-        private Image geIcon(String badge) {
+        private Image geIcon(@NullAllowed String badge) {
             Image icon = icons.get(badge);
             if (icon == null) {
                 icon = ImageUtilities.loadImage(LIBRARIES_ICON);

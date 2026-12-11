@@ -21,6 +21,8 @@ package org.netbeans.modules.navigator;
 
 import java.util.Map;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.navigator.NavigatorPanel;
 import org.netbeans.spi.navigator.NavigatorPanelWithToolbar;
 import org.netbeans.spi.navigator.NavigatorPanelWithUndo;
@@ -40,7 +42,7 @@ public class LazyPanel implements NavigatorPanelWithUndo, NavigatorPanelWithTool
     }
 
     private final Map<String,?> attrs;
-    private NavigatorPanel delegate;
+    @NullAllowed private NavigatorPanel delegate;
 
     private LazyPanel(Map<String,?> attrs) {
         this.attrs = attrs;
@@ -61,6 +63,7 @@ public class LazyPanel implements NavigatorPanelWithUndo, NavigatorPanelWithTool
         }
     }
 
+    @CheckForNull
     @Override public String getDisplayHint() {
         if (delegate != null) {
             return delegate.getDisplayHint();
@@ -81,6 +84,7 @@ public class LazyPanel implements NavigatorPanelWithUndo, NavigatorPanelWithTool
         initialize().panelDeactivated();
     }
 
+    @CheckForNull
     @Override public Lookup getLookup() {
         return initialize().getLookup();
     }
@@ -90,6 +94,7 @@ public class LazyPanel implements NavigatorPanelWithUndo, NavigatorPanelWithTool
         return p instanceof NavigatorPanelWithUndo ? ((NavigatorPanelWithUndo) p).getUndoRedo() : UndoRedo.NONE;
     }
 
+    @CheckForNull
     @Override
     public JComponent getToolbarComponent() {
         NavigatorPanel p = initialize();

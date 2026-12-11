@@ -22,6 +22,8 @@ import com.sun.source.tree.IdentifierTree;
 import com.sun.source.tree.MemberSelectTree;
 import com.sun.source.tree.Tree;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import javax.lang.model.element.Element;
 import javax.lang.model.element.ElementKind;
@@ -39,12 +41,12 @@ final class ReferenceTransformer extends ErrorAwareTreePathScanner {
     private final ElementKind kind;
     private final String name;
     private final WorkingCopy copy;
-    private final Element target;
-    private Element shadowed;
-    private Element shadowedGate;
+    @NullAllowed private final Element target;
+    @NullAllowed private Element shadowed;
+    @NullAllowed private Element shadowedGate;
     
     public ReferenceTransformer(WorkingCopy info, ElementKind kind, 
-            MemberSearchResult result, String name, Element target) {
+            MemberSearchResult result, String name, @NullAllowed Element target) {
         this.kind = kind;
         this.name = name;
         this.copy = info;
@@ -64,14 +66,16 @@ final class ReferenceTransformer extends ErrorAwareTreePathScanner {
         }
     }
 
+    @CheckForNull
     @Override
-    public Object scan(TreePath path, Object p) {
+    public Object scan(TreePath path, @NullAllowed Object p) {
         if (shadowed == null || shadowedGate == null) {
             return null;
         }
         return super.scan(path, p);
     }
 
+    @CheckForNull
     @Override
     public Object visitMemberSelect(MemberSelectTree node, Object p) {
         Object o = scan(node.getExpression(), p);
@@ -113,6 +117,7 @@ final class ReferenceTransformer extends ErrorAwareTreePathScanner {
         }
     }
 
+    @CheckForNull
     @Override
     public Object visitIdentifier(IdentifierTree node, Object p) {
         String nn = node.getName().toString();

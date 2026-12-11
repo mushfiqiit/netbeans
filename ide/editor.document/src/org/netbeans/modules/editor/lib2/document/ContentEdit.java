@@ -21,6 +21,7 @@ package org.netbeans.modules.editor.lib2.document;
 import javax.swing.undo.CannotRedoException;
 import javax.swing.undo.CannotUndoException;
 import javax.swing.undo.UndoableEdit;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.editor.util.CharSequenceUtilities;
 import org.openide.util.NbBundle;
 
@@ -61,9 +62,9 @@ public abstract class ContentEdit implements UndoableEdit {
      */
     final String text; // 16 + 4 = 20 bytes
     
-    MarkVector.MarkUpdate[] markUpdates; // 20 + 4 = 24 bytes
+    @NullAllowed MarkVector.MarkUpdate[] markUpdates; // 20 + 4 = 24 bytes
 
-    MarkVector.MarkUpdate[] bbMarkUpdates; // 24 + 4 = 28 bytes
+    @NullAllowed MarkVector.MarkUpdate[] bbMarkUpdates; // 24 + 4 = 28 bytes
 
     // Composition of ALIVE_BIT and HAS_BEEN_DONE_BIT
     private int statusBits; // 28 + 4 = 32 bytes

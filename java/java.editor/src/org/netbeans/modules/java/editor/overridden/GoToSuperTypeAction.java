@@ -35,6 +35,7 @@ import javax.lang.model.element.TypeElement;
 import javax.swing.SwingUtilities;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.JavaSource;
 import org.netbeans.api.java.source.JavaSource.Phase;
@@ -119,6 +120,7 @@ public class GoToSuperTypeAction extends BaseAction {
         }
     }
 
+    @CheckForNull
     private static ExecutableElement resolveMethodElement(CompilationInfo info, int caret) {
         TreePath path = info.getTreeUtilities().pathFor(caret);
 

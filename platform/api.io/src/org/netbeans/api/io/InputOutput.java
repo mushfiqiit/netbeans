@@ -270,18 +270,19 @@ public abstract class InputOutput implements Lookup.Provider {
             return provider.isIOClosed(ioObject);
         }
 
+        @CheckForNull
         @Override
         public String getDescription() {
             return provider.getIODescription(ioObject);
         }
 
         @Override
-        public void setDescription(String description) {
+        public void setDescription(@NullAllowed String description) {
             provider.setIODescription(ioObject, description);
         }
 
         @Override
-        public void show(Set<ShowOperation> operations) {
+        public void show(@NullAllowed Set<ShowOperation> operations) {
             provider.showIO(ioObject,
                     operations != null
                             ? operations

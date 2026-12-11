@@ -52,6 +52,8 @@ import org.apache.maven.model.InputLocation;
 import org.apache.maven.project.MavenProject;
 import org.codehaus.plexus.component.configurator.expression.ExpressionEvaluator;
 import org.codehaus.plexus.util.xml.Xpp3Dom;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.java.platform.JavaPlatformManager;
 import org.netbeans.api.java.platform.PlatformsCustomizer;
@@ -100,6 +102,7 @@ public class CompilePanel extends javax.swing.JPanel implements HelpCtx.Provider
 
     private static final Logger LOG = Logger.getLogger(CompilePanel.class.getName());
 
+    @CheckForNull
     private static JavaPlatform getDefaultMavenPlatform() {
         String mavenDefaultJdk = MavenSettings.getDefault().getDefaultJdk();
         if (mavenDefaultJdk != null && !mavenDefaultJdk.isEmpty()) {
@@ -144,7 +147,7 @@ public class CompilePanel extends javax.swing.JPanel implements HelpCtx.Provider
         comSourceLevel.setSelectedItem(sourceLevel);
         // TODO use ComboBoxUpdater to boldface the label when not an inherited default
         comSourceLevel.addActionListener(new ActionListener() {
-            private ModelOperation<POMModel> operation;
+            @NullAllowed private ModelOperation<POMModel> operation;
             @Override
             public void actionPerformed(ActionEvent ae) {
                 handle.removePOMModification(operation);
@@ -164,14 +167,15 @@ public class CompilePanel extends javax.swing.JPanel implements HelpCtx.Provider
             cbCompileOnSave.setEnabled(false);
         }
         new CheckBoxUpdater(cbCompileOnSave) {
-            private String modifiedValue;
-            private ModelOperation<POMModel> operation;
+            @NullAllowed private String modifiedValue;
+            @NullAllowed private ModelOperation<POMModel> operation;
 
             @Override
             public boolean getDefaultValue() {
                 return false; // see org.netbeans.modules.maven.api.execute.RunUtils#isCompileOnSaveEnabled
             }
 
+            @CheckForNull
             @Override
             public Boolean getValue() {
                 if (!cosSupported) {
@@ -228,6 +232,7 @@ public class CompilePanel extends javax.swing.JPanel implements HelpCtx.Provider
 
         new CheckBoxUpdater(cbDebug) {
             private static final String PARAM_DEBUG = "debug";
+            @CheckForNull
             @Override
             public Boolean getValue() {
                 String val = getCompilerParam(handle, PARAM_DEBUG);
@@ -259,7 +264,7 @@ public class CompilePanel extends javax.swing.JPanel implements HelpCtx.Provider
         new CheckBoxUpdater(cbLint) {
             private final boolean currentlyEnabled;
             private final boolean notInParentPom;
-            private ModelOperation<POMModel> operation;
+            @NullAllowed private ModelOperation<POMModel> operation;
             {
                 CompilerArgsQueryResult result = CompilerArgsQuery.getCompilerArgs(handle);
                 if (result != null && isLintEnabled(result.args)) { 
@@ -271,6 +276,7 @@ public class CompilePanel extends javax.swing.JPanel implements HelpCtx.Provider
                 }
             }
 
+            @CheckForNull
             @Override
             public Boolean getValue() {
                 return currentlyEnabled && notInParentPom ? true : null;
@@ -320,9 +326,9 @@ public class CompilePanel extends javax.swing.JPanel implements HelpCtx.Provider
 
         // java platform updater
         ComboBoxUpdater<Union2<JavaPlatform, String>> platformComboBoxUpdater = new ComboBoxUpdater<>(comJavaPlatform, lblJavaPlatform) {
-            private String modifiedValue;
+            @NullAllowed private String modifiedValue;
             private static final String DEFAULT_PLATFORM_VALUE = "@@DEFAULT@@";
-            private ModelOperation<POMModel> operation;
+            @NullAllowed private ModelOperation<POMModel> operation;
             
             @Override
             public Union2<JavaPlatform, String> getValue() {
@@ -577,8 +583,8 @@ public class CompilePanel extends javax.swing.JPanel implements HelpCtx.Provider
     static final class SourceLevelComboBoxModel extends AbstractListModel<String> implements ComboBoxModel<String> {
 
         private final ComboBoxModel platformComboBoxModel;
-        private String selectedSourceLevel;
-        private List<Integer> sourceLevelRange;
+        @NullAllowed private String selectedSourceLevel;
+        @NullAllowed private List<Integer> sourceLevelRange;
 
         private static final long serialVersionUID = 1L;
 
@@ -613,6 +619,7 @@ public class CompilePanel extends javax.swing.JPanel implements HelpCtx.Provider
             fireContentsChanged(this, 0, getSize());
         }
 
+        @CheckForNull
         @Override
         public Object getSelectedItem() {
             return selectedSourceLevel;
@@ -844,11 +851,13 @@ public class CompilePanel extends javax.swing.JPanel implements HelpCtx.Provider
 
     private static class CompilerArgsQuery implements PluginPropertyUtils.ConfigurationBuilder<CompilerArgsQueryResult> {
 
+        @CheckForNull
         private static CompilerArgsQueryResult getCompilerArgs(ModelHandle2 handle) {
             return PluginPropertyUtils.getPluginPropertyBuildable(
                     handle.getProject(), GROUP_APACHE_PLUGINS, PLUGIN_COMPILER, "compile", new CompilerArgsQuery());
         }
 
+        @CheckForNull
         @Override
         public CompilerArgsQueryResult build(Xpp3Dom config, ExpressionEvaluator eval) {
             if (config != null) {
@@ -869,6 +878,7 @@ public class CompilePanel extends javax.swing.JPanel implements HelpCtx.Provider
         }
     }
 
+    @CheckForNull
     String getCompilerParam(ModelHandle2 handle, String param) {
         CompilerParamOperation oper = (CompilerParamOperation) operations.get(param);
         if (oper != null) {
@@ -909,7 +919,7 @@ public class CompilePanel extends javax.swing.JPanel implements HelpCtx.Provider
         return config;
     }
 
-    private static POMExtensibilityElement getOrCreateElement(POMModel model, POMComponent parent, String name, String text) {
+    private static POMExtensibilityElement getOrCreateElement(POMModel model, POMComponent parent, String name, @NullAllowed String text) {
         POMExtensibilityElement elem = getElement(parent, name, text);
         if (elem != null) {
             return elem;
@@ -917,7 +927,7 @@ public class CompilePanel extends javax.swing.JPanel implements HelpCtx.Provider
         return createElement(model, parent, name, text);
     }
 
-    private static POMExtensibilityElement createElement(POMModel model, POMComponent parent, String name, String text) {
+    private static POMExtensibilityElement createElement(POMModel model, POMComponent parent, String name, @NullAllowed String text) {
         POMExtensibilityElement elem = model.getFactory().createPOMExtensibilityElement(QName.valueOf(name));
         if (text != null) {
             elem.setElementText(text);
@@ -926,7 +936,8 @@ public class CompilePanel extends javax.swing.JPanel implements HelpCtx.Provider
         return elem;
     }
 
-    private static POMExtensibilityElement getElement(POMComponent parent, String name, String text) {
+    @CheckForNull
+    private static POMExtensibilityElement getElement(POMComponent parent, String name, @NullAllowed String text) {
         for (POMExtensibilityElement element : parent.getExtensibilityElements()) {
             if (element.getQName().getLocalPart().equals(name) && (text == null || text.equals(element.getElementText()))) {
                 return element;

@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.options.OptionsDisplayer;
 import org.netbeans.modules.javascript.nodejs.api.NodeJsSupport;
@@ -57,6 +58,7 @@ public class TypeScriptLSP implements LanguageServerProvider {
 
     private final AtomicBoolean missingNodeWarningIssued = new AtomicBoolean();
 
+    @CheckForNull
     @Override
     @Messages({"WARN_NoNode=node.js not found, TypeScript support disabled.",
                "DESC_NoNode=Please specify node.js location in the Tools/Options, and restart the IDE."

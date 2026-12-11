@@ -20,6 +20,8 @@ package org.netbeans.modules.editor.lib2.document;
 
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.editor.util.ArrayUtilities;
 
 /**
@@ -176,7 +178,7 @@ final class MarkVector {
      * @param markUpdates possible mark updates in case this is redo of a removal.
      * @return position at offset or null (if offsetPos was false).
      */
-    void insertUpdate(int offset, int length, MarkUpdate[] markUpdates) {
+    void insertUpdate(int offset, int length, @NullAllowed MarkUpdate[] markUpdates) {
         // According to AbstractDocument's implementation positions at offset=0 should stay
         // so treat them like backward-bias marks
         boolean backwardBiasHandling = isBackwardBiasMarks() || offset == 0;
@@ -339,6 +341,7 @@ final class MarkVector {
      * @param length length >= 0.
      * @return mark updates or null if none needed.
      */
+    @CheckForNull
     MarkUpdate[] removeUpdate(int offset, int length) {
         int index; // Index of first mark to restore its offset upon undo of removal
         int endIndex; // End index of marks to restore their offset upon undo of removal
@@ -594,6 +597,7 @@ final class MarkVector {
         disposedMarkCount = 0;
     }
     
+    @CheckForNull
     String consistencyError(int maxOffset) {
         int markCount = markCount();
         int lastOffset = 0;
@@ -635,7 +639,7 @@ final class MarkVector {
                 '<' + (offsetGapStart+offsetGapLength) + ",...>"; // NOI18N
     }
     
-    public String toStringDetail(Mark accentMark) {
+    public String toStringDetail(@NullAllowed Mark accentMark) {
         StringBuilder sb = new StringBuilder(200);
         sb.append(toString()).append(", IHC=").append(System.identityHashCode(this)).append('\n');
         int markCount = markCount();

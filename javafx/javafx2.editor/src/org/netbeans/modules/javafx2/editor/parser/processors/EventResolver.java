@@ -22,6 +22,7 @@ import javax.lang.model.element.ExecutableElement;
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.ElementFilter;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.modules.javafx2.editor.ErrorMark;
 import org.netbeans.modules.javafx2.editor.completion.beans.FxBean;
@@ -43,9 +44,9 @@ import static org.netbeans.modules.javafx2.editor.parser.processors.Bundle.*;
  */
 public class EventResolver extends FxNodeVisitor.ModelTreeTraversal implements ModelBuilderStep {
     private BuildEnvironment    env;
-    private FxBean bean;
-    private TypeElement controllerElement;
-    private TypeMirror eventType;
+    @NullAllowed private FxBean bean;
+    @NullAllowed private TypeElement controllerElement;
+    @NullAllowed private TypeMirror eventType;
     
     public EventResolver() {
     }

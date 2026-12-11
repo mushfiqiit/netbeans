@@ -26,6 +26,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.jpda.JPDADebugger;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.platform.JavaPlatform;
@@ -114,6 +115,7 @@ public final class GradleJavaDebuggerImpl implements GradleJavaDebugger {
         }
     }
 
+    @CheckForNull
     private ClassPath getJdkSources() {
         JavaPlatform jdk = JavaRunUtils.getActivePlatform(project).second();
         if (jdk != null) {

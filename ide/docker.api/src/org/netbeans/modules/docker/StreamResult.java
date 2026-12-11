@@ -22,6 +22,7 @@ import java.io.Closeable;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.Charset;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  *
@@ -33,6 +34,7 @@ public interface StreamResult extends Closeable {
 
     InputStream getStdOut();
 
+    @CheckForNull
     InputStream getStdErr();
 
     boolean hasTty();

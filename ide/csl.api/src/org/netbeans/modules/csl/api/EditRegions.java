@@ -23,6 +23,7 @@ import java.util.Set;
 import javax.swing.text.BadLocationException;
 
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.editor.EditRegionsImpl;
 import org.openide.filesystems.FileObject;
 
@@ -43,7 +44,7 @@ public abstract class EditRegions {
      */
     public abstract void edit (@NonNull FileObject file, @NonNull Set<OffsetRange> regions, int caretOffset) throws BadLocationException;
 
-    private static EditRegions      editRegions;
+    @NullAllowed private static EditRegions      editRegions;
 
     @NonNull
     public static synchronized EditRegions getInstance () {

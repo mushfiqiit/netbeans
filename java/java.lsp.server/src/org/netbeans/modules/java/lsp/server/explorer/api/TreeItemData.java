@@ -22,6 +22,8 @@ import java.awt.Image;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.Arrays;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Decoration(s) for the TreeItem. Allows various contributors to supply visuals or data for the remove LSP client.
@@ -35,10 +37,10 @@ public final class TreeItemData {
     public static final URI NO_URI;
     public static final String NO_COMMAND = new String("<no command>"); // NOI18N
     
-    private Image iconImage;
-    private String[] contextValues;
-    private String command;
-    private URI resourceURI;
+    @NullAllowed private Image iconImage;
+    @NullAllowed private String[] contextValues;
+    @NullAllowed private String command;
+    @NullAllowed private URI resourceURI;
     private boolean leaf;
     
     static {
@@ -62,15 +64,17 @@ public final class TreeItemData {
     }
     
 
+    @CheckForNull
     public URI getResourceURI() {
         return resourceURI;
     }
 
-    public TreeItemData setResourceURI(URI resourceURI) {
+    public TreeItemData setResourceURI(@NullAllowed URI resourceURI) {
         this.resourceURI = resourceURI;
         return this;
     }
 
+    @CheckForNull
     public String[] getContextValues() {
         return contextValues;
     }
@@ -94,6 +98,7 @@ public final class TreeItemData {
         return this;
     }
     
+    @CheckForNull
     public String getCommand() {
         return command;
     }
@@ -103,6 +108,7 @@ public final class TreeItemData {
         return this;
     }
 
+    @CheckForNull
     public Image getIconImage() {
         return iconImage;
     }

@@ -73,7 +73,7 @@ public class J2SEVolumeCustomizer extends javax.swing.JPanel implements Customiz
     private LibraryImplementation impl;
     private LibraryStorageArea area;
     private VolumeContentModel model;
-    private Boolean allowRelativePaths = null;
+    @NullAllowed private Boolean allowRelativePaths = null;
 
     J2SEVolumeCustomizer (String volumeType) {
         this.volumeType = volumeType;
@@ -159,8 +159,9 @@ public class J2SEVolumeCustomizer extends javax.swing.JPanel implements Customiz
         return null;
     }
 
+    @CheckForNull
     static URI pathToURI(
-            final File baseFolder,
+            @NullAllowed final File baseFolder,
             final String fileName,
             final String volume) throws MalformedURLException, URISyntaxException {
         File f = new File(fileName);
@@ -558,6 +559,7 @@ public class J2SEVolumeCustomizer extends javax.swing.JPanel implements Customiz
         return result.toArray(new URI[0]);
     }
 
+    @CheckForNull
     private static String checkFile(File f, String volume) {
         FileObject fo = FileUtil.toFileObject(f);
         if (volume.equals(J2SELibraryTypeProvider.VOLUME_TYPE_JAVADOC)) {
@@ -653,7 +655,7 @@ public class J2SEVolumeCustomizer extends javax.swing.JPanel implements Customiz
     }
 
 
-    private static File lastFolder = null;
+    @NullAllowed private static File lastFolder = null;
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

@@ -19,6 +19,7 @@
 package org.netbeans.modules.maven.model.pom;
 
 import javax.xml.namespace.QName;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -29,7 +30,7 @@ public final class POMQName {
     public static final String NS_URI = "http://maven.apache.org/POM/4.0.0";  // NOI18N
     public static final String NS_PREFIX = "pom";   // NOI18N        
     
-    public static QName createQName(String localName, boolean ns) {
+    public static QName createQName(@NullAllowed String localName, boolean ns) {
         if (ns) {
             return new QName(NS_URI, localName, NS_PREFIX);
         } else {

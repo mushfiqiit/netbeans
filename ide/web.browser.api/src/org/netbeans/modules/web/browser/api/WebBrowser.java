@@ -29,6 +29,7 @@ import java.util.prefs.PreferenceChangeListener;
 import java.util.prefs.Preferences;
 import javax.swing.ImageIcon;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.api.project.Project;
 import org.netbeans.core.IDESettings;
@@ -48,7 +49,7 @@ import org.openide.util.RequestProcessor;
 public final class WebBrowser {
 
     private WebBrowserFactoryDescriptor factoryDesc;
-    private Preferences prefs = null;
+    @NullAllowed private Preferences prefs = null;
     private ChangeSupport changeSupport = new ChangeSupport(this);
     private static RequestProcessor RP = new RequestProcessor();
 

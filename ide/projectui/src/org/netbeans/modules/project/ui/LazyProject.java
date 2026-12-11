@@ -25,6 +25,8 @@ import java.util.Collection;
 import java.util.Collections;
 import javax.swing.Action;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectInformation;
 import org.netbeans.spi.project.ui.LogicalViewProvider;
@@ -53,7 +55,7 @@ Project, ProjectInformation, LogicalViewProvider, RecommendedTemplates {
     URL url;
     String displayName;
     ExtIcon icon;
-    private FileObject fo;
+    @NullAllowed private FileObject fo;
 
     public LazyProject(URL url, String displayName, ExtIcon icon) {
         super();
@@ -113,6 +115,7 @@ Project, ProjectInformation, LogicalViewProvider, RecommendedTemplates {
         return new ProjNode(Lookups.singleton(this));
     }
 
+    @CheckForNull
     @Override
     public Node findPath(Node root, Object target) {
         return null;

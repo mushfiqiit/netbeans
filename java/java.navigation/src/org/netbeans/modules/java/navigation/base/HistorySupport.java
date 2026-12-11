@@ -41,6 +41,7 @@ import javax.swing.JList;
 import javax.swing.ListCellRenderer;
 import javax.swing.event.ListDataEvent;
 import javax.swing.event.ListDataListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ElementHandle;
@@ -176,8 +177,8 @@ public class HistorySupport {
         private final HistorySupport history;
         private final String emptyMessage;
         //@GuardedBy("this")
-        private List<?> cache;
-        private Object selectedItem;
+        @NullAllowed private List<?> cache;
+        @NullAllowed private Object selectedItem;
 
         HistoryModel(
                 @NonNull final HistorySupport history,
@@ -197,6 +198,7 @@ public class HistorySupport {
             }
         }
 
+        @CheckForNull
         @Override
         public Object getSelectedItem() {
             return selectedItem;

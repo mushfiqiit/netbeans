@@ -33,6 +33,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.java.platform.JavaPlatformManager;
 
@@ -99,7 +101,7 @@ public class ConfigurationImpl implements ProjectConfiguration {
         private List<ConfigurationImpl> configurations = Collections.emptyList();
         private ConfigurationImpl active;
 
-        public ProviderImpl(FileObject jdkRoot, File buildDir) {
+        public ProviderImpl(FileObject jdkRoot, @NullAllowed File buildDir) {
             this.jdkRoot = jdkRoot;
             this.buildDir = new File(FileUtil.toFile(jdkRoot), "build");
             ProjectManager.mutex().postWriteRequest(new Runnable() {
@@ -214,6 +216,7 @@ public class ConfigurationImpl implements ProjectConfiguration {
             WORKER.post(() -> checkAndRegisterPlatform());
         }
 
+        @CheckForNull
         private Preferences prefs() {
             FileObject javaBase = BuildUtils.getFileObject(jdkRoot, "jdk/src/java.base");
             if (javaBase == null)

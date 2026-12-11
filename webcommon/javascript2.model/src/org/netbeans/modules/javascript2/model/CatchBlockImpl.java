@@ -22,6 +22,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.javascript2.types.api.DeclarationScope;
 import org.netbeans.modules.javascript2.types.api.Identifier;
@@ -37,7 +38,7 @@ public class CatchBlockImpl extends DeclarationScopeImpl implements JsFunction {
 
     private final List<JsObject> parameters;
 
-    public CatchBlockImpl(DeclarationScope inFunction, Identifier exception, OffsetRange range, String mimeType) {
+    public CatchBlockImpl(DeclarationScope inFunction, @NullAllowed Identifier exception, OffsetRange range, String mimeType) {
         super(inFunction, (JsObject)inFunction, new Identifier(getBlockName((JsObject)inFunction), OffsetRange.NONE),
                 range, mimeType, null); //NOI18N
         this.parameters = new ArrayList<>();

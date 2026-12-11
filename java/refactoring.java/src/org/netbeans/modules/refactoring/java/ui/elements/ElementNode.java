@@ -28,7 +28,9 @@ import javax.lang.model.element.Modifier;
 import javax.swing.Action;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ClasspathInfo;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.java.source.SourceUtils;
@@ -57,7 +59,7 @@ import org.openide.util.lookup.InstanceContent.Convertor;
  */
 public class ElementNode extends AbstractNode {
 
-    private static Node WAIT_NODE;
+    @NullAllowed private static Node WAIT_NODE;
     private Description description;
     private final DescriptionFilter filters;
 
@@ -82,6 +84,7 @@ public class ElementNode extends AbstractNode {
         return getIcon(type);
     }
 
+    @CheckForNull
     @Override
     public java.lang.String getDisplayName() {
         if (description.name != null) {
@@ -147,6 +150,7 @@ public class ElementNode extends AbstractNode {
         }
     }
 
+    @CheckForNull
     public ElementNode getNodeForElement(ElementHandle<Element> eh) {
 
         if (getDescription().elementHandle != null
@@ -322,6 +326,7 @@ public class ElementNode extends AbstractNode {
     };
     private static final Convertor<Description, DataObject> ConvertDescription2DataObject = new InstanceContent.Convertor<Description, DataObject>() {
 
+        @CheckForNull
         public DataObject convert(Description d) {
             try {
                 final FileObject fo = d.getFileObject();

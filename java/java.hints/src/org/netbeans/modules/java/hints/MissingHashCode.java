@@ -30,6 +30,7 @@ import javax.lang.model.element.Modifier;
 import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.ExecutableElement;
 import javax.swing.JEditorPane;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.JavaSource;
 import org.netbeans.api.java.source.ModificationResult;
@@ -59,6 +60,7 @@ import org.openide.util.NbBundle;
 @Hint(displayName = "#DN_org.netbeans.modules.java.hints.MissingHashCode", description = "#DESC_org.netbeans.modules.java.hints.MissingHashCode", id="org.netbeans.modules.java.hints.MissingHashCode", category="general", enabled=true, options=Options.QUERY, suppressWarnings="EqualsAndHashcode")
 public class MissingHashCode {
 
+    @CheckForNull
     @TriggerTreeKind(Kind.CLASS)
     public static List<ErrorDescription> run(HintContext ctx) {
         CompilationInfo compilationInfo = ctx.getInfo();
@@ -146,6 +148,7 @@ public class MissingHashCode {
             return NbBundle.getMessage(MissingHashCode.class, msg);
         }
         
+        @CheckForNull
         public ChangeInfo implement() throws IOException {
             ModificationResult result = JavaSource.forFileObject(file).runModificationTask(this);
             if (fieldFound) {

@@ -19,6 +19,8 @@
 package org.netbeans.modules.profiler.oql.engine.api;
 
 import java.lang.ref.WeakReference;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.profiler.heap.Heap;
 import org.netbeans.lib.profiler.heap.Instance;
 import org.netbeans.lib.profiler.heap.JavaClass;
@@ -30,7 +32,7 @@ import org.netbeans.lib.profiler.heap.JavaClass;
  */
 public final class ReferenceChain {
     private WeakReference<Object> obj;	// Object referred to
-    ReferenceChain next;	// Next in chain
+    @NullAllowed ReferenceChain next;	// Next in chain
     private Heap heap;
     private long id;
     private char type;
@@ -38,7 +40,7 @@ public final class ReferenceChain {
     private static char TYPE_INSTANCE = 0;
     private static char TYPE_CLASS = 1;
     
-    public ReferenceChain(Heap heap, Object obj, ReferenceChain next) {
+    public ReferenceChain(Heap heap, Object obj, @NullAllowed ReferenceChain next) {
         this.obj = new WeakReference<>(obj);
         this.next = next;
         this.heap = heap;
@@ -65,6 +67,7 @@ public final class ReferenceChain {
         return o;
     }
 
+    @CheckForNull
     public ReferenceChain getNext() {
         return next;
     }
@@ -101,7 +104,7 @@ public final class ReferenceChain {
     }
 
     @Override
-    public boolean equals(Object obj) {
+    public boolean equals(@NullAllowed Object obj) {
         if (obj == null) {
             return false;
         }

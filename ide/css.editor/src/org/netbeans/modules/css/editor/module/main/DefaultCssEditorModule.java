@@ -34,6 +34,8 @@ import java.util.regex.Matcher;
 import java.util.stream.Collectors;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenSequence;
 import org.netbeans.lib.editor.util.CharSequenceUtilities;
@@ -114,7 +116,7 @@ public class DefaultCssEditorModule extends CssEditorModule {
         module("contain", "http://www.w3.org/TR/css-contain-3"), //NOI18N
         module("other", null) //NOI18N
     };
-    private static Map<String, PropertyDefinition> propertyDescriptors;
+    @NullAllowed private static Map<String, PropertyDefinition> propertyDescriptors;
 
     private static CssModule module(String name, String url) {
         return new DefaultCssModule(name, url);
@@ -158,13 +160,15 @@ public class DefaultCssEditorModule extends CssEditorModule {
 
     private static class Css21HelpResolver extends HelpResolver {
 
+        @CheckForNull
         @Override
         public String getHelp(FileObject context, PropertyDefinition property) {
             return CssHelpResolver.instance().getPropertyHelp(property.getName());
         }
 
+        @CheckForNull
         @Override
-        public URL resolveLink(FileObject context, PropertyDefinition property, String link) {
+        public URL resolveLink(@NullAllowed FileObject context, PropertyDefinition property, String link) {
 //            return CssHelpResolver.getHelpZIPURLasString() == null ? null :
 //            new ElementHandle.UrlHandle(CssHelpResolver.getHelpZIPURLasString() +
 //                    normalizeLink( elementHandle, link));
@@ -194,6 +198,7 @@ public class DefaultCssEditorModule extends CssEditorModule {
         return getProperties().keySet();
     }
 
+    @CheckForNull
     @Override
     public PropertyDefinition getPropertyDefinition(String propertyName) {
         PropertyDefinition pd = getProperties().get(propertyName);
@@ -205,7 +210,7 @@ public class DefaultCssEditorModule extends CssEditorModule {
     }
 
     @Override
-    public Collection<HelpResolver> getHelpResolvers(FileObject context) {
+    public Collection<HelpResolver> getHelpResolvers(@NullAllowed FileObject context) {
         //CSS2.1 legacy help - to be removed
         return Arrays.asList(new HelpResolver[]{
             new Css21HelpResolver(),
@@ -294,6 +299,7 @@ public class DefaultCssEditorModule extends CssEditorModule {
         };
     }
 
+    @CheckForNull
     @Override
     public <T extends Set<OffsetRange>> NodeVisitor<T> getMarkOccurrencesNodeVisitor(EditorFeatureContext context, T result) {
 
@@ -436,6 +442,7 @@ public class DefaultCssEditorModule extends CssEditorModule {
 
     }
 
+    @CheckForNull
     @Override
     public Pair<OffsetRange, FutureParamTask<DeclarationLocation, EditorFeatureContext>> getDeclaration(final Document document, final int caretOffset) {
         //first try to find the reference span
@@ -481,6 +488,7 @@ public class DefaultCssEditorModule extends CssEditorModule {
         //possibly using also parser result
         FutureParamTask<DeclarationLocation, EditorFeatureContext> callable = new FutureParamTask<DeclarationLocation, EditorFeatureContext>() {
 
+            @CheckForNull
             @Override
             public DeclarationLocation run(final EditorFeatureContext context) {
                 final AtomicReference<DeclarationLocation> result = new AtomicReference<>();

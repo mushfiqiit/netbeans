@@ -22,6 +22,7 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.beans.Customizer;
 import javax.swing.JPanel;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.dbgp.breakpoints.LineBreakpoint;
 import org.netbeans.spi.debugger.ui.Controller;
 import org.openide.util.NbBundle;
@@ -30,7 +31,7 @@ public class DbgpLineBreakpointCustomizer extends JPanel implements Customizer, 
 
     private static final long serialVersionUID = 3626744241527549679L;
 
-    private LineBreakpoint b;
+    @NullAllowed private LineBreakpoint b;
     private DbgpLineBreakpointCustomizerPanel c;
 
     public DbgpLineBreakpointCustomizer() {

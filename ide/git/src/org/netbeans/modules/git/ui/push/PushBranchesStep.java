@@ -34,6 +34,7 @@ import java.util.logging.Logger;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.libs.git.GitBranch;
 import org.netbeans.libs.git.GitException;
 import org.netbeans.libs.git.GitRemoteConfig;
@@ -232,6 +233,7 @@ public class PushBranchesStep extends AbstractWizardPanel implements WizardDescr
         return localObjects.getSelectedBranches();
     }
     
+    @CheckForNull
     private static String getDestructiveActionMessage (List<PushMapping> selectedObjects) {
         StringBuilder sb = new StringBuilder(100);
         for (PushMapping m : selectedObjects) {

@@ -33,6 +33,7 @@ import java.util.regex.Pattern;
 import javax.lang.model.element.Element;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.lexer.JavaTokenId;
 import org.netbeans.api.java.lexer.JavadocTokenId;
 import org.netbeans.api.java.source.CompilationInfo;
@@ -110,6 +111,7 @@ public final class JavadocCompletionUtils {
         return isInsideToken(jdts, offset) && !isInsideIndent(jdts.token(), offset - jdts.offset());
     }
     
+    @CheckForNull
     public static TreePath findJavadoc(CompilationInfo javac, int offset) {
         TokenSequence<JavaTokenId> ts = SourceUtils.getJavaTokenSequence(javac.getTokenHierarchy(), offset);
         if (ts == null || !movedToJavadocToken(ts, offset)) {
@@ -149,6 +151,7 @@ public final class JavadocCompletionUtils {
         return tp;
     }
     
+    @CheckForNull
     public static TokenSequence<JavadocTokenId> findJavadocTokenSequence(CompilationInfo javac, int offset) {
         TokenSequence<JavaTokenId> ts = SourceUtils.getJavaTokenSequence(javac.getTokenHierarchy(), offset);
         if (ts == null || !movedToJavadocToken(ts, offset)) {
@@ -170,6 +173,7 @@ public final class JavadocCompletionUtils {
      * @param e element for which the tokens are queried
      * @return javadoc token sequence or null.
      */
+    @CheckForNull
     @SuppressWarnings("fallthrough")
     public static TokenSequence<JavadocTokenId> findJavadocTokenSequence(CompilationInfo javac, Tree tree, Element e) {
         if (e == null || javac.getElementUtilities().isSynthetic(e))

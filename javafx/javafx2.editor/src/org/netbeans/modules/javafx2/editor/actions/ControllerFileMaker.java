@@ -25,6 +25,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.StringTokenizer;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.source.ClasspathInfo;
 import org.netbeans.api.java.source.CompilationInfo;
@@ -56,7 +58,7 @@ import static org.netbeans.modules.javafx2.editor.actions.Bundle.*;
  */
 class ControllerFileMaker {
     private DataObject  context;
-    private DataObject  controllerFile;
+    @NullAllowed private DataObject  controllerFile;
     private String      controllerClassName;
     private boolean     hasControllerName;
 
@@ -78,6 +80,7 @@ class ControllerFileMaker {
      * existing one - if one is mentioned in the source file.
      * @return {@code null} in the case of an error
      */
+    @CheckForNull
     @NbBundle.Messages({
         "TITLE_makeController=Make Controller",
         "ERR_controllerClassNotValid=Controller class name is not a valid identifier",

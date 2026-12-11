@@ -30,6 +30,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.project.classpath.ProjectClassPathModifier;
 import org.netbeans.api.progress.ProgressHandle;
@@ -328,7 +330,7 @@ public class JavaFXProjectWizardIterator implements WizardDescriptor.ProgressIns
     }
     private transient int index;
     private transient WizardDescriptor.Panel[] panels;
-    private transient WizardDescriptor wiz;
+    @NullAllowed private transient WizardDescriptor wiz;
 
     @Override
     public void initialize(WizardDescriptor wiz) {
@@ -477,6 +479,7 @@ public class JavaFXProjectWizardIterator implements WizardDescriptor.ProgressIns
             name.indexOf('>')  >= 0;          //NOI18N
     }
 
+    @CheckForNull
     static File getCanonicalFile(File file) {
         try {
             return file.getCanonicalFile();

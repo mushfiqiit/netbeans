@@ -20,6 +20,7 @@ package org.netbeans.modules.visual.graph.layout.orthogonalsupport;
 
 import java.awt.geom.Line2D;
 import java.awt.geom.Point2D;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  *
@@ -34,6 +35,7 @@ public class GeometryUtils {
      * @param extrapolate
      * @return
      */
+    @CheckForNull
     public static Point2D getIntersectionPoint(Line2D line1, Line2D line2,
             boolean extrapolate) {
         if (extrapolate || line1.intersectsLine(line2)) {

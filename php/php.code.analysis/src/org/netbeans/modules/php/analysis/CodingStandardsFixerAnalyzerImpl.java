@@ -184,6 +184,7 @@ public final class CodingStandardsFixerAnalyzerImpl implements Analyzer {
         return null;
     }
 
+    @CheckForNull
     private String getValidCodingStandardsFixerVersion() {
         String codingStandardsFixerVersion = null;
         Preferences settings = context.getSettings();

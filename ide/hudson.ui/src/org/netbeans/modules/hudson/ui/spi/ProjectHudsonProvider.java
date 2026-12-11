@@ -29,6 +29,7 @@ import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ui.OpenProjects;
 import org.netbeans.modules.hudson.api.HudsonFolder;
@@ -50,6 +51,7 @@ public abstract class ProjectHudsonProvider {
      */
     public static ProjectHudsonProvider getDefault() {
         return new ProjectHudsonProvider() {
+            @CheckForNull
             public @Override Association findAssociation(Project p) {
                 for (ProjectHudsonProvider php : Lookup.getDefault().lookupAll(ProjectHudsonProvider.class)) {
                     Association a = php.findAssociation(p);
@@ -75,6 +77,7 @@ public abstract class ProjectHudsonProvider {
      * @param project a source project
      * @return an association with Hudson, or null if none is known
      */
+    @CheckForNull
     public abstract Association findAssociation(Project project);
 
     /**
@@ -83,6 +86,7 @@ public abstract class ProjectHudsonProvider {
      * @param assoc a possible association
      * @return a matching project, or null
      */
+    @CheckForNull
     public Project findAssociatedProject(Association assoc) {
         Map<Association,Project> assocs = new HashMap<Association,Project>();
         for (Project p : OpenProjects.getDefault().getOpenProjects()) {
@@ -128,7 +132,7 @@ public abstract class ProjectHudsonProvider {
         private final String jobURL;
         /** Server URL (first), sequence of folders, job name (last). */
         private final String[] jobPath;
-        private final String viewName;
+        @NullAllowed private final String viewName;
 
         /**
          * Creates an association.
@@ -230,6 +234,7 @@ public abstract class ProjectHudsonProvider {
         /**
          * @return the code name of the job on that server; may be null
          */
+        @CheckForNull
         public String getJobName() {
             if (jobPath.length == 2) {
                 return jobPath[1];
@@ -252,6 +257,7 @@ public abstract class ProjectHudsonProvider {
          *
          * @return The view name if available, null otherwise.
          */
+        @CheckForNull
         public String getViewName() {
             return this.viewName;
         }
@@ -298,6 +304,7 @@ public abstract class ProjectHudsonProvider {
          *
          * @return The folder with name {@code name}, or null if not found.
          */
+        @CheckForNull
         private HudsonFolder findFolderByName(Collection<HudsonFolder> folders,
                 String name) {
             for (HudsonFolder folder : folders) {
@@ -313,6 +320,7 @@ public abstract class ProjectHudsonProvider {
          *
          * @return The job with name {@code name}, or null if not found.
          */
+        @CheckForNull
         private HudsonJob findJobByName(Collection<HudsonJob> jobs,
                 String name) {
             for (HudsonJob job : jobs) {
@@ -323,7 +331,7 @@ public abstract class ProjectHudsonProvider {
             return null;
         }
 
-        public @Override boolean equals(Object obj) {
+        public @Override boolean equals(@NullAllowed Object obj) {
             if (!(obj instanceof Association)) {
                 return false;
             }

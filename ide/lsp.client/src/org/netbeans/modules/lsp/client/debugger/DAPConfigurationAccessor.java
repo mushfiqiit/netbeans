@@ -21,6 +21,7 @@ package org.netbeans.modules.lsp.client.debugger;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.lsp.client.debugger.api.DAPConfiguration;
 import org.openide.util.Exceptions;
 
@@ -44,6 +45,7 @@ public abstract class DAPConfigurationAccessor {
     public abstract InputStream getIn(DAPConfiguration config);
     public abstract boolean getDelayLaunch(DAPConfiguration config);
     public abstract Map<String, Object> getConfiguration(DAPConfiguration config);
+    @CheckForNull
     public abstract String getSessionName(DAPConfiguration config);
 
 }

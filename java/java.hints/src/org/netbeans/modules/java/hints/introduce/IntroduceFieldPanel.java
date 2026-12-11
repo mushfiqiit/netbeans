@@ -27,6 +27,7 @@ import javax.lang.model.element.Modifier;
 import javax.swing.JButton;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.TreePathHandle;
 import org.openide.NotificationLineSupport;
 import org.openide.util.NbBundle;
@@ -56,7 +57,7 @@ public class IntroduceFieldPanel extends javax.swing.JPanel implements ChangeLis
     private static final int ACCESS_DEFAULT = 3;
     private static final int ACCESS_PRIVATE = 4;
     
-    private int[] allowInitMethods;
+    @NullAllowed private int[] allowInitMethods;
     private boolean allowFinalInCurrentMethod;
     
     private JButton btnOk;
@@ -70,7 +71,7 @@ public class IntroduceFieldPanel extends javax.swing.JPanel implements ChangeLis
     
     private NameChangeSupport changeSupport;
     
-    private NotificationLineSupport notifier;
+    @NullAllowed private NotificationLineSupport notifier;
     
     private boolean refactorExisting;
     
@@ -87,7 +88,7 @@ public class IntroduceFieldPanel extends javax.swing.JPanel implements ChangeLis
      * @param type field/constant/variable
      * @param btnOk confirm button, to hook callbacks
      */
-    public IntroduceFieldPanel(String name, int[] allowInitMethods, int numOccurrences, boolean allowFinalInCurrentMethod, 
+    public IntroduceFieldPanel(String name, @NullAllowed int[] allowInitMethods, int numOccurrences, boolean allowFinalInCurrentMethod, 
             boolean variableRewrite, int type, String prefNode, JButton btnOk) {
         this.elementType = type;
         this.btnOk = btnOk;
@@ -185,7 +186,7 @@ public class IntroduceFieldPanel extends javax.swing.JPanel implements ChangeLis
         }
 
         @Override
-        protected boolean updateUI(MemberSearchResult result) {
+        protected boolean updateUI(@NullAllowed MemberSearchResult result) {
             if (notifier == null) {
                 return false;
             } 
@@ -680,11 +681,11 @@ public class IntroduceFieldPanel extends javax.swing.JPanel implements ChangeLis
     }
     
     //For tests:
-    private String fieldNameTest;
-    private Integer initializeInTest;
-    private Boolean replaceAllTest;
-    private Set<Modifier> accessTest;
-    private Boolean declareFinalTest;
+    @NullAllowed private String fieldNameTest;
+    @NullAllowed private Integer initializeInTest;
+    @NullAllowed private Boolean replaceAllTest;
+    @NullAllowed private Set<Modifier> accessTest;
+    @NullAllowed private Boolean declareFinalTest;
     
     void setAccess(Set<Modifier> access) {
         this.accessTest = access;

@@ -20,6 +20,7 @@
 package org.netbeans.spi.project.ant;
 
 import java.io.File;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.ant.AntArtifact;
 
 /**
@@ -41,6 +42,7 @@ public interface AntArtifactQueryImplementation {
      * @param file a file on disk (need not currently exist) which might be a build artifact from an Ant script
      * @return an artifact information object, or null if it is not recognized
      */
+    @CheckForNull
     AntArtifact findArtifact(File file);
     
 }

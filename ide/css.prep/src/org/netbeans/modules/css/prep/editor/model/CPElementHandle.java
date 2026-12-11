@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.css.prep.editor.model;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 
 /**
@@ -28,10 +30,10 @@ public class CPElementHandle {
     
     private FileObject file;
     private String name;
-    private CPElementType type;
+    @NullAllowed private CPElementType type;
     private String elementId;
 
-    public CPElementHandle(FileObject file, String name, CPElementType type, String elementId) {
+    public CPElementHandle(FileObject file, String name, @NullAllowed CPElementType type, String elementId) {
         this.file = file;
         this.name = name;
         this.type = type;
@@ -57,6 +59,7 @@ public class CPElementHandle {
     /**
      * Resolve to {@link Element}.
      */
+    @CheckForNull
     public CPElement resolve(CPModel model) {
         for(CPElement var : model.getElements()) {
             CPElementHandle handle = var.getHandle();

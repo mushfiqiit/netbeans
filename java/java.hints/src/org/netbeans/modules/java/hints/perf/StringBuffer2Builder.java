@@ -23,6 +23,7 @@ import com.sun.source.tree.IdentifierTree;
 import com.sun.source.tree.MethodInvocationTree;
 import com.sun.source.tree.VariableTree;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import javax.lang.model.SourceVersion;
 import javax.lang.model.element.Element;
@@ -45,6 +46,7 @@ import org.openide.util.NbBundle;
         minSourceVersion = "5")
 public class StringBuffer2Builder {
 
+    @CheckForNull
     @TriggerPattern(value="java.lang.StringBuffer $buffer = new java.lang.StringBuffer($args$);")
     public static ErrorDescription hint(final HintContext ctx) {
         final Element el = ctx.getInfo().getTrees().getElement(ctx.getPath());

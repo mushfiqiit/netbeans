@@ -20,6 +20,7 @@ package org.netbeans.modules.javascript.grunt.ui.navigator;
 
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.javascript.grunt.GruntBuildTool;
@@ -63,6 +64,7 @@ public class NavigatorPanelSupportImpl implements BuildTools.NavigatorPanelSuppo
         return Bundle.NavigatorPanelSupportImpl_hint();
     }
 
+    @CheckForNull
     @Override
     public BuildTools.BuildToolSupport getBuildToolSupport(FileObject buildFile) {
         Project project = FileOwnerQuery.getOwner(buildFile);

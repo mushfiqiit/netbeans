@@ -35,6 +35,7 @@ import javax.swing.undo.AbstractUndoableEdit;
 import javax.swing.undo.CannotUndoException;
 import javax.swing.undo.CannotRedoException;
 import javax.swing.undo.UndoableEdit;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.editor.util.AbstractCharSequence;
 import org.netbeans.modules.editor.lib.impl.BasePosition;
 import org.netbeans.modules.editor.lib.impl.MarkVector;
@@ -475,7 +476,7 @@ final class DocumentContent implements AbstractDocument.Content, CharSeq, GapSta
         
         private String text;
         
-        private MarkVector.Undo markVectorUndo;
+        @NullAllowed private MarkVector.Undo markVectorUndo;
         
         public @Override void undo() throws CannotUndoException {
             super.undo();

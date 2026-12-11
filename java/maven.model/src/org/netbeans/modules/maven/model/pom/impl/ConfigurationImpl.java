@@ -20,6 +20,8 @@ package org.netbeans.modules.maven.model.pom.impl;
 
 
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.model.pom.Configuration;
 import org.netbeans.modules.maven.model.pom.POMComponentVisitor;
 import org.netbeans.modules.maven.model.pom.POMExtensibilityElement;
@@ -56,7 +58,7 @@ public class ConfigurationImpl extends POMComponentImpl implements Configuration
     }
 
     @Override
-    public void setSimpleParameter(String parameter, String value) {
+    public void setSimpleParameter(String parameter, @NullAllowed String value) {
         List<POMExtensibilityElement> list = getConfigurationElements();
         for (POMExtensibilityElement e : list) {
             if (parameter.equals(e.getQName().getLocalPart())) {
@@ -75,6 +77,7 @@ public class ConfigurationImpl extends POMComponentImpl implements Configuration
         }
     }
 
+    @CheckForNull
     @Override
     public String getSimpleParameter(String parameter) {
         List<POMExtensibilityElement> list = getConfigurationElements();

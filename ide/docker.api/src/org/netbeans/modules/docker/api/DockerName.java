@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.docker.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Parameters;
 
 /**
@@ -26,15 +28,15 @@ import org.openide.util.Parameters;
  */
 public class DockerName {
 
-    private final String registry;
+    @NullAllowed private final String registry;
 
-    private final String namespace;
+    @NullAllowed private final String namespace;
 
     private final String repository;
 
-    private final String tag;
+    @NullAllowed private final String tag;
 
-    private DockerName(String registry, String namespace, String repository, String tag) {
+    private DockerName(@NullAllowed String registry, @NullAllowed String namespace, String repository, @NullAllowed String tag) {
         this.registry = registry;
         this.namespace = namespace;
         this.repository = repository;
@@ -80,10 +82,12 @@ public class DockerName {
         return new DockerName(registry, ns, repo, tag);
     }
 
+    @CheckForNull
     public String getRegistry() {
         return registry;
     }
 
+    @CheckForNull
     public String getNamespace() {
         return namespace;
     }
@@ -92,6 +96,7 @@ public class DockerName {
         return repository;
     }
 
+    @CheckForNull
     public String getTag() {
         return tag;
     }

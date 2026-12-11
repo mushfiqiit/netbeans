@@ -28,6 +28,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.TreeMaker;
 import org.netbeans.api.java.source.TreePathHandle;
@@ -55,6 +56,7 @@ public class Imports {
     private static final String DEFAULT_PACKAGE = "java.lang"; // NOI18N
     
 
+    @CheckForNull
     @Hint(displayName = "#DN_Imports_STAR", description = "#DESC_Imports_STAR", category="imports", id="Imports_STAR", enabled=false, options=Options.QUERY, suppressWarnings={"", "OnDemandImport"})
     @TriggerTreeKind(Kind.IMPORT)
     public static ErrorDescription starImport(HintContext ctx) {
@@ -128,6 +130,7 @@ public class Imports {
         return result;
     }
 
+    @CheckForNull
     @Hint(displayName = "#DN_Imports_EXCLUDED", description = "#DESC_Imports_EXCLUDED", category="imports", id="Imports_EXCLUDED", options=Options.QUERY)
     @TriggerTreeKind(Kind.IMPORT)
     public static ErrorDescription exlucded(HintContext ctx) throws IOException {

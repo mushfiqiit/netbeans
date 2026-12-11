@@ -21,6 +21,8 @@ package org.netbeans.modules.java.lsp.server.explorer.api;
 import java.net.URI;
 import org.eclipse.lsp4j.jsonrpc.validation.NonNull;
 import org.eclipse.xtext.xbase.lib.Pure;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -30,9 +32,9 @@ public class GetResourceParams {
     @NonNull
     private URI uri;
     
-    private String[] acceptEncoding;
+    @NullAllowed private String[] acceptEncoding;
     
-    private String[] acceptContent;
+    @NullAllowed private String[] acceptContent;
 
     public GetResourceParams() {
     }
@@ -51,6 +53,7 @@ public class GetResourceParams {
         this.uri = uri;
     }
 
+    @CheckForNull
     public String[] getAcceptEncodings() {
         return acceptEncoding;
     }
@@ -59,6 +62,7 @@ public class GetResourceParams {
         this.acceptEncoding = acceptEncoding;
     }
 
+    @CheckForNull
     public String[] getAcceptContent() {
         return acceptContent;
     }

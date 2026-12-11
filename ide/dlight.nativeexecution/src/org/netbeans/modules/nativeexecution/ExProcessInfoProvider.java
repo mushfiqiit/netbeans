@@ -18,10 +18,13 @@
  */
 package org.netbeans.modules.nativeexecution;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 /**
  *
  * @author akrasny
  */
 public interface ExProcessInfoProvider {
+    @CheckForNull
     String getTTY();
 }

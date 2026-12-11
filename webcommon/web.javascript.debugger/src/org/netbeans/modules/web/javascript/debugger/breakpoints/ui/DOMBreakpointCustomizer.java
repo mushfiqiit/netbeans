@@ -24,6 +24,7 @@ import java.net.URISyntaxException;
 import java.net.URL;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.modules.web.javascript.debugger.breakpoints.DOMBreakpoint;
 import org.netbeans.modules.web.javascript.debugger.breakpoints.DOMNode;
@@ -323,7 +324,7 @@ public class DOMBreakpointCustomizer extends javax.swing.JPanel implements Contr
             pchs.removePropertyChangeListener(l);
         }
         
-        private void firePropertyChange(String propName, Object oldValue, Object newValue) {
+        private void firePropertyChange(String propName, @NullAllowed Object oldValue, Object newValue) {
             pchs.firePropertyChange(propName, oldValue, newValue);
         }
         

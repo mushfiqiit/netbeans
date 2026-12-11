@@ -28,6 +28,7 @@ import javax.swing.text.Document;
 import org.eclipse.lsp4j.DefinitionParams;
 import org.eclipse.lsp4j.Location;
 import org.eclipse.lsp4j.TextDocumentIdentifier;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.lexer.TokenHierarchy;
 import org.netbeans.api.lexer.TokenSequence;
@@ -58,6 +59,7 @@ public class HyperlinkProviderImpl implements HyperlinkProviderExt {
         return getHyperlinkSpan(doc, offset, type) != null;
     }
 
+    @CheckForNull
     @Override
     public int[] getHyperlinkSpan(Document doc, int offset, HyperlinkType type) {
         if (doc.getProperty(HyperlinkProviderImpl.class) != Boolean.TRUE) {
@@ -128,6 +130,7 @@ public class HyperlinkProviderImpl implements HyperlinkProviderExt {
         }
     }
 
+    @CheckForNull
     @Override
     public String getTooltipText(Document doc, int offset, HyperlinkType type) {
         return null;

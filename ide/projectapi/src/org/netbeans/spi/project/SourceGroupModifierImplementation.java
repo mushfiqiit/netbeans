@@ -19,6 +19,7 @@
 
 package org.netbeans.spi.project;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.SourceGroup;
 
 /**
@@ -41,6 +42,7 @@ public interface SourceGroupModifierImplementation {
      * @return the created or existing SourceGroup or null
      */
 
+    @CheckForNull
     SourceGroup createSourceGroup(String type, String hint);
 
     /**

@@ -22,6 +22,7 @@ package org.netbeans.modules.java.freeform.ui;
 import java.awt.Component;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.WizardDescriptor;
 import org.openide.util.ChangeSupport;
 import org.openide.util.HelpCtx;
@@ -33,7 +34,7 @@ import org.openide.util.NbBundle;
 public class ClasspathWizardPanel implements WizardDescriptor.Panel, WizardDescriptor.FinishablePanel {
 
     private ClasspathPanel component;
-    private WizardDescriptor wizardDescriptor;
+    @NullAllowed private WizardDescriptor wizardDescriptor;
 
     public ClasspathWizardPanel() {
         getComponent().setName(NbBundle.getMessage (NewJ2SEFreeformProjectWizardIterator.class, "TXT_NewJ2SEFreeformProjectWizardIterator_Classpath"));

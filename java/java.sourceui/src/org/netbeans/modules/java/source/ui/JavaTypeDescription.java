@@ -27,6 +27,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.lang.model.element.TypeElement;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
@@ -59,12 +60,12 @@ public class JavaTypeDescription extends TypeDescriptor {
 
     private final JavaTypeProvider.CacheItem cacheItem;
     private final ElementHandle<TypeElement> handle;
-    private String cachedRelPath;
+    @NullAllowed private String cachedRelPath;
     private String simpleName;
     private String outerName;
-    private String packageName;
+    @NullAllowed private String packageName;
     private Icon icon;
-    private volatile String cachedPath;
+    @NullAllowed private volatile String cachedPath;
 
     JavaTypeDescription(
             @NonNull final JavaTypeProvider.CacheItem cacheItem,
@@ -159,6 +160,7 @@ public class JavaTypeDescription extends TypeDescriptor {
         return outerName;
     }
 
+    @CheckForNull
     @Override
     public FileObject getFileObject() {
         final FileObject root = cacheItem.getRoot();
@@ -221,6 +223,7 @@ public class JavaTypeDescription extends TypeDescriptor {
         return projectName == null ? "" : projectName; // NOI18N
     }
 
+    @CheckForNull
     @Override
     public Icon getProjectIcon() {
         return cacheItem.getProjectIcon();

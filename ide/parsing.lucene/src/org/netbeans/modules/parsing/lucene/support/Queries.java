@@ -73,7 +73,7 @@ public final class Queries {
                 DEFAULT_CAMEL_CASE_PART_CASE_SENSITIVE
                 ));  //NOI18N
 
-    private static volatile Pair<Pair<String,String>,Pattern> cache;
+    @NullAllowed private static volatile Pair<Pair<String,String>,Pattern> cache;
 
     /**
      * Encodes a type of the query used by {@link Queries#createQuery}

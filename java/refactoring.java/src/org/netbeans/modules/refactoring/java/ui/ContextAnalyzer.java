@@ -40,6 +40,8 @@ import javax.lang.model.type.TypeMirror;
 import javax.swing.JOptionPane;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.api.fileinfo.NonRecursiveFolder;
 import org.netbeans.api.java.lexer.JavaTokenId;
@@ -80,8 +82,9 @@ public final class ContextAnalyzer {
         if (RefactoringUtils.isFromEditor(ec)) {
             task = new TextComponentTask(ec) {
 
+                @CheckForNull
                 @Override
-                protected RefactoringUI createRefactoringUI(TreePathHandle selectedElement, int startOffset, int endOffset, final CompilationInfo info) {
+                protected RefactoringUI createRefactoringUI(@NullAllowed TreePathHandle selectedElement, int startOffset, int endOffset, final CompilationInfo info) {
                     TreePathHandle[] handles;
                     FileObject[] file;
                     if(selectedElement != null) {
@@ -97,7 +100,7 @@ public final class ContextAnalyzer {
         } else if (nodeHandle(context)) {
             task = new TreePathHandleTask(new HashSet<Node>(context.lookupAll(Node.class)), false) {
 
-                RefactoringUI ui;
+                @NullAllowed RefactoringUI ui;
                 private boolean created;
 
                 @Override
@@ -108,6 +111,7 @@ public final class ContextAnalyzer {
                     }
                 }
 
+                @CheckForNull
                 @Override
                 protected RefactoringUI createRefactoringUI(Collection<TreePathHandle> handles) {
                     if (!created) {
@@ -119,17 +123,18 @@ public final class ContextAnalyzer {
         } else {
              task = new NodeToFileObjectTask(new HashSet<Node>(context.lookupAll(Node.class))) {
 
-                RefactoringUI ui;
+                @NullAllowed RefactoringUI ui;
                 private boolean created = false;
 
                 @Override
-                protected void nodeTranslated(Node node, Collection<TreePathHandle> handles, CompilationInfo javac) {
+                protected void nodeTranslated(@NullAllowed Node node, Collection<TreePathHandle> handles, CompilationInfo javac) {
                     if (size()==1) {
                         ui = factory.create(javac, handles.toArray(new TreePathHandle[1]), new FileObject[]{handles.iterator().next().getFileObject()}, new NonRecursiveFolder[0]);
                         created = true;
                     }
                 }
 
+                @CheckForNull
                 @Override
                 protected RefactoringUI createRefactoringUI(FileObject[] selectedElements, Collection<TreePathHandle> handles) {
                     if (!created) {
@@ -186,7 +191,7 @@ public final class ContextAnalyzer {
     private abstract static class TreePathHandleTask implements Runnable, CancellableTask<CompilationController> {
         private Collection<TreePathHandle> handles = new ArrayList<TreePathHandle>();
         private TreePathHandle current;
-        private FileObject file;
+        @NullAllowed private FileObject file;
         boolean renameFile;
      
         public TreePathHandleTask(Collection<? extends Node> nodes) {
@@ -274,6 +279,7 @@ public final class ContextAnalyzer {
         protected void treePathHandleResolved(TreePathHandle handle, CompilationInfo javac) {
         }
 
+        @CheckForNull
         protected abstract RefactoringUI createRefactoringUI(Collection<TreePathHandle> handles);
     }    
     
@@ -282,7 +288,7 @@ public final class ContextAnalyzer {
         private int caret;
         private int start;
         private int end;
-        private RefactoringUI ui;
+        @NullAllowed private RefactoringUI ui;
         private boolean selection;
         
         public TextComponentTask(EditorCookie ec) {
@@ -369,15 +375,18 @@ public final class ContextAnalyzer {
             SHOW.show(ui, activetc);
         }
         
-        protected abstract RefactoringUI createRefactoringUI(TreePathHandle selectedElement,int startOffset,int endOffset, CompilationInfo info);
+        @CheckForNull
+        protected abstract RefactoringUI createRefactoringUI(@NullAllowed TreePathHandle selectedElement,int startOffset,int endOffset, CompilationInfo info);
     }
 
     private static final Set<TypeKind> NOT_ACCEPTED_TYPES = EnumSet.of(TypeKind.ERROR, TypeKind.NONE, TypeKind.OTHER, TypeKind.VOID);
     
+    @CheckForNull
     static TreePath validateSelection(CompilationInfo ci, int start, int end) {
         return validateSelection(ci, start, end, NOT_ACCEPTED_TYPES);
     }
 
+    @CheckForNull
     public static TreePath validateSelection(CompilationInfo ci, int start, int end, Set<TypeKind> ignoredTypes) {
         if(start == end) {
             TokenSequence<JavaTokenId> cts = ci.getTokenHierarchy().tokenSequence(JavaTokenId.language());
@@ -482,7 +491,7 @@ public final class ContextAnalyzer {
     
     private abstract static class NodeToElementTask implements Runnable, CancellableTask<CompilationController>  {
         private Node node;
-        private RefactoringUI ui;
+        @NullAllowed private RefactoringUI ui;
         
         public NodeToElementTask(Collection<? extends Node> nodes) {
             assert nodes.size() == 1;
@@ -523,14 +532,14 @@ public final class ContextAnalyzer {
                 JOptionPane.showMessageDialog(null,NbBundle.getMessage(RefactoringActionsProvider.class, "ERR_NoTypeDecls"));
             }
         }
-        protected abstract RefactoringUI createRefactoringUI(TreePathHandle selectedElement, CompilationInfo info);
+        protected abstract RefactoringUI createRefactoringUI(@NullAllowed TreePathHandle selectedElement, CompilationInfo info);
     }
     
     private abstract static class NodeToFileObjectTask implements Runnable, CancellableTask<CompilationController> {
         private Collection<? extends Node> nodes;
         public ArrayList<NonRecursiveFolder> pkg;
         Collection<TreePathHandle> handles = new ArrayList<TreePathHandle>();
-        private Node currentNode;
+        @NullAllowed private Node currentNode;
      
         public NodeToFileObjectTask(Collection<? extends Node> nodes) {
             this.nodes = nodes;
@@ -624,9 +633,10 @@ public final class ContextAnalyzer {
          * @param handles handles translated from the node
          * @param javac context of running translation
          */
-        protected void nodeTranslated(Node node, Collection<TreePathHandle> handles, CompilationInfo javac) {
+        protected void nodeTranslated(@NullAllowed Node node, Collection<TreePathHandle> handles, CompilationInfo javac) {
         }
 
+        @CheckForNull
         protected abstract RefactoringUI createRefactoringUI(FileObject[] selectedElement, Collection<TreePathHandle> handles);
     }    
 
@@ -643,7 +653,7 @@ public final class ContextAnalyzer {
 
     public static ShowUI SHOW = new ShowUI() {
         @Override
-        public void show(RefactoringUI ui, TopComponent activetc) {
+        public void show(@NullAllowed RefactoringUI ui, TopComponent activetc) {
             if (ui!=null) {
                 UI.openRefactoringUI(ui, activetc);
             } else {
@@ -652,6 +662,6 @@ public final class ContextAnalyzer {
         }
     };
     public interface ShowUI {
-        public void show(RefactoringUI ui, TopComponent activetc);
+        public void show(@NullAllowed RefactoringUI ui, TopComponent activetc);
     }    
 }

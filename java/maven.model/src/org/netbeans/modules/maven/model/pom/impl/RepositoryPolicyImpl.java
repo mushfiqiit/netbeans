@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.maven.model.pom.impl;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.maven.model.pom.*;
 import org.w3c.dom.Element;
 
@@ -45,6 +46,7 @@ public class RepositoryPolicyImpl extends POMComponentImpl implements Repository
         visitor.visit(this);
     }
 
+    @CheckForNull
     @Override
     public Boolean isEnabled() {
         String str = getChildElementText(getModel().getPOMQNames().ENABLED.getQName());

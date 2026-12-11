@@ -25,6 +25,7 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.gototest.TestLocator;
 import org.netbeans.spi.gototest.TestLocator.LocationListener;
 import org.netbeans.spi.gototest.TestLocator.LocationResult;
@@ -142,6 +143,7 @@ public final class TestOppositesLocator {
         return result;
     }
 
+    @CheckForNull
     private TestLocator getLocatorFor(FileObject fo) {
         Collection<? extends TestLocator> locators = Lookup.getDefault().lookupAll(TestLocator.class);
         for (TestLocator locator : locators) {
@@ -168,8 +170,8 @@ public final class TestOppositesLocator {
      */
     public static final class LocatorResult {
         private final String errorMessage;
-        private final Collection<? extends String> providerErrors;
-        private final Collection<? extends Location> locations;
+        @NullAllowed private final Collection<? extends String> providerErrors;
+        @NullAllowed private final Collection<? extends Location> locations;
 
         private LocatorResult(String errorMessage,
                               List<? extends String> providerErrors,

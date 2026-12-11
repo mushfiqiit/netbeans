@@ -26,6 +26,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.projectimport.eclipse.core.Workspace.Variable;
 
 /**
@@ -58,12 +60,14 @@ public final class ProjectFactory {
      * @throws ProjectImporterException if project in the given
      *     <code>projectDir</code> is not a valid Eclipse project.
      */
+    @CheckForNull
     public EclipseProject load(File projectDir) throws
             ProjectImporterException {
         return load(projectDir, projectDir.getParentFile());
     }
     
-    public EclipseProject load(File projectDir, File workspaceDir) throws
+    @CheckForNull
+    public EclipseProject load(File projectDir, @NullAllowed File workspaceDir) throws
             ProjectImporterException {
         Workspace workspace = null;
         if (workspaceDir != null) {
@@ -78,7 +82,8 @@ public final class ProjectFactory {
      * @throws ProjectImporterException if project in the given
      *     <code>projectDir</code> is not a valid Eclipse project.
      */
-    private EclipseProject load(File projectDir, Workspace workspace) throws
+    @CheckForNull
+    private EclipseProject load(File projectDir, @NullAllowed Workspace workspace) throws
             ProjectImporterException {
         
         if (workspace != null) {

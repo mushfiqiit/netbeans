@@ -23,6 +23,7 @@ import java.awt.Component;
 import java.util.concurrent.CopyOnWriteArrayList;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.server.ServerRegistry;
 import org.openide.WizardDescriptor;
 import org.openide.util.HelpCtx;
@@ -36,7 +37,7 @@ class ServerWizardPanel implements WizardDescriptor.Panel, ChangeListener {
 
     private final CopyOnWriteArrayList<ChangeListener> listeners = new CopyOnWriteArrayList<ChangeListener>();
 
-    private ServerWizardVisual component;
+    @NullAllowed private ServerWizardVisual component;
     private ServerRegistry registry;
     
     public ServerWizardPanel(ServerRegistry registry) {

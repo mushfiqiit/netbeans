@@ -22,6 +22,7 @@ package org.netbeans.modules.apisupport.project.universe;
 import java.io.File;
 import java.util.Set;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.api.ManifestManager;
 import org.openide.modules.Dependency;
 
@@ -30,7 +31,7 @@ final class BinaryEntry extends AbstractBinaryEntry {
     
     public BinaryEntry(String cnb, File jar, File[] exts, @NonNull File nbdestdir, File clusterDir,
             String releaseVersion, String specVersion, String[] providedTokens,
-            ManifestManager.PackageExport[] publicPackages, String[] friends,
+            ManifestManager.PackageExport[] publicPackages, @NullAllowed String[] friends,
             boolean deprecated, Set<Dependency> moduleDependencies) {
         super(cnb, jar, exts, clusterDir, releaseVersion, specVersion, providedTokens,
                 publicPackages, friends, deprecated, moduleDependencies);

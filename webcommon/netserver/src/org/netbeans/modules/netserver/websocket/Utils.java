@@ -29,6 +29,7 @@ import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.logging.Level;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 
 /**
@@ -195,6 +196,7 @@ final class Utils {
         }
     }
     
+    @CheckForNull
     static byte[] produceChallenge76( String key1, String key2, byte[] byteContent ) {
         ByteBuffer buffer = ByteBuffer.allocate(16).putInt(decodeNumber(key1))
                 .putInt(decodeNumber(key2)).put(byteContent);

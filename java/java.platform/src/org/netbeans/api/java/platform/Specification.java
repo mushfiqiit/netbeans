@@ -22,6 +22,7 @@ package org.netbeans.api.java.platform;
 import java.util.Arrays;
 import java.util.Locale;
 import java.util.Objects;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.modules.SpecificationVersion;
@@ -38,10 +39,10 @@ import org.openide.modules.SpecificationVersion;
  */
 public final class Specification implements Comparable<Specification> {
 
-    private final String name;
+    @NullAllowed private final String name;
     private final Runtime.Version version;
-    private final Profile[] profiles;
-    private final String displayName;
+    @NullAllowed private final Profile[] profiles;
+    @NullAllowed private final String displayName;
 
     /**
      * The oldest parseable {@link Runtime.Version}; used in {@link #compareTo}
@@ -201,6 +202,7 @@ public final class Specification implements Comparable<Specification> {
      * Returns JDK 8 profiles supported by the Java platform.
      * @return list of profiles, or null if not applicable
      */
+    @CheckForNull
     public final Profile[] getProfiles () {
         return this.profiles;
     }
@@ -265,7 +267,8 @@ public final class Specification implements Comparable<Specification> {
         return str;
     }
 
-    private static Runtime.Version toJdkVersion(SpecificationVersion version) {
+    @CheckForNull
+    private static Runtime.Version toJdkVersion(@NullAllowed SpecificationVersion version) {
         if (version == null) {
             return null;
         }

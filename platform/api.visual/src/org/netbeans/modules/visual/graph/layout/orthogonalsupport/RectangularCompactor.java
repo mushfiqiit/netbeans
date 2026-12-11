@@ -27,6 +27,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.visual.graph.layout.OrthogonalLayout;
 import org.netbeans.modules.visual.graph.layout.orthogonalsupport.DirectionalGraph.Bar;
 import org.netbeans.modules.visual.graph.layout.orthogonalsupport.Face.Dart;
@@ -268,7 +270,8 @@ public class RectangularCompactor<N, E> {
      * @param turns
      * @return
      */
-    private Direction computeDirection(Direction direction, int turns) {
+    @CheckForNull
+    private Direction computeDirection(@NullAllowed Direction direction, int turns) {
         for (int i = 0; i < turns; i++) {
             if (direction == Direction.HORIZONTAL) {
                 direction = Direction.VERTICAL;

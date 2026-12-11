@@ -19,6 +19,7 @@
 package org.netbeans.modules.nativeexecution.api.execution;
 
 import java.nio.charset.Charset;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.extexecution.ExecutionDescriptor;
 import org.netbeans.api.extexecution.ExecutionDescriptor.LineConvertorFactory;
 import org.openide.windows.InputOutput;
@@ -41,13 +42,13 @@ public final class NativeExecutionDescriptor {
     InputOutput inputOutput;
     boolean outLineBased;
     boolean showProgress;
-    Runnable postExecution;
-    LineConvertorFactory errConvertorFactory;
-    LineConvertorFactory outConvertorFactory;
+    @NullAllowed Runnable postExecution;
+    @NullAllowed LineConvertorFactory errConvertorFactory;
+    @NullAllowed LineConvertorFactory outConvertorFactory;
     boolean resetInputOutputOnFinish = true;
     boolean closeInputOutputOnFinish = true;
-    Charset charset;
-    PostMessageDisplayer postMessageDisplayer;
+    @NullAllowed Charset charset;
+    @NullAllowed PostMessageDisplayer postMessageDisplayer;
 
     public NativeExecutionDescriptor controllable(boolean controllable) {
         this.controllable = controllable;

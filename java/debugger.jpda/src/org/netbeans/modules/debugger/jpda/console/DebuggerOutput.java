@@ -31,6 +31,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.ActionsManager;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.Session;
@@ -415,7 +416,7 @@ public class DebuggerOutput implements PropertyChangeListener {
     
     public void printOperation(JPDAThread t, Operation op, String sourceName,
                                String methodName, int lineNumber,
-                               DebuggerConsoleIO.Line line, boolean important) {
+                               @NullAllowed DebuggerConsoleIO.Line line, boolean important) {
         String threadName = t.getName();
         List<Operation> lastOperations = t.getLastOperations();
         Operation lastOperation = (lastOperations != null && lastOperations.size() > 0) ?
@@ -476,8 +477,8 @@ public class DebuggerOutput implements PropertyChangeListener {
     private void print (
         String message,
 //        int where,
-        String[] args,
-        DebuggerConsoleIO.Line line
+        @NullAllowed String[] args,
+        @NullAllowed DebuggerConsoleIO.Line line
     ) {
         print(message, args, line, false);
     }
@@ -485,8 +486,8 @@ public class DebuggerOutput implements PropertyChangeListener {
     private void print (
         String message,
 //        int where,
-        String[] args,
-        DebuggerConsoleIO.Line line,
+        @NullAllowed String[] args,
+        @NullAllowed DebuggerConsoleIO.Line line,
         boolean important
     ) {
         String text = (args == null) ?

@@ -21,6 +21,7 @@ package org.netbeans.modules.hudson.spi;
 
 import java.net.URL;
 import java.net.URLConnection;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * Service which is able to add authentication to a Hudson HTTP connection.
@@ -43,6 +44,7 @@ public interface ConnectionAuthenticator {
      * @return a fresh connection (do not call {@link URLConnection#connect}),
      *         or null if this authenticator is unable to log in
      */
+    @CheckForNull
     URLConnection forbidden(URLConnection conn, URL home);
 
 }

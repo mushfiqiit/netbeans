@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.editor.lib;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.editor.lib2.EditorPreferencesKeys;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
@@ -59,7 +60,7 @@ public final class ColoringMap {
     
     public static final String PROP_COLORING_MAP = "ColoringMap.PROP_COLORING_MAP"; //NOI18N
 
-    public static ColoringMap get(String mimeType) {
+    public static ColoringMap get(@NullAllowed String mimeType) {
         if (!IN_GET.get()) {
             IN_GET.set(true);
             try {
@@ -108,9 +109,9 @@ public final class ColoringMap {
         }
     };
 
-    private final List<String> legacyNonTokenColoringNames;
-    private final Language<?> lexerLanguage;
-    private final List<? extends TokenContext> syntaxLanguages;
+    @NullAllowed private final List<String> legacyNonTokenColoringNames;
+    @NullAllowed private final Language<?> lexerLanguage;
+    @NullAllowed private final List<? extends TokenContext> syntaxLanguages;
     private final Lookup.Result<FontColorSettings> lookupResult;
     private final LookupListener lookupListener = new LookupListener() {
         public void resultChanged(LookupEvent ev) {
@@ -126,7 +127,7 @@ public final class ColoringMap {
     
     private final String LOCK = new String("ColoringMap.LOCK"); //NOI18N
     
-    private Map<String, Coloring> map = null;
+    @NullAllowed private Map<String, Coloring> map = null;
     
     private ColoringMap() {
         this.legacyNonTokenColoringNames = null;
@@ -138,8 +139,8 @@ public final class ColoringMap {
     
     private ColoringMap(
         List<String> legacyNonTokenColoringNames,
-        Language<?> lexerLanguage, 
-        List<? extends TokenContext> syntaxLanguages, 
+        @NullAllowed Language<?> lexerLanguage, 
+        @NullAllowed List<? extends TokenContext> syntaxLanguages, 
         Lookup.Result<FontColorSettings> lookupResult
     ) {
         this.legacyNonTokenColoringNames = legacyNonTokenColoringNames;
@@ -157,7 +158,7 @@ public final class ColoringMap {
         this.lookupResult.addLookupListener(WeakListeners.create(LookupListener.class, lookupListener, this.lookupResult));
     }
 
-    private static ColoringMap getInternal(String mimeType) {
+    private static ColoringMap getInternal(@NullAllowed String mimeType) {
         MimePath mimePath = mimeType == null || mimeType.length() == 0 ? 
             MimePath.EMPTY : MimePath.parse(mimeType);
         
@@ -203,9 +204,9 @@ public final class ColoringMap {
     }
     
     private static Map<String, Coloring> loadTheMap(
-        List<String> legacyNonTokenColoringNames,
-        Language<?> lexerLanguage, 
-        List<? extends TokenContext> syntaxLanguages, 
+        @NullAllowed List<String> legacyNonTokenColoringNames,
+        @NullAllowed Language<?> lexerLanguage, 
+        @NullAllowed List<? extends TokenContext> syntaxLanguages, 
         Collection<? extends FontColorSettings> fontsColors
     ) {
         HashMap<String, Coloring> coloringMap = new HashMap<String, Coloring>();

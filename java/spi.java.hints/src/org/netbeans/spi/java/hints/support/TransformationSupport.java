@@ -23,7 +23,9 @@ import java.util.*;
 import java.util.Map.Entry;
 import java.util.concurrent.atomic.AtomicBoolean;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.ModificationResult;
 import org.netbeans.api.java.source.TypeMirrorHandle;
@@ -61,10 +63,10 @@ import org.openide.util.Exceptions;
 public final class TransformationSupport {
 
     private final String jackpotPattern;
-    private final Transformer transformer;
+    @NullAllowed private final Transformer transformer;
     private AtomicBoolean cancel = new AtomicBoolean();
 
-    private TransformationSupport(String jackpotPattern, Transformer transformer) {
+    private TransformationSupport(String jackpotPattern, @NullAllowed Transformer transformer) {
         this.jackpotPattern = jackpotPattern;
         this.transformer = transformer;
     }
@@ -263,7 +265,8 @@ public final class TransformationSupport {
         }, cancel);
     }
 
-    private static ChangeInfo process(JavaFix jf, WorkingCopy wc, boolean canShowUI, Map<org.openide.filesystems.FileObject, byte[]> resourceContent, Collection<? super RefactoringElementImplementation> fileChanges) throws Exception {
+    @CheckForNull
+    private static ChangeInfo process(JavaFix jf, WorkingCopy wc, boolean canShowUI, @NullAllowed Map<org.openide.filesystems.FileObject, byte[]> resourceContent, Collection<? super RefactoringElementImplementation> fileChanges) throws Exception {
         return JavaFixImpl.Accessor.INSTANCE.process(jf, wc, canShowUI, resourceContent, fileChanges);
     }
 

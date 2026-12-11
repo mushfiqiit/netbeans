@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.docker;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.docker.api.DockerAction;
 import org.netbeans.modules.docker.api.DockerEvent;
 import org.netbeans.modules.docker.api.DockerException;
@@ -55,6 +56,6 @@ public abstract class DockerActionAccessor {
         DEFAULT = accessor;
     }
 
-    public abstract void events(DockerAction action, Long since, DockerEvent.Listener listener, ConnectionListener connectionListener) 
+    public abstract void events(DockerAction action, @NullAllowed Long since, DockerEvent.Listener listener, ConnectionListener connectionListener) 
             throws DockerException;
 }

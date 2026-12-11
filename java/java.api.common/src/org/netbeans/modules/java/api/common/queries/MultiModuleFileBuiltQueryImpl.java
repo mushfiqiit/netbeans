@@ -31,6 +31,7 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.api.queries.FileBuiltQuery;
@@ -57,7 +58,7 @@ final class MultiModuleFileBuiltQueryImpl implements FileBuiltQueryImplementatio
     private final MultiModule sourceModules;
     private final MultiModule testModules;
     //@GuardedBy("this")
-    private FileBuiltQueryImplementation delegate;
+    @NullAllowed private FileBuiltQueryImplementation delegate;
     private final Collection<Pair<ClassPath,PropertyChangeListener>> currentPaths;
 
     MultiModuleFileBuiltQueryImpl(

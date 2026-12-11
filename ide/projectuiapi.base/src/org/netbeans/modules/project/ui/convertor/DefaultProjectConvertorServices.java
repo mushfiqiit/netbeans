@@ -24,6 +24,7 @@ import java.util.Collection;
 import java.util.Collections;
 import javax.swing.Icon;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectInformation;
 import static org.netbeans.api.project.ProjectInformation.PROP_DISPLAY_NAME;
@@ -59,7 +60,7 @@ public class DefaultProjectConvertorServices implements ProjectConvertorServiceF
         private final ProjectConvertor.Result result;
         private final PropertyChangeSupport pcs;
         private final Lookup.Result<ProjectInformation> eventSource;
-        private volatile ProjectInformation delegate;
+        @NullAllowed private volatile ProjectInformation delegate;
 
         ProjectInfo(
                 @NonNull final Project project,

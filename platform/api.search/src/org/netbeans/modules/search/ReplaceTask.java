@@ -23,6 +23,8 @@ import java.awt.EventQueue;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.modules.search.MatchingObject.InvalidityStatus;
 import org.netbeans.modules.search.ui.BasicReplaceResultsPanel;
@@ -54,7 +56,7 @@ public final class ReplaceTask implements Runnable {
     private final BasicReplaceResultsPanel panel;
     
     /** */
-    private ResultStatus resultStatus = null;
+    @NullAllowed private ResultStatus resultStatus = null;
     
     enum ResultStatus {
         SUCCESS,
@@ -187,6 +189,7 @@ public final class ReplaceTask implements Runnable {
      * 
      * @see  #getProblems()
      */
+    @CheckForNull
     ResultStatus getResultStatus() {
         return resultStatus;
     }
@@ -201,6 +204,7 @@ public final class ReplaceTask implements Runnable {
      *          encountered
      * @see  #getResultStatus()
      */
+    @CheckForNull
     String[] getProblems() {
         return problems.isEmpty()
                ? null

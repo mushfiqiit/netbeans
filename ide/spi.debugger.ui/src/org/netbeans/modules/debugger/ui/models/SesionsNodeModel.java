@@ -25,6 +25,8 @@ import java.io.IOException;
 import java.lang.ref.WeakReference;
 import java.util.Vector;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.DebuggerManagerAdapter;
 import org.netbeans.api.debugger.Session;
@@ -49,7 +51,7 @@ public class SesionsNodeModel implements ExtendedNodeModel {
         "org/netbeans/modules/debugger/resources/sessionsView/CurrentSession.gif";
 
     private Vector listeners = new Vector ();
-    private Listener listener;
+    @NullAllowed private Listener listener;
     
     
     public String getDisplayName (Object o) throws UnknownTypeException {
@@ -171,6 +173,7 @@ public class SesionsNodeModel implements ExtendedNodeModel {
             );
         }
         
+        @CheckForNull
         private SesionsNodeModel getModel () {
             SesionsNodeModel rm = (SesionsNodeModel) ref.get ();
             if (rm == null) {

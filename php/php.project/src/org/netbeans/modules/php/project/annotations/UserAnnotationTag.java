@@ -19,6 +19,7 @@
 package org.netbeans.modules.php.project.annotations;
 
 import java.util.EnumSet;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.spi.annotation.AnnotationCompletionTag;
 import org.openide.util.NbBundle;
 
@@ -74,7 +75,7 @@ public class UserAnnotationTag extends AnnotationCompletionTag {
     }
 
     @Override
-    public boolean equals(Object obj) {
+    public boolean equals(@NullAllowed Object obj) {
         if (obj == null) {
             return false;
         }

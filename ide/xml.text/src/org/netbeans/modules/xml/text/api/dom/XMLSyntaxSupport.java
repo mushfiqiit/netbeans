@@ -221,6 +221,7 @@ public final class XMLSyntaxSupport {
          * @return user-defined value
          * @throws BadLocationException should be thrown if navigation fails; propagated from the {@code runWithSequence}
          */
+        @CheckForNull
         public T call(@NonNull TokenSequence sequence) throws BadLocationException;
     }
     
@@ -290,6 +291,7 @@ public final class XMLSyntaxSupport {
      * @return user-defined value
      * @throws BadLocationException if the user code throws BadLocationException
      */
+    @CheckForNull
     public <T> T runWithSequence(Token<XMLTokenId> startFrom, SequenceCallable<T> userCode) throws BadLocationException {
         T result;
         TokenSequence old = null;
@@ -478,7 +480,7 @@ public final class XMLSyntaxSupport {
         }
     }
     
-    private Token getToken(TokenSequence ts, int offset, boolean next, int[] startOffset) {
+    private Token getToken(TokenSequence ts, int offset, boolean next, @NullAllowed int[] startOffset) {
         int diff = ts.move(offset);
         boolean ok;
         if(next) {
@@ -564,6 +566,7 @@ public final class XMLSyntaxSupport {
         return null;
     }
 
+    @CheckForNull
     private Token<XMLTokenId> initialize(TokenSequence ts, int offset) {
         int diff = ts.move(offset);
         Token<XMLTokenId> token = ts.token();
@@ -771,7 +774,7 @@ public final class XMLSyntaxSupport {
      * @param n element to test
      * @return true, if the element is a start tag.
      */
-    public boolean isEndTag(SyntaxElement n) {
+    public boolean isEndTag(@NullAllowed SyntaxElement n) {
         return n instanceof EndTag;
     }
     
@@ -797,6 +800,7 @@ public final class XMLSyntaxSupport {
      * @param n the Node
      * @return corresponding SyntaxElement or {@code null}.
      */
+    @CheckForNull
     public SyntaxElement getSyntaxElement(Node n) {
         if (n instanceof SyntaxElement) {
             return (SyntaxElement)n;
@@ -814,6 +818,7 @@ public final class XMLSyntaxSupport {
      * @param name attribute name
      * @return attribute (string) value or {@code null} if no such attribute exist for element n.
      */
+    @CheckForNull
     public static String getAttributeValue(Node n, String name) {
         NamedNodeMap a = n.getAttributes();
         if (a == null) {

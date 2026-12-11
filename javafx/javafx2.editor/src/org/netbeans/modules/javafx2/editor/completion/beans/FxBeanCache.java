@@ -36,6 +36,8 @@ import java.util.WeakHashMap;
 import javax.lang.model.element.TypeElement;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.source.ClassIndexListener;
 import org.netbeans.api.java.source.ClasspathInfo;
@@ -66,7 +68,7 @@ import org.openide.util.WeakListeners;
 class FxBeanCache implements ChangeListener {
     private final Map<String, Reference<ClasspathCache>>  cache = new HashMap<String, Reference<ClasspathCache>>();
     
-    private static volatile FxBeanCache INSTANCE;
+    @NullAllowed private static volatile FxBeanCache INSTANCE;
     
     static FxBeanCache instance() {
         if (INSTANCE == null) {
@@ -105,6 +107,7 @@ class FxBeanCache implements ChangeListener {
         return sb.toString();
     }
     
+    @CheckForNull
     public FxBean getBeanInfo(ClasspathInfo cp, String classname) {
         synchronized (cache) {
             Reference<ClasspathCache> c = cache.get(createKey(cp));
@@ -224,6 +227,7 @@ class FxBeanCache implements ChangeListener {
             clearFrom(fqns);
         }
         
+        @CheckForNull
         public synchronized FxBean getBean(String fqn) {
             return classInfos.get(fqn);
         }

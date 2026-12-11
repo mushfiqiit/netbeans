@@ -19,6 +19,7 @@
 package org.netbeans.modules.java.j2seplatform.platformdefinition;
 
 import java.text.MessageFormat;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.nodes.AbstractNode;
 import org.openide.nodes.Children;
 import org.openide.loaders.DataObject;
@@ -28,7 +29,7 @@ import org.openide.util.lookup.Lookups;
 class J2SEPlatformNode extends AbstractNode {
 
     private J2SEPlatformImpl platform;
-    private String toolTip;
+    @NullAllowed private String toolTip;
     private boolean broken;
 
     public J2SEPlatformNode (J2SEPlatformImpl platform, DataObject definition) {

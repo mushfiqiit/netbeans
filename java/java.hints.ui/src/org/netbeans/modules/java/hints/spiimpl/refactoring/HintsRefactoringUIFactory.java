@@ -22,6 +22,7 @@ import java.util.Collection;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.java.hints.providers.spi.HintDescription;
 import org.netbeans.modules.java.hints.providers.spi.HintMetadata;
 import org.netbeans.modules.java.hints.spiimpl.HintsRefactoringFactory;
@@ -46,6 +47,7 @@ public class HintsRefactoringUIFactory implements HintsRefactoringFactory {
         return descs;
     }
 
+    @CheckForNull
     @Override
     public RefactoringUI createRefactoringUI(Map<HintMetadata, Collection<? extends HintDescription>> hints) {
         if (hints.isEmpty()) {

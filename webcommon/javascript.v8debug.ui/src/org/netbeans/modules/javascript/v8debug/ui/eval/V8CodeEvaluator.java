@@ -21,6 +21,7 @@ package org.netbeans.modules.javascript.v8debug.ui.eval;
 
 import java.util.List;
 import javax.swing.JEditorPane;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.lib.v8debug.V8Frame;
 import org.netbeans.lib.v8debug.V8Script;
@@ -140,6 +141,7 @@ public class V8CodeEvaluator extends CodeEvaluator.EvaluatorService {
             firePropertyChange(PROP_EXPRESSIONS_HISTORY, null, null);
         }
         
+        @CheckForNull
         private CodeEvaluator.Result.DefaultHistoryItem getHistoryItem(final String expr, final VarOrError voe) {
             if (voe != null) {
                 String err;

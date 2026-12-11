@@ -21,6 +21,7 @@ package org.netbeans.modules.web.clientproject.ant;
 import java.io.File;
 import java.io.IOException;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.Sources;
@@ -83,6 +84,7 @@ public final class AntServices extends Env {
         return new PropertyEvaluatorImpl(pe);
     }
 
+    @CheckForNull
     @Override
     public String relativizeFile(File base, File relative) {
         return PropertyUtils.relativizeFile(base, relative);

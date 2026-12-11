@@ -20,6 +20,7 @@
 package org.netbeans.modules.gradle.spi;
 
 import java.awt.Image;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  *
@@ -27,6 +28,7 @@ import java.awt.Image;
  */
 public interface ProjectIconProvider {
     
+    @CheckForNull
     Image getIcon();
     boolean isGradleBadgeRequested();
 }

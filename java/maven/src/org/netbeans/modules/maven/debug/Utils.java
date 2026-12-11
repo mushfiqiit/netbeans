@@ -30,6 +30,7 @@ import java.util.List;
 import java.util.Set;
 import org.apache.maven.artifact.DependencyResolutionRequiredException;
 import org.apache.maven.project.MavenProject;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.maven.api.Constants;
 import org.netbeans.modules.maven.api.NbMavenProject;
 import org.netbeans.modules.maven.classpath.BootClassPathImpl;
@@ -209,6 +210,7 @@ public class Utils {
     
     
     
+    @CheckForNull
     static URL fileToURL(File file) {
         try {
             URL url;

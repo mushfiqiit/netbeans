@@ -21,6 +21,8 @@ package org.netbeans.modules.editor.lib.impl;
 
 import java.util.List;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Container for {@link MultiMark} for the document.
@@ -250,7 +252,8 @@ public final class MarkVector {
      * @return non-null undo record or null in case an insert was done
      *  or there are no marks to be undone.
      */
-    public synchronized Undo update(int offset, int length, Undo undo) {
+    @CheckForNull
+    public synchronized Undo update(int offset, int length, @NullAllowed Undo undo) {
         if (length < 0) { // removal occured - temporarily increase offset var
             offset -= length; // move offset after end of removal (length < 0)
         }
@@ -743,8 +746,8 @@ public final class MarkVector {
      */
     public static final class Undo {
         
-        Undo(UndoItem firstItem, UndoItem fbItem, UndoItem bbItem,
-        ZeroUndoItem zeroItem) {
+        Undo(@NullAllowed UndoItem firstItem, @NullAllowed UndoItem fbItem, @NullAllowed UndoItem bbItem,
+        @NullAllowed ZeroUndoItem zeroItem) {
 
             this.firstItem = firstItem;
             this.fbItem = fbItem;
@@ -752,13 +755,13 @@ public final class MarkVector {
             this.zeroItem = zeroItem;
         }
         
-        UndoItem firstItem;
+        @NullAllowed UndoItem firstItem;
         
-        UndoItem fbItem;
+        @NullAllowed UndoItem fbItem;
         
-        UndoItem bbItem;
+        @NullAllowed UndoItem bbItem;
         
-        ZeroUndoItem zeroItem;
+        @NullAllowed ZeroUndoItem zeroItem;
 
     }
 
@@ -768,32 +771,32 @@ public final class MarkVector {
      */
     static final class UndoItem {
         
-        UndoItem(MultiMark mark, int undoOffset, UndoItem next) {
+        UndoItem(MultiMark mark, int undoOffset, @NullAllowed UndoItem next) {
             this.mark = mark;
             this.undoOffset = undoOffset;
             this.next = next;
         }
         
-        MultiMark mark;
+        @NullAllowed MultiMark mark;
         
         int undoOffset;
         
-        UndoItem next;
+        @NullAllowed UndoItem next;
         
-        UndoItem logicalNext;
+        @NullAllowed UndoItem logicalNext;
 
     }
     
     static final class ZeroUndoItem {
         
-        ZeroUndoItem(MultiMark mark, ZeroUndoItem next) {
+        ZeroUndoItem(MultiMark mark, @NullAllowed ZeroUndoItem next) {
             this.mark = mark;
             this.next = next;
         }
         
         final MultiMark mark;
         
-        final ZeroUndoItem next;
+        @NullAllowed final ZeroUndoItem next;
 
     }
 

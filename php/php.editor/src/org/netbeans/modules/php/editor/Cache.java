@@ -22,6 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.locks.ReadWriteLock;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  *
@@ -50,6 +51,7 @@ public class Cache<K, V> {
         }
     }
 
+    @CheckForNull
     public V get(K key) {
         dataLock.readLock().lock();
         try {

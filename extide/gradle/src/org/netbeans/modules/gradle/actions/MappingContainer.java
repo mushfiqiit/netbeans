@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.gradle.actions;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.api.execute.ActionMapping;
 import org.netbeans.modules.gradle.spi.actions.GradleActionsProvider;
 import java.io.IOException;
@@ -36,15 +38,16 @@ import org.xml.sax.SAXException;
  */
 public class MappingContainer {
 
-    private static MappingContainer defaultInstance;
+    @NullAllowed private static MappingContainer defaultInstance;
 
-    final MappingContainer parent;
+    @NullAllowed final MappingContainer parent;
     Set<ActionMapping> mappings = new HashSet<>();
 
-    public MappingContainer(MappingContainer parent) {
+    public MappingContainer(@NullAllowed MappingContainer parent) {
         this.parent = parent;
     }
 
+    @CheckForNull
     public ActionMapping findMapping(String action, Set<String> plugins) {
         ActionMapping result = null;
         for (ActionMapping mapping : mappings) {

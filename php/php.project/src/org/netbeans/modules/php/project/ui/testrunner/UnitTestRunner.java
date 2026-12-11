@@ -243,6 +243,7 @@ public final class UnitTestRunner {
             this.project = project;
         }
 
+        @CheckForNull
         @Override
         public Locations.Line parseLocation(String callStack) {
             List<PhpTestingProvider> providers = project.getTestingProviders();

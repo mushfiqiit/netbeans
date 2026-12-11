@@ -25,6 +25,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.api.common.impl.RootsAccessor;
@@ -41,8 +42,8 @@ public abstract class Roots {
     private final PropertyChangeSupport support;
     private final boolean isSourceRoot;
     private final boolean supportIncludes;
-    private final String type;
-    private final String hint;
+    @NullAllowed private final String type;
+    @NullAllowed private final String hint;
 
     static {
         RootsAccessor.setInstance(new MyAccessor());
@@ -159,7 +160,7 @@ public abstract class Roots {
         private final String[] names;
 
         private PropSourceRoots (final String[] props, final String[] names,
-                final boolean supportIncludes, final String type, final String hint) {
+                final boolean supportIncludes, @NullAllowed final String type, @NullAllowed final String hint) {
             super (true,supportIncludes,type,hint);
             this.props = Arrays.copyOf(props, props.length);
             this.names = Arrays.copyOf(names, names.length);
@@ -187,11 +188,13 @@ public abstract class Roots {
             return roots.supportIncludes;
         }
 
+        @CheckForNull
         @Override
         public String getHint(final @NonNull Roots roots) {
             return roots.hint;
         }
 
+        @CheckForNull
         @Override
         public String getType(final @NonNull Roots roots) {
             return roots.type;

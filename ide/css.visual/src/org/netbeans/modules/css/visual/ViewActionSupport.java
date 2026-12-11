@@ -25,6 +25,7 @@ import javax.swing.Action;
 import javax.swing.ButtonGroup;
 import javax.swing.JMenuItem;
 import javax.swing.JRadioButtonMenuItem;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.visual.api.ViewMode;
 import org.openide.util.ImageUtilities;
 import org.openide.util.NbBundle;
@@ -48,7 +49,7 @@ import org.openide.util.actions.Presenter;
 })
 public abstract class ViewActionSupport extends AbstractAction implements Presenter.Popup {
     
-    private JRadioButtonMenuItem menuItem;
+    @NullAllowed private JRadioButtonMenuItem menuItem;
     protected RuleEditorViews views;
     
     /** Creates a new instance of SortByNameAction */

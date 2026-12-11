@@ -27,6 +27,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.StyleContext;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Info about font measurements.
@@ -82,7 +83,7 @@ final class FontInfo {
      */
     final float[] underlineAndStrike = new float[4]; // 32 bytes
 
-    FontInfo(Font origFont, JTextComponent textComponent, FontRenderContext frc, float rowHeightCorrection, int textZoom) {
+    FontInfo(Font origFont, JTextComponent textComponent, @NullAllowed FontRenderContext frc, float rowHeightCorrection, int textZoom) {
         renderFont = (textZoom != 0)
                 ? StyleContext.getDefaultStyleContext().getFont(origFont.getName(), origFont.getStyle(), Math.max(origFont.getSize() + textZoom, 1))
                 : StyleContext.getDefaultStyleContext().getFont(origFont.getName(), origFont.getStyle(), origFont.getSize());

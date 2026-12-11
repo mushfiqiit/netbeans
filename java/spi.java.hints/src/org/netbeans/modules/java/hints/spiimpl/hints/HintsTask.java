@@ -30,6 +30,7 @@ import javax.swing.event.ChangeListener;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
@@ -195,6 +196,7 @@ public class HintsTask implements CancellableTask<CompilationInfo> {
             return true;
         }
 
+        @CheckForNull
         @Override
         public List<ErrorDescription> getErrorDescriptionsAt(CompilationInfo info, Context context, Document doc) throws BadLocationException {
             int rowStart = LineDocumentUtils.getLineStartOffset((BaseDocument) doc, context.getPosition());
@@ -225,6 +227,7 @@ public class HintsTask implements CancellableTask<CompilationInfo> {
             return oldVersion.suggestionsCaret == context.getPosition();
         }
 
+        @CheckForNull
         @Override
         public List<ErrorDescription> getErrorDescriptionsAt(CompilationInfo info, Context context, Document doc) throws BadLocationException {
             return new HintsInvoker(HintsSettings.getSettingsFor(info.getFileObject()), context.getPosition(), context.getCancel()).computeHints(info);

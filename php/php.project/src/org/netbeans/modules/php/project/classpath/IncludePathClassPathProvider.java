@@ -26,6 +26,8 @@ import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.concurrent.locks.ReadWriteLock;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.modules.php.project.api.PhpOptions;
 import org.netbeans.modules.php.project.api.PhpSourcePath;
@@ -46,9 +48,9 @@ public class IncludePathClassPathProvider implements ClassPathProvider {
     private static final ReadWriteLock PROJECT_INCLUDES_LOCK = new ReentrantReadWriteLock();
 
     // @GuardedBy("IncludePathClassPathProvider.class")
-    static ClassPath globalIncludePathClassPath = null;
+    @NullAllowed static ClassPath globalIncludePathClassPath = null;
     // @GuardedBy("IncludePathClassPathProvider.class")
-    private static PropertyChangeListener includePathListener = null;
+    @NullAllowed private static PropertyChangeListener includePathListener = null;
 
 
     public static void addProjectIncludePath(final ClassPath classPath) {
@@ -69,6 +71,7 @@ public class IncludePathClassPathProvider implements ClassPathProvider {
         });
     }
 
+    @CheckForNull
     public static ClassPath findProjectIncludePath(FileObject file) {
         PROJECT_INCLUDES_LOCK.readLock().lock();
         try {
@@ -83,6 +86,7 @@ public class IncludePathClassPathProvider implements ClassPathProvider {
         return null;
     }
 
+    @CheckForNull
     @Override
     public ClassPath findClassPath(FileObject file, String type) {
         if (!PhpSourcePath.BOOT_CP.equals(type)) {

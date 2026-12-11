@@ -36,7 +36,9 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.codehaus.plexus.util.xml.pull.XmlPullParserException;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.maven.api.MavenConfiguration;
@@ -89,8 +91,8 @@ public class M2Configuration extends AbstractMavenActionsProvider implements Mav
     private final FileObject projectDirectory;
     
     private final AtomicBoolean resetCache = new AtomicBoolean(false);
-    private FileChangeListener listener = null;
-    private String displayName;
+    @NullAllowed private FileChangeListener listener = null;
+    @NullAllowed private String displayName;
     
     public M2Configuration(String id, FileObject projectDirectory) {
         assert id != null;
@@ -108,7 +110,7 @@ public class M2Configuration extends AbstractMavenActionsProvider implements Mav
         return displayName != null ? displayName : id;
     }
      
-    void setDisplayName(String displayName) {
+    void setDisplayName(@NullAllowed String displayName) {
         this.displayName = displayName;
     }
     
@@ -130,7 +132,7 @@ public class M2Configuration extends AbstractMavenActionsProvider implements Mav
         return properties;
     }
     
-    public void setProperties(Map<String, String> props) {
+    public void setProperties(@NullAllowed Map<String, String> props) {
         if (props == null) {
             props = Collections.emptyMap();
         }
@@ -161,6 +163,7 @@ public class M2Configuration extends AbstractMavenActionsProvider implements Mav
         return id.compareTo(o.id);
     }
 
+    @CheckForNull
     public @Override InputStream getActionDefinitionStream() {
         return getActionDefinitionStream(id);
     }
@@ -169,6 +172,7 @@ public class M2Configuration extends AbstractMavenActionsProvider implements Mav
         return customized;
     }
 
+    @CheckForNull
     final InputStream getActionDefinitionStream(String forId) {
         checkListener();
         FileObject fo = projectDirectory.getFileObject(getFileNameExt(forId));
@@ -317,9 +321,10 @@ public class M2Configuration extends AbstractMavenActionsProvider implements Mav
         return originalMappings;
     }
 
+    @CheckForNull
     public NetbeansActionMapping getProfileMappingForAction(
         String action, Project project, 
-        Map<String,String> replaceMap, boolean[] fallback
+        Map<String,String> replaceMap, @NullAllowed boolean[] fallback
     ) {
         NetbeansActionReader parsed = new NetbeansActionReader() {
             @Override
@@ -360,6 +365,7 @@ public class M2Configuration extends AbstractMavenActionsProvider implements Mav
         return ret;
     }
 
+    @CheckForNull
     public NetbeansActionMapping findMappingFor(
         Map<String, String> replaceMap, Project project, String actionName,
         boolean[] fallback

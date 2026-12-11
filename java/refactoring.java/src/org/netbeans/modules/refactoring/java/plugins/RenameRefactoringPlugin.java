@@ -23,6 +23,8 @@ import com.sun.source.tree.LabeledStatementTree;
 import com.sun.source.tree.Tree;
 import com.sun.source.util.DocTrees;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreeScanner;
 import java.io.IOException;
 import java.text.MessageFormat;
@@ -56,8 +58,8 @@ public class RenameRefactoringPlugin extends JavaRefactoringPlugin {
     private Set<ElementHandle<ExecutableElement>> allMethods = new HashSet<>();
     private Set<TreePathHandle> recordLinkedDeclarations = new HashSet<>();
     private boolean doCheckName = true;
-    private Integer overriddenByMethodsCount = null;
-    private Integer overridesMethodsCount = null;
+    @NullAllowed private Integer overriddenByMethodsCount = null;
+    @NullAllowed private Integer overridesMethodsCount = null;
     private RenameRefactoring refactoring;
     private TreePathHandle treePathHandle = null;
     private DocTreePathHandle docTreePathHandle = null;
@@ -106,7 +108,8 @@ public class RenameRefactoringPlugin extends JavaRefactoringPlugin {
             allMethods.add(handle);
         }
     
-        private Problem checkMethodForOverriding(ExecutableElement m, String newName, Problem problem, CompilationInfo info) {
+        @CheckForNull
+        private Problem checkMethodForOverriding(ExecutableElement m, @NullAllowed String newName, @NullAllowed Problem problem, CompilationInfo info) {
             ElementUtilities ut = info.getElementUtilities();
             //problem = willBeOverridden(m, newName, argTypes, problem);
             fireProgressListenerStep();
@@ -115,6 +118,7 @@ public class RenameRefactoringPlugin extends JavaRefactoringPlugin {
             return problem;
         }
     
+    @CheckForNull
     @Override
     protected Problem checkParameters(CompilationController info) throws IOException {
         Problem checkProblem = null;
@@ -199,6 +203,7 @@ public class RenameRefactoringPlugin extends JavaRefactoringPlugin {
             return result[0];
         }
     
+    @CheckForNull
     private String clashes(Element feature, String newName, CompilationInfo info) {
         ElementUtilities utils = info.getElementUtilities();
         Element dc = feature.getEnclosingElement();
@@ -229,6 +234,7 @@ public class RenameRefactoringPlugin extends JavaRefactoringPlugin {
         return null;
     }
     
+    @CheckForNull
     @Override
     protected Problem fastCheckParameters(CompilationController info) throws IOException {
         Problem fastCheckProblem = null;
@@ -360,6 +366,7 @@ public class RenameRefactoringPlugin extends JavaRefactoringPlugin {
         return fastCheckProblem;
     }
     
+    @CheckForNull
     @Override
     protected JavaSource getJavaSource(Phase p) {
         if (treePathHandle == null && docTreePathHandle == null) {
@@ -447,7 +454,8 @@ public class RenameRefactoringPlugin extends JavaRefactoringPlugin {
             return set;
         }
 
-    private Element hides(Element field, String name, CompilationInfo info) {
+    @CheckForNull
+    private Element hides(Element field, @NullAllowed String name, CompilationInfo info) {
         Elements elements = info.getElements();
         ElementUtilities utils = info.getElementUtilities();
         TypeElement jc = utils.enclosingTypeElement(field);
@@ -467,6 +475,7 @@ public class RenameRefactoringPlugin extends JavaRefactoringPlugin {
         return null;
     }
     
+    @CheckForNull
     private Problem isElementAvail(Element el, CompilationInfo info) {
         if (el==null) {
             //element is null or is not valid.
@@ -486,6 +495,7 @@ public class RenameRefactoringPlugin extends JavaRefactoringPlugin {
         }
     }
     
+    @CheckForNull
     @Override
     protected Problem preCheck(CompilationController info) throws IOException {
         JavaRenameProperties properties = refactoring.getContext().lookup(JavaRenameProperties.class);
@@ -600,6 +610,7 @@ public class RenameRefactoringPlugin extends JavaRefactoringPlugin {
         fireProgressListenerStop();
         return preCheckProblem;
     }
+    @CheckForNull
     @Override
     public Problem prepare(RefactoringElementsBag elements) {
         if (treePathHandle == null && docTreePathHandle == null) {
@@ -613,7 +624,8 @@ public class RenameRefactoringPlugin extends JavaRefactoringPlugin {
         return problem;
     }
     
-    private Problem willOverride(ExecutableElement method, String name, Problem problem, CompilationInfo info) {
+    @CheckForNull
+    private Problem willOverride(ExecutableElement method, @NullAllowed String name, @NullAllowed Problem problem, CompilationInfo info) {
         boolean isStatic = method.getModifiers().contains(Modifier.STATIC);
         TypeElement jc = (TypeElement) method.getEnclosingElement();
         

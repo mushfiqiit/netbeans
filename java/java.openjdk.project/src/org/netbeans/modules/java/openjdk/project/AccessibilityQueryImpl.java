@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.java.openjdk.project;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.spi.java.queries.AccessibilityQueryImplementation;
 import org.openide.filesystems.FileObject;
@@ -34,6 +35,7 @@ public class AccessibilityQueryImpl implements AccessibilityQueryImplementation 
         this.module = module;
     }
 
+    @CheckForNull
     @Override
     public Boolean isPubliclyAccessible(FileObject pkg) {
         ClassPath sourceCP = ClassPath.getClassPath(pkg, ClassPath.SOURCE);

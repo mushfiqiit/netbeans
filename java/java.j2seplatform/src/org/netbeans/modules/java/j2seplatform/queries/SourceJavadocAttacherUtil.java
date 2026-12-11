@@ -69,7 +69,7 @@ public final class SourceJavadocAttacherUtil {
         }
     }
     
-    private static Collection<SourceJavadocAttacherImplementation.Definer> filterPlugins(URL root, Collection<? extends SourceJavadocAttacherImplementation.Definer> plugins) {
+    private static Collection<SourceJavadocAttacherImplementation.Definer> filterPlugins(URL root, @NullAllowed Collection<? extends SourceJavadocAttacherImplementation.Definer> plugins) {
         if (plugins == null || plugins.isEmpty()) {
             return Collections.emptyList();
         }
@@ -156,6 +156,7 @@ public final class SourceJavadocAttacherUtil {
         }
     }
     
+    @CheckForNull
     @NbBundle.Messages({
         "TITLE_ObtainingSource=Obtaining source",
         "TITLE_ObtainingJavadoc=Obtaining javadoc",
@@ -228,7 +229,7 @@ public final class SourceJavadocAttacherUtil {
             @NonNull final List<? extends URI> attachedRoots,
             @NonNull final Callable<List<? extends String>> browseCall,
             @NonNull final Function<String,Collection<? extends URI>> convertor,
-            Collection<? extends SourceJavadocAttacherImplementation.Definer> plugins) {
+            @NullAllowed Collection<? extends SourceJavadocAttacherImplementation.Definer> plugins) {
         assert root != null;
         assert browseCall != null;
         assert convertor != null;
@@ -272,6 +273,7 @@ public final class SourceJavadocAttacherUtil {
         assert filterDescription != null;
         assert currentFolder != null;
         final Callable<List<? extends String>> call = new Callable<List<? extends String>>() {
+            @CheckForNull
             @Override
             public List<? extends String> call() throws Exception {
                 final JFileChooser chooser = new JFileChooser();

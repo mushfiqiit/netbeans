@@ -40,7 +40,7 @@ public class ExecProject extends ExecutionEventObject {
     public final GAV gav;
     public final @NullAllowed File currentProjectLocation;
 
-    public ExecProject(GAV currentProject, File currentProjectLocation, ExecutionEvent.Type type) {
+    public ExecProject(GAV currentProject, @NullAllowed File currentProjectLocation, ExecutionEvent.Type type) {
         super(type);
         this.gav = currentProject;
         this.currentProjectLocation = currentProjectLocation;

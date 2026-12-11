@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.java.navigation.hierarchy;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.navigation.actions.NameActions;
 import java.awt.Image;
 import java.awt.Toolkit;
@@ -240,7 +241,7 @@ class Nodes {
         private final HierarchyFilters filters;
         private final Action[] globalActions;
         //@GuardedBy("this")
-        private Action openAction;
+        @NullAllowed private Action openAction;
 
         TypeNode(
             @NonNull final Children cld,
@@ -438,6 +439,7 @@ class Nodes {
 
         private static final Convertor<Description, DataObject> ConvertDescription2DataObject =
                 new InstanceContent.Convertor<Description, DataObject>(){
+                    @CheckForNull
                     @Override
                     public DataObject convert(Description desc) {
                         try {
@@ -512,6 +514,7 @@ class Nodes {
         }
     }
 
+    @CheckForNull
     static Node subTypeHierarchy(
             @NonNull final TypeElement element,
             @NonNull final CompilationInfo info,
@@ -577,6 +580,7 @@ class Nodes {
     }
 
 
+    @CheckForNull
     private static FileObject findSourceRoot(FileObject file) {
         final ClassPath cp = file != null ? ClassPath.getClassPath(file, ClassPath.SOURCE) : null;
         //Null is a valid value for files which have no source path (default filesystem).
@@ -628,6 +632,7 @@ class Nodes {
             this.cancel = cancel;
         }
         
+        @CheckForNull
         Map<TypeDescription, Set<TypeDescription>> computeUsers(CompilationInfo info, FileObject thisRoot, Set<TypeDescription> baseHandles, long[] classIndexCumulative, boolean interactive, boolean isSourceRoot) {
             Map<URL, List<URL>> sourceDeps = getDependencies(false);
             Map<URL, List<URL>> binaryDeps = getDependencies(true);
@@ -737,8 +742,9 @@ class Nodes {
         }
         private static final Logger LOG = Logger.getLogger(Nodes.class.getName());
 
-        static Map<URL, List<URL>> dependenciesOverride;
+        @NullAllowed static Map<URL, List<URL>> dependenciesOverride;
 
+        @CheckForNull
         private static Map<URL, List<URL>> getDependencies(boolean binary) {
             if (dependenciesOverride != null) {
                 return dependenciesOverride;
@@ -794,8 +800,9 @@ class Nodes {
             }
         }
 
-        static Map<URL, List<URL>> rootPeers;
+        @NullAllowed static Map<URL, List<URL>> rootPeers;
 
+        @CheckForNull
         private static Map<URL, List<URL>> getRootPeers() {
             if (rootPeers != null) {
                 return rootPeers;
@@ -845,9 +852,10 @@ class Nodes {
             }
         }
 
-        static List<URL> reverseSourceRootsInOrderOverride;
+        @NullAllowed static List<URL> reverseSourceRootsInOrderOverride;
 
-        private List<URL> reverseSourceRootsInOrder(CompilationInfo info, URL thisRoot, FileObject thisRootFO, Map<URL, List<URL>> sourceDeps, Map<URL, List<URL>> binaryDeps, Map<URL, List<URL>> rootPeers, boolean interactive, boolean isSourceRoot) {
+        @CheckForNull
+        private List<URL> reverseSourceRootsInOrder(CompilationInfo info, URL thisRoot, FileObject thisRootFO, Map<URL, List<URL>> sourceDeps, Map<URL, List<URL>> binaryDeps, @NullAllowed Map<URL, List<URL>> rootPeers, boolean interactive, boolean isSourceRoot) {
             if (reverseSourceRootsInOrderOverride != null) {
                 return reverseSourceRootsInOrderOverride;
             }
@@ -888,7 +896,7 @@ class Nodes {
             return sourceRoots;
         }
 
-        private static Set<URL> findReverseSourceRoots(final URL thisSourceRoot, Map<URL, List<URL>> sourceDeps, Map<URL, List<URL>> rootPeers, final FileObject thisFile) {
+        private static Set<URL> findReverseSourceRoots(final URL thisSourceRoot, Map<URL, List<URL>> sourceDeps, @NullAllowed Map<URL, List<URL>> rootPeers, final FileObject thisFile) {
             long startTime = System.currentTimeMillis();
 
             try {
@@ -952,12 +960,14 @@ class Nodes {
             return result;
         }
 
+        @CheckForNull
         private Set<TypeDescription> computeUsers(URL source, Set<TypeDescription> base, long[] classIndexCumulative, Map<TypeDescription, Set<TypeDescription>> output) {
             ClasspathInfo cpinfo = ClasspathInfo.create(ClassPath.EMPTY, ClassPath.EMPTY, ClassPathSupport.createClassPath(source));
 
             return computeUsers(cpinfo, ClassIndex.SearchScope.SOURCE, base, classIndexCumulative, output);
         }
 
+        @CheckForNull
         private Set<TypeDescription> computeUsers(ClasspathInfo cpinfo, SearchScope scope, Set<TypeDescription> base, long[] classIndexCumulative, Map<TypeDescription, Set<TypeDescription>> output) {
             long startTime = System.currentTimeMillis();
 

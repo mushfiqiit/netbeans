@@ -20,6 +20,7 @@ package org.netbeans.modules.css.editor.csl;
 
 import java.util.ArrayList;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.lexer.TokenHierarchy;
 import org.netbeans.api.lexer.TokenSequence;
 import org.netbeans.editor.BaseDocument;
@@ -127,6 +128,7 @@ public class CssCommentHandler extends CommentHandler.DefaultCommentHandler {
         return offset == -1 ? -1 : offset + getCommentEndDelimiter().length();
     }
 
+    @CheckForNull
     private TokenSequence<CssTokenId> getCssTokenSequence(Document doc, int offset) {
         TokenHierarchy th = TokenHierarchy.get(doc);
         TokenSequence ts = th.tokenSequence();

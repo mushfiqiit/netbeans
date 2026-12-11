@@ -32,6 +32,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.prefs.PreferenceChangeEvent;
 import java.util.prefs.PreferenceChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.javascript.nodejs.exec.NodeExecutable;
 import org.netbeans.modules.javascript.nodejs.file.PackageJson;
@@ -121,7 +122,7 @@ public final class NodeJsSupport {
         propertyChangeSupport.removePropertyChangeListener(listener);
     }
 
-    public void firePropertyChanged(String propertyName, Object oldValue, Object newValue) {
+    public void firePropertyChanged(String propertyName, @NullAllowed Object oldValue, Object newValue) {
         propertyChangeSupport.firePropertyChange(new PropertyChangeEvent(project, propertyName, oldValue, newValue));
     }
 
@@ -217,7 +218,7 @@ public final class NodeJsSupport {
             "PreferencesListener.sync.error=Cannot write changed start file/arguments to package.json.",
             "PreferencesListener.sync.done=Start file/arguments synced to package.json.",
         })
-        void startScriptChanged(String newStartFile, final String newStartArgs) {
+        void startScriptChanged(String newStartFile, @NullAllowed final String newStartArgs) {
             final String projectDir = project.getProjectDirectory().getNameExt();
             if (!preferences.isEnabled()) {
                 LOGGER.log(Level.FINE, "Start file/args change ignored in project {0}, node.js not enabled in project {0}", projectDir);
@@ -285,7 +286,7 @@ public final class NodeJsSupport {
             }
         }
 
-        void changeStartScript(String relNewStartFile, String newStartArgs, String projectName, String projectDir) {
+        void changeStartScript(String relNewStartFile, @NullAllowed String newStartArgs, String projectName, String projectDir) {
             StringBuilder sb = new StringBuilder();
             sb.append(NodeJsUtils.START_FILE_NODE_PREFIX);
             sb.append(relNewStartFile);

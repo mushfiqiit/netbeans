@@ -19,6 +19,7 @@
 package org.netbeans.spi.navigator;
 
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /** Description of navigation view with a toolbar component on top of basic
  * {@link NavigatorPanel} features.
@@ -40,5 +41,6 @@ public interface NavigatorPanelWithToolbar extends NavigatorPanel {
      *
      * @return Instance of JComponent.
      */
+    @CheckForNull
     public JComponent getToolbarComponent();
 }

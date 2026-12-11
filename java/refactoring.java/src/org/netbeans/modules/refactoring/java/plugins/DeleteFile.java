@@ -26,6 +26,7 @@ import java.util.Collection;
 import java.util.Collections;
 import javax.swing.undo.CannotUndoException;
 import static org.netbeans.modules.refactoring.java.plugins.Bundle.*;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.refactoring.spi.BackupFacility;
 import org.netbeans.modules.refactoring.spi.RefactoringElementsBag;
 import org.netbeans.modules.refactoring.spi.SimpleRefactoringElementImplementation;
@@ -114,6 +115,7 @@ public class DeleteFile extends SimpleRefactoringElementImplementation {
         return URLMapper.findFileObject(res);
     }
 
+    @CheckForNull
     @Override
     public PositionBounds getPosition() {
         return null;

@@ -25,6 +25,7 @@ import java.util.List;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.modules.javafx2.editor.completion.model.FxmlParserResult;
 import org.netbeans.modules.parsing.api.Snapshot;
@@ -45,8 +46,8 @@ import org.openide.text.NbDocument;
  */
 public class ErrorHintProvider extends ParserResultTask<FxmlParserResult> {
 
-    private FxmlParserResult result;
-    private Document document;
+    @NullAllowed private FxmlParserResult result;
+    @NullAllowed private Document document;
     
     @Override
     public void run(FxmlParserResult result, SchedulerEvent event) {

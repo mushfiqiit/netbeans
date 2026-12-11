@@ -29,6 +29,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Pattern;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectInformation;
 import org.netbeans.api.project.ProjectUtils;
@@ -62,7 +64,7 @@ import org.openide.filesystems.FileUtil;
 public class PHPTypeSearcher implements IndexSearcher {
     //TODO: no supported: came cases, regular expressions in queries (needs improve PHPIndex methods)
     @Override
-    public Set<? extends Descriptor> getSymbols(Project project, String textForQuery, Kind originalkind, Helper helper) {
+    public Set<? extends Descriptor> getSymbols(@NullAllowed Project project, String textForQuery, Kind originalkind, Helper helper) {
         // XXX: use PHP specific path ids
         EnumSet<Kind> regexpKinds = EnumSet.of(Kind.CAMEL_CASE, Kind.CASE_INSENSITIVE_CAMEL_CASE,  Kind.CASE_INSENSITIVE_REGEXP);
         EnumSet<Kind> insensitiveKinds = EnumSet.of(Kind.CASE_INSENSITIVE_CAMEL_CASE,  Kind.CASE_INSENSITIVE_REGEXP, Kind.CASE_INSENSITIVE_PREFIX);
@@ -124,7 +126,7 @@ public class PHPTypeSearcher implements IndexSearcher {
     }
 
     @Override
-    public Set<? extends Descriptor> getTypes(Project project, String textForQuery, Kind originalkind, Helper helper) {
+    public Set<? extends Descriptor> getTypes(@NullAllowed Project project, String textForQuery, Kind originalkind, Helper helper) {
         // XXX: use PHP specific path ids
         EnumSet<Kind> regexpKinds = EnumSet.of(Kind.CAMEL_CASE, Kind.CASE_INSENSITIVE_CAMEL_CASE,  Kind.CASE_INSENSITIVE_REGEXP);
         EnumSet<Kind> insensitiveKinds = EnumSet.of(Kind.CASE_INSENSITIVE_CAMEL_CASE,  Kind.CASE_INSENSITIVE_REGEXP, Kind.CASE_INSENSITIVE_PREFIX);
@@ -184,22 +186,23 @@ public class PHPTypeSearcher implements IndexSearcher {
 
     private static class PHPTypeDescriptor extends Descriptor {
         private final PhpElement element;
-        private final PhpElement enclosingClass;
-        private String projectName;
-        private Icon projectIcon;
+        @NullAllowed private final PhpElement enclosingClass;
+        @NullAllowed private String projectName;
+        @NullAllowed private Icon projectIcon;
         private final Helper helper;
-        private FileObject projectDirectory;
+        @NullAllowed private FileObject projectDirectory;
 
         public PHPTypeDescriptor(PhpElement element, Helper helper) {
             this(element, null, helper);
         }
 
-        public PHPTypeDescriptor(PhpElement element, PhpElement enclosingClass, Helper helper) {
+        public PHPTypeDescriptor(PhpElement element, @NullAllowed PhpElement enclosingClass, Helper helper) {
             this.element = element;
             this.enclosingClass = enclosingClass;
             this.helper = helper;
         }
 
+        @CheckForNull
         @Override
         public Icon getIcon() {
             if (projectName == null) {
@@ -216,6 +219,7 @@ public class PHPTypeSearcher implements IndexSearcher {
             return element.getName();
         }
 
+        @CheckForNull
         @Override
         public String getProjectName() {
             if (projectName == null) {
@@ -243,6 +247,7 @@ public class PHPTypeSearcher implements IndexSearcher {
             }
         }
 
+        @CheckForNull
         @Override
         public Icon getProjectIcon() {
             if (projectName == null) {
@@ -251,6 +256,7 @@ public class PHPTypeSearcher implements IndexSearcher {
             return projectIcon;
         }
 
+        @CheckForNull
         @Override
         public FileObject getFileObject() {
             return element.getFileObject();
@@ -267,6 +273,7 @@ public class PHPTypeSearcher implements IndexSearcher {
             }
         }
 
+        @CheckForNull
         @Override
         public String getContextName() {
             if (projectName == null) {
@@ -330,6 +337,7 @@ public class PHPTypeSearcher implements IndexSearcher {
             return element.getName();
         }
 
+        @CheckForNull
         @Override
         public String getOuterName() {
             return null;

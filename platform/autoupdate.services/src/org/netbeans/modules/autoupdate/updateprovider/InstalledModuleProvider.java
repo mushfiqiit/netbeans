@@ -23,6 +23,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.modules.ModuleInfo;
 import org.openide.util.Lookup;
 import org.openide.util.LookupEvent;
@@ -37,7 +38,7 @@ import org.openide.util.lookup.ServiceProvider;
 public final class InstalledModuleProvider extends InstalledUpdateProvider {
     private LookupListener  lkpListener;
     private Lookup.Result<ModuleInfo> result;
-    private Map<String, ModuleInfo> moduleInfos;
+    @NullAllowed private Map<String, ModuleInfo> moduleInfos;
 
     @Override
     protected synchronized  Map<String, ModuleInfo> getModuleInfos (boolean force) {

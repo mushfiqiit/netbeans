@@ -39,6 +39,7 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.project.dependency.ProjectReload;
 import org.netbeans.modules.project.dependency.ProjectReload.ProjectState;
@@ -163,22 +164,22 @@ public interface ProjectReloadImplementation<D> {
         private final long timestamp;
         
         // The following fields will be cleared upon release, so that referenced data can be GCed.
-        private Lookup lookup;
-        private D projectData;
-        private Object privateData;
-        private Throwable error;
+        @NullAllowed private Lookup lookup;
+        @NullAllowed private D projectData;
+        @NullAllowed private Object privateData;
+        @NullAllowed private Throwable error;
 
         // The following fields are updated by fire* methods.
         // @GuardedBy(this)
         private volatile boolean consistent = true;
         private volatile boolean valid;
-        private volatile Collection<FileObject> changedFiles;
+        @NullAllowed private volatile Collection<FileObject> changedFiles;
         // @GuardedBy(this)
-        private Set<Class> inconsistencies;
+        @NullAllowed private Set<Class> inconsistencies;
         
         private final List<ProjectStateListener> listeners = new ArrayList<>();
 
-        ProjectStateData(Collection<FileObject> files, boolean valid, Quality quality, long timestamp, Lookup lkp, Throwable error, D projectData) {
+        ProjectStateData(Collection<FileObject> files, boolean valid, Quality quality, long timestamp, @NullAllowed Lookup lkp, @NullAllowed Throwable error, @NullAllowed D projectData) {
             this.lookup = lkp;
             this.valid = valid;
             this.files = files;
@@ -204,6 +205,7 @@ public interface ProjectReloadImplementation<D> {
          * Additional project-related data.
          * @return Lookup with project-related data.
          */
+        @CheckForNull
         public Lookup getLookup() {
             return lookup;
         }
@@ -309,6 +311,7 @@ public interface ProjectReloadImplementation<D> {
          * @param <X>
          * @return 
          */
+        @CheckForNull
         public <X> X getPrivateData() {
             return (X)privateData;
         }
@@ -459,14 +462,14 @@ public interface ProjectReloadImplementation<D> {
         private boolean valid = true;
         private boolean consistent = true;
         private Quality q;
-        private Object key;
-        private Lookup lkp;
-        private Collection<FileObject> files;
-        private D data;
-        private Throwable error;
-        private Function<ProjectStateData<D>, ?> privateDataSupplier;
+        @NullAllowed private Object key;
+        @NullAllowed private Lookup lkp;
+        @NullAllowed private Collection<FileObject> files;
+        @NullAllowed private D data;
+        @NullAllowed private Throwable error;
+        @NullAllowed private Function<ProjectStateData<D>, ?> privateDataSupplier;
         
-        ProjectStateBuilder(Object key, Quality q) {
+        ProjectStateBuilder(@NullAllowed Object key, Quality q) {
             this.key = key;
             this.q = q;
         }
@@ -627,7 +630,7 @@ public interface ProjectReloadImplementation<D> {
          * @param current proposed state data
          * @return false, if the project reload should be initiated or the data is unsuitable.
          */
-        public boolean checkState(StateRequest request, ProjectStateData<D> data);
+        public boolean checkState(StateRequest request, @NullAllowed ProjectStateData<D> data);
     }
     
     /**
@@ -644,7 +647,7 @@ public interface ProjectReloadImplementation<D> {
     public static final class LoadContext<D> {
         final Project project;
         final StateRequest request;
-        final ProjectStateData<D> originalData;
+        @NullAllowed final ProjectStateData<D> originalData;
 
         volatile boolean reloadRequested;
         
@@ -655,7 +658,7 @@ public interface ProjectReloadImplementation<D> {
          */
         LoadContextImpl impl;
         
-        LoadContext(LoadContextImpl impl, Project project, StateRequest request, ProjectStateData<D> original) {
+        LoadContext(LoadContextImpl impl, Project project, StateRequest request, @NullAllowed ProjectStateData<D> original) {
             this.impl = impl;
             this.project = project;
             this.request = request;
@@ -717,6 +720,7 @@ public interface ProjectReloadImplementation<D> {
             return impl.getCancelled() != null;
         }
         
+        @CheckForNull
         public CancellationException getCancelled() {
             return impl.getCancelled();
         }

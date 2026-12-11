@@ -25,6 +25,8 @@ import java.util.List;
 import javax.lang.model.element.Element;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.modules.java.editor.codegen.ConstructorGenerator;
 import org.openide.util.NbBundle;
@@ -35,13 +37,13 @@ import org.openide.util.NbBundle;
  */
 public class ConstructorPanel extends JPanel {
     
-    private JLabel constructorSelectorLabel;
-    private ElementSelectorPanel constructorSelector;
-    private JLabel fieldSelectorLabel;    
-    private ElementSelectorPanel fieldSelector;
+    @NullAllowed private JLabel constructorSelectorLabel;
+    @NullAllowed private ElementSelectorPanel constructorSelector;
+    @NullAllowed private JLabel fieldSelectorLabel;    
+    @NullAllowed private ElementSelectorPanel fieldSelector;
     
     /** Creates new form ConstructorPanel */
-    public ConstructorPanel(ElementNode.Description constructorDescription, ElementNode.Description fieldsDescription) {
+    public ConstructorPanel(@NullAllowed ElementNode.Description constructorDescription, @NullAllowed ElementNode.Description fieldsDescription) {
         initComponents();
         if (constructorDescription != null) {
             constructorSelectorLabel = new javax.swing.JLabel();
@@ -85,6 +87,7 @@ public class ConstructorPanel extends JPanel {
 	this.getAccessibleContext().setAccessibleDescription(NbBundle.getMessage(ConstructorGenerator.class, "A11Y_Generate_Constructor"));
     }
     
+    @CheckForNull
     public ElementHandle<? extends Element> getInheritedConstructor() {
         if (constructorSelector == null)
             return null;
@@ -98,6 +101,7 @@ public class ConstructorPanel extends JPanel {
         return constructorSelector.getSelectedElements();
     }
     
+    @CheckForNull
     public List<ElementHandle<? extends Element>> getVariablesToInitialize() {
         if (fieldSelector == null)
             return null;

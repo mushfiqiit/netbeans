@@ -57,7 +57,9 @@ import javax.swing.SwingUtilities;
 import javax.swing.filechooser.FileFilter;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.event.ListSelectionEvent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.spi.java.project.support.JavadocAndSourceRootDetection;
 import org.openide.NotifyDescriptor;
@@ -151,13 +153,13 @@ public class J2SEPlatformCustomizer extends JTabbedPane {
     private static class PathView extends JPanel {
 
         private JList resources;
-        private JButton addButton;
-        private JButton addURLButton;
+        @NullAllowed private JButton addButton;
+        @NullAllowed private JButton addURLButton;
         private JButton removeButton;
         private JButton moveUpButton;
         private JButton moveDownButton;
         private int type;
-        private File currentDir;
+        @NullAllowed private File currentDir;
 
         public PathView (J2SEPlatformImpl platform, int type) {
             this.type = type;
@@ -819,11 +821,11 @@ public class J2SEPlatformCustomizer extends JTabbedPane {
 
     private static class ArchiveFileFilter extends FileFilter {
 
-        private String description;
+        @NullAllowed private String description;
         private Collection extensions;
 
 
-        public ArchiveFileFilter (String description, String[] extensions) {
+        public ArchiveFileFilter (@NullAllowed String description, String[] extensions) {
             this.description = description;
             this.extensions = Arrays.asList(extensions);
         }
@@ -847,6 +849,7 @@ public class J2SEPlatformCustomizer extends JTabbedPane {
             }
         }
 
+        @CheckForNull
         public String getDescription() {
             return this.description;
         }
@@ -894,7 +897,7 @@ public class J2SEPlatformCustomizer extends JTabbedPane {
         @StaticResource
         private static final String RES_EMPTY = "org/netbeans/modules/java/j2seplatform/resources/empty.png";       //NOI18N
 
-        private static Icon[] iconCache;
+        @NullAllowed private static Icon[] iconCache;
 
         @NonNull
         public Icon getIcon() {

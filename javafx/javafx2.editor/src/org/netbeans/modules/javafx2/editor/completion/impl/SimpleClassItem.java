@@ -25,6 +25,8 @@ import javax.lang.model.element.Modifier;
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.util.ElementFilter;
 import javax.swing.ImageIcon;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.modules.javafx2.editor.JavaFXEditorUtils;
 import org.netbeans.modules.javafx2.editor.completion.beans.FxBean;
@@ -44,10 +46,10 @@ public class SimpleClassItem extends AbstractCompletionItem {
     
     private String  className;
     private  String  fullClassName;
-    private String  leftText;
+    @NullAllowed private String  leftText;
     private boolean deprecated;
     private int     priority;
-    private static ImageIcon ICON;
+    @NullAllowed private static ImageIcon ICON;
 
     public SimpleClassItem(CompletionContext ctx, String text) {
         super(ctx, text);
@@ -129,6 +131,7 @@ public class SimpleClassItem extends AbstractCompletionItem {
     @MimeRegistration(mimeType=JavaFXEditorUtils.FXML_MIME_TYPE, service=ClassItemFactory.class)
     public static class ItemFactory implements ClassItemFactory {
 
+        @CheckForNull
         @Override
         public CompletionItem convert(TypeElement elem, CompletionContext ctx, int priorityHint) {
             // ignore Strings, they are written as char content

@@ -20,6 +20,8 @@ package org.netbeans.modules.html.editor.gsf;
 
 import java.util.*;
 import javax.swing.ImageIcon;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.modules.csl.api.*;
 import org.netbeans.modules.html.editor.api.gsf.HtmlParserResult;
@@ -36,9 +38,9 @@ final class HtmlStructureItem implements StructureItem {
 
     private final HtmlElementHandle handle;
     private final OffsetRange documentOffsetRange;
-    private final String idAttributeValue;
-    private final String classAttributeValue;
-    private List<StructureItem> items;
+    @NullAllowed private final String idAttributeValue;
+    @NullAllowed private final String classAttributeValue;
+    @NullAllowed private List<StructureItem> items;
     //remember from what mime path the snapshot came from
     private final MimePath mimePath;
     private final boolean isLeaf;
@@ -207,12 +209,14 @@ final class HtmlStructureItem implements StructureItem {
         return documentOffsetRange.getEnd();
     }
 
+    @CheckForNull
     @Override
     public ImageIcon getCustomIcon() {
         return null;
     }
 
     //private
+    @CheckForNull
     private String getAttributeValue(Element node, String key) {
         String value = _getAttributeValue(node, key.toUpperCase(Locale.ENGLISH));
         if (value == null) {
@@ -222,6 +226,7 @@ final class HtmlStructureItem implements StructureItem {
         }
     }
 
+    @CheckForNull
     private String _getAttributeValue(Element node, String key) {
         if (node.type() != ElementType.OPEN_TAG) {
             return null;

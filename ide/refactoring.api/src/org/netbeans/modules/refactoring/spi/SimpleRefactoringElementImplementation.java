@@ -21,6 +21,7 @@ package org.netbeans.modules.refactoring.spi;
 
 import java.awt.Container;
 import javax.swing.JEditorPane;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.editor.JumpList;
 import org.netbeans.modules.refactoring.spi.impl.ParametersPanel;
 import org.netbeans.modules.refactoring.spi.impl.PreviewManager;
@@ -114,6 +115,7 @@ public abstract class SimpleRefactoringElementImplementation implements Refactor
      * return String representation of whole file after refactoring
      * @return 
      */ 
+    @CheckForNull
     protected String getNewFileContent() {
         return null;
     }

@@ -31,6 +31,8 @@ import javax.swing.event.CaretEvent;
 import javax.swing.event.CaretListener;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.editor.NbEditorUtilities;
 import org.netbeans.modules.editor.breadcrumbs.spi.BreadcrumbsController;
 import org.netbeans.modules.editor.breadcrumbs.spi.BreadcrumbsElement;
@@ -89,7 +91,7 @@ final class BreadcrumbProvider implements CaretListener {
         update();
     }
     
-    private synchronized XE createElement(DocumentElement el, XE parent) {
+    private synchronized XE createElement(DocumentElement el, @NullAllowed XE parent) {
         Reference<XE> e = nodes.get(el);
         XE node;
         if (e != null) {
@@ -161,9 +163,9 @@ final class BreadcrumbProvider implements CaretListener {
     })
     private class XE implements BreadcrumbsElement, DocumentElementListener, OpenCookie {
         private final DocumentElement docEl;
-        private final XE parent;
+        @NullAllowed private final XE parent;
 
-        public XE(DocumentElement docEl, XE parent) {
+        public XE(DocumentElement docEl, @NullAllowed XE parent) {
             this.docEl = docEl;
             this.parent = parent;
             docEl.addDocumentElementListener(WeakListeners.create(DocumentElementListener.class, this, docEl));
@@ -248,7 +250,7 @@ final class BreadcrumbProvider implements CaretListener {
             return getIcon(type);
         }
         
-        private volatile List<BreadcrumbsElement> children;
+        @NullAllowed private volatile List<BreadcrumbsElement> children;
         
         private void invalidate() {
             this.children = null;
@@ -294,6 +296,7 @@ final class BreadcrumbProvider implements CaretListener {
             return Lookup.EMPTY;
         }
 
+        @CheckForNull
         @Override
         public BreadcrumbsElement getParent() {
             return parent;

@@ -19,6 +19,10 @@
 
 package org.netbeans.editor;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
 * Lexical analyzer that works on a given text buffer. It allows
 * to sequentially parse a given character buffer by calling
@@ -160,7 +164,7 @@ public class Syntax {
     * after calling the nextToken() and if it's non-null it uses it
     * instead of the original token.
     */
-    protected TokenID supposedTokenID;
+    @NullAllowed protected TokenID supposedTokenID;
 
     /** Function that should be called externally to scan the text.
     * It manages the call to parseToken() and cares about the proper
@@ -199,6 +203,7 @@ public class Syntax {
     * 3. adjust current position to signal different end of token;
     *    the character that offset points to is not included in the token
     */
+    @CheckForNull
     protected TokenID parseToken() {
         return null;
     }
@@ -314,6 +319,7 @@ public class Syntax {
         return tokenContextPath;
     }
 
+    @CheckForNull
     public TokenID getSupposedTokenID() {
         return supposedTokenID;
     }

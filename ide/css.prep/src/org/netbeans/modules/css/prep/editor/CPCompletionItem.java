@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.css.prep.editor;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.ElementHandle;
@@ -31,7 +32,7 @@ import org.netbeans.modules.css.prep.editor.model.CPElementHandle;
  */
 public abstract class CPCompletionItem extends CssCompletionItem {
     
-    protected String origin;
+    @NullAllowed protected String origin;
     protected CPElementHandle handle;
 
     public CPCompletionItem(@NonNull ElementHandle elementHandle, @NonNull CPElementHandle handle, int anchorOffset, @NullAllowed String origin) {
@@ -61,6 +62,7 @@ public abstract class CPCompletionItem extends CssCompletionItem {
         return formatter.getText();
     }
 
+    @CheckForNull
     @Override
     public String getRhsHtml(HtmlFormatter formatter) {
         if (origin == null) {

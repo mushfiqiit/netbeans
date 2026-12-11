@@ -35,6 +35,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.Action;
 import javax.swing.ActionMap;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.awt.ContextManager.LookupRef;
 import org.openide.util.Lookup;
 import org.openide.util.LookupListener;
@@ -53,7 +55,7 @@ class GlobalManager extends Object implements LookupListener {
     private Lookup.Result<ActionMap> result;
     private Reference<ActionMap> actionMap = new WeakReference<ActionMap>(null);
     private Map<Object,Set<GeneralAction.BaseDelAction>> listeners;
-    private PropertyChangeListener changeL;
+    @NullAllowed private PropertyChangeListener changeL;
     
     private GlobalManager(Lookup lookup) {
         this.listeners = new HashMap<Object,Set<GeneralAction.BaseDelAction>>();
@@ -86,6 +88,7 @@ class GlobalManager extends Object implements LookupListener {
         }
     }
     
+    @CheckForNull
     public Action findGlobalAction(Object key) {
         if (key == null) {
             return null;
@@ -131,7 +134,7 @@ class GlobalManager extends Object implements LookupListener {
     
     /** Change all that do not survive ActionMap change */
     @Override
-    public final void resultChanged(org.openide.util.LookupEvent ev) {
+    public final void resultChanged(@NullAllowed org.openide.util.LookupEvent ev) {
         Collection<? extends Lookup.Item<? extends ActionMap>> all = result.allItems();
         ActionMap a = all.isEmpty() ? null : all.iterator().next().getInstance();
         
@@ -161,7 +164,7 @@ class GlobalManager extends Object implements LookupListener {
         });
     }
 
-    final void notifyListeners(ActionMap prev, ActionMap now) {
+    final void notifyListeners(@NullAllowed ActionMap prev, ActionMap now) {
         if (prev == null) prev = new ActionMap();
         if (now == null) now = new ActionMap();
         

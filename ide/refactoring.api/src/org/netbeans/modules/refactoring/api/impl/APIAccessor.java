@@ -20,6 +20,8 @@ package org.netbeans.modules.refactoring.api.impl;
 
 import java.util.Collection;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
 import org.netbeans.modules.refactoring.api.Problem;
 import org.netbeans.modules.refactoring.api.ProblemDetails;
@@ -49,7 +51,8 @@ public abstract class APIAccessor {
     }
 
     public abstract Collection<GuardedBlockHandler> getGBHandlers(AbstractRefactoring refactoring);
-    public abstract Problem chainProblems(Problem p, Problem p1);
+    @CheckForNull
+    public abstract Problem chainProblems(@NullAllowed Problem p, @NullAllowed Problem p1);
     public abstract ProblemDetails createProblemDetails(ProblemDetailsImplementation pdi);
     public abstract boolean isCommit(RefactoringSession session);
     public abstract RefactoringElementImplementation getRefactoringElementImplementation(RefactoringElement el) ;

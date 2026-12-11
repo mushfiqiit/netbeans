@@ -30,6 +30,7 @@ import javax.swing.Icon;
 import javax.swing.JButton;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.git.client.GitClient;
 import org.netbeans.libs.git.GitException;
 import org.netbeans.libs.git.GitTag;
@@ -53,7 +54,7 @@ class CreateTag implements DocumentListener, ActionListener {
     private JButton okButton;
     private DialogDescriptor dd;
     private boolean revisionValid = true;
-    private Boolean nameValid = false;
+    @NullAllowed private Boolean nameValid = false;
     private final Task branchCheckTask;
     private String tagName;
     private final File repository;
@@ -203,7 +204,7 @@ class CreateTag implements DocumentListener, ActionListener {
         }
     }
 
-    private void setInfoMessage (String message) {
+    private void setInfoMessage (@NullAllowed String message) {
         panel.lblInfo.setText(message);
         if (message == null || message.isEmpty()) {
             panel.lblInfo.setIcon(null);

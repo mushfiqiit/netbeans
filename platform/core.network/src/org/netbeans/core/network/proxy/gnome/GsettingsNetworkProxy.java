@@ -24,6 +24,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.core.network.proxy.NetworkProxySettings;
 import static org.netbeans.core.network.proxy.gnome.GnomeNetworkProxy.executeCommand;
 
@@ -200,6 +202,7 @@ public class GsettingsNetworkProxy {
      * @param line Line from GSettings response.
      * @return The value for one line response from GSettings.
      */
+    @CheckForNull
     private static String getValue(String line) {
         String[] splittedLine = line.split(SPACE);
         
@@ -226,7 +229,7 @@ public class GsettingsNetworkProxy {
      * @param noProxyHostsString The value returned from GSettingsc.
      * @return Array of Strings of no proxy hosts.
      */
-    private static String[] getNoProxyHosts(String noProxyHostsString) {
+    private static String[] getNoProxyHosts(@NullAllowed String noProxyHostsString) {
         if (noProxyHostsString != null && !noProxyHostsString.isEmpty()) {
             if (noProxyHostsString.startsWith(SQ_BRACKET_LEFT)) {
                 noProxyHostsString = noProxyHostsString.substring(1);

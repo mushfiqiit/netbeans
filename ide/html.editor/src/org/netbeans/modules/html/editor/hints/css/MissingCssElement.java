@@ -21,6 +21,7 @@ package org.netbeans.modules.html.editor.hints.css;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.Hint;
 import org.netbeans.modules.csl.api.HintFix;
 import org.netbeans.modules.csl.api.OffsetRange;
@@ -35,7 +36,7 @@ import org.openide.filesystems.FileObject;
 public class MissingCssElement extends Hint {
 
     private final HintContext hintContext;
-    private List<HintFix> computedFixes;
+    @NullAllowed private List<HintFix> computedFixes;
     
     public MissingCssElement(Rule rule, String msg, HtmlRuleContext context, OffsetRange range, HintContext hintContext) {
         super(rule,

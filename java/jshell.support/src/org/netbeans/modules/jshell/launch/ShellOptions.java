@@ -19,6 +19,8 @@
 package org.netbeans.modules.jshell.launch;
 
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.java.platform.JavaPlatformManager;
 import org.netbeans.api.java.platform.Specification;
@@ -35,7 +37,7 @@ public final class ShellOptions {
     private static final String PREF_OPEN_CONSOLE = "openConsoleOnLaunch"; // NOI18N
     private static final String PREF_REUSE_CONSOLES = "reuseDeadConsoles"; // NOI18N
     private static final String PREF_HISTORY_LINES = "historyLines"; // NOI18N
-    private Preferences prefs;
+    @NullAllowed private Preferences prefs;
     
     private Preferences prefs() {
         if (prefs != null) {
@@ -77,7 +79,7 @@ public final class ShellOptions {
         prefs().put(PREF_PLATFORM, p.getDisplayName());
     }
 
-    public boolean setSelectedPlatform(String name) {
+    public boolean setSelectedPlatform(@NullAllowed String name) {
         JavaPlatform[] candidates;
         candidates = JavaPlatformManager.getDefault().getPlatforms(name, null);
         if (candidates != null && candidates.length == 1) {
@@ -88,6 +90,7 @@ public final class ShellOptions {
         }
     }
     
+    @CheckForNull
     public JavaPlatform getSelectedPlatform() {
         String platformId = prefs().get(PREF_PLATFORM, null);
         if (platformId == null) {
@@ -102,6 +105,7 @@ public final class ShellOptions {
         }
     }
     
+    @CheckForNull
     public JavaPlatform getDefaultPlatform() {
         JavaPlatform check = JavaPlatform.getDefault();
         Runtime.Version v = check.getSpecification().getJdkVersion();

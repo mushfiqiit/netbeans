@@ -26,6 +26,7 @@ import java.util.TreeMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.*;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.xml.core.lib.UnicodeReader;
@@ -139,6 +140,7 @@ public class EncodingUtil {
     * @return java encoding names ("UTF8", "ASCII", etc.) or null
     * if the stream is not markable or enoding cannot be detected.
     */
+    @CheckForNull
     @SuppressWarnings("StringEquality")
     private static String doDetectEncoding(InputStream in) throws IOException {
 
@@ -175,6 +177,7 @@ public class EncodingUtil {
     /**
      * @return Java encoding family identifier or <tt>null</tt> for unrecognized
      */
+    @CheckForNull
     static String autoDetectEncoding(byte[] buf) throws IOException {
         return autoDetectEncoding(buf, buf.length);
     }
@@ -190,6 +193,7 @@ public class EncodingUtil {
     @SuppressWarnings("")
     static final String UTF8_DEFAULT = new String("UTF8"); // NOI18N
     
+    @CheckForNull
     private static String autoDetectEncoding(byte[] buf, int len) throws IOException {
         if (len >= 4) {
             switch (buf[0]) {
@@ -263,10 +267,12 @@ public class EncodingUtil {
      * Look for encoding='' anyway stop at <tt>?></tt>
      * @return found encoding or null if none declared
      */
+    @CheckForNull
     static String detectDeclaredEncoding(byte[] data, String baseEncoding) throws IOException {
         return detectDeclaredEncoding(data, baseEncoding, data.length);
     }
     
+    @CheckForNull
     private static String detectDeclaredEncoding(byte[] data, String baseEncoding, int size) throws IOException {
         char delimiter = '"';
 
@@ -309,6 +315,7 @@ public class EncodingUtil {
     /**
      * Parse MIME content type for attributes. 
      */
+    @CheckForNull
     private static String parseMIMECharSet(String mime) {
         
         final String CHARSET = "charset";

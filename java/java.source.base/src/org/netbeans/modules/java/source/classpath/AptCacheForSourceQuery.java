@@ -50,6 +50,7 @@ public final class AptCacheForSourceQuery {
         return getDefaultAptFolder (sourceRoot);
     }
 
+    @CheckForNull
     public static URL getSourceFolder(@NonNull final URL aptFolder) {
         Parameters.notNull("aptFolder", aptFolder); //NOI18N
         //Currently no SPI as single impl exists
@@ -66,6 +67,7 @@ public final class AptCacheForSourceQuery {
     private static Map<URI,URL> emittedAptFolders = new ConcurrentHashMap<>(); //todo: clean up if needed (should be small)
 
 
+    @CheckForNull
     private static URL getDefaultAptFolder (final URL sourceRoot) {
         try {
             final URI sourceRootURI = toURI(sourceRoot);
@@ -90,6 +92,7 @@ public final class AptCacheForSourceQuery {
         }
     }
 
+    @CheckForNull
     private static URL getDefaultSourceFolder(final URL aptFolder) {
         final URI uri = toURI(aptFolder);
         return uri == null ? null : emittedAptFolders.get(uri);

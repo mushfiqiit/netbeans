@@ -21,6 +21,8 @@ package org.netbeans.modules.javafx2.editor.completion.impl;
 import java.util.Collection;
 import java.util.Iterator;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javafx2.editor.completion.beans.FxBean;
 import org.netbeans.modules.javafx2.editor.completion.model.FxInstance;
 import org.netbeans.modules.javafx2.editor.completion.model.FxNode;
@@ -35,9 +37,9 @@ abstract class InstanceCompleter implements Completer, Completer.Factory {
     protected final FxInstance          instance;
     protected final boolean             attribute;
     protected final CompletionContext   ctx;
-    protected final TypeElement         instanceType;
+    @NullAllowed protected final TypeElement         instanceType;
     
-    private FxBean beanInfo;
+    @NullAllowed private FxBean beanInfo;
     
     protected InstanceCompleter() {
         instance = null;
@@ -57,8 +59,10 @@ abstract class InstanceCompleter implements Completer, Completer.Factory {
         }
     }
     
+    @CheckForNull
     protected abstract InstanceCompleter createCompleter(FxInstance instance, boolean attribute, CompletionContext ctx);
     
+    @CheckForNull
     protected FxBean getBeanInfo() {
         if (beanInfo == null) {
             beanInfo = ctx.getBeanInfo(instance);
@@ -66,6 +70,7 @@ abstract class InstanceCompleter implements Completer, Completer.Factory {
         return beanInfo;
     }
     
+    @CheckForNull
     @Override
     public Completer createCompleter(final CompletionContext ctx) {
         FxNode parent = ctx.getElementParent();

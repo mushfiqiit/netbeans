@@ -29,6 +29,8 @@ import java.lang.reflect.Method;
 import java.nio.file.Path;
 import javax.swing.*;
 import javax.swing.event.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.WizardDescriptor;
 import org.openide.explorer.propertysheet.*;
 import org.openide.filesystems.*;
@@ -41,11 +43,11 @@ import org.openide.util.*;
 final class TemplateWizard2 extends javax.swing.JPanel implements DocumentListener {
 
     /** listener to changes in the wizard */
-    private ChangeListener listener;
+    @NullAllowed private ChangeListener listener;
     
     private static final String PROP_LOCATION_FOLDER = "locationFolder"; // NOI18N
-    private File locationFolder;
-    private DataFolder locationDataFolder;
+    @NullAllowed private File locationFolder;
+    @NullAllowed private DataFolder locationDataFolder;
     private DefaultPropertyModel locationFolderModel;
 
     /** File extension of the template and of the created file -
@@ -149,7 +151,7 @@ final class TemplateWizard2 extends javax.swing.JPanel implements DocumentListen
      * @see #isValid
      *
      */
-    void addChangeListener(ChangeListener l) {
+    void addChangeListener(@NullAllowed ChangeListener l) {
         if (listener != null) throw new IllegalStateException ();
 
         listener = l;
@@ -191,7 +193,7 @@ final class TemplateWizard2 extends javax.swing.JPanel implements DocumentListen
      * Prevents Wizard listener from GC. TemplateWizard do not hard-reference
      * this Panel through property change listener.
      */
-    private PropertyChangeListener valueChangedL;
+    @NullAllowed private PropertyChangeListener valueChangedL;
     
     /** Helper implementation of WizardDescription.Panel for TemplateWizard.Panel2.
      * Provides the wizard panel with the current data--either
@@ -396,6 +398,7 @@ final class TemplateWizard2 extends javax.swing.JPanel implements DocumentListen
     private javax.swing.JTextField newObjectName;
     // End of variables declaration//GEN-END:variables
 
+    @CheckForNull
     private DataFolder findRelativeFolder(File fd) {
         if (locationDataFolder == null) {
             return null;
@@ -428,7 +431,7 @@ final class TemplateWizard2 extends javax.swing.JPanel implements DocumentListen
         setLocationFolder0(fd);
     }
     
-    private void setLocationFolder0(File fd) {
+    private void setLocationFolder0(@NullAllowed File fd) {
         if (locationFolder == fd)
             return ;
         if (locationFolder != null && locationFolder.equals (fd))
@@ -447,9 +450,11 @@ final class TemplateWizard2 extends javax.swing.JPanel implements DocumentListen
         setLocationFolder0(fd != null ? FileUtil.toFile(fd.getPrimaryFile()) : null);
     }
     
+    @CheckForNull
     public File getLocationFolder() {
         return locationFolder;
     }
+    @CheckForNull
     private DataFolder getLocationDataFolder() {
         if (locationDataFolder != null) {
             return locationDataFolder;

@@ -20,6 +20,7 @@ package org.netbeans.modules.editor.lib2.highlighting;
 
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.lib.editor.util.ArrayUtilities;
 import org.netbeans.lib.editor.util.GapList;
 
@@ -107,6 +108,7 @@ public class VisualMarkVector<M extends VisualMark> {
         }
     }
 
+    @CheckForNull
     private String gapConsistency() {
         String error = null;
         for (int i = 0; i < markCount(); i++) {

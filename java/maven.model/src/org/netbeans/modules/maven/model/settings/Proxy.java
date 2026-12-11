@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.maven.model.settings;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 /**
  *
  * @author mkleint
@@ -37,6 +39,7 @@ public interface Proxy extends SettingsComponent {
     String getId();
     void setId(String id);
 
+    @CheckForNull
     Boolean getActive();
     void setActive(Boolean active);
 

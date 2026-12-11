@@ -21,6 +21,7 @@ package org.netbeans.modules.html.editor.gsf;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.ColoringAttributes;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.csl.api.SemanticAnalyzer;
@@ -75,6 +76,7 @@ public class HtmlSemanticAnalyzer extends SemanticAnalyzer {
         return 500; //XXX find out some reasonable number
     }
 
+    @CheckForNull
     @Override
     public Class<? extends Scheduler> getSchedulerClass() {
         return null; //todo  what to return????

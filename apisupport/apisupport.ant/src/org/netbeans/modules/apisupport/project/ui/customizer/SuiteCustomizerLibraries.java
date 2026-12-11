@@ -22,6 +22,7 @@ package org.netbeans.modules.apisupport.project.ui.customizer;
 import java.io.CharConversionException;
 import javax.swing.Action;
 import javax.swing.table.TableColumn;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.apisupport.project.universe.ClusterUtils;
 import java.awt.EventQueue;
 import java.beans.PropertyChangeEvent;
@@ -861,7 +862,7 @@ public final class SuiteCustomizerLibraries extends NbPropertyPanel.Suite
 
     abstract class Enabled extends AbstractNode {
 
-        private EnabledState state;
+        @NullAllowed private EnabledState state;
 
         Enabled(Children ch, boolean enabled) {
             super(ch);
@@ -903,6 +904,7 @@ public final class SuiteCustomizerLibraries extends NbPropertyPanel.Suite
             return state != EnabledState.DISABLED;
         }
 
+        @CheckForNull
         public EnabledState getState() {
             return state;
         }
@@ -975,6 +977,7 @@ public final class SuiteCustomizerLibraries extends NbPropertyPanel.Suite
         /**
          * @return the project if any is associated
          */
+        @CheckForNull
         public abstract Project getProject();
 
         protected abstract boolean isDeprecated();
@@ -1137,6 +1140,7 @@ public final class SuiteCustomizerLibraries extends NbPropertyPanel.Suite
             return getMessage("LBL_ExtCluster");
         }
 
+        @CheckForNull
         @Override
         public Project getProject() {
             return null;
@@ -1148,7 +1152,7 @@ public final class SuiteCustomizerLibraries extends NbPropertyPanel.Suite
     private static final class EnabledProp extends PropertySupport.ReadWrite<Boolean> {
         
         private Enabled node;
-        private PropertyEditor editor;
+        @NullAllowed private PropertyEditor editor;
         
         public EnabledProp(Enabled node) {
             super("enabled", Boolean.TYPE, getMessage("LBL_ModuleListEnabled"), getMessage("LBL_ModuleListEnabledShortDescription"));
@@ -1186,14 +1190,14 @@ public final class SuiteCustomizerLibraries extends NbPropertyPanel.Suite
 
     private static final OriginProp ORIGIN_PROP_TEMPLATE = new OriginProp(null);
     private static final class OriginProp extends PropertySupport.ReadOnly<String> {
-        private Enabled node;
+        @NullAllowed private Enabled node;
 
         @Override
         public PropertyEditor getPropertyEditor() {
             return null;
         }
 
-        private OriginProp(Enabled node) {
+        private OriginProp(@NullAllowed Enabled node) {
             super("origin", String.class, getMessage("LBL_Origin"), getMessage("LBL_OriginShortDesc"));
             this.node = node;
         }
@@ -1238,7 +1242,7 @@ public final class SuiteCustomizerLibraries extends NbPropertyPanel.Suite
             super.removeNotify();
         }
 
-        private ClusterNode selfCN;
+        @NullAllowed private ClusterNode selfCN;
 
         /**
          * Searches for cluster with given cluster dir.
@@ -1331,6 +1335,7 @@ public final class SuiteCustomizerLibraries extends NbPropertyPanel.Suite
     interface UniverseModule {
         String getCodeNameBase();
         int getReleaseVersion();
+        @CheckForNull
         SpecificationVersion getSpecificationVersion();
         String getImplementationVersion();
         Set<String> getProvidedTokens();
@@ -1386,6 +1391,7 @@ public final class SuiteCustomizerLibraries extends NbPropertyPanel.Suite
         public String getCodeNameBase() {
             return entry.getCodeNameBase();
         }
+        @CheckForNull
         public SpecificationVersion getSpecificationVersion() {
             String s = entry.getSpecificationVersion();
             return s != null ? new SpecificationVersion(s) : null;
@@ -1438,6 +1444,7 @@ public final class SuiteCustomizerLibraries extends NbPropertyPanel.Suite
         public String getCodeNameBase() {
             return project.getCodeNameBase();
         }
+        @CheckForNull
         public SpecificationVersion getSpecificationVersion() {
             String s = project.getSpecVersion();
             return s != null ? new SpecificationVersion(s) : null;
@@ -1453,7 +1460,7 @@ public final class SuiteCustomizerLibraries extends NbPropertyPanel.Suite
         }
     }
 
-    private RequestProcessor.Task updateDependencyWarningsTask;
+    @NullAllowed private RequestProcessor.Task updateDependencyWarningsTask;
     private RequestProcessor RP = new RequestProcessor(SuiteCustomizerLibraries.class.getName(), 1);
 
     private void updateDependencyWarnings(final boolean refreshUniverse) {
@@ -1561,7 +1568,7 @@ public final class SuiteCustomizerLibraries extends NbPropertyPanel.Suite
         }
     };
     
-    private Set<UniverseModule> universe;
+    @NullAllowed private Set<UniverseModule> universe;
     private final Object lock = new Object();
 
     private void doUpdateDependencyWarnings() {
@@ -1626,7 +1633,7 @@ public final class SuiteCustomizerLibraries extends NbPropertyPanel.Suite
         
     }
 
-    private FixInfo resolveFixInfo;
+    @NullAllowed private FixInfo resolveFixInfo;
     // package private for tests only
     static class FixInfo {
 

@@ -23,6 +23,8 @@ import java.util.Collection;
 import java.util.Map;
 import java.util.Objects;
 import java.util.WeakHashMap;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.jpda.JPDABreakpoint;
 import org.netbeans.api.debugger.jpda.JPDADebugger;
@@ -52,7 +54,7 @@ public abstract class ComponentBreakpoint extends Breakpoint {
     //        new HashMap<Session, AWTComponentBreakpointImpl>();
     private String condition = "";
     private int suspend;
-    private String printText;
+    @NullAllowed private String printText;
     
     public ComponentBreakpoint(ComponentDescription component) {
         this.component = component;
@@ -159,7 +161,7 @@ public abstract class ComponentBreakpoint extends Breakpoint {
     public static class ComponentDescription {
         
         private Map<JPDADebugger, ObjectReference> components = new WeakHashMap<JPDADebugger, ObjectReference>();
-        private ComponentInfo ci;
+        @NullAllowed private ComponentInfo ci;
         
         public ComponentDescription(ComponentInfo ci, JPDADebugger debugger, ObjectReference component) {
             this.ci = ci;
@@ -170,10 +172,12 @@ public abstract class ComponentBreakpoint extends Breakpoint {
             // TODO
         }
         
+        @CheckForNull
         public ComponentInfo getComponentInfo() {
             return ci;
         }
         
+        @CheckForNull
         public ObjectReference getComponent(JPDADebugger debugger) {
             return components.get(debugger);
         }

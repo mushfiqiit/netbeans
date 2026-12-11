@@ -25,6 +25,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import static javax.swing.Action.ACTION_COMMAND_KEY;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.util.Exceptions;
 import org.openide.util.Lookup;
 import org.openide.util.Lookup.Provider;
@@ -34,6 +35,7 @@ final class InjectorExactlyOne extends ContextAction.Performer<Object> {
         super(fo);
     }
 
+    @CheckForNull
     @Override
     protected Object createDelegate(Provider everything, List<?> data) {
         if (data.size() != 1) {

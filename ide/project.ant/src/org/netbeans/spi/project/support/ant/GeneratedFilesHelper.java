@@ -42,7 +42,9 @@ import javax.xml.transform.TransformerException;
 import javax.xml.transform.TransformerFactory;
 import javax.xml.transform.stream.StreamResult;
 import javax.xml.transform.stream.StreamSource;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
@@ -190,7 +192,7 @@ public final class GeneratedFilesHelper {
     /** Project directory. */
     private final FileObject dir;
     
-    private AntBuildExtender extender;
+    @NullAllowed private AntBuildExtender extender;
     
     /**
      * Create a helper based on the supplied project helper handle.
@@ -436,7 +438,7 @@ public final class GeneratedFilesHelper {
         }
     }
     
-    private byte[] applyBuildExtensions(byte[] resultData, AntBuildExtender ext) {
+    private byte[] applyBuildExtensions(byte[] resultData, @NullAllowed AntBuildExtender ext) {
         if (ext == null) {
             return resultData;
         }
@@ -666,6 +668,7 @@ public final class GeneratedFilesHelper {
     }
 
     /** Try to find a CRC in the cache according to location of file and last mod time xor size. */
+    @CheckForNull
     private static synchronized String findCachedCrc32(URL u, TimeStampAndSize footprint) {
         String crc = crcCache.get(u);
         if (crc != null) {
@@ -700,6 +703,7 @@ public final class GeneratedFilesHelper {
     }
 
     /** Find the time the file this URL represents was last modified xor its size, if possible. */
+    @CheckForNull
     private static TimeStampAndSize checkFootprint(URL u) {
         File f = FileUtil.archiveOrDirForURL(u);
         return f != null ? new TimeStampAndSize(f) : null;
@@ -886,6 +890,7 @@ public final class GeneratedFilesHelper {
      * @param stylesheet a stylesheet usually contained in a module
      * @return the specification version of the containing module, or null
      */
+    @CheckForNull
     private static synchronized SpecificationVersion stylesheetVersion(URL stylesheet) {
         if (STYLESHEET_VERSIONS.containsKey(stylesheet)) {
             return STYLESHEET_VERSIONS.get(stylesheet);

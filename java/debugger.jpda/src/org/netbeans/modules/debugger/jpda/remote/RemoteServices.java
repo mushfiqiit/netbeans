@@ -40,6 +40,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.debugger.jpda.jdi.ArrayReferenceWrapper;
 import org.netbeans.modules.debugger.jpda.jdi.ArrayTypeWrapper;
 import org.netbeans.modules.debugger.jpda.jdi.ClassNotPreparedExceptionWrapper;
@@ -82,6 +83,7 @@ public final class RemoteServices {
      * @throws UnsupportedOperationExceptionWrapper
      * @throws ClassNotPreparedExceptionWrapper 
      */
+    @CheckForNull
     public static ClassObjectReference uploadClass(ThreadReference tr, RemoteClass rc) throws InvalidTypeException,
                                                                                               ClassNotLoadedException,
                                                                                               IncompatibleThreadStateException,

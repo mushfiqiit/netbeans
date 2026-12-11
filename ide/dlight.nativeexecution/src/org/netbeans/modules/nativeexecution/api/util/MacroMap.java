@@ -31,6 +31,8 @@ import java.util.Map.Entry;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.logging.Level;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 import org.netbeans.modules.nativeexecution.api.util.ConnectionManager.CancellationException;
 import org.netbeans.modules.nativeexecution.api.util.MacroExpanderFactory.MacroExpander;
@@ -121,7 +123,7 @@ public final class MacroMap implements Cloneable {
         }
     }
 
-    public String put(String key, String value) {
+    public String put(String key, @NullAllowed String value) {
         if (key == null) {
             throw new NullPointerException();
         }
@@ -259,6 +261,7 @@ public final class MacroMap implements Cloneable {
         }
     }
 
+    @CheckForNull
     public String remove(String name) {
         synchronized (lock) {
             if (map.containsKey(name)) {

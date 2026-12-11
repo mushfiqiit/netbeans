@@ -40,6 +40,7 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.java.openjdk.project.JDKProject.Root;
 import org.netbeans.modules.java.openjdk.project.JDKProject.RootKind;
 import org.netbeans.spi.project.ProjectConfigurationProvider;
@@ -92,6 +93,7 @@ public class CProjectConfigurationProviderImpl implements InvocationHandler {
         });
     }
 
+    @CheckForNull
     @Override
     public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
         switch (method.getName()) {
@@ -108,6 +110,7 @@ public class CProjectConfigurationProviderImpl implements InvocationHandler {
         }
     }
 
+    @CheckForNull
     private String configuration(JDKProject project) {
         Set<String> sourceFiles = new HashSet<>();
 

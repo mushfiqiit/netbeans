@@ -35,6 +35,8 @@ import java.util.function.Predicate;
 import java.util.regex.Pattern;
 import org.eclipse.lsp4j.WorkDoneProgressCreateParams;
 import org.eclipse.lsp4j.jsonrpc.messages.Either;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.modules.java.lsp.server.protocol.NbCodeLanguageClient;
 import org.netbeans.modules.progress.spi.Controller;
@@ -67,12 +69,12 @@ public final class OperationContext {
      * Progress token for reporting progress to the client. The token is valid
      * for a single ProgressHandle created.
      */
-    private Either<String, Integer> progressToken;
+    @NullAllowed private Either<String, Integer> progressToken;
     
     /**
      * Token to report partial results to the client.
      */
-    private String partialResultsToken;
+    @NullAllowed private String partialResultsToken;
     
     /**
      * The controller that collects tasks in progress.
@@ -95,7 +97,7 @@ public final class OperationContext {
      */
     private final List<LR> operationListeners = new ArrayList<>();
     
-    OperationContext(OperationContext top, NbCodeLanguageClient client, Controller controller) {
+    OperationContext(@NullAllowed OperationContext top, NbCodeLanguageClient client, Controller controller) {
         this.client = client;
         this.progressController = controller;
         this.top = top == null ? this : top;
@@ -111,12 +113,14 @@ public final class OperationContext {
      * progress on the client, asking it to issue a token.
      * @return 
      */
+    @CheckForNull
     public synchronized Either<String, Integer> acquireProgressToken() {
         Either<String, Integer> t = progressToken;
         progressToken = null;
         return t;
     }
     
+    @CheckForNull
     public String getPartialResultsToken() {
         return partialResultsToken;
     }
@@ -192,6 +196,7 @@ public final class OperationContext {
      * @param token token
      * @return handle instance or {@code null}
      */
+    @CheckForNull
     public InternalHandle  findActiveHandle(Either<String, Integer> token) {
         if (top != this) {
             return top.findActiveHandle(token);
@@ -206,7 +211,7 @@ public final class OperationContext {
         return token;
     }
     
-    void removeHandle(Either<String, Integer> token, LspInternalHandle h) {
+    void removeHandle(@NullAllowed Either<String, Integer> token, LspInternalHandle h) {
         if (top != this) {
             top.unregisterHandle(token, h);
         } else {
@@ -217,7 +222,7 @@ public final class OperationContext {
     
     private Map<Either<String, Integer>, InternalHandle> handles = new HashMap<>();
     
-    private synchronized void unregisterHandle(Either<String, Integer> token, InternalHandle h) {
+    private synchronized void unregisterHandle(@NullAllowed Either<String, Integer> token, InternalHandle h) {
         if (token == null) {
             handles.values().remove(h);
         } else {
@@ -257,7 +262,8 @@ public final class OperationContext {
         return disableCancels;
     }
     
-    public static OperationContext getHandleContext(InternalHandle h) {
+    @CheckForNull
+    public static OperationContext getHandleContext(@NullAllowed InternalHandle h) {
         if (!(h instanceof LspInternalHandle)) {
             return null;
         }
@@ -289,11 +295,11 @@ public final class OperationContext {
     }
 
     private static class LR implements Predicate<String> {
-        private final String regexp;
+        @NullAllowed private final String regexp;
         private final ProgressOperationListener listener;
-        private final Pattern compiled;
+        @NullAllowed private final Pattern compiled;
 
-        public LR(String regexp, ProgressOperationListener listener) {
+        public LR(@NullAllowed String regexp, ProgressOperationListener listener) {
             this.compiled = regexp == null ? null : Pattern.compile(regexp);
             this.regexp = regexp;
             this.listener = listener;
@@ -324,7 +330,7 @@ public final class OperationContext {
      * @param originClassFilter 
      * @param ol listener instance
      */
-    public void addProgressOperationListener(String originClassFilter, ProgressOperationListener ol) {
+    public void addProgressOperationListener(@NullAllowed String originClassFilter, ProgressOperationListener ol) {
         synchronized (this) {
             operationListeners.add(new LR(originClassFilter, ol));
         }

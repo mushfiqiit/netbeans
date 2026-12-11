@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.whitelist;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.spi.whitelist.WhiteListQueryImplementation;
@@ -30,6 +31,7 @@ import org.openide.util.lookup.ServiceProvider;
  */
 @ServiceProvider(service=WhiteListQueryImplementation.class, position=100)
 public class ProjectWhiteListQueryImpl implements WhiteListQueryImplementation {
+    @CheckForNull
     @Override
     public WhiteListImplementation getWhiteList(FileObject file) {
         final Project project = FileOwnerQuery.getOwner(file);

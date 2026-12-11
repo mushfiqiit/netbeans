@@ -28,6 +28,8 @@ import com.sun.jdi.VirtualMachine;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.debugger.jpda.jdi.ClassNotPreparedExceptionWrapper;
 import org.netbeans.modules.debugger.jpda.jdi.InternalExceptionWrapper;
 import org.netbeans.modules.debugger.jpda.jdi.ObjectCollectedExceptionWrapper;
@@ -50,7 +52,8 @@ public class JPDAUtils {
     @Deprecated(forRemoval = true)
     public static final boolean IS_JDK_180_40 = true;
 
-    public static final ReferenceType getPreferredReferenceType(List<ReferenceType> referenceTypes, Logger logger) throws VMDisconnectedExceptionWrapper {
+    @CheckForNull
+    public static final ReferenceType getPreferredReferenceType(List<ReferenceType> referenceTypes, @NullAllowed Logger logger) throws VMDisconnectedExceptionWrapper {
         ReferenceType preferredType; // The preferred reference type from the list
         // Thry to find the preferred ReferenceType from the list of ReferenceTypes.
         // If some class loader has a null parent, it's not the preferred one.

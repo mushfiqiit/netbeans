@@ -21,6 +21,8 @@ package org.netbeans.modules.java.classpath;
 
 import java.io.File;
 import java.net.URISyntaxException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.java.classpath.support.PathResourceBase;
 import org.netbeans.spi.java.classpath.ClassPathImplementation;
 
@@ -39,7 +41,7 @@ public final class SimplePathResourceImplementation  extends PathResourceBase {
      * Must be folder URL, and JARs must use jar protocol.
      * @param context additional information to include in exception, or null if stack trace suffices
      */
-    public static void verify(final URL root, String context) throws IllegalArgumentException {
+    public static void verify(final URL root, @NullAllowed String context) throws IllegalArgumentException {
         verify(root, context, null);
     }
 
@@ -51,8 +53,8 @@ public final class SimplePathResourceImplementation  extends PathResourceBase {
      * @param initiatedIn the root case
      */
     public static void verify(final URL root,
-            String context,
-            final Throwable initiatedIn) throws IllegalArgumentException {
+            @NullAllowed String context,
+            @NullAllowed final Throwable initiatedIn) throws IllegalArgumentException {
         if (context == null) {
             context = "";
         }
@@ -114,6 +116,7 @@ public final class SimplePathResourceImplementation  extends PathResourceBase {
         return new URL[] {url};
     }
 
+    @CheckForNull
     public ClassPathImplementation getContent() {
         return null;
     }

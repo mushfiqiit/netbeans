@@ -25,6 +25,8 @@ import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.editor.CodeUtils;
 import org.netbeans.modules.php.editor.api.QualifiedName;
 import org.netbeans.modules.php.editor.api.elements.TypeResolver;
@@ -43,7 +45,7 @@ public final class TypeResolverImpl implements TypeResolver {
     private final String typeName;
     private final boolean isNullableType;
 
-    public static Set<TypeResolver> parseTypes(final String typeSignature) {
+    public static Set<TypeResolver> parseTypes(@NullAllowed final String typeSignature) {
         // use LinkedHashSet to keep the type order
         // avoid being changed type order(e.g. int|float|Foo|Bar) when an override method is generated
         Set<TypeResolver> retval = new LinkedHashSet<>();
@@ -86,7 +88,7 @@ public final class TypeResolverImpl implements TypeResolver {
         return retval;
     }
 
-    TypeResolverImpl(final String semiTypeName, boolean isNullableType) {
+    TypeResolverImpl(@NullAllowed final String semiTypeName, boolean isNullableType) {
         this.typeName = semiTypeName;
         this.isNullableType = isNullableType;
     }
@@ -109,6 +111,7 @@ public final class TypeResolverImpl implements TypeResolver {
         return isResolved();
     }
 
+    @CheckForNull
     @Override
     public synchronized QualifiedName getTypeName(boolean resolve) {
         return isResolved() ? QualifiedName.create(typeName) : null;

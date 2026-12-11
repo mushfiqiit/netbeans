@@ -48,6 +48,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.Timer;
 import javax.swing.UIManager;
 import javax.swing.border.EmptyBorder;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.Session;
 import org.netbeans.spi.debugger.ui.DebuggingView.DVSupport;
@@ -84,7 +85,7 @@ public class InfoPanel extends javax.swing.JPanel {
     private JPopupMenu arrowMenu;
     private Map<DVThread, JMenuItem> threadToMenuItem = new WeakHashMap<DVThread, JMenuItem>();
     private DVThread debuggerDeadlockThread;
-    private WeakReference<DVSupport> stepBrkpDVSupportRef;
+    @NullAllowed private WeakReference<DVSupport> stepBrkpDVSupportRef;
     private DebuggingViewComponent debuggingView;
 
     /** Creates new form InfoPanel */
@@ -242,7 +243,7 @@ public class InfoPanel extends javax.swing.JPanel {
         });
     }
 
-    void setShowThreadLocks(final DVThread thread, final List<DVThread> lockerThreads) {
+    void setShowThreadLocks(final DVThread thread, @NullAllowed final List<DVThread> lockerThreads) {
         SwingUtilities.invokeLater(new Runnable() {
             public void run() {
                 if (lockerThreads != null) {
@@ -254,7 +255,7 @@ public class InfoPanel extends javax.swing.JPanel {
         });
     }
 
-    void setShowStepBrkp(final DVSupport dvSupport, final DVThread thread, final Breakpoint breakpoint) {
+    void setShowStepBrkp(@NullAllowed final DVSupport dvSupport, final DVThread thread, @NullAllowed final Breakpoint breakpoint) {
         SwingUtilities.invokeLater(new Runnable() {
             public void run() {
                 if (breakpoint != null) {
@@ -391,7 +392,7 @@ public class InfoPanel extends javax.swing.JPanel {
         hidePanel(STEP_BRKP);
     }
 
-    private void showStepBrkpPanel(DVSupport dvSupport, DVThread thread, Breakpoint breakpoint) {
+    private void showStepBrkpPanel(@NullAllowed DVSupport dvSupport, DVThread thread, Breakpoint breakpoint) {
         this.stepBrkpDVSupportRef = new WeakReference<DVSupport>(dvSupport);
         String text = org.openide.util.NbBundle.getMessage(InfoPanel.class, "InfoPanel.stepBrkpLabel.text", thread.getName()); // NOI18N
         stepBrkpLabel.setText(text);
@@ -839,7 +840,7 @@ public class InfoPanel extends javax.swing.JPanel {
             setTop(isTop);
         }
 
-        private synchronized void makeVisible(boolean animate, final boolean top, final Item lastTop) {
+        private synchronized void makeVisible(boolean animate, final boolean top, @NullAllowed final Item lastTop) {
             if (animationRunning) {
                 return;
             }

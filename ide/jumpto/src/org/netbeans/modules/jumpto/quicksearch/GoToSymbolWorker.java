@@ -27,6 +27,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.logging.Logger;
 import javax.swing.ListModel;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.jumpto.symbol.SymbolComparator;
 import org.netbeans.modules.jumpto.symbol.SymbolProviderAccessor;
 import org.netbeans.modules.jumpto.common.Models;
@@ -43,11 +45,11 @@ import org.openide.util.Lookup;
 public class GoToSymbolWorker implements Runnable {
 
     private volatile boolean isCanceled = false;
-    private volatile SymbolProvider current;
+    @NullAllowed private volatile SymbolProvider current;
     private final String text;
     private final long createTime;
     private Logger LOGGER = Logger.getLogger(GoToSymbolWorker.class.getName());
-    private Collection<? extends SymbolProvider> typeProviders;
+    @NullAllowed private Collection<? extends SymbolProvider> typeProviders;
 
 
     public GoToSymbolWorker(String text) {
@@ -56,7 +58,7 @@ public class GoToSymbolWorker implements Runnable {
         //LOGGER.fine("Worker for " + text + " - created after " + (System.currentTimeMillis() - panel.time) + " ms.");
     }
 
-    private List<? extends SymbolDescriptor> types;
+    @NullAllowed private List<? extends SymbolDescriptor> types;
 
     public List<? extends SymbolDescriptor> getTypes() {
         return types==null?Collections.<SymbolDescriptor>emptyList():types;
@@ -107,6 +109,7 @@ public class GoToSymbolWorker implements Runnable {
         }
     }
 
+    @CheckForNull
     @SuppressWarnings("unchecked")
     private List<? extends SymbolDescriptor> getSymbolNames(String text) {
         // TODO: Search twice, first for current project, then for all projects

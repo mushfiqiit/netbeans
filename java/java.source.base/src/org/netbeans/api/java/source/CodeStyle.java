@@ -36,6 +36,7 @@ import com.sun.source.tree.MethodTree;
 import com.sun.source.tree.Tree;
 import com.sun.source.tree.VariableTree;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.editor.indent.spi.CodeStylePreferences;
 import org.netbeans.modules.java.source.parsing.JavacParser;
@@ -108,7 +109,7 @@ public final class CodeStyle {
      * 
      * @since 0.39
      */
-    public static synchronized CodeStyle getDefault(Document doc) {
+    public static synchronized CodeStyle getDefault(@NullAllowed Document doc) {
         Preferences prefs = CodeStylePreferences.get(doc, JavacParser.MIME_TYPE).getPreferences();
         return FmtOptions.codeStyleProducer.create(prefs);
     }
@@ -1297,7 +1298,7 @@ public final class CodeStyle {
 
         private Info[] infos;
 
-        private MemberGroups(String groups, String visibility) {
+        private MemberGroups(String groups, @NullAllowed String visibility) {
             if (groups == null || groups.length() == 0) {
                 this.infos = new Info[0];
             } else {
@@ -1420,7 +1421,7 @@ public final class CodeStyle {
                 this.groupId = id;
             }
 
-            private boolean check(ElementKind kind, Set<Modifier> modifiers) {
+            private boolean check(ElementKind kind, @NullAllowed Set<Modifier> modifiers) {
                 if (this.kind != kind)
                     return false;
                 if (modifiers == null || modifiers.isEmpty())

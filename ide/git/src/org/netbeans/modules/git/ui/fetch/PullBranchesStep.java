@@ -33,6 +33,8 @@ import java.util.Set;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.git.GitBranch;
 import org.netbeans.libs.git.GitRemoteConfig;
 import org.netbeans.modules.git.Git;
@@ -54,8 +56,8 @@ public class PullBranchesStep extends AbstractWizardPanel implements WizardDescr
     private GitRemoteConfig remote;
     private final File repository;
     private final ItemSelector<BranchMapping> branches;
-    private String mergingBranch;
-    private GitBranch currentBranch;
+    @NullAllowed private String mergingBranch;
+    @NullAllowed private GitBranch currentBranch;
     private static final String REMOTE_BRANCH_NAME_WITH_REMOTE = "{0}/{1}"; //NOI18N
     private boolean candidatesEmpty;
 
@@ -185,6 +187,7 @@ public class PullBranchesStep extends AbstractWizardPanel implements WizardDescr
         validateBeforeNext();
     }
 
+    @CheckForNull
     public String getBranchToMerge () {
         return mergingBranch;
     }

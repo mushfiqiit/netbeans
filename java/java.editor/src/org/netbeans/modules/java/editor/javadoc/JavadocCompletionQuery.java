@@ -24,6 +24,7 @@ import java.util.List;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.completion.Completion;
 import org.netbeans.modules.parsing.api.ParserManager;
 import org.netbeans.modules.parsing.api.Source;
@@ -43,8 +44,8 @@ final class JavadocCompletionQuery extends AsyncCompletionQuery{
     private final int queryType;
     
     private int caretOffset;
-    private List<CompletionItem> items;
-    private JTextComponent component;
+    @NullAllowed private List<CompletionItem> items;
+    @NullAllowed private JTextComponent component;
 
     public JavadocCompletionQuery(int queryType) {
         this.queryType = queryType;

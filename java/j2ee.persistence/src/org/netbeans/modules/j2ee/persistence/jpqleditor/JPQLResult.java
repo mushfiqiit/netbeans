@@ -21,6 +21,8 @@ package org.netbeans.modules.j2ee.persistence.jpqleditor;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Wraps JPQL execution results and errors.
@@ -30,8 +32,8 @@ public class JPQLResult {
     private List results = new ArrayList();
     private int updateOrDeleteResult;
     private List<Throwable> exceptions = new ArrayList<>();
-    private String sqlQuery;
-    private String queryProblems;
+    @NullAllowed private String sqlQuery;
+    @NullAllowed private String queryProblems;
 
     public List<Throwable> getExceptions() {
         return exceptions;
@@ -60,6 +62,7 @@ public class JPQLResult {
     /**
      * @return the sqlQuery
      */
+    @CheckForNull
     public String getSqlQuery() {
         return sqlQuery;
     }
@@ -67,7 +70,7 @@ public class JPQLResult {
     /**
      * @param sqlQuery the sqlQuery to set
      */
-    public void setSqlQuery(String sqlQuery) {
+    public void setSqlQuery(@NullAllowed String sqlQuery) {
         this.sqlQuery = sqlQuery;
     }
 
@@ -75,6 +78,7 @@ public class JPQLResult {
         this.queryProblems = queryProblems;
     }
     
+    @CheckForNull
     public String getQueryProblems(){
         return queryProblems;
     }

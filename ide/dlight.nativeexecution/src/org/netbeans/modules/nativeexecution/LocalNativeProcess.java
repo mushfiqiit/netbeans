@@ -33,6 +33,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Iterator;
 import java.util.Map.Entry;
 import java.util.logging.Level;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironmentFactory;
 import org.netbeans.modules.nativeexecution.api.HostInfo.OSFamily;
 import org.netbeans.modules.nativeexecution.support.EnvWriter;
@@ -47,9 +48,9 @@ import org.openide.util.Utilities;
 
 public final class LocalNativeProcess extends AbstractNativeProcess {
 
-    private Process process = null;
-    private PipedInputStream errorPipedInputStream = null;
-    private PipedOutputStream errorPipedOutputStream = null;
+    @NullAllowed private Process process = null;
+    @NullAllowed private PipedInputStream errorPipedInputStream = null;
+    @NullAllowed private PipedOutputStream errorPipedOutputStream = null;
     private boolean win1073741515added = false;
 
     public LocalNativeProcess(NativeProcessInfo info) {

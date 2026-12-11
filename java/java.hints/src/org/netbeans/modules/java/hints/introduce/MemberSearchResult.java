@@ -22,6 +22,8 @@ import javax.lang.model.element.Element;
 import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.Modifier;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.java.source.TreePathHandle;
@@ -35,16 +37,16 @@ public class MemberSearchResult {
     /**
      * A conflicting element
      */
-    private final ElementHandle<? extends Element> conflicting;
+    @NullAllowed private final ElementHandle<? extends Element> conflicting;
     /**
      * Shadowed element, if any
      */
-    private final ElementHandle<? extends Element> shadowed;
+    @NullAllowed private final ElementHandle<? extends Element> shadowed;
     /**
      * Type which introduced the to-be-shadowed element; useful for
      * refactoring to proper references.
      */
-    private final ElementHandle<? extends TypeElement> shadowedGate;
+    @NullAllowed private final ElementHandle<? extends TypeElement> shadowedGate;
     /**
      * Inherited element is shadowed; use super qualifier.
      */
@@ -53,11 +55,11 @@ public class MemberSearchResult {
      * The required access modifier. Note that {@link Modifier#DEFAULT} is (mis)used
      * to indicate package-level access.
      */
-    private final Modifier requiredModifier;
+    @NullAllowed private final Modifier requiredModifier;
     
-    private final TreePathHandle conflictingPath;
+    @NullAllowed private final TreePathHandle conflictingPath;
     
-    private final ElementKind kind;
+    @NullAllowed private final ElementKind kind;
 
     public MemberSearchResult(ElementHandle<? extends Element> conflicting) {
         this.conflicting = conflicting;
@@ -99,7 +101,7 @@ public class MemberSearchResult {
         this.kind = null;
     }
 
-    public MemberSearchResult(ElementHandle<? extends Element> shadowed, ElementHandle<? extends TypeElement> shadowedGate, Modifier requiredModifier) {
+    public MemberSearchResult(ElementHandle<? extends Element> shadowed, ElementHandle<? extends TypeElement> shadowedGate, @NullAllowed Modifier requiredModifier) {
         this.shadowed = shadowed;
         this.shadowedGate = shadowedGate;
         this.requiredModifier = requiredModifier;
@@ -109,22 +111,27 @@ public class MemberSearchResult {
         this.kind = null;
     }
     
+    @CheckForNull
     public ElementHandle<? extends Element> getOverriden() {
         return requiredModifier != null ? shadowed : null;
     }
 
+    @CheckForNull
     public ElementHandle<? extends Element> getConflicting() {
         return conflicting;
     }
 
+    @CheckForNull
     public TreePathHandle getConflictingPath() {
         return conflictingPath;
     }
     
+    @CheckForNull
     public ElementKind getConflictingKind() {
         return kind;
     }
     
+    @CheckForNull
     public Element resolveConflict(CompilationInfo info) {
         if (conflicting != null) {
             return conflicting.resolve(info);
@@ -138,6 +145,7 @@ public class MemberSearchResult {
         return conflicting != null || conflictingPath != null;
     }
 
+    @CheckForNull
     public ElementHandle<? extends Element> getShadowed() {
         return requiredModifier == null ? shadowed : null;
     }
@@ -150,6 +158,7 @@ public class MemberSearchResult {
         return gateSuper;
     }
 
+    @CheckForNull
     public Modifier getRequiredModifier() {
         return requiredModifier;
     }

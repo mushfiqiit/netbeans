@@ -71,8 +71,8 @@ final class TemplateChooserPanelGUI extends javax.swing.JPanel implements Proper
     @NullAllowed
     private Project project;
     private @NonNull String[] projectRecommendedTypes;
-    private String category;
-    private String template;
+    @NullAllowed private String category;
+    @NullAllowed private String template;
     private boolean isWarmUp = true;
     private ListCellRenderer projectCellRenderer;
     private boolean firstTime = true;
@@ -90,7 +90,7 @@ final class TemplateChooserPanelGUI extends javax.swing.JPanel implements Proper
         projectsComboBox.setRenderer (projectCellRenderer);
      }
     
-    public void readValues (@NullAllowed Project p, String category, String template) {
+    public void readValues (@NullAllowed Project p, @NullAllowed String category, @NullAllowed String template) {
         boolean wf;
         synchronized (this) {
             this.project = p;
@@ -174,6 +174,7 @@ final class TemplateChooserPanelGUI extends javax.swing.JPanel implements Proper
         }
     }
     
+    @CheckForNull
     public FileObject getTemplate() {
         return ((TemplatesPanelGUI)this.templatesPanel).getSelectedTemplate ();
     }
@@ -187,15 +188,17 @@ final class TemplateChooserPanelGUI extends javax.swing.JPanel implements Proper
         return PREF_DIM;
     }
     
+    @CheckForNull
     public String getCategoryName () {
         return ((TemplatesPanelGUI)this.templatesPanel).getSelectedCategoryName ();
     }
 
+    @CheckForNull
     public String getTemplateName () {
         return ((TemplatesPanelGUI)this.templatesPanel).getSelectedTemplateName ();
     }
 
-    public void setCategory (String category) {
+    public void setCategory (@NullAllowed String category) {
         ((TemplatesPanelGUI)this.templatesPanel).setSelectedCategoryByName (category);
     }
     
@@ -275,9 +278,9 @@ final class TemplateChooserPanelGUI extends javax.swing.JPanel implements Proper
         
         private final DataFolder folder;
         private final boolean isRoot;
-        private final String filterText;
+        @NullAllowed private final String filterText;
         
-        TemplateChildren(DataFolder folder, boolean root, String filterText) {
+        TemplateChildren(DataFolder folder, boolean root, @NullAllowed String filterText) {
             this.folder = folder;
             isRoot = root;
             this.filterText = filterText;
@@ -378,9 +381,9 @@ final class TemplateChooserPanelGUI extends javax.swing.JPanel implements Proper
     private final class FileChildren extends ChildFactory<DataObject> {
         
         private DataFolder root;
-        private final String filterText;
+        @NullAllowed private final String filterText;
                 
-        public FileChildren (DataFolder folder, String filterText) {
+        public FileChildren (DataFolder folder, @NullAllowed String filterText) {
             this.root = folder;
             assert this.root != null : "Root can not be null";  //NOI18N
             this.filterText = filterText;
@@ -401,7 +404,7 @@ final class TemplateChooserPanelGUI extends javax.swing.JPanel implements Proper
         
     }
 
-    private static boolean isFilteredFileTemplate( DataObject dobj, String filterText, Project project, String[] projectRecommendedTypes ) {
+    private static boolean isFilteredFileTemplate( DataObject dobj, @NullAllowed String filterText, @NullAllowed Project project, String[] projectRecommendedTypes ) {
         boolean res = false;
         if (isTemplate(dobj) && OpenProjectList.isRecommended(project, projectRecommendedTypes, dobj.getPrimaryFile())) {
             if (dobj instanceof DataShadow) {
@@ -414,11 +417,11 @@ final class TemplateChooserPanelGUI extends javax.swing.JPanel implements Proper
   
     final class FileChooserBuilder implements TemplatesPanelGUI.Builder {
         
-        @Override public Children createCategoriesChildren(DataFolder folder, String filterText) {
+        @Override public Children createCategoriesChildren(DataFolder folder, @NullAllowed String filterText) {
             return Children.create(new TemplateChildren(folder, true, filterText), true);
         }
         
-        @Override public Children createTemplatesChildren(DataFolder folder, String filterText) {
+        @Override public Children createTemplatesChildren(DataFolder folder, @NullAllowed String filterText) {
             return Children.create(new FileChildren(folder, filterText), true);
         }
 

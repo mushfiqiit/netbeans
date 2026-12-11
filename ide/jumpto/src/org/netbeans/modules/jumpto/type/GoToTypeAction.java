@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.jumpto.type;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.jumpto.common.Models;
 import org.netbeans.spi.jumpto.type.SearchType;
 import org.netbeans.spi.jumpto.type.TypeProvider;
@@ -94,14 +96,14 @@ public class GoToTypeAction extends AbstractAction implements GoToPanel.ContentP
     private static ListModel<TypeDescriptor> EMPTY_LIST_MODEL = new DefaultListModel<>();
     private static final RequestProcessor rp = new RequestProcessor ("GoToTypeAction-RequestProcessor",1);      //NOI18N
     private static final RequestProcessor PROFILE_RP = new RequestProcessor("GoToTypeAction-Profile",1);        //NOI18N
-    private Worker running;
+    @NullAllowed private Worker running;
     private RequestProcessor.Task task;
     GoToPanel panel;
-    private Dialog dialog;
-    private JButton okButton;
-    private Collection<? extends TypeProvider> typeProviders;
-    private final Collection<? extends TypeProvider> implicitTypeProviders;
-    private final TypeBrowser.Filter typeFilter;
+    @NullAllowed private Dialog dialog;
+    @NullAllowed private JButton okButton;
+    @NullAllowed private Collection<? extends TypeProvider> typeProviders;
+    @NullAllowed private final Collection<? extends TypeProvider> implicitTypeProviders;
+    @NullAllowed private final TypeBrowser.Filter typeFilter;
     private final String title;
     private final boolean multiSelection;
     private final CurrentSearch<TypeDescriptor> currentSearch;
@@ -116,7 +118,7 @@ public class GoToTypeAction extends AbstractAction implements GoToPanel.ContentP
         );
     }
 
-    public GoToTypeAction(String title, TypeBrowser.Filter typeFilter, boolean multiSelection, TypeProvider... typeProviders) {
+    public GoToTypeAction(String title, @NullAllowed TypeBrowser.Filter typeFilter, boolean multiSelection, TypeProvider... typeProviders) {
         super( NbBundle.getMessage( GoToTypeAction.class,"TXT_GoToType") );
         putValue("PopupMenuText", NbBundle.getMessage(GoToTypeAction.class, "editor-popup-TXT_GoToType")); // NOI18N
         this.title = title;
@@ -160,7 +162,7 @@ public class GoToTypeAction extends AbstractAction implements GoToPanel.ContentP
         return getSelectedTypes(visible, null);
     }
 
-    public Iterable<? extends TypeDescriptor> getSelectedTypes(final boolean visible, String initSearchText) {
+    public Iterable<? extends TypeDescriptor> getSelectedTypes(final boolean visible, @NullAllowed String initSearchText) {
         Iterable<? extends TypeDescriptor> result = List.of();
         try {
             panel = new GoToPanel(this, multiSelection);
@@ -216,7 +218,7 @@ public class GoToTypeAction extends AbstractAction implements GoToPanel.ContentP
     }
 
     @Override
-    public boolean setListModel( GoToPanel panel, String text ) {
+    public boolean setListModel( GoToPanel panel, @NullAllowed String text ) {
         assert SwingUtilities.isEventDispatchThread();
         enableOK(false);
         //handling http://netbeans.org/bugzilla/show_bug.cgi?id=178555
@@ -362,7 +364,7 @@ public class GoToTypeAction extends AbstractAction implements GoToPanel.ContentP
 
     }
 
-    private Dimension initialDimension;
+    @NullAllowed private Dimension initialDimension;
 
     private void cleanup() {
         assert SwingUtilities.isEventDispatchThread();
@@ -423,6 +425,7 @@ public class GoToTypeAction extends AbstractAction implements GoToPanel.ContentP
             return item.getContextName();
         }
 
+        @CheckForNull
         @Override
         public String getProjectName(@NonNull final TypeDescriptor item) {
             return item.getProjectName();
@@ -433,11 +436,13 @@ public class GoToTypeAction extends AbstractAction implements GoToPanel.ContentP
             return item.getFileDisplayPath();
         }
 
+        @CheckForNull
         @Override
         public Icon getItemIcon(@NonNull final TypeDescriptor item) {
             return item.getIcon();
         }
 
+        @CheckForNull
         @Override
         public Icon getProjectIcon(@NonNull final TypeDescriptor item) {
             return item.getProjectIcon();
@@ -452,7 +457,7 @@ public class GoToTypeAction extends AbstractAction implements GoToPanel.ContentP
     private class Worker implements Runnable {
 
         private volatile boolean isCanceled = false;
-        private volatile TypeProvider current;
+        @NullAllowed private volatile TypeProvider current;
         private final String text;
         private final String name;
         private final boolean caseSensitive;
@@ -588,6 +593,7 @@ public class GoToTypeAction extends AbstractAction implements GoToPanel.ContentP
             }
         }
 
+        @CheckForNull
         @SuppressWarnings("unchecked")
         private List<? extends TypeDescriptor> getTypeNames(final String text, int[] retry) {
             // TODO: Search twice, first for current project, then for all projects
@@ -666,6 +672,7 @@ public class GoToTypeAction extends AbstractAction implements GoToPanel.ContentP
     }
 
 
+    @CheckForNull
     private Profile initializeProfiling() {
         boolean assertsOn = false;
         assert assertsOn = true;

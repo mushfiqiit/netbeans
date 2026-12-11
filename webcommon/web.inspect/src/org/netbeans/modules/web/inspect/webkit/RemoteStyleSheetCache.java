@@ -35,6 +35,8 @@ import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.api.actions.Closable;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.webkit.debugging.api.css.Rule;
 import org.netbeans.modules.web.webkit.debugging.api.css.StyleSheetBody;
 import org.netbeans.modules.web.webkit.debugging.api.css.StyleSheetHeader;
@@ -148,7 +150,7 @@ public class RemoteStyleSheetCache {
          * Style-sheet in this folder or {@code null} when this
          * file object is not a folder.
          */
-        private StyleSheetFileObject child;
+        @NullAllowed private StyleSheetFileObject child;
         /**
          * Parent folder of the style-sheet or {@code null} when
          * this file object is a folder.
@@ -187,6 +189,7 @@ public class RemoteStyleSheetCache {
          * 
          * @return name specified in the style-sheet meta-data or {@code null}.
          */
+        @CheckForNull
         private String getSpecifiedName() {
             String name = null;
             if (body != null) {

@@ -21,6 +21,7 @@ package org.netbeans.modules.php.project.runconfigs;
 import java.io.File;
 import java.net.MalformedURLException;
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.modules.php.api.util.StringUtils;
 import org.netbeans.modules.php.project.PhpProject;
@@ -96,6 +97,7 @@ public final class RunConfigInternal {
         return null;
     }
 
+    @CheckForNull
     public String getRelativeDocumentRoot() {
         FileObject workDirFo = FileUtil.toFileObject(workDir);
         FileObject documentRootFo = FileUtil.toFileObject(documentRoot);

@@ -22,6 +22,7 @@ import java.net.URI;
 import java.util.function.Supplier;
 import org.netbeans.api.annotations.common.CheckForNull;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.nativeimage.api.debug.NIFrame;
 
 /**
@@ -38,6 +39,7 @@ public interface FrameDisplayer {
      * @return a display information, or <code>null</code> to skip this frame.
      * @since 1.0
      */
+    @CheckForNull
     DisplayedFrame displayed(NIFrame frame);
 
     /**
@@ -47,11 +49,11 @@ public interface FrameDisplayer {
     public static final class DisplayedFrame {
 
         private final String displayName;
-        private final String description;
+        @NullAllowed private final String description;
         private final int line;
-        private final Supplier<URI> uriSupplier;
+        @NullAllowed private final Supplier<URI> uriSupplier;
 
-        private DisplayedFrame(String displayName, String description, int line, Supplier<URI> uriSupplier) {
+        private DisplayedFrame(String displayName, @NullAllowed String description, int line, @NullAllowed Supplier<URI> uriSupplier) {
             this.displayName = displayName;
             this.description = description;
             this.line = line;
@@ -81,6 +83,7 @@ public interface FrameDisplayer {
          *
          * @since 1.0
          */
+        @CheckForNull
         public String getDescription() {
             return description;
         }
@@ -116,9 +119,9 @@ public interface FrameDisplayer {
         public static final class Builder {
 
             private final String displayName;
-            private String description;
+            @NullAllowed private String description;
             private int line;
-            private Supplier<URI> uriSupplier;
+            @NullAllowed private Supplier<URI> uriSupplier;
 
             Builder(String displayName) {
                 this.displayName = displayName;

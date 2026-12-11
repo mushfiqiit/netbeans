@@ -26,6 +26,7 @@ import javax.lang.model.type.DeclaredType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.ElementFilter;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.java.hints.introduce.TreeUtils;
 import org.netbeans.spi.editor.hints.ErrorDescription;
 import org.netbeans.spi.editor.hints.Fix;
@@ -51,6 +52,7 @@ public class SizeEqualsZero {
     @BooleanOption(displayName = "#LBL_org.netbeans.modules.java.hints.perf.SizeEqualsZero.CHECK_NOT_EQUALS", tooltip = "#TP_org.netbeans.modules.java.hints.perf.SizeEqualsZero.CHECK_NOT_EQUALS", defaultValue=CHECK_NOT_EQUALS_DEFAULT)
     public static final String CHECK_NOT_EQUALS = "check.not.equals";
 
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(value="$subj.size() == 0", 
             constraints = @ConstraintVariableType(type = "java.util.Collection", variable = "$subj")),
@@ -65,6 +67,7 @@ public class SizeEqualsZero {
         return sizeEqualsZeroHint(ctx, "SizeEqualsZero", "$subj.isEmpty()"); // NOI18N
     }
 
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(value="$subj.size() != 0", 
             constraints = @ConstraintVariableType(type = "java.util.Collection", variable = "$subj")),
@@ -82,6 +85,7 @@ public class SizeEqualsZero {
         return sizeEqualsZeroHint(ctx, "SizeEqualsZeroNeg", "!$subj.isEmpty()"); // NOI18N
     }
 
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(value="$subj.size() > 0", 
             constraints = @ConstraintVariableType(type = "java.util.Collection", variable = "$subj")),
@@ -99,6 +103,7 @@ public class SizeEqualsZero {
         return sizeEqualsZeroHint(ctx, "SizeGreaterZeroNeg", "!$subj.isEmpty()"); // NOI18N
     }
 
+    @CheckForNull
     public static ErrorDescription sizeEqualsZeroHint(HintContext ctx, String keyPostfix, String to) {
         TreePath subj = ctx.getVariables().get("$subj");
         if (subj == null) {

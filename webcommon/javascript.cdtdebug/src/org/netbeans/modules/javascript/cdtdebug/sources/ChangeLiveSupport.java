@@ -31,6 +31,7 @@ import java.util.List;
 import java.util.concurrent.Phaser;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.chrome_devtools_protocol.debugger.CallFrame;
 import org.netbeans.lib.chrome_devtools_protocol.debugger.SetScriptSourceRequest;
 import org.netbeans.modules.javascript.cdtdebug.CDTDebugger;
@@ -78,7 +79,7 @@ public final class ChangeLiveSupport {
         dbg.addListener(new CDTDebugger.Listener() {
             @Override public void notifySuspended(boolean suspended) {}
 
-            @Override public void notifyCurrentFrame(CallFrame cf) {}
+            @Override public void notifyCurrentFrame(@NullAllowed CallFrame cf) {}
 
             @Override public void notifyFinished() {
                 destroy();

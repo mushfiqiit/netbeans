@@ -19,6 +19,7 @@
 package org.netbeans.modules.java.source.queries.spi;
 
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.modules.java.source.queries.APIAccessor;
 import org.netbeans.modules.java.source.queries.api.QueryException;
@@ -40,6 +41,7 @@ public interface QueriesController {
      * @return the result of the query function
      * @throws IOException in case of error
      */
+    @CheckForNull
     <R> R runQuery(@NonNull Context<R> ctx) throws QueryException;
 
     /**

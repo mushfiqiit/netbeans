@@ -27,6 +27,7 @@ import javax.lang.model.element.Modifier;
 import javax.lang.model.element.PackageElement;
 import javax.lang.model.element.TypeElement;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.ClasspathInfo;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.ElementHandle;
@@ -145,6 +146,7 @@ public class ElementDescription {
         return ((TypeElement) element.getEnclosingElement()).getQualifiedName().toString();
     }
 
+    @CheckForNull
     public FileObject getSourceFile() {
         FileObject file = SourceUtils.getFile(outtermostElement, originalCPInfo);
         if (file != null)

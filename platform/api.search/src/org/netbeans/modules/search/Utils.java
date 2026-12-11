@@ -29,6 +29,7 @@ import java.nio.charset.Charset;
 import javax.swing.BorderFactory;
 import javax.swing.UIManager;
 import javax.swing.border.Border;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  *
@@ -60,6 +61,7 @@ final class Utils {
      *
      * @throws IOException
      */
+    @CheckForNull
     static CharBuffer getCharSequence(final FileInputStream stream, Charset encoding) throws IOException {
         FileChannel channel = stream.getChannel();
         ByteBuffer bbuf = ByteBuffer.allocate((int) channel.size());

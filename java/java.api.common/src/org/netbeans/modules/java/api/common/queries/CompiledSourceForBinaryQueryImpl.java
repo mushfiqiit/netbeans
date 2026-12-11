@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.java.api.common.queries;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.api.common.SourceRoots;
 import java.io.File;
 import org.netbeans.spi.java.queries.SourceForBinaryQueryImplementation;
@@ -50,13 +52,13 @@ class CompiledSourceForBinaryQueryImpl implements SourceForBinaryQueryImplementa
     private final AntProjectHelper helper;
     private final PropertyEvaluator evaluator;
     private final SourceRoots sourceRoots;
-    private final SourceRoots testRoots;
+    @NullAllowed private final SourceRoots testRoots;
     private final Map<URL, SourceForBinaryQuery.Result> cache = new HashMap<URL, SourceForBinaryQuery.Result>();
     private final String[] binaryProperties;
     private final String[] testBinaryProperties;
 
     public CompiledSourceForBinaryQueryImpl(AntProjectHelper helper, PropertyEvaluator evaluator, SourceRoots srcRoots,
-            SourceRoots testRoots, String[] binaryProperties, String[] testBinaryProperties) {
+            @NullAllowed SourceRoots testRoots, String[] binaryProperties, String[] testBinaryProperties) {
         assert helper != null;
         assert evaluator != null;
         assert srcRoots != null;
@@ -70,6 +72,7 @@ class CompiledSourceForBinaryQueryImpl implements SourceForBinaryQueryImplementa
         this.testBinaryProperties = testBinaryProperties;
     }
 
+    @CheckForNull
     @Override
     public SourceForBinaryQuery.Result findSourceRoots(URL binaryRoot) {
         if (FileUtil.getArchiveFile(binaryRoot) != null) {

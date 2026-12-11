@@ -20,6 +20,7 @@ package org.netbeans.modules.html.editor.refactoring;
 
 import java.io.IOException;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.html.editor.refactoring.api.ExtractInlinedStyleRefactoring;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
 import org.netbeans.modules.refactoring.api.Problem;
@@ -68,6 +69,7 @@ public class ExtractInlinedStyleRefactoringUI implements RefactoringUI, Refactor
 	return panel;
     }
 
+    @CheckForNull
     @Override
     public Problem setParameters() {
 
@@ -91,6 +93,7 @@ public class ExtractInlinedStyleRefactoringUI implements RefactoringUI, Refactor
         return null;
     }
 
+    @CheckForNull
     @Override
     public Problem checkParameters() {
 	return refactoring.fastCheckParameters();

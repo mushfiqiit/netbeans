@@ -30,6 +30,7 @@ import java.util.Vector;
 
 import javax.swing.*;
 import javax.swing.event.*;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 
 /** ListPane. This component is derived from JList component and enables
@@ -113,6 +114,7 @@ public class ListPane extends JList {
                     return 0;
                 }
 
+                @CheckForNull
                 public Object getElementAt(int i) {
                     return null;
                 }

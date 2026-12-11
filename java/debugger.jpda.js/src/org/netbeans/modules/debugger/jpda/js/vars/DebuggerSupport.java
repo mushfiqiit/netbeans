@@ -33,6 +33,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.jpda.CallStackFrame;
 import org.netbeans.api.debugger.jpda.Field;
 import org.netbeans.api.debugger.jpda.InvalidExpressionException;
@@ -98,6 +99,7 @@ public final class DebuggerSupport {
 
     private DebuggerSupport() {}
     
+    @CheckForNull
     static Variable getValueInfoDesc(JPDADebugger debugger, String name, Variable value, boolean all) {
         List<JPDAClassType> supportClasses = getSupportDebuggerClasses(debugger);
         if (supportClasses.isEmpty()) {
@@ -144,6 +146,7 @@ public final class DebuggerSupport {
         return "true".equals(expandableField.getValue());
     }
     
+    @CheckForNull
     static Variable[] getValueInfos(JPDADebugger debugger, Variable scope, boolean all) {
         List<JPDAClassType> supportClasses = getSupportDebuggerClasses(debugger);
         if (supportClasses.isEmpty()) {
@@ -184,6 +187,7 @@ public final class DebuggerSupport {
         }
     }
     
+    @CheckForNull
     public static Variable getSourceInfo(JPDADebugger debugger, JPDAClassType classType) {
         List<JPDAClassType> supportClasses = getSupportDebuggerClasses(debugger);
         if (supportClasses.isEmpty()) {
@@ -220,6 +224,7 @@ public final class DebuggerSupport {
         }
     }
     
+    @CheckForNull
     private static Variable doEvaluate(JPDADebugger debugger, CallStackFrame frame, String expression, ObjectVariable contextVar) throws InvalidExpressionException {
         List<JPDAClassType> supportClasses = getSupportDebuggerClasses(debugger);
         if (supportClasses.isEmpty()) {

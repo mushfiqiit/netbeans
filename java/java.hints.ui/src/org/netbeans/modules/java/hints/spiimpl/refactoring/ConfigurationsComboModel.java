@@ -34,6 +34,8 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.PopupMenuEvent;
 import javax.swing.event.PopupMenuListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.NbBundle;
 import org.openide.util.WeakListeners;
 
@@ -56,7 +58,7 @@ public class ConfigurationsComboModel extends AbstractListModel implements Combo
     private Delete delete = new Delete();
     private New duplicate = new New(Bundle.CTL_Duplicate(), null);
     private Rename rename = new Rename();
-    private Object selected;
+    @NullAllowed private Object selected;
     private Configuration lastSelected;
     private boolean canModify;
 
@@ -99,12 +101,13 @@ public class ConfigurationsComboModel extends AbstractListModel implements Combo
         fireContentsChanged(this, -1, -1);
     }
 
-    private void setLastSelected(Object o) {
+    private void setLastSelected(@NullAllowed Object o) {
         if (o instanceof Configuration) {
             lastSelected = (Configuration) o;
         }
     }
 
+    @CheckForNull
     @Override
     public Object getSelectedItem() {
         return selected;
@@ -118,9 +121,9 @@ public class ConfigurationsComboModel extends AbstractListModel implements Combo
     private class New implements ActionListener, FocusListener, KeyListener, PopupMenuListener {
 
         private final String actionName;
-        private final String configName;
+        @NullAllowed private final String configName;
 
-        public New(String actionName, String configName) {
+        public New(String actionName, @NullAllowed String configName) {
             this.actionName = actionName;
             this.configName = configName;
         }

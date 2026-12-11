@@ -19,6 +19,7 @@
 package org.netbeans.modules.maven.model.pom;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 
 /**
@@ -45,13 +46,16 @@ public interface Resource extends POMComponent {
     String getTargetPath();
     void setTargetPath(String path);
 
+    @CheckForNull
     Boolean isFiltering();
     void setFiltering(Boolean filtering);
 
+    @CheckForNull
     public List<String> getIncludes();
     public void addInclude(String include);
     public void removeInclude(String include);
 
+    @CheckForNull
     public List<String> getExcludes();
     public void addExclude(String exclude);
     public void removeExclude(String exclude);

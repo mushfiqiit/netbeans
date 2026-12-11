@@ -260,6 +260,7 @@ public final class LibrariesSupport {
      * @return file object
      * @since org.netbeans.modules.project.libraries/1 1.18
      */
+    @CheckForNull
     public static FileObject resolveLibraryEntryFileObject(URL libraryLocation, URI libraryEntry) {
         URI u = resolveLibraryEntryURI(libraryLocation, libraryEntry);
         try {

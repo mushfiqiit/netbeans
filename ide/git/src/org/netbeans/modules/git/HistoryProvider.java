@@ -27,6 +27,8 @@ import java.util.logging.Logger;
 import javax.swing.AbstractAction;
 import javax.swing.Action;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.git.GitException;
 import org.netbeans.libs.git.GitRevisionInfo;
 import org.netbeans.libs.git.GitUser;
@@ -55,7 +57,7 @@ public class HistoryProvider implements VCSHistoryProvider {
     
     private final List<VCSHistoryProvider.HistoryChangeListener> listeners = new LinkedList<>();
     private static final Logger LOG = Logger.getLogger(HistoryProvider.class.getName());
-    private Action[] actions;
+    @NullAllowed private Action[] actions;
 
     @Override
     public void addHistoryChangeListener(VCSHistoryProvider.HistoryChangeListener l) {
@@ -308,6 +310,7 @@ public class HistoryProvider implements VCSHistoryProvider {
         }.start(Git.getInstance().getRequestProcessor(), root, NbBundle.getMessage(SearchHistoryAction.class, "MSG_SummaryView.openingFilesFromHistory")); //NOI18N
     }
     
+    @CheckForNull
     private static Set<File> getRepositoryRoots(File... files) {
         Set<File> repositories = GitUtils.getRepositoryRoots(new HashSet<>(Arrays.asList(files)));
         if (repositories.size() != 1) {

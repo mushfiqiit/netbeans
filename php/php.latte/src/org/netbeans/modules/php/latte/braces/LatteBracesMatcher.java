@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import javax.swing.text.BadLocationException;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenSequence;
 import org.netbeans.api.lexer.TokenUtilities;
@@ -95,6 +96,7 @@ public class LatteBracesMatcher implements BracesMatcher {
         return result;
     }
 
+    @CheckForNull
     private int[] findOriginInSequence(TokenSequence<? extends LatteMarkupTokenId> ts) {
         int[] result = null;
         ts.move(context.getSearchOffset());
@@ -158,6 +160,7 @@ public class LatteBracesMatcher implements BracesMatcher {
         return result;
     }
 
+    @CheckForNull
     private int[] findMatchesInTopSequence(TokenSequence<? extends LatteTopTokenId> topTs) {
         assert topTs != null;
         int[] result = null;
@@ -170,6 +173,7 @@ public class LatteBracesMatcher implements BracesMatcher {
         return result;
     }
 
+    @CheckForNull
     private int[] findMatchesInEmbeddedSequence(TokenSequence<? extends LatteTopTokenId> topTs, TokenSequence<LatteMarkupTokenId> embeddedTs) {
         int[] result = null;
         embeddedTs.move(context.getSearchOffset());
@@ -182,6 +186,7 @@ public class LatteBracesMatcher implements BracesMatcher {
         return result;
     }
 
+    @CheckForNull
     private int[] processMatchers(Token<? extends LatteMarkupTokenId> currentToken, TokenSequence<? extends LatteTopTokenId> topTs) {
         int[] result = null;
         for (Matcher matcher : MATCHERS) {
@@ -193,6 +198,7 @@ public class LatteBracesMatcher implements BracesMatcher {
         return result;
     }
 
+    @CheckForNull
     private static int[] createMatches(List<OffsetRange> offsetRanges) {
         int[] result = null;
         if (!offsetRanges.isEmpty()) {
@@ -210,6 +216,7 @@ public class LatteBracesMatcher implements BracesMatcher {
 
         boolean matches(Token<? extends LatteMarkupTokenId> token);
 
+        @CheckForNull
         int[] findMatches(Token<? extends LatteMarkupTokenId> token, TokenSequence<? extends LatteTopTokenId> topTs);
 
     }
@@ -230,6 +237,7 @@ public class LatteBracesMatcher implements BracesMatcher {
                     && (macroName.equals(token.text().toString()) || (END + macroName).equals(token.text().toString()));
         }
 
+        @CheckForNull
         @Override
         public int[] findMatches(Token<? extends LatteMarkupTokenId> token, TokenSequence<? extends LatteTopTokenId> topTs) {
             assert token != null;
@@ -279,6 +287,7 @@ public class LatteBracesMatcher implements BracesMatcher {
             return IF_TOKEN;
         }
 
+        @CheckForNull
         @Override
         public int[] findMatches(Token<? extends LatteMarkupTokenId> token, TokenSequence<? extends LatteTopTokenId> topTs) {
             assert token != null;
@@ -300,6 +309,7 @@ public class LatteBracesMatcher implements BracesMatcher {
             return IFSET_TOKEN;
         }
 
+        @CheckForNull
         @Override
         public int[] findMatches(Token<? extends LatteMarkupTokenId> token, TokenSequence<? extends LatteTopTokenId> topTs) {
             assert token != null;
@@ -321,6 +331,7 @@ public class LatteBracesMatcher implements BracesMatcher {
             return END_IF_TOKEN;
         }
 
+        @CheckForNull
         @Override
         public int[] findMatches(Token<? extends LatteMarkupTokenId> token, TokenSequence<? extends LatteTopTokenId> topTs) {
             assert token != null;
@@ -342,6 +353,7 @@ public class LatteBracesMatcher implements BracesMatcher {
             return END_IFSET_TOKEN;
         }
 
+        @CheckForNull
         @Override
         public int[] findMatches(Token<? extends LatteMarkupTokenId> token, TokenSequence<? extends LatteTopTokenId> topTs) {
             assert token != null;
@@ -363,6 +375,7 @@ public class LatteBracesMatcher implements BracesMatcher {
             return ELSE_TOKEN;
         }
 
+        @CheckForNull
         @Override
         public int[] findMatches(Token<? extends LatteMarkupTokenId> token, TokenSequence<? extends LatteTopTokenId> topTs) {
             assert token != null;
@@ -401,6 +414,7 @@ public class LatteBracesMatcher implements BracesMatcher {
             return ELSE_IF_TOKEN;
         }
 
+        @CheckForNull
         @Override
         public int[] findMatches(Token<? extends LatteMarkupTokenId> token, TokenSequence<? extends LatteTopTokenId> topTs) {
             assert token != null;
@@ -427,6 +441,7 @@ public class LatteBracesMatcher implements BracesMatcher {
             return ELSE_IFSET_TOKEN;
         }
 
+        @CheckForNull
         @Override
         public int[] findMatches(Token<? extends LatteMarkupTokenId> token, TokenSequence<? extends LatteTopTokenId> topTs) {
             assert token != null;

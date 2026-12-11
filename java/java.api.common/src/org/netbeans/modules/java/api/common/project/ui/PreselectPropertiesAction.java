@@ -20,6 +20,7 @@ package org.netbeans.modules.java.api.common.project.ui;
 
 import java.awt.event.ActionEvent;
 import javax.swing.AbstractAction;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.spi.project.ui.CustomizerProvider;
 import org.netbeans.spi.project.ui.CustomizerProvider2;
@@ -34,7 +35,7 @@ final class PreselectPropertiesAction extends AbstractAction {
     private final String nodeName;
     private final String panelName;
 
-    PreselectPropertiesAction(Project project, String nodeName, String panelName) {
+    PreselectPropertiesAction(Project project, String nodeName, @NullAllowed String panelName) {
         super(NbBundle.getMessage(PreselectPropertiesAction.class, "LBL_Properties_Action"));
         this.project = project;
         this.nodeName = nodeName;

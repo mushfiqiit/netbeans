@@ -120,6 +120,7 @@ public class ClientSideProjectLogicalView implements LogicalViewProvider {
         return ClientSideProjectNode.createForProject(project);
     }
 
+    @CheckForNull
     @Override
     public Node findPath(Node root, Object target) {
         Project prj = root.getLookup().lookup(Project.class);
@@ -189,6 +190,7 @@ public class ClientSideProjectLogicalView implements LogicalViewProvider {
         return findNode(node, path);
     }
 
+    @CheckForNull
     private static Node findNode(Node start, String[] path) {
         Node found = null;
         try {
@@ -288,6 +290,7 @@ public class ClientSideProjectLogicalView implements LogicalViewProvider {
 
             });
             instanceContent.add(project, new InstanceContent.Convertor<ClientSideProject, DataObject>() {
+                @CheckForNull
                 @Override
                 public DataObject convert(ClientSideProject obj) {
                     try {
@@ -585,6 +588,7 @@ public class ClientSideProjectLogicalView implements LogicalViewProvider {
             });
         }
 
+        @CheckForNull
         @Override
         public Node node(Key key) {
             BasicNodes node = key.getNode();
@@ -630,6 +634,7 @@ public class ClientSideProjectLogicalView implements LogicalViewProvider {
             }
         }
 
+        @CheckForNull
         private FileObject getRootForNode(BasicNodes node) {
             FileObject sources = project.getSourcesFolder();
             FileObject siteRoot = project.getSiteRootFolder();

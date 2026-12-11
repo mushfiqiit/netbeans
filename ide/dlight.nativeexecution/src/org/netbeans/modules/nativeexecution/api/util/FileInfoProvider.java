@@ -26,6 +26,8 @@ import java.io.Writer;
 import java.net.URLDecoder;
 import java.net.URLEncoder;
 import java.util.Date;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.nativeexecution.api.util.ConnectionManager.CancellationException;
 import java.util.concurrent.Future;
 
@@ -130,7 +132,7 @@ public class FileInfoProvider {
         private final int uid;
         private final long size;
 
-        private final String linkTarget;
+        @NullAllowed private final String linkTarget;
 
         private final int access;
         private final Date lastModified;
@@ -139,7 +141,7 @@ public class FileInfoProvider {
             this(name, uid, gid, size, isDir(mode), isLink(mode), linkTarget, mode, lastModified);
         }
 
-        public StatInfo(String name, int uid, int gid, long size, boolean directory, boolean link, String linkTarget, int access, Date lastModified) {
+        public StatInfo(String name, int uid, int gid, long size, boolean directory, boolean link, @NullAllowed String linkTarget, int access, Date lastModified) {
             this.name = name;
             this.gid = gid;
             this.uid = uid;
@@ -185,6 +187,7 @@ public class FileInfoProvider {
             return lastModified;
         }
 
+        @CheckForNull
         public String getLinkTarget() {
             return linkTarget;
         }
@@ -433,7 +436,7 @@ public class FileInfoProvider {
 
         private final int id;
         private final String path;
-        SftpIOException(int id, String message, String path, Throwable cause) {
+        SftpIOException(int id, @NullAllowed String message, String path, Throwable cause) {
             super(message, cause);
             this.id = id;
             this.path = path;

@@ -23,6 +23,8 @@ import java.util.Collection;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.InputAttributes;
 import org.netbeans.api.lexer.Language;
 import org.netbeans.api.lexer.LanguagePath;
@@ -54,11 +56,11 @@ public enum TplTokenId implements TokenId {
     ARGUMENT_VALUE(null, "argument_value"),
     CHAR(null, "char");
 
-    private final String fixedText;
+    @NullAllowed private final String fixedText;
 
     private final String primaryCategory;
 
-    TplTokenId(String fixedText, String primaryCategory) {
+    TplTokenId(@NullAllowed String fixedText, String primaryCategory) {
         this.fixedText = fixedText;
         this.primaryCategory = primaryCategory;
     }
@@ -67,6 +69,7 @@ public enum TplTokenId implements TokenId {
      * Return fixed text.
      * @return fixed text of command
      */
+    @CheckForNull
     public String fixedText() {
         return fixedText;
     }

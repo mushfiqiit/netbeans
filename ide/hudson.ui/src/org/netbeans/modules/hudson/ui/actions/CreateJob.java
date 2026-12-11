@@ -33,6 +33,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.Action;
 import javax.swing.JButton;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ui.OpenProjects;
 import org.netbeans.modules.hudson.api.ConnectionBuilder;
@@ -75,9 +76,9 @@ public class CreateJob implements ActionListener {
         return new CreateJob(null);
     }
 
-    private final HudsonInstance instance;
+    @NullAllowed private final HudsonInstance instance;
 
-    public CreateJob(HudsonInstance instance) {
+    public CreateJob(@NullAllowed HudsonInstance instance) {
         this.instance = instance;
     }
 

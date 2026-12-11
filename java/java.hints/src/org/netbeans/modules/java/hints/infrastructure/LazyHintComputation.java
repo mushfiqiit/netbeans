@@ -22,6 +22,7 @@ package org.netbeans.modules.java.hints.infrastructure;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CancellableTask;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.openide.filesystems.FileObject;
@@ -46,12 +47,12 @@ public class LazyHintComputation implements CancellableTask<CompilationInfo> {
         }
     }
 
-    private synchronized void setDelegate(CreatorBasedLazyFixList delegate) {
+    private synchronized void setDelegate(@NullAllowed CreatorBasedLazyFixList delegate) {
         this.delegate = delegate;
     }
     
     private AtomicBoolean cancelled = new AtomicBoolean();
-    private CreatorBasedLazyFixList delegate;
+    @NullAllowed private CreatorBasedLazyFixList delegate;
     private boolean isCancelled() {
         return cancelled.get();
     }

@@ -22,6 +22,8 @@ package org.netbeans.modules.php.project.connections.ftp;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.validation.ValidationResult;
 import org.netbeans.modules.php.project.connections.ConfigManager;
 import org.netbeans.modules.php.project.connections.spi.RemoteClient;
@@ -120,6 +122,7 @@ public final class FtpConnectionProvider implements RemoteConnectionProvider {
         return new FtpConfiguration(configuration);
     }
 
+    @CheckForNull
     @Override
     public RemoteConfiguration getRemoteConfiguration(ConfigManager.Configuration configuration) {
         if (accept(configuration)) {
@@ -128,14 +131,16 @@ public final class FtpConnectionProvider implements RemoteConnectionProvider {
         return null;
     }
 
+    @CheckForNull
     @Override
-    public RemoteClient getRemoteClient(RemoteConfiguration remoteConfiguration, InputOutput io) {
+    public RemoteClient getRemoteClient(RemoteConfiguration remoteConfiguration, @NullAllowed InputOutput io) {
         if (remoteConfiguration instanceof FtpConfiguration) {
             return new FtpClient((FtpConfiguration) remoteConfiguration, io);
         }
         return null;
     }
 
+    @CheckForNull
     @Override
     public RemoteConfigurationPanel getRemoteConfigurationPanel(ConfigManager.Configuration configuration) {
         if (accept(configuration)) {
@@ -149,6 +154,7 @@ public final class FtpConnectionProvider implements RemoteConnectionProvider {
         return FTP_CONNECTION_TYPE.equals(type);
     }
 
+    @CheckForNull
     @Override
     public ValidationResult validate(RemoteConfiguration remoteConfiguration) {
         if (remoteConfiguration instanceof FtpConfiguration) {

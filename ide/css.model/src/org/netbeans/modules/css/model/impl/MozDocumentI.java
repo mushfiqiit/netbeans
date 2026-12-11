@@ -20,6 +20,8 @@ package org.netbeans.modules.css.model.impl;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.lib.api.Node;
 import org.netbeans.modules.css.model.api.Body;
 import org.netbeans.modules.css.model.api.Model;
@@ -33,7 +35,7 @@ import org.netbeans.modules.css.model.api.MozDocumentFunction;
 public class MozDocumentI extends ModelElement implements MozDocument {
 
     private List<MozDocumentFunction> mozDocumentFunctions = new ArrayList<>();
-    private Body body;
+    @NullAllowed private Body body;
     
     private final ModelElementListener elementListener = new ModelElementListener.Adapter() {
 
@@ -80,6 +82,7 @@ public class MozDocumentI extends ModelElement implements MozDocument {
         return mozDocumentFunctions;
     }
 
+    @CheckForNull
     @Override
     public Body getBody() {
         return body;

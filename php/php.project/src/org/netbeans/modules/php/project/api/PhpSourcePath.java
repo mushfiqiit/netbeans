@@ -23,6 +23,8 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
@@ -48,7 +50,7 @@ public final class PhpSourcePath {
 
     private static final DefaultPhpSourcePath DEFAULT_PHP_SOURCE_PATH = new DefaultPhpSourcePath();
     // @GuardedBy(PhpSourcePath.class)
-    private static FileObject phpStubsFolder = null;
+    @NullAllowed private static FileObject phpStubsFolder = null;
 
     /**
      * Possible types of a file.
@@ -126,7 +128,7 @@ public final class PhpSourcePath {
      * @param file a file which could belong to a project or <code>null</code> for gettting global PHP include path.
      * @return all the possible path roots from PHP include path.
      */
-    public static List<FileObject> getIncludePath(FileObject file) {
+    public static List<FileObject> getIncludePath(@NullAllowed FileObject file) {
         if (file == null) {
             return DEFAULT_PHP_SOURCE_PATH.getIncludePath();
         }
@@ -144,6 +146,7 @@ public final class PhpSourcePath {
      * @param fileName a file name or a relative path delimited by '/'.
      * @return resolved file path or <code>null</code> if the given file is not found.
      */
+    @CheckForNull
     public static FileObject resolveFile(FileObject directory, String fileName) {
         Parameters.notNull("directory", directory);
         Parameters.notNull("fileName", fileName);
@@ -158,6 +161,7 @@ public final class PhpSourcePath {
         return DEFAULT_PHP_SOURCE_PATH.resolveFile(directory, fileName);
     }
 
+    @CheckForNull
     private static PhpSourcePathImplementation getPhpSourcePathForProjectFile(FileObject file) {
         Project project = FileOwnerQuery.getOwner(file);
         if (project == null) {
@@ -169,6 +173,7 @@ public final class PhpSourcePath {
         return phpSourcePath;
     }
 
+    @CheckForNull
     private static FileType getFileTypeFromIncludeClassPath(FileObject file) {
         // now, check include path of opened projects
         ClassPath classPath = IncludePathClassPathProvider.findProjectIncludePath(file);
@@ -204,6 +209,7 @@ public final class PhpSourcePath {
             return new ArrayList<>(getPlatformPath());
         }
 
+        @CheckForNull
         @Override
         public FileObject resolveFile(FileObject directory, String fileName) {
             FileObject resolved = directory.getFileObject(fileName);

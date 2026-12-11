@@ -32,6 +32,8 @@ import com.sun.source.tree.Tree.Kind;
 import com.sun.source.tree.TryTree;
 import com.sun.source.tree.VariableTree;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import org.netbeans.api.java.source.support.ErrorAwareTreeScanner;
 import com.sun.source.util.Trees;
@@ -352,7 +354,8 @@ public class ConvertToARM {
         return Collections.unmodifiableList(result);
     }
     
-    private static Collection<? extends TreePathHandle> wrap(CompilationInfo info, Collection<? extends TreePath> paths) {
+    @CheckForNull
+    private static Collection<? extends TreePathHandle> wrap(CompilationInfo info, @NullAllowed Collection<? extends TreePath> paths) {
         if (paths == null) return null;
         
         Collection<TreePathHandle> result = new ArrayList<TreePathHandle>(paths.size());
@@ -366,7 +369,7 @@ public class ConvertToARM {
 
     private static final Collection<? extends TreePath> UNRESOLVABLE_MARKER = new ArrayList<TreePath>();
     
-    private static Collection<? extends TreePath> unwrap(CompilationInfo info, Collection<? extends TreePathHandle> paths) {
+    private static Collection<? extends TreePath> unwrap(CompilationInfo info, @NullAllowed Collection<? extends TreePathHandle> paths) {
         if (paths == null) return null;
         
         Collection<TreePath> result = new ArrayList<TreePath>(paths.size());
@@ -387,27 +390,27 @@ public class ConvertToARM {
     private static final class ConvertToARMFix extends JavaFix {
         private final String bundleKey;
         private final NestingKind nestingKind;
-        private final TreePathHandle initHandle;
+        @NullAllowed private final TreePathHandle initHandle;
         private final TreePathHandle varHandle;
-        private final Collection<? extends TreePathHandle> armPathHandles;
-        private final Collection<? extends TreePathHandle> statementsPathHandles;
-        private final Collection<? extends TreePathHandle> catchesPathHandles;
-        private final Collection<? extends TreePathHandle> finStatementsPathHandles;
-        private final Collection<? extends TreePathHandle> tailHandle;
-        private final Collection<? extends TreePathHandle> cleanUpStmsHandle;
+        @NullAllowed private final Collection<? extends TreePathHandle> armPathHandles;
+        @NullAllowed private final Collection<? extends TreePathHandle> statementsPathHandles;
+        @NullAllowed private final Collection<? extends TreePathHandle> catchesPathHandles;
+        @NullAllowed private final Collection<? extends TreePathHandle> finStatementsPathHandles;
+        @NullAllowed private final Collection<? extends TreePathHandle> tailHandle;
+        @NullAllowed private final Collection<? extends TreePathHandle> cleanUpStmsHandle;
         
         private ConvertToARMFix(
                 final CompilationInfo info,
                 final String bundleKey,
                 final TreePath owner,
                 final NestingKind nestignKind,
-                final TreePath var,
-                final TreePath init,
-                final Collection<? extends TreePath> armPaths,
+                @NullAllowed final TreePath var,
+                @NullAllowed final TreePath init,
+                @NullAllowed final Collection<? extends TreePath> armPaths,
                 final Collection<? extends TreePath> statements,
-                final Collection<? extends TreePath> catches,
-                final Collection<? extends TreePath> finStatementsPath,
-                final Collection<? extends TreePath> tail,
+                @NullAllowed final Collection<? extends TreePath> catches,
+                @NullAllowed final Collection<? extends TreePath> finStatementsPath,
+                @NullAllowed final Collection<? extends TreePath> tail,
                 final Collection<? extends TreePath> cleanUpStms) {
             super(info, owner);
             this.bundleKey = bundleKey;
@@ -604,7 +607,7 @@ public class ConvertToARM {
                 final GeneratorUtilities gen,
                 final TreeMaker tm,
                 final List<? extends StatementTree> originalStatements,
-                final StatementTree var,
+                @NullAllowed final StatementTree var,
                 final List<? extends VariableTree> preVarDecls,
                 final TryTree newTry,
                 final List<? extends StatementTree> oldStms,
@@ -679,6 +682,7 @@ public class ConvertToARM {
             return tm.Block(statements, false);
         }
         
+        @CheckForNull
         private static BlockTree rewriteFinallyBlock(
                 final TreeMaker tm,
                 final Collection<? extends TreePath> paths) {
@@ -736,9 +740,10 @@ public class ConvertToARM {
         }
     }
     
+    @CheckForNull
     private static TryTree findNestedARM(
             final Collection<? extends StatementTree> stms,
-            final StatementTree var) {
+            @NullAllowed final StatementTree var) {
         int state = var != null ? 0 : 1;
         for (StatementTree stm : stms) {
             if (stm == var) {
@@ -773,6 +778,7 @@ public class ConvertToARM {
         return null;
     }
     
+    @CheckForNull
     private static TreePath findEnclosingARMPath(final TreePath varPath) {
         if (varPath == null) {
             return null;
@@ -798,6 +804,7 @@ public class ConvertToARM {
                 ? path : null;
     }
     
+    @CheckForNull
     private static TreePath findEnclosingTryPath(final TreePath path) {
         TreePath parent = path.getParentPath();
         if (parent == null || parent.getLeaf().getKind() != Kind.BLOCK) {
@@ -827,7 +834,7 @@ public class ConvertToARM {
 
     private static Collection<VariableTree> findVariableDecls(
             final List<? extends StatementTree> statements,
-            final Tree parent) {
+            @NullAllowed final Tree parent) {
         final List<VariableTree> varDecls = new LinkedList<VariableTree>();
         for (StatementTree st : statements) {
             if (st.getKind() == Tree.Kind.VARIABLE) {
@@ -868,7 +875,7 @@ public class ConvertToARM {
 
     private static Collection<? extends TreePath> findResourceUsages(
             final VariableElement resource,
-            final Collection<? extends TreePath> statements,
+            @NullAllowed final Collection<? extends TreePath> statements,
             final Trees trees) {
         final List<TreePath> usages = new LinkedList<>();
         if (statements != null) {
@@ -942,7 +949,7 @@ public class ConvertToARM {
 
     private static boolean splitVariablesClash(
             final Collection<? extends TreePath> statementsPaths,
-            final Collection<? extends TreePath> tail,
+            @NullAllowed final Collection<? extends TreePath> tail,
             final Trees trees) {
         if (tail == null || tail.isEmpty()) return false;
         

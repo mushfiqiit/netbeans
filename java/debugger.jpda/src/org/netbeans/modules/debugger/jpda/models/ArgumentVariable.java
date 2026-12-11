@@ -23,6 +23,8 @@ import com.sun.jdi.ObjectReference;
 import com.sun.jdi.PrimitiveValue;
 import com.sun.jdi.Value;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.debugger.jpda.JPDADebuggerImpl;
 
 /**
@@ -32,7 +34,7 @@ public class ArgumentVariable extends AbstractVariable implements org.netbeans.a
         
     String              name;
     String              className;
-    String              genericSignature;
+    @NullAllowed String              genericSignature;
     
     public ArgumentVariable (
         JPDADebuggerImpl debugger,
@@ -83,6 +85,7 @@ public class ArgumentVariable extends AbstractVariable implements org.netbeans.a
         return className;//local.typeName ();
     }
     
+    @CheckForNull
     public Value getInnerValue() {
         return super.getInnerValue();
     }

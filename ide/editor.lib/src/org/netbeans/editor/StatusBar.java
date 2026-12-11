@@ -62,6 +62,8 @@ import javax.swing.event.DocumentListener;
 import javax.swing.UIManager;
 import javax.swing.text.AttributeSet;
 import javax.swing.text.BadLocationException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
@@ -128,13 +130,13 @@ public class StatusBar implements PropertyChangeListener, DocumentListener {
     protected EditorUI editorUI;
 
     /** The status bar panel into which the cells are added. */
-    private JPanel panel;
+    @NullAllowed private JPanel panel;
 
     private boolean visible;
 
     private List cellList = new ArrayList();
 
-    private Caret caret;
+    @NullAllowed private Caret caret;
 
     private CaretListener caretL;
 
@@ -168,7 +170,7 @@ public class StatusBar implements PropertyChangeListener, DocumentListener {
             }
         }
     };
-    private PreferenceChangeListener weakListener = null;
+    @NullAllowed private PreferenceChangeListener weakListener = null;
     
     static final long serialVersionUID =-6266183959929157349L;
 
@@ -394,11 +396,11 @@ public class StatusBar implements PropertyChangeListener, DocumentListener {
         return cellList.size();
     }
 
-    public JLabel addCell(String name, String[] widestStrings) {
+    public JLabel addCell(String name, @NullAllowed String[] widestStrings) {
         return addCell(-1, name, widestStrings);
     }
 
-    public JLabel addCell(int i, String name, String[] widestStrings) {
+    public JLabel addCell(int i, String name, @NullAllowed String[] widestStrings) {
         Cell c = new Cell(name, widestStrings);
         addCellImpl(i, c);
         return c;
@@ -460,6 +462,7 @@ public class StatusBar implements PropertyChangeListener, DocumentListener {
         }
     }
 
+    @CheckForNull
     public JLabel getCellByName(String name) {
         Iterator i = cellList.iterator();
         while (i.hasNext()) {
@@ -471,6 +474,7 @@ public class StatusBar implements PropertyChangeListener, DocumentListener {
         return null;
     }
 
+    @CheckForNull
     public String getText(String cellName) {
         JLabel cell = getCellByName(cellName);
         return (cell != null) ? cell.getText() : null;
@@ -480,6 +484,7 @@ public class StatusBar implements PropertyChangeListener, DocumentListener {
         setText(cellName, text, null);
     }
 
+    @CheckForNull
     private static Coloring getColoring(String mimeType, String highlight) {
         FontColorSettings fcs = MimeLookup.getLookup(mimeType).lookup(FontColorSettings.class);
         AttributeSet attribs = fcs == null ? null : fcs.getFontColors(highlight);
@@ -493,11 +498,11 @@ public class StatusBar implements PropertyChangeListener, DocumentListener {
             null);
     }
 
-    public void setText(String cellName, String text, Coloring extraColoring) {
+    public void setText(String cellName, String text, @NullAllowed Coloring extraColoring) {
         setText(cellName, text, extraColoring, 1);
     }
 
-    public void setText(String cellName, String text, Coloring extraColoring, int importance) {
+    public void setText(String cellName, String text, @NullAllowed Coloring extraColoring, int importance) {
         JLabel cell = getCellByName(cellName);
         if (cell != null) {
             cell.setText(text);
@@ -606,11 +611,11 @@ public class StatusBar implements PropertyChangeListener, DocumentListener {
             timer.setInitialDelay(delay);
         }
 
-        public void stateChanged(ChangeEvent evt) {
+        public void stateChanged(@NullAllowed ChangeEvent evt) {
             timer.restart();
         }
 
-        public void actionPerformed(ActionEvent evt) {
+        public void actionPerformed(@NullAllowed ActionEvent evt) {
             Caret c = caret;
             JTextComponent component = editorUI.getComponent();
 
@@ -659,7 +664,7 @@ public class StatusBar implements PropertyChangeListener, DocumentListener {
 
         Dimension maxDimension;
 
-        String[] widestStrings;
+        @NullAllowed String[] widestStrings;
         
         private final Color defaultBackground;
         
@@ -667,7 +672,7 @@ public class StatusBar implements PropertyChangeListener, DocumentListener {
 
         static final long serialVersionUID =-2554600362177165648L;
 
-        Cell(String name, String[] widestStrings) {
+        Cell(String name, @NullAllowed String[] widestStrings) {
             setName(name);
             setBorder(CELL_BORDER);
             setOpaque(true);

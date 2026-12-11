@@ -36,7 +36,9 @@ import javax.tools.JavaFileManager;
 import javax.tools.JavaFileManager.Location;
 import javax.tools.JavaFileObject;
 import javax.tools.StandardLocation;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.modules.java.source.indexing.TransactionContext;
 import org.openide.filesystems.FileObject;
@@ -93,6 +95,7 @@ public class SourceFileManager implements JavaFileManager {
         return result;
     }
 
+    @CheckForNull
     @Override
     public javax.tools.FileObject getFileForInput (final Location l, final String pkgName, final String relativeName) {
         final String rp = FileObjects.resolveRelativePath (pkgName, relativeName);
@@ -100,6 +103,7 @@ public class SourceFileManager implements JavaFileManager {
         return fileRootPair == null ? null : FileObjects.sourceFileObject(fileRootPair[0], fileRootPair[1]);
     }
 
+    @CheckForNull
     @Override
     public JavaFileObject getJavaFileForInput (Location l, final String className, JavaFileObject.Kind kind) {
         String[] namePair = FileObjects.getParentRelativePathAndName (className);
@@ -177,11 +181,13 @@ public class SourceFileManager implements JavaFileManager {
         return true;
     }
        
+    @CheckForNull
     @Override
     public ClassLoader getClassLoader (Location l) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public String inferBinaryName (final Location l, final JavaFileObject jfo) {
         try {
@@ -230,16 +236,19 @@ public class SourceFileManager implements JavaFileManager {
         return Collections.emptyList();
     }
 
+    @CheckForNull
     @Override
     public Location getLocationForModule(Location location, String moduleName) throws IOException {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Location getLocationForModule(Location location, JavaFileObject fo) throws IOException {
         return null;
     }
 
+    @CheckForNull
     private FileObject[] findFile (final String relativePath) {
         for (ClassPath.Entry entry : this.sourceRoots.entries()) {
             if (ignoreExcludes || entry.includes(relativePath)) {
@@ -261,9 +270,9 @@ public class SourceFileManager implements JavaFileManager {
         //@GuardedBy("lock")
         private final Set<URI> files = new HashSet<URI>();
         //@GuardedBy("lock")
-        private Set<URI> addedFiles;
+        @NullAllowed private Set<URI> addedFiles;
         //@GuardedBy("lock")
-        private Set<URI> removedFiles;
+        @NullAllowed private Set<URI> removedFiles;
 
         private ModifiedFiles() {}
         

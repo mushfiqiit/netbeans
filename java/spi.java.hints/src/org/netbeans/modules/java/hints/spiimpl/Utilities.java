@@ -215,6 +215,7 @@ public class Utilities {
         return make.Assignment(make.Identifier(name), value);
     }
 
+    @CheckForNull
     public static ExpressionTree findValue(AnnotationTree m, String name) {
         for (ExpressionTree et : m.getArguments()) {
             if (et.getKind() == Kind.ASSIGNMENT) {
@@ -320,11 +321,11 @@ public class Utilities {
         return descriptions;
     }
     
-    public static Tree parseAndAttribute(CompilationInfo info, String pattern, Scope scope) {
+    public static Tree parseAndAttribute(CompilationInfo info, String pattern, @NullAllowed Scope scope) {
         return parseAndAttribute(info, pattern, scope, null);
     }
 
-    public static Tree parseAndAttribute(CompilationInfo info, String pattern, Scope scope, Collection<Diagnostic<? extends JavaFileObject>> errors) {
+    public static Tree parseAndAttribute(CompilationInfo info, String pattern, @NullAllowed Scope scope, @NullAllowed Collection<Diagnostic<? extends JavaFileObject>> errors) {
         return parseAndAttribute(info, JavaSourceAccessor.getINSTANCE().getJavacTask(info), pattern, scope, errors);
     }
 
@@ -336,7 +337,7 @@ public class Utilities {
         return parseAndAttribute(jti, pattern, null);
     }
 
-    public static Tree parseAndAttribute(JavacTaskImpl jti, String pattern, Collection<Diagnostic<? extends JavaFileObject>> errors) {
+    public static Tree parseAndAttribute(JavacTaskImpl jti, String pattern, @NullAllowed Collection<Diagnostic<? extends JavaFileObject>> errors) {
         return parseAndAttribute(null, jti, pattern, null, errors);
     }
 
@@ -344,12 +345,12 @@ public class Utilities {
         return parseAndAttribute(null, jti, pattern, null, sourcePositions, errors);
     }
 
-    private static Tree parseAndAttribute(CompilationInfo info, JavacTaskImpl jti, String pattern, Scope scope, Collection<Diagnostic<? extends JavaFileObject>> errors) {
+    private static Tree parseAndAttribute(@NullAllowed CompilationInfo info, JavacTaskImpl jti, String pattern, @NullAllowed Scope scope, @NullAllowed Collection<Diagnostic<? extends JavaFileObject>> errors) {
         return parseAndAttribute(info, jti, pattern, scope, new SourcePositions[1], errors);
     }
 
     @SuppressWarnings("NestedAssignment")
-    private static Tree parseAndAttribute(CompilationInfo info, JavacTaskImpl jti, String pattern, Scope scope, SourcePositions[] sourcePositions, Collection<Diagnostic<? extends JavaFileObject>> errors) {
+    private static Tree parseAndAttribute(@NullAllowed CompilationInfo info, JavacTaskImpl jti, String pattern, @NullAllowed Scope scope, SourcePositions[] sourcePositions, @NullAllowed Collection<Diagnostic<? extends JavaFileObject>> errors) {
         Context c = jti.getContext();
         JavaCompiler.instance(c); //force reasonable initialization order
         TreeFactory make = TreeFactory.instance(c);
@@ -631,7 +632,7 @@ public class Utilities {
         }
     }
 
-    private static TypeMirror attributeTree(JavacTaskImpl jti, Tree tree, Scope scope, final List<Diagnostic<? extends JavaFileObject>> errors) {
+    private static TypeMirror attributeTree(JavacTaskImpl jti, @NullAllowed Tree tree, Scope scope, final List<Diagnostic<? extends JavaFileObject>> errors) {
         Log log = Log.instance(jti.getContext());
         JavaFileObject prev = log.useSource(new DummyJFO());
         Log.DiagnosticHandler discardHandler = log.new DiscardDiagnosticHandler() {
@@ -803,6 +804,7 @@ public class Utilities {
             return p.getTrees().getScope(getCurrentPath());
         }
 
+        @CheckForNull
         @Override
         public Scope visitMethod(MethodTree node, CompilationInfo p) {
             if (node.getReturnType() == null) {
@@ -1030,10 +1032,10 @@ public class Utilities {
         /**
          * Cached reference to the ClasspathInfo created from the platform.
          */
-        private volatile Reference<ClasspathInfo>    cached = new WeakReference<>(null);
+        @NullAllowed private volatile Reference<ClasspathInfo>    cached = new WeakReference<>(null);
         
         // @GuardedBy(this)
-        private PropertyChangeListener weakL;
+        @NullAllowed private PropertyChangeListener weakL;
 
         @Override
         public synchronized ClasspathInfo createUniversalCPInfo() {
@@ -1186,7 +1188,7 @@ public class Utilities {
         public void classLeft() {}
 
         @Override
-        public ExpressionTree resolveImport(MemberSelectTree orig, Element element) {
+        public ExpressionTree resolveImport(MemberSelectTree orig, @NullAllowed Element element) {
             return orig;
         }
 
@@ -1202,7 +1204,7 @@ public class Utilities {
         }
 
         @Override
-        public void setPackage(ExpressionTree packageNameTree) {}
+        public void setPackage(@NullAllowed ExpressionTree packageNameTree) {}
 
     }
 
@@ -1436,7 +1438,7 @@ public class Utilities {
     /**
      * Only for members (i.e. generated constructor):
      */
-    public static List<? extends Tree> filterHidden(TreePath basePath, Iterable<? extends Tree> members) {
+    public static List<? extends Tree> filterHidden(@NullAllowed TreePath basePath, Iterable<? extends Tree> members) {
         List<Tree> result = new LinkedList<>();
 
         for (Tree t : members) {
@@ -1448,7 +1450,7 @@ public class Utilities {
         return result;
     }
 
-    private static boolean isSynthetic(CompilationUnitTree cut, Tree leaf) throws NullPointerException {
+    private static boolean isSynthetic(@NullAllowed CompilationUnitTree cut, Tree leaf) throws NullPointerException {
         JCTree tree = (JCTree) leaf;
 
         if (tree.pos == (-1))

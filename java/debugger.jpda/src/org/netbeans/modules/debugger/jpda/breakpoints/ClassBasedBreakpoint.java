@@ -40,6 +40,8 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Breakpoint.VALIDITY;
 import org.netbeans.api.debugger.jpda.ClassLoadUnloadBreakpoint;
 
@@ -81,10 +83,10 @@ import org.openide.util.WeakListeners;
 */
 public abstract class ClassBasedBreakpoint extends BreakpointImpl {
     
-    private String sourceRoot;
+    @NullAllowed private String sourceRoot;
     private final Object SOURCE_ROOT_LOCK = new Object();
     private final SourceRootsCache sourceRootsCache;
-    private SourceRootsChangedListener srChListener;
+    @NullAllowed private SourceRootsChangedListener srChListener;
     private PropertyChangeListener weakSrChListener;
     private BreakpointsClassFilter classFilter;
     
@@ -101,7 +103,7 @@ public abstract class ClassBasedBreakpoint extends BreakpointImpl {
     
     ClassBasedBreakpoint (
         JPDABreakpoint breakpoint, 
-        BreakpointsReader reader,
+        @NullAllowed BreakpointsReader reader,
         JPDADebuggerImpl debugger,
         Session session,
         SourceRootsCache sourceRootsCache
@@ -129,6 +131,7 @@ public abstract class ClassBasedBreakpoint extends BreakpointImpl {
         }
     }
     
+    @CheckForNull
     protected final String getSourceRoot() {
         synchronized (SOURCE_ROOT_LOCK) {
             return sourceRoot;
@@ -339,6 +342,7 @@ public abstract class ClassBasedBreakpoint extends BreakpointImpl {
     /**
      * Returns FileObject for given String.
      */
+    @CheckForNull
     private static FileObject getFileObject (String file) {
         File f = new File (file);
         FileObject fo = FileUtil.toFileObject (f);

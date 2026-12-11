@@ -33,6 +33,8 @@ import javax.xml.transform.Source;
 import javax.xml.transform.stream.StreamSource;
 import javax.xml.validation.Schema;
 import javax.xml.validation.SchemaFactory;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.xml.catalog.spi.CatalogDescriptor2;
 import org.netbeans.modules.xml.catalog.spi.CatalogListener;
 import org.netbeans.modules.xml.catalog.spi.CatalogReader;
@@ -125,7 +127,7 @@ public class ProjectXMLCatalogReader implements CatalogReader, CatalogDescriptor
         XMLUtil.validate(dom, projectXmlCombinedSchema());
     }
 
-    private static Schema LAST_USED_SCHEMA;
+    @NullAllowed private static Schema LAST_USED_SCHEMA;
     private static int LAST_USED_SCHEMA_HASH;
     /** Load ProjectXMLCatalog/**.xsd. Cache the combined schema between runs if the content has not changed. */
     private static synchronized Schema projectXmlCombinedSchema() {
@@ -202,6 +204,7 @@ public class ProjectXMLCatalogReader implements CatalogReader, CatalogDescriptor
      * @param x the exception caused by trying to validate the original DOM tree
      * @return a valid DOM tree, or null if it cannot be corrected
      */
+    @CheckForNull
     @SuppressWarnings("fallthrough")
     public static Element autocorrect(Element dom, SAXException x) {
         String error = x.getMessage();

@@ -20,6 +20,7 @@ package org.netbeans.modules.javascript2.editor.spi;
 
 import java.util.Collection;
 import java.util.Collections;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.CodeCompletionContext;
 import org.netbeans.modules.csl.spi.ParserResult;
 
@@ -32,10 +33,10 @@ import org.netbeans.modules.csl.spi.ParserResult;
 public final class ProposalRequest {
     private final CodeCompletionContext context;
     private final CompletionContext type;
-    private final Collection<String> selectors;
+    @NullAllowed private final Collection<String> selectors;
     private final int offset;
 
-    public ProposalRequest(CodeCompletionContext context, CompletionContext type, Collection<String> selectors, int anchor) {
+    public ProposalRequest(CodeCompletionContext context, CompletionContext type, @NullAllowed Collection<String> selectors, int anchor) {
         this.context = context;
         this.type = type;
         this.selectors = selectors;

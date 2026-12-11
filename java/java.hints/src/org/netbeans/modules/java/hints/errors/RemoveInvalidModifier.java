@@ -38,6 +38,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import javax.lang.model.element.Modifier;
 import javax.tools.Diagnostic;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.modules.java.hints.spi.ErrorRule;
 import org.netbeans.modules.java.hints.spi.ErrorRule.Data;
@@ -64,6 +65,7 @@ public class RemoveInvalidModifier implements ErrorRule<Void> {
         return CODES;
     }
 
+    @CheckForNull
     @Override
     public List<Fix> run(CompilationInfo compilationInfo, String diagnosticKey, int offset, TreePath treePath, Data<Void> data) {
         EnumSet<Kind> supportedKinds = EnumSet.of(Kind.ANNOTATION_TYPE, Kind.CLASS, Kind.ENUM, Kind.VARIABLE, Kind.INTERFACE, Kind.METHOD);
@@ -114,6 +116,7 @@ public class RemoveInvalidModifier implements ErrorRule<Void> {
      * @param codes
      * @return 
      */
+    @CheckForNull
     private Diagnostic getDiagnostic(CompilationInfo compilationInfo, long start, Set<String> errorCodes) {
         Diagnostic result = null;
         for (Diagnostic d : compilationInfo.getDiagnostics()) {
@@ -128,6 +131,7 @@ public class RemoveInvalidModifier implements ErrorRule<Void> {
         return result;
     }
 
+    @CheckForNull
     private String getInvalidModifier(CompilationInfo compilationInfo, TreePath treePath, Set<String> codes) {
         long start = compilationInfo.getTrees().getSourcePositions().getStartPosition(treePath.getLeaf());
         Diagnostic diagnostic = getDiagnostic(compilationInfo, start, codes);

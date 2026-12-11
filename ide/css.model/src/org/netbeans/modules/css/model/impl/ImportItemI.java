@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.css.model.impl;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.lib.api.Node;
 import org.netbeans.modules.css.model.api.ImportItem;
 import org.netbeans.modules.css.model.api.MediaQueryList;
@@ -30,8 +32,8 @@ import org.netbeans.modules.css.model.api.ResourceIdentifier;
  */
 public class ImportItemI extends ModelElement implements ImportItem {
 
-    private ResourceIdentifier resourceIdentifier;
-    private MediaQueryList mediaQueryList;
+    @NullAllowed private ResourceIdentifier resourceIdentifier;
+    @NullAllowed private MediaQueryList mediaQueryList;
     private final ModelElementListener elementListener = new ModelElementListener.Adapter() {
 
         @Override
@@ -54,6 +56,7 @@ public class ImportItemI extends ModelElement implements ImportItem {
         initChildrenElements();
     }
 
+    @CheckForNull
     @Override
     public ResourceIdentifier getResourceIdentifier() {
         return resourceIdentifier;
@@ -64,6 +67,7 @@ public class ImportItemI extends ModelElement implements ImportItem {
         setElement(resourceIdentifier);
     }
 
+    @CheckForNull
     @Override
     public MediaQueryList getMediaQueryList() {
         return mediaQueryList;

@@ -32,6 +32,7 @@ import javax.swing.SwingConstants;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.ListDataEvent;
 import javax.swing.event.ListDataListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.project.PhpProject;
 import org.netbeans.modules.php.project.classpath.BasePathSupport;
 import org.netbeans.modules.php.project.ui.PathUiSupport;
@@ -64,6 +65,7 @@ public class CustomizerIncludePathInternal extends JPanel {
             public String getDirKey() {
                 return lastFolderKey;
             }
+            @CheckForNull
             @Override
             public File getCurrentDirectory() {
                 return null;

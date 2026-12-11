@@ -37,6 +37,7 @@ import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.OperationException;
 import org.netbeans.api.autoupdate.UpdateElement;
 import org.netbeans.api.autoupdate.UpdateManager;
@@ -78,12 +79,12 @@ public class OperationDescriptionStep implements WizardDescriptor.Panel<WizardDe
     private static final String DEPENDENCIES_TITLE_ACTIVATE = "OperationDescriptionStep_TableInstall_Title";
     private static final String DEPENDENCIES_TITLE_DEACTIVATE = "UninstallDependenciesResolutionStep_Table_Title";
     
-    private volatile PanelBodyContainer component;
+    @NullAllowed private volatile PanelBodyContainer component;
     private OperationWizardModel model = null;
     private boolean readyToGo = false;
     private final List<ChangeListener> listeners = new ArrayList<ChangeListener> ();
-    private RequestProcessor.Task lazyDependingTask = null;
-    WizardDescriptor lastWD;
+    @NullAllowed private RequestProcessor.Task lazyDependingTask = null;
+    @NullAllowed WizardDescriptor lastWD;
     
     /** Creates a new instance of OperationDescriptionStep */
     public OperationDescriptionStep (OperationWizardModel model) {
@@ -163,7 +164,7 @@ public class OperationDescriptionStep implements WizardDescriptor.Panel<WizardDe
         return component;
     }
 
-    private void appendDependingLazy (final String tableTitle, final String dependenciesTitle) {
+    private void appendDependingLazy (@NullAllowed final String tableTitle, @NullAllowed final String dependenciesTitle) {
         lazyDependingTask = Installer.RP.post (new Runnable () {
             @Override
             public void run () {
@@ -364,7 +365,7 @@ public class OperationDescriptionStep implements WizardDescriptor.Panel<WizardDe
         return presentationName == null ? dep : presentationName;
     }
     
-    private String preparePluginsForShow (Set <UpdateElement> allPlugins, Set<UpdateElement> visiblePlugins, Set<UpdateElement> customHandled, OperationType type) {
+    private String preparePluginsForShow (Set <UpdateElement> allPlugins, Set<UpdateElement> visiblePlugins, @NullAllowed Set<UpdateElement> customHandled, OperationType type) {
         String s = new String ();
         List<String> names = new ArrayList<String> ();
         if (OperationWizardModel.OperationType.UPDATE != type) {

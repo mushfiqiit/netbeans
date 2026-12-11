@@ -32,6 +32,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.queries.AnnotationProcessingQuery.Result;
 import org.netbeans.api.java.queries.AnnotationProcessingQuery.Trigger;
 import org.netbeans.api.java.queries.SourceLevelQuery;
@@ -59,6 +61,7 @@ public class GradleAnnotationProcessorQueryImpl implements AnnotationProcessingQ
         this.project = project;
     }
 
+    @CheckForNull
     @Override
     public Result getAnnotationProcessingOptions(FileObject file) {
         String sourceLevel = SourceLevelQuery.getSourceLevel(file);
@@ -85,8 +88,8 @@ public class GradleAnnotationProcessorQueryImpl implements AnnotationProcessingQ
 
     private static class GradleSourceSetResult implements Result {
 
-        URL outputDir = null;
-        List<String> annotationProcessors = null;
+        @NullAllowed URL outputDir = null;
+        @NullAllowed List<String> annotationProcessors = null;
         boolean enabled = true;
 
         GradleSourceSetResult(GradleJavaSourceSet ss) {
@@ -119,11 +122,13 @@ public class GradleAnnotationProcessorQueryImpl implements AnnotationProcessingQ
             return enabled ? EnumSet.allOf(Trigger.class) : EnumSet.noneOf(Trigger.class);
         }
 
+        @CheckForNull
         @Override
         public Iterable<? extends String> annotationProcessorsToRun() {
             return annotationProcessors;
         }
 
+        @CheckForNull
         @Override
         public URL sourceOutputDirectory() {
             return outputDir;

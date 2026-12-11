@@ -31,6 +31,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.BiConsumer;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gsf.testrunner.ui.TestMethodFinderImpl;
 import org.netbeans.modules.parsing.impl.indexing.CacheFolder;
 import org.netbeans.spi.project.SingleMethod;
@@ -55,7 +57,7 @@ public final class TestMethodFinder {
      * @return map of test source files to tests methods found
      * @since 1.27
      */
-    public static Map<FileObject, Collection<TestMethodController.TestMethod>> findTestMethods(Iterable<FileObject> testRoots, BiConsumer<FileObject, Collection<TestMethodController.TestMethod>> listener) {
+    public static Map<FileObject, Collection<TestMethodController.TestMethod>> findTestMethods(Iterable<FileObject> testRoots, @NullAllowed BiConsumer<FileObject, Collection<TestMethodController.TestMethod>> listener) {
         TestMethodFinderImpl.INSTANCE.addListener(listener);
         Map<FileObject, Collection<TestMethodController.TestMethod>> file2TestMethods = new HashMap<>();
         for (FileObject testRoot : testRoots) {
@@ -112,6 +114,7 @@ public final class TestMethodFinder {
         }
     }
 
+    @CheckForNull
     private static FileObject getCacheRoot(URL root) throws IOException {
         final FileObject dataFolder = CacheFolder.getDataFolder(root, true);
         return dataFolder != null ? FileUtil.createFolder(dataFolder, TestMethodFinderImpl.NAME + "/" + TestMethodFinderImpl.VERSION) : null; //NOI18N

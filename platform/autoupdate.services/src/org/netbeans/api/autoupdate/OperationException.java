@@ -19,6 +19,8 @@
 
 package org.netbeans.api.autoupdate;
 
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * Thrown to indicate that operation failed
  * @see OperationSupport
@@ -27,7 +29,7 @@ package org.netbeans.api.autoupdate;
  */
 public final class OperationException extends Exception {
     private ERROR_TYPE error;
-    private String msg;
+    @NullAllowed private String msg;
     /**
      * Define the failure
      */
@@ -92,7 +94,7 @@ public final class OperationException extends Exception {
      * @param message (is saved for later retrieval by the
      * {@link #getLocalizedMessage()} method)
      */
-    public OperationException(ERROR_TYPE error, String message) {
+    public OperationException(ERROR_TYPE error, @NullAllowed String message) {
         super (message);
         this.error = error;
         msg = message;

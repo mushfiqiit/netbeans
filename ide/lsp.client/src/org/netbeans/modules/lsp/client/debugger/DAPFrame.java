@@ -69,6 +69,7 @@ public final class DAPFrame implements DVFrame {
         thread.setCurrentFrame(this);
     }
 
+    @CheckForNull
     @Override
     public URI getSourceURI() {
         //XXX: frame.getSource().getPath() may not work(!)

@@ -28,6 +28,7 @@ import javax.swing.Action;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.text.DefaultEditorKit;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.lib.editor.util.ListenerList;
 import org.openide.util.Lookup;
 import org.openide.util.LookupEvent;
@@ -62,6 +63,7 @@ public final class SearchableEditorKitImpl extends DefaultEditorKit implements S
         updateActions();
     }
 
+    @CheckForNull
     public Action getAction(String actionName) {
         synchronized (name2Action) {
             return name2Action.get(actionName);

@@ -22,6 +22,7 @@ import java.net.URL;
 import java.util.Collections;
 import java.util.EnumSet;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.modules.web.webkit.debugging.api.Debugger;
 import org.openide.filesystems.FileAttributeEvent;
@@ -61,11 +62,11 @@ public class DOMBreakpoint extends AbstractBreakpoint {
     private boolean onSubtreeModification;
     private boolean onAttributeModification;
     private boolean onNodeRemoval;
-    private Set<Type> types;
+    @NullAllowed private Set<Type> types;
     private URL url;
     private DOMNode node;
     
-    public DOMBreakpoint(URL url, DOMNode node) {
+    public DOMBreakpoint(@NullAllowed URL url, DOMNode node) {
         this.url = url;
         this.node = node;
         if (url != null) {

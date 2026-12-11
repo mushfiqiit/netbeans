@@ -45,6 +45,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.classpath.GlobalPathRegistry;
 import org.netbeans.api.java.classpath.GlobalPathRegistryListener;
@@ -97,9 +98,9 @@ public class DefaultClassPathProvider implements ClassPathProvider, PropertyChan
     private /*WeakHash*/Map<FileObject,WeakReference<FileObject>> sourceRootsCache = new WeakHashMap<>();
     private /*WeakHash*/Map<FileObject,WeakReference<ClassPath>> sourceClasPathsCache = new WeakHashMap<>();
     //@GuardedBy("this")
-    private Reference<ClassPath> compiledClassPath;
+    @NullAllowed private Reference<ClassPath> compiledClassPath;
     //@GuardedBy("this")
-    private Reference<ClassPath> modulePath;
+    @NullAllowed private Reference<ClassPath> modulePath;
     private final AtomicReference<Optional<JavaPlatform>> platformCache;
     private final AtomicBoolean listensOnJPM;
     private final AtomicReference<Pair<Reference<FileObject>,JavaPlatform>> lru;
@@ -111,6 +112,7 @@ public class DefaultClassPathProvider implements ClassPathProvider, PropertyChan
         this.lru = new AtomicReference<>();
     }
     
+    @CheckForNull
     @Override
     public ClassPath findClassPath(FileObject file, String type) {
         if (!file.isValid ()) {
@@ -364,6 +366,7 @@ public class DefaultClassPathProvider implements ClassPathProvider, PropertyChan
      *
      * @return package or null if not found
      */
+    @CheckForNull
     private static final String findClassPackage (FileObject file) {
         try {
             InputStream in = file.getInputStream();
@@ -390,6 +393,7 @@ public class DefaultClassPathProvider implements ClassPathProvider, PropertyChan
      *
      * @return package or null if not found
      */
+    @CheckForNull
     private static String findJavaPackage(FileObject file) {
         String pkg = ""; // NOI18N
         boolean packageKnown = false;
@@ -667,9 +671,9 @@ public class DefaultClassPathProvider implements ClassPathProvider, PropertyChan
         private final String[] cpIds;
         private final PropertyChangeSupport support;
         private final ThreadLocal<Boolean> active = new ThreadLocal<> ();
-        private List<? extends PathResourceImplementation> cachedCompiledClassPath;
+        @NullAllowed private List<? extends PathResourceImplementation> cachedCompiledClassPath;
         private long eventId;
-        private volatile RequestProcessor.Task task;
+        @NullAllowed private volatile RequestProcessor.Task task;
         private boolean listening;
 
         GPRClassPath (@NonNull final String... cpIds) {

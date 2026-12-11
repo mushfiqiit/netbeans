@@ -21,6 +21,7 @@ package org.netbeans.modules.php.latte.parser;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.Severity;
 import org.netbeans.modules.csl.spi.ParserResult;
 import org.netbeans.modules.parsing.api.Snapshot;
@@ -105,6 +106,7 @@ public class LatteParserResult extends ParserResult {
             return Severity.ERROR;
         }
 
+        @CheckForNull
         @Override
         public Object[] getParameters() {
             return null;

@@ -25,6 +25,8 @@ import java.util.Comparator;
 import java.util.LinkedList;
 import java.util.List;
 import javax.swing.table.JTableHeader;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.InstallSupport;
 import org.netbeans.api.autoupdate.OperationContainer;
 import org.netbeans.api.autoupdate.UpdateUnit;
@@ -38,7 +40,7 @@ public class LocallyDownloadedTableModel extends UnitCategoryTableModel {
     private OperationContainer<InstallSupport> availableNbmsContainer = Containers.forAvailableNbms();
     private OperationContainer<InstallSupport> updateNbmsContainer = Containers.forUpdateNbms();
     private LocalDownloadSupport localDownloadSupport = null;
-    List<UpdateUnit> cachedUnits;
+    @NullAllowed List<UpdateUnit> cachedUnits;
         
     /** Creates a new instance of InstalledTableModel */
     public LocallyDownloadedTableModel (LocalDownloadSupport localDownloadSupport) {        
@@ -46,7 +48,7 @@ public class LocallyDownloadedTableModel extends UnitCategoryTableModel {
     }
     
     @Override
-    public final void setUnits(final List<UpdateUnit> unused) {
+    public final void setUnits(@NullAllowed final List<UpdateUnit> unused) {
         getLocalDownloadSupport ().removeInstalledUnit ();
         Collection<UpdateUnit> units = getLocalDownloadSupport().getUpdateUnits();
         //do not compute if not necessary
@@ -101,6 +103,7 @@ public class LocallyDownloadedTableModel extends UnitCategoryTableModel {
     }
 
     
+    @CheckForNull
     @Override
     public Object getValueAt(int row, int col) {
         Object res = null;
@@ -142,6 +145,7 @@ public class LocallyDownloadedTableModel extends UnitCategoryTableModel {
         return 2;
     }
 
+    @CheckForNull
     @Override
     public Class getColumnClass(int c) {
         Class res = null;

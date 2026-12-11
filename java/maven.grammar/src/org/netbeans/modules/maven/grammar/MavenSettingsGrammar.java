@@ -24,6 +24,8 @@ import java.util.Collections;
 import java.util.Enumeration;
 import java.util.List;
 import org.jdom2.Element;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.grammar.catalog.MavenCatalog;
 import org.netbeans.modules.maven.grammar.spi.AbstractSchemaBasedGrammar;
 import org.netbeans.modules.maven.indexer.api.RepositoryInfo;
@@ -69,7 +71,7 @@ public class MavenSettingsGrammar extends AbstractSchemaBasedGrammar {
     }
 
     @Override
-    protected List<GrammarResult> getDynamicCompletion(String path, HintContext hintCtx, Element lowestParent) {
+    protected List<GrammarResult> getDynamicCompletion(String path, HintContext hintCtx, @NullAllowed Element lowestParent) {
         if ("/settings/proxies".equals(path)) { //NOI18N
             // doesn't work!!!'
 //            if ("proxy".startsWith(hintCtx.getCurrentPrefix())) {
@@ -83,8 +85,9 @@ public class MavenSettingsGrammar extends AbstractSchemaBasedGrammar {
         return Collections.<GrammarResult>emptyList();
     }
 
+    @CheckForNull
     @Override
-    protected Enumeration<GrammarResult> getDynamicValueCompletion(String path, HintContext virtualTextCtx, Element el) {
+    protected Enumeration<GrammarResult> getDynamicValueCompletion(String path, HintContext virtualTextCtx, @NullAllowed Element el) {
         if (path.endsWith("releases/updatePolicy") || //NOI18N
                 path.endsWith("snapshots/updatePolicy")) { //NOI18N
             return super.createTextValueList(UPDATE_POLICIES, virtualTextCtx);

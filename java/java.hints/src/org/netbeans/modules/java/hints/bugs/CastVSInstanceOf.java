@@ -22,6 +22,7 @@ package org.netbeans.modules.java.hints.bugs;
 import com.sun.source.util.TreePath;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.Types;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.java.hints.errors.Utilities;
 import org.netbeans.spi.java.hints.Hint;
 import org.netbeans.spi.java.hints.TriggerPattern;
@@ -39,6 +40,7 @@ import org.openide.util.NbBundle;
 @Hint(displayName = "#DN_org.netbeans.modules.java.hints.bugs.CastVSInstanceOf", description = "#DESC_org.netbeans.modules.java.hints.bugs.CastVSInstanceOf", category="bugs", suppressWarnings="CastConflictsWithInstanceof", options=Options.QUERY)
 public class CastVSInstanceOf {
 
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(value="if ($var instanceof $instanceofClass) {" +
                               "$type $name = ($castClass) $var;" +

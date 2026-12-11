@@ -19,6 +19,8 @@
 package org.netbeans.modules.javafx2.project.ui;
 
 import java.io.File;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javafx2.project.JFXProjectProperties;
 import org.openide.DialogDisplayer;
 import org.openide.WizardDescriptor;
@@ -36,9 +38,9 @@ public class JFXPreloaderChooserWizard extends WizardDescriptor {
     JFXPreloaderChooserWizardIterator wizardIterator;
     
     private JFXProjectProperties.PreloaderSourceType sourceType = JFXProjectProperties.PreloaderSourceType.PROJECT;
-    private File selectedSource;
+    @NullAllowed private File selectedSource;
 
-    private java.awt.Dialog dialog;
+    @NullAllowed private java.awt.Dialog dialog;
 
     // ---------
 
@@ -96,6 +98,7 @@ public class JFXPreloaderChooserWizard extends WizardDescriptor {
         this.selectedSource = selectedSource;
     }
 
+    @CheckForNull
     public File getSelectedSource() {
         return selectedSource;
     }

@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.actions.EditAction;
 import org.openide.actions.FindAction;
 import org.openide.loaders.DataObject;
@@ -55,7 +56,7 @@ class ActionFilterNode extends FilterNode {
     private static final int MODE_FILE_CONTENT = 4;
     
     private final int mode;
-    private Action[] actionCache;
+    @NullAllowed private Action[] actionCache;
     
     /**
      * Creates new ActionFilterNode for class path root.
@@ -89,7 +90,7 @@ class ActionFilterNode extends FilterNode {
         this.mode = mode;
     }
     
-    private ActionFilterNode(Node original, int mode, FileObject root, Lookup lkp) {
+    private ActionFilterNode(Node original, int mode, @NullAllowed FileObject root, Lookup lkp) {
         super(original, original.isLeaf() ? Children.LEAF : new ActionFilterChildren(original, mode,root),lkp);
         this.mode = mode;
     }
@@ -163,7 +164,7 @@ class ActionFilterNode extends FilterNode {
         private final int mode;
         private final FileObject cpRoot;
         
-        ActionFilterChildren(Node original, int mode, FileObject cpRooot) {
+        ActionFilterChildren(Node original, int mode, @NullAllowed FileObject cpRooot) {
             super(original);
             this.mode = mode;
             this.cpRoot = cpRooot;

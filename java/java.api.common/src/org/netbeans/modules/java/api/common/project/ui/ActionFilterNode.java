@@ -146,7 +146,7 @@ final class ActionFilterNode extends FilterNode implements NodeListener {
 
     private final Mode mode;
     private final Children children;
-    private Action[] actionCache;
+    @NullAllowed private Action[] actionCache;
 
     /**
      * Creates new ActionFilterNode for class path root
@@ -486,11 +486,11 @@ final class ActionFilterNode extends FilterNode implements NodeListener {
        private final UpdateHelper helper;
        private final String classPathId;
        private final String entryId;
-       private final String webModuleElementName;
+       @NullAllowed private final String webModuleElementName;
        private final ClassPathSupport cs;
        private final ReferenceHelper rh;
-       private final Consumer<Pair<String,String>> preRemoveAction;
-       private final Consumer<Pair<String,String>> postRemoveAction;
+       @NullAllowed private final Consumer<Pair<String,String>> preRemoveAction;
+       @NullAllowed private final Consumer<Pair<String,String>> postRemoveAction;
        private final ThreadLocal<String> lastRef = new ThreadLocal<>();
        private final boolean removeFromProject;
        
@@ -525,6 +525,7 @@ final class ActionFilterNode extends FilterNode implements NodeListener {
             return props.getProperty (classPathId) != null;
         }
 
+        @CheckForNull
         @Override
        public Project remove() {
            if (!removeFromProject) {
@@ -694,10 +695,12 @@ final class ActionFilterNode extends FilterNode implements NodeListener {
             }
         }
 
+        @CheckForNull
         private String getSource() {
             return eval.getProperty(getSourceProperty());
         }
 
+        @CheckForNull
         private String getJavadoc() {
             return eval.getProperty(getJavadocProperty());
         }
@@ -739,16 +742,17 @@ final class ActionFilterNode extends FilterNode implements NodeListener {
         private static final String SUBST = ".class"; // NOI18N
 
         //@GuardBy("PathFinder.class")
-        private static URI currentKey;
+        @NullAllowed private static URI currentKey;
         //@GuardBy("PathFinder.class")
         private static Set<URI> currentValues;
         
-        private final org.netbeans.spi.project.ui.PathFinder delegate;
+        @NullAllowed private final org.netbeans.spi.project.ui.PathFinder delegate;
 
         public PathFinder(@NullAllowed final org.netbeans.spi.project.ui.PathFinder delegate) {
             this.delegate = delegate;
         }
 
+        @CheckForNull
         @Override
         public Node findPath(Node root, Object target) {
             Node result = null;

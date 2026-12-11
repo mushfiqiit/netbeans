@@ -34,6 +34,7 @@ import java.util.logging.Logger;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import org.netbeans.api.actions.Savable;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.AtomicLockDocument;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.openide.cookies.EditorCookie;
@@ -48,7 +49,7 @@ import org.openide.util.EditableProperties;
 public class PropertiesEditor {
     private static final Logger LOG = Logger.getLogger(PropertiesEditor.class.getName());
     
-    private FileObject file;
+    @NullAllowed private FileObject file;
     private final Path filePath;
     private Document openedDocument;
     private EditableProperties properties;

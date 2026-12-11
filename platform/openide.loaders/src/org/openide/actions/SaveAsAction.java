@@ -30,6 +30,8 @@ import javax.swing.AbstractAction;
 import javax.swing.Action;
 import javax.swing.JFileChooser;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.DialogDisplayer;
 import org.openide.NotifyDescriptor;
 import org.openide.filesystems.FileObject;
@@ -62,8 +64,8 @@ final class SaveAsAction extends AbstractAction implements ContextAwareAction {
     private Lookup.Result<SaveAsCapable> lkpInfo;
     private boolean isGlobal = false;
     private boolean isDirty = true;
-    private PropertyChangeListener registryListener;
-    private LookupListener lookupListener;
+    @NullAllowed private PropertyChangeListener registryListener;
+    @NullAllowed private LookupListener lookupListener;
 
     private SaveAsAction() {
         this( Utilities.actionsGlobalContext(), true );
@@ -137,6 +139,7 @@ final class SaveAsAction extends AbstractAction implements ContextAwareAction {
      * Show file 'save as' dialog window to ask user for a new file name.
      * @return File selected by the user or null if no file was selected.
      */
+    @CheckForNull
     private File getNewFileName() {
         File newFile = null;
         File currentFile = null;
@@ -196,6 +199,7 @@ final class SaveAsAction extends AbstractAction implements ContextAwareAction {
         return newFile;
     }
     
+    @CheckForNull
     private FileObject getCurrentFileObject() {
         TopComponent tc = TopComponent.getRegistry().getActivated();
         if( null != tc ) {
@@ -212,7 +216,7 @@ final class SaveAsAction extends AbstractAction implements ContextAwareAction {
      * user dir then user's os-dependent home dir or last used folder will be used
      * instead of file's parent folder.
      */
-    private File getInitialFolderFrom(File newFile) {
+    private File getInitialFolderFrom(@NullAllowed File newFile) {
         File res = new File(System.getProperty("user.home")); //NOI18N
         if( null != newFile ) {
             File parent = newFile.getParentFile();
@@ -233,7 +237,7 @@ final class SaveAsAction extends AbstractAction implements ContextAwareAction {
      * @param file
      * @return True if given file is netbeans user dir.
      */
-    private boolean isFromUserDir( File file ) {
+    private boolean isFromUserDir( @NullAllowed File file ) {
         if( null == file )
             return false;
         File nbUserDir = new File(System.getProperty("netbeans.user")); //NOI18N

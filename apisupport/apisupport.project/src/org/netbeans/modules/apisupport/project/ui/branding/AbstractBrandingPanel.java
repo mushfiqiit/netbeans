@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.apisupport.project.ui.branding;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.spi.BrandingModel;
 import javax.swing.JPanel;
 
@@ -33,7 +35,7 @@ abstract class AbstractBrandingPanel extends JPanel {
     private BrandingEditorPanel editor;
     private final String displayName;
     private boolean brandingValid = true;
-    private String errMessage = null;
+    @NullAllowed private String errMessage = null;
 
     /**
      * C'tor
@@ -55,11 +57,12 @@ abstract class AbstractBrandingPanel extends JPanel {
 
     public abstract void store();
 
-    protected final void setErrorMessage( String errMessage ) {
+    protected final void setErrorMessage( @NullAllowed String errMessage ) {
         this.errMessage = errMessage;
         notifyEditor();
     }
 
+    @CheckForNull
     final String getErrorMessage() {
         return errMessage;
     }

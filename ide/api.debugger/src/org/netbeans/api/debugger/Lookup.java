@@ -48,6 +48,8 @@ import java.util.concurrent.TimeoutException;
 
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.debugger.ContextAwareService;
 import org.netbeans.spi.debugger.ContextAwareSupport;
 import org.netbeans.spi.debugger.ContextProvider;
@@ -80,7 +82,7 @@ abstract class Lookup implements ContextProvider {
     private static final Logger logger = Logger.getLogger(Lookup.class.getName());
     
     @Override
-    public <T> T lookupFirst(String folder, Class<T> service) {
+    public <T> T lookupFirst(@NullAllowed String folder, Class<T> service) {
         List<? extends T> l = lookup(folder, service);
         synchronized (l) {
             if (l.isEmpty ()) {
@@ -91,7 +93,7 @@ abstract class Lookup implements ContextProvider {
     }
     
     @Override
-    public abstract <T> List<? extends T> lookup(String folder, Class<T> service);
+    public abstract <T> List<? extends T> lookup(@NullAllowed String folder, Class<T> service);
     
     
     private static boolean verbose = 
@@ -106,7 +108,7 @@ abstract class Lookup implements ContextProvider {
         }
         
         @Override
-        public <T> List<? extends T> lookup(String folder, Class<T> service) {
+        public <T> List<? extends T> lookup(@NullAllowed String folder, Class<T> service) {
             List<T> l = new ArrayList<>();
             for (Object s : services) {
                 if (service.isInstance(s)) {
@@ -131,7 +133,7 @@ abstract class Lookup implements ContextProvider {
         }
         
         @Override
-        public <T> List<? extends T> lookup(String folder, Class<T> service) {
+        public <T> List<? extends T> lookup(@NullAllowed String folder, Class<T> service) {
             return new CompoundLookupList<T>(folder, service);
         }
         
@@ -160,13 +162,13 @@ abstract class Lookup implements ContextProvider {
                                                        Customizer,
                                                        PropertyChangeListener {
             
-            private String folder;
+            @NullAllowed private String folder;
             private Class<T> service;
             private List<PropertyChangeListener> propertyChangeListeners;
             private Customizer sublist1, sublist2;
             private List<PositionedElement> positionedElements;
             
-            public CompoundLookupList(String folder, Class<T> service) {
+            public CompoundLookupList(@NullAllowed String folder, Class<T> service) {
                 super(null);
                 this.folder = folder;
                 this.service = service;
@@ -314,7 +316,7 @@ abstract class Lookup implements ContextProvider {
         }
         
         private static class PositionedElement<T> implements Comparable {
-            T element;
+            @NullAllowed T element;
             int position;
 
             @Override
@@ -333,7 +335,7 @@ abstract class Lookup implements ContextProvider {
         private static final String HIDDEN = "-hidden"; // NOI18N
         private static final RequestProcessor RP = new RequestProcessor("Debugger Services Refresh", 1, false, false);
         
-        private String rootFolder;
+        @NullAllowed private String rootFolder;
         private final Map<String,List<String>> registrationCache = new HashMap<String,List<String>>();
         private final HashMap<String, Object> instanceCache = new HashMap<String, Object>();
         private final HashMap<String, FutureInstance> instanceFutureCache = new HashMap<String, FutureInstance>();
@@ -347,13 +349,13 @@ abstract class Lookup implements ContextProvider {
         private final Map<ModuleInfo, ModuleChangeListener> disabledModuleChangeListeners
                 = new HashMap<ModuleInfo, ModuleChangeListener>();
         private final Set<MetaInfLookupList> lookupLists = Collections.newSetFromMap(new WeakHashMap<>());
-        private RequestProcessor.Task refreshListEnabled;
-        private RequestProcessor.Task refreshListDisabled;
+        @NullAllowed private RequestProcessor.Task refreshListEnabled;
+        @NullAllowed private RequestProcessor.Task refreshListDisabled;
         private final RequestProcessor.Task listenOnDisabledModulesTask;
         private final Map<String, org.openide.util.Lookup> pathLookups = new HashMap<String, org.openide.util.Lookup>();
 
         
-        MetaInf (String rootFolder) {
+        MetaInf (@NullAllowed String rootFolder) {
             if (rootFolder != null && rootFolder.length() == 0) {
                 rootFolder = null;
             }
@@ -379,7 +381,7 @@ abstract class Lookup implements ContextProvider {
         }
         
         @Override
-        public <T> List<? extends T> lookup(String folder, Class<T> service) {
+        public <T> List<? extends T> lookup(@NullAllowed String folder, Class<T> service) {
             MetaInfLookupList<T> mll = new MetaInfLookupList<T>(folder, service);
             synchronized (lookupLists) {
                 lookupLists.add(mll);
@@ -387,7 +389,7 @@ abstract class Lookup implements ContextProvider {
             return mll;
         }
         
-        private List<String> list(String folder, Class<?> service) {
+        private List<String> list(@NullAllowed String folder, Class<?> service) {
             String name = service.getName ();
             String pathResourceName = "debugger/" +
                 ((rootFolder == null) ? "" : rootFolder + "/") +
@@ -405,7 +407,7 @@ abstract class Lookup implements ContextProvider {
             }
         }
     
-        private org.openide.util.Lookup lookupForPath(String folder) {
+        private org.openide.util.Lookup lookupForPath(@NullAllowed String folder) {
             String pathResourceName = "Debugger/" +
                 ((rootFolder == null) ? "" : rootFolder + "/") +
                 ((folder == null) ? "" : folder + "/");
@@ -420,10 +422,11 @@ abstract class Lookup implements ContextProvider {
             return l;
         }
 
-        private <T> Result<T> listLookup(String folder, Class<T> service) {
+        private <T> Result<T> listLookup(@NullAllowed String folder, Class<T> service) {
             return lookupForPath(folder).lookupResult(service);
         }
 
+        @CheckForNull
         private static Set<String> getHiddenClassNames(List l) {
             Set<String> s = null;
             int i, k = l.size ();
@@ -543,7 +546,7 @@ abstract class Lookup implements ContextProvider {
             }
         }
 
-        private void clearCaches(ClassLoader cl) {
+        private void clearCaches(@NullAllowed ClassLoader cl) {
             MetaInf.this.clearCaches();
             if (cl != null) {
                 // Release the appropriate instances from the instance cache
@@ -604,9 +607,9 @@ abstract class Lookup implements ContextProvider {
         
         private final class ModuleChangeListener implements PropertyChangeListener, org.openide.util.LookupListener {
 
-            private ClassLoader cl;
+            @NullAllowed private ClassLoader cl;
 
-            public ModuleChangeListener(ClassLoader cl) {
+            public ModuleChangeListener(@NullAllowed ClassLoader cl) {
                 this.cl = cl;
             }
 
@@ -678,14 +681,14 @@ abstract class Lookup implements ContextProvider {
          */
         private final class MetaInfLookupList<T> extends LookupList<T> implements PositionedList<T>, Customizer {
             
-            private String folder;
+            @NullAllowed private String folder;
             private final Class<T> service;
             private List<PropertyChangeListener> propertyChangeListeners;
             public int notifyLoadOrder = 0;
             public int notifyUnloadOrder = 0;
             public List<Integer> elementPositions = new ArrayList<Integer>();
             
-            public MetaInfLookupList(String folder, Class<T> service) {
+            public MetaInfLookupList(@NullAllowed String folder, Class<T> service) {
                 this(list(folder, service), listLookup(folder, service), service);
                 this.folder = folder;
             }
@@ -694,7 +697,7 @@ abstract class Lookup implements ContextProvider {
                 this(l, lr, getHiddenClassNames(l), service);
             }
             
-            private MetaInfLookupList(List<String> l, Result<T> lr, Set<String> s, Class<T> service) {
+            private MetaInfLookupList(List<String> l, Result<T> lr, @NullAllowed Set<String> s, Class<T> service) {
                 super(s);
                 assert service != null;
                 this.service = service;
@@ -703,7 +706,7 @@ abstract class Lookup implements ContextProvider {
                 listenOnDisabledModulesTask.schedule(100);
             }
             
-            private void fillInstances(List<String> l, Result<T> lr, Set<String> s) {
+            private void fillInstances(List<String> l, Result<T> lr, @NullAllowed Set<String> s) {
                 for (String className : l) {
                     if (className.endsWith(HIDDEN)) {
                         continue;
@@ -872,6 +875,7 @@ abstract class Lookup implements ContextProvider {
                 elementPositions.clear();
             }
 
+            @CheckForNull
             @Override
             public T remove(int index) {
                 T o = super.remove(index);
@@ -998,9 +1002,9 @@ abstract class Lookup implements ContextProvider {
 
             private class LazyInstance<T> extends LookupLazyEntry<T> {
 
-                private String className;
+                @NullAllowed private String className;
                 private Class<T> service;
-                Item<T> lookupItem;
+                @NullAllowed Item<T> lookupItem;
 
                 public LazyInstance(Class<T> service, String className) {
                     this.service = service;
@@ -1014,6 +1018,7 @@ abstract class Lookup implements ContextProvider {
 
                 private final Object instanceCreationLock = new Object();
                 
+                @CheckForNull
                 @Override
                 protected T getEntry() {
                     Object instance = null;
@@ -1186,19 +1191,19 @@ abstract class Lookup implements ContextProvider {
      */
     private static class LookupList<T> extends LazyArrayList<T> {
 
-        protected Set<String> hiddenClassNames;
+        @NullAllowed protected Set<String> hiddenClassNames;
         private LinkedHashMap<Object, String> instanceClassNames = new LinkedHashMap<Object, String>();
 
-        public LookupList(Set<String> hiddenClassNames) {
+        public LookupList(@NullAllowed Set<String> hiddenClassNames) {
             this.hiddenClassNames = hiddenClassNames;
         }
         
-        void add(T instance, String className) {
+        void add(T instance, @NullAllowed String className) {
             super.add(instance);
             instanceClassNames.put(instance, className);
         }
         
-        void add(LazyArrayList.LazyEntry instance, String className) {
+        void add(LazyArrayList.LazyEntry instance, @NullAllowed String className) {
             super.add(instance);
             instanceClassNames.put(instance, className);
         }
@@ -1266,6 +1271,7 @@ abstract class Lookup implements ContextProvider {
         }
 
         protected abstract class LookupLazyEntry<T> extends LazyEntry<T> {
+            @CheckForNull
             @Override
             protected final T get() {
                 T e = getEntry();
@@ -1278,6 +1284,7 @@ abstract class Lookup implements ContextProvider {
                 return e;
             }
 
+            @CheckForNull
             protected abstract T getEntry();
         }
         

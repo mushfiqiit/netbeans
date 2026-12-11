@@ -22,6 +22,7 @@ package org.netbeans.modules.php.editor.parser;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.Error;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.csl.api.Severity;
@@ -41,7 +42,7 @@ public class PHPParseResult extends ParserResult {
 
     private final Program root;
     private List<Error> errors;
-    private Model model;
+    @NullAllowed private Model model;
 
     public PHPParseResult(Snapshot snapshot, Program rootNode) {
         super(snapshot);

@@ -25,6 +25,7 @@ import java.util.List;
 import java.util.Set;
 
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.JavaSource.Phase;
 import org.netbeans.api.java.source.JavaSource.Priority;
 import org.netbeans.api.java.source.JavaSourceTaskFactory;
@@ -56,7 +57,7 @@ public abstract class LookupBasedJavaSourceTaskFactory extends JavaSourceTaskFac
     private List<FileObject> currentFiles;
     private LookupListener listener;
     
-    private String[] supportedMimeTypes;
+    @NullAllowed private String[] supportedMimeTypes;
 
     /**Construct the LookupBasedJavaSourceTaskFactory with given {@link Phase} and {@link Priority}.
      *

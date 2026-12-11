@@ -28,6 +28,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.lexer.TokenSequence;
@@ -415,7 +417,7 @@ public class TokenFormatter {
      * @return number of new lines in the inputunitTestPane != null ?
      * unitTestPane.getCaretPosition()
      */
-    private int countOfNewLines(CharSequence chs) {
+    private int countOfNewLines(@NullAllowed CharSequence chs) {
         int count = 0;
         if (chs != null) {
             for (int i = 0; i < chs.length(); i++) {
@@ -2555,7 +2557,7 @@ public class TokenFormatter {
             private Whitespace countWhiteSpaceBeforeLeftBrace(
                     CodeStyle.BracePlacement placement,
                     boolean spaceBefore,
-                    CharSequence text,
+                    @NullAllowed CharSequence text,
                     int indent,
                     int lastBracedBlockIndent) {
                 return countWhiteSpaceBeforeLeftBrace(placement, spaceBefore, text, indent, lastBracedBlockIndent, false);
@@ -2564,7 +2566,7 @@ public class TokenFormatter {
             private Whitespace countWhiteSpaceBeforeLeftBrace(
                     CodeStyle.BracePlacement placement,
                     boolean spaceBefore,
-                    CharSequence text,
+                    @NullAllowed CharSequence text,
                     int indent,
                     int lastBracedBlockIndent,
                     boolean isAfterLineComment) {
@@ -2648,7 +2650,7 @@ public class TokenFormatter {
                     int indent,
                     List<FormatToken> formatTokens,
                     int currentIndex,
-                    CharSequence oldText,
+                    @NullAllowed CharSequence oldText,
                     int lastBracedBlockIndent) {
                 int lines;
                 int spaces;
@@ -2673,7 +2675,7 @@ public class TokenFormatter {
                 return result;
             }
 
-            private Whitespace countWhiteSpaceForPreserveExistingBracePlacement(CharSequence oldText, int lastIndentOfBracedBlock) {
+            private Whitespace countWhiteSpaceForPreserveExistingBracePlacement(@NullAllowed CharSequence oldText, int lastIndentOfBracedBlock) {
                 int lines = 0;
                 int spaces = 0;
                 if (oldText != null) {
@@ -2719,6 +2721,7 @@ public class TokenFormatter {
                 return possibleClosingCurly != null && "}".equals(possibleClosingCurly.getOldText()); //NOI18N
             }
 
+            @CheckForNull
             private FormatToken fetchLastTextToken(int limit, int index, List<FormatToken> formatTokens) {
                 FormatToken result = null;
                 assert formatTokens.size() >= index;
@@ -2909,7 +2912,7 @@ public class TokenFormatter {
             private String previousOldIndentText = "";
             private String previousNewIndentText = "";
 
-            private int replaceString(BaseDocument document, int offset, int indexInFormatTokens, String oldText, String newText, int delta, boolean templateEdit) {
+            private int replaceString(BaseDocument document, int offset, int indexInFormatTokens, @NullAllowed String oldText, @NullAllowed String newText, int delta, boolean templateEdit) {
                 if (oldText == null) {
                     oldText = "";
                 }

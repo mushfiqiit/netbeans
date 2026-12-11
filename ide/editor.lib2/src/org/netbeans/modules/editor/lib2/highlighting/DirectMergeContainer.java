@@ -27,6 +27,8 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.AttributeSet;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.settings.AttributesUtilities;
 import org.netbeans.lib.editor.util.ArrayUtilities;
 import org.netbeans.spi.editor.highlighting.HighlightsChangeEvent;
@@ -69,7 +71,7 @@ public final class DirectMergeContainer implements HighlightsContainer, Highligh
     
     private final List<Reference<HlSequence>> activeHlSeqs = new ArrayList<Reference<HlSequence>>();
     
-    private HighlightsChangeEvent layerEvent;
+    @NullAllowed private HighlightsChangeEvent layerEvent;
 
     /**
      * Construct new direct merge container.
@@ -143,6 +145,7 @@ public final class DirectMergeContainer implements HighlightsContainer, Highligh
      * 
      * @return event sent by a layer.
      */
+    @CheckForNull
     public HighlightsChangeEvent layerEvent() {
         return layerEvent;
     }
@@ -189,7 +192,7 @@ public final class DirectMergeContainer implements HighlightsContainer, Highligh
         
         private int mergedHighlightEndSplitOffset;
         
-        AttributeSet mergedAttrs;
+        @NullAllowed AttributeSet mergedAttrs;
         
         volatile boolean finished; // Either no more highlights or layers were changed;
         
@@ -279,6 +282,7 @@ public final class DirectMergeContainer implements HighlightsContainer, Highligh
             return mergedHighlightEndSplitOffset;
         }
         
+        @CheckForNull
         @Override
         public AttributeSet getAttributes() {
             return mergedAttrs;
@@ -296,6 +300,7 @@ public final class DirectMergeContainer implements HighlightsContainer, Highligh
          * @return top wrapper containing info about the performed merge or null
          *  if there is zero wrappers.
          */
+        @CheckForNull
         Wrapper nextMerge(int offset, int splitOffset) {
             int i = topWrapperIndex;
             for (; i >= 0 && wrappers[i].isMergedNextChangeBelowOrAt(offset, splitOffset); i--) { }
@@ -313,6 +318,7 @@ public final class DirectMergeContainer implements HighlightsContainer, Highligh
          * @param splitOffset current split offset "within" the char at offset.
          * @return top wrapper (wrapper at topWrapperIndex).
          */
+        @CheckForNull
         Wrapper updateMergeVars(int startIndex, int offset, int splitOffset) {
             Wrapper wrapper = null;
             int nextChangeOffset;
@@ -419,7 +425,7 @@ public final class DirectMergeContainer implements HighlightsContainer, Highligh
         /**
          * Highlights sequence supporting coloring of characters inside tabs or newlines.
          */
-        final SplitOffsetHighlightsSequence splitOffsetLayerSequence;
+        @NullAllowed final SplitOffsetHighlightsSequence splitOffsetLayerSequence;
         
         /**
          * End offset of the region on which upper hlSequence operates so the highlights
@@ -450,7 +456,7 @@ public final class DirectMergeContainer implements HighlightsContainer, Highligh
         /**
          * Attributes of the last fetched highlight.
          */
-        AttributeSet hlAttrs;
+        @NullAllowed AttributeSet hlAttrs;
         
         /**
          * Offset where a change in highlighting for the current layer will occur.
@@ -474,7 +480,7 @@ public final class DirectMergeContainer implements HighlightsContainer, Highligh
          * Attributes for an offset: when before hlStartOffset it's null.
          * Otherwise it's hlAttrs.
          */
-        AttributeSet currentAttrs;
+        @NullAllowed AttributeSet currentAttrs;
         
         /**
          * Merged next change offset: minimum of nextChangeOffset from all
@@ -491,7 +497,7 @@ public final class DirectMergeContainer implements HighlightsContainer, Highligh
          * Merged attributes: merge of currentAttrs from all
          * wrappers below this one in the wrappers array.
          */
-        AttributeSet mAttrs;
+        @NullAllowed AttributeSet mAttrs;
         
         private int emptyHighlightCount;
         

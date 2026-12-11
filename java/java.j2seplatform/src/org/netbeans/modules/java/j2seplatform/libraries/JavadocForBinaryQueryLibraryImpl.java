@@ -31,6 +31,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.queries.JavadocForBinaryQuery;
 import org.netbeans.api.project.libraries.Library;
 import org.netbeans.api.project.libraries.LibraryManager;
@@ -82,6 +83,7 @@ public class JavadocForBinaryQueryLibraryImpl implements JavadocForBinaryQueryIm
         return null;
     }
 
+    @CheckForNull
     private URL getNormalizedURL (URL url) {
         //URL is already nornalized, return it
         final Boolean isNormalized = isNormalizedURL(url);
@@ -119,6 +121,7 @@ public class JavadocForBinaryQueryLibraryImpl implements JavadocForBinaryQueryIm
      * @param URL url
      * @return true if  the URL is normal
      */
+    @CheckForNull
     private static Boolean isNormalizedURL (URL url) {
         if ("jar".equals(url.getProtocol())) { //NOI18N
             url = FileUtil.getArchiveFile(url);
@@ -134,7 +137,7 @@ public class JavadocForBinaryQueryLibraryImpl implements JavadocForBinaryQueryIm
 
         private final Library lib;
         private final ChangeSupport cs = new ChangeSupport(this);
-        private URL[] cachedRoots;
+        @NullAllowed private URL[] cachedRoots;
 
 
         public R (Library lib) {

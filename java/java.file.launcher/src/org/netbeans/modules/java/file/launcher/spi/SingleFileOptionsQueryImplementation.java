@@ -20,11 +20,13 @@ package org.netbeans.modules.java.file.launcher.spi;
 
 import java.net.URI;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.openide.filesystems.FileObject;
 
 public interface SingleFileOptionsQueryImplementation {
 
+    @CheckForNull
     public Result optionsFor(FileObject file);
 
     public interface Result {

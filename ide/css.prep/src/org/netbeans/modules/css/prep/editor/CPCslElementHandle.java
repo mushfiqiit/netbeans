@@ -20,6 +20,8 @@ package org.netbeans.modules.css.prep.editor;
 
 import java.util.Collections;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.ElementHandle;
 import org.netbeans.modules.csl.api.ElementKind;
 import org.netbeans.modules.csl.api.Modifier;
@@ -69,6 +71,7 @@ public class CPCslElementHandle implements ElementHandle {
         return "text/css";
     }
 
+    @CheckForNull
     @Override
     public String getIn() {
         return null;
@@ -99,7 +102,7 @@ public class CPCslElementHandle implements ElementHandle {
     }
 
     @Override
-    public OffsetRange getOffsetRange(ParserResult result) {
+    public OffsetRange getOffsetRange(@NullAllowed ParserResult result) {
         return range;
     }
 }

@@ -26,6 +26,7 @@ import java.util.Collections;
 import java.util.Objects;
 import java.util.WeakHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.web.clientproject.env.CommonProjectHelper;
 import org.netbeans.modules.web.clientproject.env.Values;
 import org.netbeans.spi.project.AuxiliaryConfiguration;
@@ -108,6 +109,7 @@ final class AntProjectHelperImpl extends CommonProjectHelper {
         return delegate.resolveFile(path);
     }
 
+    @CheckForNull
     @Override
     public FileObject resolveFileObject(String path) {
         return delegate.resolveFileObject(path);

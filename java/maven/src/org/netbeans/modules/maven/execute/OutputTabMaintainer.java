@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.util.Map;
 import java.util.WeakHashMap;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.options.MavenSettings;
 import org.openide.windows.IOProvider;
 import org.openide.windows.InputOutput;
@@ -53,7 +54,7 @@ public abstract class OutputTabMaintainer<TabContext> {
      */
     private static final Map<InputOutput,AllContext<?>> freeTabs = new WeakHashMap<InputOutput,AllContext<?>>();
     
-    protected InputOutput io;
+    @NullAllowed protected InputOutput io;
     private final String name;
     
     protected OutputTabMaintainer(String name) {

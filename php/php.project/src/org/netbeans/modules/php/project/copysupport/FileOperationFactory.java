@@ -23,6 +23,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.project.PhpProject;
 import org.netbeans.modules.php.project.PhpVisibilityQuery;
 import org.netbeans.modules.php.project.ProjectPropertiesSupport;
@@ -51,6 +52,7 @@ abstract class FileOperationFactory {
         phpVisibilityQuery = PhpVisibilityQuery.forProject(project);
     }
 
+    @CheckForNull
     final Callable<Boolean> createInitHandler(FileObject source) {
         if (isInvalid()) {
             getLogger().log(Level.FINE, "No INIT handler, File Operation Factory invalid for project {0}", project.getName());
@@ -59,6 +61,7 @@ abstract class FileOperationFactory {
         return createInitHandlerInternal(source);
     }
 
+    @CheckForNull
     final Callable<Boolean> createReinitHandler(FileObject source) {
         if (isInvalid()) {
             getLogger().log(Level.FINE, "No REINIT handler, File Operation Factory invalid for project {0}", project.getName());
@@ -67,6 +70,7 @@ abstract class FileOperationFactory {
         return createReinitHandlerInternal(source);
     }
 
+    @CheckForNull
     final Callable<Boolean> createCopyHandler(FileObject source, FileEvent fileEvent) {
         if (isInvalid()) {
             getLogger().log(Level.FINE, "No CREATE handler, File Operation Factory invalid for project {0}", project.getName());
@@ -79,6 +83,7 @@ abstract class FileOperationFactory {
         return createCopyHandlerInternal(source, fileEvent);
     }
 
+    @CheckForNull
     final Callable<Boolean> createRenameHandler(FileObject source, String oldName, FileRenameEvent fileRenameEvent) {
         if (isInvalid()) {
             getLogger().log(Level.FINE, "No RENAME handler, File Operation Factory invalid for project {0}", project.getName());
@@ -91,6 +96,7 @@ abstract class FileOperationFactory {
         return createRenameHandlerInternal(source, oldName, fileRenameEvent);
     }
 
+    @CheckForNull
     final Callable<Boolean> createDeleteHandler(FileObject source, FileEvent fileEvent) {
         if (isInvalid()) {
             getLogger().log(Level.FINE, "No DELETE handler, File Operation Factory invalid for project {0}", project.getName());
@@ -106,10 +112,15 @@ abstract class FileOperationFactory {
     abstract Logger getLogger();
     protected abstract boolean isEnabled();
     protected abstract boolean isValid(FileEvent fileEvent);
+    @CheckForNull
     protected abstract Callable<Boolean> createInitHandlerInternal(FileObject source);
+    @CheckForNull
     protected abstract Callable<Boolean> createReinitHandlerInternal(FileObject source);
+    @CheckForNull
     protected abstract Callable<Boolean> createCopyHandlerInternal(FileObject source, FileEvent fileEvent);
+    @CheckForNull
     protected abstract Callable<Boolean> createRenameHandlerInternal(FileObject source, String oldName, FileRenameEvent fileRenameEvent);
+    @CheckForNull
     protected abstract Callable<Boolean> createDeleteHandlerInternal(FileObject source, FileEvent fileEvent);
 
     final void reset() {

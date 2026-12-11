@@ -36,6 +36,8 @@ import java.util.SortedSet;
 import java.util.TreeSet;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.codehaus.plexus.util.StringUtils;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.NbMavenProjectImpl;
 import org.netbeans.modules.maven.api.NbMavenProject;
 import org.netbeans.modules.maven.api.ProjectProfileHandler;
@@ -73,12 +75,12 @@ public class M2ConfigProvider implements ProjectConfigurationProvider<M2Configur
     private final M2Configuration DEFAULT;
     
     // next five guarded by this
-    private SortedSet<M2Configuration> provided = null;
+    @NullAllowed private SortedSet<M2Configuration> provided = null;
     private SortedSet<M2Configuration> profiles = null;
     private SortedSet<M2Configuration> shared = null;
     private SortedSet<M2Configuration> nonshared = null;
     private M2Configuration active;
-    private String initialActive;
+    @NullAllowed private String initialActive;
     
     /**
      * Allows a temporary configuration override for a specific execution.
@@ -130,6 +132,7 @@ public class M2ConfigProvider implements ProjectConfigurationProvider<M2Configur
         return old;
     }
     
+    @CheckForNull
     private String getInitialActive() {
         if (initialActiveLoaded.compareAndSet(false, true)) {
             initialActive = readActiveConfigurationName(aux); 
@@ -341,7 +344,7 @@ public class M2ConfigProvider implements ProjectConfigurationProvider<M2Configur
         NbMavenProject.fireMavenProjectReload(project);
     }
 
-    private void doSetActiveConfiguration(M2Configuration newone, M2Configuration old) throws IllegalArgumentException, IOException {
+    private void doSetActiveConfiguration(M2Configuration newone, @NullAllowed M2Configuration old) throws IllegalArgumentException, IOException {
         M2Configuration _active;
         synchronized (this) {
             active = newone;
@@ -372,7 +375,7 @@ public class M2ConfigProvider implements ProjectConfigurationProvider<M2Configur
         }
     }
     
-    private Lookup.Result<MavenActionsProvider> actionProviders;
+    @NullAllowed private Lookup.Result<MavenActionsProvider> actionProviders;
     
     // @GuardedBy(this)
     private SortedSet<M2Configuration> createProvidedList() {

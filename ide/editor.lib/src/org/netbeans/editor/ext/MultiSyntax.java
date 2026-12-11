@@ -21,6 +21,7 @@ package org.netbeans.editor.ext;
 
 import java.util.Arrays;
 import java.util.ArrayList;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.Syntax;
 
 /**
@@ -48,10 +49,10 @@ public class MultiSyntax extends Syntax {
     /** Slave syntaxes that can be used for scanning. They can
     * be added by registerSyntax().
     */
-    private SyntaxInfo slaveSyntaxChain;
+    @NullAllowed private SyntaxInfo slaveSyntaxChain;
 
     /** Last chain member of the slaveSyntaxChain */
-    private SyntaxInfo slaveSyntaxChainEnd;
+    @NullAllowed private SyntaxInfo slaveSyntaxChainEnd;
 
     /** Register a particular slave syntax. */
     protected void registerSyntax(Syntax slaveSyntax) {
@@ -107,7 +108,7 @@ public class MultiSyntax extends Syntax {
     */
     public static class MultiStateInfo extends BaseStateInfo {
 
-        private ChainItem stateInfoChain;
+        @NullAllowed private ChainItem stateInfoChain;
 
         /** Goes through all the syntaxes and inits them. If the multi-state-info has
         * valid state-info for the given syntax the state-info is used.
@@ -217,9 +218,9 @@ public class MultiSyntax extends Syntax {
 
 
             /** Previous chain item in the list */
-            ChainItem prev;
+            @NullAllowed ChainItem prev;
 
-            ChainItem(StateInfo stateInfo, Class syntaxClass, ChainItem prev) {
+            ChainItem(StateInfo stateInfo, Class syntaxClass, @NullAllowed ChainItem prev) {
                 this.stateInfo = stateInfo;
                 this.syntaxClass = syntaxClass;
                 this.prev = prev;
@@ -233,7 +234,7 @@ public class MultiSyntax extends Syntax {
     /** Extended info about one slave syntax */
     static class SyntaxInfo {
 
-        SyntaxInfo(Syntax syntax, SyntaxInfo prevChainEnd) {
+        SyntaxInfo(Syntax syntax, @NullAllowed SyntaxInfo prevChainEnd) {
             this.syntax = syntax;
 
             if (prevChainEnd != null) {
@@ -251,10 +252,10 @@ public class MultiSyntax extends Syntax {
         boolean active;
 
         /** Next member in the chain */
-        SyntaxInfo next;
+        @NullAllowed SyntaxInfo next;
 
         /** Previous member in the chain */
-        SyntaxInfo prev;
+        @NullAllowed SyntaxInfo prev;
 
     }
 

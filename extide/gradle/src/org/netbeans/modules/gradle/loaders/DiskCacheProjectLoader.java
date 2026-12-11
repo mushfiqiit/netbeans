@@ -20,6 +20,7 @@ package org.netbeans.modules.gradle.loaders;
 
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.gradle.GradleProject;
 import static org.netbeans.modules.gradle.api.NbGradleProject.Quality.FALLBACK;
 import org.netbeans.modules.gradle.cache.ProjectInfoDiskCache;
@@ -36,6 +37,7 @@ public class DiskCacheProjectLoader extends AbstractProjectLoader {
         super(ctx);
     }
 
+    @CheckForNull
     @Override
     public GradleProject load() {
         ProjectInfoDiskCache cache = ProjectInfoDiskCache.get(ctx.project.getGradleFiles());

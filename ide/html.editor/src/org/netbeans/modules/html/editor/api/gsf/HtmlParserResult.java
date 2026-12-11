@@ -30,6 +30,8 @@ import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.html.editor.lib.api.HtmlParsingResult;
 import org.netbeans.modules.html.editor.lib.api.ParseException;
 import org.netbeans.modules.html.editor.lib.api.ProblemDescription;
@@ -69,7 +71,7 @@ public class HtmlParserResult extends ParserResult implements HtmlParsingResult 
      */
     public static final String FALLBACK_DTD_PROPERTY_NAME = "fallbackDTD";
     private final SyntaxAnalyzerResult result;
-    private List<Error> errors;
+    @NullAllowed private List<Error> errors;
     private final AtomicBoolean isValid = new AtomicBoolean(true);
 
     private HtmlParserResult(SyntaxAnalyzerResult result) {
@@ -104,6 +106,7 @@ public class HtmlParserResult extends ParserResult implements HtmlParsingResult 
         return result.getHtmlVersion();
     }
 
+    @CheckForNull
     @Override
     public HtmlVersion getDetectedHtmlVersion() {
         return result.getDetectedHtmlVersion();
@@ -348,6 +351,7 @@ public class HtmlParserResult extends ParserResult implements HtmlParsingResult 
 
     }
 
+    @CheckForNull
     public static Node getBoundNode(Error e) {
         if (e instanceof DefaultError) {
             Object[] parameters = e.getParameters();
@@ -371,7 +375,7 @@ public class HtmlParserResult extends ParserResult implements HtmlParsingResult 
      * The addition of Lookup.Provider need not to be visible in APIs.
      */
     private static final class Lkp extends HtmlParserResult implements Lookup.Provider {
-        private Lookup lkp;
+        @NullAllowed private Lookup lkp;
         
         private Lkp(SyntaxAnalyzerResult result) {
             super(result);

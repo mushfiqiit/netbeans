@@ -33,6 +33,8 @@ import javax.swing.JEditorPane;
 import javax.swing.SwingUtilities;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.BaseDocument;
 import org.netbeans.modules.html.api.HtmlDataNode;
 import org.netbeans.modules.html.editor.api.gsf.HtmlParserResult;
@@ -195,6 +197,7 @@ public class HtmlElementProperties {
         }
     }
 
+    @CheckForNull
     private static String[] findTags(String tagName, String attrName) {
         ValueCompletion support = AttrValuesCompletion.getSupport(tagName, attrName);
         if (support instanceof AttrValuesCompletion.ValuesSetSupport) {
@@ -209,7 +212,7 @@ public class HtmlElementProperties {
         private Attribute attr;
         private Document doc;
         private Snapshot snap;
-        private String[] tags;
+        @NullAllowed private String[] tags;
 
         public AttributeProperty(Document doc, Snapshot snap, OpenTag openTag, Attribute attr) {
             super(attr.name().toString(), String.class, attr.name().toString(), Bundle.edit_attribute_tooltip(), true, doc != null);
@@ -293,7 +296,7 @@ public class HtmlElementProperties {
         private Document doc;
         private Snapshot snap;
         private OpenTag ot;
-        private String[] tags;
+        @NullAllowed private String[] tags;
 
         public NewAttributeProperty(Document doc, Snapshot snap, String attrName, OpenTag ot) {
             super(attrName, String.class, attrName, Bundle.new_attribute_tooltip(), true, doc != null);

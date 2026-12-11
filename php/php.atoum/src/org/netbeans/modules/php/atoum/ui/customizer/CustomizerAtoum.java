@@ -36,6 +36,7 @@ import javax.swing.LayoutStyle;
 import javax.swing.SwingConstants;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.executable.InvalidPhpExecutableException;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.api.util.UiUtils;
@@ -140,7 +141,7 @@ public class CustomizerAtoum extends JPanel implements HelpCtx.Provider {
         AtoumPreferences.setAtoumPath(phpModule, scriptTextField.getText());
     }
 
-    private void initFile(boolean enabled, String file, JCheckBox checkBox, JTextField textField) {
+    private void initFile(boolean enabled, @NullAllowed String file, JCheckBox checkBox, JTextField textField) {
         checkBox.setSelected(enabled);
         textField.setText(file);
     }

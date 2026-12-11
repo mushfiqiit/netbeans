@@ -29,6 +29,7 @@ import javax.swing.DefaultListModel;
 import javax.swing.JList;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.NbMavenProjectImpl;
 import org.netbeans.modules.maven.api.customizer.ModelHandle2;
 import org.netbeans.modules.maven.customizer.ActionMappings;
@@ -46,7 +47,7 @@ import org.openide.util.NbBundle;
  */
 @SuppressWarnings("serial")
 public class ConfigurationsPanel extends javax.swing.JPanel implements HelpCtx.Provider {
-    private NbMavenProjectImpl project;
+    @NullAllowed private NbMavenProjectImpl project;
     private ModelHandle2 handle;
     List<ModelHandle2.Configuration> lastNonProfileList = new ArrayList<ModelHandle2.Configuration>();
     /** Creates new form ConfigurationsPanel */

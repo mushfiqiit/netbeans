@@ -19,6 +19,7 @@
 
 package org.netbeans.spi.java.platform;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.WizardDescriptor;
 import org.openide.filesystems.FileObject;
 
@@ -40,6 +41,7 @@ public abstract class PlatformInstall extends GeneralPlatformInstall {
      * the platform. The instantiate method of the returned iterator should
      * return the Set containing the platform.
      */
+    @CheckForNull
     public abstract WizardDescriptor.InstantiatingIterator<WizardDescriptor> createIterator(FileObject baseFolder);
 
     /**

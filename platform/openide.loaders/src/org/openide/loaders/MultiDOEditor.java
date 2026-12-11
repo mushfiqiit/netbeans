@@ -22,6 +22,8 @@ import java.io.Serializable;
 import java.lang.reflect.Method;
 import java.util.concurrent.Callable;
 import java.util.logging.Level;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.openide.loaders.SimpleES;
 import org.openide.nodes.CookieSet;
 import org.openide.nodes.Node.Cookie;
@@ -35,8 +37,8 @@ import org.openide.util.Lookup;
  * @author Jaroslav Tulach <jtulach@netbeans.org>
  */
 final class MultiDOEditor implements Callable<Pane>, CookieSet.Factory {
-    private CloneableEditorSupport support;
-    private static final Method factory;
+    @NullAllowed private CloneableEditorSupport support;
+    @NullAllowed private static final Method factory;
     static {
         ClassLoader l = Lookup.getDefault().lookup(ClassLoader.class);
         if (l == null) {
@@ -79,6 +81,7 @@ final class MultiDOEditor implements Callable<Pane>, CookieSet.Factory {
         }
     }
 
+    @CheckForNull
     @Override
     public Pane call() throws Exception {
         if (factory != null) {

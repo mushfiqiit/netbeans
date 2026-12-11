@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.java.classpath;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.java.classpath.ClassPathImplementation;
 import org.netbeans.spi.java.classpath.PathResourceImplementation;
 
@@ -37,8 +38,8 @@ import org.openide.util.WeakListeners;
 public class ProxyClassPathImplementation implements ClassPathImplementation {
 
     private ClassPathImplementation[] classPaths;
-    private List<PathResourceImplementation> resourcesCache;
-    private ArrayList<PropertyChangeListener> listeners;
+    @NullAllowed private List<PathResourceImplementation> resourcesCache;
+    @NullAllowed private ArrayList<PropertyChangeListener> listeners;
     private PropertyChangeListener classPathsListener;
 
     public ProxyClassPathImplementation (ClassPathImplementation[] classPaths) {

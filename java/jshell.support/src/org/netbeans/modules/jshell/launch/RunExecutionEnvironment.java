@@ -30,6 +30,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import jdk.jshell.execution.StreamingExecutionControl;
 import jdk.jshell.execution.Util;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.nbjshell.NbExecutionControl;
 import org.netbeans.lib.nbjshell.NbExecutionControlBase;
 import org.netbeans.lib.nbjshell.RemoteJShellService;
@@ -45,12 +47,12 @@ public class RunExecutionEnvironment extends NbExecutionControlBase implements R
     private final ShellAgent agent;
     
     private volatile boolean closed;
-    private JShellConnection shellConnection;
+    @NullAllowed private JShellConnection shellConnection;
     private ObjectInput dis;
     private ObjectOutput dos;
-    private String targetSpec;
+    @NullAllowed private String targetSpec;
 
-    public RunExecutionEnvironment(ShellAgent agent, ObjectOutput out, ObjectInput in, String targetSpec, JShellConnection c) {
+    public RunExecutionEnvironment(ShellAgent agent, ObjectOutput out, ObjectInput in, @NullAllowed String targetSpec, JShellConnection c) {
         super(out, in);
         this.dis = in;
         this.dos = out;
@@ -60,6 +62,7 @@ public class RunExecutionEnvironment extends NbExecutionControlBase implements R
         ShellLaunchManager.getInstance().addLaunchListener(this);
     }
     
+    @CheckForNull
     public JShellConnection getOpenedConnection() {
         synchronized (this) {
             return shellConnection;
@@ -178,6 +181,7 @@ public class RunExecutionEnvironment extends NbExecutionControlBase implements R
         ShellLaunchManager.getInstance().removeLaunchListener(this);
     }
 
+    @CheckForNull
     @Override
     public String getTargetSpec() {
         return targetSpec;
@@ -190,6 +194,7 @@ public class RunExecutionEnvironment extends NbExecutionControlBase implements R
         this.suppressClasspath = b;
     }
 
+    @CheckForNull
     @Override
     public ExecutionControlException getBrokenException() {
         return null;

@@ -41,6 +41,7 @@ import javax.lang.model.element.Element;
 import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.ExecutableElement;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.ClassIndex;
 import org.netbeans.api.java.source.ClassIndex.SearchScope;
 import org.netbeans.api.java.source.ClasspathInfo;
@@ -143,6 +144,7 @@ public class SupportedAnnotationTypesCompletion implements Processor {
             return value;
         }
 
+        @CheckForNull
         public String getMessage() {
             return null;
         }

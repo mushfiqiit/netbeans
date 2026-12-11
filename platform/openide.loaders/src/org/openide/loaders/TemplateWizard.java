@@ -33,6 +33,8 @@ import java.util.function.Supplier;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.api.templates.TemplateRegistration;
 import org.openide.*;
@@ -69,41 +71,41 @@ public class TemplateWizard extends WizardDescriptor {
     private static final Logger LOG = Logger.getLogger(TemplateWizard.class.getName());
 
     /** panel */
-    private Panel<WizardDescriptor> templateChooser;
+    @NullAllowed private Panel<WizardDescriptor> templateChooser;
     /** panel */
-    private Panel<WizardDescriptor> targetChooser;
+    @NullAllowed private Panel<WizardDescriptor> targetChooser;
     /** whether to show target chooser */
     private boolean showTargetChooser = true;
     
     /** Iterator for the targetChooser */
-    private Iterator targetIterator;
+    @NullAllowed private Iterator targetIterator;
     /** whole iterator */
     private TemplateWizardIteratorWrapper iterator;
 
     /** values for wizards */
-    private DataObject template;
+    @NullAllowed private DataObject template;
     
     /** root of all templates */
     private DataFolder templatesFolder;
 
     /** class name of object to create */
-    private String targetName = null;
+    @NullAllowed private String targetName = null;
     /** target folder*/
-    private DataFolder targetDataFolder;
+    @NullAllowed private DataFolder targetDataFolder;
     /** This is true if we have already set a value to the title format */
     private boolean titleFormatSet = false;
     /** for deferred directory/DataFolder creation */
-    private Supplier<DataFolder> targetDataFolderCreator;
+    @NullAllowed private Supplier<DataFolder> targetDataFolderCreator;
 
     /** listens on property (steps, index) changes and updates steps pane */
-    private PropertyChangeListener pcl;
+    @NullAllowed private PropertyChangeListener pcl;
     
     /** Component which we are listening on for changes of steps */
-    private Component lastComp;
+    @NullAllowed private Component lastComp;
     
     private BlockingQueue<Union2<Set<DataObject>,IOException>> newObjects = null;
 
-    private ProgressHandle progressHandle;
+    @NullAllowed private ProgressHandle progressHandle;
     
     /** Creates new TemplateWizard */
     public TemplateWizard () {
@@ -272,7 +274,7 @@ public class TemplateWizard extends WizardDescriptor {
     *
     * @param f the folder
     */
-    public void setTargetFolder (DataFolder f) {
+    public void setTargetFolder (@NullAllowed DataFolder f) {
         if (LOG.isLoggable(Level.FINE)) {
             LOG.log(Level.FINE, "set targetFolder=" + f + " for " + this, new Throwable());
         }
@@ -304,7 +306,7 @@ public class TemplateWizard extends WizardDescriptor {
     /** Setter for the name of the template.
     * @param name name for the new object, or <code>null</code>
     */
-    public void setTargetName (String name) {
+    public void setTargetName (@NullAllowed String name) {
         targetName = name;
     }
 
@@ -384,6 +386,7 @@ public class TemplateWizard extends WizardDescriptor {
     *   or null if user canceled the dialog
     * @exception IOException I/O error
     */
+    @CheckForNull
     public Set<DataObject> instantiate() throws IOException {
         showTargetChooser = true;
         return instantiateImpl (null, null);
@@ -396,6 +399,7 @@ public class TemplateWizard extends WizardDescriptor {
     *   or null if user canceled the dialog
     * @exception IOException I/O error
     */
+    @CheckForNull
     public Set<DataObject> instantiate(DataObject template) throws IOException {
         showTargetChooser = true;
         return instantiateImpl (template, null);
@@ -410,8 +414,9 @@ public class TemplateWizard extends WizardDescriptor {
     *   or null if user canceled the dialog
     * @exception IOException I/O error
     */
+    @CheckForNull
     public Set<DataObject> instantiate(
-        DataObject template, DataFolder targetFolder
+        @NullAllowed DataObject template, @NullAllowed DataFolder targetFolder
     ) throws IOException {
         showTargetChooser = false;
         return instantiateImpl (template, targetFolder);
@@ -421,7 +426,7 @@ public class TemplateWizard extends WizardDescriptor {
         return progressHandle;
     }
     
-    Set<DataObject> instantiateNewObjects (ProgressHandle handle) throws IOException {
+    Set<DataObject> instantiateNewObjects (@NullAllowed ProgressHandle handle) throws IOException {
         progressHandle = handle;
         Union2<Set<DataObject>,IOException> val;
             // #17341. The problem is handling ESC -> value is not
@@ -461,8 +466,9 @@ public class TemplateWizard extends WizardDescriptor {
     *   or null if user canceled the dialog
     * @exception IOException I/O error
     */
+    @CheckForNull
     private Set<DataObject> instantiateImpl(
-        DataObject template, DataFolder targetFolder
+        @NullAllowed DataObject template, @NullAllowed DataFolder targetFolder
     ) throws IOException {
 
         showTargetChooser |= targetFolder == null;
@@ -621,6 +627,7 @@ public class TemplateWizard extends WizardDescriptor {
     * @param obj data object to attach description to
     * @return the url with description or null
     */
+    @CheckForNull
     public static URL getDescription (DataObject obj) {
         URL desc = (URL)obj.getPrimaryFile().getAttribute(CUSTOM_DESCRIPTION);
         if (desc != null) return desc;
@@ -776,6 +783,7 @@ public class TemplateWizard extends WizardDescriptor {
      * @return String[] content taken from first panel and delegated iterator or null if
      * delegated iterator doesn't supplied content steps name
      */
+    @CheckForNull
     private String[] getContentData() {
         Component first = templateChooser().getComponent();
         if (iterator.current() == templateChooser()) {

@@ -30,6 +30,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.git.client.GitClient;
 import org.netbeans.libs.git.GitException;
 import org.netbeans.libs.git.GitRemoteConfig;
@@ -111,7 +112,7 @@ public class FetchAction extends SingleRepositoryAction {
         "# {0} - branch name", "MSG_FetchAction.branchDeleted=Branch {0} deleted.",
         "MSG_FetchAction.progress.syncBranches=Synchronizing tracking branches"
     })
-    public Task fetch (final File repository, final String target, final List<String> fetchRefSpecs, final String remoteNameToUpdate) {
+    public Task fetch (final File repository, final String target, final List<String> fetchRefSpecs, @NullAllowed final String remoteNameToUpdate) {
         final List<String> fetchRefSpecsList = new ArrayList<>(fetchRefSpecs);
         GitProgressSupport supp = new GitProgressSupport() {
             @Override

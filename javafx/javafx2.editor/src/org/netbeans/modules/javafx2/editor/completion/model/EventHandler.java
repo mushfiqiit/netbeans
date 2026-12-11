@@ -21,6 +21,7 @@ package org.netbeans.modules.javafx2.editor.completion.model;
 import javax.lang.model.element.ExecutableElement;
 import javax.lang.model.element.TypeElement;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.java.source.TypeMirrorHandle;
 import org.netbeans.modules.javafx2.editor.completion.beans.FxDefinition;
@@ -38,7 +39,7 @@ public final class EventHandler extends FxNode implements HasContent {
     /**
      * Content - script code
      */
-    private Object content;
+    @NullAllowed private Object content;
 
     /**
      * If true, the content is actually a method name
@@ -48,12 +49,12 @@ public final class EventHandler extends FxNode implements HasContent {
     /**
      * Handle to the actual method handler
      */
-    private ElementHandle<ExecutableElement>    handler;
+    @NullAllowed private ElementHandle<ExecutableElement>    handler;
     
     /**
      * Resolved eventInfo
      */
-    private FxEvent   eventInfo;
+    @NullAllowed private FxEvent   eventInfo;
 
     EventHandler(String eventName) {
         this.event = eventName;
@@ -77,6 +78,7 @@ public final class EventHandler extends FxNode implements HasContent {
      * contain whole script contents, the content may be quite large. 
      * @return 
      */
+    @CheckForNull
     public CharSequence getContent() {
         if (methodRef) {
             return null;
@@ -88,6 +90,7 @@ public final class EventHandler extends FxNode implements HasContent {
         return content != null;
     }
     
+    @CheckForNull
     private CharSequence doGetContent() {
         CharSequence s = PropertySetter.getValContent(this.content);
         if (s != content) {
@@ -123,6 +126,7 @@ public final class EventHandler extends FxNode implements HasContent {
         return "on" + Character.toUpperCase(event.charAt(0)) + event.substring(1);
     }
     
+    @CheckForNull
     public CharSequence getHandlerName() {
         if (!methodRef) {
             return null;
@@ -134,7 +138,7 @@ public final class EventHandler extends FxNode implements HasContent {
         this.eventInfo = info;
     }
 
-    void setHandler(ElementHandle<ExecutableElement> handler) {
+    void setHandler(@NullAllowed ElementHandle<ExecutableElement> handler) {
         this.handler = handler;
     }
     
@@ -151,13 +155,14 @@ public final class EventHandler extends FxNode implements HasContent {
         return !methodRef;
     }
     
+    @CheckForNull
     public ElementHandle<ExecutableElement> getHandler() {
         return handler;
     }
 
     @Override
     @SuppressWarnings("rawtypes")
-    void resolve(ElementHandle nameHandle, TypeMirrorHandle typeHandle, ElementHandle<TypeElement> sourceTypeHandle, FxDefinition info) {
+    void resolve(@NullAllowed ElementHandle nameHandle, @NullAllowed TypeMirrorHandle typeHandle, @NullAllowed ElementHandle<TypeElement> sourceTypeHandle, @NullAllowed FxDefinition info) {
         this.eventInfo = (FxEvent)info;
         this.setHandler((ElementHandle<ExecutableElement>)nameHandle);
     }

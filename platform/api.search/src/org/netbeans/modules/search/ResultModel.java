@@ -25,6 +25,8 @@ import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import java.nio.charset.Charset;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.search.Constants.Limit;
 import org.openide.ErrorManager;
 import org.openide.filesystems.FileObject;
@@ -55,7 +57,7 @@ public final class ResultModel {
     /**
      * limit (number of found files or matches) reached during search
      */
-    private Limit limitReached = null;
+    @NullAllowed private Limit limitReached = null;
     /** */
     final BasicSearchCriteria basicCriteria;
     /** */
@@ -63,7 +65,7 @@ public final class ResultModel {
     /** */
     private final boolean isFullText;
     /** */
-    final String replaceString;
+    @NullAllowed final String replaceString;
     /** */
     final boolean searchAndReplace;
     /** list of matching objects (usually {@code DataObject}s) */
@@ -72,7 +74,7 @@ public final class ResultModel {
             nullIsAllowed(false);
 
     /** Contains optional finnish message often reason why finished. */
-    private String finishMessage;
+    @NullAllowed private String finishMessage;
     /** model is valid if all selected matching objects are valid */
     private volatile boolean valid = true;
     /** Property change support */
@@ -84,7 +86,7 @@ public final class ResultModel {
 
     /** Creates new <code>ResultModel</code>. */
     ResultModel(BasicSearchCriteria basicSearchCriteria,
-                       String replaceString, BasicComposition basicComposition) {
+                       @NullAllowed String replaceString, BasicComposition basicComposition) {
 
         this.replaceString = replaceString;
         this.searchAndReplace = (replaceString != null);
@@ -177,7 +179,7 @@ public final class ResultModel {
      * @param  charset  charset used for full-text search of the object,
      *                  or {@code null} if the object was not full-text searched
      */
-    public synchronized boolean objectFound(FileObject object, Charset charset,
+    public synchronized boolean objectFound(FileObject object, @NullAllowed Charset charset,
             List<TextDetail> textDetails) {
         assert limitReached == null;
         MatchingObject mo = new MatchingObject(this, object, charset,
@@ -321,10 +323,10 @@ public final class ResultModel {
      * by the node renderer (class NodeRenderer).
      */
     
-    private MatchingObject infoCacheMatchingObject;
-    private Boolean infoCacheHasDetails;
+    @NullAllowed private MatchingObject infoCacheMatchingObject;
+    @NullAllowed private Boolean infoCacheHasDetails;
     private int infoCacheDetailsCount;
-    private Node[] infoCacheDetailNodes;
+    @NullAllowed private Node[] infoCacheDetailNodes;
     private final Node[] EMPTY_NODES_ARRAY = new Node[0];
     
     /**
@@ -374,6 +376,7 @@ public final class ResultModel {
      *          or {@code null} if either there are no associated detail nodes
      *          or {@code matchingObject} is {@code null}.
      */
+    @CheckForNull
     synchronized Node[] getDetails(MatchingObject matchingObject) {
         if(matchingObject == null) {
             return null;
@@ -404,6 +407,7 @@ public final class ResultModel {
      * @return  non-empty array of detail nodes
      *          or {@code null} if there are no detail nodes
      */
+    @CheckForNull
     private Node[] getDetailsReal(MatchingObject matchingObject) {
         Node[] nodesTotal = null;
         if (basicCriteria != null) {
@@ -429,6 +433,7 @@ public final class ResultModel {
 
     /**
      */
+    @CheckForNull
     public String getLimitDisplayName() {
         return (limitReached != null) ? limitReached.getDisplayName() : null;
     }
@@ -448,6 +453,7 @@ public final class ResultModel {
     
     /**
      */
+    @CheckForNull
     public synchronized String getExceptionMsg() {
         return finishMessage;
     }

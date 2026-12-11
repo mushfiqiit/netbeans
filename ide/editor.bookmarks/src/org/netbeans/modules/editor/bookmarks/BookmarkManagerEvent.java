@@ -23,6 +23,8 @@ import java.util.Collection;
 import java.util.EventObject;
 import java.util.HashMap;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Event describing changes in bookmark manager.
@@ -35,7 +37,7 @@ public final class BookmarkManagerEvent extends EventObject {
     
     private final boolean structureChange;
     
-    private Map<BookmarkInfo,BookmarkChange> bookmarkChanges;
+    @NullAllowed private Map<BookmarkInfo,BookmarkChange> bookmarkChanges;
     
     BookmarkManagerEvent(BookmarkManager boookmarkManager,
             Map<URI,ProjectBookmarksChange> projectBookmarksChanges, boolean structureChange)
@@ -50,7 +52,8 @@ public final class BookmarkManagerEvent extends EventObject {
         return projectBookmarksChanges.values();
     }
     
-    public ProjectBookmarksChange getProjectBookmarksChange(URI projectURI) {
+    @CheckForNull
+    public ProjectBookmarksChange getProjectBookmarksChange(@NullAllowed URI projectURI) {
         return projectBookmarksChanges.get(projectURI);
     }
     

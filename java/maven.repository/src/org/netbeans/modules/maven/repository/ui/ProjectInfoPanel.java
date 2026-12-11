@@ -41,6 +41,7 @@ import org.apache.maven.model.License;
 import org.apache.maven.model.MailingList;
 import org.apache.maven.model.Scm;
 import org.apache.maven.project.MavenProject;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.core.spi.multiview.CloseOperationState;
 import org.netbeans.core.spi.multiview.MultiViewElement;
 import org.netbeans.core.spi.multiview.MultiViewElementCallback;
@@ -61,7 +62,7 @@ import org.openide.windows.TopComponent;
  */
 public class ProjectInfoPanel extends TopComponent implements MultiViewElement, LookupListener {
     private Lookup.Result<MavenProject> result;
-    private JToolBar toolbar;
+    @NullAllowed private JToolBar toolbar;
 
     /** Creates new form ProjectInfoPanel */
     public ProjectInfoPanel(Lookup lookup) {
@@ -573,7 +574,7 @@ public class ProjectInfoPanel extends TopComponent implements MultiViewElement, 
         "LBL_Loading=<Loading>",
         "LBL_Undefined=<Undefined>"
     })
-    private void setLinkedText(JButton btn, String url, boolean loading) {
+    private void setLinkedText(JButton btn, @NullAllowed String url, boolean loading) {
         if (url == null) {
             btn.setAction(null);
             if (loading) {
@@ -589,7 +590,7 @@ public class ProjectInfoPanel extends TopComponent implements MultiViewElement, 
         }
     }
 
-    private void setPlainText(JTextComponent field, String value, boolean loading) {
+    private void setPlainText(JTextComponent field, @NullAllowed String value, boolean loading) {
         if (value == null) {
             if (loading) {
                 field.setText(LBL_Loading());

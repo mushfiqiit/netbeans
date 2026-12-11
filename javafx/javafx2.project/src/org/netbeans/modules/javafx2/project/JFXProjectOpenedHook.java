@@ -30,6 +30,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.prefs.Preferences;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
@@ -62,7 +63,7 @@ public final class JFXProjectOpenedHook extends ProjectOpenedHook {
     private static final Logger LOGGER = Logger.getLogger("javafx"); // NOI18N
     private final Project prj;
     private final J2SEPropertyEvaluator eval;
-    private ConfigChangeListener chl = null;
+    @NullAllowed private ConfigChangeListener chl = null;
     private static final Map<String, List<Notification>> projectNotifications = new HashMap<String, List<Notification>>();
 
     public JFXProjectOpenedHook(final Lookup lkp) {
@@ -213,6 +214,7 @@ public final class JFXProjectOpenedHook extends ProjectOpenedHook {
         return false;
     }
 
+    @CheckForNull
     private FileObject updateJfxImpl() {
         // this operation must be finished before any user
         // action on this project involving Run, Build, Debug, etc.

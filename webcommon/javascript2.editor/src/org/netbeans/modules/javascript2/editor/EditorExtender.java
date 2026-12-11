@@ -20,6 +20,7 @@ package org.netbeans.modules.javascript2.editor;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript2.editor.spi.CompletionProvider;
 import org.netbeans.modules.javascript2.editor.spi.DeclarationFinder;
 import org.openide.util.Lookup;
@@ -41,7 +42,7 @@ public final class EditorExtender {
     private static final Lookup.Result<DeclarationFinder> DECLARATION_FINDERS =
             Lookups.forPath(DECLARATION_FINDERS_PATH).lookupResult(DeclarationFinder.class);
 
-    private static EditorExtender instance;
+    @NullAllowed private static EditorExtender instance;
 
     private EditorExtender() {
         super();

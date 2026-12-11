@@ -19,19 +19,20 @@
 
 package org.netbeans.modules.javascript.cdtdebug.ui.eval;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript.cdtdebug.vars.Variable;
 
 final class VarOrError {
 
     private final Variable var;
-    private final String err;
+    @NullAllowed private final String err;
 
     public VarOrError(Variable var) {
         this.var = var;
         this.err = null;
     }
 
-    public VarOrError(String err) {
+    public VarOrError(@NullAllowed String err) {
         this.var = null;
         this.err = err;
     }

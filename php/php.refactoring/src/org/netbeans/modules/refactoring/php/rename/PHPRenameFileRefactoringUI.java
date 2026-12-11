@@ -20,6 +20,7 @@ package org.netbeans.modules.refactoring.php.rename;
 
 import java.io.IOException;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
 import org.netbeans.modules.refactoring.api.Problem;
 import org.netbeans.modules.refactoring.api.RenameRefactoring;
@@ -77,6 +78,7 @@ public class PHPRenameFileRefactoringUI implements RefactoringUI, RefactoringUIB
         return panel;
     }
 
+    @CheckForNull
     @Override
     public Problem setParameters() {
         String panelName = panel.getNameValue();
@@ -86,6 +88,7 @@ public class PHPRenameFileRefactoringUI implements RefactoringUI, RefactoringUIB
         return refactoring.checkParameters();
     }
 
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         if (refactoring instanceof RenameRefactoring) {
@@ -104,6 +107,7 @@ public class PHPRenameFileRefactoringUI implements RefactoringUI, RefactoringUIB
         return this.refactoring;
     }
 
+    @CheckForNull
     @Override
     public HelpCtx getHelpCtx() {
         return null;

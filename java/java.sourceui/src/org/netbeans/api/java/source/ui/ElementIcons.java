@@ -24,6 +24,7 @@ import javax.lang.model.element.Modifier;
 import javax.lang.model.element.ModuleElement;
 import javax.swing.Icon;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.UiUtils;
 import org.openide.util.ImageUtilities;
 import org.openide.util.Parameters;
@@ -47,7 +48,7 @@ public class ElementIcons {
      * @param modifiers Can be null for empty modifiers collection
      * @return Icon which should be used for the element throughout the IDE.
      */
-    public static Icon getElementIcon( ElementKind elementKind, Collection<Modifier> modifiers ) {
+    public static Icon getElementIcon( ElementKind elementKind, @NullAllowed Collection<Modifier> modifiers ) {
         return UiUtils.getElementIcon(elementKind, modifiers);
     }
 

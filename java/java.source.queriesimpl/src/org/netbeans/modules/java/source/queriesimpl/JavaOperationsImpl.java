@@ -536,6 +536,7 @@ nextM:  for (ExecutableElement me : ElementFilter.methodsIn(te.getEnclosedElemen
                 return r1 != null ? r1 : r2;
             }
 
+            @CheckForNull
             @Override
             public TreePath visitMethod(MethodTree node, Void p) {
                 return null;

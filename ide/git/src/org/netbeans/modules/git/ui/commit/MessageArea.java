@@ -22,6 +22,7 @@ import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Rectangle;
 import javax.swing.JTextArea;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.spellchecker.api.Spellchecker;
 import org.netbeans.modules.versioning.util.UndoRedoSupport;
 
@@ -30,7 +31,7 @@ import org.netbeans.modules.versioning.util.UndoRedoSupport;
  * @author Ondrej Vrabec
  */
 public class MessageArea extends JTextArea {
-    private UndoRedoSupport um;
+    @NullAllowed private UndoRedoSupport um;
     private int messageWidth;
     private int titleWidth;
     

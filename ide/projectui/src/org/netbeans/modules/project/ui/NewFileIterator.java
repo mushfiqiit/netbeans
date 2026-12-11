@@ -28,6 +28,8 @@ import java.util.Set;
 import javax.swing.Icon;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.api.project.SourceGroup;
@@ -52,10 +54,10 @@ public class NewFileIterator implements WizardDescriptor.AsynchronousInstantiati
     
     private static final long serialVersionUID = 1L;
     
-    private transient WizardDescriptor.Iterator<WizardDescriptor> simpleIterator;
-    private transient WizardDescriptor.Panel<WizardDescriptor> panel;
+    @NullAllowed private transient WizardDescriptor.Iterator<WizardDescriptor> simpleIterator;
+    @NullAllowed private transient WizardDescriptor.Panel<WizardDescriptor> panel;
     private transient WizardDescriptor wiz;
-    private transient Project currentProject;
+    @NullAllowed private transient Project currentProject;
     
     private final transient boolean isFolder;
     
@@ -125,6 +127,7 @@ public class NewFileIterator implements WizardDescriptor.AsynchronousInstantiati
                     return "dname";
                 }
 
+                @CheckForNull
                 @Override
                 public Icon getIcon(boolean opened) {
                     return null;
@@ -162,7 +165,7 @@ public class NewFileIterator implements WizardDescriptor.AsynchronousInstantiati
         return panel;
     }
     
-    private String[] createSteps (String[] before) {
+    private String[] createSteps (@NullAllowed String[] before) {
         assert panel != null;
         
         if (before == null) {

@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.gradle.spi.newproject;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.newproject.ProjectAttriburesPanel;
 import java.awt.Component;
 import java.io.File;
@@ -127,6 +129,7 @@ public abstract class BaseGradleWizardIterator implements WizardDescriptor.Progr
         panels = null;
     }
 
+    @CheckForNull
     protected final File assumedRoot() {
         File ret = null;
 
@@ -176,7 +179,7 @@ public abstract class BaseGradleWizardIterator implements WizardDescriptor.Progr
     public void removeChangeListener(ChangeListener l) {
     }
 
-    protected static final WizardDescriptor.Panel<WizardDescriptor> createProjectAttributesPanel(WizardDescriptor.Panel<WizardDescriptor> bottom) {
+    protected static final WizardDescriptor.Panel<WizardDescriptor> createProjectAttributesPanel(@NullAllowed WizardDescriptor.Panel<WizardDescriptor> bottom) {
         return new ProjectAttriburesPanel(bottom);
     }
 }

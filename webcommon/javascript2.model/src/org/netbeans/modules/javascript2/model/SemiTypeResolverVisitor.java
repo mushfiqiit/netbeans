@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.javascript2.model;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.javascript2.model.spi.PathNodeVisitor;
 import com.oracle.js.parser.ir.AccessNode;
 import com.oracle.js.parser.ir.BinaryNode;
@@ -443,6 +444,7 @@ public class SemiTypeResolverVisitor extends PathNodeVisitor {
         private int typeOffset = -1;
         private ModelBuilder builder;
 
+        @CheckForNull
         public String getFQN(Node expression, ModelBuilder builder) {
             exp.clear();
             this.builder = builder;

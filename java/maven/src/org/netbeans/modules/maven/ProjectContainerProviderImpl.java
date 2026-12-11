@@ -28,6 +28,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.maven.api.NbMavenProject;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
@@ -128,6 +129,7 @@ public class ProjectContainerProviderImpl implements ProjectContainerProvider {
         }
     }
 
+    @CheckForNull
     private Project processOneSubproject(FileObject projectDir) {
         try {
             return ProjectManager.getDefault().findProject(projectDir);

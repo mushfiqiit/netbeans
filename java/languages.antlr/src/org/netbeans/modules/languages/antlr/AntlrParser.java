@@ -23,6 +23,8 @@ import java.lang.ref.WeakReference;
 import java.util.Collections;
 import java.util.WeakHashMap;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.api.ParserManager;
 import org.netbeans.modules.parsing.api.ResultIterator;
 import org.netbeans.modules.parsing.api.Snapshot;
@@ -40,7 +42,7 @@ import org.openide.util.Exceptions;
  */
 public abstract class AntlrParser extends org.netbeans.modules.parsing.spi.Parser {
 
-    AntlrParserResult lastResult;
+    @NullAllowed AntlrParserResult lastResult;
 
     /*
      * The NetBeans indexer support is more appropriate for large scale project
@@ -62,6 +64,7 @@ public abstract class AntlrParser extends org.netbeans.modules.parsing.spi.Parse
         lastResult = parsed;
     }
 
+    @CheckForNull
     @Override
     public Result getResult(Task task) throws ParseException {
         assert lastResult != null;

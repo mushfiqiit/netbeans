@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.j2ee.persistence.action;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.TreeUtilities;
 import org.netbeans.modules.j2ee.persistence.spi.entitymanagergenerator.EntityManagerGenerationStrategyResolver;
 import com.sun.source.tree.ClassTree;
@@ -144,6 +145,7 @@ public final class EntityManagerGenerator {
         return targetFo;
     }
     
+    @CheckForNull
     private Class<? extends EntityManagerGenerationStrategy> getStrategy(){
 
         EntityManagerGenerationStrategyResolver resolver = project.getLookup().lookup(EntityManagerGenerationStrategyResolver.class);
@@ -174,6 +176,7 @@ public final class EntityManagerGenerator {
         return result;
     }
     
+    @CheckForNull
     private  PersistenceUnit getPersistenceUnit() {
         PersistenceScope persistenceScope = PersistenceScope.getPersistenceScope(targetFo);
         

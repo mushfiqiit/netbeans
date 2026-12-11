@@ -41,7 +41,7 @@ public class CallbackResult implements Result {
     }
 
     @Override
-    public void setResult(final Object result) {
+    public void setResult(@NullAllowed final Object result) {
         RP.post(new Runnable() {
 
             @Override

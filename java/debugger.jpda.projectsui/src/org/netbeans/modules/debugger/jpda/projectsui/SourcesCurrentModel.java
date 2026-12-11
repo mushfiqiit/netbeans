@@ -33,6 +33,8 @@ import javax.swing.JFileChooser;
 import javax.swing.KeyStroke;
 import javax.swing.filechooser.FileFilter;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.DebuggerManagerAdapter;
 import org.netbeans.api.debugger.DebuggerManagerListener;
@@ -89,10 +91,10 @@ NodeActionsProvider {
     private Properties              sourcesProperties = Properties.
         getDefault ().getProperties ("debugger").getProperties ("sources");
     //private final Set<String>       sourceRootsSet = new HashSet<String>();
-    private String                  projectRoot;
-    private PropertyChangeListener  mainProjectListener;
+    @NullAllowed private String                  projectRoot;
+    @NullAllowed private PropertyChangeListener  mainProjectListener;
     private DebuggerManagerListener debuggerListener;
-    private SourcePathProviderImpl  currentSourcePathProvider;
+    @NullAllowed private SourcePathProviderImpl  currentSourcePathProvider;
 
 
     public SourcesCurrentModel () {
@@ -267,6 +269,7 @@ NodeActionsProvider {
         }
     }
 
+    @CheckForNull
     private List<String> loadAdditionalSourceRoots(String projectRoot) {
         if (projectRoot == null) {
             return null;
@@ -276,7 +279,8 @@ NodeActionsProvider {
                 get(projectRoot);
     }
 
-    private Set<String> loadDisabledSourceRoots(String projectRoot) {
+    @CheckForNull
+    private Set<String> loadDisabledSourceRoots(@NullAllowed String projectRoot) {
         if (projectRoot == null) {
             return null;
         }
@@ -545,7 +549,7 @@ NodeActionsProvider {
         return original.getShortDescription(node);
     }
 
-    public synchronized void reorderOriginalSourceRoots(int[] permutation) {
+    public synchronized void reorderOriginalSourceRoots(@NullAllowed int[] permutation) {
         String[] srcRoots = sortedOriginalSourceRoots;
         if (permutation == null) {
             // Restting the order to the original
@@ -603,8 +607,9 @@ NodeActionsProvider {
 
     // innerclasses ............................................................
 
-    private JFileChooser newSourceFileChooser;
+    @NullAllowed private JFileChooser newSourceFileChooser;
 
+    @CheckForNull
     static File getCurrentSourceRoot() {
         FileObject fo = EditorContextDispatcher.getDefault().getMostRecentFile();
         if (fo == null) {

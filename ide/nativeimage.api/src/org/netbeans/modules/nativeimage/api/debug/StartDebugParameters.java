@@ -33,17 +33,17 @@ import org.openide.util.Lookup;
 public final class StartDebugParameters {
 
     private final List<String> command;
-    private final File workingDirectory;
-    private final String debugger;
-    private final String displayName;
+    @NullAllowed private final File workingDirectory;
+    @NullAllowed private final String debugger;
+    @NullAllowed private final String displayName;
     private final boolean displayObjects;
-    private final Long processId;
-    private final ExecutionDescriptor executionDescriptor;
-    private final Lookup contextLookup;
+    @NullAllowed private final Long processId;
+    @NullAllowed private final ExecutionDescriptor executionDescriptor;
+    @NullAllowed private final Lookup contextLookup;
 
-    private StartDebugParameters(List<String> command, File workingDirectory, String debugger,
-                                 String displayName, boolean displayObjects, Long processId,
-                                 ExecutionDescriptor executionDescriptor, Lookup contextLookup) {
+    private StartDebugParameters(List<String> command, @NullAllowed File workingDirectory, @NullAllowed String debugger,
+                                 @NullAllowed String displayName, boolean displayObjects, @NullAllowed Long processId,
+                                 @NullAllowed ExecutionDescriptor executionDescriptor, @NullAllowed Lookup contextLookup) {
         this.command = command;
         this.workingDirectory = workingDirectory;
         this.debugger = debugger;
@@ -68,6 +68,7 @@ public final class StartDebugParameters {
      *
      * @return the working directory
      */
+    @CheckForNull
     public File getWorkingDirectory() {
         return workingDirectory;
     }
@@ -77,6 +78,7 @@ public final class StartDebugParameters {
      *
      * @return the debugger command
      */
+    @CheckForNull
     public String getDebugger() {
         return debugger;
     }
@@ -86,6 +88,7 @@ public final class StartDebugParameters {
      *
      * @return the display name of debugger task
      */
+    @CheckForNull
     public String getDisplayName() {
         return displayName;
     }
@@ -119,6 +122,7 @@ public final class StartDebugParameters {
      *
      * @return the execution descriptor
      */
+    @CheckForNull
     public ExecutionDescriptor getExecutionDescriptor() {
         return executionDescriptor;
     }
@@ -128,6 +132,7 @@ public final class StartDebugParameters {
      *
      * @return the context lookup
      */
+    @CheckForNull
     public Lookup getContextLookup() {
         return contextLookup;
     }
@@ -150,13 +155,13 @@ public final class StartDebugParameters {
     public static final class Builder {
 
         private final List<String> command;
-        private File workingDirectory;
-        private String debugger;
-        private String displayName;
+        @NullAllowed private File workingDirectory;
+        @NullAllowed private String debugger;
+        @NullAllowed private String displayName;
         private boolean displayObjects = true;
-        private Long processId = null;
-        private ExecutionDescriptor executionDescriptor;
-        private Lookup contextLookup;
+        @NullAllowed private Long processId = null;
+        @NullAllowed private ExecutionDescriptor executionDescriptor;
+        @NullAllowed private Lookup contextLookup;
 
         Builder(List<String> command) {
             this.command = command;
@@ -166,7 +171,7 @@ public final class StartDebugParameters {
          * Set the working directory.
          * @return the builder
          */
-        public Builder workingDirectory(File workingDirectory) {
+        public Builder workingDirectory(@NullAllowed File workingDirectory) {
             this.workingDirectory = workingDirectory;
             return this;
         }
@@ -175,7 +180,7 @@ public final class StartDebugParameters {
          * Set the native debugger command.
          * @return the builder
          */
-        public Builder debugger(String debugger) {
+        public Builder debugger(@NullAllowed String debugger) {
             this.debugger = debugger;
             return this;
         }
@@ -185,7 +190,7 @@ public final class StartDebugParameters {
          *
          * @return the builder
          */
-        public Builder displayName(String displayName) {
+        public Builder displayName(@NullAllowed String displayName) {
             this.displayName = displayName;
             return this;
         }
@@ -218,7 +223,7 @@ public final class StartDebugParameters {
          *
          * @return the builder
          */
-        public Builder executionDescriptor(ExecutionDescriptor executionDescriptor) {
+        public Builder executionDescriptor(@NullAllowed ExecutionDescriptor executionDescriptor) {
             this.executionDescriptor = executionDescriptor;
             return this;
         }

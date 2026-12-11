@@ -21,6 +21,8 @@ package org.netbeans.modules.debugger.jpda.visual.spi;
 import java.awt.Image;
 import java.awt.Rectangle;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerEngine;
 
 /**
@@ -35,12 +37,12 @@ public final class RemoteScreenshot {
     //private static final RemoteScreenshot[] NO_SCREENSHOTS = new RemoteScreenshot[] {};
 
     private DebuggerEngine engine;
-    private String title;
+    @NullAllowed private String title;
     private Image image;
     private ComponentInfo componentInfo;
-    private ScreenshotUIManager uiManager;
+    @NullAllowed private ScreenshotUIManager uiManager;
     
-    public RemoteScreenshot(DebuggerEngine engine, String title, int width, int height,
+    public RemoteScreenshot(DebuggerEngine engine, @NullAllowed String title, int width, int height,
                             Image image, ComponentInfo componentInfo) {
         this.engine = engine;
         this.title = title;
@@ -52,6 +54,7 @@ public final class RemoteScreenshot {
         return engine;
     }
     
+    @CheckForNull
     public String getTitle() {
         return title;
     }

@@ -34,6 +34,7 @@ import java.util.Set;
 import javax.swing.AbstractAction;
 import javax.swing.Action;
 import org.apache.maven.project.MavenProject;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.apisupport.project.api.BrandingUtils;
 import org.netbeans.modules.apisupport.project.api.ManifestManager;
@@ -153,9 +154,11 @@ public class OpenBrandingEditorAction extends AbstractAction implements ContextA
             @Override protected boolean isBrandingEnabledRefresh() {
                 return true;
             }
+            @CheckForNull
             @Override protected String loadName() {
                 return null;
             }
+            @CheckForNull
             @Override protected String loadTitle() {
                 return null;
             }
@@ -179,6 +182,7 @@ public class OpenBrandingEditorAction extends AbstractAction implements ContextA
             this.locale = locale;
         }
 
+        @CheckForNull
         @Override protected BrandableModule findBrandableModule(String moduleCodeNameBase) {
             return modules.get(moduleCodeNameBase);
         }
@@ -191,6 +195,7 @@ public class OpenBrandingEditorAction extends AbstractAction implements ContextA
             return jars;
         }
 
+        @CheckForNull
         @Override protected Set<BrandableModule> loadModules() throws IOException {
             if (modules != null) {
                 // XXX is there some way to tell that the effective platform has changed for e.g. a Maven module?

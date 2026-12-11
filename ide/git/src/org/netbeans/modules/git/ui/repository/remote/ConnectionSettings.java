@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.git.ui.repository.remote;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.git.GitURI;
 
 /**
@@ -28,7 +30,7 @@ public class ConnectionSettings {
     private char[] password = new char[0];
     private char[] passphrase = new char[0];
     private GitURI uri;
-    private String identityFile;
+    @NullAllowed private String identityFile;
     private boolean saveCredentials;
     private boolean privateKeyAuth;
 
@@ -60,11 +62,12 @@ public class ConnectionSettings {
         this.passphrase = passphrase;
     }
 
+    @CheckForNull
     public String getIdentityFile () {
         return identityFile;
     }
 
-    public void setIdentityFile (String identityFilePath) {
+    public void setIdentityFile (@NullAllowed String identityFilePath) {
         this.identityFile = identityFilePath;
     }
 

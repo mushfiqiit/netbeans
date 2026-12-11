@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.apisupport.project.ui.customizer;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.ModuleDependency;
 import java.awt.Component;
 import java.io.CharConversionException;
@@ -50,7 +52,7 @@ import org.openide.xml.XMLUtil;
  */
 public final class CustomizerComponentFactory {
     
-    static DependencyListModel INVALID_DEP_LIST_MODEL;
+    @NullAllowed static DependencyListModel INVALID_DEP_LIST_MODEL;
     
     private static final String INVALID_PLATFORM =
             "<html><font color=\"!nb.errorForeground\">&lt;" // NOI18N
@@ -352,12 +354,13 @@ public final class CustomizerComponentFactory {
         
         private boolean changed;
         
-        FriendListModel(String[] friends) {
+        FriendListModel(@NullAllowed String[] friends) {
             if (friends != null) {
                 this.friends.addAll(Arrays.asList(friends));
             }
         }
         
+        @CheckForNull
         public Object getElementAt(int index) {
             if (index >= friends.size()) {
                 return null;
@@ -400,6 +403,7 @@ public final class CustomizerComponentFactory {
             this.tokens = new TreeSet<String>(tokens);
         }
         
+        @CheckForNull
         public Object getElementAt(int index) {
             return index >= tokens.size() ? null : tokens.toArray()[index];
         }

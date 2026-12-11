@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.apisupport.project.ui.wizard;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.apisupport.project.api.BasicWizardPanel;
 import org.openide.WizardDescriptor;
 
@@ -46,6 +47,7 @@ abstract class NewTemplatePanel extends BasicWizardPanel {
         storeData();
     }
 
+    @CheckForNull
     protected String getWizardTypeString() {
         String helpId = null;
         switch (data.getWizardType()) {

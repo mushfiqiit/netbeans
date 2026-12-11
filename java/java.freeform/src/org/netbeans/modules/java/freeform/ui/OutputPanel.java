@@ -29,6 +29,7 @@ import javax.swing.ListSelectionModel;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.ant.freeform.spi.support.Util;
 import org.netbeans.modules.java.freeform.JavaProjectGenerator;
 import org.openide.filesystems.FileUtil;
@@ -42,7 +43,7 @@ import org.openide.util.NbBundle;
 public class OutputPanel extends javax.swing.JPanel implements HelpCtx.Provider {
 
     private DefaultListModel<String> listModel;
-    private File lastChosenFile = null;
+    @NullAllowed private File lastChosenFile = null;
     private boolean isSeparateClasspath = true;
     private List<ProjectModel.CompilationUnitKey> compUnitsKeys;
     private boolean ignoreEvent;
@@ -435,7 +436,7 @@ public class OutputPanel extends javax.swing.JPanel implements HelpCtx.Provider 
         updateJavadocField(cu.javadoc);
     }
     
-    private void updateJavadocField(List<String> jd) {
+    private void updateJavadocField(@NullAllowed List<String> jd) {
         String value = "";
         boolean enabled = true;
         if (jd != null) {
@@ -500,7 +501,7 @@ public class OutputPanel extends javax.swing.JPanel implements HelpCtx.Provider 
     }
 
     /** Update panel's listbox with given output list. */
-    private void updateJListOutput(List<String> l) {
+    private void updateJListOutput(@NullAllowed List<String> l) {
         listModel.removeAllElements();
         if (l != null) {
             for (String out : l) {

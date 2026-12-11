@@ -31,6 +31,7 @@ import java.util.logging.Logger;
 import org.apache.maven.artifact.Artifact;
 import org.apache.maven.artifact.repository.ArtifactRepository;
 import org.apache.maven.artifact.resolver.AbstractArtifactResolutionException;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.progress.aggregate.AggregateProgressHandle;
 import org.netbeans.api.progress.aggregate.BasicAggregateProgressFactory;
@@ -171,6 +172,7 @@ public class MavenSourceJavadocAttacher implements SourceJavadocAttacherImplemen
         return Collections.emptyList();
     }
     
+    @CheckForNull
     private URL findRoot(File jarFile, boolean javadoc) {
         if (jarFile != null && jarFile.isFile()) {
             FileObject fo = FileUtil.toFileObject(jarFile);

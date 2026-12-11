@@ -146,6 +146,7 @@ public class BrowserRunPanel extends JPanel implements DocumentListener, ItemLis
         changeSupport.removeChangeListener(listener);
     }
 
+    @CheckForNull
     public String getErrorMessage() {
         ValidationResult result = validateData();
         if (result.hasErrors()) {
@@ -154,6 +155,7 @@ public class BrowserRunPanel extends JPanel implements DocumentListener, ItemLis
         return null;
     }
 
+    @CheckForNull
     public String getWarningMessage() {
         ValidationResult result = validateData();
         if (result.hasWarnings()) {

@@ -25,6 +25,7 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 import javax.swing.Icon;
 import javax.swing.UIManager;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.search.SearchRoot;
 import org.netbeans.api.search.SearchScopeOptions;
 import org.netbeans.api.search.provider.SearchInfo;
@@ -178,7 +179,7 @@ public class SearchScopeBrowse {
      */
     private class BrowseSearchInfo extends SearchInfoDefinition {
 
-        private SearchInfo delegate;
+        @NullAllowed private SearchInfo delegate;
 
         @Override
         public boolean canSearch() {

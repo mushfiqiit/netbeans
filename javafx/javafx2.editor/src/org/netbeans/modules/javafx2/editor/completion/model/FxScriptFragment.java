@@ -20,6 +20,7 @@ package org.netbeans.modules.javafx2.editor.completion.model;
 
 import java.net.URL;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.java.source.TypeMirrorHandle;
@@ -34,7 +35,7 @@ public class FxScriptFragment extends FxNode  implements HasContent, HasResource
     /**
      * Source as written in the attribute
      */
-    private String  source;
+    @NullAllowed private String  source;
     
     /**
      * Source location resolved against the original location
@@ -48,7 +49,7 @@ public class FxScriptFragment extends FxNode  implements HasContent, HasResource
     @NullAllowed
     private Object  content;
 
-    public FxScriptFragment(String source) {
+    public FxScriptFragment(@NullAllowed String source) {
         this.source = source;
     }
     
@@ -60,6 +61,7 @@ public class FxScriptFragment extends FxNode  implements HasContent, HasResource
         this.sourceURL = resolved;
     }
     
+    @CheckForNull
     public CharSequence getContent() {
         CharSequence s = PropertySetter.getValContent(this.content);
         if (s != content) {
@@ -72,11 +74,13 @@ public class FxScriptFragment extends FxNode  implements HasContent, HasResource
         return content != null;
     }
 
+    @CheckForNull
     @Override
     public String getSourcePath() {
         return source;
     }
     
+    @CheckForNull
     @Override
     public URL getResolvedURL() {
         return sourceURL;
@@ -98,7 +102,7 @@ public class FxScriptFragment extends FxNode  implements HasContent, HasResource
     }
 
     @Override
-    void resolve(ElementHandle nameHandle, TypeMirrorHandle typeHandle, ElementHandle<TypeElement> sourceTypeHandle, FxDefinition info) {
+    void resolve(@NullAllowed ElementHandle nameHandle, @NullAllowed TypeMirrorHandle typeHandle, @NullAllowed ElementHandle<TypeElement> sourceTypeHandle, @NullAllowed FxDefinition info) {
         // no op
     }
 }

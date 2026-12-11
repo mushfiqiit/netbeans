@@ -24,6 +24,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.ColoringAttributes;
 import org.netbeans.modules.csl.api.CompletionProposal;
 import org.netbeans.modules.csl.api.DeclarationFinder.DeclarationLocation;
@@ -71,6 +73,7 @@ public abstract class CssEditorModule {
      * @param context instance of {@link EditorFeatureContext}
      * @return list of css pseudo classes
      */
+    @CheckForNull
     public Collection<String> getPseudoClasses(EditorFeatureContext context) {
         return null;
     }
@@ -80,10 +83,12 @@ public abstract class CssEditorModule {
      * @param context instance of {@link EditorFeatureContext}
      * @return list of css pseudo elements
      */
+    @CheckForNull
     public Collection<String> getPseudoElements(EditorFeatureContext context) {
         return null;
     }
     
+    @CheckForNull
     public PropertySupportResolver.Factory getPropertySupportResolverFactory() {
         return null;
     }
@@ -131,6 +136,7 @@ public abstract class CssEditorModule {
      * 
      * @param propertyName name of the property
      */
+    @CheckForNull
     public PropertyDefinition getPropertyDefinition(String propertyName) {
         return null;
     }
@@ -141,7 +147,8 @@ public abstract class CssEditorModule {
      * @param file context file
      * @return collection of {@link HelpResolver}
      */
-    public Collection<HelpResolver> getHelpResolvers(FileObject file) {
+    @CheckForNull
+    public Collection<HelpResolver> getHelpResolvers(@NullAllowed FileObject file) {
         return null;
     }
     
@@ -151,6 +158,7 @@ public abstract class CssEditorModule {
      * @param file context file
      * @return collection of {@link Broser}s which should be active for the given context.
      */
+    @CheckForNull
     public Collection<Browser> getExtraBrowsers(FileObject file) {
         return null;
     }
@@ -178,6 +186,7 @@ public abstract class CssEditorModule {
      * @param result
      * @return null or an implementation of NodeVisitor with the <T> type parameter
      */
+    @CheckForNull
     public <T extends Map<OffsetRange, Set<ColoringAttributes>>> NodeVisitor<T> getSemanticHighlightingNodeVisitor(FeatureContext context, T result) {
         return null;
     }
@@ -194,6 +203,7 @@ public abstract class CssEditorModule {
      * @param result
      * @return null or an implementation of NodeVisitor with the <T> type parameter
      */
+    @CheckForNull
     public <T extends Set<OffsetRange>> NodeVisitor<T> getMarkOccurrencesNodeVisitor(EditorFeatureContext context, T result) {
         return null;
     }
@@ -212,6 +222,7 @@ public abstract class CssEditorModule {
      * @param result
      * @return null or an implementation of NodeVisitor with the <T> type parameter
      */
+    @CheckForNull
     public <T extends Map<String, List<OffsetRange>>> NodeVisitor<T> getFoldsNodeVisitor(FeatureContext context, T result) {
         return null;
     }
@@ -233,6 +244,7 @@ public abstract class CssEditorModule {
      * @param result
      * @return null or a pair of OffsetRange and FutureParamTask
      */
+    @CheckForNull
     public Pair<OffsetRange, FutureParamTask<DeclarationLocation, EditorFeatureContext>> getDeclaration(Document document, int caretOffset) {
         return null;
     }
@@ -250,10 +262,12 @@ public abstract class CssEditorModule {
      * @param result
      * @return null or an implementation of NodeVisitor with the <T> type parameter
      */
+    @CheckForNull
     public <T extends List<StructureItem>> NodeVisitor<T> getStructureItemsNodeVisitor(FeatureContext context, T result) {
         return null;
     }
     
+    @CheckForNull
     public SemanticAnalyzer getSemanticAnalyzer() {
         return null;
     }

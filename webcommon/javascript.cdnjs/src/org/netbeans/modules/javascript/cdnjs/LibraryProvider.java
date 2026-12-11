@@ -46,6 +46,7 @@ import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.filesystems.FileUtil;
 import org.openide.util.Pair;
 
@@ -117,6 +118,7 @@ public final class LibraryProvider {
      * @param searchTerm search term.
      * otherwise.
      */
+    @CheckForNull
     public Library[] findLibraries(String searchTerm) {
         WeakReference<Library[]> reference = cache.get(searchTerm);
         Library[] result = null;
@@ -173,6 +175,7 @@ public final class LibraryProvider {
      * @param libraryName
      * @return
      */
+    @CheckForNull
     public Library loadLibrary(String libraryName) {
         Library cachedLibrary = getCachedLibrary(libraryName);
         if(cachedLibrary != null) {
@@ -193,6 +196,7 @@ public final class LibraryProvider {
         return null;
     }
 
+    @CheckForNull
     private Library getCachedLibrary(String name) {
         WeakReference<Library> cachedEntry = entryCache.get(name);
         if (cachedEntry != null) {
@@ -339,6 +343,7 @@ public final class LibraryProvider {
      *
      * @return content of the given URL.
      */
+    @CheckForNull
     @SuppressWarnings("NestedAssignment")
     static String readUrl(String url) {
         String urlContent = null;
@@ -379,6 +384,7 @@ public final class LibraryProvider {
      *
      * @return libraries returned in the search result.
      */
+    @CheckForNull
     Library[] parse(String data) {
         Library[] libraries = null;
         try {

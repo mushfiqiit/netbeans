@@ -42,6 +42,7 @@ import javax.tools.StandardLocation;
 
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.queries.BinaryForSourceQuery;
 import org.netbeans.modules.java.source.indexing.JavaIndex;
@@ -63,8 +64,8 @@ final class PatchModuleFileManager implements JavaFileManager {
     private final ClassPath src;
     private final Map<String,List<URL>> patches;
     private final Map<URL, String> roots;
-    private Set<PatchLocation> moduleLocations;
-    private String overrideModuleName;
+    @NullAllowed private Set<PatchLocation> moduleLocations;
+    @NullAllowed private String overrideModuleName;
 
     PatchModuleFileManager(
             @NonNull final JavaFileManager binDelegate,
@@ -77,6 +78,7 @@ final class PatchModuleFileManager implements JavaFileManager {
         this.roots = new HashMap<>();
     }
 
+    @CheckForNull
     @Override
     public Location getLocationForModule(Location location, String moduleName) throws IOException {
         if (location == StandardLocation.PATCH_MODULE_PATH) {
@@ -116,6 +118,7 @@ final class PatchModuleFileManager implements JavaFileManager {
         }
     }
 
+    @CheckForNull
     @Override
     public Location getLocationForModule(Location location, JavaFileObject fo) throws IOException {
         if (location == StandardLocation.PATCH_MODULE_PATH) {
@@ -213,6 +216,7 @@ final class PatchModuleFileManager implements JavaFileManager {
         srcDelegate.close();
     }
 
+    @CheckForNull
     @Override
     public ClassLoader getClassLoader(Location location) {
         return null;
@@ -247,6 +251,7 @@ final class PatchModuleFileManager implements JavaFileManager {
         }
     }
 
+    @CheckForNull
     @Override
     public String inferBinaryName(Location location, JavaFileObject file) {
         if (file instanceof InferableJavaFileObject) {
@@ -255,6 +260,7 @@ final class PatchModuleFileManager implements JavaFileManager {
         return null;
     }
 
+    @CheckForNull
     @Override
     public JavaFileObject getJavaFileForInput(Location location, String className, JavaFileObject.Kind kind) throws IOException {
         location = fixLocation(location);
@@ -346,8 +352,8 @@ final class PatchModuleFileManager implements JavaFileManager {
 
     private static final class PatchLocation extends ModuleLocation {
 
-        private final ModuleLocation bin;
-        private final ModuleLocation.WithExcludes src;
+        @NullAllowed private final ModuleLocation bin;
+        @NullAllowed private final ModuleLocation.WithExcludes src;
 
         PatchLocation(
                 @NonNull final Location base,

@@ -24,6 +24,8 @@ import java.beans.PropertyChangeListener;
 import java.lang.ref.WeakReference;
 import java.util.Vector;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Watch;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.DebuggerManagerAdapter;
@@ -43,7 +45,7 @@ public class WatchesTreeModel implements ReorderableTreeModel {
     private static final String PROP_SHOW_PINNED_WATCHES = "showPinnedWatches"; // NOI18N
     private static final Properties PROPERTIES = Properties.getDefault().getProperties("debugger").getProperties("watchesProps");    // NOI18N
 
-    private Listener listener;
+    @NullAllowed private Listener listener;
     private Vector listeners = new Vector ();
     private final EmptyWatch EMPTY_WATCH = new EmptyWatch();
     static final ShowPinnedWatches showPinnedWatches = new ShowPinnedWatches();
@@ -214,6 +216,7 @@ public class WatchesTreeModel implements ReorderableTreeModel {
             PROPERTIES.addPropertyChangeListener(this);
         }
         
+        @CheckForNull
         private WatchesTreeModel getModel () {
             WatchesTreeModel m = (WatchesTreeModel) model.get ();
             if (m == null) {

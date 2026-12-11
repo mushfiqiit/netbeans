@@ -51,6 +51,8 @@ import javax.swing.text.JTextComponent;
 import javax.swing.tree.DefaultMutableTreeNode;
 import javax.swing.tree.DefaultTreeModel;
 import javax.swing.tree.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.modules.csl.api.HintSeverity;
 import org.netbeans.modules.csl.api.Rule;
@@ -235,6 +237,7 @@ class HintsPanelLogic implements MouseListener, KeyListener, TreeSelectionListen
     
     
     
+    @CheckForNull
     static Object getUserObject( TreePath path ) {
         if( path == null ) {
             return null;
@@ -309,7 +312,7 @@ class HintsPanelLogic implements MouseListener, KeyListener, TreeSelectionListen
     
     // TreeSelectionListener implementation ------------------------------------
     
-    public void valueChanged(TreeSelectionEvent ex) {            
+    public void valueChanged(@NullAllowed TreeSelectionEvent ex) {            
         Object o = getUserObject(errorTree.getSelectionPath());
         
         if ( o instanceof UserConfigurableRule ) {
@@ -488,6 +491,7 @@ class HintsPanelLogic implements MouseListener, KeyListener, TreeSelectionListen
 
         }
         
+        @CheckForNull
         public String getSavedValue(String key) {
             return mapSaved.get(key);
         }
@@ -501,6 +505,7 @@ class HintsPanelLogic implements MouseListener, KeyListener, TreeSelectionListen
             }
         }
 
+        @CheckForNull
         protected String getSpi(String key) {
             return (String)map.get(key);                    
         }

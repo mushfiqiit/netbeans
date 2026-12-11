@@ -23,6 +23,7 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.modules.javafx2.editor.JavaFXEditorUtils;
 import org.netbeans.modules.javafx2.editor.completion.model.FxInstance;
@@ -48,6 +49,7 @@ public class ConstantCompleter  implements Completer, Completer.Factory {
     public ConstantCompleter() {
     }
     
+    @CheckForNull
     @Override
     public List<? extends CompletionItem> complete() {
         List<String> allValues = new ArrayList<String>(instance.getDefinition().getConstants());
@@ -78,6 +80,7 @@ public class ConstantCompleter  implements Completer, Completer.Factory {
         return false;
     }
 
+    @CheckForNull
     @Override
     public Completer createCompleter(CompletionContext ctx) {
         FxInstance i = ctx.getInstanceElement();

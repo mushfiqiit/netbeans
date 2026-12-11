@@ -18,6 +18,7 @@
  */
 package org.netbeans.spi.project.ui.support;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.spi.project.support.ProjectOperations;
 import org.netbeans.modules.project.uiapi.DefaultProjectOperationsImplementation;
@@ -121,7 +122,7 @@ public final class DefaultProjectOperations {
      * {@link ProjectOperations#isMoveOperationSupported}
      * returns false for this project.
      */
-    public static void performDefaultRenameOperation(Project p, String newName) throws IllegalArgumentException {
+    public static void performDefaultRenameOperation(Project p, @NullAllowed String newName) throws IllegalArgumentException {
         if (p == null) {
             throw new IllegalArgumentException("Project is null");
         }

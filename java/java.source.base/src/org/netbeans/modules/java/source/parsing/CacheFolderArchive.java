@@ -27,7 +27,9 @@ import java.util.Set;
 import javax.tools.JavaFileObject;
 import javax.tools.JavaFileObject.Kind;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath.Entry;
 import org.netbeans.modules.java.preprocessorbridge.spi.JavaFileFilterImplementation;
 import org.openide.filesystems.FileAttributeEvent;
@@ -58,11 +60,13 @@ class CacheFolderArchive implements Archive, FileChangeListener {
         }
     }
 
+    @CheckForNull
     @Override
     public JavaFileObject getFile(String name) throws IOException {
         return delegate.getFile(name);
     }
 
+    @CheckForNull
     @Override
     public URI getDirectory(String dirName) throws IOException {
         return delegate.getDirectory(dirName);
@@ -73,8 +77,9 @@ class CacheFolderArchive implements Archive, FileChangeListener {
         delegate.clear();
     }
 
+    @CheckForNull
     @Override
-    public JavaFileObject create(String relativeName, JavaFileFilterImplementation filter) throws UnsupportedOperationException {
+    public JavaFileObject create(String relativeName, @NullAllowed JavaFileFilterImplementation filter) throws UnsupportedOperationException {
         return delegate.create(relativeName, filter);
     }
 
@@ -84,7 +89,7 @@ class CacheFolderArchive implements Archive, FileChangeListener {
     }
 
     @Override
-    public Iterable<JavaFileObject> getFiles(String folderName, Entry entry, Set<Kind> kinds, JavaFileFilterImplementation filter, boolean recursive) throws IOException {
+    public Iterable<JavaFileObject> getFiles(String folderName, @NullAllowed Entry entry, @NullAllowed Set<Kind> kinds, @NullAllowed JavaFileFilterImplementation filter, boolean recursive) throws IOException {
         return delegate.getFiles(folderName, entry, kinds, filter, recursive);
     }
 

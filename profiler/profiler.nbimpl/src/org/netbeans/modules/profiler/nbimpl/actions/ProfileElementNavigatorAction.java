@@ -22,6 +22,7 @@ package org.netbeans.modules.profiler.nbimpl.actions;
 import javax.lang.model.element.Element;
 import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.ExecutableElement;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.ClasspathInfo;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.ElementHandle;
@@ -121,6 +122,7 @@ public final class ProfileElementNavigatorAction extends NodeAction {
         });
     }
     
+    @CheckForNull
     private static ElementHandle getHandle(Node[] nodes) {
         if (nodes.length != 1) return null;
         TreePathHandle tph = nodes[0].getLookup().lookup(TreePathHandle.class);

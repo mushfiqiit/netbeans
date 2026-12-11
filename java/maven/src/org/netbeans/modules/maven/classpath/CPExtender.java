@@ -32,6 +32,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.apache.maven.artifact.Artifact;
 import org.apache.maven.project.MavenProject;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.SuppressWarnings;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.classpath.JavaClassPathConstants;
@@ -144,6 +145,7 @@ public class CPExtender extends ProjectClassPathModifierImplementation {
     /**
      * @return true if something was added, false if everything was already there, null if could not do anything
      */
+    @CheckForNull
     @SuppressWarnings("NP_BOOLEAN_RETURN_NULL")
     private Boolean checkLibraryForPoms(Library library, POMModel model, String scope, boolean add) {
         if (!"j2se".equals(library.getType())) {//NOI18N

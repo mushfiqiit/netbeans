@@ -19,28 +19,35 @@
 
 package org.netbeans.libs.jstestdriver.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  *
  */
 public final class BrowserInfo {
-    private String name;
-    private String version;
-    private String os;
+    @NullAllowed private String name;
+    @NullAllowed private String version;
+    @NullAllowed private String os;
 
-    public BrowserInfo(String name, String version, String os) {
+    public BrowserInfo(@NullAllowed String name, @NullAllowed String version, @NullAllowed String os) {
         this.name = name;
         this.version = version;
         this.os = os;
     }
 
+    @CheckForNull
     public String getName() {
         return name;
     }
 
+    @CheckForNull
     public String getVersion() {
         return version;
     }
 
+    @CheckForNull
     public String getOs() {
         return os;
     }

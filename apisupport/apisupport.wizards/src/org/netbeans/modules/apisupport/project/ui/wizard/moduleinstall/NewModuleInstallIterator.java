@@ -21,6 +21,7 @@ package org.netbeans.modules.apisupport.project.ui.wizard.moduleinstall;
 
 import java.io.IOException;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.templates.TemplateRegistration;
 import org.netbeans.modules.apisupport.project.api.UIUtil;
 import org.netbeans.modules.apisupport.project.ui.wizard.common.BasicWizardIterator;
@@ -35,7 +36,7 @@ import org.openide.WizardDescriptor;
 @TemplateRegistration(folder = UIUtil.TEMPLATE_FOLDER, position = 700, displayName = "#Templates/NetBeansModuleDevelopment/newModuleInstall", iconBase = "org/netbeans/modules/apisupport/project/ui/wizard/moduleinstall/module.png", description = "newModuleInstall.html", category = UIUtil.TEMPLATE_CATEGORY)
 public final class NewModuleInstallIterator extends BasicWizardIterator {
 
-    private DataModel data;
+    @NullAllowed private DataModel data;
 
     public Set instantiate() throws IOException {
         CreatedModifiedFiles cmf = data.getCreatedModifiedFiles();

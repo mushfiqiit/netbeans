@@ -20,6 +20,7 @@ package org.netbeans.modules.refactoring.php.findusages;
 
 import java.util.Collection;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
 import org.netbeans.modules.refactoring.api.Problem;
 import org.netbeans.modules.refactoring.api.ProgressEvent;
@@ -47,6 +48,7 @@ public class PhpWhereUsedQueryPlugin extends ProgressProviderAdapter implements 
         this.usages = refactoring.getRefactoringSource().lookup(WhereUsedSupport.class);
     }
 
+    @CheckForNull
     @Override
     public Problem prepare(final RefactoringElementsBag elementsBag) {
         this.usages.clearResults();
@@ -116,16 +118,19 @@ public class PhpWhereUsedQueryPlugin extends ProgressProviderAdapter implements 
                 : false;
     }
 
+    @CheckForNull
     @Override
     public Problem preCheck() {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Problem fastCheckParameters() {
         return null;

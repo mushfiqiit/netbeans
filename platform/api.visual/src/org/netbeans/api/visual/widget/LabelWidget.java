@@ -18,6 +18,7 @@
  */
 package org.netbeans.api.visual.widget;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.visual.util.GeomUtil;
 
 import java.awt.*;
@@ -61,7 +62,7 @@ public class LabelWidget extends Widget {
         NORMAL, ROTATE_90//, ROTATE_180, ROTATE_270, MIRROR, MIRROR_ROTATE_90, MIRROR_ROTATE_180, MIRROR_ROTATE_270
     }
 
-    private String label;
+    @NullAllowed private String label;
     private Alignment alignment = Alignment.LEFT;
     private VerticalAlignment verticalAlignment = VerticalAlignment.BASELINE;
     private Orientation orientation = Orientation.NORMAL;
@@ -69,8 +70,8 @@ public class LabelWidget extends Widget {
     private boolean useGlyphVector = false;
 
     private GlyphVector cacheGlyphVector;
-    private String cacheLabel;
-    private Font cacheFont;
+    @NullAllowed private String cacheLabel;
+    @NullAllowed private Font cacheFont;
 
     /**
      * Creates a label widget.
@@ -85,7 +86,7 @@ public class LabelWidget extends Widget {
      * @param scene the scene
      * @param label the label
      */
-    public LabelWidget (Scene scene, String label) {
+    public LabelWidget (Scene scene, @NullAllowed String label) {
         super (scene);
         setOpaque (false);
 //        setCursor (new Cursor (Cursor.TEXT_CURSOR));
@@ -105,7 +106,7 @@ public class LabelWidget extends Widget {
      * Sets a label.
      * @param label the label
      */
-    public void setLabel (String label) {
+    public void setLabel (@NullAllowed String label) {
         if (GeomUtil.equals (this.label, label))
             return;
         this.label = label;

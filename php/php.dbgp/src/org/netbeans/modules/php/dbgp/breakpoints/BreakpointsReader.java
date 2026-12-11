@@ -20,6 +20,7 @@ package org.netbeans.modules.php.dbgp.breakpoints;
 
 import java.net.MalformedURLException;
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.Properties;
 import org.netbeans.modules.php.dbgp.breakpoints.FunctionBreakpoint.Type;
 import org.openide.filesystems.FileObject;
@@ -48,6 +49,7 @@ public class BreakpointsReader implements Properties.Reader {
         return SUPPORTED_CLASS_NAMES;
     }
 
+    @CheckForNull
     @Override
     public Object read(String typeID, Properties properties) {
         if (typeID.equals(LineBreakpoint.class.getName())) {
@@ -113,6 +115,7 @@ public class BreakpointsReader implements Properties.Reader {
         }
     }
 
+    @CheckForNull
     private Line getLine(String url, int lineNumber) {
         FileObject file = getFileObject(url);
         if (file == null) {
@@ -121,6 +124,7 @@ public class BreakpointsReader implements Properties.Reader {
         return Utils.getLine(file, lineNumber);
     }
 
+    @CheckForNull
     private FileObject getFileObject(String url) {
         FileObject file;
         try {

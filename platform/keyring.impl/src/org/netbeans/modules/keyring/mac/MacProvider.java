@@ -22,6 +22,7 @@ package org.netbeans.modules.keyring.mac;
 import com.sun.jna.Pointer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.keyring.impl.KeyringSupport;
 import org.netbeans.spi.keyring.KeyringProvider;
 import org.openide.util.Utilities;
@@ -49,6 +50,7 @@ public class MacProvider implements KeyringProvider {
         return Utilities.isMac();
     }
 
+    @CheckForNull
     @Override
     public char[] read(String key) {
         byte[] serviceName = key.getBytes(UTF_8);

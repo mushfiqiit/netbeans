@@ -25,6 +25,7 @@ import java.awt.event.ActionListener;
 import javax.swing.Action;
 import javax.swing.JComponent;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.modules.debugger.jpda.ui.breakpoints.ControllerProvider;
 import org.netbeans.spi.viewmodel.NodeActionsProvider;
@@ -89,7 +90,7 @@ public class ComponentBreakpointsActionsProvider implements NodeActionsProviderF
             original.performDefaultAction (node);
     }
     
-    public static JComponent getCustomizerComponent(Breakpoint b) {
+    public static JComponent getCustomizerComponent(@NullAllowed Breakpoint b) {
         JComponent c = null;
         if (b instanceof ComponentBreakpoint) {
             c = new ComponentBreakpointPanel((ComponentBreakpoint) b);
@@ -100,7 +101,7 @@ public class ComponentBreakpointsActionsProvider implements NodeActionsProviderF
          return c;
     }
 
-    public static void customize (Breakpoint b) {
+    public static void customize (@NullAllowed Breakpoint b) {
         JComponent c = getCustomizerComponent(b);
         HelpCtx helpCtx = HelpCtx.findHelp (c);
         if (helpCtx == null) {

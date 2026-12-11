@@ -136,7 +136,7 @@ public final class LibrariesNode extends AbstractNode {
     private static final Image ICON_BADGE = ImageUtilities.loadImage("org/netbeans/modules/java/api/common/project/ui/resources/libraries-badge.png");    //NOI18N
     public static final RequestProcessor rp = new RequestProcessor ();
     private static Icon folderIconCache;
-    private static Icon openedFolderIconCache;
+    @NullAllowed private static Icon openedFolderIconCache;
 
     private final String displayName;
     private final Action[] librariesNodeActions;
@@ -157,7 +157,7 @@ public final class LibrariesNode extends AbstractNode {
      * @param librariesNodeActions actions which should be available on the created node.
      */
     public LibrariesNode (String displayName, Project project, PropertyEvaluator eval, UpdateHelper helper, ReferenceHelper refHelper,
-                   String classPathProperty, String[] classPathIgnoreRef, String platformProperty,
+                   String classPathProperty, String[] classPathIgnoreRef, @NullAllowed String platformProperty,
                    Action[] librariesNodeActions, String webModuleElementName, ClassPathSupport cs,
                    Callback extraKeys) {
         this(
@@ -223,11 +223,11 @@ public final class LibrariesNode extends AbstractNode {
         private final List<String> classPathProperties = new ArrayList<String>();
         private String name = NbBundle.getMessage(LibrariesNode.class, "TXT_LibrariesNode");
         private Pair<Pair<String,String>,ClassPath> boot = Pair.<Pair<String,String>,ClassPath>of(Pair.<String,String>of(null,null),null);
-        private Pair<Set<String>,ClassPath> modulePath;
-        private String webModuleElementName;
-        private NodeList<Key> extraNodes;
-        private ClassPath sourcePath;
-        private ClassPath moduleSourcePath;
+        @NullAllowed private Pair<Set<String>,ClassPath> modulePath;
+        @NullAllowed private String webModuleElementName;
+        @NullAllowed private NodeList<Key> extraNodes;
+        @NullAllowed private ClassPath sourcePath;
+        @NullAllowed private ClassPath moduleSourcePath;
 
         public Builder(
             @NonNull final Project project,
@@ -540,7 +540,7 @@ public final class LibrariesNode extends AbstractNode {
     }
 
     public static Action createAddLibraryAction (ReferenceHelper helper,
-            SourceRoots sources, LibraryChooser.Filter filter) {
+            SourceRoots sources, @NullAllowed LibraryChooser.Filter filter) {
         return new AddLibraryAction(
                 helper,
                 sources::getRoots,
@@ -626,19 +626,19 @@ public final class LibrariesNode extends AbstractNode {
         private final Pair<Set<String>,ClassPath> modulePath;
         private final Set<String> classPathIgnoreRef;
         private final Set<String> modulePathIgnoreRef;
-        private final String webModuleElementName;
+        @NullAllowed private final String webModuleElementName;
         private final ClassPathSupport cs;
         private final SourceLevelQuery.Result slResult;
-        private final ClassPath sourcePath;
-        private final ClassPath moduleSourcePath;
+        @NullAllowed private final ClassPath sourcePath;
+        @NullAllowed private final ClassPath moduleSourcePath;
         
-        private Callback extraKeys;
+        @NullAllowed private Callback extraKeys;
         private Project project;
         
         //XXX: Workaround: classpath is used only to listen on non existent files.
         // This should be removed when there will be API for it
         // See issue: http://www.netbeans.org/issues/show_bug.cgi?id=33162
-        private RootsListener fsListener;
+        @NullAllowed private RootsListener fsListener;
         private final AtomicReference<CompilerOptionsQuery.Result> coResult;
         private final AtomicReference<PropertyChangeListener[]> sourceRootsListener;
 
@@ -1187,6 +1187,7 @@ public final class LibrariesNode extends AbstractNode {
             }
         }
 
+        @CheckForNull
         private static SourceGroup createFileSourceGroup (File file, Collection<? super URL> rootsList) {
             Icon icon;
             Icon openedIcon;
@@ -1297,7 +1298,7 @@ public final class LibrariesNode extends AbstractNode {
         private static final class RemoveFromModuleInfo implements Consumer<Pair<String,String>> {
             private final UpdateHelper helper;
             private final PropertyEvaluator eval;
-            private final ClassPath sourcePath;
+            @NullAllowed private final ClassPath sourcePath;
             
             RemoveFromModuleInfo(
                     @NonNull final UpdateHelper helper,
@@ -1382,8 +1383,8 @@ public final class LibrariesNode extends AbstractNode {
         private AntArtifact antArtifact;
         private URI uri;
         private String anID;
-        private final Consumer<Pair<String,String>> preRemoveAction;
-        private final Consumer<Pair<String,String>> postRemoveAction;
+        @NullAllowed private final Consumer<Pair<String,String>> preRemoveAction;
+        @NullAllowed private final Consumer<Pair<String,String>> postRemoveAction;
         private final boolean shared;
 
         private static Key platform() {
@@ -1794,7 +1795,7 @@ public final class LibrariesNode extends AbstractNode {
             return this.sources.get().length > 0;
         }
 
-        private void addJarOrFolder (String[] filePaths, final String[] pathBasedVariables, FileFilter fileFilter, File base) {
+        private void addJarOrFolder (String[] filePaths, @NullAllowed final String[] pathBasedVariables, FileFilter fileFilter, File base) {
             final FileObject[] roots = this.sources.get();
             if (roots.length == 0) {
                 return;
@@ -2010,6 +2011,7 @@ public final class LibrariesNode extends AbstractNode {
         PathFinder() {
         }
 
+        @CheckForNull
         @Override
         public Node findPath(Node root, Object target) {
             Node result = null;

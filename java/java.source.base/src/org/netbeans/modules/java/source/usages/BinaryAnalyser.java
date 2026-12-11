@@ -331,7 +331,7 @@ public class BinaryAnalyser {
     private final LowMemoryWatcher lmListener;
     private final Config cfg;
     //@NotThreadSafe
-    private Pair<LongHashMap<String>,Set<String>> timeStamps;
+    @NullAllowed private Pair<LongHashMap<String>,Set<String>> timeStamps;
 
     BinaryAnalyser (final @NonNull ClassIndexImpl.Writer writer, final @NonNull File cacheRoot) {
        Parameters.notNull("writer", writer);   //NOI18N
@@ -355,7 +355,7 @@ public class BinaryAnalyser {
      * @param scanning context
      */
     @NonNull
-    public final Changes analyse (final @NonNull Context ctx, URL processRoot, Predicate<ClassFile> accept) throws IOException, IllegalArgumentException  {
+    public final Changes analyse (final @NonNull Context ctx, URL processRoot, @NullAllowed Predicate<ClassFile> accept) throws IOException, IllegalArgumentException  {
         return analyse(ctx, createProcessor(ctx, processRoot), accept);
     }
 
@@ -370,7 +370,7 @@ public class BinaryAnalyser {
     }
 
     @NonNull
-    private Changes analyse (final @NonNull Context ctx, final @NonNull RootProcessor p, Predicate<ClassFile> accept) throws IOException, IllegalArgumentException  {
+    private Changes analyse (final @NonNull Context ctx, final @NonNull RootProcessor p, @NullAllowed Predicate<ClassFile> accept) throws IOException, IllegalArgumentException  {
         Parameters.notNull("ctx", ctx); //NOI18N
         if (p.execute(accept)) {
             if (!p.hasChanges() && timeStampsEmpty()) {
@@ -665,7 +665,7 @@ public class BinaryAnalyser {
         this.toDelete.add(Pair.<String,String>of(className, fileName));
     }
 
-    private void analyse (final InputStream inputStream, Predicate<ClassFile> accept) throws IOException {
+    private void analyse (final InputStream inputStream, @NullAllowed Predicate<ClassFile> accept) throws IOException {
         final ClassFile classFile = new ClassFile(inputStream);
         if (accept != null && !accept.test(classFile)) {
             return;
@@ -774,7 +774,7 @@ public class BinaryAnalyser {
         private final ClassFile classFile;
         private final Config.IdentLevel idLvl;
         private final String className;
-        private final String fileName;
+        @NullAllowed private final String fileName;
         private final UsagesData<ClassName> usages = new UsagesData<>(CONVERTOR);
 
         ClassFileProcessor(
@@ -1163,7 +1163,7 @@ public class BinaryAnalyser {
         static final RootProcessor UP_TO_DATE = new RootProcessor() {
             @Override
             @NonNull
-            protected boolean executeImpl(Predicate<ClassFile> accept) throws IOException {
+            protected boolean executeImpl(@NullAllowed Predicate<ClassFile> accept) throws IOException {
                 return true;
             }
         };
@@ -1185,7 +1185,7 @@ public class BinaryAnalyser {
         }
 
         @NonNull
-        protected final boolean execute(Predicate<ClassFile> accept) throws IOException {
+        protected final boolean execute(@NullAllowed Predicate<ClassFile> accept) throws IOException {
             final boolean res = executeImpl(accept);
             if (res) {
                 result.sort(COMPARATOR);
@@ -1235,7 +1235,7 @@ public class BinaryAnalyser {
         }
 
         @NonNull
-        protected abstract boolean executeImpl(Predicate<ClassFile> accept) throws IOException;
+        protected abstract boolean executeImpl(@NullAllowed Predicate<ClassFile> accept) throws IOException;
     }
 
     private final class ArchiveProcessor extends RootProcessor {
@@ -1258,7 +1258,7 @@ public class BinaryAnalyser {
 
         @Override
         @NonNull
-        protected boolean executeImpl(Predicate<ClassFile> accept) throws IOException {
+        protected boolean executeImpl(@NullAllowed Predicate<ClassFile> accept) throws IOException {
             try {
                 while(entries.hasMoreElements()) {
                     final ZipEntry ze;
@@ -1353,7 +1353,7 @@ public class BinaryAnalyser {
 
         @Override
         @NonNull
-        protected boolean executeImpl(Predicate<ClassFile> accept) throws IOException {
+        protected boolean executeImpl(@NullAllowed Predicate<ClassFile> accept) throws IOException {
             while (!todo.isEmpty()) {
                 File file = todo.removeFirst();
                 if (file.isDirectory()) {
@@ -1436,7 +1436,7 @@ public class BinaryAnalyser {
 
         @Override
         @NonNull
-        protected boolean executeImpl(Predicate<ClassFile> accept) throws IOException {
+        protected boolean executeImpl(@NullAllowed Predicate<ClassFile> accept) throws IOException {
             for (File file : todo) {
                 long fileMTime = file.lastModified();
                 String relativePath = FileObjects.convertFolder2Package(FileObjects.getRelativePath(todoRoot, file), File.separatorChar);
@@ -1505,7 +1505,7 @@ public class BinaryAnalyser {
         }
 
         @Override
-        protected boolean executeImpl(Predicate<ClassFile> accept) throws IOException {
+        protected boolean executeImpl(@NullAllowed Predicate<ClassFile> accept) throws IOException {
             final boolean[] cancelled = new boolean[1];
             final char separator = rootPath.getFileSystem().getSeparator().charAt(0);
             Files.walkFileTree(rootPath, new FileVisitor<Path>() {
@@ -1603,7 +1603,7 @@ public class BinaryAnalyser {
 
         @Override
         @NonNull
-        protected boolean executeImpl(Predicate<ClassFile> accept) throws IOException {
+        protected boolean executeImpl(@NullAllowed Predicate<ClassFile> accept) throws IOException {
             while (todo.hasMoreElements()) {
                 FileObject fo = todo.nextElement();
                 if (accepts(fo.getNameExt())) {
@@ -1644,7 +1644,7 @@ public class BinaryAnalyser {
 
         @Override
         @NonNull
-        protected boolean executeImpl(Predicate<ClassFile> accept) throws IOException {
+        protected boolean executeImpl(@NullAllowed Predicate<ClassFile> accept) throws IOException {
             if (hasChanges()) {
                 writer.clear();
             }

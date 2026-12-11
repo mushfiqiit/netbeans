@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.php.editor.lexer;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenUtilities;
 import org.netbeans.spi.lexer.Lexer;
@@ -91,6 +92,7 @@ public final class PHPTopLexer implements Lexer<PHPTopTokenId> {
             }
         }
 
+        @CheckForNull
         public PHPTopTokenId nextToken() {
             int c = input.read();
             int hereDocStart = -1;

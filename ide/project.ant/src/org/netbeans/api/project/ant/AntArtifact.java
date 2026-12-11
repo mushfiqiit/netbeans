@@ -31,6 +31,7 @@ import java.util.Properties;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.openide.filesystems.FileObject;
@@ -158,6 +159,7 @@ public abstract class AntArtifact {
      * @return the artifact file on disk, or null if it could not be found
      * @deprecated use {@link #getArtifactFiles} instead
      */
+    @CheckForNull
     @Deprecated
     public final FileObject getArtifactFile() {
         FileObject fos[] = getArtifactFiles();
@@ -168,6 +170,7 @@ public abstract class AntArtifact {
         }
     }
     
+    @CheckForNull
     private FileObject getArtifactFile(URI artifactLocation) {
         assert !artifactLocation.isAbsolute() ||
             (!artifactLocation.isOpaque() && "file".equals(artifactLocation.getScheme())) // NOI18N

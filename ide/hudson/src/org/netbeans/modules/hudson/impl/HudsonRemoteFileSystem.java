@@ -42,6 +42,8 @@ import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.hudson.api.ConnectionBuilder;
 import org.netbeans.modules.hudson.api.HudsonJob;
 import org.netbeans.modules.hudson.api.HudsonJobBuild;
@@ -264,7 +266,7 @@ final class HudsonRemoteFileSystem extends RemoteFileSystem implements
                 } else {
                     class HeaderCachedInputStream extends InputStream {
                         int p;
-                        InputStream delegate;
+                        @NullAllowed InputStream delegate;
                         public int read() throws IOException {
                             if (delegate != null) {
                                 return delegate.read();
@@ -369,6 +371,7 @@ final class HudsonRemoteFileSystem extends RemoteFileSystem implements
 
         static Set<HudsonRemoteFileSystem> workspaces = null;
 
+        @CheckForNull
         public URL getURL(FileObject fo, int type) {
             synchronized (Mapper.class) {
                 if (workspaces == null) { // shortcut
@@ -378,6 +381,7 @@ final class HudsonRemoteFileSystem extends RemoteFileSystem implements
             return doGetURL(fo);
         }
 
+        @CheckForNull
         public FileObject[] getFileObjects(URL url) {
             synchronized (Mapper.class) {
                 if (workspaces == null) { // shortcut
@@ -387,6 +391,7 @@ final class HudsonRemoteFileSystem extends RemoteFileSystem implements
             return doGetFileObjects(url);
         }
 
+        @CheckForNull
         private static URL doGetURL(FileObject fo) {
             try {
                 FileSystem fs = fo.getFileSystem();
@@ -399,6 +404,7 @@ final class HudsonRemoteFileSystem extends RemoteFileSystem implements
             return null;
         }
 
+        @CheckForNull
         private static FileObject[] doGetFileObjects(URL url) {
             HudsonRemoteFileSystem fs = null;
             String urlS = url.toString();

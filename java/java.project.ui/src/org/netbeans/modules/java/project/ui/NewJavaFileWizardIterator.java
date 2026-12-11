@@ -206,7 +206,7 @@ public class NewJavaFileWizardIterator implements WizardDescriptor.AsynchronousI
         return sourceGroups.toArray (new SourceGroup [0]);
     }
     
-    private String[] createSteps(String[] before, WizardDescriptor.Panel[] panels) {
+    private String[] createSteps(@NullAllowed String[] before, WizardDescriptor.Panel[] panels) {
         assert panels != null;
         // hack to use the steps set before this panel processed
         int diff = 0;
@@ -226,7 +226,7 @@ public class NewJavaFileWizardIterator implements WizardDescriptor.AsynchronousI
         return res;
     }
     
-    private void addRequires(FileObject createdFile, String createdModuleName, Set<String> requiredModuleNames) throws IOException {
+    private void addRequires(FileObject createdFile, @NullAllowed String createdModuleName, @NullAllowed Set<String> requiredModuleNames) throws IOException {
         if (requiredModuleNames == null) {
             requiredModuleNames = new LinkedHashSet<>();
             ClassPath modulePath = ClassPath.getClassPath(createdFile, JavaClassPathConstants.MODULE_COMPILE_PATH);
@@ -418,7 +418,7 @@ public class NewJavaFileWizardIterator implements WizardDescriptor.AsynchronousI
     private transient int index;
     private transient WizardDescriptor.Panel[] panels;
     private transient WizardDescriptor wiz;
-    private transient WizardDescriptor.Iterator<WizardDescriptor> projectSpecificIterator;
+    @NullAllowed private transient WizardDescriptor.Iterator<WizardDescriptor> projectSpecificIterator;
     
     @Override
     public void initialize(WizardDescriptor wiz) {

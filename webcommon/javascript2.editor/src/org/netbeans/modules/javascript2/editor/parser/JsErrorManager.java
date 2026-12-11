@@ -40,7 +40,9 @@ import org.antlr.v4.runtime.RecognitionException;
 import org.antlr.v4.runtime.Recognizer;
 import org.antlr.v4.runtime.atn.ATNConfigSet;
 import org.antlr.v4.runtime.dfa.DFA;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocument;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.lexer.Language;
@@ -93,9 +95,9 @@ public class JsErrorManager extends ErrorManager implements ANTLRErrorListener {
 
     private final Language<JsTokenId> language;
 
-    private List<ParserError> parserErrors;
+    @NullAllowed private List<ParserError> parserErrors;
 
-    private List<JsParserError> convertedErrors;
+    @NullAllowed private List<JsParserError> convertedErrors;
 
     private static final Map<String, JsTokenId> JS_TEXT_TOKENS = new HashMap<>();
 
@@ -112,6 +114,7 @@ public class JsErrorManager extends ErrorManager implements ANTLRErrorListener {
         this.language = language;
     }
 
+    @CheckForNull
     Error getMissingCurlyError() {
         if (parserErrors == null) {
             return null;
@@ -135,6 +138,7 @@ public class JsErrorManager extends ErrorManager implements ANTLRErrorListener {
         return null;
     }
 
+    @CheckForNull
     Error getMissingSemicolonError() {
         if (parserErrors == null) {
             return null;
@@ -291,6 +295,7 @@ public class JsErrorManager extends ErrorManager implements ANTLRErrorListener {
         return (indexOfSpace != -1) ? afterExpected.substring(0, indexOfSpace) : afterExpected;
     }
 
+    @CheckForNull
     public static JsTokenId getJsTokenFromString(String name) {
         return JS_TEXT_TOKENS.get(name);
     }

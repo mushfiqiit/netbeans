@@ -35,6 +35,7 @@ import java.util.WeakHashMap;
 import java.util.zip.GZIPOutputStream;
 
 import javax.management.StandardMBean;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -50,7 +51,7 @@ class SamplesOutputStream {
 
     OutputStream outStream;
     Map<Long, ThreadInfo> lastThreadInfos;
-    Map<StackTraceElement, WeakReference<StackTraceElement>> steCache;
+    @NullAllowed Map<StackTraceElement, WeakReference<StackTraceElement>> steCache;
     List<Sample> samples;
     Sampler progress;
     int maxSamples;

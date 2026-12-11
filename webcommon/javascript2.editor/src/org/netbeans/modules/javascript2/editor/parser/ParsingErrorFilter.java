@@ -24,6 +24,7 @@ import java.util.Collection;
 import javax.swing.SwingUtilities;
 import javax.swing.text.Document;
 import javax.swing.text.StyledDocument;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.modules.css.lib.api.FilterableError;
@@ -62,6 +63,7 @@ public class ParsingErrorFilter {
      * @param file
      * @return
      */
+    @CheckForNull
     public static FilterableError.SetFilterAction getDisableFilterAction(@NonNull FileObject file) {
         FileObject source = file;
         for (; file != null && FileOwnerQuery.getOwner(file) != null; file = file.getParent()) {

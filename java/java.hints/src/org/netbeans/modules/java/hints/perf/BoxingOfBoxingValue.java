@@ -20,6 +20,7 @@ package org.netbeans.modules.java.hints.perf;
 
 import com.sun.source.tree.Tree;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.GeneratorUtilities;
 import org.netbeans.api.java.source.TreePathHandle;
 import org.netbeans.api.java.source.WorkingCopy;
@@ -87,6 +88,7 @@ public class BoxingOfBoxingValue {
                 TreePathHandle.create(p, ctx.getInfo())).toEditorFix());
     }
 
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(value = "(java.lang.Byte)$v", constraints = @ConstraintVariableType(variable = "$v", type = "java.lang.Byte")),
         @TriggerPattern(value = "(java.lang.Character)$v", constraints = @ConstraintVariableType(variable = "$v", type = "java.lang.Character")),

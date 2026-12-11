@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.javafx2.editor.parser.processors;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javafx2.editor.parser.BuildEnvironment;
 import org.netbeans.modules.javafx2.editor.parser.ModelBuilderStep;
 import java.util.Collections;
@@ -40,7 +41,7 @@ import org.openide.util.NbBundle;
  * @author sdedic
  */
 public class NamedInstancesCollector extends FxNodeVisitor.ModelTreeTraversal implements ModelBuilderStep {
-    private Map<String, FxInstance> instances = null;
+    @NullAllowed private Map<String, FxInstance> instances = null;
     
     private BuildEnvironment env;
 
@@ -101,7 +102,7 @@ public class NamedInstancesCollector extends FxNodeVisitor.ModelTreeTraversal im
         super.visitBaseInstance(i);
     }
     
-    private FxNode parentNode;
+    @NullAllowed private FxNode parentNode;
     
     public void visitNode(FxNode node) {
         FxNode previous = this.parentNode;

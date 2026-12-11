@@ -38,6 +38,8 @@ import java.util.Set;
 import java.util.prefs.Preferences;
 import javax.swing.Action;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.Session;
 import org.netbeans.modules.debugger.ui.views.debugging.DebuggingViewComponent;
@@ -163,6 +165,7 @@ public final class DebuggingView {
          * Get a current thread, if any.
          * @return a current thread, or <code>null</code>.
          */
+        @CheckForNull
         public abstract DVThread getCurrentThread();
         
         /**
@@ -189,6 +192,7 @@ public final class DebuggingView {
          * @param thread the thread
          * @return the thread icon
          */
+        @CheckForNull
         public abstract Image getIcon(DVThread thread);
 
         /**
@@ -206,6 +210,7 @@ public final class DebuggingView {
          * Get the set of detected deadlocks, if any.
          * @return The set of deadlocks, or <code>null</code> when no deadlocks are detected.
          */
+        @CheckForNull
         public abstract Set<Deadlock> getDeadlocks();
         
         /**
@@ -242,7 +247,7 @@ public final class DebuggingView {
          * @param oldValue old value
          * @param newValue new value
          */
-        protected final void firePropertyChange(String propertyName, Object oldValue, Object newValue) {
+        protected final void firePropertyChange(String propertyName, @NullAllowed Object oldValue, @NullAllowed Object newValue) {
             pcs.firePropertyChange(propertyName, oldValue, newValue);
         }
         
@@ -383,6 +388,7 @@ public final class DebuggingView {
          * Lists threads that hold monitors that this thread is waiting on.
          * @return list of locker threads
          */
+        @CheckForNull
         public List<DVThread> getLockerThreads();
         
         /**
@@ -394,6 +400,7 @@ public final class DebuggingView {
          * Get current breakpoint, if any. This is a breakpoint that this thread is suspended on.
          * @return the current breakpoint or <code>null</code>
          */
+        @CheckForNull
         public Breakpoint getCurrentBreakpoint();
         
         /**
@@ -481,6 +488,7 @@ public final class DebuggingView {
          * @return a source URI, or <code>null</code> if the file is unknown.
          * @since 2.65
          */
+        @CheckForNull
         URI getSourceURI();
 
         /**
@@ -535,7 +543,7 @@ public final class DebuggingView {
          *
          * @since 2.70
          */
-        public PopException(String message) {
+        public PopException(@NullAllowed String message) {
             super(message);
         }
     }
@@ -644,9 +652,9 @@ public final class DebuggingView {
         }
         
         private final FilterImpl fimpl;
-        private final Group group;
+        @NullAllowed private final Group group;
         
-        DVFilter (FilterImpl fimpl, Group group) {
+        DVFilter (FilterImpl fimpl, @NullAllowed Group group) {
             this.fimpl = fimpl;
             this.group = group;
             if (group != null) {
@@ -662,6 +670,7 @@ public final class DebuggingView {
          * Get the filter group.
          * @return the filter group, or <code>null</code> when the filter has no group
          */
+        @CheckForNull
         public Group getGroup() {
             return group;
         }

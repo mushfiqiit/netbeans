@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.autoupdate.ui.wizards;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.InstallSupport;
 import org.netbeans.api.autoupdate.OperationContainer;
 import org.netbeans.api.autoupdate.OperationSupport;
@@ -38,13 +40,13 @@ public class UninstallUnitWizardModel extends OperationWizardModel {
     /**
      * The nested install operation
      */
-    private OperationContainer<InstallSupport>  installContainer;
+    @NullAllowed private OperationContainer<InstallSupport>  installContainer;
     private OperationContainer<OperationSupport> customContainer;
     
     /**
      * Supplemental model that serves for implied install process
      */
-    private InstallUnitWizardModel nestedInstall;
+    @NullAllowed private InstallUnitWizardModel nestedInstall;
     
     /** 
      @param doAction if is null it means doUninstall, false means doDisable, true means doEnable
@@ -111,6 +113,7 @@ public class UninstallUnitWizardModel extends OperationWizardModel {
         return container;
     }
     
+    @CheckForNull
     @Override
     public OperationContainer<InstallSupport> getInstallContainer() {
         return installContainer;

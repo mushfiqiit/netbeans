@@ -134,7 +134,7 @@ public final class HintsPanel extends javax.swing.JPanel   {
     });
     
     //AWT only:
-    private HintMetadata toSelect = null;
+    @NullAllowed private HintMetadata toSelect = null;
     
     DefaultMutableTreeNode extraNode = new DefaultMutableTreeNode(NbBundle.getMessage(HintsPanel.class, "CTL_DepScanning")); //NOI18N
     private boolean hasNewHints;
@@ -178,7 +178,7 @@ public final class HintsPanel extends javax.swing.JPanel   {
         init(null, true, false, false, true, true, true, false);
         configCombo.setSelectedItem(preselected);
     }
-    public HintsPanel(HintMetadata preselected, @NullAllowed final CustomizerContext<?, ?> cc, ClassPathBasedHintWrapper cpBased) {
+    public HintsPanel(@NullAllowed HintMetadata preselected, @NullAllowed final CustomizerContext<?, ?> cc, ClassPathBasedHintWrapper cpBased) {
         this.cpBased = cpBased;
         this.queryStatus = cc == null ? QueryStatus.NEVER : QueryStatus.SHOW_QUERIES;
         this.showHeavyInspections = true;
@@ -208,7 +208,7 @@ public final class HintsPanel extends javax.swing.JPanel   {
         configurationsPanel.setVisible(false);
     }
     
-    public void setOverlayPreferences(HintsSettings configurations, boolean direct) {
+    public void setOverlayPreferences(@NullAllowed HintsSettings configurations, boolean direct) {
         if (logic != null)
             logic.setOverlayPreferences(configurations, direct);
     }
@@ -217,7 +217,7 @@ public final class HintsPanel extends javax.swing.JPanel   {
         return hasNewHints;
     }
     
-    private OptionsFilter optionsFilter;
+    @NullAllowed private OptionsFilter optionsFilter;
     
     private void setModel(DefaultTreeModel errorTreeModel) {
         if (optionsFilter!=null) {
@@ -740,7 +740,7 @@ public final class HintsPanel extends javax.swing.JPanel   {
         }
 }//GEN-LAST:event_newButtonActionPerformed
 
-    private String customHintCodeBeforeEditing;
+    @NullAllowed private String customHintCodeBeforeEditing;
     private boolean wasModified;
     
     private void editScriptButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_editScriptButtonActionPerformed
@@ -1267,11 +1267,11 @@ public final class HintsPanel extends javax.swing.JPanel   {
         return defaultTreeModel;
     }
 
-    public void select(HintMetadata hm) {
+    public void select(@NullAllowed HintMetadata hm) {
         select(hm, false);
     }
     
-    public void select(HintMetadata hm, boolean setFocus) {
+    public void select(@NullAllowed HintMetadata hm, boolean setFocus) {
         if (errorTree == null) {
             //lazy init:
             toSelect = hm;
@@ -1386,9 +1386,9 @@ public final class HintsPanel extends javax.swing.JPanel   {
     private class RemoveHint extends AbstractAction {
 
         HintMetadata hint;
-        DefaultMutableTreeNode node;
+        @NullAllowed DefaultMutableTreeNode node;
 
-        public RemoveHint(DefaultMutableTreeNode node, HintMetadata hint) {
+        public RemoveHint(@NullAllowed DefaultMutableTreeNode node, HintMetadata hint) {
             super(NbBundle.getMessage(RemoveHint.class, "CTL_Delete"));
             this.hint = hint;
             this.node = node;

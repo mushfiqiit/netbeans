@@ -25,6 +25,7 @@ import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.Future;
 import java.util.concurrent.FutureTask;
 import java.util.logging.Level;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  *
@@ -70,6 +71,7 @@ public final class TasksCachedProcessor<P, R>
         if (f == null) {
             Callable<R> evaluation = new Callable<R>() {
 
+                @CheckForNull
                 @Override
                 public R call() throws InterruptedException {
                     return computable.compute(arg);

@@ -37,6 +37,8 @@ import javax.swing.table.TableCellRenderer;
 import javax.swing.table.TableColumn;
 import javax.swing.table.TableColumnModel;
 import javax.swing.table.TableModel;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.UpdateManager;
 
 /**
@@ -46,7 +48,7 @@ import org.netbeans.api.autoupdate.UpdateManager;
 public final class UnitTable extends JTable {
     private UnitCategoryTableModel model = null;
     private static final int DARKER_COLOR_COMPONENT = 10;
-    private TableCellRenderer enableRenderer = null;
+    @NullAllowed private TableCellRenderer enableRenderer = null;
     
     /** Creates a new instance of UpdateTable */
     public UnitTable (TableModel model) {
@@ -119,6 +121,7 @@ public final class UnitTable extends JTable {
         }
     }
     
+    @CheckForNull
     @Override
     public Component prepareRenderer (TableCellRenderer renderer,
             int rowIndex, int vColIndex) {

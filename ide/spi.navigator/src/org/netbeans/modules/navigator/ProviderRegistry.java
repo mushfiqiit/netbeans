@@ -29,6 +29,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.stream.Collectors;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.navigator.NavigatorPanel;
 import org.netbeans.spi.navigator.NavigatorPanel.DynamicRegistration;
 import org.openide.filesystems.FileObject;
@@ -50,15 +52,15 @@ class ProviderRegistry {
             new Lookup.Template<NavigatorPanel>(NavigatorPanel.class);
     
     /** singleton instance */
-    private static ProviderRegistry instance;
+    @NullAllowed private static ProviderRegistry instance;
     
     /** Mapping between mime types and provider instances. Note that 
      * Collections.EMPTY_LIST serves as special value telling us that
      * we already searched for providers for specific content type and found
      * no providers. This ensures no useless repetitive searches. 
      */
-    private Map<String, Collection<? extends NavigatorPanel>> contentTypes2Providers;
-    private Map<FileObject, Reference<Collection<? extends NavigatorPanel>>> file2Providers;
+    @NullAllowed private Map<String, Collection<? extends NavigatorPanel>> contentTypes2Providers;
+    @NullAllowed private Map<FileObject, Reference<Collection<? extends NavigatorPanel>>> file2Providers;
 
 
     /** Singleton, no external instantiation */
@@ -81,7 +83,8 @@ class ProviderRegistry {
      * @return Collection of providers, which implements NavigatorPanel interface.
      * Never return null, only empty List if no provider exists for given content type.
      */
-    public Collection<? extends NavigatorPanel> getProviders (String contentType, FileObject file) {
+    @CheckForNull
+    public Collection<? extends NavigatorPanel> getProviders (String contentType, @NullAllowed FileObject file) {
         if (contentTypes2Providers == null) {
             contentTypes2Providers = new HashMap<String, Collection<? extends NavigatorPanel>>(15);
         }

@@ -36,7 +36,9 @@ import javax.swing.event.ChangeListener;
 import javax.swing.text.Caret;
 import javax.swing.text.JTextComponent;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.JavaSource.Phase;
 import org.netbeans.api.java.source.JavaSource.Priority;
 import org.netbeans.api.java.source.JavaSourceTaskFactory;
@@ -61,7 +63,7 @@ public abstract class SelectionAwareJavaSourceTaskFactory extends JavaSourceTask
     private static final RequestProcessor WORKER = new RequestProcessor("SelectionAwareJavaSourceTaskFactory worker");
     
     private int timeout;
-    private String[] supportedMimeTypes;
+    @NullAllowed private String[] supportedMimeTypes;
     
     /**Construct the SelectionAwareJavaSourceTaskFactory with given {@link Phase} and {@link Priority}.
      *
@@ -127,6 +129,7 @@ public abstract class SelectionAwareJavaSourceTaskFactory extends JavaSourceTask
      * @return selection span in the current {@link JTextComponent} for a given file.
      *         <code>null</code> if no selection available so far.
      */
+    @CheckForNull
     public static synchronized int[] getLastSelection(FileObject file) {
         if (file == null) {
             throw new NullPointerException("Cannot pass null file!");
@@ -143,7 +146,7 @@ public abstract class SelectionAwareJavaSourceTaskFactory extends JavaSourceTask
         return new int[] {startPosition, endPosition};
     }
     
-    private static synchronized void setLastSelection(FileObject file, int startPosition, int endPosition) {
+    private static synchronized void setLastSelection(@NullAllowed FileObject file, int startPosition, int endPosition) {
         file2SelectionStartPosition.put(file, startPosition);
         file2SelectionEndPosition.put(file, endPosition);
     }

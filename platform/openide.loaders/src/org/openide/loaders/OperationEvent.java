@@ -21,6 +21,8 @@ package org.openide.loaders;
 
 import java.util.EventObject;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Lookup;
 import org.openide.filesystems.FileObject;
 
@@ -97,13 +99,13 @@ public class OperationEvent extends EventObject {
     */
     public static final class Move extends OperationEvent {
         /** original file */
-        private FileObject file;
+        @NullAllowed private FileObject file;
 
         static final long serialVersionUID =-7753279728025703632L;
         /** @param obj renamed object
         * @param file original primary file
         */
-        Move (DataObject obj, FileObject file) {
+        Move (DataObject obj, @NullAllowed FileObject file) {
             super (obj);
             this.file = file;
         }
@@ -111,6 +113,7 @@ public class OperationEvent extends EventObject {
         /** Get the original primary file.
         * @return the file
         */
+        @CheckForNull
         public FileObject getOriginalPrimaryFile () {
             return file;
         }

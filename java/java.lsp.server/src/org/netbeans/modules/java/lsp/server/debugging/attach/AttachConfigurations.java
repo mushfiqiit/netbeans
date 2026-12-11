@@ -39,6 +39,8 @@ import org.eclipse.lsp4j.MessageParams;
 import org.eclipse.lsp4j.MessageType;
 import org.eclipse.lsp4j.jsonrpc.messages.ResponseErrorCode;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.lsp.server.debugging.utils.ErrorUtilities;
 import org.netbeans.modules.java.lsp.server.protocol.DebugConnector;
 import org.netbeans.modules.java.lsp.server.protocol.NbCodeLanguageClient;
@@ -62,7 +64,7 @@ public final class AttachConfigurations {
 
     private final List<ConfigurationAttributes> configurations;
 
-    private AttachConfigurations(NbCodeClientCapabilities capa, List<Connector> attachingConnectors) {
+    private AttachConfigurations(@NullAllowed NbCodeClientCapabilities capa, List<Connector> attachingConnectors) {
         List<ConfigurationAttributes> configs = new ArrayList<>(5);
         for (Connector ac : attachingConnectors) {
             configs.add(new ConfigurationAttributes(capa, ac));
@@ -70,7 +72,7 @@ public final class AttachConfigurations {
         this.configurations = Collections.unmodifiableList(configs);
     }
 
-    public static AttachConfigurations get(NbCodeClientCapabilities capa) {
+    public static AttachConfigurations get(@NullAllowed NbCodeClientCapabilities capa) {
         List<AttachingConnector> attachingConnectors = Bootstrap.virtualMachineManager().attachingConnectors();
         List<ListeningConnector> listeningConnectors = Bootstrap.virtualMachineManager().listeningConnectors();
         List<Connector> connectors = new ArrayList<>(attachingConnectors.size() + listeningConnectors.size());
@@ -112,6 +114,7 @@ public final class AttachConfigurations {
         return connectors;
     }
 
+    @CheckForNull
     ConfigurationAttributes findConfiguration(Map<String, Object> attributes) {
         if (!CONFIG_TYPE.equals(attributes.get("type")) ||              // NOI18N
             !CONFIG_REQUEST.equals(attributes.get("request"))) {        // NOI18N

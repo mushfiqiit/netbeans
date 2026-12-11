@@ -20,6 +20,8 @@
 package org.netbeans.modules.debugger.ui.eval;
 
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Represents one item in <code>SwitcherTable</class>.
@@ -37,10 +39,10 @@ public class SwitcherTableItem implements Comparable {
     private String htmlName;
 
     /** Item's description. Text which can be used for arbitrary purpose. */
-    private String description;
+    @NullAllowed private String description;
 
     /** Item's icon */
-    private Icon icon;
+    @NullAllowed private Icon icon;
     
     /** Indicates whether this item is active or not */
     private boolean active;
@@ -57,19 +59,19 @@ public class SwitcherTableItem implements Comparable {
     }
     
     /** Creates a new instance of SwitcherTableItem */
-    public SwitcherTableItem(Activatable activatable, String name, Icon icon) {
+    public SwitcherTableItem(Activatable activatable, String name, @NullAllowed Icon icon) {
         this(activatable, name, name, icon, false);
     }
     
     /** Creates a new instance of SwitcherTableItem */
     public SwitcherTableItem(Activatable activatable, String name, String htmlName,
-            Icon icon, boolean active) {
+            @NullAllowed Icon icon, boolean active) {
         this(activatable, name, htmlName, icon, active, null);
     }
     
     /** Creates a new instance of SwitcherTableItem */
     public SwitcherTableItem(Activatable activatable, String name, String htmlName,
-            Icon icon, boolean active, String description) {
+            @NullAllowed Icon icon, boolean active, @NullAllowed String description) {
         this.activatable = activatable;
         this.name = name;
         this.htmlName = htmlName;
@@ -103,11 +105,13 @@ public class SwitcherTableItem implements Comparable {
      * purpose. E.g. </code>KeyboardPopupSwitcher</code> uses it for statusbar
      * text.
      */
+    @CheckForNull
     public String getDescription() {
         return description;
     }
     
     /** Returns item's icon */
+    @CheckForNull
     public Icon getIcon() {
         return icon;
     }

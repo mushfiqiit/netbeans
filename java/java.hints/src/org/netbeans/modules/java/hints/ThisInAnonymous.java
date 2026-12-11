@@ -27,6 +27,7 @@ import java.util.Set;
 import javax.lang.model.element.Element;
 import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.java.source.TreeMaker;
 import org.netbeans.api.java.source.TreePathHandle;
@@ -50,6 +51,7 @@ import org.openide.util.NbBundle;
 public class ThisInAnonymous {
     private static final String THIS_KEYWORD = "this"; // NOI18N
 
+    @CheckForNull
     @TriggerPattern(value="synchronized ($this) { $stmts$; }")
     public static ErrorDescription hint(HintContext ctx) {
         TreePath thisVariable = ctx.getVariables().get("$this");
@@ -85,6 +87,7 @@ public class ThisInAnonymous {
     }
 
     private static final Set<ElementKind> LOCAL_CLASS_CONTAINERS = EnumSet.of(ElementKind.METHOD, ElementKind.CONSTRUCTOR);
+    @CheckForNull
     private static String getKey(Element e) {
         if (e == null) {
             return null;

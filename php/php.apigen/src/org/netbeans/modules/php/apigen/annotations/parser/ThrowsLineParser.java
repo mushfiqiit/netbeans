@@ -20,6 +20,7 @@ package org.netbeans.modules.php.apigen.annotations.parser;
 
 import java.util.HashMap;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.php.spi.annotation.AnnotationLineParser;
 import org.netbeans.modules.php.spi.annotation.AnnotationParsedLine;
@@ -33,6 +34,7 @@ class ThrowsLineParser implements AnnotationLineParser {
 
     static final String ANNOTATION_NAME = "throws"; //NOI18N
 
+    @CheckForNull
     @Override
     public AnnotationParsedLine parse(final String line) {
         AnnotationParsedLine result = null;

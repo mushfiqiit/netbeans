@@ -22,6 +22,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedList;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.html.editor.lib.api.ProblemDescription;
 import org.netbeans.modules.html.editor.lib.api.elements.*;
 
@@ -59,6 +60,7 @@ public class RootNode implements FeaturedNode {
         return filtered;
     }
 
+    @CheckForNull
     @Override
     public Node parent() {
         return null;
@@ -89,6 +91,7 @@ public class RootNode implements FeaturedNode {
         return Collections.emptyList();
     }
 
+    @CheckForNull
     @Override
     public Object getProperty(String propertyName) {
         return null;

@@ -19,6 +19,8 @@
 package org.netbeans.modules.nativeimage.api;
 
 import java.util.Objects;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * A source file information in the debuggee program.
@@ -27,10 +29,10 @@ import java.util.Objects;
  */
 public final class SourceInfo {
 
-    private final String fileName;
-    private final String fullName;
+    @NullAllowed private final String fileName;
+    @NullAllowed private final String fullName;
 
-    private SourceInfo(String fileName, String fullName) {
+    private SourceInfo(@NullAllowed String fileName, @NullAllowed String fullName) {
         this.fileName = fileName;
         this.fullName = fullName;
     }
@@ -40,6 +42,7 @@ public final class SourceInfo {
      *
      * @since 0.2
      */
+    @CheckForNull
     public String getFileName() {
         return fileName;
     }
@@ -49,6 +52,7 @@ public final class SourceInfo {
      *
      * @since 0.2
      */
+    @CheckForNull
     public String getFullName() {
         return fullName;
     }
@@ -103,8 +107,8 @@ public final class SourceInfo {
      */
     public static final class Builder {
 
-        private String fileName;
-        private String fullName;
+        @NullAllowed private String fileName;
+        @NullAllowed private String fullName;
 
         Builder() {}
 

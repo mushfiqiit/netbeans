@@ -27,6 +27,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.prefs.BackingStoreException;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.keyring.Keyring;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironmentFactory;
@@ -66,6 +67,7 @@ public final class PasswordManager {
      * @return password from memory or from Keyring if user selected "remember
      * password" in previous IDE invocation
      */
+    @CheckForNull
     public char[] getPassword(ExecutionEnvironment execEnv) {
         String key = ExecutionEnvironmentFactory.toUniqueID(execEnv);
         if (keepPasswordsInMemory) {

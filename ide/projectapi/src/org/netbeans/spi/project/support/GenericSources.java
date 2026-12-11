@@ -22,6 +22,8 @@ package org.netbeans.spi.project.support;
 import java.beans.PropertyChangeListener;
 import javax.swing.Icon;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
@@ -93,7 +95,7 @@ public class GenericSources {
      * @param openedIcon an opened variant icon to use, or null
      * @return a new group object
      */
-    public static SourceGroup group(Project p, FileObject rootFolder, String name, String displayName, Icon icon, Icon openedIcon) {
+    public static SourceGroup group(Project p, FileObject rootFolder, String name, String displayName, @NullAllowed Icon icon, Icon openedIcon) {
         Parameters.notNull("p", p);
         Parameters.notNull("rootFolder", rootFolder);
         Parameters.notNull("name", name);
@@ -107,10 +109,10 @@ public class GenericSources {
         private final FileObject rootFolder;
         private final String name;
         private final String displayName;
-        private final Icon icon;
+        @NullAllowed private final Icon icon;
         private final Icon openedIcon;
         
-        Group(Project p, FileObject rootFolder, String name, String displayName, Icon icon, Icon openedIcon) {
+        Group(Project p, FileObject rootFolder, String name, String displayName, @NullAllowed Icon icon, Icon openedIcon) {
             this.p = p;
             this.rootFolder = rootFolder;
             this.name = name;
@@ -134,6 +136,7 @@ public class GenericSources {
             return displayName;
         }
         
+        @CheckForNull
         @Override
         public Icon getIcon(boolean opened) {
             return opened ? icon : openedIcon;

@@ -21,6 +21,7 @@ package org.netbeans.modules.apisupport.project.ui.customizer;
 import java.beans.PropertyEditorSupport;
 import java.io.File;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.api.ManifestManager;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileUtil;
@@ -39,10 +40,10 @@ public final class ClusterizeInfo extends FilterNode
 implements Comparable<ClusterizeInfo> {
 
     final String path;
-    final ManifestManager mm;
+    @NullAllowed final ManifestManager mm;
     final File jar;
     private ClusterizeAction state = ClusterizeAction.IGNORE;
-    private Sheet sheet;
+    @NullAllowed private Sheet sheet;
 
     private static Node findNode(File f) {
         try {
@@ -58,7 +59,7 @@ implements Comparable<ClusterizeInfo> {
         return Node.EMPTY;
     }
 
-    ClusterizeInfo(String path, ManifestManager mm, File jar) {
+    ClusterizeInfo(String path, @NullAllowed ManifestManager mm, File jar) {
         super(findNode(jar), mm == null ? new Children.Array() : Children.LEAF);
         disableDelegation(DELEGATE_SET_DISPLAY_NAME | DELEGATE_SET_NAME | DELEGATE_SET_SHORT_DESCRIPTION | DELEGATE_SET_VALUE);
         enableDelegation(DELEGATE_GET_DISPLAY_NAME | DELEGATE_GET_NAME | DELEGATE_GET_SHORT_DESCRIPTION | DELEGATE_GET_VALUE);

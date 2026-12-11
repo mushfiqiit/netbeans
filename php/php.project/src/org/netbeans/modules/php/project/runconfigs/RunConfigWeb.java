@@ -22,6 +22,8 @@ import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.StringUtils;
 
 /**
@@ -29,11 +31,12 @@ import org.netbeans.modules.php.api.util.StringUtils;
  */
 public abstract class RunConfigWeb<T extends RunConfigWeb<?>> extends BaseRunConfig<T> {
 
-    protected String url;
+    @NullAllowed protected String url;
 
 
     //~ Methods
 
+    @CheckForNull
     public String getUrlHint() {
         try {
             URL fullUrl = getFullUrl();
@@ -46,6 +49,7 @@ public abstract class RunConfigWeb<T extends RunConfigWeb<?>> extends BaseRunCon
         return null;
     }
 
+    @CheckForNull
     private URL getFullUrl() throws MalformedURLException, URISyntaxException {
         URL retval = null;
         if (StringUtils.hasText(url)) {
@@ -76,7 +80,7 @@ public abstract class RunConfigWeb<T extends RunConfigWeb<?>> extends BaseRunCon
     }
 
     @SuppressWarnings("unchecked")
-    public T setUrl(String url) {
+    public T setUrl(@NullAllowed String url) {
         this.url = url;
         return (T) this;
     }

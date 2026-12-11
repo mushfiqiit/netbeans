@@ -31,6 +31,7 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.queries.FileEncodingQuery;
 import org.netbeans.modules.php.api.util.FileUtils;
 import org.netbeans.modules.php.spi.testing.coverage.Coverage;
@@ -52,8 +53,8 @@ public final class CloverLogParser extends DefaultHandler {
 
     private boolean inFile = false;
     private String filePath;
-    private FileMetrics fileMetrics;
-    private List<Coverage.Line> lines;
+    @NullAllowed private FileMetrics fileMetrics;
+    @NullAllowed private List<Coverage.Line> lines;
 
 
     private CloverLogParser() throws SAXException {

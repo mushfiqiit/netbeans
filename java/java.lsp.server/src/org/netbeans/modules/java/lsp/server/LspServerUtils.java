@@ -20,6 +20,7 @@ package org.netbeans.modules.java.lsp.server;
 
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.lsp.server.protocol.NbCodeLanguageClient;
 import org.netbeans.modules.java.lsp.server.protocol.Server;
 import org.openide.util.Lookup;
@@ -71,7 +72,7 @@ public class LspServerUtils {
      * @param client client instance or {@code null}.
      * @return true, if communication with the client would be broken
      */
-    public static final boolean isClientResponseThread(NbCodeLanguageClient client) {
+    public static final boolean isClientResponseThread(@NullAllowed NbCodeLanguageClient client) {
         return Server.isClientResponseThread(client);
     }
     

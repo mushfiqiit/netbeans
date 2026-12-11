@@ -29,6 +29,8 @@ import java.util.Set;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.DebuggerManagerAdapter;
@@ -48,7 +50,7 @@ public class JPDABreakpointsHandler extends DebuggerManagerAdapter implements Pr
 
     private static final String SOURCES_FOLDER = "sources"; // NOI18N
 
-    private final File niFileSources;
+    @NullAllowed private final File niFileSources;
     private final NIDebugger debugger;
     private final Set<JPDABreakpoint> attachedBreakpoints = new HashSet<>();
 
@@ -63,6 +65,7 @@ public class JPDABreakpointsHandler extends DebuggerManagerAdapter implements Pr
         }
     }
 
+    @CheckForNull
     private static File getNativeSources(File niFile) {
         File sources = new File(niFile.getParentFile(), SOURCES_FOLDER);
         if (sources.isDirectory()) {
@@ -116,6 +119,7 @@ public class JPDABreakpointsHandler extends DebuggerManagerAdapter implements Pr
         }
     }
 
+    @CheckForNull
     private Breakpoint added(JPDABreakpoint b) {
         if (b instanceof LineBreakpoint) {
             LineBreakpoint lb = (LineBreakpoint) b;
@@ -166,13 +170,14 @@ public class JPDABreakpointsHandler extends DebuggerManagerAdapter implements Pr
 
     private static class ValidityChanger extends ChangeEvent {
 
-        private final String validityMessage;
+        @NullAllowed private final String validityMessage;
 
-        ValidityChanger(Breakpoint.VALIDITY validity, String validityMessage) {
+        ValidityChanger(Breakpoint.VALIDITY validity, @NullAllowed String validityMessage) {
             super(validity);
             this.validityMessage = validityMessage;
         }
 
+        @CheckForNull
         @Override
         public String toString() {
             return validityMessage;

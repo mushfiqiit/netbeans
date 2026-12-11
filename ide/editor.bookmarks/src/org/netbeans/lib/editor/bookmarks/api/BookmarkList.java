@@ -36,8 +36,10 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.Element;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.editor.NbEditorUtilities;
 import org.netbeans.modules.editor.bookmarks.BookmarkChange;
 import org.netbeans.modules.editor.bookmarks.BookmarkHistory;
@@ -92,7 +94,7 @@ public final class BookmarkList {
     
     private Map<BookmarkInfo, Bookmark> info2bookmark;
     
-    private FileBookmarks fileBookmarks;
+    @NullAllowed private FileBookmarks fileBookmarks;
     
     private final PropertyChangeSupport propertyChangeSupport = new PropertyChangeSupport (this);
 
@@ -201,6 +203,7 @@ public final class BookmarkList {
      *  in case a bookmark was not found.
      * @return valid bookmark or null if there is no bookmark satisfying the condition.
      */
+    @CheckForNull
     public Bookmark getNextBookmark (int offset, boolean wrapSearch) {
         offset++;
         checkOffsetNonNegative (offset);
@@ -220,6 +223,7 @@ public final class BookmarkList {
      *  in case a bookmark was not found.
      * @return valid bookmark or null if there is no bookmark satisfying the condition.
      */
+    @CheckForNull
     public Bookmark getPreviousBookmark (int offset, boolean wrapSearch) {
         checkOffsetNonNegative (offset);
         List<Bookmark> bookmarks = new ArrayList<Bookmark> (getBookmarks ());
@@ -261,6 +265,7 @@ public final class BookmarkList {
      * @return &gt;=0 and &lt;={@link #getBookmarkCount()} index of the first bookmark
      *  with the offset greater or equal to the requested one.
      */
+    @CheckForNull
     private Bookmark getNextBookmark (int offset) {
         // Find next bookmark by binary search
         int low = 0;
@@ -309,6 +314,7 @@ public final class BookmarkList {
      *  <br>
      *  <code>null</code> is returned if the offset is above the end of document.
      */
+    @CheckForNull
     public Bookmark toggleLineBookmark (int offset) {
         try {
             // Ensure that the bookmarks are loaded prior completing the task
@@ -399,6 +405,7 @@ public final class BookmarkList {
      *
      * @param offset offset where the bookmark will be created.
      */
+    @CheckForNull
     public synchronized Bookmark addBookmark (int offset) {
         Bookmark bookmark = null;
         BookmarkManager lockedBookmarkManager = BookmarkManager.getLocked();
@@ -437,6 +444,7 @@ public final class BookmarkList {
         return bookmark;
     }
 
+    @CheckForNull
     Bookmark getBookmark(BookmarkInfo info) {
         return info2bookmark.get(info);
     }

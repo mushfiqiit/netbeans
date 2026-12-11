@@ -88,6 +88,7 @@ import org.codehaus.plexus.PlexusContainer;
 import org.codehaus.plexus.component.repository.exception.ComponentLookupException;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.modules.maven.embedder.exec.ProgressTransferListener;
 import org.netbeans.modules.maven.embedder.impl.NBModelBuilder;
@@ -133,11 +134,11 @@ public final class MavenEmbedder {
     private final SettingsBuilder settingsBuilder;
     private final EmbedderConfiguration embedderConfiguration;
     private final SettingsDecrypter settingsDecrypter;
-    private final NbVersionResolver2 versionResolver;
+    @NullAllowed private final NbVersionResolver2 versionResolver;
     private long settingsTimestamp;
     private static final Object lastLocalRepositoryLock = new Object();
-    private static URI lastLocalRepository;
-    private Settings settings;
+    @NullAllowed private static URI lastLocalRepository;
+    @NullAllowed private Settings settings;
 
     MavenEmbedder(EmbedderConfiguration configuration) throws ComponentLookupException {
         embedderConfiguration = configuration;
@@ -212,7 +213,7 @@ public final class MavenEmbedder {
     }
     
     //only for unit tests..
-    private static Settings testSettings;
+    @NullAllowed private static Settings testSettings;
 
     @SuppressWarnings("NestedSynchronizedStatement")
     @org.netbeans.api.annotations.common.SuppressWarnings("ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD")
@@ -281,7 +282,7 @@ public final class MavenEmbedder {
      * @param capture sink for the placeholder artifacts, may be null if they are not needed
      * @return the result of reading the project
      */
-    public MavenExecutionResult readProjectWithDependencies(MavenExecutionRequest req, boolean useWorkspaceResolution, PlaceholderCapture capture) {
+    public MavenExecutionResult readProjectWithDependencies(MavenExecutionRequest req, boolean useWorkspaceResolution, @NullAllowed PlaceholderCapture capture) {
         if (useWorkspaceResolution) {
             req.setWorkspaceReader(new NbWorkspaceReader(versionResolver, capture));
         }
@@ -383,7 +384,7 @@ public final class MavenEmbedder {
         return new ArrayList<>(results.values());
     }
 
-    public Artifact createArtifactWithClassifier(@NonNull String groupId, @NonNull String artifactId, @NonNull String version, String type, String classifier) {
+    public Artifact createArtifactWithClassifier(@NonNull String groupId, @NonNull String artifactId, @NonNull String version, @NullAllowed String type, String classifier) {
         return newArtifact(groupId, artifactId, version, null, type, classifier);
     }
 
@@ -391,7 +392,7 @@ public final class MavenEmbedder {
          return newArtifact(groupId, artifactId, version, null, packaging, null);
     }
 
-    public Artifact createArtifact(@NonNull String groupId, @NonNull String artifactId, @NonNull String version, String scope, String type) {
+    public Artifact createArtifact(@NonNull String groupId, @NonNull String artifactId, @NonNull String version, @NullAllowed String scope, String type) {
          return newArtifact(groupId, artifactId, version, scope, type, null);
     }
 
@@ -403,7 +404,7 @@ public final class MavenEmbedder {
      * Builds the artifact the way the former legacy artifact factory did: the version becomes a fixed
      * {@link VersionRange}, the handler comes from the type, and the scope is used as given.
      */
-    private Artifact newArtifact(String groupId, String artifactId, String version, String scope, String type, String classifier) {
+    private Artifact newArtifact(String groupId, String artifactId, String version, @NullAllowed String scope, @NullAllowed String type, @NullAllowed String classifier) {
         VersionRange versionRange = version != null ? VersionRange.createFromVersion(version) : null;
         return new DefaultArtifact(groupId, artifactId, versionRange, scope, type, classifier,
                 artifactHandlerManager.getArtifactHandler(type), false);
@@ -416,7 +417,7 @@ public final class MavenEmbedder {
      * @param id
      * @return 
      */
-    public ArtifactRepository createRemoteRepository(String url, String id) {
+    public ArtifactRepository createRemoteRepository(@NullAllowed String url, String id) {
         setUpLegacySupport();
         ArtifactRepositoryPolicy snapshotsPolicy = new ArtifactRepositoryPolicy(true, ArtifactRepositoryPolicy.UPDATE_POLICY_ALWAYS, ArtifactRepositoryPolicy.CHECKSUM_POLICY_WARN);
         ArtifactRepositoryPolicy releasesPolicy = new ArtifactRepositoryPolicy(true, ArtifactRepositoryPolicy.UPDATE_POLICY_ALWAYS, ArtifactRepositoryPolicy.CHECKSUM_POLICY_WARN);
@@ -631,6 +632,7 @@ public final class MavenEmbedder {
         return modelRepo;
     }
     
+    @CheckForNull
     private static org.apache.maven.model.RepositoryPolicy settingsToModel(ArtifactRepositoryPolicy p) {
         if (p == null) {
             return null;
@@ -653,6 +655,7 @@ public final class MavenEmbedder {
         return modelRepo;
     }
     
+    @CheckForNull
     private static org.apache.maven.model.RepositoryPolicy settingsToModel(RepositoryPolicy p) {
         if (p == null) {
             return null;
@@ -823,6 +826,7 @@ public final class MavenEmbedder {
      * @return list of available profiles or null if something went wrong..
      * @since 2.29
      */
+    @CheckForNull
     public static Set<String> getAllProjectProfiles(MavenProject mp) {
         return NBModelBuilder.getAllProfiles(mp.getModel());
     }
@@ -842,7 +846,7 @@ public final class MavenEmbedder {
      * @param project 
      * @since 2.36
      */
-    public static void normalizePaths(MavenProject project) {
+    public static void normalizePaths(@NullAllowed MavenProject project) {
         if (project == null) {
             return;
         }

@@ -24,6 +24,7 @@ import java.util.SortedSet;
 import java.util.TreeSet;
 import java.util.concurrent.CopyOnWriteArrayList;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.editor.EditorSupport;
 import org.netbeans.modules.php.api.editor.PhpType;
 import org.netbeans.modules.php.api.util.FileUtils;
@@ -50,7 +51,7 @@ class NewFileNamespacePanel implements NewFileWizardIterator.BottomPanel {
 
     NewFileNamespacePanelVisual panel;
     volatile FileObject targetFolder = null;
-    volatile WizardDescriptor settings = null;
+    @NullAllowed volatile WizardDescriptor settings = null;
 
 
     public NewFileNamespacePanel() {
@@ -118,7 +119,7 @@ class NewFileNamespacePanel implements NewFileWizardIterator.BottomPanel {
         getComponent().removeChangeListener(listener);
     }
 
-    private void fetchNamespaces(FileObject folder) {
+    private void fetchNamespaces(@NullAllowed FileObject folder) {
         assert EventQueue.isDispatchThread();
         if (folder == null) {
             return;
@@ -134,7 +135,7 @@ class NewFileNamespacePanel implements NewFileWizardIterator.BottomPanel {
     }
 
     @Override
-    public void targetFolderChanged(FileObject targetFolder) {
+    public void targetFolderChanged(@NullAllowed FileObject targetFolder) {
         fetchNamespaces(targetFolder);
     }
 

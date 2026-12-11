@@ -54,6 +54,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.DebuggerManagerAdapter;
 import org.netbeans.api.debugger.Session;
@@ -310,7 +312,7 @@ public final class ShellLaunchManager {
         this.listeners = ll;
     }
     
-    public void attachInputOutput(String remoteKey, InputOutput out, String displayName) {
+    public void attachInputOutput(@NullAllowed String remoteKey, InputOutput out, String displayName) {
         ShellAgent ag;
         synchronized (registeredAgents) {
             ag = registeredAgents.get(remoteKey);
@@ -342,13 +344,13 @@ public final class ShellLaunchManager {
      */
     private class WaitForDebuggerStart implements Runnable, PropertyChangeListener {
         final Reference<Session>          refSession;
-        final Project                     project;
+        @NullAllowed final Project                     project;
         
         int                               probeCounter;
         boolean                           stop;
-        volatile String                   readKey;
+        @NullAllowed volatile String                   readKey;
 
-        public WaitForDebuggerStart(Session session, Project project) {
+        public WaitForDebuggerStart(Session session, @NullAllowed Project project) {
             this.refSession = new WeakReference<>(session);
             this.project = project;
         }
@@ -418,6 +420,7 @@ public final class ShellLaunchManager {
             }
         }
         
+        @CheckForNull
         public String getKey() {
             if (readKey != null) {
                 return readKey;
@@ -458,7 +461,7 @@ public final class ShellLaunchManager {
         }
     }
     
-    /* package-private, for ShellAgent */ Session findWaitingDebugger(String authKey) {
+    /* package-private, for ShellAgent */ @CheckForNull Session findWaitingDebugger(String authKey) {
         List<WaitForDebuggerStart> al;
         synchronized (uninitializedDebuggers) {
             al = new ArrayList<>(uninitializedDebuggers);
@@ -481,7 +484,7 @@ public final class ShellLaunchManager {
         listeners.stream().forEach(c);
     }
     
-    public void destroyAgent(String authKey) {
+    public void destroyAgent(@NullAllowed String authKey) {
         if (authKey == null || "".equals(authKey)) {
             LOG.log(Level.FINE, "Attempt to destroy unknown agent key: {0}", authKey);
             return;
@@ -511,6 +514,7 @@ public final class ShellLaunchManager {
     
     private static final Pattern REGEXP_KEY = Pattern.compile("-javaagent:[^ ]*key=([^,]+)");
 
+    @CheckForNull
     public static String getAuthKey(String args) {
         if (args == null) {
             return null;

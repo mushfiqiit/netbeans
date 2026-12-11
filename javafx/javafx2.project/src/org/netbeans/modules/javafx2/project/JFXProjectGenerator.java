@@ -35,7 +35,9 @@ import java.util.logging.LogRecord;
 import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.java.platform.JavaPlatformManager;
 import org.netbeans.api.java.project.JavaProjectConstants;
@@ -126,7 +128,7 @@ public class JFXProjectGenerator {
      * @throws IOException in case something went wrong
      */
     public static AntProjectHelper createProject(final File dir, final String name, final String mainClass,
-            final String fxmlName, final String manifestFile, final String librariesDefinition,
+            final String fxmlName, @NullAllowed final String manifestFile, final String librariesDefinition,
             final String platformName, final String preloader, final WizardType type) throws IOException {
         Parameters.notNull("dir", dir); //NOI18N
         Parameters.notNull("name", name);   //NOI18N
@@ -333,8 +335,8 @@ public class JFXProjectGenerator {
     }
 
     private static AntProjectHelper createProject(FileObject dirFO, String name,
-            String srcRoot, String testRoot, String mainClass, String manifestFile,
-            String librariesDefinition, String platformName, String preloader,
+            @NullAllowed String srcRoot, String testRoot, String mainClass, @NullAllowed String manifestFile,
+            String librariesDefinition, String platformName, @NullAllowed String preloader,
             WizardType type) throws IOException {
         
         AntProjectHelper h = ProjectGenerator.createProject(dirFO, J2SEProjectType.TYPE, librariesDefinition);
@@ -528,6 +530,7 @@ public class JFXProjectGenerator {
     }
 
     /** for jar uri this method returns path wihtin jar or null*/
+    @CheckForNull
     private static String getJarFolder(URI uri) {
         String u = uri.toString();
         int index = u.indexOf("!/"); //NOI18N
@@ -538,7 +541,7 @@ public class JFXProjectGenerator {
     }
 
     /** append path to given jar root uri */
-    private static URI appendJarFolder(URI u, String jarFolder) {
+    private static URI appendJarFolder(URI u, @NullAllowed String jarFolder) {
         try {
             if (u.isAbsolute()) {
                 return new URI("jar:" + u.toString() + "!/" + (jarFolder == null ? "" : jarFolder.replace('\\', '/'))); // NOI18N
@@ -734,7 +737,7 @@ public class JFXProjectGenerator {
     }
 
     //------------ Used by unit tests -------------------
-    private static SpecificationVersion defaultSourceLevel;
+    @NullAllowed private static SpecificationVersion defaultSourceLevel;
 
     private static SpecificationVersion getDefaultSourceLevel() {
         if (defaultSourceLevel != null) {

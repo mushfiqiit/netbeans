@@ -227,6 +227,7 @@ public final class ModuleNames {
                 .ifPresent(CacheLine::invalidate);
     }
 
+    @CheckForNull
     private String register(
             @NonNull final URL rootUrl,
             @NonNull final CacheLine cacheLine) {
@@ -394,7 +395,7 @@ public final class ModuleNames {
 
     private static class CacheLine {
         private final URL artefact;
-        private final String value;
+        @NullAllowed private final String value;
         private volatile boolean  invalid;
 
         CacheLine(
@@ -528,8 +529,8 @@ public final class ModuleNames {
     private static final class BinCacheLine extends CacheLine implements ChangeListener {
         private final CompilerOptionsQuery.Result cops;
         private final BinaryForSourceQuery.Result res;
-        private final ChangeListener copsCl;
-        private final ChangeListener resCl;
+        @NullAllowed private final ChangeListener copsCl;
+        @NullAllowed private final ChangeListener resCl;
 
         BinCacheLine(
                 @NonNull final URL artefact,

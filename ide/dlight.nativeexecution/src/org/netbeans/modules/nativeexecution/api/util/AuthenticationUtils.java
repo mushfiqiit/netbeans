@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.nativeexecution.api.util;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.nativeexecution.ConnectionManagerAccessor;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 
@@ -45,6 +46,7 @@ public final class AuthenticationUtils {
     /**
      * Returns ssh key file name for the specified ExecutionEnvironment or null if it is not of SSH_KEY auth type
      */
+    @CheckForNull
     public static String getSSHKeyFileFor(ExecutionEnvironment env) {
         Authentication auth = Authentication.getFor(env);
         if (auth.getType() == Authentication.Type.SSH_KEY) {

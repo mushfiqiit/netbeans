@@ -47,6 +47,8 @@ import org.eclipse.lsp4j.SymbolKind;
 import org.eclipse.lsp4j.TextDocumentIdentifier;
 import org.eclipse.lsp4j.jsonrpc.messages.Either;
 import org.netbeans.api.actions.Openable;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.SideBarFactory;
 import org.netbeans.modules.editor.NbEditorUtilities;
 import org.netbeans.modules.editor.breadcrumbs.spi.BreadcrumbsController;
@@ -73,7 +75,7 @@ public class BreadcrumbsImpl implements BackgroundTask {
     private static final RequestProcessor WORKER = new RequestProcessor(BreadcrumbsImpl.class.getName(), 1, false, false);
     private final JTextComponent comp;
     private final Document doc;
-    private volatile RootBreadcrumbsElementImpl rootElement;
+    @NullAllowed private volatile RootBreadcrumbsElementImpl rootElement;
 
     public BreadcrumbsImpl(JTextComponent comp) {
         this.comp = comp;
@@ -167,6 +169,7 @@ public class BreadcrumbsImpl implements BackgroundTask {
             return Lookup.EMPTY;
         }
 
+        @CheckForNull
         @Override
         public BreadcrumbsElement getParent() {
             return null;
@@ -351,6 +354,7 @@ public class BreadcrumbsImpl implements BackgroundTask {
                           .collect(Collectors.toList());
         }
 
+        @CheckForNull
         private static BreadcrumbsElement create(BreadcrumbsElement parent, FileObject file, Document doc, DocumentSymbol symbol) {
             try {
                 return new BreadcrumbsElementImpl(parent, file, doc, symbol);

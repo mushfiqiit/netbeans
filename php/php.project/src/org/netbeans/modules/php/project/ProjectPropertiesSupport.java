@@ -26,6 +26,7 @@ import java.util.Collections;
 import java.util.List;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.BaseProgressUtils;
 import org.netbeans.modules.php.api.PhpVersion;
 import org.netbeans.modules.php.api.executable.InvalidPhpExecutableException;
@@ -145,7 +146,7 @@ public final class ProjectPropertiesSupport {
     }
 
     @CheckForNull
-    public static FileObject getTestDirectory(PhpProject project, FileObject file, boolean showFileChooser) {
+    public static FileObject getTestDirectory(PhpProject project, @NullAllowed FileObject file, boolean showFileChooser) {
         List<FileObject> testDirectories = getTestDirectories(project, showFileChooser);
         if (testDirectories.isEmpty()) {
             return null;
@@ -225,6 +226,7 @@ public final class ProjectPropertiesSupport {
         return getBoolean(project, PhpProjectProperties.BROWSER_RELOAD_ON_SAVE, true);
     }
 
+    @CheckForNull
     public static String getWebRoot(PhpProject project) {
         return project.getEvaluator().getProperty(PhpProjectProperties.WEB_ROOT);
     }
@@ -259,6 +261,7 @@ public final class ProjectPropertiesSupport {
         return PhpInterpreter.getDefault();
     }
 
+    @CheckForNull
     public static String getPhpInterpreter(PhpProject project) {
         String interpreter = project.getEvaluator().getProperty(PhpProjectProperties.INTERPRETER);
         if (StringUtils.hasText(interpreter)) {
@@ -302,7 +305,7 @@ public final class ProjectPropertiesSupport {
         return getPhpVersion(project.getEvaluator().getProperty(PhpProjectProperties.PHP_VERSION));
     }
 
-    public static PhpVersion getPhpVersion(String value) {
+    public static PhpVersion getPhpVersion(@NullAllowed String value) {
         if (value != null) {
             try {
                 return PhpVersion.valueOf(value);
@@ -332,6 +335,7 @@ public final class ProjectPropertiesSupport {
     /**
      * @return url or <code>null</code>.
      */
+    @CheckForNull
     public static String getUrl(PhpProject project) {
         return project.getEvaluator().getProperty(PhpProjectProperties.URL);
     }
@@ -346,6 +350,7 @@ public final class ProjectPropertiesSupport {
     /**
      * @return arguments or <code>null</code>.
      */
+    @CheckForNull
     public static String getArguments(PhpProject project) {
         return project.getEvaluator().getProperty(PhpProjectProperties.ARGS);
     }
@@ -353,6 +358,7 @@ public final class ProjectPropertiesSupport {
     /**
      * @return PHP arguments or <code>null</code>.
      */
+    @CheckForNull
     public static String getPhpArguments(PhpProject project) {
         return project.getEvaluator().getProperty(PhpProjectProperties.PHP_ARGS);
     }
@@ -360,6 +366,7 @@ public final class ProjectPropertiesSupport {
     /**
      * @return working directory or <code>null</code>.
      */
+    @CheckForNull
     public static String getWorkDir(PhpProject project) {
         return project.getEvaluator().getProperty(PhpProjectProperties.WORK_DIR);
     }
@@ -395,6 +402,7 @@ public final class ProjectPropertiesSupport {
     /**
      * @return remote upload or <code>null</code>.
      */
+    @CheckForNull
     public static PhpProjectProperties.UploadFiles getRemoteUpload(PhpProject project) {
         PhpProjectProperties.UploadFiles uploadFiles = null;
         String remoteUpload = project.getEvaluator().getProperty(PhpProjectProperties.REMOTE_UPLOAD);
@@ -467,6 +475,7 @@ public final class ProjectPropertiesSupport {
      * Get debugger proxy (as pair of host, port) or <code>null</code> if it's not set.
      * @return debugger proxy (as pair of host, port) or <code>null</code> if it's not set.
      */
+    @CheckForNull
     public static Pair<String, Integer> getDebugProxy(PhpProject project) {
         String host = getString(project, PhpProjectProperties.DEBUG_PROXY_HOST, null);
         if (!StringUtils.hasText(host)) {
@@ -490,6 +499,7 @@ public final class ProjectPropertiesSupport {
     /**
      * @return instance of Pair<String, String> or null
      */
+    @CheckForNull
     private static Pair<String, String> getCopySupportPair(PhpProject project) {
         Pair<String, String> copySupportPair = null;
         if (ProjectPropertiesSupport.isCopySourcesEnabled(project)) {
@@ -515,7 +525,7 @@ public final class ProjectPropertiesSupport {
         return defaultValue;
     }
 
-    private static String getString(PhpProject project, String property, String defaultValue) {
+    private static String getString(PhpProject project, String property, @NullAllowed String defaultValue) {
         String stringValue = project.getEvaluator().getProperty(property);
         if (stringValue == null) {
             return defaultValue;
@@ -563,7 +573,7 @@ public final class ProjectPropertiesSupport {
         return validFiles;
     }
 
-    static FileObject findClosestDir(List<FileObject> directories, FileObject fo) {
+    static FileObject findClosestDir(List<FileObject> directories, @NullAllowed FileObject fo) {
         assert !directories.isEmpty();
         if (fo == null) {
             return directories.get(0);

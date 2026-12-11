@@ -25,6 +25,7 @@ import java.util.Set;
 import javax.swing.JButton;
 import javax.swing.SwingUtilities;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.docker.api.Credentials;
 import org.netbeans.modules.docker.api.CredentialsManager;
 import org.openide.DialogDescriptor;
@@ -44,7 +45,7 @@ public final class CredentialsUtils {
     }
 
     @CheckForNull
-    public static Credentials askForCredentials(String registry) {
+    public static Credentials askForCredentials(@NullAllowed String registry) {
         assert SwingUtilities.isEventDispatchThread();
 
         String realRegistry = registry;
@@ -69,7 +70,7 @@ public final class CredentialsUtils {
         "LBL_CredentialsDetailTitle=Registry Credentials"
     })
     @CheckForNull
-    static Credentials editCredentials(Credentials existing, Set<String> registries) {
+    static Credentials editCredentials(@NullAllowed Credentials existing, Set<String> registries) {
         assert SwingUtilities.isEventDispatchThread();
 
         try {

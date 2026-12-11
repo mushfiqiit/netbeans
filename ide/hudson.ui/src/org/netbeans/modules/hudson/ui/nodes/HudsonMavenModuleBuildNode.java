@@ -23,6 +23,7 @@ import java.io.CharConversionException;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.hudson.api.HudsonMavenModuleBuild;
 import org.netbeans.modules.hudson.ui.api.UI;
 import org.netbeans.modules.hudson.ui.actions.OpenUrlAction;
@@ -40,7 +41,7 @@ import org.openide.xml.XMLUtil;
 class HudsonMavenModuleBuildNode extends AbstractNode {
 
     private final HudsonMavenModuleBuild module;
-    private String htmlDisplayName;
+    @NullAllowed private String htmlDisplayName;
 
     public HudsonMavenModuleBuildNode(HudsonMavenModuleBuild module) {
         super(makeChildren(module), Lookups.singleton(module));

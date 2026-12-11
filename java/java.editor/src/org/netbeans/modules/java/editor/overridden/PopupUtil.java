@@ -38,6 +38,7 @@ import javax.swing.JComponent;
 import javax.swing.JDialog;
 import javax.swing.KeyStroke;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.windows.WindowManager;
 
 /**
@@ -66,7 +67,7 @@ public final class PopupUtil  {
     public static void showPopup( JComponent content, String title, int x, int y, boolean undecorated ) {
         showPopup(content, title, x, y, false, -1 );
     }  
-    public static void showPopup( JComponent content, String title, int x, int y, boolean undecorated, int altHeight ) {        
+    public static void showPopup( JComponent content, @NullAllowed String title, int x, int y, boolean undecorated, int altHeight ) {        
         if (popupWindow != null ) {
             return; // Content already showing
         }

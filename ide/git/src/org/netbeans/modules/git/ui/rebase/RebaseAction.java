@@ -35,6 +35,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JButton;
 import javax.swing.JOptionPane;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.git.GitBranch;
 import org.netbeans.libs.git.GitClient.RebaseOperationType;
 import org.netbeans.libs.git.GitException;
@@ -150,8 +152,8 @@ public class RebaseAction extends SingleRepositoryAction {
     }
 
     @NbBundle.Messages("MSG_RebaseAction_progress=Rebasing...")
-    private void runRebase (final File repository, final RebaseOperationType op, final String source, final String upstream,
-    final String onto) {
+    private void runRebase (final File repository, final RebaseOperationType op, @NullAllowed final String source, @NullAllowed final String upstream,
+    @NullAllowed final String onto) {
         GitProgressSupport supp = new GitProgressSupport() {
 
             @Override
@@ -283,12 +285,12 @@ public class RebaseAction extends SingleRepositoryAction {
 
         private final OutputLogger logger;
         private final String onto;
-        private final String origHead;
+        @NullAllowed private final String origHead;
         private final String upstream;
-        private RebaseOperationType nextAction;
+        @NullAllowed private RebaseOperationType nextAction;
         private final ProgressDelegate progress;
         
-        public RebaseResultProcessor (GitClient client, File repository, String onto, String upstream, String origHead,
+        public RebaseResultProcessor (GitClient client, File repository, String onto, String upstream, @NullAllowed String origHead,
                 ProgressDelegate progress, OutputLogger logger) {
             super(client, repository, onto, progress.getProgressMonitor());
             this.origHead = origHead;
@@ -369,10 +371,12 @@ public class RebaseAction extends SingleRepositoryAction {
             }
         }
 
+        @CheckForNull
         public RebaseOperationType getNextAction () {
             return nextAction;
         }
 
+        @CheckForNull
         @NbBundle.Messages({
             "LBL_RebaseResultProcessor.abortButton.text=&Abort",
             "LBL_RebaseResultProcessor.abortButton.TTtext=Abort the interrupted rebase and reset back to the original commit.",
@@ -415,6 +419,7 @@ public class RebaseAction extends SingleRepositoryAction {
             return action;
         }
 
+        @CheckForNull
         @NbBundle.Messages({
             "LBL_RebaseResultProcessor.nothingToCommit=Nothing to Commit",
             "MSG_RebaseResultProcessor.nothingToCommit=No modifications to commit for the current rebase step.\n"
@@ -458,7 +463,7 @@ public class RebaseAction extends SingleRepositoryAction {
             }
         }
 
-        private void logRebaseResult (String newHeadId, String base) {
+        private void logRebaseResult (String newHeadId, @NullAllowed String base) {
             if (base != null && newHeadId != null) {
                 String oldId = base;
                 String newId = newHeadId;

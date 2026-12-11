@@ -24,6 +24,8 @@ import java.io.IOException;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.TreeSet;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.ApisupportAntUtils;
 import org.netbeans.modules.apisupport.project.api.ManifestManager;
 import org.netbeans.modules.apisupport.project.api.Util;
@@ -39,19 +41,19 @@ abstract class AbstractBinaryEntry extends AbstractEntry {
     private final File jar;
     private final String cpext;
     private final File clusterDir;
-    private final String releaseVersion;
+    @NullAllowed private final String releaseVersion;
     private final String specVersion;
     private final String[] providedTokens;
-    private LocalizedBundleInfo bundleInfo;
+    @NullAllowed private LocalizedBundleInfo bundleInfo;
     private final ManifestManager.PackageExport[] publicPackages;
-    private final String[] friends;
+    @NullAllowed private final String[] friends;
     private final boolean deprecated;
     private final String[] runDependencies;
-    private Set<String> allPackageNames;
+    @NullAllowed private Set<String> allPackageNames;
 
     AbstractBinaryEntry(String cnb, File jar, File[] exts, File clusterDir,
-            String releaseVersion, String specVersion, String[] providedTokens,
-            ManifestManager.PackageExport[] publicPackages, String[] friends,
+            @NullAllowed String releaseVersion, String specVersion, String[] providedTokens,
+            ManifestManager.PackageExport[] publicPackages, @NullAllowed String[] friends,
             boolean deprecated, Set<Dependency> moduleDependencies) {
         this.cnb = cnb;
         this.jar = jar;
@@ -81,6 +83,7 @@ abstract class AbstractBinaryEntry extends AbstractEntry {
         runDependencies = deps.toArray(new String[0]);
     }
 
+    @CheckForNull
     public String getNetBeansOrgPath() {
         return null;
     }
@@ -101,6 +104,7 @@ abstract class AbstractBinaryEntry extends AbstractEntry {
         return cpext;
     }
 
+    @CheckForNull
     public String getReleaseVersion() {
         return releaseVersion;
     }

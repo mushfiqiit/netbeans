@@ -20,6 +20,7 @@ package org.netbeans.modules.php.dbgp;
 
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.Session;
 import org.netbeans.api.progress.ProgressHandle;
@@ -43,6 +44,7 @@ public final class SessionProgress implements Cancellable {
         return (retval == null) ? newval : retval;
     }
 
+    @CheckForNull
     public static SessionProgress forSessionId(SessionId sessionId) {
         Session[] sessions = DebuggerManager.getDebuggerManager().getSessions();
         Session retval = null;

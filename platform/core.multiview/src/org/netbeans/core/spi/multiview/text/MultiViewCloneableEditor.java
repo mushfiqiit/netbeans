@@ -28,6 +28,8 @@ import java.util.logging.Logger;
 import javax.swing.*;
 import javax.swing.text.Document;
 import org.netbeans.api.actions.Savable;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.core.spi.multiview.CloseOperationState;
 import org.netbeans.core.spi.multiview.MultiViewElement;
 import org.netbeans.core.spi.multiview.MultiViewElementCallback;
@@ -49,8 +51,8 @@ import org.openide.windows.TopComponent;
 class MultiViewCloneableEditor extends CloneableEditor  implements MultiViewElement {
     private static final long serialVersionUID =-3126744316644172415L;
 
-    private transient MultiViewElementCallback multiViewObserver;
-    private transient JPanel bar;
+    @NullAllowed private transient MultiViewElementCallback multiViewObserver;
+    @NullAllowed private transient JPanel bar;
     
     public MultiViewCloneableEditor() {
         super();
@@ -81,6 +83,7 @@ class MultiViewCloneableEditor extends CloneableEditor  implements MultiViewElem
         multiViewObserver = callback;
     }
     
+    @CheckForNull
     protected final MultiViewElementCallback getElementObserver() {
         return multiViewObserver;
     }

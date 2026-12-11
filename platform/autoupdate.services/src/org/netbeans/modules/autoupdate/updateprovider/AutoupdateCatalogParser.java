@@ -34,6 +34,8 @@ import java.util.logging.Logger;
 import java.util.zip.GZIPInputStream;
 import javax.xml.parsers.SAXParser;
 import javax.xml.parsers.SAXParserFactory;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.autoupdate.services.Trampoline;
 import org.netbeans.modules.autoupdate.services.UpdateLicenseImpl;
 import org.netbeans.modules.autoupdate.services.Utilities;
@@ -251,7 +253,7 @@ public class AutoupdateCatalogParser extends DefaultHandler {
     }
     
     private Stack<String> currentGroup = new Stack<String> ();
-    private String catalogDate;
+    @NullAllowed private String catalogDate;
     private Stack<ModuleDescriptor> currentModule = new Stack<ModuleDescriptor> ();
     private Stack<Map <String,String>> currentLicense = new Stack<Map <String,String>> ();
     private Stack<String> currentNotificationUrl = new Stack<String> ();
@@ -500,40 +502,40 @@ public class AutoupdateCatalogParser extends DefaultHandler {
     
     private static class ModuleDescriptor {
         private String moduleCodeName;
-        private URL distributionURL;
-        private String targetcluster;
-        private String homepage;
-        private String downloadSize;
-        private String author;
-        private String publishDate;
-        private String notification;
+        @NullAllowed private URL distributionURL;
+        @NullAllowed private String targetcluster;
+        @NullAllowed private String homepage;
+        @NullAllowed private String downloadSize;
+        @NullAllowed private String author;
+        @NullAllowed private String publishDate;
+        @NullAllowed private String notification;
 
-        private Boolean needsRestart;
-        private Boolean isGlobal;
+        @NullAllowed private Boolean needsRestart;
+        @NullAllowed private Boolean isGlobal;
         private Boolean isEager;
         private Boolean isAutoload;
         private Boolean isPreferredUpdate;
 
-        private String specVersion;
-        private Manifest mf;
+        @NullAllowed private String specVersion;
+        @NullAllowed private Manifest mf;
         
-        private String id;
+        @NullAllowed private String id;
 
         private UpdateLicense lic;
         
-        private String group;
-        private URI base;
-        private String catalogDate;
+        @NullAllowed private String group;
+        @NullAllowed private URI base;
+        @NullAllowed private String catalogDate;
         
-        private String fragmentHost;
+        @NullAllowed private String fragmentHost;
 
-        private List<MessageDigestValue> hashes;
+        @NullAllowed private List<MessageDigestValue> hashes;
         
-        private static ModuleDescriptor md = null;
+        @NullAllowed private static ModuleDescriptor md = null;
         
         private ModuleDescriptor () {}
         
-        public static ModuleDescriptor getModuleDescriptor (String group, URI base, String catalogDate) {
+        public static ModuleDescriptor getModuleDescriptor (@NullAllowed String group, URI base, @NullAllowed String catalogDate) {
             if (md == null) {
                 md = new ModuleDescriptor ();
             }
@@ -590,6 +592,7 @@ public class AutoupdateCatalogParser extends DefaultHandler {
             this.notification = notification;
         }
         
+        @CheckForNull
         public String getId () {
             return id;
         }
@@ -632,7 +635,8 @@ public class AutoupdateCatalogParser extends DefaultHandler {
         }
     }
     
-    private static URL getDistribution (String distribution, URI base) {
+    @CheckForNull
+    private static URL getDistribution (String distribution, @NullAllowed URI base) {
         URL retval = null;
         if (distribution != null && distribution.length () > 0) {
             try {

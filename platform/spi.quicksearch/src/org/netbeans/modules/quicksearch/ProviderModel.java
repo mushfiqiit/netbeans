@@ -27,6 +27,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.quicksearch.SearchProvider;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileStateInvalidException;
@@ -43,11 +44,11 @@ public final class ProviderModel {
     private static final String SEARCH_PROVIDERS_FOLDER = "/QuickSearch"; //NOI18N
     private static final String COMMAND_PREFIX = "command"; //NOI18N
 
-    private static ProviderModel instance;
+    @NullAllowed private static ProviderModel instance;
 
-    private List<Category> categories;
+    @NullAllowed private List<Category> categories;
     
-    private LinkedHashSet<String> knownCommands;
+    @NullAllowed private LinkedHashSet<String> knownCommands;
 
     private ProviderModel () {
     }
@@ -87,7 +88,7 @@ public final class ProviderModel {
 
         private String displayName, commandPrefix;
         
-        private List<SearchProvider> providers;
+        @NullAllowed private List<SearchProvider> providers;
 
         public Category(FileObject fo, String displayName, String commandPrefix) {
             this.fo = fo;

@@ -34,6 +34,7 @@ import javax.swing.event.ChangeListener;
 import org.apache.tools.ant.module.api.AntProjectCookie;
 import org.apache.tools.ant.module.api.AntTargetExecutor;
 import org.apache.tools.ant.module.api.support.AntScriptUtils;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.apisupport.project.api.ManifestManager;
@@ -51,7 +52,7 @@ public final class Clusterize implements WizardDescriptor.ProgressInstantiatingI
     final File file;
     final Project project;
     final ClusterizeInfo modules;
-    private WizardDescriptor.Panel[] panels;
+    @NullAllowed private WizardDescriptor.Panel[] panels;
     final WizardDescriptor wizardDescriptor;
     int index;
 

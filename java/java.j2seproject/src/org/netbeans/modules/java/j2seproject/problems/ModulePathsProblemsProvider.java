@@ -78,7 +78,7 @@ public final class ModulePathsProblemsProvider implements ProjectProblemsProvide
     private final PropertyChangeSupport listeners;
     private final Collection</*@GuardedBy("this")*/File> moduleInfoListeners ;
     //@GuardedBy("this")
-    private Collection<ProjectProblem> cache;
+    @NullAllowed private Collection<ProjectProblem> cache;
     //@GuardedBy("this")
     private boolean listensOnRoots;
     //@GuardedBy("this")

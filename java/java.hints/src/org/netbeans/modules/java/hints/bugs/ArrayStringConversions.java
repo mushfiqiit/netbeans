@@ -32,6 +32,8 @@ import javax.lang.model.element.VariableElement;
 import javax.lang.model.type.ArrayType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.TreeMaker;
 import org.netbeans.api.java.source.TreePathHandle;
@@ -91,7 +93,7 @@ public class ArrayStringConversions {
      * @param tp path to the array expression
      * @return true, if the expression (assuming array type) can hold other arrays as members
      */
-    static boolean canContainArrays(CompilationInfo ci, TreePath tp) {
+    static boolean canContainArrays(CompilationInfo ci, @NullAllowed TreePath tp) {
         TypeMirror tm = ci.getTrees().getTypeMirror(tp);
         if (!Utilities.isValidType(tm)) {
             return false;
@@ -301,6 +303,7 @@ public class ArrayStringConversions {
         return printStreamWriter(ctx, TEXT_ArrayPrintedOnStream());
     }
     
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(
                 value="$s.println($v)",
@@ -428,6 +431,7 @@ public class ArrayStringConversions {
         return printStreamWriter(ctx, TEXT_ArrayPrintedWithIO());
     }
     
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(
                 value="java.lang.IO.println($v)",
@@ -493,6 +497,7 @@ public class ArrayStringConversions {
         return printIO(ctx);
     }
 
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(
                 value="$s.format($f, $vars1$, $v, $vars2$)",
@@ -654,6 +659,7 @@ public class ArrayStringConversions {
     }
     
 
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(
                 value="$s.printf($f, $vars1$, $v, $vars2$)",
@@ -938,6 +944,7 @@ public class ArrayStringConversions {
         return printPrintWriter(ctx);
     }
 
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(
                 value="$s.printf($f, $vars1$, $v, $vars2$)",
@@ -1099,6 +1106,7 @@ public class ArrayStringConversions {
     }
 
 
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(
                 value="$s.format($f, $vars1$, $v, $vars2$)",
@@ -1272,6 +1280,7 @@ public class ArrayStringConversions {
      * scan rest of the arguments after the match and for each argument of [] type will issue a hint to convert to Arrays.toString(). 
      * Note - the impl allows to call for parameter list *without* formatting String as the first argument as in msgFormat.format(params).
      */
+    @CheckForNull
     private static List<ErrorDescription> arrayFormatted(HintContext ctx, String text) {
         // assume the path identifies a method invocation
         if (ctx.getPath().getLeaf().getKind() != Tree.Kind.METHOD_INVOCATION) {
@@ -1323,6 +1332,7 @@ public class ArrayStringConversions {
         return ret;
     }
     
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(
                 value="java.text.MessageFormat.format($f, $vars1$, $v, $vars2$)",
@@ -1383,6 +1393,7 @@ public class ArrayStringConversions {
         return arrayFormatted(ctx, TEXT_ArrayFormatParameter());
     }
     
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(
                 value="$s.format($f, $vars1$, $v, $vars2$)",
@@ -1508,6 +1519,7 @@ public class ArrayStringConversions {
         return arrayFormatted(ctx, TEXT_ArrayFormatParameter());
     }
 
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(
                 value="java.lang.String.format($f, $vars1$, $v, $vars2$)",
@@ -1569,6 +1581,7 @@ public class ArrayStringConversions {
     }
     
     
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(value = "$x + $v",
             constraints = {

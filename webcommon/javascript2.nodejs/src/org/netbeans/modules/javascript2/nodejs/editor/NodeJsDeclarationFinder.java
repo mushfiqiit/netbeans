@@ -19,6 +19,8 @@
 package org.netbeans.modules.javascript2.nodejs.editor;
 
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenSequence;
 import org.netbeans.modules.csl.api.ElementHandle;
@@ -79,7 +81,8 @@ public class NodeJsDeclarationFinder implements DeclarationFinder {
         return value[0];
     }
 
-    private Token<? extends JsTokenId> getModeluPath(TokenSequence<? extends JsTokenId> ts, final int offset) {
+    @CheckForNull
+    private Token<? extends JsTokenId> getModeluPath(@NullAllowed TokenSequence<? extends JsTokenId> ts, final int offset) {
         Token<? extends JsTokenId> path = null;
         if (ts != null && NodeJsContext.findContext(ts, offset) == NodeJsContext.MODULE_PATH) {
             ts.move(offset);

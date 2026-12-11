@@ -34,6 +34,7 @@ import java.util.stream.Collectors;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.lexer.TokenHierarchy;
 import org.netbeans.api.lexer.TokenSequence;
@@ -329,7 +330,7 @@ public class FixUsesPerformer {
         });
     }
 
-    private String createStringForGroupUse(List<UsePart> useParts, String indentString, Map<UsePart.Type, Integer> typePriorities) {
+    private String createStringForGroupUse(List<UsePart> useParts, @NullAllowed String indentString, Map<UsePart.Type, Integer> typePriorities) {
         List<UsePart> typeUseParts = new ArrayList<>(useParts.size());
         List<UsePart> constUseParts = new ArrayList<>(useParts.size());
         List<UsePart> functionUseParts = new ArrayList<>(useParts.size());
@@ -363,7 +364,7 @@ public class FixUsesPerformer {
                 .collect(Collectors.toList());
     }
 
-    private void createStringForGroupUse(StringBuilder insertString, String indentString, Map<String, List<UsePart>> useParts, Map<UsePart.Type, Integer> typePriorities) {
+    private void createStringForGroupUse(StringBuilder insertString, @NullAllowed String indentString, Map<String, List<UsePart>> useParts, Map<UsePart.Type, Integer> typePriorities) {
         createStringForGroupUse(getOrderedUseTypePrefixes(typePriorities), useParts, insertString, indentString);
     }
 
@@ -390,13 +391,13 @@ public class FixUsesPerformer {
         }
     }
 
-    private void createStringForGroupUse(List<String> orderedUseTypePrefixes, Map<String, List<UsePart>> useParts, StringBuilder insertString, String indentString) {
+    private void createStringForGroupUse(List<String> orderedUseTypePrefixes, Map<String, List<UsePart>> useParts, StringBuilder insertString, @NullAllowed String indentString) {
         for (String useType : orderedUseTypePrefixes) {
             createStringForGroupUse(Pair.of(useType, useParts), insertString, indentString);
         }
     }
 
-    private void createStringForGroupUse(Pair<String, Map<String, List<UsePart>>> useParts, StringBuilder insertString, String indentString) {
+    private void createStringForGroupUse(Pair<String, Map<String, List<UsePart>>> useParts, StringBuilder insertString, @NullAllowed String indentString) {
         String useType = useParts.first();
         if (!useParts.second().get(useType).isEmpty()) {
             appendNewLineBetweenUseTypes(insertString);
@@ -416,7 +417,7 @@ public class FixUsesPerformer {
         }
     }
 
-    private void createStringForGroupUse(StringBuilder insertString, String indentString, String usePrefix, List<UsePart> useParts) {
+    private void createStringForGroupUse(StringBuilder insertString, @NullAllowed String indentString, String usePrefix, List<UsePart> useParts) {
         List<UsePart> groupedUseParts = new ArrayList<>(useParts.size());
         List<UsePart> nonGroupedUseParts = new ArrayList<>(useParts.size());
         List<String> prefixes = CodeUtils.getCommonNamespacePrefixes(usePartsToNamespaces(useParts));
@@ -447,7 +448,7 @@ public class FixUsesPerformer {
         processGroupedUseParts(insertString, indentString, usePrefix, lastGroupUsePrefix, groupedUseParts);
     }
 
-    private void processNonGroupedUseParts(StringBuilder insertString, String indentString, List<UsePart> nonGroupedUseParts) {
+    private void processNonGroupedUseParts(StringBuilder insertString, @NullAllowed String indentString, List<UsePart> nonGroupedUseParts) {
         if (nonGroupedUseParts.isEmpty()) {
             return;
         }
@@ -459,7 +460,7 @@ public class FixUsesPerformer {
         nonGroupedUseParts.clear();
     }
 
-    private void processGroupedUseParts(StringBuilder insertString, String indentString, String usePrefix, String groupUsePrefix, List<UsePart> groupedUseParts) {
+    private void processGroupedUseParts(StringBuilder insertString, @NullAllowed String indentString, String usePrefix, String groupUsePrefix, List<UsePart> groupedUseParts) {
         if (groupedUseParts.isEmpty()) {
             return;
         }
@@ -480,7 +481,7 @@ public class FixUsesPerformer {
         groupedUseParts.clear();
     }
 
-    private String createStringForMultipleUse(List<UsePart> useParts, String indentString) {
+    private String createStringForMultipleUse(List<UsePart> useParts, @NullAllowed String indentString) {
         StringBuilder insertString = new StringBuilder();
         UsePart.Type lastUsePartType = null;
         for (Iterator<UsePart> it = useParts.iterator(); it.hasNext(); ) {
@@ -870,7 +871,7 @@ public class FixUsesPerformer {
     private static class SanitizedUse {
 
         private final UsePart usePartToSanitization;
-        private String alias;
+        @NullAllowed private String alias;
         private final boolean shouldBeUsed;
 
         public SanitizedUse(final UsePart usePartToSanitization, final List<UsePart> existingUseParts, final AliasStrategy createAliasStrategy) {
@@ -892,6 +893,7 @@ public class FixUsesPerformer {
             return alias != null && !alias.isEmpty();
         }
 
+        @CheckForNull
         public String getReplaceName(final UsedNamespaceName usedNamespaceName) {
             String result;
             if (hasAlias()) {

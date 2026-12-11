@@ -65,6 +65,7 @@ import org.eclipse.lsp4j.WorkDoneProgressReport;
 import org.eclipse.lsp4j.jsonrpc.Endpoint;
 import org.eclipse.lsp4j.jsonrpc.messages.Either;
 import org.eclipse.lsp4j.services.LanguageClient;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.api.progress.*;
 import org.netbeans.modules.lsp.client.LSPBindings;
@@ -405,6 +406,7 @@ public class LanguageClientImpl implements LanguageClient, Endpoint {
                 return cmd.isLeft() ? cmd.getLeft().getTitle() : cmd.getRight().getTitle();
             }
 
+            @CheckForNull
             @Override
             public ChangeInfo implement() throws Exception {
                 Utils.applyCodeAction(bindings, cmd);

@@ -22,6 +22,7 @@ package org.openide.loaders;
 
 import java.io.IOException;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.WizardDescriptor;
 import org.openide.filesystems.FileObject;
 import org.openide.util.*;
@@ -31,9 +32,9 @@ import org.openide.util.*;
  * @author Jiri Rechtacek
  */
 final class NewObjectWizardPanel implements WizardDescriptor.FinishablePanel<WizardDescriptor> {
-    private NewObjectPanel newObjectPanelUI;
+    @NullAllowed private NewObjectPanel newObjectPanelUI;
     /** listener to changes in the wizard */
-    private ChangeListener listener;
+    @NullAllowed private ChangeListener listener;
     /** a folder in which will be new object created */
     DataFolder targetFolder;
     /** File extension of the template and of the created file -
@@ -41,7 +42,7 @@ final class NewObjectWizardPanel implements WizardDescriptor.FinishablePanel<Wiz
      */
     private String extension;
     
-    private TemplateWizard wizard;
+    @NullAllowed private TemplateWizard wizard;
     
     private NewObjectPanel getPanelUI () {
         if (newObjectPanelUI == null) {

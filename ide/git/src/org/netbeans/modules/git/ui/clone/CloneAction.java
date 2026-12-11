@@ -38,6 +38,8 @@ import java.util.concurrent.Callable;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JOptionPane;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.libs.git.GitBranch;
@@ -138,10 +140,11 @@ public class CloneAction implements ActionListener, HelpCtx.Provider {
         performClone(cloneFromPath, null);
     }
 
-    private static void performClone(String url, PasswordAuthentication pa) throws MissingResourceException {
+    private static void performClone(String url, @NullAllowed PasswordAuthentication pa) throws MissingResourceException {
         performClone(url, pa, false);
     }
     
+    @CheckForNull
     @NbBundle.Messages({
         "LBL_Clone.confirmSubmoduleInit.title=Initialize Submodules",
         "MSG_Clone.confirmSubmoduleInit.text=Uninitialized submodules found in the cloned repository.\n\n"
@@ -158,7 +161,7 @@ public class CloneAction implements ActionListener, HelpCtx.Provider {
         "MSG_Clone.progress.updatingSubmodules=Updating submodules",
         "# {0} - submodule folder", "MSG_Clone.progress.updatingSubmodule=Submodule {0}"
     })
-    public static File performClone(String url, PasswordAuthentication pa, boolean waitFinished) throws MissingResourceException {
+    public static File performClone(String url, @NullAllowed PasswordAuthentication pa, boolean waitFinished) throws MissingResourceException {
         final CloneWizard wiz = new CloneWizard(pa, url);
         Boolean ok = Mutex.EVENT.readAccess(new Mutex.Action<Boolean>() {
             @Override

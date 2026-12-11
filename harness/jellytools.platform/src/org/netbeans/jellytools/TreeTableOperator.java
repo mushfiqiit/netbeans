@@ -27,6 +27,7 @@ import javax.swing.JTable;
 import javax.swing.JTree;
 import javax.swing.tree.TreePath;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.jemmy.ComponentChooser;
 import org.netbeans.jemmy.ComponentSearcher;
 import org.netbeans.jemmy.EventTool;
@@ -49,7 +50,7 @@ import org.openide.explorer.view.Visualizer;
  */
 public class TreeTableOperator extends JTableOperator {
     
-    private JTreeOperator _tree;
+    @NullAllowed private JTreeOperator _tree;
     
     /** Creates new instance.
      * @param view JTable representing requested TreeTable

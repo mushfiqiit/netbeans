@@ -24,6 +24,8 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.docker.ui.UiUtils;
 import org.openide.util.ChangeSupport;
 
@@ -85,13 +87,14 @@ public class ConfigurationPanel extends javax.swing.JPanel implements Configurat
         // noop
     }
 
+    @CheckForNull
     @Override
     public File getSocket() {
         return null;
     }
 
     @Override
-    public void setSocket(File socket) {
+    public void setSocket(@NullAllowed File socket) {
         // noop
     }
 
@@ -111,7 +114,7 @@ public class ConfigurationPanel extends javax.swing.JPanel implements Configurat
     }
 
     @Override
-    public void setCertPath(String path) {
+    public void setCertPath(@NullAllowed String path) {
         certTextField.setText(path);
     }
 

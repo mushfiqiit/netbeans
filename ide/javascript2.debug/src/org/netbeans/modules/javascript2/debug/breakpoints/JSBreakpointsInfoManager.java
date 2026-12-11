@@ -23,6 +23,7 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import java.net.URL;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 import org.openide.util.Lookup;
 import org.openide.util.LookupEvent;
@@ -34,13 +35,13 @@ import org.openide.util.LookupListener;
  */
 public class JSBreakpointsInfoManager {
     
-    private static JSBreakpointsInfoManager INSTANCE;
+    @NullAllowed private static JSBreakpointsInfoManager INSTANCE;
     
     private JSBreakpointsInfo[] infoServices;
     private final Object infoServicesLock = new Object();
     private final PropertyChangeListener servicePCL = new ServicePropertyChangeListener();
     private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
-    private Boolean lastActivated = null;
+    @NullAllowed private Boolean lastActivated = null;
     
     private JSBreakpointsInfoManager(final Lookup.Result<JSBreakpointsInfo> lookupResult,
                                      JSBreakpointsInfo[] activeServices) {

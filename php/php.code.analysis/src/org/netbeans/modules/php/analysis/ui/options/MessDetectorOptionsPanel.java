@@ -42,6 +42,7 @@ import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentListener;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.analysis.commands.MessDetector;
 import org.netbeans.modules.php.analysis.options.AnalysisOptions;
 import org.netbeans.modules.php.analysis.options.AnalysisOptionsValidator;
@@ -98,7 +99,7 @@ public class MessDetectorOptionsPanel extends AnalysisCategoryPanel {
         return messDetectorTextField.getText();
     }
 
-    public void setMessDetectorPath(String path) {
+    public void setMessDetectorPath(@NullAllowed String path) {
         messDetectorTextField.setText(path);
     }
 
@@ -114,7 +115,7 @@ public class MessDetectorOptionsPanel extends AnalysisCategoryPanel {
         return messDetectorRuleSetFileTextField.getText().trim();
     }
 
-    private void setMessDetectorRuleSetFilePath(String path) {
+    private void setMessDetectorRuleSetFilePath(@NullAllowed String path) {
         messDetectorRuleSetFileTextField.setText(path);
     }
 
@@ -122,7 +123,7 @@ public class MessDetectorOptionsPanel extends AnalysisCategoryPanel {
         return messDetectorOptionsTextField.getText().trim();
     }
 
-    private void setMessDetectorOptions(String options) {
+    private void setMessDetectorOptions(@NullAllowed String options) {
         messDetectorOptionsTextField.setText(options);
     }
 

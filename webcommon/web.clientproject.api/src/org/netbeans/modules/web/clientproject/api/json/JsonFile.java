@@ -87,7 +87,7 @@ public final class JsonFile {
     private final ChangeListener watchedFileChangeListener = new WatchedFileChangeListener();
 
     // @GuardedBy("this")
-    private Map<String, Object> content;
+    @NullAllowed private Map<String, Object> content;
     private volatile boolean contentInited = false;
 
 
@@ -208,7 +208,8 @@ public final class JsonFile {
         return getContentValue(getContent(), valueType, fieldHierarchy);
     }
 
-    protected <T> T getContentValue(Map<String, Object> content, Class<T> valueType, String... fieldHierarchy) {
+    @CheckForNull
+    protected <T> T getContentValue(@NullAllowed Map<String, Object> content, Class<T> valueType, String... fieldHierarchy) {
         Map<String, Object> subdata = content;
         if (subdata == null) {
             return null;
@@ -542,12 +543,12 @@ public final class JsonFile {
 
         private static final WatchedFields ALL = new WatchedFields((List<Pair<String, String[]>>) null);
 
-        private final List<Pair<String, String[]>> data;
+        @NullAllowed private final List<Pair<String, String[]>> data;
 
         private volatile boolean frozen = false;
 
 
-        private WatchedFields(List<Pair<String, String[]>> data) {
+        private WatchedFields(@NullAllowed List<Pair<String, String[]>> data) {
             this.data = data;
         }
 

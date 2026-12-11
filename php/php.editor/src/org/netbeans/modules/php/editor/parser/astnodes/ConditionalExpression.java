@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.php.editor.parser.astnodes;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenUtilities;
 import org.netbeans.modules.php.editor.lexer.PHPTokenId;
@@ -91,7 +92,7 @@ public class ConditionalExpression extends Expression {
     private final Expression ifFalse;
 
 
-    public ConditionalExpression(int start, int end, Expression condition, OperatorType operator, Expression ifTrue, Expression ifFalse) {
+    public ConditionalExpression(int start, int end, Expression condition, OperatorType operator, @NullAllowed Expression ifTrue, Expression ifFalse) {
         super(start, end);
 
         if (condition == null || ifFalse == null) {

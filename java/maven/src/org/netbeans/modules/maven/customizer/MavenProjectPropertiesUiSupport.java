@@ -20,6 +20,8 @@ package org.netbeans.modules.maven.customizer;
 
 import javax.swing.ComboBoxModel;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.queries.SourceLevelQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.maven.api.customizer.ModelHandle2;
@@ -29,9 +31,9 @@ final class MavenProjectPropertiesUiSupport {
     private final ModelHandle2 handle;
     private final Project project;
 
-    private JComponent compilePanel;
+    @NullAllowed private JComponent compilePanel;
     private ComboBoxModel platformComboBoxModel;
-    private ComboBoxModel sourceLevelComboBoxModel;
+    @NullAllowed private ComboBoxModel sourceLevelComboBoxModel;
 
     public MavenProjectPropertiesUiSupport(ModelHandle2 handle, Project project) {
         this.handle = handle;
@@ -49,6 +51,7 @@ final class MavenProjectPropertiesUiSupport {
     /**
      * @return the compilePanel
      */
+    @CheckForNull
     public JComponent getCompilePanel() {
         return compilePanel;
     }
@@ -77,6 +80,7 @@ final class MavenProjectPropertiesUiSupport {
     /**
      * @return the sourceLevelComboBoxModel
      */
+    @CheckForNull
     public ComboBoxModel getSourceLevelComboBoxModel() {
         return sourceLevelComboBoxModel;
     }

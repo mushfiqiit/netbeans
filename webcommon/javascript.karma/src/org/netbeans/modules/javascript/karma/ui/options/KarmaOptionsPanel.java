@@ -39,6 +39,7 @@ import javax.swing.UIManager;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript.karma.exec.KarmaExecutable;
 import org.netbeans.modules.javascript.karma.util.FileUtils;
 import org.netbeans.spi.options.OptionsPanelController;
@@ -82,13 +83,13 @@ public class KarmaOptionsPanel extends JPanel {
         changeSupport.removeChangeListener(listener);
     }
 
-    public void setError(String message) {
+    public void setError(@NullAllowed String message) {
         errorLabel.setText(" "); // NOI18N
         errorLabel.setForeground(UIManager.getColor("nb.errorForeground")); // NOI18N
         errorLabel.setText(message);
     }
 
-    public void setWarning(String message) {
+    public void setWarning(@NullAllowed String message) {
         errorLabel.setText(" "); // NOI18N
         errorLabel.setForeground(UIManager.getColor("nb.warningForeground")); // NOI18N
         errorLabel.setText(message);
@@ -98,7 +99,7 @@ public class KarmaOptionsPanel extends JPanel {
         return karmaTextField.getText();
     }
 
-    public void setKarma(String karma) {
+    public void setKarma(@NullAllowed String karma) {
         karmaTextField.setText(karma);
     }
 

@@ -22,6 +22,8 @@ package org.netbeans.modules.php.editor.options;
 import java.util.prefs.PreferenceChangeEvent;
 import java.util.prefs.PreferenceChangeListener;
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.modules.php.api.util.FileUtils;
 import org.openide.util.WeakListeners;
@@ -143,29 +145,29 @@ public final class OptionsUtils {
 
     private static Preferences preferences;
 
-    private static volatile Boolean autoCompletionFull = null;
-    private static volatile Boolean autoCompletionVariables = null;
-    private static volatile Boolean autoCompletionTypes = null;
-    private static volatile Boolean autoCompletionNamespaces = null;
-    private static volatile Boolean autoCompletionSmartQuotes = null;
-    private static volatile Boolean autoStringConcatination = null;
-    private static volatile Boolean autoCompletionUseLowercaseTrueFalseNull = null;
-    private static volatile Boolean autoCompletionCommentAsterisk = null;
+    @NullAllowed private static volatile Boolean autoCompletionFull = null;
+    @NullAllowed private static volatile Boolean autoCompletionVariables = null;
+    @NullAllowed private static volatile Boolean autoCompletionTypes = null;
+    @NullAllowed private static volatile Boolean autoCompletionNamespaces = null;
+    @NullAllowed private static volatile Boolean autoCompletionSmartQuotes = null;
+    @NullAllowed private static volatile Boolean autoStringConcatination = null;
+    @NullAllowed private static volatile Boolean autoCompletionUseLowercaseTrueFalseNull = null;
+    @NullAllowed private static volatile Boolean autoCompletionCommentAsterisk = null;
 
-    private static volatile Boolean codeCompletionStaticMethods = null;
-    private static volatile Boolean codeCompletionNonStaticMethods = null;
-    private static volatile Boolean codeCompletionSmartParametersPreFilling = null;
-    private static volatile Boolean codeCompletionFirstClassCallable = null;
-    private static volatile Boolean autoImport = null;
-    private static volatile Boolean autoImportFileScope = null;
-    private static volatile Boolean autoImportNamespaceScope = null;
+    @NullAllowed private static volatile Boolean codeCompletionStaticMethods = null;
+    @NullAllowed private static volatile Boolean codeCompletionNonStaticMethods = null;
+    @NullAllowed private static volatile Boolean codeCompletionSmartParametersPreFilling = null;
+    @NullAllowed private static volatile Boolean codeCompletionFirstClassCallable = null;
+    @NullAllowed private static volatile Boolean autoImport = null;
+    @NullAllowed private static volatile Boolean autoImportFileScope = null;
+    @NullAllowed private static volatile Boolean autoImportNamespaceScope = null;
 
     private static CodeCompletionPanel.VariablesScope codeCompletionVariablesScope = null;
 
     private static CodeCompletionPanel.CodeCompletionType codeCompletionType = null;
-    private static CodeCompletionPanel.GlobalNamespaceAutoImportType globalNSImportType = null;
-    private static CodeCompletionPanel.GlobalNamespaceAutoImportType globalNSImportFunction = null;
-    private static CodeCompletionPanel.GlobalNamespaceAutoImportType globalNSImportConst = null;
+    @NullAllowed private static CodeCompletionPanel.GlobalNamespaceAutoImportType globalNSImportType = null;
+    @NullAllowed private static CodeCompletionPanel.GlobalNamespaceAutoImportType globalNSImportFunction = null;
+    @NullAllowed private static CodeCompletionPanel.GlobalNamespaceAutoImportType globalNSImportConst = null;
 
     private OptionsUtils() {
     }
@@ -308,18 +310,21 @@ public final class OptionsUtils {
         return codeCompletionType;
     }
 
+    @CheckForNull
     public static CodeCompletionPanel.GlobalNamespaceAutoImportType globalNSImportType() {
         lazyInit();
         assert globalNSImportType != null;
         return globalNSImportType;
     }
 
+    @CheckForNull
     public static CodeCompletionPanel.GlobalNamespaceAutoImportType globalNSImportFunction() {
         lazyInit();
         assert globalNSImportFunction != null;
         return globalNSImportFunction;
     }
 
+    @CheckForNull
     public static CodeCompletionPanel.GlobalNamespaceAutoImportType globalNSImportConst() {
         lazyInit();
         assert globalNSImportConst != null;

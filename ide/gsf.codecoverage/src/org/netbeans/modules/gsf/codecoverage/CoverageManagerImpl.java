@@ -28,6 +28,8 @@ import java.util.Set;
 import javax.swing.SwingUtilities;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
@@ -57,7 +59,7 @@ public class CoverageManagerImpl implements CoverageManager {
     private static final String PREF_EDITOR_BAR = "editorBar"; // NOI18N
     private final Set<String> enabledMimeTypes = new HashSet<>();
     private final Map<Project, CoverageReportTopComponent> showingReports = new HashMap<>();
-    private Boolean showEditorBar;
+    @NullAllowed private Boolean showEditorBar;
 
     static CoverageManagerImpl getInstance() {
         return (CoverageManagerImpl) CoverageManager.INSTANCE;
@@ -165,6 +167,7 @@ public class CoverageManagerImpl implements CoverageManager {
         }
     }
 
+    @CheckForNull
     static CoverageProvider getProvider(Project project) {
         if (project != null) {
             return project.getLookup().lookup(CoverageProvider.class);
@@ -187,7 +190,8 @@ public class CoverageManagerImpl implements CoverageManager {
         return enabledMimeTypes.contains(mimeType);
     }
 
-    FileCoverageDetails getDetails(Project project, FileObject fileObject, JTextComponent component) {
+    @CheckForNull
+    FileCoverageDetails getDetails(@NullAllowed Project project, FileObject fileObject, JTextComponent component) {
         if (project != null) {
             CoverageProvider provider = getProvider(project);
             if (provider != null && provider.isEnabled()) {

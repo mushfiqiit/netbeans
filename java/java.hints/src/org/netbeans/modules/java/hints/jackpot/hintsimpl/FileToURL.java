@@ -24,6 +24,7 @@ import com.sun.source.tree.Tree.Kind;
 import com.sun.source.util.TreePath;
 import javax.lang.model.element.Element;
 import javax.lang.model.element.ElementKind;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.spi.java.hints.ConstraintVariableType;
 import org.netbeans.spi.java.hints.Hint;
@@ -40,6 +41,7 @@ import org.netbeans.spi.editor.hints.ErrorDescription;
 public class FileToURL {
 
 //    @Hint(value="org.netbeans.modules.java.hints.jackpot.hintsimpl.FileToURL.computeTreeKind", category="General")
+    @CheckForNull
     @TriggerTreeKind(Kind.METHOD_INVOCATION)
     public static ErrorDescription computeTreeKind(HintContext ctx) {
         MethodInvocationTree mit = (MethodInvocationTree) ctx.getPath().getLeaf();

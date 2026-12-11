@@ -30,6 +30,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.java.hints.HintContext;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileUtil;
@@ -105,7 +107,7 @@ public class FSWrapper {
             className = folder.getName().replace('-', '.');
         }
 
-        private Iterable<? extends MethodWrapper> methods;
+        @NullAllowed private Iterable<? extends MethodWrapper> methods;
 
         public synchronized Iterable<? extends MethodWrapper> getMethods() {
             if (this.methods == null) {
@@ -123,7 +125,7 @@ public class FSWrapper {
             return this.methods;
         }
 
-        private Iterable<? extends FieldWrapper> fields;
+        @NullAllowed private Iterable<? extends FieldWrapper> fields;
 
         public synchronized Iterable<? extends FieldWrapper> getFields() {
             if (this.fields == null) {
@@ -145,7 +147,8 @@ public class FSWrapper {
             return className;
         }
 
-        private Class<?> clazz;
+        @NullAllowed private Class<?> clazz;
+        @CheckForNull
         public synchronized Class<?> getDeclaredClass() {
             if (clazz != null) {
                 return clazz;
@@ -192,6 +195,7 @@ public class FSWrapper {
             return folder.getName();
         }
 
+        @CheckForNull
         String getConstantValue() {
             Object constantValue = folder.getAttribute("constantValue");
             return constantValue instanceof String string ? string : null;

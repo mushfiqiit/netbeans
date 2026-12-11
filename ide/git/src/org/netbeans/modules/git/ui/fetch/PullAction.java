@@ -33,6 +33,8 @@ import java.util.concurrent.Callable;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JButton;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.git.GitBranch;
 import org.netbeans.libs.git.GitClient.RebaseOperationType;
 import org.netbeans.modules.git.client.GitClient;
@@ -93,7 +95,7 @@ public class PullAction extends SingleRepositoryAction {
         pull(repository);
     }
     
-    public void pull (final File repository, GitRemoteConfig remote, String branchToMerge) {
+    public void pull (final File repository, GitRemoteConfig remote, @NullAllowed String branchToMerge) {
         if (remote.getUris().size() != 1) {
             Utils.post(new Runnable () {
                 @Override
@@ -132,7 +134,7 @@ public class PullAction extends SingleRepositoryAction {
         "MSG_PullAction.merging=Merging remote changes",
         "MSG_PullAction.rebasing=Rebasing onto fetched head"
     })
-    public ActionProgress pull (File repository, final String target, final List<String> fetchRefSpecs, final String branchToMerge, final String remoteNameToUpdate) {
+    public ActionProgress pull (File repository, final String target, final List<String> fetchRefSpecs, @NullAllowed final String branchToMerge, @NullAllowed final String remoteNameToUpdate) {
         GitProgressSupport supp = new GitProgressSupportImpl(fetchRefSpecs, branchToMerge, target, remoteNameToUpdate);
         supp.start(Git.getInstance().getRequestProcessor(repository), repository, Bundle.LBL_PullAction_progressName(repository.getName()));
         return new DefaultActionProgress(supp);
@@ -141,11 +143,11 @@ public class PullAction extends SingleRepositoryAction {
     private static class GitProgressSupportImpl extends GitProgressSupport {
 
         private final List<String> fetchRefSpecs;
-        private final String branchToMerge;
+        @NullAllowed private final String branchToMerge;
         private final String target;
-        private final String remoteNameToUpdate;
+        @NullAllowed private final String remoteNameToUpdate;
 
-        public GitProgressSupportImpl (List<String> fetchRefSpecs, String branchToMerge, String target, String remoteNameToUpdate) {
+        public GitProgressSupportImpl (List<String> fetchRefSpecs, @NullAllowed String branchToMerge, String target, @NullAllowed String remoteNameToUpdate) {
             this.fetchRefSpecs = fetchRefSpecs;
             this.branchToMerge = branchToMerge;
             this.target = target;
@@ -256,6 +258,7 @@ public class PullAction extends SingleRepositoryAction {
             this.delegate = delegate;
         }
         
+        @CheckForNull
         protected Callable<ActionProgress> getNextAction () {
             Callable<ActionProgress> nextAction = null;
             try {
@@ -289,6 +292,7 @@ public class PullAction extends SingleRepositoryAction {
             return nextAction;
         }
 
+        @CheckForNull
         @NbBundle.Messages({
             "# {0} - branch to merge",
             "MSG_PullAction_mergeNeeded_text=A merge commit is needed to synchronize current branch with {0}.\n\n"

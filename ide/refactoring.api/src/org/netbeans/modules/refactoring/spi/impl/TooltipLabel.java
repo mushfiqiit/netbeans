@@ -24,6 +24,7 @@ import java.awt.SystemColor;
 import java.awt.event.MouseEvent;
 import javax.swing.JLabel;
 import javax.swing.JToolTip;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  *
@@ -35,6 +36,7 @@ public class TooltipLabel extends JLabel {
         setToolTipText(" "); //NOI18N
     }
     
+    @CheckForNull
     @Override
     public String getToolTipText(MouseEvent e) {
         FontMetrics metrix = getFontMetrics(getFont());

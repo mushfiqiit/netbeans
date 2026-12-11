@@ -38,6 +38,7 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenHierarchy;
@@ -138,7 +139,7 @@ import org.openide.util.Pair;
 public class PHPCodeCompletion implements CodeCompletionHandler2 {
 
     // for unit tests
-    static volatile PhpVersion PHP_VERSION = null;
+    @NullAllowed static volatile PhpVersion PHP_VERSION = null;
     private static final Logger LOGGER = Logger.getLogger(PHPCodeCompletion.class.getName());
 
     private static enum UseType {
@@ -700,6 +701,7 @@ public class PHPCodeCompletion implements CodeCompletionHandler2 {
                 for (String keyword : PredefinedSymbols.SERVER_ENTRY_CONSTANTS) {
                     if (keyword.startsWith(request.prefix)) {
                         completionResult.add(new PHPCompletionItem.KeywordItem(keyword, request) {
+                            @CheckForNull
                             @Override
                             public ImageIcon getIcon() {
                                 return null;
@@ -972,7 +974,7 @@ public class PHPCodeCompletion implements CodeCompletionHandler2 {
     }
 
     private void autoCompleteClassNames(final PHPCompletionResult completionResult,
-            PHPCompletionItem.CompletionRequest request, boolean endWithDoubleColon, QualifiedNameKind kind) {
+            PHPCompletionItem.CompletionRequest request, boolean endWithDoubleColon, @NullAllowed QualifiedNameKind kind) {
         if (CancelSupport.getDefault().isCancelled()) {
             return;
         }
@@ -1001,7 +1003,7 @@ public class PHPCodeCompletion implements CodeCompletionHandler2 {
     }
 
     private void autoCompleteEnumNames(final PHPCompletionResult completionResult,
-            PHPCompletionItem.CompletionRequest request, boolean endWithDoubleColon, QualifiedNameKind kind) {
+            PHPCompletionItem.CompletionRequest request, boolean endWithDoubleColon, @NullAllowed QualifiedNameKind kind) {
         if (CancelSupport.getDefault().isCancelled()) {
             return;
         }
@@ -1026,7 +1028,7 @@ public class PHPCodeCompletion implements CodeCompletionHandler2 {
         autoCompleteInterfaceNames(completionResult, request, null);
     }
 
-    private void autoCompleteInterfaceNames(final PHPCompletionResult completionResult, PHPCompletionItem.CompletionRequest request, QualifiedNameKind kind) {
+    private void autoCompleteInterfaceNames(final PHPCompletionResult completionResult, PHPCompletionItem.CompletionRequest request, @NullAllowed QualifiedNameKind kind) {
         if (CancelSupport.getDefault().isCancelled()) {
             return;
         }
@@ -1212,7 +1214,7 @@ public class PHPCodeCompletion implements CodeCompletionHandler2 {
     private void autoCompleteTypeNames(
             final PHPCompletionResult completionResult,
             PHPCompletionItem.CompletionRequest request,
-            QualifiedNameKind kind,
+            @NullAllowed QualifiedNameKind kind,
             boolean endWithDoubleColon) {
         if (CancelSupport.getDefault().isCancelled()) {
             return;
@@ -1290,7 +1292,7 @@ public class PHPCodeCompletion implements CodeCompletionHandler2 {
     }
 
     private void autoCompleteNamespaces(final PHPCompletionResult completionResult,
-            PHPCompletionItem.CompletionRequest request, QualifiedNameKind kind) {
+            PHPCompletionItem.CompletionRequest request, @NullAllowed QualifiedNameKind kind) {
         if (CancelSupport.getDefault().isCancelled()) {
             return;
         }
@@ -2428,7 +2430,7 @@ public class PHPCodeCompletion implements CodeCompletionHandler2 {
      * @param globalVariables (can be bull) if null then will be looked up in
      * index
      */
-    private Collection<CompletionProposal> getVariableProposals(final CompletionRequest request, Set<VariableElement> globalVariables) {
+    private Collection<CompletionProposal> getVariableProposals(final CompletionRequest request, @NullAllowed Set<VariableElement> globalVariables) {
         if (CancelSupport.getDefault().isCancelled()) {
             return Collections.emptyList();
         }
@@ -2520,6 +2522,7 @@ public class PHPCodeCompletion implements CodeCompletionHandler2 {
                 || nameKind == QuerySupport.Kind.CASE_INSENSITIVE_PREFIX && name.toLowerCase().startsWith(prefix.toLowerCase()));
     }
 
+    @CheckForNull
     @Override
     public Documentation documentElement(ParserResult info, ElementHandle element, Callable<Boolean> cancel) {
         Documentation result;
@@ -2541,11 +2544,13 @@ public class PHPCodeCompletion implements CodeCompletionHandler2 {
         return result;
     }
 
+    @CheckForNull
     @Override
     public String document(ParserResult info, ElementHandle element) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public ElementHandle resolveLink(String link, ElementHandle originalHandle) {
         return null;
@@ -2555,6 +2560,7 @@ public class PHPCodeCompletion implements CodeCompletionHandler2 {
         return Character.isJavaIdentifierPart(c) || c == '@';
     }
 
+    @CheckForNull
     @org.netbeans.api.annotations.common.SuppressWarnings(value = "INT_BAD_COMPARISON_WITH_NONNEGATIVE_VALUE", justification = "Not sure about FB analysis correctness")
     private String getPrefix(ParserResult info, int caretOffset, boolean upToOffset, PrefixBreaker prefixBreaker) {
         try {
@@ -2677,6 +2683,7 @@ public class PHPCodeCompletion implements CodeCompletionHandler2 {
         return null;
     }
 
+    @CheckForNull
     @Override
     public String getPrefix(ParserResult info, int caretOffset, boolean upToOffset) {
         return getPrefix(info, caretOffset, upToOffset, PrefixBreaker.COMMON);
@@ -2762,18 +2769,20 @@ public class PHPCodeCompletion implements CodeCompletionHandler2 {
         return CodeUtils.isPhpVersionGreaterThan(fileObject, PhpVersion.PHP_73);
     }
 
+    @CheckForNull
     @Override
-    public String resolveTemplateVariable(String variable, ParserResult info, int caretOffset, String name, Map parameters) {
+    public String resolveTemplateVariable(String variable, ParserResult info, int caretOffset, String name, @NullAllowed Map parameters) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Set<String> getApplicableTemplates(Document doc, int selectionBegin, int selectionEnd) {
         return null;
     }
 
     @Override
-    public ParameterInfo parameters(final ParserResult info, final int caretOffset, CompletionProposal proposal) {
+    public ParameterInfo parameters(final ParserResult info, final int caretOffset, @NullAllowed CompletionProposal proposal) {
         final org.netbeans.modules.php.editor.model.Model model = ((PHPParseResult) info).getModel();
         ParameterInfoSupport infoSupport = model.getParameterInfoSupport(caretOffset);
         ParameterInfo parameterInfo = infoSupport.getParameterInfo();
@@ -3011,12 +3020,14 @@ public class PHPCodeCompletion implements CodeCompletionHandler2 {
 
         String getClassName();
 
+        @CheckForNull
         Expression getSuperClass();
 
         List<Expression> getInterfaces();
 
         String extractClassName();
 
+        @CheckForNull
         String extractUnqualifiedSuperClassName();
 
         //~ Factories
@@ -3043,6 +3054,7 @@ public class PHPCodeCompletion implements CodeCompletionHandler2 {
                     return CodeUtils.extractClassName(classDeclaration);
                 }
 
+                @CheckForNull
                 @Override
                 public String extractUnqualifiedSuperClassName() {
                     return CodeUtils.extractUnqualifiedSuperClassName(classDeclaration);
@@ -3058,6 +3070,7 @@ public class PHPCodeCompletion implements CodeCompletionHandler2 {
                     return CodeUtils.extractClassName(classInstanceCreation);
                 }
 
+                @CheckForNull
                 @Override
                 public Expression getSuperClass() {
                     return classInstanceCreation.getSuperClass();
@@ -3073,6 +3086,7 @@ public class PHPCodeCompletion implements CodeCompletionHandler2 {
                     return CodeUtils.extractClassName(classInstanceCreation);
                 }
 
+                @CheckForNull
                 @Override
                 public String extractUnqualifiedSuperClassName() {
                     return CodeUtils.extractUnqualifiedSuperClassName(classInstanceCreation);
@@ -3087,6 +3101,7 @@ public class PHPCodeCompletion implements CodeCompletionHandler2 {
                     return enumDeclaration.getName().getName();
                 }
 
+                @CheckForNull
                 @Override
                 public Expression getSuperClass() {
                     return null;
@@ -3102,6 +3117,7 @@ public class PHPCodeCompletion implements CodeCompletionHandler2 {
                     return CodeUtils.extractTypeName(enumDeclaration);
                 }
 
+                @CheckForNull
                 @Override
                 public String extractUnqualifiedSuperClassName() {
                     return null;

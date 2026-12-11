@@ -37,6 +37,7 @@ import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.libs.git.GitException;
 import org.netbeans.libs.git.GitStatus;
 import org.netbeans.libs.git.progress.ProgressMonitor;
@@ -799,6 +800,7 @@ public class FileStatusCache {
      * @param file
      * @return {@link #FILE_INFORMATION_EXCLUDED} if the file is recognized as ignored (but not through a SharebilityQuery), <code>null</code> otherwise
      */
+    @CheckForNull
     private FileInformation checkForIgnoredFile (File file) {
         FileInformation fi = null;
         if (file.getParentFile() != null && isParentIgnored(file)) {
@@ -858,6 +860,7 @@ public class FileStatusCache {
             }
         }
 
+        @CheckForNull
         private File getNextFile() {
             File nextFile = null;
             synchronized (toHandle) {

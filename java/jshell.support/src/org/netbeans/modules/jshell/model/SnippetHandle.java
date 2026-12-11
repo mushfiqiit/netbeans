@@ -26,6 +26,8 @@ import jdk.jshell.DeclarationSnippet;
 import jdk.jshell.ImportSnippet;
 import jdk.jshell.Snippet;
 import jdk.jshell.JShell;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.nbjshell.SnippetWrapping;
 import org.netbeans.modules.jshell.parsing.SnippetRegistry;
 import org.openide.filesystems.FileObject;
@@ -55,7 +57,7 @@ public final class SnippetHandle {
     
     private SnippetRegistry registry;
     
-    private FileObject      snippetFile;
+    @NullAllowed private FileObject      snippetFile;
     
     SnippetHandle(ConsoleSection section, Rng[] fragments, SnippetWrapping wrapping, boolean transientSnippet) {
         this.section = new WeakReference<>(section);
@@ -64,7 +66,7 @@ public final class SnippetHandle {
         this.transientSnippet = transientSnippet;
     }
     
-    SnippetHandle(SnippetRegistry registry, ConsoleSection section, Rng[] fragments, SnippetWrapping wrapping, boolean transientSnippet) {
+    SnippetHandle(SnippetRegistry registry, @NullAllowed ConsoleSection section, Rng[] fragments, SnippetWrapping wrapping, boolean transientSnippet) {
         this.registry = registry;
         this.section = new WeakReference<>(section);
         this.fragments = fragments;
@@ -123,6 +125,7 @@ public final class SnippetHandle {
         return wrapping.getSnippet();
     }
 
+    @CheckForNull
     public ConsoleSection getSection() {
         return section.get();
     }
@@ -147,6 +150,7 @@ public final class SnippetHandle {
         return wrapping.getClassName();
     }
 
+    @CheckForNull
     public synchronized FileObject getFile() throws IOException {
         if (snippetFile != null) {
             return snippetFile;

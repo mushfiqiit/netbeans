@@ -20,6 +20,8 @@ package org.netbeans.modules.php.dbgp.packets;
 
 import java.io.UnsupportedEncodingException;
 import java.util.Base64;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * @author ads
@@ -30,9 +32,9 @@ public class PropertySetCommand extends PropertyCommand {
     private static final String TYPE_ARG = "-t "; // NOI18N
     static final String ADDRESS_ARG = "-a "; // NOI18N
     private static final String LENGTH_ARG = "-l "; // NOI18N
-    private String myDataType;
+    @NullAllowed private String myDataType;
     private int myPropAddress;
-    private String myData;
+    @NullAllowed private String myData;
 
     public PropertySetCommand(String transactionId) {
         super(PROPERTY_SET, transactionId);
@@ -56,11 +58,13 @@ public class PropertySetCommand extends PropertyCommand {
         myData = data;
     }
 
+    @CheckForNull
     @Override
     public String getName() {
         return super.getName();
     }
 
+    @CheckForNull
     @Override
     protected String getData() {
         return myData;

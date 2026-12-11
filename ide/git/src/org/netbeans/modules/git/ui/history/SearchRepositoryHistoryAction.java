@@ -20,6 +20,7 @@
 package org.netbeans.modules.git.ui.history;
 
 import java.io.File;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.git.ui.actions.MultipleRepositoryAction;
 import org.netbeans.modules.git.utils.GitUtils;
 import org.netbeans.modules.versioning.spi.VCSContext;
@@ -50,6 +51,7 @@ public class SearchRepositoryHistoryAction extends MultipleRepositoryAction {
         return ICON_RESOURCE;
     }
     
+    @CheckForNull
     @Override
     protected Task performAction (final File repository, final File[] roots, final VCSContext context) {
         return SystemAction.get(SearchHistoryAction.class).performAction(repository, new File[] { repository }, GitUtils.getContextForFile(repository));

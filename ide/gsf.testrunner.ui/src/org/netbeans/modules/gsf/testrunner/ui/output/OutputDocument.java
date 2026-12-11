@@ -33,6 +33,8 @@ import javax.swing.text.Document;
 import javax.swing.text.Element;
 import javax.swing.text.Position;
 import javax.swing.text.Segment;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Simple document for displaying textual output produced by JUnit tests.
@@ -55,8 +57,8 @@ public final class OutputDocument implements Document {
     private final Position endPosition = new EndPosition();
     private final Element[] rootElements;
 
-    private Map<Object,Object> properties;
-    private DocumentListener[] docListeners;
+    @NullAllowed private Map<Object,Object> properties;
+    @NullAllowed private DocumentListener[] docListeners;
 
     OutputDocument() {
         rootElement = new RootElement();
@@ -132,6 +134,7 @@ public final class OutputDocument implements Document {
         //no-op
     }
 
+    @CheckForNull
     public Object getProperty(Object key) {
         return (properties != null) ? properties.get(key) : null;
     }
@@ -188,7 +191,7 @@ public final class OutputDocument implements Document {
         int offset;
         final int length;
         String text;
-        char[] chars;
+        @NullAllowed char[] chars;
         final boolean isError;
 
         DocElement(int offset, String text, boolean isError) {
@@ -553,7 +556,7 @@ public final class OutputDocument implements Document {
     private final class DocInsertEvent implements DocumentEvent, DocumentEvent.ElementChange {
         private final int index;
         private final DocElement docElem;
-        private Element[] childrenAdded;
+        @NullAllowed private Element[] childrenAdded;
         private DocInsertEvent(DocElement docElem, int index) {
             this.docElem = docElem;
             this.index = index;
@@ -562,6 +565,7 @@ public final class OutputDocument implements Document {
         public int getLength() { return docElem.length; }
         public Document getDocument() { return OutputDocument.this; }
         public EventType getType() { return EventType.INSERT; }
+        @CheckForNull
         public ElementChange getChange(Element elem) {
             return (elem == OutputDocument.this.rootElement) ? this : null;
         }
@@ -574,6 +578,7 @@ public final class OutputDocument implements Document {
             return index;
         }
 
+        @CheckForNull
         public Element[] getChildrenRemoved() {
             return null;
         }
@@ -597,6 +602,7 @@ public final class OutputDocument implements Document {
             return OutputDocument.this;
         }
 
+        @CheckForNull
         public Element getParentElement() {
             return null;
         }
@@ -660,6 +666,7 @@ public final class OutputDocument implements Document {
             return this;
         }
 
+        @CheckForNull
         public Object getAttribute(Object key) {
             return NameAttribute.equals(key) ? NAME : null;
         }
@@ -682,6 +689,7 @@ public final class OutputDocument implements Document {
                       && (NAME.equals(attributes.getAttribute(NameAttribute)));
         }
 
+        @CheckForNull
         public AttributeSet getResolveParent() {
             return null;
         }

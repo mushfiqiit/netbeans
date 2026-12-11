@@ -27,6 +27,8 @@ import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.codehaus.plexus.util.xml.pull.XmlPullParserException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.maven.api.NbMavenProject;
 import org.netbeans.modules.maven.execute.model.io.xpp3.NetbeansBuildActionXpp3Reader;
@@ -40,10 +42,11 @@ public abstract class NetbeansActionReader {
     protected abstract Reader performDynamicSubstitutions(Map<String,String> replaceMap, String in) throws IOException;
     
     
+    @CheckForNull
     public final NetbeansActionMapping getMappingForAction(
             NetbeansBuildActionXpp3Reader reader, Logger LOG,
-            String actionName, boolean[] hasInnerProfiles,
-            Project project, String profile, Map<String, String> map
+            String actionName, @NullAllowed boolean[] hasInnerProfiles,
+            Project project, @NullAllowed String profile, Map<String, String> map
     ) {
         NetbeansActionMapping action = null;
         try {

@@ -58,6 +58,7 @@ import org.apache.maven.index.context.IndexingContext;
 import org.apache.maven.index.creator.AbstractIndexCreator;
 import org.apache.maven.index.creator.MinimalArtifactInfoIndexCreator;
 import org.apache.maven.index.expr.StringSearchExpression;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.classfile.ClassFile;
 import org.netbeans.modules.classfile.ClassName;
 import org.netbeans.modules.maven.indexer.api.NBVersionInfo;
@@ -82,7 +83,7 @@ class ClassDependencyIndexCreator extends AbstractIndexCreator {
 
     // XXX should rather be Map<ArtifactInfo,...> so we do not rely on interleaving of populateArtifactInfo vs. updateDocument
     /** class/in/this/Jar -> [foreign/Class, other/foreign/Nested$Class] */
-    private Map<String,Set<String>> classDeps;
+    @NullAllowed private Map<String,Set<String>> classDeps;
 
     @Override
     public void populateArtifactInfo(ArtifactContext context) throws IOException {

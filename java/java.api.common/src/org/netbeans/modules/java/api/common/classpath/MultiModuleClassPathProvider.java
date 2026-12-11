@@ -433,6 +433,7 @@ public final class MultiModuleClassPathProvider extends AbstractClassPathProvide
         return getBootClassPath(getOwner(file));
     }
 
+    @CheckForNull
     private ClassPath getBootClassPath(
             @NullAllowed final Owner owner) {
         if (owner != null && owner.getModuleName() != null) {
@@ -650,7 +651,7 @@ public final class MultiModuleClassPathProvider extends AbstractClassPathProvide
         private final PropertyEvaluator eval;
         private final String ownerProp;
         //@GuardedBy(this)
-        private Set<URL> includeIn;
+        @NullAllowed private Set<URL> includeIn;
 
         private Filter(
                 @NonNull final AntProjectHelper helper,
@@ -665,6 +666,7 @@ public final class MultiModuleClassPathProvider extends AbstractClassPathProvide
             this.eval.addPropertyChangeListener(WeakListeners.propertyChange(this, this.eval));
         }
 
+        @CheckForNull
         @Override
         public Boolean apply(URL t) {
             final Collection<? extends URL> roots = getRoots();
@@ -747,7 +749,7 @@ public final class MultiModuleClassPathProvider extends AbstractClassPathProvide
 
         private final boolean test;
         private final Location loc;
-        private final String moduleName;
+        @NullAllowed private final String moduleName;
 
         Owner(
                 final boolean test,
@@ -905,6 +907,7 @@ public final class MultiModuleClassPathProvider extends AbstractClassPathProvide
         }
     }
 
+    @CheckForNull
     @Override
     public ClassPath findClassPath(@NonNull final FileObject file, @NonNull final String type) {
         Parameters.notNull("file", file);   //NOI18N
@@ -951,6 +954,7 @@ public final class MultiModuleClassPathProvider extends AbstractClassPathProvide
         return res;
     }
 
+    @CheckForNull
     @Override
     public String[] getPropertyName (SourceGroup sg, String type) {
         FileObject root = sg.getRootFolder();

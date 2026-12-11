@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -40,7 +41,7 @@ public class FormattersLoopControl {
         return Formatters.getDefault().getFormatters();
     }
 
-    public boolean canUse(VariablesFormatter f, String type, String[] formattersInLoopRef) {
+    public boolean canUse(VariablesFormatter f, String type, @NullAllowed String[] formattersInLoopRef) {
         boolean can = usedFormatters.put(type, f) == null;
         if (!can && formattersInLoopRef != null && !String.class.getName().equals(type)) {
             List<String> names = new ArrayList<String>(usedFormatters.size());

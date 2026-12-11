@@ -19,6 +19,7 @@
 package org.netbeans.modules.maven.model.pom;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 
 /**
@@ -49,6 +50,7 @@ public interface ReportSet extends IdPOMComponent {
      * POM RELATED PROPERTY
      * @return
      */
+    @CheckForNull
     List<String> getReports();
     void addReport(String report);
     void removeReport(String report);

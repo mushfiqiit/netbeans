@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.java.source.builder;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.Comment;
 import org.netbeans.modules.java.source.query.CommentSet;
 import static org.netbeans.modules.java.source.save.PositionEstimator.NOPOS;
@@ -32,7 +33,7 @@ public final class CommentSetImpl implements Cloneable, CommentSet {
 //    private final List<Comment> trailingComments = new ArrayList<Comment>();
     private boolean commentsMapped;
     private final Map<RelativePosition, List<Comment>> commentsMap = new HashMap<RelativePosition, List<Comment>>();
-    private Map<RelativePosition, List<Comment>> origMap = null;
+    @NullAllowed private Map<RelativePosition, List<Comment>> origMap = null;
     
     /**
      * True, if comments have been changed after the initial mapping from source.

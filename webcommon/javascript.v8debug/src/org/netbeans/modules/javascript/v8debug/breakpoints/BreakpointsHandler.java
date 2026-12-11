@@ -34,6 +34,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.v8debug.V8Breakpoint;
 import org.netbeans.lib.v8debug.V8Command;
 import org.netbeans.lib.v8debug.V8Request;
@@ -67,7 +68,7 @@ public class BreakpointsHandler implements V8Debugger.Listener {
     private final Map<Long, SubmittedBreakpoint> breakpointsById = new HashMap<>();
     private final Set<JSLineBreakpoint> removeAfterSubmit = Collections.newSetFromMap(new WeakHashMap<>());
     private final List<ActiveBreakpointListener> abListeners = new CopyOnWriteArrayList<ActiveBreakpointListener>();
-    private volatile JSLineBreakpoint activeBreakpoint;
+    @NullAllowed private volatile JSLineBreakpoint activeBreakpoint;
     private final List<BreakpointsActiveListener> acListeners = new CopyOnWriteArrayList<>();
     private volatile boolean areBreakpointsActive = true;
     
@@ -204,7 +205,7 @@ public class BreakpointsHandler implements V8Debugger.Listener {
     }
 
     @Override
-    public void notifyCurrentFrame(CallFrame cf) {
+    public void notifyCurrentFrame(@NullAllowed CallFrame cf) {
     }
     
     @Override
@@ -221,11 +222,12 @@ public class BreakpointsHandler implements V8Debugger.Listener {
         setActiveBreakpoint(null);
     }
     
+    @CheckForNull
     public JSLineBreakpoint getActiveBreakpoint() {
         return activeBreakpoint;
     }
     
-    private void setActiveBreakpoint(JSLineBreakpoint activeBreakpoint) {
+    private void setActiveBreakpoint(@NullAllowed JSLineBreakpoint activeBreakpoint) {
         this.activeBreakpoint = activeBreakpoint;
         JSBreakpointStatus.setActive(activeBreakpoint);
         for (ActiveBreakpointListener abl : abListeners) {
@@ -249,7 +251,7 @@ public class BreakpointsHandler implements V8Debugger.Listener {
         Flags.Arguments args = new Flags.Arguments(Flags.FLAG_BREAK_POINTS_ACTIVE, active);
         V8Request fRequest = dbg.sendCommandRequest(V8Command.Flags, args, new V8Debugger.CommandResponseCallback() {
             @Override
-            public void notifyResponse(V8Request request, V8Response response) {
+            public void notifyResponse(V8Request request, @NullAllowed V8Response response) {
                 if (response != null && response.isSuccess()) {
                     areBreakpointsActive = active;
                     for (BreakpointsActiveListener acl : acListeners) {
@@ -281,7 +283,7 @@ public class BreakpointsHandler implements V8Debugger.Listener {
     /** Fired when an active (hit) breakpoint changes. */
     public static interface ActiveBreakpointListener {
         
-        void notifyActiveBreakpoint(JSLineBreakpoint activeBreakpoint);
+        void notifyActiveBreakpoint(@NullAllowed JSLineBreakpoint activeBreakpoint);
     }
     
     /** Fired when breakpoints are activated/deactivated */
@@ -306,7 +308,7 @@ public class BreakpointsHandler implements V8Debugger.Listener {
             "MSG_BRKP_Resolved=Successfully resolved at current line."
         })
         @Override
-        public void notifyResponse(V8Request request, V8Response response) {
+        public void notifyResponse(V8Request request, @NullAllowed V8Response response) {
             responses.put((SetBreakpoint.Arguments) request.getArguments(), response);
             if (responses.size() == requests.size()) {
                 postProcess();

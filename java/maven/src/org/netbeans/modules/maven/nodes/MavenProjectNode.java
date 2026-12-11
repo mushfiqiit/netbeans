@@ -31,6 +31,7 @@ import javax.swing.Action;
 import javax.swing.Icon;
 import javax.swing.SwingUtilities;
 import org.apache.maven.project.MavenProject;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.ProjectInformation;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.modules.maven.NbMavenProjectImpl;
@@ -107,6 +108,7 @@ public class MavenProjectNode extends AbstractNode {
         return info.getDisplayName();
     }
 
+    @CheckForNull
     public @Override String getHtmlDisplayName() {
         if (!project.isMavenProjectLoaded()) {
             return null;

@@ -31,6 +31,8 @@ import javax.swing.text.Document;
 import javax.swing.text.Position;
 import javax.swing.text.Position.Bias;
 import javax.swing.text.View;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.editor.util.swing.DocumentUtilities;
 
 /**
@@ -57,7 +59,7 @@ public class HighlightsView extends EditorView {
      * Attributes for rendering. It can be CompoundAttributes instance
      * in which case the getAttributes() methods must return "this".
      */
-    private final AttributeSet attributes; // 32 + 4 = 36 bytes
+    @NullAllowed private final AttributeSet attributes; // 32 + 4 = 36 bytes
 
     /**
      * TextLayout or null if not initialized (or cleared).
@@ -72,9 +74,9 @@ public class HighlightsView extends EditorView {
     /**
      * Last successful text layout breaking should speed up repetitive line wrapping.
      */
-    private TextLayoutBreakInfo breakInfo; // 44 + 4 = 48 bytes
+    @NullAllowed private TextLayoutBreakInfo breakInfo; // 44 + 4 = 48 bytes
 
-    public HighlightsView(int length, AttributeSet attributes) {
+    public HighlightsView(int length, @NullAllowed AttributeSet attributes) {
         super(null);
         assert (length > 0) : "length=" + length + " <= 0"; // NOI18N
         this.length = length;
@@ -128,6 +130,7 @@ public class HighlightsView extends EditorView {
         return (parent != null) ? parent.getDocument() : null;
     }
 
+    @CheckForNull
     @Override
     public AttributeSet getAttributes() {
         return attributes;
@@ -145,14 +148,16 @@ public class HighlightsView extends EditorView {
         this.width = width;
     }
     
+    @CheckForNull
     TextLayoutBreakInfo getBreakInfo() {
         return breakInfo;
     }
 
-    public void setBreakInfo(TextLayoutBreakInfo breakInfo) {
+    public void setBreakInfo(@NullAllowed TextLayoutBreakInfo breakInfo) {
         this.breakInfo = breakInfo;
     }
     
+    @CheckForNull
     TextLayout createPartTextLayout(int shift, int length) {
         checkTextLayoutValid();
         if (breakInfo == null) {

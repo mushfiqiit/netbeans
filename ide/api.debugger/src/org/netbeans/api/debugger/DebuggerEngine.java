@@ -21,6 +21,7 @@ package org.netbeans.api.debugger;
 
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.debugger.ContextProvider;
 
 /**
@@ -108,7 +109,7 @@ public final class DebuggerEngine implements ContextProvider {
 
     private Lookup                  privateLookup;
     private Lookup                  lookup;
-    private ActionsManager          actionsManager;
+    @NullAllowed private ActionsManager          actionsManager;
     private Session                 s;
 
     
@@ -166,7 +167,7 @@ public final class DebuggerEngine implements ContextProvider {
      * @param service a type of service to look for
      * @return list of services of given type
      */
-    public <T> List<? extends T> lookup(String folder, Class<T> service) {
+    public <T> List<? extends T> lookup(@NullAllowed String folder, Class<T> service) {
         if (service.equals(Session.class)) {
             return (List<? extends T>) Collections.singletonList(s);
         }
@@ -179,7 +180,7 @@ public final class DebuggerEngine implements ContextProvider {
      * @param service a type of service to look for
      * @return ne service of given type
      */
-    public <T> T lookupFirst(String folder, Class<T> service) {
+    public <T> T lookupFirst(@NullAllowed String folder, Class<T> service) {
         if (service.equals(Session.class)) {
             return (T) s;
         }

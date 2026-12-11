@@ -22,6 +22,7 @@ import java.util.Collection;
 import java.util.Collections;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.parsing.api.ParserManager;
@@ -61,14 +62,14 @@ public class DocumentNode extends AbstractNode {
      * @param pageModel owning model of the node.
      * @param filter filter for the subtree of the node.
      */
-    DocumentNode(DocumentViewModel pageModel, Filter filter) {
+    DocumentNode(@NullAllowed DocumentViewModel pageModel, Filter filter) {
         super(new DocumentChildren(pageModel, filter), new DocumentLookup());
         setDisplayName(Bundle.DocumentNode_displayName());
         setIconBaseWithExtension(ICON_BASE);
         updateLookup(pageModel);
     }
 
-    void setModel(final DocumentViewModel model) {
+    void setModel(@NullAllowed final DocumentViewModel model) {
         DocumentChildren children = (DocumentChildren) getChildren();
         children.setModel(model); //this will re-set the children keys
         //re-set model to all its children (stylesheets)
@@ -81,13 +82,13 @@ public class DocumentNode extends AbstractNode {
         updateLookup(model);
     }
 
-    private void updateLookup(DocumentViewModel model) {
+    private void updateLookup(@NullAllowed DocumentViewModel model) {
         DocumentLookup lookup = (DocumentLookup)getLookup();
         lookup.update(model);
     }
 
     static class DocumentLookup extends ProxyLookup {
-        void update(DocumentViewModel model) {
+        void update(@NullAllowed DocumentViewModel model) {
             FileObject file = null;
             if (model != null) {
                 file = model.getFile();
@@ -111,10 +112,10 @@ public class DocumentNode extends AbstractNode {
 
         private static boolean first_run = true;
         private final Filter filter;
-        private DocumentViewModel model;
+        @NullAllowed private DocumentViewModel model;
         private final UserTask refreshKeysTask;
 
-        private DocumentChildren(DocumentViewModel model, Filter filter) {
+        private DocumentChildren(@NullAllowed DocumentViewModel model, Filter filter) {
             this.model = model;
             this.filter = filter;
             this.refreshKeysTask = new UserTask() {
@@ -125,7 +126,7 @@ public class DocumentNode extends AbstractNode {
             };
         }
 
-        private void setModel(DocumentViewModel newModel) {
+        private void setModel(@NullAllowed DocumentViewModel newModel) {
             if (model != null) {
                 model.removeChangeListener(this);
             }

@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.php.project.ui.options;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.util.lookup.ServiceProvider;
 
 /**
@@ -27,6 +28,7 @@ import org.openide.util.lookup.ServiceProvider;
 @ServiceProvider(service = org.netbeans.modules.php.api.PhpOptions.class)
 public class PhpOptionsImpl implements org.netbeans.modules.php.api.PhpOptions {
 
+    @CheckForNull
     @Override
     public String getPhpInterpreter() {
         return PhpOptions.getInstance().getPhpInterpreter();

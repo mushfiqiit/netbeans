@@ -20,6 +20,8 @@ package org.netbeans.modules.cordova.platforms.api;
 
 import java.awt.Image;
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Session;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.cordova.platforms.spi.Device;
@@ -50,13 +52,13 @@ import org.openide.util.NbBundle;
  */
 public final class WebKitDebuggingSupport {
 
-    private static WebKitDebuggingSupport instance;
+    @NullAllowed private static WebKitDebuggingSupport instance;
     
-    private Session debuggerSession;
-    private Lookup consoleLogger;
-    private Lookup networkMonitor;
-    private WebKitDebugging webKitDebugging;
-    private MobileDebugTransport transport;
+    @NullAllowed private Session debuggerSession;
+    @NullAllowed private Lookup consoleLogger;
+    @NullAllowed private Lookup networkMonitor;
+    @NullAllowed private WebKitDebugging webKitDebugging;
+    @NullAllowed private MobileDebugTransport transport;
     private MessageDispatcherImpl dispatcher;
     private final RequestProcessor RP = new RequestProcessor(WebKitDebuggingSupport.class.getName(), 10);
     private volatile boolean startDebuggingInProgress = true;
@@ -218,10 +220,12 @@ public final class WebKitDebuggingSupport {
     }
     
     
+    @CheckForNull
     private String getUrl(Project p) {
         return getUrl(p, Lookup.EMPTY);
     }
     
+    @CheckForNull
     public String getUrl(Project p, Lookup context) {
         if (ClientProjectUtilities.isUsingEmbeddedServer(p)) {
             WebServer.getWebserver().start(p, ClientProjectUtilities.getSiteRoot(p), ClientProjectUtilities.getWebContextRoot(p));

@@ -38,6 +38,8 @@ import java.util.logging.Logger;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.classpath.GlobalPathRegistry;
 import org.netbeans.api.java.classpath.JavaClassPathConstants;
@@ -84,9 +86,9 @@ public class ClassPathProviderImpl implements ClassPathProvider {
     private final ClassPath sourceCP;
     private final ClassPath testsCompileCP;
     private final ClassPath testsRegCP;
-    private final ModuleRepository repository;
+    @NullAllowed private final ModuleRepository repository;
 
-    public ClassPathProviderImpl(JDKProject project, ModuleRepository repository) {
+    public ClassPathProviderImpl(JDKProject project, @NullAllowed ModuleRepository repository) {
         bootCP = ClassPath.EMPTY;
         moduleBootCP = ClassPath.EMPTY;
         
@@ -200,6 +202,7 @@ public class ClassPathProviderImpl implements ClassPathProvider {
         return FileUtil.getArchiveRoot(projectDir.toURI().resolve("fake-target.jar").toURL());
     }
 
+    @CheckForNull
     @Override
     public ClassPath findClassPath(FileObject file, String type) {
         if (sourceCP.findOwnerRoot(file) != null) {
@@ -293,6 +296,7 @@ public class ClassPathProviderImpl implements ClassPathProvider {
             return new URL[] { root.getLocation() };
         }
 
+        @CheckForNull
         @Override
         public ClassPathImplementation getContent() {
             return null;
@@ -320,7 +324,7 @@ public class ClassPathProviderImpl implements ClassPathProvider {
         private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
         private final String jar;
         private final PropertyEvaluator evaluator;
-        private URL location;
+        @NullAllowed private URL location;
 
         public JarBaseResourceImpl(String jar, PropertyEvaluator evaluator) {
             this.jar = jar;
@@ -335,6 +339,7 @@ public class ClassPathProviderImpl implements ClassPathProvider {
             return new URL[] { location };
         }
 
+        @CheckForNull
         @Override
         public ClassPathImplementation getContent() {
             return null;

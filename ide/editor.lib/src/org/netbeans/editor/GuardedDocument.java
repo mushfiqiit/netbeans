@@ -34,6 +34,8 @@ import javax.swing.text.StyleContext;
 import javax.swing.event.DocumentEvent;
 import javax.swing.text.Position;
 import javax.swing.text.SimpleAttributeSet;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Exceptions;
 import org.openide.util.NbBundle;
 /**
@@ -86,7 +88,7 @@ public class GuardedDocument extends BaseDocument
     /** Name of the normal style. The normal style is used to reset the effect
     * of all styles applied to the line.
     */
-    protected String normalStyleName;
+    @NullAllowed protected String normalStyleName;
 
     /**
      * Create a new guarded document.
@@ -184,7 +186,7 @@ public class GuardedDocument extends BaseDocument
     * BadLocationException or its descendants to stop the ongoing
     * insert from being actually done.
     */
-    protected @Override void preInsertCheck(int offset, String text, AttributeSet a)
+    protected @Override void preInsertCheck(int offset, String text, @NullAllowed AttributeSet a)
     throws BadLocationException {
         super.preInsertCheck(offset, text, a);
 
@@ -424,6 +426,7 @@ public class GuardedDocument extends BaseDocument
     }
 
     /** Get logical style for position in paragraph */
+    @CheckForNull
     public Style getLogicalStyle(int pos) {
         return null;
     }
@@ -448,6 +451,7 @@ public class GuardedDocument extends BaseDocument
      * @param attr the set of attributes
      * @return the color
      */
+    @CheckForNull
     public Color getForeground(AttributeSet attr) {
         return null; // !!!
     }
@@ -460,6 +464,7 @@ public class GuardedDocument extends BaseDocument
      * @param attr the set of attributes
      * @return the color
      */
+    @CheckForNull
     public Color getBackground(AttributeSet attr) {
         return null; // !!!
     }

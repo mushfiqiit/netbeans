@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.git.ui.actions;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.git.utils.GitUtils;
 import org.netbeans.modules.versioning.spi.VCSContext;
 
@@ -27,9 +28,9 @@ import org.netbeans.modules.versioning.spi.VCSContext;
  */
 public class ContextHolder {
     
-    private final VCSContext ctx;
+    @NullAllowed private final VCSContext ctx;
 
-    public ContextHolder (VCSContext ctx) {
+    public ContextHolder (@NullAllowed VCSContext ctx) {
         this.ctx = ctx;
     }
 

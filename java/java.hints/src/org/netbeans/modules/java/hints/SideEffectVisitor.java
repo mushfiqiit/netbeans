@@ -34,6 +34,7 @@ import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.ExecutableElement;
 import javax.lang.model.element.Name;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.CancellableTreePathScanner;
 import org.netbeans.spi.java.hints.HintContext;
 
@@ -50,7 +51,7 @@ public class SideEffectVisitor extends CancellableTreePathScanner {
     private final boolean nonLocals;
     private final HintContext ctx;
     private Deque<TypeElement> enclosingElements = new LinkedList<TypeElement>();
-    private Tree invocationTree;
+    @NullAllowed private Tree invocationTree;
     private boolean stopOnUnknownMethods;
 
     public SideEffectVisitor(HintContext ctx) {
@@ -225,11 +226,11 @@ public class SideEffectVisitor extends CancellableTreePathScanner {
     }
     
     // helper methods
-    private Object scanAndReduce(Tree node, Object p, Object r) {
+    private Object scanAndReduce(Tree node, Object p, @NullAllowed Object r) {
         return reduce(scan(node, p), r);
     }
 
-    private Object scanAndReduce(Iterable<? extends Tree> nodes, Object p, Object r) {
+    private Object scanAndReduce(Iterable<? extends Tree> nodes, Object p, @NullAllowed Object r) {
         return reduce(scan(nodes, p), r);
     }
     

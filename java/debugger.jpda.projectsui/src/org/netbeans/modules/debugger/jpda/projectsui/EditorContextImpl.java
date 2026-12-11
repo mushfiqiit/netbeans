@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.debugger.jpda.projectsui;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import java.awt.Color;
 import java.beans.PropertyChangeEvent;
@@ -122,7 +124,8 @@ public class EditorContextImpl extends EditorContext {
         return l != null;
     }
 
-    static Line showSourceLine (String url, int lineNumber, Object timeStamp) {
+    @CheckForNull
+    static Line showSourceLine (String url, int lineNumber, @NullAllowed Object timeStamp) {
         Line l = LineTranslations.getTranslations().getLine (url, lineNumber, timeStamp); // false = use original ln
         if (l == null) {
             ErrorManager.getDefault().log(ErrorManager.WARNING,
@@ -226,7 +229,7 @@ public class EditorContextImpl extends EditorContext {
         int lineNumber,
         String annotationType,
         Object timeStamp,
-        JPDAThread thread
+        @NullAllowed JPDAThread thread
     ) {
         Line l =  LineTranslations.getTranslations().getLine (
             url,
@@ -557,6 +560,7 @@ public class EditorContextImpl extends EditorContext {
      *
      * @return identifier currently selected in editor or <code>null</code>
      */
+    @CheckForNull
     @Override
     public String getSelectedIdentifier () {
         JEditorPane ep = contextDispatcher.getCurrentEditor ();
@@ -717,6 +721,7 @@ public class EditorContextImpl extends EditorContext {
 
     /** @return declared class name
      */
+    @CheckForNull
     public String getCurrentClassDeclaration() {
         FileObject fo = contextDispatcher.getCurrentFile();
         if (fo == null) {
@@ -731,6 +736,7 @@ public class EditorContextImpl extends EditorContext {
 
     /** @return { "method name", "method signature", "enclosing class name" }
      */
+    @CheckForNull
     @Override
     public String[] getCurrentMethodDeclaration() {
         FileObject fo = contextDispatcher.getCurrentFile();
@@ -816,6 +822,7 @@ public class EditorContextImpl extends EditorContext {
         return EditorContextSupport.getImports(url);
     }
     
+    @CheckForNull
     public <R,D> R interpretOrCompileCode(final Expression<Object> expression, String url, final int line,
                                           final ErrorAwareTreePathScanner<Boolean,D> canInterpret,
                                           final ErrorAwareTreePathScanner<R,D> interpreter,
@@ -892,16 +899,19 @@ public class EditorContextImpl extends EditorContext {
 //    public void fileRenamed (org.openide.filesystems.FileRenameEvent fe) {}
 
 
+    @CheckForNull
     private String getCurrentElement(ElementKind kind) {
         return getCurrentElement(kind, null);
     }
 
+    @CheckForNull
     private String getMostRecentElement(ElementKind kind) {
         return getMostRecentElement(kind, null);
     }
 
     /** throws IllegalComponentStateException when can not return the data in AWT. */
-    private String getCurrentElement(final ElementKind kind, final String[] elementSignaturePtr)
+    @CheckForNull
+    private String getCurrentElement(final ElementKind kind, @NullAllowed final String[] elementSignaturePtr)
             throws java.awt.IllegalComponentStateException {
         return getCurrentElement(contextDispatcher.getCurrentFile(),
                                  contextDispatcher.getCurrentEditor(),
@@ -909,7 +919,8 @@ public class EditorContextImpl extends EditorContext {
     }
 
     /** throws IllegalComponentStateException when can not return the data in AWT. */
-    private String getMostRecentElement(final ElementKind kind, final String[] elementSignaturePtr)
+    @CheckForNull
+    private String getMostRecentElement(final ElementKind kind, @NullAllowed final String[] elementSignaturePtr)
             throws java.awt.IllegalComponentStateException {
         return getCurrentElement(contextDispatcher.getMostRecentFile(),
                                  contextDispatcher.getMostRecentEditor(),
@@ -917,8 +928,9 @@ public class EditorContextImpl extends EditorContext {
     }
 
     /** throws IllegalComponentStateException when can not return the data in AWT. */
-    private String getCurrentElement(FileObject fo, JEditorPane ep,
-                                     final ElementKind kind, final String[] elementSignaturePtr)
+    @CheckForNull
+    private String getCurrentElement(FileObject fo, @NullAllowed JEditorPane ep,
+                                     final ElementKind kind, @NullAllowed final String[] elementSignaturePtr)
             throws java.awt.IllegalComponentStateException {
 
         if (fo == null) {
@@ -951,6 +963,7 @@ public class EditorContextImpl extends EditorContext {
         return EditorContextSupport.getCurrentElement(fo, currentOffset, selectedIdentifier, kind, elementSignaturePtr);
     }
 
+    @CheckForNull
     private static DataObject getDataObject (String url) {
         FileObject file;
         try {
@@ -969,6 +982,7 @@ public class EditorContextImpl extends EditorContext {
         }
     }
 
+    @CheckForNull
     private static StyledDocument findDocument(FileObject fo) {
         DataObject dataObject;
         try {
@@ -989,6 +1003,7 @@ public class EditorContextImpl extends EditorContext {
         return doc;
     }
 
+    @CheckForNull
     private static StyledDocument findDocument(DataObject dataObject) {
         EditorCookie ec = (EditorCookie) dataObject.getLookup().lookup(EditorCookie.class);
         if (ec == null) {
@@ -1003,6 +1018,7 @@ public class EditorContextImpl extends EditorContext {
         return doc;
     }
 
+    @CheckForNull
     private static CompilationController retrieveController(ResultIterator resIt, StyledDocument doc) throws ParseException {
         Result res = resIt.getParserResult();
         CompilationController ci = res != null ? CompilationController.get(res) : null;

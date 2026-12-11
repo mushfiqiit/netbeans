@@ -27,6 +27,7 @@ import javax.swing.JCheckBoxMenuItem;
 import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.gsf.codecoverage.api.CoverageProvider;
 import org.openide.awt.Actions;
@@ -44,10 +45,10 @@ public final class CoverageAction extends AbstractAction implements ContextAware
     private static final int ACTION_CLEAR_RESULTS = 3;
     private static final int ACTION_SHOW_REPORT = 4;
     private static final int ACTION_TOGGLE_EDITORBAR = 5;
-    private final Action configureAction;
+    @NullAllowed private final Action configureAction;
     private final Action[] extraActions;
 
-    public CoverageAction(Action configureAction, Action[] extraActions) {
+    public CoverageAction(@NullAllowed Action configureAction, Action[] extraActions) {
         super();
         this.configureAction = configureAction;
         this.extraActions = extraActions;
@@ -66,14 +67,14 @@ public final class CoverageAction extends AbstractAction implements ContextAware
     /**
      * Create the submenu.
      */
-    private static JMenu createMenu(Project project, Action configureAction, Action[] extraActions) {
+    private static JMenu createMenu(Project project, @NullAllowed Action configureAction, Action[] extraActions) {
         return new LazyMenu(project, configureAction, extraActions);
     }
 
     /**
      * Build up a nested menu of migration tasks for the given project
      */
-    static void buildMenu(JMenu menu, Project project, Action configureAction, Action[] extraActions) {
+    static void buildMenu(JMenu menu, Project project, @NullAllowed Action configureAction, Action[] extraActions) {
         boolean enabled = true;
         if (configureAction != null && configureAction.isEnabled()) {
             enabled = false;
@@ -170,11 +171,11 @@ public final class CoverageAction extends AbstractAction implements ContextAware
      */
     private static final class ContextAction extends AbstractAction implements Presenter.Popup {
 
-        private final Project project;
-        private final Action configureAction;
+        @NullAllowed private final Project project;
+        @NullAllowed private final Action configureAction;
         private final Action[] extraActions;
 
-        public ContextAction(Lookup lkp, Action configureAction, Action[] extraActions) {
+        public ContextAction(Lookup lkp, @NullAllowed Action configureAction, Action[] extraActions) {
             super(NbBundle.getMessage(CoverageAction.class, "LBL_CodeCoverage"));
             this.configureAction = configureAction;
             this.extraActions = extraActions;
@@ -214,10 +215,10 @@ public final class CoverageAction extends AbstractAction implements ContextAware
 
         private final Project project;
         private boolean initialized = false;
-        private final Action configureAction;
+        @NullAllowed private final Action configureAction;
         private final Action[] extraActions;
 
-        public LazyMenu(Project project, Action configureAction, Action[] extraActions) {
+        public LazyMenu(Project project, @NullAllowed Action configureAction, Action[] extraActions) {
             super(NbBundle.getMessage(CoverageAction.class, "LBL_CodeCoverage"));
             this.project = project;
             this.configureAction = configureAction;

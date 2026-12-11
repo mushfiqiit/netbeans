@@ -20,6 +20,7 @@ package org.netbeans.modules.java.project;
 
 import java.net.URISyntaxException;
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.queries.BinaryForSourceQuery.Result;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
@@ -38,6 +39,7 @@ public class ProjectBinaryForSourceQuery implements BinaryForSourceQueryImplemen
     public ProjectBinaryForSourceQuery() {
     }
     
+    @CheckForNull
     public Result findBinaryRoots(URL sourceRoot) {
         try {
             Project p = FileOwnerQuery.getOwner(sourceRoot.toURI());

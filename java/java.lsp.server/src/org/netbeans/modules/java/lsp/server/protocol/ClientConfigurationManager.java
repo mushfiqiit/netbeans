@@ -27,6 +27,8 @@ import java.util.concurrent.CompletableFuture;
 import java.util.function.BiConsumer;
 import org.eclipse.lsp4j.ConfigurationItem;
 import org.eclipse.lsp4j.ConfigurationParams;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.java.lsp.server.Utils;
@@ -100,11 +102,11 @@ public class ClientConfigurationManager {
         return lookupCacheAndGetConfig(configs, null, false, true);
     }
 
-    public CompletableFuture<List<JsonElement>> getConfigurations(List<String> configs, String scope) {
+    public CompletableFuture<List<JsonElement>> getConfigurations(List<String> configs, @NullAllowed String scope) {
         return lookupCacheAndGetConfig(configs, scope, false, true);
     }
 
-    private CompletableFuture<List<JsonElement>> lookupCacheAndGetConfig(List<String> configs, String scope, boolean isAltPrefix, boolean isCachingRequired) {
+    private CompletableFuture<List<JsonElement>> lookupCacheAndGetConfig(List<String> configs, @NullAllowed String scope, boolean isAltPrefix, boolean isCachingRequired) {
         final String configPrefix = isAltPrefix ? client.getNbCodeCapabilities().getAltConfigurationPrefix() : client.getNbCodeCapabilities().getConfigurationPrefix();
         List<ConfigurationItem> itemsToRequest = new ArrayList<>();
         List<JsonElement> result = new ArrayList<>();
@@ -161,7 +163,8 @@ public class ClientConfigurationManager {
         cache.updateCache(client, null, cache, settings);
     }
 
-    private String getProjectFromFileScope(String scope) {
+    @CheckForNull
+    private String getProjectFromFileScope(@NullAllowed String scope) {
         try {
             if (scope == null) {
                 return null;
@@ -182,6 +185,7 @@ public class ClientConfigurationManager {
     }
 
     // Copied from abstract class SingleFileOptionsQueryImpl
+    @CheckForNull
     private String findWorkspaceFolder(FileObject file) {
         Workspace workspace = Lookup.getDefault().lookup(Workspace.class);
         if (workspace == null) {

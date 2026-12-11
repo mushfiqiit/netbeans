@@ -21,6 +21,7 @@ package org.netbeans.modules.debugger.jpda.visual.ui;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.debugger.jpda.visual.spi.ComponentInfo;
 import org.openide.nodes.AbstractNode;
 import org.openide.nodes.Children;
@@ -73,6 +74,7 @@ public class ComponentNode extends AbstractNode {
         return ci.getPropertySets();
     }
     
+    @CheckForNull
     ComponentNode findNodeFor(ComponentInfo ci) {
         if (ci.equals(this.ci)) {
             return this;

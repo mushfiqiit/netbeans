@@ -25,6 +25,8 @@ import java.awt.event.ItemListener;
 import java.util.Collections;
 import javax.swing.ComboBoxModel;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.platform.*;
 import org.netbeans.modules.java.api.common.ui.PlatformFilter;
 import org.netbeans.modules.java.api.common.ui.PlatformUiSupport;
@@ -195,7 +197,7 @@ public class JShellOptionsPanel extends javax.swing.JPanel
     
     private boolean disableUpdates;
     
-    private void setSelectedItem(JavaPlatform p) {
+    private void setSelectedItem(@NullAllowed JavaPlatform p) {
         if (p == null) {
             cbPlatform.setSelectedItem(null);
             return;
@@ -236,11 +238,13 @@ public class JShellOptionsPanel extends javax.swing.JPanel
         }
     }
     
+    @CheckForNull
     private JavaPlatform getSelectedPlatformObject() {
         Object key = cbPlatform.getSelectedItem();
         return key == null ? null : PlatformUiSupport.getPlatform(key);
     }
     
+    @CheckForNull
     private String getSelectedPlatform() {
         Object o = cbPlatform.getSelectedItem();
         return o == null ? null : o.toString();

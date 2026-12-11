@@ -45,6 +45,8 @@ import javax.swing.AbstractAction;
 import javax.swing.Action;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.modules.apisupport.project.NbModuleProject;
 import org.netbeans.modules.apisupport.project.ProjectXMLManager;
@@ -145,6 +147,7 @@ final class UnitTestLibrariesNode extends AbstractNode {
         return actions.toArray(new Action[0]);
     }
 
+    @CheckForNull
     @Messages("HINT_missing_junit4=Incomplete test libraries. Use context menu to resolve.")
     public @Override String getShortDescription() {
         if (missingJUnit4) {
@@ -181,7 +184,7 @@ final class UnitTestLibrariesNode extends AbstractNode {
         private final String testType;
         private final NbModuleProject project;
         
-        private ImageIcon librariesIcon;
+        @NullAllowed private ImageIcon librariesIcon;
         
         LibrariesChildren(String testType, final NbModuleProject project) {
             this.testType = testType;
@@ -302,7 +305,7 @@ final class UnitTestLibrariesNode extends AbstractNode {
         private final TestModuleDependency dep;
         private final String testType;
         private final NbModuleProject project;
-        private Action[] actions;
+        @NullAllowed private Action[] actions;
         
         ProjectDependencyNode(final TestModuleDependency dep, String testType, final NbModuleProject project) {
             super(Children.LEAF, Lookups.fixed(new Object[] { dep, project, dep.getModule(), testType}));
@@ -342,7 +345,7 @@ final class UnitTestLibrariesNode extends AbstractNode {
         private final TestModuleDependency dep;
         private final String testType;
         private final NbModuleProject project;
-        private Action[] actions;
+        @NullAllowed private Action[] actions;
         
         LibraryDependencyNode(final TestModuleDependency dep,
                 String testType,

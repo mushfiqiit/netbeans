@@ -45,6 +45,8 @@ import com.sun.source.tree.SwitchTree;
 import com.sun.source.tree.Tree;
 import com.sun.source.tree.WhileLoopTree;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import java.util.Collections;
 import java.util.Deque;
@@ -97,6 +99,7 @@ public class InfiniteRecursion {
     )
     public static final String OPTION_EXCLUDE_OVERRIDABLES = "no.overridables"; // NOI18N
     
+    @CheckForNull
     @Hint(
         displayName = "#DN_InfiniteRecursion",
         description = "#DESCR_InfiniteRecursion",
@@ -237,7 +240,7 @@ public class InfiniteRecursion {
          * the visitor should unroll up to the nearest branching point, where the result will
          * be processed as one of the alternatives.
          */
-        private State knownResult;
+        @NullAllowed private State knownResult;
         
         /**
          * Break and continue jumps encountered. Since each recursion or return causes the processing
@@ -255,7 +258,7 @@ public class InfiniteRecursion {
          * The immediate break/continue target. Actually could be a part of the breakContinueTargets,
          * but it is compared often so it is in a separate variable.
          */
-        private Tree currentBreakTarget;
+        @NullAllowed private Tree currentBreakTarget;
         
         /**
          * If true, the current path is definitely reached, it is not just an alternative.
@@ -356,7 +359,7 @@ public class InfiniteRecursion {
             return s2;
         }
         
-        private Tree thisTree;
+        @NullAllowed private Tree thisTree;
         
         
 

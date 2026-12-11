@@ -41,6 +41,8 @@ import javax.swing.JComboBox;
 import javax.swing.JComponent;
 import javax.swing.KeyStroke;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.navigator.NavigatorDisplayer;
 import org.netbeans.spi.navigator.NavigatorLookupHint;
 import org.netbeans.spi.navigator.NavigatorLookupPanelsPolicy;
@@ -83,10 +85,10 @@ public final class NavigatorController implements LookupListener, PropertyChange
     /** Asociation with navigator UI, which we control */
     private NavigatorDisplayer navigatorTC;
 
-    private List<NavigatorPanel> currentPanels;
+    @NullAllowed private List<NavigatorPanel> currentPanels;
 
     /** holds currently scheduled/running task for set data context of selected node */
-    private RequestProcessor.Task nodeSetterTask;
+    @NullAllowed private RequestProcessor.Task nodeSetterTask;
     private final Object NODE_SETTER_LOCK = new Object();
 
     private final Object CUR_NODES_LOCK = new Object();
@@ -99,9 +101,9 @@ public final class NavigatorController implements LookupListener, PropertyChange
             new Lookup.Template<NavigatorLookupHint>(NavigatorLookupHint.class);
 
     /** current nodes (lookup result) to listen on when we are active */
-    private Lookup.Result<Node> curNodesRes;
+    @NullAllowed private Lookup.Result<Node> curNodesRes;
     /** current navigator hints (lookup result) to listen on when we are active */
-    private Lookup.Result<NavigatorLookupHint> curHintsRes;
+    @NullAllowed private Lookup.Result<NavigatorLookupHint> curHintsRes;
 
     /** current nodes to show content for */
     private Collection<? extends Node> curNodes = Collections.emptyList();
@@ -115,12 +117,12 @@ public final class NavigatorController implements LookupListener, PropertyChange
     /** Lookup of active panel plus lookups of nodes found in the panel lookup */
     private final PanelLookupWithNodes panelLookupWithNodes;
     /** Lookup result that track nodes (for activated nodes propagation) */
-    private Lookup.Result<Node> panelLookupNodesResult;
+    @NullAllowed private Lookup.Result<Node> panelLookupNodesResult;
     /** Listener for panel lookup content changes */
     private final LookupListener panelLookupListener;
 
     /** A TopComponent which was active in winsys before navigator */
-    private Reference<TopComponent> lastActivatedRef;
+    @NullAllowed private Reference<TopComponent> lastActivatedRef;
 
     /** Listen to possible destroy of asociated curNodes */
     private List<NodeListener> weakNodesL = Collections.emptyList();
@@ -428,7 +430,7 @@ public final class NavigatorController implements LookupListener, PropertyChange
      * @param providers obtained providers
      * @force if true that update is forced even if it means clearing navigator content
      */
-    private void showProviders(List<NavigatorPanel> providers, String mimeType, boolean force) {
+    private void showProviders(List<NavigatorPanel> providers, @NullAllowed String mimeType, boolean force) {
 
         try {
             List oldProviders = currentPanels;
@@ -751,7 +753,8 @@ public final class NavigatorController implements LookupListener, PropertyChange
     }
 
     /** Finds last selected panel for current context type */
-    private NavigatorPanel getLastSelPanel (List<NavigatorPanel> panels, String mime) {
+    @CheckForNull
+    private NavigatorPanel getLastSelPanel (List<NavigatorPanel> panels, @NullAllowed String mime) {
         if (mime == null) {
             return null;
         }
@@ -770,7 +773,8 @@ public final class NavigatorController implements LookupListener, PropertyChange
     }
 
     /** Returns current context type or null if not available */
-    private String findMimeForContext (Collection<? extends NavigatorLookupHint> lkpHints) {
+    @CheckForNull
+    private String findMimeForContext (@NullAllowed Collection<? extends NavigatorLookupHint> lkpHints) {
         assert !SwingUtilities.isEventDispatchThread() || !navigatorTC.allowAsyncUpdate() : "should not look for a mime type in awt"; // NOI18N
         // try hints first, they have preference
         LOG.fine("findMimeForContext - looking for mime, lkpHints= " + lkpHints);
@@ -803,6 +807,7 @@ public final class NavigatorController implements LookupListener, PropertyChange
         }
     }
 
+    @CheckForNull
     private FileObject getCurrentFileObject() {
         // Some updates runs delayed, so it's possible that
         // navigator was already closed, that's why the check
@@ -838,6 +843,7 @@ public final class NavigatorController implements LookupListener, PropertyChange
     } // end of ESCHandler
 
     /** Returns lookup of selected panel or null */
+    @CheckForNull
     private Lookup getSelectedPanelLookup () {
         NavigatorPanel selPanel = navigatorTC.getSelectedPanel();
         if (selPanel != null) {
@@ -895,7 +901,7 @@ public final class NavigatorController implements LookupListener, PropertyChange
             setLookups(panelLookup);
         }
 
-        void setNodes(Node[] nodes) {
+        void setNodes(@NullAllowed Node[] nodes) {
             if (nodes != null && nodes.length > 0) {
                 List<Lookup> l = new LinkedList<>();
                 l.add(panelLookup);

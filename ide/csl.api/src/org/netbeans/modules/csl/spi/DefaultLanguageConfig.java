@@ -50,10 +50,12 @@ public abstract class DefaultLanguageConfig implements GsfLanguage {
 
     //the method is not added to the GsfLanguage interface so far
     //so compatibility is preserved
+    @CheckForNull
     public CommentHandler getCommentHandler() {
         return null;
     }
 
+    @CheckForNull
     @Override
     public String getLineCommentPrefix() {
         return null;
@@ -70,21 +72,25 @@ public abstract class DefaultLanguageConfig implements GsfLanguage {
     @Override
     public abstract String getDisplayName();
 
+    @CheckForNull
     @Override
     public String getPreferredExtension() {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Set<String> getBinaryLibraryPathIds() {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Set<String> getLibraryPathIds() {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Set<String> getSourcePathIds() {
         return null;
@@ -94,6 +100,7 @@ public abstract class DefaultLanguageConfig implements GsfLanguage {
      * Get a Parser to use for this language, or null if none is available
      * @return a parser instance
      */
+    @CheckForNull
     public Parser getParser() {
         return null;
     }
@@ -272,10 +279,12 @@ public abstract class DefaultLanguageConfig implements GsfLanguage {
      *
      * @return the index searcher
      */
+    @CheckForNull
     public IndexSearcher getIndexSearcher() {
         return null;
     }
 
+    @CheckForNull
     public OverridingMethods getOverridingMethods() {
         return null;
     }

@@ -24,6 +24,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.StringTokenizer;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.SourceGroup;
 import org.netbeans.modules.apisupport.project.NbModuleProject;
@@ -117,6 +118,7 @@ public class TestDataDirsNodeFactory implements NodeFactory {
             this.g = g;
         }
         
+        @CheckForNull
         @Override
         public Node findPath(Node rootNode, Object o) {
             FileObject fo;
@@ -137,6 +139,7 @@ public class TestDataDirsNodeFactory implements NodeFactory {
             }
         }
 
+        @CheckForNull
         private Node findPathPlain(FileObject fo, FileObject groupRoot, Node rootNode) {
             FileObject folder = fo.isFolder() ? fo : fo.getParent();
             String relPath = FileUtil.getRelativePath(groupRoot, folder);
@@ -165,6 +168,7 @@ public class TestDataDirsNodeFactory implements NodeFactory {
             return null;
         }
 
+        @CheckForNull
         private Node findPathReduced(FileObject fo, Node n) {
             FileObject f = n.getLookup().lookup(FileObject.class);
             if (f == fo) {

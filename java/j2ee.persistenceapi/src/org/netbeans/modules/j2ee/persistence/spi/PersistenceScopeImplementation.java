@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.j2ee.persistence.spi;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.modules.j2ee.metadata.model.api.MetadataModel;
 import org.netbeans.modules.j2ee.persistence.api.metadata.orm.EntityMappingsMetadata;
@@ -40,6 +41,7 @@ public interface PersistenceScopeImplementation {
      * @return the persistence.xml file or null if it the persistence.xml file does
      * not exist.
      */
+    @CheckForNull
     FileObject getPersistenceXml();
 
     /**

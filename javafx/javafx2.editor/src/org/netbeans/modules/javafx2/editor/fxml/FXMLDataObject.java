@@ -21,6 +21,7 @@ package org.netbeans.modules.javafx2.editor.fxml;
 
 import java.io.IOException;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.javafx2.editor.JavaFXEditorUtils;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.MIMEResolver;
@@ -51,6 +52,7 @@ public class FXMLDataObject extends MultiDataObject {
    @Override
    protected Node createNodeDelegate() {
        return new DataNode(this, Children.LEAF, getLookup()) {
+           @CheckForNull
            @Override
            public Action getPreferredAction() {
                for(Action a : getActions(true)) {

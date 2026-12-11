@@ -27,6 +27,8 @@ import org.gradle.api.Action;
 import org.gradle.tooling.BuildAction;
 import org.gradle.tooling.BuildController;
 import org.gradle.tooling.model.Model;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -36,6 +38,7 @@ public class BulkModelRetriever {
 
     private static final AtomicInteger TASK_SEQUENCE = new AtomicInteger();
 
+    @CheckForNull
     <T extends Model, P> Future<T> fetchModel(Class<T> modelType, Class<P> parameterType, Action<? super P> parameterInitializer) {
         return null;
     }
@@ -43,8 +46,8 @@ public class BulkModelRetriever {
     public static class BulkActionResult {}
     public static class ModelResult implements Serializable {
         String id;
-        Model result;
-        Throwable exception;
+        @NullAllowed Model result;
+        @NullAllowed Throwable exception;
 
         public ModelResult(String id, Model result) {
             this.id = id;
@@ -60,10 +63,12 @@ public class BulkModelRetriever {
             return id;
         }
 
+        @CheckForNull
         public Model getResult() {
             return result;
         }
 
+        @CheckForNull
         public Throwable getException() {
             return exception;
         }

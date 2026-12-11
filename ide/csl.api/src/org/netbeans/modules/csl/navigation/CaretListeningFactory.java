@@ -21,6 +21,7 @@ package org.netbeans.modules.csl.navigation;
 
 import java.util.Collection;
 import java.util.Collections;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.core.AbstractTaskFactory;
 import org.netbeans.modules.csl.core.Language;
 import org.netbeans.modules.parsing.api.Snapshot;
@@ -32,6 +33,7 @@ public class CaretListeningFactory extends AbstractTaskFactory {
         super(false); // XXX: Phase.RESOLVED, Priority.MIN
     }
 
+    @CheckForNull
     @Override
     public Collection<? extends SchedulerTask> createTasks(Language l, Snapshot snapshot) {
         if (snapshot.getSource().getMimeType().equals(snapshot.getMimeType())) {

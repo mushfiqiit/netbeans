@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.xml.spi.dom;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.w3c.dom.*;
 
 /**
@@ -50,10 +51,12 @@ public abstract class AbstractNode implements Node {
         throw new ROException();
     }
     
+    @CheckForNull
     public String getPrefix() {
         return null;    // some client determines DOM1 by NoSuchMethodError
     }
 
+    @CheckForNull
     public org.w3c.dom.Node getPreviousSibling() {
         return null;
     }
@@ -61,6 +64,7 @@ public abstract class AbstractNode implements Node {
     //!!! rather abstract to force all to reimplement
     public abstract short getNodeType();
     
+    @CheckForNull
     public org.w3c.dom.Document getOwnerDocument() {
         // let it be the first item
         return null;
@@ -74,6 +78,7 @@ public abstract class AbstractNode implements Node {
         return (Node) this;  //we are immutable, only problem with references may appear
     }
     
+    @CheckForNull
     public org.w3c.dom.Node getNextSibling() {
         return null;
     }
@@ -82,6 +87,7 @@ public abstract class AbstractNode implements Node {
         throw new ROException();
     }
     
+    @CheckForNull
     public String getNamespaceURI() {
         return null;    // some client determines DOM1 by NoSuchMethodError
     }
@@ -94,6 +100,7 @@ public abstract class AbstractNode implements Node {
         return NodeListImpl.EMPTY;
     }
     
+    @CheckForNull
     public String getNodeValue() throws org.w3c.dom.DOMException {
         // attribute, text, pi data
         return null;
@@ -103,10 +110,12 @@ public abstract class AbstractNode implements Node {
         throw new ROException();
     }
     
+    @CheckForNull
     public String getLocalName() {
         return null;    // some client determines DOM1 by NoSuchMethodError
     }
     
+    @CheckForNull
     public org.w3c.dom.Node getParentNode() {
         return null;
     }
@@ -115,6 +124,7 @@ public abstract class AbstractNode implements Node {
         throw new ROException();
     }
     
+    @CheckForNull
     public org.w3c.dom.Node getLastChild() {
         return null;
     }
@@ -141,6 +151,7 @@ public abstract class AbstractNode implements Node {
     /**
      * @return null
      */
+    @CheckForNull
     public org.w3c.dom.Node getFirstChild() {
         return null;
     }
@@ -223,6 +234,7 @@ public abstract class AbstractNode implements Node {
         throw new UOException();                
     }
 
+    @CheckForNull
     public Element getOwnerElement() {
         throw new UOException();                
     }
@@ -231,6 +243,7 @@ public abstract class AbstractNode implements Node {
         throw new UOException();                
     }
 
+    @CheckForNull
     public String getValue() {
         throw new UOException();        
     }

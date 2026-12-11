@@ -21,6 +21,7 @@ package org.netbeans.modules.maven.newproject;
 
 import javax.swing.event.ChangeListener;
 import static org.netbeans.modules.maven.newproject.Bundle.*;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.WizardDescriptor;
 import org.openide.WizardValidationException;
 import org.openide.util.ChangeSupport;
@@ -29,8 +30,8 @@ import org.openide.util.NbBundle.Messages;
 
 public class ChooseWizardPanel implements WizardDescriptor.ValidatingPanel<WizardDescriptor> {
     
-    private WizardDescriptor wizardDescriptor;
-    private ChooseArchetypePanel component;
+    @NullAllowed private WizardDescriptor wizardDescriptor;
+    @NullAllowed private ChooseArchetypePanel component;
     
     public ChooseWizardPanel() {
     }

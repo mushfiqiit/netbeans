@@ -18,6 +18,7 @@
  */
 package org.openide.windows;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.CheckReturnValue;
 import org.netbeans.api.annotations.common.NonNull;
 import org.openide.util.Lookup;
@@ -80,6 +81,7 @@ public abstract class IOFolding {
      * @return IOFolding object if folding is supported by the {@code parent}
      * object, null otherwise.
      */
+    @CheckForNull
     private static IOFolding findIOFolding(InputOutput parent) {
         return (parent instanceof Lookup.Provider)
                 ? ((Lookup.Provider) parent).getLookup().lookup(IOFolding.class)

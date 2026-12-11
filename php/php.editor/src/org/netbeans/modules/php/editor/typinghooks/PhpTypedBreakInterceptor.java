@@ -23,6 +23,7 @@ import java.util.List;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
@@ -55,7 +56,7 @@ public class PhpTypedBreakInterceptor implements TypedBreakInterceptor {
      */
     static final boolean CONTINUE_COMMENTS = Boolean.getBoolean("php.cont.comment"); // NOI18N
     // for unit tests
-    private static Boolean INSERT_ASTERISK_TO_PHP_COMMENT = null;
+    @NullAllowed private static Boolean INSERT_ASTERISK_TO_PHP_COMMENT = null;
 
     private PhpDocBodyGenerator phpDocBodyGenerator = PhpDocBodyGenerator.NONE;
 
@@ -321,12 +322,12 @@ public class PhpTypedBreakInterceptor implements TypedBreakInterceptor {
                 && (TokenUtilities.textEquals(token.text(), "//") || TokenUtilities.textEquals(token.text(), "#")); // NOI18N
     }
 
-    private static boolean canBeAddedSemicolonAfterCloseBrace(PHPTokenId completeIn, TokenSequence<? extends PHPTokenId> ts) {
+    private static boolean canBeAddedSemicolonAfterCloseBrace(@NullAllowed PHPTokenId completeIn, TokenSequence<? extends PHPTokenId> ts) {
         return canBeAddedSemicolonAfterGroupUseCloseBrace(completeIn, ts)
                 || canBeAddedSemicolonAfterMatchExpressionCloseBrace(ts);
     }
 
-    private static boolean canBeAddedSemicolonAfterGroupUseCloseBrace(PHPTokenId completeIn, TokenSequence<? extends PHPTokenId> ts) {
+    private static boolean canBeAddedSemicolonAfterGroupUseCloseBrace(@NullAllowed PHPTokenId completeIn, TokenSequence<? extends PHPTokenId> ts) {
         return completeIn == PHPTokenId.PHP_USE
                 && isGroupUseCurlyOpen(ts);
     }
@@ -337,6 +338,7 @@ public class PhpTypedBreakInterceptor implements TypedBreakInterceptor {
         phpDocBodyGenerator = PhpDocBodyGenerator.NONE;
     }
 
+    @CheckForNull
     private PHPTokenId findContextForEnd(TokenSequence<? extends PHPTokenId> ts, int offset, int[] startOfContext) {
         if (ts == null) {
             return null;

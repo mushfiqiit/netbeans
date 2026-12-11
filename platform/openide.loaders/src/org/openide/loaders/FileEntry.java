@@ -21,6 +21,7 @@ package org.openide.loaders;
 
 import java.io.*;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.templates.FileBuilder;
 import org.openide.filesystems.*;
 import org.openide.util.NbBundle;
@@ -244,6 +245,7 @@ public class FileEntry extends MultiDataObject.Entry {
         * @return <code>null</code>
          * @throws IOException in case of problem
         */
+        @CheckForNull
         public FileObject move (FileObject f, String suffix) throws IOException {
             stdBehaving();
             return null;

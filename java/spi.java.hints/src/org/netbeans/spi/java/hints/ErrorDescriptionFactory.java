@@ -46,7 +46,9 @@ import java.util.logging.Logger;
 import javax.lang.model.SourceVersion;
 import javax.lang.model.element.TypeElement;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.GeneratorUtilities;
 import org.netbeans.api.java.source.TreePathHandle;
@@ -87,7 +89,7 @@ public class ErrorDescriptionFactory {
         return forTree(context, tree.getLeaf(), text, fixes);
     }
     
-    public static ErrorDescription forTree(HintContext context, Tree tree, String text, Fix... fixes) {
+    public static ErrorDescription forTree(HintContext context, @NullAllowed Tree tree, String text, Fix... fixes) {
         int start;
         int end;
         int javacEnd;
@@ -283,7 +285,7 @@ public class ErrorDescriptionFactory {
         private final boolean disable;
         private final HintsSettings hintsSettings;
 
-        DisableConfigure(@NonNull FileObject file, @NonNull HintMetadata metadata, boolean disable, HintsSettings hintsSettings) {
+        DisableConfigure(@NonNull FileObject file, @NonNull HintMetadata metadata, boolean disable, @NullAllowed HintsSettings hintsSettings) {
             this.file = file;
             this.metadata = metadata;
             this.disable = disable;
@@ -300,6 +302,7 @@ public class ErrorDescriptionFactory {
             return NbBundle.getMessage(ErrorDescriptionFactory.class, key, displayName);
         }
 
+        @CheckForNull
         @Override
         public ChangeInfo implement() throws Exception {
             if (disable) {
@@ -365,6 +368,7 @@ public class ErrorDescriptionFactory {
             return transform ? Bundle.DN_InspectAndTransform() : Bundle.DN_Inspect();
         }
 
+        @CheckForNull
         @Override
         public ChangeInfo implement() throws Exception {
             SwingUtilities.invokeLater(() -> {
@@ -396,6 +400,7 @@ public class ErrorDescriptionFactory {
      * @throws IllegalArgumentException if keys are null or empty or id no suitable element
      *         to put the annotation on is found (e.g. if TreePath to CompilationUnit is given")
      */
+    @CheckForNull
     static Fix createSuppressWarningsFix(CompilationInfo compilationInfo, TreePath treePath, String... keys ) {
         Parameters.notNull("compilationInfo", compilationInfo);
         Parameters.notNull("treePath", treePath);

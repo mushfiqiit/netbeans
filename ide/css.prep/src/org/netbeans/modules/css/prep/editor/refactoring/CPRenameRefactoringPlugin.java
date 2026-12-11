@@ -27,6 +27,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import javax.swing.text.Position.Bias;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.spi.GsfUtilities;
 import org.netbeans.modules.csl.spi.support.ModificationResult;
 import org.netbeans.modules.csl.spi.support.ModificationResult.Difference;
@@ -62,11 +63,13 @@ public class CPRenameRefactoringPlugin implements RefactoringPlugin {
         this.context = lookup.lookup(RefactoringElementContext.class);
     }
 
+    @CheckForNull
     @Override
     public Problem preCheck() {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         String newName = refactoring.getNewName();
@@ -87,6 +90,7 @@ public class CPRenameRefactoringPlugin implements RefactoringPlugin {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Problem fastCheckParameters() {
         return checkParameters();
@@ -97,6 +101,7 @@ public class CPRenameRefactoringPlugin implements RefactoringPlugin {
         cancelled = true;
     }
 
+    @CheckForNull
     @Override
     @NbBundle.Messages({
         "rename.variable=Rename variable",

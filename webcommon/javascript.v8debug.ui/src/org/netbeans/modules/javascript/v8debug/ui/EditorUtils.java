@@ -21,6 +21,7 @@ package org.netbeans.modules.javascript.v8debug.ui;
 
 import java.awt.EventQueue;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.lib.v8debug.V8Frame;
 import org.netbeans.lib.v8debug.V8Script;
 import org.netbeans.modules.javascript.v8debug.ScriptsHandler;
@@ -42,6 +43,7 @@ public final class EditorUtils {
     
     private EditorUtils() {}
     
+    @CheckForNull
     public static Line getLine(V8Debugger dbg, FileObject fo, int line, int column) {
         SourceMapsTranslator smtr = dbg.getScriptsHandler().getSourceMapsTranslator();
         if (smtr != null) {

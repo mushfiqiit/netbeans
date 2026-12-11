@@ -32,6 +32,8 @@ import javax.swing.JComponent;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 import javax.swing.text.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.editor.util.ArrayUtilities;
 import org.netbeans.lib.editor.util.swing.DocumentUtilities;
 import org.netbeans.modules.editor.lib2.highlighting.CompoundAttributes;
@@ -84,7 +86,7 @@ public final class ViewUtils {
         );
     }
 
-    public static boolean applyBackgroundColor(Graphics2D g, AttributeSet attrs, JTextComponent c) {
+    public static boolean applyBackgroundColor(Graphics2D g, @NullAllowed AttributeSet attrs, JTextComponent c) {
         boolean overrides = false;
         Color background;
         if (attrs != null) {
@@ -105,7 +107,7 @@ public final class ViewUtils {
         return overrides;
     }
 
-    public static void applyForegroundColor(Graphics2D g, AttributeSet attrs, JTextComponent c) {
+    public static void applyForegroundColor(Graphics2D g, @NullAllowed AttributeSet attrs, JTextComponent c) {
         Color foreground;
         if (attrs != null) {
             foreground = (Color) attrs.getAttribute(StyleConstants.Foreground);
@@ -130,7 +132,7 @@ public final class ViewUtils {
         }
     }
 
-    public static Font getFont(AttributeSet attrs, Font defaultFont) {
+    public static Font getFont(@NullAllowed AttributeSet attrs, Font defaultFont) {
         Font font = defaultFont;
         if (attrs != null) {
             String fontName = (String) attrs.getAttribute(StyleConstants.FontFamily);
@@ -167,6 +169,7 @@ public final class ViewUtils {
      * @param attrs non-null attrs.
      * @return font or null.
      */
+    @CheckForNull
     public static Font getFont(AttributeSet attrs) {
         Font font = null;
         if (attrs != null) {
@@ -216,7 +219,7 @@ public final class ViewUtils {
         return "XYWH[" + r.getX() + ';' + r.getY() + ';' + r.getWidth() + ';' + r.getHeight() + ']'; // NOI18N
     }
     
-    public static String toString(Shape s) {
+    public static String toString(@NullAllowed Shape s) {
         if (s instanceof Rectangle2D) {
             return toString((Rectangle2D)s);
         } else if (s != null) {
@@ -398,7 +401,8 @@ public final class ViewUtils {
      * @param attrs regular attributes or compound attributes (or null).
      * @return first attribute set.
      */
-    public static AttributeSet getFirstAttributes(AttributeSet attrs) {
+    @CheckForNull
+    public static AttributeSet getFirstAttributes(@NullAllowed AttributeSet attrs) {
         return (attrs instanceof CompoundAttributes)
                 ? ((CompoundAttributes)attrs).highlightItems()[0].getAttributes()
                 : attrs;

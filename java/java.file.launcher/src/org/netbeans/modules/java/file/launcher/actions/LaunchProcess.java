@@ -27,6 +27,8 @@ import java.util.List;
 import java.util.concurrent.Callable;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.extexecution.base.ExplicitProcessParameters;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.java.platform.JavaPlatformManager;
@@ -40,15 +42,16 @@ import org.openide.util.Utilities;
 final class LaunchProcess implements Callable<Process> {
 
     private final FileObject fileObject;
-    private final JPDAStart start;
+    @NullAllowed private final JPDAStart start;
     private final ExplicitProcessParameters params;
 
-    LaunchProcess(FileObject fileObject, JPDAStart start, ExplicitProcessParameters params) {
+    LaunchProcess(FileObject fileObject, @NullAllowed JPDAStart start, ExplicitProcessParameters params) {
         this.fileObject = fileObject;
         this.start = start;
         this.params = params;
     }
 
+    @CheckForNull
     @Override
     public Process call() throws Exception {
         if (start != null) {
@@ -58,7 +61,8 @@ final class LaunchProcess implements Callable<Process> {
         }
     }
 
-    private Process setupProcess(String port) throws InterruptedException {
+    @CheckForNull
+    private Process setupProcess(@NullAllowed String port) throws InterruptedException {
         try {
             boolean compile = SingleSourceFileUtil.findJavaVersion() < 11 || SingleSourceFileUtil.hasClassSibling(fileObject);
 
@@ -143,6 +147,7 @@ final class LaunchProcess implements Callable<Process> {
         return JavaPlatformManager.getDefault().getDefaultPlatform();
     }
 
+    @CheckForNull
     private static List<String> readArgumentsFromAttribute(FileObject fileObject, String attributeName) {
         Object argumentsObject = fileObject.getAttribute(attributeName);
         if (!(argumentsObject instanceof String)) {

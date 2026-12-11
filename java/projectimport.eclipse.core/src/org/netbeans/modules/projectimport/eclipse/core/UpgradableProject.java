@@ -25,6 +25,7 @@ import java.util.List;
 import java.util.Map;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.openide.util.Mutex.ExceptionAction;
@@ -36,7 +37,7 @@ import org.openide.util.MutexException;
 public final class UpgradableProject {
 
     private Project project;
-    private EclipseProjectReference reference;
+    @NullAllowed private EclipseProjectReference reference;
     private boolean initialized;
     private boolean createdFromEclipse;
     
@@ -108,10 +109,12 @@ public final class UpgradableProject {
         return getEclipseProjectReference().getFallbackEclipseProjectLocation();
     }
     
+    @CheckForNull
     File getStoredEclipseWorkspaceFolder() {
         return getEclipseProjectReference().getFallbackWorkspaceProjectLocation();
     }
     
+    @CheckForNull
     Workspace getWorkspace() {
         EclipseProject prj = getEclipseProject();
         return prj != null ? prj.getWorkspace() : null;

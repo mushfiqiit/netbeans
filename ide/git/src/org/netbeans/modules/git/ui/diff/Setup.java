@@ -24,6 +24,8 @@ import java.io.IOException;
 import java.text.MessageFormat;
 import java.util.EnumSet;
 import java.util.ResourceBundle;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.diff.DiffController;
 import org.netbeans.api.diff.StreamSource;
 import org.netbeans.modules.git.FileInformation;
@@ -42,16 +44,16 @@ public final class Setup extends AbstractDiffSetup {
 
     private final File      baseFile;
 
-    private final String    firstRevision;
-    private final String    secondRevision;
+    @NullAllowed private final String    firstRevision;
+    @NullAllowed private final String    secondRevision;
 
     private DiffStreamSource    firstSource;
     private DiffStreamSource    secondSource;
 
-    private DiffController      view;
-    private DiffNode node;
+    @NullAllowed private DiffController      view;
+    @NullAllowed private DiffNode node;
 
-    private String    title;
+    @NullAllowed private String    title;
 
     public Setup (GitFileNode<FileInformation> node, Mode mode, Revision revision) {
         this.baseFile = node.getFile();
@@ -163,7 +165,7 @@ public final class Setup extends AbstractDiffSetup {
         };
     }
 
-    Setup (File file, Revision rev1, Revision rev2, GitFileNode.HistoryFileInformation fileInfo) {
+    Setup (File file, Revision rev1, Revision rev2, @NullAllowed GitFileNode.HistoryFileInformation fileInfo) {
         baseFile = file;
         firstRevision = rev1.getCommitId();
         secondRevision = rev2.getCommitId();
@@ -185,6 +187,7 @@ public final class Setup extends AbstractDiffSetup {
         this.view = view;
     }
 
+    @CheckForNull
     public DiffController getView() {
         return view;
     }
@@ -208,6 +211,7 @@ public final class Setup extends AbstractDiffSetup {
         return node;
     }
 
+    @CheckForNull
     @Override
     public String toString() {
         return title;

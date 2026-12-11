@@ -27,6 +27,8 @@ import javax.swing.Action;
 import javax.swing.Icon;
 import javax.swing.JButton;
 import javax.swing.JMenuItem;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.awt.Actions;
 import org.openide.cookies.EditorCookie;
 import org.openide.loaders.DataObject;
@@ -50,7 +52,7 @@ import org.openide.windows.TopComponent;
 public abstract class JavaRefactoringGlobalAction extends NodeAction {
 
     /** Creates a new JavaRefactoringGlobalActiongGlobalAction */
-    public JavaRefactoringGlobalAction(String name, Icon icon) {
+    public JavaRefactoringGlobalAction(String name, @NullAllowed Icon icon) {
         setName(name);
         setIcon(icon);
     }
@@ -94,6 +96,7 @@ public abstract class JavaRefactoringGlobalAction extends NodeAction {
     }
 
     
+    @CheckForNull
     protected static EditorCookie getTextComponent(Node n) {
         DataObject dobj = n.getCookie(DataObject.class);
         if (dobj != null) {

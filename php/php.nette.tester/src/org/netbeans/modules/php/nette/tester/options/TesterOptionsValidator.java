@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.php.nette.tester.options;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.StringUtils;
 import org.netbeans.modules.php.api.validation.ValidationResult;
 import org.netbeans.modules.php.nette.tester.util.TesterUtils;
@@ -37,7 +38,7 @@ public class TesterOptionsValidator {
         return result;
     }
 
-    public TesterOptionsValidator validateTesterPath(String testerPath) {
+    public TesterOptionsValidator validateTesterPath(@NullAllowed String testerPath) {
         String warning = TesterUtils.validateTesterPath(testerPath);
         if (warning != null) {
             result.addWarning(new ValidationResult.Message("tester.path", warning)); // NOI18N
@@ -45,7 +46,7 @@ public class TesterOptionsValidator {
         return this;
     }
 
-    public TesterOptionsValidator validatePhpIniPath(String phpIniPath) {
+    public TesterOptionsValidator validatePhpIniPath(@NullAllowed String phpIniPath) {
         if (StringUtils.hasText(phpIniPath)) {
             String warning = TesterUtils.validatePhpIniPath(phpIniPath);
             if (warning != null) {

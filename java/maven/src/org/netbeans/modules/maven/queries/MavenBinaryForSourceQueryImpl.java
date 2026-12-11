@@ -31,6 +31,8 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import org.apache.maven.artifact.Artifact;
 import org.apache.maven.project.MavenProject;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.SuppressWarnings;
 import org.netbeans.modules.maven.NbMavenProjectImpl;
 import org.netbeans.api.java.queries.BinaryForSourceQuery;
@@ -60,6 +62,7 @@ public class MavenBinaryForSourceQueryImpl implements BinaryForSourceQueryImplem
         results = new HashMap<URL, Res>();
     }
     
+    @CheckForNull
     public @Override BinaryForSourceQuery.Result findBinaryRoots(URL url) {
         if (results.containsKey(url)) {
             return results.get(url);
@@ -81,6 +84,7 @@ public class MavenBinaryForSourceQueryImpl implements BinaryForSourceQueryImplem
         return null;
     }
 
+    @CheckForNull
     private Res findFor(File fil) {
         MavenProject mav = project.getLookup().lookup(NbMavenProject.class).getMavenProject();
         String src = mav.getBuild() != null ? mav.getBuild().getSourceDirectory() : null;
@@ -125,7 +129,8 @@ public class MavenBinaryForSourceQueryImpl implements BinaryForSourceQueryImplem
         return null;
     }
 
-    private Res checkRoot(File root, File source, File test) {
+    @CheckForNull
+    private Res checkRoot(File root, @NullAllowed File source, @NullAllowed File test) {
         if (source != null && source.equals(root)) {
             return new Res(false, project.getLookup().lookup(NbMavenProjectImpl.class));
         }
@@ -135,7 +140,8 @@ public class MavenBinaryForSourceQueryImpl implements BinaryForSourceQueryImplem
         return null;
     }
 
-    private Res checkRoot(File root, URI source, URI test) {
+    @CheckForNull
+    private Res checkRoot(File root, @NullAllowed URI source, @NullAllowed URI test) {
         return checkRoot(root,
                          source != null ? FileUtil.normalizeFile(Utilities.toFile(source)) : null,
                          test != null ? FileUtil.normalizeFile(Utilities.toFile(test)) : null);

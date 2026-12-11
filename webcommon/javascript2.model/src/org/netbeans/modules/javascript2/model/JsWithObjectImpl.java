@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.javascript2.model;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript2.model.api.ModelUtils;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -48,7 +49,7 @@ public class JsWithObjectImpl extends JsObjectImpl implements JsWith {
     private final Set<JsObject> assignedIn = new HashSet<>();
 
     public JsWithObjectImpl(JsObject parent, String name, Collection<TypeUsage> withTypes,
-            OffsetRange offsetRange, OffsetRange expressionRange, JsWith outer, String mimeType, String sourceLabel) {
+            OffsetRange offsetRange, OffsetRange expressionRange, JsWith outer, String mimeType, @NullAllowed String sourceLabel) {
         super(parent, name, false, offsetRange, EnumSet.of(Modifier.PUBLIC), mimeType, sourceLabel);
         this.withTypes = withTypes;
 //        while (parent != null && !(parent instanceof JsWithObjectImpl)) {

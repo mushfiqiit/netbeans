@@ -20,6 +20,7 @@ package org.netbeans.modules.maven.model.settings.impl;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.maven.model.settings.SettingsComponentVisitor;
 import org.netbeans.modules.maven.model.settings.SettingsExtensibilityElement;
 import org.netbeans.modules.maven.model.settings.SettingsModel;
@@ -45,6 +46,7 @@ public class StringListImpl extends SettingsComponentImpl implements StringList 
 
 
     // child elements
+    @CheckForNull
     @Override
     public List<String> getListChildren() {
         List<SettingsExtensibilityElement> el = getChildren(SettingsExtensibilityElement.class);

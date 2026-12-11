@@ -68,6 +68,7 @@ public class TemplateAttrProvider implements CreateFromTemplateAttributesProvide
         project = prj;
     }
 
+    @CheckForNull
     public @Override Map<String,?> attributesFor(DataObject template, DataFolder target, String name) {
         Map<String,Object> values = new TreeMap<String,Object>();
         AuxiliaryProperties auxProps = project.getLookup().lookup(AuxiliaryProperties.class);
@@ -179,6 +180,7 @@ public class TemplateAttrProvider implements CreateFromTemplateAttributesProvide
         }
     }
 
+    @CheckForNull
     public static String findLicenseByMavenProjectContent(MavenProject mp) {
         // try to match the project's license URL and the mavenLicenseURL attribute of license template
         FileObject licensesFO = FileUtil.getConfigFile("Templates/Licenses"); //NOI18N

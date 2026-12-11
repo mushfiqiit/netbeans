@@ -18,6 +18,7 @@
  */
 package org.netbeans.api.visual.action;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.visual.widget.Widget;
 
 import java.awt.*;
@@ -47,6 +48,7 @@ public interface MoveProvider {
      * @param widget the moving widget
      * @return the origin location
      */
+    @CheckForNull
     Point getOriginalLocation (Widget widget);
 
     /**

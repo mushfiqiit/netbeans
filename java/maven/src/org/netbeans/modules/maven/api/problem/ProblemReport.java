@@ -20,6 +20,8 @@
 package org.netbeans.modules.maven.api.problem;
 
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -36,10 +38,10 @@ public final class ProblemReport {
     private final int level;
     private final String shortDesc;
     private final String longDesc;
-    private final Action action;
-    private String id;
+    @NullAllowed private final Action action;
+    @NullAllowed private String id;
 
-    public ProblemReport(int severity, String desc, String longDesc, Action correct) {
+    public ProblemReport(int severity, String desc, String longDesc, @NullAllowed Action correct) {
         level = severity;
         shortDesc = desc;
         this.longDesc = longDesc;
@@ -54,6 +56,7 @@ public final class ProblemReport {
         return longDesc;
     }
     
+    @CheckForNull
     public Action getCorrectiveAction() {
         return action;
     }
@@ -62,6 +65,7 @@ public final class ProblemReport {
         return level;
     }
     
+    @CheckForNull
     public String getId() {
         return id;
     }

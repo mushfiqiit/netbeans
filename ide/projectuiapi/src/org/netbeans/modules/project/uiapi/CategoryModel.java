@@ -21,6 +21,7 @@ package org.netbeans.modules.project.uiapi;
 
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.project.ui.support.ProjectCustomizer;
 
 
@@ -55,6 +56,7 @@ public class CategoryModel {
         return this.currentCategory;
     }
     
+    @CheckForNull
     public ProjectCustomizer.Category getCategory( String name ) {
         return findCategoryByName( name, categories );
     }
@@ -95,6 +97,7 @@ public class CategoryModel {
     
     // Private methods ---------------------------------------------------------
     
+    @CheckForNull
     private static ProjectCustomizer.Category findCategoryByName( String name, ProjectCustomizer.Category[] categories ) {
         
         for( int i = 0; i < categories.length; i++ ) {

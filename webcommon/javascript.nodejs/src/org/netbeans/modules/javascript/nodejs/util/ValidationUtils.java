@@ -37,7 +37,7 @@ public final class ValidationUtils {
     }
 
     @NbBundle.Messages("ValidationUtils.node.name=Node")
-    public static void validateNode(ValidationResult result, String node) {
+    public static void validateNode(ValidationResult result, @NullAllowed String node) {
         String warning = ExternalExecutableValidator.validateCommand(node, Bundle.ValidationUtils_node_name());
         if (warning != null) {
             result.addWarning(new ValidationResult.Message(NODE_PATH, warning));
@@ -62,7 +62,7 @@ public final class ValidationUtils {
     }
 
     @NbBundle.Messages("ValidationUtils.npm.name=npm")
-    public static void validateNpm(ValidationResult result, String npm) {
+    public static void validateNpm(ValidationResult result, @NullAllowed String npm) {
         String warning = ExternalExecutableValidator.validateCommand(npm, Bundle.ValidationUtils_npm_name());
         if (warning != null) {
             result.addWarning(new ValidationResult.Message(NPM_PATH, warning));
@@ -70,7 +70,7 @@ public final class ValidationUtils {
     }
 
     @NbBundle.Messages("ValidationUtils.express.name=Express")
-    public static void validateExpress(ValidationResult result, String express) {
+    public static void validateExpress(ValidationResult result, @NullAllowed String express) {
         String warning = ExternalExecutableValidator.validateCommand(express, Bundle.ValidationUtils_express_name());
         if (warning != null) {
             result.addWarning(new ValidationResult.Message(EXPRESS_PATH, warning));

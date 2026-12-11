@@ -20,6 +20,7 @@ package org.netbeans.spi.java.queries;
 
 import java.net.URL;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.queries.BinaryForSourceQuery;
 import org.netbeans.api.java.queries.BinaryForSourceQuery.Result2;
 import org.netbeans.modules.java.classpath.QueriesAccessor;
@@ -54,6 +55,7 @@ public interface BinaryForSourceQueryImplementation2<Result> extends BinaryForSo
      * @return non-{@code null} result if this query has an answer for the provided {@code sourceRoot}
      * @since 1.58
      */
+    @CheckForNull
     @Override
     public default BinaryForSourceQuery.Result2 findBinaryRoots(URL sourceRoot) {
         Result res = findBinaryRoots2(sourceRoot);
@@ -80,6 +82,7 @@ public interface BinaryForSourceQueryImplementation2<Result> extends BinaryForSo
      *   any time later
      * @since 1.58
      */
+    @CheckForNull
     public Result findBinaryRoots2(URL sourceRoot);
 
     /** Implementation of {@link Result2#getRoots()}.

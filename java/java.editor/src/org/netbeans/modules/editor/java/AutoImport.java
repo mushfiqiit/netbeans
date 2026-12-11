@@ -39,6 +39,7 @@ import javax.lang.model.util.SimpleTypeVisitor6;
 
 import com.sun.source.util.TreePath;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.SourceUtils;
 
@@ -68,7 +69,7 @@ public class AutoImport extends SimpleTypeVisitor6<Void, Void> {
         return imp.resolveImport(treePath, type);
     }
     
-    public CharSequence resolveImport(TreePath treePath, TypeMirror type) {
+    public CharSequence resolveImport(TreePath treePath, @NullAllowed TypeMirror type) {
         this.builder = new StringBuilder();
         this.path = treePath;
         visit(type, null);

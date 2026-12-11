@@ -41,6 +41,8 @@ import org.eclipse.lsp4j.WorkspaceSymbol;
 import org.eclipse.lsp4j.WorkspaceSymbolLocation;
 import org.eclipse.lsp4j.WorkspaceSymbolParams;
 import org.eclipse.lsp4j.jsonrpc.messages.Either;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectInformation;
@@ -62,7 +64,7 @@ public class BaseSymbolProvider {
 
     private static final Pattern WORD_START = Pattern.compile("(^|[^\\p{L}])(\\p{L})");
     private final AtomicBoolean cancel = new AtomicBoolean();
-    private CompletableFuture<Either<List<? extends SymbolInformation>, List<? extends WorkspaceSymbol>>> currentQuery;
+    @NullAllowed private CompletableFuture<Either<List<? extends SymbolInformation>, List<? extends WorkspaceSymbol>>> currentQuery;
 
     public String name() {
         return "lsp-client";
@@ -181,10 +183,12 @@ public class BaseSymbolProvider {
             return container;
         }
 
+        @CheckForNull
         public default String getProjectName() {
             return getProjectInformation().map(pi -> pi.getDisplayName()).orElse(null);
         }
 
+        @CheckForNull
         public default Icon getProjectIcon() {
             return getProjectInformation().map(pi -> pi.getIcon()).orElse(null);
         }
@@ -204,6 +208,7 @@ public class BaseSymbolProvider {
             return Optional.empty();
         }
 
+        @CheckForNull
         public default FileObject getFileObject() {
             try {
                 URI target = URI.create(getUri());

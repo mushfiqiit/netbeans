@@ -32,6 +32,8 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.lib.editor.util.CharSequenceUtilities;
@@ -82,7 +84,7 @@ public final class WordMatch {
      * support can be tested by looking if this variable is null. If it is, word
      * matching was reset and it's not initialized yet.
      */
-    private WordInfo baseWordInfo;
+    @NullAllowed private WordInfo baseWordInfo;
 
     /**
      * HashMap for already matched words
@@ -125,7 +127,7 @@ public final class WordMatch {
             smartCase = prefs.getBoolean(EditorPreferencesKeys.WORD_MATCH_SMART_CASE, EditorPreferencesDefaults.defaultWordMatchSmartCase);
         }
     };
-    private PreferenceChangeListener weakListener = null;
+    @NullAllowed private PreferenceChangeListener weakListener = null;
 
     private WordMatch(Document doc) {
         this.doc = doc;
@@ -400,6 +402,7 @@ public final class WordMatch {
         return true; // new word found
     }
 
+    @CheckForNull
     private Document getNextDocument() {
         // Initially documentIndex == -1
         if (documentIndex == documents.size() - 1) { // Check adding

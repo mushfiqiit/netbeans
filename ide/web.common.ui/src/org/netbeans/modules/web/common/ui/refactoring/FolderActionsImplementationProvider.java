@@ -19,6 +19,7 @@
 package org.netbeans.modules.web.common.ui.refactoring;
 
 import java.util.Collection;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.refactoring.spi.ui.ActionsImplementationProvider;
 import org.netbeans.modules.refactoring.spi.ui.UI;
 import org.netbeans.modules.refactoring.api.ui.ExplorerContext;
@@ -117,6 +118,7 @@ public class FolderActionsImplementationProvider extends ActionsImplementationPr
         return node.getLookup().lookup(EditorCookie.class);
     }
 
+    @CheckForNull
     private static String getName(Lookup look) {
         ExplorerContext ren = look.lookup(ExplorerContext.class);
         if (ren==null)

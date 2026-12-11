@@ -27,6 +27,8 @@ import java.util.Enumeration;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.SourceGroup;
 import org.netbeans.modules.j2ee.core.api.support.SourceGroups;
@@ -43,7 +45,7 @@ public class DBSchemaFileList {
     private final Map<FileObject, String> dbschema2DisplayName = new HashMap<>();
     private final List<FileObject> dbschemaList;
 
-    public DBSchemaFileList(Project project, FileObject configFilesFolder) {
+    public DBSchemaFileList(Project project, @NullAllowed FileObject configFilesFolder) {
         SourceGroup[] sourceGroups = SourceGroups.getJavaSourceGroups(project);
 
         // XXX this recursive search is a potential performance problem
@@ -85,6 +87,7 @@ public class DBSchemaFileList {
         return dbschemaList;
     }
 
+    @CheckForNull
     public String getDisplayName(FileObject dbschemaFile) {
         return dbschema2DisplayName.get(dbschemaFile);
     }

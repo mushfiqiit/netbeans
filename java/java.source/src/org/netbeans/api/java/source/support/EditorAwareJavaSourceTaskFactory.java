@@ -24,6 +24,7 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.JavaSource.Phase;
 import org.netbeans.api.java.source.JavaSource.Priority;
 import org.netbeans.api.java.source.JavaSourceTaskFactory;
@@ -38,7 +39,7 @@ import org.openide.util.Parameters;
  */
 public abstract class EditorAwareJavaSourceTaskFactory extends JavaSourceTaskFactory {
     
-    private String[] supportedMimeTypes;
+    @NullAllowed private String[] supportedMimeTypes;
     
     /**Construct the EditorAwareJavaSourceTaskFactory with given {@link Phase} and {@link Priority}.
      *

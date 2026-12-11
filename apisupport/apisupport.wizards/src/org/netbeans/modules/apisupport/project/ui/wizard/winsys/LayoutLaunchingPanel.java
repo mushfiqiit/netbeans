@@ -24,6 +24,7 @@ import java.io.IOException;
 import java.util.concurrent.atomic.AtomicReference;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.api.progress.ProgressHandleFactory;
 import org.netbeans.modules.apisupport.project.ui.wizard.common.BasicWizardIterator;
@@ -51,7 +52,7 @@ final class LayoutLaunchingPanel extends BasicWizardIterator.Panel
 implements TaskListener, Runnable, ExplorerManager.Provider {
     private AtomicReference<FileObject> userDir = new AtomicReference<FileObject>();
     private NewTCIterator.DataModel data;
-    private Task task;
+    @NullAllowed private Task task;
     private ProgressHandle handle;
     private ExplorerManager em;
     private OutlineView outlineView;

@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.javascript2.model;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript2.model.api.ModelUtils;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -50,8 +51,8 @@ public class JsFunctionImpl extends DeclarationScopeImpl implements JsFunction {
     private final Set<TypeUsage> returnTypes;
     private boolean isStrict;
 
-    public JsFunctionImpl(DeclarationScope scope, JsObject parentObject, Identifier name,
-            List<Identifier> parameters, OffsetRange offsetRange, String mimeType, String sourceLabel) {
+    public JsFunctionImpl(@NullAllowed DeclarationScope scope, JsObject parentObject, Identifier name,
+            List<Identifier> parameters, OffsetRange offsetRange, @NullAllowed String mimeType, @NullAllowed String sourceLabel) {
         super(scope, parentObject, name, offsetRange, mimeType, sourceLabel);
         this.parametersByName = new HashMap<>(parameters.size());
         this.parameters = new ArrayList<>(parameters.size());
@@ -73,18 +74,18 @@ public class JsFunctionImpl extends DeclarationScopeImpl implements JsFunction {
     }
 
     protected JsFunctionImpl(FileObject file, JsObject parentObject, Identifier name,
-            List<Identifier> parameters, String mimeType, String sourceLabel) {
+            List<Identifier> parameters, String mimeType, @NullAllowed String sourceLabel) {
         this(null, parentObject, name, parameters, name.getOffsetRange(), mimeType, sourceLabel);
         this.setFileObject(file);
         this.setDeclared(false);
     }
 
-    private JsFunctionImpl(FileObject file, Identifier name, String mimeType, String sourceLabel) {
+    private JsFunctionImpl(@NullAllowed FileObject file, Identifier name, @NullAllowed String mimeType, @NullAllowed String sourceLabel) {
         this(null, null, name, Collections.emptyList(), name.getOffsetRange(), mimeType, sourceLabel);
         this.setFileObject(file);
     }
 
-    public static JsFunctionImpl createGlobal(FileObject fileObject, int length, String mimeType) {
+    public static JsFunctionImpl createGlobal(@NullAllowed FileObject fileObject, int length, @NullAllowed String mimeType) {
         String name = fileObject != null ? fileObject.getName() : "VirtualSource"; //NOI18N
         Identifier ident = new Identifier(name, new OffsetRange(0, length));
         return new JsFunctionImpl(fileObject, ident, mimeType, null);

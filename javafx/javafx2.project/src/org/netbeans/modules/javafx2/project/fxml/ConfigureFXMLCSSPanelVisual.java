@@ -31,6 +31,8 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.spi.java.project.support.ui.PackageView;
 import org.netbeans.spi.project.ui.templates.support.Templates;
@@ -54,10 +56,10 @@ public class ConfigureFXMLCSSPanelVisual extends JPanel implements ActionListene
     private Panel observer;
     private final boolean isMaven;
     private boolean ignoreRootCombo;
-    private RequestProcessor.Task updatePackagesTask;
+    @NullAllowed private RequestProcessor.Task updatePackagesTask;
     private static final ComboBoxModel WAIT_MODEL = SourceGroupSupport.getWaitModel();
     SourceGroupSupport support;
-    private String previousCssName;
+    @NullAllowed private String previousCssName;
 
     ConfigureFXMLCSSPanelVisual(Panel observer, SourceGroupSupport support, boolean isMaven) {
         this.support = support;
@@ -122,6 +124,7 @@ public class ConfigureFXMLCSSPanelVisual extends JPanel implements ActionListene
         return cssCheckBox.isSelected();
     }
 
+    @CheckForNull
     public FileObject getLocationFolder() {
         final Object selectedItem  = createdLocationComboBox.getSelectedItem();
         return (selectedItem instanceof SourceGroupSupport.SourceGroupProxy) ? ((SourceGroupSupport.SourceGroupProxy)selectedItem).getRootFolder() : null;
@@ -139,6 +142,7 @@ public class ConfigureFXMLCSSPanelVisual extends JPanel implements ActionListene
         return createdPackageComboBox.getEditor().getItem().toString();
     }
 
+    @CheckForNull
     String getNewCSSName() {
         String text = createdNameTextField.getText().trim();
         return text.length() == 0 ? null : text;
@@ -568,6 +572,7 @@ public class ConfigureFXMLCSSPanelVisual extends JPanel implements ActionListene
     /**
      * Returns error message or null if no error occurred
      */
+    @CheckForNull
     String isCSSValid() {
         if(!isCSSEnabled()) {
             return null;

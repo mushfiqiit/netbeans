@@ -20,6 +20,7 @@ package org.netbeans.modules.javascript2.editor.formatter;
 
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript2.lexer.api.JsTokenId;
 
 /**
@@ -32,15 +33,15 @@ public final class FormatToken {
 
     private final int offset;
 
-    private final CharSequence text;
+    @NullAllowed private final CharSequence text;
 
     private final JsTokenId id;
 
-    private FormatToken next;
+    @NullAllowed private FormatToken next;
 
-    private FormatToken previous;
+    @NullAllowed private FormatToken previous;
 
-    private FormatToken(Kind kind, int offset, CharSequence text, JsTokenId id) {
+    private FormatToken(Kind kind, int offset, @NullAllowed CharSequence text, JsTokenId id) {
         this.kind = kind;
         this.offset = offset;
         this.text = text;
@@ -102,11 +103,11 @@ public final class FormatToken {
         return "FormatToken{" + "kind=" + kind + ", offset=" + offset + ", text=" + text + ", id=" + id + '}';
     }
 
-    void setNext(FormatToken next) {
+    void setNext(@NullAllowed FormatToken next) {
         this.next = next;
     }
 
-    void setPrevious(FormatToken previous) {
+    void setPrevious(@NullAllowed FormatToken previous) {
         this.previous = previous;
     }
 

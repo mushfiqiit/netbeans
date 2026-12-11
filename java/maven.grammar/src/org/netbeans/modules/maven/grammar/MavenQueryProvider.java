@@ -25,6 +25,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.Enumeration;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.xml.api.model.GrammarEnvironment;
 import org.netbeans.modules.xml.api.model.GrammarQuery;
 import org.netbeans.modules.xml.api.model.GrammarQueryManager;
@@ -50,6 +51,7 @@ public final class MavenQueryProvider extends GrammarQueryManager {
 
     }
     
+    @CheckForNull
     @Override
     public Enumeration enabled(GrammarEnvironment ctx) {
         // check if is supported environment..
@@ -70,6 +72,7 @@ public final class MavenQueryProvider extends GrammarQueryManager {
         return new FeatureDescriptor();
     }
     
+    @CheckForNull
     @Override
     public GrammarQuery getGrammar(GrammarEnvironment env) {
         for (GrammarFactory gr : grammars) {

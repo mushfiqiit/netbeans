@@ -20,6 +20,7 @@ package org.netbeans.modules.profiler.oql.engine.api;
 
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.lib.profiler.heap.Heap;
 import org.netbeans.modules.profiler.oql.engine.api.impl.OQLEngineImpl;
 import org.netbeans.modules.profiler.oql.engine.api.impl.Snapshot;
@@ -91,6 +92,7 @@ public final class OQLEngine {
         delegate.executeQuery(query, visitor);
     }
 
+    @CheckForNull
     public OQLQuery parseQuery(String query) throws OQLException {
         return delegate.parseQuery(query);
     }
@@ -99,10 +101,12 @@ public final class OQLEngine {
         delegate.cancelQuery();
     }
 
+    @CheckForNull
     public Object unwrapJavaObject(Object object) {
         return delegate.unwrapJavaObject(object);
     }
 
+    @CheckForNull
     public Object unwrapJavaObject(Object object, boolean tryAssociativeArray) {
         return delegate.unwrapJavaObject(object, tryAssociativeArray);
     }

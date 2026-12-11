@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.search;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.search.provider.SearchComposition;
 import org.netbeans.spi.search.provider.SearchResultsDisplayer;
 import org.openide.LifecycleManager;
@@ -45,7 +46,7 @@ final class SearchTask implements Runnable, Cancellable {
     /** Replace mode */
     private final boolean replacing;
     /** */
-    private ResultViewPanel resultViewPanel = null;    
+    @NullAllowed private ResultViewPanel resultViewPanel = null;    
 
     /**
      * Creates a new <code>SearchTask</code>.

@@ -29,6 +29,8 @@ import java.util.logging.LogRecord;
 import javax.swing.Action;
 import javax.swing.Icon;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.spi.project.ActionProgress;
 import org.netbeans.spi.project.ActionProvider;
@@ -49,8 +51,8 @@ import org.openide.util.lookup.Lookups;
  */
 public class ProjectAction extends LookupSensitiveAction implements ContextAwareAction {
     
-    private String command;
-    private ProjectActionPerformer performer;
+    @NullAllowed private String command;
+    @NullAllowed private ProjectActionPerformer performer;
     private final String namePattern;
     private final String popupPattern;
     
@@ -59,15 +61,15 @@ public class ProjectAction extends LookupSensitiveAction implements ContextAware
      * listen to the global context.
      *
      */
-    public ProjectAction(String command, String namePattern, Icon icon, Lookup lookup) {
+    public ProjectAction(@NullAllowed String command, String namePattern, @NullAllowed Icon icon, @NullAllowed Lookup lookup) {
         this( command, null, namePattern, namePattern, icon, lookup );
     }
 
-    public ProjectAction(String command, String namePattern, String popupPattern, Icon icon, Lookup lookup) {
+    public ProjectAction(@NullAllowed String command, String namePattern, String popupPattern, @NullAllowed Icon icon, @NullAllowed Lookup lookup) {
         this( command, null, namePattern, popupPattern, icon, lookup );
     }
     
-    public ProjectAction( ProjectActionPerformer performer, String namePattern, Icon icon, Lookup lookup) {
+    public ProjectAction( ProjectActionPerformer performer, String namePattern, @NullAllowed Icon icon, @NullAllowed Lookup lookup) {
         this( null, performer, namePattern, namePattern, icon, lookup );
     }
 
@@ -76,7 +78,7 @@ public class ProjectAction extends LookupSensitiveAction implements ContextAware
     }
     
     @SuppressWarnings("LeakingThisInConstructor")
-    private ProjectAction(String command, ProjectActionPerformer performer, String namePattern, String popupPattern, Icon icon, Lookup lookup) {
+    private ProjectAction(@NullAllowed String command, @NullAllowed ProjectActionPerformer performer, String namePattern, String popupPattern, @NullAllowed Icon icon, @NullAllowed Lookup lookup) {
         super(icon, lookup, new Class<?>[] {Project.class, DataObject.class});
         this.command = command;
         if ( command != null ) {
@@ -90,7 +92,7 @@ public class ProjectAction extends LookupSensitiveAction implements ContextAware
         putValue(SHORT_DESCRIPTION, Actions.cutAmpersand(presenterName));
     }
     
-    public final @Override void putValue( String key, Object value ) {
+    public final @Override void putValue( String key, @NullAllowed Object value ) {
         super.putValue( key, value );
         
         if (Action.ACCELERATOR_KEY.equals(key)) {
@@ -219,6 +221,7 @@ public class ProjectAction extends LookupSensitiveAction implements ContextAware
         }
     }
     
+    @CheckForNull
     protected final String getCommand() {
         return command;
     }

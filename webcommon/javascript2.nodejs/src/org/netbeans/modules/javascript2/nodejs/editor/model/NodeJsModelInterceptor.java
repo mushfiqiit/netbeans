@@ -20,6 +20,7 @@
 package org.netbeans.modules.javascript2.nodejs.editor.model;
 
 import java.util.Collection;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript2.model.api.JsObject;
 import org.netbeans.modules.javascript2.model.spi.ModelElementFactory;
 import org.netbeans.modules.javascript2.model.spi.ModelInterceptor;
@@ -33,7 +34,7 @@ import org.openide.filesystems.FileObject;
 @ModelInterceptor.Registration(priority=106)
 public class NodeJsModelInterceptor implements ModelInterceptor {
 
-    private static Collection<JsObject> globals = null;
+    @NullAllowed private static Collection<JsObject> globals = null;
     
     
     @Override

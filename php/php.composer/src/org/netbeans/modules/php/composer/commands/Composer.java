@@ -97,7 +97,7 @@ public final class Composer {
 
     private final String composerPath;
 
-    private volatile File workDir;
+    @NullAllowed private volatile File workDir;
 
 
     static {
@@ -131,6 +131,7 @@ public final class Composer {
         return new Composer(composerPath);
     }
 
+    @CheckForNull
     @NbBundle.Messages("Composer.script.label=Composer")
     public static String validate(String composerPath) {
         return PhpExecutableValidator.validateCommand(composerPath, Bundle.Composer_script_label());
@@ -144,6 +145,7 @@ public final class Composer {
         return true;
     }
 
+    @CheckForNull
     public Future<Integer> initIfNotPresent(PhpModule phpModule) {
         assert phpModule != null;
         FileObject composerJson = getComposerJson(phpModule);
@@ -154,6 +156,7 @@ public final class Composer {
         return init(phpModule);
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "Composer.file.exists=Composer.json already exists - overwrite it?",
         "# {0} - project name",
@@ -264,6 +267,7 @@ public final class Composer {
         return runCommand(null, SELF_UPDATE_COMMAND);
     }
 
+    @CheckForNull
     public Future<Integer> search(@NullAllowed PhpModule phpModule, String token, boolean onlyName, final OutputProcessor<SearchResult> outputProcessor) {
         PhpExecutable composer = getComposerExecutable(phpModule, false);
         if (composer == null) {
@@ -302,6 +306,7 @@ public final class Composer {
                 });
     }
 
+    @CheckForNull
     public Future<Integer> show(@NullAllowed PhpModule phpModule, String name, final OutputProcessor<String> outputProcessor) {
         PhpExecutable composer = getComposerExecutable(phpModule, false);
         if (composer == null) {
@@ -345,6 +350,7 @@ public final class Composer {
         return runCommand(phpModule, false, command, commandParams);
     }
 
+    @CheckForNull
     private Future<Integer> runCommand(@NullAllowed PhpModule phpModule, boolean forceProjectDir, String command, List<String> commandParams) {
         PhpExecutable composer = getComposerExecutable(phpModule, forceProjectDir);
         if (composer == null) {
@@ -436,7 +442,7 @@ public final class Composer {
     }
 
     @CheckForNull
-    private File resolveWorkDir(PhpModule phpModule, boolean forceProjectDir) {
+    private File resolveWorkDir(@NullAllowed PhpModule phpModule, boolean forceProjectDir) {
         if (workDir != null) {
             return workDir;
         }
@@ -455,11 +461,12 @@ public final class Composer {
         return FileUtil.toFile(dir);
     }
 
+    @CheckForNull
     public File getWorkDir() {
         return workDir;
     }
 
-    public void setWorkDir(File workDir) {
+    public void setWorkDir(@NullAllowed File workDir) {
         assert workDir == null || workDir.isDirectory() : "Existing directory or null expected: " + workDir;
         this.workDir = workDir;
     }

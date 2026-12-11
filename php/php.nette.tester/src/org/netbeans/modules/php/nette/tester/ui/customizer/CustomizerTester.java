@@ -37,6 +37,7 @@ import javax.swing.LayoutStyle;
 import javax.swing.SwingConstants;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.api.validation.ValidationResult;
 import org.netbeans.modules.php.nette.tester.preferences.TesterPreferences;
@@ -136,7 +137,7 @@ public class CustomizerTester extends JPanel implements HelpCtx.Provider {
         TesterPreferences.setCoverageSourcePath(phpModule, coverageSrcTextField.getText());
     }
 
-    private void initFile(boolean enabled, String file, JCheckBox checkBox, JTextField textField) {
+    private void initFile(boolean enabled, @NullAllowed String file, JCheckBox checkBox, JTextField textField) {
         checkBox.setSelected(enabled);
         textField.setText(file);
     }

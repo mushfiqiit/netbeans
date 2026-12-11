@@ -23,6 +23,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.api.executable.InvalidPhpExecutableException;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.api.util.UiUtils;
@@ -67,6 +68,7 @@ public final class SymfonyCommandSupport extends FrameworkCommandSupport {
         return SymfonyScript.getOptionsPath();
     }
 
+    @CheckForNull
     @Override
     protected List<FrameworkCommand> getFrameworkCommandsInternal() {
         try {
@@ -77,6 +79,7 @@ public final class SymfonyCommandSupport extends FrameworkCommandSupport {
         return null;
     }
 
+    @CheckForNull
     @Override
     protected File getPluginsDirectory() {
         FileObject plugins = SymfonyPhpFrameworkProvider.locate(phpModule, "plugins", true); // NOI18N

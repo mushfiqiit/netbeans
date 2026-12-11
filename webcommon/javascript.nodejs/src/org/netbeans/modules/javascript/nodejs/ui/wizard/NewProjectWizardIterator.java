@@ -209,16 +209,19 @@ public final class NewProjectWizardIterator extends BaseWizardIterator {
             return DEFAULT_SOURCE_FOLDER;
         }
 
+        @CheckForNull
         @Override
         public String getSiteRoot() {
             return null;
         }
 
+        @CheckForNull
         @Override
         public String getStartFile() {
             return null;
         }
 
+        @CheckForNull
         @Override
         public String getProjectUrl() {
             return null;
@@ -311,6 +314,7 @@ public final class NewProjectWizardIterator extends BaseWizardIterator {
             return DEFAULT_SITE_ROOT_FOLDER;
         }
 
+        @CheckForNull
         @Override
         public String getStartFile() {
             if (isExpress()) {
@@ -319,6 +323,7 @@ public final class NewProjectWizardIterator extends BaseWizardIterator {
             return null;
         }
 
+        @CheckForNull
         @Override
         public String getProjectUrl() {
             if (isExpress()) {

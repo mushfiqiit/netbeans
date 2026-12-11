@@ -28,6 +28,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Class NetbeansActionMapping.
@@ -49,7 +51,7 @@ public class NetbeansActionMapping implements java.io.Serializable {
     /**
      * Field displayName.
      */
-    private String displayName;
+    @NullAllowed private String displayName;
 
     /**
      * Field recursive.
@@ -59,44 +61,45 @@ public class NetbeansActionMapping implements java.io.Serializable {
     /**
      * Field packagings.
      */
-    private List<String> packagings;
+    @NullAllowed private List<String> packagings;
 
     /**
      * Field goals.
      */
-    private List<String> goals;
+    @NullAllowed private List<String> goals;
 
     /**
      * Field properties.
      */
-    private Map<String,String> properties;
+    @NullAllowed private Map<String,String> properties;
 
     /**
      * Field options.
      */
-    private Map<String,String> options;
+    @NullAllowed private Map<String,String> options;
     
     /**
      * Field activatedProfiles.
      */
-    private List<String> activatedProfiles;
+    @NullAllowed private List<String> activatedProfiles;
 
     private String basedir;
 
-    private String preAction;
+    @NullAllowed private String preAction;
 
-    private String reactor;
+    @NullAllowed private String reactor;
     
       //-----------/
      //- Methods -/
     //-----------/
 
 
+    @CheckForNull
     public String getReactor() {
         return reactor;
     }
 
-    public void setReactor(String reactor) {
+    public void setReactor(@NullAllowed String reactor) {
         this.reactor = reactor;
     }
 
@@ -108,11 +111,12 @@ public class NetbeansActionMapping implements java.io.Serializable {
         this.basedir = basedir;
     }
 
+    @CheckForNull
     public String getPreAction() {
         return preAction;
     }
 
-    public void setPreAction(String preAction) {
+    public void setPreAction(@NullAllowed String preAction) {
         this.preAction = preAction;
     }
 
@@ -152,7 +156,7 @@ public class NetbeansActionMapping implements java.io.Serializable {
      * @param key
      * @param value
      */
-    public void addProperty(String key, String value)
+    public void addProperty(String key, @NullAllowed String value)
     {
         getProperties().put( key, value );
     } //-- void addProperty(String, String) 
@@ -198,6 +202,7 @@ public class NetbeansActionMapping implements java.io.Serializable {
      * 
      * @return String
      */
+    @CheckForNull
     public String getDisplayName()
     {
         return this.displayName;
@@ -328,7 +333,7 @@ public class NetbeansActionMapping implements java.io.Serializable {
      * 
      * @param displayName
      */
-    public void setDisplayName(String displayName)
+    public void setDisplayName(@NullAllowed String displayName)
     {
         this.displayName = displayName;
     } //-- void setDisplayName(String) 
@@ -338,7 +343,7 @@ public class NetbeansActionMapping implements java.io.Serializable {
      * 
      * @param goals
      */
-    public void setGoals(java.util.List<String> goals)
+    public void setGoals(@NullAllowed java.util.List<String> goals)
     {
         this.goals = goals;
     } //-- void setGoals(java.util.List) 

@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.css.model.impl;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.lib.api.Node;
 import org.netbeans.modules.css.model.api.Declarations;
 import org.netbeans.modules.css.model.api.FontFace;
@@ -29,7 +31,7 @@ import org.netbeans.modules.css.model.api.Model;
  */
 public class FontFaceI extends ModelElement implements FontFace {
 
-    private Declarations declarations;
+    @NullAllowed private Declarations declarations;
     private final ModelElementListener elementListener = new ModelElementListener.Adapter() {
 
         @Override
@@ -56,6 +58,7 @@ public class FontFaceI extends ModelElement implements FontFace {
         initChildrenElements();
     }
 
+    @CheckForNull
     @Override
     public Declarations getDeclarations() {
         return declarations;

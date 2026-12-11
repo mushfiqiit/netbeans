@@ -28,6 +28,7 @@ import javax.swing.ListCellRenderer;
 import javax.swing.border.Border;
 import javax.swing.border.CompoundBorder;
 import javax.swing.plaf.UIResource;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -40,8 +41,8 @@ public class ConfigurationRenderer extends JLabel implements ListCellRenderer, U
     }
 
     private boolean bordersInitialized;
-    private Border originalBorder;
-    private Border separatorBorder;
+    @NullAllowed private Border originalBorder;
+    @NullAllowed private Border separatorBorder;
     
     @Override
     public Component getListCellRendererComponent(

@@ -35,6 +35,8 @@ import java.util.logging.Logger;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.editor.lib2.URLMapper;
 import org.netbeans.modules.editor.lib2.WeakPositions;
 
@@ -85,6 +87,7 @@ public final class NavigationHistory {
      * @param offset A valid ofset inside the component's document or -1 if the
      *   offset is unspecified.
      */
+    @CheckForNull
     public Waypoint markWaypoint(JTextComponent comp, int offset, boolean currentPosition, boolean append) throws BadLocationException {
         assert comp != null : "The comp parameter must not be null"; //NOI18N
         if (comp.getClientProperty("AsTextField") != null) {
@@ -141,6 +144,7 @@ public final class NavigationHistory {
     /**
      * @return waypoint under pointer
      */
+    @CheckForNull
     public Waypoint getCurrentWaypoint() {
         synchronized (LOCK) {
             if (pointer < waypoints.size()) {
@@ -238,6 +242,7 @@ public final class NavigationHistory {
     /**
      * Change selected waypoint by moving pointer to waypoint in parameter
      */
+    @CheckForNull
     public Waypoint navigateTo(Waypoint waypoint) {
         assert waypoint != null : "The waypoint parameter must not be null"; //NOI18N
         
@@ -268,6 +273,7 @@ public final class NavigationHistory {
     /**
      * Change selected waypoint by moving pointer to first waypoint
      */
+    @CheckForNull
     public Waypoint navigateFirst() {
         Waypoint waypoint = null;
         
@@ -288,6 +294,7 @@ public final class NavigationHistory {
     /**
      * Change selected waypoint by moving pointer to last waypoint
      */
+    @CheckForNull
     public Waypoint navigateLast() {
         Waypoint waypoint = null;
         
@@ -311,13 +318,13 @@ public final class NavigationHistory {
     public static final class Waypoint {
 
         private final NavigationHistory navigationHistory;
-        private Reference<JTextComponent> compRef;
-        private Position pos;
-        private URL url;
+        @NullAllowed private Reference<JTextComponent> compRef;
+        @NullAllowed private Position pos;
+        @NullAllowed private URL url;
         
         private int rawIndex = -2;
         
-        private Waypoint(NavigationHistory nh, JTextComponent comp, Position pos) throws BadLocationException {
+        private Waypoint(NavigationHistory nh, JTextComponent comp, @NullAllowed Position pos) throws BadLocationException {
             this.navigationHistory = nh;
             this.compRef = new WeakReference<JTextComponent>(comp);
             this.pos = pos;
@@ -334,6 +341,7 @@ public final class NavigationHistory {
             }
         }
         
+        @CheckForNull
         public JTextComponent getComponent() {
             synchronized (navigationHistory.LOCK) {
                 return compRef == null ? null : compRef.get();
@@ -381,7 +389,7 @@ public final class NavigationHistory {
     private final String LOCK = new String("NavigationHistory.LOCK"); //NOI18N
     private final RingBuffer<Waypoint> waypoints = new RingBuffer<Waypoint>(new Waypoint [50]);
     private int pointer = 0;
-    private List<Waypoint> sublistsCache = null;
+    @NullAllowed private List<Waypoint> sublistsCache = null;
     
     private final PropertyChangeSupport PCS = new PropertyChangeSupport(this);
 

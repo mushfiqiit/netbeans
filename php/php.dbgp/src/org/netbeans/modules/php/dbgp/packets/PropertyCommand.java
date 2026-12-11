@@ -18,6 +18,10 @@
  */
 package org.netbeans.modules.php.dbgp.packets;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * @author ads
  *
@@ -31,7 +35,7 @@ public abstract class PropertyCommand extends DbgpCommand {
     private int myPage;
     private int myContext;
     private int myDepth;
-    private String myName;
+    @NullAllowed private String myName;
     private int mySize;
 
     PropertyCommand(String command, String transactionId) {
@@ -50,7 +54,7 @@ public abstract class PropertyCommand extends DbgpCommand {
         myContext = id;
     }
 
-    public void setName(String name) {
+    public void setName(@NullAllowed String name) {
         myName = name;
     }
 
@@ -62,6 +66,7 @@ public abstract class PropertyCommand extends DbgpCommand {
         myPage = page;
     }
 
+    @CheckForNull
     protected String getName() {
         return myName;
     }

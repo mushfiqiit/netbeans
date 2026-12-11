@@ -27,6 +27,8 @@ import java.util.concurrent.atomic.AtomicLong;
 import javax.tools.Diagnostic;
 import javax.tools.DiagnosticCollector;
 import javax.tools.JavaFileObject;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.jpda.InvalidExpressionException;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.JavaSource;
@@ -43,9 +45,10 @@ class CodeSnippetCompiler {
     private static final String INVOCATION_CLASS_NAME = "OrgNetBeansDebuggerInvocationInnerClass";  // NOI18N
     private static final AtomicLong LAST_CLASS_ID = new AtomicLong(0);
     
+    @CheckForNull
     static ClassToInvoke compileToClass(CompilationInfo ci, String code, int codeOffset,
                                         JavaSource js, FileObject fo, int line,
-                                        TreePath treePath, Tree tree,
+                                        TreePath treePath, @NullAllowed Tree tree,
                                         boolean staticContext) throws InvalidExpressionException {
         TreePathHandle tph = TreePathHandle.create(treePath, ci);
         String className = INVOCATION_CLASS_NAME + LAST_CLASS_ID.incrementAndGet();

@@ -27,6 +27,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
 import javax.swing.AbstractAction;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.nativeexecution.api.util.AsynchronousAction;
 
 /**
@@ -98,7 +99,7 @@ public abstract class ObservableAction<T>
      *
      * @param e event that causes the action. May be <tt>NULL</tt>
      */
-    public final void actionPerformed(final ActionEvent e) {
+    public final void actionPerformed(@NullAllowed final ActionEvent e) {
         // Will not start the task if it is already started.
         synchronized (lock) {
 

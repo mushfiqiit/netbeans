@@ -23,6 +23,7 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.OffsetRange;
 
 /**
@@ -59,10 +60,10 @@ public class ClassDeclaration extends TypeDeclaration {
     }
 
     private final Map<Modifier, Set<OffsetRange>> modifiers = new EnumMap<>(Modifier.class);
-    private ClassDeclaration.Modifier modifier;
+    @NullAllowed private ClassDeclaration.Modifier modifier;
     private Expression superClass;
 
-    private ClassDeclaration(int start, int end, Map<Modifier, Set<OffsetRange>> modifiers, Identifier className, Expression superClass, Expression[] interfaces, Block body, List<Attribute> attributes) {
+    private ClassDeclaration(int start, int end, Map<Modifier, Set<OffsetRange>> modifiers, Identifier className, Expression superClass, @NullAllowed Expression[] interfaces, Block body, List<Attribute> attributes) {
         super(start, end, className, interfaces, body, attributes);
         this.modifiers.putAll(modifiers);
         this.superClass = superClass;
@@ -79,7 +80,7 @@ public class ClassDeclaration extends TypeDeclaration {
     /**
      * @deprecated Classes can have multiple modifers since PHP 8.2
      */
-    private ClassDeclaration(int start, int end, ClassDeclaration.Modifier modifier, Identifier className, Expression superClass, Expression[] interfaces, Block body, List<Attribute> attributes) {
+    private ClassDeclaration(int start, int end, ClassDeclaration.Modifier modifier, Identifier className, Expression superClass, @NullAllowed Expression[] interfaces, Block body, List<Attribute> attributes) {
         super(start, end, className, interfaces, body, attributes);
 
         this.modifier = modifier;

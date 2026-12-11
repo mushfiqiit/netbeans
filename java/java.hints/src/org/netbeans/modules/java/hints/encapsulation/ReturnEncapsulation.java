@@ -40,6 +40,8 @@ import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.Elements;
 import javax.lang.model.util.Types;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.modules.java.hints.errors.Utilities;
 import org.netbeans.spi.editor.hints.ErrorDescription;
@@ -104,6 +106,7 @@ public class ReturnEncapsulation {
             "java.util.Map.<$T$>ofEntries($any$)"
     );
 
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.encapsulation.ReturnEncapsulation.collection", description = "#DESC_org.netbeans.modules.java.hints.encapsulation.ReturnEncapsulation.collection", category="encapsulation",suppressWarnings="ReturnOfCollectionOrArrayField", enabled=false) //NOI18N
     @TriggerPatterns({
         @TriggerPattern(value="return $expr",    //NOI18N
@@ -125,6 +128,7 @@ public class ReturnEncapsulation {
                new FixProvider());   //NOI18N
     }
 
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.encapsulation.ReturnEncapsulation.array", description = "#DESC_org.netbeans.modules.java.hints.encapsulation.ReturnEncapsulation.array", category="encapsulation",suppressWarnings="ReturnOfCollectionOrArrayField", enabled=false, options=Options.QUERY) //NOI18N
     @TriggerPatterns ({
         @TriggerPattern(value="return $expr",    //NOI18N
@@ -180,6 +184,7 @@ public class ReturnEncapsulation {
             "ReturnOfCollectionOrArrayField");  //NOI18N
     }
 
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.encapsulation.ReturnEncapsulation.date", description = "#DESC_org.netbeans.modules.java.hints.encapsulation.ReturnEncapsulation.date", category="encapsulation", suppressWarnings={"ReturnOfDateField"}, enabled=false, options=Options.QUERY) //NOI18N
     @TriggerPatterns({
         @TriggerPattern(value="return $expr",   //NOI18N
@@ -197,6 +202,7 @@ public class ReturnEncapsulation {
             "ReturnOfDateField");   //NOI18N
     }
 
+    @CheckForNull
     private static ErrorDescription create(final HintContext ctx,
             final String description,
             final String suppressWarnings,
@@ -259,6 +265,7 @@ public class ReturnEncapsulation {
             fixes.toArray(new Fix[0]));
     }
 
+    @CheckForNull
     private static TreePath findEnclosingMethod(TreePath tp) {
         while (tp != null && tp.getLeaf().getKind() != Tree.Kind.COMPILATION_UNIT) {
             if (tp.getLeaf().getKind() == Tree.Kind.METHOD) {
@@ -269,7 +276,8 @@ public class ReturnEncapsulation {
         return null;
     }
 
-    private static Element getElementOrNull(final CompilationInfo info, final TreePath path) {
+    @CheckForNull
+    private static Element getElementOrNull(final CompilationInfo info, @NullAllowed final TreePath path) {
         return path == null ? null : info.getTrees().getElement(path);
     }
 
@@ -295,6 +303,7 @@ public class ReturnEncapsulation {
         private FixProvider() {
         }
 
+        @CheckForNull
         public Fix fixFor(final HintContext ctx, ExecutableElement enclMethod, final TreePath tp) {
             CompilationInfo info = ctx.getInfo();
             

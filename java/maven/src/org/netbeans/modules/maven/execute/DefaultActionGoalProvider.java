@@ -20,6 +20,8 @@
 package org.netbeans.modules.maven.execute;
 
 import java.io.IOException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.spi.actions.AbstractMavenActionsProvider;
 import java.io.InputStream;
 import java.io.Reader;
@@ -59,7 +61,8 @@ public class DefaultActionGoalProvider extends AbstractMavenActionsProvider {
         };
     }
     
-    private static String supplyDisplayName(String prefix, String id, String d, Function<String, String> defaultTranslator) {
+    @CheckForNull
+    private static String supplyDisplayName(String prefix, String id, @NullAllowed String d, Function<String, String> defaultTranslator) {
         if (d == null) {
             try {
                 d = defaultTranslator.apply(prefix + id);

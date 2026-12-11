@@ -26,6 +26,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.lib.api.Node;
 import org.netbeans.modules.css.lib.api.NodeType;
 import org.netbeans.modules.css.model.api.AtRule;
@@ -336,7 +337,7 @@ public final class ElementFactoryImpl implements ElementFactory {
     }
 
     @Override
-    public Selector createSelector(CharSequence code) {
+    public Selector createSelector(@NullAllowed CharSequence code) {
         return new SelectorI(model, code);
     }
 

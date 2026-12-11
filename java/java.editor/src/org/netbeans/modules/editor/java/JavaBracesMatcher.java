@@ -27,6 +27,7 @@ import java.util.List;
 import javax.swing.text.AbstractDocument;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.lexer.JavaTokenId;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.JavaSource;
@@ -88,6 +89,7 @@ public final class JavaBracesMatcher implements BracesMatcher, BracesMatcherFact
     // BracesMatcher implementation
     // -----------------------------------------------------
     
+    @CheckForNull
     @Override
     public int[] findOrigin() throws BadLocationException, InterruptedException {
         ((AbstractDocument) context.getDocument()).readLock();
@@ -131,6 +133,7 @@ public final class JavaBracesMatcher implements BracesMatcher, BracesMatcherFact
         }
     }
 
+    @CheckForNull
     @Override
     public int[] findMatches() throws InterruptedException, BadLocationException {
         ((AbstractDocument) context.getDocument()).readLock();
@@ -280,6 +283,7 @@ public final class JavaBracesMatcher implements BracesMatcher, BracesMatcherFact
     /**
      * Provides better context if the matched counterpart character is the opening curly brace.
      */
+    @CheckForNull
     @Override
     public BraceContext findContext(int originOrMatchPosition) {
         if (backward && matchingChar == '{') {
@@ -292,6 +296,7 @@ public final class JavaBracesMatcher implements BracesMatcher, BracesMatcherFact
         return null;
     }
     
+    @CheckForNull
     public BraceContext findContextBackwards(final int p2) throws BadLocationException, IOException {
         // sanity check, do not accept anything but the original offset for now.
         if (p2 != originOffset) {
@@ -405,6 +410,7 @@ public final class JavaBracesMatcher implements BracesMatcher, BracesMatcherFact
     // private implementation
     // -----------------------------------------------------
     
+    @CheckForNull
     private JavaTokenId getTokenId(char ch) {
         for(int i = 0; i < PAIRS.length; i++) {
             if (PAIRS[i] == ch) {

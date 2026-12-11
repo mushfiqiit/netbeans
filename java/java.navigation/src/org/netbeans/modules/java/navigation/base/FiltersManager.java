@@ -40,6 +40,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
 import javax.swing.event.ChangeEvent;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.navigation.NoBorderToolBar;
 import org.openide.util.Mutex;
 import org.openide.util.NbPreferences;
@@ -117,7 +118,7 @@ public final class FiltersManager {
         /** lock for listener */
         private Object L_LOCK = new Object();
         /** listener */
-        private FilterChangeListener clientL;
+        @NullAllowed private FilterChangeListener clientL;
 
         /** lock for map of filter states */
         private Object STATES_LOCK = new Object();

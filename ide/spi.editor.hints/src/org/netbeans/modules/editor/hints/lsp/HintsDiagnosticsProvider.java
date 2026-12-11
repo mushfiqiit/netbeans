@@ -21,6 +21,7 @@ package org.netbeans.modules.editor.hints.lsp;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.document.LineDocument;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.lsp.Diagnostic;
@@ -45,6 +46,7 @@ public class HintsDiagnosticsProvider implements ErrorProvider {
     public HintsDiagnosticsProvider() {
     }
     
+    @CheckForNull
     @Override
     public List<? extends Diagnostic> computeErrors(Context context) {
         FileObject file = context.file();

@@ -35,6 +35,8 @@ import javax.lang.model.element.Name;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.lang.model.element.Modifier;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.editor.guards.DocumentGuards;
 import org.netbeans.api.java.classpath.ClassPath;
@@ -78,7 +80,7 @@ public class Reformatter implements ReformatTask {
     private Source source;
     private Context context;
     private CompilationController controller;
-    private Embedding currentEmbedding;
+    @NullAllowed private Embedding currentEmbedding;
     private Document doc;
 
     public Reformatter(Source source, Context context) {
@@ -145,6 +147,7 @@ public class Reformatter implements ReformatTask {
                             }
                         }
 
+                        @CheckForNull
                         private Parser.Result findEmbeddedJava(final ResultIterator theMess) throws ParseException {
                             final Collection<Embedding> todo = new LinkedList<Embedding>();
                             //BFS should perform better than DFS in this dark.
@@ -360,6 +363,7 @@ public class Reformatter implements ReformatTask {
         };
     }
 
+    @CheckForNull
     private TreePath getCommonPath(int startOffset, int endOffset) {
         TreeUtilities tu = controller.getTreeUtilities();
         TreePath startPath = tu.pathFor(startOffset);
@@ -384,6 +388,7 @@ public class Reformatter implements ReformatTask {
 
     public static class Factory implements ReformatTask.Factory {
 
+        @CheckForNull
         public ReformatTask createTask(Context context) {
             if (!NoJavacHelper.hasWorkingJavac())
                 return null;
@@ -438,11 +443,11 @@ public class Reformatter implements ReformatTask {
         private int maxPreservedBlankLines;
         private int lastBlankLines;
         private int lastBlankLinesTokenIndex;
-        private Diff lastBlankLinesDiff;
+        @NullAllowed private Diff lastBlankLinesDiff;
         private int lastNewLineOffset;
         private boolean afterAnnotation;
         private boolean wrapAnnotation;
-        private WrapAbort checkWrap;
+        @NullAllowed private WrapAbort checkWrap;
         private boolean fieldGroup;
         private boolean templateEdit;
         private final LinkedList<Diff> diffs = new LinkedList<>();
@@ -555,7 +560,7 @@ public class Reformatter implements ReformatTask {
         }
 
         @Override
-        public Boolean scan(Tree tree, Void p) {
+        public Boolean scan(@NullAllowed Tree tree, Void p) {
             int lastEndPos = endPos;
             if (tree != null && tree.getKind() != Tree.Kind.COMPILATION_UNIT) {
                 if (tree instanceof FakeBlock) {
@@ -3608,6 +3613,7 @@ public class Reformatter implements ReformatTask {
             return true;
         }
 
+        @CheckForNull
         private JavaTokenId accept(JavaTokenId first, JavaTokenId... rest) {
             if (checkWrap != null && col > rightMargin && checkWrap.pos >= lastNewLineOffset) {
                 throw checkWrap;
@@ -4242,7 +4248,7 @@ public class Reformatter implements ReformatTask {
             eof = true;
         }
 
-        private void rollback(int index, int col, Diff diff) {
+        private void rollback(int index, int col, @NullAllowed Diff diff) {
             tokens.moveIndex(index);
             tokens.moveNext();
             if (diff == null) {
@@ -5653,6 +5659,7 @@ public class Reformatter implements ReformatTask {
                 this.pos = pos;
             }
 
+            @CheckForNull
             @Override
             public synchronized Throwable fillInStackTrace() {
                 return null;
@@ -5736,9 +5743,9 @@ public class Reformatter implements ReformatTask {
     private static class Diff {
         private int start;
         private int end;
-        private String text;
+        @NullAllowed private String text;
 
-        private Diff(int start, int end, String text) {
+        private Diff(int start, int end, @NullAllowed String text) {
             this.start = start;
             this.end = end;
             this.text = text;
@@ -5752,6 +5759,7 @@ public class Reformatter implements ReformatTask {
             return end;
         }
 
+        @CheckForNull
         public String getText() {
             return text;
         }

@@ -20,6 +20,7 @@
 package org.netbeans.modules.hudson.spi;
 
 import java.util.Collection;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.windows.OutputListener;
 
 public interface HudsonJobChangeItem {
@@ -44,6 +45,7 @@ public interface HudsonJobChangeItem {
          * Provides the ability for an SCM to hyperlink the diff of a file.
          * @return a hyperlink implementation, or null
          */
+        @CheckForNull
         OutputListener hyperlink();
 
     }

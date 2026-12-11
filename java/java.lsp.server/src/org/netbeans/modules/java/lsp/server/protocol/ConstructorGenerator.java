@@ -55,6 +55,7 @@ import org.eclipse.lsp4j.MessageType;
 import org.eclipse.lsp4j.TextEdit;
 import org.eclipse.lsp4j.WorkspaceEdit;
 import org.eclipse.lsp4j.jsonrpc.messages.Either;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.JavaSource;
 import org.netbeans.api.java.source.TreeUtilities;
@@ -258,6 +259,7 @@ public final class ConstructorGenerator extends CodeActionsProvider {
         return future;
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "DN_ConstructorAlreadyExists=Given constructor already exists",
     })

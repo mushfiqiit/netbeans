@@ -21,6 +21,7 @@ package org.netbeans.modules.extbrowser;
 
 import java.io.File;
 import java.util.logging.Level;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.awt.HtmlBrowser;
 import org.openide.execution.NbProcessDescriptor;
 import org.openide.util.NbBundle;
@@ -31,7 +32,7 @@ import org.openide.util.Utilities;
  */
 public class MicrosoftEdgeBrowser extends ExtWebBrowser {
     /** Determines whether this browser should be hidden. */
-    private static Boolean hidden;
+    @NullAllowed private static Boolean hidden;
 
     /**
      * Determines whether the browser should be visible or not.
@@ -97,7 +98,7 @@ public class MicrosoftEdgeBrowser extends ExtWebBrowser {
         return new NbProcessDescriptor(command, params);
     }
 
-    private static String appUserModelId;
+    @NullAllowed private static String appUserModelId;
     private static String getAppUserModelId() {
         if (appUserModelId == null) {
             File folder = new File("C:\\Windows\\SystemApps"); // NOI18N

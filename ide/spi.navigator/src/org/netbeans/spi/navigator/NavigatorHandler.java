@@ -19,6 +19,7 @@
 
 package org.netbeans.spi.navigator;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.navigator.NavigatorController;
 import org.netbeans.modules.navigator.NavigatorTC;
 import org.openide.util.Lookup;
@@ -30,7 +31,7 @@ import org.openide.util.Lookup;
  */
 public final class NavigatorHandler {
 
-    private static NavigatorController controller;
+    @NullAllowed private static NavigatorController controller;
 
     /** No external instantiation allowed.
      */

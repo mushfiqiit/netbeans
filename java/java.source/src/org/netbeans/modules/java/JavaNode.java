@@ -126,13 +126,13 @@ public final class JavaNode extends DataNode implements ChangeListener {
     private static final boolean ALWAYS_PREFFER_COMPUTED_ICON = Boolean.getBoolean("JavaNode.prefferComputedIcon"); //NOI18N
     private static final Logger LOG = Logger.getLogger(JavaNode.class.getName());
     
-    private Status status;
+    @NullAllowed private Status status;
     private final boolean isJavaSource;
     private final AtomicReference<Image> isCompiled;
     private final AtomicReference<Image> isExecutable;
     private final AtomicReference<Image> computedIcon;
     private final AtomicReference<FileChangeListener> computedIconListener;
-    private ChangeListener executableListener;
+    @NullAllowed private ChangeListener executableListener;
 
     /** Create a node for the Java data object using the default children.
     * @param jdo the data object to represent
@@ -183,6 +183,7 @@ public final class JavaNode extends DataNode implements ChangeListener {
         }
     }
     
+    @CheckForNull
     private static synchronized RenameHandler getRenameHandler() {
         Collection<? extends RenameHandler> handlers = (Lookup.getDefault().lookupAll(RenameHandler.class)) ;
         if (handlers.isEmpty())
@@ -349,7 +350,7 @@ public final class JavaNode extends DataNode implements ChangeListener {
 
         public static final Duration REFRESH = Duration.ofSeconds(5);
         private Instant expiration = Instant.now();
-        private String version = null;
+        @NullAllowed private String version = null;
 
         public ClassFileVersionProperty() {
             super("classfile_version", String.class,  // NOI18N
@@ -554,7 +555,7 @@ public final class JavaNode extends DataNode implements ChangeListener {
         return enhanceIcon(i);
     }
 
-    private Image prefferImage(Image computed, Image parent, int type) {
+    private Image prefferImage(@NullAllowed Image computed, Image parent, int type) {
         if (computed == null) {
             return parent;
         }

@@ -20,6 +20,8 @@ package org.netbeans.modules.j2ee.persistence.provider;
 
 import java.util.Collections;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.j2ee.persistence.dd.common.Persistence;
 import org.openide.util.NbBundle;
 
@@ -33,7 +35,7 @@ class OpenJPAProvider extends Provider{
     public OpenJPAProvider() {
         this(null);
     }
-    public OpenJPAProvider(String version) {
+    public OpenJPAProvider(@NullAllowed String version) {
         super("org.apache.openjpa.persistence.PersistenceProviderImpl", version); //NOI18N
     }
 
@@ -62,6 +64,7 @@ class OpenJPAProvider extends Provider{
         return Persistence.VERSION_1_0.equals(getVersion()) ? "openjpa.ConnectionPassword" : super.getJdbcPassword();//NOI18N
     }
 
+    @CheckForNull
     @Override
     public String getAnnotationProcessor() {
         return (getVersion()!=null && !Persistence.VERSION_1_0.equals(getVersion())) ? "org.apache.openjpa.persistence.meta.AnnotationProcessor6" : super.getAnnotationProcessor();

@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.php.editor.model.impl;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.parsing.spi.indexing.support.IndexDocument;
 import org.netbeans.modules.php.editor.api.PhpElementKind;
@@ -33,7 +35,7 @@ import org.openide.filesystems.FileObject;
 import org.openide.util.Union2;
 
 class ConstantElementImpl extends ModelElementImpl implements ConstantElement, FullyQualifiedElement {
-    private final String value;
+    @NullAllowed private final String value;
 
     ConstantElementImpl(NamespaceScopeImpl inScope, ClassConstantDeclarationInfo node) {
         this(inScope, node.getName(), node.getValue(), inScope.getFile(), node.getRange(), inScope.isDeprecated());
@@ -49,7 +51,7 @@ class ConstantElementImpl extends ModelElementImpl implements ConstantElement, F
                 indexedConstant.isDeprecated());
     }
 
-    private ConstantElementImpl(ScopeImpl inScope, String name, String value, Union2<String, FileObject> file, OffsetRange offsetRange, boolean isDeprecated) {
+    private ConstantElementImpl(ScopeImpl inScope, String name, @NullAllowed String value, Union2<String, FileObject> file, OffsetRange offsetRange, boolean isDeprecated) {
         super(inScope, name, file, offsetRange, PhpElementKind.CONSTANT, isDeprecated);
         this.value = value;
     }
@@ -75,6 +77,7 @@ class ConstantElementImpl extends ModelElementImpl implements ConstantElement, F
         return sb.toString();
     }
 
+    @CheckForNull
     @Override
     public String getValue() {
         return value;

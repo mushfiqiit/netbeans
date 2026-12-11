@@ -21,6 +21,7 @@ package org.netbeans.modules.apisupport.project.ui.customizer;
 
 import java.io.IOException;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.apisupport.project.NbModuleProject;
 import org.netbeans.modules.apisupport.project.suite.SuiteProject;
@@ -47,7 +48,7 @@ public final class SuiteCustomizer extends BasicCustomizer {
     private final AntProjectHelper helper;
     private final PropertyEvaluator evaluator;
     
-    private SuiteProperties suiteProps;
+    @NullAllowed private SuiteProperties suiteProps;
     
     public SuiteCustomizer(Project project, AntProjectHelper helper,
             PropertyEvaluator evaluator) {

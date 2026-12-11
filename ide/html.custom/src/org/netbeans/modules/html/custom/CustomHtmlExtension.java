@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.html.custom;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.html.custom.hints.CheckerElementVisitor;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -61,7 +62,7 @@ import org.openide.util.Pair;
 })
 public class CustomHtmlExtension extends HtmlExtension {
 
-    private Pair<HtmlSource, Configuration> cache;
+    @NullAllowed private Pair<HtmlSource, Configuration> cache;
 
     @Override
     public boolean isCustomTag(Named element, HtmlSource source) {

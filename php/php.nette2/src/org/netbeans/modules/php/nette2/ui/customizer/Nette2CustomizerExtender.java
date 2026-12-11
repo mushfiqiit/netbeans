@@ -21,6 +21,8 @@ package org.netbeans.modules.php.nette2.ui.customizer;
 import java.util.EnumSet;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.nette2.preferences.Nette2Preferences;
 import org.netbeans.modules.php.spi.framework.PhpModuleCustomizerExtender;
@@ -33,7 +35,7 @@ import org.openide.util.NbBundle;
  */
 public class Nette2CustomizerExtender extends PhpModuleCustomizerExtender {
     private final boolean originalEnabled;
-    private Nette2CustomizerPanel component;
+    @NullAllowed private Nette2CustomizerPanel component;
 
     public Nette2CustomizerExtender(PhpModule phpModule) {
         originalEnabled = Nette2Preferences.isManuallyEnabled(phpModule);
@@ -58,6 +60,7 @@ public class Nette2CustomizerExtender extends PhpModuleCustomizerExtender {
         return getPanel();
     }
 
+    @CheckForNull
     @Override
     public HelpCtx getHelp() {
         return null;
@@ -68,11 +71,13 @@ public class Nette2CustomizerExtender extends PhpModuleCustomizerExtender {
         return true;
     }
 
+    @CheckForNull
     @Override
     public String getErrorMessage() {
         return null;
     }
 
+    @CheckForNull
     @Override
     public EnumSet<Change> save(PhpModule phpModule) {
         EnumSet<Change> result = null;

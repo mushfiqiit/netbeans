@@ -28,7 +28,9 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.zip.CRC32;
 import org.netbeans.api.actions.Closable;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.api.project.ant.AntBuildExtender;
@@ -69,13 +71,14 @@ public final class J2SEDeployProperties {
     private static final Logger LOG = Logger.getLogger(J2SEDeployProperties.class.getName());
     
     // Project related references
-    private J2SEPropertyEvaluator j2sePropEval;
-    private PropertyEvaluator evaluator;
+    @NullAllowed private J2SEPropertyEvaluator j2sePropEval;
+    @NullAllowed private PropertyEvaluator evaluator;
     private Project project;
 
     public Project getProject() {
         return project;
     }
+    @CheckForNull
     public PropertyEvaluator getEvaluator() {
         return evaluator;
     }
@@ -104,6 +107,7 @@ public final class J2SEDeployProperties {
     }
 
     /** Getter method */
+    @CheckForNull
     public static J2SEDeployProperties getInstanceIfExists(Project proj) {
         assert proj != null;
         String projDir = proj.getProjectDirectory().getPath();
@@ -115,6 +119,7 @@ public final class J2SEDeployProperties {
     }
 
     /** Getter method */
+    @CheckForNull
     public static J2SEDeployProperties getInstanceIfExists(Lookup context) {
         Project proj = context.lookup(Project.class);
         return getInstanceIfExists(proj);
@@ -253,7 +258,7 @@ public final class J2SEDeployProperties {
         }
     }
     
-    private static void setOrRemove(@NonNull org.netbeans.spi.project.support.ant.EditableProperties props, @NonNull String name, String value) {
+    private static void setOrRemove(@NonNull org.netbeans.spi.project.support.ant.EditableProperties props, @NonNull String name, @NullAllowed String value) {
         if (value != null) {
             props.setProperty(name, value);
         } else {
@@ -305,7 +310,7 @@ public final class J2SEDeployProperties {
         }
     }
     
-    public static boolean isTrue(final String value) {
+    public static boolean isTrue(@NullAllowed final String value) {
         return value != null &&
                 (value.equalsIgnoreCase("true") ||  //NOI18N
                  value.equalsIgnoreCase("yes") ||   //NOI18N

@@ -43,6 +43,8 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.lib.api.CssParserResult;
 import org.netbeans.modules.css.model.api.Declaration;
 import org.netbeans.modules.css.model.api.PropertyDeclaration;
@@ -132,8 +134,8 @@ public class RuleEditorPanel extends JPanel {
     private final PropertyChangeSupport CHANGE_SUPPORT = new PropertyChangeSupport(this);
     private boolean addPropertyMode;
    
-    private PropertyDeclaration createdDeclaration;
-    private PropertyDeclaration editedDeclaration;
+    @NullAllowed private PropertyDeclaration createdDeclaration;
+    @NullAllowed private PropertyDeclaration editedDeclaration;
     private final List<String> createdDeclarationsIdsList = new ArrayList<>();
     
     private final PropertyChangeListener MODEL_LISTENER = new PropertyChangeListener() {
@@ -376,6 +378,7 @@ public class RuleEditorPanel extends JPanel {
         editedDeclaration = null;
     }
     
+    @CheckForNull
     PropertyDeclaration getCreatedDeclaration() {
         return this.createdDeclaration;
     }

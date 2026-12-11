@@ -22,6 +22,7 @@ package org.netbeans.modules.php.api.phpmodule;
 import java.util.List;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 import org.openide.util.Parameters;
 
@@ -33,10 +34,10 @@ import org.openide.util.Parameters;
  */
 public final class PhpModuleProperties {
     private final String encoding;
-    private final FileObject tests;
-    private final FileObject webRoot;
-    private final FileObject indexFile;
-    private final String url;
+    @NullAllowed private final FileObject tests;
+    @NullAllowed private final FileObject webRoot;
+    @NullAllowed private final FileObject indexFile;
+    @NullAllowed private final String url;
     private final List<String> includePath;
 
     public PhpModuleProperties() {
@@ -196,10 +197,10 @@ public final class PhpModuleProperties {
 
     private static final class PhpModulePropertiesData {
         String encoding;
-        FileObject tests;
-        FileObject webRoot;
-        FileObject indexFile;
-        String url;
+        @NullAllowed FileObject tests;
+        @NullAllowed FileObject webRoot;
+        @NullAllowed FileObject indexFile;
+        @NullAllowed String url;
         List<String> includePath;
 
         PhpModulePropertiesData() {

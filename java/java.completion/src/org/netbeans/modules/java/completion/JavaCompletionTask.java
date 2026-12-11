@@ -38,6 +38,7 @@ import javax.lang.model.util.ElementFilter;
 import javax.lang.model.util.Types;
 import javax.tools.Diagnostic;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.lexer.JavaTokenId;
@@ -72,25 +73,27 @@ public final class JavaCompletionTask<T> extends BaseTask {
 
     public static interface ItemFactory<T> {
 
-        T createKeywordItem(String kwd, String postfix, int substitutionOffset, boolean smartType);
+        T createKeywordItem(String kwd, @NullAllowed String postfix, int substitutionOffset, boolean smartType);
 
         T createPackageItem(String pkgFQN, int substitutionOffset, boolean inPackageStatement);
 
         T createTypeItem(CompilationInfo info, TypeElement elem, DeclaredType type, int substitutionOffset, ReferencesCount referencesCount, boolean isDeprecated, boolean insideNew, boolean addTypeVars, boolean addSimpleName, boolean smartType, boolean autoImportEnclosingType);
 
+        @CheckForNull
         T createTypeItem(ElementHandle<TypeElement> handle, EnumSet<ElementKind> kinds, int substitutionOffset, ReferencesCount referencesCount, Source source, boolean insideNew, boolean addTypeVars, boolean afterExtends);
 
+        @CheckForNull
         T createArrayItem(CompilationInfo info, ArrayType type, int substitutionOffset, ReferencesCount referencesCount, Elements elements);
 
         T createTypeParameterItem(TypeParameterElement elem, int substitutionOffset);
 
-        T createVariableItem(CompilationInfo info, VariableElement elem, TypeMirror type, int substitutionOffset, ReferencesCount referencesCount, boolean isInherited, boolean isDeprecated, boolean smartType, int assignToVarOffset);
+        T createVariableItem(CompilationInfo info, VariableElement elem, TypeMirror type, int substitutionOffset, @NullAllowed ReferencesCount referencesCount, boolean isInherited, boolean isDeprecated, boolean smartType, int assignToVarOffset);
 
         T createVariableItem(CompilationInfo info, String varName, int substitutionOffset, boolean newVarName, boolean smartType);
 
-        T createExecutableItem(CompilationInfo info, ExecutableElement elem, ExecutableType type, int substitutionOffset, ReferencesCount referencesCount, boolean isInherited, boolean isDeprecated, boolean inImport, boolean addSemicolon, boolean smartType, int assignToVarOffset, boolean memberRef, boolean insertTextParams);
+        T createExecutableItem(CompilationInfo info, ExecutableElement elem, ExecutableType type, int substitutionOffset, @NullAllowed ReferencesCount referencesCount, boolean isInherited, boolean isDeprecated, boolean inImport, boolean addSemicolon, boolean smartType, int assignToVarOffset, boolean memberRef, boolean insertTextParams);
 
-        default T createExecutableItem(CompilationInfo info, ExecutableElement elem, ExecutableType type, int substitutionOffset, ReferencesCount referencesCount, boolean isInherited, boolean isDeprecated, boolean inImport, boolean addSemicolon, boolean afterConstructorTypeParams, boolean smartType, int assignToVarOffset, boolean memberRef, boolean insertTextParams) {
+        default T createExecutableItem(CompilationInfo info, ExecutableElement elem, ExecutableType type, int substitutionOffset, @NullAllowed ReferencesCount referencesCount, boolean isInherited, boolean isDeprecated, boolean inImport, boolean addSemicolon, boolean afterConstructorTypeParams, boolean smartType, int assignToVarOffset, boolean memberRef, boolean insertTextParams) {
             return createExecutableItem(info, elem, type, substitutionOffset, referencesCount, isInherited, isDeprecated, inImport, addSemicolon, smartType, assignToVarOffset, memberRef, insertTextParams);
         }
 
@@ -102,28 +105,32 @@ public final class JavaCompletionTask<T> extends BaseTask {
 
         T createDefaultConstructorItem(TypeElement elem, int substitutionOffset, boolean smartType);
 
-        T createParametersItem(CompilationInfo info, ExecutableElement elem, ExecutableType type, int substitutionOffset, boolean isDeprecated, int activeParamIndex, String name);
+        @CheckForNull
+        T createParametersItem(CompilationInfo info, ExecutableElement elem, ExecutableType type, int substitutionOffset, boolean isDeprecated, int activeParamIndex, @NullAllowed String name);
 
         T createAnnotationItem(CompilationInfo info, TypeElement elem, DeclaredType type, int substitutionOffset, ReferencesCount referencesCount, boolean isDeprecated);
 
         T createAttributeItem(CompilationInfo info, ExecutableElement elem, ExecutableType type, int substitutionOffset, boolean isDeprecated);
 
-        T createAttributeValueItem(CompilationInfo info, String value, String documentation, TypeElement element, int substitutionOffset, ReferencesCount referencesCount);
+        T createAttributeValueItem(CompilationInfo info, String value, String documentation, @NullAllowed TypeElement element, int substitutionOffset, ReferencesCount referencesCount);
 
+        @CheckForNull
         T createStaticMemberItem(CompilationInfo info, DeclaredType type, Element memberElem, TypeMirror memberType, boolean multipleVersions, int substitutionOffset, boolean isDeprecated, boolean addSemicolon, boolean smartType);
 
+        @CheckForNull
         T createStaticMemberItem(ElementHandle<TypeElement> handle, String name, int substitutionOffset, boolean addSemicolon, ReferencesCount referencesCount, Source source, boolean smartType);
 
+        @CheckForNull
         T createChainedMembersItem(CompilationInfo info, List<? extends Element> chainedElems, List<? extends TypeMirror> chainedTypes, int substitutionOffset, boolean isDeprecated, boolean addSemicolon);
 
-        T createInitializeAllConstructorItem(CompilationInfo info, boolean isDefault, Iterable<? extends VariableElement> fields, ExecutableElement superConstructor, TypeElement parent, int substitutionOffset);
+        T createInitializeAllConstructorItem(CompilationInfo info, boolean isDefault, Iterable<? extends VariableElement> fields, @NullAllowed ExecutableElement superConstructor, TypeElement parent, int substitutionOffset);
     }
     
     public static interface TypeCastableItemFactory<T> extends ItemFactory<T> {
 
-        T createTypeCastableVariableItem(CompilationInfo info, VariableElement elem, TypeMirror type, TypeMirror castType, int substitutionOffset, ReferencesCount referencesCount, boolean isInherited, boolean isDeprecated, boolean smartType, int assignToVarOffset);
+        T createTypeCastableVariableItem(CompilationInfo info, VariableElement elem, TypeMirror type, TypeMirror castType, int substitutionOffset, @NullAllowed ReferencesCount referencesCount, boolean isInherited, boolean isDeprecated, boolean smartType, int assignToVarOffset);
 
-        T createTypeCastableExecutableItem(CompilationInfo info, ExecutableElement elem, ExecutableType type, TypeMirror castType, int substitutionOffset, ReferencesCount referencesCount, boolean isInherited, boolean isDeprecated, boolean inImport, boolean addSemicolon, boolean smartType, int assignToVarOffset, boolean memberRef, boolean insertTextParams);
+        T createTypeCastableExecutableItem(CompilationInfo info, ExecutableElement elem, ExecutableType type, TypeMirror castType, int substitutionOffset, @NullAllowed ReferencesCount referencesCount, boolean isInherited, boolean isDeprecated, boolean inImport, boolean addSemicolon, boolean smartType, int assignToVarOffset, boolean memberRef, boolean insertTextParams);
     }
     
     public static interface LambdaItemFactory<T> extends ItemFactory<T> {
@@ -135,7 +142,7 @@ public final class JavaCompletionTask<T> extends BaseTask {
     }
 
     public static interface RecordPatternItemFactory<T> extends ItemFactory<T> {
-        T createRecordPatternItem(CompilationInfo info, TypeElement elem, DeclaredType type, int substitutionOffset, ReferencesCount referencesCount, boolean isDeprecated, boolean insideNew, boolean addTypeVars);
+        T createRecordPatternItem(CompilationInfo info, TypeElement elem, DeclaredType type, int substitutionOffset, @NullAllowed ReferencesCount referencesCount, boolean isDeprecated, boolean insideNew, boolean addTypeVars);
     }
 
     public static enum Options {
@@ -264,7 +271,7 @@ public final class JavaCompletionTask<T> extends BaseTask {
     private boolean hasAdditionalMembers;
     private int anchorOffset;
 
-    private JavaCompletionTask(final int caretOffset, final ItemFactory<T> factory, final Callable<Boolean> cancel, final Set<Options> options) {
+    private JavaCompletionTask(final int caretOffset, final ItemFactory<T> factory, @NullAllowed final Callable<Boolean> cancel, final Set<Options> options) {
         super(caretOffset, cancel);
         this.itemFactory = factory;
         this.options = options;
@@ -275,7 +282,7 @@ public final class JavaCompletionTask<T> extends BaseTask {
             }
 
             @Override
-            public void addVariableItem(CompilationInfo info, VariableElement elem, TypeMirror type, int substitutionOffset, ReferencesCount referencesCount, boolean isInherited, boolean isDeprecated, boolean smartType, int assignToVarOffset) {
+            public void addVariableItem(CompilationInfo info, VariableElement elem, TypeMirror type, int substitutionOffset, @NullAllowed ReferencesCount referencesCount, boolean isInherited, boolean isDeprecated, boolean smartType, int assignToVarOffset) {
                 results.add(itemFactory.createVariableItem(info, elem, type, substitutionOffset, referencesCount, isInherited, isDeprecated, smartType, assignToVarOffset));
             }
         };
@@ -1992,6 +1999,7 @@ public final class JavaCompletionTask<T> extends BaseTask {
         }
     }
 
+    @CheckForNull
     private TypeMirror getSwitchSelectorType(Env env, TreePath swtch) {
         TreePath selector;
         Tree leaf = swtch.getLeaf();
@@ -2647,6 +2655,7 @@ public final class JavaCompletionTask<T> extends BaseTask {
         }
     }
 
+    @CheckForNull
     private AddSwitchRelatedItem itemAdderForSwitchOrNull(Env env, TreePath switchPath) {
         TypeMirror selectorType = getSwitchSelectorType(env, switchPath);
 
@@ -2705,7 +2714,7 @@ public final class JavaCompletionTask<T> extends BaseTask {
                     }
 
                     @Override
-                    public void addVariableItem(CompilationInfo info, VariableElement elem, TypeMirror type, int substitutionOffset, ReferencesCount referencesCount, boolean isInherited, boolean isDeprecated, boolean smartType, int assignToVarOffset) {
+                    public void addVariableItem(CompilationInfo info, VariableElement elem, TypeMirror type, int substitutionOffset, @NullAllowed ReferencesCount referencesCount, boolean isInherited, boolean isDeprecated, boolean smartType, int assignToVarOffset) {
                         if (!alreadyUsed.first().contains(elem)) {
                             addSwitchItemDefault.addVariableItem(info, elem, type, substitutionOffset, referencesCount, isInherited, isDeprecated, smartType, assignToVarOffset);
                         }
@@ -2721,7 +2730,7 @@ public final class JavaCompletionTask<T> extends BaseTask {
                     }
 
                     @Override
-                    public void addVariableItem(CompilationInfo info, VariableElement elem, TypeMirror type, int substitutionOffset, ReferencesCount referencesCount, boolean isInherited, boolean isDeprecated, boolean smartType, int assignToVarOffset) {
+                    public void addVariableItem(CompilationInfo info, VariableElement elem, TypeMirror type, int substitutionOffset, @NullAllowed ReferencesCount referencesCount, boolean isInherited, boolean isDeprecated, boolean smartType, int assignToVarOffset) {
                         if (!alreadyUsed.first().contains(elem)) {
                             addSwitchItemDefault.addVariableItem(info, elem, type, substitutionOffset, referencesCount, isInherited, isDeprecated, smartType, assignToVarOffset);
                         }
@@ -3540,7 +3549,7 @@ public final class JavaCompletionTask<T> extends BaseTask {
         }
     }
 
-    private void addClassTypes(final Env env, DeclaredType baseType) throws IOException{
+    private void addClassTypes(final Env env, @NullAllowed DeclaredType baseType) throws IOException{
         EnumSet<ElementKind> classKinds = EnumSet.of(CLASS, INTERFACE, ENUM, ANNOTATION_TYPE, TYPE_PARAMETER);
         if (isRecordSupported(env)) {
             classKinds.add(RECORD);
@@ -4095,11 +4104,11 @@ public final class JavaCompletionTask<T> extends BaseTask {
         }
     }
 
-    private void addMembers(final Env env, final TypeMirror type, final Element elem, final EnumSet<ElementKind> kinds, final DeclaredType baseType, final boolean inImport, final boolean insideNew, final boolean autoImport) throws IOException {
+    private void addMembers(final Env env, final TypeMirror type, final Element elem, final EnumSet<ElementKind> kinds, @NullAllowed final DeclaredType baseType, final boolean inImport, final boolean insideNew, final boolean autoImport) throws IOException {
         addMembers(env, type, elem, kinds, baseType, inImport, insideNew, autoImport, false, addSwitchItemDefault);
     }
 
-    private void addMembers(final Env env, final TypeMirror type, final Element elem, final EnumSet<ElementKind> kinds, final DeclaredType baseType, final boolean inImport, final boolean insideNew, final boolean autoImport, final boolean afterConstructorTypeParams, AddSwitchRelatedItem addSwitchItem) throws IOException {
+    private void addMembers(final Env env, final TypeMirror type, final Element elem, final EnumSet<ElementKind> kinds, @NullAllowed final DeclaredType baseType, final boolean inImport, final boolean insideNew, final boolean autoImport, final boolean afterConstructorTypeParams, AddSwitchRelatedItem addSwitchItem) throws IOException {
         Set<? extends TypeMirror> smartTypes = getSmartTypes(env);
         final TreePath path = env.getPath();
         TypeMirror actualType = type;
@@ -4421,11 +4430,11 @@ public final class JavaCompletionTask<T> extends BaseTask {
         }
     }
 
-    private void addPackageContent(final Env env, PackageElement pe, EnumSet<ElementKind> kinds, DeclaredType baseType, boolean insideNew, boolean srcOnly) throws IOException {
+    private void addPackageContent(final Env env, PackageElement pe, EnumSet<ElementKind> kinds, @NullAllowed DeclaredType baseType, boolean insideNew, boolean srcOnly) throws IOException {
         addPackageContent(env, pe, kinds, baseType, insideNew, srcOnly, addSwitchItemDefault);
     }
 
-    private void addPackageContent(final Env env, PackageElement pe, EnumSet<ElementKind> kinds, DeclaredType baseType, boolean insideNew, boolean srcOnly, AddSwitchRelatedItem addSwitchItem) throws IOException {
+    private void addPackageContent(final Env env, PackageElement pe, EnumSet<ElementKind> kinds, @NullAllowed DeclaredType baseType, boolean insideNew, boolean srcOnly, AddSwitchRelatedItem addSwitchItem) throws IOException {
         if (isRecordSupported(env)) {
             kinds.add(RECORD);
         }
@@ -4452,7 +4461,7 @@ public final class JavaCompletionTask<T> extends BaseTask {
         addPackages(env, pkgName, srcOnly);
     }
 
-    private void addPackages(Env env, String fqnPrefix, boolean srcOnly) {
+    private void addPackages(Env env, @NullAllowed String fqnPrefix, boolean srcOnly) {
         if (fqnPrefix == null) {
             fqnPrefix = EMPTY;
         }
@@ -4480,16 +4489,16 @@ public final class JavaCompletionTask<T> extends BaseTask {
         }
     }
     
-    private void addModuleNames(Env env, String fqnPrefix, boolean srcOnly) {
+    private void addModuleNames(Env env, @NullAllowed String fqnPrefix, boolean srcOnly) {
         srcOnly = false;
         addModuleNames(env, fqnPrefix, SourceUtils.getModuleNames(env.getController(), srcOnly ? EnumSet.of(ClassIndex.SearchScope.SOURCE) : EnumSet.allOf(ClassIndex.SearchScope.class)));
     }
 
-    private void addModuleNamesFromGraph(Env env, String fqnPrefix) {
+    private void addModuleNamesFromGraph(Env env, @NullAllowed String fqnPrefix) {
         addModuleNames(env, fqnPrefix, env.getController().getElements().getAllModuleElements().stream().map(me -> me.getQualifiedName().toString()).toList());
     }
 
-    private void addModuleNames(Env env, String fqnPrefix, Iterable<? extends String> modulesNames) {
+    private void addModuleNames(Env env, @NullAllowed String fqnPrefix, Iterable<? extends String> modulesNames) {
         if (fqnPrefix == null) {
             fqnPrefix = EMPTY;
         }
@@ -4501,11 +4510,11 @@ public final class JavaCompletionTask<T> extends BaseTask {
         }
     }
 
-    private void addTypes(Env env, EnumSet<ElementKind> kinds, DeclaredType baseType) throws IOException {
+    private void addTypes(Env env, EnumSet<ElementKind> kinds, @NullAllowed DeclaredType baseType) throws IOException {
         addTypes(env, kinds, baseType, addSwitchItemDefault);
     }
 
-    private void addTypes(Env env, EnumSet<ElementKind> kinds, DeclaredType baseType, AddSwitchRelatedItem addTypeItem) throws IOException {
+    private void addTypes(Env env, EnumSet<ElementKind> kinds, @NullAllowed DeclaredType baseType, AddSwitchRelatedItem addTypeItem) throws IOException {
         if (options.contains(Options.ALL_COMPLETION) || options.contains(Options.COMBINED_COMPLETION)) {
             if (baseType == null) {
                 addAllTypes(env, kinds);
@@ -4526,7 +4535,7 @@ public final class JavaCompletionTask<T> extends BaseTask {
         addPackages(env, null, kinds.isEmpty());
     }
 
-    private void addLocalAndImportedTypes(final Env env, final EnumSet<ElementKind> kinds, final DeclaredType baseType, AddSwitchRelatedItem addTypeItem) throws IOException {
+    private void addLocalAndImportedTypes(final Env env, final EnumSet<ElementKind> kinds, @NullAllowed final DeclaredType baseType, AddSwitchRelatedItem addTypeItem) throws IOException {
         final CompilationController controller = env.getController();
         final Trees trees = controller.getTrees();
         final Elements elements = controller.getElements();
@@ -4592,7 +4601,7 @@ public final class JavaCompletionTask<T> extends BaseTask {
 
     private interface AddSwitchRelatedItem {
         public void addTypeItem(CompilationInfo info, TypeElement elem, DeclaredType type, int substitutionOffset, ReferencesCount referencesCount, boolean isDeprecated, boolean insideNew, boolean addTypeVars, boolean addSimpleName, boolean smartType, boolean autoImportEnclosingType);
-        public void addVariableItem(CompilationInfo info, VariableElement elem, TypeMirror type, int substitutionOffset, ReferencesCount referencesCount, boolean isInherited, boolean isDeprecated, boolean smartType, int assignToVarOffset);
+        public void addVariableItem(CompilationInfo info, VariableElement elem, TypeMirror type, int substitutionOffset, @NullAllowed ReferencesCount referencesCount, boolean isInherited, boolean isDeprecated, boolean smartType, int assignToVarOffset);
     }
 
     private void addAllTypes(Env env, EnumSet<ElementKind> kinds) {
@@ -4949,7 +4958,7 @@ public final class JavaCompletionTask<T> extends BaseTask {
         }
     }
 
-    private void addKeyword(Env env, String kw, String postfix, boolean smartType) {
+    private void addKeyword(Env env, String kw, @NullAllowed String postfix, boolean smartType) {
         if (Utilities.startsWith(kw, env.getPrefix())) {
             results.add(itemFactory.createKeywordItem(kw, postfix, anchorOffset, smartType));
         }
@@ -5550,6 +5559,7 @@ public final class JavaCompletionTask<T> extends BaseTask {
         }
     }
 
+    @CheckForNull
     private TypeElement getTypeElement(Env env, final String simpleName) throws IOException {
         if (simpleName == null || simpleName.length() == 0) {
             return null;
@@ -5588,6 +5598,7 @@ public final class JavaCompletionTask<T> extends BaseTask {
         return null;
     }
 
+    @CheckForNull
     @SuppressWarnings("fallthrough")
     private VariableElement getFieldOrVar(Env env, final String simpleName) throws IOException {
         if (simpleName == null || simpleName.length() == 0) {
@@ -5633,7 +5644,7 @@ public final class JavaCompletionTask<T> extends BaseTask {
         return null;
     }
 
-    private TypeMirror getCorrectedReturnType(Env env, ExecutableType et, ExecutableElement el, TypeMirror site) {
+    private TypeMirror getCorrectedReturnType(Env env, ExecutableType et, ExecutableElement el, @NullAllowed TypeMirror site) {
         TypeMirror type = et.getReturnType();
         if (site != null && site.getKind() == TypeKind.DECLARED) {
             if ("getClass".contentEquals(el.getSimpleName()) && et.getParameterTypes().isEmpty() //NOI18N
@@ -5647,7 +5658,7 @@ public final class JavaCompletionTask<T> extends BaseTask {
         return type;
     }
 
-    private boolean isOfSmartType(Env env, TypeMirror type, Set<? extends TypeMirror> smartTypes) {
+    private boolean isOfSmartType(Env env, TypeMirror type, @NullAllowed Set<? extends TypeMirror> smartTypes) {
         if (smartTypes == null || smartTypes.isEmpty()) {
             return false;
         }
@@ -5714,7 +5725,7 @@ public final class JavaCompletionTask<T> extends BaseTask {
         return simpleName.length() == 0 || Character.isDigit(simpleName.charAt(0));
     }
 
-    private boolean isOfKindAndType(TypeMirror type, Element e, EnumSet<ElementKind> kinds, TypeMirror base, Scope scope, Trees trees, Types types) {
+    private boolean isOfKindAndType(TypeMirror type, Element e, EnumSet<ElementKind> kinds, @NullAllowed TypeMirror base, Scope scope, Trees trees, Types types) {
         if (type.getKind() != TypeKind.ERROR && kinds.contains(e.getKind())) {
             if (base == null) {
                 return true;
@@ -5750,6 +5761,7 @@ public final class JavaCompletionTask<T> extends BaseTask {
         return false;
     }
 
+    @CheckForNull
     private Set<? extends TypeMirror> getSmartTypes(Env env) throws IOException {
         Set<? extends TypeMirror> smartTypes = env.getSmartTypes();
         if (smartTypes == null) {
@@ -5789,6 +5801,7 @@ public final class JavaCompletionTask<T> extends BaseTask {
         return smartTypes;
     }
 
+    @CheckForNull
     @SuppressWarnings("fallthrough")
     private Set<? extends TypeMirror> getSmartTypesImpl(Env env) throws IOException {
         int offset = env.getOffset();
@@ -6404,7 +6417,7 @@ public final class JavaCompletionTask<T> extends BaseTask {
         return null;
     }
 
-    private List<Pair<ExecutableElement, ExecutableType>> getMatchingExecutables(TypeMirror type, Iterable<? extends Element> elements, String name, TypeMirror[] argTypes, Types types) {
+    private List<Pair<ExecutableElement, ExecutableType>> getMatchingExecutables(@NullAllowed TypeMirror type, Iterable<? extends Element> elements, String name, TypeMirror[] argTypes, Types types) {
         List<Pair<ExecutableElement, ExecutableType>> ret = new ArrayList<>();
         for (Element e : elements) {
             if ((e.getKind() == CONSTRUCTOR || e.getKind() == METHOD) && name.contentEquals(e.getSimpleName())) {
@@ -6443,7 +6456,8 @@ public final class JavaCompletionTask<T> extends BaseTask {
         return ret;
     }
 
-    private Set<TypeMirror> getMatchingArgumentTypes(TypeMirror type, Iterable<? extends Element> elements, String name, TypeMirror[] argTypes, TypeMirror[] typeArgTypes, ExecutableElement prototypeSym, ExecutableType prototype, Types types, TypeUtilities tu) {
+    @CheckForNull
+    private Set<TypeMirror> getMatchingArgumentTypes(@NullAllowed TypeMirror type, Iterable<? extends Element> elements, String name, TypeMirror[] argTypes, @NullAllowed TypeMirror[] typeArgTypes, @NullAllowed ExecutableElement prototypeSym, @NullAllowed ExecutableType prototype, Types types, TypeUtilities tu) {
         Set<TypeMirror> ret = new HashSet<>();
         List<TypeMirror> tatList = typeArgTypes != null ? Arrays.asList(typeArgTypes) : null;
         for (Element e : elements) {
@@ -6780,7 +6794,7 @@ public final class JavaCompletionTask<T> extends BaseTask {
                 : Utilities.startsWith(theString, prefix);
     }
 
-    private boolean withinBounds(Env env, TypeMirror type, List<? extends TypeMirror> bounds) {
+    private boolean withinBounds(Env env, TypeMirror type, @NullAllowed List<? extends TypeMirror> bounds) {
         if (bounds != null) {
             Types types = env.getController().getTypes();
             for (TypeMirror bound : bounds) {

@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.php.editor.model.impl;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.php.editor.api.PhpModifiers;
 import org.netbeans.modules.php.editor.model.IncludeElement;
@@ -32,7 +34,7 @@ import org.openide.util.Union2;
  * @author Radek Matous
  */
 class IncludeElementImpl extends ModelElementImpl implements IncludeElement {
-    private String fileName;
+    @NullAllowed private String fileName;
     private OffsetRange referenceSpanRange;
 
     IncludeElementImpl(Scope inScope, IncludeInfo info) {
@@ -53,6 +55,7 @@ class IncludeElementImpl extends ModelElementImpl implements IncludeElement {
         return referenceSpanRange;
     }
 
+    @CheckForNull
     @Override
     public FileObject getFileObject() {
         FileObject fileObject = super.getFileObject();

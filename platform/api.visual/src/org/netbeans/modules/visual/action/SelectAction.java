@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.visual.action;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.widget.Widget;
 import org.netbeans.api.visual.action.WidgetAction;
 import org.netbeans.api.visual.action.SelectProvider;
@@ -32,7 +33,7 @@ import java.awt.*;
 public final class SelectAction extends WidgetAction.LockedAdapter {
 
     private boolean aiming = false;
-    private Widget aimedWidget = null;
+    @NullAllowed private Widget aimedWidget = null;
     private boolean invertSelection;
     private SelectProvider provider;
     private boolean trapRightClick = false ;
@@ -91,7 +92,7 @@ public final class SelectAction extends WidgetAction.LockedAdapter {
         return super.mouseReleased (widget, event);
     }
 
-    private void updateState (Widget widget, Point localLocation) {
+    private void updateState (@NullAllowed Widget widget, Point localLocation) {
         if (widget != null  &&  ! widget.isHitAt (localLocation))
             widget = null;
         if (widget == aimedWidget)

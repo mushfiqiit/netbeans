@@ -18,6 +18,10 @@
  */
 package org.netbeans.modules.css.prep.editor;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  *
  * @author marekfukala
@@ -28,7 +32,7 @@ public enum CPType {
     LESS('@'), 
     SCSS('$');
     
-    private final Character varPrefix;
+    @NullAllowed private final Character varPrefix;
 
     private CPType() {
         varPrefix = null;
@@ -38,6 +42,7 @@ public enum CPType {
         this.varPrefix = varPrefix;
     }
 
+    @CheckForNull
     public Character getVarPrefix() {
         return varPrefix;
     }

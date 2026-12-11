@@ -23,6 +23,7 @@ import java.beans.PropertyChangeListener;
 import java.net.URI;
 import java.util.prefs.PreferenceChangeEvent;
 import java.util.prefs.PreferenceChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.queries.SharabilityQuery;
 import org.netbeans.modules.javascript.bower.file.BowerrcJson;
@@ -36,8 +37,8 @@ public final class SharabilityQueryImpl  implements SharabilityQueryImplementati
 
     final BowerrcJson bowerrcJson;
 
-    private volatile URI bowerComponentsDir = null;
-    private volatile Boolean versioningIgnored;
+    @NullAllowed private volatile URI bowerComponentsDir = null;
+    @NullAllowed private volatile Boolean versioningIgnored;
 
 
     private SharabilityQueryImpl(Project project) {

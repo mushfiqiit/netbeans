@@ -20,6 +20,7 @@ package org.netbeans.modules.jshell.editor;
 
 import java.awt.event.ActionListener;
 import javax.swing.ImageIcon;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.ImageUtilities;
 import org.openide.util.NbBundle;
 
@@ -47,7 +48,7 @@ final class ExecutingGlassPanel extends javax.swing.JPanel {
         "# {0} - label/name for the executed task",
         "MSG_ExecutingWithLabel=Executing {0}, please wait"
     })
-    public void setMessage(String label) {
+    public void setMessage(@NullAllowed String label) {
         msgLabel.setText(label == null ? Bundle.MSG_ExecutingGeneric() : Bundle.MSG_ExecutingWithLabel(label));
     }
 

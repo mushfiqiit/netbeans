@@ -18,7 +18,10 @@
  */
 package org.netbeans.modules.nativeexecution.support;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 public interface Computable<P, R> {
 
+    @CheckForNull
     R compute(P taskArguments) throws InterruptedException;
 }

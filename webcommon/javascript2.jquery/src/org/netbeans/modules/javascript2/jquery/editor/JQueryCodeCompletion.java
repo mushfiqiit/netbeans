@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.javascript2.jquery.editor;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript2.jquery.PropertyNameDataItem;
 import org.netbeans.modules.javascript2.jquery.SelectorItem;
 import java.io.File;
@@ -60,10 +62,10 @@ public class JQueryCodeCompletion implements CompletionProvider {
     private static final Logger LOGGER = Logger.getLogger(JQueryCodeCompletion.class.getName());
 
     public static final String HELP_LOCATION = "docs/jquery-api.xml"; //NOI18N
-    private static File jQueryApiFile;
+    @NullAllowed private static File jQueryApiFile;
     
     private static final String PROPERTY_NAME_FILE_LOCATION = "docs/jquery-propertyNames.xml"; //NOI18N
-    private static File propertyNameFile;
+    @NullAllowed private static File propertyNameFile;
 
     private static Collection<HtmlTagAttribute> allAttributes;
 
@@ -135,6 +137,7 @@ public class JQueryCodeCompletion implements CompletionProvider {
         return -1;
     }
     
+    @CheckForNull
     private String findFunctionName(ParserResult parserResult, int offset) {
         TokenSequence<? extends JsTokenId> ts = LexUtilities.getJsTokenSequence(parserResult.getSnapshot().getTokenHierarchy(), offset);
         if (ts == null) {
@@ -163,6 +166,7 @@ public class JQueryCodeCompletion implements CompletionProvider {
     
     
 
+    @CheckForNull
     @Override
     public String getHelpDocumentation(ParserResult info, ElementHandle element) {
         if (element instanceof DocSimpleElement) {
@@ -318,6 +322,7 @@ public class JQueryCodeCompletion implements CompletionProvider {
         return jQueryApiFile;
     }
   
+    @CheckForNull
     private SelectorContext findSelectorContext(String text) {
         int index = text.length() - 1;
         StringBuilder prefix = new StringBuilder();

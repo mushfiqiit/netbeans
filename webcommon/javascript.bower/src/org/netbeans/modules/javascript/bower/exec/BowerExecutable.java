@@ -101,7 +101,7 @@ public class BowerExecutable {
         return createExecutable(BowerOptions.getInstance().getBower(), project);
     }
 
-    private static BowerExecutable createExecutable(String bower, Project project) {
+    private static BowerExecutable createExecutable(String bower, @NullAllowed Project project) {
         if (Utilities.isMac()) {
             return new MacBowerExecutable(bower, project);
         }
@@ -316,7 +316,7 @@ public class BowerExecutable {
         private static final String BASH_COMMAND = "/bin/bash -lc"; // NOI18N
 
 
-        MacBowerExecutable(String bowerPath, Project project) {
+        MacBowerExecutable(String bowerPath, @NullAllowed Project project) {
             super(bowerPath, project);
         }
 

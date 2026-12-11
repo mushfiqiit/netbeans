@@ -28,6 +28,7 @@ import java.util.logging.Logger;
 import org.eclipse.lsp4j.ApplyWorkspaceEditParams;
 import org.eclipse.lsp4j.ApplyWorkspaceEditResponse;
 import org.eclipse.lsp4j.WorkspaceEditCapabilities;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lsp.ResourceModificationException;
 import org.netbeans.api.lsp.ResourceOperation;
 import org.netbeans.api.lsp.TextDocumentEdit;
@@ -69,7 +70,7 @@ public class AbstractApplyEditsImplementation implements ApplyEditsImplementatio
         final boolean transactionalFailure;
         
         boolean failed;
-        WorkspaceEdit currentEdit;
+        @NullAllowed WorkspaceEdit currentEdit;
         
         public Worker(NbCodeLanguageClient client, List<WorkspaceEdit> edits, boolean doSave) {
             this.client = client;

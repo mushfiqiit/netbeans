@@ -25,6 +25,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.SourceGroup;
 import org.netbeans.modules.ant.freeform.spi.ProjectNature;
@@ -100,7 +102,7 @@ public class JavaProjectNature implements ProjectNature {
         private final String includes;
         private final String excludes;
         /*@GuardedBy("this")*/
-        private PathMatcher matcher;
+        @NullAllowed private PathMatcher matcher;
 
 
         private SourceGroupImpl(
@@ -137,6 +139,7 @@ public class JavaProjectNature implements ProjectNature {
             }
         }
 
+        @CheckForNull
         @Override
         public Icon getIcon(boolean opened) {
             return null;

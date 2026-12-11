@@ -27,6 +27,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 import javax.swing.text.BadLocationException;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.modules.csl.api.Hint;
 import org.netbeans.modules.csl.api.HintFix;
@@ -47,12 +48,12 @@ public class OperatorRule extends EcmaLevelRule {
         visitor.process(context, hints);
     }
 
-    private void addHint(JsHintsProvider.JsRuleContext context, List<Hint> hints, OffsetRange range, JsVersion requiredVersion) {
+    private void addHint(JsHintsProvider.JsRuleContext context, List<Hint> hints, OffsetRange range, @NullAllowed JsVersion requiredVersion) {
         addDocumenHint(context, hints, ModelUtils.documentOffsetRange(context.getJsParserResult(),
                 range.getStart(), range.getEnd()), requiredVersion);
     }
 
-    private void addDocumenHint(JsHintsProvider.JsRuleContext context, List<Hint> hints, OffsetRange range, JsVersion requiredVersion) {
+    private void addDocumenHint(JsHintsProvider.JsRuleContext context, List<Hint> hints, OffsetRange range, @NullAllowed JsVersion requiredVersion) {
         List<HintFix> fixes;
         String description;
         if(requiredVersion != null) {

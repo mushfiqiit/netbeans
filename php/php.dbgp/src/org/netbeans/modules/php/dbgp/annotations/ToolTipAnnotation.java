@@ -28,6 +28,8 @@ import javax.swing.SwingUtilities;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Element;
 import javax.swing.text.StyledDocument;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.modules.php.api.util.StringUtils;
@@ -142,6 +144,7 @@ public class ToolTipAnnotation extends Annotation implements PropertyChangeListe
         //TODO: review, replace the code depending on lexer.model - part I
     }
 
+    @CheckForNull
     private static String getIdentifier(final StyledDocument doc, final JEditorPane ep, final int offset) {
         String t = null;
         if (ep.getCaret() != null) { // #255228
@@ -172,6 +175,7 @@ public class ToolTipAnnotation extends Annotation implements PropertyChangeListe
         }
     }
 
+    @CheckForNull
     static String getExpressionToEvaluate(String text, int col) {
         int identStart = col;
         boolean isInFieldDeclaration = false;
@@ -261,7 +265,8 @@ public class ToolTipAnnotation extends Annotation implements PropertyChangeListe
         session.sendCommandLater(command);
     }
 
-    private String getSelectedText(JEditorPane pane, int offset) {
+    @CheckForNull
+    private String getSelectedText(@NullAllowed JEditorPane pane, int offset) {
         if (pane != null
                 && pane.getCaret() != null
                 && pane.getSelectionStart() <= offset
@@ -271,6 +276,7 @@ public class ToolTipAnnotation extends Annotation implements PropertyChangeListe
         return null;
     }
 
+    @CheckForNull
     private DebugSession getSession() {
         DebuggerEngine currentEngine = DebuggerManager.getDebuggerManager().getCurrentEngine();
         if (currentEngine == null) {
@@ -288,10 +294,10 @@ public class ToolTipAnnotation extends Annotation implements PropertyChangeListe
         protected static final String NEW_LINE = "\n"; // NOI18N
         protected final Property property;
         protected final String type;
-        protected final String result;
+        @NullAllowed protected final String result;
         protected final int spaces;
 
-        protected CommonTooltip(Property property, String type, String result, int spaces) {
+        protected CommonTooltip(Property property, String type, @NullAllowed String result, int spaces) {
             this.property = property;
             this.type = type;
             this.result = result;
@@ -399,7 +405,7 @@ public class ToolTipAnnotation extends Annotation implements PropertyChangeListe
 
     private static final class NullTooltip extends CommonTooltip {
 
-        public NullTooltip(Property property, String type, String result, int spaces) {
+        public NullTooltip(Property property, String type, @NullAllowed String result, int spaces) {
             super(property, type, result, spaces);
         }
 
@@ -411,7 +417,7 @@ public class ToolTipAnnotation extends Annotation implements PropertyChangeListe
     }
 
     private static final class BooleanTooltip extends CommonTooltip {
-        public BooleanTooltip(Property property, String type, String result, int spaces) {
+        public BooleanTooltip(Property property, String type, @NullAllowed String result, int spaces) {
             super(property, type, result, spaces);
         }
 
@@ -429,7 +435,7 @@ public class ToolTipAnnotation extends Annotation implements PropertyChangeListe
 
     private static final class ObjectTooltip extends CommonTooltip {
 
-        public ObjectTooltip(Property property, String type, String result, int spaces) {
+        public ObjectTooltip(Property property, String type, @NullAllowed String result, int spaces) {
             super(property, type, result, spaces);
         }
 
@@ -464,7 +470,7 @@ public class ToolTipAnnotation extends Annotation implements PropertyChangeListe
 
     private static final class ArrayTooltip extends CommonTooltip {
 
-        public ArrayTooltip(Property property, String type, String result, int spaces) {
+        public ArrayTooltip(Property property, String type, @NullAllowed String result, int spaces) {
             super(property, type, result, spaces);
         }
 

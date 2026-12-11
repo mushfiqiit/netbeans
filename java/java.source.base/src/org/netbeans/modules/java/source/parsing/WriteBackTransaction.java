@@ -340,6 +340,7 @@ class WriteBackTransaction extends FileManagerTransaction {
         contentCache.second().clear();
     }
 
+    @CheckForNull
     @Override
     JavaFileObject readFileObject(
         @NonNull final Location location,
@@ -393,7 +394,7 @@ class WriteBackTransaction extends FileManagerTransaction {
 
         private static final byte[] NOTHING = new byte[0];
         
-        private byte[] content = NOTHING;
+        @NullAllowed private byte[] content = NOTHING;
         private WriteBackTransaction   writer;
         private Pair<FileObjects.FileBase,Boolean> delegate;
 
@@ -402,7 +403,7 @@ class WriteBackTransaction extends FileManagerTransaction {
          */
         private File shadowFile;
         
-        public CachedFileObject(WriteBackTransaction wb, File file, String pkgName, String name, JavaFileFilterImplementation filter, Charset encoding) {
+        public CachedFileObject(WriteBackTransaction wb, File file, String pkgName, String name, @NullAllowed JavaFileFilterImplementation filter, @NullAllowed Charset encoding) {
             super(file, pkgName, name, filter, encoding);
             this.writer = wb;
             delegate = Pair.<FileObjects.FileBase,Boolean>of(

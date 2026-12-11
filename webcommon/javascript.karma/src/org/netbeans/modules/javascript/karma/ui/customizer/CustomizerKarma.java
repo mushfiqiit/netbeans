@@ -41,6 +41,8 @@ import javax.swing.LayoutStyle;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.javascript.karma.preferences.KarmaPreferences;
 import org.netbeans.modules.javascript.karma.preferences.KarmaPreferencesValidator;
@@ -63,12 +65,12 @@ public class CustomizerKarma extends JPanel {
     private final BrowserUISupport.BrowserComboBoxModel browserModel;
     private final ChangeSupport changeSupport = new ChangeSupport(this);
 
-    private volatile String karma;
+    @NullAllowed private volatile String karma;
     private volatile String config;
     private volatile boolean autowatch;
     private volatile boolean failOnError;
     private volatile boolean debug;
-    private volatile String selectedBrowserId;
+    @NullAllowed private volatile String selectedBrowserId;
 
     // @GuardedBy("EDT")
     private ValidationResult validationResult;
@@ -94,6 +96,7 @@ public class CustomizerKarma extends JPanel {
         changeSupport.removeChangeListener(listener);
     }
 
+    @CheckForNull
     public String getKarma() {
         return karma;
     }
@@ -114,10 +117,12 @@ public class CustomizerKarma extends JPanel {
         return debug;
     }
 
+    @CheckForNull
     public String getSelectedBrowserId() {
         return selectedBrowserId;
     }
 
+    @CheckForNull
     public String getWarningMessage() {
         assert EventQueue.isDispatchThread();
         for (ValidationResult.Message message : validationResult.getWarnings()) {
@@ -126,6 +131,7 @@ public class CustomizerKarma extends JPanel {
         return null;
     }
 
+    @CheckForNull
     public String getErrorMessage() {
         assert EventQueue.isDispatchThread();
         for (ValidationResult.Message message : validationResult.getErrors()) {

@@ -204,10 +204,12 @@ public final class VariousUtils {
         return result;
     }
 
+    @CheckForNull
     public static String extractTypeFroVariableBase(VariableBase varBase) {
         return extractTypeFroVariableBase(varBase, Collections.<String, AssignmentImpl>emptyMap());
     }
 
+    @CheckForNull
     static String extractTypeFroVariableBase(VariableBase varBase, Map<String, AssignmentImpl> allAssignments) {
         ArrayDeque<VariableBase> stack = new ArrayDeque<>();
         String typeName = null;
@@ -312,7 +314,7 @@ public final class VariousUtils {
     }
 
     @CheckForNull
-    public static String getDeclaredType(Expression declaredType) {
+    public static String getDeclaredType(@NullAllowed Expression declaredType) {
         if (declaredType != null) {
             if (declaredType instanceof UnionType) {
                 return getUnionType((UnionType) declaredType);
@@ -348,14 +350,17 @@ public final class VariousUtils {
         return types;
     }
 
+    @CheckForNull
     public static String getReturnTypeFromPHPDoc(Program root, FunctionDeclaration functionDeclaration) {
         return getTypeFromPHPDoc(root, functionDeclaration, PHPDocTag.Type.RETURN);
     }
 
+    @CheckForNull
     public static String getFieldTypeFromPHPDoc(Program root, SingleFieldDeclaration field) {
         return getTypeFromPHPDoc(root, field, PHPDocTag.Type.VAR);
     }
 
+    @CheckForNull
     public static String getDeprecatedDescriptionFromPHPDoc(Program root, ASTNode node) {
         return getDescriptionFromPHPDoc(root, node, PHPDocTag.Type.DEPRECATED);
     }
@@ -452,6 +457,7 @@ public final class VariousUtils {
         return retval;
     }
 
+    @CheckForNull
     public static String getTypeFromPHPDoc(Program root, ASTNode node, PHPDocTag.Type tagType) {
         Comment comment = Utils.getCommentForNode(root, node);
 
@@ -485,6 +491,7 @@ public final class VariousUtils {
         return null;
     }
 
+    @CheckForNull
     public static String getDescriptionFromPHPDoc(Program root, ASTNode node, PHPDocTag.Type tagType) {
         Comment comment = Utils.getCommentForNode(root, node);
         if (comment instanceof PHPDocBlock) {
@@ -504,6 +511,7 @@ public final class VariousUtils {
         return extractVariableTypeFromExpression(expression, allAssignments);
     }
 
+    @CheckForNull
     static String extractVariableTypeFromExpression(Expression expr, Map<String, AssignmentImpl> allAssignments) {
         Expression expression = expr;
         if (expression instanceof Assignment) {
@@ -557,6 +565,7 @@ public final class VariousUtils {
         return null;
     }
 
+    @CheckForNull
     public static String replaceVarNames(String semiTypeName, Map<String, String> var2Type) {
         StringBuilder retval = new StringBuilder();
         String[] fragments = SEMI_TYPE_NAME_PATTERN.split(semiTypeName);
@@ -622,7 +631,7 @@ public final class VariousUtils {
 
     public static Collection<? extends TypeScope> getType(
             final VariableScope varScope,
-            String semiTypeName,
+            @NullAllowed String semiTypeName,
             int offset,
             boolean justDispatcher) {
         if (varScope instanceof ArrowFunctionScope) {
@@ -633,7 +642,7 @@ public final class VariousUtils {
 
     private static Collection<? extends TypeScope> getArrowFunctionScopeType(
             final ArrowFunctionScope varScope,
-            String semiTypeName,
+            @NullAllowed String semiTypeName,
             int offset,
             boolean justDispatcher) {
         assert varScope instanceof ArrowFunctionScope;
@@ -653,7 +662,7 @@ public final class VariousUtils {
 
     public static Collection<? extends TypeScope> getType(
             final VariableScope varScope,
-            String semiTypeName,
+            @NullAllowed String semiTypeName,
             int offset,
             boolean justDispatcher,
             Collection<? extends TypeScope> callerTypes) {
@@ -1315,6 +1324,7 @@ public final class VariousUtils {
     /**
      * @param sourceFile needs to be data file (not folder)
      */
+    @CheckForNull
     public static FileObject resolveInclude(FileObject sourceFile, Include include) {
         Parameters.notNull("sourceFile", sourceFile); //NOI18N
         if (sourceFile.isFolder()) {
@@ -1323,7 +1333,8 @@ public final class VariousUtils {
         return resolveInclude(sourceFile, resolveFileName(include));
     }
 
-    public static FileObject resolveInclude(FileObject sourceFile, String fileName) {
+    @CheckForNull
+    public static FileObject resolveInclude(FileObject sourceFile, @NullAllowed String fileName) {
         FileObject retval = null;
         if (fileName != null) {
             File absoluteFile = new File(fileName);
@@ -1355,6 +1366,7 @@ public final class VariousUtils {
         STATIC_REFERENCE, FUNCTION, FIELD, VARIABLE, ARRAY_FIELD, ARRAY_VARIABLE, CLASSNAME, STOP, IDX
     };
 
+    @CheckForNull
     @org.netbeans.api.annotations.common.SuppressWarnings({"SF_SWITCH_FALLTHROUGH"})
     public static String getSemiType(TokenSequence<PHPTokenId> tokenSequence, State state, VariableScope varScope, Model model) {
         int commasCount = 0;
@@ -1664,6 +1676,7 @@ public final class VariousUtils {
     }
 
     // XXX
+    @CheckForNull
     public static String getVariableName(String semiType) {
         if (semiType != null) {
             String prefix = PRE_OPERATION_TYPE_DELIMITER + VariousUtils.VAR_TYPE_PREFIX;
@@ -1823,6 +1836,7 @@ public final class VariousUtils {
         return IndexScopeImpl.getTypes(QualifiedName.create(staticTypeName), inScope);
     }
 
+    @CheckForNull
     public static QualifiedName getPreferredName(QualifiedName fullName, NamespaceScope contextNamespace) {
         Collection<QualifiedName> allNames = getAllNames(fullName, contextNamespace);
         int segmentCount = Integer.MAX_VALUE;
@@ -2062,7 +2076,7 @@ public final class VariousUtils {
         return result;
     }
 
-    public static QualifiedName getFullyQualifiedName(QualifiedName qualifiedName, int offset, Scope inScope) {
+    public static QualifiedName getFullyQualifiedName(QualifiedName qualifiedName, int offset, @NullAllowed Scope inScope) {
         return TypeNameResolverImpl.forFullyQualifiedName(inScope, offset).resolve(qualifiedName);
     }
 
@@ -2075,7 +2089,7 @@ public final class VariousUtils {
      * @return Fully qualified type names in the format:
      * string|\Foo\ClassName|null
      */
-    public static String qualifyTypeNames(String typeNames, int offset, Scope inScope) {
+    public static String qualifyTypeNames(@NullAllowed String typeNames, int offset, @NullAllowed Scope inScope) {
         // GH-4725: PHP 8.2 Disjunctive Normal Form Types
         // e.g. (X&Y)|(A&B)|Countable
         StringBuilder sb = new StringBuilder();
@@ -2101,7 +2115,7 @@ public final class VariousUtils {
         return sb.toString();
     }
 
-    private static String qualifyUnionOrIntersectionTypeNames(String typeNames, int offset, Scope inScope) {
+    private static String qualifyUnionOrIntersectionTypeNames(String typeNames, int offset, @NullAllowed Scope inScope) {
         StringBuilder retval = new StringBuilder();
         if (typeNames != null) {
             if (!typeNames.matches(SPACES_AND_TYPE_DELIMITERS)) {
@@ -2157,11 +2171,11 @@ public final class VariousUtils {
      * @param className
      * @return
      */
-    public static boolean isStaticClassName(String className) {
+    public static boolean isStaticClassName(@NullAllowed String className) {
         return className != null && STATIC_CLASS_NAMES.contains(className.toLowerCase());
     }
 
-    public static boolean isSemiType(String typeName) {
+    public static boolean isSemiType(@NullAllowed String typeName) {
         return typeName != null && typeName.contains(PRE_OPERATION_TYPE_DELIMITER);
     }
 
@@ -2183,7 +2197,7 @@ public final class VariousUtils {
     private static class CloneExpressionInfo {
 
         private int endOffset = -1;
-        private State reference = null;
+        @NullAllowed private State reference = null;
 
         public int getEndOffset() {
             return endOffset;
@@ -2193,6 +2207,7 @@ public final class VariousUtils {
             this.endOffset = endOffset;
         }
 
+        @CheckForNull
         public State getReference() {
             return reference;
         }

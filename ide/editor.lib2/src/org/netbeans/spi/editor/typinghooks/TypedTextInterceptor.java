@@ -23,6 +23,8 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.modules.editor.lib2.typinghooks.TypingHooksSpiAccessor;
 
@@ -325,7 +327,7 @@ public interface TypedTextInterceptor {
         // Private implementation
         // -------------------------------------------------------------------
 
-        private String insertionText = null;
+        @NullAllowed private String insertionText = null;
         private String replacedText = null;
         private int caretPosition = -1;
         private boolean formatNewLines = false;
@@ -342,6 +344,7 @@ public interface TypedTextInterceptor {
                 return new MutableContext(c, offset, typedText, replacedText);
             }
 
+            @CheckForNull
             @Override
             public Object[] getTtiContextData(MutableContext context) {
                 return context.insertionText != null ?
@@ -371,6 +374,7 @@ public interface TypedTextInterceptor {
                 return new TypedBreakInterceptor.MutableContext(c, caretOffset, insertBreakOffset);
             }
             
+            @CheckForNull
             @Override
             public Object [] getTbiContextData(TypedBreakInterceptor.MutableContext context) {
                 return context.getData();
@@ -381,6 +385,7 @@ public interface TypedTextInterceptor {
                 context.resetData();
             }
 
+            @CheckForNull
             @Override
             public Object[] getDwiContextData(CamelCaseInterceptor.MutableContext context) {
                 return context.getData();

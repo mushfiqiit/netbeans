@@ -23,6 +23,8 @@ import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import java.awt.Image;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /** Description of the annotation. The annotations is defined by
  * AnnotationType, length, offset and description.
@@ -62,7 +64,7 @@ public abstract class AnnotationDesc extends Object implements Comparable<Annota
      * attached to document, the Mark which is crated (or shared with some
      * other annotation) is stored here. Only for internal purpose of Annoations 
      * class */
-    private Mark mark;
+    @NullAllowed private Mark mark;
 
     /** AnnotationType attached to this annotation. Annotation has a few 
      * pass through methods to AnnotationType for simple access to the 
@@ -133,11 +135,12 @@ public abstract class AnnotationDesc extends Object implements Comparable<Annota
     }
 
     /** Set Mark which represent this annotation in document */
-    void setMark(Mark mark) {
+    void setMark(@NullAllowed Mark mark) {
         this.mark = mark;
     }
 
     /** Get Mark which represent this annotation in document */
+    @CheckForNull
     Mark getMark() {
         return mark;
     }
@@ -180,7 +183,7 @@ public abstract class AnnotationDesc extends Object implements Comparable<Annota
     }
 
     /** Fire property change to registered listeners. */
-    protected final void firePropertyChange(String propertyName, Object oldValue, Object newValue) {
+    protected final void firePropertyChange(String propertyName, @NullAllowed Object oldValue, Object newValue) {
         support.firePropertyChange(propertyName, oldValue, newValue);
     }
 

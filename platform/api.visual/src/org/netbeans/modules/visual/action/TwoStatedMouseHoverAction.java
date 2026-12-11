@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.visual.action;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.widget.Scene;
 import org.netbeans.api.visual.widget.Widget;
 import org.netbeans.api.visual.action.WidgetAction;
@@ -30,7 +31,7 @@ public final class TwoStatedMouseHoverAction extends WidgetAction.Adapter {
 
     private long eventID = Integer.MIN_VALUE;
     private TwoStateHoverProvider provider;
-    private Widget lastWidget;
+    @NullAllowed private Widget lastWidget;
 
     public TwoStatedMouseHoverAction (TwoStateHoverProvider provider) {
         this.provider = provider;
@@ -54,7 +55,7 @@ public final class TwoStatedMouseHoverAction extends WidgetAction.Adapter {
         return State.REJECTED;
     }
 
-    public void widgetHovered (Widget widget) {
+    public void widgetHovered (@NullAllowed Widget widget) {
         if (widget instanceof Scene)
             widget = null;
 

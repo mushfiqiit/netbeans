@@ -40,7 +40,9 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.source.ClasspathInfo;
 import org.netbeans.api.java.source.CompilationController;
@@ -74,7 +76,7 @@ public class JFXApplicationClassChooser extends javax.swing.JPanel {
 
     private final PropertyEvaluator evaluator;
     private final Project project;
-    private ChangeListener changeListener;
+    @NullAllowed private ChangeListener changeListener;
     private final boolean isFXinSwing;
 
     /** Creates new form JFXApplicationClassChooser */
@@ -261,6 +263,7 @@ public class JFXApplicationClassChooser extends javax.swing.JPanel {
      *
      * @return name of class or null if no class is selected
      */    
+    @CheckForNull
     public String getSelectedClass () {
         Object sel = listAppClasses.getSelectedValue();
         if(sel == null) {

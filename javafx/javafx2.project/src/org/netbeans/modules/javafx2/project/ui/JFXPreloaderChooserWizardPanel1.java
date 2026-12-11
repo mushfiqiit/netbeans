@@ -21,6 +21,7 @@ package org.netbeans.modules.javafx2.project.ui;
 import java.awt.Component;
 import java.awt.Dimension;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.WizardDescriptor;
 import org.openide.util.HelpCtx;
 
@@ -30,7 +31,7 @@ public class JFXPreloaderChooserWizardPanel1 implements WizardDescriptor.Panel<J
      * The visual component that displays this panel. If you need to access the
      * component from this class, just use getComponent().
      */
-    private Component component;
+    @NullAllowed private Component component;
 
     // Get the visual component for the panel. In this template, the component
     // is kept separate. This can be more efficient: if the wizard is created

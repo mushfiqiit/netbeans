@@ -24,6 +24,7 @@ import javax.swing.Action;
 import javax.swing.JMenuItem;
 import javax.swing.JRadioButtonMenuItem;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.modules.java.navigation.base.Filters;
 import org.openide.util.ImageUtilities;
@@ -59,7 +60,7 @@ public class SortActions {
         public static final String SELECTED = "selected";
 
         protected final Filters<?> filters;
-        private JRadioButtonMenuItem menuItem;
+        @NullAllowed private JRadioButtonMenuItem menuItem;
 
         /** Creates a new instance of SortByNameAction */
         public BaseSortAction (@NonNull final Filters<?> filters) {

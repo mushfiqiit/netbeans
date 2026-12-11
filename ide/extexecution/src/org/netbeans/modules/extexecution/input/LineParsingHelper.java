@@ -22,6 +22,8 @@ package org.netbeans.modules.extexecution.input;
 import java.nio.CharBuffer;
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -30,7 +32,7 @@ import java.util.List;
  */
 public final class LineParsingHelper {
 
-    private String trailingLine;
+    @NullAllowed private String trailingLine;
 
     public LineParsingHelper() {
         super();
@@ -84,6 +86,7 @@ public final class LineParsingHelper {
         return ret.toArray(new String[0]);
     }
 
+    @CheckForNull
     public String getTrailingLine(boolean flush) {
         String line = trailingLine;
         if (flush) {

@@ -33,7 +33,9 @@ import java.util.Set;
 import java.util.TreeSet;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.apisupport.project.ui.wizard.common.CreatedModifiedFiles;
 import org.netbeans.modules.apisupport.project.ui.wizard.common.BasicWizardIterator;
@@ -121,10 +123,10 @@ final class DataModel extends BasicWizardIterator.BasicDataModel {
     private boolean edContextSeparatorBefore;
     
     // third panel data (Name, Icon, and Location)
-    private String className;
-    private String displayName;
-    private File origIconPath;
-    private File largeIconPath;
+    @NullAllowed private String className;
+    @NullAllowed private String displayName;
+    @NullAllowed private File origIconPath;
+    @NullAllowed private File largeIconPath;
 
     private FileSystem sfs;
     
@@ -454,7 +456,7 @@ final class DataModel extends BasicWizardIterator.BasicDataModel {
     /**
      * Just a helper convenient method for cleaner code.
      */
-    private void generateOrder(String layerPath, String before, String nue, String after) {
+    private void generateOrder(String layerPath, @NullAllowed String before, String nue, @NullAllowed String after) {
         cmf.add(cmf.orderLayerEntry(layerPath, before, nue, after));
     }
     
@@ -510,6 +512,7 @@ final class DataModel extends BasicWizardIterator.BasicDataModel {
         this.className = className;
     }
     
+    @CheckForNull
     public String getClassName() {
         return className;
     }
@@ -518,15 +521,17 @@ final class DataModel extends BasicWizardIterator.BasicDataModel {
         this.displayName = display;
     }
     
+    @CheckForNull
     public String getDisplayName() {
         return displayName;
     }
     
-    void setIconPath(File origIconPath) {
+    void setIconPath(@NullAllowed File origIconPath) {
         reset();
         this.origIconPath = origIconPath;
     }
     
+    @CheckForNull
     public File getIconPath() {
         return origIconPath;
     }
@@ -622,13 +627,13 @@ final class DataModel extends BasicWizardIterator.BasicDataModel {
     }
 
     public static class ActionReferenceModel implements Serializable {
-        String parentPath;
+        @NullAllowed String parentPath;
         String name;
         int beforeSep;
         int afterSep;
         int position;
 
-        public ActionReferenceModel(String parentPath, String name, int beforeSep, int afterSep, int position) {
+        public ActionReferenceModel(String parentPath, @NullAllowed String name, int beforeSep, int afterSep, int position) {
             this.parentPath = parentPath;
             this.name = name != null ? name : "";
             this.beforeSep = beforeSep;
@@ -636,6 +641,7 @@ final class DataModel extends BasicWizardIterator.BasicDataModel {
             this.position = position;
         }
 
+        @CheckForNull
         public String path() {
             return parentPath;
         }
@@ -669,7 +675,7 @@ final class DataModel extends BasicWizardIterator.BasicDataModel {
         final int beforeSep, 
         final int afterSep, 
         final int position, 
-        final String name
+        @NullAllowed final String name
     ) {
 
         return new ActionReferenceModel(parentPath, name, beforeSep, afterSep, position);
@@ -683,34 +689,38 @@ final class DataModel extends BasicWizardIterator.BasicDataModel {
 
         public static final Position PROTOTYPE = new Position(null, null, "One Thing", "Another Thing"); // NOI18N
 
-        private String before;
-        private String after;
-        private String beforeName;
-        private String afterName;
+        @NullAllowed private String before;
+        @NullAllowed private String after;
+        @NullAllowed private String beforeName;
+        @NullAllowed private String afterName;
         
         Position(String before, String after) {
             this(before, after, null, null);
         }
         
-        Position(String before, String after, String beforeName, String afterName) {
+        Position(@NullAllowed String before, @NullAllowed String after, @NullAllowed String beforeName, @NullAllowed String afterName) {
             this.before = before;
             this.after = after;
             this.beforeName = beforeName;
             this.afterName = afterName;
         }
         
+        @CheckForNull
         String getBefore() {
             return before;
         }
         
+        @CheckForNull
         String getAfter() {
             return after;
         }
         
+        @CheckForNull
         String getBeforeName() {
             return beforeName;
         }
         
+        @CheckForNull
         String getAfterName() {
             return afterName;
         }
@@ -723,7 +733,7 @@ final class DataModel extends BasicWizardIterator.BasicDataModel {
             return beforeText + POSITION_HERE + afterText;
         }
 
-        static int toInteger(Position p, Project project, @NonNull String layerPath, Boolean middleBelowAbove, FileSystem sfs) {
+        static int toInteger(Position p, Project project, @NonNull String layerPath, @NullAllowed Boolean middleBelowAbove, FileSystem sfs) {
             if (p == null) {
                 return -1;
             }
@@ -735,7 +745,8 @@ final class DataModel extends BasicWizardIterator.BasicDataModel {
                 Integer afterPos = getPosition(merged, p.getAfter());
                 return toIntFromBounds(beforePos, afterPos, middleBelowAbove);
         }
-        private static Integer getPosition(FileObject folder, String name) {
+        @CheckForNull
+        private static Integer getPosition(FileObject folder, @NullAllowed String name) {
             if (name == null) {
                 return null;
             }
@@ -747,7 +758,7 @@ final class DataModel extends BasicWizardIterator.BasicDataModel {
             // ignore floats for now...
             return pos instanceof Integer ? (Integer) pos : null;
         }
-        private static int toIntFromBounds(Integer beforePos, Integer afterPos, Boolean middleBelowAbove) {
+        private static int toIntFromBounds(@NullAllowed Integer beforePos, @NullAllowed Integer afterPos, @NullAllowed Boolean middleBelowAbove) {
             int middle = 0;
             if (beforePos != null && afterPos != null) {
                 // won't work well if afterPos == beforePos + 1, but oh well
@@ -823,7 +834,7 @@ final class DataModel extends BasicWizardIterator.BasicDataModel {
                 INDENT + "}" + NEW_LINE; // NOI18N
     }
 
-    public void setLargeIconPath(File largeIconPath) {
+    public void setLargeIconPath(@NullAllowed File largeIconPath) {
         this.largeIconPath = largeIconPath;
     }
     

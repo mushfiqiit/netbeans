@@ -39,6 +39,7 @@ import javax.swing.event.PopupMenuEvent;
 import javax.swing.event.PopupMenuListener;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.TextAction;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.jshell.support.PersistentSnippets;
 import org.netbeans.modules.jshell.support.PersistentSnippetsSupport;
 import org.netbeans.modules.jshell.support.ShellSession;
@@ -83,9 +84,9 @@ public class RunScriptAction extends TextAction
     /**
      * The file which contains snippet source(s).
      */
-    private FileObject          scriptFile;
+    @NullAllowed private FileObject          scriptFile;
     private Lookup              context;
-    private JTextComponent      editor;
+    @NullAllowed private JTextComponent      editor;
     private PersistentSnippets  storage;
     
     private JPopupMenu      popup;
@@ -98,8 +99,8 @@ public class RunScriptAction extends TextAction
         super(ID);
     }
     
-    private RunScriptAction(Lookup context, JTextComponent editor, FileObject scriptOrFolder, 
-            String name, String description) {
+    private RunScriptAction(Lookup context, @NullAllowed JTextComponent editor, @NullAllowed FileObject scriptOrFolder, 
+            String name, @NullAllowed String description) {
         this();
         this.context = context;
         this.editor = editor;

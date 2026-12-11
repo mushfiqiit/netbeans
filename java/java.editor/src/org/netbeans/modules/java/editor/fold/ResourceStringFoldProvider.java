@@ -28,6 +28,8 @@ import com.sun.source.tree.Tree;
 import com.sun.source.tree.VariableTree;
 import com.sun.source.util.SourcePositions;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -164,6 +166,7 @@ public class ResourceStringFoldProvider extends ParsingFoldSupport{
                 return wrapped.getPriority();
             }
             
+            @CheckForNull
             @Override
             public Class<? extends Scheduler> getSchedulerClass() {
                 return wrapped.getSchedulerClass();
@@ -181,12 +184,12 @@ public class ResourceStringFoldProvider extends ParsingFoldSupport{
         private final FileObject                  anchor;
         private final Proc                         proc;
         private final CompilationInfo info;
-        private MessagePattern                  messageMethod;
+        @NullAllowed private MessagePattern                  messageMethod;
         private Map<Element, String>            variableBundles = new HashMap<>();
-        private TypeMirror          resourceBundleType;
-        private String              exprBundleName;
-        private TreePath            methodOwnerPath;
-        private String              methodName;
+        @NullAllowed private TypeMirror          resourceBundleType;
+        @NullAllowed private String              exprBundleName;
+        @NullAllowed private TreePath            methodOwnerPath;
+        @NullAllowed private String              methodName;
         
         /**
          * Recognized method calls will be inspected for possible resource bundle folding
@@ -212,7 +215,7 @@ public class ResourceStringFoldProvider extends ParsingFoldSupport{
             return proc.isCancelled();
         }
         
-        private void defineFold(String bundle, String key, Tree expr) {
+        private void defineFold(String bundle, @NullAllowed String key, Tree expr) {
             final ClassPath cp = ClassPath.getClassPath(anchor, ClassPath.SOURCE);
             FileObject bundleFile = cp != null ? cp.findResource(bundle + ".properties") : null;
             SourcePositions spos = info.getTrees().getSourcePositions();
@@ -332,6 +335,7 @@ public class ResourceStringFoldProvider extends ParsingFoldSupport{
             exprBundleName = getBundleName(node, messageMethod.getBundleParam(), messageMethod.getBundleFile());
         }
         
+        @CheckForNull
         private String getBundleName(MethodInvocationTree n, int index, String bfn) {
             if (n.getArguments().size() <= index) {
                 return null;
@@ -351,7 +355,8 @@ public class ResourceStringFoldProvider extends ParsingFoldSupport{
             return null;
         }
         
-        private String bundleFileFromClass(TreePath classTreePath, String bfn) {
+        @CheckForNull
+        private String bundleFileFromClass(@NullAllowed TreePath classTreePath, String bfn) {
             TypeMirror tm = info.getTrees().getTypeMirror(classTreePath);
             if (tm.getKind() != TypeKind.DECLARED) {
                 return null;

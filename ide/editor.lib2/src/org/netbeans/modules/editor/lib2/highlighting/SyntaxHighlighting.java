@@ -30,6 +30,8 @@ import javax.swing.event.ChangeListener;
 import javax.swing.text.AbstractDocument;
 import javax.swing.text.AttributeSet;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.api.editor.settings.AttributesUtilities;
@@ -336,7 +338,7 @@ implements TokenHierarchyListener, ChangeListener {
         // Last found highlight's startOffset, endOffset and attributes
         private int hiStartOffset;
         private int hiEndOffset;
-        private AttributeSet hiAttrs;
+        @NullAllowed private AttributeSet hiAttrs;
         
         private List<TSInfo<?>> sequences;
         private int state = S_INIT;
@@ -430,6 +432,7 @@ implements TokenHierarchyListener, ChangeListener {
             return hiEndOffset;
         }
 
+        @CheckForNull
         public @Override AttributeSet getAttributes() {
             return hiAttrs;
         }
@@ -538,7 +541,7 @@ implements TokenHierarchyListener, ChangeListener {
          * @return true if highlight was assigned successfully or false if it could not be assigned
          *  due to token consisting of all newlines.
          */
-        private boolean assignHighlightOrPart(int tokenEndOffset, AttributeSet attrs, boolean noBlock) {
+        private boolean assignHighlightOrPart(int tokenEndOffset, @NullAllowed AttributeSet attrs, boolean noBlock) {
             if (noBlock) {
                 while (hiEndOffset == newlineOffset) { // Newline at highlight start
                     hiEndOffset++; // Skip newline
@@ -620,11 +623,11 @@ implements TokenHierarchyListener, ChangeListener {
     }
 
     //for tests:
-    static AttributeSet TEST_FALLBACK_COLORING;
+    @NullAllowed static AttributeSet TEST_FALLBACK_COLORING;
 
     private static final class FCSInfo<T extends TokenId> implements LookupListener {
         
-        private volatile ChangeEvent changeEvent;
+        @NullAllowed private volatile ChangeEvent changeEvent;
         
         private final Language<T> innerLanguage;
         
@@ -661,6 +664,7 @@ implements TokenHierarchyListener, ChangeListener {
          * @param tokenId non-null token id.
          * @return attributes for tokenId or null if none found.
          */
+        @CheckForNull
         synchronized AttributeSet findAttrs(T tokenId) {
             AttributeSet attrs = tokenId2attrs[tokenId.ordinal()];
             if (attrs == null && fcs != null) {
@@ -747,7 +751,7 @@ implements TokenHierarchyListener, ChangeListener {
         
         int tokenEndOffset;
         
-        AttributeSet tokenAttrs;
+        @NullAllowed AttributeSet tokenAttrs;
         
         /**
          * @param ts

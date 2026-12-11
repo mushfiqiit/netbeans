@@ -25,6 +25,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -36,7 +37,7 @@ public final class ProcessInputStream extends FilterInputStream {
 
     private final Process process;
 
-    private byte[] buffer;
+    @NullAllowed private byte[] buffer;
 
     private int position;
 

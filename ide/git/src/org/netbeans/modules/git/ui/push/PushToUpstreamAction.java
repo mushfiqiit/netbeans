@@ -26,6 +26,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.git.GitBranch;
 import org.netbeans.libs.git.GitException;
 import org.netbeans.libs.git.GitRemoteConfig;
@@ -156,6 +158,7 @@ public class PushToUpstreamAction extends MultipleRepositoryAction {
         return t[0];
     }
         
+    @CheckForNull
     private static String parseRemote (String branchName) {
         int pos = branchName.indexOf('/');
         String remoteName = null;
@@ -165,6 +168,7 @@ public class PushToUpstreamAction extends MultipleRepositoryAction {
         return remoteName;
     }
 
+    @CheckForNull
     protected GitBranch getTrackedBranch (GitBranch activeBranch, PushMode pushMode, String errorLabel) {
         GitBranch trackedBranch = activeBranch.getTrackedBranch();
         if (trackedBranch != null && !trackedBranch.isRemote()) {
@@ -178,12 +182,13 @@ public class PushToUpstreamAction extends MultipleRepositoryAction {
         return trackedBranch;
     }
 
+    @CheckForNull
     @Messages({"# {0} - branch name", "MSG_Err.noRemoteBranch=No remote found for branch {0}",
         "MSG_Err.noRemote=No remote defined in repository configuration",
         "# {0} - remote count", "MSG_Err.moreRemotes=Cannot choose from {0} remotes",
         "# {0} - branch name", "MSG_Err.noUri=No URI specified for remote {0}",
         "# {0} - branch name", "MSG_Err.noSpecs=No fetch ref specs specified for remote {0}"})
-    protected static GitRemoteConfig getRemoteConfigForActiveBranch (GitBranch trackedBranch, RepositoryInfo info, String errorLabel) {
+    protected static GitRemoteConfig getRemoteConfigForActiveBranch (@NullAllowed GitBranch trackedBranch, RepositoryInfo info, String errorLabel) {
         Map<String, GitRemoteConfig> remotes = info.getRemotes();
         GitRemoteConfig cfg;
         if (trackedBranch == null) {
@@ -215,6 +220,7 @@ public class PushToUpstreamAction extends MultipleRepositoryAction {
         return cfg;
     }
 
+    @CheckForNull
     public static String guessRemoteBranchName (List<String> fetchSpecs, String branchName, String remoteName) {
         String remoteBranchName = null;
         String branchShortName = branchName.startsWith(remoteName) 

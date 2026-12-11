@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.gsf.testrunner.ui;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gsf.testrunner.ui.api.TestsuiteNode;
 import org.netbeans.modules.gsf.testrunner.ui.api.TestMethodNode;
 import org.netbeans.modules.gsf.testrunner.ui.api.CallstackFrameNode;
@@ -65,9 +67,9 @@ final class ResultPanelTree extends JPanel implements ExplorerManager.Provider, 
     /** should the results be filtered (only failures and errors displayed)? */
     private int filterMask = 0;
     /** */
-    private ChangeListener changeListener;
+    @NullAllowed private ChangeListener changeListener;
     /** */
-    private ChangeEvent changeEvent;
+    @NullAllowed private ChangeEvent changeEvent;
     /** */
     private final ResultDisplayHandler displayHandler;
 
@@ -133,7 +135,7 @@ final class ResultPanelTree extends JPanel implements ExplorerManager.Provider, 
 
     /**
      */
-    void displayMsgSessionFinished(String msg) {
+    void displayMsgSessionFinished(@NullAllowed String msg) {
         assert EventQueue.isDispatchThread();
 
         /* Called from the EventDispatch thread */
@@ -159,7 +161,7 @@ final class ResultPanelTree extends JPanel implements ExplorerManager.Provider, 
      *                    or {@code ANONYMOUS_SUITE} for anonymous suites
      * @see  ResultDisplayHandler#ANONYMOUS_SUITE
      */
-    void displaySuiteRunning(final String suiteName) {
+    void displaySuiteRunning(@NullAllowed final String suiteName) {
         assert EventQueue.isDispatchThread();
 
         /* Called from the EventDispatch thread */
@@ -357,6 +359,7 @@ final class ResultPanelTree extends JPanel implements ExplorerManager.Provider, 
         return result;
     }
 
+    @CheckForNull
     private TestMethodNode getFirstFailedTestMethodNode() {
         List<TestMethodNode> failed = getFailedTestMethodNodes();
         return failed.isEmpty() ? null : failed.get(0);
@@ -494,6 +497,7 @@ final class ResultPanelTree extends JPanel implements ExplorerManager.Provider, 
        return false;
     }
 
+    @CheckForNull
     private TestsuiteNode getSelectedSuite(Node selected) {
         if (selected instanceof TestMethodNode) {
             return (TestsuiteNode) selected.getParentNode();
@@ -506,6 +510,7 @@ final class ResultPanelTree extends JPanel implements ExplorerManager.Provider, 
     }
 
 
+    @CheckForNull
     private TestsuiteNode getFirstFailedSuite() {
         List<TestsuiteNode> suites = getFailedSuiteNodes(null);
         return suites.isEmpty() ? null : suites.get(0);

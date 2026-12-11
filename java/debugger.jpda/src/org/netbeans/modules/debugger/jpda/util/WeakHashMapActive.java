@@ -24,6 +24,8 @@ import java.util.AbstractMap;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.BaseUtilities;
 
 /**
@@ -51,6 +53,7 @@ public final class WeakHashMapActive<K,V> extends AbstractMap<K,V> {
         }
     }
 
+    @CheckForNull
     @Override
     public V get(Object key) {
         KeyReference<Object> rk = new KeyReference<>(key, null);
@@ -59,6 +62,7 @@ public final class WeakHashMapActive<K,V> extends AbstractMap<K,V> {
         }
     }
 
+    @CheckForNull
     @Override
     public V remove(Object key) {
         KeyReference<Object> rk = new KeyReference<>(key, null);
@@ -90,7 +94,7 @@ public final class WeakHashMapActive<K,V> extends AbstractMap<K,V> {
         
         private final int hash;
         
-        KeyReference(K r, ReferenceQueue<? super K> queue) {
+        KeyReference(K r, @NullAllowed ReferenceQueue<? super K> queue) {
             super(r, queue);
             hash = r.hashCode();
         }

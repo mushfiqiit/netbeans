@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.autoupdate.updateprovider;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.autoupdate.services.*;
 import java.util.Set;
 import org.netbeans.spi.autoupdate.CustomInstaller;
@@ -36,7 +38,7 @@ public class NativeComponentItem extends UpdateItemImpl {
     private Set<String> dependencies;
     private String displayName;
     private String description;
-    private String downloadSize;
+    @NullAllowed private String downloadSize;
 
     private UpdateItemDeploymentImpl deployImpl;
     private UpdateLicenseImpl licenseImpl;
@@ -45,7 +47,7 @@ public class NativeComponentItem extends UpdateItemImpl {
             boolean isInstalled,
             String codeName,
             String specificationVersion,
-            String downloadSize,
+            @NullAllowed String downloadSize,
             Set<String> dependencies,
             String displayName,
             String description,
@@ -99,6 +101,7 @@ public class NativeComponentItem extends UpdateItemImpl {
         return this.licenseImpl;
     }
     
+    @CheckForNull
     public String getAgreement () {
         return null;
         //return licenseImpl.getAgreement ();

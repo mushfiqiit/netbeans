@@ -24,6 +24,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.refactoring.api.Context;
 import org.netbeans.modules.refactoring.spi.SimpleRefactoringElementImplementation;
 import org.openide.ErrorManager;
@@ -43,10 +45,10 @@ public class CopyFile extends SimpleRefactoringElementImplementation {
     private FileObject fo;
     private DataObject newOne;
     private final URL target;
-    private final String newName;
+    @NullAllowed private final String newName;
     private final Context context;
 
-    public CopyFile(FileObject fo, URL target, String newName, Context context) {
+    public CopyFile(FileObject fo, URL target, @NullAllowed String newName, Context context) {
         this.fo = fo;
         this.target = target;
         this.newName = newName;
@@ -120,6 +122,7 @@ public class CopyFile extends SimpleRefactoringElementImplementation {
         return fo;
     }
 
+    @CheckForNull
     @Override
     public PositionBounds getPosition() {
         return null;

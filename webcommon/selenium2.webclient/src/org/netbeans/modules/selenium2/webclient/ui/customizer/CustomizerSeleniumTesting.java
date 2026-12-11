@@ -28,6 +28,7 @@ import java.util.Objects;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.selenium2.webclient.api.SeleniumTestingProvider;
 import org.netbeans.modules.selenium2.webclient.api.SeleniumTestingProviders;
@@ -42,15 +43,15 @@ public class CustomizerSeleniumTesting extends javax.swing.JPanel implements Cha
 
     private final ProjectCustomizer.Category category;
     private final Project project;
-    private final SeleniumTestingProvider originalProvider;
+    @NullAllowed private final SeleniumTestingProvider originalProvider;
     // @GuardedBy("EDT")
     private final Map<SeleniumTestingProvider, CustomizerPanelImplementation> providerPanels;
 //    private final UsageLogger usageLogger = new UsageLogger.Builder(WebCommonUtils.USAGE_LOGGER_NAME)
 //            .message(UsageLogger.class, "USG_TEST_CONFIG_JS") // NOI18N
 //            .create();
 
-    volatile SeleniumTestingProvider selectedProvider;
-    volatile CustomizerPanelImplementation selectedPanel;
+    @NullAllowed volatile SeleniumTestingProvider selectedProvider;
+    @NullAllowed volatile CustomizerPanelImplementation selectedPanel;
 
     /**
      * Creates new form Selenium2CustomizerPanel

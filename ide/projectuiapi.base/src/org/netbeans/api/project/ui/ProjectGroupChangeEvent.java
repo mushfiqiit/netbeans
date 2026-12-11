@@ -29,8 +29,8 @@ import org.netbeans.api.annotations.common.NullAllowed;
  * @since 1.61
  */
 public final class ProjectGroupChangeEvent extends EventObject {
-    private final ProjectGroup newGroup;
-    private final ProjectGroup oldGroup;
+    @NullAllowed private final ProjectGroup newGroup;
+    @NullAllowed private final ProjectGroup oldGroup;
     
     public ProjectGroupChangeEvent(@NullAllowed ProjectGroup o, @NullAllowed ProjectGroup n) {
         super(OpenProjects.getDefault());

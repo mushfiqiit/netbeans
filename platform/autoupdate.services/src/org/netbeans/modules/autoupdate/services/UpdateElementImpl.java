@@ -21,6 +21,8 @@ package org.netbeans.modules.autoupdate.services;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.UpdateElement;
 import org.netbeans.api.autoupdate.UpdateManager;
 import org.netbeans.api.autoupdate.UpdateUnit;
@@ -40,7 +42,7 @@ public abstract class UpdateElementImpl extends Object {
     private List<MessageDigestValue> messageDigests = new ArrayList<>();
     private boolean catalogTrusted = false;
 
-    public UpdateElementImpl (UpdateItemImpl item, String providerName) {
+    public UpdateElementImpl (UpdateItemImpl item, @NullAllowed String providerName) {
         if(item.getMessageDigests() != null) {
             messageDigests.addAll(item.getMessageDigests());
         }
@@ -73,23 +75,29 @@ public abstract class UpdateElementImpl extends Object {
     
     public abstract String getDescription ();
     
+    @CheckForNull
     public abstract String getNotification();
     
+    @CheckForNull
     public abstract String getAuthor ();
     
+    @CheckForNull
     public abstract String getHomepage ();
     
     public abstract int getDownloadSize ();
     
     public abstract String getSource ();
     
+    @CheckForNull
     public abstract String getDate ();
     
     public abstract String getCategory ();
     
     public abstract boolean isEnabled ();
 
+    @CheckForNull
     public abstract String getLicence ();
+    @CheckForNull
     public abstract String getLicenseId();
     
     public abstract UpdateManager.TYPE getType ();

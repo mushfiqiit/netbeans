@@ -201,6 +201,7 @@ public class WhiteListIndexerPlugin implements JavaIndexerPlugin {
 
     @MimeRegistration(mimeType="text/x-java",service=JavaIndexerPlugin.Factory.class)
     public static class Factory implements JavaIndexerPlugin.Factory {
+        @CheckForNull
         @Override
         public JavaIndexerPlugin create(final URL root, final FileObject cacheFolder) {
             try {

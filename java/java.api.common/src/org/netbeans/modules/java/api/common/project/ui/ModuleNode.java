@@ -31,6 +31,7 @@ import java.util.stream.Collectors;
 import javax.swing.Action;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
@@ -81,6 +82,7 @@ final class ModuleNode extends AbstractNode implements ChangeListener {
         setIconBaseWithExtension(MODULE_ICON);
     }
 
+    @CheckForNull
     @Override
     public String getShortDescription() {
         String res = descCache.get();
@@ -165,8 +167,8 @@ final class ModuleNode extends AbstractNode implements ChangeListener {
     }
 
     private static final class Remove implements RemoveClassPathRootAction.Removable {
-        private final Consumer<Pair<String,String>> preRemoveAction;
-        private final Consumer<Pair<String,String>> postRemoveAction;
+        @NullAllowed private final Consumer<Pair<String,String>> preRemoveAction;
+        @NullAllowed private final Consumer<Pair<String,String>> postRemoveAction;
 
         Remove(
                 @NullAllowed final Consumer<Pair<String,String>> preRemoveAction,
@@ -180,6 +182,7 @@ final class ModuleNode extends AbstractNode implements ChangeListener {
             return preRemoveAction != null || postRemoveAction != null;
         }
 
+        @CheckForNull
         @Override
         public Project remove() {
             return null;

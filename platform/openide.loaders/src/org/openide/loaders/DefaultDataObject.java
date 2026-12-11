@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.logging.Level;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.DialogDisplayer;
 import org.openide.NotifyDescriptor;
 import org.openide.cookies.CloseCookie;
@@ -44,7 +45,7 @@ import org.openide.util.Lookup;
 final class DefaultDataObject extends MultiDataObject implements OpenCookie {
     static final long serialVersionUID =-4936309935667095746L;
     /** editor for default editor support */
-    private DefaultES support;
+    @NullAllowed private DefaultES support;
     private boolean cookieSetFixed = false;
     
     /** generated Serialized Version UID */

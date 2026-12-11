@@ -22,6 +22,8 @@ import java.awt.Point;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import java.util.Objects;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Watch;
 import org.netbeans.modules.debugger.ui.WatchesReader;
 import org.openide.filesystems.FileObject;
@@ -53,10 +55,11 @@ public final class EditorPin implements Watch.Pin {
     private volatile int line;
     private volatile Point location;
     private volatile String comment;
-    private String vpId;
+    @NullAllowed private String vpId;
     
     static {
         WatchesReader.PIN_READER_ACCESS = new WatchesReader.PinReaderAccess() {
+            @CheckForNull
             @Override public String getVpId(EditorPin pin) {
                 return pin.getVpId();
             }
@@ -145,6 +148,7 @@ public final class EditorPin implements Watch.Pin {
         pchs.firePropertyChange("valueProviderId", null, vpId);
     }
 
+    @CheckForNull
     String getVpId() {
         return vpId;
     }

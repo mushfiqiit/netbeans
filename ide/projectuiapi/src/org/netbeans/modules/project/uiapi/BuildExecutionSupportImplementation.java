@@ -21,6 +21,8 @@ package org.netbeans.modules.project.uiapi;
 
 import java.util.List;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.project.ui.support.BuildExecutionSupport;
 
 /**
@@ -29,14 +31,15 @@ import org.netbeans.spi.project.ui.support.BuildExecutionSupport;
  */
 public interface BuildExecutionSupportImplementation {
 
-    void registerFinishedItem(BuildExecutionSupport.Item item);
+    void registerFinishedItem(@NullAllowed BuildExecutionSupport.Item item);
 
-    void registerRunningItem(BuildExecutionSupport.Item item);
+    void registerRunningItem(@NullAllowed BuildExecutionSupport.Item item);
 
     void addChangeListener(ChangeListener listener);
 
     void removeChangeListener(ChangeListener listener);
 
+    @CheckForNull
     BuildExecutionSupport.Item getLastItem();
 
     List<BuildExecutionSupport.Item> getRunningItems();

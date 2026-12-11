@@ -25,6 +25,7 @@ import java.util.WeakHashMap;
 import java.util.prefs.PreferenceChangeListener;
 import java.util.prefs.Preferences;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.spi.project.support.ant.PropertyUtils;
@@ -59,7 +60,7 @@ public final class JsTestDriverPreferences {
         return resolvePath(project, getPreferences(project).get(CONFIG, null));
     }
 
-    public static void setConfig(Project project, String config) {
+    public static void setConfig(Project project, @NullAllowed String config) {
         getPreferences(project).put(CONFIG, relativizePath(project, config));
     }
 
@@ -71,7 +72,7 @@ public final class JsTestDriverPreferences {
         getPreferences(project).removePreferenceChangeListener(listener);
     }
 
-    private static String relativizePath(Project project, String filePath) {
+    private static String relativizePath(Project project, @NullAllowed String filePath) {
         if (filePath == null
                 || filePath.trim().isEmpty()) {
             return ""; // NOI18N
@@ -86,6 +87,7 @@ public final class JsTestDriverPreferences {
         return path;
     }
 
+    @CheckForNull
     private static String resolvePath(Project project, String filePath) {
         if (filePath == null
                 || filePath.trim().isEmpty()) {

@@ -18,6 +18,10 @@
  */
 package org.netbeans.modules.php.analysis.results;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * Analysis result.
  */
@@ -27,7 +31,7 @@ public final class Result {
     private volatile int line = -1;
     private volatile int column = -1;
     private volatile String category;
-    private volatile String description;
+    @NullAllowed private volatile String description;
 
 
     public Result(String filepath) {
@@ -66,6 +70,7 @@ public final class Result {
         this.category = category;
     }
 
+    @CheckForNull
     public String getDescription() {
         return description;
     }

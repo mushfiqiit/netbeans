@@ -20,6 +20,7 @@
 package org.netbeans.modules.html.editor.lib.api.validation;
 
 import java.util.Collection;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.html.editor.lib.api.HtmlVersion;
 import org.openide.util.Lookup;
 
@@ -29,6 +30,7 @@ import org.openide.util.Lookup;
  */
 public class ValidatorService {
 
+    @CheckForNull
     public static Validator getValidator(HtmlVersion version) {
         Collection<? extends Validator> validators = Lookup.getDefault().lookupAll(Validator.class);
         for(Validator v : validators) {

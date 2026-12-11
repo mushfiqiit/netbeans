@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.gradle.java.queries;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.gradle.api.GradleProjects;
 import java.io.File;
 import java.net.URISyntaxException;
@@ -52,6 +53,7 @@ public class GradleSourceForRepository implements SourceForBinaryQueryImplementa
     private final Map<URL, SrcRes> srcCache = Collections.synchronizedMap(new WeakHashMap<>());
     private final Map<URL, DocRes> docCache = Collections.synchronizedMap(new WeakHashMap<>());
 
+    @CheckForNull
     @Override
     public Result findSourceRoots2(URL binaryRoot) {
         SrcRes ret = srcCache.get(binaryRoot);
@@ -69,11 +71,13 @@ public class GradleSourceForRepository implements SourceForBinaryQueryImplementa
         return ret;
     }
 
+    @CheckForNull
     @Override
     public SourceForBinaryQuery.Result findSourceRoots(URL binaryRoot) {
         return findSourceRoots2(binaryRoot);
     }
 
+    @CheckForNull
     @Override
     public JavadocForBinaryQuery.Result findJavadoc(URL binaryRoot) {
         DocRes ret = docCache.get(binaryRoot);

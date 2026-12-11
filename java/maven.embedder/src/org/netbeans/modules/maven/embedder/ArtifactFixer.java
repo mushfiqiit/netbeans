@@ -21,6 +21,8 @@ package org.netbeans.modules.maven.embedder;
 
 import java.io.File;
 import org.eclipse.aether.artifact.Artifact;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Service which can resolve an artifact before a request is sent to the local repo.
@@ -33,6 +35,7 @@ public interface ArtifactFixer {
      * @param artifact an artifact which might or might not be available in local repo
      * @return a file to resolve it to locally, or null to skip
      */
+    @CheckForNull
     File resolve(Artifact artifact);
 
     /**
@@ -49,7 +52,8 @@ public interface ArtifactFixer {
      *        null if the caller does not need them
      * @return a file to resolve it to locally, or null to skip
      */
-    default File resolve(Artifact artifact, PlaceholderCapture capture) {
+    @CheckForNull
+    default File resolve(Artifact artifact, @NullAllowed PlaceholderCapture capture) {
         return resolve(artifact);
     }
 

@@ -20,6 +20,7 @@
 package org.netbeans.editor;
 
 import java.util.Comparator;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * Utilities over object array.
@@ -320,6 +321,7 @@ public class ObjectArrayUtilities {
         };
     }
 
+    @CheckForNull
     public static ObjectArray.Modification mergeModifications(ObjectArray.Modification[] mods) {
         ObjectArray.Modification ret = mods.length > 0 ? mods[0] : null;
         for (int i = 1; i < mods.length; i++) {

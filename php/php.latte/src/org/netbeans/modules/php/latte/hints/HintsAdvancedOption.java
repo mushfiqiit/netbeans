@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.php.latte.hints;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.HintsProvider;
 import org.netbeans.modules.csl.api.HintsProvider.HintsManager;
 import org.netbeans.modules.php.latte.csl.LatteLanguage;
@@ -31,7 +32,7 @@ import org.openide.util.NbBundle.Messages;
  * @author phrebejk, Ondrej Brejla <obrejla@netbeans.org>
  */
 public class HintsAdvancedOption extends AdvancedOption {
-    OptionsPanelController panelController;
+    @NullAllowed OptionsPanelController panelController;
 
     @Override
     @Messages("CTL_Hints_DisplayName=Hints")

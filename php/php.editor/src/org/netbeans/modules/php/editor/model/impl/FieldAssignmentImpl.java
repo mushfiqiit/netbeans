@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.php.editor.model.impl;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.php.editor.model.Scope;
 
@@ -26,7 +27,7 @@ import org.netbeans.modules.php.editor.model.Scope;
  */
 class FieldAssignmentImpl extends AssignmentImpl<FieldElementImpl> {
     private VariableNameImpl variableNameImpl;
-    FieldAssignmentImpl(VariableNameImpl variableNameImpl, FieldElementImpl field, Scope scope, OffsetRange scopeRange, OffsetRange nameRange, String typeName) {
+    FieldAssignmentImpl(VariableNameImpl variableNameImpl, FieldElementImpl field, Scope scope, OffsetRange scopeRange, OffsetRange nameRange, @NullAllowed String typeName) {
         super(field, scope, scopeRange, nameRange, typeName, field.isDeprecated());
         this.variableNameImpl = variableNameImpl;
     }

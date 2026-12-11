@@ -19,18 +19,21 @@
 
 package org.netbeans.modules.nativeexecution.spi;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.nativeexecution.api.*;
 
 public interface ExecutionEnvironmentFactoryService {
 
     public ExecutionEnvironment getLocal();
 
+    @CheckForNull
     public ExecutionEnvironment createNew(String uri);
 
     public ExecutionEnvironment createNew(String user, String host);
 
     public ExecutionEnvironment createNew(String user, String host, int port);
 
+    @CheckForNull
     public String toUniqueID(ExecutionEnvironment executionEnvironment);
 
     public ExecutionEnvironment fromUniqueID(String hostKey);

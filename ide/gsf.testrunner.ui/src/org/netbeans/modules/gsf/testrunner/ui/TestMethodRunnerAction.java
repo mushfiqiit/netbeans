@@ -19,6 +19,7 @@
 package org.netbeans.modules.gsf.testrunner.ui;
 
 import java.util.Collection;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.modules.gsf.testrunner.ui.api.TestMethodRunnerProvider;
 import org.netbeans.modules.parsing.api.indexing.IndexingManager;
@@ -42,8 +43,8 @@ import org.openide.util.actions.NodeAction;
 @NbBundle.Messages({"LBL_Action_RunTestMethod=Run Focused Test Method"})
 public class TestMethodRunnerAction extends NodeAction {
 
-    private RequestProcessor.Task runMethodTask;
-    private TestMethodRunnerProvider runMethodProvider;
+    @NullAllowed private RequestProcessor.Task runMethodTask;
+    @NullAllowed private TestMethodRunnerProvider runMethodProvider;
 
     /**
      * Creates a new instance of TestMethodRunnerAction

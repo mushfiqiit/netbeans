@@ -26,6 +26,7 @@ import java.util.logging.Logger;
 import javax.swing.text.Document;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.editor.Utilities;
 import org.netbeans.modules.refactoring.api.impl.ProgressSupport;
@@ -57,7 +58,7 @@ public final class RefactoringSession {
     private final RefactoringElementsBag bag;
     private final Collection<RefactoringElement> refactoringElements;
     private final String description;
-    private ProgressSupport progressSupport;
+    @NullAllowed private ProgressSupport progressSupport;
     private UndoManager undoManager = UndoManager.getDefault();
     boolean realcommit = true;
     private AtomicBoolean finished = new AtomicBoolean(false);
@@ -371,6 +372,7 @@ public final class RefactoringSession {
         //        setWrappers(commit, null);
     }
 
+    @CheckForNull
     private Document getDocument(FileObject f) {
         try {
             DataObject dob = DataObject.find(f);

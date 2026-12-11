@@ -39,6 +39,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /** Handles creation and manipulation with boolean state filters. 
  *
@@ -112,7 +113,7 @@ public final class FiltersManager {
         /** lock for listener */
         private Object L_LOCK = new Object();
         /** listener */
-        private FilterChangeListener clientL;
+        @NullAllowed private FilterChangeListener clientL;
 
         /** lock for map of filter states */
         private Object STATES_LOCK = new Object();

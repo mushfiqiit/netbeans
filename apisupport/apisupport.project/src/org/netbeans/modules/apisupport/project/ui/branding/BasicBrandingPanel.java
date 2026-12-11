@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.apisupport.project.ui.branding;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.spi.BrandingModel;
 import java.awt.Component;
 import java.awt.Dimension;
@@ -124,7 +126,7 @@ final class BasicBrandingPanel extends AbstractBrandingPanel {
                 .forEach(e -> getBranding().setIconSource(e.getKey(), e.getValue()));
     }
 
-    private void setPreview(final URL res) {
+    private void setPreview(@NullAllowed final URL res) {
         try {
             final BufferedImage img = ImageIO.read(res);
             ((ImagePreview) preview).setImage(img);
@@ -241,6 +243,7 @@ final class BasicBrandingPanel extends AbstractBrandingPanel {
     private javax.swing.JTextField titleValue;
     // End of variables declaration//GEN-END:variables
 
+    @CheckForNull
     private URL browseIcon() {
         URL res = null;
         JFileChooser chooser = UIUtil.getIconFileChooser();

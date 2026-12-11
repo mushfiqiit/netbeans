@@ -31,6 +31,8 @@ import java.util.Objects;
 import java.util.Set;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectActionContext;
 import org.netbeans.modules.gradle.api.BuildPropertiesSupport;
@@ -91,6 +93,7 @@ public class GradleJarArtifacts implements ProjectArtifactsImplementation<Gradle
         this.project = project;
     }
     
+    @CheckForNull
     @Override
     public Result evaluate(ProjectArtifactsQuery.Filter query) {
         GradleBaseProject gbp = GradleBaseProject.get(project);
@@ -191,9 +194,9 @@ public class GradleJarArtifacts implements ProjectArtifactsImplementation<Gradle
         private final NbGradleProject gradleProject;
         private final List<String> buildTasks;
         private List<ChangeListener> listeners;
-        private List<ArtifactSpec> artifacts;
+        @NullAllowed private List<ArtifactSpec> artifacts;
 
-        private RequestProcessor.Task refreshTask;
+        @NullAllowed private RequestProcessor.Task refreshTask;
 
         public Result(Project project, ProjectArtifactsQuery.Filter filter, NbGradleProject gradleProject) {
             this.project = project;
@@ -252,7 +255,7 @@ public class GradleJarArtifacts implements ProjectArtifactsImplementation<Gradle
             return as;
         }
         
-        private void update(List<ArtifactSpec> oldCopy) {
+        private void update(@NullAllowed List<ArtifactSpec> oldCopy) {
             List<ArtifactSpec> specs = createArtifactList();
             ChangeListener[] ll;
             synchronized (this) {

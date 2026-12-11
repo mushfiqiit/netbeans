@@ -19,6 +19,8 @@
 package org.netbeans.modules.maven.model.pom;
 
 import java.util.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -45,9 +47,11 @@ public interface Dependency extends VersionablePOMComponent {
      * POM RELATED PROPERTY
      * @return
      */
+    @CheckForNull
     List<Exclusion> getExclusions();
     void addExclusion(Exclusion exclusion);
     void removeExclusion(Exclusion exclusion);
+    @CheckForNull
     Exclusion findExclusionById(String groupId, String artifactId);
 
 
@@ -56,21 +60,21 @@ public interface Dependency extends VersionablePOMComponent {
      * @return
      */
     String getType();
-    void setType(String type);
+    void setType(@NullAllowed String type);
 
     /**
      * POM RELATED PROPERTY
      * @return
      */
     String getClassifier();
-    void setClassifier(String classifier);
+    void setClassifier(@NullAllowed String classifier);
 
     /**
      * POM RELATED PROPERTY
      * @return
      */
     String getScope();
-    void setScope(String scope);
+    void setScope(@NullAllowed String scope);
 
     /**
      * POM RELATED PROPERTY
@@ -83,6 +87,7 @@ public interface Dependency extends VersionablePOMComponent {
      * POM RELATED PROPERTY
      * @return
      */
+    @CheckForNull
     Boolean isOptional();
     void setOptional(Boolean optional);
 

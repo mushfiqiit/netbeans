@@ -35,6 +35,8 @@ import javax.swing.event.TableModelListener;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableCellRenderer;
 import javax.swing.table.TableColumn;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.*;
 import org.netbeans.api.java.source.ui.ElementHeaders;
 import org.netbeans.modules.refactoring.java.RefactoringModule;
@@ -68,7 +70,7 @@ public final class EncapsulateFieldPanel extends javax.swing.JPanel implements C
     private Collection<TreePathHandle> fields;
     private int offset;
     private ChangeListener parent;
-    private String classname;
+    @NullAllowed private String classname;
     private static final String[] COLUMN_NAMES = {
         getString("LBL_ColField"),  // NOI18N
         "    ", // NOI18N 
@@ -685,6 +687,7 @@ private void jButtonSelectSettersActionPerformed(java.awt.event.ActionEvent evt)
         }
     }
 
+    @CheckForNull
     private Modifier getModifier(ModifierName modName) {
         switch (modName) {
             case PRIVATE: 
@@ -715,6 +718,7 @@ private void jButtonSelectSettersActionPerformed(java.awt.event.ActionEvent evt)
         return javadoc;
     }
 
+    @CheckForNull
     String getClassname() {
         return classname;
     }
@@ -766,12 +770,12 @@ private void jButtonSelectSettersActionPerformed(java.awt.event.ActionEvent evt)
     }
     
     private static final class AccessorInfo {
-        private String defaultName;
-        private MemberInfo<ElementHandle<ExecutableElement>> defaultAccessor;
-        private String name;
-        private String accessorToolTip;
-        private String defaultAccessorToolTip;
-        private MemberInfo<ElementHandle<ExecutableElement>> accessor;
+        @NullAllowed private String defaultName;
+        @NullAllowed private MemberInfo<ElementHandle<ExecutableElement>> defaultAccessor;
+        @NullAllowed private String name;
+        @NullAllowed private String accessorToolTip;
+        @NullAllowed private String defaultAccessorToolTip;
+        @NullAllowed private MemberInfo<ElementHandle<ExecutableElement>> accessor;
         private ElementHandle<VariableElement> fieldHandle;
         private boolean isGetter;
 
@@ -785,7 +789,7 @@ private void jButtonSelectSettersActionPerformed(java.awt.event.ActionEvent evt)
             return create(javac, field, setter, proposedName, false);
         }
         
-        private static AccessorInfo create(CompilationInfo javac, VariableElement field, ExecutableElement method, String proposedName, boolean isGetter) {
+        private static AccessorInfo create(CompilationInfo javac, VariableElement field, @NullAllowed ExecutableElement method, String proposedName, boolean isGetter) {
             AccessorInfo ai = new AccessorInfo();
             ai.name = ai.defaultName = proposedName;
             ai.accessor = ai.defaultAccessor = method != null ? MemberInfo.create(method, javac) : null;
@@ -946,8 +950,9 @@ private void jButtonSelectSettersActionPerformed(java.awt.event.ActionEvent evt)
     
     private static final class EncapsulateMemberInfoTableCellRenderer extends UIUtilities.JavaElementTableCellRenderer {
 
+        @CheckForNull
         @Override
-        protected String extractText(Object value) {
+        protected String extractText(@NullAllowed Object value) {
             String s = super.extractText(value);
             s = s != null && value instanceof MemberInfo && ((MemberInfo) value).getModifiers().contains(Modifier.FINAL)
                     ? s + " : final" // NOI18N
@@ -960,7 +965,7 @@ private void jButtonSelectSettersActionPerformed(java.awt.event.ActionEvent evt)
     private static final class AccessorInfoRenderer extends UIUtilities.JavaElementTableCellRenderer {
 
         @Override
-        public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
+        public Component getTableCellRendererComponent(JTable table, @NullAllowed Object value, boolean isSelected, boolean hasFocus, int row, int column) {
             AccessorInfo ai = (AccessorInfo) value;
             Object newValue = ai == null
                     ? null
@@ -991,7 +996,7 @@ private void jButtonSelectSettersActionPerformed(java.awt.event.ActionEvent evt)
     
     private static final class AccessorInfoTableEditor extends DefaultCellEditor implements Task<CompilationController> {
 
-        private AccessorInfo ai;
+        @NullAllowed private AccessorInfo ai;
         private JavaSource js;
         
         AccessorInfoTableEditor(JavaSource js) {
@@ -1006,6 +1011,7 @@ private void jButtonSelectSettersActionPerformed(java.awt.event.ActionEvent evt)
             return super.getTableCellEditorComponent(table, cellEditorValue, isSelected, row, column);
         }
 
+        @CheckForNull
         @Override
         public Object getCellEditorValue() {
             String cellEditorValue = (String) super.getCellEditorValue();

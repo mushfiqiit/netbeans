@@ -40,6 +40,8 @@ import javax.swing.table.TableCellEditor;
 import javax.swing.table.TableCellRenderer;
 import javax.swing.table.TableColumnModel;
 import javax.swing.table.TableModel;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.ImageUtilities;
 
 /**
@@ -115,8 +117,8 @@ public class TableSorter extends AbstractTableModel {
             return o1.toString().compareTo(o2.toString());
         }
     };
-    private Row[] viewToModel;
-    private int[] modelToView;
+    @NullAllowed private Row[] viewToModel;
+    @NullAllowed private int[] modelToView;
     private JTableHeader tableHeader;
     private MouseListener mouseListener;
     private TableModelListener tableModelListener;
@@ -217,6 +219,7 @@ public class TableSorter extends AbstractTableModel {
         sortingStatusChanged();
     }
 
+    @CheckForNull
     protected Icon getHeaderRendererIcon(int column, int size) {
         Directive directive = getDirective(column);
         if (directive == EMPTY_DIRECTIVE) {

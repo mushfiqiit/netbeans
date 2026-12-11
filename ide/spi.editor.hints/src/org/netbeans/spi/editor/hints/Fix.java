@@ -19,6 +19,7 @@
 
 package org.netbeans.spi.editor.hints;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.editor.hints.HintsControllerImpl;
 
 /**
@@ -40,6 +41,7 @@ public interface Fix {
      *  if no such change was made, or proper caret positioning cannot be
      *  determined.
      */
+    @CheckForNull
     public abstract ChangeInfo implement() throws Exception;
     
     default Iterable<? extends Fix> getSubfixes() {

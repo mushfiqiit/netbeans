@@ -36,6 +36,7 @@ import javax.lang.model.element.Element;
 import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.ExecutableElement;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.WorkingCopy;
 import org.netbeans.modules.java.editor.codegen.GeneratorUtils;
@@ -61,6 +62,7 @@ public class AddOverrideAnnotation {
         return EnumSet.of(Kind.METHOD);
     }
 
+    @CheckForNull
     @TriggerTreeKind(Kind.METHOD)
     public static ErrorDescription run(HintContext ctx) {
         CompilationInfo compilationInfo = ctx.getInfo();

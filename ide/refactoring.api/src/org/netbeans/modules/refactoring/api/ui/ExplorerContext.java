@@ -19,6 +19,8 @@
 package org.netbeans.modules.refactoring.api.ui;
 
 import java.awt.datatransfer.Transferable;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.nodes.Node;
 
 /**
@@ -52,14 +54,15 @@ import org.openide.nodes.Node;
  * @author Jan Becicka
  */
 public final class ExplorerContext {
-    private Node targetNode;
-    private Transferable transferable;
-    private String newName;
+    @NullAllowed private Node targetNode;
+    @NullAllowed private Transferable transferable;
+    @NullAllowed private String newName;
     private boolean isDelete;
     
     /**
      * @return target node for move and copy operations
      */
+    @CheckForNull
     public Node getTargetNode() {
         return targetNode;
     }
@@ -91,6 +94,7 @@ public final class ExplorerContext {
      * 
      * @return Transferable if move or copy is performed
      */
+    @CheckForNull
     public Transferable getTransferable() {
         return transferable;
     }
@@ -106,6 +110,7 @@ public final class ExplorerContext {
     /**
      * @return newName entered by user during inplace rename
      */
+    @CheckForNull
     public String getNewName() {
         return newName;
     }

@@ -21,6 +21,7 @@ package org.netbeans.modules.j2ee.persistence.wizard.fromdb;
 
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.j2ee.persistence.entitygenerator.EntityRelation.CollectionType;
 import org.netbeans.modules.j2ee.persistence.entitygenerator.EntityRelation.FetchType;
 import org.openide.WizardDescriptor;
@@ -255,7 +256,7 @@ public class MappingOptionsPanel extends javax.swing.JPanel {
 
     public static final class WizardPanel implements WizardDescriptor.Panel<WizardDescriptor>  {
 
-        private MappingOptionsPanel component;
+        @NullAllowed private MappingOptionsPanel component;
         private boolean componentInitialized;
         private WizardDescriptor wizardDescriptor;
 

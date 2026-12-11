@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.gsf.testrunner.ui;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gsf.testrunner.api.SelfResizingPanel;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -76,16 +78,16 @@ public class CommonTestsCfgOfCreate extends SelfResizingPanel implements ChangeL
     /** whether a single class is selected */
     private boolean singleClass;
     /** test class name specified in the form (or <code>null</code>) */
-    private String testClassName;
+    @NullAllowed private String testClassName;
     /** registered change listeners */
-    private List<ChangeListener> changeListeners;
+    @NullAllowed private List<ChangeListener> changeListeners;
     /** */
-    private String initialMessage;
+    @NullAllowed private String initialMessage;
     /** */
-    private List<String> testingFrameworks;
+    @NullAllowed private List<String> testingFrameworks;
 //    public static final String JUNIT_TEST_FRAMEWORK = "JUnit";             //NOI18N
 //    public static final String TESTNG_TEST_FRAMEWORK = "TestNG";             //NOI18N
-    private String selectedTestingFramework = null;
+    @NullAllowed private String selectedTestingFramework = null;
     public static final String PROP_TESTING_FRAMEWORK = "testingFramework";  //NOI18N
     
     /**
@@ -137,8 +139,8 @@ public class CommonTestsCfgOfCreate extends SelfResizingPanel implements ChangeL
     private Collection<SourceGroup> createdSourceRoots = new ArrayList<SourceGroup>();
     private final JPanel jPanel = new JPanel();
     
-    private TestCreatorConfiguration testCreatorConfiguration;
-    private Map<String, Object> configurationPanelProperties;
+    @NullAllowed private TestCreatorConfiguration testCreatorConfiguration;
+    @NullAllowed private Map<String, Object> configurationPanelProperties;
     
     private static final Logger LOGGER = Logger.getLogger(CommonTestsCfgOfCreate.class.getName());
     
@@ -395,7 +397,7 @@ public class CommonTestsCfgOfCreate extends SelfResizingPanel implements ChangeL
     }
     
     /** resource bundle used during initialization of this panel */
-    public ResourceBundle bundle;
+    @NullAllowed public ResourceBundle bundle;
     
     /**
      * Reads JUnit settings and initializes checkboxes accordingly.
@@ -593,6 +595,7 @@ public class CommonTestsCfgOfCreate extends SelfResizingPanel implements ChangeL
         }
     }
     
+    @CheckForNull
     public String getSelectedTestingFramework() {
         return selectedTestingFramework;
     }
@@ -607,7 +610,7 @@ public class CommonTestsCfgOfCreate extends SelfResizingPanel implements ChangeL
         fireFrameworkChanged();
     }
 
-    public void setPreselectedLocation(Object location) {
+    public void setPreselectedLocation(@NullAllowed Object location) {
 	if (location != null) {
 	    cboxLocation.setSelectedItem(location);
 	    cboxLocation.setEnabled(false);
@@ -886,7 +889,7 @@ public class CommonTestsCfgOfCreate extends SelfResizingPanel implements ChangeL
      *                  the currently displayed message (if any) should be
      *                  removed
      */
-    private void setMessage(final String message, final int msgType) {
+    private void setMessage(@NullAllowed final String message, final int msgType) {
         String msgToDisplay = msgStack.setMessage(msgType, message);
         if (msgToDisplay == null) {
             return;                     //no change
@@ -1265,7 +1268,7 @@ public class CommonTestsCfgOfCreate extends SelfResizingPanel implements ChangeL
     private JLabel lblClassToTest;
     private JLabel lblClassToTestValue;
     private JLabel lblClassName;
-    private ClassNameTextField tfClassName;
+    @NullAllowed private ClassNameTextField tfClassName;
     private JTextComponent txtAreaMessage;
     private JComboBox cboxLocation;
     private JComboBox cboxFramework;

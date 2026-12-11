@@ -21,6 +21,7 @@ package org.netbeans.modules.apisupport.project.ui.customizer;
 
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.api.UIUtil;
 import org.netbeans.modules.apisupport.project.spi.BrandingModel;
 import org.netbeans.spi.project.ui.support.ProjectCustomizer;
@@ -34,7 +35,7 @@ import org.openide.util.NbBundle.Messages;
  */
 final class SuiteCustomizerBasicBranding extends NbPropertyPanel.Suite  {
     
-    private BasicCustomizer.SubCategoryProvider prov;
+    @NullAllowed private BasicCustomizer.SubCategoryProvider prov;
     /**
      * Creates new form SuiteCustomizerLibraries
      */

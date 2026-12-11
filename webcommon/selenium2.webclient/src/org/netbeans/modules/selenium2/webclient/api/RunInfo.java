@@ -37,7 +37,7 @@ public class RunInfo {
 
     private final Project project;
     private final RerunHandler rerunHandler;
-    private final String testFile;
+    @NullAllowed private final String testFile;
     private final Map<String, String> envVars = new ConcurrentHashMap<>();
     private boolean testingProject;
     private FileObject[] activatedFOs;
@@ -116,9 +116,9 @@ public class RunInfo {
 
         final Project project;
         RerunHandler rerunHandler;
-        String nbConfigFile;
-        String projectConfigFile;
-        String testFile;
+        @NullAllowed String nbConfigFile;
+        @NullAllowed String projectConfigFile;
+        @NullAllowed String testFile;
         Map<String, String> envVars = new HashMap<>();
         boolean testingProject;
         FileObject[] activatedFOs;

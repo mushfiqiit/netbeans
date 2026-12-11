@@ -23,6 +23,7 @@ import java.util.List;
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.element.VariableElement;
 import javax.lang.model.util.ElementFilter;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.modules.javafx2.editor.JavaFXEditorUtils;
@@ -50,6 +51,7 @@ public class FxIdCompleter implements Completer, Completer.Factory {
         this.controllerType = controllerType;
     }
 
+    @CheckForNull
     @Override
     public List<CompletionItem> complete() {
         // get type of the enclosing instance
@@ -91,6 +93,7 @@ public class FxIdCompleter implements Completer, Completer.Factory {
         return false;
     }
 
+    @CheckForNull
     @Override
     public Completer createCompleter(CompletionContext ctx) {
         if (ctx.getType() != CompletionContext.Type.PROPERTY_VALUE ||

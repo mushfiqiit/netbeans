@@ -40,6 +40,7 @@ import javax.swing.text.JTextComponent;
 import org.eclipse.lsp4j.DocumentHighlight;
 import org.eclipse.lsp4j.DocumentHighlightParams;
 import org.eclipse.lsp4j.TextDocumentIdentifier;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.editor.settings.AttributesUtilities;
@@ -123,6 +124,7 @@ public class MarkOccurrences implements BackgroundTask, CaretListener, PropertyC
         }
     }
 
+    @CheckForNull
     private List<int[]> computeHighlights(List<LSPBindings> servers, Document doc, int caretPos) {
         if(caretPos < 0) {
             return null;

@@ -27,6 +27,7 @@ package org.netbeans.jellytools.properties.editors;
 
 import java.io.File;
 import javax.swing.JDialog;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.jellytools.NbDialogOperator;
 import org.netbeans.jemmy.operators.*;
 
@@ -35,7 +36,7 @@ import org.netbeans.jemmy.operators.*;
  * @version 1.0 */
 public class FileCustomEditorOperator extends NbDialogOperator {
 
-    private JFileChooserOperator _fileChooser=null;
+    @NullAllowed private JFileChooserOperator _fileChooser=null;
     
     /** Creates a new instance of FileCustomEditorOperator
      * @param title String title of custom editor */

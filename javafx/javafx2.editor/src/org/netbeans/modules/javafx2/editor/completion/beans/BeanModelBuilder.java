@@ -50,6 +50,7 @@ import javax.lang.model.util.AbstractTypeVisitor7;
 import javax.lang.model.util.ElementFilter;
 import javax.lang.model.util.Types;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.java.source.CompilationInfo;
@@ -141,6 +142,7 @@ public final class BeanModelBuilder {
         dependencies.add(name);
     }
     
+    @CheckForNull
     FxBean process() {
         classElement = compilationInfo.getElements().getTypeElement(className);
         TypeElement builderEl = compilationInfo.getElements().getTypeElement("javafx.util.Builder"); // NOI18N
@@ -262,6 +264,7 @@ public final class BeanModelBuilder {
         return resultInfo;
     }
     
+    @CheckForNull
     TypeElement getClassElement() {
         return classElement;
     }
@@ -389,7 +392,7 @@ public final class BeanModelBuilder {
     
     private static final String EVENT_TYPE_NAME = "javafx.event.Event"; // NOI18N
     
-    private ElementHandle<TypeElement>  eventHandle;
+    @NullAllowed private ElementHandle<TypeElement>  eventHandle;
     
     private ElementHandle<TypeElement> getPropertyChangeHandle() {
         if (eventHandle == null) {
@@ -451,8 +454,8 @@ public final class BeanModelBuilder {
         consumed = true;
     }
 
-    private ExecutableElement mapGetMethod = null;
-    private ExecutableElement listGetMethod = null;
+    @NullAllowed private ExecutableElement mapGetMethod = null;
+    @NullAllowed private ExecutableElement listGetMethod = null;
     
     private ExecutableType findMapGetMethod(DeclaredType inType) {
         TypeElement mapClass = compilationInfo.getElements().getTypeElement(MAP_CLASS);
@@ -530,6 +533,7 @@ public final class BeanModelBuilder {
         }
     }
     
+    @CheckForNull
     protected String findPropertyName(ExecutableElement m) {
         String name = m.getSimpleName().toString();
         if (!builder) {
@@ -656,7 +660,7 @@ public final class BeanModelBuilder {
     
     private static final String JAVAFX_EVENT_BASE = "javafx.event.EventHandler"; // NOI18N
     
-    private TypeMirror  eventHandlerBase;
+    @NullAllowed private TypeMirror  eventHandlerBase;
     
     private TypeMirror  getHandlerBaseType() {
         if (eventHandlerBase == null) {
@@ -743,7 +747,7 @@ public final class BeanModelBuilder {
     
     private Map<String, FxEvent>    events = Collections.emptyMap();
     
-    private FxBeanCache beanCache;
+    @NullAllowed private FxBeanCache beanCache;
     
     private Map<String, ElementHandle<ExecutableElement>> observableAccessors = new HashMap<String, ElementHandle<ExecutableElement>>();
     
@@ -794,7 +798,7 @@ public final class BeanModelBuilder {
     
     private static final String JAVA_LANG_OBJECT = "java.lang.Object"; // NOI18N
     
-    private FxBean superBi;
+    @NullAllowed private FxBean superBi;
     
     /**
      * Collects information from superclasses. Creates an additional instance of

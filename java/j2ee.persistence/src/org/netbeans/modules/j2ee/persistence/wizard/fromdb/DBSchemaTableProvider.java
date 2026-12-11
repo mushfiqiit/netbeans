@@ -26,6 +26,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.project.Project;
@@ -54,14 +56,14 @@ public class DBSchemaTableProvider implements TableProvider {
     private final PersistenceGenerator persistenceGen;
     private final Set<Table> tables;
     private Set<String> tablesReferecedByOtherTables;
-    private Project project;
+    @NullAllowed private Project project;
 
     public DBSchemaTableProvider(SchemaElement schemaElement, PersistenceGenerator persistenceGen) {
         this(schemaElement, persistenceGen, null);
 
     }
 
-    public DBSchemaTableProvider(SchemaElement schemaElement, PersistenceGenerator persistenceGen, Project project) {
+    public DBSchemaTableProvider(SchemaElement schemaElement, PersistenceGenerator persistenceGen, @NullAllowed Project project) {
         this.schemaElement = schemaElement;
         this.project = project;
         this.persistenceGen = persistenceGen;
@@ -182,7 +184,7 @@ public class DBSchemaTableProvider implements TableProvider {
         return uniqueConstraintsCols;
     }
 
-    private static List<DisabledReason> getDisabledReasons(TableElement tableElement, PersistenceGenerator persistenceGen, ClassPath source) {
+    private static List<DisabledReason> getDisabledReasons(TableElement tableElement, PersistenceGenerator persistenceGen, @NullAllowed ClassPath source) {
         List<DisabledReason> result = new ArrayList<>();
 
         if (tableElement.isTable() && hasNoPrimaryKey(tableElement)) {
@@ -213,7 +215,7 @@ public class DBSchemaTableProvider implements TableProvider {
         private Set<Table> joinTables;
         
         // A set of unique constraints columns
-        private Set<List<String>> uniqueConstraints;
+        @NullAllowed private Set<List<String>> uniqueConstraints;
         
         public DBSchemaTable(String catalog, String schema, String name, boolean join, DisabledReason disabledReason, PersistenceGenerator persistenceGen) {
             super(catalog, schema, name, join, disabledReason);
@@ -250,6 +252,7 @@ public class DBSchemaTableProvider implements TableProvider {
             this.joinTables = joinTables;
         }
         
+        @CheckForNull
         @Override
         public Set<List<String>> getUniqueConstraints() {
             return this.uniqueConstraints;

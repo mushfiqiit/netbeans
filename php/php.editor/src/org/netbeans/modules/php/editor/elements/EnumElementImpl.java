@@ -25,6 +25,7 @@ import java.util.HashSet;
 import java.util.Set;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.spi.indexing.support.IndexResult;
 import org.netbeans.modules.php.api.editor.PhpClass;
 import org.netbeans.modules.php.editor.api.ElementQuery;
@@ -46,12 +47,12 @@ public final class EnumElementImpl extends TypeElementImpl implements EnumElemen
     public static final String IDX_FIELD = PHPIndexer.FIELD_ENUM;
 
     private final Collection<QualifiedName> usedTraits;
-    private final QualifiedName backingType;
+    @NullAllowed private final QualifiedName backingType;
 
     private EnumElementImpl(
             final QualifiedName qualifiedName,
             final int offset,
-            final QualifiedName backingType,
+            @NullAllowed final QualifiedName backingType,
             final Set<QualifiedName> ifaceNames,
             final Collection<QualifiedName> fqSuperInterfaces,
             final int flags,

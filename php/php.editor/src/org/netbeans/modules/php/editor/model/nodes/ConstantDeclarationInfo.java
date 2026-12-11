@@ -20,6 +20,7 @@ package org.netbeans.modules.php.editor.model.nodes;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.editor.model.nodes.ASTNodeInfo.Kind;
 import org.netbeans.modules.php.editor.parser.astnodes.ConstantDeclaration;
 import org.netbeans.modules.php.editor.parser.astnodes.Expression;
@@ -30,7 +31,7 @@ import org.netbeans.modules.php.editor.parser.astnodes.Identifier;
  */
 public class ConstantDeclarationInfo extends ClassConstantDeclarationInfo {
 
-    ConstantDeclarationInfo(final Identifier node, final String value, final ConstantDeclaration constantDeclaration) {
+    ConstantDeclarationInfo(final Identifier node, @NullAllowed final String value, final ConstantDeclaration constantDeclaration) {
         super(node, value, constantDeclaration);
     }
 

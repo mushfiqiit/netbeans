@@ -30,6 +30,7 @@ import javax.lang.model.element.PackageElement;
 import javax.lang.model.element.TypeElement;
 import javax.xml.parsers.SAXParser;
 import javax.xml.parsers.SAXParserFactory;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ClasspathInfo;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.JavaSource;
@@ -103,7 +104,7 @@ public class OpenLayerFilesAction extends CookieAction {
             final AtomicReference<String> originatingElement = new AtomicReference<String>("");
             class Handler extends DefaultHandler2 {
                 private Locator locator;
-                private String path;
+                @NullAllowed private String path;
                 public @Override void setDocumentLocator(Locator l) {
                     locator = l;
                 }

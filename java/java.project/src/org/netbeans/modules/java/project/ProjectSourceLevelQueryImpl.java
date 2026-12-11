@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.java.project;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 
@@ -33,6 +34,7 @@ public class ProjectSourceLevelQueryImpl implements org.netbeans.spi.java.querie
     /** Default constructor for lookup. */
     public ProjectSourceLevelQueryImpl() {}
 
+    @CheckForNull
     public String getSourceLevel(org.openide.filesystems.FileObject javaFile) {
         Project project = FileOwnerQuery.getOwner(javaFile);
         if (project != null) {

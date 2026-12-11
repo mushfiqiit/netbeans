@@ -49,7 +49,7 @@ import org.openide.util.Parameters;
 public abstract class FileManagerTransaction extends TransactionContext.Service {
     
     private final boolean writeable;
-    private Junction junction;
+    @NullAllowed private Junction junction;
 
     protected FileManagerTransaction(boolean writeable) {
         this.writeable = writeable;
@@ -355,7 +355,7 @@ public abstract class FileManagerTransaction extends TransactionContext.Service 
         }
 
         @Override
-        public JavaFileObject createFileObject(Location location, File file, File root, JavaFileFilterImplementation filter, Charset encoding) {
+        public JavaFileObject createFileObject(Location location, File file, File root, @NullAllowed JavaFileFilterImplementation filter, @NullAllowed Charset encoding) {
             return getDelegate().createFileObject(location, file, root, filter, encoding);
         }
 

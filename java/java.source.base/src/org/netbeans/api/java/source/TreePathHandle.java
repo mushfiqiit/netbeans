@@ -24,6 +24,7 @@ import com.sun.source.tree.MemberSelectTree;
 import com.sun.source.tree.Tree;                                                                                                                                                                                               
 import com.sun.source.tree.Tree.Kind;
 import com.sun.source.util.TreePath;                                                                                                                                                                                           
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreeScanner;
 import com.sun.tools.javac.code.Symbol;
 import com.sun.tools.javac.tree.JCTree;                                                                                                                                                                                        
@@ -133,7 +134,7 @@ public final class TreePathHandle {
     }
 
     @Override
-    public boolean equals(Object obj) {
+    public boolean equals(@NullAllowed Object obj) {
         if (!(obj instanceof TreePathHandle)) {
             return false;
         }
@@ -369,18 +370,22 @@ public final class TreePathHandle {
     }
 
     static interface Delegate {
+        @CheckForNull
         public FileObject getFileObject();
 
+        @CheckForNull
         public TreePath resolve(final CompilationInfo compilationInfo) throws IllegalArgumentException;
 
         public boolean equalsHandle(Delegate obj);
 
         public int hashCode();
 
+        @CheckForNull
         public Element resolveElement(final CompilationInfo info);
 
         public Tree.Kind getKind();
 
+        @CheckForNull
         public ElementHandle getElementHandle();
     }
 
@@ -390,10 +395,10 @@ public final class TreePathHandle {
         private final KindPath kindPath;
         private final FileObject file;
         private final ElementHandle enclosingElement;
-        private final ElementHandle correspondingEl;
-        private final Tree.Kind kind;
+        @NullAllowed private final ElementHandle correspondingEl;
+        @NullAllowed private final Tree.Kind kind;
 
-        private TreeDelegate(Position position, KindPath kindPath, FileObject file, ElementHandle element, ElementHandle correspondingEl) {
+        private TreeDelegate(Position position, KindPath kindPath, FileObject file, ElementHandle element, @NullAllowed ElementHandle correspondingEl) {
             this.kindPath = kindPath;
             this.position = position;
             this.file = file;
@@ -436,6 +441,7 @@ public final class TreePathHandle {
          * @throws IllegalArgumentException when this {@link TreePathHandle} is not created for a source
          * represented by the compilationInfo.
          */
+        @CheckForNull
         public TreePath resolve(final CompilationInfo compilationInfo) throws IllegalArgumentException {
             assert compilationInfo != null;
             if (!compilationInfo.getFileObject().equals(getFileObject())) {
@@ -471,6 +477,7 @@ public final class TreePathHandle {
             return tp;
         }
 
+        @CheckForNull
         private TreePath resolvePathForPos(final CompilationInfo compilationInfo, int pos) {
             TreePath tp = compilationInfo.getTreeUtilities().pathFor(pos);
             while (tp != null) {
@@ -523,6 +530,7 @@ public final class TreePathHandle {
          * @return resolved subclass of {@link Element} or null if the element does not exist on                                                                                                                                    
          * the classpath/sourcepath of {@link javax.tools.JavaCompiler.CompilationTask}.                                                                                                                                                        
          */
+        @CheckForNull
         public Element resolveElement(final CompilationInfo info) {
             if (correspondingEl != null) {
                 return correspondingEl.resolve(info);
@@ -552,6 +560,7 @@ public final class TreePathHandle {
          * see #196685
          * 
          */
+        @CheckForNull
         private Element getStaticallyImportedElement(TreePath treePath, CompilationInfo info) {
             if (treePath.getLeaf().getKind() != Tree.Kind.MEMBER_SELECT) 
                 return null;
@@ -611,6 +620,7 @@ public final class TreePathHandle {
             return this.getClass().getSimpleName()+"[kind:" + kind + ", enclosingElement:" + enclosingElement +", file:" + file + "]";
         }
 
+        @CheckForNull
         @Override
         public ElementHandle getElementHandle() {
             return correspondingEl;
@@ -647,11 +657,11 @@ public final class TreePathHandle {
     private static final class ElementDelegate implements Delegate {
 
         private final ElementHandle<? extends Element> el;
-        private final URL source;
+        @NullAllowed private final URL source;
         private final String qualName;
         private final ClasspathInfo cpInfo;
 
-        public ElementDelegate(ElementHandle<? extends Element> el, URL source, String qualName, ClasspathInfo cpInfo) {
+        public ElementDelegate(ElementHandle<? extends Element> el, @NullAllowed URL source, String qualName, ClasspathInfo cpInfo) {
             this.el = el;
             this.source = source;
             this.qualName = qualName;
@@ -694,6 +704,7 @@ public final class TreePathHandle {
             return file;
         }
 
+        @CheckForNull
         public TreePath resolve(CompilationInfo compilationInfo) throws IllegalArgumentException {
             Element e = resolveElement(compilationInfo);
             
@@ -703,6 +714,7 @@ public final class TreePathHandle {
             return compilationInfo.getTrees().getPath(e);
         }
 
+        @CheckForNull
         public Element resolveElement(CompilationInfo info) {
             return el.resolve(info);
         }
@@ -779,6 +791,7 @@ public final class TreePathHandle {
             return URLMapper.findFileObject(source);
         }
 
+        @CheckForNull
         public TreePath resolve(CompilationInfo compilationInfo) throws IllegalArgumentException {
             return null;
         }
@@ -787,6 +800,7 @@ public final class TreePathHandle {
             return this == obj;
         }
 
+        @CheckForNull
         public Element resolveElement(CompilationInfo info) {
             return null;
         }
@@ -795,6 +809,7 @@ public final class TreePathHandle {
             return kind;
         }
 
+        @CheckForNull
         @Override
         public ElementHandle getElementHandle() {
             return null;
@@ -814,10 +829,12 @@ public final class TreePathHandle {
             this.kind = kind;
         }
 
+        @CheckForNull
         public FileObject getFileObject() {
             return parent.getFileObject();
         }
 
+        @CheckForNull
         public TreePath resolve(CompilationInfo compilationInfo) throws IllegalArgumentException {
             TreePath p = parent.resolve(compilationInfo);
 
@@ -848,6 +865,7 @@ public final class TreePathHandle {
             return kind;
         }
 
+        @CheckForNull
         @Override
         public ElementHandle getElementHandle() {
             return parent.getElementHandle();

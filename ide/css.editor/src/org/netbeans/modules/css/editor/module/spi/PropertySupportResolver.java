@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.css.editor.module.spi;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 /**
  *
  * @author mfukala@netbeans.org
@@ -28,6 +30,7 @@ public abstract class PropertySupportResolver {
     
     public static interface Factory {
         
+        @CheckForNull
         public PropertySupportResolver createPropertySupportResolver(Browser browser);
     
     }

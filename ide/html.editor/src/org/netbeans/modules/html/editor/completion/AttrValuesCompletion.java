@@ -19,6 +19,8 @@
 package org.netbeans.modules.html.editor.completion;
 
 import java.awt.Color;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.html.editor.api.completion.HtmlCompletionItem;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -185,7 +187,7 @@ public abstract class AttrValuesCompletion {
         putSupport("video", "src", FILE_NAME_SUPPORT); //NOI18N        
     }
 
-    private static void putSupport(String tag, String attr, ValueCompletion<HtmlCompletionItem> support) {
+    private static void putSupport(@NullAllowed String tag, String attr, ValueCompletion<HtmlCompletionItem> support) {
         if (tag == null) {
             ALL_TAG_SUPPORTS.put(attr, support);
         } else {
@@ -198,10 +200,12 @@ public abstract class AttrValuesCompletion {
         }
     }
 
+    @CheckForNull
     public static Map<String, ValueCompletion<HtmlCompletionItem>> getSupportsForTag(String tag) {
         return SUPPORTS.get(tag.toLowerCase(Locale.ENGLISH));
     }
 
+    @CheckForNull
     public static ValueCompletion<HtmlCompletionItem> getSupport(String tag, String attr) {
         Map<String, ValueCompletion<HtmlCompletionItem>> map = getSupportsForTag(tag);
         if (map == null) {

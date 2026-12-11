@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.php.project.connections.ftp;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.project.connections.ConfigManager;
 import org.netbeans.modules.php.project.connections.spi.RemoteConfiguration;
 import org.openide.util.NbBundle.Messages;
@@ -48,7 +49,7 @@ public final class FtpConfiguration extends RemoteConfiguration {
     private final boolean ignoreDisconnectErrors;
 
     // @GuardedBy(this)
-    private String password;
+    @NullAllowed private String password;
 
 
     public FtpConfiguration(final ConfigManager.Configuration cfg) {

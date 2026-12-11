@@ -28,8 +28,10 @@ import java.net.URL;
 import java.util.*;
 import java.util.logging.Logger;
 import java.util.logging.Level;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.modules.java.source.indexing.JavaIndex;
 import org.netbeans.modules.java.source.parsing.FileObjects;
@@ -61,9 +63,9 @@ public class CacheClassPath implements ClassPathImplementation, PropertyChangeLi
     private final boolean scan;
     private final PropertyChangeSupport listeners;
     //@GuardedBy("this")
-    private List<PathResourceImplementation> cache;
+    @NullAllowed private List<PathResourceImplementation> cache;
     //@GuardedBy("this")
-    private Set<URL> expectedSourceRoots;
+    @NullAllowed private Set<URL> expectedSourceRoots;
     //@GuardedBy("this")
     private long eventId;
 
@@ -263,7 +265,7 @@ public class CacheClassPath implements ClassPathImplementation, PropertyChangeLi
         
         private final URL   originalRoot;
         private final boolean scan;
-        private       URL[] cacheRoot;
+        @NullAllowed private       URL[] cacheRoot;
 
         public CachingPathResourceImpl(
                 @NonNull final URL originalRoot,
@@ -298,6 +300,7 @@ public class CacheClassPath implements ClassPathImplementation, PropertyChangeLi
             return result;
         }
 
+        @CheckForNull
         @Override public ClassPathImplementation getContent() {
             return null;
         }

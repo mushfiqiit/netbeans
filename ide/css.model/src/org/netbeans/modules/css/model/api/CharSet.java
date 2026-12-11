@@ -18,12 +18,15 @@
  */
 package org.netbeans.modules.css.model.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 /**
  *
  * @author marekfukala
  */
 public interface CharSet extends Element {
     
+    @CheckForNull
     public CharSetValue getCharSetValue();
     
     public void setCharSetValue(CharSetValue charSetValue);

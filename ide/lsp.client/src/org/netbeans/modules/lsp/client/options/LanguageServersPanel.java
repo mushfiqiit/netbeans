@@ -31,6 +31,8 @@ import javax.swing.DefaultListCellRenderer;
 import javax.swing.DefaultListModel;
 import javax.swing.Icon;
 import javax.swing.JList;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.lsp.client.options.LanguageStorage.LanguageDescription;
 import org.openide.DialogDescriptor;
 import org.openide.DialogDisplayer;
@@ -192,7 +194,8 @@ final class LanguageServersPanel extends javax.swing.JPanel {
         }
     }
 
-    private LanguageDescription openCustomizeDialog(LanguageDescription desc, String title) {
+    @CheckForNull
+    private LanguageDescription openCustomizeDialog(@NullAllowed LanguageDescription desc, String title) {
         LanguageDescriptionPanel panel = new LanguageDescriptionPanel(desc, usedIds);
         DialogDescriptor dd = new DialogDescriptor(panel, title, true, DialogDescriptor.OK_CANCEL_OPTION, DialogDescriptor.OK_OPTION, null);
         if (DialogDisplayer.getDefault().notify(dd) == DialogDescriptor.OK_OPTION) {

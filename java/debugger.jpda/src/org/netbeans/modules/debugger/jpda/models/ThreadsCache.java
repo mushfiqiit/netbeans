@@ -40,6 +40,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.debugger.jpda.JPDADebuggerImpl;
 import org.netbeans.modules.debugger.jpda.jdi.IllegalThreadStateExceptionWrapper;
 import org.netbeans.modules.debugger.jpda.jdi.InternalExceptionWrapper;
@@ -73,7 +74,7 @@ public class ThreadsCache implements Executor {
 
     private static final Logger logger = Logger.getLogger(ThreadsCache.class.getName());
     
-    private VirtualMachine vm;
+    @NullAllowed private VirtualMachine vm;
     private JPDADebuggerImpl debugger;
     // Map of thread groups. Null when not initialized, otherwise contains
     // list of sub-groups for a group key.

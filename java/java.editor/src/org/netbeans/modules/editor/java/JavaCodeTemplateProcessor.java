@@ -33,6 +33,8 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.*;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import org.netbeans.api.java.source.ui.ElementHeaders;
@@ -85,7 +87,7 @@ public class JavaCodeTemplateProcessor implements CodeTemplateProcessor {
     private CompilationInfo cInfo = null;
     private TreePath treePath = null;
     private Scope scope = null;
-    private TypeElement enclClass = null;
+    @NullAllowed private TypeElement enclClass = null;
     private List<Element> locals = null;
     private List<Element> typeVars = null;
     private final Map<CodeTemplateParameter, String> param2hints = new HashMap<>();
@@ -252,6 +254,7 @@ public class JavaCodeTemplateProcessor implements CodeTemplateProcessor {
                                 final LinkedList<VariableTree> varList = new LinkedList<>();
                                 ErrorAwareTreePathScanner scanner = new ErrorAwareTreePathScanner() {
                                     private int cnt = 0;
+                                    @CheckForNull
                                     @Override
                                     public Object visitIdentifier(IdentifierTree node, Object p) {
                                         Element e = trees.getElement(getCurrentPath());
@@ -392,6 +395,7 @@ public class JavaCodeTemplateProcessor implements CodeTemplateProcessor {
         }
     }
     
+    @CheckForNull
     private String getProposedValue(CodeTemplateParameter param) {
         param2hints.remove(param);
         param2types.remove(param);
@@ -583,7 +587,8 @@ public class JavaCodeTemplateProcessor implements CodeTemplateProcessor {
         }
     }
     
-    private VariableElement instanceOf(String typeName, String name) {
+    @CheckForNull
+    private VariableElement instanceOf(String typeName, @NullAllowed String name) {
         try {
             if (cInfo != null) {
                 TypeMirror type = type(typeName);
@@ -615,6 +620,7 @@ public class JavaCodeTemplateProcessor implements CodeTemplateProcessor {
         return null;
     }
     
+    @CheckForNull
     private VariableElement staticInstanceOf(String typeName, String name) {
         try {
             if (cInfo != null) {
@@ -660,6 +666,7 @@ public class JavaCodeTemplateProcessor implements CodeTemplateProcessor {
         return null;
     }
 
+    @CheckForNull
     private TypeParameterElement typeVar(TypeMirror type, String name) {
         try {
             if (cInfo != null) {
@@ -687,6 +694,7 @@ public class JavaCodeTemplateProcessor implements CodeTemplateProcessor {
         return null;
     }
 
+    @CheckForNull
     private String valueOf(String typeName) {
         try {
             if (cInfo != null) {
@@ -716,6 +724,7 @@ public class JavaCodeTemplateProcessor implements CodeTemplateProcessor {
         return null;
     }
 
+    @CheckForNull
     private VariableElement array() {
         if (cInfo != null) {
             for (Element e : locals) {
@@ -727,6 +736,7 @@ public class JavaCodeTemplateProcessor implements CodeTemplateProcessor {
         return null;
     }
 
+    @CheckForNull
     private VariableElement iterable() {
         if (cInfo != null) {
             TypeElement iterableTE = cInfo.getElements().getTypeElement("java.lang.Iterable"); //NOI18N
@@ -742,6 +752,7 @@ public class JavaCodeTemplateProcessor implements CodeTemplateProcessor {
         return null;
     }
 
+    @CheckForNull
     private TypeMirror type(String typeName) {
         try {
             typeName = typeName.trim();
@@ -768,6 +779,7 @@ public class JavaCodeTemplateProcessor implements CodeTemplateProcessor {
         return null;
     }
     
+    @CheckForNull
     private TypeMirror iterableElementType(int caretOffset) {
         try {            
             if (cInfo != null) {
@@ -803,6 +815,7 @@ public class JavaCodeTemplateProcessor implements CodeTemplateProcessor {
         return null;
     }
     
+    @CheckForNull
     private TypeMirror assignmentSideType(int caretOffset, boolean left) {
         try {
             if (cInfo != null) {
@@ -841,6 +854,7 @@ public class JavaCodeTemplateProcessor implements CodeTemplateProcessor {
         return null;
     }
     
+    @CheckForNull
     private TypeMirror cast(int caretOffset) {
         try {
             if (cInfo != null) {
@@ -904,7 +918,8 @@ public class JavaCodeTemplateProcessor implements CodeTemplateProcessor {
         return null;
     }
     
-    private String newVarName(int caretOffset, String suggestedName) {
+    @CheckForNull
+    private String newVarName(int caretOffset, @NullAllowed String suggestedName) {
         try {
             if (cInfo != null) {
                 SourcePositions[] sourcePositions = new SourcePositions[1];
@@ -937,7 +952,7 @@ public class JavaCodeTemplateProcessor implements CodeTemplateProcessor {
                         @Override
                         public Iterator<Element> iterator() {
                             return new Iterator<Element>() {
-                                private Iterator<? extends Element> localsIt = locals.iterator();
+                                @NullAllowed private Iterator<? extends Element> localsIt = locals.iterator();
                                 private Iterator<? extends Element> localVarsIt;
                                 @Override
                                 public boolean hasNext() {
@@ -973,6 +988,7 @@ public class JavaCodeTemplateProcessor implements CodeTemplateProcessor {
         return null;
     }
 
+    @CheckForNull
     private String owningClassName(boolean fqn) {
         try {
             if (cInfo != null) {
@@ -992,6 +1008,7 @@ public class JavaCodeTemplateProcessor implements CodeTemplateProcessor {
         return null;
     }
 
+    @CheckForNull
     private String owningPackageName() {
         try {
             if (cInfo != null) {
@@ -1005,6 +1022,7 @@ public class JavaCodeTemplateProcessor implements CodeTemplateProcessor {
         return null;
     }
     
+    @CheckForNull
     private String owningMethodName() {
         try {
             if (cInfo != null) {
@@ -1023,6 +1041,7 @@ public class JavaCodeTemplateProcessor implements CodeTemplateProcessor {
         return null;
     }
 
+    @CheckForNull
     private TypeMirror uncaughtExceptionType(int caretOffset) {
         try {
             if (cInfo != null) {
@@ -1058,6 +1077,7 @@ public class JavaCodeTemplateProcessor implements CodeTemplateProcessor {
         }
     }
 
+    @CheckForNull
     private DeclaredType findIterableType(TypeMirror type) {
         if (type == null || type.getKind() != TypeKind.DECLARED) {
             return null;

@@ -31,6 +31,7 @@ import org.antlr.v4.runtime.ConsoleErrorListener;
 import org.antlr.v4.runtime.RecognitionException;
 import org.antlr.v4.runtime.Recognizer;
 import org.antlr.v4.runtime.Token;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.Error;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.csl.api.Severity;
@@ -154,7 +155,7 @@ public class EnvParserResult extends ParserResult {
 
         private boolean badging;
         
-        public BadgingDefaultError(String key, String displayName, String description, FileObject file, int start, int end, Severity severity, boolean badging) {
+        public BadgingDefaultError(@NullAllowed String key, String displayName, String description, FileObject file, int start, int end, Severity severity, boolean badging) {
             super(key, displayName, description, file, start, end, severity);
             this.badging = badging;
         }

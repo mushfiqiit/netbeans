@@ -23,6 +23,8 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.visual.graph.layout.orthogonalsupport.Face.Dart;
 import org.netbeans.modules.visual.graph.layout.orthogonalsupport.MGraph.Edge;
 import org.netbeans.modules.visual.graph.layout.orthogonalsupport.MGraph.Vertex;
@@ -190,7 +192,7 @@ public class FlowNetwork<N, E> {
      * @param dart
      * @return
      */
-    public Arc<N> addArc(Node<N> sourceNode, Node<N> destNode, Dart dart) {
+    public Arc<N> addArc(Node<N> sourceNode, Node<N> destNode, @NullAllowed Dart dart) {
         Arc<N> arc = new Arc<>(sourceNode, destNode, dart);
         arcs.add(arc);
         return arc;
@@ -482,7 +484,7 @@ public class FlowNetwork<N, E> {
         private int cost;
         private int flow;
         private int lowerBound;
-        private Dart dart;
+        @NullAllowed private Dart dart;
 
         /**
          * 
@@ -490,7 +492,7 @@ public class FlowNetwork<N, E> {
          * @param destination
          * @param dart
          */
-        public Arc(Node<N> source, Node<N> destination, Dart dart) {
+        public Arc(Node<N> source, Node<N> destination, @NullAllowed Dart dart) {
             this.sourceNode = source;
             this.destinationNode = destination;
             this.dart = dart;
@@ -696,6 +698,7 @@ public class FlowNetwork<N, E> {
          * @param arc
          * @return
          */
+        @CheckForNull
         public ResidualArc<N> getResidualArcFromArc(Arc<N> arc) {
             return arcToResidualArcMap.get(arc);
         }
@@ -705,6 +708,7 @@ public class FlowNetwork<N, E> {
          * @param arc
          * @return
          */
+        @CheckForNull
         public ResidualArc<N> getReverseResidualArcFromArc(Arc<N> arc) {
             return arcToReverseResidualArcMap.get(arc);
         }

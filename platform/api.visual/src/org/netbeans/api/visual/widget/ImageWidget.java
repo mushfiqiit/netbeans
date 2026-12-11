@@ -18,6 +18,8 @@
  */
 package org.netbeans.api.visual.widget;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.ErrorManager;
 
 import javax.swing.*;
@@ -31,8 +33,8 @@ import java.awt.image.ImageObserver;
 // TODO - alignment
 public class ImageWidget extends Widget {
 
-    private Image image;
-    private Image disabledImage;
+    @NullAllowed private Image image;
+    @NullAllowed private Image disabledImage;
     private int width, height;
     private boolean paintAsDisabled;
     private ImageObserver observer = new ImageObserver() {
@@ -57,7 +59,7 @@ public class ImageWidget extends Widget {
      * @param scene the scene
      * @param image the image
      */
-    public ImageWidget (Scene scene, Image image) {
+    public ImageWidget (Scene scene, @NullAllowed Image image) {
         super (scene);
         setImage (image);
     }
@@ -66,6 +68,7 @@ public class ImageWidget extends Widget {
      * Returns an image.
      * @return the image
      */
+    @CheckForNull
     public Image getImage () {
         return image;
     }
@@ -74,13 +77,13 @@ public class ImageWidget extends Widget {
      * Sets an image
      * @param image the image
      */
-    public void setImage (Image image) {
+    public void setImage (@NullAllowed Image image) {
         if (this.image == image)
             return;
         setImageCore (image);
     }
 
-    private void setImageCore (Image image) {
+    private void setImageCore (@NullAllowed Image image) {
         if (image == this.image) {
             return;
         }

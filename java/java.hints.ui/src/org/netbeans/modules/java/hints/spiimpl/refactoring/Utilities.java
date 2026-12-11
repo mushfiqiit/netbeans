@@ -40,6 +40,7 @@ import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
 import javax.swing.text.Position.Bias;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.classpath.GlobalPathRegistry;
 import org.netbeans.api.java.source.SourceUtils;
@@ -159,8 +160,8 @@ public class Utilities {
     }
     
     public static final class ClassPathBasedHintWrapper {
-        private Map<? extends HintMetadata, ? extends Collection<? extends HintDescription>> hints;
-        private List<HintDescription> cpHints;
+        @NullAllowed private Map<? extends HintMetadata, ? extends Collection<? extends HintDescription>> hints;
+        @NullAllowed private List<HintDescription> cpHints;
 
         public synchronized void compute() {
             if (hints != null) return ;
@@ -277,7 +278,7 @@ public class Utilities {
         }
     }
     
-    private static Dialog waitDialog = null;
+    @NullAllowed private static Dialog waitDialog = null;
     
     private static String getString(String key) {
         return NbBundle.getMessage(Utilities.class, key);

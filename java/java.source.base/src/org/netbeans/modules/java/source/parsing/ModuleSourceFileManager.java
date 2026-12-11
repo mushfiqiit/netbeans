@@ -56,7 +56,7 @@ final class ModuleSourceFileManager implements JavaFileManager {
     private final ClassPath srcPath;
     private final ClassPath moduleSrcPath;
     private final Map<URL,String> patches;
-    private Set<ModuleLocation.WithExcludes> sourceModuleLocations;
+    @NullAllowed private Set<ModuleLocation.WithExcludes> sourceModuleLocations;
 
     public ModuleSourceFileManager(
             @NonNull final ClassPath srcPath,
@@ -107,6 +107,7 @@ final class ModuleSourceFileManager implements JavaFileManager {
         return result;
     }
 
+    @CheckForNull
     @Override
     public javax.tools.FileObject getFileForInput(
             @NonNull final Location l,
@@ -117,6 +118,7 @@ final class ModuleSourceFileManager implements JavaFileManager {
         return fileRootPair == null ? null : FileObjects.sourceFileObject(fileRootPair[0], fileRootPair[1]);
     }
 
+    @CheckForNull
     @Override
     public JavaFileObject getJavaFileForInput (
             @NonNull final Location l,
@@ -191,11 +193,13 @@ final class ModuleSourceFileManager implements JavaFileManager {
         return location == StandardLocation.MODULE_SOURCE_PATH;
     }
 
+    @CheckForNull
     @Override
     public ClassLoader getClassLoader (final Location l) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public String inferBinaryName (Location l, JavaFileObject javaFileObject) {
         if (javaFileObject instanceof InferableJavaFileObject) {
@@ -266,6 +270,7 @@ final class ModuleSourceFileManager implements JavaFileManager {
         return null;
     }
 
+    @CheckForNull
     private FileObject[] findFile (final ModuleLocation.WithExcludes location, final String relativePath) {
         for (ClassPath.Entry entry : location.getModuleEntries()) {
             if (ignoreExcludes || entry.includes(relativePath)) {

@@ -21,6 +21,8 @@ package org.netbeans.modules.refactoring.java.plugins;
 
 import com.sun.source.tree.*;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import com.sun.source.util.Trees;
 import java.util.ArrayList;
@@ -58,16 +60,17 @@ import org.openide.util.NbBundle;
  */
 public class PushDownTransformer extends RefactoringVisitor {
 
-    private final FileObject originFile;
+    @NullAllowed private final FileObject originFile;
     private final MemberInfo<ElementHandle<? extends Element>>[] members;
-    private Problem problem;
+    @NullAllowed private Problem problem;
     private boolean inSuperClass;
  
+    @CheckForNull
     public Problem getProblem() {
         return problem;
     }
 
-    public PushDownTransformer(FileObject originFile, MemberInfo<ElementHandle<? extends Element>> members[]) {
+    public PushDownTransformer(@NullAllowed FileObject originFile, MemberInfo<ElementHandle<? extends Element>> members[]) {
         this.originFile = originFile;
         this.members = members;
         this.translateQueue = new LinkedList<>();

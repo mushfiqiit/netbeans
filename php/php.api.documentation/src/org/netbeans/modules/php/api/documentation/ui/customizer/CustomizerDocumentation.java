@@ -40,6 +40,7 @@ import javax.swing.ListCellRenderer;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.documentation.PhpDocumentations;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.spi.documentation.PhpDocumentationProvider;
@@ -53,9 +54,9 @@ final class CustomizerDocumentation extends JPanel implements ChangeListener {
     private final ProjectCustomizer.Category category;
     private final PhpModule phpModule;
     private final Map<PhpDocumentationProvider, PhpModuleCustomizer> providerPanels;
-    private final PhpDocumentationProvider originalProvider;
+    @NullAllowed private final PhpDocumentationProvider originalProvider;
 
-    private volatile PhpDocumentationProvider selectedProvider;
+    @NullAllowed private volatile PhpDocumentationProvider selectedProvider;
 
 
     CustomizerDocumentation(ProjectCustomizer.Category category, PhpModule phpModule) {
@@ -73,6 +74,7 @@ final class CustomizerDocumentation extends JPanel implements ChangeListener {
         init();
     }
 
+    @CheckForNull
     private PhpDocumentationProvider getOriginalProvider() {
         for (PhpDocumentationProvider provider : PhpDocumentations.getDocumentations()) {
             if (provider.isInPhpModule(phpModule)) {

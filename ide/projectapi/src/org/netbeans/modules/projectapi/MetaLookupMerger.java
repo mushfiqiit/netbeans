@@ -20,6 +20,7 @@
 package org.netbeans.modules.projectapi;
 
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.project.LookupMerger;
 
 /**
@@ -29,6 +30,7 @@ public interface MetaLookupMerger {
 
     void probing(Class<?> service);
 
+    @CheckForNull
     LookupMerger/*|null*/ merger();
 
     void addChangeListener(ChangeListener listener);

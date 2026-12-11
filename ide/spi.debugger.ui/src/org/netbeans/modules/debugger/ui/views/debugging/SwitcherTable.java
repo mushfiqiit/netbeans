@@ -35,6 +35,8 @@ import javax.swing.UIManager;
 import javax.swing.border.Border;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.TableCellRenderer;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Utilities;
 
 /**
@@ -53,13 +55,13 @@ public class SwitcherTable extends JTable {
             BorderFactory.createEmptyBorder(2, 5, 0, 5);
     
     private Icon nullIcon = new NullIcon();
-    private Color foreground;
-    private Color background;
-    private Color selForeground;
-    private Color selBackground;
+    @NullAllowed private Color foreground;
+    @NullAllowed private Color background;
+    @NullAllowed private Color selForeground;
+    @NullAllowed private Color selBackground;
     
     /** Cached preferred size value */
-    private Dimension prefSize;
+    @NullAllowed private Dimension prefSize;
     
     /** Current NetBeans LookAndFreel id */
     /**
@@ -152,6 +154,7 @@ public class SwitcherTable extends JTable {
         return ren;
     }
     
+    @CheckForNull
     private String stripHtml( String htmlText ) {
         if( null == htmlText )
             return null;
@@ -211,7 +214,7 @@ public class SwitcherTable extends JTable {
         setRowHeight(rowHeight);
     }
     
-    private static SoftReference<BufferedImage> ctx = null;
+    @NullAllowed private static SoftReference<BufferedImage> ctx = null;
     
     /**
      * Provides an offscreen graphics context so that widths based on character

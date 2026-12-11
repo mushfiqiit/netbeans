@@ -24,6 +24,7 @@ import java.net.URL;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.parsing.impl.indexing.errors.TaskCache;
 import org.openide.filesystems.FileObject;
 
@@ -105,6 +106,7 @@ public class ErrorsCache {
         /**
          * @since 9.40
          */
+        @CheckForNull
         public default Range getRange(T t) {
             return null;
         }
@@ -114,6 +116,7 @@ public class ErrorsCache {
      * @since 9.40
      */
     public static interface ReverseConvertor<T> {
+        @CheckForNull
         public T get(ErrorKind kind, Range range, String message);
     }
 

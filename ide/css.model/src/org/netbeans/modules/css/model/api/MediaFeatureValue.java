@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.css.model.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 /**
  *
  * @since 1.20
@@ -25,6 +27,7 @@ package org.netbeans.modules.css.model.api;
  */
 public interface MediaFeatureValue extends Element {
     
+   @CheckForNull
    public Expression getExpression();
     
     public void setExpression(Expression expression);

@@ -27,6 +27,7 @@ import javax.swing.text.Document;
 import javax.swing.text.EditorKit;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.SimpleAttributeSet;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.settings.AttributesUtilities;
 import org.netbeans.api.editor.settings.FontColorSettings;
@@ -105,6 +106,7 @@ public class BlockHighlighting extends AbstractHighlightsContainer implements Hi
         });
     }
 
+    @CheckForNull
     public int [] gethighlightedBlock() {
         HighlightsSequence sequence = bag.getHighlights(Integer.MIN_VALUE, Integer.MAX_VALUE);
         if (sequence.moveNext()) {

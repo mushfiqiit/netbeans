@@ -419,7 +419,7 @@ public class ClassPathModifierSupport {
     
     public static boolean handleLibraries (final Project project, final AntProjectHelper helper, final ClassPathSupport cs, final PropertyEvaluator eval,
             final ClassPathUiSupport.Callback cpUiSupportCallback, final ReferenceHelper refHelper,
-            final Library[] libraries, final String classPathProperty, final String projectXMLElementName, final int operation) throws IOException, UnsupportedOperationException {
+            final Library[] libraries, final String classPathProperty, @NullAllowed final String projectXMLElementName, final int operation) throws IOException, UnsupportedOperationException {
         List<ClassPathSupport.Item> items = new ArrayList<ClassPathSupport.Item>(libraries.length);
         for (Library in : libraries) {
             if (in == null) {
@@ -498,7 +498,7 @@ public class ClassPathModifierSupport {
     }
     
     public static boolean handleLibraryClassPathItems (final Project project, final AntProjectHelper helper, final ClassPathSupport cs, 
-            final List<ClassPathSupport.Item> items, final String classPathProperty, final String projectXMLElementName, final int operation, final boolean saveProject) throws IOException {
+            final List<ClassPathSupport.Item> items, final String classPathProperty, @NullAllowed final String projectXMLElementName, final int operation, final boolean saveProject) throws IOException {
         assert items != null : "Libraries cannot be null";  //NOI18N
         assert classPathProperty != null;
         // if the caller doesn't wish to save the project, it is expected to do it later,

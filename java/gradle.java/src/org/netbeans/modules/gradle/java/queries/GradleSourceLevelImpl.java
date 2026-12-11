@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.gradle.java.queries;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.api.NbGradleProject;
 import org.netbeans.modules.gradle.java.api.GradleJavaProject;
 import org.netbeans.modules.gradle.java.api.GradleJavaSourceSet;
@@ -52,6 +54,7 @@ public class GradleSourceLevelImpl implements SourceLevelQueryImplementation2 {
         return SourceLevelQuery.Profile.DEFAULT;
     }
 
+    @CheckForNull
     String getSourceLevelString(FileObject javaFile) {
         String ret = null;
         GradleJavaProject gjp = GradleJavaProject.get(project);
@@ -79,8 +82,8 @@ public class GradleSourceLevelImpl implements SourceLevelQueryImplementation2 {
         private final FileObject javaFile;
         private final ChangeSupport cs = new ChangeSupport(this);
         private final PropertyChangeListener pcl = WeakListeners.propertyChange(this, NbGradleProject.get(project));
-        private String cachedLevel = null;
-        private SourceLevelQuery.Profile cachedProfile;
+        @NullAllowed private String cachedLevel = null;
+        @NullAllowed private SourceLevelQuery.Profile cachedProfile;
         private final Object CACHE_LOCK = new Object();
 
         ResultImpl(FileObject javaFile) {
@@ -88,6 +91,7 @@ public class GradleSourceLevelImpl implements SourceLevelQueryImplementation2 {
             NbGradleProject.addPropertyChangeListener(project, pcl);
         }
 
+        @CheckForNull
         @Override public String getSourceLevel() {
             synchronized (CACHE_LOCK) {
                 if (cachedLevel == null) {

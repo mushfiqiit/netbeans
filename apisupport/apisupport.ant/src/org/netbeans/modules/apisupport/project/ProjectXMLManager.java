@@ -35,7 +35,9 @@ import java.util.TreeSet;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.api.project.ProjectUtils;
@@ -121,13 +123,13 @@ public final class ProjectXMLManager {
         EXTRA_COMPILATION_UNIT,
     };
     private final NbModuleProject project;
-    private NbPlatform customPlaf;
-    private String cnb;
-    private SortedSet<ModuleDependency> directDeps;
-    private ManifestManager.PackageExport[] publicPackages;
-    private Map<String, String> cpExtensions;
-    private String[] friends;    // cached confData element for easy access with getConfData
-    private Element confData;
+    @NullAllowed private NbPlatform customPlaf;
+    @NullAllowed private String cnb;
+    @NullAllowed private SortedSet<ModuleDependency> directDeps;
+    @NullAllowed private ManifestManager.PackageExport[] publicPackages;
+    @NullAllowed private Map<String, String> cpExtensions;
+    @NullAllowed private String[] friends;    // cached confData element for easy access with getConfData
+    @NullAllowed private Element confData;
 
     /** Creates a new instance of {@link ProjectXMLManager}. */
     public ProjectXMLManager(final @NonNull NbModuleProject project) {
@@ -206,7 +208,7 @@ public final class ProjectXMLManager {
      * Since no two modules with the same code name base may be set as a
      * dependency. Also this is ordering used in the <em>project.xml</em>.
      */
-    public SortedSet<ModuleDependency> getDirectDependencies(final NbPlatform customPlaf) throws IOException {
+    public SortedSet<ModuleDependency> getDirectDependencies(@NullAllowed final NbPlatform customPlaf) throws IOException {
         if (this.customPlaf == customPlaf && this.directDeps != null) {
             return this.directDeps;
         }
@@ -272,7 +274,7 @@ public final class ProjectXMLManager {
         return getModuleDependency(cnb, null);
     }
 
-    public ModuleDependency getModuleDependency(String cnb, final NbPlatform customPlaf) throws IOException {
+    public ModuleDependency getModuleDependency(String cnb, @NullAllowed final NbPlatform customPlaf) throws IOException {
         this.customPlaf = customPlaf;
         Element moduleDependencies = findModuleDependencies(getConfData());
         assert moduleDependencies != null : "Cannot find <module-dependencies> for: " + project;
@@ -391,6 +393,7 @@ public final class ProjectXMLManager {
      * @return Localized warning message about introduced dependency cycle,
      * <code>null</code> otherwise.
      */
+    @CheckForNull
     @Messages({"# {0} - candidate project name", "# {1} - this project name", "MSG_cyclic_dep=Adding project {0} as dependency to {1} would introduce cyclic dependency! Dependency was not added."})
     public String getDependencyCycleWarning(final Set<ModuleDependency> candidates) {
         for (ModuleDependency md : candidates) {
@@ -799,6 +802,7 @@ public final class ProjectXMLManager {
     }
 
     /** Returns all friends or <code>null</code> if there are none. */
+    @CheckForNull
     public String[] getFriends() {
         if (friends == null) {
             friends = ProjectXMLManager.findFriends(getConfData());
@@ -850,7 +854,7 @@ public final class ProjectXMLManager {
 
     /** Package-private for unit tests only. */
     static void createModuleDependencyElement(
-            Element moduleDependencies, ModuleDependency md, Element nextSibling) {
+            Element moduleDependencies, ModuleDependency md, @NullAllowed Element nextSibling) {
 
         Document doc = moduleDependencies.getOwnerDocument();
         Element modDepEl = createModuleElement(doc, ProjectXMLManager.DEPENDENCY);
@@ -925,7 +929,7 @@ public final class ProjectXMLManager {
         return doc.createElementNS(NbModuleProject.NAMESPACE_SHARED, name);
     }
 
-    private static Element createModuleElement(Document doc, String name, String innerText) {
+    private static Element createModuleElement(Document doc, String name, @NullAllowed String innerText) {
         Element el = createModuleElement(doc, name);
         el.appendChild(doc.createTextNode(innerText));
         return el;
@@ -985,6 +989,7 @@ public final class ProjectXMLManager {
     }
 
     /** Utility method for finding friend. */
+    @CheckForNull
     public static String[] findFriends(final Element confData) {
         Element friendsEl = findFriendsElement(confData);
         if (friendsEl != null) {
@@ -1004,7 +1009,7 @@ public final class ProjectXMLManager {
      * <code>projectXml</code> for <em>standalone</em> or <em>module in
      * suite</em> module.
      */
-    static void generateEmptyModuleTemplate(FileObject projectXml, String cnb,
+    static void generateEmptyModuleTemplate(FileObject projectXml, @NullAllowed String cnb,
             NbModuleType moduleType, String... compileDepsCnbs) throws IOException {
 
         Document prjDoc = XMLUtil.createDocument("project", PROJECT_NS, null, null); // NOI18N
@@ -1046,7 +1051,7 @@ public final class ProjectXMLManager {
      * @param publicPackages set of <code>String</code>s representing the packages
      * @param extensions &lt;key=runtime path(String), value=binary path (String)&gt;
      */
-    static void generateLibraryModuleTemplate(FileObject projectXml, String cnb,
+    static void generateLibraryModuleTemplate(FileObject projectXml, @NullAllowed String cnb,
             NbModuleType moduleType, Set<String> publicPackages, Map<String,String> extensions) throws IOException {
 
         Document prjDoc = XMLUtil.createDocument("project", PROJECT_NS, null, null); // NOI18N
@@ -1084,6 +1089,7 @@ public final class ProjectXMLManager {
         ProjectXMLManager.safelyWrite(projectXml, prjDoc);
     }
 
+    @CheckForNull
     private static Element createTypeElement(Document dataDoc, NbModuleType type) {
         Element result = null;
         if (type == NbModuleType.STANDALONE) {

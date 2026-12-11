@@ -43,12 +43,12 @@ public final class SignatureInformation {
     static {
         SignatureInformationAccessor.setDefault(new SignatureInformationAccessor() {
             @Override
-            public SignatureInformation createSignatureInformation(String label, List<ParameterInformation> params, boolean isActive, String documentation) {
+            public SignatureInformation createSignatureInformation(String label, List<ParameterInformation> params, boolean isActive, @NullAllowed String documentation) {
                 return new SignatureInformation(label, params, isActive, documentation);
             }
 
             @Override
-            public ParameterInformation createParameterInformation(String label, boolean isActive, String documentation) {
+            public ParameterInformation createParameterInformation(String label, boolean isActive, @NullAllowed String documentation) {
                 return new ParameterInformation(label, isActive, documentation);
             }
         });
@@ -57,9 +57,9 @@ public final class SignatureInformation {
     private final String label;
     private final List<ParameterInformation> params;
     private final boolean isActive;
-    private final String documentation;
+    @NullAllowed private final String documentation;
 
-    private SignatureInformation(String label, List<ParameterInformation> params, boolean isActive, String documentation) {
+    private SignatureInformation(String label, List<ParameterInformation> params, boolean isActive, @NullAllowed String documentation) {
         this.label = label;
         this.params = params;
         this.isActive = isActive;
@@ -135,9 +135,9 @@ public final class SignatureInformation {
 
         private final String label;
         private final boolean isActive;
-        private final String documentation;
+        @NullAllowed private final String documentation;
 
-        private ParameterInformation(String label, boolean isActive, String documentation) {
+        private ParameterInformation(String label, boolean isActive, @NullAllowed String documentation) {
             this.label = label;
             this.isActive = isActive;
             this.documentation = documentation;
@@ -187,7 +187,7 @@ public final class SignatureInformation {
     public static final class Context {
 
         private final TriggerKind triggerKind;
-        private final Character triggerCharacter;
+        @NullAllowed private final Character triggerCharacter;
 
         public Context(@NonNull TriggerKind triggerKind, @NullAllowed Character triggerCharacter) {
             this.triggerKind = triggerKind;

@@ -33,6 +33,7 @@ import java.util.Set;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectInformation;
@@ -80,7 +81,7 @@ public class Hacks {
         final String NO_PROJECT_TITLE = MessageFormat.format(bundle.getString("CTL_MainWindow_Title_No_Project"), BUILD_NUMBER);
         final String PROJECT_TITLE_FORMAT = bundle.getString("CTL_MainWindow_Title");
         final RequestProcessor.Task task = RP.create(new Runnable() {
-            String lastKnownTitle; // #134802
+            @NullAllowed String lastKnownTitle; // #134802
             public @Override void run() {
                 Node[] sel = r.getActivatedNodes();
                 Set<Project> projects = new HashSet<Project>();

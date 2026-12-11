@@ -22,6 +22,8 @@ import java.util.Collections;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.api.ParserManager;
 import org.netbeans.modules.parsing.api.ResultIterator;
 import org.netbeans.modules.parsing.api.Source;
@@ -90,6 +92,7 @@ public final class ShowPhpClassHierarchyAction extends CookieAction {
         return false;
     }
 
+    @CheckForNull
     static Model getModel(Union2<Document, FileObject> document2Parse) {
         Parameters.notNull("document2Parse", document2Parse); //NOI18N
         ModelProviderTask modelProvider = new ModelProviderTask();
@@ -123,7 +126,7 @@ public final class ShowPhpClassHierarchyAction extends CookieAction {
 
     private static class ModelProviderTask extends UserTask {
 
-        private Model model;
+        @NullAllowed private Model model;
 
         @Override
         public void run(ResultIterator resultIterator) throws Exception {
@@ -133,6 +136,7 @@ public final class ShowPhpClassHierarchyAction extends CookieAction {
             }
         }
 
+        @CheckForNull
         private Model getModel() {
             return model;
         }

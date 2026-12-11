@@ -19,6 +19,8 @@
 package org.netbeans.modules.css.model.api;
 
 import java.util.Collection;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.common.api.LexerUtils;
 
 /**
@@ -108,6 +110,7 @@ public class ModelUtils {
      * @return An instance of {@link Rule} belonging to current model and corresponding to 
      * the given rule from the other model.
      */
+    @CheckForNull
     public Rule findMatchingRule(Model model, Rule rule) {
        assert rule.getModel() == model;
         
@@ -149,6 +152,7 @@ public class ModelUtils {
      * @return An instance of {@link Media} belonging to current model and corresponding to 
      * the given media from the other model.
      */
+    @CheckForNull
     public Media findMatchingMedia(Model model, Media media) {
        assert media.getModel() == model;
         
@@ -189,7 +193,7 @@ public class ModelUtils {
         
         private final Model model;
         private final Rule rule;
-        private CharSequence ruleId;
+        @NullAllowed private CharSequence ruleId;
         
         private int ruleIndex = -1; //if there're more Rules with same ID
         
@@ -243,7 +247,7 @@ public class ModelUtils {
         private final int ruleIndex;
         
         private int index;
-        private Rule rule;
+        @NullAllowed private Rule rule;
         private boolean cancelled;
 
         public ResolveRuleRefModelVisitor(Model model, CharSequence ruleId, int ruleIndex) {
@@ -271,6 +275,7 @@ public class ModelUtils {
             }
         }
         
+        @CheckForNull
         public Rule getResolvedRule() {
             return rule;
         }
@@ -287,7 +292,7 @@ public class ModelUtils {
         
         private final Model model;
         private final Media media;
-        private CharSequence ruleId;
+        @NullAllowed private CharSequence ruleId;
         
         private int ruleIndex = -1; //if there're more Rules with same ID
         
@@ -340,7 +345,7 @@ public class ModelUtils {
         private final int ruleIndex;
         
         private int index;
-        private Media rule;
+        @NullAllowed private Media rule;
         private boolean cancelled;
 
         public ResolveMediaRefModelVisitor(Model model, CharSequence ruleId, int ruleIndex) {
@@ -366,6 +371,7 @@ public class ModelUtils {
             }
         }
         
+        @CheckForNull
         public Media getResolvedMedia() {
             return rule;
         }

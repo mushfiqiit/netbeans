@@ -27,6 +27,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.javascript.nodejs.exec.NpmExecutable;
 import org.netbeans.modules.javascript.nodejs.file.PackageJson;
@@ -227,7 +228,7 @@ public final class NpmProblemsProvider implements ProjectProblemsProvider {
     private final class NpmInstallResult implements Future<Result> {
 
         // @GuardedBy("this")
-        private Future<Integer> task;
+        @NullAllowed private Future<Integer> task;
 
 
         @Override

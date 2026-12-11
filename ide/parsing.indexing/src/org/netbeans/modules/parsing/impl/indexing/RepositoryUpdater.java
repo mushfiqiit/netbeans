@@ -669,7 +669,7 @@ public final class RepositoryUpdater implements PathRegistryListener, PropertyCh
 
     private final FileEventLog eventQueue = new FileEventLog();
 
-    private void fileFolderCreatedImpl(FileEvent fe, Boolean source) {
+    private void fileFolderCreatedImpl(FileEvent fe, @NullAllowed Boolean source) {
         FileObject fo = fe.getFile();
         if (isCacheFile(fo)) {
             return;
@@ -788,7 +788,7 @@ public final class RepositoryUpdater implements PathRegistryListener, PropertyCh
         }
     }
 
-    private void fileChangedImpl (FileEvent fe, Boolean source) {
+    private void fileChangedImpl (FileEvent fe, @NullAllowed Boolean source) {
         FileObject fo = fe.getFile();
         if (isCacheFile(fo)) {
             return;
@@ -861,7 +861,7 @@ public final class RepositoryUpdater implements PathRegistryListener, PropertyCh
         }
     }
 
-    private void fileDeletedImpl(FileEvent fe, Boolean source) {
+    private void fileDeletedImpl(FileEvent fe, @NullAllowed Boolean source) {
         FileObject fo = fe.getFile();
         if (isCacheFile(fo)) {
             return;
@@ -928,7 +928,7 @@ public final class RepositoryUpdater implements PathRegistryListener, PropertyCh
         }
     }
 
-    private void fileRenamedImpl(FileRenameEvent fe, Boolean  source) {
+    private void fileRenamedImpl(FileRenameEvent fe, @NullAllowed Boolean  source) {
         FileObject fo = fe.getFile();
         if (isCacheFile(fo)) {
             return;
@@ -1243,7 +1243,7 @@ public final class RepositoryUpdater implements PathRegistryListener, PropertyCh
     // Private implementation
     // -----------------------------------------------------------------------
 
-    private static RepositoryUpdater instance;
+    @NullAllowed private static RepositoryUpdater instance;
 
     private static final Logger LOGGER = Logger.getLogger(RepositoryUpdater.class.getName());
     private static final Logger TEST_LOGGER = Logger.getLogger(RepositoryUpdater.class.getName() + ".tests"); //NOI18N
@@ -1265,7 +1265,7 @@ public final class RepositoryUpdater implements PathRegistryListener, PropertyCh
 
     /* test */ static final List<URL> UNKNOWN_ROOT = Collections.unmodifiableList(new LinkedList<>());
     /* test */ static final List<URL> NONEXISTENT_ROOT = Collections.unmodifiableList(new LinkedList<>());
-    /* test */@SuppressWarnings("PackageVisibleField")
+    /* test */@NullAllowed @SuppressWarnings("PackageVisibleField")
     static volatile Source unitTestActiveSource;
 
     @org.netbeans.api.annotations.common.SuppressWarnings(
@@ -1295,9 +1295,9 @@ public final class RepositoryUpdater implements PathRegistryListener, PropertyCh
 
     private volatile State state = State.CREATED;
 
-    private volatile Reference<Document> activeDocumentRef = null;
+    @NullAllowed private volatile Reference<Document> activeDocumentRef = null;
     private Lookup.Result<? extends IndexingActivityInterceptor> indexingActivityInterceptors = null;
-    private IndexingController controller;
+    @NullAllowed private IndexingController controller;
 
     private final Object lastOwningSourceRootCacheLock = new Object();
 
@@ -1327,7 +1327,7 @@ public final class RepositoryUpdater implements PathRegistryListener, PropertyCh
         this.worker = new Task(Lookup.getDefault());
     }
 
-    private void handleActiveDocumentChange(Document deactivated, Document activated) {
+    private void handleActiveDocumentChange(@NullAllowed Document deactivated, @NullAllowed Document activated) {
         if (deactivated == null && activated == null) {
             //No change
             return;
@@ -1411,7 +1411,8 @@ public final class RepositoryUpdater implements PathRegistryListener, PropertyCh
                     try {
                         final Callable<FileObject> indexFolderFactory =
                             new Callable<FileObject>() {
-                                private FileObject cache;
+                                @NullAllowed private FileObject cache;
+                                @CheckForNull
                                 @Override
                                 public FileObject call() throws Exception {
                                     if (cache == null) {
@@ -1573,6 +1574,7 @@ public final class RepositoryUpdater implements PathRegistryListener, PropertyCh
         worker.schedule(work, false);
     }
 
+    @CheckForNull
     public Pair<URL, FileObject> getOwningSourceRoot(Object fileOrDoc) {
         FileObject file;
         Document doc = null;
@@ -1639,6 +1641,7 @@ public final class RepositoryUpdater implements PathRegistryListener, PropertyCh
         }
     }
 
+    @CheckForNull
     Pair<URL, FileObject> getOwningBinaryRoot(final FileObject fo) {
         if (fo == null) {
             return null;
@@ -1664,10 +1667,11 @@ public final class RepositoryUpdater implements PathRegistryListener, PropertyCh
         return null;
     }
 
+    @CheckForNull
     @org.netbeans.api.annotations.common.SuppressWarnings(
     value="DMI_BLOCKING_METHODS_ON_URL",
     justification="URLs have never host part")
-    private static ClassPath.Entry getClassPathEntry (final FileObject root) {
+    private static ClassPath.Entry getClassPathEntry (@NullAllowed final FileObject root) {
         if (root != null) {
             Set<String> ids = PathRegistry.getDefault().getSourceIdsFor(root.toURL());
             if (ids != null) {
@@ -1724,7 +1728,7 @@ public final class RepositoryUpdater implements PathRegistryListener, PropertyCh
     private static boolean findDependencies(
             final URL rootURL,
             final DependenciesContext ctx,
-            Set<String> sourceIds,
+            @NullAllowed Set<String> sourceIds,
             Set<String> libraryIds,
             Set<String> binaryLibraryIds,
             @NonNull final CancelRequest cancelRequest,
@@ -2155,12 +2159,12 @@ public final class RepositoryUpdater implements PathRegistryListener, PropertyCh
         private final boolean steady;
         private final CountDownLatch latch = new CountDownLatch(1);
         private final CancelRequestImpl cancelRequest = new CancelRequestImpl(cancelled);
-        private final String progressTitle;
+        @NullAllowed private final String progressTitle;
         private final SuspendStatus suspendStatus;
-        private volatile LogContext logCtx;
+        @NullAllowed private volatile LogContext logCtx;
         private final Object progressLock = new Object();
         //@GuardedBy("progressLock")
-        private ProgressHandle progressHandle = null;
+        @NullAllowed private ProgressHandle progressHandle = null;
         //@GuardedBy("progressLock")
         private int progress = -1;
         //Indexer statistics <IndexerName,{InvocationCount,CumulativeTime}>
@@ -2168,7 +2172,7 @@ public final class RepositoryUpdater implements PathRegistryListener, PropertyCh
         //visibility. The Work.scanBinaries modifies the map from multiple threads.
         private final Map<String,int[]> indexerStatistics = Collections.<String, int[]>synchronizedMap(new HashMap<>());
         private volatile boolean reportIndexerStatistics;
-        private volatile SourceIndexers sourceIndexers;
+        @NullAllowed private volatile SourceIndexers sourceIndexers;
 
         protected Work(
                 final boolean followUpJob,
@@ -2190,7 +2194,7 @@ public final class RepositoryUpdater implements PathRegistryListener, PropertyCh
         protected Work(
                 final boolean followUpJob,
                 final boolean checkEditor,
-                final String progressTitle,
+                @NullAllowed final String progressTitle,
                 final boolean steady,
                 @NonNull final SuspendStatus suspendStatus,
                 @NullAllowed final LogContext logCtx) {
@@ -3510,11 +3514,12 @@ public final class RepositoryUpdater implements PathRegistryListener, PropertyCh
             return finished.get();
         }
 
+        @CheckForNull
         public final String getProgressTitle() {
             return progressTitle;
         }
 
-        public final void setProgressHandle(ProgressHandle progressHandle) {
+        public final void setProgressHandle(@NullAllowed ProgressHandle progressHandle) {
             synchronized (progressLock) {
                 this.progressHandle = progressHandle;
             }
@@ -3533,6 +3538,7 @@ public final class RepositoryUpdater implements PathRegistryListener, PropertyCh
                 + "[followUpJob=" + followUpJob + ", checkEditor=" + checkEditor; //NOI18N
         }
 
+        @CheckForNull
         protected final Source getActiveSource() {
             final Source utActiveSrc = unitTestActiveSource;
             if (utActiveSrc != null) {
@@ -3703,7 +3709,7 @@ public final class RepositoryUpdater implements PathRegistryListener, PropertyCh
         //@NotThreadSafe
         final class UsedIndexables {
             private final Collection<Iterable<? extends Indexable>> usedIndexables = new ArrayDeque<>();
-            private  Iterable<? extends Indexable> cache;
+            @NullAllowed private  Iterable<? extends Indexable> cache;
 
 
             UsedIndexables() {
@@ -3719,6 +3725,7 @@ public final class RepositoryUpdater implements PathRegistryListener, PropertyCh
                 cache = null;
             }
 
+            @CheckForNull
             Iterable<? extends Indexable> get() {
                 if (usedIndexables.isEmpty()) {
                     return null;
@@ -3733,7 +3740,7 @@ public final class RepositoryUpdater implements PathRegistryListener, PropertyCh
         private static final class CancelRequestImpl implements CancelRequest {
 
             private final AtomicBoolean cancelled;
-            private Boolean successStatus;
+            @NullAllowed private Boolean successStatus;
 
             CancelRequestImpl(@NonNull final AtomicBoolean cancelled) {
                 Parameters.notNull("cancelled", cancelled); //NOI18N
@@ -4465,9 +4472,9 @@ public final class RepositoryUpdater implements PathRegistryListener, PropertyCh
         private final Set<Pair<Object, Boolean>> suspectFilesOrFileObjects;
         private final FSRefreshInterceptor interceptor;
 
-        private DependenciesContext depCtx;
-        private Map<URL, Set<FileObject>> fullRescanFiles;
-        private Map<URL, Set<FileObject>> checkTimestampFiles;
+        @NullAllowed private DependenciesContext depCtx;
+        @NullAllowed private Map<URL, Set<FileObject>> fullRescanFiles;
+        @NullAllowed private Map<URL, Set<FileObject>> checkTimestampFiles;
 
         @org.netbeans.api.annotations.common.SuppressWarnings(
         value="DMI_COLLECTION_OF_URLS",
@@ -4776,11 +4783,11 @@ public final class RepositoryUpdater implements PathRegistryListener, PropertyCh
         private boolean useInitialState;
         private boolean refreshNonExistentDeps;
 
-        private DependenciesContext depCtx;
+        @NullAllowed private DependenciesContext depCtx;
 
         // flag that no projects are opened, and no real scanning work is expected
         private boolean shouldDoNothing;
-        private Level   previousLevel;
+        @NullAllowed private Level   previousLevel;
 
         @org.netbeans.api.annotations.common.SuppressWarnings(
         value="DMI_COLLECTION_OF_URLS",
@@ -5331,7 +5338,7 @@ public final class RepositoryUpdater implements PathRegistryListener, PropertyCh
         protected final boolean scanBinary(
                 @NonNull final URL root,
                 @NonNull final BinaryIndexers binaryIndexers,
-                final AtomicInteger scannedRootsCnt) {
+                @NullAllowed final AtomicInteger scannedRootsCnt) {
             try {
                 final Callable<Boolean> action = () -> {
                     boolean success = false;
@@ -6148,12 +6155,12 @@ public final class RepositoryUpdater implements PathRegistryListener, PropertyCh
         private final List<Long> protectedOwners = new LinkedList<>();
         private final Lookup globalLookup;
         //@GuardedBy("todo")
-        private Thread offProtectedMode;
+        @NullAllowed private Thread offProtectedMode;
         private boolean followUpWorksSorted = true;
-        private Work workInProgress = null;
+        @NullAllowed private Work workInProgress = null;
         private boolean scheduled = false;
         private boolean allCancelled = false;
-        private List<Runnable> followupTasks = null;
+        @NullAllowed private List<Runnable> followupTasks = null;
 
         private void _run() {
             ProgressHandle progressHandle = null;
@@ -6219,6 +6226,7 @@ public final class RepositoryUpdater implements PathRegistryListener, PropertyCh
                 }
             }
         }
+        @CheckForNull
         @org.netbeans.api.annotations.common.SuppressWarnings(
         value="DMI_COLLECTION_OF_URLS",
         justification="URLs have never host part")
@@ -6358,7 +6366,7 @@ public final class RepositoryUpdater implements PathRegistryListener, PropertyCh
         final boolean useInitialState;
         final boolean refreshNonExistentDeps;
         private final Callable<SourceIndexers> indexersProvider;
-        private Set<String> indexerNames;
+        @NullAllowed private Set<String> indexerNames;
 
         @org.netbeans.api.annotations.common.SuppressWarnings(
         value="DMI_COLLECTION_OF_URLS",
@@ -6464,9 +6472,9 @@ public final class RepositoryUpdater implements PathRegistryListener, PropertyCh
             return new SourceIndexers(detectChanges);
         }
 
-        public final Set<IndexerCache.IndexerInfo<CustomIndexerFactory>> changedCifs;
+        @NullAllowed public final Set<IndexerCache.IndexerInfo<CustomIndexerFactory>> changedCifs;
         public final Collection<? extends IndexerCache.IndexerInfo<CustomIndexerFactory>> cifInfos;
-        public final Set<IndexerCache.IndexerInfo<EmbeddingIndexerFactory>> changedEifs;
+        @NullAllowed public final Set<IndexerCache.IndexerInfo<EmbeddingIndexerFactory>> changedEifs;
         public final Map<String, Collection<IndexerCache.IndexerInfo<EmbeddingIndexerFactory>>> eifInfosMap;
 
         private SourceIndexers(boolean detectChanges) {
@@ -6518,7 +6526,7 @@ public final class RepositoryUpdater implements PathRegistryListener, PropertyCh
         }
 
         @Override
-        public void exitProtectedMode(Runnable followUpTask) {
+        public void exitProtectedMode(@NullAllowed Runnable followUpTask) {
             worker.exitProtectedMode(Thread.currentThread().getId(), followUpTask);
         }
 
@@ -6564,7 +6572,7 @@ public final class RepositoryUpdater implements PathRegistryListener, PropertyCh
     @ServiceProvider(service=IndexingActivityInterceptor.class)
     public static final class FSRefreshInterceptor implements IndexingActivityInterceptor {
 
-        private FileSystem.AtomicAction activeAA = null;
+        @NullAllowed private FileSystem.AtomicAction activeAA = null;
         private boolean ignoreFsEvents = false;
 
         public FSRefreshInterceptor() {
@@ -6627,9 +6635,9 @@ public final class RepositoryUpdater implements PathRegistryListener, PropertyCh
     } // End of LexicographicComparator class
 
     private final class FCL extends FileChangeAdapter {
-        private final Boolean listeningOnSources;
+        @NullAllowed private final Boolean listeningOnSources;
 
-        public FCL(Boolean listeningOnSources) {
+        public FCL(@NullAllowed Boolean listeningOnSources) {
             this.listeningOnSources = listeningOnSources;
         }
 
@@ -6748,7 +6756,7 @@ public final class RepositoryUpdater implements PathRegistryListener, PropertyCh
     }
 
     private static final RequestProcessor SAMPLER_RP = new RequestProcessor("Repository Updater Sampler"); // NOI18N
-    private static volatile SamplerInvoker currentSampler;
+    @NullAllowed private static volatile SamplerInvoker currentSampler;
 
     /**
      * Spy class that starts sampling after a approximate period of time after indexer starts, to
@@ -6758,20 +6766,20 @@ public final class RepositoryUpdater implements PathRegistryListener, PropertyCh
      */
     private static class SamplerInvoker implements Runnable, Callable<byte[]> {
         //@GuardedBy("this")
-        private ProfilerSupport sampler;
+        @NullAllowed private ProfilerSupport sampler;
         private final String indexerName;
-        private RequestProcessor.Task scheduled;
-        private final URL root;
+        @NullAllowed private RequestProcessor.Task scheduled;
+        @NullAllowed private final URL root;
         private final int estimate;
 
-       public SamplerInvoker(String indexerName, int delay, URL root) {
+       public SamplerInvoker(String indexerName, int delay, @NullAllowed URL root) {
             this.estimate = delay;
             this.indexerName = indexerName;
             this.root = root;
         }
 
         @SuppressWarnings("AccessingNonPublicFieldOfAnotherObject")
-        public static void start(LogContext ctx, String indexerName, int delay, URL root) {
+        public static void start(LogContext ctx, String indexerName, int delay, @NullAllowed URL root) {
             if (delay <= 0) {
                 return;
             }
@@ -6813,6 +6821,7 @@ public final class RepositoryUpdater implements PathRegistryListener, PropertyCh
             }
         }
 
+        @CheckForNull
         @Override
         public synchronized byte[] call() throws Exception {
             if (sampler == null) {

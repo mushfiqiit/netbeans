@@ -41,6 +41,7 @@ import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.FileUtils;
 import org.netbeans.modules.php.api.util.UiUtils;
 import org.netbeans.modules.php.nette.tester.commands.Tester;
@@ -86,7 +87,7 @@ public class TesterOptionsPanel extends JPanel {
         return testerPathTextField.getText();
     }
 
-    public void setTesterPath(String path) {
+    public void setTesterPath(@NullAllowed String path) {
         testerPathTextField.setText(path);
     }
 
@@ -94,7 +95,7 @@ public class TesterOptionsPanel extends JPanel {
         return phpIniTextField.getText();
     }
 
-    public void setPhpIniPath(String path) {
+    public void setPhpIniPath(@NullAllowed String path) {
         phpIniTextField.setText(path);
     }
 
@@ -103,7 +104,7 @@ public class TesterOptionsPanel extends JPanel {
         return (String) binaryExecutableComboBox.getSelectedItem();
     }
 
-    public void setBinaryExecutable(String binaryExecutable) {
+    public void setBinaryExecutable(@NullAllowed String binaryExecutable) {
         binaryExecutableComboBox.setSelectedItem(binaryExecutable);
     }
 

@@ -22,6 +22,7 @@ import com.sun.source.util.TreePath;
 import java.util.Collections;
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.project.FileOwnerQuery;
@@ -91,6 +92,7 @@ public class IncompleteClassPath implements ErrorRule<Void> {
             return NbBundle.getMessage(IncompleteClassPath.class, "TXT_ResolveProjectProblems");
         }
 
+        @CheckForNull
         @Override
         public ChangeInfo implement() throws Exception {
             ProjectProblems.showCustomizer(prj);

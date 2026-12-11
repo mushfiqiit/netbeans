@@ -24,6 +24,7 @@ import java.lang.ref.Reference;
 import java.lang.ref.WeakReference;
 import java.util.LinkedList;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.debugger.BreakpointsActivationProvider;
 
 /**
@@ -53,7 +54,7 @@ public final class ActiveBreakpoints {
 
     private static final ActiveBreakpoints UNSUPPORTED = new ActiveBreakpoints(null);
 
-    private final BreakpointsActivationProvider bap;
+    @NullAllowed private final BreakpointsActivationProvider bap;
 
     /**
      * Get an ActiveBreakpoints instance for a debugger engine.
@@ -90,7 +91,7 @@ public final class ActiveBreakpoints {
         }
     }
 
-    private ActiveBreakpoints(BreakpointsActivationProvider bap) {
+    private ActiveBreakpoints(@NullAllowed BreakpointsActivationProvider bap) {
         this.bap = bap;
     }
 

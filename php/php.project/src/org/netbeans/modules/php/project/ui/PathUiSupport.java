@@ -40,6 +40,8 @@ import javax.swing.ListCellRenderer;
 import javax.swing.ListSelectionModel;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.modules.php.project.PhpProject;
 import org.netbeans.modules.php.project.classpath.BasePathSupport;
@@ -190,11 +192,11 @@ public final class PathUiSupport {
                 = "org/netbeans/modules/php/project/ui/resources/brokenProjectBadge.gif"; //NOI18N
 
         private static final ImageIcon ICON_BROKEN_BADGE = ImageUtilities.loadImageIcon(RESOURCE_ICON_BROKEN_BADGE, false);
-        private static Icon ICON_FOLDER = null;
-        private static Icon ICON_BROKEN_FOLDER = null;
+        @NullAllowed private static Icon ICON_FOLDER = null;
+        @NullAllowed private static Icon ICON_BROKEN_FOLDER = null;
 
         private final DefaultListCellRenderer delegate = new DefaultListCellRenderer();
-        private final PropertyEvaluator evaluator;
+        @NullAllowed private final PropertyEvaluator evaluator;
         private final FileObject projectFolder;
 
         private static final Map<String, String> WELL_KNOWN_PATHS_NAMES = new HashMap<>();
@@ -208,7 +210,7 @@ public final class PathUiSupport {
             this(null, null);
         }
 
-        public ClassPathListCellRenderer(PropertyEvaluator evaluator, FileObject projectFolder) {
+        public ClassPathListCellRenderer(@NullAllowed PropertyEvaluator evaluator, FileObject projectFolder) {
             super();
 
             this.evaluator = evaluator;
@@ -262,6 +264,7 @@ public final class PathUiSupport {
             }
         }
 
+        @CheckForNull
         private String getToolTipText(BasePathSupport.Item item) {
             switch (item.getType()) {
                 case FOLDER:
@@ -301,13 +304,13 @@ public final class PathUiSupport {
 
     public static final class EditMediator implements ActionListener, ListSelectionListener {
 
-        private final PhpProject project;
+        @NullAllowed private final PhpProject project;
         private final JList<BasePathSupport.Item> list;
         private final DefaultListModel<BasePathSupport.Item> listModel;
         private final ListSelectionModel selectionModel;
         private final ButtonModel addFolder;
         private final ButtonModel remove;
-        private final ButtonModel moveUp;
+        @NullAllowed private final ButtonModel moveUp;
         private final ButtonModel moveDown;
         private final FileChooserDirectoryHandler directoryHandler;
 
@@ -321,8 +324,8 @@ public final class PathUiSupport {
             this(project, list, addFolder, remove, null, null, directoryHandler);
         }
 
-        private EditMediator(PhpProject project, JList<BasePathSupport.Item> list, ButtonModel addFolder,
-                ButtonModel remove, ButtonModel moveUp, ButtonModel moveDown,
+        private EditMediator(@NullAllowed PhpProject project, JList<BasePathSupport.Item> list, ButtonModel addFolder,
+                ButtonModel remove, @NullAllowed ButtonModel moveUp, ButtonModel moveDown,
                 FileChooserDirectoryHandler directoryHandler) {
             assert directoryHandler != null;
 
@@ -417,7 +420,7 @@ public final class PathUiSupport {
          * Handles changes in the selection.
          */
         @Override
-        public void valueChanged(ListSelectionEvent e) {
+        public void valueChanged(@NullAllowed ListSelectionEvent e) {
             // addFolder allways enabled
             remove.setEnabled(selectionModel.getMinSelectionIndex() != -1);
             if (moveUp != null) {
@@ -451,6 +454,7 @@ public final class PathUiSupport {
 
         public interface FileChooserDirectoryHandler {
             String getDirKey();
+            @CheckForNull
             File getCurrentDirectory();
         }
 

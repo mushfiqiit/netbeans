@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.gradle.java.queries;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.gradle.java.api.GradleJavaSourceSet;
 import org.netbeans.modules.gradle.java.api.GradleJavaProject;
 import java.io.File;
@@ -48,6 +49,7 @@ public class GradleBinaryForSource implements BinaryForSourceQueryImplementation
         this.project = project;
     }
 
+    @CheckForNull
     @Override
     public BinaryForSourceQuery.Result findBinaryRoots(URL sourceRoot) {
         Res ret = cache.get(sourceRoot);

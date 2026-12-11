@@ -19,6 +19,7 @@
 package org.netbeans.modules.gradle.spi.execute;
 
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.gradle.api.execute.GradleDistributionManager.GradleDistribution;
 
 /**
@@ -38,6 +39,7 @@ public interface GradleDistributionProvider {
      *
      * @return The {@link GradleDistribution} to use for the project.
      */
+    @CheckForNull
     GradleDistribution getGradleDistribution();
 
     /**

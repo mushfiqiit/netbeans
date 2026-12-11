@@ -37,6 +37,8 @@ import java.util.logging.Logger;
 import javax.swing.Icon;
 import javax.swing.event.*;
 import org.netbeans.api.actions.Savable;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.api.progress.ProgressHandleFactory;
 import org.netbeans.modules.openide.loaders.DataObjectAccessor;
@@ -122,7 +124,7 @@ implements Node.Cookie, Serializable, HelpCtx.Provider, Lookup.Provider {
     /** the node delegate for this data object 
      * &#64;GuardedBy(LOCK)
        */
-    private transient Node nodeDelegate;
+    @NullAllowed private transient Node nodeDelegate;
     private static final Node BEING_CREATED = Node.EMPTY.cloneNode();
 
     /** item with info about this data object 
@@ -141,7 +143,7 @@ implements Node.Cookie, Serializable, HelpCtx.Provider, Lookup.Provider {
     /** vetoable property change listener support 
         *  &#64;GuardedBy(LOCK)
         */
-    private VetoableChangeSupport vetoableChangeSupport;
+    @NullAllowed private VetoableChangeSupport vetoableChangeSupport;
 
     /** Lock used for ensuring there will be just one node delegate 
        * and also to synchronize on other changed aspects inside of a single DataObject
@@ -375,6 +377,7 @@ implements Node.Cookie, Serializable, HelpCtx.Provider, Lookup.Provider {
     /** Access method for node delagate.
      * @return node delegate or null
      */
+    @CheckForNull
     final Node getNodeDelegateOrNull () {
         synchronized (LOCK) {
             return nodeDelegate;
@@ -770,7 +773,7 @@ implements Node.Cookie, Serializable, HelpCtx.Provider, Lookup.Provider {
     *
     * @exception IOException if an error occurs
     */
-    public final void rename (String name) throws IOException {
+    public final void rename (@NullAllowed String name) throws IOException {
         if (name == null || name.trim ().length ()==0) {
             IllegalArgumentException iae = new IllegalArgumentException (this.getName ());
             String msg = NbBundle.getMessage (DataObject.class,
@@ -781,8 +784,8 @@ implements Node.Cookie, Serializable, HelpCtx.Provider, Lookup.Provider {
         
         
         class Op implements FileSystem.AtomicAction {
-            FileObject oldPf;
-            FileObject newPf;
+            @NullAllowed FileObject oldPf;
+            @NullAllowed FileObject newPf;
             
             String oldName;
             String newName;
@@ -840,7 +843,7 @@ implements Node.Cookie, Serializable, HelpCtx.Provider, Lookup.Provider {
         "LBL_Moving=Moving {0}"})
     public final void move (final DataFolder df) throws IOException {
         class Op implements FileSystem.AtomicAction {
-            FileObject old;
+            @NullAllowed FileObject old;
             public void run () throws IOException {
                 if ((getFolder () == null)) return; // cannot move filesystem root
                 if (df.equals (getFolder ())) return; // if the destination folder is the same as the current one ==>> do nothing
@@ -932,7 +935,7 @@ implements Node.Cookie, Serializable, HelpCtx.Provider, Lookup.Provider {
     * @exception IOException if an error occured
     */
     public final DataObject createFromTemplate (
-        final DataFolder f, final String name
+        final DataFolder f, @NullAllowed final String name
     ) throws IOException {
         return createFromTemplate(f, name, Collections.<String,Object>emptyMap());
     }
@@ -951,7 +954,7 @@ implements Node.Cookie, Serializable, HelpCtx.Provider, Lookup.Provider {
     * @since 6.1
     */
     public final DataObject createFromTemplate(
-        final DataFolder f, final String name, final Map<String,? extends Object> parameters
+        final DataFolder f, @NullAllowed final String name, final Map<String,? extends Object> parameters
     ) throws IOException {
         CreateAction create = new CreateAction(this, f, name, parameters);
         invokeAtomicAction (f.getPrimaryFile (), create, null);
@@ -995,7 +998,7 @@ implements Node.Cookie, Serializable, HelpCtx.Provider, Lookup.Provider {
     
     /** Invokes atomic action. 
      */
-    private void invokeAtomicAction (FileObject target, final FileSystem.AtomicAction action, final Object lockTheSession) throws IOException {
+    private void invokeAtomicAction (FileObject target, final FileSystem.AtomicAction action, @NullAllowed final Object lockTheSession) throws IOException {
         FileSystem.AtomicAction toRun;
         
         if (lockTheSession != null) {
@@ -1063,7 +1066,7 @@ implements Node.Cookie, Serializable, HelpCtx.Provider, Lookup.Provider {
     * @param oldValue old value
     * @param newValue new value
     */
-    protected final void firePropertyChange (String name, Object oldValue, Object newValue) {
+    protected final void firePropertyChange (String name, @NullAllowed Object oldValue, @NullAllowed Object newValue) {
         PropertyChangeSupport ch = changeSupport;
         if (ch != null) {
             ch.firePropertyChange(name, oldValue, newValue);
@@ -1274,6 +1277,7 @@ implements Node.Cookie, Serializable, HelpCtx.Provider, Lookup.Provider {
         *   recognize this object (or its group)
         * @see DataLoader
         */
+        @CheckForNull
         public DataObject findDataObject(FileObject fo, Set<? super FileObject> recognized)
         throws IOException;
     }
@@ -1575,7 +1579,7 @@ implements Node.Cookie, Serializable, HelpCtx.Provider, Lookup.Provider {
             }
         }
         
-        public static Map<String, Object> getCallParameters(String name) {
+        public static Map<String, Object> getCallParameters(@NullAllowed String name) {
             CreateAction c  = CURRENT.get();
             if (c == null || c.param == null) {
                 return Collections.emptyMap();

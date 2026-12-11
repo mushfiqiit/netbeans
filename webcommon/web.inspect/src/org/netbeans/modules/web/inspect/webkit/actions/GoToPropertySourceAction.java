@@ -24,6 +24,8 @@ import java.util.Collections;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.AbstractAction;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.lib.api.CssParserResult;
 import org.netbeans.modules.css.model.api.Declaration;
 import org.netbeans.modules.css.model.api.Model;
@@ -150,7 +152,7 @@ public class GoToPropertySourceAction extends AbstractAction {
         /** Property to jump to. */
         private final Property property;
         /** Name of the shorthand property that corresponds to the property to jump to. */
-        private final String shorthand;
+        @NullAllowed private final String shorthand;
 
         /**
          * Creates a new {@code GoToPropertyTask}.
@@ -160,7 +162,7 @@ public class GoToPropertySourceAction extends AbstractAction {
          * @param property property to jump to.
          * @param shorthand name of the shorthand property that corresponds to the property to jump to.
          */
-        GoToPropertyTask(FileObject fob, org.netbeans.modules.web.webkit.debugging.api.css.Rule rule, Property property, String shorthand) {
+        GoToPropertyTask(FileObject fob, org.netbeans.modules.web.webkit.debugging.api.css.Rule rule, Property property, @NullAllowed String shorthand) {
             this.fob = fob;
             this.rule = rule;
             this.property = property;
@@ -210,6 +212,7 @@ public class GoToPropertySourceAction extends AbstractAction {
                      * @return property of the given name in the specified rule
                      * or {@code null} if such property cannot be found.
                      */
+                    @CheckForNull
                     private org.netbeans.modules.css.model.api.PropertyDeclaration findProperty(Rule rule, String propertyName) {
                         for (Declaration declaration : rule.getDeclarations().getDeclarations()) {
                             org.netbeans.modules.css.model.api.PropertyDeclaration modelPropertyDeclaration = declaration.getPropertyDeclaration();

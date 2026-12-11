@@ -43,6 +43,7 @@ import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.text.BadLocationException;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.StringUtils;
 import org.openide.DialogDescriptor;
 import org.openide.DialogDisplayer;
@@ -217,7 +218,7 @@ public class UserAnnotationPanel extends JPanel implements HelpCtx.Provider {
         }
     }
 
-    private void setDocumentation(String documentation) {
+    private void setDocumentation(@NullAllowed String documentation) {
         try {
             sourceEditorPane.getDocument().insertString(0, documentation, null);
         } catch (BadLocationException ex) {

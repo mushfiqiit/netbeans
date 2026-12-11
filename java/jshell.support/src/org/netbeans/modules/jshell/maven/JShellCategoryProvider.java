@@ -19,6 +19,7 @@
 package org.netbeans.modules.jshell.maven;
 
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.maven.api.NbMavenProject;
 import org.netbeans.modules.maven.api.customizer.ModelHandle2;
@@ -43,6 +44,7 @@ public class JShellCategoryProvider implements CompositeCategoryProvider {
     public static final String CATEGORY = "JSHELL";
     public static final String CATEGORY_FULL = ModelHandle2.PANEL_RUN + "/" + CATEGORY;
     
+    @CheckForNull
     @Override
     public ProjectCustomizer.Category createCategory(Lookup context) {
         // suppress panel for JEE projects ... generally anything other than JAR packaging
@@ -63,6 +65,7 @@ public class JShellCategoryProvider implements CompositeCategoryProvider {
         );
     }
 
+    @CheckForNull
     @Override
     public JComponent createComponent(ProjectCustomizer.Category category, Lookup context) {
         Project prj = context.lookup(Project.class);

@@ -30,6 +30,7 @@ import java.util.concurrent.Future;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.intent.CallbackResult;
@@ -124,6 +125,7 @@ public final class Intent {
     public @NonNull Future<Object> execute() {
         return IntentHandler.RP.submit(new Callable<Object>() {
 
+            @CheckForNull
             @Override
             public Object call() throws Exception {
                 SettableResult sr = new SettableResult();
@@ -235,7 +237,7 @@ public final class Intent {
         }
     }
 
-    private static void invoke(Intent intent, Result resultOrNull) {
+    private static void invoke(Intent intent, @NullAllowed Result resultOrNull) {
 
         Throwable lastException = null;
         boolean handled = false;

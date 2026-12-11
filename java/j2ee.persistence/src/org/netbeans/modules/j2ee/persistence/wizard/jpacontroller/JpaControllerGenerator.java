@@ -35,6 +35,7 @@ import javax.lang.model.type.DeclaredType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.Types;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.source.ClasspathInfo;
 import org.netbeans.api.java.source.CompilationController;
@@ -206,7 +207,7 @@ public class JpaControllerGenerator {
             final String fieldName, 
             final FileObject pkg, 
             final ElementHandle<ExecutableElement> idGetter, 
-            final String persistenceUnit, 
+            @NullAllowed final String persistenceUnit, 
             final String controllerClass,
             final String exceptionPackage, 
             final String entityClass, 
@@ -897,7 +898,7 @@ public class JpaControllerGenerator {
     }
     
     //mbohm: probably needs to be private; make public temporarily during refactoring.
-    public static String getRefOrMergeString(ExecutableElement relIdGetterElement, String relFieldToAttach) {
+    public static String getRefOrMergeString(@NullAllowed ExecutableElement relIdGetterElement, String relFieldToAttach) {
         String refOrMergeString = "em.merge(" + relFieldToAttach + ");\n";
         if (relIdGetterElement != null) {
             String relIdGetter = relIdGetterElement.getSimpleName().toString();

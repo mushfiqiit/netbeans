@@ -53,7 +53,7 @@ import org.openide.util.actions.Presenter;
 })
 public final class CreateBundleAction extends AbstractAction implements ContextAwareAction, Presenter.Popup {
 
-    private final ActionProvider actionProvider;
+    @NullAllowed private final ActionProvider actionProvider;
     private final Lookup context;
 
     public CreateBundleAction() {

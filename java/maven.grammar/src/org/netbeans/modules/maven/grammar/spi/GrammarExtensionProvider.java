@@ -22,7 +22,9 @@ package org.netbeans.modules.maven.grammar.spi;
 import java.util.Enumeration;
 import java.util.List;
 import org.jdom2.Element;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.xml.api.model.GrammarResult;
 import org.netbeans.modules.xml.api.model.HintContext;
 
@@ -32,8 +34,9 @@ import org.netbeans.modules.xml.api.model.HintContext;
  */
 public interface GrammarExtensionProvider {
 
-    @NonNull List<GrammarResult> getDynamicCompletion(String path, HintContext hintCtx, Element parent);
+    @NonNull List<GrammarResult> getDynamicCompletion(String path, HintContext hintCtx, @NullAllowed Element parent);
 
+    @CheckForNull
     Enumeration<GrammarResult> getDynamicValueCompletion(String path, HintContext virtualTextCtx, Element el);
 
 }

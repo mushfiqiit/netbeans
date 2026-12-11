@@ -178,7 +178,7 @@ public class LuceneIndex implements Index.Transactional, Index.WithTermFrequenci
         }
     }
 
-    private static void changeIndexReader(Object convertor, IndexReader in) {
+    private static void changeIndexReader(Object convertor, @NullAllowed IndexReader in) {
         if (convertor instanceof IndexReaderInjection iri) {
             iri.setIndexReader(in);
         }
@@ -649,12 +649,12 @@ public class LuceneIndex implements Index.Transactional, Index.WithTermFrequenci
         private final StoreCloseSynchronizer storeCloseSynchronizer;
         private volatile FSDirectory fsDir;
         //@GuardedBy("this")
-        private ByteBuffersDirectory memDir;
-        private CleanReference ref;
-        private IndexReader reader;
+        @NullAllowed private ByteBuffersDirectory memDir;
+        @NullAllowed private CleanReference ref;
+        @NullAllowed private IndexReader reader;
         private volatile boolean closed;
-        private volatile Throwable closeStackTrace;
-        private volatile Status validCache;
+        @NullAllowed private volatile Throwable closeStackTrace;
+        @NullAllowed private volatile Status validCache;
         private final IndexWriterReference indexWriterRef = new IndexWriterReference();
         private final ReadWriteLock rwLock = new java.util.concurrent.locks.ReentrantReadWriteLock();
 
@@ -941,6 +941,7 @@ public class LuceneIndex implements Index.Transactional, Index.WithTermFrequenci
             rwLock.readLock().unlock();
         }
         
+        @CheckForNull
         IndexReader acquireReader() throws IOException {
             rwLock.readLock().lock();
             IndexReader r = null;
@@ -954,7 +955,7 @@ public class LuceneIndex implements Index.Transactional, Index.WithTermFrequenci
             }
         }
         
-        void releaseReader(IndexReader r) {
+        void releaseReader(@NullAllowed IndexReader r) {
             if (r == null) {
                 return;
             }
@@ -962,6 +963,7 @@ public class LuceneIndex implements Index.Transactional, Index.WithTermFrequenci
             rwLock.readLock().unlock();
         }
         
+        @CheckForNull
         private synchronized IndexReader getReader () throws IOException {
             checkPreconditions();
             hit();
@@ -1117,11 +1119,11 @@ public class LuceneIndex implements Index.Transactional, Index.WithTermFrequenci
         private static final class IndexWriterReference {
 
             //@GuardedBy("this")
-            private Pair<Thread,Pair<Long,Exception>> openThread;
+            @NullAllowed private Pair<Thread,Pair<Long,Exception>> openThread;
             //@GuardedBy("this")
-            private Pair<Thread,Pair<Long,Exception>> txThread;
+            @NullAllowed private Pair<Thread,Pair<Long,Exception>> txThread;
             //@GuardedBy("this")
-            private IndexWriter indexWriter;
+            @NullAllowed private IndexWriter indexWriter;
             //@GuardedBy("this")
             private boolean modified;
 
@@ -1222,6 +1224,7 @@ public class LuceneIndex implements Index.Transactional, Index.WithTermFrequenci
 
         private final class CleanReference extends SoftReference<ByteBuffersDirectory> implements Runnable {
             
+            @NullAllowed
             @SuppressWarnings("VolatileArrayField")
             private volatile Directory hardRef; //clearHRef may be called by more concurrently (read lock).
             private final AtomicLong size = new AtomicLong();  //clearHRef may be called by more concurrently (read lock).
@@ -1335,6 +1338,7 @@ public class LuceneIndex implements Index.Transactional, Index.WithTermFrequenci
             }
         }
 
+        @CheckForNull
         synchronized Future<Void> getSync() {
             if (depth == 0 || isWriterThread.get() == Boolean.TRUE) {
                 return null;

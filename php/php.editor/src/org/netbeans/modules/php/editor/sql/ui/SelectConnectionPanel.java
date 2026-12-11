@@ -20,6 +20,8 @@
 package org.netbeans.modules.php.editor.sql.ui;
 
 import java.awt.Dialog;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.db.explorer.ConnectionManager;
 import org.netbeans.api.db.explorer.DatabaseConnection;
 import org.netbeans.api.db.explorer.support.DatabaseExplorerUIs;
@@ -39,9 +41,10 @@ public final class SelectConnectionPanel extends javax.swing.JPanel {
     private final boolean passwordRequired;
 
     private DialogDescriptor descriptor;
-    private DatabaseConnection dbconn;
+    @NullAllowed private DatabaseConnection dbconn;
 
-    public static DatabaseConnection selectConnection(DatabaseConnection selectedDBConn, boolean mySQLOnly, boolean passwordRequired) {
+    @CheckForNull
+    public static DatabaseConnection selectConnection(@NullAllowed DatabaseConnection selectedDBConn, boolean mySQLOnly, boolean passwordRequired) {
         SelectConnectionPanel panel = new SelectConnectionPanel(selectedDBConn, mySQLOnly, passwordRequired);
         DialogDescriptor desc = new DialogDescriptor(panel, NbBundle.getMessage(SelectConnectionPanel.class, "MSG_SelectConnection"));
         desc.createNotificationLineSupport();
@@ -59,7 +62,7 @@ public final class SelectConnectionPanel extends javax.swing.JPanel {
         return selectedDBConn;
     }
 
-    private SelectConnectionPanel(DatabaseConnection dbconn, boolean mySQLOnly, boolean passwordRequired) {
+    private SelectConnectionPanel(@NullAllowed DatabaseConnection dbconn, boolean mySQLOnly, boolean passwordRequired) {
         this.dbconn = dbconn;
         this.mySQLOnly = mySQLOnly;
         this.passwordRequired = passwordRequired;
@@ -97,7 +100,7 @@ public final class SelectConnectionPanel extends javax.swing.JPanel {
         setErrorMessage(errorMessage);
     }
 
-    private void setErrorMessage(String message) {
+    private void setErrorMessage(@NullAllowed String message) {
         if (message == null) {
             descriptor.getNotificationLineSupport().clearMessages();
         } else {

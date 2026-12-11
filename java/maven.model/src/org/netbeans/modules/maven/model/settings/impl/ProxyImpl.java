@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.maven.model.settings.impl;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.maven.model.settings.Proxy;
 import org.netbeans.modules.maven.model.settings.SettingsComponentVisitor;
 import org.netbeans.modules.maven.model.settings.SettingsModel;
@@ -58,6 +59,7 @@ public class ProxyImpl extends SettingsComponentImpl implements Proxy {
                 getModel().getSettingsQNames().ID.getQName());
     }
 
+    @CheckForNull
     @Override
     public Boolean getActive() {
         String str = getChildElementText(getModel().getSettingsQNames().ACTIVE.getQName());

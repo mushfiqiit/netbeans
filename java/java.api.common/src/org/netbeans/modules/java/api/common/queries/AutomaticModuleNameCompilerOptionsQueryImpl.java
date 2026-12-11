@@ -40,6 +40,7 @@ import java.util.logging.Logger;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.api.common.SourceRoots;
 import org.netbeans.spi.java.queries.CompilerOptionsQueryImplementation;
 import org.netbeans.spi.project.support.ant.AntProjectHelper;
@@ -125,9 +126,9 @@ final class AutomaticModuleNameCompilerOptionsQueryImpl implements CompilerOptio
         private final FileChangeListener manifestListener;
         private final FileChangeListener modInfoListener;
         //@GuardedBy("this")
-        private List<? extends String> cache;
+        @NullAllowed private List<? extends String> cache;
         //@GuardedBy("this")
-        private File currentManifestFile;
+        @NullAllowed private File currentManifestFile;
         //@GuardedBy("this")
         private Collection<? extends File> currentModuleInfos = Collections.emptySet();
 

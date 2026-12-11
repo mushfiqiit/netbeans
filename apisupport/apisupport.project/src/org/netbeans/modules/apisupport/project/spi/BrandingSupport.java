@@ -42,6 +42,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.apisupport.project.api.ManifestManager;
 import org.netbeans.spi.project.support.ant.EditableProperties;
@@ -78,7 +79,7 @@ public abstract class BrandingSupport {
 
     protected Locale locale;
     private final Object LOCK = new Object();
-    private SoftReference<Set<BrandableModule>> cacheLoaded;
+    @NullAllowed private SoftReference<Set<BrandableModule>> cacheLoaded;
     private boolean isCached;
 
     /**
@@ -174,16 +175,19 @@ public abstract class BrandingSupport {
         return brandedFiles;
     }
     
+    @CheckForNull
     Set<BundleKey> getLocalizingBundleKeys(final String moduleCodeNameBase, final Set<String> keys) {
         BrandableModule foundEntry = findBrandableModule(moduleCodeNameBase);
         return (foundEntry != null) ? getLocalizingBundleKeys(foundEntry, keys) : null;
     }
     
+    @CheckForNull
     Set<BundleKey> getLocalizedLocalizingBundleKeys(final String moduleCodeNameBase, final Set<String> keys) {
         BrandableModule foundEntry = findBrandableModule(moduleCodeNameBase);
         return (foundEntry != null) ? getLocalizingBundleKeys(foundEntry, keys) : null;
     }
     
+    @CheckForNull
     private Set<BundleKey> getLocalizingBundleKeys(final BrandableModule moduleEntry, final Set<String> keys) {
         Set<BundleKey> retval = new HashSet<BundleKey>();
         for (Iterator<BundleKey> it = getLocalizedBrandedBundleKeys().iterator();
@@ -200,11 +204,13 @@ public abstract class BrandingSupport {
         return (retval.size() != keys.size()) ? null : retval;
     }
     
+    @CheckForNull
     BrandedFile getBrandedFile(final String moduleCodeNameBase, final String entryPath) {
         BrandableModule foundEntry = findBrandableModule(moduleCodeNameBase);
         return (foundEntry != null) ? getBrandedFile(foundEntry,entryPath) : null;
     }
     
+    @CheckForNull
     private BrandedFile getBrandedFile(final BrandableModule moduleEntry, final String entryPath) {
         BrandedFile retval = null;
         try {
@@ -235,11 +241,13 @@ public abstract class BrandingSupport {
         return (keys == null) ? null : (BrandingSupport.BundleKey) keys.toArray()[0];
     }
     
+    @CheckForNull
     Set<BundleKey> getBundleKeys(final String moduleCodeNameBase, final String bundleEntry, final Set<String> keys, Set<BundleKey> bundleKeys) {
         BrandableModule foundEntry = findBrandableModule(moduleCodeNameBase);
         return (foundEntry != null) ? getBundleKeys(foundEntry, bundleEntry, keys, bundleKeys) : null;
     }
     
+    @CheckForNull
     private Set<BundleKey> getBundleKeys(final BrandableModule moduleEntry, final String bundleEntry, final Set<String> keys, Set<BundleKey> bundleKeys) {
         Set<BundleKey> retval = new HashSet<BundleKey>();
         for (Iterator<BundleKey> it = bundleKeys.iterator();
@@ -262,6 +270,7 @@ public abstract class BrandingSupport {
         return (retval.size() != keys.size()) ? null : retval;
     }
     
+    @CheckForNull
     protected abstract BrandableModule findBrandableModule(String moduleCodeNameBase);
 
     protected abstract Set<File> getBrandableJars();
@@ -294,7 +303,7 @@ public abstract class BrandingSupport {
         bFile.modified = false;
     }
     
-    void brandBundleKey(final BundleKey bundleKey) throws IOException {
+    void brandBundleKey(@NullAllowed final BundleKey bundleKey) throws IOException {
         if (bundleKey == null) {
             return;
         }
@@ -614,7 +623,7 @@ public abstract class BrandingSupport {
             this(moduleEntry, null, entry);
         }
         
-        private BrandedFile(final BrandableModule moduleEntry, final URL source, final String entry) throws MalformedURLException {
+        private BrandedFile(final BrandableModule moduleEntry, @NullAllowed final URL source, final String entry) throws MalformedURLException {
             this.moduleEntry = moduleEntry;
             this.entryPath = entry;
             if (source == null) {

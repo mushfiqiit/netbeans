@@ -40,6 +40,7 @@ import javax.swing.DefaultListModel;
 import javax.swing.UIManager;
 import javax.swing.text.DefaultEditorKit;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.stackanalyzer.StackLineAnalyser.Link;
 import org.openide.util.Exceptions;
 import org.openide.util.HelpCtx;
@@ -55,7 +56,7 @@ import org.openide.windows.WindowManager;
  */
 final class AnalyzeStackTopComponent extends TopComponent {
 
-    private static AnalyzeStackTopComponent instance;
+    @NullAllowed private static AnalyzeStackTopComponent instance;
     private static final String PREFERRED_ID = "AnalyzeStackTopComponent";
 
 

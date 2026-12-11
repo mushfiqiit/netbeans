@@ -23,6 +23,7 @@ import com.sun.source.tree.LiteralTree;
 import com.sun.source.tree.Tree;
 import com.sun.source.tree.Tree.Kind;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.modules.java.hints.Feature;
 import org.netbeans.spi.editor.hints.ErrorDescription;
@@ -42,6 +43,7 @@ import org.openide.util.NbBundle.Messages;
 })
 public class ConvertToTextBlock {
 
+    @CheckForNull
     @TriggerTreeKind(Kind.PLUS)
     @Messages("ERR_ConvertToTextBlock=Can be converted to text block")
     public static ErrorDescription computeWarning(HintContext ctx) {
@@ -59,6 +61,7 @@ public class ConvertToTextBlock {
         return ErrorDescriptionFactory.forName(ctx, ctx.getPath(), Bundle.ERR_ConvertToTextBlock(), fix);
     }
 
+    @CheckForNull
     private static String getTextOrNull(TreePath tp) {
         StringBuilder text = new StringBuilder();
         Tree current = tp.getLeaf();

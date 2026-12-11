@@ -26,6 +26,8 @@ import java.lang.annotation.Target;
 import java.util.Map;
 import javax.swing.JComponent;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.debugger.ui.registry.DebuggerProcessor;
 import org.netbeans.spi.debugger.ContextAwareService;
 import org.netbeans.spi.debugger.ContextAwareSupport;
@@ -56,6 +58,7 @@ public abstract class BreakpointType {
      *
      * @return display name of this breakpoint type
      */
+    @CheckForNull
     public String getTypeDisplayName () {
         return null;
     }
@@ -86,6 +89,7 @@ public abstract class BreakpointType {
      * @return Controller implementation or <code>null</code>.
      * @since 2.14
      */
+    @CheckForNull
     public Controller getController() {
         return null;
     }
@@ -136,16 +140,16 @@ public abstract class BreakpointType {
     static class ContextAware extends BreakpointType implements ContextAwareService<BreakpointType> {
 
         private String serviceName;
-        private String displayName;
-        private ContextProvider context;
-        private BreakpointType delegate;
+        @NullAllowed private String displayName;
+        @NullAllowed private ContextProvider context;
+        @NullAllowed private BreakpointType delegate;
 
-        private ContextAware(String serviceName, String displayName) {
+        private ContextAware(String serviceName, @NullAllowed String displayName) {
             this.serviceName = serviceName;
             this.displayName = displayName;
         }
 
-        private ContextAware(String serviceName, String displayName, ContextProvider context) {
+        private ContextAware(String serviceName, @NullAllowed String displayName, ContextProvider context) {
             this.serviceName = serviceName;
             this.displayName = displayName;
             this.context = context;
@@ -166,6 +170,7 @@ public abstract class BreakpointType {
             }
         }
 
+        @CheckForNull
         @Override
         public String getTypeDisplayName() {
             if (displayName != null) {
@@ -179,6 +184,7 @@ public abstract class BreakpointType {
             return getDelegate().getCustomizer();
         }
 
+        @CheckForNull
         @Override
         public Controller getController() {
             return getDelegate().getController();

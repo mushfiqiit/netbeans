@@ -52,6 +52,8 @@ import org.eclipse.lsp4j.CodeActionKind;
 import org.eclipse.lsp4j.CodeActionParams;
 import org.eclipse.lsp4j.MessageParams;
 import org.eclipse.lsp4j.MessageType;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.htmlui.HTMLDialog;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.lexer.JavaTokenId;
@@ -252,7 +254,7 @@ public final class MoveRefactoring extends CodeRefactoring {
 
         private NbCodeLanguageClient client;
         private FileObject file;
-        private TreePathHandle handle;
+        @NullAllowed private TreePathHandle handle;
 
         @ModelOperation
         void assignData(MoveElementUI ui, NbCodeLanguageClient client, FileObject file, TreePathHandle handle) {
@@ -418,6 +420,7 @@ public final class MoveRefactoring extends CodeRefactoring {
             }
         }
 
+        @CheckForNull
         private static Project getSelectedProject(NamedPath selectedProject) {
             if (selectedProject == null) {
                 return null;
@@ -430,6 +433,7 @@ public final class MoveRefactoring extends CodeRefactoring {
             }
         }
 
+        @CheckForNull
         private static FileObject getSelectedRoot(NamedPath selectedRoot) {
             if (selectedRoot == null) {
                 return null;
@@ -497,6 +501,7 @@ public final class MoveRefactoring extends CodeRefactoring {
         }
     }
 
+    @CheckForNull
     private static Element elementForOffset(CompilationInfo info, int offset) throws RuntimeException {
         List<? extends TypeElement> topLevelElements = info.getTopLevelElements();
         Trees trees = info.getTrees();

@@ -47,6 +47,7 @@ import javax.swing.event.ListDataEvent;
 import javax.swing.event.ListDataListener;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.options.OptionsDisplayer;
 import org.netbeans.modules.php.composer.output.model.ComposerPackage;
 import org.netbeans.modules.php.composer.ui.options.ComposerOptionsPanelController;
@@ -306,6 +307,7 @@ public class PhpModuleExtenderPanel extends JPanel {
             return selectedPackages.size();
         }
 
+        @CheckForNull
         @Override
         public ComposerPackage getElementAt(int index) {
             assert EventQueue.isDispatchThread();

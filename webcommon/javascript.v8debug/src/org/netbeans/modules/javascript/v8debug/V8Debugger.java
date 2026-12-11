@@ -83,7 +83,7 @@ public final class V8Debugger {
     private static final Logger LOG = Logger.getLogger(V8Debugger.class.getName());
     private static final boolean SHOW_V8_PROTOCOL = Boolean.getBoolean("show.v8.protocol");
     
-    private final String host;
+    @NullAllowed private final String host;
     private final int port;
     private final ClientConnection connection;
     private final ScriptsHandler scriptsHandler;
@@ -91,7 +91,7 @@ public final class V8Debugger {
     private final BreakpointsHandler breakpointsHandler;
     @NullAllowed
     private final Runnable finishCallback;
-    private DebuggerEngine engine;
+    @NullAllowed private DebuggerEngine engine;
     private DebuggerEngine.Destructor engineDestructor;
     private final RequestProcessor rp = new RequestProcessor(V8Debugger.class);
     private final Set<Listener> listeners = new CopyOnWriteArraySet<>();
@@ -103,15 +103,16 @@ public final class V8Debugger {
     private volatile boolean finished = false;
     private final ReentrantReadWriteLock accessLock = new ReentrantReadWriteLock(true);
     
-    private CallFrame currentFrame;
-    private CallStack currentCallStack;
+    @NullAllowed private CallFrame currentFrame;
+    @NullAllowed private CallStack currentCallStack;
     private final Object currentFrameRetrieveLock = new Object();
     private final Object currentCallStackRetrieveLock = new Object();
     
     private long runToBreakpointId = -1;
-    private CommandResponseCallback runToCallBack;
+    @NullAllowed private CommandResponseCallback runToCallBack;
     private final ErrorMessageHandler errMsgHandler;
     
+    @CheckForNull
     public static DebuggerEngine startSession(Connector.Properties properties,
                                               @NullAllowed Runnable finishCallback) throws IOException {
         V8Debugger dbg = new V8Debugger(properties, finishCallback);
@@ -129,7 +130,7 @@ public final class V8Debugger {
         }
     }
 
-    private V8Debugger(Connector.Properties properties, Runnable finishCallback) throws IOException {
+    private V8Debugger(Connector.Properties properties, @NullAllowed Runnable finishCallback) throws IOException {
         this.host = properties.getHostName();
         this.port = properties.getPort();
         this.connection = new ClientConnection(properties.getHostName(), properties.getPort());
@@ -146,6 +147,7 @@ public final class V8Debugger {
         errMsgHandler = Lookup.getDefault().lookup(ErrorMessageHandler.class);
     }
 
+    @CheckForNull
     public String getHost() {
         return host;
     }
@@ -192,13 +194,13 @@ public final class V8Debugger {
     }
     
     @CheckForNull
-    public V8Request sendCommandRequest(V8Command cmd, V8Arguments args) {
+    public V8Request sendCommandRequest(V8Command cmd, @NullAllowed V8Arguments args) {
         return sendCommandRequest(cmd, args, null);
     }
     
     @CheckForNull
     @CheckReturnValue
-    public V8Request sendCommandRequest(V8Command cmd, V8Arguments args, CommandResponseCallback callback) {
+    public V8Request sendCommandRequest(V8Command cmd, @NullAllowed V8Arguments args, @NullAllowed CommandResponseCallback callback) {
         V8Request request = new V8Request(requestSequence.getAndIncrement(), cmd, args);
         if (callback != null) {
             synchronized (commandCallbacks) {
@@ -283,7 +285,7 @@ public final class V8Debugger {
                     //if (currentFrame != null) 
                     V8Request request = sendCommandRequest(V8Command.Frame, null, new CommandResponseCallback() {
                         @Override
-                        public void notifyResponse(V8Request request, V8Response response) {
+                        public void notifyResponse(V8Request request, @NullAllowed V8Response response) {
                             if (response != null && response.isSuccess()) {
                                 Frame.ResponseBody frb = (Frame.ResponseBody) response.getBody();
                                 fRef[0] = new CallFrame(V8Debugger.this, frb.getFrame(), new ReferencedValues(response), true);
@@ -336,6 +338,7 @@ public final class V8Debugger {
         }
     }
     
+    @CheckForNull
     public CallStack getCurrentCallStack() {
         CallStack cs;
         Lock rl = accessLock.readLock();
@@ -368,7 +371,7 @@ public final class V8Debugger {
                     synchronized (csRetrievingLock) {
                         V8Request request = sendCommandRequest(V8Command.Backtrace, bta, new CommandResponseCallback() {
                             @Override
-                            public void notifyResponse(V8Request request, V8Response response) {
+                            public void notifyResponse(V8Request request, @NullAllowed V8Response response) {
                                 if (response == null) {
                                     synchronized (csRetrievingLock) {
                                         csRetrievingLock.notifyAll();
@@ -395,7 +398,7 @@ public final class V8Debugger {
                                     Backtrace.Arguments bta = new Backtrace.Arguments(0l, numFrames, false, true);
                                     V8Request request2 = sendCommandRequest(V8Command.Backtrace, bta, new CommandResponseCallback() {
                                         @Override
-                                        public void notifyResponse(V8Request request, V8Response response) {
+                                        public void notifyResponse(V8Request request, @NullAllowed V8Response response) {
                                             if (response != null) {
                                                 Backtrace.ResponseBody btrb = (Backtrace.ResponseBody) response.getBody();
                                                 csRef[0] = new CallStack(V8Debugger.this, btrb.getFrames(), response.getReferencedValues());
@@ -445,7 +448,7 @@ public final class V8Debugger {
         listeners.add(listener);
     }
 
-    public void removeListener(Listener listener) {
+    public void removeListener(@NullAllowed Listener listener) {
         listeners.remove(listener);
     }
 
@@ -650,7 +653,7 @@ public final class V8Debugger {
         Scripts.Arguments sa = new Scripts.Arguments(null, null, false, null);
         sendCommandRequest(V8Command.Scripts, sa, new CommandResponseCallback() {
             @Override
-            public void notifyResponse(V8Request request, V8Response response) {
+            public void notifyResponse(V8Request request, @NullAllowed V8Response response) {
                 if (response != null) {
                     Scripts.ResponseBody srb = (Scripts.ResponseBody) response.getBody();
                     V8Script[] scripts = srb.getScripts();
@@ -692,7 +695,7 @@ public final class V8Debugger {
     private final class RunToResponseCallback implements CommandResponseCallback {
 
         @Override
-        public void notifyResponse(V8Request request, V8Response response) {
+        public void notifyResponse(V8Request request, @NullAllowed V8Response response) {
             if (response != null) {
                 SetBreakpoint.ResponseBody sbrb = (SetBreakpoint.ResponseBody) response.getBody();
                 long id = sbrb.getBreakpoint();

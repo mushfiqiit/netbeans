@@ -21,6 +21,8 @@ package org.netbeans.modules.javafx2.editor.completion.model;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -30,7 +32,7 @@ public class PropertySetter extends PropertyValue implements HasContent {
     /**
      * Character content of the property value, if the value is simple
      */
-    private Object  valueContent;
+    @NullAllowed private Object  valueContent;
     
     /**
      * If true, this PE corresponds to the default property and its
@@ -64,6 +66,7 @@ public class PropertySetter extends PropertyValue implements HasContent {
      * Returns the content of the property value.
      * @return 
      */
+    @CheckForNull
     public CharSequence getContent() {
         CharSequence c = getValContent(valueContent);
         if (c != valueContent) {
@@ -84,7 +87,7 @@ public class PropertySetter extends PropertyValue implements HasContent {
         v.visitPropertySetter(this);
     }
     
-    static Object addCharContent(Object valueContent, CharSequence content) {
+    static Object addCharContent(@NullAllowed Object valueContent, CharSequence content) {
         if (valueContent == null) {
             valueContent = content;
         } else if (valueContent instanceof CharSequence) {
@@ -98,7 +101,8 @@ public class PropertySetter extends PropertyValue implements HasContent {
         return valueContent;
     }
     
-    static CharSequence getValContent(Object valueContent) {
+    @CheckForNull
+    static CharSequence getValContent(@NullAllowed Object valueContent) {
         if (valueContent == null) {
             return null;
         }

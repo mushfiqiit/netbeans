@@ -35,6 +35,8 @@ import javax.lang.model.type.*;
 import javax.lang.model.util.Elements;
 import javax.lang.model.util.Types;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.java.lexer.JavaTokenId;
 import org.netbeans.api.java.source.CodeStyle;
@@ -101,9 +103,9 @@ public final class Utilities {
         }
     };
 
-    private static String cachedPrefix = null;
-    private static Pattern cachedCamelCasePattern = null;
-    private static Pattern cachedSubwordsPattern = null;
+    @NullAllowed private static String cachedPrefix = null;
+    @NullAllowed private static Pattern cachedCamelCasePattern = null;
+    @NullAllowed private static Pattern cachedSubwordsPattern = null;
 
     public static boolean startsWith(String theString, String prefix) {
         if (theString == null || theString.length() == 0 || ERROR.equals(theString)) {
@@ -142,6 +144,7 @@ public final class Utilities {
                 : theString.toLowerCase(Locale.ENGLISH).startsWith(prefix.toLowerCase(Locale.ENGLISH));
     }
 
+    @CheckForNull
     static String createSubwordsPattern(String prefix) {
         StringBuilder sb = new StringBuilder(3 + 8 * prefix.length());
         sb.append(".*?");
@@ -295,7 +298,7 @@ public final class Utilities {
         }
     }
 
-    public static List<String> varNamesSuggestions(TypeMirror type, ElementKind kind, Set<Modifier> modifiers, String suggestedName, String prefix, Types types, Elements elements, Iterable<? extends Element> locals, CodeStyle codeStyle) {
+    public static List<String> varNamesSuggestions(TypeMirror type, ElementKind kind, Set<Modifier> modifiers, @NullAllowed String suggestedName, String prefix, Types types, Elements elements, Iterable<? extends Element> locals, CodeStyle codeStyle) {
         List<String> result = new ArrayList<>();
         if (type == null && suggestedName == null) {
             return result;

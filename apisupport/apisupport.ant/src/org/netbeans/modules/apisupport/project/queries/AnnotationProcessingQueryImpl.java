@@ -25,6 +25,8 @@ import java.util.EnumSet;
 import java.util.Map;
 import java.util.Set;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.queries.AnnotationProcessingQuery.Result;
 import org.netbeans.api.java.queries.AnnotationProcessingQuery.Trigger;
 import org.netbeans.modules.apisupport.project.NbModuleProject;
@@ -40,6 +42,7 @@ public class AnnotationProcessingQueryImpl implements AnnotationProcessingQueryI
         this.project = project;
     }
     
+    @CheckForNull
     public @Override Result getAnnotationProcessingOptions(FileObject file) {
         if (inside(project.getSourceDirectory(), file)) {
             return new ResultImpl(FileUtil.urlForArchiveOrDir(project.getGeneratedClassesDirectory()));
@@ -52,7 +55,7 @@ public class AnnotationProcessingQueryImpl implements AnnotationProcessingQueryI
         }
     }
 
-    private static boolean inside(FileObject root, FileObject file) {
+    private static boolean inside(@NullAllowed FileObject root, FileObject file) {
         return root != null && (file == root || FileUtil.isParentOf(root, file));
     }
 
@@ -69,6 +72,7 @@ public class AnnotationProcessingQueryImpl implements AnnotationProcessingQueryI
             return EnumSet.allOf(Trigger.class);
         }
 
+        @CheckForNull
         @Override
         public Iterable<? extends String> annotationProcessorsToRun() {
             return null;

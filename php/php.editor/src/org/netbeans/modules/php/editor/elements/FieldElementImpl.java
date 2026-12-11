@@ -55,7 +55,7 @@ public final class FieldElementImpl extends PhpElementImpl implements FieldEleme
 
     private final PhpModifiers modifiers;
     private final TypeElement enclosingType;
-    private final Set<TypeResolver> instanceTypes;
+    @NullAllowed private final Set<TypeResolver> instanceTypes;
     private final Set<TypeResolver> instanceFQTypes;
     private final boolean isAnnotation;
     private final Type.Kind typeKind;
@@ -68,14 +68,14 @@ public final class FieldElementImpl extends PhpElementImpl implements FieldEleme
             final String fieldName,
             final int offset,
             final int flags,
-            final String fileUrl,
+            @NullAllowed final String fileUrl,
             final ElementQuery elementQuery,
-            final Set<TypeResolver> instanceTypes,
+            @NullAllowed final Set<TypeResolver> instanceTypes,
             final Set<TypeResolver> instanceFQTypes,
             final boolean isDeprecated,
             final boolean isAnnotation,
             Type.Kind typeKind,
-            String declaredType,
+            @NullAllowed String declaredType,
             List<PropertyHookElement> propertyHooks
     ) {
         super(FieldElementImpl.getName(fieldName, true), enclosingType.getName(), fileUrl, offset, elementQuery, isDeprecated);
@@ -108,6 +108,7 @@ public final class FieldElementImpl extends PhpElementImpl implements FieldEleme
         return retval;
     }
 
+    @CheckForNull
     public static FieldElement fromSignature(final TypeElement type, final NameKind query,
             final IndexQueryImpl indexScopeQuery, final Signature sig) {
         Parameters.notNull("query", query); //NOI18N
@@ -268,6 +269,7 @@ public final class FieldElementImpl extends PhpElementImpl implements FieldEleme
         return typeKind == Type.Kind.INTERSECTION;
     }
 
+    @CheckForNull
     @Override
     public String getDeclaredType() {
         return declaredType;

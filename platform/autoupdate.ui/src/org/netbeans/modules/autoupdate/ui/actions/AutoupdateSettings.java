@@ -37,6 +37,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.prefs.BackingStoreException;
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.autoupdate.ui.Utilities;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileUtil;
@@ -48,7 +50,7 @@ import org.openide.util.NbPreferences;
  */
 public class AutoupdateSettings {
 
-    private static String tempIdeIdentity = null;
+    @NullAllowed private static String tempIdeIdentity = null;
     private static final Logger err = Logger.getLogger (AutoupdateSettings.class.getName ());
     private static final String PROP_IDE_IDENTITY = "ideIdentity"; // NOI18N
     private static final String PROP_SUPER_IDENTITY = "superId"; // NOI18N
@@ -81,7 +83,7 @@ public class AutoupdateSettings {
     };
     
     private static int checkInterval = 0;
-    private static String superId;
+    @NullAllowed private static String superId;
 
     private AutoupdateSettings () {
     }
@@ -140,13 +142,14 @@ public class AutoupdateSettings {
         getPreferences ().putInt (PROP_PERIOD, period);
     }
     
+    @CheckForNull
     public static Date getLastCheck() {        
         long t = getPreferences ().getLong (PROP_LAST_CHECK, -1);
         return (t > 0) ? new Date (t) : null;
 
     }
 
-    public static void setLastCheck (Date lastCheck) {
+    public static void setLastCheck (@NullAllowed Date lastCheck) {
         err.log (Level.FINER, "Set the last check to " + lastCheck);
         if (lastCheck != null) {
             getPreferences().putLong (PROP_LAST_CHECK, lastCheck.getTime ());
@@ -221,6 +224,7 @@ public class AutoupdateSettings {
         return UUID.randomUUID ().toString ();
     }
     
+    @CheckForNull
     private static Integer parse (String s) {
         if (s == null || s.trim ().length () == 0) {
             return null;
@@ -301,6 +305,7 @@ public class AutoupdateSettings {
         return superFile.exists ();
     }
     
+    @CheckForNull
     private static File getSuperFile () {
         // 1. check if IDE is lauchned as JNLP
         String home = System.getProperty ("user.home"); // NOI18N
@@ -339,6 +344,7 @@ public class AutoupdateSettings {
     }
 
     
+    @CheckForNull
     private static File getSuperFileOsSpecific () {
         String defaultUserdirRoot = System.getProperty ("netbeans.default_userdir_root", null); // NOI18N
         err.log (Level.FINER, "netbeans.default_userdir_root: " + defaultUserdirRoot);
@@ -373,6 +379,7 @@ public class AutoupdateSettings {
         }
     }
     
+    @CheckForNull
     private static String readSuperFile(File superFile) {
         String res = null;
         // read existing super Id
@@ -399,6 +406,7 @@ public class AutoupdateSettings {
     }
 
     
+    @CheckForNull
     private static String getSuperIdentity () {
         if (superId != null) {
             return superId;

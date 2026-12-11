@@ -27,6 +27,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -46,7 +47,7 @@ public class SnippetTagCommentParser {
         this.markUpPattern = Pattern.compile(JAVA_LANG_SOURCE_LINE_START_PATTERN + langCommentPattern + MARKUPTAG_START_PATTERN);     
     }
   
-    public List<SourceLineMeta> parse(String snippetDocComment) {
+    public List<SourceLineMeta> parse(@NullAllowed String snippetDocComment) {
         List<SourceLineMeta> fullSourceLineInfo = new ArrayList<>();
         Matcher matcher = markUpPattern.matcher("");
         for (String snippetLine : computeLines(snippetDocComment)) {//get all java codne lines seperated by new line
@@ -63,7 +64,7 @@ public class SnippetTagCommentParser {
         return fullSourceLineInfo;
     }
     
-    private List<String> computeLines(String snippetComment) {
+    private List<String> computeLines(@NullAllowed String snippetComment) {
         BufferedReader buffReader = new BufferedReader(new StringReader(snippetComment));
         List<String> commentLine = new ArrayList<>();
         String line = "";

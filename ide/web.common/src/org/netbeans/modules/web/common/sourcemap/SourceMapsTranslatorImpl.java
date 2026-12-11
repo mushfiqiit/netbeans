@@ -30,6 +30,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileUtil;
 
@@ -64,13 +66,13 @@ final class SourceMapsTranslatorImpl implements SourceMapsTranslator {
         return registerTranslation(source, null, sourceMap);
     }
     
-    boolean registerTranslation(FileObject source, String sourceMapFileName, SourceMap sm) {
+    boolean registerTranslation(FileObject source, @NullAllowed String sourceMapFileName, @NullAllowed SourceMap sm) {
         DirectMapping dm = getMapping(source, sourceMapFileName, sm);
         return dm != NO_MAPPING;
     }
     
     @Override
-    public void unregisterTranslation(FileObject source) {
+    public void unregisterTranslation(@NullAllowed FileObject source) {
         DirectMapping dm;
         synchronized (directMappings) {
             dm = directMappings.remove(source);
@@ -85,7 +87,7 @@ final class SourceMapsTranslatorImpl implements SourceMapsTranslator {
         }
     }
     
-    private DirectMapping getMapping(FileObject source, String sourceMapFileName, SourceMap sm) {
+    private DirectMapping getMapping(FileObject source, @NullAllowed String sourceMapFileName, @NullAllowed SourceMap sm) {
         DirectMapping dm;
         synchronized (directMappings) {
             dm = directMappings.get(source);
@@ -173,7 +175,7 @@ final class SourceMapsTranslatorImpl implements SourceMapsTranslator {
      *         location if the source map does not provide the translation.
      */
     @Override
-    public Location getSourceLocation(Location loc, String sourceMapFileName) {
+    public Location getSourceLocation(Location loc, @NullAllowed String sourceMapFileName) {
         DirectMapping dm = getMapping(loc.getFile(), sourceMapFileName, null);
         Location mloc = dm.getMappedLocation(loc.getLine(), loc.getColumn());
         if (mloc != null) {
@@ -207,6 +209,7 @@ final class SourceMapsTranslatorImpl implements SourceMapsTranslator {
         }
     }
     
+    @CheckForNull
     @Override
     public List<FileObject> getSourceFiles(FileObject compiledFile) {
         DirectMapping dm = getMapping(compiledFile, null, null);
@@ -240,6 +243,7 @@ final class SourceMapsTranslatorImpl implements SourceMapsTranslator {
             this.sourceMap = sourceMap;
         }
         
+        @CheckForNull
         Location getMappedLocation(int line, int column) {
             if (sourceMap == null) {
                 return null;
@@ -265,6 +269,7 @@ final class SourceMapsTranslatorImpl implements SourceMapsTranslator {
             this.sourceMap = sourceMap;
         }
 
+        @CheckForNull
         private Location getMappedLocation(int line, int column) {
             Mapping mapping = sourceMap.findInverseMapping(sourceName, line, column);
             if (mapping == null) {

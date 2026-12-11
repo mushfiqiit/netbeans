@@ -23,6 +23,7 @@ import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import java.util.prefs.PreferenceChangeEvent;
 import java.util.prefs.PreferenceChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.project.support.ant.PropertyUtils;
 import static org.netbeans.modules.php.project.ui.options.PhpOptions.*;
 
@@ -97,6 +98,7 @@ public final class PhpOptions {
      * Get the PHP interpreter file path.
      * @return the PHP interpreter file path or <code>null</code> if none is found.
      */
+    @CheckForNull
     public String getPhpInterpreter() {
         return getPhpOptions().getPhpInterpreter();
     }

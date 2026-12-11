@@ -24,6 +24,8 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.extexecution.ExecutionDescriptor;
@@ -94,7 +96,7 @@ public interface NIDebuggerProvider {
      * @deprecated Use {@link #start(org.netbeans.modules.nativeimage.api.debug.StartDebugParameters, java.util.function.Consumer)}
      */
     @Deprecated
-    default CompletableFuture<Void> start(List<String> command, File workingDirectory, String debugger, String displayName, ExecutionDescriptor executionDescriptor, Consumer<DebuggerEngine> startedEngine) {
+    default CompletableFuture<Void> start(List<String> command, @NullAllowed File workingDirectory, @NullAllowed String debugger, @NullAllowed String displayName, @NullAllowed ExecutionDescriptor executionDescriptor, Consumer<DebuggerEngine> startedEngine) {
         StartDebugParameters parameters = StartDebugParameters.newBuilder(command)
                 .workingDirectory(workingDirectory)
                 .debugger(debugger)
@@ -175,6 +177,7 @@ public interface NIDebuggerProvider {
      *         information about such file.
      * @since 0.2
      */
+    @CheckForNull
     default List<Location> listLocations(String filePath) {
         return null;
     }
@@ -184,6 +187,7 @@ public interface NIDebuggerProvider {
      *
      * @since 0.2
      */
+    @CheckForNull
     default Map<SourceInfo, List<Symbol>> listFunctions(String name, boolean includeNondebug, int maxResults) {
         return null;
     }
@@ -193,6 +197,7 @@ public interface NIDebuggerProvider {
      *
      * @since 0.2
      */
+    @CheckForNull
     default Map<SourceInfo, List<Symbol>> listVariables(String name, boolean includeNondebug, int maxResults) {
         return null;
     }

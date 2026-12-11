@@ -19,6 +19,7 @@
 
 package org.netbeans.spi.java.classpath;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.openide.filesystems.FileObject;
 
@@ -96,6 +97,7 @@ public interface ClassPathProvider {
      * @see ClassPathFactory
      * @see org.netbeans.spi.java.classpath.support.ClassPathSupport
      */
+    @CheckForNull
     ClassPath findClassPath(FileObject file, String type);
     
 }

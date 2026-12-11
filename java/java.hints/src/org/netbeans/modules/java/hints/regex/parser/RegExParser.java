@@ -20,6 +20,8 @@ package org.netbeans.modules.java.hints.regex.parser;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.hints.regex.parser.RegexConstructs.*;
 
 /**
@@ -71,6 +73,7 @@ public class RegExParser {
         this.namedGroupMap = new HashMap<>();
     }
 
+    @CheckForNull
     public RegEx parse() {
         if (input == null) {
             return null;
@@ -144,6 +147,7 @@ public class RegExParser {
         return factor;
     }
 
+    @CheckForNull
     private RegEx factor() {
 
         RegEx base = base();
@@ -187,6 +191,7 @@ public class RegExParser {
         return base;
     }
 
+    @CheckForNull
     private RegEx base() {
 
         switch (peek()) {
@@ -213,6 +218,7 @@ public class RegExParser {
         }
     }
 
+    @CheckForNull
     private RegEx handleParenthesis() {
         eat(PAR_OP);
         groupNo++;
@@ -263,6 +269,7 @@ public class RegExParser {
         return r;
     }
 
+    @CheckForNull
     private RegEx handleEscape() throws NumberFormatException, RuntimeException {
         eat('\\');
         if (nextIn(BOUNDRY_MATCHERS)) {
@@ -379,7 +386,7 @@ public class RegExParser {
         return charClass;
     }
 
-    private RegEx greedyBound(RegEx base) {
+    private RegEx greedyBound(@NullAllowed RegEx base) {
         GreedyBound gr = new GreedyBound(base);
         eat(BRAC_OP);
         String number = "";

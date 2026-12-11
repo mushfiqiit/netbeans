@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.gradle;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.gradle.spi.GradleFiles;
 import org.netbeans.modules.gradle.api.NbGradleProject;
 import org.netbeans.modules.gradle.api.NbGradleProject.Quality;
@@ -416,6 +417,7 @@ public class ActionProviderImpl implements ActionProvider {
             assert false;
         }
 
+        @CheckForNull
         protected abstract Action forProject(@NonNull Project p, @NullAllowed FileObject file);
 
         @Override
@@ -463,6 +465,7 @@ public class ActionProviderImpl implements ActionProvider {
             return a != null ? a : this;
         }
 
+        @CheckForNull
         private Project findOwner(Collection<? extends Project> projects, FileObject fo) {
             FileObject parent = fo.getParent();
             if(parent == null) {
@@ -492,8 +495,9 @@ public class ActionProviderImpl implements ActionProvider {
     public static ContextAwareAction customPopupActions() {
         return new ConditionallyShownAction() {
 
+            @CheckForNull
             protected @Override
-            Action forProject(Project p, FileObject fo) {
+            Action forProject(Project p, @NullAllowed FileObject fo) {
                 ActionProviderImpl ap = p.getLookup().lookup(ActionProviderImpl.class);
                 return ap != null ? ap.new CustomPopupActions(triggeredOnFile, triggeredOnGradle, fo) : null;
             }
@@ -507,7 +511,7 @@ public class ActionProviderImpl implements ActionProvider {
         private final Lookup lookup;
 
         @SuppressWarnings("OverridableMethodCallInConstructor")
-        private CustomPopupActions(boolean onFile, boolean onGradleFile, FileObject fo) {
+        private CustomPopupActions(boolean onFile, boolean onGradleFile, @NullAllowed FileObject fo) {
             putValue(Action.NAME, onFile ? LBL_Custom_Run_File() : LBL_Custom_Run());
             this.onFile = onFile;
             this.onGradle = onGradleFile;
@@ -571,6 +575,7 @@ public class ActionProviderImpl implements ActionProvider {
         }
     }
 
+    @CheckForNull
     @Messages({
         "# {0} - Command Display Name",
         "TIT_BuildParameters={0} Parameters"

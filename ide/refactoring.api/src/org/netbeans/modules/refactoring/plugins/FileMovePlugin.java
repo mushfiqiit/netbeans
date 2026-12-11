@@ -23,6 +23,7 @@ import java.net.URL;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.refactoring.spi.Transaction;
 import org.netbeans.modules.refactoring.api.MoveRefactoring;
 import org.netbeans.modules.refactoring.api.Problem;
@@ -50,11 +51,13 @@ public class FileMovePlugin implements RefactoringPlugin {
         this.refactoring = refactoring;
     }
     
+    @CheckForNull
     @Override
     public Problem preCheck() {
         return null;
     }
     
+    @CheckForNull
     @Override
     public Problem prepare(RefactoringElementsBag elements) {
         URL targetUrl = ((MoveRefactoring) refactoring).getTarget().lookup(URL.class);        
@@ -66,11 +69,13 @@ public class FileMovePlugin implements RefactoringPlugin {
         return null;
     }
     
+    @CheckForNull
     @Override
     public Problem fastCheckParameters() {
         return null;
     }
         
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         return null;
@@ -146,6 +151,7 @@ public class FileMovePlugin implements RefactoringPlugin {
             return fo;
         }
 
+        @CheckForNull
         @Override
         public PositionBounds getPosition() {
             return null;

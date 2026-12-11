@@ -34,6 +34,7 @@ import javax.swing.JFileChooser;
 import javax.swing.JList;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.filechooser.FileFilter;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.project.libraries.support.LibrariesSupport;
 import org.openide.DialogDisplayer;
 import org.openide.NotifyDescriptor;
@@ -53,7 +54,7 @@ import org.openide.util.Utilities;
 public class J2SEVolumeCustomizer extends javax.swing.JPanel implements Customizer {
     
     private String volumeType;
-    private LibraryImplementation impl;
+    @NullAllowed private LibraryImplementation impl;
     private VolumeContentModel model;
 
     /** Creates new form J2SEVolumeCustomizer */
@@ -453,7 +454,7 @@ public class J2SEVolumeCustomizer extends javax.swing.JPanel implements Customiz
     }
     
     
-    private static File lastFolder = null;
+    @NullAllowed private static File lastFolder = null;
     
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -465,7 +466,7 @@ public class J2SEVolumeCustomizer extends javax.swing.JPanel implements Customiz
     private javax.swing.JButton removeButton;
     private javax.swing.JButton upButton;
     // End of variables declaration//GEN-END:variables
-    private JButton addURLButton;
+    @NullAllowed private JButton addURLButton;
     
     private static class ContentRenderer extends DefaultListCellRenderer {
                 

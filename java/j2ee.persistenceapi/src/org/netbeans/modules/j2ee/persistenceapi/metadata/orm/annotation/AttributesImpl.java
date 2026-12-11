@@ -28,6 +28,8 @@ import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.DeclaredType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.j2ee.metadata.model.api.support.annotation.AnnotationModelHelper;
 import org.netbeans.modules.j2ee.persistence.api.metadata.orm.*;
 import org.netbeans.modules.j2ee.persistenceapi.metadata.orm.annotation.AttributesHelper.PropertyHandler;
@@ -36,7 +38,7 @@ public class AttributesImpl implements Attributes, PropertyHandler {
 
     private final AnnotationModelHelper helper;
     private  AttributesHelper attrHelper;
-    private EmbeddedId embeddedId;
+    @NullAllowed private EmbeddedId embeddedId;
     private final List<Id> idList = new ArrayList<Id>();
     private final List<Id> derivedIdList = new ArrayList<Id>();
     private final List<Version> versionList = new ArrayList<Version>();
@@ -257,6 +259,7 @@ public class AttributesImpl implements Attributes, PropertyHandler {
         throw new UnsupportedOperationException("This operation is not implemented yet."); // NOI18N
     }
 
+    @CheckForNull
     @Override
     public EmbeddedId getEmbeddedId() {
         return embeddedId;

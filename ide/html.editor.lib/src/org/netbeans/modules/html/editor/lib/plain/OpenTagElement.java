@@ -19,6 +19,7 @@
 package org.netbeans.modules.html.editor.lib.plain;
 
 import java.util.*;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.html.editor.lib.api.elements.*;
 import org.netbeans.modules.web.common.api.LexerUtils;
 
@@ -54,11 +55,13 @@ public class OpenTagElement extends AttributelessOpenTagElement implements OpenT
         return filtered;
     }
 
+    @CheckForNull
     @Override
     public Attribute getAttribute(String name) {
         return getAttribute(name, true);
     }
 
+    @CheckForNull
     public Attribute getAttribute(String name, boolean ignoreCase) {
         for (Attribute ta : attributes()) {
             if (LexerUtils.equals(ta.name(), name, ignoreCase, false)) {

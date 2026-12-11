@@ -31,6 +31,7 @@ import java.util.StringTokenizer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.autoupdate.UpdateUnitProvider.CATEGORY;
 import org.netbeans.spi.autoupdate.UpdateProvider;
 import org.openide.filesystems.FileObject;
@@ -64,6 +65,7 @@ public class AutoupdateCatalogFactory {
     public static final String ORIGINAL_CATEGORY_ICON_BASE = "originalCategoryIconBase"; // NOI18N
     public static final String ORIGINAL_TRUSTED = "originalTrusted"; // NOI18N
     
+    @CheckForNull
     public static UpdateProvider createUpdateProvider (FileObject fo) {
         String sKey = (String) fo.getAttribute ("url_key"); // NOI18N
         URL url;
@@ -153,6 +155,7 @@ public class AutoupdateCatalogFactory {
         return au_catalog;
     }
     
+    @CheckForNull
     @Deprecated
     public static Object createXMLAutoupdateType (FileObject fo) throws IOException {
         return createUpdateProvider (fo);

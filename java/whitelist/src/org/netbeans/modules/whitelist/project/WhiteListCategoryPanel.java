@@ -35,6 +35,7 @@ import javax.swing.JCheckBox;
 import javax.swing.JComponent;
 import javax.swing.event.TableModelListener;
 import javax.swing.table.TableModel;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.spi.project.ui.support.ProjectCustomizer;
 import org.netbeans.spi.whitelist.WhiteListQueryImplementation;
@@ -93,6 +94,7 @@ public class WhiteListCategoryPanel extends javax.swing.JPanel implements Action
             alwaysShowWhiteListPanel = showWhiteListPanel;
         }
 
+        @CheckForNull
         public ProjectCustomizer.Category createCategory(Lookup context) {
             Project p = context.lookup(Project.class);
             if (p == null) {

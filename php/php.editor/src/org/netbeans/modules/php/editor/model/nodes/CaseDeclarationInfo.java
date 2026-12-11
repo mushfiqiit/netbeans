@@ -19,6 +19,7 @@
 package org.netbeans.modules.php.editor.model.nodes;
 
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.php.editor.api.PhpModifiers;
 import org.netbeans.modules.php.editor.api.QualifiedName;
@@ -31,10 +32,10 @@ import org.netbeans.modules.php.editor.parser.astnodes.UnaryOperation;
 
 public class CaseDeclarationInfo extends ASTNodeInfo<Identifier> {
 
-    private final String value;
+    @NullAllowed private final String value;
     private final CaseDeclaration caseDeclaration;
 
-    CaseDeclarationInfo(Identifier node, final String value, CaseDeclaration caseDeclaration) {
+    CaseDeclarationInfo(Identifier node, @NullAllowed final String value, CaseDeclaration caseDeclaration) {
         super(node);
         this.value = value;
         this.caseDeclaration = caseDeclaration;
@@ -82,7 +83,7 @@ public class CaseDeclarationInfo extends ASTNodeInfo<Identifier> {
     }
 
     @CheckForNull
-    protected static String getCaseValue(Expression expr) {
+    protected static String getCaseValue(@NullAllowed Expression expr) {
         if (expr instanceof Scalar) {
             return ((Scalar) expr).getStringValue();
         }

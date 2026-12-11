@@ -29,6 +29,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Pattern;
 import org.apache.maven.artifact.Artifact;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.modules.maven.spi.nodes.DependencyTypeIconBadge;
 import org.netbeans.spi.java.queries.AccessibilityQueryImplementation;
@@ -58,6 +59,7 @@ public class ModuleJarAccessibilityQueryImpl implements AccessibilityQueryImplem
     private static final WeakHashMap<FileObject, List<Pattern>> cache = new WeakHashMap<FileObject, List<Pattern>>();
     private static final List<Pattern> NOT_MODULE = new ArrayList<Pattern>();
     
+    @CheckForNull
     @Override
     public Boolean isPubliclyAccessible(FileObject pkg) {
         FileObject jarFile = FileUtil.getArchiveFile(pkg);
@@ -97,6 +99,7 @@ public class ModuleJarAccessibilityQueryImpl implements AccessibilityQueryImplem
         
     }
 
+    @CheckForNull
     @Override
     public Image getBadgeIcon(FileObject jarFile, Artifact art) {
         if ("nbm-file".equals(art.getType())) {

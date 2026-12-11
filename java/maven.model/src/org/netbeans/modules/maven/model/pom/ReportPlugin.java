@@ -19,6 +19,7 @@
 package org.netbeans.modules.maven.model.pom;
 
 import java.util.*;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  *
@@ -39,10 +40,12 @@ public interface ReportPlugin extends VersionablePOMComponent {
 //    </xs:all>
 //  </xs:complexType-->
 
+    @CheckForNull
     public List<ReportSet> getReportSets();
     public void addReportSet(ReportSet reportSet);
     public void removeReportSet(ReportSet reportSet);
 
+    @CheckForNull
     Boolean isInherited();
     void setInherited(Boolean inherited);
 

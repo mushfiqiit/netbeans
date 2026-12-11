@@ -33,6 +33,8 @@ import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javafx2.project.JFXProjectUtils;
 import org.netbeans.spi.java.project.support.ui.PackageView;
 import org.netbeans.spi.project.ui.templates.support.Templates;
@@ -58,11 +60,11 @@ public class ConfigureFXMLControllerPanelVisual extends JPanel implements Action
     private static final String SPACE_CHAR = " "; //NOI18N
     private Panel observer;
     private boolean ignoreRootCombo;
-    private RequestProcessor.Task updatePackagesTask;
+    @NullAllowed private RequestProcessor.Task updatePackagesTask;
     private static final ComboBoxModel WAIT_MODEL = SourceGroupSupport.getWaitModel();
     private final boolean isMaven;
     SourceGroupSupport support;
-    private String previousControllerName;
+    @NullAllowed private String previousControllerName;
 
     private ConfigureFXMLControllerPanelVisual(Panel observer, SourceGroupSupport support, boolean isMaven) {
         this.support = support;
@@ -130,6 +132,7 @@ public class ConfigureFXMLControllerPanelVisual extends JPanel implements Action
         return controllerCheckBox.isSelected();
     }
 
+    @CheckForNull
     public FileObject getLocationFolder() {
         final Object selectedItem  = createdLocationComboBox.getSelectedItem();
         return (selectedItem instanceof SourceGroupSupport.SourceGroupProxy) ? ((SourceGroupSupport.SourceGroupProxy)selectedItem).getRootFolder() : null;
@@ -594,6 +597,7 @@ public class ConfigureFXMLControllerPanelVisual extends JPanel implements Action
     /**
      * Returns error message or null if no error occurred
      */
+    @CheckForNull
     String isControllerValid() {
         if(!isControllerEnabled()) {
             return null;

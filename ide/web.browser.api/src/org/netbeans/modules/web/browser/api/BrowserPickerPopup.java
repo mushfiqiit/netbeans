@@ -21,6 +21,7 @@ package org.netbeans.modules.web.browser.api;
 import javax.swing.JComponent;
 import javax.swing.JPopupMenu;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.web.browser.spi.ProjectBrowserProvider;
 import org.netbeans.modules.web.browser.ui.picker.BrowserMenu;
 
@@ -61,6 +62,7 @@ public final class BrowserPickerPopup {
     /**
      * @return Currently selected browser or null.
      */
+    @CheckForNull
     public WebBrowser getSelectedBrowser() {
         return menu.getSelectedBrowser();
     }

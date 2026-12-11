@@ -38,6 +38,8 @@ import javax.lang.model.element.*;
 import static javax.lang.model.element.ElementKind.*;
 import javax.lang.model.type.*;
 import javax.lang.model.util.Types;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.source.base.SourceLevelUtils;
 
 /**
@@ -70,7 +72,7 @@ public class ElementsService {
     /** 
      * The outermost TypeElement which indirectly encloses this element.
      */
-    public TypeElement outermostTypeElement(Element element) {
+    public TypeElement outermostTypeElement(@NullAllowed Element element) {
 	Element e = element;
 	Element prev = null;
 	while (e.getKind() != PACKAGE) {
@@ -206,6 +208,7 @@ public class ElementsService {
         return ((f & Flags.DEFAULT) != 0) || ((f & Flags.ABSTRACT) == 0);
     }
 
+    @CheckForNull
     public Element getImplementationOf(ExecutableElement method, TypeElement origin) {
         MethodSymbol msym = (MethodSymbol)method;
         MethodSymbol implmethod = (msym).implementation((TypeSymbol)origin, jctypes, true);
@@ -249,6 +252,7 @@ public class ElementsService {
         return (((Symbol) e).flags() & Flags.SYNTHETIC) != 0 || (((Symbol) e).flags() & Flags.GENERATEDCONSTR) != 0;
     }
     
+    @CheckForNull
     public ExecutableElement getOverriddenMethod(ExecutableElement method) {
         MethodSymbol m = (MethodSymbol)method;
         if ((m.flags() & Flags.STATIC) != 0) {

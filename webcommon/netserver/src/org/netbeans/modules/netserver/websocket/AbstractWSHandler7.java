@@ -32,6 +32,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.netserver.SocketFramework;
 
 
@@ -224,6 +225,7 @@ abstract class AbstractWSHandler7<T extends SocketFramework> extends AbstractWSH
         }
     }
 
+    @CheckForNull
     protected String generateAcceptKey(String key ){
         StringBuilder builder = new StringBuilder( key );
         builder.append(SALT);
@@ -320,6 +322,7 @@ abstract class AbstractWSHandler7<T extends SocketFramework> extends AbstractWSH
         return true;
     }
 
+    @CheckForNull
     private byte[] readFrame(ByteBuffer byteBuffer, SocketChannel socketChannel,
             int frameType) throws IOException {
 
@@ -416,6 +419,7 @@ abstract class AbstractWSHandler7<T extends SocketFramework> extends AbstractWSH
         return result;
     }
 
+    @CheckForNull
     private byte[] readData( ByteBuffer byteBuffer,
             SocketChannel socketChannel, int size ) throws IOException
     {

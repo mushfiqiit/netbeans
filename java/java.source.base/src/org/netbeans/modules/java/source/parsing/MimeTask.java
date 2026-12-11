@@ -19,6 +19,7 @@
 package org.netbeans.modules.java.source.parsing;
 
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ClasspathInfo;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.JavaSource;
@@ -38,7 +39,7 @@ public final class MimeTask extends ClasspathInfoTask {
 
         public MimeTask (final JavaSource js,
                          final Task<CompilationController> task,
-                         final ClasspathInfo cpInfo) {
+                         @NullAllowed final ClasspathInfo cpInfo) {
             super (cpInfo);
             assert js != null;
             assert task != null;

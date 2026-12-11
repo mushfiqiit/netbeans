@@ -26,6 +26,8 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.concurrent.ConcurrentHashMap;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Implements a combination of {@link java.util.WeakHashMap} and {@link java.util.IdentityHashMap}.
@@ -118,6 +120,7 @@ final class WeakIdentityMap<K, V> {
    * for the key. A return value of {@code null} does not necessarily indicate that the map
    * contained.
    */
+  @CheckForNull
   public V remove(Object key) {
     reap();
     return backingStore.remove(new IdentityWeakReference(key, null));
@@ -145,7 +148,7 @@ final class WeakIdentityMap<K, V> {
     // We need *strong* reference to current key after setNext()!!!
     return new Iterator<K>() {
       // holds strong reference to next element in backing iterator:
-      private Object next = null;
+      @NullAllowed private Object next = null;
       // the backing iterator was already consumed:
       private boolean nextIsSet = false;
 
@@ -154,6 +157,7 @@ final class WeakIdentityMap<K, V> {
         return nextIsSet || setNext();
       }
 
+      @CheckForNull
       @Override
       @SuppressWarnings("unchecked")
       public K next() {
@@ -226,7 +230,7 @@ final class WeakIdentityMap<K, V> {
   private static final class IdentityWeakReference extends WeakReference<Object> {
     private final int hash;
 
-    IdentityWeakReference(Object obj, ReferenceQueue<Object> queue) {
+    IdentityWeakReference(Object obj, @NullAllowed ReferenceQueue<Object> queue) {
       super(obj == null ? NULL : obj, queue);
       hash = System.identityHashCode(obj);
     }

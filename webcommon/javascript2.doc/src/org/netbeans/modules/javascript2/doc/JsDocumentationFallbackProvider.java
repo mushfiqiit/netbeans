@@ -21,6 +21,7 @@ package org.netbeans.modules.javascript2.doc;
 import java.util.Collections;
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.javascript2.doc.spi.AnnotationCompletionTagProvider;
 import org.netbeans.modules.javascript2.doc.spi.JsDocumentationHolder;
 import org.netbeans.modules.javascript2.doc.spi.JsDocumentationProvider;
@@ -50,6 +51,7 @@ public final class JsDocumentationFallbackProvider implements JsDocumentationPro
         return Collections.<AnnotationCompletionTagProvider>emptyList();
     }
 
+    @CheckForNull
     @Override
     public SyntaxProvider getSyntaxProvider() {
         return null;

@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.java.hints.jdk;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.java.hints.Feature;
 import org.netbeans.spi.editor.hints.ErrorDescription;
 import org.netbeans.spi.editor.hints.Fix;
@@ -44,6 +45,7 @@ import org.openide.util.NbBundle;
         minSourceVersion = "19")
 public class CanUseVT {
 
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(value = "java.util.concurrent.Executors.newFixedThreadPool($size)", constraints = @ConstraintVariableType(variable = "$size", type = "int")),
         @TriggerPattern(value = "java.util.concurrent.Executors.newFixedThreadPool($size, $factory)", constraints = {

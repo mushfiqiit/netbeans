@@ -19,6 +19,7 @@
 package org.netbeans.modules.css.editor.csl;
 
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.InstantRenamer;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.csl.spi.ParserResult;
@@ -33,10 +34,10 @@ import org.netbeans.modules.css.lib.api.CssParserResult;
  */
 class CssInstantRenamer implements InstantRenamer {
 
-    private CssEditorModule wantsRename;
+    @NullAllowed private CssEditorModule wantsRename;
     
     @Override
-    public boolean isRenameAllowed(ParserResult info, int caretOffset, String[] explanationRetValue) {
+    public boolean isRenameAllowed(ParserResult info, int caretOffset, @NullAllowed String[] explanationRetValue) {
         EditorFeatureContext context = new EditorFeatureContext((CssParserResult)info, caretOffset);
         wantsRename = CssModuleSupport.getModuleForInstantRename(context);
         return wantsRename != null;

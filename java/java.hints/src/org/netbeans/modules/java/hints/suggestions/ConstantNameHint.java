@@ -39,6 +39,7 @@ import javax.lang.model.type.DeclaredType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.modules.java.hints.ArithmeticUtilities;
 import org.netbeans.modules.java.hints.errors.Utilities;
@@ -82,6 +83,7 @@ public class ConstantNameHint {
         IGNORE_CONSTANT_NAMES.add("serialPersistentFields"); // NOI18N
     }
     
+    @CheckForNull
     @NbBundle.Messages({
         "# {0} - minimum constant name length",
         "ERR_ConstantNameMinLength=Constant name should be at least {0} characters long",

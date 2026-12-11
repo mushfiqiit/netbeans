@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.php.editor.api.PhpModifiers;
 import org.netbeans.modules.php.editor.api.QualifiedName;
@@ -45,7 +46,7 @@ public class MethodDeclarationInfo extends ASTNodeInfo<MethodDeclaration> {
     private Map<String, Pair<String /*raw types*/, List<Pair<QualifiedName, Boolean>>>> paramDocTypes = Collections.emptyMap();
     private final boolean isFromInterface;
 
-    MethodDeclarationInfo(Program program, MethodDeclaration methodDeclaration, final boolean isFromInterface) {
+    MethodDeclarationInfo(@NullAllowed Program program, MethodDeclaration methodDeclaration, final boolean isFromInterface) {
         super(methodDeclaration);
         this.isFromInterface = isFromInterface;
         if (program != null) {

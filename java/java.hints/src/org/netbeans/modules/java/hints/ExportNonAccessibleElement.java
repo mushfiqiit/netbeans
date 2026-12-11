@@ -59,6 +59,7 @@ import javax.lang.model.type.TypeVisitor;
 import javax.lang.model.type.UnionType;
 import javax.lang.model.type.WildcardType;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.Task;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.JavaSource;
@@ -92,6 +93,7 @@ implements ElementVisitor<Boolean,Void>, TypeVisitor<Boolean,Void> {
         return DECLARATION;
     }
 
+    @CheckForNull
     public List<ErrorDescription> run(CompilationInfo compilationInfo,
                                       TreePath treePath) {
         stop = false;
@@ -169,6 +171,7 @@ implements ElementVisitor<Boolean,Void>, TypeVisitor<Boolean,Void> {
         stop = true;
     }
     
+    @CheckForNull
     public Preferences getPreferences() {
         return null;
     }
@@ -378,6 +381,7 @@ implements ElementVisitor<Boolean,Void>, TypeVisitor<Boolean,Void> {
             return NbBundle.getMessage(MissingHashCode.class, msg);
         }
         
+        @CheckForNull
         public ChangeInfo implement() throws IOException {
             ModificationResult result = JavaSource.forFileObject(file).runModificationTask(new Task<WorkingCopy>() {
 

@@ -27,6 +27,7 @@ import javax.swing.JComponent;
 import java.util.List;
 import java.util.ArrayList;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.EditorState;
 import org.openide.util.NbBundle;
 
@@ -47,7 +48,7 @@ public class GotoDialogPanel extends JPanel implements FocusListener {
 
     /** The variable used during updating combo to prevent firing */
     private boolean dontFire = false;
-    private KeyEventBlocker blocker;
+    @NullAllowed private KeyEventBlocker blocker;
     private final ResourceBundle bundle = NbBundle.getBundle(org.netbeans.editor.BaseKit.class);
 
     /** Initializes the UI and fetches the history */

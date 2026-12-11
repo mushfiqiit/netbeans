@@ -31,6 +31,7 @@ import java.util.Set;
 import java.util.function.Consumer;
 import javax.swing.Action;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.ProjectUtils;
@@ -74,7 +75,7 @@ class ProjectNode extends AbstractNode {
 
     private final AntArtifact antArtifact;
     private final URI artifactLocation;
-    private Image cachedIcon;
+    @NullAllowed private Image cachedIcon;
 
     ProjectNode (
                 @NonNull final AntArtifact antArtifact,
@@ -163,6 +164,7 @@ class ProjectNode extends AbstractNode {
         return getActions(false)[0];
     }
     
+    @CheckForNull
     private ProjectInformation getProjectInformation () {
         Project p = this.antArtifact.getProject();
         if (p != null) {
@@ -282,6 +284,7 @@ class ProjectNode extends AbstractNode {
             return true;
         }
         
+        @CheckForNull
         private static Project getProject (final Node node) {
             assert node != null;
             final Project p = node.getLookup().lookup(Project.class);
@@ -312,6 +315,7 @@ class ProjectNode extends AbstractNode {
 
     private static final class PathFinderImpl implements PathFinder {
 
+        @CheckForNull
         @Override
         public Node findPath(Node root, Object target) {
             final Project p = root.getLookup().lookup(Project.class);

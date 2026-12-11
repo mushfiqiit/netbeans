@@ -45,6 +45,7 @@ import javax.swing.JComponent;
 import javax.swing.JPanel;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import static org.netbeans.modules.project.libraries.ui.Bundle.*;
@@ -75,7 +76,7 @@ import org.openide.util.lookup.Lookups;
 public final class LibrariesCustomizer extends JPanel implements ExplorerManager.Provider, HelpCtx.Provider {
 
     private static final Pattern VALID_LIBRARY_NAME = Pattern.compile("[-._a-zA-Z0-9]+"); // NOI18N
-    private ExplorerManager manager;
+    @NullAllowed private ExplorerManager manager;
     private LibrariesModel model;
     private BeanTreeView libraries;
     private LibraryStorageArea libraryStorageArea;
@@ -103,6 +104,7 @@ public final class LibrariesCustomizer extends JPanel implements ExplorerManager
         }
     }
     
+    @CheckForNull
     private static Node findFirstLibrary(final Node node) {
         if (node == null) {
             return null;
@@ -767,7 +769,7 @@ public final class LibrariesCustomizer extends JPanel implements ExplorerManager
      */
     private static class LibraryCustomizerContextWrapper extends LibraryCustomizerContext implements LibraryImplementation {
         
-        LibraryCustomizerContextWrapper(LibraryImplementation lib, LibraryStorageArea area) {
+        LibraryCustomizerContextWrapper(LibraryImplementation lib, @NullAllowed LibraryStorageArea area) {
             super(lib, area);
         }
 
@@ -779,10 +781,12 @@ public final class LibrariesCustomizer extends JPanel implements ExplorerManager
             return getLibraryImplementation().getName();
         }
 
+        @CheckForNull
         @Override public String getDescription() {
             return getLibraryImplementation().getDescription();
         }
 
+        @CheckForNull
         @Override public String getLocalizingBundle() {
             return getLibraryImplementation().getLocalizingBundle();
         }
@@ -795,11 +799,11 @@ public final class LibrariesCustomizer extends JPanel implements ExplorerManager
             getLibraryImplementation().setName(name);
         }
 
-        @Override public void setDescription(String text) {
+        @Override public void setDescription(@NullAllowed String text) {
             getLibraryImplementation().setDescription(text);
         }
 
-        @Override public void setLocalizingBundle(String resourceName) {
+        @Override public void setLocalizingBundle(@NullAllowed String resourceName) {
             getLibraryImplementation().setLocalizingBundle(resourceName);
         }
 

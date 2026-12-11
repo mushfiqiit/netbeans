@@ -28,6 +28,8 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 import java.util.stream.Collectors;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.DebuggerManagerAdapter;
 import org.netbeans.api.debugger.Watch;
@@ -70,7 +72,7 @@ public class WatchesModel extends VariablesModel implements TreeModelFilter {
             "org/netbeans/modules/debugger/resources/watchesView/watch_16.png"; // NOI18N
 
     private final Map<Watch, Pair<RemoteObject, String>> evaluatedWatches = new HashMap<>();
-    private WatchesListener wlistener;
+    @NullAllowed private WatchesListener wlistener;
 
     public WatchesModel(final ContextProvider contextProvider) {
         super(contextProvider);
@@ -149,6 +151,7 @@ public class WatchesModel extends VariablesModel implements TreeModelFilter {
         }
     }
 
+    @CheckForNull
     @Override
     public String getShortDescription(Object node)
             throws UnknownTypeException {

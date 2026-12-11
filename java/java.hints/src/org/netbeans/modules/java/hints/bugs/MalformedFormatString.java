@@ -34,6 +34,8 @@ import javax.lang.model.type.ArrayType;
 import javax.lang.model.type.DeclaredType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.hints.ArithmeticUtilities;
 import org.netbeans.modules.java.hints.errors.Utilities;
 import org.netbeans.spi.editor.hints.ErrorDescription;
@@ -111,6 +113,7 @@ public class MalformedFormatString {
         "java.util.Date" // NOI18N
     };
 
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(value="$s.printf($f, $vars1$)", constraints = {
             @ConstraintVariableType(type = "java.lang.String", variable = "$f"),
@@ -311,6 +314,7 @@ public class MalformedFormatString {
         return descs;
     }
     
+    @CheckForNull
     @NbBundle.Messages({
         "# {0} - the original error from message format",
         "ERR_MessageFormatStringMalformed=Invalid message format string: {0}",
@@ -374,7 +378,7 @@ public class MalformedFormatString {
     }
     
     private static int checkFormatString(TreePath formatPath, String format, HintContext ctx, List<ErrorDescription> desc, int offset,
-            TypeMirror[] valTypes, TypeMirror arrType) {
+            @NullAllowed TypeMirror[] valTypes, TypeMirror arrType) {
         MessageFormat fmt;
         int maxIndex = -1;
         try {
@@ -472,6 +476,7 @@ public class MalformedFormatString {
      * @param tm
      * @return 
      */
+    @CheckForNull
     private static TypeKind unboxBoxed(TypeMirror tm) {
         TypeElement te = (TypeElement)((DeclaredType)tm).asElement();
         String qn = te.getQualifiedName().toString();

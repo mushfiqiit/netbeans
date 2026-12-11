@@ -37,6 +37,8 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.fold.Fold;
 import org.netbeans.api.editor.fold.FoldType;
 import org.netbeans.api.java.source.CompilationInfo;
@@ -60,8 +62,8 @@ import org.openide.util.NbBundle;
 public class JavaElementFoldManager implements FoldManager {
     
     private FoldOperation operation;
-    private FileObject    file;
-    private JavaElementFoldTask task;
+    @NullAllowed private FileObject    file;
+    @NullAllowed private JavaElementFoldTask task;
     private boolean first = true;
     
 
@@ -209,7 +211,7 @@ public class JavaElementFoldManager implements FoldManager {
             version.incrementAndGet();
         }
 
-        synchronized void setJavaElementFoldManager(JavaElementFoldManager manager, FileObject file) {
+        synchronized void setJavaElementFoldManager(JavaElementFoldManager manager, @NullAllowed FileObject file) {
             if (file == null) {
                 for (Iterator<Reference<JavaElementFoldManager>> it = managers.iterator(); it.hasNext(); ) {
                     Reference<JavaElementFoldManager> ref = it.next();
@@ -225,6 +227,7 @@ public class JavaElementFoldManager implements FoldManager {
             }
         }
         
+        @CheckForNull
         private synchronized Object findLiveManagers() {
             JavaElementFoldManager oneMgr = null;
             List<JavaElementFoldManager> result = null;

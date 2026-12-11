@@ -24,13 +24,15 @@ import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
  * @author sdedic
  */
 public abstract class FxInstance extends FxObjectBase {
-    private String          id;
+    @NullAllowed private String          id;
 
     /**
      * Properties for this instance
@@ -92,10 +94,12 @@ public abstract class FxInstance extends FxObjectBase {
         return Collections.unmodifiableCollection(eventHandlers.keySet());
     }
     
+    @CheckForNull
     public EventHandler getEventHandler(String n) {
         return eventHandlers.get(n);
     }
 
+    @CheckForNull
     public PropertyValue getProperty(String n) {
         PropertyValue p = properties.get(n);
         if (p == null) {
@@ -116,7 +120,7 @@ public abstract class FxInstance extends FxObjectBase {
         return Collections.unmodifiableCollection(staticProperties.values());
     }
 
-    FxInstance withId(String id) {
+    FxInstance withId(@NullAllowed String id) {
         this.id = id;
         return this;
     }

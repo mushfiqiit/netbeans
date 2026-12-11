@@ -28,6 +28,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Properties;
 import org.apache.maven.project.MavenProject;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
@@ -49,27 +50,27 @@ import org.openide.util.Lookup;
 public class BeanRunConfig implements RunConfig {
     
     private File executionDirectory;
-    private WeakReference<Project> project;
-    private FileObject projectDirectory;
+    @NullAllowed private WeakReference<Project> project;
+    @NullAllowed private FileObject projectDirectory;
     private List<String> goals;
     private String executionName;
-    private Map<String,String> properties;
-    private Map<String,String> options;
-    private Map<String,Object> internalProperties;
+    @NullAllowed private Map<String,String> properties;
+    @NullAllowed private Map<String,String> options;
+    @NullAllowed private Map<String,Object> internalProperties;
     //for these delegate to default options for defaults.
     private boolean showDebug = MavenSettings.getDefault().isShowDebug();
     private boolean showError = MavenSettings.getDefault().isShowErrors();
-    private Boolean offline = MavenSettings.getDefault().isOffline();
+    @NullAllowed private Boolean offline = MavenSettings.getDefault().isOffline();
     private boolean updateSnapshots = MavenSettings.getDefault().isUpdateSnapshots();
     private boolean interactive = MavenSettings.getDefault().isInteractive();
-    private List<String> activate;
+    @NullAllowed private List<String> activate;
     private boolean recursive = true;
     private String taskName;
-    private RunConfig parent;
+    @NullAllowed private RunConfig parent;
     private String actionName;
-    private FileObject selectedFO;
-    private MavenProject mp;
-    private RunConfig preexecution;
+    @NullAllowed private FileObject selectedFO;
+    @NullAllowed private MavenProject mp;
+    @NullAllowed private RunConfig preexecution;
     private ReactorStyle reactor = ReactorStyle.NONE;
     private Lookup actionContext = Lookup.EMPTY;
     
@@ -168,7 +169,7 @@ public class BeanRunConfig implements RunConfig {
         return mp;
      }
 
-    public final synchronized void setProject(Project project) {
+    public final synchronized void setProject(@NullAllowed Project project) {
         if (project != null) {
             this.project = new WeakReference<Project>(project);
             projectDirectory  = project.getProjectDirectory();
@@ -282,13 +283,14 @@ public class BeanRunConfig implements RunConfig {
         this.showError = showError;
     }
 
+    @CheckForNull
     @Override
     public final Boolean isOffline() {
         return offline;
     }
 
     @Override
-    public final void setOffline(Boolean offline) {
+    public final void setOffline(@NullAllowed Boolean offline) {
         this.offline = offline;
     }
 
@@ -374,10 +376,11 @@ public class BeanRunConfig implements RunConfig {
         return selectedFO;
     }
 
-    public void setFileObject(FileObject selectedFile) {
+    public void setFileObject(@NullAllowed FileObject selectedFile) {
         this.selectedFO = selectedFile;
     }
 
+    @CheckForNull
     @Override
     public RunConfig getPreExecution() {
         if (parent != null && preexecution == null) {
@@ -386,7 +389,7 @@ public class BeanRunConfig implements RunConfig {
         return preexecution;
     }
 
-    public @Override void setPreExecution(RunConfig config) {
+    public @Override void setPreExecution(@NullAllowed RunConfig config) {
         preexecution = config;
     }
 
@@ -408,7 +411,7 @@ public class BeanRunConfig implements RunConfig {
     }
 
     @Override
-    public void setOption(String key, String value) {
+    public void setOption(String key, @NullAllowed String value) {
         if (options == null) {
             options = new LinkedHashMap<String,String>();
             if (parent != null) {

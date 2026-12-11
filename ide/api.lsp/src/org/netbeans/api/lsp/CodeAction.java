@@ -18,6 +18,10 @@
  */
 package org.netbeans.api.lsp;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * An action over the code.
  *
@@ -26,9 +30,9 @@ package org.netbeans.api.lsp;
 public class CodeAction {
 
     private final String title;
-    private final String kind;
-    private final Command command;
-    private final WorkspaceEdit edit;
+    @NullAllowed private final String kind;
+    @NullAllowed private final Command command;
+    @NullAllowed private final WorkspaceEdit edit;
 
     /**
      * Construct the {@code CodeAction}.
@@ -57,7 +61,7 @@ public class CodeAction {
      * @param command the command that should be invoked
      * @param edit the {@code WorkspaceEdit} that should be performed
      */
-    public CodeAction(String title, Command command, WorkspaceEdit edit) {
+    public CodeAction(String title, @NullAllowed Command command, @NullAllowed WorkspaceEdit edit) {
         this(title, null, command, edit);
     }
 
@@ -70,7 +74,7 @@ public class CodeAction {
      * @param edit the {@code WorkspaceEdit} that should be performed
      * @since 1.23
      */
-    public CodeAction(String title, String kind, Command command, WorkspaceEdit edit) {
+    public CodeAction(String title, @NullAllowed String kind, @NullAllowed Command command, @NullAllowed WorkspaceEdit edit) {
         this.title = title;
         this.kind = kind;
         this.command = command;
@@ -92,6 +96,7 @@ public class CodeAction {
      * @return the kind of the action
      * @since 1.23
      */
+    @CheckForNull
     public String getKind() {
         return kind;
     }
@@ -101,6 +106,7 @@ public class CodeAction {
      *
      * @return the command of the action
      */
+    @CheckForNull
     public Command getCommand() {
         return command;
     }
@@ -110,6 +116,7 @@ public class CodeAction {
      *
      * @return the edit associated with the action.
      */
+    @CheckForNull
     public WorkspaceEdit getEdit() {
         return edit;
     }

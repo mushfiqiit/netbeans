@@ -45,6 +45,7 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.api.project.ProjectUtils;
@@ -80,6 +81,7 @@ public class NbGsonAdapter implements LspGsonSetup {
         "suppressedExceptions" // NOI18N
     ));
     
+    @CheckForNull
     private static FileObject deserializeFile(String s) {
         if (s == null || "".equals(s.trim())) {
             return null;
@@ -116,6 +118,7 @@ public class NbGsonAdapter implements LspGsonSetup {
                 return false;
             }
         }).registerTypeAdapterFactory(new TypeAdapterFactory() {
+            @CheckForNull
             @Override
             public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> tt) {
                 if (FileObject.class.isAssignableFrom(tt.getRawType())) {
@@ -126,6 +129,7 @@ public class NbGsonAdapter implements LspGsonSetup {
                             writer.value(f == null ? null : f.getPath());
                         }
 
+                        @CheckForNull
                         @Override
                         public T read(JsonReader reader) throws IOException {
                             if (reader.peek() == JsonToken.NULL) {
@@ -152,6 +156,7 @@ public class NbGsonAdapter implements LspGsonSetup {
                             }
                         }
 
+                        @CheckForNull
                         @Override
                         public T read(JsonReader reader) throws IOException {
                             if (reader.peek() == JsonToken.NULL) {

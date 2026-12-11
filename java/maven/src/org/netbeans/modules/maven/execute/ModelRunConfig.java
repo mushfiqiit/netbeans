@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.maven.execute;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.runjar.MavenExecuteUtils;
 import java.util.Arrays;
 import java.util.Iterator;
@@ -52,7 +54,7 @@ public final class ModelRunConfig extends BeanRunConfig {
     private static final String CP_PLACEHOLDER = "___CP___";
     private static final String EXEC_ARGS = MavenExecuteUtils.RUN_PARAMS;
     
-    public ModelRunConfig(Project proj, NetbeansActionMapping mod, String actionName, FileObject selectedFile, Lookup lookup, boolean fallback) {
+    public ModelRunConfig(Project proj, NetbeansActionMapping mod, String actionName, @NullAllowed FileObject selectedFile, Lookup lookup, boolean fallback) {
         model = mod;
         this.fallback = fallback;
         NbMavenProjectImpl nbprj = proj.getLookup().lookup(NbMavenProjectImpl.class);
@@ -108,6 +110,7 @@ public final class ModelRunConfig extends BeanRunConfig {
         return fallback;
     }        
 
+    @CheckForNull
     static String getExecArgsByPom(NetbeansActionMapping model, Project proj) {
         if(Boolean.getBoolean("maven.doNotMergePomExecArgs")) { // NOI18N
             return null;
@@ -125,6 +128,7 @@ public final class ModelRunConfig extends BeanRunConfig {
     }
     
     private static class ExecPluginConfigBuilder implements PluginPropertyUtils.ConfigurationBuilder<String> {
+        @CheckForNull
         @Override
         public String build(Xpp3Dom configRoot, ExpressionEvaluator eval) {
             if (configRoot != null) {

@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.autoupdate.updateprovider;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.autoupdate.updateprovider.UpdateItemImpl;
 import org.netbeans.modules.autoupdate.services.*;
 import java.net.URL;
@@ -111,6 +112,7 @@ public class LocalizationItem extends UpdateItemImpl {
         return this.licenseImpl;
     }
 
+    @CheckForNull
     public String getAgreement() {
         return getUpdateLicenseImpl ().getAgreement();
     }

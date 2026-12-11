@@ -21,6 +21,8 @@ package org.openide.windows;
 
 import java.awt.Color;
 import java.io.IOException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Lookup;
 
 /**
@@ -48,7 +50,8 @@ import org.openide.util.Lookup;
  */
 public abstract class IOColorPrint {
 
-    private static IOColorPrint find(InputOutput io) {
+    @CheckForNull
+    private static IOColorPrint find(@NullAllowed InputOutput io) {
         if (io instanceof Lookup.Provider) {
             Lookup.Provider p = (Lookup.Provider) io;
             return p.getLookup().lookup(IOColorPrint.class);
@@ -79,7 +82,7 @@ public abstract class IOColorPrint {
      *        or highlight the hyperlink.
      * @param color a color for the text (null allowed). If null is passed default color (see {@link IOColors}) is used.
      */
-    public static void print(InputOutput io, CharSequence text, OutputListener listener, boolean important, Color color) throws IOException {
+    public static void print(@NullAllowed InputOutput io, CharSequence text, OutputListener listener, boolean important, Color color) throws IOException {
         IOColorPrint iocl = find(io);
         if (iocl != null) {
             iocl.print(text, listener, important, color);

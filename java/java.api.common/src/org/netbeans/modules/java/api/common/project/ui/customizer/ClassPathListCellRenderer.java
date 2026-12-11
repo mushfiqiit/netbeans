@@ -39,7 +39,9 @@ import javax.swing.table.TableCellRenderer;
 import javax.swing.tree.DefaultMutableTreeNode;
 import javax.swing.tree.DefaultTreeCellRenderer;
 import javax.swing.tree.TreeCellRenderer;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 
 import org.netbeans.api.project.Project;
@@ -65,10 +67,10 @@ public class ClassPathListCellRenderer extends DefaultListCellRenderer {
     private static final Pattern FOREIGN_PLAIN_FILE_REFERENCE = Pattern.compile("\\$\\{file\\.reference\\.([^${}]+)\\}"); // NOI18N
     private static final Pattern UNKNOWN_FILE_REFERENCE = Pattern.compile("\\$\\{([^${}]+)\\}"); // NOI18N
 
-    private static Icon ICON_FOLDER = null;
-    private static Icon ICON_BROKEN_JAR;
-    private static Icon ICON_BROKEN_LIBRARY;
-    private static Icon ICON_BROKEN_ARTIFACT;
+    @NullAllowed private static Icon ICON_FOLDER = null;
+    @NullAllowed private static Icon ICON_BROKEN_JAR;
+    @NullAllowed private static Icon ICON_BROKEN_LIBRARY;
+    @NullAllowed private static Icon ICON_BROKEN_ARTIFACT;
 
     private PropertyEvaluator evaluator;
     private FileObject projectFolder;
@@ -190,6 +192,7 @@ public class ClassPathListCellRenderer extends DefaultListCellRenderer {
         return result;
     }
 
+    @CheckForNull
     static Icon getIcon( ClassPathSupport.Item item ) {
 
         switch ( item.getType() ) {
@@ -245,6 +248,7 @@ public class ClassPathListCellRenderer extends DefaultListCellRenderer {
         return null; // XXX
     }
 
+    @CheckForNull
     private String getToolTipText( ClassPathSupport.Item item ) {
         if ( item.isBroken() &&
              ( item.getType() == ClassPathSupport.Item.TYPE_JAR ||

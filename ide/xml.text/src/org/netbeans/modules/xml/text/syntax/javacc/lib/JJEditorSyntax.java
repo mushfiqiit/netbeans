@@ -20,6 +20,7 @@ package org.netbeans.modules.xml.text.syntax.javacc.lib;
 
 import java.io.*;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.editor.*;
 
 import org.netbeans.modules.xml.text.syntax.javacc.*;
@@ -60,6 +61,7 @@ public class JJEditorSyntax extends Syntax implements JJConstants {
     }
 
     /** General implementation frame. */
+    @CheckForNull
     protected TokenID parseToken() {
 
         try {

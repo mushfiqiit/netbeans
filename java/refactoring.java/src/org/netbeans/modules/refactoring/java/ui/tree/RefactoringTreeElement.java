@@ -22,6 +22,8 @@ package org.netbeans.modules.refactoring.java.ui.tree;
 import com.sun.source.tree.Tree;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.refactoring.api.RefactoringElement;
 import org.netbeans.modules.refactoring.spi.ui.TreeElement;
 import org.netbeans.modules.refactoring.spi.ui.TreeElementFactory;
@@ -34,7 +36,7 @@ import org.openide.util.Lookup;
 public class RefactoringTreeElement implements TreeElement { 
     
     private RefactoringElement refactoringElement;
-    private ElementGrip thisFeature;
+    @NullAllowed private ElementGrip thisFeature;
     private ElementGrip parent;
     private Icon icon;
     
@@ -55,6 +57,7 @@ public class RefactoringTreeElement implements TreeElement {
         }
     }
     
+    @CheckForNull
     private ElementGrip getFeature(ElementGrip el) {
         if (el.getKind() == Tree.Kind.VARIABLE) {
           return el.getParent();  

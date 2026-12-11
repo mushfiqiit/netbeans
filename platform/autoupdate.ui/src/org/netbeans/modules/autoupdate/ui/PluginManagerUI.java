@@ -35,6 +35,8 @@ import javax.swing.JTabbedPane;
 import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.UpdateManager;
 import org.netbeans.api.autoupdate.UpdateUnit;
 import org.netbeans.modules.autoupdate.ui.actions.AutoupdateCheckScheduler;
@@ -56,14 +58,14 @@ public class PluginManagerUI extends javax.swing.JPanel  {
     private UnitTable installedTable;
     private UnitTable availableTable;
     private UnitTable updateTable;
-    private UnitTable localTable;
+    @NullAllowed private UnitTable localTable;
     private JButton closeButton;
     public final RequestProcessor.Task initTask;
     private final Object initLock = new Object();
-    private Object helpInstance = null;
+    @NullAllowed private Object helpInstance = null;
     
-    private static volatile RequestProcessor.Task runningTask;
-    private static Collection<Runnable> runOnCancel = null;
+    @NullAllowed private static volatile RequestProcessor.Task runningTask;
+    @NullAllowed private static Collection<Runnable> runOnCancel = null;
     private boolean wasSettings = false;
     public static final int INDEX_OF_UPDATES_TAB = 0;
     public static final int INDEX_OF_AVAILABLE_TAB = 1;
@@ -80,12 +82,12 @@ public class PluginManagerUI extends javax.swing.JPanel  {
         this(closeButton, null, true);
     }
 
-    public PluginManagerUI (JButton closeButton, Object initialTab) {
+    public PluginManagerUI (JButton closeButton, @NullAllowed Object initialTab) {
         this(closeButton, initialTab, Boolean.getBoolean(DETAIL_VIEW_SELECTED_PROP));
     }
     
     /** Creates new form PluginManagerUI */
-    public PluginManagerUI (JButton closeButton, Object initialTab, boolean detailView) {
+    public PluginManagerUI (JButton closeButton, @NullAllowed Object initialTab, boolean detailView) {
         this.detailView = detailView;
         this.closeButton = closeButton;
         this.willClose = false;
@@ -119,6 +121,7 @@ public class PluginManagerUI extends javax.swing.JPanel  {
         this.detailView = detailView;
     }
 
+    @CheckForNull
     private Window findWindowParent () {
         Component c = this;
         while(c != null) {
@@ -521,7 +524,7 @@ private void bHelpActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:e
         setWaitingState(true);
     }
     
-    void decorateTabTitle (UnitTable table) {
+    void decorateTabTitle (@NullAllowed UnitTable table) {
         if (table == null) {
             return ;
         }
@@ -546,7 +549,7 @@ private void bHelpActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:e
         return -1;
     }
     
-    private void selectFirstRow (UnitTable table) {
+    private void selectFirstRow (@NullAllowed UnitTable table) {
         if (table != null && table.getSelectedRow () == -1) {
             UnitCategoryTableModel model = (UnitCategoryTableModel)table.getModel ();
             int row = findRowWithFirstUnit (model);
@@ -625,6 +628,7 @@ private void bHelpActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:e
         runOnCancel = null;
     }
     
+    @CheckForNull
     public static RequestProcessor.Task getRunningTask (Runnable onCancel) {
         if (runningTask != null) {
             if (runOnCancel == null) {
@@ -635,6 +639,7 @@ private void bHelpActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:e
         return runningTask;
     }
     
+    @CheckForNull
     public static RequestProcessor.Task getRunningTask () {
         return runningTask;
     }

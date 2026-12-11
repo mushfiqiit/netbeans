@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.maven.model.settings.visitor;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.model.settings.SettingsComponent;
 import org.netbeans.modules.xml.xam.AbstractComponent;
 import org.netbeans.modules.xml.xam.Component;
@@ -49,12 +50,12 @@ public class ChildComponentUpdateVisitor<T extends SettingsComponent>
     }
     
     @Override
-    public void update(SettingsComponent target, SettingsComponent child, Operation operation) {
+    public void update(SettingsComponent target, SettingsComponent child, @NullAllowed Operation operation) {
         update(target, child, -1, operation);
     }
     
     @Override
-    public void update(SettingsComponent target, SettingsComponent child, int index, Operation operation) {
+    public void update(SettingsComponent target, SettingsComponent child, int index, @NullAllowed Operation operation) {
         assert target != null;
         assert child != null;
 

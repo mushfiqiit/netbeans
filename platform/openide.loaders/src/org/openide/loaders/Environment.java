@@ -20,6 +20,8 @@
 package org.openide.loaders;
 
 import javax.naming.Context;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 import org.openide.util.Lookup;
 
@@ -30,7 +32,7 @@ import org.openide.util.Lookup;
  */
 public final class Environment extends Object {
     /** Result of query for all instances of Environment.Provider */
-    private static Lookup.Result<Provider> result;
+    @NullAllowed private static Lookup.Result<Provider> result;
 
     /** Constructor
      */
@@ -88,6 +90,7 @@ public final class Environment extends Object {
      * @param obj the object
      * @return the lookup or null
      */
+    @CheckForNull
     static Lookup findForOne (DataObject obj) {
         /*
         DataLoader loader = obj.getLoader ();
@@ -127,6 +130,7 @@ public final class Environment extends Object {
         /** Returns a lookup that represents environment.
          * @return the lookup
          */
+        @CheckForNull
         public Lookup getEnvironment (DataObject obj);
     } // end of Provider
 }

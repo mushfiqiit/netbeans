@@ -43,7 +43,7 @@ public final class StringUtils {
      *         and has any character after trimming.
      * @see #isEmpty(String)
      */
-    public static boolean hasText(String input) {
+    public static boolean hasText(@NullAllowed String input) {
         return input != null && !input.trim().isEmpty();
     }
 

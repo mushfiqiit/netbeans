@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.javascript2.debug.sources;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript2.debug.sources.SourceURLMapper;
 import java.io.FileNotFoundException;
 import java.io.FilePermission;
@@ -40,7 +41,7 @@ final class SourceConnection extends URLConnection {
     /** FileObject that we want to connect to. */
     private FileObject fo;
     /** 1 URLConnection == 1 InputSteam*/
-    private InputStream iStream = null;
+    @NullAllowed private InputStream iStream = null;
 
     
     SourceConnection(URL url) {

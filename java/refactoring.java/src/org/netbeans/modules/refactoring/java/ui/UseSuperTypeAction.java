@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.refactoring.java.ui;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.TreePathHandle;
 import org.openide.awt.ActionID;
 import org.openide.awt.ActionReference;
@@ -45,7 +46,7 @@ import org.openide.util.NbBundle;
 })
 public class UseSuperTypeAction extends JavaRefactoringGlobalAction{
     
-    private TreePathHandle classTreeHandle = null;
+    @NullAllowed private TreePathHandle classTreeHandle = null;
     
     /** Creates a new instance of UseSuperTypeAction */
     public UseSuperTypeAction() {

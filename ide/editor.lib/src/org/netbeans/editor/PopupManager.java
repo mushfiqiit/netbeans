@@ -42,6 +42,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JViewport;
 import javax.swing.text.BadLocationException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Parameters;
 
 
@@ -66,7 +68,7 @@ public class PopupManager {
     private static final String SUPPRESS_POPUP_KEYBOARD_FORWARDING_CLIENT_PROPERTY_KEY =
         "suppress-popup-keyboard-forwarding";
     
-    private JComponent popup = null;
+    @NullAllowed private JComponent popup = null;
     private final JTextComponent textComponent;
 
     /** Place popup always above cursor */
@@ -118,7 +120,7 @@ public class PopupManager {
      *  @param popup popup component to be installed into
      *  root pane of the text component.
      */
-    public void install(JComponent popup) {
+    public void install(@NullAllowed JComponent popup) {
         if (textComponent == null) return;
         int caretPos = textComponent.getCaret().getDot();
         try {
@@ -133,7 +135,7 @@ public class PopupManager {
      *  @param popup popup component to be removed from
      *  root pane of the text component.
      */
-    public void uninstall(JComponent popup) {
+    public void uninstall(@NullAllowed JComponent popup) {
         JComponent oldPopup = this.popup;
 
         if (oldPopup != null) {
@@ -153,7 +155,7 @@ public class PopupManager {
     }
 
     public void install(
-        JComponent popup, Rectangle cursorBounds,
+        @NullAllowed JComponent popup, Rectangle cursorBounds,
         Placement placement, HorizontalBounds horizontalBounds, int horizontalAdjustment, int verticalAdjustment
     ) {
 //        /* Uninstall the old popup from root pane
@@ -229,15 +231,16 @@ public class PopupManager {
         }
     }
     
-    public void install(JComponent popup, Rectangle cursorBounds, Placement placement, HorizontalBounds horizontalBounds) {
+    public void install(@NullAllowed JComponent popup, Rectangle cursorBounds, Placement placement, HorizontalBounds horizontalBounds) {
         install(popup, cursorBounds, placement, horizontalBounds, 0, 0);
     }
     
-    public void install(JComponent popup, Rectangle cursorBounds, Placement placement) {
+    public void install(@NullAllowed JComponent popup, Rectangle cursorBounds, Placement placement) {
         install(popup, cursorBounds, placement, ViewPortBounds);
     }
     
     /** Returns installed popup panel component */
+    @CheckForNull
     public JComponent get(){
         return popup;
     }
@@ -274,6 +277,7 @@ public class PopupManager {
      *    of the underlying view component.
      *    <CODE>null</CODE> if there is no place to display popup.
      */
+    @CheckForNull
     protected static Rectangle computeBounds(JComponent popup,
     JComponent view, Rectangle cursorBounds, Placement placement, HorizontalBounds horizontalBounds) {
         
@@ -309,6 +313,7 @@ public class PopupManager {
         return ret;
     }
 
+    @CheckForNull
     protected static Rectangle computeBounds(JComponent popup,
     JComponent view, Rectangle cursorBounds, Placement placement) {
         return computeBounds(popup, view, cursorBounds, placement, ViewPortBounds);
@@ -366,6 +371,7 @@ public class PopupManager {
      *    of the underlying view.
      *    <CODE>null</CODE> if there is no place to display popup.
      */
+    @CheckForNull
     protected static Rectangle computeBounds(
         JComponent popup,
         int viewWidth, 
@@ -437,6 +443,7 @@ public class PopupManager {
         return popupBounds;
     }
 
+    @CheckForNull
     protected static Rectangle computeBounds(
         JComponent popup,
         int viewWidth, 

@@ -28,6 +28,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.db.explorer.JDBCDriver;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.project.JavaProjectConstants;
@@ -67,8 +69,8 @@ public class PersistenceLibrarySupport {
         VOLUME_TYPE_JAVADOC,};
     private static final String LIBRARIES_REPOSITORY = "org-netbeans-api-project-libraries/Libraries";  //NOI18N
     private static int MAX_DEPTH = 3;
-    private FileObject storage = null;
-    private static PersistenceLibrarySupport instance;
+    @NullAllowed private FileObject storage = null;
+    @NullAllowed private static PersistenceLibrarySupport instance;
 
     private PersistenceLibrarySupport() {
     }
@@ -90,6 +92,7 @@ public class PersistenceLibrarySupport {
         }
     }
 
+    @CheckForNull
     private static final FileObject createStorage() {
         try {
             return FileUtil.createFolder(FileUtil.getConfigRoot(), LIBRARIES_REPOSITORY);
@@ -163,6 +166,7 @@ public class PersistenceLibrarySupport {
         return findIndexFolder(root, 1) != null;
     }
 
+    @CheckForNull
     private static FileObject findIndexFolder(FileObject fo, int depth) {
         if (depth > MAX_DEPTH) {
             return null;
@@ -229,6 +233,7 @@ public class PersistenceLibrarySupport {
      * @return the library in which given persistence unit's provider
      * is defined, or null none could be found.
      */
+    @CheckForNull
     public static Library getLibrary(PersistenceUnit pu) {
         return getLibrary(ProviderUtil.getProvider(pu));
     }
@@ -237,6 +242,7 @@ public class PersistenceLibrarySupport {
      * @return the library in which given provider
      * is defined, or null none could be found.
      */
+    @CheckForNull
     public static Library getLibrary(Provider provider) {
         List<ProviderLibrary> libraries = createLibraries(provider!=null ? provider.getProviderClass() : null);
         for (ProviderLibrary each : libraries) {
@@ -313,7 +319,7 @@ public class PersistenceLibrarySupport {
     private static List<ProviderLibrary> createLibraries() {
         return createLibraries(null);
     }
-    private static List<ProviderLibrary> createLibraries(String providerClass) {
+    private static List<ProviderLibrary> createLibraries(@NullAllowed String providerClass) {
         List<ProviderLibrary> providerLibs = new ArrayList<>();
         for (Library each : LibraryManager.getDefault().getLibraries()) {
             if (!"j2se".equals(each.getType())) { // NOI18N
@@ -359,6 +365,7 @@ public class PersistenceLibrarySupport {
      * @return the first library containing a persistence provider or null
      * if there were no libraries containing a provider.
      */
+    @CheckForNull
     public static Library getFirstProviderLibrary() {
         List<ProviderLibrary> libraries = createLibraries();
         if (!libraries.isEmpty()) {
@@ -367,7 +374,8 @@ public class PersistenceLibrarySupport {
         return null;
     }
 
-    private static Provider extractProvider(ClassPath cp, String providerClass) {
+    @CheckForNull
+    private static Provider extractProvider(ClassPath cp, @NullAllowed String providerClass) {
         for (Provider each : ProviderUtil.getAllProviders()) {
             if ((providerClass == null || providerClass.equals(each.getProviderClass())) && each.isOnClassPath(cp)) {
                 return each;

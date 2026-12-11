@@ -21,6 +21,7 @@ package org.netbeans.modules.javascript.jstestdriver.preferences;
 
 import java.io.File;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.web.common.api.ValidationResult;
 import org.openide.util.NbBundle;
@@ -40,7 +41,7 @@ public final class JsTestDriverPreferencesValidator {
     }
 
     @NbBundle.Messages("JsTestDriverPreferencesValidator.config.name=Configuration")
-    public JsTestDriverPreferencesValidator validateConfig(String config) {
+    public JsTestDriverPreferencesValidator validateConfig(@NullAllowed String config) {
         String warning = validateFile(Bundle.JsTestDriverPreferencesValidator_config_name(), config, false);
         if (warning != null) {
             result.addWarning(new ValidationResult.Message("config", warning)); // NOI18N
@@ -61,7 +62,7 @@ public final class JsTestDriverPreferencesValidator {
         "JsTestDriverPreferencesValidator.validateFile.notWritable={0} is not writable."
     })
     @CheckForNull
-    private String validateFile(String source, String filePath, boolean writable) {
+    private String validateFile(String source, @NullAllowed String filePath, boolean writable) {
         if (filePath == null
                 || filePath.trim().isEmpty()) {
             return Bundle.JsTestDriverPreferencesValidator_validateFile_missing(source);

@@ -19,6 +19,7 @@
 package org.netbeans.modules.maven.model.settings.impl;
 
 import javax.xml.namespace.QName;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.model.settings.Activation;
 import org.netbeans.modules.maven.model.settings.ActivationCustom;
 import org.netbeans.modules.maven.model.settings.ActivationFile;
@@ -81,7 +82,7 @@ public class SettingsComponentFactoryImpl implements SettingsComponentFactory {
         return create(elementFactory, element, context);
     }
     
-    private SettingsComponent create(ElementFactory elementFactory, Element element, SettingsComponent context) {
+    private SettingsComponent create(@NullAllowed ElementFactory elementFactory, Element element, SettingsComponent context) {
         if (elementFactory != null ){
             return elementFactory.create(context, element);
         } else {

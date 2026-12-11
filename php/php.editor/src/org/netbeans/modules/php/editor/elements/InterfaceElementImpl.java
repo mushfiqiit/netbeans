@@ -24,6 +24,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.StringTokenizer;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.parsing.spi.indexing.support.IndexResult;
 import org.netbeans.modules.php.editor.api.ElementQuery;
 import org.netbeans.modules.php.editor.api.NameKind;
@@ -75,6 +76,7 @@ public final class InterfaceElementImpl extends TypeElementImpl implements Inter
         return retval;
     }
 
+    @CheckForNull
     private static InterfaceElement fromSignature(final NameKind query, final IndexQueryImpl indexScopeQuery,
             final Signature signature) {
         Parameters.notNull("query", query); //NOI18N

@@ -23,6 +23,8 @@ import com.sun.jna.NativeLibrary;
 import com.sun.jna.Pointer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.core.network.proxy.NetworkProxyResolver;
 import org.netbeans.core.network.proxy.NetworkProxySettings;
 
@@ -120,7 +122,8 @@ public class MacNetworkProxy implements NetworkProxyResolver {
      * @param cfStringPointer Pointer to CFString object
      * @return String from CFString
      */
-    private String getStringFromCFStringRef(Pointer cfStringPointer) {
+    @CheckForNull
+    private String getStringFromCFStringRef(@NullAllowed Pointer cfStringPointer) {
         if (cfStringPointer != null) {
             long lenght = cfLibrary.CFStringGetLength(cfStringPointer);
             long maxSize = cfLibrary.CFStringGetMaximumSizeForEncoding(lenght, 0x08000100); // 0x08000100 = UTF-8
@@ -161,7 +164,8 @@ public class MacNetworkProxy implements NetworkProxyResolver {
      * @param cfNumberPointer pointer to CFNumber object
      * @return String from CFNumber
      */
-    private String getStringFromCFNumberRef(Pointer cfNumberPointer) {
+    @CheckForNull
+    private String getStringFromCFNumberRef(@NullAllowed Pointer cfNumberPointer) {
         if (cfNumberPointer != null) {
             Pointer cfNumberType = cfLibrary.CFNumberGetType(cfNumberPointer);
             
@@ -181,7 +185,7 @@ public class MacNetworkProxy implements NetworkProxyResolver {
      * @param noProxyHostsPointer Pointer to CFArray of CFStrings with no proxy hosts
      * @return Array of Strings with no proxy hosts retrieved from pointer to CFArray.
      */
-    private String[] getNoProxyHosts(Pointer noProxyHostsPointer) {
+    private String[] getNoProxyHosts(@NullAllowed Pointer noProxyHostsPointer) {
         if (noProxyHostsPointer != null) {
             long arrayLenght = cfLibrary.CFArrayGetCount(noProxyHostsPointer);
             String[] noProxyHosts = new String[(int) arrayLenght];
@@ -208,6 +212,7 @@ public class MacNetworkProxy implements NetworkProxyResolver {
      * @param key Key for which value should be returned
      * @return Value from CFDictionary if exists.
      */
+    @CheckForNull
     private Pointer getValueIfExists(Pointer settingsDictionary, String key) {
         Pointer[] returnValue = new Pointer[1];
         if (cfLibrary.CFDictionaryGetValueIfPresent(settingsDictionary, getKeyCFStringRef(key), returnValue)) {

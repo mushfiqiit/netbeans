@@ -20,6 +20,7 @@ package org.netbeans.modules.j2ee.persistence.entitygenerator;
 
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.j2ee.persistence.wizard.fromdb.UpdateType;
 import org.openide.filesystems.FileObject;
 
@@ -36,11 +37,13 @@ public interface GeneratedTables {
     /**
      * Returns the catalog of the tables
      */
+    @CheckForNull
     public String getCatalog();
     
     /**
      * Returns the schema of the tables
      */
+    @CheckForNull
     public String getSchema();
     
     /**
@@ -73,5 +76,6 @@ public interface GeneratedTables {
     /**
      * Returns the unique constraints defined on the table
      */
+    @CheckForNull
     public Set<List<String>> getUniqueConstraints(String tableName);
 }

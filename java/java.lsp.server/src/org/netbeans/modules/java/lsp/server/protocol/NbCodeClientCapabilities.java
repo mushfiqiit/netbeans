@@ -22,6 +22,8 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import org.eclipse.lsp4j.ClientCapabilities;
 import org.eclipse.lsp4j.InitializeParams;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.lsp.server.Utils;
 
 /**
@@ -48,7 +50,7 @@ public final class NbCodeClientCapabilities {
      * <li>window/showStatusBarMessage
      * </ul>
      */
-    private Boolean statusBarMessageSupport;
+    @NullAllowed private Boolean statusBarMessageSupport;
 
     /**
      * Supports test results display:
@@ -56,7 +58,7 @@ public final class NbCodeClientCapabilities {
      * <li>window/notifyTestProgress
      * </ul>
      */
-    private Boolean testResultsSupport;
+    @NullAllowed private Boolean testResultsSupport;
 
     /**
      * Support displaying HTML pages:
@@ -64,7 +66,7 @@ public final class NbCodeClientCapabilities {
      * <li>window/showHtmlPage
      * </ul>
      */
-    private Boolean showHtmlPageSupport;
+    @NullAllowed private Boolean showHtmlPageSupport;
 
     /**
      * Asks for java support.
@@ -95,6 +97,7 @@ public final class NbCodeClientCapabilities {
         return clientCaps;
     }
 
+    @CheckForNull
     public Boolean getStatusBarMessageSupport() {
         return statusBarMessageSupport;
     }
@@ -107,6 +110,7 @@ public final class NbCodeClientCapabilities {
         this.statusBarMessageSupport = statusBarMessageSupport;
     }
 
+    @CheckForNull
     public Boolean getTestResultsSupport() {
         return testResultsSupport;
     }
@@ -119,6 +123,7 @@ public final class NbCodeClientCapabilities {
         this.testResultsSupport = testResultsSupport;
     }
 
+    @CheckForNull
     public Boolean getShowHtmlPageSupport() {
         return showHtmlPageSupport;
     }
@@ -187,6 +192,7 @@ public final class NbCodeClientCapabilities {
         return this;
     }
 
+    @CheckForNull
     public static NbCodeClientCapabilities get(InitializeParams initParams) {
         if (initParams == null) {
             return null;
@@ -206,6 +212,7 @@ public final class NbCodeClientCapabilities {
 
     }
 
+    @CheckForNull
     public static NbCodeClientCapabilities find(UIContext ui) {
         if (ui instanceof WorkspaceUIContext) {
             return ((WorkspaceUIContext) ui).getNbCodeCapabilities();

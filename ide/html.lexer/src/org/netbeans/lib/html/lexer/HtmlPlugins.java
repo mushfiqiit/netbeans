@@ -19,6 +19,8 @@
 package org.netbeans.lib.html.lexer;
 
 import java.util.Collection;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.html.lexer.HtmlLexerPlugin;
 import org.openide.util.Lookup;
@@ -31,7 +33,7 @@ import org.openide.util.LookupListener;
  */
 public class HtmlPlugins {
     
-    private static HtmlPlugins DEFAULT;
+    @NullAllowed private static HtmlPlugins DEFAULT;
 
     public static synchronized HtmlPlugins getDefault() {
         if(DEFAULT == null) {
@@ -83,7 +85,8 @@ public class HtmlPlugins {
         return data[2];
     }
     
-    public String createAttributeEmbedding(String elementName, String attributeName) {
+    @CheckForNull
+    public String createAttributeEmbedding(@NullAllowed String elementName, @NullAllowed String attributeName) {
         for (HtmlLexerPlugin plugin : plugins) {
             String embeddingMimeType = plugin.createAttributeEmbedding(elementName, attributeName);
             if(embeddingMimeType != null) {

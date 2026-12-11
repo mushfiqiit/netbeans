@@ -23,6 +23,7 @@ import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.dbgp.DebugSession;
 import org.netbeans.modules.php.dbgp.UnsufficientValueException;
 import org.openide.awt.HtmlBrowser;
@@ -46,7 +47,7 @@ public class RequestedUrlEvalResponse extends EvalResponse {
 
     @Override
     @NbBundle.Messages("LBL_PhpRequestedUrls=PHP Requested Urls")
-    public void process(DebugSession session, DbgpCommand command) {
+    public void process(DebugSession session, @NullAllowed DbgpCommand command) {
         Property property = getProperty();
         if (property != null) {
             InputOutput io = IOProvider.getDefault().getIO(Bundle.LBL_PhpRequestedUrls(), false);

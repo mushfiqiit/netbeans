@@ -20,6 +20,7 @@ package org.netbeans.modules.html.editor.typinghooks;
 
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
@@ -38,7 +39,7 @@ import org.openide.util.Exceptions;
  */
 public class HtmlTypedBreakInterceptor implements TypedBreakInterceptor {
 
-    private Position[] reformat;
+    @NullAllowed private Position[] reformat;
     
     @Override
     public boolean beforeInsert(Context context) throws BadLocationException {

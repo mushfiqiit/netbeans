@@ -33,6 +33,7 @@ import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.event.ChangeEvent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.jshell.project.JShellOptions2;
 import org.netbeans.modules.maven.api.customizer.ModelHandle2;
@@ -52,8 +53,8 @@ public class MavenRunOptions extends javax.swing.JPanel implements HelpCtx.Provi
     private final Category      category;
     private JShellOptions2      nestedOptions;
     
-    private NetbeansActionMapping run;
-    private NetbeansActionMapping debug;
+    @NullAllowed private NetbeansActionMapping run;
+    @NullAllowed private NetbeansActionMapping debug;
     /**
      * Creates new form MavenRunOptions
      */
@@ -88,7 +89,7 @@ public class MavenRunOptions extends javax.swing.JPanel implements HelpCtx.Provi
         cbConfiguration.addActionListener(this::loadOptions);
     }
     
-    private void loadOptions(ActionEvent e) {
+    private void loadOptions(@NullAllowed ActionEvent e) {
         ActionToGoalMapping mapp = handle.getActionMappings((ModelHandle2.Configuration) cbConfiguration.getSelectedItem());
         List<NetbeansActionMapping> lst = mapp.getActions();
         run = null;
@@ -160,7 +161,7 @@ public class MavenRunOptions extends javax.swing.JPanel implements HelpCtx.Provi
         handle.markAsModified(a2gm);
     }
     
-    private void changeConfiguration(NetbeansActionMapping am, ActionToGoalMapping a2gm) {
+    private void changeConfiguration(@NullAllowed NetbeansActionMapping am, ActionToGoalMapping a2gm) {
         if (am == null) {
             return;
         }

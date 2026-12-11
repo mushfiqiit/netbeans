@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.visual.router;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.anchor.Anchor;
 import org.netbeans.api.visual.widget.Scene;
 
@@ -47,11 +48,11 @@ final class OrthogonalSearchRouterCore {
     private Point targetPoint;
     private Anchor.Direction targetDirection;
 
-    private Point sourceBoundaryPoint;
+    @NullAllowed private Point sourceBoundaryPoint;
     private Point targetBoundaryPoint;
     private final OrthogonalSearchRouterRegion[] regions = new OrthogonalSearchRouterRegion[MAXIMAL_DEPTH  + 1];
 
-    private Point[] bestControlPoints;
+    @NullAllowed private Point[] bestControlPoints;
     private int bestControlPointsPrice;
 
     public OrthogonalSearchRouterCore (Scene scene, ArrayList<Rectangle> verticalCollisions, ArrayList<Rectangle> horizontalCollisions, Point sourcePoint, Anchor.Direction sourceDirection, Point targetPoint, Anchor.Direction targetDirection) {

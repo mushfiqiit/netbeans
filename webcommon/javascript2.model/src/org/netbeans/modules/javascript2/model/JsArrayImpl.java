@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.javascript2.model;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript2.model.api.ModelUtils;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -42,15 +43,15 @@ public class JsArrayImpl extends JsObjectImpl implements JsArray {
 
     private final List<TypeUsage> typesInArray = new ArrayList<>();
 
-    public JsArrayImpl(JsObject parent, Identifier name, OffsetRange offsetRange, String mimeType, String sourceLabel) {
+    public JsArrayImpl(JsObject parent, Identifier name, OffsetRange offsetRange, String mimeType, @NullAllowed String sourceLabel) {
         super(parent, name, offsetRange, mimeType, sourceLabel);
     }
 
-    public JsArrayImpl(JsObject parent, String name, boolean isDeclared, OffsetRange offsetRange, Set<Modifier> modifiers, String mimeType, String sourceLabel) {
+    public JsArrayImpl(JsObject parent, String name, boolean isDeclared, OffsetRange offsetRange, Set<Modifier> modifiers, String mimeType, @NullAllowed String sourceLabel) {
         super(parent, name, isDeclared, offsetRange, modifiers, mimeType, sourceLabel);
     }
 
-    public JsArrayImpl(JsObject parent, Identifier name, OffsetRange offsetRange, boolean isDeclared, Set<Modifier> modifiers, String mimeType, String sourceLabel) {
+    public JsArrayImpl(JsObject parent, Identifier name, OffsetRange offsetRange, boolean isDeclared, Set<Modifier> modifiers, String mimeType, @NullAllowed String sourceLabel) {
         super(parent, name, offsetRange, isDeclared, modifiers, mimeType, sourceLabel);
     }
 

@@ -56,10 +56,10 @@ final class ModuleFileManager implements JavaFileManager {
     private final CachingArchiveProvider cap;
     private final ClassPath modulePath;
     private final Function<URL,Collection<? extends URL>> peers;
-    private final Source sourceLevel;
+    @NullAllowed private final Source sourceLevel;
     private final boolean cacheFile;
     private final Location forLocation;
-    private Set<ModuleLocation> moduleLocations;
+    @NullAllowed private Set<ModuleLocation> moduleLocations;
 
 
     public ModuleFileManager(
@@ -152,6 +152,7 @@ final class ModuleFileManager implements JavaFileManager {
         return Collections.emptySet();
     }
 
+    @CheckForNull
     @Override
     public FileObject getFileForInput(
             @NonNull final Location l,
@@ -160,6 +161,7 @@ final class ModuleFileManager implements JavaFileManager {
         return findFile(ModuleLocation.cast(l), pkgName, relativeName);
     }
 
+    @CheckForNull
     @Override
     public JavaFileObject getJavaFileForInput (
             @NonNull final Location l,
@@ -247,6 +249,7 @@ final class ModuleFileManager implements JavaFileManager {
         return true;
     }
 
+    @CheckForNull
     @Override
     public ClassLoader getClassLoader (final Location l) {
         return null;
@@ -324,6 +327,7 @@ final class ModuleFileManager implements JavaFileManager {
         return moduleLocations;
     }
 
+    @CheckForNull
     private JavaFileObject findFile(
             @NonNull final ModuleLocation ml,
             @NonNull final String pkgName,

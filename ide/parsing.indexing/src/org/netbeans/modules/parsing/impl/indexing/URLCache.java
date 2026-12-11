@@ -30,6 +30,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.URLMapper;
 import org.openide.util.Exceptions;
@@ -99,7 +100,7 @@ public final class URLCache {
         return f;
     }
 
-    private static URLCache instance = null;
+    @NullAllowed private static URLCache instance = null;
     private final Map<URI, Reference<FileObject>> cache = Collections.synchronizedMap(
             new HashMap<URI, Reference<FileObject>>());
 

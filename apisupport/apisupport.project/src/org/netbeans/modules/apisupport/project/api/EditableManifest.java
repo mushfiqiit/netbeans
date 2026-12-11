@@ -37,6 +37,8 @@ import java.util.Locale;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Similar to {@link java.util.jar.Manifest} but preserves all formatting when changes are made.
@@ -195,7 +197,8 @@ public final class EditableManifest {
         return names;
     }
     
-    private Section findSection(String section) {
+    @CheckForNull
+    private Section findSection(@NullAllowed String section) {
         if (section == null) {
             return mainSection;
         } else {
@@ -215,7 +218,8 @@ public final class EditableManifest {
      * @return the attribute value, or null if not defined
      * @throws IllegalArgumentException if the named section does not exist
      */
-    public String getAttribute(String name, String section) throws IllegalArgumentException {
+    @CheckForNull
+    public String getAttribute(String name, @NullAllowed String section) throws IllegalArgumentException {
         Section s = findSection(section);
         if (s == null) {
             throw new IllegalArgumentException(section);
@@ -232,7 +236,7 @@ public final class EditableManifest {
      * @param section the name of the section to add it to, or null for the main section
      * @throws IllegalArgumentException if the named section does not exist
      */
-    public void setAttribute(String name, String value, String section) throws IllegalArgumentException {
+    public void setAttribute(String name, @NullAllowed String value, @NullAllowed String section) throws IllegalArgumentException {
         Section s = findSection(section);
         if (s == null) {
             throw new IllegalArgumentException(section);
@@ -246,7 +250,7 @@ public final class EditableManifest {
      * @param section the name of the section to remove it from, or null for the main section
      * @throws IllegalArgumentException if the named section or attribute do not exist
      */
-    public void removeAttribute(String name, String section) throws IllegalArgumentException {
+    public void removeAttribute(String name, @NullAllowed String section) throws IllegalArgumentException {
         Section s = findSection(section);
         if (s == null) {
             throw new IllegalArgumentException(section);
@@ -273,7 +277,7 @@ public final class EditableManifest {
         
         public final String text;
         public final String name;
-        public final String value;
+        @NullAllowed public final String value;
         
         public Line(String text) throws IOException {
             this.text = text;
@@ -287,11 +291,11 @@ public final class EditableManifest {
             }
         }
         
-        public Line(String name, String value) {
+        public Line(String name, @NullAllowed String value) {
             this(name, value, name + ": " + value); // NOI18N
         }
         
-        public Line(String name, String value, String text) {
+        public Line(String name, @NullAllowed String value, String text) {
             this.name = name;
             this.value = value;
             this.text = text;
@@ -367,6 +371,7 @@ public final class EditableManifest {
             blankLinesAfter = 1;
         }
         
+        @CheckForNull
         private Line findAttribute(String name) {
             Iterator<Line> it = lines.iterator();
             if (this.name != null) {
@@ -391,6 +396,7 @@ public final class EditableManifest {
             return -1;
         }
         
+        @CheckForNull
         public String getAttribute(String name) {
             Line line = findAttribute(name);
             if (line != null) {
@@ -400,7 +406,7 @@ public final class EditableManifest {
             }
         }
         
-        public void setAttribute(String name, String value) {
+        public void setAttribute(String name, @NullAllowed String value) {
             for (int i = (this.name != null ? 1 : 0); i < lines.size(); i++) {
                 Line line = lines.get(i);
                 if (name.equalsIgnoreCase(line.name)) {

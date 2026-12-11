@@ -20,6 +20,7 @@
 package org.netbeans.modules.gradle.spi.actions;
 
 import java.io.PrintWriter;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Lookup;
 
 /**
@@ -38,6 +39,6 @@ public interface BeforeReloadActionHook {
      *        it can be {@code null} on reload only actions.
      * @return  {@code true} if the project can be reloaded.
      */
-    boolean beforeReload(final String action, final Lookup context, int result, PrintWriter out);
+    boolean beforeReload(final String action, final Lookup context, int result, @NullAllowed PrintWriter out);
 
 }

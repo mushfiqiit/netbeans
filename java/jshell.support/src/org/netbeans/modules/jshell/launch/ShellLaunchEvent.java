@@ -19,6 +19,8 @@
 package org.netbeans.modules.jshell.launch;
 
 import java.util.EventObject;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Event informing on Shell launch events.
@@ -26,7 +28,7 @@ import java.util.EventObject;
  * @author sdedic
  */
 public final class ShellLaunchEvent extends EventObject {
-    private JShellConnection connection;
+    @NullAllowed private JShellConnection connection;
     private ShellAgent       agent;
     private boolean          remoteClose;
 
@@ -65,6 +67,7 @@ public final class ShellLaunchEvent extends EventObject {
         return (JShellConnection)super.getSource();
     }
 
+    @CheckForNull
     public JShellConnection getConnection() {
         return connection;
     }

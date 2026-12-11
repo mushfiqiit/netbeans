@@ -18,12 +18,15 @@
  */
 package org.netbeans.modules.analysis;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 /**
  *
  * @author lahvac
  */
 public interface DescriptionReader {
     
+    @CheckForNull
     public CharSequence getDescription();
     
 }

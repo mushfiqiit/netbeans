@@ -47,6 +47,8 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import javax.lang.model.SourceVersion;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.java.platform.JavaPlatformManager;
@@ -147,6 +149,7 @@ public final class Evaluator implements PropertyEvaluator, PropertyChangeListene
         project.getHelper().addAntProjectListener(this);
     }
     
+    @CheckForNull
     public @Override String getProperty(String prop) {
         PropertyEvaluator eval = delegatingEvaluator(false);
         assert eval != this;
@@ -158,6 +161,7 @@ public final class Evaluator implements PropertyEvaluator, PropertyChangeListene
         }
     }
     
+    @CheckForNull
     public @Override String evaluate(String text) {
         String v = delegatingEvaluator(false).evaluate(text);
         if (isModuleListDependentValue(v)) {
@@ -167,6 +171,7 @@ public final class Evaluator implements PropertyEvaluator, PropertyChangeListene
         }
     }
     
+    @CheckForNull
     public @Override Map<String,String> getProperties() {
         return delegatingEvaluator(true).getProperties();
     }
@@ -177,7 +182,7 @@ public final class Evaluator implements PropertyEvaluator, PropertyChangeListene
     }
     
     private static final Pattern ANT_PROP_REGEX = Pattern.compile("\\$\\{([a-zA-Z0-9._-]+)\\}"); // NOI18N
-    private boolean isModuleListDependentValue(String v) {
+    private boolean isModuleListDependentValue(@NullAllowed String v) {
         if (v == null) {
             return false;
         }
@@ -290,7 +295,7 @@ public final class Evaluator implements PropertyEvaluator, PropertyChangeListene
      * Synch with nbbuild/templates/projectized.xml.
      * @param ml this module list, or may be left null to skip all properties which require knowledge of other modules
      */
-    private PropertyEvaluator createEvaluator(ModuleList ml) {
+    private PropertyEvaluator createEvaluator(@NullAllowed ModuleList ml) {
         // XXX a lot of this duplicates ModuleList.parseProperties... can they be shared?
         PropertyProvider predefs = project.getHelper().getStockPropertyPreprovider();
         Map<String,String> stock = new HashMap<String,String>();

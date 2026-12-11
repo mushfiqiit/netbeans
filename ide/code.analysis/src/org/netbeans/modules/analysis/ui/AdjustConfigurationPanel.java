@@ -41,6 +41,8 @@ import javax.swing.DefaultListCellRenderer;
 import javax.swing.JComponent;
 import javax.swing.JList;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.analysis.Configuration;
 import org.netbeans.modules.analysis.ConfigurationsManager;
 import org.netbeans.modules.analysis.RunAnalysisPanel.ConfigurationRenderer;
@@ -74,7 +76,7 @@ public class AdjustConfigurationPanel extends javax.swing.JPanel implements Prop
     private final String preselected;
     private final ErrorListener errorListener;
 
-    public AdjustConfigurationPanel(Iterable<? extends AnalyzerFactory> analyzers, AnalyzerFactory preselectedAnalyzer, String preselected, Configuration configurationToSelect, ErrorListener errorListener) {
+    public AdjustConfigurationPanel(Iterable<? extends AnalyzerFactory> analyzers, @NullAllowed AnalyzerFactory preselectedAnalyzer, String preselected, @NullAllowed Configuration configurationToSelect, ErrorListener errorListener) {
         this.preselected = preselected;
         initComponents();
 
@@ -149,7 +151,7 @@ public class AdjustConfigurationPanel extends javax.swing.JPanel implements Prop
         updateAnalyzer();
     }
     
-    private JComponent currentPanel;
+    @NullAllowed private JComponent currentPanel;
 
     @Override
     public void propertyChange(PropertyChangeEvent evt) {
@@ -182,7 +184,7 @@ public class AdjustConfigurationPanel extends javax.swing.JPanel implements Prop
         Preferences settings = currentPreferencesOverlay.node(SPIAccessor.ACCESSOR.getAnalyzerId(selected));
 
         currentContext = new CustomizerContext<Object, JComponent>(settings, preselected, null, data, new ErrorListener() {
-            @Override public void setError(String error) {
+            @Override public void setError(@NullAllowed String error) {
                 synchronized (errors) {
                     if (error != null) {
                         errors.put(selected, error);
@@ -333,11 +335,11 @@ public class AdjustConfigurationPanel extends javax.swing.JPanel implements Prop
         private final Map<String,Object> properties = new HashMap<String, Object>();
         private final Map<String,ModifiedPreferences> subNodes = new HashMap<String, ModifiedPreferences>();
 
-        public ModifiedPreferences(ModifiedPreferences parent, String name) {
+        public ModifiedPreferences(@NullAllowed ModifiedPreferences parent, String name) {
             super(parent, name);
         }
 
-        public ModifiedPreferences(ModifiedPreferences parent, String name, Preferences node) {
+        public ModifiedPreferences(@NullAllowed ModifiedPreferences parent, String name, Preferences node) {
             this(parent, name); // NOI18N
             try {
                 for (java.lang.String key : node.keys()) {
@@ -373,6 +375,7 @@ public class AdjustConfigurationPanel extends javax.swing.JPanel implements Prop
             properties.put(key, value);
         }
 
+        @CheckForNull
         protected String getSpi(String key) {
             return (String)properties.get(key);
         }
@@ -418,6 +421,6 @@ public class AdjustConfigurationPanel extends javax.swing.JPanel implements Prop
     }
     
     public interface ErrorListener {
-        public void setError(String error);
+        public void setError(@NullAllowed String error);
     }
 }

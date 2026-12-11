@@ -20,6 +20,7 @@
 package org.netbeans.spi.debugger;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 
 /**
@@ -36,7 +37,7 @@ public interface ContextProvider {
      * @param service a type of service to look for
      * @return list of services of given type
      */
-    <T> List<? extends T> lookup(String folder, Class<T> service);
+    <T> List<? extends T> lookup(@NullAllowed String folder, Class<T> service);
 
     /**
      * Returns one service of given type from given folder.
@@ -45,6 +46,6 @@ public interface ContextProvider {
      * @param service a type of service to look for
      * @return ne service of given type
      */
-    <T> T lookupFirst(String folder, Class<T> service);
+    <T> T lookupFirst(@NullAllowed String folder, Class<T> service);
 }
 

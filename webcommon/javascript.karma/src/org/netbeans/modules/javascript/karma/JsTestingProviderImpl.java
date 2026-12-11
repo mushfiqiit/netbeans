@@ -21,6 +21,7 @@ package org.netbeans.modules.javascript.karma;
 
 import java.net.URL;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.javascript.karma.exec.KarmaServers;
 import org.netbeans.modules.javascript.karma.mapping.ServerMapping;
@@ -69,11 +70,13 @@ public class JsTestingProviderImpl implements JsTestingProviderImplementation {
         KarmaServers.getInstance().runTests(project);
     }
 
+    @CheckForNull
     @Override
     public FileObject fromServer(Project project, URL serverUrl) {
         return new ServerMapping().fromServer(project, serverUrl);
     }
 
+    @CheckForNull
     @Override
     public URL toServer(Project project, FileObject projectFile) {
         return new ServerMapping().toServer(project, projectFile);

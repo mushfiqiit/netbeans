@@ -43,6 +43,8 @@ import javax.swing.plaf.TextUI;
 import javax.swing.text.EditorKit;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.TextAction;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.api.editor.EditorUtilities;
 import org.openide.awt.Actions;
@@ -70,7 +72,7 @@ public final class PresenterEditorAction extends TextAction
     /**
      * Currently active editor component's editor kit reference.
      */
-    private static Reference<SearchableEditorKit> activeKitRef;
+    @NullAllowed private static Reference<SearchableEditorKit> activeKitRef;
 
     private static boolean activeKitLastFocused;
 
@@ -84,6 +86,7 @@ public final class PresenterEditorAction extends TextAction
         }
     };
 
+    @CheckForNull
     public static SearchableEditorKit activeKit() {
         synchronized (PresenterEditorAction.class) {
             return (activeKitRef != null) ? activeKitRef.get() : null;
@@ -161,7 +164,7 @@ public final class PresenterEditorAction extends TextAction
         }
     }
 
-    private static void refreshActiveKitActions(SearchableEditorKit activeKit, boolean kitChanged) {
+    private static void refreshActiveKitActions(@NullAllowed SearchableEditorKit activeKit, boolean kitChanged) {
         for (PresenterEditorAction a : presenterActions) {
             a.refreshActiveKitAction(activeKit, kitChanged);
         }
@@ -177,15 +180,15 @@ public final class PresenterEditorAction extends TextAction
 
     private final String actionName;
 
-    private JMenuItem menuPresenter;
+    @NullAllowed private JMenuItem menuPresenter;
 
-    private JMenuItem popupPresenter;
+    @NullAllowed private JMenuItem popupPresenter;
 
-    private Component toolBarPresenter;
+    @NullAllowed private Component toolBarPresenter;
 
-    private Action globalKitAction;
+    @NullAllowed private Action globalKitAction;
 
-    private Action activeKitAction;
+    @NullAllowed private Action activeKitAction;
 
     private PresenterEditorAction(String actionName) {
         super(actionName);
@@ -308,7 +311,7 @@ public final class PresenterEditorAction extends TextAction
         }
     }
 
-    void refreshActiveKitAction(SearchableEditorKit kit, boolean kitChanged) {
+    void refreshActiveKitAction(@NullAllowed SearchableEditorKit kit, boolean kitChanged) {
         if (kitChanged) {
             Action newAction = (kit != null) ? kit.getAction(actionName) : null;
             if (newAction != activeKitAction) {

@@ -145,8 +145,8 @@ public class DependencyNode extends AbstractNode implements PreferenceChangeList
 
     
     private boolean longLiving;
-    private PropertyChangeListener listener;
-    private ChangeListener listener2;
+    @NullAllowed private PropertyChangeListener listener;
+    @NullAllowed private ChangeListener listener2;
     final Data data;
     
     private volatile String iconBase = IconResources.DEPENDENCY_ICON;
@@ -196,7 +196,7 @@ public class DependencyNode extends AbstractNode implements PreferenceChangeList
             final Artifact art,
             final FileObject fo,
             boolean isLongLiving,
-            Node nodeDelegate, 
+            @NullAllowed Node nodeDelegate, 
             Supplier<Boolean> canAddToModuleInfo) {
         super(createChildren(nodeDelegate), createLookup(project, art, nodeDelegate, canAddToModuleInfo));
         this.data = getLookup().lookup(Data.class);
@@ -459,6 +459,7 @@ public class DependencyNode extends AbstractNode implements PreferenceChangeList
      * @param prj
      * @return the sources/javadoc artifact
      */
+    @CheckForNull
     public static Artifact downloadJavadocSources(ProgressContributor progress, boolean isjavadoc, Artifact artifact, Project prj) {
         MavenEmbedder online = EmbedderFactory.getOnlineEmbedder();
         progress.start(2);
@@ -698,7 +699,7 @@ public class DependencyNode extends AbstractNode implements PreferenceChangeList
         private final java.util.concurrent.atomic.AtomicBoolean javadocExists = new AtomicBoolean(false);
         private DependencyNode node;
 
-        public Data(Artifact art, Project project, FileObject fileObject, Supplier<Boolean> canAddToModuleInfo) {
+        public Data(Artifact art, Project project, @NullAllowed FileObject fileObject, Supplier<Boolean> canAddToModuleInfo) {
             this.art = art; 
             this.project = project;
             this.fileObject = new AtomicReference<>(fileObject);
@@ -786,6 +787,7 @@ public class DependencyNode extends AbstractNode implements PreferenceChangeList
          *
          * @return
          */
+        @CheckForNull
         private Project getDependencyProject() {
             if (Artifact.SCOPE_SYSTEM.equals(art.getScope())) {
                 return null;
@@ -1009,6 +1011,7 @@ public class DependencyNode extends AbstractNode implements PreferenceChangeList
         }
     }
     
+    @CheckForNull
     private Relocation getRelocation(org.netbeans.modules.maven.model.pom.Dependency d) {
         ProjectBuildingRequest dpbr = EmbedderFactory.getProjectEmbedder().createMavenExecutionRequest().getProjectBuildingRequest();
         dpbr.setValidationLevel(ModelBuildingRequest.VALIDATION_LEVEL_MINIMAL);
@@ -1259,7 +1262,7 @@ public class DependencyNode extends AbstractNode implements PreferenceChangeList
     @Messages("BTN_Add_javadoc=Add local Javadoc")
     private class InstallLocalJavadocAction extends AbstractAction implements Runnable {
 
-        private File source;
+        @NullAllowed private File source;
 
         public InstallLocalJavadocAction() {
             putValue(Action.NAME, BTN_Add_javadoc());
@@ -1289,7 +1292,7 @@ public class DependencyNode extends AbstractNode implements PreferenceChangeList
     @Messages("BTN_Add_sources=Add local sources")
     private class InstallLocalSourcesAction extends AbstractAction implements Runnable {
 
-        private File source;
+        @NullAllowed private File source;
 
         public InstallLocalSourcesAction() {
             putValue(Action.NAME, BTN_Add_sources());
@@ -1371,6 +1374,7 @@ public class DependencyNode extends AbstractNode implements PreferenceChangeList
             return art.getId();
         }
 
+        @CheckForNull
         @Override
         public Icon getIcon(boolean opened) {
             return null;

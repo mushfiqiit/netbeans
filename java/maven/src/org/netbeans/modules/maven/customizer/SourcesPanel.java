@@ -24,6 +24,7 @@ import java.io.File;
 import java.nio.charset.Charset;
 import java.util.logging.Logger;
 import javax.swing.JPanel;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.NbMavenProjectImpl;
 import org.netbeans.modules.maven.api.Constants;
 import org.netbeans.modules.maven.api.PluginPropertyUtils;
@@ -49,8 +50,8 @@ import org.openide.util.HelpCtx;
 public class SourcesPanel extends JPanel implements HelpCtx.Provider {
     
     
-    private String oldEncoding;
-    private String encoding;
+    @NullAllowed private String oldEncoding;
+    @NullAllowed private String encoding;
     private final String sourceEncoding;
     private String defaultEncoding;
     private ModelHandle2 handle;

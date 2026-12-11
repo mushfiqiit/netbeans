@@ -22,6 +22,7 @@ package org.openide.loaders;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.Enumeration;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.filesystems.FileObject;
 import org.openide.nodes.Node;
 
@@ -321,6 +322,7 @@ class FolderComparator extends DataFolder.SortMode {
      * the string, or null if there is no numeric value (e.g. there is a
      * white-space only.).
      */
+    @CheckForNull
     private static ReadNumericValueResult readNumericValue(String s, int pos) {
         int val = 0;
         boolean num = false; // some number value was read

@@ -24,6 +24,7 @@ import java.util.WeakHashMap;
 import java.util.prefs.PreferenceChangeEvent;
 import java.util.prefs.PreferenceChangeListener;
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.lexer.Language;
 import org.netbeans.modules.javascript2.lexer.api.JsTokenId;
@@ -107,12 +108,12 @@ public final class OptionsUtils {
     private Preferences preferences;
 
     // updated outside of EDT
-    private volatile Boolean autoCompletionTypeResolution = null;
-    private volatile Boolean autoCompletionSmartQuotes = null;
-    private volatile Boolean autoStringConcatination = null;
-    private volatile Boolean autoCompletionFull = null;
-    private volatile Boolean autoCompletionAfterDot = null;
-    private volatile Integer codeCompletionItemSignatureWidth = null;
+    @NullAllowed private volatile Boolean autoCompletionTypeResolution = null;
+    @NullAllowed private volatile Boolean autoCompletionSmartQuotes = null;
+    @NullAllowed private volatile Boolean autoStringConcatination = null;
+    @NullAllowed private volatile Boolean autoCompletionFull = null;
+    @NullAllowed private volatile Boolean autoCompletionAfterDot = null;
+    @NullAllowed private volatile Integer codeCompletionItemSignatureWidth = null;
 
     private OptionsUtils(Language<JsTokenId> language) {
         this.mimeType = language.mimeType();

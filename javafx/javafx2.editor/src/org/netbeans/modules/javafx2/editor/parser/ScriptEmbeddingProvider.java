@@ -24,6 +24,7 @@ import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.lexer.Language;
 import org.netbeans.api.lexer.Token;
@@ -121,7 +122,7 @@ public class ScriptEmbeddingProvider extends EmbeddingProvider {
          * This should be the snapshot from the EmbeddingProvider's invocation
          */
         private Snapshot snapshot;
-        private Document doc;
+        @NullAllowed private Document doc;
         /**
          * Contains either document-based (r/w) TokenSequence or r/o Snapshot
          * tokenSequence if document was not foudn. Always check doc != null before

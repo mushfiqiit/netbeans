@@ -29,6 +29,8 @@ import java.util.List;
 import java.util.Map;
 import static org.netbeans.modules.search.ReplaceTask.ResultStatus.PRE_CHECK_FAILED;
 import static org.netbeans.modules.search.ReplaceTask.ResultStatus.SUCCESS;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.search.provider.SearchComposition;
 import org.openide.DialogDisplayer;
 import org.openide.ErrorManager;
@@ -72,7 +74,7 @@ public final class Manager {
 
     private final List<Runnable> pendingTasks = new LinkedList<>();
     
-    private TaskListener taskListener;
+    @NullAllowed private TaskListener taskListener;
     
     private final List<Runnable> currentTasks = new LinkedList<>();
 
@@ -80,7 +82,7 @@ public final class Manager {
 
     private boolean searchWindowOpen = false;
     
-    private Reference<OutputWriter> outputWriterRef;
+    @NullAllowed private Reference<OutputWriter> outputWriterRef;
 
     private Map<Task, Runnable> tasksMap = new HashMap<>();
 
@@ -164,6 +166,7 @@ public final class Manager {
      *          cannot be started, or {@code null} if there is no such reason
      *          (i.e. if a new search may be started)
      */
+    @CheckForNull
     synchronized String mayStartSearching() {
         String msgKey = haveRunningReplaceTask() ? "MSG_Cannot_start_search__replacing"//NOI18N
                                 : null;
@@ -353,14 +356,14 @@ public final class Manager {
     /**
      */
     private void callOnWindowFromAWT(final Method method,
-                                     final Object[] params) {
+                                     @NullAllowed final Object[] params) {
         callOnWindowFromAWT(method, params, true);
     }
     
     /**
      */
     private void callOnWindowFromAWT(final Method method,
-                                     final Object[] params,
+                                     @NullAllowed final Object[] params,
                                      final boolean wait) {
         Runnable runnable = () -> {
             final ResultView resultViewInstance = ResultView.getInstance();

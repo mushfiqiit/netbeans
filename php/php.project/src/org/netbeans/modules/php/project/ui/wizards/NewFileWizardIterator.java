@@ -63,13 +63,13 @@ public final class NewFileWizardIterator implements WizardDescriptor.Asynchronou
 
     private static final Logger LOGGER = Logger.getLogger(NewFileWizardIterator.class.getName());
 
-    private final BottomPanel bottomPanel;
+    @NullAllowed private final BottomPanel bottomPanel;
     private WizardDescriptor wizard;
-    private PhpProject phpProject;
+    @NullAllowed private PhpProject phpProject;
     private WizardDescriptor.Panel<WizardDescriptor>[] wizardPanels;
     private int index;
 
-    private NewFileWizardIterator(BottomPanel bottomPanel) {
+    private NewFileWizardIterator(@NullAllowed BottomPanel bottomPanel) {
         this.bottomPanel = bottomPanel;
     }
 
@@ -154,6 +154,7 @@ public final class NewFileWizardIterator implements WizardDescriptor.Asynchronou
         }
     }
 
+    @CheckForNull
     private PhpProject getPhpProject() {
         Project project = Templates.getProject(wizard);
         if (project == null) {
@@ -358,7 +359,7 @@ public final class NewFileWizardIterator implements WizardDescriptor.Asynchronou
         return null;
     }
 
-    private void addDiagnosticForDirs(StringBuilder sb, PhpProject project, FileObject sources, List<FileObject> tests, FileObject selenium) {
+    private void addDiagnosticForDirs(StringBuilder sb, PhpProject project, @NullAllowed FileObject sources, List<FileObject> tests, FileObject selenium) {
         sb.append("project directory equals sources: "); // NOI18N
         sb.append(project.getProjectDirectory().equals(sources));
         sb.append(";\n sources (not null, valid): "); // NOI18N

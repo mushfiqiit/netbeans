@@ -22,6 +22,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.parsing.spi.indexing.support.IndexResult;
 import org.netbeans.modules.php.editor.CodeUtils;
 import org.netbeans.modules.php.editor.api.ElementQuery;
@@ -69,6 +70,7 @@ public final class TraitElementImpl extends TypeElementImpl implements TraitElem
         return fromSignature(NameKind.empty(), indexScopeQuery, indexResult);
     }
 
+    @CheckForNull
     private static TraitElement fromSignature(NameKind query, IndexQueryImpl indexScopeQuery, Signature signature) {
         Parameters.notNull("query", query); //NOI18N
         TraitSignatureParser signParser = new TraitSignatureParser(signature);

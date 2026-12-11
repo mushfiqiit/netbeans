@@ -25,6 +25,7 @@ import java.text.MessageFormat;
 import java.util.Map;
 import java.util.WeakHashMap;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.editor.NbEditorUtilities;
 import org.netbeans.modules.editor.bookmarks.BookmarkAPIAccessor;
 import org.netbeans.modules.editor.bookmarks.BookmarkInfo;
@@ -214,6 +215,7 @@ public final class Bookmark {
             return b.info();
         }
 
+        @CheckForNull
         @Override
         public Bookmark getBookmark(Document doc, BookmarkInfo b) {
             return BookmarkList.get(doc).getBookmark(b);

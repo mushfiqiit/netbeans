@@ -23,6 +23,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Map;
 import java.util.TreeMap;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -31,15 +33,16 @@ import java.util.TreeMap;
 public class Catalog {
     
     private final DBMetaDataProvider provider;
-    private final String name;
+    @NullAllowed private final String name;
     
     private Map<String, Schema> schemas;
     
-    Catalog(DBMetaDataProvider provider, String name) {
+    Catalog(DBMetaDataProvider provider, @NullAllowed String name) {
         this.provider = provider;
         this.name = name;
     }
     
+    @CheckForNull
     public String getName() {
         return name;
     }
@@ -74,6 +77,7 @@ public class Catalog {
         return schemas.values().toArray(new Schema[schemas.size()]);
     }
     
+    @CheckForNull
     public synchronized Schema getSchema(String name) throws SQLException {
         if (schemas == null) {
             getSchemas();

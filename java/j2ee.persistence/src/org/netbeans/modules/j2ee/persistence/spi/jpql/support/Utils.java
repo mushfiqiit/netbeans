@@ -24,6 +24,7 @@ import javax.lang.model.element.ExecutableElement;
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.element.VariableElement;
 import javax.lang.model.util.ElementFilter;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  *
@@ -31,6 +32,7 @@ import javax.lang.model.util.ElementFilter;
  */
 public class Utils {
 
+    @CheckForNull
     public static VariableElement getField(TypeElement clazz, String fieldName) {
         for (VariableElement field : ElementFilter.fieldsIn(clazz.getEnclosedElements())) {
             if (field.getSimpleName().contentEquals(fieldName)) {
@@ -42,6 +44,7 @@ public class Utils {
     }
 
     // TODO: reimplement this method to take a type argument and assure 100% accuracy 
+    @CheckForNull
     public static ExecutableElement getAccesor(TypeElement clazz, String fieldName) {
         for (ExecutableElement method : getMethod(clazz, getAccesorName(fieldName))) {
             if (method.getParameters().isEmpty()) {

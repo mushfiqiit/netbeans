@@ -23,6 +23,7 @@ import com.sun.source.tree.MemberSelectTree;
 import com.sun.source.tree.Tree;
 import com.sun.source.tree.Tree.Kind;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -103,6 +104,7 @@ public final class TemplateModuleDeclarator implements CreateFromTemplateDecorat
         return true;
     }
 
+    @CheckForNull
     @Override
     public List<FileObject> decorate(CreateDescriptor desc, List<FileObject> createdFiles) throws IOException {
         List<FileObject>  jsources = new ArrayList<>(createdFiles.size());
@@ -210,6 +212,7 @@ public final class TemplateModuleDeclarator implements CreateFromTemplateDecorat
             this.unresolved = s;
         }
 
+        @CheckForNull
         @Override
         public Boolean visitMemberSelect(MemberSelectTree node, Boolean p) {
             Boolean r = super.scan(node.getExpression(), p);

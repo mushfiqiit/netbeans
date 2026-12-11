@@ -27,6 +27,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.loaders.JavaDataSupport;
 import org.openide.filesystems.FileObject;
@@ -90,6 +91,7 @@ public final class JavaDataLoader extends UniFileLoader {
     * @return the data object for this file
     * @exception DataObjectExistsException if the primary file already has a data object
     */
+    @CheckForNull
     protected MultiDataObject createMultiObject (FileObject primaryFile)
     throws DataObjectExistsException, java.io.IOException {
         if (getExtensions().isRegistered(primaryFile))
@@ -105,6 +107,7 @@ public final class JavaDataLoader extends UniFileLoader {
     * @return the primary file for this file or <code>null</code> if this file is not
     *   recognized by this loader
     */
+    @CheckForNull
     protected FileObject findPrimaryFile (FileObject fo) {
 	// never recognize folders.
         if (fo.isFolder()) return null;

@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Stack;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.search.SearchScopeOptions;
 import org.netbeans.api.search.provider.SearchListener;
 import org.netbeans.spi.search.SearchFilterDefinition;
@@ -56,7 +57,7 @@ class FilterHelper {
      * @param defaultFilters List of default filters. Can be null or empty.
      * @param options Search options. Cannot be empty.
      */
-    public FilterHelper(List<SearchFilterDefinition> defaultFilters,
+    public FilterHelper(@NullAllowed List<SearchFilterDefinition> defaultFilters,
             SearchScopeOptions options) {
 
         if (options == null) {

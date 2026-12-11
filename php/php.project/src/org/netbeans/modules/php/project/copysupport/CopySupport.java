@@ -33,6 +33,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.modules.php.api.util.StringUtils;
@@ -93,7 +95,7 @@ public final class CopySupport extends FileChangeAdapter implements PropertyChan
 
     private final ProxyOperationFactory proxyOperationFactory;
     // @GuardedBy(this)
-    private FileSystem fileSystem;
+    @NullAllowed private FileSystem fileSystem;
     // @GuardedBy(this)
     private FileChangeListener fileChangeListener;
 
@@ -199,7 +201,7 @@ public final class CopySupport extends FileChangeAdapter implements PropertyChan
         throw new IllegalStateException(previous);
     }
 
-    private void prepareOperation(Callable<Boolean> callable) {
+    private void prepareOperation(@NullAllowed Callable<Boolean> callable) {
         if (callable != null) {
             OPERATIONS_QUEUE.offer(callable);
             COPY_TASK.schedule(FILE_CHANGE_DELAY);
@@ -410,10 +412,12 @@ public final class CopySupport extends FileChangeAdapter implements PropertyChan
         }
     }
 
+    @CheckForNull
     private FileObject getValidProjectSource(FileEvent fileEvent) {
         return getValidProjectSource(fileEvent, false);
     }
 
+    @CheckForNull
     private FileObject getValidProjectSource(FileEvent fileEvent, boolean folderCreated) {
         if (!isSourceRootValid()) {
             LOGGER.log(Level.INFO, "Source root not valid for project {0} -> ignoring FS event {1}", new Object[] {project.getName(), fileEvent});
@@ -538,32 +542,38 @@ public final class CopySupport extends FileChangeAdapter implements PropertyChan
                     || remoteFactory.isEnabled();
         }
 
+        @CheckForNull
         @Override
         protected Callable<Boolean> createInitHandlerInternal(FileObject source) {
             return createHandler(source, localFactory.createInitHandler(source), remoteFactory.createInitHandler(source));
         }
 
+        @CheckForNull
         @Override
         protected Callable<Boolean> createReinitHandlerInternal(FileObject source) {
             return createHandler(source, localFactory.createReinitHandler(source), remoteFactory.createReinitHandler(source));
         }
 
+        @CheckForNull
         @Override
         protected Callable<Boolean> createCopyHandlerInternal(FileObject source, FileEvent fileEvent) {
             return createHandler(source, localFactory.createCopyHandler(source, fileEvent), remoteFactory.createCopyHandler(source, fileEvent));
         }
 
+        @CheckForNull
         @Override
         protected Callable<Boolean> createRenameHandlerInternal(FileObject source, String oldName, FileRenameEvent fileRenameEvent) {
             return createHandler(source, localFactory.createRenameHandler(source, oldName, fileRenameEvent), remoteFactory.createRenameHandler(source, oldName, fileRenameEvent));
         }
 
+        @CheckForNull
         @Override
         protected Callable<Boolean> createDeleteHandlerInternal(FileObject source, FileEvent fileEvent) {
             return createHandler(source, localFactory.createDeleteHandler(source, fileEvent), remoteFactory.createDeleteHandler(source, fileEvent));
         }
 
-        private Callable<Boolean> createHandler(FileObject source, Callable<Boolean> localHandler, Callable<Boolean> remoteHandler) {
+        @CheckForNull
+        private Callable<Boolean> createHandler(FileObject source, @NullAllowed Callable<Boolean> localHandler, @NullAllowed Callable<Boolean> remoteHandler) {
             if (localHandler == null && remoteHandler == null) {
                 LOGGER.fine("No handler given");
                 return null;
@@ -579,16 +589,17 @@ public final class CopySupport extends FileChangeAdapter implements PropertyChan
         private final class ProxyHandler implements Callable<Boolean> {
 
             private final FileObject source;
-            private final Callable<Boolean> localHandler;
-            private final Callable<Boolean> remoteHandler;
+            @NullAllowed private final Callable<Boolean> localHandler;
+            @NullAllowed private final Callable<Boolean> remoteHandler;
 
 
-            public ProxyHandler(FileObject source, Callable<Boolean> localHandler, Callable<Boolean> remoteHandler) {
+            public ProxyHandler(FileObject source, @NullAllowed Callable<Boolean> localHandler, @NullAllowed Callable<Boolean> remoteHandler) {
                 this.source = source;
                 this.localHandler = localHandler;
                 this.remoteHandler = remoteHandler;
             }
 
+            @CheckForNull
             @org.netbeans.api.annotations.common.SuppressWarnings("NP_BOOLEAN_RETURN_NULL")
             @Override
             public Boolean call() throws Exception {
@@ -607,6 +618,7 @@ public final class CopySupport extends FileChangeAdapter implements PropertyChan
                 return true;
             }
 
+            @CheckForNull
             private Boolean callLocal() {
                 Boolean localRetval = null;
                 Exception localExc = null;
@@ -647,6 +659,7 @@ public final class CopySupport extends FileChangeAdapter implements PropertyChan
                 return localRetval;
             }
 
+            @CheckForNull
             private Boolean callRemote() {
                 Boolean remoteRetval = null;
                 Exception remoteExc = null;
@@ -689,6 +702,7 @@ public final class CopySupport extends FileChangeAdapter implements PropertyChan
                 return remoteRetval;
             }
 
+            @CheckForNull
             private String getPathInfo(FileObject file) {
                 FileObject sources = ProjectPropertiesSupport.getSourcesDirectory(project);
                 if (sources == null) {

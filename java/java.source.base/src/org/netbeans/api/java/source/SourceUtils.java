@@ -77,6 +77,7 @@ import javax.tools.JavaFileObject;
 
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.api.java.classpath.ClassPath;
@@ -196,6 +197,7 @@ public class SourceUtils {
         }
     }
 
+    @CheckForNull
     public static TypeMirror getBound(WildcardType wildcardType) {
         Type.TypeVar bound = ((Type.WildcardType)wildcardType).bound;
         return bound != null ? bound.getUpperBound() : null;
@@ -295,7 +297,8 @@ public class SourceUtils {
      *    from or {@code null}, if the name isn't known
      * @since 2.60
      */
-    public static String findSourceFileName(Element element) {
+    @CheckForNull
+    public static String findSourceFileName(@NullAllowed Element element) {
         if (element instanceof ClassSymbol) {
             ClassSymbol s = (ClassSymbol) element;
             if (s.sourcefile != null) {
@@ -606,6 +609,7 @@ public class SourceUtils {
         return null;
     }
 
+    @CheckForNull
     private static FileObject findSourceForBinary(FileObject binaryRoot, FileObject binary, String signature, String pkgName, String className, boolean isPkg, String[] names) throws IOException {
         FileObject[] sourceRoots = SourceForBinaryQuery.findSourceRoots(binaryRoot.toURL()).getRoots();
         ClassPath sourcePath = ClassPathSupport.createClassPath(sourceRoots);
@@ -640,6 +644,7 @@ public class SourceUtils {
         return sourceRoots.length == 0 ? findSource(signature,binaryRoot) : findSource(signature,sourceRoots);
     }
 
+    @CheckForNull
     private static FileObject findMatchingChild(String sourceFileName, Collection<FileObject> folders, boolean caseSensitive) {
         final Match matchSet = caseSensitive ? new CaseSensitiveMatch(sourceFileName) : new CaseInsensitiveMatch(sourceFileName);
         for (FileObject folder : folders) {
@@ -671,6 +676,7 @@ public class SourceUtils {
         return result;
     }
 
+    @CheckForNull
     private static FileObject findSource (final String binaryName, final FileObject... fos) throws IOException {
         final ClassIndexManager cim = ClassIndexManager.getDefault();
         try {
@@ -752,6 +758,7 @@ public class SourceUtils {
      * @deprecated use {@link SourceUtils#getJavadoc(javax.lang.model.element.Element)}
      * or {@link SourceUtils#getPreferredJavadoc(javax.lang.model.element.Element)}
      */
+    @CheckForNull
     @Deprecated
     public static URL getJavadoc (final Element element, final ClasspathInfo cpInfo) {
         final Collection<? extends URL> res = getJavadoc(element);
@@ -1223,7 +1230,7 @@ public class SourceUtils {
      *
      * @since 0.136
      */
-    public static TypeMirror resolveCapturedType(CompilationInfo info, TypeMirror tm) {
+    public static TypeMirror resolveCapturedType(CompilationInfo info, @NullAllowed TypeMirror tm) {
         TypeMirror type = resolveCapturedTypeInt(info, tm);
 
         if (type.getKind() == TypeKind.WILDCARD) {
@@ -1241,7 +1248,7 @@ public class SourceUtils {
         return type;
     }
 
-    private static TypeMirror resolveCapturedTypeInt(CompilationInfo info, TypeMirror tm) {
+    private static TypeMirror resolveCapturedTypeInt(CompilationInfo info, @NullAllowed TypeMirror tm) {
         if (tm == null) {
             return tm;
         }
@@ -1300,7 +1307,7 @@ public class SourceUtils {
     /**
      * @since 0.24
      */
-    public static WildcardType resolveCapturedType(TypeMirror type) {
+    public static WildcardType resolveCapturedType(@NullAllowed TypeMirror type) {
         if (type instanceof Type.CapturedType) {
             return ((Type.CapturedType) type).wildcard;
         } else {
@@ -1461,6 +1468,7 @@ public class SourceUtils {
      * @return parameter value, null if index is out of range
      * @since 2.20
      */
+    @CheckForNull
     public static Object getDiagnosticParam(Diagnostic<?> d, int index) {
         return Hacks.getDiagnosticParam(d, index);
     }
@@ -1475,7 +1483,7 @@ public class SourceUtils {
      * @param file the input source file
      * @since 2.46
      */
-    public static void forceSource(CompilationController cc, FileObject file) {
+    public static void forceSource(CompilationController cc, @NullAllowed FileObject file) {
         if (cc.getPhase() != Phase.MODIFIED) {
             throw new IllegalStateException("Must invoke before running toPhase!");
         }
@@ -1491,7 +1499,7 @@ public class SourceUtils {
      * @return class name for the corresponding input source file
      * @since 2.74
      */
-    public static String classNameFor(ClasspathInfo info, String relativePath, NestedClass nestedClass) {
+    public static String classNameFor(ClasspathInfo info, String relativePath, @NullAllowed NestedClass nestedClass) {
         ClassPath cachedCP = ClasspathInfoAccessor.getINSTANCE().getCachedClassPath(info, PathKind.COMPILE);
         int idx = relativePath.indexOf('.');
         String rel = idx < 0 ? relativePath : relativePath.substring(0, idx);

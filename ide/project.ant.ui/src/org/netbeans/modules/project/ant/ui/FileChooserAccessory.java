@@ -32,6 +32,7 @@ import java.util.Collection;
 import java.util.List;
 import javax.swing.ButtonModel;
 import javax.swing.JFileChooser;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.ant.FileChooser;
 import org.netbeans.api.queries.CollocationQuery;
 import org.netbeans.modules.project.ant.ui.VariablesModel.Variable;
@@ -60,7 +61,7 @@ public final class FileChooserAccessory extends javax.swing.JPanel
     private boolean copyAllowed;
     private JFileChooser chooser;
     private List<String> copiedRelativeFiles = null;
-    private VariablesModel varModel;
+    @NullAllowed private VariablesModel varModel;
     private boolean enableVariableBasedSelection = false;
 
     private boolean userSelection = false;

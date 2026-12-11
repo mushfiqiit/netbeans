@@ -22,6 +22,7 @@ package org.netbeans.modules.projectimport.eclipse.core;
 import java.util.concurrent.ExecutionException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.ui.OpenProjects;
 import org.netbeans.spi.project.ui.ProjectOpenedHook;
 import org.openide.util.Exceptions;
@@ -30,7 +31,7 @@ import org.openide.util.RequestProcessor;
 public class ProjectOpenHookImpl extends ProjectOpenedHook{
 
     private static final RequestProcessor PROJ_OPEN_HOOK_RESYNCHRONIZER = new RequestProcessor("Eclipse.Resynchronizer"); // NOI18N
-    private static RequestProcessor.Task currentTask;
+    @NullAllowed private static RequestProcessor.Task currentTask;
     
     public ProjectOpenHookImpl() {}
     

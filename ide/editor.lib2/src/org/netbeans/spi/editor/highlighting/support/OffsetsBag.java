@@ -26,6 +26,8 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.text.AttributeSet;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.settings.AttributesUtilities;
 import org.netbeans.modules.editor.lib2.highlighting.OffsetGapList;
 import org.netbeans.spi.editor.highlighting.*;
@@ -72,11 +74,11 @@ public final class OffsetsBag extends AbstractHighlightsContainer {
     private final OffsetGapList<Mark> marks;
     private final boolean mergeHighlights;
     private long version = 0;
-    private DocL docListener;
+    @NullAllowed private DocL docListener;
     private int lastAddIndex; // Index where last add to marks list was done
     private int lastMoveNextIndex; // Index where last moveNext() with idx=-1 was done
-    private StackTraceElement [] discardCaller = null;
-    private String discardThreadId = null;
+    @NullAllowed private StackTraceElement [] discardCaller = null;
+    @NullAllowed private String discardThreadId = null;
     
     /**
      * Creates a new instance of <code>OffsetsBag</code>, which trims highlights
@@ -491,6 +493,7 @@ public final class OffsetsBag extends AbstractHighlightsContainer {
     //  Private implementation
     // ----------------------------------------------------------------------
 
+    @CheckForNull
     private int [] addHighlightImpl(int startOffset, int endOffset, AttributeSet attributes) {
         if (startOffset == endOffset) {
             return null;
@@ -728,6 +731,7 @@ public final class OffsetsBag extends AbstractHighlightsContainer {
         }
     }
     
+    @CheckForNull
     private int [] addAllHighlightsImpl(HighlightsSequence sequence) {
         int changeStart = Integer.MAX_VALUE;
         int changeEnd = Integer.MIN_VALUE;
@@ -748,6 +752,7 @@ public final class OffsetsBag extends AbstractHighlightsContainer {
         }
     }
     
+    @CheckForNull
     private int [] clearImpl() {
         if (!marks.isEmpty()) {
             int changeStart = marks.get(0).getOffset();
@@ -786,18 +791,19 @@ public final class OffsetsBag extends AbstractHighlightsContainer {
     }
 
     /* package */ static final class Mark extends OffsetGapList.Offset {
-        private AttributeSet attribs;
+        @NullAllowed private AttributeSet attribs;
         
-        public Mark(int offset, AttributeSet attribs) {
+        public Mark(int offset, @NullAllowed AttributeSet attribs) {
             super(offset);
             this.attribs = attribs;
         }
         
+        @CheckForNull
         public AttributeSet getAttributes() {
             return attribs;
         }
         
-        public void setAttributes(AttributeSet attribs) {
+        public void setAttributes(@NullAllowed AttributeSet attribs) {
             this.attribs = attribs;
         }
 
@@ -816,7 +822,7 @@ public final class OffsetsBag extends AbstractHighlightsContainer {
 
         private int highlightStart;
         private int highlightEnd;
-        private AttributeSet highlightAttributes;
+        @NullAllowed private AttributeSet highlightAttributes;
         
         private int idx = -1;
 
@@ -873,6 +879,7 @@ public final class OffsetsBag extends AbstractHighlightsContainer {
             }
         }
 
+        @CheckForNull
         @Override
         public AttributeSet getAttributes() {
             synchronized (OffsetsBag.this.marks) {

@@ -86,10 +86,10 @@ public final class ProxyFileManager implements JavaFileManager {
 
     private final Configuration cfg;
     private final Object ownerThreadLock = new Object();
-    private JavaFileObject lastInfered;
-    private String lastInferedResult;
+    @NullAllowed private JavaFileObject lastInfered;
+    @NullAllowed private String lastInferedResult;
     //@GuardedBy("ownerThreadLock")
-    private Thread ownerThread;
+    @NullAllowed private Thread ownerThread;
 
 
     /** Creates a new instance of ProxyFileManager */
@@ -650,10 +650,10 @@ public final class ProxyFileManager implements JavaFileManager {
         private final Map<ClassPath,Function<URL,Collection<? extends URL>>> peersMap;
 
         private boolean useModifiedFiles = true;
-        private JavaFileFilterImplementation filter;
+        @NullAllowed private JavaFileFilterImplementation filter;
         private boolean ignoreExcludes;
-        private Function<JavaFileManager.Location, JavaFileManager> jfmProvider;
-        private Source sourceLevel;
+        @NullAllowed private Function<JavaFileManager.Location, JavaFileManager> jfmProvider;
+        @NullAllowed private Source sourceLevel;
 
         private Configuration(
                 @NonNull final ClassPath moduleBoot,
@@ -1037,9 +1037,9 @@ public final class ProxyFileManager implements JavaFileManager {
 
         private static final class Entry {
 
-            private JavaFileManager[] fileManagers;
+            @NullAllowed private JavaFileManager[] fileManagers;
             private Supplier<JavaFileManager[]> factory;
-            private final Function<JavaFileManager[],JavaFileManager[]> filter;
+            @NullAllowed private final Function<JavaFileManager[],JavaFileManager[]> filter;
 
             private Entry(@NonNull final Supplier<JavaFileManager[]> factory) {
                 this(factory, null);

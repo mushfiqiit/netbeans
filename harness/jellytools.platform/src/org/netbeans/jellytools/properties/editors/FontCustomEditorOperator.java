@@ -26,6 +26,7 @@ package org.netbeans.jellytools.properties.editors;
  */
 
 import javax.swing.JDialog;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.jellytools.Bundle;
 import org.netbeans.jellytools.NbDialogOperator;
 import org.netbeans.jemmy.operators.*;
@@ -48,12 +49,12 @@ public class FontCustomEditorOperator extends NbDialogOperator {
         super((JDialog)wrapper.getSource());
     }
 
-    private JListOperator _lstFontName;
-    private JListOperator _lstFontSize;
-    private JTextFieldOperator _txtFontName;
-    private JTextFieldOperator _txtFontSize;
-    private JTextFieldOperator _txtFontStyle;
-    private JListOperator _lstFontStyle;
+    @NullAllowed private JListOperator _lstFontName;
+    @NullAllowed private JListOperator _lstFontSize;
+    @NullAllowed private JTextFieldOperator _txtFontName;
+    @NullAllowed private JTextFieldOperator _txtFontSize;
+    @NullAllowed private JTextFieldOperator _txtFontStyle;
+    @NullAllowed private JListOperator _lstFontStyle;
     /** String constant for plain font style */    
     public static final String STYLE_PLAIN = Bundle.getString("org.netbeans.beaninfo.editors.Bundle", "CTL_Plain"); 
     /** String constant for bold font style */    

@@ -51,6 +51,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.locks.Lock;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerManager;
@@ -100,7 +102,7 @@ public class VisualDebuggerListener extends DebuggerManagerAdapter {
     
     private final Map<DebuggerEngine, Collection<Breakpoint>> helperComponentBreakpointsMap = new HashMap<DebuggerEngine, Collection<Breakpoint>>();
     private final Properties properties;
-    private volatile Boolean isTrackComponentChanges = null;
+    @NullAllowed private volatile Boolean isTrackComponentChanges = null;
     
     private enum RemoteServiceInit {
         SUCCESS,
@@ -396,6 +398,7 @@ public class VisualDebuggerListener extends DebuggerManagerAdapter {
         }
     }
     
+    @CheckForNull
     public static Stack getStackOf(JPDADebugger debugger, ObjectReference component) {
         synchronized(componentsAndStackTraces) {
             Map<ObjectReference, Stack> cs = componentsAndStackTraces.get(debugger);
@@ -473,6 +476,7 @@ public class VisualDebuggerListener extends DebuggerManagerAdapter {
         }
     }
     
+    @CheckForNull
     private static ClassType getClass(VirtualMachine vm, ThreadReference tr, String name) {
         ReferenceType t = getType(vm, tr, name);
         if (t instanceof ClassType) {
@@ -482,6 +486,7 @@ public class VisualDebuggerListener extends DebuggerManagerAdapter {
         return null;
     }
     
+    @CheckForNull
     private static ReferenceType getType(VirtualMachine vm, ThreadReference tr, String name) {
         try {
             List<ReferenceType> classList = VirtualMachineWrapper.classesByName(vm, name);

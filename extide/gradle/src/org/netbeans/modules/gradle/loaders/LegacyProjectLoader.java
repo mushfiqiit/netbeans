@@ -58,6 +58,8 @@ import org.gradle.tooling.GradleConnector;
 import org.gradle.tooling.ProgressEvent;
 import org.gradle.tooling.ProgressListener;
 import org.gradle.tooling.ProjectConnection;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.modules.gradle.GradleProject;
 import org.netbeans.modules.gradle.GradleProjectErrorNotifications;
@@ -112,6 +114,7 @@ public class LegacyProjectLoader extends AbstractProjectLoader {
         super(ctx);
     }
 
+    @CheckForNull
     @Override
     public GradleProject load() {
         GradleProject ret;
@@ -394,6 +397,7 @@ public class LegacyProjectLoader extends AbstractProjectLoader {
         return Collections.singletonList(createReport(script, t.getCause(), new boolean[1]));
     }
     
+    @CheckForNull
     private static String getLocation(Throwable locationAwareEx) {
         try {
             Method locationAccessor = locationAwareEx.getClass().getMethod("getLocation"); // NOI18N
@@ -431,11 +435,13 @@ public class LegacyProjectLoader extends AbstractProjectLoader {
      * @param e the throwable
      * @return head of {@link GradleRepor} chain.
      */
-    private static GradleReport createReport(File p, Throwable e, boolean[] user) {
+    @CheckForNull
+    private static GradleReport createReport(File p, @NullAllowed Throwable e, boolean[] user) {
         return createReport(p, e, true, user);
     }
     
-    private static GradleReport createReport(File p, Throwable e, boolean top, boolean[] user) {
+    @CheckForNull
+    private static GradleReport createReport(File p, @NullAllowed Throwable e, boolean top, boolean[] user) {
         if (e == null) {
             return null;
         }
@@ -661,7 +667,7 @@ public class LegacyProjectLoader extends AbstractProjectLoader {
     private static class ProjectLoaderTask implements Callable<GradleProject>, Cancellable {
 
         private final ReloadContext ctx;
-        private CancellationTokenSource tokenSource;
+        @NullAllowed private CancellationTokenSource tokenSource;
 
         public ProjectLoaderTask(ReloadContext ctx) {
             this.ctx = ctx;

@@ -31,6 +31,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.modules.java.hints.spiimpl.Utilities;
 import org.netbeans.modules.java.hints.providers.spi.HintDescription.AdditionalQueryConstraints;
@@ -131,14 +132,15 @@ public abstract class BulkSearch {
 
         private final OutputStream out;
         private final boolean forDuplicates;
-        private Set<? extends String> identifiers;
-        private List<String> content;
+        @NullAllowed private Set<? extends String> identifiers;
+        @NullAllowed private List<String> content;
 
         public EncodingContext(OutputStream out, boolean forDuplicates) {
             this.out = out;
             this.forDuplicates = forDuplicates;
         }
 
+        @CheckForNull
         public Set<? extends String> getIdentifiers() {
             return identifiers;
         }
@@ -159,6 +161,7 @@ public abstract class BulkSearch {
             this.content = content;
         }
 
+        @CheckForNull
         public List<String> getContent() {
             return content;
         }

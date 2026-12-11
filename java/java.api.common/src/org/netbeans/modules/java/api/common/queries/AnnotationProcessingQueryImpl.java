@@ -36,6 +36,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.queries.AnnotationProcessingQuery.Result;
 import org.netbeans.api.java.queries.AnnotationProcessingQuery.Trigger;
@@ -79,7 +80,7 @@ final class AnnotationProcessingQueryImpl implements AnnotationProcessingQueryIm
     }
 
     //@GuardedBy("this")
-    private Reference<Result> cache;
+    @NullAllowed private Reference<Result> cache;
 
     public Result getAnnotationProcessingOptions(FileObject file) {
         Result current;
@@ -107,7 +108,7 @@ final class AnnotationProcessingQueryImpl implements AnnotationProcessingQueryIm
     
     private final class ResultImpl implements Result, PropertyChangeListener, ChangeListener {
 
-        private final SourceLevelQuery.Result slqResult;
+        @NullAllowed private final SourceLevelQuery.Result slqResult;
         private final ChangeSupport cs = new ChangeSupport(this);
 
         public ResultImpl(final @NullAllowed SourceLevelQuery.Result slqResult) {
@@ -129,6 +130,7 @@ final class AnnotationProcessingQueryImpl implements AnnotationProcessingQueryIm
             return set;
         }
 
+        @CheckForNull
         public Iterable<? extends String> annotationProcessorsToRun() {
             if (TRUE.contains(evaluator.getProperty(runAllAnnotationProcessorsProperty))) {
                 return null;
@@ -144,6 +146,7 @@ final class AnnotationProcessingQueryImpl implements AnnotationProcessingQueryIm
             return Arrays.asList(processors.split(","));
         }
 
+        @CheckForNull
         @Override
         public URL sourceOutputDirectory() {
             //TODO: caching?

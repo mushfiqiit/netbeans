@@ -20,6 +20,7 @@
 package org.netbeans.spi.jumpto.file;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
@@ -80,15 +81,16 @@ public interface FileProvider {
         private final String text;
         private final SearchType type;
         private final int lineNr;
-        private final Project currentProject;
+        @NullAllowed private final Project currentProject;
         private FileObject sourceGroupRoot;
-        private Project project;
+        @NullAllowed private Project project;
         //</editor-fold>
 
         /**
          * Returns project owning the {@link SourceGroup} root
          * @return project to search in.
          */
+        @CheckForNull
         public Project getProject() {
             if (project == null) {
                 project = ProjectConvertors.getNonConvertorOwner(this.sourceGroupRoot);
@@ -138,6 +140,7 @@ public interface FileProvider {
             this.currentProject = currentProject;
         }
 
+        @CheckForNull
         Project getCurrentProject() {
             return currentProject;
         }

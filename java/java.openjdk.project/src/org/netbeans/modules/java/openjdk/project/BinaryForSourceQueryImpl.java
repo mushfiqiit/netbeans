@@ -26,6 +26,7 @@ import java.util.Arrays;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.queries.BinaryForSourceQuery.Result;
 import org.netbeans.spi.java.queries.BinaryForSourceQueryImplementation;
@@ -50,6 +51,7 @@ public class BinaryForSourceQueryImpl implements BinaryForSourceQueryImplementat
         this.sourceCP = sourceCP;
     }
 
+    @CheckForNull
     @Override
     public Result findBinaryRoots(URL sourceRoot) {
         FileObject r = URLMapper.findFileObject(sourceRoot);

@@ -19,6 +19,7 @@
 package org.netbeans.modules.javascript2.model;
 
 import java.util.EnumSet;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.Modifier;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.javascript2.model.api.JsElement;
@@ -30,7 +31,7 @@ import org.netbeans.modules.javascript2.model.api.JsObject;
  */
 public class AnonymousObject extends JsObjectImpl {
 
-    public AnonymousObject(JsObject parent, String name, OffsetRange offsetRange, String mimeType, String sourceLabel) {
+    public AnonymousObject(JsObject parent, String name, OffsetRange offsetRange, @NullAllowed String mimeType, @NullAllowed String sourceLabel) {
         super(parent, name, true, offsetRange, EnumSet.of(Modifier.PRIVATE), mimeType, sourceLabel);
     }
 
@@ -56,7 +57,7 @@ public class AnonymousObject extends JsObjectImpl {
 
     public static class AnonymousArray extends JsArrayImpl {
 
-        public AnonymousArray(JsObject parent, String name, OffsetRange offsetRange, String mimeType, String sourceLabel) {
+        public AnonymousArray(JsObject parent, String name, OffsetRange offsetRange, String mimeType, @NullAllowed String sourceLabel) {
             super(parent, name, true, offsetRange, EnumSet.of(Modifier.PRIVATE), mimeType, sourceLabel);
         }
 

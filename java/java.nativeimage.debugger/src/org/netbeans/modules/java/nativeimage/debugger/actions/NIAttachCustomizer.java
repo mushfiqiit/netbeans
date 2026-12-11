@@ -34,6 +34,7 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.filechooser.FileFilter;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Properties;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
@@ -67,7 +68,7 @@ public class NIAttachCustomizer extends javax.swing.JPanel {
     private final ConnectController controller;
     private final ValidityDocumentListener validityDocumentListener = new ValidityDocumentListener();
     private final RequestProcessor RP = new RequestProcessor(NIAttachCustomizer.class.getName(), 2);
-    private ProcessInfo processInfo = null;
+    @NullAllowed private ProcessInfo processInfo = null;
 
     /**
      * Creates new form NIAttachCustomizer
@@ -453,11 +454,11 @@ public class NIAttachCustomizer extends javax.swing.JPanel {
             firePropertyChange(NotifyDescriptor.PROP_ERROR_NOTIFICATION, null, msg);
         }
 
-        void setInformationMessage(String msg) {
+        void setInformationMessage(@NullAllowed String msg) {
             firePropertyChange(NotifyDescriptor.PROP_INFO_NOTIFICATION, null, msg);
         }
 
-        private void firePropertyChange(String propertyName, Object oldValue, Object newValue) {
+        private void firePropertyChange(String propertyName, @NullAllowed Object oldValue, @NullAllowed Object newValue) {
             pcs.firePropertyChange(propertyName, oldValue, newValue);
         }
 

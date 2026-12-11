@@ -26,6 +26,7 @@ import java.util.List;
 import javax.swing.*;
 import javax.swing.event.PopupMenuEvent;
 import javax.swing.event.PopupMenuListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.core.HtmlBrowserComponent;
 import org.netbeans.modules.web.browser.api.ResizeOption;
 import org.netbeans.modules.web.browser.api.ResizeOptions;
@@ -171,6 +172,7 @@ public class DeveloperToolbar {
         return null == context ? Lookup.EMPTY : context;
     }
 
+    @CheckForNull
     private String zoom( String zoomFactor ) {
         if( zoomFactor.trim().isEmpty() )
             return null;

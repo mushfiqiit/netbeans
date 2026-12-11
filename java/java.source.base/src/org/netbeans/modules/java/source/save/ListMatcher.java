@@ -19,6 +19,7 @@
 package org.netbeans.modules.java.source.save;
 
 import java.util.*;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.lexer.JavaTokenId;
 import static org.netbeans.modules.java.source.save.Measure.*;
     
@@ -59,7 +60,7 @@ public final class ListMatcher<E> {
     
     // create ListMatcher instance
     @SuppressWarnings("unchecked")
-    private ListMatcher(List<? extends E> oldL, List<? extends E> newL, Comparator<E> measure) {
+    private ListMatcher(List<? extends E> oldL, List<? extends E> newL, @NullAllowed Comparator<E> measure) {
         this((E[]) oldL.toArray(), (E[]) newL.toArray(), measure);
     }
     
@@ -75,7 +76,7 @@ public final class ListMatcher<E> {
     }
     
     @SuppressWarnings("unchecked")
-    private ListMatcher(E[] oldL, E[] newL, Comparator<E> measure) {
+    private ListMatcher(E[] oldL, E[] newL, @NullAllowed Comparator<E> measure) {
         this.oldL = oldL;
         this.newL = newL;
         if (measure != null) {
@@ -103,7 +104,7 @@ public final class ListMatcher<E> {
      * @param  comparator  used for comparing elements.
      * @return       created instance.
      */
-    public static <T> ListMatcher<T> instance(List<? extends T> oldL, List<? extends T> newL, Comparator<T> measure) {
+    public static <T> ListMatcher<T> instance(List<? extends T> oldL, List<? extends T> newL, @NullAllowed Comparator<T> measure) {
         return new ListMatcher<T>(oldL, newL, measure);
     }
     /**
@@ -344,8 +345,8 @@ public final class ListMatcher<E> {
         static final SItem EMPTY = new SItem(null, 0);
         
         private final ResultItem<E>[] match;
-        private E lastInList;
-        private E firstInList;
+        @NullAllowed private E lastInList;
+        @NullAllowed private E firstInList;
         private final JavaTokenId separator;
         private SItem[] result;
         

@@ -72,7 +72,7 @@ public enum DockerfileTokenId implements TokenId {
     WORKDIR(Command.WORKDIR)
     ;
 
-    private final String fixedText;
+    @NullAllowed private final String fixedText;
     private final String primaryCategory;
     private final boolean onBuildSupported;
 

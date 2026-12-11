@@ -22,6 +22,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Represents a fields declaration.
@@ -42,7 +43,7 @@ import org.netbeans.api.annotations.common.CheckForNull;
 public class FieldsDeclaration extends BodyDeclaration {
 
     private final List<SingleFieldDeclaration> fields = new ArrayList<>();
-    private final Expression fieldType;
+    @NullAllowed private final Expression fieldType;
     private final boolean isHooked;
 
     private FieldsDeclaration(Builder builder) {
@@ -229,7 +230,7 @@ public class FieldsDeclaration extends BodyDeclaration {
         private final int modifier;
         private List<SingleFieldDeclaration> fields = List.of();
         private List<Attribute> attributes = List.of();
-        private Expression fieldType = null;
+        @NullAllowed private Expression fieldType = null;
 
         public Builder(int start, int end, Integer modifier) {
             this.start = start;
@@ -237,7 +238,7 @@ public class FieldsDeclaration extends BodyDeclaration {
             this.modifier = modifier == null ? 0 : modifier;
         }
 
-        public Builder fieldType(Expression fieldType) {
+        public Builder fieldType(@NullAllowed Expression fieldType) {
             this.fieldType = fieldType;
             return this;
         }

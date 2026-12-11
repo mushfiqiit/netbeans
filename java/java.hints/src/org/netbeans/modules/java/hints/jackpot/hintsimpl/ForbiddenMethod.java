@@ -27,6 +27,7 @@ import java.util.Map;
 import javax.lang.model.element.Element;
 import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.Name;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.spi.java.hints.Hint;
 import org.netbeans.spi.java.hints.TriggerTreeKind;
@@ -49,6 +50,7 @@ public class ForbiddenMethod {
         map.put("exit", Pair.<String, String>of("System", "Non-portable"));
     }
 
+    @CheckForNull
     @TriggerTreeKind(Tree.Kind.METHOD_INVOCATION)
     public static ErrorDescription hint(HintContext ctx) {
         MethodInvocationTree mit = (MethodInvocationTree) ctx.getPath().getLeaf();

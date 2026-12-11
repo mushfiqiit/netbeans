@@ -20,6 +20,7 @@ package org.netbeans.modules.refactoring.java.plugins;
 
 import com.sun.source.tree.Tree;
 import java.util.EnumSet;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.TreePathHandle;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
 import org.netbeans.modules.refactoring.api.RenameRefactoring;
@@ -34,6 +35,7 @@ import org.openide.util.lookup.ServiceProvider;
 @ServiceProvider(service=RefactoringPluginFactory.class)
 public class RenameTestClassPluginFactory implements RefactoringPluginFactory {
 
+    @CheckForNull
     @Override
     public RefactoringPlugin createInstance(AbstractRefactoring refactoring) {
         if (refactoring instanceof RenameRefactoring) {

@@ -25,6 +25,8 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.UpdateElement;
 import org.netbeans.api.autoupdate.UpdateManager;
 import org.netbeans.api.autoupdate.UpdateUnit;
@@ -33,11 +35,11 @@ import org.openide.modules.SpecificationVersion;
 
 public abstract class UpdateUnitImpl extends Object {
     private String codeName;
-    private UpdateElement installed;
+    @NullAllowed private UpdateElement installed;
     private List<UpdateElement> updates;
-    private UpdateElement installedLocalization;
-    private List<UpdateElement> localizationUpdates;
-    private UpdateElement backup;
+    @NullAllowed private UpdateElement installedLocalization;
+    @NullAllowed private List<UpdateElement> localizationUpdates;
+    @NullAllowed private UpdateElement backup;
     private UpdateUnit updateUnit;
     
     private static final Logger err = Logger.getLogger (UpdateUnitImpl.class.getName ());
@@ -67,14 +69,17 @@ public abstract class UpdateUnitImpl extends Object {
         return identifyUpdates (getInstalled (), updates);
     }
 
+    @CheckForNull
     public UpdateElement getInstalledLocalization () {
         return installedLocalization;
     }
 
+    @CheckForNull
     public List<UpdateElement> getAvailableLocalizations () {
         return identifyLocalizationUpdates (installedLocalization, localizationUpdates);
     }
 
+    @CheckForNull
     public UpdateElement getBackup () {
         return backup;
     }
@@ -137,6 +142,7 @@ public abstract class UpdateUnitImpl extends Object {
         return updates;
     }
     
+    @CheckForNull
     public UpdateElement findUpdateSameAsInstalled() {
         // check if potentinally updates exist
         if (updates != null && !updates.isEmpty()) {
@@ -165,6 +171,7 @@ public abstract class UpdateUnitImpl extends Object {
         }
     }
     
+    @CheckForNull
     public abstract UpdateUnit getVisibleAncestor();
 
     private List<UpdateElement> identifyUpdates (UpdateElement installed, List<UpdateElement> updates) {
@@ -225,7 +232,8 @@ public abstract class UpdateUnitImpl extends Object {
         return res; 
     }
 
-    private List<UpdateElement> identifyLocalizationUpdates (UpdateElement installed, List<UpdateElement> updates) {
+    @CheckForNull
+    private List<UpdateElement> identifyLocalizationUpdates (@NullAllowed UpdateElement installed, @NullAllowed List<UpdateElement> updates) {
         // XXX: handle identifyLocalizationUpdates
         List<UpdateElement> res = null;
 

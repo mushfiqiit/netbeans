@@ -22,6 +22,8 @@ package org.netbeans.modules.debugger.jpda.models;
 import com.sun.jdi.ObjectReference;
 import com.sun.jdi.Value;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.jpda.InvalidExpressionException;
 import org.netbeans.modules.debugger.jpda.JPDADebuggerImpl;
 import org.openide.util.NbBundle;
@@ -33,11 +35,11 @@ public class ArgumentObjectVariable extends AbstractObjectVariable implements or
         
     String              name;
     String              className;
-    String              genericSignature;
+    @NullAllowed String              genericSignature;
     
     public ArgumentObjectVariable (
         JPDADebuggerImpl debugger,
-        ObjectReference value,
+        @NullAllowed ObjectReference value,
         String name,
         String className
     ) {
@@ -84,6 +86,7 @@ public class ArgumentObjectVariable extends AbstractObjectVariable implements or
         return className;
     }
     
+    @CheckForNull
     public Value getInnerValue() {
         return super.getInnerValue();
     }

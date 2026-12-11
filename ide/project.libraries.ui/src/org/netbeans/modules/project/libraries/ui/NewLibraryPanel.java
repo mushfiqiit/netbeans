@@ -22,6 +22,7 @@ package org.netbeans.modules.project.libraries.ui;
 import java.awt.Color;
 import java.util.HashMap;
 import java.util.Map;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.DialogDescriptor;
 import org.openide.util.NbBundle;
 import org.netbeans.spi.project.libraries.LibraryStorageArea;
@@ -32,12 +33,12 @@ public class NewLibraryPanel extends javax.swing.JPanel {
 
     private LibrariesModel model;
     private Map<Integer,String> typeMap;
-    private LibraryStorageArea area;
+    @NullAllowed private LibraryStorageArea area;
 
-    private DialogDescriptor dd;
+    @NullAllowed private DialogDescriptor dd;
     
 
-    public NewLibraryPanel (LibrariesModel model, String preselectedLibraryType, LibraryStorageArea area) {
+    public NewLibraryPanel (LibrariesModel model, @NullAllowed String preselectedLibraryType, @NullAllowed LibraryStorageArea area) {
         this.model = model;
         this.area = area;
         initComponents();
@@ -84,7 +85,7 @@ public class NewLibraryPanel extends javax.swing.JPanel {
     }
 
 
-    private void initModel(String preselectedLibraryType) {
+    private void initModel(@NullAllowed String preselectedLibraryType) {
         this.typeMap = new HashMap<Integer,String>();
         this.name.setText (NbBundle.getMessage (NewLibraryPanel.class,"TXT_NewLibrary"));
         LibraryTypeProvider[] providers = LibrariesSupport.getLibraryTypeProviders();

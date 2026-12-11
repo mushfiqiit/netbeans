@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.java.api.common.queries;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.java.api.common.SourceRoots;
 import java.net.URL;
 import org.netbeans.api.project.FileOwnerQuery;
@@ -43,14 +44,17 @@ class UnitTestForSourceQueryImpl implements MultipleRootsUnitTestForSourceQueryI
         this.testRoots = testRoots;
     }
 
+    @CheckForNull
     public URL[] findUnitTests(FileObject source) {
         return find(source, sourceRoots, testRoots);
     }
 
+    @CheckForNull
     public URL[] findSources(FileObject unitTest) {
         return find(unitTest, testRoots, sourceRoots);
     }
 
+    @CheckForNull
     private URL[] find(FileObject file, SourceRoots from, SourceRoots to) {
         Project p = FileOwnerQuery.getOwner(file);
         if (p == null) {

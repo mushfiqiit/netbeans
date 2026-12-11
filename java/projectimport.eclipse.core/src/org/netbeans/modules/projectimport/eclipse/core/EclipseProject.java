@@ -30,6 +30,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.projectimport.eclipse.core.spi.DotClassPathEntry;
 import org.netbeans.modules.projectimport.eclipse.core.spi.Facets;
 import org.netbeans.modules.projectimport.eclipse.core.spi.ProjectTypeFactory;
@@ -57,12 +59,12 @@ public final class EclipseProject implements Comparable {
     
     private Boolean importSupported;
     private ProjectTypeFactory projectFactory;
-    private Set<EclipseProject> projectsWeDependOn;
+    @NullAllowed private Set<EclipseProject> projectsWeDependOn;
     
     static final String PROJECT_FILE = ".project"; // NOI18N
     static final String CLASSPATH_FILE = ".classpath"; // NOI18N
     
-    private Workspace workspace;
+    @NullAllowed private Workspace workspace;
     
     private String name;
     private boolean internal = true;
@@ -71,13 +73,13 @@ public final class EclipseProject implements Comparable {
     private List<Link> links;
     
     private final File projectDir;
-    private final File cpFile;
+    @NullAllowed private final File cpFile;
     private final File prjFile;
-    private String jdkDirectory;
+    @NullAllowed private String jdkDirectory;
     
     private List<String> importProblems = new ArrayList<String>();
     
-    private Facets projectFacets;
+    @NullAllowed private Facets projectFacets;
     
     /**
      * Returns <code>EclipseProject</code> instance representing Eclipse project
@@ -87,6 +89,7 @@ public final class EclipseProject implements Comparable {
      * @return either a <code>EclipseProject</code> instance or null if a given
      *      <code>projectDir</code> doesn't contain valid Eclipse project.
      */
+    @CheckForNull
     static EclipseProject createProject(File projectDir) {
         if (!EclipseUtils.isRegularProject(projectDir)) {
             logger.fine(projectDir + " doesn't contain regular Eclipse project."); // NOI18N
@@ -116,10 +119,11 @@ public final class EclipseProject implements Comparable {
         cp.updateSourceRoots(projectSources);
     }
 
-    void setFacets(Facets projectFacets) {
+    void setFacets(@NullAllowed Facets projectFacets) {
         this.projectFacets = projectFacets;
     }
 
+    @CheckForNull
     public Facets getFacets() {
         return projectFacets;
     }
@@ -137,10 +141,11 @@ public final class EclipseProject implements Comparable {
         this.natures = natures;
     }
     
-    void setWorkspace(Workspace workspace) {
+    void setWorkspace(@NullAllowed Workspace workspace) {
         this.workspace = workspace;
     }
     
+    @CheckForNull
     public Workspace getWorkspace() {
         return workspace;
     }
@@ -199,6 +204,7 @@ public final class EclipseProject implements Comparable {
      * normally <em>.classpath</em> file withing the project's directory. See
      * {@link #CLASSPATH_FILE}.
      */
+    @CheckForNull
     File getClassPathFile() {
         return cpFile;
     }
@@ -224,6 +230,7 @@ public final class EclipseProject implements Comparable {
         return new ProjectTypeFactory.ProjectDescriptor(getDirectory(), natures, projectFacets);
     }
     
+    @CheckForNull
     File  getProjectFileLocation(String token) {
         if (!isImportSupported()) {
             return null;
@@ -377,6 +384,7 @@ public final class EclipseProject implements Comparable {
         }
     }
     
+    @CheckForNull
     static String resolveSourcePathAttribute(String sourcePath, Workspace workspace, boolean useVariables) {
         String resolvedPath = resolvePath(sourcePath, workspace);
         if (resolvedPath != null) {
@@ -407,7 +415,8 @@ public final class EclipseProject implements Comparable {
         }
     }
     
-    static String resolveJavadocLocationAttribute(String javadoc, Workspace workspace, List<String> importProblems, boolean returnURL) {
+    @CheckForNull
+    static String resolveJavadocLocationAttribute(String javadoc, @NullAllowed Workspace workspace, List<String> importProblems, boolean returnURL) {
         String jarPath = null;
         // strip off jar protocol; because of 'platform' protocol which is 
         // undefined in NB the FileUtil.getArchiveFile will not be used here
@@ -502,6 +511,7 @@ public final class EclipseProject implements Comparable {
         setAbsolutePathForEntry(cp.getOutput());
     }
     
+    @CheckForNull
     public DotClassPathEntry getOutput() {
         return cp.getOutput();
     }
@@ -512,7 +522,7 @@ public final class EclipseProject implements Comparable {
      * If it is not possible (e.g. workspace Varible is not found) sets abs.
      * path to null.
      */
-    private void setAbsolutePathForEntry(DotClassPathEntry entry) {
+    private void setAbsolutePathForEntry(@NullAllowed DotClassPathEntry entry) {
         if (entry == null) {
             return;
         }
@@ -592,6 +602,7 @@ public final class EclipseProject implements Comparable {
         return null;
     }
     
+    @CheckForNull
     private static String resolveLinkPath(String path, List<Link> links) {
         if (path.startsWith("/") || path.startsWith("\\")) {
             // get rid of first slash
@@ -609,6 +620,7 @@ public final class EclipseProject implements Comparable {
      * Find variable for the given variable rawPath. Note that this method
      * returns <code>null</code> if workspace wasn't set for the project.
      */
+    @CheckForNull
     private Workspace.Variable getVariable(String rawPath) {
         if (workspace == null) {
             // workspace wasn't set for this project

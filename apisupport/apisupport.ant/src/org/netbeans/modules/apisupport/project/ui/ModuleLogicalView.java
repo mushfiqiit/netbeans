@@ -24,6 +24,7 @@ import java.beans.PropertyChangeListener;
 import java.util.jar.Attributes;
 import java.util.jar.Manifest;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.project.ProjectInformation;
 import org.netbeans.api.project.ProjectUtils;
@@ -62,6 +63,7 @@ public final class ModuleLogicalView implements LogicalViewProvider {
     }
     
     /** cf. #45952 */
+    @CheckForNull
     public @Override Node findPath(Node root, Object target) {
         if (root.getLookup().lookup(NbModuleProject.class) != project) {
             // Not intended for this project. Should not normally happen anyway.

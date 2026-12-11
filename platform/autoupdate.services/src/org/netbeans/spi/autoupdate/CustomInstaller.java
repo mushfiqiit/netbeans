@@ -19,6 +19,7 @@
 
 package org.netbeans.spi.autoupdate;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.OperationException;
 import org.netbeans.api.progress.ProgressHandle;
 
@@ -37,6 +38,6 @@ public interface CustomInstaller {
      * @return true if the installation succeed
      * @throws org.netbeans.api.autoupdate.OperationException 
      */
-    public boolean install (String codeName, String specificationVersion, ProgressHandle handle) throws OperationException;
+    public boolean install (String codeName, @NullAllowed String specificationVersion, ProgressHandle handle) throws OperationException;
     
 }

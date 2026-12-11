@@ -21,6 +21,7 @@ package org.netbeans.modules.extbrowser;
 
 import java.awt.Image;
 import java.beans.*;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.util.Exceptions;
 
 import org.openide.util.NbBundle;
@@ -48,6 +49,7 @@ public class SimpleExtBrowserBeanInfo extends SimpleBeanInfo {
      * A client of getPropertyDescriptors can use "instanceof" to check
      * if a given PropertyDescriptor is an IndexedPropertyDescriptor.
      */
+    @CheckForNull
     @Override
     public PropertyDescriptor[] getPropertyDescriptors() {
         PropertyDescriptor[] properties;

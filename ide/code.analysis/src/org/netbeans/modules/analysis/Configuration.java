@@ -19,6 +19,7 @@
 package org.netbeans.modules.analysis;
 
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.NbPreferences;
 
 /**
@@ -29,9 +30,9 @@ public class Configuration {
     
     private String displayName;
     private String id;
-    private final Preferences overlayPreferences;
+    @NullAllowed private final Preferences overlayPreferences;
     
-    Configuration(String id, String displayName, Preferences overlayPreferences) {
+    Configuration(String id, String displayName, @NullAllowed Preferences overlayPreferences) {
         this.displayName = displayName;
         this.id = id;
         this.overlayPreferences = overlayPreferences;

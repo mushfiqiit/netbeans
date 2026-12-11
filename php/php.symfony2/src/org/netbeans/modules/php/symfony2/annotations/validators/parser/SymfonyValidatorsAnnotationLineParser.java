@@ -20,6 +20,7 @@ package org.netbeans.modules.php.symfony2.annotations.validators.parser;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.spi.annotation.AnnotationLineParser;
 import org.netbeans.modules.php.spi.annotation.AnnotationParsedLine;
 
@@ -46,6 +47,7 @@ public class SymfonyValidatorsAnnotationLineParser implements AnnotationLinePars
         return INSTANCE;
     }
 
+    @CheckForNull
     @Override
     public AnnotationParsedLine parse(String line) {
         AnnotationParsedLine result = null;

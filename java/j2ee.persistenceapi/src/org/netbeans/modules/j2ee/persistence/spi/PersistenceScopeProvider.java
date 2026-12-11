@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.j2ee.persistence.spi;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.j2ee.persistence.api.PersistenceScope;
 import org.openide.filesystems.FileObject;
 
@@ -35,5 +36,6 @@ public interface PersistenceScopeProvider {
      * @return a persistence scope or null if there was no persistence
      *         scope for the given file.
      */
+    @CheckForNull
     public PersistenceScope findPersistenceScope(FileObject fo);
 }

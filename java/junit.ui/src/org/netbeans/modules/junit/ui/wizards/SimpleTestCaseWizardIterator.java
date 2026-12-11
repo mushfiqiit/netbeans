@@ -20,6 +20,7 @@
 package org.netbeans.modules.junit.ui.wizards;
 
 import java.awt.Component;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.junit.api.JUnitUtils;
 import java.io.IOException;
 import java.util.HashSet;
@@ -57,9 +58,9 @@ public class SimpleTestCaseWizardIterator implements TemplateWizard.Instantiatin
     private transient WizardDescriptor.Panel[] panels;
     private transient WizardDescriptor wizard;    
     /** */
-    private Project lastSelectedProject = null;
+    @NullAllowed private Project lastSelectedProject = null;
     /** panel for choosing name and target location of the test class */
-    private WizardDescriptor.Panel<WizardDescriptor> classChooserPanel;
+    @NullAllowed private WizardDescriptor.Panel<WizardDescriptor> classChooserPanel;
     
     public SimpleTestCaseWizardIterator() {
     }
@@ -239,7 +240,7 @@ public class SimpleTestCaseWizardIterator implements TemplateWizard.Instantiatin
         return new WizardDescriptor.Panel[]{getClassChooserPanel()};
     }
 
-    private String[] createSteps(String[] before, WizardDescriptor.Panel[] panels) {
+    private String[] createSteps(@NullAllowed String[] before, WizardDescriptor.Panel[] panels) {
         assert panels != null;
         // hack to use the steps set before this panel processed
         int diff = 0;

@@ -26,6 +26,8 @@ import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.prefs.BackingStoreException;
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.fileinfo.NonRecursiveFolder;
 import org.netbeans.modules.refactoring.api.Scope;
 import org.netbeans.modules.refactoring.spi.ui.ScopeProvider;
@@ -49,7 +51,7 @@ import org.openide.util.NbBundle.Messages;
 public final class CustomScopeProvider extends ScopeProvider.CustomScopeProvider {
 
     private static final String PREF_SCOPE = "FindUsages-Scope";
-    private Scope customScope;
+    @NullAllowed private Scope customScope;
 
     @Override
     public boolean initialize(Lookup context, AtomicBoolean cancel) {
@@ -57,7 +59,7 @@ public final class CustomScopeProvider extends ScopeProvider.CustomScopeProvider
     }
 
     @Override
-    public void setScope(Scope value) {
+    public void setScope(@NullAllowed Scope value) {
         customScope = value != null ? Scope.create(value.getSourceRoots(), value.getFolders(), value.getFiles()) : null;
     }
 
@@ -71,6 +73,7 @@ public final class CustomScopeProvider extends ScopeProvider.CustomScopeProvider
         return nue != null;
     }
 
+    @CheckForNull
     @Override
     public Scope getScope() {
         if (customScope == null) {
@@ -89,6 +92,7 @@ public final class CustomScopeProvider extends ScopeProvider.CustomScopeProvider
         }
     }
 
+    @CheckForNull
     private Scope readScope() {
         try {
             if (NbPreferences.forModule(JavaScopeBuilder.class).nodeExists(PREF_SCOPE)) { //NOI18N

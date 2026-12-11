@@ -31,6 +31,7 @@ import javax.lang.model.element.VariableElement;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.ElementFilter;
 import javax.lang.model.util.Types;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.editor.hints.ErrorDescription;
 import org.netbeans.spi.java.hints.HintContext;
 import org.netbeans.spi.java.hints.JavaFix;
@@ -55,6 +56,7 @@ public class ThrowableInitCause {
     @BooleanOption(displayName = "#LBL_org.netbeans.modules.java.hints.jdk.ThrowableInitCause.STRICT_KEY", tooltip = "#TP_org.netbeans.modules.java.hints.jdk.ThrowableInitCause.STRICT_KEY", defaultValue=STRICT_DEFAULT)
     public static final String STRICT_KEY = "strict";
 
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(value="($exc) new $exc($str).initCause($del)",
                         constraints={@ConstraintVariableType(variable="$str", type="java.lang.String"),
@@ -66,6 +68,7 @@ public class ThrowableInitCause {
         return initCause(ctx, false);
     }
 
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(value="$exc $excVar = new $exc($str); $excVar.initCause($del); throw $excVar;",
                         constraints={@ConstraintVariableType(variable="$str", type="java.lang.String"),
@@ -82,6 +85,7 @@ public class ThrowableInitCause {
         return initCause(ctx, true);
     }
 
+    @CheckForNull
     private static ErrorDescription initCause(HintContext ctx, boolean toThrow) {
         TypeElement throwable = ctx.getInfo().getElements().getTypeElement("java.lang.Throwable");
 

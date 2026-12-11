@@ -21,6 +21,8 @@ package org.netbeans.modules.php.editor.parser.astnodes;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Represents a case statement.
@@ -35,11 +37,11 @@ import java.util.List;
  */
 public class SwitchCase extends Statement {
 
-    private Expression value;
+    @NullAllowed private Expression value;
     private ArrayList<Statement> actions = new ArrayList<>();
     private boolean isDefault;
 
-    public SwitchCase(int start, int end, Expression value, Statement[] actions, boolean isDefault) {
+    public SwitchCase(int start, int end, @NullAllowed Expression value, Statement[] actions, boolean isDefault) {
         super(start, end);
 
         if (actions == null) {
@@ -51,7 +53,7 @@ public class SwitchCase extends Statement {
         this.isDefault = isDefault;
     }
 
-    public SwitchCase(int start, int end, Expression value, List<Statement> actions, boolean isDefault) {
+    public SwitchCase(int start, int end, @NullAllowed Expression value, List<Statement> actions, boolean isDefault) {
         this(start, end, value,
                 actions == null ? null : actions.toArray(new Statement[0]), isDefault);
     }
@@ -75,6 +77,7 @@ public class SwitchCase extends Statement {
      * The value (expression) of this case statement
      * @return value (expression) of this case statement
      */
+    @CheckForNull
     public Expression getValue() {
         return value;
     }

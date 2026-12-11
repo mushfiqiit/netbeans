@@ -28,6 +28,7 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.filechooser.FileFilter;
 import org.apache.maven.artifact.Artifact;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.maven.NbMavenProjectImpl;
 import org.netbeans.modules.maven.api.execute.RunUtils;
 import org.netbeans.modules.maven.execute.BeanRunConfig;
@@ -149,6 +150,7 @@ public class InstallPanel extends javax.swing.JPanel {
         return fil != null && fil.exists() ? fil : null;
     }
     
+    @CheckForNull
     @Messages({
         "# {0} - groupId",
         "# {1} - artifactId",

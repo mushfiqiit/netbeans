@@ -27,6 +27,8 @@ import java.util.TreeSet;
 
 import javax.swing.JComponent;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.openide.awt.Mnemonics;
 import org.openide.util.HelpCtx;
@@ -50,7 +52,7 @@ public class AddBreakpointPanel extends javax.swing.JPanel implements HelpCtx.Pr
 
     public static final String PROP_TYPE = "type";
     
-    private static String lastSelectedCategory;
+    @NullAllowed private static String lastSelectedCategory;
     
     // variables ...............................................................
     
@@ -62,8 +64,8 @@ public class AddBreakpointPanel extends javax.swing.JPanel implements HelpCtx.Pr
     /** Currently selected type. */
     private BreakpointType          type;
 
-    private JComponent              customizer;
-    private javax.swing.JLabel      jLabel1;
+    @NullAllowed private JComponent              customizer;
+    @NullAllowed private javax.swing.JLabel      jLabel1;
     private javax.swing.JLabel      jLabel2;
     private javax.swing.JComboBox   cbCathegory;
     private javax.swing.JComboBox   cbEvents;
@@ -111,6 +113,7 @@ public class AddBreakpointPanel extends javax.swing.JPanel implements HelpCtx.Pr
         return type;
     }
     
+    @CheckForNull
     Controller getController () {
         if (type != null) {
             Controller c = type.getController();

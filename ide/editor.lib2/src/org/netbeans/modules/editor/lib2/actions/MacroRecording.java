@@ -22,6 +22,7 @@ package org.netbeans.modules.editor.lib2.actions;
 import java.awt.event.ActionEvent;
 import javax.swing.Action;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * Class handling macro recording of editor actions.
@@ -66,6 +67,7 @@ public final class MacroRecording {
      *
      * @return string describing the macro or null if no recording takes place currently.
      */
+    @CheckForNull
     public synchronized String stopRecording() {
         if (!isRecording()) {
             return null;

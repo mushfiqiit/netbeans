@@ -33,6 +33,7 @@ import java.util.prefs.Preferences;
 import javax.swing.JButton;
 import javax.swing.UIManager;
 import javax.swing.border.Border;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.awt.CloseButtonFactory;
 import org.openide.util.NbPreferences;
 import org.openide.util.WeakListeners;
@@ -72,7 +73,7 @@ public class NodeSelectionProjectPanel extends javax.swing.JPanel implements Pre
     }
 
     @Override
-    public void preferenceChange(PreferenceChangeEvent evt) {
+    public void preferenceChange(@NullAllowed PreferenceChangeEvent evt) {
         if (evt == null || KEY_ACTUALSELECTIONPROJECT.equals(evt.getKey())) {
             enabled = prefs.getBoolean(KEY_ACTUALSELECTIONPROJECT, false);
             updatePreferredSize();

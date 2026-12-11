@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.html.editor.lib.api;
 
+import org.netbeans.api.annotations.common.NullAllowed;
+
 public final class ProblemDescription {
 
     public static final int INFORMATION = 0;
@@ -73,7 +75,7 @@ public final class ProblemDescription {
         return dump(null);
     }
 
-    public String dump(String code) {
+    public String dump(@NullAllowed String code) {
         String ttype = "";
         switch (getType()) {
             case INFORMATION:

@@ -37,6 +37,7 @@ import com.sun.jdi.request.WatchpointRequest;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.Breakpoint.VALIDITY;
 import org.netbeans.api.debugger.jpda.ClassLoadUnloadBreakpoint;
@@ -207,6 +208,7 @@ public class FieldBreakpointImpl extends ClassBasedBreakpoint {
         }
     }
     
+    @CheckForNull
     @Override
     protected EventRequest createEventRequest(EventRequest oldRequest) throws VMDisconnectedExceptionWrapper, InternalExceptionWrapper {
         if (oldRequest instanceof AccessWatchpointRequest) {

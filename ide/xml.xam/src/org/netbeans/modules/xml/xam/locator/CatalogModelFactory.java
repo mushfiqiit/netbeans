@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.xml.xam.locator;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.xml.xam.ModelSource;
 import org.openide.util.Lookup;
 import org.w3c.dom.ls.LSResourceResolver;
@@ -39,7 +40,7 @@ public abstract class CatalogModelFactory {
     
     public abstract LSResourceResolver getLSResourceResolver();
     
-    private static CatalogModelFactory implObj = null;
+    @NullAllowed private static CatalogModelFactory implObj = null;
     
     public static CatalogModelFactory getDefault(){
         if(implObj == null) {

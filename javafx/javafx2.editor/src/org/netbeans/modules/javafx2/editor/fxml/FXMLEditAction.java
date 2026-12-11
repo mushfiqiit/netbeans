@@ -22,6 +22,7 @@ import java.awt.event.ActionEvent;
 import javax.swing.AbstractAction;
 import javax.swing.Action;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javafx2.editor.spi.FXMLOpener;
 import org.openide.awt.ActionID;
 import org.openide.awt.ActionReference;
@@ -75,7 +76,7 @@ public class FXMLEditAction extends AbstractAction implements ContextAwareAction
     }
  
     @Override
-    public void resultChanged(LookupEvent ev) {
+    public void resultChanged(@NullAllowed LookupEvent ev) {
         setEnabled(!lkpInfo.allInstances().isEmpty());
     }
  

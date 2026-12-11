@@ -91,19 +91,19 @@ public final class HighlightsViewFactory extends EditorViewFactory implements Hi
     
     private HighlightsContainer paintHighlightsContainer;
     
-    private HighlightsChangeListener weakHL;
+    @NullAllowed private HighlightsChangeListener weakHL;
     
     private HighlightsChangeListener paintWeakHL;
 
     private CharSequence docText;
 
-    private Element lineElementRoot;
+    @NullAllowed private Element lineElementRoot;
 
     private int lineIndex;
     
     private int lineEndOffset;
     
-    private HighlightsReader highlightsReader;
+    @NullAllowed private HighlightsReader highlightsReader;
     
     private Font defaultFont;
     

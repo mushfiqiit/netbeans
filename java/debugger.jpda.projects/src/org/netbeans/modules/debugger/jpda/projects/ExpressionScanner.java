@@ -52,6 +52,8 @@ import com.sun.source.tree.UnaryTree;
 import com.sun.source.tree.VariableTree;
 import com.sun.source.tree.WhileLoopTree;
 import com.sun.source.util.SourcePositions;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreeScanner;
 
 import java.util.ArrayList;
@@ -120,8 +122,9 @@ class ExpressionScanner extends ErrorAwareTreeScanner<List<Tree>, ExpressionScan
         return startLine <= lineNumber && lineNumber <= endLine;
     }
 
+    @CheckForNull
     @Override
-    public List<Tree> reduce(List<Tree> r1, List<Tree> r2) {
+    public List<Tree> reduce(@NullAllowed List<Tree> r1, @NullAllowed List<Tree> r2) {
         if (r1 == null || r1.isEmpty()) {
             return r2;
         }
@@ -132,6 +135,7 @@ class ExpressionScanner extends ErrorAwareTreeScanner<List<Tree>, ExpressionScan
         return r1;
     }
 
+    @CheckForNull
     @Override
     public List<Tree> scan(Iterable<? extends Tree> nodes, ExpressionScanner.ExpressionsInfo p) {
 	List<Tree> r = null;
@@ -147,12 +151,14 @@ class ExpressionScanner extends ErrorAwareTreeScanner<List<Tree>, ExpressionScan
     
 
     
+    @CheckForNull
     private List<Tree> scan(Tree t1, Tree t2, ExpressionScanner.ExpressionsInfo p) {
         List<Tree> result = scan(t1, p);
         result = reduce(result, scan(t2, p));
         return result;
     }
 
+    @CheckForNull
     @Override
     public List<Tree> visitAnnotation(AnnotationTree node, ExpressionScanner.ExpressionsInfo p) {
         return null;
@@ -170,6 +176,7 @@ class ExpressionScanner extends ErrorAwareTreeScanner<List<Tree>, ExpressionScan
         return result;
     }
 
+    @CheckForNull
     @Override
     public List<Tree> visitAssert(AssertTree node, ExpressionScanner.ExpressionsInfo p) {
         if (acceptsTree(node)) {
@@ -181,16 +188,19 @@ class ExpressionScanner extends ErrorAwareTreeScanner<List<Tree>, ExpressionScan
         }
     }
 
+    @CheckForNull
     @Override
     public List<Tree> visitAssignment(AssignmentTree node, ExpressionScanner.ExpressionsInfo p) {
         return scan(node.getVariable(), node.getExpression(), p);
     }
 
+    @CheckForNull
     @Override
     public List<Tree> visitCompoundAssignment(CompoundAssignmentTree node, ExpressionScanner.ExpressionsInfo p) {
         return scan(node.getVariable(), node.getExpression(), p);
     }
 
+    @CheckForNull
     @Override
     public List<Tree> visitBinary(BinaryTree node, ExpressionScanner.ExpressionsInfo p) {
         return scan(node.getLeftOperand(), node.getRightOperand(), p);
@@ -202,6 +212,7 @@ class ExpressionScanner extends ErrorAwareTreeScanner<List<Tree>, ExpressionScan
     //public List<Tree> visitBreak(BreakTree node, ExpressionScanner.ExpressionsInfo p) {
     //}
 
+    @CheckForNull
     @Override
     public List<Tree> visitCase(CaseTree node, ExpressionScanner.ExpressionsInfo p) {
         List<Tree> result = scan(node.getExpression(), p);
@@ -215,6 +226,7 @@ class ExpressionScanner extends ErrorAwareTreeScanner<List<Tree>, ExpressionScan
     //public List<Tree> visitClass(ClassTree node, ExpressionScanner.ExpressionsInfo p) {
     //}
 
+    @CheckForNull
     @Override
     public List<Tree> visitConditionalExpression(ConditionalExpressionTree node, ExpressionScanner.ExpressionsInfo p) {
         ExpressionTree condition = node.getCondition();
@@ -256,6 +268,7 @@ class ExpressionScanner extends ErrorAwareTreeScanner<List<Tree>, ExpressionScan
     //public List<Tree> visitContinue(ContinueTree node, ExpressionScanner.ExpressionsInfo p) {
     //}
 
+    @CheckForNull
     @Override
     public List<Tree> visitDoWhileLoop(DoWhileLoopTree node, ExpressionScanner.ExpressionsInfo p) {
         List<Tree> statements = scan(node.getStatement(), p);
@@ -273,6 +286,7 @@ class ExpressionScanner extends ErrorAwareTreeScanner<List<Tree>, ExpressionScan
     //public List<Tree> visitErroneous(ErroneousTree node, ExpressionScanner.ExpressionsInfo p) {
     //}
 
+    @CheckForNull
     @Override
     public List<Tree> visitExpressionStatement(ExpressionStatementTree node, ExpressionScanner.ExpressionsInfo p) {
         if (acceptsTree(node)) {
@@ -282,6 +296,7 @@ class ExpressionScanner extends ErrorAwareTreeScanner<List<Tree>, ExpressionScan
         }
     }
 
+    @CheckForNull
     @Override
     public List<Tree> visitEnhancedForLoop(EnhancedForLoopTree node, ExpressionScanner.ExpressionsInfo p) {
         List<Tree> expr = null;
@@ -297,6 +312,7 @@ class ExpressionScanner extends ErrorAwareTreeScanner<List<Tree>, ExpressionScan
         return reduce(expr, bodyr);
     }
 
+    @CheckForNull
     @Override
     public List<Tree> visitForLoop(ForLoopTree node, ExpressionScanner.ExpressionsInfo p) {
         if (!isCurrentTree(node)) {
@@ -353,6 +369,7 @@ class ExpressionScanner extends ErrorAwareTreeScanner<List<Tree>, ExpressionScan
     //public List<Tree> visitIdentifier(IdentifierTree node, ExpressionScanner.ExpressionsInfo p) {
     //}
 
+    @CheckForNull
     @Override
     public List<Tree> visitIf(IfTree node, ExpressionScanner.ExpressionsInfo p) {
         List<Tree> cond = null;
@@ -385,6 +402,7 @@ class ExpressionScanner extends ErrorAwareTreeScanner<List<Tree>, ExpressionScan
     //public List<Tree> visitImport(ImportTree node, ExpressionScanner.ExpressionsInfo p) {
     //}
 
+    @CheckForNull
     @Override
     public List<Tree> visitArrayAccess(ArrayAccessTree node, ExpressionScanner.ExpressionsInfo p) {
         return scan(node.getExpression(), node.getIndex(), p);
@@ -399,11 +417,13 @@ class ExpressionScanner extends ErrorAwareTreeScanner<List<Tree>, ExpressionScan
     //public List<Tree> visitMethod(MethodTree node, ExpressionScanner.ExpressionsInfo p) {
     //}
 
+    @CheckForNull
     @Override
     public List<Tree> visitModifiers(ModifiersTree node, ExpressionScanner.ExpressionsInfo p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<Tree> visitNewArray(NewArrayTree node, ExpressionScanner.ExpressionsInfo p) {
         List<Tree> result = scan(node.getType(), p);
@@ -436,6 +456,7 @@ class ExpressionScanner extends ErrorAwareTreeScanner<List<Tree>, ExpressionScan
     //public List<Tree> visitEmptyStatement(EmptyStatementTree node, ExpressionScanner.ExpressionsInfo p) {
     //}
 
+    @CheckForNull
     @Override
     public List<Tree> visitSwitch(SwitchTree node, ExpressionScanner.ExpressionsInfo p) {
         List<Tree> result = null;
@@ -445,6 +466,7 @@ class ExpressionScanner extends ErrorAwareTreeScanner<List<Tree>, ExpressionScan
         return reduce(result, scan(node.getCases(), p));
     }
 
+    @CheckForNull
     @Override
     public List<Tree> visitSynchronized(SynchronizedTree node, ExpressionScanner.ExpressionsInfo p) {
         List<Tree> result = null;
@@ -454,6 +476,7 @@ class ExpressionScanner extends ErrorAwareTreeScanner<List<Tree>, ExpressionScan
         return reduce(result, scan(node.getBlock(), p));
     }
 
+    @CheckForNull
     @Override
     public List<Tree> visitThrow(ThrowTree node, ExpressionScanner.ExpressionsInfo p) {
         List<Tree> result = null;
@@ -469,6 +492,7 @@ class ExpressionScanner extends ErrorAwareTreeScanner<List<Tree>, ExpressionScan
     //public List<Tree> visitTry(TryTree node, ExpressionScanner.ExpressionsInfo p) {
     //}
 
+    @CheckForNull
     @Override
     public List<Tree> visitParameterizedType(ParameterizedTypeTree node, ExpressionScanner.ExpressionsInfo p) {
         return null;
@@ -488,6 +512,7 @@ class ExpressionScanner extends ErrorAwareTreeScanner<List<Tree>, ExpressionScan
     //public List<Tree> visitTypeParameter(TypeParameterTree node, ExpressionScanner.ExpressionsInfo p) {
     //}
 
+    @CheckForNull
     @Override
     public List<Tree> visitInstanceOf(InstanceOfTree node, ExpressionScanner.ExpressionsInfo p) {
         return scan(node.getExpression(), node.getType(), p);
@@ -498,6 +523,7 @@ class ExpressionScanner extends ErrorAwareTreeScanner<List<Tree>, ExpressionScan
         return scan(node.getExpression(), p);
     }
 
+    @CheckForNull
     @Override
     public List<Tree> visitVariable(VariableTree node, ExpressionScanner.ExpressionsInfo p) {
         if (acceptsTree(node)) {
@@ -507,6 +533,7 @@ class ExpressionScanner extends ErrorAwareTreeScanner<List<Tree>, ExpressionScan
         }
     }
 
+    @CheckForNull
     @Override
     public List<Tree> visitWhileLoop(WhileLoopTree node, ExpressionScanner.ExpressionsInfo p) {
         List<Tree> cond = null;
@@ -520,6 +547,7 @@ class ExpressionScanner extends ErrorAwareTreeScanner<List<Tree>, ExpressionScan
         return reduce(cond, statements);
     }
 
+    @CheckForNull
     @Override
     public List<Tree> visitReturn(ReturnTree node, ExpressionsInfo p) {
         if (acceptsTree(node)) {
@@ -534,6 +562,7 @@ class ExpressionScanner extends ErrorAwareTreeScanner<List<Tree>, ExpressionScan
     //public List<Tree> visitWildcard(WildcardTree node, ExpressionScanner.ExpressionsInfo p) {
     //}
 
+    @CheckForNull
     @Override
     public List<Tree> visitOther(Tree node, ExpressionScanner.ExpressionsInfo p) {
         return null;

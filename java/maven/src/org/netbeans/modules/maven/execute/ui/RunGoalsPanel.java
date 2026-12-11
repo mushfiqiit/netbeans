@@ -25,6 +25,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.StringTokenizer;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.maven.NbMavenProjectImpl;
 import org.netbeans.modules.maven.TextValueCompleter;
@@ -54,7 +56,7 @@ public class RunGoalsPanel extends javax.swing.JPanel {
     private int historyIndex = 0;
     private TextValueCompleter goalcompleter;
     private final TextValueCompleter profilecompleter;
-    private NbMavenProjectImpl project;
+    @NullAllowed private NbMavenProjectImpl project;
 
     /** Creates new form RunGoalsPanel */
     public RunGoalsPanel() {
@@ -433,6 +435,7 @@ public class RunGoalsPanel extends javax.swing.JPanel {
         return cbUpdateSnapshots.isSelected();
     }
 
+    @CheckForNull
     public String isRememberedAs() {
         if (cbRemember.isSelected()) {
             String txt = txtRemember.getText().strip();

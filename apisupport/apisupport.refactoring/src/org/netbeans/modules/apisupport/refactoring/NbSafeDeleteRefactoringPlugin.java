@@ -25,6 +25,8 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.TreePathHandle;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
@@ -64,6 +66,7 @@ public class NbSafeDeleteRefactoringPlugin extends AbstractRefactoringPlugin {
         
     }
     
+    @CheckForNull
     public Problem fastCheckParameters() {
         return null;
     }
@@ -74,6 +77,7 @@ public class NbSafeDeleteRefactoringPlugin extends AbstractRefactoringPlugin {
      * content.
      * @return Problems found or null (if no problems were identified)
      */
+    @CheckForNull
     public Problem prepare(RefactoringElementsBag refactoringElements) {
         if (semafor.get() != null) {
             return null;
@@ -122,6 +126,7 @@ public class NbSafeDeleteRefactoringPlugin extends AbstractRefactoringPlugin {
                 attributeKey, section);
     }
     
+    @CheckForNull
     protected RefactoringElementImplementation createConstructorLayerRefactoring(String constructor, String fqname,
             LayerHandle handle,
             FileObject layerFileObject,
@@ -130,6 +135,7 @@ public class NbSafeDeleteRefactoringPlugin extends AbstractRefactoringPlugin {
             
     }
 
+    @CheckForNull
     protected RefactoringElementImplementation createLayerRefactoring(String fqname,
             LayerHandle handle,
             FileObject layerFileObject,
@@ -138,6 +144,7 @@ public class NbSafeDeleteRefactoringPlugin extends AbstractRefactoringPlugin {
     
     }
 
+    @CheckForNull
     protected RefactoringElementImplementation createMethodLayerRefactoring(String method, String fqname,
             LayerHandle handle,
             FileObject layerFileObject,
@@ -149,8 +156,8 @@ public class NbSafeDeleteRefactoringPlugin extends AbstractRefactoringPlugin {
     public final class ManifestSafeDeleteRefactoringElement extends AbstractRefactoringElement {
         
         private String attrName;
-        private String sectionName = null;
-        private String oldContent;
+        @NullAllowed private String sectionName = null;
+        @NullAllowed private String oldContent;
         
         public ManifestSafeDeleteRefactoringElement(FileObject parentFile, String attributeValue, String attributeName) {
             super(parentFile);
@@ -232,7 +239,7 @@ public class NbSafeDeleteRefactoringPlugin extends AbstractRefactoringPlugin {
         private FileObject layerFO;
         private LayerHandle handle;
 
-        private String attribute;
+        @NullAllowed private String attribute;
         /**
          * Creates a new instance of LayerRenameRefactoringElement
          */

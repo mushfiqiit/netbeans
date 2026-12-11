@@ -28,6 +28,7 @@ import java.util.prefs.Preferences;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.ChangeSupport;
 import org.openide.util.Exceptions;
 import org.openide.util.NbBundle;
@@ -49,7 +50,7 @@ public class ConfigurationsManager {
         init();
     }
     
-    private static ConfigurationsManager instance;
+    @NullAllowed private static ConfigurationsManager instance;
     
     private ArrayList<Configuration> configs;
     

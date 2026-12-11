@@ -37,6 +37,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenHierarchy;
 import org.netbeans.api.lexer.TokenId;
@@ -65,7 +67,7 @@ import org.netbeans.modules.php.twig.editor.parsing.TwigParserResult;
 
 public class TwigCompletionHandler implements CodeCompletionHandler2 {
     private static final Logger LOGGER = Logger.getLogger(TwigCompletionHandler.class.getName());
-    private static URL documentationUrl = null;
+    @NullAllowed private static URL documentationUrl = null;
     static {
         try {
             documentationUrl = new URL("http://twig.sensiolabs.org/documentation"); //NOI18N
@@ -294,6 +296,7 @@ public class TwigCompletionHandler implements CodeCompletionHandler2 {
         }
     }
 
+    @CheckForNull
     @Override
     public Documentation documentElement(ParserResult parserResult, ElementHandle elementHandle, Callable<Boolean> cancel) {
         Documentation result = null;
@@ -303,11 +306,13 @@ public class TwigCompletionHandler implements CodeCompletionHandler2 {
         return result;
     }
 
+    @CheckForNull
     @Override
     public String document(ParserResult pr, ElementHandle eh) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public ElementHandle resolveLink(String string, ElementHandle eh) {
         return null;
@@ -339,18 +344,20 @@ public class TwigCompletionHandler implements CodeCompletionHandler2 {
         return result;
     }
 
+    @CheckForNull
     @Override
-    public String resolveTemplateVariable(String string, ParserResult pr, int i, String string1, Map map) {
+    public String resolveTemplateVariable(String string, ParserResult pr, int i, String string1, @NullAllowed Map map) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Set<String> getApplicableTemplates(Document dcmnt, int i, int i1) {
         return null;
     }
 
     @Override
-    public ParameterInfo parameters(ParserResult pr, int i, CompletionProposal cp) {
+    public ParameterInfo parameters(ParserResult pr, int i, @NullAllowed CompletionProposal cp) {
         return ParameterInfo.NONE;
     }
 

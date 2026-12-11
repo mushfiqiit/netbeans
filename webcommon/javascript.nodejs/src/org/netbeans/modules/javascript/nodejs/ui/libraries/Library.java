@@ -20,6 +20,7 @@
 package org.netbeans.modules.javascript.nodejs.ui.libraries;
 
 import java.util.Objects;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * npm package/library.
@@ -32,11 +33,11 @@ public class Library {
     /** Versions of the library. */
     private Library.Version[] versions;
     /** Latest version of the library. */
-    private Library.Version latestVersion;
+    @NullAllowed private Library.Version latestVersion;
     /** Description of the library. */
     private String description;
     /** Keywords for the library. */
-    private String[] keywords;
+    @NullAllowed private String[] keywords;
 
     /**
      * Creates a new {@code Library} with the given name.
@@ -89,7 +90,7 @@ public class Library {
      * 
      * @param latestVersion latest version of the library.
      */
-    void setLatestVersion(Library.Version latestVersion) {
+    void setLatestVersion(@NullAllowed Library.Version latestVersion) {
         this.latestVersion = latestVersion;
     }
 

@@ -21,6 +21,8 @@ package org.netbeans.modules.php.editor.elements;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.spi.indexing.support.IndexResult;
 import org.netbeans.modules.php.editor.api.ElementQuery;
 import org.netbeans.modules.php.editor.api.NameKind;
@@ -40,14 +42,14 @@ public final class CaseElementImpl extends PhpElementImpl implements EnumCaseEle
 
     public static final String IDX_FIELD = PHPIndexer.FIELD_ENUM_CASE;
     private final TypeElement enclosingType;
-    private final String value;
+    @NullAllowed private final String value;
     private final PhpModifiers modifiers;
     private final boolean isBacked;
 
     private CaseElementImpl(
             final TypeElement enclosingType,
             final String caseName,
-            final String value,
+            @NullAllowed final String value,
             final int offset,
             final int flags,
             final String fileUrl,
@@ -88,6 +90,7 @@ public final class CaseElementImpl extends PhpElementImpl implements EnumCaseEle
         return retval;
     }
 
+    @CheckForNull
     private static EnumCaseElement fromSignature(final TypeElement type, final NameKind query, final IndexQueryImpl indexScopeQuery, final Signature signature) {
         final CaseSignatureParser signParser = new CaseSignatureParser(signature);
         EnumCaseElement retval = null;
@@ -183,6 +186,7 @@ public final class CaseElementImpl extends PhpElementImpl implements EnumCaseEle
         }
     }
 
+    @CheckForNull
     @Override
     public String getValue() {
         return value;

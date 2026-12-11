@@ -60,6 +60,7 @@ import org.eclipse.lsp4j.TextEdit;
 import org.eclipse.lsp4j.WorkspaceEdit;
 import org.eclipse.lsp4j.jsonrpc.messages.Either;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocument;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.lib.editor.util.swing.DocumentUtilities;
@@ -186,7 +187,7 @@ public class Utils {
      *                   expected to be apply to the original state of the
      *                   document.
      */
-    public static void applyEditsNoLock(Document doc, List<? extends TextEdit> edits, Integer startLimit, Integer endLimit) {
+    public static void applyEditsNoLock(Document doc, List<? extends TextEdit> edits, @NullAllowed Integer startLimit, Integer endLimit) {
         List<TextEdit> sorted = new ArrayList<>(edits);
         Collections.sort(sorted, rangeSort);
         Collections.reverse(sorted);

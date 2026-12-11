@@ -31,6 +31,8 @@ import javax.swing.Action;
 import javax.swing.JButton;
 import javax.swing.JMenuItem;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CancellableTask;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.JavaSource;
@@ -111,6 +113,7 @@ final class JavaRefactoringGlobalAction extends NodeAction {
     }
 
 
+    @CheckForNull
     static EditorCookie getEditorCookie(Lookup context) {
         EditorCookie ck = context.lookup (EditorCookie.class);
         if (ck == null) {
@@ -239,7 +242,7 @@ final class JavaRefactoringGlobalAction extends NodeAction {
         private final int caret;
         private final int start;
         private final int end;
-        private RefactoringUI ui;
+        @NullAllowed private RefactoringUI ui;
         private final JavaRefactoringActionDelegate delegate;
 
         public TextComponentRunnable(EditorCookie ec, JavaRefactoringActionDelegate delegate) {

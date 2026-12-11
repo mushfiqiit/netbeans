@@ -21,6 +21,7 @@ package org.netbeans.modules.languages.env.hints;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.options.OptionsDisplayer;
 import org.netbeans.modules.csl.api.Error;
 import org.netbeans.modules.csl.api.Hint;
@@ -97,6 +98,7 @@ public class EnvHintsProvider implements HintsProvider {
 
     }
 
+    @CheckForNull
     @Override
     public List<Rule> getBuiltinRules() {
         return null;

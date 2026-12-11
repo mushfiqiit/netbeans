@@ -27,6 +27,7 @@ import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.table.AbstractTableModel;
 import javax.swing.table.DefaultTableCellRenderer;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.web.browser.api.ResizeOption;
 import org.netbeans.modules.web.browser.api.ResizeOptions;
 import org.openide.DialogDescriptor;
@@ -280,6 +281,7 @@ class ResizeOptionsCustomizer extends javax.swing.JPanel {
             return 5;
         }
 
+        @CheckForNull
         @Override
         public Object getValueAt( int rowIndex, int columnIndex ) {
             ResizeOption ro = options.get( rowIndex );

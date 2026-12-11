@@ -21,6 +21,7 @@ package org.netbeans.modules.php.nette.tester.coverage;
 
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.spi.testing.coverage.Coverage;
 import org.netbeans.modules.php.spi.testing.coverage.FileMetrics;
@@ -31,7 +32,7 @@ public final class CoverageImpl implements Coverage {
     private final List<File> files;
 
 
-    public CoverageImpl(List<File> files) {
+    public CoverageImpl(@NullAllowed List<File> files) {
         this.files = files;
     }
 
@@ -45,11 +46,11 @@ public final class CoverageImpl implements Coverage {
     static final class FileImpl implements File {
 
         private final String path;
-        private final FileMetrics fileMetrics;
-        private final List<Line> lines;
+        @NullAllowed private final FileMetrics fileMetrics;
+        @NullAllowed private final List<Line> lines;
 
 
-        public FileImpl(String path, FileMetrics fileMetrics, List<Line> lines) {
+        public FileImpl(String path, @NullAllowed FileMetrics fileMetrics, @NullAllowed List<Line> lines) {
             this.path = path;
             this.fileMetrics = fileMetrics;
             this.lines = lines;
@@ -60,6 +61,7 @@ public final class CoverageImpl implements Coverage {
             return path;
         }
 
+        @CheckForNull
         @Override
         public FileMetrics getMetrics() {
             return fileMetrics;

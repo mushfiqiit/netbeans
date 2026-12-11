@@ -18,20 +18,23 @@
  */
 package org.netbeans.modules.java.openjdk.jtreg;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.openjdk.common.BuildUtils;
 import org.openide.filesystems.FileObject;
 
 public class TestRootDescription {
-    public final FileObject testProperties;
+    @NullAllowed public final FileObject testProperties;
     public final FileObject testRoot;
     public final FileObject testRootFile;
 
-    private TestRootDescription(FileObject testProperties, FileObject testRoot, FileObject testRootFile) {
+    private TestRootDescription(@NullAllowed FileObject testProperties, FileObject testRoot, FileObject testRootFile) {
         this.testProperties = testProperties;
         this.testRoot = testRoot;
         this.testRootFile = testRootFile;
     }
 
+    @CheckForNull
     public static TestRootDescription findRootDescriptionFor(FileObject file) {
         FileObject search = file.getParent();
         FileObject testProperties = null;

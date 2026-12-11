@@ -29,6 +29,7 @@ import javax.swing.JComponent;
 import javax.swing.JList;
 import javax.swing.ListCellRenderer;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.java.openjdk.project.JDKProject;
 import org.netbeans.modules.java.openjdk.project.Settings;
 import org.netbeans.modules.java.openjdk.project.Settings.RunBuild;
@@ -156,6 +157,7 @@ public class TestCategory extends javax.swing.JPanel {
     @CompositeCategoryProvider.Registration(projectType=JDKProject.PROJECT_KEY, position=200)
     public static CompositeCategoryProvider createCategoryProvider() {
         return new CompositeCategoryProvider() {
+            @CheckForNull
             @Override
             public Category createCategory(Lookup context) {
                 if (context.lookup(Settings.class) != null)

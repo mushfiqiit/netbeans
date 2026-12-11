@@ -25,6 +25,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.Executor;
 import java.util.logging.Level;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 import org.openide.util.Exceptions;
 import org.openide.util.Lookup;
@@ -34,7 +35,7 @@ import org.openide.util.lookup.ProxyLookup;
 final class LazyLookup extends ProxyLookup {
     private final Map<String, Object> attrs;
     private final Lookup lkp;
-    private Collection<String> serviceNames;
+    @NullAllowed private Collection<String> serviceNames;
     final Thread[] LOCK = {null};
 
     public LazyLookup(Map<String, Object> attrs, Lookup lkp) {

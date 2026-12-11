@@ -38,6 +38,7 @@ import java.util.Set;
 import javax.swing.text.AttributeSet;
 import javax.swing.text.Document;
 import javax.swing.text.StyleConstants;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.editor.mimelookup.MimeRegistrations;
 import org.netbeans.api.editor.settings.AttributesUtilities;
@@ -259,6 +260,7 @@ public class EvaluationSpanTask extends JavaParserResultTask<Result> {
         }
     }
     
+    @CheckForNull
     private static TreePath validateSelection(CompilationInfo ci, int start, int end) {
         TreePath tp = ci.getTreeUtilities().pathFor((start + end) / 2 + 1);
 

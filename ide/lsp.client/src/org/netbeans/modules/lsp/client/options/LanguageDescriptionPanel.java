@@ -33,6 +33,7 @@ import javax.swing.JLabel;
 import javax.swing.JSeparator;
 import javax.swing.JTextField;
 import javax.swing.filechooser.FileFilter;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.lsp.client.options.LanguageStorage.LanguageDescription;
 import org.openide.awt.Mnemonics;
 import org.openide.util.NbBundle;
@@ -41,9 +42,9 @@ import org.openide.util.NbBundle.Messages;
 @Messages("BTN_Select=Select")
 public class LanguageDescriptionPanel extends javax.swing.JPanel {
 
-    private final String id;
+    @NullAllowed private final String id;
 
-    public LanguageDescriptionPanel(LanguageDescription desc, Set<String> usedIds) {
+    public LanguageDescriptionPanel(@NullAllowed LanguageDescription desc, Set<String> usedIds) {
         initComponents();
         if (desc == null) {
             String id;

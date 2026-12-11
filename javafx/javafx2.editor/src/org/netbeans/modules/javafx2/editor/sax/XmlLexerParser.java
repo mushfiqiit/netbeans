@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.javafx2.editor.sax;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javafx2.editor.ErrorMark;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -68,9 +70,9 @@ public class XmlLexerParser implements ContentLocator {
     public static final char TAG_END_CHAR = '>'; // NOI18N
     public static final char CLOSE_TAG_CHAR = '/'; // NOI18N
     
-    private LexicalHandler  lexicalHandler;
+    @NullAllowed private LexicalHandler  lexicalHandler;
     private ContentHandler  contentHandler;
-    private SequenceContentHandler seqHandler;
+    @NullAllowed private SequenceContentHandler seqHandler;
     private TokenHierarchy  hierarchy;
     private TokenSequence<XMLTokenId>   seq;
     
@@ -179,8 +181,8 @@ public class XmlLexerParser implements ContentLocator {
         }
     }
     
-    private int[] targetOffset;
-    private int[] dataOffset;
+    @NullAllowed private int[] targetOffset;
+    @NullAllowed private int[] dataOffset;
     
     private void parseProcessingInstruction() throws SAXException {
         StringBuilder content = new StringBuilder();
@@ -244,7 +246,7 @@ public class XmlLexerParser implements ContentLocator {
         return (- seq.offset()) - 1;
     }
     
-    private XMLTokenId  forcedId;
+    @NullAllowed private XMLTokenId  forcedId;
     
     private void handleErrorAs(XMLTokenId id) {
         markError();
@@ -503,8 +505,8 @@ public class XmlLexerParser implements ContentLocator {
     private int endOffset;
     private int elementOffset;
     
-    private String tagName;
-    private String tagUri;
+    @NullAllowed private String tagName;
+    @NullAllowed private String tagUri;
     private String qName;
     
     private Map<String, String>   attrs;
@@ -808,7 +810,7 @@ public class XmlLexerParser implements ContentLocator {
     
     private int levelBound;
     
-    private Token<XMLTokenId> currentToken;
+    @NullAllowed private Token<XMLTokenId> currentToken;
     
     
     private Token<XMLTokenId> nextToken() {
@@ -1115,6 +1117,7 @@ public class XmlLexerParser implements ContentLocator {
         return elementOffset;
     }
 
+    @CheckForNull
     @Override
     public int[] getAttributeOffsets(String attribute) {
         if (attribute == ATTRIBUTE_TARGET) {
@@ -1174,6 +1177,7 @@ public class XmlLexerParser implements ContentLocator {
             return order.get(index);
         }
 
+        @CheckForNull
         @Override
         public String getURI(int index) {
             String n = n(index);
@@ -1204,6 +1208,7 @@ public class XmlLexerParser implements ContentLocator {
             return "CDATA"; // NOI18N
         }
 
+        @CheckForNull
         @Override
         public String getValue(int index) {
             return attributes.get(n(index));
@@ -1229,11 +1234,13 @@ public class XmlLexerParser implements ContentLocator {
             return "CDATA"; // NOI18N
         }
 
+        @CheckForNull
         @Override
         public String getValue(String uri, String localName) {
             return attributes.get(qn(uri, localName));
         }
 
+        @CheckForNull
         @Override
         public String getValue(String qName) {
             return attributes.get(qName);
@@ -1248,6 +1255,7 @@ public class XmlLexerParser implements ContentLocator {
             return qn;
         }
         
+        @CheckForNull
         private String uri2prefix(String uri) {
             for (Map.Entry<String, String> en : prefi2URI.entrySet()) {
                 if (uri.equals(en.getValue())) {

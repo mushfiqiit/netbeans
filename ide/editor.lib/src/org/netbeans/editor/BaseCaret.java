@@ -83,6 +83,8 @@ import javax.swing.text.AttributeSet;
 import javax.swing.text.Position;
 import javax.swing.text.StyleConstants;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.fold.FoldHierarchyEvent;
 import org.netbeans.api.editor.fold.FoldHierarchyListener;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
@@ -161,13 +163,13 @@ AtomicLockListener, FoldHierarchyListener {
     /** Position of the caret on the screen. This helps to compute
     * caret position on the next after jump.
     */
-    Point magicCaretPosition;
+    @NullAllowed Point magicCaretPosition;
 
     /** Position of caret. */
-    Position caretPos;
+    @NullAllowed Position caretPos;
 
     /** Position of selection mark. */
-    Position markPos;
+    @NullAllowed Position markPos;
 
     /** Is the caret visible */
     boolean caretVisible;
@@ -184,10 +186,10 @@ AtomicLockListener, FoldHierarchyListener {
     protected EventListenerList listenerList = new EventListenerList();
 
     /** Timer used for blinking the caret */
-    protected Timer flasher;
+    @NullAllowed protected Timer flasher;
 
     /** Type of the caret */
-    String type;
+    @NullAllowed String type;
 
     /** Width of thick caret */
     int width;
@@ -197,11 +199,11 @@ AtomicLockListener, FoldHierarchyListener {
 
     private int xPoints[] = new int[4];
     private int yPoints[] = new int[4];
-    private Action selectWordAction;
-    private Action selectLineAction;
+    @NullAllowed private Action selectWordAction;
+    @NullAllowed private Action selectLineAction;
 
     /** Change event. Only one instance needed because it has only source property */
-    protected ChangeEvent changeEvent;
+    @NullAllowed protected ChangeEvent changeEvent;
 
     /** Dot array of one character under caret */
     protected char dotChar[] = {' '};
@@ -217,20 +219,20 @@ AtomicLockListener, FoldHierarchyListener {
     /** Font of the text underlying the caret. It can be used
     * in caret painting.
     */
-    protected Font afterCaretFont;
+    @NullAllowed protected Font afterCaretFont;
 
     /** Font of the text right before the caret */
-    protected Font beforeCaretFont;
+    @NullAllowed protected Font beforeCaretFont;
 
     /** Foreground color of the text underlying the caret. It can be used
     * in caret painting.
     */
-    protected Color textForeColor;
+    @NullAllowed protected Color textForeColor;
 
     /** Background color of the text underlying the caret. It can be used
     * in caret painting.
     */
-    protected Color textBackColor;
+    @NullAllowed protected Color textBackColor;
 
     /** Whether the text is being modified under atomic lock.
      * If so just one caret change is fired at the end of all modifications.
@@ -276,7 +278,7 @@ AtomicLockListener, FoldHierarchyListener {
             }
         }
     };
-    private PreferenceChangeListener weakPrefsListener = null;
+    @NullAllowed private PreferenceChangeListener weakPrefsListener = null;
     
     private boolean caretUpdatePending;
     
@@ -301,18 +303,18 @@ AtomicLockListener, FoldHierarchyListener {
     /**
      * Rectangle that corresponds to model2View of beginning of selection.
      */
-    private Rectangle rsMarkRect;
+    @NullAllowed private Rectangle rsMarkRect;
     
     /**
      * Rectangle marking rectangular selection.
      */
-    private Rectangle rsPaintRect;
+    @NullAllowed private Rectangle rsPaintRect;
     
     /**
      * List of start-pos and end-pos pairs that denote rectangular selection
      * on the selected lines.
      */
-    private List<Position> rsRegions;
+    @NullAllowed private List<Position> rsRegions;
 
     /**
      * Used for showing the default cursor instead of the text cursor when the
@@ -513,7 +515,7 @@ AtomicLockListener, FoldHierarchyListener {
         modelChanged(listenDoc, null);
     }
 
-    protected void modelChanged(BaseDocument oldDoc, BaseDocument newDoc) {
+    protected void modelChanged(@NullAllowed BaseDocument oldDoc, @NullAllowed BaseDocument newDoc) {
         if (oldDoc != null) {
             // ideally the oldDoc param shouldn't exist and only listenDoc should be used
             assert (oldDoc == listenDoc);
@@ -1087,6 +1089,7 @@ AtomicLockListener, FoldHierarchyListener {
     }
 
     /** Get position used to mark begining of the selected block */
+    @CheckForNull
     public @Override final Point getMagicCaretPosition() {
         return magicCaretPosition;
     }
@@ -1191,7 +1194,7 @@ AtomicLockListener, FoldHierarchyListener {
      * @deprecated use #setDot(int, boolean) preceded by <code>JComponent.scrollRectToVisible()</code>.
      */
     @Deprecated
-    public void setDot(int offset, Rectangle scrollRect, int scrollPolicy, boolean expandFold) {
+    public void setDot(int offset, @NullAllowed Rectangle scrollRect, int scrollPolicy, boolean expandFold) {
         if (LOG_EDT.isLoggable(Level.FINE)) { // Only permit operations in EDT
             if (!SwingUtilities.isEventDispatchThread()) {
                 throw new IllegalStateException("BaseCaret.setDot() not in EDT: offset=" + offset); // NOI18N
@@ -1262,7 +1265,7 @@ AtomicLockListener, FoldHierarchyListener {
      * @deprecated use #setDot(int) preceded by <code>JComponent.scrollRectToVisible()</code>.
      */
     @Deprecated
-    public void setDot(int offset, Rectangle scrollRect, int scrollPolicy) {
+    public void setDot(int offset, @NullAllowed Rectangle scrollRect, int scrollPolicy) {
         setDot(offset, scrollRect, scrollPolicy, true);
     }
 
@@ -2121,7 +2124,7 @@ AtomicLockListener, FoldHierarchyListener {
         }
 
         // FocusListener methods
-        public @Override void focusGained(FocusEvent evt) {
+        public @Override void focusGained(@NullAllowed FocusEvent evt) {
             if (LOG.isLoggable(Level.FINE)) {
                 LOG.fine(
                         "BaseCaret.focusGained(); doc=" + // NOI18N

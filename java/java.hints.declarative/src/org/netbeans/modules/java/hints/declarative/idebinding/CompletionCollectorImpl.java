@@ -20,6 +20,7 @@ package org.netbeans.modules.java.hints.declarative.idebinding;
 
 import java.util.function.Consumer;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.lsp.Completion;
@@ -35,7 +36,7 @@ import org.netbeans.spi.lsp.CompletionCollector;
 public class CompletionCollectorImpl implements CompletionCollector {
 
     @Override
-    public boolean collectCompletions(Document doc, int offset, Context context, Consumer<Completion> consumer) {
+    public boolean collectCompletions(Document doc, int offset, @NullAllowed Context context, Consumer<Completion> consumer) {
         boolean complete = true;
 
         for (CompletionCollector javaCollector : MimeLookup.getLookup("text/x-java").lookupAll(CompletionCollector.class)) {

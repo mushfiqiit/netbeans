@@ -29,7 +29,9 @@ import java.util.List;
 import java.util.StringTokenizer;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.queries.SourceLevelQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.SourceGroup;
@@ -57,7 +59,7 @@ public final class JavaTargetChooserPanel implements WizardDescriptor.Panel<Wiza
     private final SpecificationVersion JDK_18 = new SpecificationVersion ("1.8");   //NOI18N
     private final List<ChangeListener> listeners = new ArrayList<ChangeListener>();
     private JavaTargetChooserPanelGUI gui;
-    private WizardDescriptor.Panel<WizardDescriptor> bottomPanel;
+    @NullAllowed private WizardDescriptor.Panel<WizardDescriptor> bottomPanel;
     private WizardDescriptor wizard;
 
     private Project project;
@@ -65,7 +67,7 @@ public final class JavaTargetChooserPanel implements WizardDescriptor.Panel<Wiza
     private final Type type;
     private boolean isValidPackageRequired;
 
-    public JavaTargetChooserPanel(Project project, SourceGroup folders[], WizardDescriptor.Panel<WizardDescriptor> bottomPanel, Type type, boolean isValidPackageRequired) {
+    public JavaTargetChooserPanel(Project project, SourceGroup folders[], @NullAllowed WizardDescriptor.Panel<WizardDescriptor> bottomPanel, Type type, boolean isValidPackageRequired) {
         this.project = project;
         this.folders = folders;
         this.bottomPanel = bottomPanel;
@@ -276,7 +278,7 @@ public final class JavaTargetChooserPanel implements WizardDescriptor.Panel<Wiza
     
     // Private methods ---------------------------------------------------------
     
-    private void setErrorMessage( String key ) {
+    private void setErrorMessage( @NullAllowed String key ) {
         if ( key == null ) {
             wizard.getNotificationLineSupport().clearMessages();
         } else {
@@ -292,6 +294,7 @@ public final class JavaTargetChooserPanel implements WizardDescriptor.Panel<Wiza
         }
     }
     
+    @CheckForNull
     private FileObject getTargetFolderFromGUI (WizardDescriptor wd) {
         assert gui != null;
         FileObject rootFolder = gui.getRootFolder();

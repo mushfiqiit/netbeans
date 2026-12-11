@@ -95,6 +95,7 @@ final class MultiModuleBinaryForSourceQueryImpl implements BinaryForSourceQueryI
         this.testModules.addPropertyChangeListener(WeakListeners.propertyChange(this, this.testModules));
     }
 
+    @CheckForNull
     @Override
     public BinaryForSourceQuery.Result findBinaryRoots(URL sourceRoot) {
         R res = null;

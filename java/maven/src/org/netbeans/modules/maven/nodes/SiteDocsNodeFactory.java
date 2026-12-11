@@ -24,6 +24,7 @@ import java.io.File;
 import java.net.URI;
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.maven.NbMavenProjectImpl;
 import org.netbeans.modules.maven.api.NbMavenProject;
@@ -75,6 +76,7 @@ public class SiteDocsNodeFactory implements NodeFactory {
             return Collections.emptyList();
         }
         
+        @CheckForNull
         @Override
         public Node node(String key) {
             return createSiteDocsNode();
@@ -98,6 +100,7 @@ public class SiteDocsNodeFactory implements NodeFactory {
             NbMavenProject.removePropertyChangeListener(project, this);
         }
         
+        @CheckForNull
         private Node createSiteDocsNode() {
             Node n =  null;
             FileObject fo = FileUtil.toFileObject(Utilities.toFile(project.getSiteDirectory()));

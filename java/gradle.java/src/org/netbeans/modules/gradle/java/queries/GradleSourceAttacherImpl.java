@@ -31,6 +31,8 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.Semaphore;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Stream;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.queries.SourceForBinaryQuery;
 import org.netbeans.api.java.queries.SourceJavadocAttacher.AttachmentListener;
 import org.netbeans.api.project.Project;
@@ -108,6 +110,7 @@ public class GradleSourceAttacherImpl implements SourceJavadocAttacherImplementa
         return new Worker(root, false, cancel).download();
     }
     
+    @CheckForNull
     private File findGradleCachedArtifact(URL r) {
         if (!FileUtil.isArchiveArtifact(r)) {
             // support JARs only
@@ -173,6 +176,7 @@ public class GradleSourceAttacherImpl implements SourceJavadocAttacherImplementa
         return c.projectsAndModules;
     }
     
+    @CheckForNull
     private ModuleDependency checkGradleContains(Project p, File f) {
         GradleBaseProject gbp = GradleBaseProject.get(p);
         if (p == null) {
@@ -196,6 +200,7 @@ public class GradleSourceAttacherImpl implements SourceJavadocAttacherImplementa
         return mods.filter(m -> m.getArtifacts().contains(absF)).findFirst().orElse(null);
     }
 
+    @CheckForNull
     E[] cachedRootInfo(URL u) {
         Cached c = lastChecked.get();
         if (c != null && u.toString().equals(c.u.toString())) {
@@ -212,12 +217,12 @@ public class GradleSourceAttacherImpl implements SourceJavadocAttacherImplementa
     
     class Worker extends  ActionProgress implements Runnable {
         private final URL root;
-        private final E[] locations;
+        @NullAllowed private final E[] locations;
         private final Callable<Boolean> cancel;
         private final boolean sources;
         private final Semaphore sync = new Semaphore(0);
-        private final AttachmentListener listener;
-        private volatile Boolean result;
+        @NullAllowed private final AttachmentListener listener;
+        @NullAllowed private volatile Boolean result;
 
         public Worker(URL root, boolean sources, Callable<Boolean> cancel) {
             this.root = root;

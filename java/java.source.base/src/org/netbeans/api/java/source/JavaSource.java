@@ -41,6 +41,7 @@ import javax.swing.text.Position;
 import javax.tools.JavaFileObject;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.NullUnknown;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.classpath.JavaClassPathConstants;
@@ -145,10 +146,10 @@ public final class JavaSource {
     //Files being processed, may be empty
     private final Collection<FileObject> files;
     //Classpath info when explicitely given, may be null
-    private final ClasspathInfo classpathInfo;
+    @NullAllowed private final ClasspathInfo classpathInfo;
     //Cached classpath info
     //@GuardedBy(this)
-    private ClasspathInfo cachedCpInfo;
+    @NullAllowed private ClasspathInfo cachedCpInfo;
 
     private static final Logger LOGGER = Logger.getLogger(JavaSource.class.getName());
 
@@ -181,7 +182,7 @@ public final class JavaSource {
 
     //where
 
-    private static @NullUnknown JavaSource _create(final ClasspathInfo cpInfo, final @NonNull Collection<? extends FileObject> files) throws IllegalArgumentException {
+    private static @NullUnknown JavaSource _create(@NullAllowed final ClasspathInfo cpInfo, final @NonNull Collection<? extends FileObject> files) throws IllegalArgumentException {
         if (files == null) {
             throw new IllegalArgumentException ();
         }
@@ -348,7 +349,7 @@ public final class JavaSource {
      * @param files to create JavaSource for
      * @param cpInfo classpath info
      */
-    private JavaSource (final ClasspathInfo cpInfo,
+    private JavaSource (@NullAllowed final ClasspathInfo cpInfo,
                         final @NonNull Collection<? extends FileObject> files) throws IOException {
 // TODO: Split
 //        boolean multipleSources = files.size() > 1;
@@ -476,7 +477,7 @@ public final class JavaSource {
 
         public MultiTask (final JavaSource js,
                           final  Task<CompilationController> task,
-                          final ClasspathInfo cpInfo) {
+                          @NullAllowed final ClasspathInfo cpInfo) {
             super (cpInfo);
             assert js != null;
             assert task != null;
@@ -517,6 +518,7 @@ public final class JavaSource {
             return this.getClass().getName()+"["+task.getClass().getName()+"]";     //NOI18N
         }
 
+        @CheckForNull
         private Parser.Result findEmbeddedJava (final ResultIterator theMess) throws ParseException {
             final Collection<Embedding> todo = new ArrayList<Embedding>();
             //BFS should perform better than DFS in this dark.
@@ -725,7 +727,7 @@ public final class JavaSource {
         }
 
         @Override
-        public CompilationController createCompilationController (final Source s, final ClasspathInfo cpInfo) throws IOException, ParseException {
+        public CompilationController createCompilationController (@NullAllowed final Source s, @NullAllowed final ClasspathInfo cpInfo) throws IOException, ParseException {
             final JavacParserFactory factory = JavacParserFactory.getDefault();            
             final Snapshot snapshot = s != null ? s.createSnapshot() : null;
             final JavacParser parser = factory.createPrivateParser(snapshot);
@@ -799,7 +801,7 @@ public final class JavaSource {
         }
 
         @Override
-        public ModificationResult.Difference createDifference(ModificationResult.Difference.Kind kind, Position startPos, Position endPos, String oldText, String newText, String description, Source src) {
+        public ModificationResult.Difference createDifference(ModificationResult.Difference.Kind kind, Position startPos, Position endPos, @NullAllowed String oldText, @NullAllowed String newText, @NullAllowed String description, @NullAllowed Source src) {
             return new ModificationResult.Difference(kind, startPos, endPos, oldText, newText, description, src);
         }
 

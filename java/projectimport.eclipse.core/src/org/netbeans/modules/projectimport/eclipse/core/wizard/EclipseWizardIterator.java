@@ -27,6 +27,8 @@ import java.util.List;
 import java.util.Set;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.projectimport.eclipse.core.EclipseProject;
 import org.netbeans.modules.projectimport.eclipse.core.ProjectFactory;
 import org.netbeans.modules.projectimport.eclipse.core.ProjectImporterException;
@@ -44,7 +46,7 @@ import org.openide.util.ChangeSupport;
 final class EclipseWizardIterator implements
         WizardDescriptor.Iterator<WizardDescriptor>, ChangeListener {
     
-    private String errorMessage;
+    @NullAllowed private String errorMessage;
     private SelectionWizardPanel workspacePanel;
     private ProjectWizardPanel projectPanel;
     private List<WizardDescriptor.Panel<WizardDescriptor>> extraPanels = new ArrayList<WizardDescriptor.Panel<WizardDescriptor>>();
@@ -96,6 +98,7 @@ final class EclipseWizardIterator implements
     /**
      * Returns destination directory where new NetBeans projects will be stored.
      */
+    @CheckForNull
     String getDestination() {
         return (workspacePanel.isWorkspaceChosen() ?
             projectPanel.getDestination() :

@@ -20,6 +20,7 @@
 package org.netbeans.modules.autoupdate.updateprovider;
 
 import java.awt.Image;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.autoupdate.UpdateUnitProvider.CATEGORY;
 import org.openide.util.ImageUtilities;
 import org.openide.util.NbBundle;
@@ -77,6 +78,7 @@ public final class ProviderCategory {
         return category == null ? CATEGORY.COMMUNITY : category;
     }
     
+    @CheckForNull
     static String getCategoryName(CATEGORY category) {
         String key = null;
         switch (category) {

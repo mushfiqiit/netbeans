@@ -21,6 +21,7 @@ package org.netbeans.modules.nativeexecution.sps.impl;
 import java.security.acl.NotOwnerException;
 import java.util.Collection;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.nativeexecution.api.util.ConnectionManager.CancellationException;
 import javax.swing.Action;
 import javax.swing.SwingUtilities;
@@ -71,6 +72,7 @@ public abstract class SPSCommonImpl implements SolarisPrivilegesSupport {
         return execEnv;
     }
 
+    @CheckForNull
     abstract String getPID();
 
     @Override
@@ -137,6 +139,7 @@ public abstract class SPSCommonImpl implements SolarisPrivilegesSupport {
         return status;
     }
 
+    @CheckForNull
     @Override
     public List<String> getExecutionPrivileges() {
         List<String> result = null;

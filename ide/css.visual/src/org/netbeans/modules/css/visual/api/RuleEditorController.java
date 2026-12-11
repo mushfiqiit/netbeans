@@ -22,6 +22,7 @@ import java.beans.PropertyChangeListener;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.model.api.PropertyDeclaration;
 import org.netbeans.modules.css.model.api.Model;
 import org.netbeans.modules.css.model.api.Rule;
@@ -88,7 +89,7 @@ public final class RuleEditorController {
         //TODO add more
     }
     
-    private RuleEditorPanel peer;
+    @NullAllowed private RuleEditorPanel peer;
 
     /**
      * Creates a new instance of the controller. 

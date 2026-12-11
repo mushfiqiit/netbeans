@@ -25,6 +25,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Stack;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.LanguagePath;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenHierarchy;
@@ -40,7 +42,7 @@ import org.netbeans.modules.php.twig.editor.lexer.TwigBlockTokenId;
 
 public class TwigParser extends Parser {
 
-    private TwigParserResult result;
+    @NullAllowed private TwigParserResult result;
     private static final List<String> PARSE_ELEMENTS = new ArrayList<>();
 
     static {
@@ -284,6 +286,7 @@ public class TwigParser extends Parser {
 
     }
 
+    @CheckForNull
     @Override
     public Result getResult(Task task) throws ParseException {
         return result;
@@ -303,7 +306,7 @@ public class TwigParser extends Parser {
 
     private static class Block {
         CharSequence function = null;
-        CharSequence extra = null;
+        @NullAllowed CharSequence extra = null;
         int startTokenOffset = 0;
         int endTokenOffset = 0;
         int from = 0;

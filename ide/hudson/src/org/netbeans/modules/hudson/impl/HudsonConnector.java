@@ -38,6 +38,7 @@ import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.hudson.api.ConnectionBuilder;
 import org.netbeans.modules.hudson.api.HudsonFolder;
 import org.netbeans.modules.hudson.api.HudsonJob;
@@ -75,15 +76,15 @@ public class HudsonConnector extends BuilderConnector {
     public static final HudsonConsoleDataProvider HUDSON_CONSOLE_DISPLAYER =
             new HudsonConsoleDataProvider();
     
-    private HudsonVersion version;
+    @NullAllowed private HudsonVersion version;
     private boolean connected = false;
     /** #182689: true if have no anon access and need to log in just to see job list */
     boolean forbidden;
     
     private Map<String, ViewData> cache = new HashMap<String, ViewData>();
-    private String instanceUrl;
+    @NullAllowed private String instanceUrl;
 
-    public HudsonConnector(String instanceUrl) {
+    public HudsonConnector(@NullAllowed String instanceUrl) {
         this.instanceUrl = instanceUrl;
     }
     
@@ -235,7 +236,7 @@ public class HudsonConnector extends BuilderConnector {
         
     }
     
-    private Collection<ViewData> getViewData(Document doc, String baseUrl) {
+    private Collection<ViewData> getViewData(Document doc, @NullAllowed String baseUrl) {
         String primaryViewName = null;
         Element primaryViewEl = XMLUtil.findElement(doc.getDocumentElement(), "primaryView", null); // NOI18N
         if (primaryViewEl != null) {
@@ -300,9 +301,9 @@ public class HudsonConnector extends BuilderConnector {
         return views;
     }
     
-    private Collection<JobData> getJobsData(Document doc, String baseUrl,
+    private Collection<JobData> getJobsData(Document doc, @NullAllowed String baseUrl,
             Collection<ViewData> viewsData, Collection<FolderData> foldersData,
-            HudsonFolder parentFolder) {
+            @NullAllowed HudsonFolder parentFolder) {
         Map<String, JobData> jobs = new HashMap<String, JobData>();
         
         NodeList nodes = doc.getDocumentElement().getChildNodes();
@@ -442,7 +443,7 @@ public class HudsonConnector extends BuilderConnector {
      * @return analogous URL constructed from instance root, e.g. {@code https://my.facade/hudson/job/My%20Job/}
      * @see "#165735"
      */
-    private static String normalizeUrl(String instanceUrl, String suggested, String relativePattern) {
+    private static String normalizeUrl(@NullAllowed String instanceUrl, String suggested, String relativePattern) {
         Pattern tailPattern;
         synchronized (tailPatterns) {
             tailPattern = tailPatterns.get(relativePattern);
@@ -483,6 +484,7 @@ public class HudsonConnector extends BuilderConnector {
         return v;
     }
 
+    @CheckForNull
     Document getDocument(String url, boolean authentication) {
         forbidden = false;
         Document doc = null;
@@ -532,6 +534,7 @@ public class HudsonConnector extends BuilderConnector {
         return doc;
     }
 
+    @CheckForNull
     @Override
     public RemoteFileSystem getArtifacts(HudsonJobBuild build) {
         try {
@@ -542,6 +545,7 @@ public class HudsonConnector extends BuilderConnector {
         }
     }
 
+    @CheckForNull
     @Override
     public RemoteFileSystem getArtifacts(HudsonMavenModuleBuild build) {
         try {
@@ -552,6 +556,7 @@ public class HudsonConnector extends BuilderConnector {
         }
     }
 
+    @CheckForNull
     @Override
     public RemoteFileSystem getWorkspace(HudsonJob job) {
         try {
@@ -638,6 +643,7 @@ public class HudsonConnector extends BuilderConnector {
                         return HudsonJobChangeItem.HudsonJobChangeFile.EditType.valueOf(Utilities.xpath("editType", fileXML));
                     }
 
+                    @CheckForNull
                     @Override
                     public OutputListener hyperlink() {
                         return null;

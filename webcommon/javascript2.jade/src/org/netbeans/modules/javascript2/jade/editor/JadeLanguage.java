@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.javascript2.jade.editor;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript2.jade.editor.indent.JadeFormatter;
 import java.util.Collections;
 import java.util.List;
@@ -123,7 +124,7 @@ public class JadeLanguage extends DefaultLanguageConfig {
     // This is a fake parser to get work some features like folding.
     private static class JadeParser extends Parser {
 
-        private Snapshot lastSnapshot = null;
+        @NullAllowed private Snapshot lastSnapshot = null;
         
         public JadeParser() {
         }
@@ -151,7 +152,7 @@ public class JadeLanguage extends DefaultLanguageConfig {
 
     private static class JadeParserResult extends ParserResult {
 
-        public JadeParserResult(final Snapshot snapshot) {
+        public JadeParserResult(@NullAllowed final Snapshot snapshot) {
             super(snapshot);
         }
 

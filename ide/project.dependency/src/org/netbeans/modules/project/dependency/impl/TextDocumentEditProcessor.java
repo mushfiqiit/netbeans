@@ -27,6 +27,7 @@ import java.util.List;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import org.netbeans.api.actions.Savable;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.AtomicLockDocument;
 import org.netbeans.api.editor.document.LineDocument;
 import org.netbeans.api.editor.document.LineDocumentUtils;
@@ -47,7 +48,7 @@ public class TextDocumentEditProcessor {
     private boolean forkDocument;
     
     private FileObject targetFile;
-    private EditorCookie editor;
+    @NullAllowed private EditorCookie editor;
     private LineDocument document;
     private int failedOperation = -1;
     

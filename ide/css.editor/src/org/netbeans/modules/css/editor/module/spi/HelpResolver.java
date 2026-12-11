@@ -19,6 +19,8 @@
 package org.netbeans.modules.css.editor.module.spi;
 
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.lib.api.properties.PropertyDefinition;
 import org.openide.filesystems.FileObject;
 
@@ -31,12 +33,14 @@ public abstract class HelpResolver {
     /**
      * Returns the help content in the html code form for the given property.
      */
+    @CheckForNull
     public abstract String getHelp(FileObject context, PropertyDefinition property);
     
     /**
      * Resolves a link (relative or absolute) from within the property help content
      */
-    public abstract URL resolveLink(FileObject context, PropertyDefinition property, String link);
+    @CheckForNull
+    public abstract URL resolveLink(@NullAllowed FileObject context, PropertyDefinition property, String link);
     
     /**
      * Return a reasonable number representing a sort priority of the help resolver.

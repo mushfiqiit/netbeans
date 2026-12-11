@@ -25,6 +25,8 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.visual.graph.layout.orthogonalsupport.DualGraph.FaceEdge;
 import org.netbeans.modules.visual.graph.layout.orthogonalsupport.DualGraph.FaceVertex;
 import org.netbeans.modules.visual.graph.layout.orthogonalsupport.Face.Dart;
@@ -380,7 +382,7 @@ public class GTPlanarizer<N, E> {
      * @param rightFaces
      * @return
      */
-    private Collection<List<Face>> createAllFaces(Collection<Edge<?>> L,
+    private Collection<List<Face>> createAllFaces(@NullAllowed Collection<Edge<?>> L,
             Collection<Edge<?>> R, List<Vertex<N>> ordering,
             Collection<Face> leftFaces, Collection<Face> rightFaces) {
         List<Face> faces = new ArrayList<>();
@@ -446,7 +448,7 @@ public class GTPlanarizer<N, E> {
      * @param R
      * @return
      */
-    private Face createOuterFace(List<Face> faces, Collection<Edge<?>> L,
+    private Face createOuterFace(List<Face> faces, @NullAllowed Collection<Edge<?>> L,
             Collection<Edge<?>> R) {
         Set<Edge<?>> sharedEdges = new HashSet<>();
         Set<Dart> outerDarts = new LinkedHashSet<>();
@@ -591,8 +593,8 @@ public class GTPlanarizer<N, E> {
      * @param reverseDirection
      * @return
      */
-    private Collection<Face> createFaces(Collection<Edge<?>> subgraph,
-            Collection<Edge<?>> alternateSubgraph,
+    private Collection<Face> createFaces(@NullAllowed Collection<Edge<?>> subgraph,
+            @NullAllowed Collection<Edge<?>> alternateSubgraph,
             List<Vertex<N>> ordering, boolean reverseDirection) {
         Collection<Face> faces = new ArrayList<Face>(); //new HashSet<Face>();
 
@@ -661,7 +663,7 @@ public class GTPlanarizer<N, E> {
      */
     private Collection<Edge<?>> computeShortedReturnPath(Vertex<?> sourceVertex,
             Vertex<?> currentVertex, Edge<?> currentEdge,
-            Collection<Edge<?>> edges, Collection<Edge<?>> alternateEdges) {
+            @NullAllowed Collection<Edge<?>> edges, @NullAllowed Collection<Edge<?>> alternateEdges) {
 
         Collection<Edge<?>> result = new ArrayList<>();
         Collection<Edge<?>> connEdges = getIncidentEdges(currentVertex, edges);
@@ -765,7 +767,7 @@ public class GTPlanarizer<N, E> {
      * @param edges
      * @return
      */
-    private Collection<Edge<?>> getIncidentEdges(Vertex<?> v, Collection<Edge<?>> edges) {
+    private Collection<Edge<?>> getIncidentEdges(Vertex<?> v, @NullAllowed Collection<Edge<?>> edges) {
         Collection<Edge<?>> result = new ArrayList<>(v.getEdges());
         result.retainAll(edges);
 
@@ -984,6 +986,7 @@ public class GTPlanarizer<N, E> {
      * @param faces
      * @return
      */
+    @CheckForNull
     private ArrayList<FaceEdge> computeShortestPathInDualGraph(FaceVertex sourceVertex,
             FaceVertex destVertex, Collection<FaceVertex> visitedVertices,
             int minPathLength, Collection<Face> faces) {
@@ -1046,7 +1049,7 @@ public class GTPlanarizer<N, E> {
      * @param faces
      */
     public void subdivide(DualGraph<?, ?> graph, FaceVertex fv, FaceEdge fe,
-            Collection<Edge<?>> newFaceEdges, Edge<?> dividingEdge,
+            @NullAllowed Collection<Edge<?>> newFaceEdges, Edge<?> dividingEdge,
             Vertex<?> startingVertex, Collection<Face> faces) {
 
         Face face = fv.getFace();

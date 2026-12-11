@@ -26,6 +26,8 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.StringTokenizer;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.csl.api.ElementKind;
@@ -52,10 +54,10 @@ public class JavaFXCSSModule extends CssEditorModule implements CssModule {
 
     static ElementKind JFX_CSS_ELEMENT_KIND = ElementKind.GLOBAL;
     private static final String PROPERTIES_DEFINITION_PATH = "org/netbeans/modules/javafx2/editor/css/javafx2"; // NOI18N
-    private static Map<String, PropertyDefinition> propertyDescriptors;
-    private static SoftReference<Map<String, Boolean>> fileTypeCache;
+    @NullAllowed private static Map<String, PropertyDefinition> propertyDescriptors;
+    @NullAllowed private static SoftReference<Map<String, Boolean>> fileTypeCache;
     private static final String PSEUDO_CLASSES_PROPERTY = "@pseudo-classes"; // NOI18N
-    private static Collection<String> pseudoClasses;
+    @NullAllowed private static Collection<String> pseudoClasses;
     private static Browser FX_BROWSER = new FxBrowser();
     
     @Override
@@ -74,6 +76,7 @@ public class JavaFXCSSModule extends CssEditorModule implements CssModule {
         return pseudoClasses;
     }
 
+    @CheckForNull
     @Override
     public Collection<Browser> getExtraBrowsers(FileObject file) {
         return isJavaFXContext(file) ? Collections.singleton(FX_BROWSER) : null;
@@ -84,6 +87,7 @@ public class JavaFXCSSModule extends CssEditorModule implements CssModule {
         return isJavaFXContext(file) ? getJavaFXProperties().keySet() : Collections.<String>emptyList();
     }
 
+    @CheckForNull
     @Override
     public PropertyDefinition getPropertyDefinition(String propertyName) {
         return getJavaFXProperties().get(propertyName);

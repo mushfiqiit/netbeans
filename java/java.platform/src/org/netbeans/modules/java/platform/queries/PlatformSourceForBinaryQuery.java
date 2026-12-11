@@ -72,6 +72,7 @@ public class PlatformSourceForBinaryQuery implements SourceForBinaryQueryImpleme
      * @param binaryRoot the URL of a classpath root (platform supports file and jar protocol)
      * @return FileObject[], never returns null
      */
+    @CheckForNull
     @Override
     public SourceForBinaryQueryImplementation2.Result findSourceRoots2(URL binaryRoot) {
         SourceForBinaryQueryImplementation2.Result res = this.cache.get (binaryRoot);
@@ -96,6 +97,7 @@ public class PlatformSourceForBinaryQuery implements SourceForBinaryQueryImpleme
         return searchUnregisteredPlatform(binaryRoot.toExternalForm());
     }
 
+    @CheckForNull
     static SourceForBinaryQueryImplementation2.Result searchUnregisteredPlatform(String binaryRootS) {
         String srcZipS = null;
         String srcZipIn = null;
@@ -134,6 +136,7 @@ public class PlatformSourceForBinaryQuery implements SourceForBinaryQueryImpleme
         return null;
     }
 
+    @CheckForNull
     @Override
     public SourceForBinaryQuery.Result findSourceRoots (URL binaryRoot) {
         return this.findSourceRoots2(binaryRoot);

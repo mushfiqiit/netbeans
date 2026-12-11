@@ -30,6 +30,7 @@ import org.apache.maven.search.api.MAVEN;
 import org.apache.maven.search.api.SearchRequest;
 import org.apache.maven.search.backend.smo.SmoSearchBackend;
 import org.apache.maven.search.backend.smo.SmoSearchResponse;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.indexer.api.NBVersionInfo;
 import org.netbeans.modules.maven.indexer.spi.ResultImplementation;
 
@@ -52,7 +53,7 @@ final class SMORequestResult implements ResultImplementation<NBVersionInfo> {
     private final SmoSearchBackend smo;
     private SmoSearchResponse response;
 
-    private List<NBVersionInfo> list;
+    @NullAllowed private List<NBVersionInfo> list;
     
     public SMORequestResult(SmoSearchBackend smo, SearchRequest request) {
         this.smo = smo;

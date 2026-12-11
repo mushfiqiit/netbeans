@@ -19,6 +19,8 @@
 package org.netbeans.modules.maven.model.pom.impl;
 
 import javax.xml.namespace.QName;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.model.pom.POMQName;
 import org.netbeans.modules.xml.xam.dom.Attribute;
 
@@ -32,7 +34,7 @@ public enum POMAttribute implements Attribute {
     
     private String name;
     private Class type;
-    private Class subtype;
+    @NullAllowed private Class subtype;
     
     /**
      * Creates a new instance of POMAttribute
@@ -45,7 +47,7 @@ public enum POMAttribute implements Attribute {
         this(name, type, null);
     }
     
-    POMAttribute(String name, Class type, Class subtype) {
+    POMAttribute(String name, Class type, @NullAllowed Class subtype) {
         this.name = name;
         this.type = type;
         this.subtype = subtype;
@@ -66,6 +68,7 @@ public enum POMAttribute implements Attribute {
         return name; 
     }
 
+    @CheckForNull
     @Override
     public Class getMemberType() { 
         return subtype; 

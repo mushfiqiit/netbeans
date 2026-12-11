@@ -337,6 +337,7 @@ public class IgnorePattern {
 
     private static interface Rule {
 
+        @CheckForNull
         int[] consume(char[] chars, int offset);
 
         boolean matchesEmpty();
@@ -388,6 +389,7 @@ public class IgnorePattern {
             this.separator = separator;
         }
 
+        @CheckForNull
         @Override
         public int[] consume(char[] chars, int offset) {
             if (offset >= chars.length) {
@@ -419,6 +421,7 @@ public class IgnorePattern {
             this.singles = singles;
         }
 
+        @CheckForNull
         @Override
         public int[] consume(char[] chars, int offset) {
             if (offset >= chars.length) {
@@ -462,6 +465,7 @@ public class IgnorePattern {
             this.array = new ArrayList<>(array);
         }
 
+        @CheckForNull
         @Override
         public int[] consume(char[] chars, int offset) throws IllegalStateException {
             if (offset >= chars.length) {

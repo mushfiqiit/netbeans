@@ -21,6 +21,7 @@ package org.netbeans.modules.gradle.queries;
 import java.beans.PropertyChangeListener;
 import javax.swing.Icon;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
@@ -76,6 +77,7 @@ public class GenericProjectSources implements Sources {
             return ProjectUtils.getInformation(project).getDisplayName();
         }
 
+        @CheckForNull
         @Override
         public Icon getIcon(boolean opened) {
             return null;

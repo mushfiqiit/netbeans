@@ -65,6 +65,8 @@ import javax.swing.undo.CannotRedoException;
 import javax.swing.undo.CannotUndoException;
 import javax.swing.undo.CompoundEdit;
 import javax.swing.undo.UndoableEdit;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
@@ -117,7 +119,7 @@ public final class InstantRefactoringPerformer implements DocumentListener, KeyL
     
     private static final Logger LOG = Logger.getLogger(InstantRefactoringPerformer.class.getName());
     private static final Set<InstantRefactoringPerformer> registry = Collections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap<>()));
-    private CompletionLayout compl;
+    @NullAllowed private CompletionLayout compl;
 
     private SyncDocumentRegion region;
     private int span;
@@ -125,17 +127,17 @@ public final class InstantRefactoringPerformer implements DocumentListener, KeyL
     private JTextComponent target;
     private InstantRefactoringUI ui;
     
-    private AttributeSet attribs = null;
-    private AttributeSet attribsLeft = null;
-    private AttributeSet attribsRight = null;
-    private AttributeSet attribsMiddle = null;
-    private AttributeSet attribsAll = null;
+    @NullAllowed private AttributeSet attribs = null;
+    @NullAllowed private AttributeSet attribsLeft = null;
+    @NullAllowed private AttributeSet attribsRight = null;
+    @NullAllowed private AttributeSet attribsMiddle = null;
+    @NullAllowed private AttributeSet attribsAll = null;
 
-    private AttributeSet attribsSlave = null;
-    private AttributeSet attribsSlaveLeft = null;
-    private AttributeSet attribsSlaveRight = null;
-    private AttributeSet attribsSlaveMiddle = null;
-    private AttributeSet attribsSlaveAll = null;
+    @NullAllowed private AttributeSet attribsSlave = null;
+    @NullAllowed private AttributeSet attribsSlaveLeft = null;
+    @NullAllowed private AttributeSet attribsSlaveRight = null;
+    @NullAllowed private AttributeSet attribsSlaveMiddle = null;
+    @NullAllowed private AttributeSet attribsSlaveAll = null;
 
     public InstantRefactoringPerformer(final JTextComponent target, int caretOffset, InstantRefactoringUI ui) {
         releaseAll();
@@ -613,8 +615,8 @@ public final class InstantRefactoringPerformer implements DocumentListener, KeyL
     }
     
     private JDialog dialog;
-    private ProgressBar progressBar;
-    private ProgressHandle progressHandle;
+    @NullAllowed private ProgressBar progressBar;
+    @NullAllowed private ProgressHandle progressHandle;
     private boolean isIndeterminate;
 
     /**
@@ -800,7 +802,7 @@ public final class InstantRefactoringPerformer implements DocumentListener, KeyL
 
         private AtomicBoolean active = new AtomicBoolean(false);
         private Map<BaseDocument, UndoableEditDelegate> docToFirst = new HashMap<>();
-        private InstantRefactoringPerformer performer;
+        @NullAllowed private InstantRefactoringPerformer performer;
 
         public UndoableWrapper() {
         }
@@ -822,7 +824,7 @@ public final class InstantRefactoringPerformer implements DocumentListener, KeyL
             return current;
         }
 
-        public void setActive(boolean b, InstantRefactoringPerformer performer) {
+        public void setActive(boolean b, @NullAllowed InstantRefactoringPerformer performer) {
             this.performer = performer;
             active.set(b);
         }
@@ -843,9 +845,9 @@ public final class InstantRefactoringPerformer implements DocumentListener, KeyL
             private CloneableEditorSupport ces;
             private UndoableEdit delegate;
             private CompoundEdit inner;
-            private InstantRefactoringPerformer performer;
+            @NullAllowed private InstantRefactoringPerformer performer;
 
-            private UndoableEditDelegate(UndoableEdit ed, BaseDocument doc, InstantRefactoringPerformer performer) {
+            private UndoableEditDelegate(UndoableEdit ed, BaseDocument doc, @NullAllowed InstantRefactoringPerformer performer) {
                 DataObject dob = (DataObject) doc.getProperty(BaseDocument.StreamDescriptionProperty);
                 this.ces = dob.getLookup().lookup(CloneableEditorSupport.class);
                 this.inner = new CompoundEdit();
@@ -961,16 +963,19 @@ public final class InstantRefactoringPerformer implements DocumentListener, KeyL
 
         private static final class RefactoringPluginImpl implements RefactoringPlugin {
 
+            @CheckForNull
             @Override
             public Problem preCheck() {
                 return null;
             }
 
+            @CheckForNull
             @Override
             public Problem checkParameters() {
                 return null;
             }
 
+            @CheckForNull
             @Override
             public Problem fastCheckParameters() {
                 return null;
@@ -979,6 +984,7 @@ public final class InstantRefactoringPerformer implements DocumentListener, KeyL
             @Override
             public void cancelRequest() {}
 
+            @CheckForNull
             @Override
             public Problem prepare(RefactoringElementsBag refactoringElements) {
                 refactoringElements.getSession().addProgressListener(new ProgressListener() {

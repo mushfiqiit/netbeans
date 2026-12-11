@@ -27,6 +27,7 @@ import java.io.File;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JButton;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.git.GitBranch;
 import org.netbeans.libs.git.GitException;
 import org.netbeans.libs.git.GitRevisionInfo;
@@ -59,7 +60,7 @@ public class CherryPick {
     private final RequestProcessor.Task mergedIntoTask;
     private String revision;
 
-    CherryPick (File repository, String initialRevision) {
+    CherryPick (File repository, @NullAllowed String initialRevision) {
         this.repository = repository;
         revisionPicker = new RevisionDialogController(repository, new File[] { repository }, initialRevision);
         revisionPicker.setMergingInto(GitUtils.HEAD);
@@ -117,7 +118,7 @@ public class CherryPick {
     })
     private class MergedIntoTask implements Runnable, Cancellable {
 
-        private ProgressMonitor.DefaultProgressMonitor pm;
+        @NullAllowed private ProgressMonitor.DefaultProgressMonitor pm;
         
         @Override
         public void run () {

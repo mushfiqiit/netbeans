@@ -31,6 +31,7 @@ import java.util.prefs.Preferences;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.event.ChangeEvent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.NbPreferences;
 
 /** Handles creation and manipulation with boolean state filters. 
@@ -106,7 +107,7 @@ public final class FiltersManager {
         /** lock for listener */
         private Object L_LOCK = new Object();
         /** listener */
-        private FilterChangeListener clientL;
+        @NullAllowed private FilterChangeListener clientL;
 
         /** lock for map of filter states */
         private Object STATES_LOCK = new Object();

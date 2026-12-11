@@ -24,6 +24,7 @@ import java.beans.PropertyChangeListener;
 import java.net.URI;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.gradle.api.NbGradleProject;
 import org.netbeans.modules.gradle.spi.nodes.AbstractGradleNodeList;
 import java.util.Arrays;
@@ -104,6 +105,7 @@ public final class SourcesNodeFactory implements NodeFactory {
             return ret;
         }
         
+        @CheckForNull
         @NbBundle.Messages({
             "# {0} - path of the group root",
             "# {1} - project name",

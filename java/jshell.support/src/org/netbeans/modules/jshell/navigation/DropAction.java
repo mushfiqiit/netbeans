@@ -24,6 +24,7 @@ import java.util.Collection;
 import java.util.Collections;
 import javax.swing.AbstractAction;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.jshell.env.JShellEnvironment;
 import org.netbeans.modules.jshell.model.SnippetHandle;
 import org.openide.nodes.Node;
@@ -42,7 +43,7 @@ import org.openide.util.NbBundle;
 })
 public class DropAction extends AbstractAction implements ContextAwareAction {
     private final Collection<SnippetHandle> handles;
-    private final JShellEnvironment env;
+    @NullAllowed private final JShellEnvironment env;
     
     public DropAction() {
         super(Bundle.ACTION_DropSnippet());

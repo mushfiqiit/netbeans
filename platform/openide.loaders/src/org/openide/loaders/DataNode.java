@@ -26,6 +26,8 @@ import java.io.*;
 import java.lang.reflect.InvocationTargetException;
 import java.util.*;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.openide.loaders.DataNodeUtils;
 import org.netbeans.modules.openide.loaders.UIException;
 import org.openide.DialogDisplayer;
@@ -203,6 +205,7 @@ public class DataNode extends AbstractNode {
         return super.getHtmlDisplayName();
     }
      
+     @CheckForNull
      private java.awt.Image getImageFromFactory(int type) {
          MimeFactory<?> fact = getLookup().lookup(MimeFactory.class);
          return fact != null ? fact.getImage(type) : null;
@@ -462,6 +465,7 @@ public class DataNode extends AbstractNode {
     *    Otherwise the abstract node's default action is returned, if <code>null</code> then
     *    the first action returned from getActions (false) method is used.
     */
+    @CheckForNull
     @Override
     public Action getPreferredAction () {
         if (obj.isTemplate ()) {
@@ -942,7 +946,7 @@ public class DataNode extends AbstractNode {
         }
     }
 
-    private static Class<?> defaultLookup;
+    @NullAllowed private static Class<?> defaultLookup;
     /** Returns true if this node is using own lookup and not the standard one.
      */
     private boolean ownLookup() {
@@ -960,10 +964,10 @@ public class DataNode extends AbstractNode {
     /** Request processor task to update a bunch of names/icons.
      * Potentially faster to do many nodes at once; see #16478.
      */
-    private static RequestProcessor.Task refreshNamesIconsTask = null;
+    @NullAllowed private static RequestProcessor.Task refreshNamesIconsTask = null;
     /** nodes which should be refreshed */
-    private static Set<DataNode> refreshNameNodes = null;
-    private static Set<DataNode> refreshIconNodes = null;
+    @NullAllowed private static Set<DataNode> refreshNameNodes = null;
+    @NullAllowed private static Set<DataNode> refreshIconNodes = null;
     /** whether the task is current scheduled and will still look in above sets */
     private static boolean refreshNamesIconsRunning = false;
     private static final Object refreshNameIconLock = "DataNode.refreshNameIconLock"; // NOI18N
@@ -976,7 +980,7 @@ public class DataNode extends AbstractNode {
         /** weak version of this listener */
         private FileStatusListener weakL;
         /** previous filesystem we were attached to */
-        private FileSystem previous;
+        @NullAllowed private FileSystem previous;
 
         public PropL () {
             updateStatusListener ();
@@ -1279,7 +1283,7 @@ public class DataNode extends AbstractNode {
             /** Delegation iterator for secondary files. It is lazy initialized after
              * the first element is returned.
              */
-            private Iterator<FileObject> itDelegate = null;
+            @NullAllowed private Iterator<FileObject> itDelegate = null;
 
             FilesIterator() {}
 

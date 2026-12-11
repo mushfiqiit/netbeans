@@ -20,6 +20,7 @@
 package org.netbeans.jellytools;
 
 import javax.swing.JDialog;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.jemmy.operators.JButtonOperator;
 import org.netbeans.jemmy.operators.JDialogOperator;
 
@@ -29,12 +30,12 @@ import org.netbeans.jemmy.operators.JDialogOperator;
  */
 public class NbDialogOperator extends JDialogOperator {
 
-    private JButtonOperator _btYes;
-    private JButtonOperator _btNo;
-    private JButtonOperator _btOK;
-    private JButtonOperator _btCancel;
-    private JButtonOperator _btClose;
-    private JButtonOperator _btHelp;
+    @NullAllowed private JButtonOperator _btYes;
+    @NullAllowed private JButtonOperator _btNo;
+    @NullAllowed private JButtonOperator _btOK;
+    @NullAllowed private JButtonOperator _btCancel;
+    @NullAllowed private JButtonOperator _btClose;
+    @NullAllowed private JButtonOperator _btHelp;
     
     static {
         // Checks if you run on correct jemmy version. Writes message to jemmy log if not.

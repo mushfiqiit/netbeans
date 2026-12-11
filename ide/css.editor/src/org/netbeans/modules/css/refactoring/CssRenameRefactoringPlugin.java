@@ -32,6 +32,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import javax.swing.text.Position.Bias;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.spi.GsfUtilities;
 import org.netbeans.modules.csl.spi.support.ModificationResult;
 import org.netbeans.modules.csl.spi.support.ModificationResult.Difference;
@@ -88,11 +90,13 @@ public class CssRenameRefactoringPlugin implements RefactoringPlugin {
         this.context = lookup.lookup(CssRefactoringInfo.class);
     }
 
+    @CheckForNull
     @Override
     public Problem preCheck() {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         String newName = refactoring.getNewName();
@@ -102,6 +106,7 @@ public class CssRenameRefactoringPlugin implements RefactoringPlugin {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Problem fastCheckParameters() {
         return checkParameters();
@@ -112,6 +117,7 @@ public class CssRenameRefactoringPlugin implements RefactoringPlugin {
         //no-op
     }
 
+    @CheckForNull
     @Override
     public Problem prepare(final RefactoringElementsBag refactoringElements) {
         FileObject fileObject;
@@ -445,7 +451,7 @@ public class CssRenameRefactoringPlugin implements RefactoringPlugin {
     private class RenameFile extends SimpleRefactoringElementImplementation {
 
         private FileObject fo;
-        private String oldName;
+        @NullAllowed private String oldName;
 
         public RenameFile(FileObject fo) {
             this.fo = fo;
@@ -494,6 +500,7 @@ public class CssRenameRefactoringPlugin implements RefactoringPlugin {
             return fo;
         }
 
+        @CheckForNull
         @Override
         public PositionBounds getPosition() {
             return null;
@@ -503,7 +510,7 @@ public class CssRenameRefactoringPlugin implements RefactoringPlugin {
     private class RenameFolder extends SimpleRefactoringElementImplementation {
 
         private FileObject fo;
-        private String oldName;
+        @NullAllowed private String oldName;
 
         public RenameFolder(FileObject fo) {
             this.fo = fo;
@@ -552,6 +559,7 @@ public class CssRenameRefactoringPlugin implements RefactoringPlugin {
             return fo;
         }
 
+        @CheckForNull
         @Override
         public PositionBounds getPosition() {
             return null;

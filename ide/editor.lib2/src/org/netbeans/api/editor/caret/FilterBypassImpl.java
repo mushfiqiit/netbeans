@@ -18,6 +18,8 @@
  */
 package org.netbeans.api.editor.caret;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.editor.caret.NavigationFilterBypass;
 import java.awt.Graphics;
 import java.awt.Point;
@@ -41,7 +43,7 @@ class FilterBypassImpl extends NavigationFilterBypass {
     private final CaretTransaction transaction;
     private final CaretInfo        item;
     private final Document         doc;
-    private Caret                  itemCaret;
+    @NullAllowed private Caret                  itemCaret;
     private boolean                result;
 
     public FilterBypassImpl(CaretTransaction transaction, CaretInfo item, Document doc) {
@@ -95,6 +97,7 @@ class FilterBypassImpl extends NavigationFilterBypass {
         return p[0];
     }
     
+    @CheckForNull
     private Position createPosition0(int dot) {
         try {
             if (dot < 0) {
@@ -179,6 +182,7 @@ class FilterBypassImpl extends NavigationFilterBypass {
             transaction.setMagicCaretPosition(item.getCaretItem(), p);
         }
 
+        @CheckForNull
         @Override
         public Point getMagicCaretPosition() {
             return item.getMagicCaretPosition();

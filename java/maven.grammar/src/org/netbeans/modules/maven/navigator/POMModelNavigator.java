@@ -21,6 +21,7 @@ package org.netbeans.modules.maven.navigator;
 
 import java.util.Collection;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.api.Constants;
 import static org.netbeans.modules.maven.navigator.Bundle.*;
 import org.netbeans.spi.navigator.NavigatorPanel;
@@ -37,9 +38,9 @@ import org.openide.util.NbBundle.Messages;
  */
 @NavigatorPanel.Registration(mimeType=Constants.POM_MIME_TYPE, position=100, displayName="#POM_MODEL_NAME")
 public class POMModelNavigator implements NavigatorPanel {
-    private POMModelPanel component;
+    @NullAllowed private POMModelPanel component;
     
-    protected Lookup.Result<DataObject> selection;
+    @NullAllowed protected Lookup.Result<DataObject> selection;
 
     protected final LookupListener selectionListener = new LookupListener() {
         @Override

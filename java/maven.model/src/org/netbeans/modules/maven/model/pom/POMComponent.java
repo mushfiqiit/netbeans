@@ -20,6 +20,7 @@ package org.netbeans.modules.maven.model.pom;
 
 import java.util.List;
 import javax.xml.namespace.QName;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.xml.xam.dom.DocumentComponent2;
 
 /**
@@ -72,7 +73,7 @@ public interface POMComponent extends DocumentComponent2<POMComponent> {
         
 
     String getChildElementText(QName qname);
-    void setChildElementText(String propertyName, String text, QName qname);
+    void setChildElementText(@NullAllowed String propertyName, String text, QName qname);
     /**
      * find the location in document for the given simple child element
      *

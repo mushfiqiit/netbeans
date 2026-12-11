@@ -33,6 +33,7 @@ import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 import javax.swing.event.TableModelEvent;
 import javax.swing.table.DefaultTableModel;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.core.options.keymap.api.ShortcutAction;
 import org.openide.DialogDescriptor;
 import org.openide.DialogDisplayer;
@@ -49,7 +50,7 @@ class KeymapViewModel extends DefaultTableModel implements Runnable {
     
     private MutableShortcutsModel   mutableModel;
 
-    private String currentProfile;
+    @NullAllowed private String currentProfile;
     static final ActionsComparator actionsComparator = new ActionsComparator ();
     private String searchText = "";
     
@@ -72,7 +73,7 @@ class KeymapViewModel extends DefaultTableModel implements Runnable {
         return mutableModel;
     }
     
-    private volatile Task   initTask;
+    @NullAllowed private volatile Task   initTask;
     
     void update() {
         postUpdate();
@@ -144,7 +145,7 @@ class KeymapViewModel extends DefaultTableModel implements Runnable {
     // ListModel ...............................................................
 
     // Map (String ("xx/yy") > Map ...)
-    private Map<String, List<String>> categories;
+    @NullAllowed private Map<String, List<String>> categories;
     
     
     /**

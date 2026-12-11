@@ -27,6 +27,8 @@ import java.util.logging.Logger;
 import javax.swing.ButtonModel;
 import javax.swing.JComboBox;
 import javax.swing.JFileChooser;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.api.project.ProjectUtils;
@@ -88,7 +90,7 @@ public class TypeChooserPanelImpl  extends javax.swing.JPanel implements Propert
     public static final String PROJECT_FOLDER = "tc_projectFolderForTypeChooser"; // NOI18N
 
     private ButtonModel lastSelectedType;
-    private static String lastSelectedSuite;
+    @NullAllowed private static String lastSelectedSuite;
     private boolean moduleTypeGroupAttached = false;
     private WizardDescriptor settings;
     private Type wizardType;
@@ -293,7 +295,7 @@ public class TypeChooserPanelImpl  extends javax.swing.JPanel implements Propert
         }
     }
     
-    private void init(Type wizardType){
+    private void init(@NullAllowed Type wizardType){
         validityId = ++validityCounter;
         initComponents();
         BasicInfoVisualPanel.initPlatformCombo(platformValue);
@@ -321,6 +323,7 @@ public class TypeChooserPanelImpl  extends javax.swing.JPanel implements Propert
         }
     }
     
+    @CheckForNull
     private String getPreferredSuiteDir() {
         if (getSettings() != null){
             return (String) getSettings().getProperty(NewNbModuleWizardIterator.PREFERRED_SUITE_DIR);
@@ -633,6 +636,7 @@ JFileChooser chooser = ProjectChooser.projectChooser();
             }
         }
         
+        @CheckForNull
         static File getProjectFolder( WizardDescriptor settings) {
             if (settings != null) {
                 Object value = settings.getProperty(PROJECT_FOLDER);

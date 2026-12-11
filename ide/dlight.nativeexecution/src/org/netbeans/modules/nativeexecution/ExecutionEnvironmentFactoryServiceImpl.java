@@ -19,6 +19,8 @@
 package org.netbeans.modules.nativeexecution;
 
 import java.util.concurrent.ConcurrentHashMap;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 import org.netbeans.modules.nativeexecution.api.util.HostInfoUtils;
 import org.netbeans.modules.nativeexecution.spi.ExecutionEnvironmentFactoryService;
@@ -67,7 +69,7 @@ public final class ExecutionEnvironmentFactoryServiceImpl implements ExecutionEn
      * @param sshPort port to be used to establish ssh connection.
      */
     @Override
-    public ExecutionEnvironment createNew(String user, String host, int port) {
+    public ExecutionEnvironment createNew(@NullAllowed String user, String host, int port) {
         if (user == null) {
             user = DEFAULT_USER; // NOI18N
         }
@@ -86,6 +88,7 @@ public final class ExecutionEnvironmentFactoryServiceImpl implements ExecutionEn
      * and restore later via fromUniqueID
      * either user@host or "localhost"
      */
+    @CheckForNull
     @Override
     public String toUniqueID(final ExecutionEnvironment executionEnvironment) {
         if (!(executionEnvironment instanceof ExecutionEnvironmentImpl)) {
@@ -165,6 +168,7 @@ public final class ExecutionEnvironmentFactoryServiceImpl implements ExecutionEn
         return createNew(user, host, sshPort);
     }
 
+    @CheckForNull
     @Override
     public ExecutionEnvironment createNew(String schema) {
         return null;

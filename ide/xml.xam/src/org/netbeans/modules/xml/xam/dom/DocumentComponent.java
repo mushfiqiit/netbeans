@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.xml.xam.dom;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.xml.xam.*;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
@@ -68,6 +69,7 @@ public interface DocumentComponent<C extends DocumentComponent> extends Componen
     /**
      * Returns child component backed by given element node.
      */
+    @CheckForNull
     public C findChildComponent(Element e);
 
     /**

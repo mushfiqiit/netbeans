@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.php.project.runconfigs.validation;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.api.executable.InvalidPhpExecutableException;
 import org.netbeans.modules.php.api.executable.PhpInterpreter;
 import org.netbeans.modules.php.api.util.FileUtils;
@@ -33,19 +34,23 @@ public final class RunConfigScriptValidator {
     private RunConfigScriptValidator() {
     }
 
+    @CheckForNull
     public static String validateNewProject(RunConfigScript config) {
         // default interpreter will be used => no validation needed for new project (validation is done on running)
         return null;
     }
 
+    @CheckForNull
     public static String validateCustomizer(RunConfigScript config) {
         return validate(config, true);
     }
 
+    @CheckForNull
     public static String validateConfigAction(RunConfigScript config, boolean validateIndex) {
         return validate(config, validateIndex);
     }
 
+    @CheckForNull
     public static String validateRunFileWithoutProject(RunConfigScript config) {
         String error;
         error = validateWorkDir(config.getWorkDir(), false);
@@ -55,6 +60,7 @@ public final class RunConfigScriptValidator {
         return null;
     }
 
+    @CheckForNull
     private static String validate(RunConfigScript config, boolean validateIndex) {
         String error;
         error = validateInterpreter(config.getInterpreter());
@@ -77,6 +83,7 @@ public final class RunConfigScriptValidator {
         return null;
     }
 
+    @CheckForNull
     private static String validateInterpreter(String interpreter) {
         try {
             PhpInterpreter.getCustom(interpreter);
@@ -86,6 +93,7 @@ public final class RunConfigScriptValidator {
         return null;
     }
 
+    @CheckForNull
     @NbBundle.Messages("RunConfigScriptValidator.workDir.label=Working directory")
     static String validateWorkDir(String workDir, boolean allowEmptyString) {
         boolean hasText = StringUtils.hasText(workDir);

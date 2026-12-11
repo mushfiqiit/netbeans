@@ -30,6 +30,8 @@ import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.JSONValue;
 import org.json.simple.parser.ParseException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Source map, lines and columns are 0-based.
@@ -51,7 +53,7 @@ public class SourceMap {
      */
     private final Map<Integer,List<Mapping>> mappings = new HashMap<>();
     private final Map<String, Map<Integer,List<Mapping>>> inverseMappings = new HashMap<>();
-    private final String sourceRoot;
+    @NullAllowed private final String sourceRoot;
 
     /**
      * Parses the given text representation of a source map.
@@ -166,6 +168,7 @@ public class SourceMap {
      * A name of the generated file, that this source map is associated with. Can return <code>null</code>.
      * @return a name of the generated file, or <code>null</code>.
      */
+    @CheckForNull
     public String getFile() {
         return (String) sourceMap.get("file");
     }
@@ -214,6 +217,7 @@ public class SourceMap {
      * @return mapping that corresponds to the given line and column
      * or {@code null} if there is no mapping known for the given position.
      */
+    @CheckForNull
     public Mapping findMapping(int line, int column) {
         Mapping result = null;
         List<Mapping> lineInfo = mappings.get(line);
@@ -236,6 +240,7 @@ public class SourceMap {
      * @param line line we are interested in.
      * @return first mapping for the specified line.
      */
+    @CheckForNull
     public Mapping findMapping(int line) {
         Mapping result = null;
         List<Mapping> lineInfo = mappings.get(line);
@@ -246,10 +251,12 @@ public class SourceMap {
     }
     
     /** For tests only. */
+    @CheckForNull
     List<Mapping> findAllMappings(int line) {
         return mappings.get(line);
     }
 
+    @CheckForNull
     public Mapping findInverseMapping(String sourcePath, int originalLine, int originalColumn) {
         Mapping result = null;
         Map<Integer, List<Mapping>> imm = inverseMappings.get(sourcePath);
@@ -269,6 +276,7 @@ public class SourceMap {
         return result;
     }
 
+    @CheckForNull
     public Mapping findInverseMapping(String sourcePath, int originalLine) {
         Mapping result = null;
         Map<Integer, List<Mapping>> imm = inverseMappings.get(sourcePath);
@@ -282,6 +290,7 @@ public class SourceMap {
     }
         
     /** For tests only. */
+    @CheckForNull
     List<Mapping> findAllInverseMappings(String sourcePath, int line) {
         Map<Integer, List<Mapping>> imm = inverseMappings.get(sourcePath);
         if (imm != null) {

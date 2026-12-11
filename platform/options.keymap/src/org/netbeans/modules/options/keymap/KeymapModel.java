@@ -33,6 +33,8 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.LogRecord;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.core.options.keymap.api.ShortcutAction;
 import org.netbeans.core.options.keymap.spi.KeymapManager;
 import org.openide.util.Exceptions;
@@ -74,9 +76,9 @@ public class KeymapModel {
     private static final Logger LOG = Logger.getLogger(KeymapModel.class.getName ());
     private static final Logger UI_LOG = Logger.getLogger("org.netbeans.ui.options"); // NOI18N
                                     
-    private static volatile List<KeymapManager> managers = null;
+    @NullAllowed private static volatile List<KeymapManager> managers = null;
     
-    private static volatile KeymapModel INSTANCE;
+    @NullAllowed private static volatile KeymapModel INSTANCE;
     
     static KeymapModel create() {
         if (INSTANCE != null) {
@@ -136,23 +138,23 @@ public class KeymapModel {
     /**
      * Data for set of all actions
      */
-    private volatile AL actionData;
+    @NullAllowed private volatile AL actionData;
     
     /**
      * Data for keymap profiles
      */
-    private volatile PL profileData;
+    @NullAllowed private volatile PL profileData;
     
     /**
      * The keymaps themselves
      */
-    private volatile KL keymapData;
+    @NullAllowed private volatile KL keymapData;
     
     /**
      * Loads and processes action data from the underlying KeymapManagers
      */
     private class AL implements Runnable {
-        private volatile AL current;
+        @NullAllowed private volatile AL current;
         
         private Set<String> categories;
         
@@ -217,7 +219,7 @@ public class KeymapModel {
      * Loads profile-related information: set of profiles + the current profile
      */
     private class PL implements Runnable { 
-        private volatile PL current;
+        @NullAllowed private volatile PL current;
         private Map<String, String> profilesMap = new HashMap<String, String>();
         private String currentProfile;
         private Map<String, Boolean> customProfiles = new HashMap<String, Boolean>();
@@ -255,7 +257,7 @@ public class KeymapModel {
     private class KL implements Runnable {
         private AL      actionData;
         private String  profile;
-        private volatile KL      current;
+        @NullAllowed private volatile KL      current;
         
         /**
          * Map (String (profile) > Map (ShortcutAction > Set (String (shortcut AS-M)))).
@@ -721,6 +723,7 @@ public class KeymapModel {
         return name == null ? keymapDisplayName : name;
     }
     
+    @CheckForNull
     String getProfileName(String id) {
         Map<String, String> m = getProfilesMap();
         for (Map.Entry<String, String> e :m.entrySet()) {

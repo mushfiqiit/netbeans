@@ -24,6 +24,7 @@ import java.beans.PropertyChangeListener;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.modules.parsing.api.Source;
 
@@ -38,14 +39,14 @@ import org.openide.filesystems.FileObject;
  */
 public abstract class CurrentEditorTaskScheduler extends Scheduler {
     
-    private JTextComponent  currentEditor;
+    @NullAllowed private JTextComponent  currentEditor;
     
     public CurrentEditorTaskScheduler () {
         setEditor (EditorRegistry.focusedComponent ());
         EditorRegistry.addPropertyChangeListener (new AListener ());
     }
     
-    protected abstract void setEditor (JTextComponent editor);
+    protected abstract void setEditor (@NullAllowed JTextComponent editor);
     
     private class AListener implements PropertyChangeListener {
     

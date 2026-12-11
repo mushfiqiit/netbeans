@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.git.ui.diff;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.git.GitStatusNode;
 import java.io.File;
 import javax.swing.Action;
@@ -40,7 +41,7 @@ public abstract class DiffNode<T extends GitFileNode> extends GitStatusNode<T> i
 
     private final Setup setup;
     
-    protected DiffNode (T node, Setup setup, EditorCookie eCookie) {
+    protected DiffNode (T node, Setup setup, @NullAllowed EditorCookie eCookie) {
         super(node, getLookupFor(eCookie, node.getLookupObjects()));
         this.setup = setup;
     }
@@ -142,7 +143,7 @@ public abstract class DiffNode<T extends GitFileNode> extends GitStatusNode<T> i
         
     }
 
-    private static org.openide.util.Lookup getLookupFor (EditorCookie eCookie, Object[] lookupObjects) {
+    private static org.openide.util.Lookup getLookupFor (@NullAllowed EditorCookie eCookie, Object[] lookupObjects) {
         Object[] allLookupObjects;
         if (eCookie == null) {
             allLookupObjects = new Object[lookupObjects.length];

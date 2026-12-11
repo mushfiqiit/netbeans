@@ -40,6 +40,8 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Predicate;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.gradle.api.GradleBaseProject;
 import org.netbeans.modules.gradle.api.GradleReport;
@@ -72,7 +74,7 @@ public class ProxyAlertProvider implements ProjectProblemsProvider, PropertyChan
     // @GuardedBy(this)
     private Collection<GradleReport> knownReports = Collections.emptySet();
     // @GuardedBy(this)
-    private List<ProjectProblem> problems = null;
+    @NullAllowed private List<ProjectProblem> problems = null;
     
     public ProxyAlertProvider(Project owner) {
         this.owner = owner;
@@ -149,8 +151,8 @@ public class ProxyAlertProvider implements ProjectProblemsProvider, PropertyChan
         "ProxyProblemMissing=Gradle is missing proxy settings, but it seems that {0} should be used as a proxy."
     })
     class ReportChecker implements Runnable {
-        private Set<GradleReport> processReports;
-        private List<String> systemProxies;
+        @NullAllowed private Set<GradleReport> processReports;
+        @NullAllowed private List<String> systemProxies;
         
         @Override
         public void run() {
@@ -317,7 +319,7 @@ public class ProxyAlertProvider implements ProjectProblemsProvider, PropertyChan
             }
         }
         
-        private ProjectProblemResolver changeOrRemoveResolver(PropertiesEditor editor, String suggestion) {
+        private ProjectProblemResolver changeOrRemoveResolver(@NullAllowed PropertiesEditor editor, String suggestion) {
             if (suggestion == null) {
                 // remove
                 return new ChangeOrRemovePropertyResolver(owner, editor, null, -1);
@@ -366,6 +368,7 @@ public class ProxyAlertProvider implements ProjectProblemsProvider, PropertyChan
         return hosts;
     }
     
+    @CheckForNull
     private static GradleReport findReport(Collection<GradleReport> reports, Predicate<GradleReport> predicate) {
         for (GradleReport root : reports) {
             GradleReport cause = root;
@@ -401,6 +404,7 @@ public class ProxyAlertProvider implements ProjectProblemsProvider, PropertyChan
         return hosts;
     }
     
+    @CheckForNull
     private static String proxyHost(String value) {
         if (value == null || value.length() == 0) {
             return null;

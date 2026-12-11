@@ -75,6 +75,8 @@ import javax.swing.text.Caret;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
@@ -127,7 +129,7 @@ public final class HintsUI implements MouseListener, MouseMotionListener, KeyLis
 
     //-J-Dorg.netbeans.modules.editor.hints.HintsUI.always.show.error=true
     private static final boolean ALWAYS_SHOW_ERROR_MESSAGE = Boolean.getBoolean(HintsUI.class.getName() + ".always.show.error");
-    private static HintsUI INSTANCE;
+    @NullAllowed private static HintsUI INSTANCE;
     private static final String POPUP_NAME = "hintsPopup"; // NOI18N
     private static final String SUB_POPUP_NAME = "subHintsPopup"; // NOI18N
     private static final int POPUP_VERTICAL_OFFSET = 5;
@@ -144,13 +146,13 @@ public final class HintsUI implements MouseListener, MouseMotionListener, KeyLis
     static final Logger UI_GESTURES_LOGGER = Logger.getLogger("org.netbeans.ui.editor.hints");
     
     private Reference<JTextComponent> compRef;
-    private Popup listPopup;
-    private Popup sublistPopup;
-    private Popup tooltipPopup;
-    private JLabel hintIcon;
+    @NullAllowed private Popup listPopup;
+    @NullAllowed private Popup sublistPopup;
+    @NullAllowed private Popup tooltipPopup;
+    @NullAllowed private JLabel hintIcon;
     private ScrollCompletionPane hintListComponent;
-    private ScrollCompletionPane subhintListComponent;
-    private JTextArea errorTooltip;
+    @NullAllowed private ScrollCompletionPane subhintListComponent;
+    @NullAllowed private JTextArea errorTooltip;
     private AtomicBoolean cancel;
 
     private boolean altEnterPressed = false;
@@ -172,7 +174,7 @@ public final class HintsUI implements MouseListener, MouseMotionListener, KeyLis
         setComponent(null);
     }
     
-    public void setComponent (JTextComponent comp) {
+    public void setComponent (@NullAllowed JTextComponent comp) {
         JTextComponent thisComp = getComponent();
         boolean change = thisComp != comp;
         if (change) {
@@ -183,6 +185,7 @@ public final class HintsUI implements MouseListener, MouseMotionListener, KeyLis
         }
     }
 
+    @CheckForNull
     private AnnotationHolder getAnnotationHolder(Document doc) {
         DataObject od = (DataObject) doc.getProperty(Document.StreamDescriptionProperty);
         if (od == null) {
@@ -469,7 +472,7 @@ public final class HintsUI implements MouseListener, MouseMotionListener, KeyLis
         listPopup.show();
     }
     
-    private PopupFactory pf = null;
+    @NullAllowed private PopupFactory pf = null;
     private PopupFactory getPopupFactory() {
         if (pf == null) {
             pf = PopupFactory.getSharedInstance();
@@ -593,6 +596,7 @@ public final class HintsUI implements MouseListener, MouseMotionListener, KeyLis
         return hintListComponent != null && hintListComponent.isShowing();
     }
 
+    @CheckForNull
     private ParseErrorAnnotation findAnnotation(Document doc, AnnotationDesc desc, int lineNum) {
         AnnotationHolder annotations = getAnnotationHolder(doc);
 
@@ -787,7 +791,7 @@ public final class HintsUI implements MouseListener, MouseMotionListener, KeyLis
     public void keyTyped(KeyEvent e) {
     }
     
-    private ChangeInfo changes;
+    @NullAllowed private ChangeInfo changes;
     
     private void invokeHint (final Fix f) {
         if (UI_GESTURES_LOGGER.isLoggable(Level.FINE)) {
@@ -849,7 +853,7 @@ public final class HintsUI implements MouseListener, MouseMotionListener, KeyLis
         });
     }
     
-    private static void open(ChangeInfo changes, JTextComponent component) {
+    private static void open(@NullAllowed ChangeInfo changes, JTextComponent component) {
         JTextComponent tc = component;
         if (changes != null && changes.size() > 0) {
             ChangeInfo.Change change = changes.get(0);
@@ -895,7 +899,7 @@ public final class HintsUI implements MouseListener, MouseMotionListener, KeyLis
         }
     }
 
-    public void propertyChange(PropertyChangeEvent e) {
+    public void propertyChange(@NullAllowed PropertyChangeEvent e) {
         JTextComponent active = EditorRegistry.lastFocusedComponent();
         
         if (getComponent() != active) {
@@ -973,7 +977,7 @@ public final class HintsUI implements MouseListener, MouseMotionListener, KeyLis
     }
 
     @Override
-    public void caretUpdate(CaretEvent e) {
+    public void caretUpdate(@NullAllowed CaretEvent e) {
         JTextComponent currentComponent = compRef != null ? compRef.get() : null;
 
         if (currentComponent == null) return ;

@@ -38,7 +38,9 @@ import java.util.concurrent.FutureTask;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.extexecution.base.BaseExecutionDescriptor.InputProcessorFactory;
 import org.netbeans.api.extexecution.base.input.InputProcessor;
 import org.netbeans.api.extexecution.base.input.InputProcessors;
@@ -210,6 +212,7 @@ public final class BaseExecutionService {
         final CountDownLatch finishedLatch = new CountDownLatch(1);
 
         Callable<Integer> callable = new Callable<Integer>() {
+            @CheckForNull
             @Override
             public Integer call() throws Exception {
 
@@ -351,7 +354,7 @@ public final class BaseExecutionService {
         return current;
     }
 
-    private void cleanup(final List<InputReaderTask> tasks, final ExecutorService processingExecutor) {
+    private void cleanup(final List<InputReaderTask> tasks, @NullAllowed final ExecutorService processingExecutor) {
         boolean interrupted = false;
         if (processingExecutor != null) {
             try {
@@ -378,6 +381,7 @@ public final class BaseExecutionService {
         }
     }
 
+    @CheckForNull
     private InputProcessor createOutProcessor() {
         InputProcessor outProcessor = null;
         InputProcessorFactory descriptorOutFactory = descriptor.getOutProcessorFactory();
@@ -388,6 +392,7 @@ public final class BaseExecutionService {
         return outProcessor;
     }
 
+    @CheckForNull
     private InputProcessor createErrProcessor() {
         InputProcessor errProcessor = null;
         InputProcessorFactory descriptorErrFactory = descriptor.getErrProcessorFactory();

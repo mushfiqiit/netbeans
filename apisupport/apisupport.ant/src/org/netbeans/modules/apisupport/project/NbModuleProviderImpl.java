@@ -32,6 +32,8 @@ import java.util.List;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import static org.netbeans.modules.apisupport.project.NbModuleType.NETBEANS_ORG;
@@ -65,6 +67,7 @@ class NbModuleProviderImpl implements NbModuleProvider {
         this.prj = prj;
     }
 
+    @CheckForNull
     @Override public String getSpecVersion() {
         return prj.getSpecVersion();
     }
@@ -77,6 +80,7 @@ class NbModuleProviderImpl implements NbModuleProvider {
         return prj.getSourceDirectoryPath();
     }
     
+    @CheckForNull
     @Override public String getTestSourceDirectoryPath() {
         return getResourceDirectoryPath(true);
     }
@@ -85,10 +89,12 @@ class NbModuleProviderImpl implements NbModuleProvider {
         return prj.getSourceDirectory();
     }
 
+    @CheckForNull
     @Override public FileObject getManifestFile() {
         return prj.getManifestFile();
     }
 
+    @CheckForNull
     @Override public String getResourceDirectoryPath(boolean inTests) {
         return prj.evaluator().getProperty(inTests ? "test.unit.src.dir" : "src.dir");
     }
@@ -121,6 +127,7 @@ class NbModuleProviderImpl implements NbModuleProvider {
         }
     }
 
+    @CheckForNull
     @Override public SpecificationVersion getDependencyVersion(String codenamebase) throws IOException {
         ModuleEntry entry = prj.getModuleList().getEntry(codenamebase);
         return entry != null ? new SpecificationVersion(entry.getSpecificationVersion()) : null;
@@ -262,7 +269,7 @@ class NbModuleProviderImpl implements NbModuleProvider {
      * @return List of read-only layer filesystems
      * @throws java.io.IOException
      */
-    private Collection<FileSystem> getCachedLayers(File rootDir, final Set<File> platformJars) throws IOException {
+    private Collection<FileSystem> getCachedLayers(@NullAllowed File rootDir, final Set<File> platformJars) throws IOException {
         if (rootDir == null) {
             return Collections.emptySet();
         }

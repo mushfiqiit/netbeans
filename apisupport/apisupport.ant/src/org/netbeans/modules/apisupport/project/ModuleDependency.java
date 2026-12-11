@@ -24,6 +24,7 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.universe.ModuleEntry;
 import org.netbeans.spi.project.support.ant.PropertyUtils;
 import org.openide.modules.SpecificationVersion;
@@ -46,7 +47,7 @@ public final class ModuleDependency implements Comparable<ModuleDependency> {
     
     // XXX refactor and use SpecificationVersion instead
     private String releaseVersion;
-    private String specVersion;
+    @NullAllowed private String specVersion;
     /**
      * Defer loading spec version until really needed since it can be expensive.
      */
@@ -58,8 +59,8 @@ public final class ModuleDependency implements Comparable<ModuleDependency> {
     
     private ModuleEntry me;
     
-    private Set<String> filterTokensNotFriend;
-    private Set<String> filterTokensFriend;
+    @NullAllowed private Set<String> filterTokensNotFriend;
+    @NullAllowed private Set<String> filterTokensFriend;
     
     public static final Comparator<ModuleDependency> LOCALIZED_NAME_COMPARATOR;
     public static final Comparator<ModuleDependency> CNB_COMPARATOR;
@@ -93,8 +94,8 @@ public final class ModuleDependency implements Comparable<ModuleDependency> {
     }
     
     @SuppressWarnings("ResultOfObjectAllocationIgnored")
-    public ModuleDependency(ModuleEntry me, String releaseVersion,
-            String specVersion, boolean compileDep, boolean implDep) throws NumberFormatException {
+    public ModuleDependency(ModuleEntry me, @NullAllowed String releaseVersion,
+            @NullAllowed String specVersion, boolean compileDep, boolean implDep) throws NumberFormatException {
         this.me = me;
         
         // set versions to null if contain the same value as the given entry

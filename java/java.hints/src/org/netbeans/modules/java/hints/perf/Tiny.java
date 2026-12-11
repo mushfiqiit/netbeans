@@ -46,6 +46,8 @@ import javax.lang.model.type.ExecutableType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.Types;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.WorkingCopy;
 import org.netbeans.modules.java.hints.errors.CreateElementUtilities;
 import org.netbeans.modules.java.hints.errors.Utilities;
@@ -80,6 +82,7 @@ public class Tiny {
     @BooleanOption(displayName = "#LBL_org.netbeans.modules.java.hints.perf.Tiny.SC_IGNORE_SUBSTRING", tooltip = "#TP_org.netbeans.modules.java.hints.perf.Tiny.SC_IGNORE_SUBSTRING", defaultValue=SC_IGNORE_SUBSTRING_DEFAULT)
     static final String SC_IGNORE_SUBSTRING = "ignore.substring";
     
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.perf.Tiny.stringConstructor", description = "#DESC_org.netbeans.modules.java.hints.perf.Tiny.stringConstructor", category="performance", suppressWarnings="RedundantStringConstructorCall")
     @UseOptions(SC_IGNORE_SUBSTRING)
     @TriggerPattern(value="new java.lang.String($original)",
@@ -136,6 +139,7 @@ public class Tiny {
     }
 
 
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.perf.Tiny.lengthOneStringIndexOf", description = "#DESC_org.netbeans.modules.java.hints.perf.Tiny.lengthOneStringIndexOf", category="performance", enabled=false, suppressWarnings="SingleCharacterStringConcatenation")
     @TriggerPatterns({
         @TriggerPattern(value="$string.indexOf($toSearch)",
@@ -223,6 +227,7 @@ public class Tiny {
 
     private static final Set<Kind> KEEP_PARENTHESIS = EnumSet.of(Kind.MEMBER_SELECT);
     
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.perf.Tiny.constantIntern", description = "#DESC_org.netbeans.modules.java.hints.perf.Tiny.constantIntern", category="performance", enabled=false, suppressWarnings="ConstantStringIntern")
     @TriggerPattern(value="$str.intern()",
                     constraints=@ConstraintVariableType(variable="$str", type="java.lang.String"))
@@ -250,6 +255,7 @@ public class Tiny {
         return ErrorDescriptionFactory.forTree(ctx, ctx.getPath(), displayName, f);
     }
 
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.perf.Tiny.enumSet", description = "#DESC_org.netbeans.modules.java.hints.perf.Tiny.enumSet", category="performance", suppressWarnings="SetReplaceableByEnumSet", options=Options.QUERY)
     @TriggerPatterns({
         @TriggerPattern("new $coll<$param>($params$)")
@@ -258,6 +264,7 @@ public class Tiny {
         return enumHint(ctx, "java.util.Set", null, "ERR_Tiny_enumSet");
     }
 
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.perf.Tiny.enumMap", description = "#DESC_org.netbeans.modules.java.hints.perf.Tiny.enumMap", category="performance", suppressWarnings="MapReplaceableByEnumMap")
     @TriggerPatterns({
         @TriggerPattern("new $coll<$param, $to>($params$)")
@@ -279,7 +286,8 @@ public class Tiny {
         return enumHint(ctx, "java.util.Map", "java.util.EnumMap", "ERR_Tiny_enumMap", fixes);
     }
 
-    private static ErrorDescription enumHint(HintContext ctx, String baseName, String targetTypeName, String key, Fix... fixes) {
+    @CheckForNull
+    private static ErrorDescription enumHint(HintContext ctx, String baseName, @NullAllowed String targetTypeName, String key, Fix... fixes) {
         Element type = ctx.getInfo().getTrees().getElement(ctx.getVariables().get("$param"));
 
         if (type == null || type.getKind() != ElementKind.ENUM) {
@@ -328,6 +336,7 @@ public class Tiny {
         return ErrorDescriptionFactory.forName(ctx, ctx.getPath(), displayName, fixes);
     }
 
+    @CheckForNull
     @Hint(displayName = "#DN_org.netbeans.modules.java.hints.perf.Tiny.collectionsToArray",
           description = "#DESC_org.netbeans.modules.java.hints.perf.Tiny.collectionsToArray",
           category="performance",
@@ -426,6 +435,7 @@ public class Tiny {
         PARSE_METHODS.put(TypeKind.SHORT, new String[] { "Short", "parseShort"}); // NOI18N
     }
     
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(value = "java.lang.Integer.parseInt($v)", constraints = @ConstraintVariableType(variable = "$v", type = "java.lang.String")),
         @TriggerPattern(value = "java.lang.Byte.parseByte($v)", constraints = @ConstraintVariableType(variable = "$v", type = "java.lang.String")),
@@ -498,6 +508,7 @@ public class Tiny {
         return ErrorDescriptionFactory.forTree(ctx, ctx.getPath(), Bundle.TEXT_UnnecessaryTempFromString(), fix); // NOI18N
     }
 
+    @CheckForNull
     private static TypeMirror getDestinationType(HintContext ctx, TreePath path) {
 
         TreePath parent = path.getParentPath();
@@ -530,6 +541,7 @@ public class Tiny {
         return null;
     }
 
+    @CheckForNull
     private static TypeMirror paramTypeOfExecutable(TypeMirror executable, int index) {
         if (index != -1 && executable != null && executable.getKind() == EXECUTABLE) {
             List<? extends TypeMirror> paramTypes = ((ExecutableType) executable).getParameterTypes();
@@ -540,6 +552,7 @@ public class Tiny {
         return null;
     }
     
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(value = "java.lang.Byte.valueOf($v).toString()", constraints = @ConstraintVariableType(variable = "$v", type = "int")),
         @TriggerPattern(value = "java.lang.Double.valueOf($v).toString()", constraints = @ConstraintVariableType(variable = "$v", type = "double")),
@@ -576,6 +589,7 @@ public class Tiny {
     }
 
     // TODO move to jdk package?
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(value = "new java.lang.Byte($v)"),
         @TriggerPattern(value = "new java.lang.Double($v)"),

@@ -252,7 +252,7 @@ public class GruntExecutable {
         private static final String BASH_COMMAND = "/bin/bash -lc"; // NOI18N
 
 
-        MacGruntExecutable(String gruntPath, Project project, File workDir) {
+        MacGruntExecutable(String gruntPath, Project project, @NullAllowed File workDir) {
             super(gruntPath, project, workDir);
         }
 
@@ -350,7 +350,7 @@ public class GruntExecutable {
         private final GruntTasksLineProcessor convertor;
 
         // @GuardedBy("this")
-        private List<String> gruntTasks = null;
+        @NullAllowed private List<String> gruntTasks = null;
 
 
         TaskList(GruntExecutable grunt, Future<Integer> task, GruntTasksLineProcessor convertor) {

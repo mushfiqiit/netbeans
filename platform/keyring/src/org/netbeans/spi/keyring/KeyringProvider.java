@@ -19,6 +19,8 @@
 
 package org.netbeans.spi.keyring;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 /**
  * Provider for a keyring.
  * Should be registered in global lookup.
@@ -45,6 +47,7 @@ public interface KeyringProvider {
      * @param key the identifier of the key
      * @return its value if found (elements may be later nulled out), else null if not present
      */
+    @CheckForNull
     char[] read(String key);
 
     /**

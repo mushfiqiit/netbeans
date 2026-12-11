@@ -24,6 +24,7 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.web.inspect.CSSUtils;
 import org.netbeans.modules.web.inspect.actions.OpenResourceAction;
@@ -106,7 +107,7 @@ public class StyleSheetNode extends AbstractNode {
         /** Header of the style sheet. */
         private final StyleSheetHeader header;
         /** Body of the style sheet. */
-        private StyleSheetBody body;
+        @NullAllowed private StyleSheetBody body;
         /** Filter of the subtree of the node. */
         private final Filter filter;
 

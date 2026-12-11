@@ -30,6 +30,8 @@ import javax.swing.text.Position.Bias;
 import javax.swing.text.TabExpander;
 import javax.swing.text.TabableView;
 import javax.swing.text.View;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * View of (possibly multiple) '\t' characters.
@@ -58,7 +60,7 @@ public final class TabView extends EditorView implements TabableView {
     private int length; // 28 + 4 = 32 bytes
 
     /** Attributes for rendering */
-    private final AttributeSet attributes; // 36 + 4 = 40 bytes
+    @NullAllowed private final AttributeSet attributes; // 36 + 4 = 40 bytes
 
     /** Width corresponding to first '\t' */
     private float firstTabWidth; // 40 + 4 = 44 bytes
@@ -66,7 +68,7 @@ public final class TabView extends EditorView implements TabableView {
     /** Total span of the view */
     private float width; // 44 + 4 = 48 bytes
 
-    public TabView(int length, AttributeSet attributes) {
+    public TabView(int length, @NullAllowed AttributeSet attributes) {
         super(null);
         assert (length > 0) : "Length == 0"; // NOI18N
         this.length = length;
@@ -126,6 +128,7 @@ public final class TabView extends EditorView implements TabableView {
         return (parent != null) ? parent.getViewEndOffset(rawEndOffset) : rawEndOffset;
     }
 
+    @CheckForNull
     @Override
     public AttributeSet getAttributes() {
         return attributes;

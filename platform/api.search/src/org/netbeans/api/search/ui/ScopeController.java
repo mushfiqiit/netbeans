@@ -32,6 +32,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.search.provider.SearchInfo;
 import org.netbeans.modules.search.SearchPanel;
 import org.netbeans.modules.search.SearchScopeList;
@@ -48,12 +49,12 @@ import org.openide.util.WeakListeners;
 @SuppressWarnings({"rawtypes", "unchecked"})
 public final class ScopeController extends ComponentController<JComboBox> {
 
-    SearchScopeChangeListener searchScopeChangeListener;
-    ChangeListener searchScopeChangeListenerWeak;
-    private SearchScopeDefinition selectedSearchScope;
-    private ScopeController.ManualSelectionListener manualSelectionListener;
-    private String preferredId = null;
-    private String manuallySelectedId = null;
+    @NullAllowed SearchScopeChangeListener searchScopeChangeListener;
+    @NullAllowed ChangeListener searchScopeChangeListenerWeak;
+    @NullAllowed private SearchScopeDefinition selectedSearchScope;
+    @NullAllowed private ScopeController.ManualSelectionListener manualSelectionListener;
+    @NullAllowed private String preferredId = null;
+    @NullAllowed private String manuallySelectedId = null;
     private boolean active = false;
     SearchScopeList scopeList;
     SearchScopeDefinition[] extraSearchScopes;
@@ -69,6 +70,7 @@ public final class ScopeController extends ComponentController<JComboBox> {
         component.setRenderer(new ScopeCellRenderer());
     }
 
+    @CheckForNull
     private String chooseId() {
         if (SearchPanel.isOpenedForSelection()) {
             return "node selection";                                    //NOI18N
@@ -77,7 +79,7 @@ public final class ScopeController extends ComponentController<JComboBox> {
         }
     }
 
-    private void updateScopeItems(String preferredId) {
+    private void updateScopeItems(@NullAllowed String preferredId) {
 
         component.removeAllItems();
         selectedSearchScope = null;
@@ -106,6 +108,7 @@ public final class ScopeController extends ComponentController<JComboBox> {
      * @return Currently selected search scope, or null if no search scope is
      * available.
      */
+    @CheckForNull
     private SearchScopeDefinition getSelectedSearchScope() {
         return selectedSearchScope;
     }
@@ -177,7 +180,7 @@ public final class ScopeController extends ComponentController<JComboBox> {
             return getFullText(text, extraText);
         }
 
-        private String getFullText(String text, String extraText) {
+        private String getFullText(String text, @NullAllowed String extraText) {
             return text + SP + START + extraText + END;
         }
 

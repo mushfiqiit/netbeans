@@ -20,6 +20,8 @@ package org.netbeans.core.network.proxy;
 
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Immutable class representing all network proxy settings.
@@ -43,13 +45,13 @@ public final class NetworkProxySettings {
     private static final String EMPTY_STRING = ""; //NOI18N
     private final boolean resolved;
     private final ProxyMode proxyMode;
-    private final String httpProxyHost;
-    private final String httpProxyPort;
-    private final String httpsProxyHost;
-    private final String httpsProxyPort;
-    private final String socksProxyHost;
-    private final String socksProxyPort;
-    private final String pacFileUrl;
+    @NullAllowed private final String httpProxyHost;
+    @NullAllowed private final String httpProxyPort;
+    @NullAllowed private final String httpsProxyHost;
+    @NullAllowed private final String httpsProxyPort;
+    @NullAllowed private final String socksProxyHost;
+    @NullAllowed private final String socksProxyPort;
+    @NullAllowed private final String pacFileUrl;
     private final String[] noProxyHosts;
 
     public NetworkProxySettings() {
@@ -81,7 +83,7 @@ public final class NetworkProxySettings {
         this.noProxyHosts = checkArray(noProxyHosts);
     }
 
-    public NetworkProxySettings(String httpProxy, String httpsProxy, String socksProxy, String[] noProxyHosts) {
+    public NetworkProxySettings(@NullAllowed String httpProxy, @NullAllowed String httpsProxy, @NullAllowed String socksProxy, String[] noProxyHosts) {
         this.resolved = true;
         this.proxyMode = ProxyMode.MANUAL;
         this.pacFileUrl = null;
@@ -94,7 +96,7 @@ public final class NetworkProxySettings {
         this.noProxyHosts = checkArray(noProxyHosts);
     }
 
-    public NetworkProxySettings(String httpProxyHost, String httpProxyPort, String[] noProxyHosts) {
+    public NetworkProxySettings(@NullAllowed String httpProxyHost, @NullAllowed String httpProxyPort, String[] noProxyHosts) {
         String httpProxyHostChecked = checkNull(httpProxyHost);
         String httpProxyPortChecked = checkNumber(httpProxyPort);
         
@@ -110,9 +112,9 @@ public final class NetworkProxySettings {
         this.noProxyHosts = checkArray(noProxyHosts);
     }
 
-    public NetworkProxySettings(String httpProxyHost, String httpProxyPort,
-            String httpsProxyHost, String httpsProxyPort,
-            String socksProxyHost, String socksProxyPort, String[] noProxyHosts) {
+    public NetworkProxySettings(@NullAllowed String httpProxyHost, @NullAllowed String httpProxyPort,
+            @NullAllowed String httpsProxyHost, @NullAllowed String httpsProxyPort,
+            @NullAllowed String socksProxyHost, @NullAllowed String socksProxyPort, String[] noProxyHosts) {
         this.resolved = true;
         this.proxyMode = ProxyMode.MANUAL;
         this.pacFileUrl = null;
@@ -125,7 +127,7 @@ public final class NetworkProxySettings {
         this.noProxyHosts = checkArray(noProxyHosts);
     }
 
-    public NetworkProxySettings(String pacFileUrl) {
+    public NetworkProxySettings(@NullAllowed String pacFileUrl) {
         this.resolved = true;
         this.proxyMode = ProxyMode.AUTO;
         this.pacFileUrl = checkNull(pacFileUrl);
@@ -153,7 +155,7 @@ public final class NetworkProxySettings {
     
     
 
-    private String getHost(String string) {
+    private String getHost(@NullAllowed String string) {
         if (string == null) {
             return EMPTY_STRING;
         } else {
@@ -169,7 +171,7 @@ public final class NetworkProxySettings {
         }
     }
 
-    private String getPort(String string) {
+    private String getPort(@NullAllowed String string) {
         if (string == null) {
             return EMPTY_STRING;
         } else {
@@ -184,11 +186,11 @@ public final class NetworkProxySettings {
         }
     }
 
-    private String checkNull(String string) {
+    private String checkNull(@NullAllowed String string) {
         return string == null ? EMPTY_STRING : string;
     }
 
-    private String checkNumber(String string) {
+    private String checkNumber(@NullAllowed String string) {
         if (string != null) {
             try {
                 Integer.parseInt(string);
@@ -213,26 +215,32 @@ public final class NetworkProxySettings {
         return proxyMode;
     }
 
+    @CheckForNull
     public String getHttpProxyHost() {
         return httpProxyHost;
     }
 
+    @CheckForNull
     public String getHttpProxyPort() {
         return httpProxyPort;
     }
 
+    @CheckForNull
     public String getHttpsProxyHost() {
         return httpsProxyHost;
     }
 
+    @CheckForNull
     public String getHttpsProxyPort() {
         return httpsProxyPort;
     }
 
+    @CheckForNull
     public String getSocksProxyHost() {
         return socksProxyHost;
     }
 
+    @CheckForNull
     public String getSocksProxyPort() {
         return socksProxyPort;
     }

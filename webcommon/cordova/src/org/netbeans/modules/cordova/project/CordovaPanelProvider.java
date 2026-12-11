@@ -19,6 +19,7 @@
 package org.netbeans.modules.cordova.project;
 
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.web.common.spi.ProjectWebRootQuery;
 import org.netbeans.spi.project.ui.support.ProjectCustomizer;
@@ -31,6 +32,7 @@ import org.openide.util.Lookup;
  */
 public class CordovaPanelProvider implements ProjectCustomizer.CompositeCategoryProvider {
 
+    @CheckForNull
     @Override
     public Category createCategory(Lookup context) {
             Project project = context.lookup(Project.class);

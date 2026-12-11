@@ -27,6 +27,7 @@ import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.api.progress.ProgressHandleFactory;
 import org.netbeans.modules.git.client.GitProgressSupport;
@@ -38,11 +39,11 @@ import org.netbeans.modules.git.ui.output.OutputLogger;
  */
 public abstract class WizardStepProgressSupport extends GitProgressSupport {   
 
-    private OutputLogger logger;
-    private JPanel progressComponent;
-    private JLabel progressLabel;
+    @NullAllowed private OutputLogger logger;
+    @NullAllowed private JPanel progressComponent;
+    @NullAllowed private JLabel progressLabel;
     private JPanel panel;
-    private JButton stopButton;
+    @NullAllowed private JButton stopButton;
     private boolean noOutputLogging;
     
     public WizardStepProgressSupport(JPanel panel, boolean noOutputLogging) {

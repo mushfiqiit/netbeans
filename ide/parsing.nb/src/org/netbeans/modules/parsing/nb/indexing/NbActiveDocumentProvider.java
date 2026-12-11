@@ -52,7 +52,7 @@ public final class NbActiveDocumentProvider implements ActiveDocumentProvider, P
     private final AtomicBoolean listens;
     private final List<ActiveDocumentListener> listeners;
     //Threading: accessed only from EDT
-    private Reference<JTextComponent> activeComponentRef;
+    @NullAllowed private Reference<JTextComponent> activeComponentRef;
 
     public NbActiveDocumentProvider() {
         this.listens = new AtomicBoolean();

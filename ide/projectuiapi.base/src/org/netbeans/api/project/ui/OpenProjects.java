@@ -30,6 +30,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.project.uiapi.OpenProjectsTrampoline;
 import org.netbeans.modules.project.uiapi.BaseUtilities;
@@ -206,7 +207,7 @@ public final class OpenProjects {
      * @return true if this project is among open ones, false otherwise
      * @since 1.34
      */
-    public boolean isProjectOpen(Project p) {
+    public boolean isProjectOpen(@NullAllowed Project p) {
         if (p == null) {
             return false;
         }
@@ -265,7 +266,7 @@ public final class OpenProjects {
      *                <code>null</code> to set no project as main.
      * @since 1.11
      */
-    public void setMainProject(Project project) {
+    public void setMainProject(@NullAllowed Project project) {
         trampoline.setMainProject(project);
     }
     
@@ -284,7 +285,7 @@ public final class OpenProjects {
      * Removes a listener.
      * @param listener a listener to remove
      */
-    public void removePropertyChangeListener( PropertyChangeListener listener ) {
+    public void removePropertyChangeListener( @NullAllowed PropertyChangeListener listener ) {
         trampoline.removePropertyChangeListenerAPI( listener );
     }
     

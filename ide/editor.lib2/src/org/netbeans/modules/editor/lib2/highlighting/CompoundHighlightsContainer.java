@@ -27,6 +27,8 @@ import javax.swing.event.DocumentListener;
 import javax.swing.text.AttributeSet;
 import javax.swing.text.Document;
 import javax.swing.text.StyleConstants;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.editor.highlighting.HighlightsChangeEvent;
 import org.netbeans.spi.editor.highlighting.HighlightsChangeListener;
 import org.netbeans.spi.editor.highlighting.HighlightsContainer;
@@ -45,15 +47,15 @@ public final class CompoundHighlightsContainer extends AbstractHighlightsContain
     
     private static final int MIN_CACHE_SIZE = 128;
     
-    private Document doc;
+    @NullAllowed private Document doc;
     private HighlightsContainer[] layers;
-    private boolean[] blacklisted;
+    @NullAllowed private boolean[] blacklisted;
     private long version = 0;
 
     private final Object LOCK = new String("CompoundHighlightsContainer.LOCK"); //NOI18N
     private final LayerListener listener = new LayerListener(this);
 
-    private OffsetsBag cache;
+    @NullAllowed private OffsetsBag cache;
     private boolean cacheObsolete;
     private CacheBoundaries cacheBoundaries;
 
@@ -63,7 +65,7 @@ public final class CompoundHighlightsContainer extends AbstractHighlightsContain
         this(null, null);
     }
     
-    public CompoundHighlightsContainer(Document doc, HighlightsContainer[] layers) {
+    public CompoundHighlightsContainer(@NullAllowed Document doc, HighlightsContainer[] layers) {
         setLayers(doc, layers);
         boolean a = false;
         assert a = true;
@@ -223,7 +225,7 @@ public final class CompoundHighlightsContainer extends AbstractHighlightsContain
      * @see org.netbeans.api.editor.view.ZOrder#sort(HighlightLayer [])
      */
     @Override
-    public void setLayers(Document doc, HighlightsContainer[] layers) {
+    public void setLayers(@NullAllowed Document doc, HighlightsContainer[] layers) {
         Document docForEvents = null;
         
         synchronized (LOCK) {
@@ -385,7 +387,7 @@ public final class CompoundHighlightsContainer extends AbstractHighlightsContain
         return sb.toString();
     }
 
-    /* package */ static StringBuilder dumpHighlight(HighlightsSequence seq, StringBuilder sb) {
+    /* package */ static StringBuilder dumpHighlight(HighlightsSequence seq, @NullAllowed StringBuilder sb) {
         if (sb == null) {
             sb = new StringBuilder();
         }
@@ -434,7 +436,7 @@ public final class CompoundHighlightsContainer extends AbstractHighlightsContain
         
         private int startOffset = -1;
         private int endOffset = -1;
-        private AttributeSet attibutes = null;
+        @NullAllowed private AttributeSet attibutes = null;
         
         public Seq(long version, HighlightsSequence seq) {
             this.version = version;
@@ -470,6 +472,7 @@ public final class CompoundHighlightsContainer extends AbstractHighlightsContain
             }
         }
 
+        @CheckForNull
         public @Override AttributeSet getAttributes() {
             synchronized (CompoundHighlightsContainer.this.LOCK) {
                 assert attibutes != null : "Sequence not initialized, call moveNext() first."; //NOI18N

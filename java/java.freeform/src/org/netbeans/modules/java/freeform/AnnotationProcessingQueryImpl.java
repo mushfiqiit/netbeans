@@ -31,6 +31,8 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.queries.AnnotationProcessingQuery;
 import org.netbeans.api.java.queries.AnnotationProcessingQuery.Result;
 import org.netbeans.api.java.queries.AnnotationProcessingQuery.Trigger;
@@ -157,11 +159,11 @@ class AnnotationProcessingQueryImpl implements AnnotationProcessingQueryImplemen
     private class R implements AnnotationProcessingQuery.Result {
 
         private final ChangeSupport changeSupport = new ChangeSupport(this);
-        private volatile Element ap;
-        private volatile Set<Trigger> triggerCache;
-        private volatile Map<String,String> optionsCache;
-        private volatile Collection<String> processorsCache;
-        private volatile List<URL> sourceOutputCache;
+        @NullAllowed private volatile Element ap;
+        @NullAllowed private volatile Set<Trigger> triggerCache;
+        @NullAllowed private volatile Map<String,String> optionsCache;
+        @NullAllowed private volatile Collection<String> processorsCache;
+        @NullAllowed private volatile List<URL> sourceOutputCache;
 
         private R(final Element cu) {
             assert cu != null;
@@ -200,6 +202,7 @@ class AnnotationProcessingQueryImpl implements AnnotationProcessingQueryImplemen
             return result;
         }
 
+        @CheckForNull
         public @Override Iterable<? extends String> annotationProcessorsToRun() {
             Collection<String> result = processorsCache;
             if (result != null) {
@@ -222,6 +225,7 @@ class AnnotationProcessingQueryImpl implements AnnotationProcessingQueryImplemen
         }
 
 
+        @CheckForNull
         public @Override URL sourceOutputDirectory() {
             List<URL> result = sourceOutputCache;
             if (result != null) {
@@ -287,7 +291,7 @@ class AnnotationProcessingQueryImpl implements AnnotationProcessingQueryImplemen
             changeSupport.removeChangeListener(l);
         }
 
-        private void update (final Element cu) {
+        private void update (@NullAllowed final Element cu) {
             synchronized(LCK) {
                 triggerCache = null;
                 optionsCache = null;
@@ -298,7 +302,8 @@ class AnnotationProcessingQueryImpl implements AnnotationProcessingQueryImplemen
             this.changeSupport.fireChange();
         }
 
-        private Element findAP(final Element cu) {
+        @CheckForNull
+        private Element findAP(@NullAllowed final Element cu) {
             return cu == null ? null : XMLUtil.findElement(cu, AnnotationProcessingQueryImpl.EL_ANNOTATION_PROCESSING, JavaProjectNature.NS_JAVA_LASTEST);
         }
 

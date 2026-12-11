@@ -25,6 +25,8 @@ import javax.swing.Icon;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.tree.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * @author Pavel Flaska
@@ -37,7 +39,7 @@ public class CheckNode extends DefaultMutableTreeNode {
     private int selectionMode;
     private boolean isSelected;
 
-    private String nodeLabel;
+    @NullAllowed private String nodeLabel;
     private Icon icon;
     
     private boolean disabled = false;
@@ -45,7 +47,7 @@ public class CheckNode extends DefaultMutableTreeNode {
     private boolean strike;
     private boolean italic;
     
-    public CheckNode(Object userObject, String nodeLabel, Icon icon) {
+    public CheckNode(@NullAllowed Object userObject, @NullAllowed String nodeLabel, Icon icon) {
         super(userObject, false);
         this.isSelected = true;
         setSelectionMode(DIG_IN_SELECTION);
@@ -54,6 +56,7 @@ public class CheckNode extends DefaultMutableTreeNode {
         listeners = new ArrayList<ChangeListener>();
     }
     
+    @CheckForNull
     String getLabel() {
         if (strike) {
             return "<s>" + nodeLabel + "</s>";

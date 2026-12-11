@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.autoupdate.UpdateUnitProvider.CATEGORY;
 import org.netbeans.modules.autoupdate.services.Utilities;
 import org.netbeans.spi.autoupdate.UpdateItem;
@@ -86,6 +87,7 @@ public abstract class InstalledUpdateProvider {
             return getName ();
         }
 
+        @CheckForNull
         @Override
         public String getDescription () {
             return null;

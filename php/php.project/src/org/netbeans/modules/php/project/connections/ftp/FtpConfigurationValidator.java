@@ -19,6 +19,7 @@
 package org.netbeans.modules.php.project.connections.ftp;
 
 import java.util.concurrent.atomic.AtomicBoolean;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.BaseProgressUtils;
 import org.netbeans.modules.php.api.util.StringUtils;
 import org.netbeans.modules.php.api.validation.ValidationResult;
@@ -33,7 +34,7 @@ import org.openide.util.Pair;
 public class FtpConfigurationValidator {
 
     //@GuardedBy("FtpConfigurationValidator.class")
-    private static Pair<String, Boolean> lastProxy = null;
+    @NullAllowed private static Pair<String, Boolean> lastProxy = null;
 
     private final ValidationResult result = new ValidationResult();
 

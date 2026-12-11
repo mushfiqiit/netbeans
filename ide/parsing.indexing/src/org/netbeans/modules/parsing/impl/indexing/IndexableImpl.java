@@ -20,6 +20,7 @@
 package org.netbeans.modules.parsing.impl.indexing;
 
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  *
@@ -29,6 +30,7 @@ public interface IndexableImpl {
 
     public String getRelativePath();
 
+    @CheckForNull
     public URL getURL();
 
     public String getMimeType();

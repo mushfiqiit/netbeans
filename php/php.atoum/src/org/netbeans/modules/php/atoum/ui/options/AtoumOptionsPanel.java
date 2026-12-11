@@ -39,6 +39,7 @@ import javax.swing.UIManager;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.FileUtils;
 import org.netbeans.modules.php.api.util.UiUtils;
 import org.netbeans.modules.php.atoum.commands.Atoum;
@@ -77,7 +78,7 @@ public class AtoumOptionsPanel extends JPanel {
         return atoumPathTextField.getText();
     }
 
-    public void setAtoumPath(String path) {
+    public void setAtoumPath(@NullAllowed String path) {
         atoumPathTextField.setText(path);
     }
 

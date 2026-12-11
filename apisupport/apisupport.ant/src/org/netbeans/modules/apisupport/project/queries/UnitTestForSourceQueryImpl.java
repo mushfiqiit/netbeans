@@ -26,6 +26,7 @@ import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.apisupport.project.NbModuleProject;
@@ -42,14 +43,17 @@ public class UnitTestForSourceQueryImpl implements MultipleRootsUnitTestForSourc
         this.project = project;
     }
 
+    @CheckForNull
     public URL[] findUnitTests(FileObject source) {
         return find(source, "src.dir", "test.unit.src.dir"); // NOI18N
     }
     
+    @CheckForNull
     public URL[] findSources(FileObject unitTest) {
         return find(unitTest, "test.unit.src.dir", "src.dir"); // NOI18N
     }
     
+    @CheckForNull
     private URL[] find(FileObject file, String from, String to) {
         Project p = FileOwnerQuery.getOwner(file);
         if (p == null) {

@@ -20,6 +20,8 @@
 package org.netbeans.modules.apisupport.refactoring;
 
 import java.io.IOException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.fileinfo.NonRecursiveFolder;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.java.source.TreePathHandle;
@@ -63,6 +65,7 @@ public class NbRenameRefactoringPlugin extends AbstractRefactoringPlugin {
         
     }
     
+    @CheckForNull
     public Problem fastCheckParameters() {
         return null;
     }
@@ -73,6 +76,7 @@ public class NbRenameRefactoringPlugin extends AbstractRefactoringPlugin {
      * content.
      * @return Problems found or null (if no problems were identified)
      */
+    @CheckForNull
     public Problem prepare(RefactoringElementsBag refactoringElements) {
         if (semafor.get() != null) {
             return null;
@@ -139,6 +143,7 @@ public class NbRenameRefactoringPlugin extends AbstractRefactoringPlugin {
                 attributeKey, section);
     }
     
+    @CheckForNull
     protected RefactoringElementImplementation createConstructorLayerRefactoring(String constructor, String fqname,
             LayerHandle handle,
             FileObject layerFileObject,
@@ -147,6 +152,7 @@ public class NbRenameRefactoringPlugin extends AbstractRefactoringPlugin {
         return null;
     }
     
+    @CheckForNull
     protected RefactoringElementImplementation createLayerRefactoring(String fqname,
             LayerHandle handle,
             FileObject layerFileObject,
@@ -154,6 +160,7 @@ public class NbRenameRefactoringPlugin extends AbstractRefactoringPlugin {
         return handle.getLayerFile() != null ? new LayerClassRefactoringElement(fqname, handle, layerFileObject,layerAttribute) : null;
     }
     
+    @CheckForNull
     protected RefactoringElementImplementation createMethodLayerRefactoring(String method, String fqname,
             LayerHandle handle,
             FileObject layerFileObject,
@@ -168,7 +175,7 @@ public class NbRenameRefactoringPlugin extends AbstractRefactoringPlugin {
         protected String oldFileName;
         protected String oldAttrName;
         protected String oldAttrValue;
-        protected String valueType;
+        @NullAllowed protected String valueType;
         
         public LayerAbstractRefactoringElement(
                 LayerHandle handle,
@@ -198,7 +205,7 @@ public class NbRenameRefactoringPlugin extends AbstractRefactoringPlugin {
             }
         }
         
-        protected void doAttributeValueChange(String newOne, String type) {
+        protected void doAttributeValueChange(String newOne, @NullAllowed String type) {
             boolean on = handle.isAutosave();
             if (!on) {
                 //TODO is this a hack or not?
@@ -259,7 +266,7 @@ public class NbRenameRefactoringPlugin extends AbstractRefactoringPlugin {
     
     public final class LayerMethodRefactoringElement extends LayerAbstractRefactoringElement {
         
-        private String newAttrValue;
+        @NullAllowed private String newAttrValue;
         private String method;
         
         public LayerMethodRefactoringElement(String method,
@@ -294,9 +301,9 @@ public class NbRenameRefactoringPlugin extends AbstractRefactoringPlugin {
     public final class LayerClassRefactoringElement extends LayerAbstractRefactoringElement {
         
         private String fqname;
-        private String newAttrName;
-        private String newAttrValue;
-        private String newFileName;
+        @NullAllowed private String newAttrName;
+        @NullAllowed private String newAttrValue;
+        @NullAllowed private String newFileName;
         
         public LayerClassRefactoringElement(String fqname,
                 LayerHandle handle,
@@ -366,10 +373,10 @@ public class NbRenameRefactoringPlugin extends AbstractRefactoringPlugin {
     public final class ManifestRenameRefactoringElement extends AbstractRefactoringElement  {
         
         private String attrName;
-        private String sectionName = null;
+        @NullAllowed private String sectionName = null;
         private String oldName;
-        private String oldContent;
-        private String newName;
+        @NullAllowed private String oldContent;
+        @NullAllowed private String newName;
         public ManifestRenameRefactoringElement(String fqname, FileObject parentFile, String attributeValue, String attributeName) {
             super(parentFile);
             this.name = attributeValue;

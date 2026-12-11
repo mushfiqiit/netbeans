@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.php.phpdoc.ui;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.api.util.FileUtils;
 import org.netbeans.modules.php.api.util.StringUtils;
@@ -43,7 +44,7 @@ public class PhpDocPreferencesValidator {
         "PhpDocPreferencesValidator.target.label=Target",
         "PhpDocPreferencesValidator.message.ask.for.dir=NetBeans will ask for the directory before generating documentation.",
     })
-    public PhpDocPreferencesValidator validateTarget(String targetPath) {
+    public PhpDocPreferencesValidator validateTarget(@NullAllowed String targetPath) {
         validateDirectory(true, targetPath, Bundle.PhpDocPreferencesValidator_target_label(), "targetPath"); // NOI18N
         if (!StringUtils.hasText(targetPath)) {
             result.addWarning(new ValidationResult.Message("targetPath", Bundle.PhpDocPreferencesValidator_message_ask_for_dir())); // NOI18N
@@ -61,12 +62,12 @@ public class PhpDocPreferencesValidator {
     }
 
     @NbBundle.Messages("PhpDocPreferencesValidator.configuration.label=XML configuration")
-    public PhpDocPreferencesValidator validateConfiguration(boolean configurationEnabled, String configurationPath) {
+    public PhpDocPreferencesValidator validateConfiguration(boolean configurationEnabled, @NullAllowed String configurationPath) {
         validatePath(configurationEnabled, configurationPath, Bundle.PhpDocPreferencesValidator_configuration_label(), "configurationPath"); // NOI18N
         return this;
     }
 
-    private void validateDirectory(boolean pathEnabled, String path, String label, String source) {
+    private void validateDirectory(boolean pathEnabled, @NullAllowed String path, String label, String source) {
         if (!pathEnabled) {
             return;
         }
@@ -78,7 +79,7 @@ public class PhpDocPreferencesValidator {
         }
     }
 
-    private void validatePath(boolean pathEnabled, String path, String label, String source) {
+    private void validatePath(boolean pathEnabled, @NullAllowed String path, String label, String source) {
         if (!pathEnabled) {
             return;
         }

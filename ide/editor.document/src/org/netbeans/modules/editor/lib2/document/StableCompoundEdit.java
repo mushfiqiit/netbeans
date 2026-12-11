@@ -23,6 +23,7 @@ import java.util.List;
 import javax.swing.undo.CannotRedoException;
 import javax.swing.undo.CannotUndoException;
 import javax.swing.undo.UndoableEdit;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.util.NbBundle;
 
 /**
@@ -206,6 +207,7 @@ public class StableCompoundEdit implements UndoableEdit {
 	return isAnyStatusBit(IN_PROGRESS);
     }
 
+    @CheckForNull
     protected UndoableEdit lastEdit() {
 	int count = edits.size();
 	if (count > 0)

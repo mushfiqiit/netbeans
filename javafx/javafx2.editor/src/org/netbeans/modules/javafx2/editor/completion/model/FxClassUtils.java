@@ -31,6 +31,7 @@ import javax.lang.model.type.ArrayType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.ElementFilter;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 
 /**
@@ -54,6 +55,7 @@ public final class FxClassUtils {
      * @param te type to inspect
      * @return default property name, or {@code null} if default property is not defined for the type.
      */
+    @CheckForNull
     public static String getDefaultProperty(TypeElement te) {
         for (AnnotationMirror an : te.getAnnotationMirrors()) {
             if (!((TypeElement)an.getAnnotationType().asElement()).getQualifiedName().contentEquals(DEFAULT_PROPERTY_TYPE_NAME)) {
@@ -83,6 +85,7 @@ public final class FxClassUtils {
         return false;
     }
 
+    @CheckForNull
     public static ExecutableElement findValueOf(TypeElement te, CompilationInfo ci) {
         TypeElement stringType = ci.getElements().getTypeElement("java.lang.String"); // NOI18N      
          List<ExecutableElement> methods = ElementFilter.methodsIn(te.getEnclosedElements());

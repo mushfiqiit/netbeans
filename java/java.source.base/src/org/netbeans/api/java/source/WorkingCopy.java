@@ -32,6 +32,7 @@ import com.sun.source.tree.MethodInvocationTree;
 import com.sun.source.tree.Tree;
 import com.sun.source.tree.Tree.Kind;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import org.netbeans.api.java.source.support.ErrorAwareTreeScanner;
 import com.sun.tools.javac.tree.JCTree;
@@ -112,14 +113,14 @@ import org.openide.util.Pair;
  */
 public class WorkingCopy extends CompilationController {
 
-    static Reference<WorkingCopy> instance;
+    @NullAllowed static Reference<WorkingCopy> instance;
     private Map<Tree, Tree> changes;
     private Map<Tree, Map<DocTree, DocTree>> docChanges;
-    private Map<JavaFileObject, CompilationUnitTree> externalChanges;
+    @NullAllowed private Map<JavaFileObject, CompilationUnitTree> externalChanges;
     private List<Diff> textualChanges;
     private Map<Integer, String> userInfo;
     private boolean afterCommit = false;
-    private TreeMaker treeMaker;
+    @NullAllowed private TreeMaker treeMaker;
     private Map<Tree, Object> tree2Tag;
     private final ElementOverlay overlay;
     /**
@@ -289,7 +290,7 @@ public class WorkingCopy extends CompilationController {
 
 
         @Override
-        public Object scan(Tree node, Object p) {
+        public Object scan(Tree node, @NullAllowed Object p) {
             if (add) {
                 collectTo.put(node, true);
             } else {
@@ -454,7 +455,7 @@ public class WorkingCopy extends CompilationController {
      * @param nue the new tree
      * @param original the to-be-replaced original
      */
-    synchronized void associateTree(Tree nue, Tree original, boolean force) {
+    synchronized void associateTree(Tree nue, @NullAllowed Tree original, boolean force) {
         if (rewriteHints == null) {
             rewriteHints = HashMap.newHashMap(7);
         }
@@ -606,7 +607,7 @@ public class WorkingCopy extends CompilationController {
 
         if (!REWRITE_WHOLE_FILE) {
             new ErrorAwareTreePathScanner<Void, Void>() {
-                private TreePath currentParent;
+                @NullAllowed private TreePath currentParent;
                 private final Map<Tree, TreePath> tree2Path = new IdentityHashMap<Tree, TreePath>();
                 private final FQNComputer fqn = new FQNComputer();
                 private final Set<Tree> rewriteTarget;
@@ -647,9 +648,9 @@ public class WorkingCopy extends CompilationController {
                  * Will be set to non-null when traversing through variable, which
                  * is a part of variable group.
                  */
-                private TreePath variableParent;
+                @NullAllowed private TreePath variableParent;
                 
-                private Tree     lastVariableItem;
+                @NullAllowed private Tree     lastVariableItem;
                 
                 @Override
                 public Void scan(Tree tree, Void p) {
@@ -848,7 +849,7 @@ public class WorkingCopy extends CompilationController {
                 }
                 
                 @Override
-                public DocTree translate(DocTree tree) {
+                public DocTree translate(@NullAllowed DocTree tree) {
                     if(docMap != null) {
                         DocTree translated = docMap.remove(tree);
                         if (translated != null) {
@@ -983,7 +984,7 @@ public class WorkingCopy extends CompilationController {
         context.usedComments = m;
     }
     
-    private void addPresentInResult(Map<Tree, Boolean> present, Tree t, boolean mark) {
+    private void addPresentInResult(Map<Tree, Boolean> present, @NullAllowed Tree t, boolean mark) {
         present.put(t, Boolean.valueOf(mark));
         CommentSetImpl csi = CommentHandlerService.instance(impl.getJavacTask().getContext()).getComments(t);
         for (RelativePosition pos : RelativePosition.values()) {
@@ -1012,7 +1013,7 @@ public class WorkingCopy extends CompilationController {
         private boolean collectCommentsFromRemovedNodes;
         private Map<Tree, Tree> copyTo = new IdentityHashMap<Tree, Tree>();
         private final CommentHandlerService commentHandler;
-        private Tree parentToCopy;
+        @NullAllowed private Tree parentToCopy;
         private Set<Comment>    retained = new HashSet<Comment>();
         
         CommentReplicator(Set<Tree> presentNodes) {
@@ -1029,14 +1030,15 @@ public class WorkingCopy extends CompilationController {
             }
         }
         
-        private Object scanAndReduce(Tree node, Object p, Object r) {
+        private Object scanAndReduce(Tree node, Object p, @NullAllowed Object r) {
             return reduce(scan(node, p), r);
         }
         
-        private RelativePosition collectToPosition;
+        @NullAllowed private RelativePosition collectToPosition;
 
         /** Scan a list of nodes.
          */
+        @CheckForNull
         @Override
         public Object scan(Iterable<? extends Tree> nodes, Object p) {
             Object r = null;
@@ -1091,7 +1093,7 @@ public class WorkingCopy extends CompilationController {
         }
 
         @Override
-        public Object scan(Tree l, Object p) {
+        public Object scan(Tree l, @NullAllowed Object p) {
             boolean collectChildren = false;
             Tree newParentCopy = null;
             
@@ -1131,6 +1133,7 @@ public class WorkingCopy extends CompilationController {
         }
     }
     
+    @CheckForNull
     private Tree resolveRewriteHint(Tree orig) {
         Tree last;
         Tree target = null;
@@ -1178,7 +1181,7 @@ public class WorkingCopy extends CompilationController {
         return result;
     }
 
-    String template(ElementKind kind) {
+    String template(@NullAllowed ElementKind kind) {
         if(kind == null) {
             return "Templates/Classes/Empty.java"; // NOI18N
         }
@@ -1243,6 +1246,7 @@ public class WorkingCopy extends CompilationController {
 
     boolean invalidateSourceAfter = false;
 
+    @CheckForNull
     List<Difference> getChanges(Map<?, int[]> tag2Span) throws IOException, BadLocationException {
         if (afterCommit)
             throw new IllegalStateException("The commit method can be called only once on a WorkingCopy instance");   //NOI18N

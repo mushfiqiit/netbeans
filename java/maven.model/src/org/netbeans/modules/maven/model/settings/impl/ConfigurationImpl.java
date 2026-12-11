@@ -19,6 +19,7 @@
 package org.netbeans.modules.maven.model.settings.impl;
 
 import java.util.*;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.maven.model.settings.Configuration;
 import org.netbeans.modules.maven.model.settings.SettingsComponentVisitor;
 import org.netbeans.modules.maven.model.settings.SettingsExtensibilityElement;
@@ -77,6 +78,7 @@ public class ConfigurationImpl extends SettingsComponentImpl implements Configur
         }
     }
 
+    @CheckForNull
     @Override
     public String getSimpleParameter(String parameter) {
         List<SettingsExtensibilityElement> list = getConfigurationElements();

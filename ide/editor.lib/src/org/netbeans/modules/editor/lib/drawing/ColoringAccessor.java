@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.editor.lib.drawing;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.Coloring;
 
 /**
@@ -27,13 +29,14 @@ import org.netbeans.editor.Coloring;
  */
 public abstract class ColoringAccessor {
 
-    private static ColoringAccessor ACCESSOR = null;
+    @NullAllowed private static ColoringAccessor ACCESSOR = null;
 
     public static synchronized void register(ColoringAccessor accessor) {
         assert ACCESSOR == null : "Can't register two package accessors!"; //NOI18N
         ACCESSOR = accessor;
     }
 
+    @CheckForNull
     public static synchronized ColoringAccessor get() {
         if (ACCESSOR == null) {
             // Trying to wake up EditorUI ...

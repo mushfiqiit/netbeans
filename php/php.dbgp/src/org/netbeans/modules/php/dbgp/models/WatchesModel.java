@@ -26,6 +26,8 @@ import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.concurrent.atomic.AtomicReference;
 import javax.swing.JToolTip;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.*;
 import org.netbeans.modules.php.dbgp.ModelNode;
 import org.netbeans.modules.php.dbgp.UnsufficientValueException;
@@ -57,7 +59,7 @@ public class WatchesModel extends ViewModelSupport
         fireTreeChanged();
     }
 
-    public void updateExpressionValue( String expr, Property value ){
+    public void updateExpressionValue( String expr, @NullAllowed Property value ){
         ScriptWatchEvaluating[] nodes = myWatcheNodes.get();
         if ( nodes == null ) {
             return;
@@ -240,6 +242,7 @@ public class WatchesModel extends ViewModelSupport
     /* (non-Javadoc)
      * @see org.netbeans.spi.viewmodel.NodeModel#getShortDescription(java.lang.Object)
      */
+    @CheckForNull
     @Override
     public String getShortDescription(Object node) throws UnknownTypeException {
         if (node == null || node == ROOT) {
@@ -284,12 +287,12 @@ public class WatchesModel extends ViewModelSupport
                         ModelEvent.NodeChanged.CHILDREN_MASK));
     }
 
-    void fireTableValueChanged(Object node, String propertyName) {
+    void fireTableValueChanged(Object node, @NullAllowed String propertyName) {
         ((ScriptWatchEvaluating) node).requestValue();
         fireTableValueChangedComputed(node, propertyName);
     }
 
-    private void fireTableValueChangedComputed(Object node, String propertyName) {
+    private void fireTableValueChangedComputed(Object node, @NullAllowed String propertyName) {
         fireChangeEvent(new ModelEvent.TableValueChanged(this, node, propertyName));
     }
 
@@ -320,7 +323,7 @@ public class WatchesModel extends ViewModelSupport
         }
 
         @Override
-        protected synchronized void setEvaluated( Property value ){
+        protected synchronized void setEvaluated( @NullAllowed Property value ){
             super.setEvaluated( value );
         }
 
@@ -335,7 +338,7 @@ public class WatchesModel extends ViewModelSupport
         return myWatches;
     }
 
-    private Listener myListener;
+    @NullAllowed private Listener myListener;
 
     private ContextProvider myLookupProvider;
 
@@ -485,6 +488,7 @@ class WeakProxyListener<T extends
     /* (non-Javadoc)
      * @see org.netbeans.api.debugger.DebuggerManagerListener#initBreakpoints()
      */
+    @CheckForNull
     @Override
     public Breakpoint[] initBreakpoints() {
         return null;

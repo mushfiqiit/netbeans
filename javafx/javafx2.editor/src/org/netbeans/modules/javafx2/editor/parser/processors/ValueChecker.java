@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.javafx2.editor.parser.processors;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javafx2.editor.ErrorMark;
 import org.netbeans.modules.javafx2.editor.completion.beans.FxBean;
 import org.netbeans.modules.javafx2.editor.completion.model.FxNewInstance;
@@ -34,7 +35,7 @@ import static org.netbeans.modules.javafx2.editor.parser.processors.Bundle.*;
  * @author sdedic
  */
 public class ValueChecker  extends FxNodeVisitor.ModelTraversal implements ModelBuilderStep {
-    private BuildEnvironment env;
+    @NullAllowed private BuildEnvironment env;
 
     private ValueChecker(BuildEnvironment env) {
         this.env = env;

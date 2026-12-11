@@ -23,6 +23,8 @@ package org.openide.loaders;
 import java.io.IOException;
 import java.util.*;
 import java.util.logging.Level;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileSystem;
 import org.openide.util.Exceptions;
 import org.openide.util.actions.SystemAction;
@@ -35,11 +37,11 @@ final class DataLdrActions extends FolderInstance {
     /** Reference<DataLoader> to know for what loader we work */
     private java.lang.ref.Reference<DataLoader> ref;
     /** last creating task */
-    private org.openide.util.Task creation;
+    @NullAllowed private org.openide.util.Task creation;
     /** processor to use */
     private static org.openide.util.RequestProcessor RP = new org.openide.util.RequestProcessor ("Loader Actions");
     
-    public DataLdrActions (DataFolder f, DataLoader l) {
+    public DataLdrActions (DataFolder f, @NullAllowed DataLoader l) {
         super (f);
         
         this.ref = new java.lang.ref.WeakReference<DataLoader> (l);
@@ -166,6 +168,7 @@ final class DataLdrActions extends FolderInstance {
     }
 
     /** Currently not recursive */
+    @CheckForNull
     protected org.openide.cookies.InstanceCookie acceptFolder (DataFolder df) {
         return null;
     }

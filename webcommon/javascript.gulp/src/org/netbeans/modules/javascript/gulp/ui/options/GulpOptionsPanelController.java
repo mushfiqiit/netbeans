@@ -24,6 +24,7 @@ import java.beans.PropertyChangeSupport;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript.gulp.options.GulpOptions;
 import org.netbeans.modules.javascript.gulp.options.GulpOptionsValidator;
 import org.netbeans.modules.web.common.api.ValidationResult;
@@ -47,7 +48,7 @@ public class GulpOptionsPanelController extends OptionsPanelController implement
     private final PropertyChangeSupport propertyChangeSupport = new PropertyChangeSupport(this);
 
     // @GuardedBy("EDT")
-    private GulpOptionsPanel gulpOptionsPanel;
+    @NullAllowed private GulpOptionsPanel gulpOptionsPanel;
     private volatile boolean changed = false;
     private boolean firstOpening = true;
 

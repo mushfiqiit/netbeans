@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.autoupdate.services;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.UpdateManager;
 import org.netbeans.modules.autoupdate.updateprovider.ModuleItem;
 
@@ -28,7 +29,7 @@ import org.netbeans.modules.autoupdate.updateprovider.ModuleItem;
  */
 public class KitModuleUpdateElementImpl extends ModuleUpdateElementImpl {
     
-    public KitModuleUpdateElementImpl (ModuleItem item, String providerName) {
+    public KitModuleUpdateElementImpl (ModuleItem item, @NullAllowed String providerName) {
         super (item, providerName);
     }
     

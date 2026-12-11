@@ -24,6 +24,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.nativeexecution.ConnectionManagerAccessor;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironmentFactory;
@@ -57,11 +59,11 @@ public final class Authentication {
     private static final String METHODS_SUFFIX = ".methods"; // NOI18N
     private static final String TIMEOUT_SUFFIX = ".timeout"; // NOI18N
     private static final boolean isUnitTest = Boolean.getBoolean("nativeexecution.mode.unittest"); // NOI18N
-    private static final String knownHostsFile;
-    private static String lastSSHKeyFile;
+    @NullAllowed private static final String knownHostsFile;
+    @NullAllowed private static String lastSSHKeyFile;
     private final ExecutionEnvironment env;
-    private final String pref_key;
-    private String sshKeyFile;
+    @NullAllowed private final String pref_key;
+    @NullAllowed private String sshKeyFile;
     private Type type = Type.UNDEFINED;
     private MethodList authenticationMethods = DEFAULT_METHODS;
     private int timeout = Integer.getInteger("jsch.connection.timeout", 10000)/1000; // NOI18N
@@ -141,11 +143,12 @@ public final class Authentication {
         type = Type.PASSWORD;
     }
 
+    @CheckForNull
     public String getKnownHostsFile() {
         return knownHostsFile;
     }
 
-    public void setSSHKeyFile(String filename) throws IllegalArgumentException {
+    public void setSSHKeyFile(@NullAllowed String filename) throws IllegalArgumentException {
         if (!isValidSSHKeyFile(filename)) {
             throw new IllegalArgumentException("Invalid ssh key file " + filename); // NOI18N
         }
@@ -154,7 +157,7 @@ public final class Authentication {
         sshKeyFile = filename;
     }
 
-    public static boolean isValidSSHKeyFile(String filename) {
+    public static boolean isValidSSHKeyFile(@NullAllowed String filename) {
         JSch test = new JSch();
 
         try {
@@ -243,10 +246,12 @@ public final class Authentication {
         access.changeAuth(env, this);
     }
 
+    @CheckForNull
     public String getKey() {
         return getSSHKeyFile();
     }
 
+    @CheckForNull
     public String getSSHKeyFile() {
         return sshKeyFile;
     }
@@ -288,6 +293,7 @@ public final class Authentication {
             return hasKeyFile;
         }
 
+        @CheckForNull
         private static Method byID(String id) {
             for (Method m : values()) {
                 if (m.id.equals(id)) {

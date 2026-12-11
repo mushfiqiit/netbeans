@@ -33,6 +33,8 @@ import com.sun.source.tree.ExpressionTree;
 import com.sun.source.util.SourcePositions;
 import com.sun.source.util.TreePath;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.lexer.JavaTokenId;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.JavaSource.Phase;
@@ -63,8 +65,8 @@ public class JavaCodeTemplateFilter implements CodeTemplateFilter {
     private static final String EXPRESSION = "EXPRESSION"; //NOI18N
     private static final String CLASS_HEADER = "CLASS_HEADER"; //NOI18N
     
-    private Tree.Kind treeKindCtx = null;
-    private String stringCtx = null;
+    @NullAllowed private Tree.Kind treeKindCtx = null;
+    @NullAllowed private String stringCtx = null;
     
     private JavaCodeTemplateFilter(Document doc, int startOffset, int endOffset) {
         if (Utilities.isJavaContext(doc, startOffset, true)) {
@@ -178,6 +180,7 @@ public class JavaCodeTemplateFilter implements CodeTemplateFilter {
         return false;
     }
     
+    @CheckForNull
     private TokenId skipNextWhitespaces(TokenSequence<?> tokenSequence) {
         TokenId tokenId = null;
         while (tokenSequence.moveNext()) {

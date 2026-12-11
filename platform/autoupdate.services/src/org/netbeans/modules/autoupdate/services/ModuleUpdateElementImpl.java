@@ -25,6 +25,8 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.Module;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.UpdateElement;
 import org.netbeans.api.autoupdate.UpdateManager;
 import org.netbeans.api.autoupdate.UpdateManager.TYPE;
@@ -44,25 +46,25 @@ public class ModuleUpdateElementImpl extends UpdateElementImpl {
     private String codeName;
     private String displayName;
     private SpecificationVersion specVersion;
-    private String description;
-    private String source;
-    private String author;
-    private String homepage;
+    @NullAllowed private String description;
+    @NullAllowed private String source;
+    @NullAllowed private String author;
+    @NullAllowed private String homepage;
     private int downloadSize;
-    private String category;
-    private String rawCategory;
+    @NullAllowed private String category;
+    @NullAllowed private String rawCategory;
     private InstallInfo installInfo;
     private static final Logger log = Logger.getLogger (ModuleUpdateElementImpl.class.getName ());
     private ModuleInfo moduleInfo;
     private ModuleItem item;
-    private String providerName;
-    private String date;
+    @NullAllowed private String providerName;
+    @NullAllowed private String date;
     private boolean isEager;
     private boolean isAutoload;
     private boolean isPreferredUpdate;
-    private String installationCluster;
+    @NullAllowed private String installationCluster;
     
-    public ModuleUpdateElementImpl (ModuleItem item, String providerName) {
+    public ModuleUpdateElementImpl (ModuleItem item, @NullAllowed String providerName) {
         super (item, providerName);
         this.moduleInfo = item.getModuleInfo ();
         this.item = item;
@@ -110,6 +112,7 @@ public class ModuleUpdateElementImpl extends UpdateElementImpl {
         return description;
     }
     
+    @CheckForNull
     @Override
     public String getNotification() {
         String notification = item.getModuleNotification ();
@@ -119,11 +122,13 @@ public class ModuleUpdateElementImpl extends UpdateElementImpl {
         return notification;
     }
     
+    @CheckForNull
     @Override
     public String getAuthor () {
         return author;
     }
     
+    @CheckForNull
     @Override
     public String getHomepage () {
         return homepage;
@@ -145,6 +150,7 @@ public class ModuleUpdateElementImpl extends UpdateElementImpl {
         return source;
     }
     
+    @CheckForNull
     @Override
     public String getDate () {
         return date;
@@ -178,6 +184,7 @@ public class ModuleUpdateElementImpl extends UpdateElementImpl {
         return category;
     }
     
+    @CheckForNull
     @Override
     public String getLicenseId() {
         if (item instanceof InstalledModuleItem) {
@@ -196,6 +203,7 @@ public class ModuleUpdateElementImpl extends UpdateElementImpl {
         return null;
     }
     
+    @CheckForNull
     @Override
     public String getLicence () {
         return item.getAgreement ();
@@ -255,6 +263,7 @@ public class ModuleUpdateElementImpl extends UpdateElementImpl {
         return Utilities.toModule(getCodeName (), null) == null ? false : Utilities.toModule(getCodeName (), null).isFixed ();
     }
     
+    @CheckForNull
     public String getInstallationCluster() {
         if (! (item instanceof InstalledModuleItem)) {
             return null;
@@ -265,6 +274,7 @@ public class ModuleUpdateElementImpl extends UpdateElementImpl {
         return installationCluster;
     }
     
+    @CheckForNull
     private String findInstallationCluster() {
         Module m = Utilities.toModule(this.moduleInfo);
         if (m == null) {

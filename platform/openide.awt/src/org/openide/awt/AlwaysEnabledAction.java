@@ -45,6 +45,8 @@ import javax.swing.Icon;
 import javax.swing.JCheckBoxMenuItem;
 import javax.swing.JMenuItem;
 import javax.swing.JToggleButton;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.ContextAwareAction;
 import org.openide.util.ImageUtilities;
 import org.openide.util.Lookup;
@@ -76,10 +78,10 @@ implements PropertyChangeListener, ContextAwareAction {
     }
 
     final Map<String, Object> map;
-    private final AlwaysEnabledAction parent;
-    private PropertyChangeListener weakL;
-    ActionListener delegate;
-    final Lookup context;
+    @NullAllowed private final AlwaysEnabledAction parent;
+    @NullAllowed private PropertyChangeListener weakL;
+    @NullAllowed ActionListener delegate;
+    @NullAllowed final Lookup context;
     final Object equals;
 
     public AlwaysEnabledAction(Map<String, Object> m) {
@@ -98,7 +100,7 @@ implements PropertyChangeListener, ContextAwareAction {
         this.equals = equals;
     }
 
-    private static ActionListener bindToContext(ActionListener a, Lookup context) {
+    private static ActionListener bindToContext(ActionListener a, @NullAllowed Lookup context) {
         if (context != null) {
             if (a instanceof ContextAwareAction) {
                 return ((ContextAwareAction)a).createContextAwareInstance(context);
@@ -179,6 +181,7 @@ implements PropertyChangeListener, ContextAwareAction {
         ActionInvoker.invokeAction(this, e, async, ar);
     }
 
+    @CheckForNull
     @Override
     public Object getValue(String name) {
         if (delegate instanceof Action) {
@@ -198,6 +201,7 @@ implements PropertyChangeListener, ContextAwareAction {
         return o != null ? o : super.getValue(name);
     }
 
+    @CheckForNull
     static final Object extractCommonAttribute(Map<String, Object> fo, String name) {
         try {
         if (Action.NAME.equals(name)) {
@@ -312,15 +316,15 @@ implements PropertyChangeListener, ContextAwareAction {
             }
         };
 
-        private JCheckBoxMenuItem menuItem;
+        @NullAllowed private JCheckBoxMenuItem menuItem;
 
-        private JCheckBoxMenuItem popupItem;
+        @NullAllowed private JCheckBoxMenuItem popupItem;
 
-        private Set<AbstractButton> toolbarItems;
+        @NullAllowed private Set<AbstractButton> toolbarItems;
 
-        private Preferences preferencesNode;
+        @NullAllowed private Preferences preferencesNode;
 
-        private Lookup.Result<Preferences> preferencesNodeResult;
+        @NullAllowed private Lookup.Result<Preferences> preferencesNodeResult;
 
         private boolean prefsListening;
 
@@ -417,6 +421,7 @@ implements PropertyChangeListener, ContextAwareAction {
             }
         }
 
+        @CheckForNull
         private synchronized Preferences prefs() {
             if (preferencesNode == null) {
                 Object prefsNodeOrLookup = getValue(PREFERENCES_NODE);
@@ -493,7 +498,7 @@ implements PropertyChangeListener, ContextAwareAction {
      * Copied from Toolbar.java and made a toggle button.
      */
     static class DefaultIconToggleButton extends JToggleButton {
-        private Icon unknownIcon;
+        @NullAllowed private Icon unknownIcon;
 
         @Override
         public Icon getIcon() {

@@ -35,6 +35,8 @@ import javax.swing.LayoutStyle;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.javascript.nodejs.platform.NodeJsSupport;
 import org.netbeans.modules.javascript.nodejs.preferences.NodeJsPreferences;
@@ -55,8 +57,8 @@ public class NodeJsRunPanel extends JPanel implements CustomizerPanelImplementat
     private final NodeJsPreferences preferences;
     private final ChangeSupport changeSupport = new ChangeSupport(this);
 
-    private volatile String startFile;
-    private volatile String args;
+    @NullAllowed private volatile String startFile;
+    @NullAllowed private volatile String args;
     private volatile boolean restart;
 
 
@@ -114,11 +116,13 @@ public class NodeJsRunPanel extends JPanel implements CustomizerPanelImplementat
         return this;
     }
 
+    @CheckForNull
     @Override
     public String getErrorMessage() {
         return validateData().getFirstErrorMessage();
     }
 
+    @CheckForNull
     @NbBundle.Messages("NodeJsRunPanel.sources.none=Source folder is needed to run project JavaScript files (set it in Sources category).")
     @Override
     public String getWarningMessage() {

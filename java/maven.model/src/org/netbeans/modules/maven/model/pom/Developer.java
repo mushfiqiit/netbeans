@@ -19,6 +19,7 @@
 package org.netbeans.modules.maven.model.pom;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 
 /**
@@ -89,6 +90,7 @@ public interface Developer extends IdPOMComponent {
      * POM RELATED PROPERTY
      * @return
      */
+    @CheckForNull
     List<String> getRoles();
     void addRole(String role);
     void removeRole(String role);

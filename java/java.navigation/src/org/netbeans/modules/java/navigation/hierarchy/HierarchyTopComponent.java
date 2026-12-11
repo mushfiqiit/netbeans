@@ -58,6 +58,7 @@ import javax.swing.event.ListDataEvent;
 import javax.swing.event.ListDataListener;
 import javax.swing.text.JTextComponent;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.api.java.source.CompilationController;
@@ -130,7 +131,7 @@ public final class HierarchyTopComponent extends TopComponent implements Explore
     private static final String ACTIVE_CONTENT = "active-content";  //NOI18N
     private static final String PROP_LOWER_TOOLBAR_EXPANDED = "filtersPanelTap.expanded"; //NOI18N
     
-    private static HierarchyTopComponent instance;
+    @NullAllowed private static HierarchyTopComponent instance;
 
     private final SelectJavadocTask jdocFinder;
     private final RequestProcessor.Task jdocTask;
@@ -628,7 +629,7 @@ public final class HierarchyTopComponent extends TopComponent implements Explore
 
     private static final class RootChildren extends Children.Array {
         
-        void set (Node node) {
+        void set (@NullAllowed Node node) {
             remove(getNodes(true));
             if (node != null) {
                 add(new Node[] {node});

@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.refactoring.java.ui;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.fileinfo.NonRecursiveFolder;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.TreePathHandle;
@@ -30,6 +31,7 @@ import org.openide.filesystems.FileObject;
  */
 public interface JavaRefactoringUIFactory {
     
+    @CheckForNull
     public abstract RefactoringUI create(
             CompilationInfo info,
             TreePathHandle[] handles,

@@ -32,6 +32,8 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.api.project.ProjectUtils;
@@ -55,12 +57,12 @@ public class MobileConfigurationsProvider implements ProjectConfigurationProvide
 
     private Project p;
     private Map<String, MobileConfigurationImpl> configs;
-    private FileObject configDir;
+    @NullAllowed private FileObject configDir;
     private FileObject nbProjectDir;
     private PropertyChangeSupport support = new PropertyChangeSupport(this);
     private static final Logger LOGGER = Logger.getLogger(MobileConfigurationsProvider.class.getName());
-    private FileChangeListener fclWeakNB;
-    private FileChangeListener fclWeakConfig;    
+    @NullAllowed private FileChangeListener fclWeakNB;
+    @NullAllowed private FileChangeListener fclWeakConfig;    
     
     private static final String PROP_CONFIG = "config"; //NOI18N
     
@@ -165,6 +167,7 @@ public class MobileConfigurationsProvider implements ProjectConfigurationProvide
     }
 
 //    @Override
+    @CheckForNull
     public String createConfiguration(String configurationType, String configurationName) {
         EditableProperties props = new EditableProperties(true);
         props.put("type", configurationType); //NOI18N
@@ -180,6 +183,7 @@ public class MobileConfigurationsProvider implements ProjectConfigurationProvide
         return null;
     }
 
+    @CheckForNull
     @Override
     public MobileConfigurationImpl getActiveConfiguration() {
         if (configs == null) {
@@ -203,6 +207,7 @@ public class MobileConfigurationsProvider implements ProjectConfigurationProvide
         prefs.put(PROP_CONFIG, c.getId());
     }
 
+    @CheckForNull
     private MobileConfigurationImpl getDefaultConfiguration() {
         if (configs.size() > 0) {
             return configs.values().iterator().next();

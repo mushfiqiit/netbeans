@@ -26,6 +26,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArraySet;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.api.queries.SharabilityQuery.Sharability;
 import org.netbeans.modules.web.clientproject.env.CommonProjectHelper;
@@ -44,7 +45,7 @@ public final class SharabilityQueryImpl implements SharabilityQueryImplementatio
     private final Set<String> sourceRootProperties;
 
     // @GuardedBy("this")
-    private SharabilityQueryImplementation2 delegate;
+    @NullAllowed private SharabilityQueryImplementation2 delegate;
 
 
     private SharabilityQueryImpl(CommonProjectHelper helper, Values evaluator, String... sourceRootProperties) {

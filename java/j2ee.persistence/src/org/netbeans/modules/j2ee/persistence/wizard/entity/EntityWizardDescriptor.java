@@ -26,6 +26,7 @@ import java.util.Iterator;
 import java.util.List;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
@@ -44,7 +45,7 @@ public class EntityWizardDescriptor implements WizardDescriptor.FinishablePanel,
     
     private EntityWizardPanel p;
     private List changeListeners = new ArrayList();
-    private WizardDescriptor wizardDescriptor;
+    @NullAllowed private WizardDescriptor wizardDescriptor;
     private Project project;
     
     @Override
@@ -171,7 +172,7 @@ public class EntityWizardDescriptor implements WizardDescriptor.FinishablePanel,
     }
     
     @Override
-    public void stateChanged(ChangeEvent e) {
+    public void stateChanged(@NullAllowed ChangeEvent e) {
         fireChangeEvent();
     }
 

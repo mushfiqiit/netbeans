@@ -33,6 +33,7 @@ import java.util.regex.Pattern;
 import org.apache.tools.ant.module.spi.AntEvent;
 import org.apache.tools.ant.module.spi.AntLogger;
 import org.apache.tools.ant.module.spi.AntSession;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
@@ -120,6 +121,7 @@ public final class JavaAntLogger extends AntLogger {
     private static final Pattern STACK_TRACE = Pattern.compile(
             "(.*?((?:" + JIDENT + "[.])*)(" + JIDENT + ")[.](?:" + JIDENT + "|<init>|<clinit>)" + // NOI18N
             "[(])(((?:"+JIDENT+"(?:\\."+JIDENT+")*/)?" + JIDENT + "[.]java):([0-9]+)|Unknown Source)([)].*)"); // NOI18N
+    @CheckForNull
     static StackTraceParse/*|null*/ parseStackTraceLine(String line) {
         if (line.length() >= LOGGER_MAX_LINE_LENGTH) { // too long message, probably coming from user, so do not check for stacktrace
             return null;
@@ -209,13 +211,13 @@ public final class JavaAntLogger extends AntLogger {
      * Data stored in the session.
      */
     private static final class SessionData {
-        public ClassPath platformSources = null;
-        public String classpath = null;
-        public String modulepath = null;
-        public String upgradeModulepath = null;
-        public volatile Collection<FileObject> searchSourceRoots = null;
-        public volatile String possibleExceptionText = null;
-        public volatile String lastExceptionMessage = null;
+        @NullAllowed public ClassPath platformSources = null;
+        @NullAllowed public String classpath = null;
+        @NullAllowed public String modulepath = null;
+        @NullAllowed public String upgradeModulepath = null;
+        @NullAllowed public volatile Collection<FileObject> searchSourceRoots = null;
+        @NullAllowed public volatile String possibleExceptionText = null;
+        @NullAllowed public volatile String lastExceptionMessage = null;
         public SessionData() {}
 
         public void setClasspath(String cp) {
@@ -347,6 +349,7 @@ public final class JavaAntLogger extends AntLogger {
         }
     }
     
+    @CheckForNull
     private ClassPath findPlatformSources(String javaExecutable) {
         for (JavaPlatform p : JavaPlatformManager.getDefault().getInstalledPlatforms()) {
             FileObject fo = p.findTool("java"); // NOI18N
@@ -442,6 +445,7 @@ public final class JavaAntLogger extends AntLogger {
         }
     }
     
+    @CheckForNull
     private static String guessExceptionMessage(SessionData data) {
         final String pet = data.possibleExceptionText;
         String lem = data.lastExceptionMessage;

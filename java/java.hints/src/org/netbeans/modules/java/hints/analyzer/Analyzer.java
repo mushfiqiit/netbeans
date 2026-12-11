@@ -31,6 +31,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import javax.swing.SwingUtilities;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.ClasspathInfo;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.JavaSource;
@@ -174,6 +175,7 @@ public class Analyzer implements Runnable {
         RP.post(new Analyzer(context, abCancel, h, hintsSettings));
     }
     
+    @CheckForNull
     public static Lookup normalizeLookup(Lookup l) {
         if (!l.lookupAll(Project.class).isEmpty()) {
             return Lookups.fixed(l.lookupAll(Project.class).toArray(new Object[0]));

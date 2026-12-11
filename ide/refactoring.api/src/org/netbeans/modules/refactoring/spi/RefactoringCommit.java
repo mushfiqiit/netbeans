@@ -24,6 +24,7 @@ import java.util.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.refactoring.api.ProgressEvent;
 import org.netbeans.modules.refactoring.api.ProgressListener;
 import org.netbeans.modules.refactoring.api.impl.CannotRedoRefactoring;
@@ -45,7 +46,7 @@ import org.openide.util.Exceptions;
  public final class RefactoringCommit implements Transaction, ProgressProvider {
  
      private static final Logger LOG = Logger.getLogger(RefactoringCommit.class.getName());
-     private ProgressSupport progressSupport;
+     @NullAllowed private ProgressSupport progressSupport;
  
      /**
       * FileObjects modified by this Transaction

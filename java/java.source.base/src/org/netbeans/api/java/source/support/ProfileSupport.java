@@ -121,9 +121,9 @@ public class ProfileSupport {
     public static class Violation {
 
         private final URL root;
-        private final Profile profile;
-        private final URL file;
-        private final ElementHandle<TypeElement> type;
+        @NullAllowed private final Profile profile;
+        @NullAllowed private final URL file;
+        @NullAllowed private final ElementHandle<TypeElement> type;
 
         private Violation(
                 @NonNull final URL root,
@@ -319,7 +319,7 @@ public class ProfileSupport {
     private static final class Context {
 
         private final ArchiveCache archiveCache;
-        private final TypeCache typeCache;
+        @NullAllowed private final TypeCache typeCache;
         private final Profile profileToCheck;
         private final ViolationCollectorFactory factory;
         private final Set<Validation> validations;
@@ -645,7 +645,7 @@ public class ProfileSupport {
                 1<<10);
 
         //@GuardedBy("ArchiveCache.class")
-        private static volatile ArchiveCache instance;
+        @NullAllowed private static volatile ArchiveCache instance;
 
         //@GuardedBy("cache")
         private final Map<Key,Union2<Profile,String>> cache;

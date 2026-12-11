@@ -24,6 +24,8 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.java.platform.JavaPlatformManager;
 import org.netbeans.modules.gradle.spi.Utils;
@@ -45,7 +47,7 @@ public final class JavaToolchainSupport {
 
     private final Map<File, JavaPlatform> platformCache;
 
-    private static JavaToolchainSupport instance;
+    @NullAllowed private static JavaToolchainSupport instance;
     
     private JavaToolchainSupport() {
         platformCache = new ConcurrentHashMap<>();
@@ -70,6 +72,7 @@ public final class JavaToolchainSupport {
         return home.isDirectory() ? platformCache.computeIfAbsent(home, this::detectPlatform) : null;
     }
     
+    @CheckForNull
     private JavaPlatform detectPlatform(File home) {
         FileObject h = FileUtil.toFileObject(home);
         for (JavaPlatform platform : JavaPlatformManager.getDefault().getInstalledPlatforms()) {

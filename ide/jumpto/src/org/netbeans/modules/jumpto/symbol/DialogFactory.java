@@ -26,6 +26,7 @@ import java.awt.event.ActionListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import javax.swing.JButton;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.jumpto.type.UiOptions;
 import org.openide.DialogDescriptor;
 import org.openide.DialogDisplayer;
@@ -39,7 +40,7 @@ import org.openide.util.Utilities;
  */
 class DialogFactory {
 
-    private static Dimension initialDimension;
+    @NullAllowed private static Dimension initialDimension;
 
     static Dialog createDialog(
             final String title,

@@ -112,7 +112,7 @@ public interface ProjectProblemsProvider {
      */
     public final class Result {
         private final Status status;
-        private final String message;
+        @NullAllowed private final String message;
 
         private Result(
             @NonNull final Status status,

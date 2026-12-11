@@ -26,6 +26,7 @@ import java.util.prefs.Preferences;
 import javax.swing.JComponent;
 import javax.xml.namespace.QName;
 import org.apache.maven.artifact.versioning.ComparableVersion;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.editor.NbEditorUtilities;
 import org.netbeans.modules.maven.api.Constants;
@@ -253,11 +254,13 @@ public class UseReleaseOptionHint implements POMErrorFixProvider {
         return config;
     }
 
+    @CheckForNull
     @Override
     public String getSavedValue(JComponent customizer, String key) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public JComponent getCustomizer(Preferences preferences) {
         return null;

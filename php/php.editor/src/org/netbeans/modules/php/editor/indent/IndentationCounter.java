@@ -26,6 +26,7 @@ import java.util.Map;
 import java.util.Set;
 import javax.swing.text.BadLocationException;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenId;
@@ -1040,14 +1041,14 @@ public class IndentationCounter {
 
     private static class ScopeDelimiter {
         private PHPTokenId tokenId;
-        private String tokenContent;
+        @NullAllowed private String tokenContent;
         private int indentDelta;
 
         public ScopeDelimiter(PHPTokenId tokenId, int indentDelta) {
             this(tokenId, null, indentDelta);
         }
 
-        public ScopeDelimiter(PHPTokenId tokenId, String tokenContent, int indentDelta) {
+        public ScopeDelimiter(PHPTokenId tokenId, @NullAllowed String tokenContent, int indentDelta) {
             this.tokenId = tokenId;
             this.tokenContent = tokenContent;
             this.indentDelta = indentDelta;

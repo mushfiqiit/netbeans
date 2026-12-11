@@ -23,6 +23,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.lexer.Language;
 import org.netbeans.api.lexer.LanguagePath;
 import org.netbeans.api.lexer.Token;
@@ -42,6 +43,7 @@ public final class LatteLexerUtils {
     private LatteLexerUtils() {
     }
 
+    @CheckForNull
     public static LanguagePath fetchLanguagePath(TokenHierarchy<?> tokenHierarchy, Language<?> language) {
         LanguagePath result = null;
         for (LanguagePath languagePath : tokenHierarchy.languagePaths()) {

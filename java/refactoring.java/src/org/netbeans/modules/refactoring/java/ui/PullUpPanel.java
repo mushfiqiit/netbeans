@@ -33,6 +33,8 @@ import javax.swing.event.ChangeListener;
 import javax.swing.event.TableModelEvent;
 import javax.swing.event.TableModelListener;
 import javax.swing.table.AbstractTableModel;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.*;
 import org.netbeans.api.java.source.ui.ElementHeaders;
 import org.netbeans.modules.refactoring.java.RefactoringUtils;
@@ -88,8 +90,9 @@ public class PullUpPanel extends JPanel implements CustomRefactoringPanel {
             // override the extractText method to add "implements " prefix to the text
             // in case the value is instance of MultipartId (i.e. it represents an interface
             // name from implements clause)
+            @CheckForNull
             @Override
-            protected String extractText(Object value) {
+            protected String extractText(@NullAllowed Object value) {
                 String displayValue = super.extractText(value);
                 if (value instanceof MemberInfo && (((MemberInfo)value).getGroup()==MemberInfo.Group.IMPLEMENTS)) {
                     displayValue = "implements " + displayValue; // NOI18N

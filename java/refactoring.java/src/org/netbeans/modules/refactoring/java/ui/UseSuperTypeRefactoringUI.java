@@ -29,6 +29,8 @@ package org.netbeans.modules.refactoring.java.ui;
 import com.sun.source.util.TreePath;
 import javax.lang.model.element.Element;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.fileinfo.NonRecursiveFolder;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.ElementHandle;
@@ -53,10 +55,10 @@ import org.openide.util.NbBundle;
  */
 public class UseSuperTypeRefactoringUI implements RefactoringUI, JavaRefactoringUIFactory {
     
-    private TreePathHandle subType;
+    @NullAllowed private TreePathHandle subType;
     private UseSuperTypeRefactoring refactoring;
     private UseSuperTypePanel panel;
-    private ElementHandle superType;
+    @NullAllowed private ElementHandle superType;
     private String className;
 
     /**
@@ -105,6 +107,7 @@ public class UseSuperTypeRefactoringUI implements RefactoringUI, JavaRefactoring
      * Sets the target super type on the underlying refactoring
      * @return 
      */
+    @CheckForNull
     @Override
     public Problem setParameters() {
         superType = panel.getSuperType();
@@ -116,6 +119,7 @@ public class UseSuperTypeRefactoringUI implements RefactoringUI, JavaRefactoring
      * Calls fastCheckParameters on the underlying refactoring
      * @return 
      */
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         superType = panel.getSuperType();
@@ -158,6 +162,7 @@ public class UseSuperTypeRefactoringUI implements RefactoringUI, JavaRefactoring
         return panel;
     }
 
+    @CheckForNull
     @Override
     public RefactoringUI create(CompilationInfo info, TreePathHandle[] handles, FileObject[] files, NonRecursiveFolder[] packages) {
         assert handles.length == 1;

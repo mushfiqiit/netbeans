@@ -90,21 +90,21 @@ public interface CompletionCollector {
     public static final class Builder {
 
         private String label;
-        private String labelDetail;
-        private String labelDescription;
-        private Completion.Kind kind;
-        private List<Completion.Tag> tags;
-        private CompletableFuture<String> detail;
-        private CompletableFuture<String> documentation;
+        @NullAllowed private String labelDetail;
+        @NullAllowed private String labelDescription;
+        @NullAllowed private Completion.Kind kind;
+        @NullAllowed private List<Completion.Tag> tags;
+        @NullAllowed private CompletableFuture<String> detail;
+        @NullAllowed private CompletableFuture<String> documentation;
         private boolean preselect;
-        private String sortText;
-        private String filterText;
-        private String insertText;
-        private Completion.TextFormat insertTextFormat;
-        private TextEdit textEdit;
-        private Command command;
-        private CompletableFuture<List<TextEdit>> additionalTextEdits;
-        private List<Character> commitCharacters;
+        @NullAllowed private String sortText;
+        @NullAllowed private String filterText;
+        @NullAllowed private String insertText;
+        @NullAllowed private Completion.TextFormat insertTextFormat;
+        @NullAllowed private TextEdit textEdit;
+        @NullAllowed private Command command;
+        @NullAllowed private CompletableFuture<List<TextEdit>> additionalTextEdits;
+        @NullAllowed private List<Character> commitCharacters;
 
         private Builder(@NonNull String label) {
             this.label = label;

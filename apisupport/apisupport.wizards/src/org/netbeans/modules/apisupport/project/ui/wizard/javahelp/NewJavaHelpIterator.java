@@ -26,6 +26,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Random;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.api.templates.TemplateRegistration;
 import org.netbeans.modules.apisupport.project.api.ManifestManager;
@@ -45,7 +46,7 @@ import org.openide.util.Exceptions;
 @TemplateRegistration(folder = UIUtil.TEMPLATE_FOLDER, position = 900, displayName = "#Templates/NetBeansModuleDevelopment/newJavaHelp", iconBase = "org/netbeans/modules/apisupport/project/ui/wizard/javahelp/newJavaHelp.png", description = "newJavaHelp.html", category = UIUtil.TEMPLATE_CATEGORY)
 public class NewJavaHelpIterator extends BasicWizardIterator {
     
-    private NewJavaHelpIterator.DataModel data;
+    @NullAllowed private NewJavaHelpIterator.DataModel data;
     
     public Set instantiate() throws IOException {
         CreatedModifiedFiles cmf = data.getCreatedModifiedFiles();
@@ -83,7 +84,7 @@ public class NewJavaHelpIterator extends BasicWizardIterator {
             "template_myplugin-about.html", // NOI18N
         };
         
-        private CreatedModifiedFiles files;
+        @NullAllowed private CreatedModifiedFiles files;
         
         DataModel(WizardDescriptor wiz) {
             super(wiz);

@@ -21,6 +21,8 @@ package org.netbeans.modules.projectimport.eclipse.core.spi;
 
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Represents one classpath entry of an Eclipse project's .classpath file.
@@ -49,15 +51,15 @@ public final class DotClassPathEntry {
     
     private Map<String,String> properties;
     
-    private String absolutePath;
+    @NullAllowed private String absolutePath;
     
-    private String containerMapping;
+    @NullAllowed private String containerMapping;
     
-    private String linkName;
+    @NullAllowed private String linkName;
     
-    private Boolean importSuccessful;
+    @NullAllowed private Boolean importSuccessful;
     
-    public DotClassPathEntry(Map<String, String> properties, String linkName) {
+    public DotClassPathEntry(Map<String, String> properties, @NullAllowed String linkName) {
         this.properties = properties;
         this.linkName = linkName;
     }
@@ -109,7 +111,7 @@ public final class DotClassPathEntry {
      * Returns link name. 
      * @return null if entry was not a link
      */
-    /*public*/ String getLinkName() {
+    /*public*/ @CheckForNull String getLinkName() {
         return linkName;
     }
 
@@ -121,7 +123,7 @@ public final class DotClassPathEntry {
      * Despite being public this method should not be called outside of 
      * eclipse.core module.
      */
-    public void setAbsolutePath(String absolutePath) {
+    public void setAbsolutePath(@NullAllowed String absolutePath) {
         this.absolutePath = absolutePath;
     }
     
@@ -141,6 +143,7 @@ public final class DotClassPathEntry {
      * 
      * <p>Valid only for entry of CONTAINER type.
      */
+    @CheckForNull
     public String getContainerMapping() {
         return containerMapping;
     }
@@ -153,6 +156,7 @@ public final class DotClassPathEntry {
         this.containerMapping = containerMapping;
     }
 
+    @CheckForNull
     public Boolean getImportSuccessful() {
         return importSuccessful;
     }
@@ -185,7 +189,7 @@ public final class DotClassPathEntry {
      * Despite being public this method should not be called outside of 
      * eclipse.core module.
      */
-    public void updateJavadoc(String value) {
+    public void updateJavadoc(@NullAllowed String value) {
         if (value == null) {
             this.properties.remove(ATTRIBUTE_JAVADOC);
         } else {

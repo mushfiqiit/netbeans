@@ -26,6 +26,7 @@ package org.netbeans.modules.gradle.api;
 
 import java.io.Serializable;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Represent a task in a Gradle project.
@@ -38,9 +39,9 @@ public final class GradleTask implements Serializable {
     private static final Pattern CAMLE_CASE_SPLITTER = Pattern.compile("(?<!^)(?=[A-Z0-9])");
 
     final String path;
-    final String group;
+    @NullAllowed final String group;
     final String name;
-    final String description;
+    @NullAllowed final String description;
     final boolean external;
 
     GradleTask(String path, String group, String name, String description) {

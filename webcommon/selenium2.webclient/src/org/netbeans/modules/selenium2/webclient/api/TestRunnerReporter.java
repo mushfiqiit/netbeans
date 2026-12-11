@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
@@ -63,18 +64,18 @@ public final class TestRunnerReporter {
     private final RunInfo runInfo;
 
     private TestSession testSession;
-    private TestSuite testSuite;
+    @NullAllowed private TestSuite testSuite;
     private long testSuiteRuntime = 0;
     private boolean hasTests = false;
     private int testIndex = 0;
-    private Trouble trouble;
+    @NullAllowed private Trouble trouble;
     private final ArrayList<String> stackTrace = new ArrayList<>();
-    private String runningSuite;
+    @NullAllowed private String runningSuite;
     private String testcase;
     private long duration;
     private final boolean showOutput;
     private int multiCapabilities = 0;
-    private String browser;
+    @NullAllowed private String browser;
     private boolean normalSessionEnd = false;
 
     public TestRunnerReporter(RunInfo runInfo, String reporterSuffix) {
@@ -88,6 +89,7 @@ public final class TestRunnerReporter {
      *
      * @return {@code null} if logMessage should not be shown in the output window
      */
+    @CheckForNull
     public String processLine(String logMessage) {
         int index = logMessage.indexOf(NB_LINE);
         String line = removeEscapeCharachters(logMessage).replace(NB_LINE, "");
@@ -340,7 +342,7 @@ public final class TestRunnerReporter {
         addTestCase(name, status, runtime, null);
     }
 
-    private void addTestCase(String name, Status status, long runtime, Trouble trouble) {
+    private void addTestCase(String name, Status status, long runtime, @NullAllowed Trouble trouble) {
         hasTests = true;
         Testcase testCase = new Testcase(name, "Selenium", testSession); // NOI18N
         testCase.setStatus(status);
@@ -372,6 +374,7 @@ public final class TestRunnerReporter {
             this.project = project;
         }
 
+        @CheckForNull
         @Override
         public Pair<File, int[]> parseLocation(String callStack, boolean underTestRoot) {
             Matcher matcher = FILE_LINE_PATTERN_WINDOWS.matcher(callStack.trim());

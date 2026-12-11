@@ -27,6 +27,7 @@ import java.util.SortedMap;
 import java.util.SortedSet;
 import java.util.StringTokenizer;
 import java.util.TreeMap;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.maven.api.FileUtilities;
 
@@ -97,11 +98,13 @@ public final class InstructionsConverter {
         return pkgMap;
     }
 
+    @CheckForNull
     public static String computeEmbedInstruction (Map<String, Boolean> items) {
         // TBD
         return null;
     }
 
+    @CheckForNull
     public static Map<String, Boolean> computeEmbedList (String embedInstruction) {
         // TBD
         return null;

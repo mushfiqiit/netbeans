@@ -20,6 +20,7 @@ package org.netbeans.modules.editor.lib2.view;
 
 import java.awt.Font;
 import java.awt.font.FontRenderContext;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.editor.highlighting.HighlightsSequence;
 
 /**
@@ -43,6 +44,7 @@ public final class ViewRenderContext {
      *
      * @return font rendering context.
      */
+    @CheckForNull
     public FontRenderContext getFontRenderContext() {
         return docView.getFontRenderContext();
     }

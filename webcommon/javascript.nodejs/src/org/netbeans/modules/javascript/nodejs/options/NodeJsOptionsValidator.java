@@ -41,7 +41,7 @@ public class NodeJsOptionsValidator {
         return validateNode(nodeJsOptions.getNode(), includingNodeSources ? nodeJsOptions.getNodeSources() : null);
     }
 
-    public NodeJsOptionsValidator validateNode(String node, @NullAllowed String nodeSources) {
+    public NodeJsOptionsValidator validateNode(@NullAllowed String node, @NullAllowed String nodeSources) {
         ValidationUtils.validateNode(result, node);
         ValidationUtils.validateNodeSources(result, nodeSources);
         return this;
@@ -51,7 +51,7 @@ public class NodeJsOptionsValidator {
         return validateNpm(NodeJsOptions.getInstance().getNpm());
     }
 
-    public NodeJsOptionsValidator validateNpm(String npm) {
+    public NodeJsOptionsValidator validateNpm(@NullAllowed String npm) {
         ValidationUtils.validateNpm(result, npm);
         return this;
     }
@@ -60,7 +60,7 @@ public class NodeJsOptionsValidator {
         return validateExpress(NodeJsOptions.getInstance().getExpress());
     }
 
-    public NodeJsOptionsValidator validateExpress(String express) {
+    public NodeJsOptionsValidator validateExpress(@NullAllowed String express) {
         ValidationUtils.validateExpress(result, express);
         return this;
     }

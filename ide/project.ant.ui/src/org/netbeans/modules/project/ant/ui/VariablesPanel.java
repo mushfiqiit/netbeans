@@ -28,6 +28,7 @@ import java.util.List;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.project.ant.ui.VariablesModel.Variable;
 import org.openide.DialogDescriptor;
 import org.openide.DialogDisplayer;
@@ -57,10 +58,12 @@ public class VariablesPanel extends javax.swing.JPanel implements ExplorerManage
         explorer = new ExplorerManager();
     }
 
+    @CheckForNull
     public static Variable showVariablesCustomizer() {
         return new VariablesPanel().showDialog();
     }
     
+    @CheckForNull
     private Variable showDialog() {
         JPanel inset = new JPanel(new BorderLayout());
         inset.setBorder(new EmptyBorder(12,12,0,12));

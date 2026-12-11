@@ -22,6 +22,7 @@ package org.netbeans.modules.editor.lib.drawing;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.editor.EditorDebug;
 
 /** Draw layer list stores multiple draw-layers sorted
@@ -88,6 +89,7 @@ public final class DrawLayerList {
     /** Remove layer specified by layerName from layer list.
     * @param layer layer to remove from the layer list
     */
+    @CheckForNull
     synchronized DrawLayer remove(String layerName) {
         int ind = indexOf(layerName);
         DrawLayer removed = null;
@@ -112,6 +114,7 @@ public final class DrawLayerList {
         }
     }
 
+    @CheckForNull
     synchronized DrawLayer findLayer(String layerName) {
         int ind = indexOf(layerName);
         return (ind >= 0) ? layers[ind] : null;

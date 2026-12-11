@@ -25,6 +25,8 @@ import org.eclipse.persistence.jpa.jpql.tools.spi.IManagedType;
 import org.eclipse.persistence.jpa.jpql.tools.spi.IManagedTypeProvider;
 import org.eclipse.persistence.jpa.jpql.tools.spi.IMapping;
 import org.eclipse.persistence.jpa.jpql.tools.spi.IType;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.j2ee.metadata.model.api.support.annotation.PersistentObject;
 import org.netbeans.modules.j2ee.persistence.api.metadata.orm.Attributes;
 import org.netbeans.modules.j2ee.persistence.api.metadata.orm.Basic;
@@ -44,7 +46,7 @@ import org.netbeans.modules.j2ee.persistence.spi.jpql.support.JPAAttribute;
 public abstract class ManagedType implements IManagedType {
     private final PersistentObject element;
     private final IManagedTypeProvider provider;
-    private Map<String, IMapping> mappings;
+    @NullAllowed private Map<String, IMapping> mappings;
     private IType type;
 
     public ManagedType(PersistentObject element, IManagedTypeProvider provider){
@@ -53,6 +55,7 @@ public abstract class ManagedType implements IManagedType {
     }
     
 
+    @CheckForNull
     @Override
     public IMapping getMappingNamed(String val) {
         if(mappings == null) {
@@ -155,6 +158,7 @@ public abstract class ManagedType implements IManagedType {
         return mappings;
     }
     
+    @CheckForNull
     abstract Attributes getAttributes(); 
     
 }

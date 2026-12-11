@@ -39,6 +39,7 @@ import javax.swing.event.HyperlinkListener;
 import javax.swing.text.StyledEditorKit;
 import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.StyleSheet;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.NbBundle;
 import org.openide.util.RequestProcessor;
 
@@ -47,13 +48,13 @@ import org.openide.util.RequestProcessor;
  * @author  Jiri Rechtacek, Radek Matous
  */
 public class DetailsPanel extends JTextPane  {
-    private JScrollPane scrollPane;
+    @NullAllowed private JScrollPane scrollPane;
     private HeaderPanel header;
     private JLabel title;
     private JButton button;
     private JButton button2;
     private JPanel rightCornerHeader;
-    private HyperlinkListener hyperlinkListener;
+    @NullAllowed private HyperlinkListener hyperlinkListener;
     private static final RequestProcessor RP = new RequestProcessor(DetailsPanel.class);
     
     public DetailsPanel() {
@@ -133,14 +134,14 @@ public class DetailsPanel extends JTextPane  {
         return scrollPane;
     }
     
-    public void setTitle(String value) {
+    public void setTitle(@NullAllowed String value) {
         getScrollPane().setColumnHeaderView(value != null ? header : null);
         getScrollPane().setCorner(JScrollPane.UPPER_RIGHT_CORNER, value != null ? rightCornerHeader : null);
         if (value != null) {                            
             title.setText("<html><h3>"+value+"</h3></html>"); // NOI18N
         }
     }
-    public void setActionListener(Action action) {
+    public void setActionListener(@NullAllowed Action action) {
         button.setVisible(action != null);
         button.setEnabled(action != null);
         if (action != null) {
@@ -150,7 +151,7 @@ public class DetailsPanel extends JTextPane  {
         }
     }
     
-    public void setActionListener2(Action action) {
+    public void setActionListener2(@NullAllowed Action action) {
         button2.setVisible(action != null);
         button2.setEnabled(action != null);
         if (action != null) {
@@ -174,7 +175,7 @@ public class DetailsPanel extends JTextPane  {
     }
 
     @Override
-    public void setText(String t) {
+    public void setText(@NullAllowed String t) {
         super.setText(t);
         validate();        
     }

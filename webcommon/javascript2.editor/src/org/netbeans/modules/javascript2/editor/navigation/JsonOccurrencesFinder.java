@@ -26,6 +26,7 @@ import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenHierarchy;
 import org.netbeans.api.lexer.TokenSequence;
@@ -51,7 +52,7 @@ public class JsonOccurrencesFinder extends OccurrencesFinder<JsonParserResult> {
 
     private final AtomicBoolean cancelled = new AtomicBoolean();
     private int caretPosition;
-    private Map<OffsetRange, ColoringAttributes> range2Attribs;    
+    @NullAllowed private Map<OffsetRange, ColoringAttributes> range2Attribs;    
 
     @Override
     public void setCaretPosition(int position) {

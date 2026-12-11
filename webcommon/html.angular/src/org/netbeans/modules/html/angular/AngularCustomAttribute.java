@@ -19,6 +19,8 @@
 package org.netbeans.modules.html.angular;
 
 import java.io.IOException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.html.angular.model.Directive;
 import java.net.MalformedURLException;
 import java.net.URI;
@@ -43,8 +45,8 @@ import org.openide.util.Exceptions;
 public class AngularCustomAttribute implements CustomAttribute {
 
     private static final Logger LOGGER = Logger.getLogger(AngularCustomAttribute.class.getSimpleName());
-    private static Map<DirectiveConvention, Collection<CustomAttribute>> dc2attr = null;
-    private static Collection<CustomAttribute> attributes = null;
+    @NullAllowed private static Map<DirectiveConvention, Collection<CustomAttribute>> dc2attr = null;
+    @NullAllowed private static Collection<CustomAttribute> attributes = null;
 
     public static synchronized Collection<CustomAttribute> getCustomAttributes(DirectiveConvention convention) {
         if (dc2attr == null) {
@@ -102,6 +104,7 @@ public class AngularCustomAttribute implements CustomAttribute {
                 return AngularDoc.getDefault().getDirectiveDocumentation(directive);
             }
 
+            @CheckForNull
             @Override
             public URL getHelpURL() {
                 try {
@@ -124,6 +127,7 @@ public class AngularCustomAttribute implements CustomAttribute {
         return directive.isAttributeValueTypicallyUsed();
     }
     private static final HelpResolver AJS_HELP_RESOLVER = new HelpResolver() {
+        @CheckForNull
         @Override
         public URL resolveLink(URL baseURL, String relativeLink) {
             LOGGER.log(Level.FINE, "relativeLink = ''{0}''", relativeLink); //NOI18N
@@ -174,6 +178,7 @@ public class AngularCustomAttribute implements CustomAttribute {
             return null;
         }
 
+        @CheckForNull
         private URL getRelativeURL(URL baseurl, String link) {
             if(link.trim().isEmpty()) {
                 return null;

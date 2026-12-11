@@ -20,6 +20,8 @@ package org.netbeans.modules.docker.api;
 
 import java.io.IOException;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.docker.DockerConfig;
 
 /**
@@ -43,7 +45,8 @@ public final class CredentialsManager {
         return DockerConfig.getDefault().getAllCredentials();
     }
 
-    public Credentials getCredentials(String registry) throws IOException {
+    @CheckForNull
+    public Credentials getCredentials(@NullAllowed String registry) throws IOException {
         //assert !SwingUtilities.isEventDispatchThread();
         return DockerConfig.getDefault().getCredentials(registry);
     }

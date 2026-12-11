@@ -30,6 +30,7 @@ import javax.swing.border.EtchedBorder;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.tree.TreeSelectionModel;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.WizardDescriptor;
 import org.openide.awt.HtmlBrowser;
 import org.openide.awt.Mnemonics;
@@ -60,24 +61,24 @@ final class TemplateWizard1 extends javax.swing.JPanel implements DataFilter,
      */
     private static final String PROP_CONTENT_DATA = WizardDescriptor.PROP_CONTENT_DATA; // NOI18N
     /** listener to changes in the wizard */
-    private ChangeListener listener;
+    @NullAllowed private ChangeListener listener;
     /** selected template */
-    private DataObject template;
+    @NullAllowed private DataObject template;
     /** templates root */
-    private DataFolder templatesRoot;
+    @NullAllowed private DataFolder templatesRoot;
     /** manager for templates tree view */
-    private ExplorerManager manager;
+    @NullAllowed private ExplorerManager manager;
     
     /** Initialization data structure for passing data between
      * asynchronous background initialization and UI update */
     private static final class InitData {
         HtmlBrowser browser;
-        String noDescMsg;
-        Border noDescBorder;
+        @NullAllowed String noDescMsg;
+        @NullAllowed Border noDescBorder;
     }; // end of InitData
     
     /** holds init data for async initialization */
-    private InitData initData;
+    @NullAllowed private InitData initData;
     
     /** Creates new form NewFromTemplatePanel */
     public TemplateWizard1 () {
@@ -171,7 +172,7 @@ final class TemplateWizard1 extends javax.swing.JPanel implements DataFilter,
     /** Updates the root of templates.
      * @param root the root folder
      */
-    private void updateRootNode (DataFolder root) {
+    private void updateRootNode (@NullAllowed DataFolder root) {
         if (root == null) {
             FileObject fo = FileUtil.getConfigFile("Templates"); // NOI18N
             if (fo != null && fo.isFolder ())
@@ -233,9 +234,9 @@ final class TemplateWizard1 extends javax.swing.JPanel implements DataFilter,
 
     private static class DataShadowFilterNode extends FilterNode {
         
-        private String name;
+        @NullAllowed private String name;
         
-        public DataShadowFilterNode (Node or, org.openide.nodes.Children children, String name) {
+        public DataShadowFilterNode (Node or, org.openide.nodes.Children children, @NullAllowed String name) {
             super (or, children);
             this.name = name;
             disableDelegation(FilterNode.DELEGATE_SET_DISPLAY_NAME);
@@ -256,7 +257,7 @@ final class TemplateWizard1 extends javax.swing.JPanel implements DataFilter,
     /** Updates description to reflect the one associated with given object.
     * @param obj object
     */
-    private void updateDescription (DataObject obj) {
+    private void updateDescription (@NullAllowed DataObject obj) {
         java.net.URL url = null;
         if (obj != null) {
             url = TemplateWizard.getDescription (obj);
@@ -460,7 +461,7 @@ final class TemplateWizard1 extends javax.swing.JPanel implements DataFilter,
         }
 
         RequestProcessor.getDefault ().post (new Runnable () {
-            private Node selection;
+            @NullAllowed private Node selection;
             
             public void run () { 
                 if (selection == null) {
@@ -544,7 +545,7 @@ final class TemplateWizard1 extends javax.swing.JPanel implements DataFilter,
     * @param l the listener to add
     * @see #isValid
     */
-    void addChangeListener (ChangeListener l) {
+    void addChangeListener (@NullAllowed ChangeListener l) {
         if (listener != null) throw new IllegalStateException ();
         listener = l;
     }

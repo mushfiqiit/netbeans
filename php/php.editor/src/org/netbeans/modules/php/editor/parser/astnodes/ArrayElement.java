@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.php.editor.parser.astnodes;
 
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * Represents a single element of array.
  * Holds the key and the value both can be any expression
@@ -30,10 +32,10 @@ package org.netbeans.modules.php.editor.parser.astnodes;
  */
 public class ArrayElement extends ASTNode {
 
-    private Expression key;
+    @NullAllowed private Expression key;
     private Expression value;
 
-    public ArrayElement(int start, int end, Expression key, Expression value) {
+    public ArrayElement(int start, int end, @NullAllowed Expression key, Expression value) {
         super(start, end);
         this.value = value;
         this.key = key;

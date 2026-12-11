@@ -22,6 +22,7 @@
 
 package org.netbeans.modules.apisupport.project.ui.customizer;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.ModuleDependency;
 import java.awt.Color;
 import java.awt.Dialog;
@@ -77,13 +78,13 @@ public final class AddModulePanel extends JPanel {
     private static final String FILTER_DESCRIPTION = getMessage("LBL_FilterDescription");
     private static final String ALL_CLUSTERS = getMessage("TEXT_SelectAllClusters");
     private static final RequestProcessor RP = new RequestProcessor(AddModulePanel.class.getName(), 2, true);
-    private static Rectangle lastSize;
+    @NullAllowed private static Rectangle lastSize;
     
     private CustomizerComponentFactory.DependencyListModel universeModules;
     private Set<ModuleDependency> selectedDeps;
-    private RequestProcessor.Task filterTask;
-    private AddModuleFilter filterer;
-    private URL currectJavadoc;
+    @NullAllowed private RequestProcessor.Task filterTask;
+    @NullAllowed private AddModuleFilter filterer;
+    @NullAllowed private URL currectJavadoc;
     
     private final Object IMPL_LOCK = new Object();
     
@@ -101,7 +102,7 @@ public final class AddModulePanel extends JPanel {
      * @param initialFilterText initial filter text or null if not given
      * @return 
      */
-    public static ModuleDependency[] selectDependencies(final SingleModuleProperties props, final String initialFilterText) {
+    public static ModuleDependency[] selectDependencies(final SingleModuleProperties props, @NullAllowed final String initialFilterText) {
         final AddModulePanel addPanel;
         if (null != initialFilterText) {
             // init dialog with filter text

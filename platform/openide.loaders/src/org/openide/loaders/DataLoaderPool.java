@@ -25,6 +25,8 @@ import java.util.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.event.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.*;
 import org.openide.modules.ModuleInfo;
 import org.openide.modules.Modules;
@@ -48,11 +50,11 @@ implements java.io.Serializable {
     /** SUID */
     static final long serialVersionUID=-360141823874889956L;
     /** standard system loaders. Accessed by getSystemLoaders method only */
-    private static MultiFileLoader[] systemLoaders;
+    @NullAllowed private static MultiFileLoader[] systemLoaders;
     /** standard default loaders. Accessed by getDefaultLoaders method only */
-    private static MultiFileLoader[] defaultLoaders;
+    @NullAllowed private static MultiFileLoader[] defaultLoaders;
     
-    private static DataLoaderPool DEFAULT;
+    @NullAllowed private static DataLoaderPool DEFAULT;
     
     /** Getter for the default pool of loaders used in the system.
      * By default it looks it up using Lookup, if not found it provides 
@@ -72,17 +74,17 @@ implements java.io.Serializable {
     }
     
     /** Cache of loaders for faster toArray() method. */
-    private transient DataLoader[] loaderArray;
+    @NullAllowed private transient DataLoader[] loaderArray;
     /** cache of loaders for allLoaders method */
-    private transient List<DataLoader> allLoaders;
-    private transient List<DataLoader> prefLoaders;
+    @NullAllowed private transient List<DataLoader> allLoaders;
+    @NullAllowed private transient List<DataLoader> prefLoaders;
     /** counts number of changes in the loaders pool */
     private transient int cntchanges;
     
-    private transient EventListenerList listeners;
+    @NullAllowed private transient EventListenerList listeners;
     
     /** prefered loader */
-    private transient DataLoader preferredLoader;
+    @NullAllowed private transient DataLoader preferredLoader;
     
     /** Create new loader pool.
      */
@@ -284,7 +286,7 @@ implements java.io.Serializable {
                 this.mime = mime;
             }
             
-            Enumeration<? extends DataObject.Factory> delegate;
+            @NullAllowed Enumeration<? extends DataObject.Factory> delegate;
             
             private Enumeration<? extends DataObject.Factory> delegate() {
                 if (delegate == null) {
@@ -357,6 +359,7 @@ implements java.io.Serializable {
      * @return data loader or <CODE>null</CODE> if there is no loader that
      *   can produce the class
      */
+    @CheckForNull
     public final DataLoader firstProducerOf(Class<? extends DataObject> clazz) {
         Enumeration<DataLoader> en = allLoaders ();
         while (en.hasMoreElements ()) {
@@ -464,6 +467,7 @@ implements java.io.Serializable {
      *   an error occurs during instantiation
      * @see #findDataObject(FileObject, DataLoader.RecognizedFiles)
      */
+    @CheckForNull
     public DataObject findDataObject (FileObject fo) throws IOException {
         return findDataObject (fo, emptyDataLoaderRecognized);
     }
@@ -487,6 +491,7 @@ implements java.io.Serializable {
      * @exception IOException if the data object is recognized but
      *   an error occurs during instantiation
      */
+    @CheckForNull
     public DataObject findDataObject (
     FileObject fo, DataLoader.RecognizedFiles r
     ) throws IOException {
@@ -532,7 +537,7 @@ implements java.io.Serializable {
      *    association should be cleared
      * @exception IOException if setting the file's attribute failed
      */
-    public static void setPreferredLoader (FileObject fo, DataLoader loader)
+    public static void setPreferredLoader (FileObject fo, @NullAllowed DataLoader loader)
     throws IOException {
         DataLoader prev = getPreferredLoader (fo);
         
@@ -561,6 +566,7 @@ implements java.io.Serializable {
      * @param fo the file to get loader from
      * @return the loader or null if there is no particular preferred loader
      */
+    @CheckForNull
     public static DataLoader getPreferredLoader (FileObject fo) {
         String assignedLoaderName = (String)fo.getAttribute (DataObject.EA_ASSIGNED_LOADER);
         if (assignedLoaderName != null) {
@@ -740,6 +746,7 @@ implements java.io.Serializable {
             super ();
         }
 
+        @CheckForNull
         @Override
         protected FileObject findPrimaryFile (FileObject fo) {
             FileSystem fs = null;
@@ -844,12 +851,12 @@ private static class InstanceLoader extends UniFileLoader {
     * @param ext new list of extensions
     */
     @Override
-    public void setExtensions(ExtensionList ext) {
+    public void setExtensions(@NullAllowed ExtensionList ext) {
         super.setExtensions(initExtensions(ext));
     }
 
     /** fill in instance file's extension list; if ext == null new list is created */
-    private ExtensionList initExtensions(ExtensionList ext) {
+    private ExtensionList initExtensions(@NullAllowed ExtensionList ext) {
         String rqext [] = getRequiredExt ();
         if (ext == null) ext = new ExtensionList();
         for (int i = 0; i < rqext.length; i++)
@@ -862,6 +869,7 @@ private static class InstanceLoader extends UniFileLoader {
      * exceptions when browsing system file system.
      * Anyway reading the contents would mutate loader singletons! Evil.
      */
+    @CheckForNull
     @Override
     protected FileObject findPrimaryFile(FileObject fo) {
         FileObject r = super.findPrimaryFile(fo);
@@ -916,6 +924,7 @@ private static final class DefaultLoader extends MultiFileLoader {
      *
      * @return the primary file
      */
+    @CheckForNull
     protected FileObject findPrimaryFile (FileObject fo) {
         // never recognize folders
         if (fo.isFolder()) return null;
@@ -997,6 +1006,7 @@ private static final class ShadowLoader extends UniFileLoader {
      * @return the primary file for the file or <code>null</code> if the file is not
      *  recognized by this loader
      */
+    @CheckForNull
     @Override
     protected FileObject findPrimaryFile(FileObject fo) {
         if (fo.isData() && fo.hasExt (DataShadow.SHADOW_EXTENSION)) {
@@ -1066,6 +1076,7 @@ static final class FolderLoader extends UniFileLoader {
         return NbBundle.getMessage (DataLoaderPool.class, "LBL_folder_loader_display_name");
     }
 
+    @CheckForNull
     @Override
     protected FileObject findPrimaryFile(FileObject fo) {
         if (fo.isFolder()) {

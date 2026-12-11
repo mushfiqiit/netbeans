@@ -22,6 +22,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Parameters;
 
 /**
@@ -41,7 +42,7 @@ public final class StringUtilities {
      *         and has any character after trimming.
      * @see #isEmpty(String)
      */
-    public static boolean hasText(String input) {
+    public static boolean hasText(@NullAllowed String input) {
         return input != null && !input.trim().isEmpty();
     }
 

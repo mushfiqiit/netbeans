@@ -18,6 +18,10 @@
  */
 package org.netbeans.modules.netserver.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 
 /**
  * @author ads
@@ -89,6 +93,7 @@ public final class ProtocolDraft {
         }
     }
     
+    @CheckForNull
     public Draft getDraft(){
         return draft;
     }
@@ -101,6 +106,6 @@ public final class ProtocolDraft {
         return draft == null && version ==0;
     }
     
-    private final Draft draft;
+    @NullAllowed private final Draft draft;
     private final int version;
 }

@@ -136,7 +136,7 @@ public abstract class PHPCompletionItem implements CompletionProposal {
             = new Cache<>(new WeakHashMap<>());
     private static final String AUTO_IMPORT_PARAM_FORMAT = "%s${php-auto-import default=\"\" fqName=%s aliasName=\"%s\" useType=%s editable=false}"; // NOI18N
     private static ScheduledExecutorService service = Executors.newSingleThreadScheduledExecutor();
-    private static volatile Boolean ADD_FIRST_CLASS_CALLABLE = null; // for unit tests
+    @NullAllowed private static volatile Boolean ADD_FIRST_CLASS_CALLABLE = null; // for unit tests
 
     final CompletionRequest request;
     private final ElementHandle element;
@@ -145,12 +145,12 @@ public abstract class PHPCompletionItem implements CompletionProposal {
     private QualifiedNameKind generateAs;
 
     // for unit tests
-    private PhpVersion phpVersion;
-    private CodeCompletionType codeCompletionType;
-    private Boolean isAutoImport = null;
-    private Boolean isGlobalItemImportable = null;
+    @NullAllowed private PhpVersion phpVersion;
+    @NullAllowed private CodeCompletionType codeCompletionType;
+    @NullAllowed private Boolean isAutoImport = null;
+    @NullAllowed private Boolean isGlobalItemImportable = null;
 
-    PHPCompletionItem(ElementHandle element, CompletionRequest request, QualifiedNameKind generateAs) {
+    PHPCompletionItem(ElementHandle element, CompletionRequest request, @NullAllowed QualifiedNameKind generateAs) {
         this.request = request;
         this.element = element;
         this.generateAs = generateAs;
@@ -164,7 +164,7 @@ public abstract class PHPCompletionItem implements CompletionProposal {
         }
     }
 
-    PHPCompletionItem(ElementHandle element, CompletionRequest request) {
+    PHPCompletionItem(@NullAllowed ElementHandle element, CompletionRequest request) {
         this(element, request, null);
     }
 
@@ -217,6 +217,7 @@ public abstract class PHPCompletionItem implements CompletionProposal {
         return formatter.getText();
     }
 
+    @CheckForNull
     @Override
     public ImageIcon getIcon() {
         return null;
@@ -260,6 +261,7 @@ public abstract class PHPCompletionItem implements CompletionProposal {
         return file != null ? CodeUtils.getPhpVersion(file) : PhpVersion.getDefault();
     }
 
+    @CheckForNull
     private static NamespaceDeclaration findEnclosingNamespace(PHPParseResult info, int offset) {
         final Program program = info.getProgram();
         List<ASTNode> nodes = NavUtils.underCaret(info, Math.min((program != null) ? program.getEndOffset() : offset, offset));
@@ -271,6 +273,7 @@ public abstract class PHPCompletionItem implements CompletionProposal {
         return null;
     }
 
+    @CheckForNull
     @Override
     public String getCustomInsertTemplate() {
         return null;
@@ -488,6 +491,7 @@ public abstract class PHPCompletionItem implements CompletionProposal {
         return useType;
     }
 
+    @CheckForNull
     @Override
     public String getRhsHtml(HtmlFormatter formatter) {
         if (element instanceof TypeMemberElement) {
@@ -638,6 +642,7 @@ public abstract class PHPCompletionItem implements CompletionProposal {
             super(function);
         }
 
+        @CheckForNull
         @Override
         public String getRhsHtml(HtmlFormatter formatter) {
             ElementHandle element = getElement();
@@ -730,6 +735,7 @@ public abstract class PHPCompletionItem implements CompletionProposal {
             if (OptionsUtils.codeCompletionSmartParametersPreFilling()) {
                 Future<VariableName> futureVariableToUse = RP.submit(new Callable<VariableName>() {
 
+                    @CheckForNull
                     @Override
                     public VariableName call() throws Exception {
                         Collection<? extends VariableName> declaredVariables = getDeclaredVariables();
@@ -789,6 +795,7 @@ public abstract class PHPCompletionItem implements CompletionProposal {
             return param;
         }
 
+        @CheckForNull
         private Collection<? extends VariableName> getDeclaredVariables() {
             VariableScope variableScope = request.result.getModel().getVariableScope(caretOffset);
             if (variableScope != null) {
@@ -835,7 +842,7 @@ public abstract class PHPCompletionItem implements CompletionProposal {
             return getItems(function, request, null);
         }
 
-        static List<FunctionElementItem> getItems(final BaseFunctionElement function, CompletionRequest request, QualifiedNameKind generateAs) {
+        static List<FunctionElementItem> getItems(final BaseFunctionElement function, CompletionRequest request, @NullAllowed QualifiedNameKind generateAs) {
             final List<FunctionElementItem> retval = new ArrayList<>();
             final List<ParameterElement> parameters = new ArrayList<>();
             for (ParameterElement param : function.getParameters()) {
@@ -877,15 +884,15 @@ public abstract class PHPCompletionItem implements CompletionProposal {
             return false;
         }
 
-        FunctionElementItem(BaseFunctionElement function, CompletionRequest request, List<ParameterElement> parameters) {
+        FunctionElementItem(BaseFunctionElement function, @NullAllowed CompletionRequest request, List<ParameterElement> parameters) {
             this(function, request, parameters, null, false);
         }
 
-        FunctionElementItem(BaseFunctionElement function, CompletionRequest request, List<ParameterElement> parameters, QualifiedNameKind generateAs) {
+        FunctionElementItem(BaseFunctionElement function, CompletionRequest request, List<ParameterElement> parameters, @NullAllowed QualifiedNameKind generateAs) {
             this(function, request, parameters, generateAs, false);
         }
 
-        FunctionElementItem(BaseFunctionElement function, CompletionRequest request, List<ParameterElement> parameters, QualifiedNameKind generateAs, boolean isFirstClassCallable) {
+        FunctionElementItem(BaseFunctionElement function, CompletionRequest request, List<ParameterElement> parameters, @NullAllowed QualifiedNameKind generateAs, boolean isFirstClassCallable) {
             super(function, request, generateAs);
             this.parameters = new ArrayList<>(parameters);
             this.isFirstClassCallable = isFirstClassCallable;
@@ -1018,13 +1025,13 @@ public abstract class PHPCompletionItem implements CompletionProposal {
 
     static class BasicFieldItem extends PHPCompletionItem {
 
-        private String typeName;
+        @NullAllowed private String typeName;
 
         public static BasicFieldItem getItem(PhpElement field, String type, CompletionRequest request) {
             return new BasicFieldItem(field, type, request);
         }
 
-        private BasicFieldItem(PhpElement field, String typeName, CompletionRequest request) {
+        private BasicFieldItem(@NullAllowed PhpElement field, @NullAllowed String typeName, CompletionRequest request) {
             super(field, request);
             this.typeName = typeName;
         }
@@ -1071,6 +1078,7 @@ public abstract class PHPCompletionItem implements CompletionProposal {
         /**
          * @return the typeName
          */
+        @CheckForNull
         protected String getTypeName() {
             return typeName;
         }
@@ -1185,6 +1193,7 @@ public abstract class PHPCompletionItem implements CompletionProposal {
             return StringUtils.truncate(typeName, 0, TYPE_NAME_MAX_LENGTH, CodeUtils.ELLIPSIS); // ...
         }
 
+        @CheckForNull
         @Override
         public String getCustomInsertTemplate() {
             if (completeAccessPrefix) {
@@ -1253,6 +1262,7 @@ public abstract class PHPCompletionItem implements CompletionProposal {
             return getName();
         }
 
+        @CheckForNull
         @Override
         @NbBundle.Messages("MagicConstant=Magic Constant")
         public String getRhsHtml(HtmlFormatter formatter) {
@@ -1263,6 +1273,7 @@ public abstract class PHPCompletionItem implements CompletionProposal {
             return super.getRhsHtml(formatter);
         }
 
+        @CheckForNull
         @Override
         public String getCustomInsertTemplate() {
             if (completeAccessPrefix) {
@@ -1331,6 +1342,7 @@ public abstract class PHPCompletionItem implements CompletionProposal {
             return getName();
         }
 
+        @CheckForNull
         @Override
         public String getCustomInsertTemplate() {
             if (completeAccessPrefix) {
@@ -1351,7 +1363,7 @@ public abstract class PHPCompletionItem implements CompletionProposal {
             return new MethodDeclarationItem(new FunctionElementItem(methodElement, request, methodElement.getParameters()));
         }
 
-        public static MethodDeclarationItem forIntroduceHint(final MethodElement methodElement, CompletionRequest request) {
+        public static MethodDeclarationItem forIntroduceHint(final MethodElement methodElement, @NullAllowed CompletionRequest request) {
             return new MethodDeclarationItem(new FunctionElementItem(methodElement, request, methodElement.getParameters())) {
 
                 @Override
@@ -1371,7 +1383,7 @@ public abstract class PHPCompletionItem implements CompletionProposal {
             };
         }
 
-        public static MethodDeclarationItem forIntroduceInterfaceHint(final MethodElement methodElement, CompletionRequest request) {
+        public static MethodDeclarationItem forIntroduceInterfaceHint(final MethodElement methodElement, @NullAllowed CompletionRequest request) {
             return new MethodDeclarationItem(new FunctionElementItem(methodElement, request, methodElement.getParameters())) {
 
                 @Override
@@ -1551,6 +1563,7 @@ public abstract class PHPCompletionItem implements CompletionProposal {
             return sb.toString();
         }
 
+        @CheckForNull
         @Override
         @NbBundle.Messages("MagicMethod=Magic Method")
         public String getRhsHtml(HtmlFormatter formatter) {
@@ -1617,11 +1630,13 @@ public abstract class PHPCompletionItem implements CompletionProposal {
             return ElementKind.KEYWORD;
         }
 
+        @CheckForNull
         @Override
         public String getRhsHtml(HtmlFormatter formatter) {
             return null;
         }
 
+        @CheckForNull
         @Override
         public ImageIcon getIcon() {
             return KEYWORD_ICON;
@@ -1637,6 +1652,7 @@ public abstract class PHPCompletionItem implements CompletionProposal {
             return getName();
         }
 
+        @CheckForNull
         @Override
         public String getCustomInsertTemplate() {
             StringBuilder builder = new StringBuilder();
@@ -1807,6 +1823,7 @@ public abstract class PHPCompletionItem implements CompletionProposal {
             return formatter.getText();
         }
 
+        @CheckForNull
         public String getDocumentation() {
             return null;
         }
@@ -1819,9 +1836,9 @@ public abstract class PHPCompletionItem implements CompletionProposal {
 
     static class NamespaceItem extends PHPCompletionItem {
 
-        private Boolean isSmart;
+        @NullAllowed private Boolean isSmart;
 
-        NamespaceItem(NamespaceElement namespace, CompletionRequest request, QualifiedNameKind generateAs) {
+        NamespaceItem(NamespaceElement namespace, CompletionRequest request, @NullAllowed QualifiedNameKind generateAs) {
             super(namespace, request, generateAs);
         }
 
@@ -1864,6 +1881,7 @@ public abstract class PHPCompletionItem implements CompletionProposal {
             return ElementKind.PACKAGE;
         }
 
+        @CheckForNull
         @Override
         public String getRhsHtml(HtmlFormatter formatter) {
             QualifiedName namespaceName = getNamespaceElement().getNamespaceName();
@@ -1920,7 +1938,7 @@ public abstract class PHPCompletionItem implements CompletionProposal {
             this(constant, request, null);
         }
 
-        ConstantItem(ConstantElement constant, CompletionRequest request, QualifiedNameKind generateAs) {
+        ConstantItem(ConstantElement constant, CompletionRequest request, @NullAllowed QualifiedNameKind generateAs) {
             super(constant, request, generateAs);
         }
 
@@ -2004,7 +2022,7 @@ public abstract class PHPCompletionItem implements CompletionProposal {
 
         private boolean endWithDoubleColon;
 
-        ClassItem(ClassElement clazz, CompletionRequest request, boolean endWithDoubleColon, QualifiedNameKind generateAs) {
+        ClassItem(ClassElement clazz, CompletionRequest request, boolean endWithDoubleColon, @NullAllowed QualifiedNameKind generateAs) {
             super(clazz, request, generateAs);
             this.endWithDoubleColon = endWithDoubleColon;
         }
@@ -2059,7 +2077,7 @@ public abstract class PHPCompletionItem implements CompletionProposal {
         private static final ImageIcon ICON = IconsUtils.getElementIcon(PhpElementKind.ENUM);
         private boolean endWithDoubleColon;
 
-        EnumItem(EnumElement enumElement, CompletionRequest request, boolean endWithDoubleColon, QualifiedNameKind generateAs) {
+        EnumItem(EnumElement enumElement, CompletionRequest request, boolean endWithDoubleColon, @NullAllowed QualifiedNameKind generateAs) {
             super(enumElement, request, generateAs);
             this.endWithDoubleColon = endWithDoubleColon;
         }
@@ -2116,7 +2134,7 @@ public abstract class PHPCompletionItem implements CompletionProposal {
     static class InterfaceItem extends PHPCompletionItem {
 
         private static final String PHP_INTERFACE_ICON = "org/netbeans/modules/php/editor/resources/interface.png"; //NOI18N
-        private static ImageIcon interfaceIcon = null;
+        @NullAllowed private static ImageIcon interfaceIcon = null;
         private final boolean endWithDoubleColon;
 
         InterfaceItem(InterfaceElement iface, CompletionRequest request, boolean endWithDoubleColon) {
@@ -2124,7 +2142,7 @@ public abstract class PHPCompletionItem implements CompletionProposal {
             this.endWithDoubleColon = endWithDoubleColon;
         }
 
-        InterfaceItem(InterfaceElement iface, CompletionRequest request, QualifiedNameKind generateAs, boolean endWithDoubleColon) {
+        InterfaceItem(InterfaceElement iface, CompletionRequest request, @NullAllowed QualifiedNameKind generateAs, boolean endWithDoubleColon) {
             super(iface, request, generateAs);
             this.endWithDoubleColon = endWithDoubleColon;
         }
@@ -2406,8 +2424,8 @@ public abstract class PHPCompletionItem implements CompletionProposal {
         // used in special cases (e.g. in group use)
         public String extraPrefix;
         // whether to complete '()' (default: null == autodetection)
-        public Boolean insertOnlyMethodsName;
-        public String currentlyEditedFileURL;
+        @NullAllowed public Boolean insertOnlyMethodsName;
+        @NullAllowed public String currentlyEditedFileURL;
         public CompletionContext context;
         ElementQuery.Index index;
     }

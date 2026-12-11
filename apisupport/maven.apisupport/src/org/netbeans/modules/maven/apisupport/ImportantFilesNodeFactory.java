@@ -28,6 +28,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Set;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.modules.maven.spi.nodes.NodeUtils;
 import org.netbeans.api.project.Project;
@@ -169,7 +170,7 @@ public class ImportantFilesNodeFactory implements NodeFactory {
     private static final class ImportantFilesChildren extends Children.Keys<String> {
         
         private List<String> visibleFiles = new ArrayList<String>();
-        private FileChangeListener fcl;
+        @NullAllowed private FileChangeListener fcl;
         boolean nolayer = false;
         
         private FileChangeListener layerfcl = new FileChangeAdapter() {

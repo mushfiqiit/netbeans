@@ -1062,14 +1062,14 @@ final class ActionProviderSupport {
         private final PropertyEvaluator evaluator;
         private final FileChangeListener modificationListener;
         private final PropertyChangeListener propListner;
-        private volatile Boolean allowsFileTracking;
+        @NullAllowed private volatile Boolean allowsFileTracking;
         /** Set of Java source files (as relative path from source root) known to have been modified. See issue #104508. */
         //@GuardedBy("this")
-        private Set<String> dirty;
+        @NullAllowed private Set<String> dirty;
         //@GuardedBy("this")
-        private Sources src;
+        @NullAllowed private Sources src;
         //@GuardedBy("this")
-        private List<FileObject> roots;
+        @NullAllowed private List<FileObject> roots;
 
         private ModifiedFilesSupport(
                 @NonNull final Project project,
@@ -1244,7 +1244,7 @@ final class ActionProviderSupport {
     private static final class JavaModelWork implements Runnable {
         private final JavaActionProvider.ScriptAction scriptAction;
         private final Context context;
-        private final String userPropertiesFile;
+        @NullAllowed private final String userPropertiesFile;
         private final AtomicReference<Thread> caller;
         private final AtomicBoolean called;
         private final ActionProgress listener;
@@ -1296,6 +1296,7 @@ final class ActionProviderSupport {
             }
         }
 
+        @CheckForNull
         private ExecutorTask execute() {
             context.setProperty("nb.internal.action.name", context.getCommand());                  //NOI18N
             if (userPropertiesFile != null) {

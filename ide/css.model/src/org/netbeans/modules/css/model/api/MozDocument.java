@@ -19,6 +19,7 @@
 package org.netbeans.modules.css.model.api;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * TODO: make mutable
@@ -33,6 +34,7 @@ public interface MozDocument extends Element {
     
 //    public boolean removeRestriction(MozDocumentFunction fn);
     
+    @CheckForNull
     public Body getBody();
     
 //    public void setBody(Body body);

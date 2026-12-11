@@ -41,6 +41,8 @@ import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JList;
 import javax.swing.ListModel;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.NbBundle;
 import org.openide.util.RequestProcessor;
 
@@ -55,11 +57,11 @@ public class SearchPanel extends javax.swing.JPanel {
     /** Listener for library provider. */
     private final Listener listener = new Listener();
     /** The last search term. */
-    private String lastSearchTerm;
+    @NullAllowed private String lastSearchTerm;
     /** Library provider used by this panel. */
     private final LibraryProvider libraryProvider;
     /** Selected library. */
-    private Library selectedLibrary;
+    @NullAllowed private Library selectedLibrary;
 
     /**
      * Creates a new {@code SearchPanel}.
@@ -95,6 +97,7 @@ public class SearchPanel extends javax.swing.JPanel {
      * @return name of the selected library (or {@code null} when no library
      * is selected).
      */
+    @CheckForNull
     String getSelectedLibrary() {
         Library library = librariesList.getSelectedValue();
         return (library == null) ? null : library.getName();
@@ -114,6 +117,7 @@ public class SearchPanel extends javax.swing.JPanel {
      * 
      * @return installed version of the library.
      */
+    @CheckForNull
     String getInstalledVersion() {
         return editPanel.getInstalledVersion();
     }
@@ -198,7 +202,7 @@ public class SearchPanel extends javax.swing.JPanel {
     @NbBundle.Messages({
         "SearchPanel.message.loadingDetail=Loading..."
     })
-    private void librarySelected(Library library) {
+    private void librarySelected(@NullAllowed Library library) {
         assert EventQueue.isDispatchThread();
         synchronized (this) {
             if (selectedLibrary == library) {
@@ -250,7 +254,7 @@ public class SearchPanel extends javax.swing.JPanel {
         "SearchPanel.nodeDescription=<No Description>",
         "SearchPanel.message.loadingOfDetailFailed=Loading of package detail failed! :-("
     })
-    private void updateLibraryDetail(String libraryName, Library libraryDetails) {
+    private void updateLibraryDetail(@NullAllowed String libraryName, Library libraryDetails) {
         assert EventQueue.isDispatchThread();
         libraryDetailCache.put(libraryName, libraryDetails);
         synchronized (this) {

@@ -22,6 +22,8 @@ package org.netbeans.modules.xml.xam.dom;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.w3c.dom.Attr;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
@@ -34,7 +36,7 @@ public class ChangeInfo {
     
         private Node changed;
         private Element parent;
-        private DocumentComponent parentComponent;
+        @NullAllowed private DocumentComponent parentComponent;
         private boolean domainElement;
         private boolean added;
         private List<Element> rootToParent;
@@ -101,9 +103,10 @@ public class ChangeInfo {
             rootToParent.remove(rootToParent.size()-1);
             parent = rootToParent.get(rootToParent.size()-1);
         }
-        public void setParentComponent(DocumentComponent component) {
+        public void setParentComponent(@NullAllowed DocumentComponent component) {
             parentComponent = component;
         }
+        @CheckForNull
         public DocumentComponent getParentComponent() {
             return parentComponent;
         }

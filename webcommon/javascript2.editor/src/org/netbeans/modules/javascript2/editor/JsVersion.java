@@ -71,6 +71,7 @@ public enum JsVersion {
         return ecmascriptEdition;
     }
 
+    @CheckForNull
     public static JsVersion fromEcmascriptEdition(int edition) {
         for (JsVersion v : EnumSet.allOf(JsVersion.class)) {
             if (v.getEcmascriptEdition() == edition) {

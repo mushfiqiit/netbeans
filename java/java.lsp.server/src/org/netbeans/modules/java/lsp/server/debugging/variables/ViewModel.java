@@ -22,6 +22,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.Session;
@@ -70,7 +72,7 @@ final class ViewModel {
 
     private final String viewType;
 
-    private SessionProvider providerToDisplay;
+    @NullAllowed private SessionProvider providerToDisplay;
 
     private final String propertiesHelpID = null;
 
@@ -78,6 +80,7 @@ final class ViewModel {
         this.viewType = viewType;
     }
 
+    @CheckForNull
     private Models.CompoundModel createModel(DebuggerEngine e) {
         List<? extends SessionProvider> sessionProviders;
         List[] treeModels = new List[TREE_MODELS.length];
@@ -281,8 +284,8 @@ final class ViewModel {
     static final class Provider {
 
         private final ViewModel viewModel;
-        private volatile Models.CompoundModel modelCached;
-        private volatile String languageCached;
+        @NullAllowed private volatile Models.CompoundModel modelCached;
+        @NullAllowed private volatile String languageCached;
 
         Provider(String viewType) {
             this.viewModel = new ViewModel(viewType);

@@ -39,7 +39,9 @@ import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.filechooser.FileFilter;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.java.platform.JavaPlatformManager;
@@ -328,7 +330,7 @@ public class DetectPanel extends javax.swing.JPanel {
      * Updates name of the platform from NewJ2SEPlatform
      * threading: Has to be called in the EDT
      */
-    private void updatePlatformName(@NonNull final NewJ2SEPlatform platform, String name) {
+    private void updatePlatformName(@NonNull final NewJ2SEPlatform platform, @NullAllowed String name) {
         assert platform != null;
         assert SwingUtilities.isEventDispatchThread();
         final Map<String,String> m = platform.getSystemProperties();
@@ -353,6 +355,7 @@ public class DetectPanel extends javax.swing.JPanel {
     }
     
     
+    @CheckForNull
     private String browse (String oldValue, String title) {
         JFileChooser chooser = new JFileChooser ();
         chooser.setFileSelectionMode(JFileChooser.FILES_AND_DIRECTORIES);
@@ -412,10 +415,10 @@ public class DetectPanel extends javax.swing.JPanel {
         private WizardDescriptor    wiz;
         private ProgressHandle      progressHandle;
         
-        private volatile String sourcesString;
-        private volatile List<PathResourceImplementation> sources;
-        private volatile String javadocString;
-        private volatile List<URL> javadoc;
+        @NullAllowed private volatile String sourcesString;
+        @NullAllowed private volatile List<PathResourceImplementation> sources;
+        @NullAllowed private volatile String javadocString;
+        @NullAllowed private volatile List<URL> javadoc;
 
         WizardPanel(J2SEWizardIterator iterator) {            
 	    this.iterator = iterator;
@@ -500,7 +503,7 @@ public class DetectPanel extends javax.swing.JPanel {
 	 has entered. Stores user-customized display name into the Platform.
 	 */
         @Override
-        public void storeSettings(WizardDescriptor settings) {
+        public void storeSettings(@NullAllowed WizardDescriptor settings) {
             final List<? extends PathResourceImplementation> src = sources;
             final List<URL> jdoc = javadoc;
             if (isValid() && src != null && jdoc != null) {

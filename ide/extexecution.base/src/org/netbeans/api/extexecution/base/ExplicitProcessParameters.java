@@ -92,16 +92,16 @@ import org.openide.util.Lookup;
  */
 public final class ExplicitProcessParameters {
     final int position;
-    private final List<String>    launcherArguments;
+    @NullAllowed private final List<String>    launcherArguments;
     private final List<String>    arguments;
     private final boolean  replaceArgs;
     private final boolean  replaceLauncherArgs;
-    private final File workingDirectory;
-    private final Map<String, String> environmentVars;
+    @NullAllowed private final File workingDirectory;
+    @NullAllowed private final Map<String, String> environmentVars;
 
-    private ExplicitProcessParameters(int position, List<String> launcherArguments, 
-            List<String> arguments, boolean appendArgs, boolean appendLauncherArgs,
-            File workingDirectory, Map<String, String> environmentVars) {
+    private ExplicitProcessParameters(int position, @NullAllowed List<String> launcherArguments, 
+            @NullAllowed List<String> arguments, boolean appendArgs, boolean appendLauncherArgs,
+            @NullAllowed File workingDirectory, @NullAllowed Map<String, String> environmentVars) {
         this.position = position;
         this.launcherArguments = launcherArguments == null ? null : Collections.unmodifiableList(launcherArguments);
         this.arguments = arguments == null ? null : Collections.unmodifiableList(arguments);
@@ -151,6 +151,7 @@ public final class ExplicitProcessParameters {
      * want to alter the argument list.
      * @return arguments to be passed or {@code null} if the launcher argument list should not be altered.
      */
+    @CheckForNull
     public List<String> getLauncherArguments() {
         return launcherArguments;
     }
@@ -279,12 +280,12 @@ public final class ExplicitProcessParameters {
      */
     public static final class Builder {
         private int position = 0;
-        private List<String> launcherArguments = null;
-        private List<String> arguments = null;
-        private Boolean  replaceArgs;
-        private Boolean  replaceLauncherArgs;
-        private File workingDirectory = null;
-        private Map<String, String> environmentVars;
+        @NullAllowed private List<String> launcherArguments = null;
+        @NullAllowed private List<String> arguments = null;
+        @NullAllowed private Boolean  replaceArgs;
+        @NullAllowed private Boolean  replaceLauncherArgs;
+        @NullAllowed private File workingDirectory = null;
+        @NullAllowed private Map<String, String> environmentVars;
         
         private void initArgs() {
             if (arguments == null) {

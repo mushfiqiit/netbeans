@@ -21,6 +21,7 @@ package org.netbeans.modules.web.javascript.debugger.breakpoints;
 import java.lang.ref.Reference;
 import java.lang.ref.WeakReference;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.web.javascript.debugger.breakpoints.ui.DOMBreakpointCustomizer;
 import org.netbeans.modules.web.webkit.debugging.api.dom.Node;
 import org.netbeans.spi.debugger.ui.BreakpointType;
@@ -54,6 +55,7 @@ public class DOMBreakpointType extends BreakpointType {
         return cust;
     }
 
+    @CheckForNull
     @Override
     public Controller getController() {
         DOMBreakpointCustomizer cust = customizerRef.get();

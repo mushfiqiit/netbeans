@@ -33,6 +33,7 @@ import java.util.List;
 import java.util.Set;
 import javax.lang.model.element.Modifier;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.JavaSource;
 import org.netbeans.api.java.source.JavaSource.Phase;
@@ -66,6 +67,7 @@ public class DeclarationForInstanceOf implements TreeRule {
         return run(compilationInfo, treePath, CaretAwareJavaSourceTaskFactory.getLastPosition(compilationInfo.getFileObject()));
     }
     
+    @CheckForNull
     List<ErrorDescription> run(CompilationInfo info, TreePath treePath, int offset) {
         TreePath ifPath = treePath;
         
@@ -139,6 +141,7 @@ public class DeclarationForInstanceOf implements TreeRule {
             return NbBundle.getMessage(DeclarationForInstanceOf.class, "FIX_CreateDeclaration");
         }
 
+        @CheckForNull
         public ChangeInfo implement() throws Exception {
             js.runModificationTask(new Task<WorkingCopy>() {
                 public void run(WorkingCopy wc) throws Exception {

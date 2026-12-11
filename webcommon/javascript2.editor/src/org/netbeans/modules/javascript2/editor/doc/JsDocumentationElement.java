@@ -20,6 +20,7 @@ package org.netbeans.modules.javascript2.editor.doc;
 
 import java.util.Collections;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.Documentation;
 import org.netbeans.modules.csl.api.ElementHandle;
 import org.netbeans.modules.csl.api.ElementKind;
@@ -43,6 +44,7 @@ public class JsDocumentationElement implements ElementHandle, ElementDocumentati
         this.documentation = documentation;
     }
 
+    @CheckForNull
     @Override
     public FileObject getFileObject() {
         return null;

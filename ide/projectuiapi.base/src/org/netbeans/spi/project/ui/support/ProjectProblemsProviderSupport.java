@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.project.ui.ProjectProblemsProvider;
 import org.openide.util.Parameters;
 
@@ -40,7 +41,7 @@ public final class ProjectProblemsProviderSupport {
     private final Object problemsLock = new Object();
 
     // @GuardedBy("problemsLock")
-    private Collection<ProjectProblemsProvider.ProjectProblem> problems;
+    @NullAllowed private Collection<ProjectProblemsProvider.ProjectProblem> problems;
     // @GuardedBy("problemsLock")
     private long changeId;
 

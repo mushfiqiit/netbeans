@@ -35,6 +35,7 @@ import javax.swing.tree.DefaultTreeCellRenderer;
 import javax.swing.tree.DefaultTreeModel;
 import javax.swing.tree.TreeCellRenderer;
 import javax.swing.tree.TreeSelectionModel;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.Rule;
 
 import org.netbeans.modules.csl.api.Rule.UserConfigurableRule;
@@ -46,9 +47,9 @@ public final class HintsPanel extends javax.swing.JPanel implements TreeCellRend
     
     private DefaultTreeCellRenderer dr = new DefaultTreeCellRenderer();
     private JCheckBox renderer = new JCheckBox();
-    private HintsPanelLogic logic;
+    @NullAllowed private HintsPanelLogic logic;
     private GsfHintsManager manager;
-    private OptionsFilter filter;
+    @NullAllowed private OptionsFilter filter;
     private DefaultTreeModel baseModel;
       
     public HintsPanel(OptionsFilter filter, 

@@ -22,6 +22,7 @@ import java.awt.event.ActionEvent;
 import javax.swing.Action;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.api.java.source.JavaSource;
 import org.netbeans.api.project.ui.OpenProjects;
@@ -75,6 +76,7 @@ public class ShowMembersAtCaretAction extends BaseAction {
     }
 
 
+    @CheckForNull
     private JavaSource getContext(JTextComponent target) {
         final Document doc = Utilities.getDocument(target);
         if (doc == null) {

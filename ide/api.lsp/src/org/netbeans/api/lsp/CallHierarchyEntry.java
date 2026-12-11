@@ -23,6 +23,7 @@ import java.util.Collections;
 import java.util.List;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.lsp.CallHierarchyProvider;
 
 /**
@@ -41,7 +42,7 @@ public final class CallHierarchyEntry {
     /**
      * Opaque implementation-specific data.
      */
-    private String  customData;
+    @NullAllowed private String  customData;
 
     /**
      * Returns description of the call hierarchy element. See {@link StructureElement} for structure details,
@@ -67,7 +68,7 @@ public final class CallHierarchyEntry {
      * @param element represents call target or call origin, depending on usage
      * @param customData implementation-specific data
      */
-    public CallHierarchyEntry(StructureElement element, String customData) {
+    public CallHierarchyEntry(StructureElement element, @NullAllowed String customData) {
         this.element = element;
         this.customData = customData;
     }

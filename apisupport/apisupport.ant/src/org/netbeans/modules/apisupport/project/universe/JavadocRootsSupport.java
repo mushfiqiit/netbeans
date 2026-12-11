@@ -26,6 +26,8 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.project.support.ant.PropertyUtils;
 
 /**
@@ -35,7 +37,7 @@ import org.netbeans.spi.project.support.ant.PropertyUtils;
 public final class JavadocRootsSupport implements JavadocRootsProvider {
 
     private URL[] javadocRoots;
-    private JavadocRootsProvider delegate;
+    @NullAllowed private JavadocRootsProvider delegate;
     private PropertyChangeSupport pcs;
 
     /**
@@ -48,7 +50,7 @@ public final class JavadocRootsSupport implements JavadocRootsProvider {
      * @param pcs Support to use to fire property changes. May be <tt>null</tt>.
      * @param delegate The delegate for routing calls. May be <tt>null</tt>.
      */
-    public JavadocRootsSupport(URL[] javadocRoots, JavadocRootsProvider delegate) {
+    public JavadocRootsSupport(URL[] javadocRoots, @NullAllowed JavadocRootsProvider delegate) {
         if (javadocRoots == null)
             throw new NullPointerException("javadocRoots must not be null.");
         this.javadocRoots = javadocRoots;
@@ -56,6 +58,7 @@ public final class JavadocRootsSupport implements JavadocRootsProvider {
         this.delegate = delegate;
     }
 
+    @CheckForNull
     public URL[] getDefaultJavadocRoots() {
         if (delegate == null)
             return null;

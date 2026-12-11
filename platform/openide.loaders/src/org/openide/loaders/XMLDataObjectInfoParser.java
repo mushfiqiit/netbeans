@@ -29,6 +29,8 @@ import java.util.Properties;
 import java.util.jar.Attributes;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileAttributeEvent;
 import org.openide.filesystems.FileChangeListener;
 import org.openide.filesystems.FileEvent;
@@ -93,21 +95,23 @@ implements FileChangeListener, LexicalHandler, LookupListener {
    
 
     private Reference<XMLDataObject> xml;
-    private String parsedId;
-    private Lookup lookup;
-    private Lookup.Result<Node.Cookie> result;
+    @NullAllowed private String parsedId;
+    @NullAllowed private Lookup lookup;
+    @NullAllowed private Lookup.Result<Node.Cookie> result;
     private ThreadLocal<Class<?>> QUERY = new ThreadLocal<Class<?>>();
 
     XMLDataObjectInfoParser(XMLDataObject xml) {
         this.xml = new WeakReference<XMLDataObject>(xml);
     }
 
+    @CheckForNull
     public String getPublicId() {
         String id = waitFinished();
         Object nu = NULL;
         return id == nu ? null : id;
     }
 
+    @CheckForNull
     public Object lookupCookie(final Class<?> clazz) {
         if (QUERY.get() == clazz) {
             if (XMLDataObject.ERR.isLoggable(Level.FINE)) {
@@ -171,11 +175,13 @@ implements FileChangeListener, LexicalHandler, LookupListener {
         }
     }
 
+    @CheckForNull
     public String waitFinished() {
         return waitFinished(null);
     }
 
-    private String waitFinished(String ignorePreviousId) {
+    @CheckForNull
+    private String waitFinished(@NullAllowed String ignorePreviousId) {
         if (sharedParserImpl == null) {
             XMLDataObject.ERR.fine("No sharedParserImpl, exiting");
             return NULL;
@@ -296,7 +302,8 @@ implements FileChangeListener, LexicalHandler, LookupListener {
         return newID;
     }
 
-    private Lookup updateLookup(XMLDataObject realXML, String previousID, String id) {
+    @CheckForNull
+    private Lookup updateLookup(@NullAllowed XMLDataObject realXML, @NullAllowed String previousID, @NullAllowed String id) {
         if (realXML == null) {
             return lookup;
         }
@@ -365,7 +372,7 @@ implements FileChangeListener, LexicalHandler, LookupListener {
         warning(ex, null);
     }
 
-    public void warning(Throwable ex, String annotation) {
+    public void warning(Throwable ex, @NullAllowed String annotation) {
         XMLDataObject.ERR.log(Level.INFO, annotation, ex);
     }
 
@@ -539,6 +546,7 @@ implements FileChangeListener, LexicalHandler, LookupListener {
         }
     }
 
+    @CheckForNull
     private XMLDataObject getXml() {
         return xml.get();
     }

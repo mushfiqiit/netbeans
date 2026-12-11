@@ -21,6 +21,8 @@ package org.netbeans.modules.refactoring.java.plugins;
 import com.sun.source.tree.TypeParameterTree;
 import com.sun.source.tree.VariableTree;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreeScanner;
 import java.io.IOException;
 import java.text.MessageFormat;
@@ -73,6 +75,7 @@ public class ChangeParametersPlugin extends JavaRefactoringPlugin {
         this.treePathHandle = refactoring.getRefactoringSource().lookup(TreePathHandle.class);
     }
     
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         Problem p = null;
@@ -80,6 +83,7 @@ public class ChangeParametersPlugin extends JavaRefactoringPlugin {
         return p;
     }
 
+    @CheckForNull
     @Override
     public Problem fastCheckParameters(final CompilationController javac) throws IOException {
         javac.toPhase(JavaSource.Phase.RESOLVED);
@@ -126,7 +130,7 @@ public class ChangeParametersPlugin extends JavaRefactoringPlugin {
         return NbBundle.getMessage(ChangeParametersPlugin.class, key);
     }
 
-    private Set<ElementHandle<ExecutableElement>> allMethods;
+    @NullAllowed private Set<ElementHandle<ExecutableElement>> allMethods;
     
     private Set<FileObject> getRelevantFiles() {
         ClasspathInfo cpInfo = getClasspathInfo(refactoring);
@@ -181,6 +185,7 @@ public class ChangeParametersPlugin extends JavaRefactoringPlugin {
     }
     
     
+    @CheckForNull
     @Override
     public Problem prepare(RefactoringElementsBag elements) {
         Set<FileObject> a = getRelevantFiles();
@@ -215,6 +220,7 @@ public class ChangeParametersPlugin extends JavaRefactoringPlugin {
         return problem;
     }
     
+    @CheckForNull
     @Override
     protected JavaSource getJavaSource(JavaRefactoringPlugin.Phase p) {
         switch(p) {
@@ -234,6 +240,7 @@ public class ChangeParametersPlugin extends JavaRefactoringPlugin {
      *
      * @return  overrides or overriden problem or both
      */
+    @CheckForNull
     @Override
     public Problem preCheck(CompilationController info) throws IOException {
         fireProgressListenerStart(refactoring.PRE_CHECK, 4);
@@ -321,21 +328,24 @@ public class ChangeParametersPlugin extends JavaRefactoringPlugin {
             this.javac = javac;
         }
         
-        Problem methodName(Problem p, String methodName) {
+        @CheckForNull
+        Problem methodName(@NullAllowed Problem p, @NullAllowed String methodName) {
             if(methodName != null && !Utilities.isJavaIdentifier(methodName)) {
                 p = createProblem(p, true, NbBundle.getMessage(ChangeParametersPlugin.class, "ERR_InvalidIdentifier", methodName)); // NOI18N
             }
             return p;
         }
 
-        Problem defaultValue(Problem p, String defaultValue) {
+        @CheckForNull
+        Problem defaultValue(@NullAllowed Problem p, String defaultValue) {
             if ((defaultValue == null || defaultValue.length() < 1)) {
                 p = createProblem(p, true, newParMessage("ERR_pardefv")); // NOI18N
             }
             return p;
         }
         
-        Problem checkParameterName(Problem p, String s) {
+        @CheckForNull
+        Problem checkParameterName(@NullAllowed Problem p, String s) {
             if ((s == null || s.length() < 1)) {
                 p = createProblem(p, true, newParMessage("ERR_parname"));
             } // NOI18N
@@ -348,7 +358,8 @@ public class ChangeParametersPlugin extends JavaRefactoringPlugin {
             return p;
         }
         
-        Problem duplicateParamName(Problem p, ParameterInfo[] paramTable, int index) {
+        @CheckForNull
+        Problem duplicateParamName(@NullAllowed Problem p, ParameterInfo[] paramTable, int index) {
             String name = paramTable[index].getName();
             for (int j = 0; j < paramTable.length; j++) {
                 ParameterInfo pInfo = paramTable[j];
@@ -360,7 +371,8 @@ public class ChangeParametersPlugin extends JavaRefactoringPlugin {
         }
 
 
-        Problem returnType(Problem p, String returnType, ExecutableElement method, TypeElement enclosingTypeElement) {
+        @CheckForNull
+        Problem returnType(@NullAllowed Problem p, @NullAllowed String returnType, ExecutableElement method, TypeElement enclosingTypeElement) {
             TypeMirror parseType;
             if (returnType != null && returnType.length() < 1) {
                 p = createProblem(p, true, NbBundle.getMessage(ChangeParametersPlugin.class, "ERR_NoReturn", returnType)); // NOI18N
@@ -387,7 +399,8 @@ public class ChangeParametersPlugin extends JavaRefactoringPlugin {
             return p;
         }
 
-        Problem duplicateSignature(Problem p, ParameterInfo[] paramTable, final ExecutableElement method, TypeElement enclosingTypeElement, List<? extends Element> allMembers) {
+        @CheckForNull
+        Problem duplicateSignature(@NullAllowed Problem p, ParameterInfo[] paramTable, final ExecutableElement method, TypeElement enclosingTypeElement, List<? extends Element> allMembers) {
             List<ExecutableElement> methods = ElementFilter.methodsIn(allMembers);
             for (ExecutableElement exMethod : methods) {
                 if(!exMethod.equals(method)) {
@@ -451,7 +464,8 @@ public class ChangeParametersPlugin extends JavaRefactoringPlugin {
             return p;
         }
 
-        Problem parameterType(Problem p, ParameterInfo[] paramTable, int index, ExecutableElement method, TypeElement enclosingTypeElement) {
+        @CheckForNull
+        Problem parameterType(@NullAllowed Problem p, ParameterInfo[] paramTable, int index, ExecutableElement method, TypeElement enclosingTypeElement) {
             String type = paramTable[index].getType();
             String name = paramTable[index].getName();
             type = type.split("<", 2)[0];
@@ -502,7 +516,8 @@ public class ChangeParametersPlugin extends JavaRefactoringPlugin {
             return p;
         }
 
-        Problem duplicateLocalName(Problem p, ParameterInfo[] paramTable, int index, ExecutableElement method) {
+        @CheckForNull
+        Problem duplicateLocalName(@NullAllowed Problem p, ParameterInfo[] paramTable, int index, ExecutableElement method) {
             String name = paramTable[index].getName();
             int originalIndex = paramTable[index].getOriginalIndex();
             final VariableElement parameterElement = originalIndex == -1 ? null : method.getParameters().get(originalIndex);
@@ -531,7 +546,8 @@ public class ChangeParametersPlugin extends JavaRefactoringPlugin {
             return p;
         }
 
-        Problem duplicateConstructor(Problem p, ParameterInfo[] paramTable, final ExecutableElement method, TypeElement enclosingTypeElement, List<? extends Element> allMembers) {
+        @CheckForNull
+        Problem duplicateConstructor(@NullAllowed Problem p, ParameterInfo[] paramTable, final ExecutableElement method, TypeElement enclosingTypeElement, List<? extends Element> allMembers) {
             List<ExecutableElement> constructors = ElementFilter.constructorsIn(allMembers);
             for (ExecutableElement constructor : constructors) {
                 if(!constructor.equals(method)) {
@@ -555,7 +571,8 @@ public class ChangeParametersPlugin extends JavaRefactoringPlugin {
         }
         
         
-        private Problem accessModifiers(Problem p, Set<Modifier> modifiers, ExecutableElement method, TypeElement enclosingTypeElement, ParameterInfo[] paramTable, AtomicBoolean cancel) {
+        @CheckForNull
+        private Problem accessModifiers(@NullAllowed Problem p, Set<Modifier> modifiers, ExecutableElement method, TypeElement enclosingTypeElement, ParameterInfo[] paramTable, AtomicBoolean cancel) {
             List<ExecutableElement> allMethods = findDuplicateSubMethods(enclosingTypeElement, method, paramTable, cancel);
             if(!allMethods.isEmpty()) {
                 Collection<ExecutableElement> overridingMethods = JavaRefactoringUtils.getOverridingMethods(method, javac,cancel);

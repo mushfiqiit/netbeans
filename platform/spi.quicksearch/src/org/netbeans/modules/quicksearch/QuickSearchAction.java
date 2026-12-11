@@ -21,6 +21,7 @@ package org.netbeans.modules.quicksearch;
 import javax.swing.Action;
 import javax.swing.KeyStroke;
 import javax.swing.UIManager;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.awt.ActionID;
 import org.openide.awt.ActionReference;
 import org.openide.awt.ActionRegistration;
@@ -38,7 +39,7 @@ import org.openide.util.actions.CallableSystemAction;
 public final class QuickSearchAction extends CallableSystemAction {
 
     private static final boolean isAqua = "Aqua".equals(UIManager.getLookAndFeel().getID());
-    AbstractQuickSearchComboBar comboBar;
+    @NullAllowed AbstractQuickSearchComboBar comboBar;
    
     public void performAction() {
         if (comboBar == null) {

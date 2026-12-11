@@ -20,6 +20,7 @@ package org.netbeans.modules.php.dbgp.models.nodes;
 
 import java.util.Collection;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.dbgp.ModelNode;
 import org.netbeans.modules.php.dbgp.UnsufficientValueException;
 import org.netbeans.modules.php.dbgp.models.VariablesModel;
@@ -93,6 +94,7 @@ public abstract class AbstractVariableNode extends AbstractModelNode implements 
         return LOCAL_VARIABLE_ICON;
     }
 
+    @CheckForNull
     @Override
     public String getShortDescription() {
         return null;
@@ -113,6 +115,7 @@ public abstract class AbstractVariableNode extends AbstractModelNode implements 
         return false;
     }
 
+    @CheckForNull
     @Override
     public Line findDeclarationLine() {
         return null;

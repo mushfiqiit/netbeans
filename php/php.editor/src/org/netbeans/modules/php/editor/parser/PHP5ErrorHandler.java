@@ -20,6 +20,7 @@ package org.netbeans.modules.php.editor.parser;
 
 import java.util.List;
 import java_cup.runtime.Symbol;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.Error;
 import org.netbeans.modules.csl.api.Severity;
 import org.netbeans.modules.php.editor.parser.astnodes.Program;
@@ -32,7 +33,7 @@ import org.openide.util.NbBundle;
 public interface PHP5ErrorHandler extends ParserErrorHandler {
 
     List<Error> displayFatalError();
-    List<Error> displaySyntaxErrors(Program program);
+    List<Error> displaySyntaxErrors(@NullAllowed Program program);
     List<SyntaxError> getSyntaxErrors();
     void disableHandling();
 

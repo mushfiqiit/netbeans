@@ -21,6 +21,8 @@ package org.netbeans.modules.php.dbgp.models.nodes;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Watch;
 import org.netbeans.modules.php.dbgp.DebugSession;
 import org.netbeans.modules.php.dbgp.ModelNode;
@@ -38,7 +40,7 @@ public class ScriptWatchEvaluating extends AbstractModelNode implements ModelNod
     private static final String WATCH_ICON = "org/netbeans/modules/debugger/resources/watchesView/Watch"; // NOI18N
     private Watch myWatch;
     private ContextProvider myProvider;
-    private Property myValue;
+    @NullAllowed private Property myValue;
 
     protected ScriptWatchEvaluating(ContextProvider provider, Watch watch) {
         super(null, null);
@@ -152,7 +154,7 @@ public class ScriptWatchEvaluating extends AbstractModelNode implements ModelNod
      * responsible for update this node value when debugger response with value.
      * This is done in async way.
      */
-    protected synchronized void setEvaluated(Property value) {
+    protected synchronized void setEvaluated(@NullAllowed Property value) {
         myValue = value;
         if (value != null) {
             initVariables(value.getChildren());
@@ -193,6 +195,7 @@ public class ScriptWatchEvaluating extends AbstractModelNode implements ModelNod
         return true;
     }
 
+    @CheckForNull
     private SessionId getSessionId() {
         if (myProvider == null) {
             return null;

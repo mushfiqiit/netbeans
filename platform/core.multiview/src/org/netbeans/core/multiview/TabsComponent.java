@@ -31,6 +31,7 @@ import javax.swing.JToggleButton.ToggleButtonModel;
 import javax.swing.KeyStroke;
 import javax.swing.border.Border;
 import javax.swing.plaf.basic.BasicSplitPaneDivider;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.core.spi.multiview.MultiViewDescription;
 import org.netbeans.core.spi.multiview.MultiViewElement;
 import org.openide.awt.Actions;
@@ -45,32 +46,32 @@ import org.openide.windows.TopComponent;
  */
 class TabsComponent extends JPanel {
 
-    private JComponent EMPTY;
+    @NullAllowed private JComponent EMPTY;
     private static final String TOOLBAR_MARKER = "MultiViewPanel"; //NOI18N
 
     MultiViewModel model;
-    private MouseListener buttonMouseListener = null;
-    private JComponent toolbarPanel;
-    private JComponent toolbarPanelSplit;
+    @NullAllowed private MouseListener buttonMouseListener = null;
+    @NullAllowed private JComponent toolbarPanel;
+    @NullAllowed private JComponent toolbarPanelSplit;
     final JPanel componentPanel = new JPanel(); /** package private for tests */
-    JPanel componentPanelSplit; /** package private for tests */
+    @NullAllowed JPanel componentPanelSplit; /** package private for tests */
     private CardLayout cardLayout;
-    private CardLayout cardLayoutSplit;
+    @NullAllowed private CardLayout cardLayoutSplit;
     private Set<MultiViewElement> alreadyAddedElements;
-    private Set<MultiViewElement> alreadyAddedElementsSplit;
+    @NullAllowed private Set<MultiViewElement> alreadyAddedElementsSplit;
     private JToolBar bar;
     private JToolBar barSplit;
 
-    private JSplitPane splitPane;
-    private AWTEventListener awtEventListener;
+    @NullAllowed private JSplitPane splitPane;
+    @NullAllowed private AWTEventListener awtEventListener;
     private boolean isTopLeft = true;
     private JPanel topLeftComponent;
     private JPanel bottomRightComponent;
     private MultiViewDescription[] topBottomDescriptions = null;
-    private PropertyChangeListener splitterPropertyChangeListener;
+    @NullAllowed private PropertyChangeListener splitterPropertyChangeListener;
     private boolean removeSplit = false;
     private boolean hiddenTriggeredByMultiViewButton = false;
-    private SplitLayerUI layerUI;
+    @NullAllowed private SplitLayerUI layerUI;
 
     private static final boolean AQUA = "Aqua".equals(UIManager.getLookAndFeel().getID()); //NOI18N
 
@@ -296,7 +297,7 @@ class TabsComponent extends JPanel {
         barSplit.add(toolbarPanelSplit, cons);
     }
 
-    void peerSplitComponent(int orientation, MultiViewPeer mvPeer, MultiViewDescription defaultDesc, MultiViewDescription defaultDescClone,
+    void peerSplitComponent(int orientation, MultiViewPeer mvPeer, @NullAllowed MultiViewDescription defaultDesc, @NullAllowed MultiViewDescription defaultDescClone,
             int splitPosition) {
 	MultiViewDescription[] descriptions = model.getDescriptions();
 
@@ -723,7 +724,7 @@ class TabsComponent extends JPanel {
     }
 
 
-    private Border buttonBorder = null;
+    @NullAllowed private Border buttonBorder = null;
     private Border getButtonBorder() {
         if (buttonBorder == null) {
             //For some lf's, core will supply one

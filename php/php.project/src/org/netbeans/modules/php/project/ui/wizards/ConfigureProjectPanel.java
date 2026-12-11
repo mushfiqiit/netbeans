@@ -20,6 +20,8 @@
 package org.netbeans.modules.php.project.ui.wizards;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.project.environment.PhpEnvironment.DocumentRoot;
 import org.netbeans.modules.php.project.ui.SourcesFolderProvider;
 import org.netbeans.modules.php.project.ui.LocalServer;
@@ -67,8 +69,8 @@ public class ConfigureProjectPanel implements WizardDescriptor.Panel<WizardDescr
     private final ChangeSupport changeSupport = new ChangeSupport(this);
     private ConfigurableProjectPanel configureProjectPanelVisual = null;
     private WizardDescriptor descriptor = null;
-    private String originalProjectName = null;
-    private String originalSources = null;
+    @NullAllowed private String originalProjectName = null;
+    @NullAllowed private String originalSources = null;
     private volatile boolean canceled;
 
     public ConfigureProjectPanel(String[] steps, NewPhpProjectWizardIterator.WizardType wizardType) {
@@ -410,6 +412,7 @@ public class ConfigureProjectPanel implements WizardDescriptor.Panel<WizardDescr
         fireChangeEvent();
     }
 
+    @CheckForNull
     private String validFreeProjectName(File parentFolder, int index) {
         String name = MessageFormat.format(NbBundle.getMessage(ConfigureProjectPanel.class, "TXT_DefaultProjectName"),
                 new Object[] {index});
@@ -420,6 +423,7 @@ public class ConfigureProjectPanel implements WizardDescriptor.Panel<WizardDescr
         return name;
     }
 
+    @CheckForNull
     private String validateProject() {
         String projectName = configureProjectPanelVisual.getProjectName();
         if (projectName.trim().length() == 0) {
@@ -444,6 +448,7 @@ public class ConfigureProjectPanel implements WizardDescriptor.Panel<WizardDescr
         return null;
     }
 
+    @CheckForNull
     @NbBundle.Messages("ConfigureProjectPanel.error.sources.homeDir=Sources cannot be your home directory.")
     private String validateSources(boolean children) {
         String err = null;
@@ -505,6 +510,7 @@ public class ConfigureProjectPanel implements WizardDescriptor.Panel<WizardDescr
     }
 
     // #131023
+    @CheckForNull
     private String validateSourcesAndCopyTarget() {
         if (!NewPhpProjectWizardIterator.areAllStepsValid(descriptor)) {
             // some error there, need to be fixed, so do not compare
@@ -523,6 +529,7 @@ public class ConfigureProjectPanel implements WizardDescriptor.Panel<WizardDescr
     }
 
     // #154874
+    @CheckForNull
     private String validateProjectDirectory() {
         File[] fsRoots = File.listRoots();
         if (fsRoots == null || fsRoots.length == 0) {
@@ -642,7 +649,7 @@ public class ConfigureProjectPanel implements WizardDescriptor.Panel<WizardDescr
         originalSources = sources;
     }
 
-    private void adjustProjectName(String originalSources, String sources) {
+    private void adjustProjectName(@NullAllowed String originalSources, String sources) {
         if (originalSources != null) {
             String sourcesFolder = new File(originalSources).getName();
             String projectName = configureProjectPanelVisual.getProjectName();

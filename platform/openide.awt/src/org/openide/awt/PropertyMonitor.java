@@ -38,6 +38,8 @@ import java.util.logging.Logger;
 import javax.swing.Action;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.awt.ContextAction.StatefulMonitor;
 import org.openide.util.Exceptions;
 import org.openide.util.Lookup;
@@ -99,14 +101,14 @@ class PropertyMonitor<T> implements ContextAction.StatefulMonitor<T>, PropertyCh
     /**
      * The value which makes the action selected.
      */
-    private final Object checkedValue;
+    @NullAllowed private final Object checkedValue;
     
-    private Class valType;
+    @NullAllowed private Class valType;
     
     /**
      * Reflective access to the property's value
      */
-    private Method refGetter;
+    @NullAllowed private Method refGetter;
     
     /**
      * Reflective access to add listener
@@ -116,7 +118,7 @@ class PropertyMonitor<T> implements ContextAction.StatefulMonitor<T>, PropertyCh
     /**
      * Reflective access to remove listener
      */
-    private Method refRemoveListener;
+    @NullAllowed private Method refRemoveListener;
     
     /**
      * Detected listener type
@@ -126,17 +128,17 @@ class PropertyMonitor<T> implements ContextAction.StatefulMonitor<T>, PropertyCh
     /**
      * The Weak listener attached to the monitored data
      */
-    private EventListener weakListener;
+    @NullAllowed private EventListener weakListener;
     
     /**
      * The last data being monitored
      */
-    private Reference<T> attachedTo;
+    @NullAllowed private Reference<T> attachedTo;
 
     /**
      * Change Listeners added to this monitor.
      */
-    private List<ChangeListener> listeners = null;
+    @NullAllowed private List<ChangeListener> listeners = null;
     
     /**
      * Listener interface to listen
@@ -146,9 +148,9 @@ class PropertyMonitor<T> implements ContextAction.StatefulMonitor<T>, PropertyCh
     /**
      * Method name to intercept; null for all methods
      */
-    private final String methodName;
+    @NullAllowed private final String methodName;
     
-    private final StatefulMonitor actionMonitor;
+    @NullAllowed private final StatefulMonitor actionMonitor;
     
     private final Function<Object, Object> valueFactory;
     
@@ -196,6 +198,7 @@ class PropertyMonitor<T> implements ContextAction.StatefulMonitor<T>, PropertyCh
         return type;
     }
 
+    @CheckForNull
     private T data() {
         synchronized (this) {
             return attachedTo != null ? attachedTo.get() : null;
@@ -447,7 +450,7 @@ class PropertyMonitor<T> implements ContextAction.StatefulMonitor<T>, PropertyCh
         }
     }
 
-    private void refreshListeners(T data) {
+    private void refreshListeners(@NullAllowed T data) {
         Object prevData = data();
         if (prevData == data) {
             return;
@@ -472,7 +475,7 @@ class PropertyMonitor<T> implements ContextAction.StatefulMonitor<T>, PropertyCh
         }
     }
     
-    public boolean enabled(List<? extends T> data, Supplier<Action> aFactory) {
+    public boolean enabled(List<? extends T> data, @NullAllowed Supplier<Action> aFactory) {
         T first = data.isEmpty() ? null : data.get(0);
         if (data.isEmpty()) {
             return false;
@@ -590,17 +593,18 @@ class PropertyMonitor<T> implements ContextAction.StatefulMonitor<T>, PropertyCh
 
     private static class ProxyListener extends WeakReference<ChangeListener> implements EventListener, InvocationHandler, Runnable {
         private final Reference   theData;
-        private final String  methodName;
-        private final Method  removeMethod;
-        volatile EventListener proxy;
+        @NullAllowed private final String  methodName;
+        @NullAllowed private final Method  removeMethod;
+        @NullAllowed volatile EventListener proxy;
         
-        public ProxyListener(Object theData, String methodName, Method removeMethod, ChangeListener referent) {
+        public ProxyListener(Object theData, @NullAllowed String methodName, @NullAllowed Method removeMethod, ChangeListener referent) {
             super(referent, Utilities.activeReferenceQueue());
             this.theData = new WeakReference<>(theData);
             this.methodName = methodName;
             this.removeMethod = removeMethod;
         }
 
+        @CheckForNull
         @Override
         public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
             if (method.getDeclaringClass() == Object.class) {
@@ -627,7 +631,7 @@ class PropertyMonitor<T> implements ContextAction.StatefulMonitor<T>, PropertyCh
             return null;
         }
         
-        private void unregister(Object data) {
+        private void unregister(@NullAllowed Object data) {
             if (data == null) {
                 return;
             }

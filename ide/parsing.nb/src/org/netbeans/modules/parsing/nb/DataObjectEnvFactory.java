@@ -27,6 +27,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.Callable;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.modules.masterfs.providers.ProvidedExtensions;
 import org.netbeans.modules.parsing.api.Snapshot;
@@ -83,6 +84,7 @@ public final class DataObjectEnvFactory implements EnvironmentFactory {
         return p;
     }
     
+    @CheckForNull
     @Override
     public Class<? extends Scheduler> findStandardScheduler(String schedulerName) {
         switch (schedulerName) {
@@ -101,6 +103,7 @@ public final class DataObjectEnvFactory implements EnvironmentFactory {
     }
     
     
+    @CheckForNull
     static FileObject getFileObject(Document doc) {
         Object sdp = doc.getProperty(Document.StreamDescriptionProperty);
         if (sdp instanceof FileObject) {

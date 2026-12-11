@@ -26,6 +26,7 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.docker.api.DockerInstance;
 import org.netbeans.modules.docker.api.DockerSupport;
 import org.openide.DialogDisplayer;
@@ -57,6 +58,7 @@ public class AddDockerInstanceWizard {
 
     private static final Logger LOGGER = Logger.getLogger(AddDockerInstanceWizard.class.getName());
 
+    @CheckForNull
     @NbBundle.Messages("LBL_AddDockerInstance=Add Docker Instance")
     public DockerInstance show() {
         List<WizardDescriptor.Panel<WizardDescriptor>> panels = new ArrayList<>();

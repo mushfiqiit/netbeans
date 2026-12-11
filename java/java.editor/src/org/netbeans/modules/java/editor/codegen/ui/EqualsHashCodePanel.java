@@ -26,6 +26,7 @@ import java.util.List;
 import javax.lang.model.element.Element;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.modules.java.editor.codegen.EqualsHashCodeGenerator;
 import org.openide.util.NbBundle;
@@ -36,11 +37,11 @@ import org.openide.util.NbBundle;
  */
 public class EqualsHashCodePanel extends JPanel {
 
-    private ElementSelectorPanel equalsSelector;
-    private ElementSelectorPanel hashCodeSelector;
+    @NullAllowed private ElementSelectorPanel equalsSelector;
+    @NullAllowed private ElementSelectorPanel hashCodeSelector;
     
-    private JLabel equalsLabel;
-    private JLabel hashCodeLabel;
+    @NullAllowed private JLabel equalsLabel;
+    @NullAllowed private JLabel hashCodeLabel;
 
     /** Creates new form EqualsHashCodePanel */
     public EqualsHashCodePanel(ElementNode.Description description, boolean generateEquals, boolean generateHashCode) {

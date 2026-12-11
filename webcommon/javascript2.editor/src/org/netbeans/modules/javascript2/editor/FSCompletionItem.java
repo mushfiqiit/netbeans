@@ -24,6 +24,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 import javax.swing.ImageIcon;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.CompletionProposal;
 import org.netbeans.modules.csl.api.ElementHandle;
 import org.netbeans.modules.csl.api.ElementKind;
@@ -176,6 +177,7 @@ public class FSCompletionItem implements CompletionProposal {
             return fo.isFolder() ? fo.getNameExt() : fo.getName();
         }
 
+        @CheckForNull
         @Override
         public String getIn() {
             return null;

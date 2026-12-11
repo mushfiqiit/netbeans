@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.gsf.testrunner.ui.api;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gsf.testrunner.api.Report;
 import org.netbeans.modules.gsf.testrunner.api.TestSession;
 import org.netbeans.modules.gsf.testrunner.api.TestSuite;
@@ -84,14 +85,14 @@ public abstract class TestResultDisplayHandler {
      *
      * @param message message to display
      */
-    public abstract void displayMessage(String message);
+    public abstract void displayMessage(@NullAllowed String message);
 
     /**
      * Display information that a test session has finished.
      *
      * @param message message to display
      */
-    public abstract void displayMessageSessionFinished(String message);
+    public abstract void displayMessageSessionFinished(@NullAllowed String message);
 
     /**
      * Return total number of tests in session if known.
@@ -148,14 +149,14 @@ public abstract class TestResultDisplayHandler {
          *
          * @param message message to display
          */
-        public void displayMessage(T token, String message);
+        public void displayMessage(T token, @NullAllowed String message);
 
         /**
          * Display information that a test session has finished.
          *
          * @param message message to display
          */
-        public void displayMessageSessionFinished(T token, String message);
+        public void displayMessageSessionFinished(T token, @NullAllowed String message);
 
         /**
          * Return total number of tests in session if known.
@@ -195,12 +196,12 @@ public abstract class TestResultDisplayHandler {
         }
 
         @Override
-        public void displayMessage(String message) {
+        public void displayMessage(@NullAllowed String message) {
             spi.displayMessage(token, message);
         }
 
         @Override
-        public void displayMessageSessionFinished(String message) {
+        public void displayMessageSessionFinished(@NullAllowed String message) {
             spi.displayMessageSessionFinished(token, message);
         }
 

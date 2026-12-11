@@ -24,6 +24,8 @@ import java.util.NoSuchElementException;
 import javax.swing.text.AttributeSet;
 import javax.swing.text.Document;
 import javax.swing.text.StyleConstants;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.settings.AttributesUtilities;
 import org.netbeans.api.editor.settings.FontColorSettings;
@@ -47,8 +49,8 @@ import org.openide.util.WeakListeners;
 public class XhtmlElHighlighting extends AbstractHighlightsContainer implements TokenHierarchyListener {
 
     private final Document document;
-    private final AttributeSet expressionLanguageBackground;
-    private TokenHierarchy<? extends Document> hierarchy = null;
+    @NullAllowed private final AttributeSet expressionLanguageBackground;
+    @NullAllowed private TokenHierarchy<? extends Document> hierarchy = null;
     private long version = 0;
 
     XhtmlElHighlighting(Document document) {
@@ -103,6 +105,7 @@ public class XhtmlElHighlighting extends AbstractHighlightsContainer implements 
     //  Private implementation
     // ----------------------------------------------------------------------
 
+    @CheckForNull
     private static Color getColoring(FontColorSettings fcs, String tokenName) {
         AttributeSet as = fcs.getTokenFontColors(tokenName);
         if (as != null) {
@@ -119,11 +122,11 @@ public class XhtmlElHighlighting extends AbstractHighlightsContainer implements 
         private final int startOffset;
         private final int endOffset;
 
-        private TokenSequence<?> sequence = null;
+        @NullAllowed private TokenSequence<?> sequence = null;
         private int sectionStart = -1;
         private int sectionEnd = -1;
         private boolean finished = false;
-        private AttributeSet attributeSet;
+        @NullAllowed private AttributeSet attributeSet;
         
         private Highlights(long version, TokenHierarchy<?> scanner, int startOffset, int endOffset) {
             this.version = version;
@@ -185,6 +188,7 @@ public class XhtmlElHighlighting extends AbstractHighlightsContainer implements 
             }
         }
 
+        @CheckForNull
         public AttributeSet getAttributes() {
             synchronized (XhtmlElHighlighting.this) {
                 if (finished) {

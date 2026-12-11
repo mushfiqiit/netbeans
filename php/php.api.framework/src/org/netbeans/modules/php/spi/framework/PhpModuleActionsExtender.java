@@ -22,6 +22,7 @@ package org.netbeans.modules.php.spi.framework;
 import java.util.Collections;
 import java.util.List;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.spi.framework.actions.GoToActionAction;
 import org.netbeans.modules.php.spi.framework.actions.GoToViewAction;
 import org.netbeans.modules.php.spi.framework.actions.RunCommandAction;
@@ -68,6 +69,7 @@ public abstract class PhpModuleActionsExtender {
      * The default implementation returns {@code null}.
      * @return {@link RunCommandAction} if the framework provider supports it or {@code null} if not
      */
+    @CheckForNull
     public RunCommandAction getRunCommandAction() {
         return null;
     }
@@ -116,6 +118,7 @@ public abstract class PhpModuleActionsExtender {
      * @return instance of framework specific Go To Action action or {@code null}
      * @see #isViewWithAction(FileObject)
      */
+    @CheckForNull
     public GoToActionAction getGoToActionAction(FileObject fo, int offset) {
         return null;
     }
@@ -130,6 +133,7 @@ public abstract class PhpModuleActionsExtender {
      * @return instance of framework specific Go To View action or {@code null}
      * @see #isActionWithView(FileObject)
      */
+    @CheckForNull
     public GoToViewAction getGoToViewAction(FileObject fo, int offset) {
         return null;
     }

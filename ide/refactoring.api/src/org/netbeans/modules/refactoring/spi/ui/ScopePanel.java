@@ -38,6 +38,7 @@ import javax.swing.event.ChangeListener;
 import javax.swing.plaf.UIResource;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.refactoring.api.Scope;
 import org.netbeans.modules.refactoring.spi.impl.DelegatingCustomScopeProvider;
 import org.netbeans.modules.refactoring.spi.impl.DelegatingScopeInformation;
@@ -56,11 +57,11 @@ public final class ScopePanel extends javax.swing.JPanel {
 
     private static final String ELLIPSIS = "\u2026"; //NOI18N
     private static final int SCOPE_COMBOBOX_COLUMNS = 14;
-    private final String id;
+    @NullAllowed private final String id;
     private final Preferences preferences;
     private final String preferencesKey;
     private ArrayList<DelegatingScopeInformation> scopes;
-    private ChangeListener parent;
+    @NullAllowed private ChangeListener parent;
 
     /**
      * Creates new form ScopePanel.
@@ -82,7 +83,7 @@ public final class ScopePanel extends javax.swing.JPanel {
      * @param preferences a preferences object to store user's selection
      * @param preferencesKey a key to use to store user's selection
      */
-    public ScopePanel(String id, Preferences preferences, String preferencesKey) {
+    public ScopePanel(@NullAllowed String id, Preferences preferences, String preferencesKey) {
         this(id, preferences, preferencesKey, null);
     }
     
@@ -98,7 +99,7 @@ public final class ScopePanel extends javax.swing.JPanel {
      * 
      * @since XXX
      */
-    public ScopePanel(String id, Preferences preferences, String preferencesKey, ChangeListener parent) {
+    public ScopePanel(@NullAllowed String id, Preferences preferences, String preferencesKey, @NullAllowed ChangeListener parent) {
         this.id = id;
         this.preferences = preferences;
         this.preferencesKey = preferencesKey;
@@ -337,7 +338,7 @@ public final class ScopePanel extends javax.swing.JPanel {
             }
         }
 
-        private void showCustomizer(DelegatingCustomScopeProvider csd, Scope scope) {
+        private void showCustomizer(DelegatingCustomScopeProvider csd, @NullAllowed Scope scope) {
             csd.setScope(scope);
             if (csd.showCustomizer()) {
                 selectScopeById(csd.getId());

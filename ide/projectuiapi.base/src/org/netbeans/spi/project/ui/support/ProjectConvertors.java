@@ -199,6 +199,7 @@ public final class ProjectConvertors {
             closed = true;
         }
 
+        @CheckForNull
         private Lookup findDelegate() {
             if (closed) {
                 return null;

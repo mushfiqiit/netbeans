@@ -29,6 +29,7 @@ import javax.swing.JPanel;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.awt.Toolbar;
 import org.openide.awt.StatusDisplayer;
 import org.openide.windows.WindowManager;
@@ -77,9 +78,9 @@ public class MainWindowOperator extends JFrameOperator {
     /* Singleton instance of MainWindowOperator. */
     //private static MainWindowOperator defaultMainWindowOperator;
     /** JMenuBarOperator instance. */
-    private JMenuBarOperator _menuBar;
+    @NullAllowed private JMenuBarOperator _menuBar;
     /** Instance of StatusTextTracer for this MainWindowOperator instance */
-    private static StatusTextTracer statusTextTracer = null;
+    @NullAllowed private static StatusTextTracer statusTextTracer = null;
     
     /** Creates new instance of MainWindowOperator. It gets instance of main window
      * Frame.
@@ -286,7 +287,7 @@ public class MainWindowOperator extends JFrameOperator {
      */
     private static class ToolbarChooser implements ComponentChooser {
         private String toolbarName;
-        private StringComparator comparator;
+        @NullAllowed private StringComparator comparator;
         private int count = 0;
         
         /** Use this to find org.openide.awt.Toolbar component with given name. */

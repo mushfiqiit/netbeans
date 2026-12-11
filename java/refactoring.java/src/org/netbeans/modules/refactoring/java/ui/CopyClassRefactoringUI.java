@@ -26,6 +26,8 @@ import java.util.HashSet;
 import java.util.Set;
 import javax.lang.model.element.Element;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.fileinfo.NonRecursiveFolder;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.SourceUtils;
@@ -58,15 +60,15 @@ public class CopyClassRefactoringUI implements RefactoringUI, RefactoringUIBypas
     // UI panel for collecting parameters
     private MoveClassPanel panel;
     private FileObject resource;
-    private FileObject targetFolder;
+    @NullAllowed private FileObject targetFolder;
     private Lookup lookup;
     private boolean needsByPass;
 
-    private CopyClassRefactoringUI(FileObject resource, FileObject target) {
+    private CopyClassRefactoringUI(FileObject resource, @NullAllowed FileObject target) {
         this(resource, target, false);
     }
 
-    private CopyClassRefactoringUI(FileObject resource, FileObject target, boolean needsByPass) {
+    private CopyClassRefactoringUI(FileObject resource, @NullAllowed FileObject target, boolean needsByPass) {
         refactoring = new SingleCopyRefactoring(Lookups.singleton(resource));
         this.resource = resource;
         this.targetFolder = target;
@@ -98,12 +100,14 @@ public class CopyClassRefactoringUI implements RefactoringUI, RefactoringUIBypas
         return panel;
     }
 
+    @CheckForNull
     @Override
     public Problem setParameters() {
         setupRefactoring();
         return refactoring.checkParameters();
     }
 
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         if (panel == null) {
@@ -180,6 +184,7 @@ public class CopyClassRefactoringUI implements RefactoringUI, RefactoringUIBypas
         });
     }
 
+    @CheckForNull
     @Override
     public RefactoringUI create(CompilationInfo info, TreePathHandle[] handles, FileObject[] files, NonRecursiveFolder[] packages) {
 

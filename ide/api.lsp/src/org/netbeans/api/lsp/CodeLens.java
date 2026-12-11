@@ -18,6 +18,10 @@
  */
 package org.netbeans.api.lsp;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * Description of code lens from the LSP.
  *
@@ -26,7 +30,7 @@ package org.netbeans.api.lsp;
 public class CodeLens {
     private final Range range;
     private final Command command;
-    private final Object data;
+    @NullAllowed private final Object data;
 
     /**
      * Create a new instance of CodeLens.
@@ -35,7 +39,7 @@ public class CodeLens {
      * @param command the command associated with the lens
      * @param data additional data
      */
-    public CodeLens(Range range, Command command, Object data) {
+    public CodeLens(Range range, Command command, @NullAllowed Object data) {
         this.range = range;
         this.command = command;
         this.data = data;
@@ -64,6 +68,7 @@ public class CodeLens {
      *
      * @return additional data associated with the lens
      */
+    @CheckForNull
     public Object getData() {
         return data;
     }

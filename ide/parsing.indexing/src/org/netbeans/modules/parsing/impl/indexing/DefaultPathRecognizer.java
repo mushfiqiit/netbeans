@@ -25,6 +25,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.modules.parsing.spi.indexing.PathRecognizer;
 
@@ -38,16 +40,19 @@ public final class DefaultPathRecognizer extends PathRecognizer {
     // PathRecognizer implementation
     // ------------------------------------------------------------------------
 
+    @CheckForNull
     @Override
     public Set<String> getSourcePathIds() {
         return sourcePathIds;
     }
 
+    @CheckForNull
     @Override
     public Set<String> getBinaryLibraryPathIds() {
         return binaryLibraryPathIds;
     }
 
+    @CheckForNull
     @Override
     public Set<String> getLibraryPathIds() {
         return libraryPathIds;
@@ -102,18 +107,19 @@ public final class DefaultPathRecognizer extends PathRecognizer {
 
     private static final Logger LOG = Logger.getLogger(DefaultPathRecognizer.class.getName());
 
-    private final Set<String> sourcePathIds;
-    private final Set<String> libraryPathIds;
-    private final Set<String> binaryLibraryPathIds;
+    @NullAllowed private final Set<String> sourcePathIds;
+    @NullAllowed private final Set<String> libraryPathIds;
+    @NullAllowed private final Set<String> binaryLibraryPathIds;
     private final Set<String> mimeTypes;
 
-    private DefaultPathRecognizer(Set<String> sourcePathIds, Set<String> libraryPathIds, Set<String> binaryLibraryPathIds, Set<String> mimeTypes) {
+    private DefaultPathRecognizer(@NullAllowed Set<String> sourcePathIds, @NullAllowed Set<String> libraryPathIds, @NullAllowed Set<String> binaryLibraryPathIds, Set<String> mimeTypes) {
         this.sourcePathIds = sourcePathIds;
         this.libraryPathIds = libraryPathIds;
         this.binaryLibraryPathIds = binaryLibraryPathIds;
         this.mimeTypes = mimeTypes;
     }
 
+    @CheckForNull
     private static Set<String> readIdsAttribute(Map<String, ?> fileAttributes, String attributeName) {
         Set<String> ids = new HashSet<>();
         

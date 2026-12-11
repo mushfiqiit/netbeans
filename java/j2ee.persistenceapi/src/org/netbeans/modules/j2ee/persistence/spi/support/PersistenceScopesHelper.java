@@ -23,6 +23,7 @@ import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import java.io.File;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.j2ee.persistence.api.PersistenceScope;
 import org.netbeans.modules.j2ee.persistence.api.PersistenceScopes;
 import org.netbeans.modules.j2ee.persistence.spi.PersistenceScopesFactory;
@@ -52,8 +53,8 @@ public final class PersistenceScopesHelper {
     private final PropertyChangeSupport propChangeSupport = new PropertyChangeSupport(this);
     private final FileChangeListener fileChangeListener = new FileListener();
 
-    private PersistenceScope persistenceScope;
-    private File persistenceXml;
+    @NullAllowed private PersistenceScope persistenceScope;
+    @NullAllowed private File persistenceXml;
     private boolean persistenceExists;
 
     public PersistenceScopesHelper() {

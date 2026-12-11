@@ -20,6 +20,8 @@
 package org.netbeans.modules.j2ee.persistence.api.entity.generator;
 
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.dbschema.DBException;
 import org.netbeans.modules.j2ee.persistence.api.*;
 import java.io.IOException;
@@ -63,7 +65,7 @@ public final class EntitiesFromDBGenerator {
     private final SourceGroup location;
     private final DatabaseConnection connection;
     private final Project project;
-    private final PersistenceUnit persistenceUnit;
+    @NullAllowed private final PersistenceUnit persistenceUnit;
     private final PersistenceGenerator generator;
     
     // Global mapping options
@@ -72,7 +74,7 @@ public final class EntitiesFromDBGenerator {
     private boolean regenTableAttrs;
     private FetchType fetchType;
     
-    private SchemaElement schemaElement;
+    @NullAllowed private SchemaElement schemaElement;
     
     /**
      * Creates a new instance of EntitiesFromDBGenerator.
@@ -139,7 +141,7 @@ public final class EntitiesFromDBGenerator {
             boolean fullyQualifiedTableNames, boolean regenTablesAttrs,
             FetchType fetchType, CollectionType collectionType,
             String packageName, SourceGroup location, DatabaseConnection connection,
-            Project project, PersistenceUnit persistenceUnit, PersistenceGenerator persistenceGenerator) {
+            Project project, @NullAllowed PersistenceUnit persistenceUnit, PersistenceGenerator persistenceGenerator) {
         Parameters.notNull("project", project); //NOI18N
         Parameters.notNull("tableNames", tableNames); //NOI18N
         Parameters.notNull("packageName", packageName); //NOI18N
@@ -192,6 +194,7 @@ public final class EntitiesFromDBGenerator {
      * @throws SQLException in case an error was encountered when connecting to the db.
      * @throws IOException in case the writing of the generated entities fails.
      */
+    @CheckForNull
     public Set<FileObject> generate(ProgressContributor progressContributor) throws SQLException, IOException{
         
         RelatedCMPHelper helper = new RelatedCMPHelper(project, PersistenceLocation.getLocation(project, location.getRootFolder()), generator);

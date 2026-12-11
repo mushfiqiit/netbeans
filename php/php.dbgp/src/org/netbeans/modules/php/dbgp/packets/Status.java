@@ -19,6 +19,7 @@
 package org.netbeans.modules.php.dbgp.packets;
 
 import java.util.Locale;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * @author ads
@@ -56,6 +57,7 @@ public enum Status {
         return super.toString().toLowerCase(Locale.US);
     }
 
+    @CheckForNull
     public static Status forString(String str) {
         Status[] statuses = Status.values();
         for (Status status : statuses) {

@@ -20,6 +20,7 @@ package org.netbeans.modules.css.visual.spi;
 
 import java.util.Collection;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 import org.openide.util.Lookup;
 
@@ -39,7 +40,7 @@ public interface CssStylesPanelProvider {
      * @return true if the panel should be included in the CSS Styles window UI,
      * false otherwise.
      */
-    public boolean providesContentFor(FileObject file);
+    public boolean providesContentFor(@NullAllowed FileObject file);
     
     /**
      * Gets an unique system id for the panel. 

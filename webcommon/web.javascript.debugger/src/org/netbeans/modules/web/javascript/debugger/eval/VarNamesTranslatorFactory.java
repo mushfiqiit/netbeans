@@ -20,6 +20,8 @@ package org.netbeans.modules.web.javascript.debugger.eval;
 
 import java.util.Map;
 import java.util.WeakHashMap;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.javascript2.debug.NamesTranslator;
 import org.netbeans.modules.web.javascript.debugger.MiscEditorUtil;
@@ -34,7 +36,7 @@ public final class VarNamesTranslatorFactory {
     
     private static final Map<CallFrame, VarNamesTranslatorFactory> TRANSLATORS = new WeakHashMap<>();
     
-    private final NamesTranslator namesTranslator;
+    @NullAllowed private final NamesTranslator namesTranslator;
     
     private VarNamesTranslatorFactory(Debugger debugger, Project project, String scriptName, String functionName, int lineNumber, int columnNumber) {
         this.namesTranslator = MiscEditorUtil.createNamesTranslator(debugger, project, scriptName, lineNumber, columnNumber);
@@ -52,6 +54,7 @@ public final class VarNamesTranslatorFactory {
         return vmt;
     }
     
+    @CheckForNull
     public NamesTranslator getNamesTranslator() {
         return namesTranslator;
     }

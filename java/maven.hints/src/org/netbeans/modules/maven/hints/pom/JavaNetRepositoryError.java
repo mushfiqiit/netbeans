@@ -28,6 +28,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.prefs.Preferences;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.options.OptionsDisplayer;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.editor.NbEditorUtilities;
@@ -59,7 +60,7 @@ public class JavaNetRepositoryError implements POMErrorFixProvider {
     private static final Logger LOG = Logger.getLogger(JavaNetRepositoryError.class.getName());
     
     private final Configuration configuration;
-    private JComponent component;
+    @NullAllowed private JComponent component;
 
     @NbBundle.Messages({
         "TIT_JavaNetRepositoryError=Uses blacklisted repository",
@@ -94,7 +95,7 @@ public class JavaNetRepositoryError implements POMErrorFixProvider {
 
     }
     @NbBundle.Messages("TXT_UsesJavanetRepository=References a blacklisted repository")
-    private void checkRepositoryList( List<Repository> repositories, POMModel model, RepositoryContainer container, boolean isPlugin, List<ErrorDescription> toRet) {
+    private void checkRepositoryList( @NullAllowed List<Repository> repositories, POMModel model, RepositoryContainer container, boolean isPlugin, List<ErrorDescription> toRet) {
         if (repositories != null) {
             boolean justSelected = configuration.getPreferences().getBoolean(PROP_SELECTED, true);
             Set<String> forbidden = getForbidden();

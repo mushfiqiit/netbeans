@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.php.spi.testing.run;
 
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * Exception that represents a failure in running tests,
  * e.g. log file with results cannot be parsed.
@@ -50,7 +52,7 @@ public class TestRunException extends Exception {
     /**
      * {@inheritDoc}
      */
-    public TestRunException(Throwable cause) {
+    public TestRunException(@NullAllowed Throwable cause) {
         super(cause);
     }
 

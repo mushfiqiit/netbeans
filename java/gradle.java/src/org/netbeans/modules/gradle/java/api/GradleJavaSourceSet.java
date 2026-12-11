@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.gradle.java.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.spi.Utils;
 
 import java.io.File;
@@ -83,22 +85,22 @@ public final class GradleJavaSourceSet implements Serializable {
     Map<SourceType, Set<File>> sources = new EnumMap<>(SourceType.class);
     Map<SourceType, File> outputs = new EnumMap<>(SourceType.class);
     String name;
-    String runtimeConfigurationName;
-    String compileConfigurationName;
-    String annotationProcessorConfigurationName;
+    @NullAllowed String runtimeConfigurationName;
+    @NullAllowed String compileConfigurationName;
+    @NullAllowed String annotationProcessorConfigurationName;
 
     Map<SourceType, String> sourcesCompatibility = Collections.emptyMap();
     Map<SourceType, String> targetCompatibility = Collections.emptyMap();
     Map<SourceType, File> compilerJavaHomes = Collections.emptyMap();
     Map<SourceType, List<String>> compilerArgs = Collections.emptyMap();
     boolean testSourceSet;
-    Set<File> outputClassDirs;
-    File outputResources;
+    @NullAllowed Set<File> outputClassDirs;
+    @NullAllowed File outputResources;
     //Add silent support for webapp docroot.
-    File webApp;
-    Set<File> annotationProcessorPath;
-    Set<File> compileClassPath;
-    Set<File> runtimeClassPath;
+    @NullAllowed File webApp;
+    @NullAllowed Set<File> annotationProcessorPath;
+    @NullAllowed Set<File> compileClassPath;
+    @NullAllowed Set<File> runtimeClassPath;
     Set<GradleJavaSourceSet> sourceDependencies = Collections.emptySet();
 
     public GradleJavaSourceSet(String name) {
@@ -201,6 +203,7 @@ public final class GradleJavaSourceSet implements Serializable {
      * @return the name of the configuration or <code>null</code> if that's not available.
      * @deprecated No replacement.
      */
+    @CheckForNull
     @Deprecated
     public String getRuntimeConfigurationName() {
         return runtimeConfigurationName;
@@ -213,6 +216,7 @@ public final class GradleJavaSourceSet implements Serializable {
      * @return the name of the configuration or <code>null</code> if that's not available.
      * @deprecated No replacement.
      */
+    @CheckForNull
     @Deprecated
     public String getCompileConfigurationName() {
         return compileConfigurationName;
@@ -223,6 +227,7 @@ public final class GradleJavaSourceSet implements Serializable {
      * @return 
      * @since 1.8
      */
+    @CheckForNull
     public String getAnnotationProcessorConfigurationName() {
         return annotationProcessorConfigurationName;
     }
@@ -335,6 +340,7 @@ public final class GradleJavaSourceSet implements Serializable {
      * @param f the file to check.
      * @return the matching {@link SourceType} or {@code null}.
      */
+    @CheckForNull
     public SourceType getSourceType(File f) {
         for (Map.Entry<SourceType, Set<File>> entry : sources.entrySet()) {
             SourceType type = entry.getKey();
@@ -412,6 +418,7 @@ public final class GradleJavaSourceSet implements Serializable {
      * @return location or {@code null}.
      * @since 1.19
      */
+    @CheckForNull
     public File getOutputClassDir(SourceType srcType) {
         File f = outputs.get(srcType);
         if (UNKNOWN.equals(f)) {
@@ -426,6 +433,7 @@ public final class GradleJavaSourceSet implements Serializable {
      * 
      * @return return the directory of output resources, it might be <code>null</code>.
      */
+    @CheckForNull
     public File getOutputResources() {
         return outputResources;
     }
@@ -504,6 +512,7 @@ public final class GradleJavaSourceSet implements Serializable {
         return null;
     }
 
+    @CheckForNull
     public String relativePath(File f) {
         if (!f.isAbsolute()) return null;
         List<Path> roots = new ArrayList<>();
@@ -585,6 +594,7 @@ public final class GradleJavaSourceSet implements Serializable {
         return ret;
     }
 
+    @CheckForNull
     public String getBuildTaskName(SourceType type) {
         switch (type) {
             case RESOURCES:
@@ -645,7 +655,7 @@ public final class GradleJavaSourceSet implements Serializable {
         return getTaskName("classes", null);
     }
 
-    public String getTaskName(String verb, String target) {
+    public String getTaskName(String verb, @NullAllowed String target) {
         String n = MAIN_SOURCESET_NAME.equals(name) ? "" : Utils.capitalize(name);
         String t = target == null ? "" : Utils.capitalize(target);
         return verb + n + t;

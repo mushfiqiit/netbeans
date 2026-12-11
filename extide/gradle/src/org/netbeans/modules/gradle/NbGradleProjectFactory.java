@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.gradle;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.gradle.cache.SubProjectDiskCache;
 import java.io.File;
 import org.netbeans.modules.gradle.spi.GradleFiles;
@@ -41,6 +42,7 @@ import org.openide.util.lookup.ServiceProvider;
 @ServiceProvider(service = ProjectFactory.class, position = 0)
 public final class NbGradleProjectFactory implements ProjectFactory2 {
 
+    @CheckForNull
     @Override
     public ProjectManager.Result isProject2(FileObject dir) {
         // project display name can be only safely determined if the project is loaded
@@ -87,6 +89,7 @@ public final class NbGradleProjectFactory implements ProjectFactory2 {
         }
     }
 
+    @CheckForNull
     @Override
     public Project loadProject(FileObject dir, ProjectState ps) throws IOException {
         if (!isProject(dir)) {

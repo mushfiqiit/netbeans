@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.visual.action;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.anchor.Anchor;
 import org.netbeans.api.visual.widget.ConnectionWidget;
 import org.netbeans.api.visual.widget.Scene;
@@ -43,8 +44,8 @@ public final class ReconnectAction extends WidgetAction.LockedAdapter {
 
     private ConnectionWidget connectionWidget = null;
     private boolean reconnectingSource = false;
-    private Point floatPoint = null;
-    private Widget replacementWidget = null;
+    @NullAllowed private Point floatPoint = null;
+    @NullAllowed private Widget replacementWidget = null;
     private Anchor originalAnchor = null;
 
     public ReconnectAction (ReconnectDecorator decorator, ReconnectProvider provider) {
@@ -95,7 +96,7 @@ public final class ReconnectAction extends WidgetAction.LockedAdapter {
         return state ? State.CONSUMED : State.REJECTED;
     }
 
-    private void cancel (Point point) {
+    private void cancel (@NullAllowed Point point) {
         if (reconnectingSource)
             connectionWidget.setSourceAnchor (originalAnchor);
         else

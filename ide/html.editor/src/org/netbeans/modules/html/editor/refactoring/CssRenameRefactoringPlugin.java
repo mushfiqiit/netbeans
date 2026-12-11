@@ -27,6 +27,7 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.Position.Bias;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.csl.spi.GsfUtilities;
@@ -76,11 +77,13 @@ public class CssRenameRefactoringPlugin implements RefactoringPlugin {
         this.context = lookup.lookup(CssRefactoringInfo.class);
     }
 
+    @CheckForNull
     @Override
     public Problem preCheck() {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         String newName = refactoring.getNewName();
@@ -90,6 +93,7 @@ public class CssRenameRefactoringPlugin implements RefactoringPlugin {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Problem fastCheckParameters() {
         return checkParameters();
@@ -100,6 +104,7 @@ public class CssRenameRefactoringPlugin implements RefactoringPlugin {
         //no-op
     }
 
+    @CheckForNull
     @Override
     public Problem prepare(final RefactoringElementsBag refactoringElements) {
         Project project = FileOwnerQuery.getOwner(context.getFileObject());

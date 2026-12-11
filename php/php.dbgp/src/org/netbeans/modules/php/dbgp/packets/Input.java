@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.php.dbgp.packets;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.dbgp.packets.Stack.Type;
 import org.w3c.dom.Node;
 
@@ -39,6 +40,7 @@ public class Input extends BaseMessageChildElement {
         return getInt(LEVEL);
     }
 
+    @CheckForNull
     public Type getType() {
         return Type.forString(getAttribute(TYPE));
     }

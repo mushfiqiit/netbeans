@@ -28,6 +28,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.prefs.Preferences;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
@@ -66,7 +68,7 @@ public class DirectoryGroup extends Group {
     }
 
     @Override
-    protected void findProjects(Set<Project> projects, ProgressHandle h, int start, int end) {
+    protected void findProjects(Set<Project> projects, @NullAllowed ProgressHandle h, int start, int end) {
         assert !SwingUtilities.isEventDispatchThread(); 
         String dir = prefs().get(KEY_PATH, null);
         FileObject fo = null;
@@ -94,6 +96,7 @@ public class DirectoryGroup extends Group {
         }
     }
 
+    @CheckForNull
     public FileObject getDirectory() {
         String p = prefs().get(KEY_PATH, null);
         if (p != null && p.length() > 0) {
@@ -111,7 +114,7 @@ public class DirectoryGroup extends Group {
         return new DirectoryGroupEditPanel(this);
     }
 
-    private void processFolderChildren(FileObject fo, Set<Project> projects, ProgressHandle h, Counter counter, boolean checkShare) throws IllegalArgumentException {
+    private void processFolderChildren(FileObject fo, Set<Project> projects, @NullAllowed ProgressHandle h, Counter counter, boolean checkShare) throws IllegalArgumentException {
         Enumeration<? extends FileObject> e = fo.getFolders(false);
         while (e.hasMoreElements()) {
             try {

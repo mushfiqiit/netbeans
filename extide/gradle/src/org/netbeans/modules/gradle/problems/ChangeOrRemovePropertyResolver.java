@@ -24,6 +24,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Future;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.gradle.api.NbGradleProject;
 import org.netbeans.spi.project.ui.ProjectProblemResolver;
@@ -45,13 +46,13 @@ public class ChangeOrRemovePropertyResolver implements ProjectProblemResolver {
     private static final RequestProcessor EDIT_RP = new RequestProcessor(ChangeOrRemovePropertyResolver.class);
     
     private final Project project;
-    private final String proxyHost;
-    private final PropertiesEditor editor;
+    @NullAllowed private final String proxyHost;
+    @NullAllowed private final PropertiesEditor editor;
     private final int proxyPort;
     private final CompletableFuture<ProjectProblemsProvider.Result> future = new CompletableFuture<>();
     private final NbGradleProject gp;
     
-    public ChangeOrRemovePropertyResolver(Project project, PropertiesEditor editor, String proxyHost, int proxyPort) {
+    public ChangeOrRemovePropertyResolver(Project project, @NullAllowed PropertiesEditor editor, @NullAllowed String proxyHost, int proxyPort) {
         this.project = project;
         this.proxyHost = proxyHost;
         this.proxyPort = proxyPort;

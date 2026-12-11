@@ -38,6 +38,7 @@ import java.util.function.Consumer;
 import java.util.function.Predicate;
 import java.util.prefs.Preferences;
 import javax.lang.model.element.Element;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.ElementHandle;
@@ -90,7 +91,7 @@ import org.openide.util.Union2;
 public class JavaErrorProvider implements ErrorProvider {
     
     public static final String HINTS_TOOL_ID = "hints";
-    public static Consumer<ErrorProvider.Kind> computeDiagsCallback; //for tests
+    @NullAllowed public static Consumer<ErrorProvider.Kind> computeDiagsCallback; //for tests
 
     @Override
     public List<? extends Diagnostic> computeErrors(Context context) {
@@ -140,7 +141,7 @@ public class JavaErrorProvider implements ErrorProvider {
         return result;
     }
 
-    public static List<Diagnostic> convert2Diagnostic(Kind errorKind, List<ErrorDescription> errors, Predicate<ErrorDescription> filter) {
+    public static List<Diagnostic> convert2Diagnostic(Kind errorKind, @NullAllowed List<ErrorDescription> errors, Predicate<ErrorDescription> filter) {
         if (errors == null) {
             return Collections.emptyList();
         }

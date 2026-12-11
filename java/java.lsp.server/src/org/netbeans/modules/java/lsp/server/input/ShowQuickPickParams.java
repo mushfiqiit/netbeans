@@ -25,6 +25,7 @@ import org.eclipse.lsp4j.jsonrpc.util.Preconditions;
 import org.eclipse.lsp4j.jsonrpc.validation.NonNull;
 import org.eclipse.xtext.xbase.lib.Pure;
 import org.eclipse.xtext.xbase.lib.util.ToStringBuilder;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * A selection list parameters.
@@ -65,7 +66,7 @@ public class ShowQuickPickParams {
         this.items = Preconditions.checkNotNull(items, "items");
     }
 
-    public ShowQuickPickParams(final String title, @NonNull final String placeHolder, final boolean canPickMany, @NonNull final List<QuickPickItem> items) {
+    public ShowQuickPickParams(@NullAllowed final String title, @NonNull final String placeHolder, final boolean canPickMany, @NonNull final List<QuickPickItem> items) {
         this(placeHolder, items);
         this.title = title;
         this.canPickMany = canPickMany;

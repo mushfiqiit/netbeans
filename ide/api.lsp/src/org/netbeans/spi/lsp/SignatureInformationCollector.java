@@ -84,7 +84,7 @@ public interface SignatureInformationCollector {
         private final String label;
         private final List<SignatureInformation.ParameterInformation> params;
         private final boolean isActive;
-        private String documentation;
+        @NullAllowed private String documentation;
 
         private Builder(@NonNull String label, boolean isActive) {
             this.label = label;

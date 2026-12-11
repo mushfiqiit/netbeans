@@ -24,6 +24,7 @@ import java.beans.PropertyChangeSupport;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.debugger.ContextProvider;
 
 
@@ -126,7 +127,7 @@ public final class Session implements ContextProvider {
     private final String        name;
     private final String        locationName;
     private DebuggerEngine      currentDebuggerEngine;
-    private String              currentLanguage;
+    @NullAllowed private String              currentLanguage;
     private String[]            languages;
     private DebuggerEngine[]    engines;
     private final PropertyChangeSupport pcs;
@@ -230,7 +231,7 @@ public final class Session implements ContextProvider {
      * @param service a type of service to look for
      * @return list of services of given type
      */
-    public <T> List<? extends T> lookup(String folder, Class<T> service) {
+    public <T> List<? extends T> lookup(@NullAllowed String folder, Class<T> service) {
         return lookup.lookup (folder, service);
     }
     
@@ -240,7 +241,7 @@ public final class Session implements ContextProvider {
      * @param service a type of service to look for
      * @return the service of given type
      */
-    public <T> T lookupFirst(String folder, Class<T> service) {
+    public <T> T lookupFirst(@NullAllowed String folder, Class<T> service) {
         return lookup.lookupFirst (folder, service);
     }
     
@@ -478,7 +479,7 @@ public final class Session implements ContextProvider {
         }
     }
 
-    private void removeFromLookup(Lookup engineLookup) {
+    private void removeFromLookup(@NullAllowed Lookup engineLookup) {
         boolean [] wasRemovedPtr = new boolean[] { false };
         Lookup newLookup = removeFromLookup(lookup, engineLookup, wasRemovedPtr);
         if (wasRemovedPtr[0]) {
@@ -486,7 +487,7 @@ public final class Session implements ContextProvider {
         }
     }
 
-    private Lookup removeFromLookup(Lookup lookup, Lookup engineLookup, boolean[] wasRemovedPtr) {
+    private Lookup removeFromLookup(Lookup lookup, @NullAllowed Lookup engineLookup, boolean[] wasRemovedPtr) {
         if (engineLookup == null || !(lookup instanceof Lookup.Compound)) {
             return lookup;
         }

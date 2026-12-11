@@ -21,6 +21,8 @@ package org.netbeans.modules.web.common.sourcemap;
 
 import java.io.File;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileUtil;
 
@@ -64,7 +66,7 @@ public interface SourceMapsTranslator {
      * Unregister a translation for the given file.
      * @param source the generated file source for which the translation is to be removed.
      */
-    public void unregisterTranslation(FileObject source);
+    public void unregisterTranslation(@NullAllowed FileObject source);
     
     /**
      * Translate a location in the compiled file to the location in the source file.
@@ -99,19 +101,20 @@ public interface SourceMapsTranslator {
      * @param compiledFile The compiled (generated) file
      * @return a list of source files, or <code>null</code> when no mapping was found.
      */
+    @CheckForNull
     public List<FileObject> getSourceFiles(FileObject compiledFile);
     
     public static final class Location {
         
-        private FileObject file;
+        @NullAllowed private FileObject file;
         private int line;
         private int column;
         
         private SourceMap sourceMap;
         private Mapping mapping;
-        private FileObject parentFolder;
+        @NullAllowed private FileObject parentFolder;
         
-        public Location(FileObject file, int line, int column) {
+        public Location(@NullAllowed FileObject file, int line, int column) {
             this.file = file;
             this.line = line;
             this.column = column;
@@ -163,6 +166,7 @@ public interface SourceMapsTranslator {
          * Get the name at this location.
          * @return The name or <code>null</code> when no name is available.
          */
+        @CheckForNull
         public String getName() {
             if (sourceMap != null && mapping != null && mapping.getNameIndex() >= 0) {
                 return sourceMap.getName(mapping.getNameIndex());

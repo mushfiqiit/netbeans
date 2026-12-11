@@ -21,6 +21,7 @@ package org.netbeans.modules.php.dbgp.models.nodes;
 import java.util.List;
 import java.util.Set;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.dbgp.ModelNode;
 import org.netbeans.modules.php.dbgp.models.VariablesModelFilter.FilterType;
 import org.netbeans.modules.php.dbgp.packets.Property;
@@ -77,6 +78,7 @@ public abstract class ContextNode extends AbstractModelNode implements ModelNode
         return null;
     }
 
+    @CheckForNull
     @Override
     public String getShortDescription() {
         return null;

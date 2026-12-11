@@ -32,6 +32,8 @@ import java.util.logging.Logger;
 import javax.security.auth.RefreshFailedException;
 import javax.security.auth.Refreshable;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.jpda.InvalidExpressionException;
 import org.netbeans.api.debugger.jpda.JPDAClassType;
 import org.netbeans.api.debugger.jpda.MutableVariable;
@@ -58,21 +60,21 @@ org.netbeans.api.debugger.jpda.Field, Refreshable {
     private static final Logger logger = Logger.getLogger("org.netbeans.modules.debugger.jpda.getValue"); // NOI18N
 
     protected Field field;
-    private ObjectReference objectReference;    // ObjectReference to retrieve value of an instance field from.
-    private ReferenceType classType;            // ReferenceType to retrieve value of a static field from.
+    @NullAllowed private ObjectReference objectReference;    // ObjectReference to retrieve value of an instance field from.
+    @NullAllowed private ReferenceType classType;            // ReferenceType to retrieve value of a static field from.
     private boolean valueSet = true;
     private final Object valueLock = new Object();
     private boolean valueRetrieved = false;
-    private PrimitiveValue value;
+    @NullAllowed private PrimitiveValue value;
     
 
     public FieldVariable (
         JPDADebuggerImpl debugger,
-        PrimitiveValue value,
+        @NullAllowed PrimitiveValue value,
     //    String className,
         Field field,
-        String parentID,
-        ObjectReference objectReference    // instance or null for static fields
+        @NullAllowed String parentID,
+        @NullAllowed ObjectReference objectReference    // instance or null for static fields
     ) {
         super (
             debugger, 
@@ -87,8 +89,8 @@ org.netbeans.api.debugger.jpda.Field, Refreshable {
     public FieldVariable (
         JPDADebuggerImpl debugger,
         Field field,
-        String parentID,
-        ObjectReference objectReference
+        @NullAllowed String parentID,
+        @NullAllowed ObjectReference objectReference
     ) {
         this (
             debugger,
@@ -100,7 +102,7 @@ org.netbeans.api.debugger.jpda.Field, Refreshable {
         this.valueSet = false;
     }
 
-    private static String getID(String parentID, Field field) {
+    private static String getID(@NullAllowed String parentID, Field field) {
         try {
             return parentID + '.' + TypeComponentWrapper.name(field);
         } catch (InternalExceptionWrapper ex) {
@@ -157,7 +159,7 @@ org.netbeans.api.debugger.jpda.Field, Refreshable {
         return type;
     }
 
-    static ReferenceType getTheDeclaringClassType(ObjectReference objectReference, Field field) {
+    static ReferenceType getTheDeclaringClassType(@NullAllowed ObjectReference objectReference, Field field) {
         ReferenceType type;
         try {
             type = TypeComponentWrapper.declaringType(field);
@@ -193,6 +195,7 @@ org.netbeans.api.debugger.jpda.Field, Refreshable {
         return TypeComponentWrapper.isStatic0(field);
     }
     
+    @CheckForNull
     @Override
     public Value getInnerValue() {
         if (valueSet) {
@@ -312,6 +315,7 @@ org.netbeans.api.debugger.jpda.Field, Refreshable {
 
     // other methods ...........................................................
 
+    @CheckForNull
     public String toString () {
         try {
             return "FieldVariable " + TypeComponentWrapper.name(field);

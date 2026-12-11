@@ -22,6 +22,7 @@ import java.security.SignatureException;
 import java.util.MissingResourceException;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Level;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 import org.netbeans.modules.nativeexecution.sps.impl.SPSLocalImpl;
 import org.netbeans.modules.nativeexecution.sps.impl.SPSRemoteImpl;
@@ -36,6 +37,7 @@ public final class SolarisPrivilegesSupportProvider {
     private SolarisPrivilegesSupportProvider() {
     }
 
+    @CheckForNull
     public static SolarisPrivilegesSupport getSupportFor(ExecutionEnvironment execEnv) {
         SolarisPrivilegesSupport result = instances.get(execEnv);
 

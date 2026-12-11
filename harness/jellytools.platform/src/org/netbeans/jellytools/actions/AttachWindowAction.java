@@ -21,6 +21,7 @@ package org.netbeans.jellytools.actions;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
 import javax.swing.JSplitPane;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.jellytools.Bundle;
 import org.netbeans.jellytools.TopComponentOperator;
 import org.netbeans.jellytools.nodes.Node;
@@ -61,8 +62,8 @@ public class AttachWindowAction extends Action {
     /** Parameter used in API operations. */
     private String sideConstant;
     // at least one of variables is defined in constructor
-    private String targetTopComponentName;
-    private TopComponentOperator targetTopComponentOperator;
+    @NullAllowed private String targetTopComponentName;
+    @NullAllowed private TopComponentOperator targetTopComponentOperator;
 
     /** Create new AttachWindowAction instance.
      * @param targetTopComponentName name of top component defining a position

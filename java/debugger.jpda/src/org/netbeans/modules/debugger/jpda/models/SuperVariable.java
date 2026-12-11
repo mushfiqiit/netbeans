@@ -22,6 +22,7 @@ package org.netbeans.modules.debugger.jpda.models;
 import com.sun.jdi.ClassType;
 import com.sun.jdi.ObjectReference;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.jpda.Super;
 import org.netbeans.modules.debugger.jpda.JPDADebuggerImpl;
 import org.netbeans.modules.debugger.jpda.jdi.ClassTypeWrapper;
@@ -40,7 +41,7 @@ class SuperVariable extends AbstractObjectVariable implements Super {
 
     SuperVariable (
         JPDADebuggerImpl debugger,
-        ObjectReference value,
+        @NullAllowed ObjectReference value,
         ClassType classType,
         String parentID
     ) {

@@ -230,7 +230,7 @@ public final class SourceJavadocAttacher {
     private static void attach(
             final URL root,
             @NullAllowed AttachmentListener aListener,
-            final int mode, final Lookup context) {
+            final int mode, @NullAllowed final Lookup context) {
         Parameters.notNull("root", root);   //NOI18N
         AttachmentListener listener = aListener != null ? aListener : new AttachmentListener() {
                 @Override public void attachmentSucceeded() {}

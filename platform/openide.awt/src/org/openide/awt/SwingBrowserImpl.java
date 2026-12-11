@@ -23,6 +23,8 @@ import java.util.logging.Logger;
 import javax.swing.text.EditorKit;
 import javax.swing.text.MutableAttributeSet;
 import javax.swing.text.html.CSS.Attribute;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Mutex;
 import org.openide.util.NbBundle;
 import org.openide.util.RequestProcessor;
@@ -70,10 +72,10 @@ final class SwingBrowserImpl extends HtmlBrowser.Impl implements Runnable {
     private static final RequestProcessor rp = new RequestProcessor("Swing Browser"); //NOI18N
 
     /** Current URL. */
-    private URL url;
+    @NullAllowed private URL url;
 
     /** URL loaded by JEditorPane */
-    private URL loadingURL;
+    @NullAllowed private URL loadingURL;
     private PropertyChangeSupport pcs;
     private String statusMessage = ""; // NOI18N
     private SwingBrowser swingBrowser;
@@ -87,7 +89,7 @@ final class SwingBrowserImpl extends HtmlBrowser.Impl implements Runnable {
 
     /** navigation indication */
     private int historyNavigating = NO_NAVIGATION;
-    private String title = null;
+    @NullAllowed private String title = null;
     boolean fetchingTitle = false;
 
     private static Logger LOG = Logger.getLogger(SwingBrowserImpl.class.getName());
@@ -217,6 +219,7 @@ final class SwingBrowserImpl extends HtmlBrowser.Impl implements Runnable {
     *
     * @return current URL.
     */
+    @CheckForNull
     public URL getURL() {
         return url;
     }
@@ -411,6 +414,7 @@ final class SwingBrowserImpl extends HtmlBrowser.Impl implements Runnable {
     }
 
     // encoding support; copied from html/HtmlEditorSupport
+    @CheckForNull
     private static String findEncodingFromURL(InputStream stream) {
         try {
             byte[] arr = new byte[4096];
@@ -431,6 +435,7 @@ final class SwingBrowserImpl extends HtmlBrowser.Impl implements Runnable {
      * @param txt the string to search in (should be in upper case)
      * @return the encoding or null if no has been found
      */
+    @CheckForNull
     private static String findEncoding(String txt) {
         int headLen = txt.indexOf("</HEAD>"); // NOI18N
 

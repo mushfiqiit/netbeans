@@ -75,7 +75,7 @@ class SelectRootsPanel extends javax.swing.JPanel implements ActionListener {
     private final Callable<List<? extends String>> browseCall;
     private final Function<String,Collection<? extends URI>> convertor;
     private final Collection<? extends SourceJavadocAttacherImplementation.Definer> plugins;
-    private volatile DownloadService downloadService;
+    @NullAllowed private volatile DownloadService downloadService;
 
     /** Creates new form SelectSourcesPanel */
     SelectRootsPanel (

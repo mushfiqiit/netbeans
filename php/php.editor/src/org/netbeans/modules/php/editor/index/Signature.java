@@ -23,7 +23,9 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -91,7 +93,8 @@ public final class Signature {
         }
     }
 
-    public static String encodeItem(final String item) {
+    @CheckForNull
+    public static String encodeItem(@NullAllowed final String item) {
         String result = null;
         if (item != null) {
             Matcher matcher = ENCODE_PATTERN.matcher(item);

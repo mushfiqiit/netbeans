@@ -456,7 +456,7 @@ public abstract class NbLaunchDelegate {
     }
 
     private static void startNativeDebug(File nativeImageFile, List<String> args,
-                                         String miDebugger, DebugAdapterContext context,
+                                         @NullAllowed String miDebugger, DebugAdapterContext context,
                                          ExecutionDescriptor executionDescriptor,
                                          Lookup contextLookup,
                                          CompletableFuture<Void> launchFuture,
@@ -500,7 +500,7 @@ public abstract class NbLaunchDelegate {
     }
 
     @NonNull
-    static List<String> argsToStringList(Object o) {
+    static List<String> argsToStringList(@NullAllowed Object o) {
         if (o == null) {
             return Collections.emptyList();
         }
@@ -518,7 +518,7 @@ public abstract class NbLaunchDelegate {
         }
     }
 
-    private static CompletableFuture<Pair<ActionProvider, String>> findTargetWithPossibleRebuild(Project proj, boolean preferProjActions, FileObject toRun, SingleMethod singleMethod, NestedClass nestedClass, boolean debug, LaunchType launchType, NbProcessConsole ioContext, boolean testInParallel, ContainedProjectFilter projectFilter) throws IllegalArgumentException {
+    private static CompletableFuture<Pair<ActionProvider, String>> findTargetWithPossibleRebuild(Project proj, boolean preferProjActions, FileObject toRun, @NullAllowed SingleMethod singleMethod, @NullAllowed NestedClass nestedClass, boolean debug, LaunchType launchType, NbProcessConsole ioContext, boolean testInParallel, @NullAllowed ContainedProjectFilter projectFilter) throws IllegalArgumentException {
         Pair<ActionProvider, String> providerAndCommand = findTarget(proj, preferProjActions, toRun, singleMethod, nestedClass, debug, launchType, testInParallel, projectFilter);
         if (providerAndCommand != null) {
             return CompletableFuture.completedFuture(providerAndCommand);
@@ -569,7 +569,7 @@ public abstract class NbLaunchDelegate {
         return afterBuild;
     }
 
-    protected static @CheckForNull Pair<ActionProvider, String> findTarget(Project prj, boolean preferProjActions, FileObject toRun, SingleMethod singleMethod, NestedClass nestedClass, boolean debug, LaunchType launchType, boolean testInParallel, ContainedProjectFilter projectFilter) {
+    protected static @CheckForNull Pair<ActionProvider, String> findTarget(Project prj, boolean preferProjActions, FileObject toRun, @NullAllowed SingleMethod singleMethod, @NullAllowed NestedClass nestedClass, boolean debug, LaunchType launchType, boolean testInParallel, @NullAllowed ContainedProjectFilter projectFilter) {
         ClassPath sourceCP = ClassPath.getClassPath(toRun, ClassPath.SOURCE);
         boolean mainSource;
         if (launchType == LaunchType.RUN_MAIN) {
@@ -673,7 +673,7 @@ public abstract class NbLaunchDelegate {
         return Pair.of(provider, command);
     }
 
-    static Lookup createTargetLookup(Project prj, SingleMethod singleMethod, NestedClass nestedClass, FileObject toRun, ContainedProjectFilter projectFilter) {
+    static Lookup createTargetLookup(@NullAllowed Project prj, @NullAllowed SingleMethod singleMethod, @NullAllowed NestedClass nestedClass, FileObject toRun, @NullAllowed ContainedProjectFilter projectFilter) {
         List<Lookup> arr = new ArrayList<>();
         if (prj != null) {
             arr.add(Lookups.singleton(prj));
@@ -696,6 +696,7 @@ public abstract class NbLaunchDelegate {
         return new ProxyLookup(arr.toArray(new Lookup[0]));
     }
     
+    @CheckForNull
     static ContainedProjectFilter getProjectFilter(Project prj, Map<String, Object> launchArguments) {
         List<String> projectsArg = argsToStringList(launchArguments.get("projects"));
         List<Project> projects = ProjectUtils.getContainedProjects(prj, false).stream()
@@ -723,6 +724,7 @@ public abstract class NbLaunchDelegate {
         return false;
     }
 
+    @CheckForNull
     private static ActionProvider findActionProvider(String action, Collection<ActionProvider> actionProviders, Lookup enabledOnLookup) {
         for (ActionProvider ap : actionProviders) {
             if (supportsAction(ap, action) && ap.isActionEnabled(action, enabledOnLookup)) {

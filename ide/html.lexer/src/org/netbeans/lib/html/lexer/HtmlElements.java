@@ -19,6 +19,7 @@
 package org.netbeans.lib.html.lexer;
 
 import java.util.Arrays;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 final class HtmlElements {
 
@@ -77,14 +78,17 @@ final class HtmlElements {
         index(ATTRS, ATTRS_INDEX);
     }
 
+    @CheckForNull
     public static String getCachedTagName(CharSequence tagName) {
         return getCachedString(TAGS, TAGS_INDEX, tagName);
     }
 
+    @CheckForNull
     public static String getCachedAttrName(CharSequence attrName) {
         return getCachedString(ATTRS, ATTRS_INDEX, attrName);
     }
 
+    @CheckForNull
     private static String getCachedString(String[] source, int[][] index, CharSequence text) {
         int key = (int) text.charAt(0) - INDEX_BASE;
         if (key < 0 || key >= index.length) {

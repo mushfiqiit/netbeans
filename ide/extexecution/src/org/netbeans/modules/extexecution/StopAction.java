@@ -23,6 +23,7 @@ import java.util.concurrent.Future;
 import javax.swing.AbstractAction;
 import javax.swing.Action;
 import javax.swing.ImageIcon;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.ImageUtilities;
 import org.openide.util.NbBundle;
 
@@ -34,7 +35,7 @@ import org.openide.util.NbBundle;
  */
 public final class StopAction extends AbstractAction {
 
-    private Future<?> task;
+    @NullAllowed private Future<?> task;
 
     public StopAction() {
         setEnabled(false); // initially, until ready

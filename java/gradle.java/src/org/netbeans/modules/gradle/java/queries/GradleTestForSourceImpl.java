@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.gradle.java.queries;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.gradle.java.api.GradleJavaSourceSet;
 import org.netbeans.modules.gradle.java.api.GradleJavaSourceSet.SourceType;
 import org.netbeans.modules.gradle.java.api.GradleJavaProject;
@@ -52,6 +53,7 @@ public class GradleTestForSourceImpl implements MultipleRootsUnitTestForSourceQu
         this.project = project;
     }
 
+    @CheckForNull
     @Override
     public URL[] findUnitTests(FileObject fo) {
         Map<String, GradleJavaSourceSet> sourceSets = GradleJavaProject.get(project).getSourceSets();
@@ -82,6 +84,7 @@ public class GradleTestForSourceImpl implements MultipleRootsUnitTestForSourceQu
         return ret.toArray(new URL[0]);
     }
 
+    @CheckForNull
     @Override
     public URL[] findSources(FileObject fo) {
         Map<String, GradleJavaSourceSet> sourceSets = GradleJavaProject.get(project).getSourceSets();
@@ -114,6 +117,7 @@ public class GradleTestForSourceImpl implements MultipleRootsUnitTestForSourceQu
         return ret.toArray(new URL[0]);
     }
 
+    @CheckForNull
     private static URL fileToURL(File f) {
         URL ret = null;
         try {

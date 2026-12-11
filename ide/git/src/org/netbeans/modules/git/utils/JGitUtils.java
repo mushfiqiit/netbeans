@@ -24,6 +24,7 @@ import java.io.IOException;
 import org.eclipse.jgit.lib.Repository;
 import org.eclipse.jgit.lib.StoredConfig;
 import org.eclipse.jgit.storage.file.FileRepositoryBuilder;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.libs.git.GitException;
 import org.netbeans.libs.git.GitUser;
 import org.netbeans.modules.git.ui.repository.RepositoryInfo;
@@ -96,6 +97,7 @@ public class JGitUtils {
         }
     }
 
+    @CheckForNull
     private static Repository getRepository (File root) {
         try {
             return new FileRepositoryBuilder().setWorkTree(root).setup().build();

@@ -63,55 +63,55 @@ public abstract class BrandingModel {
     private boolean brandingEnabled;
     
     /** for properties (app.name, app.title, app.icon)*/
-    private String name;
+    @NullAllowed private String name;
     private String title;
     private @NullAllowed BrandingSupport.BrandedFile icon48 = null;
-    private BrandingSupport.BrandedFile icon16 = null;
-    private BrandingSupport.BrandedFile icon32 = null;
-    private BrandingSupport.BrandedFile icon256 = null;
-    private BrandingSupport.BrandedFile icon512 = null;
-    private BrandingSupport.BrandedFile icon1024 = null;
+    @NullAllowed private BrandingSupport.BrandedFile icon16 = null;
+    @NullAllowed private BrandingSupport.BrandedFile icon32 = null;
+    @NullAllowed private BrandingSupport.BrandedFile icon256 = null;
+    @NullAllowed private BrandingSupport.BrandedFile icon512 = null;
+    @NullAllowed private BrandingSupport.BrandedFile icon1024 = null;
     
     /** representation of bundle keys depending on app.title */
-    private BrandingSupport.BundleKey productInformation = null;
-    private BrandingSupport.BundleKey mainWindowTitle = null;
-    private BrandingSupport.BundleKey splashWindowTitle = null;    
-    private BrandingSupport.BundleKey mainWindowTitleNoProject = null;
-    private BrandingSupport.BundleKey currentVersion = null;
+    @NullAllowed private BrandingSupport.BundleKey productInformation = null;
+    @NullAllowed private BrandingSupport.BundleKey mainWindowTitle = null;
+    @NullAllowed private BrandingSupport.BundleKey splashWindowTitle = null;    
+    @NullAllowed private BrandingSupport.BundleKey mainWindowTitleNoProject = null;
+    @NullAllowed private BrandingSupport.BundleKey currentVersion = null;
     
     /** representation of bundle keys for splash section */
-    private BrandingSupport.BrandedFile splash = null;
+    @NullAllowed private BrandingSupport.BrandedFile splash = null;
     
-    private BrandingSupport.BundleKey splashWidth = null;
-    private BrandingSupport.BundleKey splashHeight = null;
-    private BrandingSupport.BundleKey splashShowProgressBar = null;
-    private BrandingSupport.BundleKey splashRunningTextBounds = null;
-    private BrandingSupport.BundleKey splashProgressBarBounds = null;
-    private BrandingSupport.BundleKey splashRunningTextFontSize = null;
-    private BrandingSupport.BundleKey splashRunningTextColor = null;
-    private BrandingSupport.BundleKey splashProgressBarColor = null;
-    private BrandingSupport.BundleKey splashProgressBarEdgeColor = null;
-    private BrandingSupport.BundleKey splashProgressBarCornerColor = null;
+    @NullAllowed private BrandingSupport.BundleKey splashWidth = null;
+    @NullAllowed private BrandingSupport.BundleKey splashHeight = null;
+    @NullAllowed private BrandingSupport.BundleKey splashShowProgressBar = null;
+    @NullAllowed private BrandingSupport.BundleKey splashRunningTextBounds = null;
+    @NullAllowed private BrandingSupport.BundleKey splashProgressBarBounds = null;
+    @NullAllowed private BrandingSupport.BundleKey splashRunningTextFontSize = null;
+    @NullAllowed private BrandingSupport.BundleKey splashRunningTextColor = null;
+    @NullAllowed private BrandingSupport.BundleKey splashProgressBarColor = null;
+    @NullAllowed private BrandingSupport.BundleKey splashProgressBarEdgeColor = null;
+    @NullAllowed private BrandingSupport.BundleKey splashProgressBarCornerColor = null;
     
     /**all above splash BundleKeys in set*/
     private final Set<BrandingSupport.BundleKey> splashKeys = new HashSet<BrandingSupport.BundleKey>();
     
     /** representation of bundle keys for window system section */
-    private BrandingSupport.BundleKey wsEnableDragAndDrop = null;
-    private BrandingSupport.BundleKey wsEnableFloating = null;
-    private BrandingSupport.BundleKey wsEnableSliding = null;
-    private BrandingSupport.BundleKey wsEnableClosingViews = null;
-    private BrandingSupport.BundleKey wsEnableClosingEditors = null;
-    private BrandingSupport.BundleKey wsEnableResizing = null;
-    private BrandingSupport.BundleKey wsEnableMinimumSize = null;
-    private BrandingSupport.BundleKey wsEnableMaximization = null;
-    private BundleKey wsEnableAutoSlideInMinimizedMode = null;
-    private BundleKey wsEnableEditorModeUndocking = null;
-    private BundleKey wsEnableModeClosing = null;
-    private BundleKey wsEnableEditorModeDnD = null;
-    private BundleKey wsEnableModeSliding = null;
-    private BundleKey wsEnableViewModeDnD = null;
-    private BundleKey wsEnableViewModeUndocking = null;
+    @NullAllowed private BrandingSupport.BundleKey wsEnableDragAndDrop = null;
+    @NullAllowed private BrandingSupport.BundleKey wsEnableFloating = null;
+    @NullAllowed private BrandingSupport.BundleKey wsEnableSliding = null;
+    @NullAllowed private BrandingSupport.BundleKey wsEnableClosingViews = null;
+    @NullAllowed private BrandingSupport.BundleKey wsEnableClosingEditors = null;
+    @NullAllowed private BrandingSupport.BundleKey wsEnableResizing = null;
+    @NullAllowed private BrandingSupport.BundleKey wsEnableMinimumSize = null;
+    @NullAllowed private BrandingSupport.BundleKey wsEnableMaximization = null;
+    @NullAllowed private BundleKey wsEnableAutoSlideInMinimizedMode = null;
+    @NullAllowed private BundleKey wsEnableEditorModeUndocking = null;
+    @NullAllowed private BundleKey wsEnableModeClosing = null;
+    @NullAllowed private BundleKey wsEnableEditorModeDnD = null;
+    @NullAllowed private BundleKey wsEnableModeSliding = null;
+    @NullAllowed private BundleKey wsEnableViewModeDnD = null;
+    @NullAllowed private BundleKey wsEnableViewModeUndocking = null;
     
     /**all above splash BundleKeys in set*/
     private final Set<BrandingSupport.BundleKey> winsysKeys = new HashSet<BrandingSupport.BundleKey>();
@@ -139,11 +139,12 @@ public abstract class BrandingModel {
         }
     }
     
+    @CheckForNull
     public final String getName() {
         return name;
     }
     
-    public void setName(String name) /*throws IllegalArgumentException*/ {
+    public void setName(@NullAllowed String name) /*throws IllegalArgumentException*/ {
         /*if (name != null && !name.matches("[a-z][a-z0-9]*(_[a-z][a-z0-9]*)*")) { // NOI18N
             throw new IllegalArgumentException("Malformed name: " + name); // NOI18N
         }*/
@@ -190,6 +191,7 @@ public abstract class BrandingModel {
         }
     }
     
+    @CheckForNull
     public final URL getIconSource(int size) {
         switch( size ) {
             case 16:
@@ -358,12 +360,14 @@ public abstract class BrandingModel {
             } catch (IOException x) {
                 Logger.getLogger(BrandingModel.class.getName()).log(Level.INFO, null, x);
                 branding = new BrandingSupport(getProject(), "nowhere") {
+                    @CheckForNull
                     @Override protected BrandableModule findBrandableModule(String moduleCodeNameBase) {
                         return null;
                     }
                     @Override public Set<File> getBrandableJars() {
                         return Collections.emptySet();
                     }
+                    @CheckForNull
                     @Override protected Set<BrandableModule> loadModules() throws IOException {
                         return null;
                     }
@@ -418,6 +422,7 @@ public abstract class BrandingModel {
         assert name != null;
     }
 
+    @CheckForNull
     protected abstract String loadName();
     
     public final void initTitle(boolean reread)  {
@@ -435,6 +440,7 @@ public abstract class BrandingModel {
         }
     }
 
+    @CheckForNull
     protected abstract String loadTitle();
     
     private void initBundleKeys() {
@@ -705,6 +711,7 @@ public abstract class BrandingModel {
         return text.replace('\\', '/'); // NOI18N
     }
 
+    @CheckForNull
     private BrandingSupport.BundleKey findInModifiedGeneralBundleKeys (String codenamebase, String bundlepath, String key) {
         for (BundleKey bundleKey : generalResourceBundleKeys) {
             if (key.equals(bundleKey.getKey()) &&
@@ -715,6 +722,7 @@ public abstract class BrandingModel {
         return null;
     }
 
+    @CheckForNull
     private BrandingSupport.BundleKey findInModifiedInternationalizedBundleKeys (String codenamebase, String bundlepath, String key) {
         for (BundleKey bundleKey : internationalizedResourceBundleKeys) {
             String localizedBundlepath = bundlepath;

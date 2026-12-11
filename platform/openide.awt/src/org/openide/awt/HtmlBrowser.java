@@ -33,6 +33,8 @@ import java.util.logging.Logger;
 import javax.accessibility.Accessible;
 import javax.accessibility.AccessibleContext;
 import javax.swing.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.*;
 
 /**
@@ -60,10 +62,10 @@ public class HtmlBrowser extends JPanel {
     public static final int DEFAULT_HEIGHT = 600;
 
     /** current implementation of html browser */
-    private static Factory browserFactory;
+    @NullAllowed private static Factory browserFactory;
 
     /** home page URL */
-    private static String homePage = null;
+    @NullAllowed private static String homePage = null;
 
     // variables .................................................................
 
@@ -84,24 +86,24 @@ public class HtmlBrowser extends JPanel {
     private BrowserListener browserListener;
 
     // visual components .........................................................
-    private JButton bBack;
+    @NullAllowed private JButton bBack;
 
     // visual components .........................................................
-    private JButton bForward;
+    @NullAllowed private JButton bForward;
 
     // visual components .........................................................
-    private JButton bReload;
+    @NullAllowed private JButton bReload;
 
     // visual components .........................................................
-    private JButton bStop;
+    @NullAllowed private JButton bStop;
 
     /** URL chooser */
     private JTextField txtLocation;
-    private JLabel lStatusLine;
-    final Component browserComponent;
-    private JPanel head;
+    @NullAllowed private JLabel lStatusLine;
+    @NullAllowed final Component browserComponent;
+    @NullAllowed private JPanel head;
     private RequestProcessor rp = new RequestProcessor();
-    private final Component extraToolbar;
+    @NullAllowed private final Component extraToolbar;
 
     // init ......................................................................
 
@@ -130,7 +132,7 @@ public class HtmlBrowser extends JPanel {
      * @param toolbar visibility of toolbar
      * @param statusLine visibility of statusLine
     */
-    public HtmlBrowser(Factory fact, boolean toolbar, boolean statusLine) {
+    public HtmlBrowser(@NullAllowed Factory fact, boolean toolbar, boolean statusLine) {
         this( fact, toolbar, statusLine, null );
     }
 
@@ -145,7 +147,7 @@ public class HtmlBrowser extends JPanel {
      * toolbar with location field and back/forward buttons.
      * @since 7.52
     */
-    public HtmlBrowser(Factory fact, boolean toolbar, boolean statusLine, Component extraToolbar) {
+    public HtmlBrowser(@NullAllowed Factory fact, boolean toolbar, boolean statusLine, @NullAllowed Component extraToolbar) {
         Impl impl = null;
         Component comp = null;
 
@@ -237,6 +239,7 @@ public class HtmlBrowser extends JPanel {
      *                is finished
      *  @return Component for content displaying
      */
+    @CheckForNull
     private static Component findComponent(Impl[] handle) {
         Lookup.Result<Factory> r = Lookup.getDefault().lookup(new Lookup.Template<Factory>(Factory.class));
         for (Factory f: r.allInstances()) {
@@ -549,6 +552,7 @@ public class HtmlBrowser extends JPanel {
      * @return a component or null
      * @since org.openide/1 4.27
      */
+    @CheckForNull
     public final Component getBrowserComponent() {
         return browserComponent;
     }
@@ -777,6 +781,7 @@ public class HtmlBrowser extends JPanel {
         *
         * @return visual component of html browser.
         */
+        @CheckForNull
         public abstract java.awt.Component getComponent();
 
         /**
@@ -801,6 +806,7 @@ public class HtmlBrowser extends JPanel {
         *
         * @return current URL.
         */
+        @CheckForNull
         public abstract URL getURL();
 
         /**
@@ -809,6 +815,7 @@ public class HtmlBrowser extends JPanel {
          * @return Browser location or null.
          * @since 7.13
          */
+        @CheckForNull
         public String getLocation() {
             URL url = getURL();
             return null == url ? null : url.toString();

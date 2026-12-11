@@ -33,8 +33,10 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.prefs.Preferences;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.CheckReturnValue;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.NbPreferences;
 import org.openide.util.Parameters;
 import org.openide.util.BaseUtilities;
@@ -66,7 +68,7 @@ public final class ExternalProcessBuilder implements Callable<Process> {
 
     private final String executable;
 
-    private final File workingDirectory;
+    @NullAllowed private final File workingDirectory;
 
     private final boolean redirectErrorStream;
 
@@ -432,6 +434,7 @@ public final class ExternalProcessBuilder implements Callable<Process> {
      * FIXME: get rid of the whole method as soon as some NB Proxy API is
      * available.
      */
+    @CheckForNull
     private static String getNetBeansHttpProxy() {
         // FIXME use ProxySelector
 
@@ -469,7 +472,7 @@ public final class ExternalProcessBuilder implements Callable<Process> {
 
         private final String executable;
 
-        private File workingDirectory;
+        @NullAllowed private File workingDirectory;
 
         private boolean redirectErrorStream;
 

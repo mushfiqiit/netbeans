@@ -33,6 +33,7 @@ import java.util.logging.Logger;
 import javax.swing.AbstractListModel;
 import javax.swing.JFileChooser;
 import javax.swing.KeyStroke;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.core.options.keymap.api.KeyStrokeUtils;
 import org.netbeans.core.options.keymap.api.ShortcutAction;
 import org.openide.DialogDisplayer;
@@ -231,6 +232,7 @@ public class ProfilesPanel extends javax.swing.JPanel {
         duplicateProfile();
     }//GEN-LAST:event_duplicateButtonActionPerformed
 
+    @CheckForNull
     private String duplicateProfile() {
         String newName = null;
         InputLine il = new InputLine(
@@ -320,6 +322,7 @@ public class ProfilesPanel extends javax.swing.JPanel {
 
     }//GEN-LAST:event_exportButtonActionPerformed
 
+    @CheckForNull
     private static String shortcutToPortableRepresentation(String key) {
         assert key != null : "The parameter key must not be null"; //NOI18N
 

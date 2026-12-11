@@ -21,6 +21,7 @@
 
 package org.netbeans.modules.jumpto.quicksearch;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.jumpto.symbol.GoToSymbolAction;
 import org.netbeans.spi.jumpto.symbol.SymbolDescriptor;
 import org.netbeans.spi.quicksearch.SearchProvider;
@@ -34,7 +35,7 @@ import org.openide.util.NbBundle;
  */
 public class GoToSymbolProvider implements SearchProvider {
 
-    private GoToSymbolWorker worker;
+    @NullAllowed private GoToSymbolWorker worker;
 
     public void evaluate(SearchRequest request, SearchResponse response) {
         String text = removeNonJavaChars(request.getText());

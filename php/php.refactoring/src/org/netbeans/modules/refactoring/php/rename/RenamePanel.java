@@ -25,6 +25,7 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.editor.api.PhpElementKind;
 import org.netbeans.modules.refactoring.php.PhpRefactoringOptions;
 import org.netbeans.modules.refactoring.spi.ui.CustomRefactoringPanel;
@@ -39,10 +40,10 @@ public class RenamePanel extends JPanel implements CustomRefactoringPanel {
     private final transient String oldName;
     private final transient ChangeListener parent;
     private boolean initialized;
-    private final PhpElementKind phpKind;
+    @NullAllowed private final PhpElementKind phpKind;
 
     /** Creates new form RenamePanelName */
-    public RenamePanel(String oldName, PhpElementKind phpKind, ChangeListener parent, String name, boolean editable, boolean showUpdateReferences) {
+    public RenamePanel(String oldName, @NullAllowed PhpElementKind phpKind, ChangeListener parent, String name, boolean editable, boolean showUpdateReferences) {
         setName(name);
         this.oldName = oldName;
         this.phpKind = phpKind;
@@ -94,7 +95,7 @@ public class RenamePanel extends JPanel implements CustomRefactoringPanel {
         initialized = true;
     }
 
-    private boolean isTypeKind(PhpElementKind phpKind) {
+    private boolean isTypeKind(@NullAllowed PhpElementKind phpKind) {
         return phpKind != null && (phpKind.equals(PhpElementKind.CLASS) || phpKind.equals(PhpElementKind.IFACE) || phpKind.equals(PhpElementKind.TRAIT));
     }
 

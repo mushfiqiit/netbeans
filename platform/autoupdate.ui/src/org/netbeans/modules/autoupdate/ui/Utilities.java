@@ -34,6 +34,8 @@ import java.util.logging.Logger;
 import java.util.prefs.Preferences;
 import java.util.stream.Stream;
 import javax.swing.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.*;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.api.progress.ProgressHandleFactory;
@@ -50,7 +52,7 @@ import org.openide.util.*;
  */
 public class Utilities {
     private static final Logger logger = Logger.getLogger(Utilities.class.getName());
-    private static Boolean isModulesOnly;
+    @NullAllowed private static Boolean isModulesOnly;
     private static String PLUGIN_MANAGER_MODULES_ONLY = "plugin_manager_modules_only";
     private static String PLUGIN_MANAGER_SHARED_INSTALLATION = "plugin_manager_shared_installation";
     
@@ -72,7 +74,7 @@ public class Utilities {
 
     private static final RequestProcessor WORKER_THREADS_PROCESSOR = new RequestProcessor("autoupdate-ui-worker", 10, false);
     
-    private static Collection<String> first_class_modules = null;
+    @NullAllowed private static Collection<String> first_class_modules = null;
     
     private static Set<String> acceptedLicenseIDs;
     public static final String PLUGIN_MANAGER_ACCEPTED_LICENSE_IDS = "plugin_manager_accepted_license_ids"; // NOI18N
@@ -109,7 +111,7 @@ public class Utilities {
         return acceptedLicenseIDs;
     }
 
-    public static boolean isLicenseIdApproved(String licenseId) {
+    public static boolean isLicenseIdApproved(@NullAllowed String licenseId) {
         if (licenseId == null) {
             return false;
         }
@@ -384,7 +386,7 @@ public class Utilities {
         doRefreshProviders (null, manager, force);
     }
     
-    private static void doRefreshProviders (Collection<UpdateUnitProvider> providers, PluginManagerUI manager, boolean force) {
+    private static void doRefreshProviders (@NullAllowed Collection<UpdateUnitProvider> providers, PluginManagerUI manager, boolean force) {
         boolean finish = false;
         while (! finish) {
             finish = tryRefreshProviders (providers, manager, force);
@@ -395,7 +397,7 @@ public class Utilities {
         ShowNotifications.checkNotification(p);
     }
     
-    private static boolean tryRefreshProviders (Collection<UpdateUnitProvider> providers, PluginManagerUI manager, boolean force) {
+    private static boolean tryRefreshProviders (@NullAllowed Collection<UpdateUnitProvider> providers, PluginManagerUI manager, boolean force) {
         ProgressHandle handle = ProgressHandle.createHandle (NbBundle.getMessage(SettingsTableModel.class,  ("Utilities_CheckingForUpdates")));
         JComponent progressComp = ProgressHandleFactory.createProgressComponent (handle);
         JLabel detailLabel = ProgressHandleFactory.createDetailLabelComponent (handle);
@@ -544,6 +546,7 @@ public class Utilities {
         }
     }
         
+    @CheckForNull
     public static Boolean isGlobalInstallation() {
         String s = getPreferences().get(PLUGIN_MANAGER_SHARED_INSTALLATION, System.getProperty("plugin.manager.install.global")); // NOI18N
         
@@ -556,7 +559,7 @@ public class Utilities {
         }
     }
 
-    public static void setGlobalInstallation(Boolean isGlobal) {
+    public static void setGlobalInstallation(@NullAllowed Boolean isGlobal) {
         getPreferences ().put(PLUGIN_MANAGER_SHARED_INSTALLATION, isGlobal == null ? "null" : isGlobal.toString());
     }
     
@@ -605,6 +608,7 @@ public class Utilities {
      * 
      * @return <code>true</code> if showing is allowed, <code>false</code> if don't, or <code>null</code> was not specified in <code>plugin.manager.allow.showing.balloon</code>
      */
+    @CheckForNull
     public static Boolean allowShowingBalloon () {
         String allowShowing = System.getProperty (ALLOW_SHOWING_BALLOON);
         return allowShowing == null ? null : Boolean.valueOf (allowShowing);
@@ -767,6 +771,7 @@ public class Utilities {
         return cluster.canWrite ();
     }
     
+    @CheckForNull
     private static File getPlatformDir () {
         String platform = System.getProperty ("netbeans.home"); // NOI18N
         return platform == null ? null : new File (platform);

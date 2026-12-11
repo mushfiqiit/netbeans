@@ -24,6 +24,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Session;
 import org.netbeans.spi.debugger.ContextAwareService;
 import org.netbeans.spi.debugger.ContextAwareSupport;
@@ -40,8 +42,8 @@ import org.netbeans.spi.debugger.ui.DebuggingView.Deadlock;
 public class DVSupportContextAware extends DVSupport implements ContextAwareService<DVSupport>  {
 
     private final String serviceName;
-    private ContextProvider context;
-    private DVSupport delegate;
+    @NullAllowed private ContextProvider context;
+    @NullAllowed private DVSupport delegate;
     
     private DVSupportContextAware(String serviceName) {
         this.serviceName = serviceName;
@@ -68,6 +70,7 @@ public class DVSupportContextAware extends DVSupport implements ContextAwareServ
         return Collections.emptyList();
     }
 
+    @CheckForNull
     @Override
     public DVThread getCurrentThread() {
         return null;
@@ -78,6 +81,7 @@ public class DVSupportContextAware extends DVSupport implements ContextAwareServ
         return "";
     }
 
+    @CheckForNull
     @Override
     public Image getIcon(DVThread thread) {
         return null;

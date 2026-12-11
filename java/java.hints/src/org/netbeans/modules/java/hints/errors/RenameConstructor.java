@@ -35,6 +35,7 @@ import com.sun.source.tree.Tree;
 import com.sun.source.tree.Tree.Kind;
 import com.sun.source.util.TreePath;
 import com.sun.source.util.Trees;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.lexer.JavaTokenId;
 
 import org.netbeans.api.java.source.CompilationInfo;
@@ -66,6 +67,7 @@ public class RenameConstructor implements ErrorRule<Void> {
         return ERROR_CODES;
     }
 
+    @CheckForNull
     @Override
     public List<Fix> run(CompilationInfo compilationInfo, String diagnosticKey, int offset, TreePath treePath, Data<Void> data) {
         if (treePath.getLeaf().getKind() == Kind.METHOD) {
@@ -155,6 +157,7 @@ public class RenameConstructor implements ErrorRule<Void> {
             return Bundle.FIX_RenameConstructor(oldConstructorName, newConstructorName);
         }
 
+        @CheckForNull
         @Override
         public ChangeInfo implement() throws Exception {
             try {

@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.php.editor.parser;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.Severity;
 import org.openide.filesystems.FileObject;
 
@@ -33,9 +35,9 @@ public class GSFPHPError implements org.netbeans.modules.csl.api.Error.Badging {
     private final int startPosition;
     private final int endPosition;
     private final Severity severity;
-    private final Object[] parameters;
+    @NullAllowed private final Object[] parameters;
 
-    public GSFPHPError(String displayName, FileObject file, int startPosition, int endPosition, Severity severity, Object[] parameters) {
+    public GSFPHPError(String displayName, FileObject file, int startPosition, int endPosition, Severity severity, @NullAllowed Object[] parameters) {
         this.displayName = displayName;
         this.file = file;
         this.startPosition = startPosition;
@@ -50,6 +52,7 @@ public class GSFPHPError implements org.netbeans.modules.csl.api.Error.Badging {
         return this.displayName;
     }
 
+    @CheckForNull
     @Override
     public String getDescription() {
         return null;
@@ -80,6 +83,7 @@ public class GSFPHPError implements org.netbeans.modules.csl.api.Error.Badging {
         return this.severity;
     }
 
+    @CheckForNull
     @Override
     public Object[] getParameters() {
         return this.parameters;

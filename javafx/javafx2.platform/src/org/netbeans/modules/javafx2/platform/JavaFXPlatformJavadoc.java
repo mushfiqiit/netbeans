@@ -62,6 +62,7 @@ public class JavaFXPlatformJavadoc implements JavadocForBinaryQueryImplementatio
 
 
 
+    @CheckForNull
     @Override
     public Result findJavadoc(@NonNull final URL binaryRoot) {
         final long st = System.currentTimeMillis();

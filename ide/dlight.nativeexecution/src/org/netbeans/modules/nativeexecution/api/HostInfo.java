@@ -20,6 +20,7 @@ package org.netbeans.modules.nativeexecution.api;
 
 import java.io.File;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 public interface HostInfo {
 
@@ -117,20 +118,26 @@ public interface HostInfo {
 
     public OSFamily getOSFamily();
 
+    @CheckForNull
     public String getHostname();
 
+    @CheckForNull
     public String getLoginShell();
 
+    @CheckForNull
     public String getShell();
 
     public Map<String, String> getEnvironment();
 
+    @CheckForNull
     public String getTempDir();
 
     public File getTempDirFile();
 
+    @CheckForNull
     public String getUserDir();
 
+    @CheckForNull
     public File getUserDirFile();
     
     /** Gets the numeric current user ID  */
@@ -153,5 +160,6 @@ public interface HostInfo {
      */
     public long getClockSkew();
 
+    @CheckForNull
     public String getEnvironmentFile();
 }

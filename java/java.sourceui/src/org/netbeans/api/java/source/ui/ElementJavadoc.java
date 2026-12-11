@@ -18,6 +18,7 @@
  */
 package org.netbeans.api.java.source.ui;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.ui.snippet.HtmlStartEndTag;
 import org.netbeans.api.java.source.ui.snippet.SourceLineMeta;
 import org.netbeans.api.java.source.ui.snippet.SnippetTagCommentParser;
@@ -152,17 +153,17 @@ public class ElementJavadoc {
     }
 
     private final ClasspathInfo cpInfo;
-    private final FileObject fileObject;
-    private final ElementHandle<? extends Element> handle;
-    private volatile CompletableFuture<String> content;
-    private final Callable<Boolean> cancel;
+    @NullAllowed private final FileObject fileObject;
+    @NullAllowed private final ElementHandle<? extends Element> handle;
+    @NullAllowed private volatile CompletableFuture<String> content;
+    @NullAllowed private final Callable<Boolean> cancel;
     private Map<String, ElementHandle<? extends Element>> links = new HashMap<>();
     private List<? extends ImportTree> imports;
-    private String packageName;
-    private String className;
+    @NullAllowed private String packageName;
+    @NullAllowed private String className;
     private int linkCounter = 0;
-    private volatile URL docURL = null;
-    private volatile URL docRoot = null;
+    @NullAllowed private volatile URL docURL = null;
+    @NullAllowed private volatile URL docRoot = null;
     private volatile AbstractAction goToSource = null;
 
     /** Non-normative notes about the API. Usually used for examples. */
@@ -196,7 +197,7 @@ public class ElementJavadoc {
      * @param element Element the javadoc is required for
      * @return ElementJavadoc describing the javadoc
      */
-    public static final ElementJavadoc create(CompilationInfo compilationInfo, Element element) {
+    public static final ElementJavadoc create(CompilationInfo compilationInfo, @NullAllowed Element element) {
         return create (compilationInfo, element, null);
     }
 
@@ -210,7 +211,7 @@ public class ElementJavadoc {
      * @return ElementJavadoc describing the javadoc
      * @since 1.15
      */
-    public static final ElementJavadoc create(CompilationInfo compilationInfo, Element element, final Callable<Boolean> cancel) {
+    public static final ElementJavadoc create(CompilationInfo compilationInfo, @NullAllowed Element element, @NullAllowed final Callable<Boolean> cancel) {
         return new ElementJavadoc(compilationInfo, element, null, cancel);
     }
     
@@ -246,6 +247,7 @@ public class ElementJavadoc {
      * @param link Link which has to be resolved
      * @return ElementJavadoc describing the javadoc of liked element
      */
+    @CheckForNull
     public ElementJavadoc resolveLink(final String link) {
         if (link.startsWith(ASSOCIATE_JDOC)) {
             final String root = link.substring(ASSOCIATE_JDOC.length());
@@ -400,7 +402,7 @@ public class ElementJavadoc {
         return goToSource;
     }
 
-    private ElementJavadoc(CompilationInfo compilationInfo, Element element, final URL url, final Callable<Boolean> cancel) {
+    private ElementJavadoc(CompilationInfo compilationInfo, @NullAllowed Element element, @NullAllowed final URL url, @NullAllowed final Callable<Boolean> cancel) {
         this.cpInfo = compilationInfo.getClasspathInfo();
         this.fileObject = compilationInfo.getFileObject();
         ElementHandle<Element> eh = null;
@@ -453,7 +455,7 @@ public class ElementJavadoc {
         }
     }
 
-    private ElementJavadoc(URL url, final Callable<Boolean> cancel) {
+    private ElementJavadoc(URL url, @NullAllowed final Callable<Boolean> cancel) {
         assert url != null;
         this.content = null;
         this.docURL = url;
@@ -463,7 +465,7 @@ public class ElementJavadoc {
         this.cancel = cancel;
     }
 
-    private ElementJavadoc(final String message, final Callable<Boolean> cancel) {
+    private ElementJavadoc(final String message, @NullAllowed final Callable<Boolean> cancel) {
         assert message != null;
         this.content = CompletableFuture.completedFuture(message);
         this.docURL = null;
@@ -475,7 +477,7 @@ public class ElementJavadoc {
 
     // Private section ---------------------------------------------------------
     
-    private StringBuilder getElementHeader(final Element element, final CompilationInfo info) {
+    private StringBuilder getElementHeader(@NullAllowed final Element element, final CompilationInfo info) {
         final StringBuilder sb = new StringBuilder();
         if (element != null) {
             switch(element.getKind()) {
@@ -807,7 +809,8 @@ public class ElementJavadoc {
         }
     } 
     
-    private StringBuilder getElementDoc(final Element element, final CompilationInfo info, final StringBuilder header, final URL url, final boolean sync) throws JavadocHelper.RemoteJavadocException {
+    @CheckForNull
+    private StringBuilder getElementDoc(@NullAllowed final Element element, final CompilationInfo info, final StringBuilder header, @NullAllowed final URL url, final boolean sync) throws JavadocHelper.RemoteJavadocException {
         final StringBuilder sb = new StringBuilder();                
         if (element != null) {
             final List<JavadocHelper.TextStream> pages = JavadocHelper.getJavadoc(
@@ -1156,6 +1159,7 @@ public class ElementJavadoc {
         return ret;
     }
     
+    @CheckForNull
     private <T> T getInherited(final ExecutableElement element, final TypeElement type, final CompilationInfo info, final Function<ExecutableElement, T> funct) {
         final Elements elements = info.getElements();
         for (TypeMirror iface : type.getInterfaces()) {
@@ -1192,7 +1196,7 @@ public class ElementJavadoc {
     private void computeDocURL(
         final List<? extends JavadocHelper.TextStream> pages,
         final boolean sync,
-        final Callable<Boolean> cancel) {
+        @NullAllowed final Callable<Boolean> cancel) {
         class ComputeURL implements Callable<Void> {
 
             private final boolean remote;
@@ -1276,7 +1280,7 @@ public class ElementJavadoc {
         return NbBundle.getMessage(ElementJavadoc.class, "javadoc_content_not_found"); //NOI18N
     }
 
-    private StringBuilder inlineTags(List<? extends DocTree> tags, TreePath docPath, DocCommentTree doc, DocTrees trees, CharSequence inherited) {
+    private StringBuilder inlineTags(List<? extends DocTree> tags, TreePath docPath, DocCommentTree doc, DocTrees trees, @NullAllowed CharSequence inherited) {
         StringBuilder sb = new StringBuilder();
         Integer snippetCount=0;
         for (DocTree tag : resolveMarkdown(trees, tags)) {
@@ -1548,6 +1552,7 @@ public class ElementJavadoc {
         return !((AttributeTree)att).getValue().isEmpty() && (!((AttributeTree)att).getValue().get(0).toString().isEmpty());
     }
 
+    @CheckForNull
     private String extractContent(TreePath docPath, DocTree attr, Set<String> errorList, String fileName) {
         String pckgName = docPath.getCompilationUnit().getPackageName().toString();
 
@@ -1570,7 +1575,7 @@ public class ElementJavadoc {
         return text;
     }
 
-    private void applyTags(List<SourceLineMeta> parseResult, MarkupTagProcessor.ProcessedTags tags, StringBuilder sb, String regionName) {
+    private void applyTags(List<SourceLineMeta> parseResult, MarkupTagProcessor.ProcessedTags tags, StringBuilder sb, @NullAllowed String regionName) {
         if(!tags.getErrorList().isEmpty()){
             reportError(tags.getErrorList(), sb);
             return;
@@ -1634,6 +1639,7 @@ public class ElementJavadoc {
         }
     }
 
+     @CheckForNull
      private String applyTagsToHTML(String codeLine, Map<String, String> tagAttributes, String markupTagName, StringBuilder sb, List<SourceLineCharterMapperToHtmlTag> eachCharList) {
         
         String tagAction = getTagAction(tagAttributes);
@@ -1964,7 +1970,7 @@ public class ElementJavadoc {
             this.endTag = endTag;
         }
     }
-    private void appendReference(StringBuilder sb, ReferenceTree ref, List<? extends DocTree> label, TreePath docPath, DocCommentTree doc, DocTrees trees) {
+    private void appendReference(StringBuilder sb, ReferenceTree ref, @NullAllowed List<? extends DocTree> label, TreePath docPath, DocCommentTree doc, DocTrees trees) {
         String sig = ref.getSignature();
         if (sig != null && sig.length() > 0) {
             if (sig.charAt(0) == '#') { //NOI18N
@@ -2113,6 +2119,7 @@ public class ElementJavadoc {
         return len;
     }
     
+    @CheckForNull
     private Integer getIdx(Element e, Name n) {
         if (e instanceof ExecutableElement && n != null) {
             int idx = 0;
@@ -2126,11 +2133,12 @@ public class ElementJavadoc {
         return null;
     }
     
+    @CheckForNull
     private Name getName(Element e, int idx) {
         return e instanceof ExecutableElement ? ((ExecutableElement)e).getParameters().get(idx).getSimpleName() : null;
     }
     
-    private int createLink(StringBuilder sb, Element e, CharSequence text) {
+    private int createLink(StringBuilder sb, @NullAllowed Element e, CharSequence text) {
         if (e != null && e.asType().getKind() != TypeKind.ERROR) {
             String link = "*" + linkCounter++; //NOI18N
             links.put(link, ElementHandle.create(e));
@@ -2165,7 +2173,7 @@ public class ElementJavadoc {
         return sb;
     }
     
-    private static boolean isRemote(final JavadocHelper.TextStream page, final URL url) {
+    private static boolean isRemote(final JavadocHelper.TextStream page, @NullAllowed final URL url) {
         if (page != null) {
             if (page.getLocations().stream().anyMatch((loc) -> (loc.toString().startsWith("http")))) { //NOI18N
                 return true;

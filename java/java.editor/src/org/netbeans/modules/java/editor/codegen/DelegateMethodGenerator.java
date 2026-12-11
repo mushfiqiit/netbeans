@@ -58,6 +58,7 @@ import javax.lang.model.util.ElementFilter;
 import javax.lang.model.util.Elements;
 import javax.swing.text.JTextComponent;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.Task;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.CompilationInfo;
@@ -190,6 +191,7 @@ public class DelegateMethodGenerator implements CodeGenerator {
         }
     }
 
+    @CheckForNull
     public static ElementNode.Description getAvailableMethods(final JTextComponent component, final ElementHandle<? extends TypeElement> typeElementHandle, final ElementHandle<? extends VariableElement> fieldHandle) {
         if (fieldHandle.getKind().isField()) {
             final JavaSource js = JavaSource.forDocument(component.getDocument());

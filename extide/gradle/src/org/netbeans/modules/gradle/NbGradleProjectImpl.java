@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.gradle;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.loaders.GradleProjectLoaderImpl;
 import org.netbeans.modules.gradle.spi.GradleFiles;
 import org.netbeans.modules.gradle.api.NbGradleProject;
@@ -97,7 +99,7 @@ public final class NbGradleProjectImpl implements Project {
     private final Lookup lookup;
     private final Lookup basicLookup;
     private final Lookup completeLookup;
-    private Updater openedProjectUpdater;
+    @NullAllowed private Updater openedProjectUpdater;
     
     // @GuardedBy(this)
     private volatile Quality aimedQuality = FALLBACK;
@@ -107,11 +109,11 @@ public final class NbGradleProjectImpl implements Project {
     public static WatcherAccessor ACCESSOR = null;
 
     // @GuardedBy(this)
-    private volatile GradleProject project;
+    @NullAllowed private volatile GradleProject project;
     // @GuardedBy(this)
     private Quality attemptedQuality;
     // @GuardedBy(this)
-    private Instant timeLoaded;
+    @NullAllowed private Instant timeLoaded;
 
     static {
         // invokes static initializer of ModelHandle.class
@@ -140,8 +142,8 @@ public final class NbGradleProjectImpl implements Project {
 
         public abstract void passivate(NbGradleProject watcher);
 
-        public abstract GradleReport createReport(GradleReport.Severity severity, String errorClass, String location, int line, String message, 
-                GradleReport causedBy, String[] traceLines);
+        public abstract GradleReport createReport(GradleReport.Severity severity, @NullAllowed String errorClass, @NullAllowed String location, int line, @NullAllowed String message, 
+                @NullAllowed GradleReport causedBy, String[] traceLines);
 
         public abstract void setProblems(GradleBaseProject baseProject, Set<GradleReport> problems);
     }
@@ -282,7 +284,7 @@ public final class NbGradleProjectImpl implements Project {
      * @param force to force load even though the quality does not change.
      * @return project instance
      */
-    public GradleProject projectWithQuality(String desc, Quality aim, boolean interactive, boolean force) {
+    public GradleProject projectWithQuality(@NullAllowed String desc, Quality aim, boolean interactive, boolean force) {
        synchronized (this) {
             GradleProject c = project;
             if (c != null) {
@@ -396,7 +398,7 @@ public final class NbGradleProjectImpl implements Project {
     // @GuardedBy(this)
     private int loadedProjectSerial;
     
-    CompletableFuture<GradleProject> loadOwnProject(String desc, boolean ignoreCache, boolean interactive, Quality aim, String... args) {
+    CompletableFuture<GradleProject> loadOwnProject(@NullAllowed String desc, boolean ignoreCache, boolean interactive, Quality aim, String... args) {
         return loadOwnProject0(desc, ignoreCache, interactive, aim, false, true, args);
     }
 
@@ -405,7 +407,7 @@ public final class NbGradleProjectImpl implements Project {
      * the 'force' flag.
      */
     // @GuardedBy(this)
-    private LoadingCF loading;
+    @NullAllowed private LoadingCF loading;
     
     private static class LoadingCF extends CompletableFuture<GradleProject> {
         private final LoadOptions options;
@@ -481,7 +483,7 @@ public final class NbGradleProjectImpl implements Project {
      * @param args optional arguments for the reload
      * @return Future for the new GradleProject state. See notes about sync/async differences.
      */
-    /* nonprivate: tests only */CompletableFuture<GradleProject> loadOwnProject0(String desc, boolean ignoreCache, boolean interactive, Quality aim, boolean sync, boolean force, String... args) {
+    /* nonprivate: tests only */CompletableFuture<GradleProject> loadOwnProject0(@NullAllowed String desc, boolean ignoreCache, boolean interactive, Quality aim, boolean sync, boolean force, String... args) {
         return loadOwnProject0(NbGradleProject.loadOptions(aim).
                 setDescription(desc).
                 setIgnoreCache(ignoreCache).
@@ -592,7 +594,7 @@ public final class NbGradleProjectImpl implements Project {
      * @param args optional argument for reload
      * @return Task representing the reloading process
      */
-    RequestProcessor.Task forceReloadProject(String reloadReason, boolean interactive, final Quality aim, final String... args) {
+    RequestProcessor.Task forceReloadProject(@NullAllowed String reloadReason, boolean interactive, final Quality aim, final String... args) {
         return RELOAD_RP.post(() -> loadOwnProject(reloadReason, true, interactive, aim, args));
     }
 
@@ -627,12 +629,13 @@ public final class NbGradleProjectImpl implements Project {
     final RequestProcessor GRADLE_PRIMING_RP = new RequestProcessor("gradle-project-resolver", 1); //NOI18N
 
     // @GuardedBy(this)
-    private CompletableFuture<GradleProject>    primingBuild;
+    @NullAllowed private CompletableFuture<GradleProject>    primingBuild;
     
     boolean isProjectPrimingRequired() {
         return getPrimedProject() == null;
     }
 
+    @CheckForNull
     GradleProject getPrimedProject() {
         GradleProject gp = projectWithQuality(null, EVALUATED, false, false);
         return gp.getQuality().betterThan(EVALUATED) ? gp : null;
@@ -854,7 +857,7 @@ public final class NbGradleProjectImpl implements Project {
     private class Updater implements FileChangeListener {
 
         final Supplier<Set<File>> fileProvider;
-        Set<File> filesToWatch;
+        @NullAllowed Set<File> filesToWatch;
         long lastEventTime = 0;
 
         Updater(Supplier<Set<File>> fp) {

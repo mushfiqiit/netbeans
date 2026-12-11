@@ -33,6 +33,7 @@ import javax.swing.JComponent;
 import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.JSeparator;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.editor.mimelookup.InstanceProvider;
 import org.netbeans.spi.editor.mimelookup.MimeLocation;
 import org.openide.awt.AcceleratorBinding;
@@ -61,7 +62,7 @@ public final class RefactoringContextActionsProvider
     private static final Logger LOG = Logger.getLogger(RefactoringContextActionsProvider.class.getName());
 
     private final List<FileObject> fileObjectList;
-    private JComponent[] menuItems;
+    @NullAllowed private JComponent[] menuItems;
 
     public RefactoringContextActionsProvider() {
         fileObjectList = Collections.emptyList();
@@ -84,7 +85,7 @@ public final class RefactoringContextActionsProvider
         return getMenuItems(reset, null);
     }
 
-    public JComponent[] getMenuItems(boolean reset, Lookup context) {
+    public JComponent[] getMenuItems(boolean reset, @NullAllowed Lookup context) {
         assert EventQueue.isDispatchThread();
         if (menuItems == null || reset) {
             List<JComponent> l = createMenuItems(context);

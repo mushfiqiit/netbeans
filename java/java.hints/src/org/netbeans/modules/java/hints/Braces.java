@@ -33,6 +33,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.EnumSet;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.lexer.JavaTokenId;
 import org.netbeans.api.java.source.GeneratorUtilities;
 import org.netbeans.api.java.source.TreeMaker;
@@ -62,6 +63,7 @@ public class Braces {
 
     private static final String BRACES_ID = "Braces_"; // NOI18N
 
+    @CheckForNull
     @Hint(displayName="#LBL_Braces_For", description="#DSC_Braces_For", category="braces", id=BRACES_ID + "FOR_LOOP", enabled=false, suppressWarnings={"", "ControlFlowStatementWithoutBraces"})
     @TriggerTreeKind({Tree.Kind.FOR_LOOP, Tree.Kind.ENHANCED_FOR_LOOP})
     public static ErrorDescription checkFor(HintContext ctx) {
@@ -76,6 +78,7 @@ public class Braces {
         return checkStatement(ctx, "LBL_Braces_For", st, ctx.getPath());
     }
 
+    @CheckForNull
     @Hint(displayName="#LBL_Braces_While", description="#DSC_Braces_While", category="braces", id=BRACES_ID + "WHILE_LOOP", enabled=false, suppressWarnings={"", "ControlFlowStatementWithoutBraces"})
     @TriggerTreeKind(Tree.Kind.WHILE_LOOP)
     public static ErrorDescription checkWhile(HintContext ctx) {
@@ -83,6 +86,7 @@ public class Braces {
         return checkStatement(ctx, "LBL_Braces_While", wlt.getStatement(), ctx.getPath());
     }
 
+    @CheckForNull
     @Hint(displayName="#LBL_Braces_DoWhile", description="#DSC_Braces_DoWhile", category="braces", id=BRACES_ID + "DO_WHILE_LOOP", enabled=false, suppressWarnings={"", "ControlFlowStatementWithoutBraces"})
     @TriggerTreeKind(Tree.Kind.DO_WHILE_LOOP)
     public static ErrorDescription checkDoWhile(HintContext ctx) {
@@ -99,6 +103,7 @@ public class Braces {
 
     // Private methods ---------------------------------------------------------
 
+    @CheckForNull
     private static ErrorDescription checkStatement(HintContext ctx, String dnKey, StatementTree statement, TreePath tp)  {
         if ( statement != null &&
              statement.getKind() != Tree.Kind.EMPTY_STATEMENT &&

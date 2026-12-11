@@ -25,6 +25,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.gradle.cache.SubProjectDiskCache.SubProjectInfo;
 import org.netbeans.modules.gradle.spi.GradleFiles;
 import org.gradle.tooling.model.GradleProject;
@@ -158,24 +159,29 @@ public final class SubProjectDiskCache extends AbstractDiskCache<File, SubProjec
             }
         }
 
+        @CheckForNull
         public String getProjectName(String path) {
             return path2Name.get(path);
         }
 
+        @CheckForNull
         public String getProjectName(File dir) {
             String path = file2Path.get(dir);
             return path != null ? path2Name.get(path) : null;
         }
 
+        @CheckForNull
         public String getProjectDescription(String path) {
             return path2Description.get(path);
         }
 
+        @CheckForNull
         public String getProjectDescription(File dir) {
             String path = file2Path.get(dir);
             return path != null ? path2Description.get(path) : null;
         }
 
+        @CheckForNull
         public String getProjectPath(File dir) {
             return  file2Path.get(dir);
         }

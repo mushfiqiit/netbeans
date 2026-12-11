@@ -21,6 +21,7 @@ package org.netbeans.spi.project.ui.support;
 
 import javax.swing.Action;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ui.OpenProjects;
@@ -82,7 +83,7 @@ public class MainProjectSensitiveActions {
      *        not have an icon
      * @return an action sensitive to the main project
      */
-    public static Action mainProjectSensitiveAction(ProjectActionPerformer performer, String namePattern, Icon icon) {
+    public static Action mainProjectSensitiveAction(ProjectActionPerformer performer, String namePattern, @NullAllowed Icon icon) {
         return Utilities.getActionsFactory().mainProjectSensitiveAction(performer, namePattern, icon);
     }
     

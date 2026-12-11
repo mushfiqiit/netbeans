@@ -32,6 +32,8 @@ import javax.lang.model.element.Name;
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.TypeMirror;
 import javax.swing.event.ChangeEvent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.classpath.JavaClassPathConstants;
 import org.netbeans.api.java.source.JavaSource.Phase;
@@ -87,7 +89,7 @@ public class JavaPersistenceGenerator implements PersistenceGenerator {
     // XXX return 0, 1 in generated equals() - issue 90183
     // XXX empty line in generated equals() - issue 90186
     private final Map<String, String> entityName2TableName = new HashMap<>();
-    private Project initProject;
+    @NullAllowed private Project initProject;
     // options (not currently exposed in UI)
     // field vs. property access
     private static boolean fieldAccess = true;
@@ -95,7 +97,7 @@ public class JavaPersistenceGenerator implements PersistenceGenerator {
     private static boolean genNamedParams = true;
     // should generated Entity Classes implement Serializable?
     private static boolean genSerializableEntities = true;
-    private Set<FileObject> result;
+    @NullAllowed private Set<FileObject> result;
     private static HashMap<String, VariableTree> variables;
     private static HashMap<String, MethodTree> setters;
     private static HashMap<String, MethodTree> getters;    /**
@@ -109,7 +111,7 @@ public class JavaPersistenceGenerator implements PersistenceGenerator {
      * The persistence unit to which the generated entities should
      * be added.
      */
-    private PersistenceUnit persistenceUnit;
+    @NullAllowed private PersistenceUnit persistenceUnit;
 
     /**
      * Creates a new instance of JavaPersistenceGenerator. Tries to add the
@@ -137,7 +139,7 @@ public class JavaPersistenceGenerator implements PersistenceGenerator {
     @Override
     public void generateBeans(final ProgressPanel progressPanel,
             final RelatedCMPHelper helper,
-            final FileObject dbSchemaFile,
+            @NullAllowed final FileObject dbSchemaFile,
             final ProgressContributor handle) throws IOException {
         //as it's "public" and may be called from outside, need to check target package exist and create if necessary, see #220073
         if(helper.getLocation() != null && helper.getPackageName() != null) {
@@ -306,6 +308,7 @@ public class JavaPersistenceGenerator implements PersistenceGenerator {
         return name;
     }
 
+    @CheckForNull
     @Override
     public Set<FileObject> createdObjects() {
         return result;
@@ -632,7 +635,7 @@ public class JavaPersistenceGenerator implements PersistenceGenerator {
             // classTree's module
             protected ModuleElement moduleElement;
             // the generating type like New, Update etc
-            protected UpdateType updateType;
+            @NullAllowed protected UpdateType updateType;
 
             private boolean decimalCommentExist = false;
 
@@ -833,6 +836,7 @@ public class JavaPersistenceGenerator implements PersistenceGenerator {
                         "java.math.BigDecimal".equals(type); // NOI18N
             }
 
+            @CheckForNull
             private String getMemberTemporalType(EntityMember m) {
                 String memberType = m.getMemberType();
                 String temporalType = null;
@@ -926,23 +930,23 @@ public class JavaPersistenceGenerator implements PersistenceGenerator {
                 private final VariableTree field;
                 private final MethodTree getter;
                 private final MethodTree setter;
-                private VariableTree existingFieldTree;//used in update/refctoring to point to previosly generated field
-                private MethodTree existingGetterTree;//used in update/refctoring to point to previosly generated field
-                private MethodTree existingSetterTree;//used in update/refctoring to point to previosly generated field
+                @NullAllowed private VariableTree existingFieldTree;//used in update/refctoring to point to previosly generated field
+                @NullAllowed private MethodTree existingGetterTree;//used in update/refctoring to point to previosly generated field
+                @NullAllowed private MethodTree existingSetterTree;//used in update/refctoring to point to previosly generated field
 
-                public Property(Modifier modifier, List<AnnotationTree> annotations, Comment comment, String type, String name) throws IOException {
+                public Property(Modifier modifier, List<AnnotationTree> annotations, @NullAllowed Comment comment, String type, String name) throws IOException {
                     this(modifier, annotations, comment, genUtils.createType(type, typeElement), name, false);
                 }
 
-                public Property(Modifier modifier, List<AnnotationTree> annotations, Comment comment, TypeMirror type, String name) throws IOException {
+                public Property(Modifier modifier, List<AnnotationTree> annotations, @NullAllowed Comment comment, TypeMirror type, String name) throws IOException {
                     this(modifier, annotations, comment, copy.getTreeMaker().Type(type), name, false);
                 }
 
-                private Property(Modifier modifier, List<AnnotationTree> annotations, Comment comment, TypeMirror type, String name, boolean xmlTransient) throws IOException {
+                private Property(Modifier modifier, List<AnnotationTree> annotations, @NullAllowed Comment comment, TypeMirror type, String name, boolean xmlTransient) throws IOException {
                     this(modifier, annotations, comment, copy.getTreeMaker().Type(type), name, xmlTransient);
                 }
 
-                private Property(Modifier modifier, List<AnnotationTree> annotations, Comment comment, Tree typeTree, String name, boolean xmlTransient) throws IOException {
+                private Property(Modifier modifier, List<AnnotationTree> annotations, @NullAllowed Comment comment, Tree typeTree, String name, boolean xmlTransient) throws IOException {
                     TreeMaker make = copy.getTreeMaker();
                     field = make.Variable(
                             make.Modifiers(EnumSet.of(modifier), fieldAccess ? annotations : Collections.<AnnotationTree>emptyList()),
@@ -1001,25 +1005,28 @@ public class JavaPersistenceGenerator implements PersistenceGenerator {
                     return setter;
                 }
 
+                @CheckForNull
                 public VariableTree getOldField() {
                     return existingFieldTree;
                 }
 
+                @CheckForNull
                 public MethodTree getOldGetter() {
                     return existingGetterTree;
                 }
 
+                @CheckForNull
                 public MethodTree getOldSetter() {
                     return existingSetterTree;
                 }
 
-                private void setOldField(VariableTree existingTree) {
+                private void setOldField(@NullAllowed VariableTree existingTree) {
                     this.existingFieldTree = existingTree;
                 }
-                private void setOldGetter(MethodTree existingTree) {
+                private void setOldGetter(@NullAllowed MethodTree existingTree) {
                     this.existingGetterTree = existingTree;
                 }
-                private void setOldSetter(MethodTree existingTree) {
+                private void setOldSetter(@NullAllowed MethodTree existingTree) {
                     this.existingSetterTree = existingTree;
                 }
             }
@@ -1045,9 +1052,9 @@ public class JavaPersistenceGenerator implements PersistenceGenerator {
             // the property for the primary key (or the primary key class)
             private Property pkProperty;
             // the prefix or all named queries ("select ... ")
-            private String namedQueryPrefix;
+            @NullAllowed private String namedQueryPrefix;
             private HashMap<String, Tree> existingColumns = new HashMap<>();
-            private String existingEmbeddedId = null;
+            @NullAllowed private String existingEmbeddedId = null;
             private HashMap<String, Tree> existingJoinColumns = new HashMap<>();
             private HashMap<TypeMirror, ArrayList<String>> existingJoinColumnss = new HashMap<>();
             private HashMap<String, ArrayList<String>> existingJoinTables = new HashMap<>();

@@ -35,6 +35,8 @@ import javax.swing.text.Position;
 import javax.swing.text.Position.Bias;
 import javax.swing.text.View;
 import javax.swing.text.ViewFactory;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.editor.util.swing.DocumentUtilities;
 
 
@@ -189,6 +191,7 @@ public final class ParagraphView extends EditorView implements EditorView.Parent
      * @param index index of the desired view, &gt;= 0 and &lt; getViewCount()
      * @return the view at index <code>index</code>
      */
+    @CheckForNull
     @Override
     public View getView(int index) {
         View v;
@@ -207,6 +210,7 @@ public final class ParagraphView extends EditorView implements EditorView.Parent
         return children.get(index);
     }
 
+    @CheckForNull
     @Override
     public AttributeSet getAttributes() {
         return null;
@@ -290,7 +294,7 @@ public final class ParagraphView extends EditorView implements EditorView.Parent
      * @see javax.swing.JComponent#revalidate
      */
     @Override
-    public void preferenceChanged(View childView, boolean widthChange, boolean heightChange) {
+    public void preferenceChanged(@NullAllowed View childView, boolean widthChange, boolean heightChange) {
         if (childView == null) { // notify parent about this view change
             View parent = getParent();
             if (parent != null) {
@@ -447,12 +451,14 @@ public final class ParagraphView extends EditorView implements EditorView.Parent
         }
     }
 
+    @CheckForNull
     @Override
     public JComponent getToolTip(double x, double y, Shape allocation) {
         checkChildrenNotNull();
         return children.getToolTip(this, x, y, allocation);
     }
 
+    @CheckForNull
     @Override
     public String getToolTipTextChecked(double x, double y, Shape allocation) {
         checkChildrenNotNull();
@@ -582,6 +588,7 @@ public final class ParagraphView extends EditorView implements EditorView.Parent
         return (statusBits & bits) != 0;
     }
 
+    @CheckForNull
     @Override
     public String findIntegrityError() {
         String err = super.findIntegrityError();

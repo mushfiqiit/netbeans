@@ -24,6 +24,8 @@ import java.text.AttributedCharacterIterator.Attribute;
 import java.util.*;
 import javax.swing.text.AttributeSet;
 import javax.swing.text.StyleConstants;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.editor.util.ArrayUtilities;
 import org.netbeans.lib.editor.util.CharSequenceUtilities;
 import org.openide.util.Exceptions;
@@ -103,7 +105,7 @@ public final class AttributedCharSequence implements AttributedCharacterIterator
     
     private int textRunIndex; // 20 + 4 = 24 bytes
     
-    private Set<Attribute> allAttributeKeys; // 24 + 4 = 28 bytes
+    @NullAllowed private Set<Attribute> allAttributeKeys; // 24 + 4 = 28 bytes
 
     public AttributedCharSequence() {
     }
@@ -174,6 +176,7 @@ public final class AttributedCharSequence implements AttributedCharacterIterator
         return textRuns.get(textRunIndex).attrs;
     }
 
+    @CheckForNull
     @Override
     public Object getAttribute(Attribute attribute) {
         return getAttributes().get(attribute);
@@ -283,6 +286,7 @@ public final class AttributedCharSequence implements AttributedCharacterIterator
         return charIndex;
     }
 
+    @CheckForNull
     @Override
     public Object clone() {
         try {
@@ -339,19 +343,20 @@ public final class AttributedCharSequence implements AttributedCharacterIterator
             this(textAttr, null);
         }
 
-        AttributeTranslateHandler(Attribute textAttr, Object textAttrValue) {
+        AttributeTranslateHandler(Attribute textAttr, @NullAllowed Object textAttrValue) {
             this.textAttr = textAttr;
             this.textAttrValue = textAttrValue;
         }
         
         private final Attribute textAttr;
         
-        private final Object textAttrValue;
+        @NullAllowed private final Object textAttrValue;
         
         Attribute getTextAttr() {
             return textAttr;
         }
         
+        @CheckForNull
         Object getTextAttrValue(Object attrValue) {
             Object ret;
             if (textAttrValue == null) { // Use passed value

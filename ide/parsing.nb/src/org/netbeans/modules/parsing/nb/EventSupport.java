@@ -34,6 +34,7 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
@@ -67,8 +68,8 @@ final class EventSupport extends SourceEnvironment {
     private static final Logger LOGGER = Logger.getLogger(EventSupport.class.getName());
     private static final RequestProcessor RP = new RequestProcessor ("parsing-event-collector",1, false, false);       //NOI18N
 
-    private DocListener docListener;
-    private DataObjectListener dobjListener;
+    @NullAllowed private DocListener docListener;
+    @NullAllowed private DataObjectListener dobjListener;
 
     private static final EditorRegistryListener editorRegistryListener  = new EditorRegistryListener();
     
@@ -76,6 +77,7 @@ final class EventSupport extends SourceEnvironment {
         super(sourceControl);
     }
 
+    @CheckForNull
     @Override
     public Document readDocument(FileObject fileObject, boolean forceOpen) {
         EditorCookie ec = null;
@@ -160,9 +162,9 @@ final class EventSupport extends SourceEnvironment {
     
     private class DocListener implements PropertyChangeListener, DocumentListener, TokenHierarchyListener {
         
-        private final EditorCookie.Observable ec;
-        private DocumentListener docListener;
-        private TokenHierarchyListener thListener;
+        @NullAllowed private final EditorCookie.Observable ec;
+        @NullAllowed private DocumentListener docListener;
+        @NullAllowed private TokenHierarchyListener thListener;
         
         @SuppressWarnings("LeakingThisInConstructor")
         public DocListener (final EditorCookie.Observable ec) {
@@ -408,12 +410,12 @@ final class EventSupport extends SourceEnvironment {
         /**
          * The current source attached to the scheduler
          */
-        Source source;
+        @NullAllowed Source source;
         /**
          * WeakListener last in effect
          */
-        PropertyChangeListener weakListener;
-        Reference<DataObject> eventSource;
+        @NullAllowed PropertyChangeListener weakListener;
+        @NullAllowed Reference<DataObject> eventSource;
 
         public SchedL(SchedulerControl control) {
             this.control = control;

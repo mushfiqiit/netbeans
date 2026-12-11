@@ -182,7 +182,7 @@ public final class ProjectOperations {
         private final List<String> cleanTargets;
         private final Set<String> privateProps;
         private final Map<String,Pair<String,Boolean>> updatedProps;
-        private Callback callback;
+        @NullAllowed private Callback callback;
         private String buildScriptProperty = ProjectProperties.BUILD_SCRIPT;
 
         private ProjectOperationsBuilder(
@@ -354,23 +354,23 @@ public final class ProjectOperations {
         private final List<? extends String> cleanTargets;
         private final Set<? extends String> privateProps;
         private final Map<String,Pair<String,Boolean>> updatedProps;
-        private final Callback callback;
+        @NullAllowed private final Callback callback;
 
 
         //RELY: Valid only on original project after the notifyMoving or notifyCopying was called
         private final Map<String,String> privatePropsToRestore = new HashMap<>();
         //RELY: Valid only on original project after the notifyMoving or notifyCopying was called
-        private String absolutesRelPath;
+        @NullAllowed private String absolutesRelPath;
         //RELY: Valid only on original project after the notifyMoving or notifyCopying was called
-        private String libraryPath;
+        @NullAllowed private String libraryPath;
         //RELY: Valid only on original project after the notifyMoving or notifyCopying was called
-        private File libraryFile;
+        @NullAllowed private File libraryFile;
         //RELY: Valid only on original project after the notifyMoving or notifyCopying was called
         private boolean libraryWithinProject;
         //RELY: Valid only on original project after the notifyMoving or notifyCopying was called
-        private FileSystem configs;
+        @NullAllowed private FileSystem configs;
         //RELY: Valid only on original project after the notifyMoving was called
-        private Collection<Dependency> dependenciesToFix;
+        @NullAllowed private Collection<Dependency> dependenciesToFix;
 
         Operations(
             @NonNull final Project project,

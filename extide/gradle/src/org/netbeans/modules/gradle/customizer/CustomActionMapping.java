@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.gradle.customizer;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.api.execute.ActionMapping;
 import java.util.Objects;
 import java.util.Set;
@@ -29,10 +30,10 @@ import java.util.Set;
  */
 public class CustomActionMapping implements ActionMapping {
 
-    private final ActionMapping original;
+    @NullAllowed private final ActionMapping original;
     private final String name;
-    private String displayName;
-    private String args;
+    @NullAllowed private String displayName;
+    @NullAllowed private String args;
     private ReloadRule reloadRule = ReloadRule.DEFAULT;
     private boolean repeatable = true;
 
@@ -80,7 +81,7 @@ public class CustomActionMapping implements ActionMapping {
         return args != null ? args : "";
     }
 
-    public void setArgs(String args) {
+    public void setArgs(@NullAllowed String args) {
         this.args = args;
     }
 

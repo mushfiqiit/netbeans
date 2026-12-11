@@ -38,6 +38,7 @@ import javax.lang.model.element.Modifier;
 import javax.lang.model.type.TypeMirror;
 import javax.swing.JButton;
 import javax.swing.text.BadLocationException;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.GeneratorUtilities;
 import org.netbeans.api.java.source.JavaSource;
@@ -63,6 +64,7 @@ import org.openide.util.NbBundle;
  */
 final class IntroduceVariableFix extends IntroduceFixBase implements Fix {
 
+    @CheckForNull
     static TreePath findAddPosition(CompilationInfo info, TreePath original, Set<? extends TreePath> candidates, int[] outPosition) {
         TreePath statement = original;
         for (TreePath p : candidates) {
@@ -125,6 +127,7 @@ final class IntroduceVariableFix extends IntroduceFixBase implements Fix {
         return NbBundle.getMessage(IntroduceHint.class, "FIX_" + getKeyExt()); //NOI18N
     }
 
+    @CheckForNull
     public ChangeInfo implement() throws IOException, BadLocationException, ParseException {
         JButton btnOk = new JButton(NbBundle.getMessage(IntroduceHint.class, "LBL_Ok"));
         JButton btnCancel = new JButton(NbBundle.getMessage(IntroduceHint.class, "LBL_Cancel"));

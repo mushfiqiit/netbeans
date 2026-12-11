@@ -20,6 +20,7 @@ package org.netbeans.modules.editor.java;
 
 import javax.lang.model.element.TypeElement;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.java.source.support.ReferencesCount;
 
@@ -36,9 +37,9 @@ final class LazySortText implements CharSequence {
     private final String enclName;
     private final ElementHandle<TypeElement> handle;
     private final ReferencesCount referencesCount;
-    private String importanceLevel = null;
+    @NullAllowed private String importanceLevel = null;
 
-    LazySortText(String simpleName, String enclName, ElementHandle<TypeElement> handle, ReferencesCount referencesCount) {
+    LazySortText(String simpleName, @NullAllowed String enclName, ElementHandle<TypeElement> handle, @NullAllowed ReferencesCount referencesCount) {
         this.simpleName = simpleName;
         this.enclName = enclName != null ? Utilities.getImportanceLevel(enclName) + "#" + enclName : ""; //NOI18N
         this.handle = handle;

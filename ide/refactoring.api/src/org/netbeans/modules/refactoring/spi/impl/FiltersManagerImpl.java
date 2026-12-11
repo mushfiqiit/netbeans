@@ -32,6 +32,7 @@ import javax.swing.JToolBar;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 import javax.swing.event.ChangeEvent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.refactoring.spi.FiltersManager;
 import org.netbeans.modules.refactoring.spi.ui.FiltersDescription;
 import org.openide.awt.ToolbarWithOverflow;
@@ -136,7 +137,7 @@ public final class FiltersManagerImpl extends FiltersManager {
         /**
          * listener
          */
-        private FilterChangeListener clientL;
+        @NullAllowed private FilterChangeListener clientL;
         /**
          * lock for map of filter states
          */

@@ -41,6 +41,8 @@ import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.search.ui.UiUtils;
 import org.netbeans.spi.search.provider.SearchComposition;
 import org.openide.awt.ActionID;
@@ -90,7 +92,7 @@ public final class ResultView extends TopComponent {
     private JPanel emptyPanel;
     private JPanel singlePanel;
     private JTabbedPane tabs;
-    private WeakReference<ResultViewPanel> tabToReuse;
+    @NullAllowed private WeakReference<ResultViewPanel> tabToReuse;
     private CurrentLookupProvider lookupProvider = new CurrentLookupProvider();
 
     /**
@@ -153,6 +155,7 @@ public final class ResultView extends TopComponent {
     @Deprecated
     public static final class ResolvableHelper implements java.io.Serializable {
         static final long serialVersionUID = 7398708142639457544L;
+        @CheckForNull
         public Object readResolve() {
             return null;
         }
@@ -204,6 +207,7 @@ public final class ResultView extends TopComponent {
         }
     }
 
+    @CheckForNull
     private ResultViewPanel getCurrentResultViewPanel(){
         if (singlePanel.getComponents().length == 1) {
             Component comp = singlePanel.getComponents()[0];
@@ -238,7 +242,7 @@ public final class ResultView extends TopComponent {
             }
         }
     }
-    private void removePanel(ResultViewPanel panel) {
+    private void removePanel(@NullAllowed ResultViewPanel panel) {
         if (tabs.getTabCount() > 0) {
             if (panel == null) {
                 panel = (ResultViewPanel) tabs.getSelectedComponent();
@@ -528,12 +532,13 @@ public final class ResultView extends TopComponent {
     }
 
     private synchronized void setTabToReuse(
-            ResultViewPanel resultViewPanel) {
+            @NullAllowed ResultViewPanel resultViewPanel) {
         tabToReuse = resultViewPanel == null
                 ? null
                 : new WeakReference<>(resultViewPanel);
     }
 
+    @CheckForNull
     private synchronized ResultViewPanel getTabToReuse() {
         return tabToReuse == null || tabToReuse.get() == null
                 ? null

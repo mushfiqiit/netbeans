@@ -26,6 +26,7 @@ import java.net.UnknownHostException;
 import java.nio.charset.Charset;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.project.api.PhpOptions;
 
 /**
@@ -41,6 +42,7 @@ class ProxyClient {
     /**
      * @return instance or null if proxy isn't enabled
      */
+    @CheckForNull
     static ProxyClient getInstance(DebuggerOptions options) {
         return options.getDebugProxy() != null ? new ProxyClient(options) : null;
     }
@@ -120,6 +122,7 @@ class ProxyClient {
         }
     }
 
+    @CheckForNull
     private static String getResponse(InputStream inputStream, String command) throws IOException {
         String retval = null;
         int available = 1024;

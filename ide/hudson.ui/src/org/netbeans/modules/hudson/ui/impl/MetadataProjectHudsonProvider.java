@@ -20,6 +20,7 @@
 package org.netbeans.modules.hudson.ui.impl;
 
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.modules.hudson.ui.spi.ProjectHudsonProvider;
@@ -33,6 +34,7 @@ public class MetadataProjectHudsonProvider extends ProjectHudsonProvider {
 
     private static final String KEY = "builder"; // NOI18N
 
+    @CheckForNull
     public Association findAssociation(Project project) {
         // XXX is using shared metadata appropriate? server may or may not be public...
         Preferences prefs = ProjectUtils.getPreferences(project, MetadataProjectHudsonProvider.class, true);

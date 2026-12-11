@@ -20,6 +20,7 @@
 package org.netbeans.modules.refactoring.java.callhierarchy;
 
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  *
@@ -27,10 +28,13 @@ import javax.swing.Icon;
  */
 interface CallDescriptor {
 
+    @CheckForNull
     String getDisplayName();
 
+    @CheckForNull
     String getHtmlDisplayName();
     
+    @CheckForNull
     Icon getIcon();
     
     boolean isLeaf();

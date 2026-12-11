@@ -22,6 +22,7 @@ package org.netbeans.modules.jumpto.symbol;
 import java.util.Collection;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.spi.jumpto.symbol.SymbolDescriptor;
 import org.netbeans.spi.jumpto.symbol.SymbolProvider;
@@ -45,7 +46,7 @@ public abstract class SymbolProviderAccessor {
         }
     }
 
-    public abstract SymbolProvider.Context createContext(Project p, String text, SearchType t);
+    public abstract SymbolProvider.Context createContext(@NullAllowed Project p, String text, SearchType t);
 
     @NonNull
     public abstract SymbolProvider.Result createResult(

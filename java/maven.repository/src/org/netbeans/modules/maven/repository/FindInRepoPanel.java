@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.indexer.api.QueryField;
 import org.openide.DialogDescriptor;
 
@@ -32,7 +33,7 @@ import org.openide.DialogDescriptor;
  */
 public class FindInRepoPanel extends javax.swing.JPanel implements DocumentListener {
 
-    private DialogDescriptor dd;
+    @NullAllowed private DialogDescriptor dd;
 
     /** Creates new form FindInRepoPanel */
     public FindInRepoPanel() {

@@ -49,6 +49,8 @@ import javax.swing.JList;
 import javax.swing.TransferHandler;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.event.ListSelectionEvent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.api.progress.ProgressRunnable;
@@ -79,9 +81,9 @@ public final class FolderList extends javax.swing.JPanel {
 
     private String fcMessage;
     private File projectFolder;
-    private File lastUsedFolder;
+    @NullAllowed private File lastUsedFolder;
     private FolderList relatedFolderList;
-    private FileFilter relatedFolderFilter;
+    @NullAllowed private FileFilter relatedFolderFilter;
 
     /** Creates new form FolderList */
     public FolderList (String label, char mnemonic, String accessibleDesc, String fcMessage,
@@ -121,7 +123,7 @@ public final class FolderList extends javax.swing.JPanel {
      * @param relatedFolderList the related {@link FolderList}
      * @param relatedFolderFilter filder used to reparent the recognized {@link File} or null
      */
-    public void setRelatedFolderList (FolderList relatedFolderList, FileFilter relatedFolderFilter) {
+    public void setRelatedFolderList (FolderList relatedFolderList, @NullAllowed FileFilter relatedFolderFilter) {
         this.relatedFolderList = relatedFolderList;
         this.relatedFolderFilter = relatedFolderFilter;
     }
@@ -156,6 +158,7 @@ public final class FolderList extends javax.swing.JPanel {
         }
     }
     
+    @CheckForNull
     public File getLastUsedDir () {
         return this.lastUsedFolder;
     }
@@ -413,7 +416,7 @@ public final class FolderList extends javax.swing.JPanel {
      */
     public static FileFilter testRootsFilter () {
         return new ContextFileFilter() {
-            private Set<File> selectedFiles;
+            @NullAllowed private Set<File> selectedFiles;
 
             @Override
             public boolean accept(File pathname) {
@@ -495,6 +498,7 @@ public final class FolderList extends javax.swing.JPanel {
             return MOVE;
         }
 
+        @CheckForNull
         @Override
         public Transferable createTransferable(JComponent comp) {
             final JList list = (JList)comp;

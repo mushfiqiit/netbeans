@@ -19,6 +19,7 @@
 package org.netbeans.modules.maven.model.settings;
 
 import java.util.*;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  *
@@ -41,10 +42,12 @@ public interface Profile extends SettingsComponent {
     public Activation getActivation();
     public void setActivation(Activation activation);
 
+    @CheckForNull
     public List<Repository> getRepositories();
     public void addRepository(Repository repository);
     public void removeRepository(Repository repository);
 
+    @CheckForNull
     public List<Repository> getPluginRepositories();
     public void addPluginRepository(Repository pluginRepository);
     public void removePluginRepository(Repository pluginRepository);

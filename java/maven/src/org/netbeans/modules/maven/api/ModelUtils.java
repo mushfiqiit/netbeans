@@ -37,7 +37,9 @@ import org.apache.maven.model.InputSource;
 import org.apache.maven.model.building.ModelProblem;
 import org.apache.maven.project.MavenProject;
 import org.apache.maven.repository.RepositorySystem;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.SuppressWarnings;
 import org.netbeans.api.project.libraries.Library;
 import org.netbeans.modules.maven.model.ModelOperation;
@@ -99,9 +101,9 @@ public final class ModelUtils {
             final String group,
             final String artifact,
             final String version,
-            final String type,
-            final String scope,
-            final String classifier, final boolean acceptNull)
+            @NullAllowed final String type,
+            @NullAllowed final String scope,
+            @NullAllowed final String classifier, final boolean acceptNull)
     {
         ModelOperation<POMModel> operation = new ModelOperation<POMModel>() {
             private static final String BUNDLE_TYPE = "bundle"; //NOI18N
@@ -248,6 +250,7 @@ public final class ModelUtils {
      * @param url of the repository
      * @return null if repository with given url exists, otherwise a returned newly created item.
      */
+    @CheckForNull
     public static Repository addModelRepository(MavenProject project, POMModel mdl, String url) {
         if (url.contains(RepositorySystem.DEFAULT_REMOTE_REPO_URL) || /* #212336 */url.contains("https://repo1.maven.org/maven2")) {
             return null;
@@ -406,6 +409,7 @@ public final class ModelUtils {
      * @return LibraryDescriptor corresponding to the library, or null if the pom URL format is not recognized.
      * @deprecated  in favor of <code>checkLibraries(Library)</code>
      */
+    @CheckForNull
     @SuppressWarnings("SBSC_USE_STRINGBUFFER_CONCATENATION")
     @Deprecated
     public static LibraryDescriptor checkLibrary(URL pom) {

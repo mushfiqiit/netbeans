@@ -169,7 +169,7 @@ public class ArchetypeWizardUtils {
         runArchetype(parent, vi, arch, additional);
     }
 
-    public static Set<FileObject> openProjects(File dirF, File mainProjectDir) throws IOException {
+    public static Set<FileObject> openProjects(File dirF, @NullAllowed File mainProjectDir) throws IOException {
         FileObject fDir = FileUtil.toFileObject(dirF);
         if (fDir == null) {
             return Collections.emptySet();
@@ -177,7 +177,7 @@ public class ArchetypeWizardUtils {
         FileObject mainFO = mainProjectDir != null ? FileUtil.toFileObject(mainProjectDir) : null;
         return openProjects(fDir, mainFO);
     }
-    static Set<FileObject> openProjects(FileObject fDir, FileObject mainFO) throws IOException {
+    static Set<FileObject> openProjects(FileObject fDir, @NullAllowed FileObject mainFO) throws IOException {
         List<FileObject> resultList = new ArrayList<>();
 
         // the archetype generation didn't fail.
@@ -187,7 +187,7 @@ public class ArchetypeWizardUtils {
         return new LinkedHashSet<>(resultList);
     }
 
-    private static void collectProjects(FileObject fDir, FileObject mainFO, List<FileObject> resultList) {
+    private static void collectProjects(FileObject fDir, @NullAllowed FileObject mainFO, List<FileObject> resultList) {
         for (FileObject subfolder : fDir.getChildren()) {
             if (!subfolder.isFolder()) {
                 continue;
@@ -223,9 +223,9 @@ public class ArchetypeWizardUtils {
         private final String group;
         private final String artifact;
         private final String version;
-        private final String type;
+        @NullAllowed private final String type;
 
-        public AddDependencyOperation(ProjectInfo info, String type) {
+        public AddDependencyOperation(ProjectInfo info, @NullAllowed String type) {
             this.group = info.groupId;
             this.artifact = info.artifactId;
             this.version = info.version;

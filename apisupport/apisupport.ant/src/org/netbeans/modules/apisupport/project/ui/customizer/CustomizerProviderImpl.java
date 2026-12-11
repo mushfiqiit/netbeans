@@ -20,6 +20,7 @@
 package org.netbeans.modules.apisupport.project.ui.customizer;
 
 import java.io.IOException;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.apisupport.project.NbModuleProject;
 import org.netbeans.modules.apisupport.project.NbModuleType;
@@ -50,7 +51,7 @@ public final class CustomizerProviderImpl extends BasicCustomizer {
     private final AntProjectHelper helper;
     private final PropertyEvaluator evaluator;
     
-    private SingleModuleProperties moduleProps;
+    @NullAllowed private SingleModuleProperties moduleProps;
     
     public CustomizerProviderImpl(final Project project, final AntProjectHelper helper,
             final PropertyEvaluator evaluator) {

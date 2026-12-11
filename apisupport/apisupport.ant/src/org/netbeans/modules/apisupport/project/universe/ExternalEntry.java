@@ -20,6 +20,8 @@
 package org.netbeans.modules.apisupport.project.universe;
 
 import java.io.File;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.api.ManifestManager;
 
 final class ExternalEntry extends AbstractEntryWithSources {
@@ -29,17 +31,17 @@ final class ExternalEntry extends AbstractEntryWithSources {
     private final File clusterDir;
     private final File jar;
     private final String cpext;
-    private final File nbdestdir;
+    @NullAllowed private final File nbdestdir;
     private final String releaseVersion;
     private final String[] providedTokens;
     private final ManifestManager.PackageExport[] publicPackages;
-    private final String[] friends;
+    @NullAllowed private final String[] friends;
     private final boolean deprecated;
     
     public ExternalEntry(File basedir, String cnb, File clusterDir, File jar,
-            String cpext, File nbdestdir, String releaseVersion,
+            String cpext, @NullAllowed File nbdestdir, String releaseVersion,
             String[] providedTokens, ManifestManager.PackageExport[] publicPackages,
-            String[] friends, boolean deprecated, String src) {
+            @NullAllowed String[] friends, boolean deprecated, String src) {
         super(src);
         this.basedir = basedir;
         this.cnb = cnb;
@@ -58,6 +60,7 @@ final class ExternalEntry extends AbstractEntryWithSources {
         return basedir;
     }
     
+    @CheckForNull
     public String getNetBeansOrgPath() {
         return null;
     }
@@ -66,6 +69,7 @@ final class ExternalEntry extends AbstractEntryWithSources {
         return jar;
     }
     
+    @CheckForNull
     public File getDestDir() {
         return nbdestdir;
     }

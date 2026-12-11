@@ -101,7 +101,7 @@ public class DataEditorSupport extends CloneableEditorSupport {
     /** Which data object we are associated with */
     private final DataObject obj;
     /** listener to associated node's events */
-    private NodeListener nodeL;
+    @NullAllowed private NodeListener nodeL;
 
     /** Editor support for a given data object. The file is taken from the
     * data object and is updated if the object moves or renames itself.
@@ -675,7 +675,7 @@ public class DataEditorSupport extends CloneableEditorSupport {
         
         // save the document as a reader
         class SaveAsWriter implements Runnable {
-            private IOException ex;
+            @NullAllowed private IOException ex;
 
             @Override
             public void run() {
@@ -744,7 +744,7 @@ public class DataEditorSupport extends CloneableEditorSupport {
         * Transient => is not serialized.
         * Not private for tests.
         */
-        transient FileLock fileLock;
+        @NullAllowed transient FileLock fileLock;
         
         /** did we warned about the size of the file?
          */
@@ -753,10 +753,10 @@ public class DataEditorSupport extends CloneableEditorSupport {
         private static transient boolean sentBigFileInfo;
 
         /** Atomic action used to ignore fileChange event from FileObject.refresh */
-        private transient FileSystem.AtomicAction action = null;
+        @NullAllowed private transient FileSystem.AtomicAction action = null;
 
         /** Holds read-only state of associated file object. null means the state is unknown. */
-        private transient Boolean canWrite;
+        @NullAllowed private transient Boolean canWrite;
 
         /** Constructor.
         * @param obj this support should be associated with
@@ -923,7 +923,7 @@ public class DataEditorSupport extends CloneableEditorSupport {
             if (EventQueue.isDispatchThread()) {
                 class Mark implements Runnable {
                     final AtomicBoolean cancel = new AtomicBoolean();
-                    IOException error;
+                    @NullAllowed IOException error;
                     
                     Mark(FileObject fo) {
                         error = new IOException("Operation cancelled");
@@ -956,7 +956,7 @@ public class DataEditorSupport extends CloneableEditorSupport {
             }
         }
         
-        private void markModifiedImpl(AtomicBoolean cancel) throws IOException {
+        private void markModifiedImpl(@NullAllowed AtomicBoolean cancel) throws IOException {
             // XXX This shouldn't be here. But it is due to the 'contract',
             // see javadoc to this method.
             if (fileLock == null || !fileLock.isValid()) {

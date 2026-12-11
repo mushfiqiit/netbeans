@@ -25,6 +25,8 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.editor.api.ElementQuery.QueryScope;
 import org.netbeans.modules.php.editor.api.elements.ClassElement;
 import org.netbeans.modules.php.editor.api.elements.ConstantElement;
@@ -103,6 +105,7 @@ public final class FileElementQuery extends AbstractElementQuery implements Elem
         return retval;
     }
 
+    @CheckForNull
     public TypeElement create(final NamespaceElement namespace, final TypeDeclaration node) {
         Parameters.notNull("node", node); //NOI18N
         TypeElement retval = null;
@@ -178,6 +181,7 @@ public final class FileElementQuery extends AbstractElementQuery implements Elem
     /**
      * @return instance of PropertyElement or null
      */
+    @CheckForNull
     public FieldElement create(final TypeElement type, final FieldAccess node) {
         Parameters.notNull("type", type); //NOI18N
         Parameters.notNull("node", node); //NOI18N
@@ -222,7 +226,7 @@ public final class FileElementQuery extends AbstractElementQuery implements Elem
         return addFunctionVariable(function, VariableElementImpl.fromNode(node, resolvers, this));
     }
 
-    public Set<ConstantElement> createConstant(final NamespaceElement namespace, final ConstantDeclaration node) {
+    public Set<ConstantElement> createConstant(@NullAllowed final NamespaceElement namespace, final ConstantDeclaration node) {
         Parameters.notNull("node", node); //NOI18N
         final Set<ConstantElement> retval = ConstantElementImpl.fromNode(namespace, node, this);
         addElements(retval);
@@ -275,7 +279,7 @@ public final class FileElementQuery extends AbstractElementQuery implements Elem
         return getTypeConstants(NameKind.exact(typeElement.getFullyQualifiedName()), NameKind.empty());
     }
 
-    private synchronized VariableElement addVariable(final PhpElement scope, final VariableElement variable) {
+    private synchronized VariableElement addVariable(@NullAllowed final PhpElement scope, final VariableElement variable) {
         Map<String, VariableElement> map = varMap.get(scope);
         if (map == null) {
             map = new HashMap<>();
@@ -324,8 +328,8 @@ public final class FileElementQuery extends AbstractElementQuery implements Elem
 
     private final class VariableTypeResolver implements TypeResolver {
 
-        private final String rawName;
-        private QualifiedName name;
+        @NullAllowed private final String rawName;
+        @NullAllowed private QualifiedName name;
         private boolean resolved;
         private final int offset;
 
@@ -350,11 +354,13 @@ public final class FileElementQuery extends AbstractElementQuery implements Elem
             return true;
         }
 
+        @CheckForNull
         @Override
         public String getRawTypeName() {
             return rawName;
         }
 
+        @CheckForNull
         @Override
         public synchronized QualifiedName getTypeName(boolean resolve) {
             if (!isResolved() && resolve) {

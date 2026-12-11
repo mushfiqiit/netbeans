@@ -22,6 +22,8 @@ package org.netbeans.modules.java.ui;
 import java.util.BitSet;
 import javax.swing.*;
 import javax.swing.event.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /** Model that can compute its values lazily and moreover handle some
  * kind of filtering.
@@ -42,7 +44,7 @@ implements ListModel, Runnable, javax.swing.event.ListDataListener {
     private ListModel listModel;
     private Filter filter;
     /** the value to return when nothing else can be returned */
-    private Object defaultValue;
+    @NullAllowed private Object defaultValue;
     /** simple event listener list */
     private javax.swing.event.EventListenerList list = new javax.swing.event.EventListenerList ();
 
@@ -64,7 +66,7 @@ implements ListModel, Runnable, javax.swing.event.ListDataListener {
     /** dirty means that we should really update assumptions */
     private boolean markDirty;
     
-    private LazyListModel (ListModel m, Filter f, double expectedRadio, Object defaultValue) {
+    private LazyListModel (ListModel m, Filter f, double expectedRadio, @NullAllowed Object defaultValue) {
         this.listModel = m;
         this.filter = f;
         this.defaultValue = defaultValue;
@@ -215,13 +217,13 @@ implements ListModel, Runnable, javax.swing.event.ListDataListener {
     
     /** Factory method to create new filtering lazy model.
      */
-    public static LazyListModel create (ListModel listModel, Filter f, double expectedRadio, Object defValue) {
+    public static LazyListModel create (ListModel listModel, Filter f, double expectedRadio, @NullAllowed Object defValue) {
         return create (listModel, f, expectedRadio, defValue, false);
     }
     
     /** Model with enabled logging.
      */
-    static LazyListModel create (ListModel listModel, Filter f, double expectedRadio, Object defValue, boolean log) {
+    static LazyListModel create (ListModel listModel, Filter f, double expectedRadio, @NullAllowed Object defValue, boolean log) {
         LazyListModel lazy = new LazyListModel (listModel, f, expectedRadio, defValue);
         lazy.log = log;
         return lazy;
@@ -233,7 +235,7 @@ implements ListModel, Runnable, javax.swing.event.ListDataListener {
      */
     public static LazyListModel create (final org.openide.nodes.Children.Keys ch, ListModel model) {
         class NodeF implements Filter {
-            private java.lang.reflect.Method m;
+            @NullAllowed private java.lang.reflect.Method m;
             
             public boolean accept (Object obj) {
                 return obj instanceof org.openide.nodes.Node;
@@ -320,9 +322,10 @@ implements ListModel, Runnable, javax.swing.event.ListDataListener {
     /** this variable is used from tests to prevent creation of elements in
      * certain cases.
      */
-    static Boolean CREATE;
+    @NullAllowed static Boolean CREATE;
     /** If value is not know for given index and CREATE.get() is Boolean.FALSE it returns defaultValue.
      */
+    @CheckForNull
     public Object getElementAt(int index) {
         initialize ();
         

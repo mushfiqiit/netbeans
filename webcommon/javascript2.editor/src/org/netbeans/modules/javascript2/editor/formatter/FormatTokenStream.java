@@ -29,6 +29,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.BadLocationException;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenSequence;
 import org.netbeans.modules.editor.indent.spi.Context;
@@ -46,9 +47,9 @@ public final class FormatTokenStream implements Iterable<FormatToken> {
 
     private final Map<FormatToken, Integer> originalIndents = new HashMap<>();
 
-    private FormatToken firstToken;
+    @NullAllowed private FormatToken firstToken;
 
-    private FormatToken lastToken;
+    @NullAllowed private FormatToken lastToken;
 
     private FormatTokenStream() {
         super();
@@ -280,6 +281,7 @@ public final class FormatTokenStream implements Iterable<FormatToken> {
      * @param offset the give offset
      * @return token containing the offset or <code>null</code>
      */
+    @CheckForNull
     public FormatToken getCoveringToken(int offset) {
         Map.Entry<Integer, FormatToken> entry = tokenPosition.floorEntry(offset);
         if (entry != null) {
@@ -358,19 +360,21 @@ public final class FormatTokenStream implements Iterable<FormatToken> {
         originalIndents.put(token, indent);
     }
 
+    @CheckForNull
     public Integer getOriginalIndent(FormatToken token) {
         return originalIndents.get(token);
     }
 
     private class FormatTokenIterator implements Iterator<FormatToken> {
 
-        private FormatToken current = firstToken;
+        @NullAllowed private FormatToken current = firstToken;
 
         @Override
         public boolean hasNext() {
             return current != null;
         }
 
+        @CheckForNull
         @Override
         public FormatToken next() {
             if (!hasNext()) {

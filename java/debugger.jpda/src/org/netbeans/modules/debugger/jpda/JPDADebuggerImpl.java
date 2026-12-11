@@ -68,6 +68,8 @@ import java.util.function.Function;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.security.auth.Refreshable;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerInfo;
 import org.netbeans.api.debugger.DebuggerManager;
@@ -160,30 +162,30 @@ public class JPDADebuggerImpl extends JPDADebugger {
     //private DebuggerEngine              debuggerEngine;
     private VirtualMachine              virtualMachine = null;
     private final Object                virtualMachineLock = new Object();
-    private Throwable                   throwable;
+    @NullAllowed private Throwable                   throwable;
     private int                         state = 0;
     private final Object                stateLock = new Object();
     private Operator                    operator;
     private PropertyChangeSupport       pcs;
     public  PropertyChangeSupport       varChangeSupport = new PropertyChangeSupport(this);
     private JPDAThreadImpl              currentThread;
-    private CallStackFrame              currentCallStackFrame;
+    @NullAllowed private CallStackFrame              currentCallStackFrame;
     private final Object                currentThreadAndFrameLock = new Object();
-    private volatile JPDAThreadImpl     currentSuspendedNoFireThread;   // Used during initial event processing only
+    @NullAllowed private volatile JPDAThreadImpl     currentSuspendedNoFireThread;   // Used during initial event processing only
     private int                         suspend = (SINGLE_THREAD_STEPPING) ? SUSPEND_EVENT_THREAD : SUSPEND_ALL;
     public final ReentrantReadWriteLock accessLock = new DebuggerReentrantReadWriteLock(true);
     private final Object                LOCK2 = new Object ();
     private boolean                     starting;
-    private AbstractDICookie            attachingCookie;
+    @NullAllowed private AbstractDICookie            attachingCookie;
     private JavaEngineProvider          javaEngineProvider;
     private Set<String>                 languages;
     private ContextProvider             lookupProvider;
     private ObjectTranslation           threadsTranslation;
     private ObjectTranslation           localsTranslation;
     private ExpressionPool              expressionPool;
-    private ThreadsCache                threadsCache;
-    private DeadlockDetector            deadlockDetector;
-    private ThreadsCollectorImpl        threadsCollector;
+    @NullAllowed private ThreadsCache                threadsCache;
+    @NullAllowed private DeadlockDetector            deadlockDetector;
+    @NullAllowed private ThreadsCollectorImpl        threadsCollector;
     private final Object                threadsCollectorLock = new Object();
     private final Map<Long, String>     markedObjects = new LinkedHashMap<Long, String>();
     private final Map<String, ObjectVariable> markedObjectLabels = new LinkedHashMap<String, ObjectVariable>();
@@ -191,16 +193,16 @@ public class JPDADebuggerImpl extends JPDADebugger {
     private static final int            RP_THROUGHPUT = 10;
     private final RequestProcessor      rpCreateThreads = new RequestProcessor(JPDADebuggerImpl.class.getName()+"_newJPDAThreads", RP_THROUGHPUT); // NOI18N
 
-    private StackFrame      altCSF = null;  //PATCH 48174
+    @NullAllowed private StackFrame      altCSF = null;  //PATCH 48174
 
     private boolean                     doContinue = true; // Whether resume() will actually resume
-    private Boolean                     singleThreadStepResumeDecision = null;
-    private Boolean                     stepInterruptByBptResumeDecision = null;
+    @NullAllowed private Boolean                     singleThreadStepResumeDecision = null;
+    @NullAllowed private Boolean                     stepInterruptByBptResumeDecision = null;
     private boolean                     breakpointsActive = true;
     
     private final DebuggerConsoleIO     io;
     
-    private PeriodicThreadsDump         ptd;
+    @NullAllowed private PeriodicThreadsDump         ptd;
     private boolean                     vmSuspended = false; // true after VM.suspend() was called.
 
     // init ....................................................................
@@ -348,7 +350,7 @@ public class JPDADebuggerImpl extends JPDADebugger {
      *
      * @return current value of given expression
      */
-    public Variable evaluate (String expression, CallStackFrame csf, ObjectVariable var)
+    public Variable evaluate (String expression, @NullAllowed CallStackFrame csf, @NullAllowed ObjectVariable var)
     throws InvalidExpressionException {
         return evaluateGeneric(new EvaluatorExpression(expression), csf, var);
     }
@@ -570,7 +572,7 @@ public class JPDADebuggerImpl extends JPDADebugger {
         return javaEngineProvider.getRequestProcessor();
     }
 
-    private Boolean canBeModified;
+    @NullAllowed private Boolean canBeModified;
     private final Object canBeModifiedLock = new Object();
 
     @Override
@@ -745,6 +747,7 @@ public class JPDADebuggerImpl extends JPDADebugger {
      * @return The PropertyChangeEvent associated with this change, it can have
      *         attached other PropertyChangeEvents as a propagation ID.
      */
+    @CheckForNull
     private PropertyChangeEvent setCurrentThreadNoFire(JPDAThread thread) {
         Object oldT;
         PropertyChangeEvent evt = null;
@@ -766,7 +769,7 @@ public class JPDADebuggerImpl extends JPDADebugger {
         return evt;
     }
 
-    public void setCurrentCallStackFrame (CallStackFrame callStackFrame) {
+    public void setCurrentCallStackFrame (@NullAllowed CallStackFrame callStackFrame) {
         CallStackFrame old = setCurrentCallStackFrameNoFire(callStackFrame);
         if (old == callStackFrame) {
             return ;
@@ -781,7 +784,8 @@ public class JPDADebuggerImpl extends JPDADebugger {
         );
     }
 
-    private CallStackFrame setCurrentCallStackFrameNoFire (CallStackFrame callStackFrame) {
+    @CheckForNull
+    private CallStackFrame setCurrentCallStackFrameNoFire (@NullAllowed CallStackFrame callStackFrame) {
         CallStackFrame old;
         synchronized (currentThreadAndFrameLock) {
             if (callStackFrame == currentCallStackFrame) {
@@ -807,13 +811,13 @@ public class JPDADebuggerImpl extends JPDADebugger {
      */
     // * Might be changed to return a variable with disabled collection. When not used any more,
     // * it's collection must be enabled again.
-    public Value evaluateIn (EvaluatorExpression expression, CallStackFrame csf) throws InvalidExpressionException {
+    public Value evaluateIn (EvaluatorExpression expression, @NullAllowed CallStackFrame csf) throws InvalidExpressionException {
         return evaluateIn(expression, csf, null);
     }
 
     // * Might be changed to return a variable with disabled collection. When not used any more,
     // * it's collection must be enabled again.
-    public Value evaluateIn (EvaluatorExpression expression, CallStackFrame csf, ObjectVariable var) throws InvalidExpressionException {
+    public Value evaluateIn (EvaluatorExpression expression, @NullAllowed CallStackFrame csf, @NullAllowed ObjectVariable var) throws InvalidExpressionException {
         Variable variable = evaluateGeneric(expression, csf, var);
         if (variable instanceof JDIVariable) {
             return ((JDIVariable) variable).getJDIValue();
@@ -823,10 +827,11 @@ public class JPDADebuggerImpl extends JPDADebugger {
     }
 
     //PATCH 48174
-    public void setAltCSF(StackFrame sf) {
+    public void setAltCSF(@NullAllowed StackFrame sf) {
         altCSF = sf;
     }
 
+    @CheckForNull
     public StackFrame getAltCSF() {
         return altCSF;
     }
@@ -850,7 +855,8 @@ public class JPDADebuggerImpl extends JPDADebugger {
      *
      * @return current value of given expression
      */
-    private Variable evaluateGeneric(EvaluatorExpression expression, CallStackFrame c, ObjectVariable var)
+    @CheckForNull
+    private Variable evaluateGeneric(EvaluatorExpression expression, @NullAllowed CallStackFrame c, @NullAllowed ObjectVariable var)
             throws InvalidExpressionException {
 
         Session s = getSession();
@@ -1038,7 +1044,7 @@ public class JPDADebuggerImpl extends JPDADebugger {
         ObjectReference reference,
         Method method,
         Value[] arguments,
-        InvocationExceptionTranslated existingInvocationException
+        @NullAllowed InvocationExceptionTranslated existingInvocationException
     ) throws InvalidExpressionException {
         return invokeMethod(thread, reference, null, method, arguments, 0, existingInvocationException);
     }
@@ -1057,12 +1063,12 @@ public class JPDADebuggerImpl extends JPDADebugger {
 
     private Value invokeMethod (
         JPDAThreadImpl thread,
-        ObjectReference reference,
-        ClassType classType,
+        @NullAllowed ObjectReference reference,
+        @NullAllowed ClassType classType,
         Method method,
         Value[] arguments,
         int maxLength,
-        InvocationExceptionTranslated existingInvocationException
+        @NullAllowed InvocationExceptionTranslated existingInvocationException
     ) throws InvalidExpressionException {
         synchronized (currentThreadAndFrameLock) {
             if (thread == null && currentThread == null) {
@@ -1168,8 +1174,8 @@ public class JPDADebuggerImpl extends JPDADebugger {
         }
     }
 
-    private Method stringLengthMethod;
-    private Method stringSubstringMethod;
+    @NullAllowed private Method stringLengthMethod;
+    @NullAllowed private Method stringSubstringMethod;
     private final Object stringMethodsLock = new Object();
 
     private Value cutLength(StringReference sr, int maxLength, ThreadReference tr) throws InvalidExpressionException {
@@ -1222,6 +1228,7 @@ public class JPDADebuggerImpl extends JPDADebugger {
         return sr;
     }
 
+    @CheckForNull
     public static String getGenericSignature (TypeComponent component) {
         try {
             return TypeComponentWrapper.genericSignature(component);
@@ -1233,6 +1240,7 @@ public class JPDADebuggerImpl extends JPDADebugger {
         return null;
     }
 
+    @CheckForNull
     public static String getGenericSignature (LocalVariable component) {
         try {
             return LocalVariableWrapper.genericSignature(component);
@@ -1260,7 +1268,7 @@ public class JPDADebuggerImpl extends JPDADebugger {
         setState (STATE_STARTING);
     }
 
-    public synchronized void setAttaching(AbstractDICookie cookie) {
+    public synchronized void setAttaching(@NullAllowed AbstractDICookie cookie) {
         this.attachingCookie = cookie;
     }
 
@@ -1616,7 +1624,7 @@ public class JPDADebuggerImpl extends JPDADebugger {
     }
 
     public List<PropertyChangeEvent> notifySuspendAll(boolean doFire, boolean explicitelyPaused,
-                                                      Set<ThreadReference> ignoredThreads) {
+                                                      @NullAllowed Set<ThreadReference> ignoredThreads) {
         Collection threads = threadsTranslation.getTranslated();
         List<PropertyChangeEvent> events = new ArrayList<PropertyChangeEvent>(threads.size());
         for (Iterator it = threads.iterator(); it.hasNext(); ) {
@@ -1648,7 +1656,7 @@ public class JPDADebuggerImpl extends JPDADebugger {
         notifySuspendAllNoFire(null, null);
     }
 
-    public void notifySuspendAllNoFire(Set<ThreadReference> ignoredThreads, ThreadReference eventThread) {
+    public void notifySuspendAllNoFire(@NullAllowed Set<ThreadReference> ignoredThreads, @NullAllowed ThreadReference eventThread) {
         Collection threads = threadsTranslation.getTranslated();
         for (Iterator it = threads.iterator(); it.hasNext(); ) {
             Object threadOrGroup = it.next();
@@ -1888,7 +1896,7 @@ public class JPDADebuggerImpl extends JPDADebugger {
         notifyToBeResumedAllNoFire(null);
     }
     
-    public void notifyToBeResumedAllNoFire(Set<ThreadReference> ignoredThreads) {
+    public void notifyToBeResumedAllNoFire(@NullAllowed Set<ThreadReference> ignoredThreads) {
         List<? extends JPDAThreadImpl> threads = threadsTranslation.getTranslated((o) ->
                 (o instanceof JPDAThreadImpl && (ignoredThreads == null || !ignoredThreads.contains(o))) ? (JPDAThreadImpl) o : null);
         for (JPDAThreadImpl thread : threads) {
@@ -1904,7 +1912,7 @@ public class JPDADebuggerImpl extends JPDADebugger {
         }
     }
     
-    public void setCurrentSuspendedNoFireThread(JPDAThreadImpl thread) {
+    public void setCurrentSuspendedNoFireThread(@NullAllowed JPDAThreadImpl thread) {
         this.currentSuspendedNoFireThread = thread;
     }
 
@@ -2047,10 +2055,11 @@ public class JPDADebuggerImpl extends JPDADebugger {
         return groups;
     }
 
-    public JPDAThreadImpl getThread (ThreadReference tr) {
+    public JPDAThreadImpl getThread (@NullAllowed ThreadReference tr) {
         return (JPDAThreadImpl) threadsTranslation.translate (tr);
     }
 
+    @CheckForNull
     public JPDAThreadImpl getExistingThread (ThreadReference tr) {
         return (JPDAThreadImpl) threadsTranslation.translateExisting(tr);
     }
@@ -2067,14 +2076,14 @@ public class JPDADebuggerImpl extends JPDADebugger {
         return (JPDAClassType) localsTranslation.translate (cr);
     }
 
-    public Variable getVariable (Value value) {
+    public Variable getVariable (@NullAllowed Value value) {
         if (value instanceof ClassObjectReference) {
             return new ClassVariableImpl(this, (ClassObjectReference) value, null);
         }
         return createVariable(value);
     }
     
-    private Variable createVariable(Value v) {
+    private Variable createVariable(@NullAllowed Value v) {
         if (v instanceof ObjectReference || v == null) {
             return new AbstractObjectVariable (
                 this,
@@ -2129,7 +2138,7 @@ public class JPDADebuggerImpl extends JPDADebugger {
         return v;
     }
     
-    public void markObject(ObjectVariable var, String label) {
+    public void markObject(ObjectVariable var, @NullAllowed String label) {
         synchronized (markedObjects) {
             long uid = var.getUniqueID();
             String oldLabel = markedObjects.remove(uid);
@@ -2155,6 +2164,7 @@ public class JPDADebuggerImpl extends JPDADebugger {
         return map;
     }*/
 
+    @CheckForNull
     public String getLabel(ObjectVariable var) {
         if (var instanceof Refreshable) {
             if (!((Refreshable) var).isCurrent()) {
@@ -2166,6 +2176,7 @@ public class JPDADebuggerImpl extends JPDADebugger {
         }
     }
 
+    @CheckForNull
     public ObjectVariable getLabeledVariable(String label) {
         synchronized (markedObjects) {
             return markedObjectLabels.get(label);
@@ -2186,6 +2197,7 @@ public class JPDADebuggerImpl extends JPDADebugger {
         singleThreadStepResumeDecision = decision;
     }
 
+    @CheckForNull
     synchronized Boolean getSingleThreadStepResumeDecision() {
         return singleThreadStepResumeDecision;
     }
@@ -2194,6 +2206,7 @@ public class JPDADebuggerImpl extends JPDADebugger {
         stepInterruptByBptResumeDecision = decision;
     }
 
+    @CheckForNull
     public synchronized Boolean getStepInterruptByBptResumeDecision() {
         return stepInterruptByBptResumeDecision;
     }
@@ -2201,6 +2214,7 @@ public class JPDADebuggerImpl extends JPDADebugger {
 
     // private helper methods ..................................................
 
+    @CheckForNull
     private PropertyChangeEvent setStateNoFire (int state) {
         int o;
         synchronized (stateLock) {
@@ -2240,7 +2254,7 @@ public class JPDADebuggerImpl extends JPDADebugger {
     /**
      * Fires property change.
      */
-    private void firePropertyChange (String name, Object o, Object n) {
+    private void firePropertyChange (String name, @NullAllowed Object o, @NullAllowed Object n) {
         pcs.firePropertyChange (name, o, n);
         //System.err.println("ALL Change listeners count = "+pcs.getPropertyChangeListeners().length);
     }
@@ -2261,6 +2275,7 @@ public class JPDADebuggerImpl extends JPDADebugger {
         return engineContext;
     }
 
+    @CheckForNull
     private ThreadReference getEvaluationThread () {
         synchronized (currentThreadAndFrameLock) {
             if (currentThread != null) {
@@ -2305,6 +2320,7 @@ public class JPDADebuggerImpl extends JPDADebugger {
         return thread;
     }
 
+    @CheckForNull
     private PropertyChangeEvent updateCurrentCallStackFrameNoFire (JPDAThread thread) {
         CallStackFrame oldSF;
         CallStackFrame newSF;
@@ -2331,12 +2347,13 @@ public class JPDADebuggerImpl extends JPDADebugger {
         }
     }
     
-    private CallStackFrame preferredTopFrame;
+    @NullAllowed private CallStackFrame preferredTopFrame;
     
     public void setPreferredTopFrame(CallStackFrame preferredTopFrame) {
         this.preferredTopFrame = preferredTopFrame;
     }
 
+    @CheckForNull
     private CallStackFrame getTopFrame(JPDAThread thread) {
         CallStackFrame callStackFrame;
         if (preferredTopFrame != null) {
@@ -2365,7 +2382,8 @@ public class JPDADebuggerImpl extends JPDADebugger {
      * @param thread The thread to take the top frame from
      * @return A PropertyChangeEvent or <code>null</code>.
      */
-    private PropertyChangeEvent updateCurrentCallStackFrameNoFire(CallStackFrame callStackFrame) {
+    @CheckForNull
+    private PropertyChangeEvent updateCurrentCallStackFrameNoFire(@NullAllowed CallStackFrame callStackFrame) {
         CallStackFrame old;
         old = setCurrentCallStackFrameNoFire(callStackFrame);
         if (old == callStackFrame) {
@@ -2429,7 +2447,7 @@ public class JPDADebuggerImpl extends JPDADebugger {
         }
     }
 
-    private Set<JSR45DebuggerEngineProvider> jsr45EngineProviders;
+    @NullAllowed private Set<JSR45DebuggerEngineProvider> jsr45EngineProviders;
 
     private DebuggerInfo createJSR45DI (final String language) {
         if (jsr45EngineProviders == null) {
@@ -2551,6 +2569,7 @@ public class JPDADebuggerImpl extends JPDADebugger {
     
     private static final String COMPUTING_INTERFACES = "computing"; // NOI18N
 
+    @CheckForNull
     public List<JPDAClassType> getAllInterfaces(ClassType ct) {
         try {
             List allInterfaces;
@@ -2624,10 +2643,12 @@ public class JPDADebuggerImpl extends JPDADebugger {
         return true;
     }
     
+    @CheckForNull
     public Variable getFormattedValue(ObjectVariable ov) {
         return getFormattedValue(ov, new FormattersLoopControl());
     }
     
+    @CheckForNull
     private Variable getFormattedValue(ObjectVariable ov, FormattersLoopControl formattersLoopControl) {
         JPDAClassType ct = ov.getClassType();
         if (ct == null) {

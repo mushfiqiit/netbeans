@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.java.hints.spiimpl.batch;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.java.hints.HintContext.MessageKind;
 import org.netbeans.modules.java.hints.providers.spi.HintDescription;
 import com.sun.source.tree.Tree;
@@ -99,7 +100,7 @@ public class BatchSearch {
         return result[0];
     }
     
-    private static BatchResult findOccurrencesLocalImpl(final CompilationInfo info, final Iterable<? extends HintDescription> patterns, MapIndices indexMapper, Collection<? extends Folder> todo, ProgressHandleWrapper progress, HintsSettings settingsProvider) {
+    private static BatchResult findOccurrencesLocalImpl(final CompilationInfo info, final Iterable<? extends HintDescription> patterns, MapIndices indexMapper, Collection<? extends Folder> todo, ProgressHandleWrapper progress, @NullAllowed HintsSettings settingsProvider) {
         boolean hasKindPatterns = false;
 
         for (HintDescription pattern : patterns) {
@@ -111,6 +112,7 @@ public class BatchSearch {
 
         final Callable<BulkPattern> bulkPattern = hasKindPatterns ? null : new Callable<BulkPattern>() {
             private final AtomicReference<BulkPattern> pattern = new AtomicReference<>();
+            @CheckForNull
             @Override
             public BulkPattern call() {
                 if (pattern.get() == null) {
@@ -145,6 +147,7 @@ public class BatchSearch {
         return new BatchResult(result, problems);
     }
 
+    @CheckForNull
     private static BulkPattern preparePattern(final Iterable<? extends HintDescription> patterns, CompilationInfo info) {
         Collection<String> code = new LinkedList<>();
         Collection<Tree> trees = new LinkedList<>();
@@ -321,7 +324,7 @@ public class BatchSearch {
     
     public static class Folder {
 
-        private FileObject file;
+        @NullAllowed private FileObject file;
         private NonRecursiveFolder folder;
         
         public Folder(FileObject file) {
@@ -414,9 +417,9 @@ public class BatchSearch {
         private final String relativePath;
         final Iterable<? extends HintDescription> hints;
         private final BulkPattern pattern;
-        final HintsSettings settings;
+        @NullAllowed final HintsSettings settings;
 
-        public Resource(IndexEnquirer indexEnquirer, String relativePath, Iterable<? extends HintDescription> hints, BulkPattern pattern, HintsSettings settings) {
+        public Resource(IndexEnquirer indexEnquirer, String relativePath, Iterable<? extends HintDescription> hints, BulkPattern pattern, @NullAllowed HintsSettings settings) {
             this.indexEnquirer = indexEnquirer;
             this.relativePath = relativePath;
             this.hints = hints;
@@ -428,6 +431,7 @@ public class BatchSearch {
             return relativePath;
         }
         
+        @CheckForNull
         public Iterable<int[]> getCandidateSpans() {
             FileObject file = getResolvedFile();
             JavaSource js;
@@ -518,6 +522,7 @@ public class BatchSearch {
             }
         }
         
+        @CheckForNull
         public CharSequence getSourceCode() {
             try {
                 FileObject file = getResolvedFile();
@@ -544,7 +549,7 @@ public class BatchSearch {
         public IndexEnquirer(FileObject src) {
             this.src = src;
         }
-        public abstract Collection<? extends Resource> findResources(Iterable<? extends HintDescription> hints, ProgressHandleWrapper progress, @NullAllowed Callable<BulkPattern> bulkPattern, Collection<? super MessageImpl> problems, HintsSettings settingsProvider);
+        public abstract Collection<? extends Resource> findResources(Iterable<? extends HintDescription> hints, ProgressHandleWrapper progress, @NullAllowed Callable<BulkPattern> bulkPattern, Collection<? super MessageImpl> problems, @NullAllowed HintsSettings settingsProvider);
         public abstract void validateResource(Collection<? extends Resource> resources, ProgressHandleWrapper progress, VerifiedSpansCallBack callback, boolean doNotRegisterClassPath, Collection<? super MessageImpl> problems, AtomicBoolean cancel);
 //        public int[] getEstimatedSpan(Resource r);
     }
@@ -566,7 +571,7 @@ public class BatchSearch {
             this.recursive = recursive;
         }
         @Override
-        public Collection<? extends Resource> findResources(final Iterable<? extends HintDescription> hints, ProgressHandleWrapper progress, final @NullAllowed Callable<BulkPattern> bulkPattern, final Collection<? super MessageImpl> problems, final HintsSettings settingsProvider) {
+        public Collection<? extends Resource> findResources(final Iterable<? extends HintDescription> hints, ProgressHandleWrapper progress, final @NullAllowed Callable<BulkPattern> bulkPattern, final Collection<? super MessageImpl> problems, @NullAllowed final HintsSettings settingsProvider) {
             Collection<FileObject> files = new LinkedList<>();
 
             final ProgressHandleWrapper innerProgress = progress.startNextPartWithEmbedding(30, 70);

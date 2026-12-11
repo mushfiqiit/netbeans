@@ -30,6 +30,8 @@ import java.util.Set;
 import java.util.StringTokenizer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.editor.util.CharSequenceUtilities;
 import org.netbeans.modules.csl.api.CompletionProposal;
 import org.netbeans.modules.csl.api.ElementKind;
@@ -70,6 +72,7 @@ public class Utilities {
      * Creates a generic mark occurrences node visitor for given node types. 
      * Only elements of the same type (from the given types list) and the same image are marked.
      */
+    @CheckForNull
     public static <T extends Set<OffsetRange>> NodeVisitor<T> createMarkOccurrencesNodeVisitor(EditorFeatureContext context, T result, NodeType... nodeTypesToMatch) {
 
         final Snapshot snapshot = context.getSnapshot();
@@ -114,7 +117,7 @@ public class Utilities {
           return createRAWCompletionProposals(props, kind, anchor, null);
       }
       
-      public static  List<CompletionProposal> createRAWCompletionProposals(Collection<String> props, ElementKind kind, int anchor, String addPrefix) {
+      public static  List<CompletionProposal> createRAWCompletionProposals(Collection<String> props, ElementKind kind, int anchor, @NullAllowed String addPrefix) {
         List<CompletionProposal> proposals = new ArrayList<>(props.size());
         for (String value : props) {
             if(addPrefix != null) {

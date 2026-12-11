@@ -21,6 +21,7 @@ package org.netbeans.modules.refactoring.spi.ui;
 
 import java.awt.Component;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.refactoring.api.RefactoringSession;
 import org.netbeans.modules.refactoring.spi.impl.RefactoringPanel;
 import org.openide.windows.TopComponent;
@@ -55,7 +56,7 @@ public final class UI {
      * @param callerTC 
      * @see RefactoringUI
      */
-    public static void openRefactoringUI(RefactoringUI ui, TopComponent callerTC) {
+    public static void openRefactoringUI(RefactoringUI ui, @NullAllowed TopComponent callerTC) {
         new RefactoringPanel(ui, callerTC);
     }
 
@@ -77,7 +78,7 @@ public final class UI {
      * @param component is set as a preview component of RefactoringPanel
      * @return component was successfuly set
      */ 
-    public static boolean setComponentForRefactoringPreview(Component component) {
+    public static boolean setComponentForRefactoringPreview(@NullAllowed Component component) {
         RefactoringPanel refactoringPanel = RefactoringPanel.getCurrentRefactoringPanel();
         if (refactoringPanel == null) {
             return false;

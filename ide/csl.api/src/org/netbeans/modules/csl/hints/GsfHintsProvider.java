@@ -25,6 +25,8 @@ import java.util.List;
 import java.util.Map;
 import javax.swing.text.Document;
 import javax.swing.text.StyledDocument;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.Error;
 import org.netbeans.modules.parsing.spi.Scheduler;
 import org.netbeans.spi.editor.hints.Fix;
@@ -86,7 +88,7 @@ public final class GsfHintsProvider extends ParserResultTask<ParserResult> {
     /**
      * Tracks the HintsProvider being executed, so it can be cancelled.
      */
-    private volatile HintsProvider pendingProvider;
+    @NullAllowed private volatile HintsProvider pendingProvider;
     
     /**
      * Creates a new instance of GsfHintsProvider
@@ -106,6 +108,7 @@ public final class GsfHintsProvider extends ParserResultTask<ParserResult> {
 //        errorKind2Severity.put(Error/*Diagnostic*/.Kind.OTHER, Severity.WARNING);
     }
     
+    @CheckForNull
     List<ErrorDescription> computeErrors(Document doc, ParserResult result, List<? extends Error> errors, List<ErrorDescription> descs) {
         if (LOG.isLoggable(Level.FINE)) {
             LOG.log(Level.FINE, "errors = " + errors);
@@ -268,6 +271,7 @@ public final class GsfHintsProvider extends ParserResultTask<ParserResult> {
         }
     }
 
+    @CheckForNull
     private List<Error> processProviderErrors(
             final List<ErrorDescription> descriptions, 
             Snapshot topLevelSnapshot, final ParserResult r, final Language language) throws ParseException {

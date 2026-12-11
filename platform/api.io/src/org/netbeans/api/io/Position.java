@@ -19,6 +19,7 @@
 package org.netbeans.api.io;
 
 import java.io.PrintWriter;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.io.InputOutputProvider;
 
 /**
@@ -50,7 +51,7 @@ public abstract class Position {
 
     static <IO, OW extends PrintWriter, P, F> Position create(
             InputOutputProvider<IO, OW, P, F> provider, IO io,
-            OW writer, P position) {
+            OW writer, @NullAllowed P position) {
 
         if (position == null) {
             return UNSUPPORTED;

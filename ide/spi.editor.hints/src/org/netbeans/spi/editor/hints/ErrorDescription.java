@@ -21,6 +21,7 @@ package org.netbeans.spi.editor.hints;
 import java.io.IOException;
 import java.util.ArrayList;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 import org.openide.text.PositionBounds;
 
@@ -33,21 +34,21 @@ import org.openide.text.PositionBounds;
  */
 public final class ErrorDescription {
 
-    private final String id;
+    @NullAllowed private final String id;
     private final String description;
-    private final CharSequence details;
+    @NullAllowed private final CharSequence details;
     private final Severity severity;
-    private final String customType;
+    @NullAllowed private final String customType;
     private final LazyFixList fixes;
-    private final PositionBounds span;
+    @NullAllowed private final PositionBounds span;
     private final ArrayList<PositionBounds> spanTail = new ArrayList<>();
-    private final FileObject file;
+    @NullAllowed private final FileObject file;
 
     /**
      * The constructor is intentionally not public. Use 
      * {@link ErrorDescriptionFactory} when you need an instance of this class.
      */
-    ErrorDescription(FileObject file, String id, String description, CharSequence details, Severity severity, LazyFixList fixes, PositionBounds span) {
+    ErrorDescription(@NullAllowed FileObject file, @NullAllowed String id, String description, @NullAllowed CharSequence details, Severity severity, LazyFixList fixes, @NullAllowed PositionBounds span) {
         this.id = id;
         this.description = description;
         this.details = details;
@@ -59,8 +60,8 @@ public final class ErrorDescription {
     }
     
     
-    ErrorDescription(FileObject file, String id, String description, CharSequence details, Severity severity, String customType, LazyFixList fixes, 
-            PositionBounds span, ArrayList<PositionBounds> spanTail) {
+    ErrorDescription(@NullAllowed FileObject file, @NullAllowed String id, String description, @NullAllowed CharSequence details, Severity severity, @NullAllowed String customType, LazyFixList fixes, 
+            @NullAllowed PositionBounds span, ArrayList<PositionBounds> spanTail) {
         this.id = id;
         this.description = description;
         this.details = details;
@@ -77,7 +78,7 @@ public final class ErrorDescription {
      * The constructor is intentionally not public. Use 
      * {@link ErrorDescriptionFactory} when you need an instance of this class.
      */
-    ErrorDescription(FileObject file, String id, String description, CharSequence details, Severity severity, String customType, LazyFixList fixes, PositionBounds span) {
+    ErrorDescription(@NullAllowed FileObject file, @NullAllowed String id, String description, @NullAllowed CharSequence details, Severity severity, @NullAllowed String customType, LazyFixList fixes, @NullAllowed PositionBounds span) {
         this.id = id;
         this.description = description;
         this.details = details;
@@ -125,6 +126,7 @@ public final class ErrorDescription {
      * The custom type is an annotation type provided for particular error
      * @return custom annotation type
      */
+    @CheckForNull
     public String getCustomType() {
         return customType;
     }

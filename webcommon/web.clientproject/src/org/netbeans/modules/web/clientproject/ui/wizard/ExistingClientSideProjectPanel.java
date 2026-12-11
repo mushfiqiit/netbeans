@@ -20,6 +20,7 @@ package org.netbeans.modules.web.clientproject.ui.wizard;
 
 import java.io.File;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.clientproject.api.util.StringUtilities;
 import org.openide.WizardDescriptor;
 import org.openide.filesystems.FileUtil;
@@ -32,7 +33,7 @@ public class ExistingClientSideProjectPanel implements WizardDescriptor.Panel<Wi
 
     private volatile WizardDescriptor wizardDescriptor;
     // @GuardedBy("EDT") - not possible, wizard support calls store() method in EDT as well as in a background thread
-    private volatile ExistingClientSideProject clientSideProject;
+    @NullAllowed private volatile ExistingClientSideProject clientSideProject;
 
 
     @Override

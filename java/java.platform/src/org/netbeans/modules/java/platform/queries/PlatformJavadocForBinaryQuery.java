@@ -32,7 +32,9 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.java.platform.JavaPlatformManager;
@@ -71,6 +73,7 @@ public class PlatformJavadocForBinaryQuery implements JavadocForBinaryQueryImple
     public PlatformJavadocForBinaryQuery() {
     }
     
+    @CheckForNull
     @Override
     public JavadocForBinaryQuery.Result findJavadoc(@NonNull final URL binaryRoot) {
         final Collection<JavaPlatform> candidates = new ArrayDeque<JavaPlatform>();
@@ -92,12 +95,12 @@ public class PlatformJavadocForBinaryQuery implements JavadocForBinaryQueryImple
     static final class R implements JavadocForBinaryQuery.Result, PropertyChangeListener {
 
         //@GuardedBy("R.class")
-        private static Set<String> locales;
+        @NullAllowed private static Set<String> locales;
 
         private final Iterable<? extends JavaPlatform> platforms;
         private final ChangeSupport cs = new ChangeSupport(this);
         //@GuardedBy("this")
-        private URL[] cachedRoots;
+        @NullAllowed private URL[] cachedRoots;
 
         public R (@NonNull final Iterable<? extends JavaPlatform> platforms) {
             Parameters.notNull("platforms", platforms); //NOI18N
@@ -180,7 +183,7 @@ public class PlatformJavadocForBinaryQuery implements JavadocForBinaryQueryImple
         }
 
         //Package private, used by tests
-        /*private*/ static FileObject findIndexFolder (FileObject fo) {
+        /*private*/ @CheckForNull static FileObject findIndexFolder (FileObject fo) {
             int state = STATE_START;
             while (state != STATE_ERROR && state != STATE_INDEX) {
                 switch (state) {
@@ -256,6 +259,7 @@ public class PlatformJavadocForBinaryQuery implements JavadocForBinaryQueryImple
             return fo;
         }
 
+        @CheckForNull
         private static FileObject getLocalization (final FileObject root)  {
             final FileObject[] children = root.getChildren();
             if (children.length == 0) {

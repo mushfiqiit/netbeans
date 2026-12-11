@@ -22,6 +22,7 @@ package org.netbeans.modules.debugger.jpda.visual.breakpoints;
 import java.lang.ref.Reference;
 import java.lang.ref.WeakReference;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.debugger.jpda.visual.RemoteAWTScreenshot.AWTComponentInfo;
 import org.netbeans.modules.debugger.jpda.visual.spi.ComponentInfo;
 import org.netbeans.modules.debugger.jpda.visual.spi.ScreenshotUIManager;
@@ -55,6 +56,7 @@ public class ComponentBreakpointType extends BreakpointType {
         return panel;
     }
 
+    @CheckForNull
     @Override
     public Controller getController() {
         ComponentBreakpointPanel panel = customizerRef.get();

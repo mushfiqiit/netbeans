@@ -22,6 +22,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.php.editor.api.PhpElementKind;
 import org.netbeans.modules.php.editor.model.CodeMarker;
@@ -89,6 +90,7 @@ final class FileScopeImpl extends ScopeImpl implements FileScope  {
     }
 
 
+    @CheckForNull
     @Override
     public NamespaceScope getDefaultDeclaredNamespace() {
         return ModelUtils.getFirst(ModelUtils.filter(getDeclaredNamespaces(), new ModelUtils.ElementFilter<NamespaceScope>() {

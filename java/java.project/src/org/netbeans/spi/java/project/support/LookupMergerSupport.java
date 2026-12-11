@@ -29,6 +29,7 @@ import java.util.List;
 import java.util.Map;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.java.queries.JavadocForBinaryQuery;
 import org.netbeans.api.java.queries.SourceForBinaryQuery;
@@ -247,6 +248,7 @@ public final class LookupMergerSupport {
             lookup = lkp;
         }
         
+        @CheckForNull
         public JavadocForBinaryQuery.Result findJavadoc(URL binaryRoot) {
             Collection<? extends JavadocForBinaryQueryImplementation> col = lookup.lookupAll(JavadocForBinaryQueryImplementation.class);
             for (JavadocForBinaryQueryImplementation impl : col) {

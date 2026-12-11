@@ -25,6 +25,7 @@ import java.util.Set;
 import javax.lang.model.element.Element;
 import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.*;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
 import org.netbeans.modules.refactoring.api.Problem;
@@ -65,6 +66,7 @@ public final class PushDownRefactoringPlugin extends JavaRefactoringPlugin {
         }
     }
     
+    @CheckForNull
     @Override
     protected Problem preCheck(CompilationController cc) throws IOException {
         fireProgressListenerStart(AbstractRefactoring.PRE_CHECK, 4);
@@ -112,11 +114,13 @@ public final class PushDownRefactoringPlugin extends JavaRefactoringPlugin {
         }
     }
 
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Problem fastCheckParameters() {
         // #1 - check whether there are any members to pull up
@@ -139,6 +143,7 @@ public final class PushDownRefactoringPlugin extends JavaRefactoringPlugin {
         return set;
     }
     
+    @CheckForNull
     @Override
     public Problem prepare(RefactoringElementsBag refactoringElements) {
         Set<FileObject> a = getRelevantFiles(treePathHandle);

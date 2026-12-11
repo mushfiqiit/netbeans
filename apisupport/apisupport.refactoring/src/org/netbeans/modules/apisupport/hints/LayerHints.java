@@ -35,6 +35,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.Document;
 import javax.xml.parsers.SAXParserFactory;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
@@ -70,6 +72,7 @@ public class LayerHints implements UpToDateStatusProviderFactory {
     private static final RequestProcessor RP = new RequestProcessor(LayerHints.class);
     private static final Logger LOG = Logger.getLogger(LayerHints.class.getName());
 
+    @CheckForNull
     public @Override UpToDateStatusProvider createUpToDateStatusProvider(Document doc) {
         Object sdp = doc.getProperty(Document.StreamDescriptionProperty); // avoid dep on NbEditorUtilities.getFileObject if possible
         DataObject xml;
@@ -167,7 +170,7 @@ public class LayerHints implements UpToDateStatusProviderFactory {
                     XMLReader reader = SAXParserFactory.newInstance().newSAXParser().getXMLReader();
                     reader.setContentHandler(new DefaultHandler2() {
                         private Locator locator;
-                        private String path;
+                        @NullAllowed private String path;
                         public @Override void setDocumentLocator(Locator l) {
                             locator = l;
                         }

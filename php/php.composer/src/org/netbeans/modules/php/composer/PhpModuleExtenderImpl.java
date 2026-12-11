@@ -26,7 +26,9 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.executable.InvalidPhpExecutableException;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.api.util.UiUtils;
@@ -45,7 +47,7 @@ import org.openide.util.lookup.ServiceProvider;
 
 public class PhpModuleExtenderImpl implements PhpModuleExtender {
 
-    private volatile PhpModuleExtenderPanel panel = null;
+    @NullAllowed private volatile PhpModuleExtenderPanel panel = null;
 
 
     PhpModuleExtenderImpl() {
@@ -87,6 +89,7 @@ public class PhpModuleExtenderImpl implements PhpModuleExtender {
         return panel;
     }
 
+    @CheckForNull
     @Override
     public HelpCtx getHelp() {
         return null;
@@ -97,6 +100,7 @@ public class PhpModuleExtenderImpl implements PhpModuleExtender {
         return getErrorMessage() == null;
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "# {0} - error message",
         "PhpModuleExtenderImpl.error.composer=Composer Options: {0}",
@@ -113,6 +117,7 @@ public class PhpModuleExtenderImpl implements PhpModuleExtender {
         return null;
     }
 
+    @CheckForNull
     @Override
     public String getWarningMessage() {
         return null;
@@ -151,7 +156,7 @@ public class PhpModuleExtenderImpl implements PhpModuleExtender {
                 .getResult();
     }
 
-    private void waitFinished(Future<Integer> task) throws ExtendingException {
+    private void waitFinished(@NullAllowed Future<Integer> task) throws ExtendingException {
         if (task == null) {
             return;
         }

@@ -32,6 +32,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.webkit.debugging.api.dom.DOM;
 import org.netbeans.modules.web.webkit.debugging.api.dom.Node;
 import org.netbeans.modules.web.webkit.debugging.api.dom.Node.Attribute;
@@ -54,10 +56,10 @@ public final class DOMNode {
     private final List<NodeId> path;
     private final String id;
     
-    private transient DOM dom;
-    private transient Node node;
+    @NullAllowed private transient DOM dom;
+    @NullAllowed private transient Node node;
     private transient List<Node> nodePath;
-    private transient DOMListener domListener;
+    @NullAllowed private transient DOMListener domListener;
     
     private final PropertyChangeSupport pchs = new PropertyChangeSupport(this);
     
@@ -119,6 +121,7 @@ public final class DOMNode {
         return -1;
     }
     
+    @CheckForNull
     private static Node getAcceptedAt(List<Node> list, int i) {
         for (Node n : list) {
             if (acceptNode(n)) {
@@ -163,6 +166,7 @@ public final class DOMNode {
         return dn;
     }
     
+    @CheckForNull
     private static String tryGetID(org.openide.nodes.Node node) {
         // TODO: Request API to be able to access org.netbeans.modules.html.navigator.Description from the Node's lookup
         // Reading attributes from HTMLElementNode
@@ -184,6 +188,7 @@ public final class DOMNode {
     /**
      * A utility method to find node's URL.
      */
+    @CheckForNull
     public static URL findURL(Node node) {
         String urlStr = null;
         while (urlStr == null && node != null) {
@@ -341,6 +346,7 @@ public final class DOMNode {
         return sb.toString();
     }
     
+    @CheckForNull
     public List<? extends NodeId> getPath() {
         if (path == null) {
             return null;
@@ -519,7 +525,7 @@ public final class DOMNode {
         pchs.removePropertyChangeListener(pl);
     }
     
-    private void fireNodeChanged(Node oldNode, Node newNode) {
+    private void fireNodeChanged(@NullAllowed Node oldNode, @NullAllowed Node newNode) {
         pchs.firePropertyChange(PROP_NODE_CHANGED, oldNode, newNode);
     }
     
@@ -777,7 +783,7 @@ public final class DOMNode {
     
     public static class PathNotFoundException extends Exception {
         
-        private String nodeName;
+        @NullAllowed private String nodeName;
         private int pathPos;
         private String nodePathNames;
         private boolean childrenRequested;
@@ -800,6 +806,7 @@ public final class DOMNode {
         /**
          * Name of the node that was not found.
          */
+        @CheckForNull
         public String getNodeName() {
             return nodeName;
         }

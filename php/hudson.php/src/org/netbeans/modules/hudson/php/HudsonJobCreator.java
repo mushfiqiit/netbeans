@@ -261,6 +261,7 @@ public final class HudsonJobCreator extends JPanel implements ProjectHudsonJobCr
     @ServiceProvider(service=ProjectHudsonJobCreatorFactory.class, position=300)
     public static class Factory implements ProjectHudsonJobCreatorFactory {
 
+        @CheckForNull
         @Override
         public ProjectHudsonJobCreator forProject(Project project) {
             PhpModule phpModule = project.getLookup().lookup(PhpModule.class);

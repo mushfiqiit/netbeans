@@ -27,6 +27,8 @@ import java.io.IOException;
 import java.util.ArrayList;
 import javax.swing.JButton;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.DialogDescriptor;
 import org.openide.DialogDisplayer;
 import org.openide.filesystems.FileObject;
@@ -58,11 +60,11 @@ public class NoProjectNew extends javax.swing.JPanel implements  ActionListener,
     public static final String COMMAND_OK = "OK";
     public static final String COMMAND_CANCEL = "CANCEL";
         
-    private static DataObject[] templates;
+    @NullAllowed private static DataObject[] templates;
     
     private int type;
     private DataFolder targetFolder;
-    private String result;
+    @NullAllowed private String result;
     private JButton okOption;
     
     /** Creates new form BrowseFolders */
@@ -235,6 +237,7 @@ public class NoProjectNew extends javax.swing.JPanel implements  ActionListener,
         
     // Private methods ---------------------------------------------------------
     
+    @CheckForNull
     private static DataObject findTemplate( String name ) {
         FileObject tFo = FileUtil.getConfigFile( name );
         if ( tFo == null ) {

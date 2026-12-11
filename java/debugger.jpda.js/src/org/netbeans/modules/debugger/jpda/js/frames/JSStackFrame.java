@@ -23,6 +23,7 @@ import java.lang.ref.Reference;
 import java.lang.ref.WeakReference;
 import java.util.Map;
 import java.util.WeakHashMap;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.jpda.CallStackFrame;
 
 /**
@@ -51,6 +52,7 @@ public final class JSStackFrame {
         return frame;
     }
     
+    @CheckForNull
     public static JSStackFrame getExisting(CallStackFrame csf) {
         synchronized (framesCache) {
             Reference<JSStackFrame> frameRef = framesCache.get(csf);

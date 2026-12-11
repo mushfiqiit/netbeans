@@ -20,6 +20,8 @@
 package org.netbeans.modules.html.editor.javadoc;
 
 import java.util.Hashtable;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.xml.sax.Attributes;
 import org.xml.sax.SAXException;
 import org.xml.sax.helpers.DefaultHandler;
@@ -64,7 +66,7 @@ class SAXHelpHandler extends DefaultHandler {
         private int textState;
         
         private Hashtable<String, TagHelpItem> map = new Hashtable<>();
-        private String file;
+        @NullAllowed private String file;
         
         public SAXHelpHandler(){
             super();
@@ -209,6 +211,7 @@ class SAXHelpHandler extends DefaultHandler {
             }
         }
         
+        @CheckForNull
         public String getHelpFile(){
             return file;
         }

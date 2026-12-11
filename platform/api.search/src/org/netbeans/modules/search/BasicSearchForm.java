@@ -50,6 +50,8 @@ import javax.swing.text.Document;
 import javax.swing.text.DocumentFilter;
 import javax.swing.text.DocumentFilter.FilterBypass;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.search.ReplacePattern;
 import org.netbeans.api.search.SearchHistory;
 import org.netbeans.api.search.SearchPattern;
@@ -714,6 +716,7 @@ final class BasicSearchForm extends JPanel implements ChangeListener,
         return cboxScope.getSearchInfo();
     }
 
+    @CheckForNull
     public String getSelectedScopeName() {
         return cboxScope.getSelectedScopeTitle();
     }
@@ -892,7 +895,7 @@ final class BasicSearchForm extends JPanel implements ChangeListener,
         private JCheckBox matchCase;
         private JCheckBox wholeWords;
         private TextToFindTypeComboBox textToFindType;
-        private JCheckBox preserveCase;
+        @NullAllowed private JCheckBox preserveCase;
         private boolean lastPreserveCaseValue;
         private boolean lastWholeWordsValue;
 

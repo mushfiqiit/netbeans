@@ -28,6 +28,8 @@ import java.util.Locale;
 import java.util.MissingResourceException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.NbBundle;
 
 /**
@@ -37,17 +39,17 @@ import org.openide.util.NbBundle;
  */
 final class Query {
 
-    private Thread searchThread;
-    private static Query theInstance;
+    @NullAllowed private Thread searchThread;
+    @NullAllowed private static Query theInstance;
     private int searchOffset;
     
     //restrict search for this site only
-    private static final String SITE_SEARCH = getSiteSearch();
+    @NullAllowed private static final String SITE_SEARCH = getSiteSearch();
     //maximum number of search results requested
     static final int MAX_NUM_OF_RESULTS = 50;
     //google doesn't allow searching in site subfolders, so we must make sure
     //the links we found have the following patterns in their URLs
-    private static final String[] URL_PATTERNS = getUrlPatterns();
+    @NullAllowed private static final String[] URL_PATTERNS = getUrlPatterns();
     
     private Query() {
     }
@@ -137,6 +139,7 @@ final class Query {
         return res;
     }
     
+    @CheckForNull
     private static String getSiteSearch() {
         String res = null;
         try {
@@ -147,6 +150,7 @@ final class Query {
         return res;
     }
     
+    @CheckForNull
     private static String[] getUrlPatterns() {
         try {
             String patterns = NbBundle.getMessage(Query.class, "quicksearch.web.url_patterns" ); //NOI18N

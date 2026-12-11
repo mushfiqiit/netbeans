@@ -35,6 +35,8 @@ import java.util.regex.Pattern;
 import javax.swing.event.DocumentEvent;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.fold.Fold;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.modules.jshell.model.ConsoleContents;
@@ -65,7 +67,7 @@ public class ConsoleFoldManager implements FoldManager {
     
     private static Map<DataObject, FoldTask>    fileTaskMap = new WeakHashMap<>();
     
-    private FoldTask    parserTask;
+    @NullAllowed private FoldTask    parserTask;
     
     private FoldOperation   operation;
 
@@ -148,7 +150,7 @@ public class ConsoleFoldManager implements FoldManager {
         private final AtomicInteger version = new AtomicInteger();
         private final List<Reference<ConsoleFoldManager>>  managers = new ArrayList<>();
         
-        void updateFoldManager(ConsoleFoldManager mgr, FileObject f) {
+        void updateFoldManager(ConsoleFoldManager mgr, @NullAllowed FileObject f) {
             if (f == null) {
                 for (Iterator<Reference<ConsoleFoldManager>> it = managers.iterator(); it.hasNext(); ) {
                     Reference<ConsoleFoldManager> ref = it.next();
@@ -163,6 +165,7 @@ public class ConsoleFoldManager implements FoldManager {
             }
         }
         
+        @CheckForNull
         static FoldTask getTask(FileObject f) {
             if (f == null) {
                 return null;

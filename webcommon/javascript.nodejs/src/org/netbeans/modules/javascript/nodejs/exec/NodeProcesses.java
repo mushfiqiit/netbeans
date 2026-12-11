@@ -97,7 +97,7 @@ public final class NodeProcesses {
 
     public static final class RunInfo {
 
-        private final AtomicReference<Future<Integer>> currentNodeTask;
+        @NullAllowed private final AtomicReference<Future<Integer>> currentNodeTask;
         private final boolean debug;
 
 

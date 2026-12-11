@@ -35,6 +35,8 @@ import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.jpda.CallStackFrame;
 import org.netbeans.api.debugger.jpda.InvalidExpressionException;
 import org.netbeans.api.debugger.jpda.JPDADebugger;
@@ -86,7 +88,7 @@ public class JavaEvaluator implements Evaluator<JavaExpression> {
     }
 
     public Result evaluate(Expression<JavaExpression> expression, Context context,
-                           CompilationInfoHolder ciHolder) throws InvalidExpressionException {
+                           @NullAllowed CompilationInfoHolder ciHolder) throws InvalidExpressionException {
         JavaExpression expr = expression.getPreprocessedObject();
         if (expr == null) {
             expr = JavaExpression.parse(expression.getExpression(), JavaExpression.LANGUAGE_JAVA_1_5);
@@ -112,7 +114,7 @@ public class JavaEvaluator implements Evaluator<JavaExpression> {
     private Value evaluateIn (org.netbeans.modules.debugger.jpda.expr.JavaExpression expression,
                               CallStackFrame csf,
                               final StackFrame frame, int frameDepth,
-                              ObjectReference var, CompilationInfoHolder ciHolder,
+                              ObjectReference var, @NullAllowed CompilationInfoHolder ciHolder,
                               boolean canInvokeMethods,
                               Runnable methodInvokePreprocessor) throws InvalidExpressionException {
         // should be already synchronized on the frame's thread
@@ -192,14 +194,15 @@ public class JavaEvaluator implements Evaluator<JavaExpression> {
      * @return Info about variable containing the value, or <code>null</code> when
      *         no such variable exist.
      */
-    public EvaluationContext.VariableInfo getValueContainer(Value v) {
+    @CheckForNull
+    public EvaluationContext.VariableInfo getValueContainer(@NullAllowed Value v) {
         return valueContainers.get(v);
     }
     
     private class ImportsLazyList extends AbstractList<String> {
         
         private final CallStackFrameImpl csfi;
-        private List<String> imports;
+        @NullAllowed private List<String> imports;
         
         ImportsLazyList(CallStackFrameImpl csfi) {
             this.csfi = csfi;

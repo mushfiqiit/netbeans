@@ -29,6 +29,8 @@ import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.jpda.CallStackFrame;
 import org.netbeans.api.debugger.jpda.ClassVariable;
 import org.netbeans.api.debugger.jpda.Field;
@@ -67,13 +69,13 @@ public final class Source {
     private final JPDAClassType classType;
     private final ObservableSet<JPDAClassType> functionClassTypes = new ObservableSet<>();
     private final URL url;          // The original file source
-    private final URL runtimeURL;   // The current content in runtime, or null when equal to 'url'
+    @NullAllowed private final URL runtimeURL;   // The current content in runtime, or null when equal to 'url'
     private final int contentLineShift; // Line shift of 'url' content in 'runtimeURL'. Can not be negative.
     private final int hash;
     private final String content;
     private final long sourceVarId;
     
-    private Source(String name, JPDAClassType classType, URL url,
+    private Source(String name, JPDAClassType classType, @NullAllowed URL url,
                    boolean compareContent, int hash, String content,
                    long sourceVarId) {
         this.name = name;
@@ -106,6 +108,7 @@ public final class Source {
         return sourceVarId;
     }
     
+    @CheckForNull
     public static Source getSource(CallStackFrame frame) {
         if (frame == null) {
             return null;
@@ -121,6 +124,7 @@ public final class Source {
         return getSource(classType);
     }
     
+    @CheckForNull
     public static Source getSource(JPDAClassType classType) {
         long uniqueClassID = classType.classObject().getUniqueID();
         //System.err.println("getSource("+classType+" = "+className+"): classType object's ID = "+uniqueClassID);
@@ -158,6 +162,7 @@ public final class Source {
         return getSource(debugger, classType, sourceVar);
     }
     
+    @CheckForNull
     public static Source getSource(JPDADebugger debugger, JPDAClassType classType, ObjectVariable sourceVar) {
         long uniqueClassID = classType.classObject().getUniqueID();
         Field fieldName = sourceVar.getField(SOURCE_VAR_NAME);
@@ -223,6 +228,7 @@ public final class Source {
         return src;
     }
     
+    @CheckForNull
     private static ObjectVariable getSourceVar(JPDADebugger debugger, JPDAClassType classType) {
         List<Field> staticFields = classType.staticFields();
         for (Field sf : staticFields) {
@@ -252,6 +258,7 @@ public final class Source {
         return url;
     }
     
+    @CheckForNull
     public URL getRuntimeURL() {
         return runtimeURL;
     }
@@ -268,6 +275,7 @@ public final class Source {
         return content;
     }
     
+    @CheckForNull
     private static URL readURLFromFields(Field fieldURL) {
         if (!(fieldURL instanceof ObjectVariable)) {
             return null;
@@ -299,6 +307,7 @@ public final class Source {
         }
     }
     
+    @CheckForNull
     private static String stripQuotes(String str) {
         if ("null".equals(str)) {
             str = null;

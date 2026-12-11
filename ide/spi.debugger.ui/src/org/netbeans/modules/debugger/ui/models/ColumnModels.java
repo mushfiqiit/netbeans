@@ -43,6 +43,8 @@ import javax.swing.ScrollPaneConstants;
 import javax.swing.event.CellEditorListener;
 import javax.swing.event.ChangeEvent;
 import javax.swing.table.TableCellEditor;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Properties;
 import org.netbeans.api.debugger.Session;
 import org.netbeans.api.editor.DialogBinding;
@@ -77,7 +79,7 @@ public class ColumnModels {
         private String id;
         private String displayName;
         private String shortDescription;
-        private Class type;
+        @NullAllowed private Class type;
         private boolean defaultVisible;
         private PropertyEditor propertyEditor;
         private boolean useTableCellEditor;
@@ -85,26 +87,26 @@ public class ColumnModels {
 
         Properties properties = Properties.getDefault ().
             getProperties ("debugger").getProperties ("views");
-        private Properties viewProperties = null;
+        @NullAllowed private Properties viewProperties = null;
 
         public AbstractColumn(String id, String displayName, String shortDescription,
-                              Class type) {
+                              @NullAllowed Class type) {
             this(id, displayName, shortDescription, type, true);
         }
 
         public AbstractColumn(String id, String displayName, String shortDescription,
-                              Class type, boolean defaultVisible) {
+                              @NullAllowed Class type, boolean defaultVisible) {
             this(id, displayName, shortDescription, type, defaultVisible, null);
         }
 
         public AbstractColumn(String id, String displayName, String shortDescription,
-                              Class type, boolean defaultVisible,
+                              @NullAllowed Class type, boolean defaultVisible,
                               PropertyEditor propertyEditor) {
             this(id, displayName, shortDescription, type, defaultVisible, propertyEditor, false, true);
         }
 
         public AbstractColumn(String id, String displayName, String shortDescription,
-                              Class type, boolean defaultVisible,
+                              @NullAllowed Class type, boolean defaultVisible,
                               PropertyEditor propertyEditor, boolean useTableCellEditor,
                               boolean sortable) {
             this.id = id;
@@ -275,6 +277,7 @@ public class ColumnModels {
             return propertyEditor;
         }
 
+        @CheckForNull
         public TableCellEditor getTableCellEditor() {
             return useTableCellEditor ? new WatchesTableCellEditor() : null;
         }
@@ -559,6 +562,7 @@ public class ColumnModels {
             super.setValue(new WeakReference(value));
         }
 
+        @CheckForNull
         private Session getSession() {
             Reference<Session> sRef = (Reference<Session>) getValue();
             Session s = (sRef != null) ? sRef.get() : null;
@@ -598,8 +602,8 @@ public class ColumnModels {
 
         private JEditorPane editorPane;
         private final List<CellEditorListener> listeners = new ArrayList<CellEditorListener>();
-        private Object value;
-        private Node node;
+        @NullAllowed private Object value;
+        @NullAllowed private Node node;
 
         WatchesTableCellEditor() {
         }

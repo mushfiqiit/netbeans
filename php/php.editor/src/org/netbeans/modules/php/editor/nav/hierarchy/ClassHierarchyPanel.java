@@ -40,6 +40,8 @@ import javax.swing.tree.DefaultTreeModel;
 import javax.swing.tree.TreeCellRenderer;
 import javax.swing.tree.TreeNode;
 import javax.swing.tree.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.modules.csl.api.UiUtils;
 import org.netbeans.modules.php.editor.api.ElementQuery.Index;
@@ -402,6 +404,7 @@ public class ClassHierarchyPanel extends JPanel implements HelpCtx.Provider {
             filename = fileObject == null ? "?" : fileObject.getNameExt(); //NOI18N
         }
 
+        @CheckForNull
         @Override
         public TreeNode getParent() {
             return null;
@@ -436,7 +439,7 @@ public class ClassHierarchyPanel extends JPanel implements HelpCtx.Provider {
         private final TreeNode parent;
         private final String name;
         private final List<String> superTypes;
-        private final FileObject fileObject;
+        @NullAllowed private final FileObject fileObject;
         private final int offset;
         private final boolean isClass;
         private final boolean isInterface;
@@ -514,6 +517,7 @@ public class ClassHierarchyPanel extends JPanel implements HelpCtx.Provider {
         /**
          * @return the fileObject
          */
+        @CheckForNull
         public FileObject getFileObject() {
             return fileObject;
         }

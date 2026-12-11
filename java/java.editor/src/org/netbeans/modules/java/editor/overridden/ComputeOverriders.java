@@ -41,6 +41,8 @@ import javax.lang.model.element.ExecutableElement;
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.util.ElementFilter;
 import javax.lang.model.util.Types;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.queries.SourceForBinaryQuery;
 import org.netbeans.api.java.source.ClassIndex;
@@ -76,7 +78,7 @@ public class ComputeOverriders {
         this.cancel = cancel;
     }
     
-    private static Set<URL> findReverseSourceRoots(final URL thisSourceRoot, Map<URL, List<URL>> sourceDeps, Map<URL, List<URL>> rootPeers, final FileObject thisFile) {
+    private static Set<URL> findReverseSourceRoots(final URL thisSourceRoot, Map<URL, List<URL>> sourceDeps, @NullAllowed Map<URL, List<URL>> rootPeers, final FileObject thisFile) {
         long startTime = System.currentTimeMillis();
 
         try {
@@ -115,6 +117,7 @@ public class ComputeOverriders {
         }
     }
 
+    @CheckForNull
     private static FileObject findSourceRoot(FileObject file) {
         final ClassPath cp = file != null ? ClassPath.getClassPath(file, ClassPath.SOURCE) : null;
         //Null is a valid value for files which have no source path (default filesystem).
@@ -137,7 +140,8 @@ public class ComputeOverriders {
         return result;
     }
 
-    public Map<ElementHandle<? extends Element>, List<ElementDescription>> process(CompilationInfo info, TypeElement te, ExecutableElement ee, boolean interactive) {
+    @CheckForNull
+    public Map<ElementHandle<? extends Element>, List<ElementDescription>> process(CompilationInfo info, @NullAllowed TypeElement te, @NullAllowed ExecutableElement ee, boolean interactive) {
         long startTime = System.currentTimeMillis();
 
         try {
@@ -148,7 +152,8 @@ public class ComputeOverriders {
         }
     }
 
-    private Map<ElementHandle<? extends Element>, List<ElementDescription>> processImpl(CompilationInfo info, TypeElement te, ExecutableElement ee, boolean interactive) {
+    @CheckForNull
+    private Map<ElementHandle<? extends Element>, List<ElementDescription>> processImpl(CompilationInfo info, @NullAllowed TypeElement te, @NullAllowed ExecutableElement ee, boolean interactive) {
         FileObject file = info.getFileObject();
         FileObject thisSourceRoot;
         if (te != null ) {
@@ -245,6 +250,7 @@ public class ComputeOverriders {
         }
     }
 
+    @CheckForNull
     private Set<ElementHandle<TypeElement>> computeUsers(ClasspathInfo cpinfo, SearchScope scope, Set<ElementHandle<TypeElement>> base, long[] classIndexCumulative) {
         long startTime = System.currentTimeMillis();
 
@@ -273,9 +279,10 @@ public class ComputeOverriders {
         }
     }
 
-    static List<URL> reverseSourceRootsInOrderOverride;
+    @NullAllowed static List<URL> reverseSourceRootsInOrderOverride;
 
-    private List<URL> reverseSourceRootsInOrder(CompilationInfo info, URL thisSourceRoot, FileObject thisSourceRootFO, Map<URL, List<URL>> sourceDeps, Map<URL, List<URL>> binaryDeps, Map<URL, List<URL>> rootPeers, boolean interactive) {
+    @CheckForNull
+    private List<URL> reverseSourceRootsInOrder(CompilationInfo info, URL thisSourceRoot, FileObject thisSourceRootFO, Map<URL, List<URL>> sourceDeps, Map<URL, List<URL>> binaryDeps, @NullAllowed Map<URL, List<URL>> rootPeers, boolean interactive) {
         if (reverseSourceRootsInOrderOverride != null) {
             return reverseSourceRootsInOrderOverride;
         }
@@ -311,6 +318,7 @@ public class ComputeOverriders {
         return sourceRoots;
     }
     
+    @CheckForNull
     private Map<URL, Map<ElementHandle<TypeElement>, Set<ElementHandle<TypeElement>>>> computeUsers(CompilationInfo info, FileObject thisSourceRoot, Set<ElementHandle<TypeElement>> baseHandles, long[] classIndexCumulative, boolean interactive) {
         Map<URL, List<URL>> sourceDeps = getDependencies(false);
         Map<URL, List<URL>> binaryDeps = getDependencies(true);
@@ -477,6 +485,7 @@ public class ComputeOverriders {
         }
     }
 
+    @CheckForNull
     private static ExecutableElement getImplementationOf(CompilationInfo info, ExecutableElement overridee, TypeElement implementor) {
         for (ExecutableElement overrider : ElementFilter.methodsIn(implementor.getEnclosedElements())) {
             if (info.getElements().overrides(overrider, overridee, implementor)) {
@@ -487,8 +496,9 @@ public class ComputeOverriders {
         return null;
     }
 
-    static Map<URL, List<URL>> dependenciesOverride;
+    @NullAllowed static Map<URL, List<URL>> dependenciesOverride;
     
+    @CheckForNull
     private static Map<URL, List<URL>> getDependencies(boolean binary) {
         if (dependenciesOverride != null) {
             return dependenciesOverride;
@@ -529,8 +539,9 @@ public class ComputeOverriders {
         }
     }
 
-    static Map<URL, List<URL>> rootPeers;
+    @NullAllowed static Map<URL, List<URL>> rootPeers;
 
+    @CheckForNull
     private static Map<URL, List<URL>> getRootPeers() {
         if (rootPeers != null) {
             return rootPeers;

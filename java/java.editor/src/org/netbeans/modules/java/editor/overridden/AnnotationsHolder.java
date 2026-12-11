@@ -29,6 +29,7 @@ import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.cookies.EditorCookie;
 import org.openide.filesystems.FileObject;
 import org.openide.loaders.DataObject;
@@ -44,6 +45,7 @@ public class AnnotationsHolder implements PropertyChangeListener {
     private static final RequestProcessor WORKER = new RequestProcessor(AnnotationsHolder.class.getName(), 1, false, false);
     private static final Map<DataObject, AnnotationsHolder> file2Annotations = new HashMap<>();
     
+    @CheckForNull
     public static synchronized AnnotationsHolder get(FileObject file) {
         try {
             DataObject od = DataObject.find(file);

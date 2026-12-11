@@ -38,7 +38,7 @@ public final class TesterUtils {
 
     @NbBundle.Messages("TesterUtils.tester.label=Tester file")
     @CheckForNull
-    public static String validateTesterPath(String testerPath) {
+    public static String validateTesterPath(@NullAllowed String testerPath) {
         return PhpExecutableValidator.validateCommand(testerPath, Bundle.TesterUtils_tester_label());
     }
 

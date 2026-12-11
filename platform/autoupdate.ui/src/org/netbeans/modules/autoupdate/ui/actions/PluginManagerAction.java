@@ -25,6 +25,8 @@ import java.awt.event.WindowEvent;
 import java.awt.event.WindowListener;
 import javax.swing.AbstractAction;
 import javax.swing.JButton;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.autoupdate.ui.PluginManagerUI;
 import org.openide.DialogDescriptor;
 import org.openide.DialogDisplayer;
@@ -38,8 +40,8 @@ import org.openide.util.NbBundle;
 @ActionRegistration(displayName = "#PluginManagerAction_Name", iconInMenu=false)
 @ActionReference(path = "Menu/Tools", position = 1400)
 public final class PluginManagerAction extends AbstractAction {
-    private static PluginManagerUI pluginManagerUI = null;
-    private Dialog dlg = null;
+    @NullAllowed private static PluginManagerUI pluginManagerUI = null;
+    @NullAllowed private Dialog dlg = null;
     
     @Override
     public void actionPerformed(ActionEvent ev) {
@@ -90,6 +92,7 @@ public final class PluginManagerAction extends AbstractAction {
         }
     }
     
+    @CheckForNull
     public static PluginManagerUI getPluginManagerUI () {
         return pluginManagerUI;
     }

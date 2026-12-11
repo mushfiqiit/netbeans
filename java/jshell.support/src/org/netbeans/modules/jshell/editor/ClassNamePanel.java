@@ -37,6 +37,8 @@ import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.plaf.UIResource;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectInformation;
@@ -61,7 +63,7 @@ class ClassNamePanel extends javax.swing.JPanel implements DocumentListener {
     private Project             project;
     private final FileObject    anchor;
     private final RequestProcessor.Task checkTask = RP.create(this::delayedCheck, true);
-    private ChangeListener listener;
+    @NullAllowed private ChangeListener listener;
     private NotificationLineSupport notifier;
     
     /**
@@ -244,7 +246,7 @@ class ClassNamePanel extends javax.swing.JPanel implements DocumentListener {
     // End of variables declaration//GEN-END:variables
 
 
-    private SourceGroup[] groups;
+    @NullAllowed private SourceGroup[] groups;
     
 
     @Override
@@ -407,6 +409,7 @@ class ClassNamePanel extends javax.swing.JPanel implements DocumentListener {
         return n;
     }
     
+    @CheckForNull
     public FileObject getRootFolder() {
         Object item = locationSelect.getSelectedItem();
         if (item == null) {

@@ -72,7 +72,7 @@ public abstract class AbstractMavenExecutor extends OutputTabMaintainer<Abstract
         ResumeAction resume;
         ShowOverviewAction overview;
         StopAction stop;
-        OptionsAction options;
+        @NullAllowed OptionsAction options;
         @Override protected TabContext clone() {
             TabContext c = new TabContext();
             c.rerun = rerun;
@@ -94,7 +94,7 @@ public abstract class AbstractMavenExecutor extends OutputTabMaintainer<Abstract
     private final List<String> messages = new ArrayList<>();
     private final List<OutputListener> listeners = new ArrayList<>();
     protected ExecutorTask task;
-    protected MavenItem item;
+    @NullAllowed protected MavenItem item;
     protected final Object SEMAPHORE = new Object();
     
     
@@ -262,7 +262,7 @@ public abstract class AbstractMavenExecutor extends OutputTabMaintainer<Abstract
 
         private static final RequestProcessor RP = new RequestProcessor(ResumeAction.class);
         private RunConfig config;
-        private ResumeFromFinder finder;
+        @NullAllowed private ResumeFromFinder finder;
 
         @Messages("TIP_resume=Resume build starting from failed submodule.")
         ResumeAction() {
@@ -275,7 +275,7 @@ public abstract class AbstractMavenExecutor extends OutputTabMaintainer<Abstract
             this.config = config;
         }
 
-        void setFinder(ResumeFromFinder finder) {
+        void setFinder(@NullAllowed ResumeFromFinder finder) {
             this.finder = finder;
             setEnabled(finder != null);
         }
@@ -381,9 +381,9 @@ public abstract class AbstractMavenExecutor extends OutputTabMaintainer<Abstract
     }
     
     private static final class ShowOverviewAction extends AbstractAction {
-        private MavenCommandLineExecutor executor;
-        private ExecutionEventObject.Tree root;
-        private Dialog d;
+        @NullAllowed private MavenCommandLineExecutor executor;
+        @NullAllowed private ExecutionEventObject.Tree root;
+        @NullAllowed private Dialog d;
         @Messages("LBL_ShowOverviewAction=Show Build Overview")
         ShowOverviewAction() {
             super(LBL_ShowOverviewAction(), ImageUtilities.loadImageIcon("org/netbeans/modules/maven/execute/ui/buildplangoals.png", true));
@@ -416,7 +416,7 @@ public abstract class AbstractMavenExecutor extends OutputTabMaintainer<Abstract
             });
         }
 
-        private void setRoot(final ExecutionEventObject.Tree root) {
+        private void setRoot(@NullAllowed final ExecutionEventObject.Tree root) {
             this.root = root;
             updateUILater(true, () -> {
                 setEnabled(root != null);

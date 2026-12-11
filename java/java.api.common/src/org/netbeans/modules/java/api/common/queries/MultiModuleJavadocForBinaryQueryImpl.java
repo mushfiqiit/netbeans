@@ -88,6 +88,7 @@ final class MultiModuleJavadocForBinaryQueryImpl implements JavadocForBinaryQuer
         this.modules.addPropertyChangeListener(WeakListeners.propertyChange(this, this.modules));
     }
 
+    @CheckForNull
     @Override
     public JavadocForBinaryQuery.Result findJavadoc(URL binaryRoot) {
         boolean archive = false;

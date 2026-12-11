@@ -22,6 +22,7 @@ import java.awt.Component;
 import javax.swing.JPanel;
 import javax.swing.event.ChangeListener;
 import org.eclipse.lsp4j.ReferenceParams;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.lsp.client.LSPBindings;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
 import org.netbeans.modules.refactoring.api.Problem;
@@ -81,11 +82,13 @@ public class WhereUsedRefactoringUIImpl implements RefactoringUI {
         };
     }
 
+    @CheckForNull
     @Override
     public Problem setParameters() {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         return null;

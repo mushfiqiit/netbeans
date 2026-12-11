@@ -29,6 +29,7 @@ import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.templates.TemplateRegistration;
 import org.netbeans.api.validation.adapters.WizardDescriptorAdapter;
 import org.netbeans.modules.maven.api.archetype.Archetype;
@@ -52,17 +53,17 @@ public class MavenWizardIterator implements WizardDescriptor.BackgroundInstantia
     static final String PROP_ARCHETYPE = "archetype";
     private transient int index;
     private transient List<WizardDescriptor.Panel<WizardDescriptor>> panels;
-    private transient WizardDescriptor wiz;
-    private final Archetype archetype;
+    @NullAllowed private transient WizardDescriptor wiz;
+    @NullAllowed private final Archetype archetype;
     private final AtomicBoolean hasNextCalled = new AtomicBoolean(); //#216236
-    private final String titlename;
-    private final Map<String, String> defaultProps;
+    @NullAllowed private final String titlename;
+    @NullAllowed private final Map<String, String> defaultProps;
 
     public MavenWizardIterator() {
         this(null, null, null);
     }
     
-    public MavenWizardIterator(Archetype archetype, String titleName, Map<String,String> defaultProps) {
+    public MavenWizardIterator(@NullAllowed Archetype archetype, @NullAllowed String titleName, @NullAllowed Map<String,String> defaultProps) {
         this.archetype = archetype;
         this.titlename = titleName;
         this.defaultProps = defaultProps;

@@ -32,6 +32,8 @@ import java.util.logging.Logger;
 import javax.swing.Action;
 import javax.swing.ActionMap;
 import javax.swing.JMenuItem;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.awt.ContextAction.Performer;
 import org.openide.awt.ContextAction.StatefulMonitor;
 import org.openide.util.ContextAwareAction;
@@ -152,7 +154,7 @@ final class GeneralAction {
         return a;
     }
     
-    private static ContextSelection readSelection(Object obj) {
+    private static ContextSelection readSelection(@NullAllowed Object obj) {
         if (obj instanceof ContextSelection) {
             return (ContextSelection)obj;
         }
@@ -162,7 +164,7 @@ final class GeneralAction {
         throw new IllegalStateException("Cannot parse 'selectionType' value: " + obj); // NOI18N
     }
     
-    static Class<?> readClass(Object obj) {
+    static Class<?> readClass(@NullAllowed Object obj) {
         Class<?> r = tryReadClass(obj);
         if (r == null) {
             throw new IllegalStateException("Cannot read 'type' value: " + obj); // NOI18N   
@@ -170,7 +172,8 @@ final class GeneralAction {
         return r;
     }
     
-    static Class<?> tryReadClass(Object obj) {
+    @CheckForNull
+    static Class<?> tryReadClass(@NullAllowed Object obj) {
         if (obj instanceof Class) {
             return (Class)obj;
         }
@@ -190,6 +193,7 @@ final class GeneralAction {
         }
         return null;
     }
+    @CheckForNull
     static final Object extractCommonAttribute(Map fo, Action action, String name) {
         return AlwaysEnabledAction.extractCommonAttribute(fo, name);
     }
@@ -303,11 +307,11 @@ final class GeneralAction {
         final GlobalManager global;
 
         /** support for listeners */
-        private PropertyChangeSupport support;
+        @NullAllowed private PropertyChangeSupport support;
 
         /** listener to check listen on state of action(s) we delegate to */
         PropertyChangeListener weakL;
-        Map<String,Object> attrs;
+        @NullAllowed Map<String,Object> attrs;
         
         /** Constructs new action that is bound to given context and
          * listens for changes of <code>ActionMap</code> in order to delegate
@@ -404,6 +408,7 @@ final class GeneralAction {
             }
         }
 
+        @CheckForNull
         public Object getValue(String key) {
             if (attrs != null && attrs.containsKey(key)) {
                 return attrs.get(key);

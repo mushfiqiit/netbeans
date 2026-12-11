@@ -21,6 +21,8 @@ package org.netbeans.modules.php.editor.sql;
 
 import java.util.prefs.Preferences;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.db.explorer.ConnectionManager;
 import org.netbeans.api.db.explorer.DatabaseConnection;
 import org.netbeans.api.project.FileOwnerQuery;
@@ -45,7 +47,8 @@ public final class DatabaseConnectionSupport {
     // TODO - add support for setting a connection for a given file, instead
     // of the whole project
 
-    public static DatabaseConnection selectDatabaseConnection(Document doc, boolean mySQLOnly, boolean passwordRequired) {
+    @CheckForNull
+    public static DatabaseConnection selectDatabaseConnection(@NullAllowed Document doc, boolean mySQLOnly, boolean passwordRequired) {
         DatabaseConnection dbconn = getDatabaseConnection(doc, false);
 
         dbconn = SelectConnectionPanel.selectConnection(dbconn, mySQLOnly, passwordRequired);
@@ -55,19 +58,23 @@ public final class DatabaseConnectionSupport {
         return dbconn;
     }
 
+    @CheckForNull
     public static DatabaseConnection selectDatabaseConnection() {
         return selectDatabaseConnection(null, false, false);
     }
 
+    @CheckForNull
     public static DatabaseConnection selectDatabaseConnection(boolean mySQLOnly, boolean passwordRequired) {
         return selectDatabaseConnection(null, mySQLOnly, passwordRequired);
     }
 
+    @CheckForNull
     public static DatabaseConnection selectDatabaseConnection(Document doc) {
         return selectDatabaseConnection(doc, false, false);
     }
 
-    private static DatabaseConnection getDatabaseConnection(String connectionName, boolean reconnect) {
+    @CheckForNull
+    private static DatabaseConnection getDatabaseConnection(@NullAllowed String connectionName, boolean reconnect) {
         DatabaseConnection dbconn = null;
         if (connectionName != null) {
             dbconn = ConnectionManager.getDefault().getConnection(connectionName);
@@ -79,7 +86,8 @@ public final class DatabaseConnectionSupport {
         return dbconn;
     }
 
-    public static DatabaseConnection getDatabaseConnection(Document doc, boolean reconnect) {
+    @CheckForNull
+    public static DatabaseConnection getDatabaseConnection(@NullAllowed Document doc, boolean reconnect) {
         if (doc == null) {
             return null;
         }
@@ -92,7 +100,8 @@ public final class DatabaseConnectionSupport {
         return ProjectUtils.getPreferences(project, PHPSQLCompletion.class, false);
     }
 
-    private static Project getProject(Document doc) {
+    @CheckForNull
+    private static Project getProject(@NullAllowed Document doc) {
         if (doc == null) {
             return null;
         }
@@ -103,7 +112,7 @@ public final class DatabaseConnectionSupport {
         return null;
     }
 
-    private static void setDatabaseConnection(Project project, DatabaseConnection dbconn) {
+    private static void setDatabaseConnection(@NullAllowed Project project, @NullAllowed DatabaseConnection dbconn) {
         if (project == null) {
             return;
         }
@@ -116,7 +125,7 @@ public final class DatabaseConnectionSupport {
         }
     }
 
-    private static void setDatabaseConnection(Document doc, DatabaseConnection dbconn, boolean forProject) {
+    private static void setDatabaseConnection(@NullAllowed Document doc, @NullAllowed DatabaseConnection dbconn, boolean forProject) {
         // TODO - add support for document-specific preference
         Project project = getProject(doc);
         if (project != null) {

@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.j2ee.persistence.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.modules.j2ee.metadata.model.api.MetadataModel;
 import org.netbeans.modules.j2ee.persistence.api.metadata.orm.EntityMappingsMetadata;
@@ -64,6 +65,7 @@ public final class PersistenceScope {
      *
      * @throws NullPointerException if the fo parameter was null.
      */
+    @CheckForNull
     public static PersistenceScope getPersistenceScope(FileObject fo) {
         Parameters.notNull("fo", fo); // NOI18N
         for (PersistenceScopeProvider provider : providers.allInstances()) {

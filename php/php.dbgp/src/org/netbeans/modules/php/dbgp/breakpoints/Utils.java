@@ -111,6 +111,7 @@ public final class Utils {
         }
     }
 
+    @CheckForNull
     public static BrkpntSetCommand getCommand(DebugSession session, SessionId id, AbstractBreakpoint breakpoint) {
         if (!breakpoint.isSessionRelated(session)) {
             return null;
@@ -142,6 +143,7 @@ public final class Utils {
         return command;
     }
 
+    @CheckForNull
     public static AbstractBreakpoint getBreakpoint(String id) {
         Breakpoint[] breakpoints = DebuggerManager.getDebuggerManager().getBreakpoints();
         for (Breakpoint breakpoint : breakpoints) {
@@ -181,11 +183,13 @@ public final class Utils {
      * @param id current debugger session id
      * @return
      */
+    @CheckForNull
     public static Line getLine(int line, String remoteFileName, SessionId id) {
         return lineFactory.getLine(line, remoteFileName, id);
     }
 
     public static class LineFactory {
+        @CheckForNull
         public Line getLine(int line, String remoteFileName, SessionId id) {
             DataObject dataObject = Utils.getDataObjectByRemote(id, remoteFileName);
             if (dataObject == null) {
@@ -213,6 +217,7 @@ public final class Utils {
         OptionsDisplayer.getDefault().open(PATH_IN_LAYER);
     }
 
+    @CheckForNull
     public static DataObject getDataObjectByRemote(SessionId id, String uri) {
         try {
             FileObject fileObject = id.toSourceFile(uri);

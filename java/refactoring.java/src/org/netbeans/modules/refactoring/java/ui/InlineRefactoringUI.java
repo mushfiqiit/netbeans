@@ -23,6 +23,7 @@ import javax.lang.model.element.Element;
 import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.VariableElement;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.fileinfo.NonRecursiveFolder;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.TreePathHandle;
@@ -72,16 +73,19 @@ public class InlineRefactoringUI implements RefactoringUI {
         return false;
     }
 
+    @CheckForNull
     @Override
     public CustomRefactoringPanel getPanel(ChangeListener parent) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Problem setParameters() {
         return refactoring.checkParameters();
     }
 
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         return refactoring.fastCheckParameters();
@@ -105,6 +109,7 @@ public class InlineRefactoringUI implements RefactoringUI {
     public static JavaRefactoringUIFactory factory() {
         return new JavaRefactoringUIFactory() {
 
+            @CheckForNull
             @Override
             public RefactoringUI create(CompilationInfo info, TreePathHandle[] handles, FileObject[] files, NonRecursiveFolder[] packages) {
                 assert handles.length == 1;

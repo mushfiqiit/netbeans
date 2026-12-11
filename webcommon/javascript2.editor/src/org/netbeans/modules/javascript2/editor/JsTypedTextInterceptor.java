@@ -22,6 +22,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Caret;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.AtomicLockDocument;
 import org.netbeans.api.editor.document.LineDocument;
 import org.netbeans.api.editor.document.LineDocumentUtils;
@@ -378,7 +379,7 @@ public class JsTypedTextInterceptor implements TypedTextInterceptor {
      * @param bracket the character that was inserted
      */
     private void completeQuote(MutableContext context, char bracket,
-            TokenId[] stringTokens, TokenId beginToken, boolean isTemplate) throws BadLocationException {
+            TokenId[] stringTokens, @NullAllowed TokenId beginToken, boolean isTemplate) throws BadLocationException {
         if (isTemplate) {
             if (bracket == '"' || bracket == '\'' || bracket == '`' || bracket == '(' || bracket == '{' || bracket == '[') {
                 String text = context.getText() + matching(bracket);

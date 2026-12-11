@@ -46,6 +46,8 @@ import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.JRadioButtonMenuItem;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.debugger.ui.DebuggingView.DVFilter;
 import org.netbeans.spi.debugger.ui.DebuggingView.DVFilter.Group;
 import org.netbeans.spi.debugger.ui.DebuggingView.DVSupport;
@@ -81,12 +83,12 @@ public final class FiltersDescriptor {
     public static final String PREF_SHOW_PACKAGE_NAMES = "show.packageNames";
     
 
-    private static FiltersDescriptor instance;
+    @NullAllowed private static FiltersDescriptor instance;
 
     /** List of <Item> describing filters properties */
     private List<DVFilter> filters;
 
-    private Action[] filterActions;
+    @NullAllowed private Action[] filterActions;
     
     private FiltersAccessor filtersAccessor;
     
@@ -105,7 +107,7 @@ public final class FiltersDescriptor {
         return instance;
     }
     
-    void setUpFilters(DVSupport dvs) {
+    void setUpFilters(@NullAllowed DVSupport dvs) {
         List<DVFilter> fs;
         if (dvs != null) {
             fs = filtersAccessor.getFilters(dvs);
@@ -248,7 +250,7 @@ public final class FiltersDescriptor {
         this.filtersAccessor = filtersAccessor;
     }
     
-    private void firePropertyChange(String propertyName, Object oldValue, Object newValue) {
+    private void firePropertyChange(String propertyName, @NullAllowed Object oldValue, Object newValue) {
         pcs.firePropertyChange(propertyName, oldValue, newValue);
     }
 
@@ -278,7 +280,7 @@ public final class FiltersDescriptor {
         private PreferenceChangeListener pchl;
         
         private boolean isSelected;
-        private Group group;
+        @NullAllowed private Group group;
         private Reference<JToggleButton> toggleButtonRef = new WeakReference<>(null);
         
         public static FilterImpl createDefault(DVFilter.DefaultFilter df) {
@@ -375,11 +377,12 @@ public final class FiltersDescriptor {
             readValue();
         }
 
+        @CheckForNull
         private Group getGroup() {
             return group;
         }
         
-        public void setGroup(Group group) {
+        public void setGroup(@NullAllowed Group group) {
             this.group = group;
         }
 
@@ -561,6 +564,7 @@ public final class FiltersDescriptor {
                     return preferences.childrenNames();
                 }
                 
+                @CheckForNull
                 @Override
                 protected AbstractPreferences childSpi(String name) {
                     return null;

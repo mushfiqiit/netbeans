@@ -22,6 +22,8 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.spi.indexing.support.IndexResult;
 import org.netbeans.modules.php.editor.api.ElementQuery;
 import org.netbeans.modules.php.editor.api.NameKind;
@@ -43,10 +45,10 @@ public final class ConstantElementImpl extends FullyQualifiedElementImpl impleme
 
     public static final String IDX_FIELD = PHPIndexer.FIELD_CONST;
 
-    private final String value;
+    @NullAllowed private final String value;
     private ConstantElementImpl(
             final QualifiedName qualifiedName,
-            final String value,
+            @NullAllowed final String value,
             final int offset,
             final String fileUrl,
             final ElementQuery elementQuery,
@@ -73,6 +75,7 @@ public final class ConstantElementImpl extends FullyQualifiedElementImpl impleme
         return retval;
     }
 
+    @CheckForNull
     private static ConstantElement fromSignature(final NameKind query,
             final IndexQueryImpl indexScopeQuery, final Signature sig) {
         ConstantSignatureParser signParser = new ConstantSignatureParser(sig);
@@ -89,7 +92,7 @@ public final class ConstantElementImpl extends FullyQualifiedElementImpl impleme
         return retval;
     }
 
-    public static Set<ConstantElement> fromNode(final NamespaceElement namespace, final ConstantDeclaration node, final ElementQuery.File fileQuery) {
+    public static Set<ConstantElement> fromNode(@NullAllowed final NamespaceElement namespace, final ConstantDeclaration node, final ElementQuery.File fileQuery) {
         Parameters.notNull("node", node);
         Parameters.notNull("fileQuery", fileQuery);
         final List<? extends ConstantDeclarationInfo> constants = ConstantDeclarationInfo.create(node);
@@ -143,6 +146,7 @@ public final class ConstantElementImpl extends FullyQualifiedElementImpl impleme
         }
     }
 
+    @CheckForNull
     @Override
     public String getValue() {
         return value;

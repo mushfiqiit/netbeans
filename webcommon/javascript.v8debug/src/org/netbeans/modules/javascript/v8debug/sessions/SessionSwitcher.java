@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.javascript.v8debug.sessions;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.LazyActionsManagerListener;
 import org.netbeans.api.debugger.Session;
@@ -35,7 +36,7 @@ import org.netbeans.spi.debugger.ContextProvider;
 public class SessionSwitcher extends LazyActionsManagerListener implements V8Debugger.Listener {
     
     private V8Debugger d;
-    private Session s;
+    @NullAllowed private Session s;
     
     public SessionSwitcher(ContextProvider lookupProvider) {
         d = lookupProvider.lookupFirst(null, V8Debugger.class);
@@ -51,7 +52,7 @@ public class SessionSwitcher extends LazyActionsManagerListener implements V8Deb
     }
 
     @Override
-    public void notifyCurrentFrame(CallFrame cf) {
+    public void notifyCurrentFrame(@NullAllowed CallFrame cf) {
     }
 
     @Override

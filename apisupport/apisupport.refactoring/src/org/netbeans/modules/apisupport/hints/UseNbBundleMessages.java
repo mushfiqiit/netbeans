@@ -28,6 +28,7 @@ import java.util.List;
 import javax.lang.model.element.Element;
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.ClasspathInfo.PathKind;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.GeneratorUtilities;
@@ -78,6 +79,7 @@ import org.netbeans.spi.java.hints.TriggerTreeKind;
 public class UseNbBundleMessages {
 
     // XXX rewrite METHOD_INVOCATION branch to use @TriggerPattern
+    @CheckForNull
     @TriggerTreeKind({Kind.METHOD_INVOCATION, Kind.ASSIGNMENT})
     @Messages({
         "UseNbBundleMessages.error_text=Use of external bundle key",

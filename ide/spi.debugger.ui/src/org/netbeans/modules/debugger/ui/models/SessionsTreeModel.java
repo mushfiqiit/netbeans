@@ -22,6 +22,8 @@ package org.netbeans.modules.debugger.ui.models;
 import java.lang.ref.WeakReference;
 import java.util.Vector;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Session;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.DebuggerManagerAdapter;
@@ -35,7 +37,7 @@ import org.netbeans.spi.viewmodel.UnknownTypeException;
  */
 public class SessionsTreeModel implements TreeModel {
 
-    private Listener listener;
+    @NullAllowed private Listener listener;
     private Vector listeners = new Vector ();
     
     
@@ -127,6 +129,7 @@ public class SessionsTreeModel implements TreeModel {
             );
         }
         
+        @CheckForNull
         private SessionsTreeModel getModel () {
             SessionsTreeModel m = (SessionsTreeModel) model.get ();
             if (m == null) {

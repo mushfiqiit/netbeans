@@ -27,6 +27,7 @@ package org.netbeans.jellytools.properties.editors;
 
 import java.awt.Color;
 import javax.swing.JDialog;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.jellytools.NbDialogOperator;
 import org.netbeans.jemmy.operators.*;
 
@@ -34,7 +35,7 @@ import org.netbeans.jemmy.operators.*;
  * @author <a href="mailto:adam.sotona@sun.com">Adam Sotona</a> */
 public class ColorCustomEditorOperator extends NbDialogOperator {
 
-    private JColorChooserOperator _colorChooser=null;
+    @NullAllowed private JColorChooserOperator _colorChooser=null;
 
     /** Creates a new instance of FileCustomEditorOperator
      * @param title String title of custom editor */

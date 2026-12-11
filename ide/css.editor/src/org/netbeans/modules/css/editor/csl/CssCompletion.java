@@ -38,7 +38,9 @@ import javax.swing.ImageIcon;
 import javax.swing.text.Caret;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenHierarchy;
@@ -101,10 +103,10 @@ public class CssCompletion implements CodeCompletionHandler {
     private static final Collection<String> HIDDEN_UNITS = new HashSet<>(Arrays.asList(new String[]{"!hash_color_code"}));
 
     //unit testing support
-    static String[] TEST_USED_COLORS;
-    static String[] TEST_CLASSES;
-    static String[] TEST_IDS;
-    public static String testFileObjectMimetype;
+    @NullAllowed static String[] TEST_USED_COLORS;
+    @NullAllowed static String[] TEST_CLASSES;
+    @NullAllowed static String[] TEST_IDS;
+    @NullAllowed public static String testFileObjectMimetype;
 
     @Override
     public CodeCompletionResult complete(CodeCompletionContext context) {
@@ -459,6 +461,7 @@ public class CssCompletion implements CodeCompletionHandler {
         return filtered;
     }
 
+    @CheckForNull
     @Override
     public String document(ParserResult info, ElementHandle element) {
         FileObject fileObject = info.getSnapshot().getSource().getFileObject();
@@ -479,6 +482,7 @@ public class CssCompletion implements CodeCompletionHandler {
         return null;
     }
 
+    @CheckForNull
     @Override
     public ElementHandle resolveLink(String link, ElementHandle elementHandle) {
         if (elementHandle instanceof CssPropertyElement) {
@@ -495,6 +499,7 @@ public class CssCompletion implements CodeCompletionHandler {
         return null;
     }
 
+    @CheckForNull
     @Override
     public String getPrefix(ParserResult info, final int caretOffset, boolean upToOffset) {
         CssParserResult result = (CssParserResult) info;
@@ -579,6 +584,7 @@ public class CssCompletion implements CodeCompletionHandler {
 //        }
 //        return link;
 //    }
+    @CheckForNull
     private String getPrefix(TokenSequence<CssTokenId> ts, int caretOffset) {
         //we are out of any css
         if (ts == null || caretOffset < 0) {
@@ -706,8 +712,9 @@ public class CssCompletion implements CodeCompletionHandler {
         return QueryType.NONE;
     }
 
+    @CheckForNull
     @Override
-    public String resolveTemplateVariable(String variable, ParserResult info, int caretOffset, String name, Map parameters) {
+    public String resolveTemplateVariable(String variable, ParserResult info, int caretOffset, String name, @NullAllowed Map parameters) {
         return null;
     }
 
@@ -717,10 +724,11 @@ public class CssCompletion implements CodeCompletionHandler {
     }
 
     @Override
-    public ParameterInfo parameters(ParserResult info, int caretOffset, CompletionProposal proposal) {
+    public ParameterInfo parameters(ParserResult info, int caretOffset, @NullAllowed CompletionProposal proposal) {
         return ParameterInfo.NONE;
     }
 
+    @CheckForNull
     @SuppressWarnings("fallthrough")
     private CodeCompletionResult handleLexicalBasedCompletion(FileObject file, TokenSequence<CssTokenId> ts, Snapshot snapshot, int caretOffset) {
         //position the token sequence on the caret position, not the recomputed offset with substracted prefix length
@@ -1021,7 +1029,7 @@ public class CssCompletion implements CodeCompletionHandler {
     }
 
     @SuppressWarnings("fallthrough")
-    private void completeHtmlSelectors(CompletionContext completionContext, List<CompletionProposal> completionProposals, TokenId tokenNodeTokenId) {
+    private void completeHtmlSelectors(CompletionContext completionContext, List<CompletionProposal> completionProposals, @NullAllowed TokenId tokenNodeTokenId) {
         String prefix = completionContext.getPrefix();
         int caretOffset = completionContext.getCaretOffset();
 

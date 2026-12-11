@@ -75,6 +75,8 @@ import javax.swing.event.ChangeListener;
 import javax.swing.event.PopupMenuEvent;
 import javax.swing.event.PopupMenuListener;
 import javax.swing.plaf.UIResource;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.fileinfo.NonRecursiveFolder;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.classpath.GlobalPathRegistry;
@@ -121,12 +123,12 @@ public class InspectAndRefactorPanel extends javax.swing.JPanel implements Popup
     private final HintWrap hintWrap;
     private final HintMetadata preselect;
     private final ClassPathBasedHintWrapper cpBased;
-    org.netbeans.modules.refactoring.api.Scope customScope;
+    @NullAllowed org.netbeans.modules.refactoring.api.Scope customScope;
     
-    private JLabel customScopeLab = null;
-    private JLabel currentFile = null;
-    private JLabel currentPackage = null;
-    private JLabel currentProject = null;
+    @NullAllowed private JLabel customScopeLab = null;
+    @NullAllowed private JLabel currentFile = null;
+    @NullAllowed private JLabel currentPackage = null;
+    @NullAllowed private JLabel currentProject = null;
     private JLabel allProjects = null;
     private Project project;
     private String PREF_SCOPE = "InspectAndTransform-Scope";
@@ -539,6 +541,7 @@ public class InspectAndRefactorPanel extends javax.swing.JPanel implements Popup
         }
     }
     
+    @CheckForNull
     private org.netbeans.modules.refactoring.api.Scope readScope() {
         try {
             if (NbPreferences.forModule(JavaScopeBuilder.class).nodeExists(PREF_SCOPE)) { //NOI18N
@@ -697,6 +700,7 @@ public class InspectAndRefactorPanel extends javax.swing.JPanel implements Popup
         }
     }
 
+    @CheckForNull
     private String getPackageName(FileObject file) {
         ClassPath classPath = ClassPath.getClassPath(file, ClassPath.SOURCE);
         if (classPath == null)
@@ -704,7 +708,7 @@ public class InspectAndRefactorPanel extends javax.swing.JPanel implements Popup
         return classPath.getResourceName(file.isFolder()?file:file.getParent(), '.', false);
     }
 
-    private Popup popup = null;
+    @NullAllowed private Popup popup = null;
     private PropertyChangeListener listener;
 
     @Override

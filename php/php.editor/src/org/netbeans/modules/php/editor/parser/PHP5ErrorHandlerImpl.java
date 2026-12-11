@@ -25,6 +25,7 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java_cup.runtime.Symbol;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.Error;
 import org.netbeans.modules.php.api.util.StringUtils;
 import org.netbeans.modules.php.editor.parser.GSFPHPParser.Context;
@@ -73,7 +74,7 @@ public class PHP5ErrorHandlerImpl implements PHP5ErrorHandler {
     }
 
     @Override
-    public List<Error> displaySyntaxErrors(Program program) {
+    public List<Error> displaySyntaxErrors(@NullAllowed Program program) {
         List<Error> errors = new ArrayList<>();
         for (SyntaxError syntaxError : syntaxErrors) {
             errors.add(defaultSyntaxErrorHandling(syntaxError));

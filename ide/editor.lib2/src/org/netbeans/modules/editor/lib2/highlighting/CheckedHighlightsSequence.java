@@ -22,6 +22,8 @@ package org.netbeans.modules.editor.lib2.highlighting;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.AttributeSet;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.editor.highlighting.HighlightsSequence;
 
 /**
@@ -38,7 +40,7 @@ public final class CheckedHighlightsSequence implements HighlightsSequence {
     private final HighlightsSequence originalSeq;
     private final int startOffset;
     private final int endOffset;
-    private String containerDebugId = null;
+    @NullAllowed private String containerDebugId = null;
     private int start = -1;
     private int end = -1;
 
@@ -51,7 +53,7 @@ public final class CheckedHighlightsSequence implements HighlightsSequence {
      * @deprecated Use the other constructor and setContainerDebugId
      */
     @Deprecated
-    public CheckedHighlightsSequence(HighlightsSequence seq, int startOffset, int endOffset, String containerDebugId) {
+    public CheckedHighlightsSequence(HighlightsSequence seq, int startOffset, int endOffset, @NullAllowed String containerDebugId) {
         assert seq != null : "seq must not be null"; //NOI18N
         assert 0 <= startOffset : "startOffset must be greater than or equal to zero"; //NOI18N
         assert 0 <= endOffset : "endOffset must be greater than or equal to zero"; //NOI18N
@@ -152,6 +154,7 @@ public final class CheckedHighlightsSequence implements HighlightsSequence {
         return end;
     }
 
+    @CheckForNull
     public @Override AttributeSet getAttributes() {
         return originalSeq.getAttributes();
     }

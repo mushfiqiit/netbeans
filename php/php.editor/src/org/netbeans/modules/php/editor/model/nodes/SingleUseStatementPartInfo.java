@@ -35,7 +35,7 @@ public final class SingleUseStatementPartInfo extends ASTNodeInfo<SingleUseState
     private final UseStatement.Type type;
 
 
-    private SingleUseStatementPartInfo(SingleUseStatementPart node, GroupUseStatementPartInfo groupUseStatementPartInfo, UseStatement.Type type) {
+    private SingleUseStatementPartInfo(SingleUseStatementPart node, @NullAllowed GroupUseStatementPartInfo groupUseStatementPartInfo, UseStatement.Type type) {
         super(node);
         assert type != null;
         this.groupUseStatementPartInfo = groupUseStatementPartInfo;

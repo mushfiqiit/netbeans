@@ -19,12 +19,16 @@
 
 package org.netbeans.modules.php.project.connections;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * @author Tomas Mysik
  */
 public class RemoteException extends Exception {
     private static final long serialVersionUID = 314926954722925034L;
-    private final String remoteServerAnswer;
+    @NullAllowed private final String remoteServerAnswer;
 
     /**
      * @see Exception#Exception(java.lang.String)
@@ -37,7 +41,7 @@ public class RemoteException extends Exception {
      * @see Exception#Exception(java.lang.String)
      * @see #RemoteException(String, Throwable, String)
      */
-    public RemoteException(String message, String remoteServerAnswer) {
+    public RemoteException(String message, @NullAllowed String remoteServerAnswer) {
         this(message, null, remoteServerAnswer);
     }
 
@@ -54,7 +58,7 @@ public class RemoteException extends Exception {
      * from a remote server).
      * @see Exception#Exception(java.lang.String, java.lang.Throwable)
      */
-    public RemoteException(String message, Throwable cause, String remoteServerAnswer) {
+    public RemoteException(String message, @NullAllowed Throwable cause, @NullAllowed String remoteServerAnswer) {
         super(message, cause);
         this.remoteServerAnswer = remoteServerAnswer;
     }
@@ -63,6 +67,7 @@ public class RemoteException extends Exception {
      * Get non-localized remote server answer or <code>null</code>.
      * @return non-localized remote server answer or <code>null</code>.
      */
+    @CheckForNull
     public String getRemoteServerAnswer() {
         return remoteServerAnswer;
     }

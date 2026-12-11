@@ -27,6 +27,7 @@ package org.netbeans.modules.java.j2seproject.ui.customizer;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -34,7 +35,7 @@ import javax.swing.event.DocumentListener;
  */
 class AddProcessorOption extends javax.swing.JPanel {
 
-    private ChangeListener changeListener;
+    @NullAllowed private ChangeListener changeListener;
 
     /** Creates new form AddAnnotationProcessor */
     AddProcessorOption() {

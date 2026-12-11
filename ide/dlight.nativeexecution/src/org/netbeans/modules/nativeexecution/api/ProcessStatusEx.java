@@ -19,6 +19,8 @@
 package org.netbeans.modules.nativeexecution.api;
 
 import java.util.concurrent.TimeUnit;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.nativeexecution.ProcessStatusAccessor;
 
 /**
@@ -31,7 +33,7 @@ public final class ProcessStatusEx {
         ProcessStatusAccessor.setDefault(new Accessor());
     }
     private final int exitCode;
-    private final String termSignal;
+    @NullAllowed private final String termSignal;
     private final boolean ifCoreDump;
     private final long rtime;
     private final long utime;
@@ -116,6 +118,7 @@ public final class ProcessStatusEx {
         return !ifSignalled();
     }
 
+    @CheckForNull
     public String termSignal() {
         return termSignal;
     }

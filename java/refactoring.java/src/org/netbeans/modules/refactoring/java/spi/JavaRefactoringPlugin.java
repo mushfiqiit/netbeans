@@ -25,7 +25,9 @@ import java.util.*;
 import java.util.concurrent.atomic.AtomicBoolean;
 import javax.lang.model.element.Element;
 import javax.lang.model.type.TypeKind;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.classpath.JavaClassPathConstants;
 import org.netbeans.api.java.platform.JavaPlatformManager;
@@ -70,7 +72,7 @@ public abstract class JavaRefactoringPlugin extends ProgressProviderAdapter impl
      */
     protected final AtomicBoolean cancelRequested = new AtomicBoolean();
     
-    private volatile CancellableTask currentTask;
+    @NullAllowed private volatile CancellableTask currentTask;
     private WorkingTask workingTask = new WorkingTask();
     
 
@@ -97,19 +99,24 @@ public abstract class JavaRefactoringPlugin extends ProgressProviderAdapter impl
     }
     
     
+    @CheckForNull
     protected Problem preCheck(CompilationController javac) throws IOException {
         return null;
     }
+    @CheckForNull
     protected Problem checkParameters(CompilationController javac) throws IOException {
         return null;
     }
+    @CheckForNull
     protected Problem fastCheckParameters(CompilationController javac) throws IOException {
         return null;
     }
 //    protected abstract Problem prepare(WorkingCopy wc, RefactoringElementsBag bag) throws IOException;
 
+    @CheckForNull
     protected abstract JavaSource getJavaSource(Phase p);
 
+    @CheckForNull
     @Override
     public Problem preCheck() {
         cancelRequest = false;
@@ -117,11 +124,13 @@ public abstract class JavaRefactoringPlugin extends ProgressProviderAdapter impl
         return workingTask.run(Phase.PRECHECK);
     }
 
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         return workingTask.run(Phase.CHECKPARAMETERS);
     }
 
+    @CheckForNull
     @Override
     public Problem fastCheckParameters() {
         return workingTask.run(Phase.FASTCHECKPARAMETERS);
@@ -170,7 +179,8 @@ public abstract class JavaRefactoringPlugin extends ProgressProviderAdapter impl
         return cpInfo;
     }
     
-    protected static Problem createProblem(Problem result, boolean isFatal, String message) {
+    @CheckForNull
+    protected static Problem createProblem(@NullAllowed Problem result, boolean isFatal, String message) {
         Problem problem = new Problem(isFatal, message);
         return JavaPluginUtils.chainProblems(result, problem);
     }
@@ -186,6 +196,7 @@ public abstract class JavaRefactoringPlugin extends ProgressProviderAdapter impl
      * @param info 
      * @return  problem message or null if the element is valid
      */
+    @CheckForNull
     protected static Problem isElementAvail(TreePathHandle e, CompilationInfo info) {
         if (e==null) {
             //element is null or is not valid.
@@ -242,7 +253,7 @@ public abstract class JavaRefactoringPlugin extends ProgressProviderAdapter impl
         return processFiles(files, task, null);
     }
 
-    protected final Collection<ModificationResult> processFiles(Set<FileObject> files, CancellableTask<WorkingCopy> task, ClasspathInfo info) throws java.io.IOException {
+    protected final Collection<ModificationResult> processFiles(Set<FileObject> files, CancellableTask<WorkingCopy> task, @NullAllowed ClasspathInfo info) throws java.io.IOException {
         return processFiles(files, task, info, true);
     }
     
@@ -250,13 +261,13 @@ public abstract class JavaRefactoringPlugin extends ProgressProviderAdapter impl
         queryFiles(files, task, null);
     }
     
-    protected final void queryFiles(Set<FileObject> files, CancellableTask<? extends CompilationController> task, ClasspathInfo info)  throws java.io.IOException {
+    protected final void queryFiles(Set<FileObject> files, CancellableTask<? extends CompilationController> task, @NullAllowed ClasspathInfo info)  throws java.io.IOException {
         processFiles(files, task, info, false);
     }
     
     private static final ClassPath EMPTY_PATH = ClassPathSupport.createClassPath(new URL[0]);
 
-    private Collection<ModificationResult> processFiles(Set<FileObject> sourceFiles, CancellableTask<? extends CompilationController> task, ClasspathInfo info, boolean modification) throws IOException {
+    private Collection<ModificationResult> processFiles(Set<FileObject> sourceFiles, CancellableTask<? extends CompilationController> task, @NullAllowed ClasspathInfo info, boolean modification) throws IOException {
         currentTask = task;
         Collection<ModificationResult> results = new LinkedList<>();
         try {
@@ -269,7 +280,7 @@ public abstract class JavaRefactoringPlugin extends ProgressProviderAdapter impl
     }
 
     //the meaning of overrideInfo (used to be info) is very unclear, and is suspicious. Possibly, it should be eliminated:
-    private void processFiles(Map<FileObject, List<FileObject>> work, ClasspathInfo overrideInfo, boolean modification, Collection<ModificationResult> results, CancellableTask<? extends CompilationController> task) throws IOException, IllegalArgumentException {
+    private void processFiles(Map<FileObject, List<FileObject>> work, @NullAllowed ClasspathInfo overrideInfo, boolean modification, Collection<ModificationResult> results, CancellableTask<? extends CompilationController> task) throws IOException, IllegalArgumentException {
         for (Map.Entry<FileObject, List<FileObject>> entry : work.entrySet()) {
             if (cancelRequested.get()) {
                 results.clear();
@@ -335,7 +346,8 @@ public abstract class JavaRefactoringPlugin extends ProgressProviderAdapter impl
         }
     }
     
-    protected final Problem createAndAddElements(Set<FileObject> files, CancellableTask<WorkingCopy> task, RefactoringElementsBag elements, AbstractRefactoring refactoring, ClasspathInfo info) {
+    @CheckForNull
+    protected final Problem createAndAddElements(Set<FileObject> files, CancellableTask<WorkingCopy> task, RefactoringElementsBag elements, AbstractRefactoring refactoring, @NullAllowed ClasspathInfo info) {
         try {
             final Collection<ModificationResult> results = processFiles(files, task, info);
             elements.registerTransaction(createTransaction(results));
@@ -352,11 +364,12 @@ public abstract class JavaRefactoringPlugin extends ProgressProviderAdapter impl
         return null;
     }
 
+    @CheckForNull
     protected final Problem createAndAddElements(Set<FileObject> files, CancellableTask<WorkingCopy> task, RefactoringElementsBag elements, AbstractRefactoring refactoring) {
         return createAndAddElements(files, task, elements, refactoring, null);
     }
     
-    protected final Problem createProblemAndLog(Problem p, Throwable t) {
+    protected final Problem createProblemAndLog(@NullAllowed Problem p, Throwable t) {
         Throwable cause = t.getCause();
         Problem newProblem;
         if (cause != null && (cause.getClass().getName().equals("org.netbeans.api.java.source.JavaSource$InsufficientMemoryException") ||  //NOI18N
@@ -383,8 +396,9 @@ public abstract class JavaRefactoringPlugin extends ProgressProviderAdapter impl
     private class WorkingTask implements Task<CompilationController> {
         
         private Phase whatRun;
-        private Problem problem;
+        @NullAllowed private Problem problem;
 
+        @CheckForNull
         private Problem run(Phase s) {
             this.whatRun = s;
             this.problem = null;
@@ -422,8 +436,8 @@ public abstract class JavaRefactoringPlugin extends ProgressProviderAdapter impl
     protected class TransformTask implements CancellableTask<WorkingCopy> {
         
         private RefactoringVisitor visitor;
-        private TreePathHandle treePathHandle;
-        public TransformTask(RefactoringVisitor visitor, TreePathHandle searchedItem) {
+        @NullAllowed private TreePathHandle treePathHandle;
+        public TransformTask(RefactoringVisitor visitor, @NullAllowed TreePathHandle searchedItem) {
             this.visitor = visitor;
             this.treePathHandle = searchedItem;
         }

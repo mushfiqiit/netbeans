@@ -23,6 +23,8 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import static java.util.stream.Collectors.toList;
 
 /**
@@ -43,7 +45,7 @@ class ArgTokenizer {
     private static final byte CT_WHITESPACE = 1;
     private static final byte CT_QUOTE = 8;
 
-    private String sval;
+    @NullAllowed private String sval;
     private boolean isQuoted = false;
 
     private final Map<String, Boolean> options = new HashMap<>();
@@ -66,6 +68,7 @@ class ArgTokenizer {
      *
      * @return the token string, or null if there are no more tokens
      */
+    @CheckForNull
     String next() {
         while (true) {
             nextToken();
@@ -163,6 +166,7 @@ class ArgTokenizer {
         return String.join(" ", rem);
     }
 
+    @CheckForNull
     String val() {
         return sval;
     }

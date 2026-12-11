@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.web.clientproject.ui.customizer;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.clientproject.env.Licenses;
 import java.awt.EventQueue;
 import java.beans.PropertyChangeEvent;
@@ -56,24 +57,24 @@ public final class ClientSideProjectProperties {
 
     final ClientSideProject project;
 
-    private volatile AtomicReference<String> sourceFolder = null;
-    private volatile AtomicReference<String> siteRootFolder = null;
-    private volatile AtomicReference<String> testFolder = null;
-    private volatile AtomicReference<String> testSeleniumFolder = null;
-    private volatile String jsLibFolder = null;
-    private volatile String encoding = null;
-    private volatile Boolean runBrowser = null;
-    private volatile AtomicReference<String> runAs = null;
-    private volatile String startFile = null;
-    private volatile String selectedBrowser = null;
-    private volatile String webRoot = null;
-    private volatile String projectUrl = null;
-    private volatile ProjectServer projectServer = null;
-    private volatile ClientProjectEnhancedBrowserImplementation enhancedBrowserSettings = null;
-    private volatile Boolean autoconfigured = null;
+    @NullAllowed private volatile AtomicReference<String> sourceFolder = null;
+    @NullAllowed private volatile AtomicReference<String> siteRootFolder = null;
+    @NullAllowed private volatile AtomicReference<String> testFolder = null;
+    @NullAllowed private volatile AtomicReference<String> testSeleniumFolder = null;
+    @NullAllowed private volatile String jsLibFolder = null;
+    @NullAllowed private volatile String encoding = null;
+    @NullAllowed private volatile Boolean runBrowser = null;
+    @NullAllowed private volatile AtomicReference<String> runAs = null;
+    @NullAllowed private volatile String startFile = null;
+    @NullAllowed private volatile String selectedBrowser = null;
+    @NullAllowed private volatile String webRoot = null;
+    @NullAllowed private volatile String projectUrl = null;
+    @NullAllowed private volatile ProjectServer projectServer = null;
+    @NullAllowed private volatile ClientProjectEnhancedBrowserImplementation enhancedBrowserSettings = null;
+    @NullAllowed private volatile Boolean autoconfigured = null;
 
     //customizer license headers
-    private Licenses licenseSupport;
+    @NullAllowed private Licenses licenseSupport;
 
     public ClientSideProjectProperties(ClientSideProject project) {
         this.project = project;
@@ -200,6 +201,7 @@ public final class ClientSideProjectProperties {
         }
     }
 
+    @CheckForNull
     ClientProjectEnhancedBrowserImplementation createEnhancedBrowserSettings(WebBrowser wb) {
         enhancedBrowserSettings =
                 ClientSideProject.createEnhancedBrowserImpl(project, wb);
@@ -228,7 +230,7 @@ public final class ClientSideProjectProperties {
         return sourceFolder;
     }
 
-    public void setSourceFolder(String sourceFolder) {
+    public void setSourceFolder(@NullAllowed String sourceFolder) {
         this.sourceFolder = new AtomicReference<>(sourceFolder);
     }
 
@@ -239,7 +241,7 @@ public final class ClientSideProjectProperties {
         return siteRootFolder;
     }
 
-    public void setSiteRootFolder(String siteRootFolder) {
+    public void setSiteRootFolder(@NullAllowed String siteRootFolder) {
         this.siteRootFolder = new AtomicReference<>(siteRootFolder);
     }
 
@@ -250,7 +252,7 @@ public final class ClientSideProjectProperties {
         return testFolder;
     }
 
-    public void setTestFolder(String testFolder) {
+    public void setTestFolder(@NullAllowed String testFolder) {
         this.testFolder = new AtomicReference<>(testFolder);
     }
 
@@ -261,10 +263,11 @@ public final class ClientSideProjectProperties {
         return testSeleniumFolder;
     }
 
-    public void setTestSeleniumFolder(String testSeleniumFolder) {
+    public void setTestSeleniumFolder(@NullAllowed String testSeleniumFolder) {
         this.testSeleniumFolder = new AtomicReference<>(testSeleniumFolder);
     }
 
+    @CheckForNull
     public String getEncoding() {
         if (encoding == null) {
             encoding = getProjectProperty(ClientSideProjectConstants.PROJECT_ENCODING, ClientSideProjectUtilities.DEFAULT_PROJECT_CHARSET.name());
@@ -283,7 +286,7 @@ public final class ClientSideProjectProperties {
         return runAs;
     }
 
-    public void setRunAs(String runAs) {
+    public void setRunAs(@NullAllowed String runAs) {
         this.runAs = new AtomicReference<>(runAs);
     }
 
@@ -309,6 +312,7 @@ public final class ClientSideProjectProperties {
         this.startFile = startFile;
     }
 
+    @CheckForNull
     public String getSelectedBrowser() {
         if (selectedBrowser == null) {
             selectedBrowser = project.getSelectedBrowser();
@@ -331,6 +335,7 @@ public final class ClientSideProjectProperties {
         this.webRoot = webRoot;
     }
 
+    @CheckForNull
     public String getProjectUrl() {
         if (projectUrl == null) {
             projectUrl = getProjectProperty(ClientSideProjectConstants.PROJECT_PROJECT_URL, ""); // NOI18N
@@ -366,6 +371,7 @@ public final class ClientSideProjectProperties {
         this.jsLibFolder = jsLibFolder;
     }
 
+    @CheckForNull
     public String getJsLibFolder() {
         return jsLibFolder;
     }
@@ -394,7 +400,7 @@ public final class ClientSideProjectProperties {
         return resolveFile(siteRoot + (siteRoot.isEmpty() ? "" : "/") + getStartFile()); // NOI18N
     }
 
-    private String getProjectProperty(String property, String defaultValue) {
+    private String getProjectProperty(String property, @NullAllowed String defaultValue) {
         String value = project.getEvaluator().getProperty(property);
         if (value != null) {
             return value;
@@ -402,26 +408,28 @@ public final class ClientSideProjectProperties {
         return defaultValue;
     }
 
-    private void putProperty(EditableProperties properties, String property, String value) {
+    private void putProperty(EditableProperties properties, String property, @NullAllowed String value) {
         if (value != null) {
             properties.put(property, value);
         }
     }
 
-    private void putProperty(EditableProperties properties, String property, Boolean value) {
+    private void putProperty(EditableProperties properties, String property, @NullAllowed Boolean value) {
         if (value != null) {
             properties.put(property, value.toString());
         }
     }
 
-    private String createForeignFileReference(AtomicReference<String> filePath, boolean storeEmptyPath) {
+    @CheckForNull
+    private String createForeignFileReference(@NullAllowed AtomicReference<String> filePath, boolean storeEmptyPath) {
         if (filePath == null) {
             return null;
         }
         return createForeignFileReference(filePath.get(), storeEmptyPath);
     }
 
-    private String createForeignFileReference(String filePath, boolean storeEmptyPath) {
+    @CheckForNull
+    private String createForeignFileReference(@NullAllowed String filePath, boolean storeEmptyPath) {
         if (filePath == null) {
             // not set at all
             return null;
@@ -438,7 +446,7 @@ public final class ClientSideProjectProperties {
     }
 
     @CheckForNull
-    private File resolveFile(String path) {
+    private File resolveFile(@NullAllowed String path) {
         if (path == null) {
             return null;
         }

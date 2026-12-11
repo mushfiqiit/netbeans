@@ -49,18 +49,18 @@ final class BootClassPathImplementation implements ClassPathImplementation, Prop
 
     private static final String PLATFORM_ACTIVE = "platform.active"; // NOI18N
 
-    private final Project project;
+    @NullAllowed private final Project project;
     private final PropertyEvaluator evaluator;
     private final String platformType;
-    private JavaPlatformManager platformManager;
+    @NullAllowed private JavaPlatformManager platformManager;
     // name of project active platform
-    private String activePlatformName;
+    @NullAllowed private String activePlatformName;
     // active platform is valid (not broken reference)
     private boolean isActivePlatformValid;
-    private List<PathResourceImplementation> resourcesCache;
+    @NullAllowed private List<PathResourceImplementation> resourcesCache;
     private long eventId;
     private final PropertyChangeSupport support = new PropertyChangeSupport(this);
-    private final ClassPath endorsedClassPath;
+    @NullAllowed private final ClassPath endorsedClassPath;
 
     BootClassPathImplementation(
             @NullAllowed final Project project,
@@ -163,6 +163,7 @@ final class BootClassPathImplementation implements ClassPathImplementation, Prop
         }
     }
 
+    @CheckForNull
     private JavaPlatform findActivePlatform() {
         if (platformManager == null) {
             platformManager = JavaPlatformManager.getDefault();

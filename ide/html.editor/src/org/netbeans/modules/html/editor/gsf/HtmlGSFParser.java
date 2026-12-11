@@ -24,6 +24,8 @@ import java.util.logging.Level;
 import java.util.logging.LogRecord;
 import java.util.logging.Logger;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.html.editor.HtmlExtensions;
 import org.netbeans.modules.html.editor.api.gsf.HtmlExtension;
 import org.netbeans.modules.html.editor.lib.api.HtmlSource;
@@ -48,13 +50,14 @@ public class HtmlGSFParser extends Parser {
     private static final Logger TIMER = Logger.getLogger("TIMER.j2ee.parser"); // NOI18N
     
     private final AtomicBoolean cancelled = new AtomicBoolean();
-    private SyntaxAnalyzerResult result;
+    @NullAllowed private SyntaxAnalyzerResult result;
 
     @Override
     public void parse(Snapshot snapshot, Task task, SourceModificationEvent event) throws ParseException {
         parse(snapshot, event);
     }
 
+    @CheckForNull
     @Override
     public Result getResult(Task task) throws ParseException {
         //avoid change of the mutable 'result' field during the following ternary operator execution.

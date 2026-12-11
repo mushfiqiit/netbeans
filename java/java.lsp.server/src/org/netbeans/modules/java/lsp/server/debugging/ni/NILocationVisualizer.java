@@ -46,6 +46,8 @@ import javax.tools.Diagnostic;
 import org.eclipse.lsp4j.Position;
 import org.eclipse.lsp4j.Range;
 import org.eclipse.lsp4j.jsonrpc.messages.Either;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.JavaSource;
@@ -70,7 +72,7 @@ import org.openide.util.Lookup;
  */
 public final class NILocationVisualizer implements Consumer<String> {
 
-    private final File niFileSources;
+    @NullAllowed private final File niFileSources;
     private final NIDebugger niDebugger;
     private final NbCodeLanguageClient client;
     private final OpenedDocuments openedDocuments;
@@ -95,6 +97,7 @@ public final class NILocationVisualizer implements Consumer<String> {
         });
     }
 
+    @CheckForNull
     private static File getNativeSources(File niFile) {
         File sources = new File(niFile.getParentFile(), "sources");
         if (sources.isDirectory()) {
@@ -133,6 +136,7 @@ public final class NILocationVisualizer implements Consumer<String> {
         }
     }
 
+    @CheckForNull
     private final List<Location> getLocations(String uri) {
         List<Location> locations = niDebugger.listLocations(uri);
         if (locations == null && niFileSources != null) {
@@ -222,6 +226,7 @@ public final class NILocationVisualizer implements Consumer<String> {
         return sb.toString();
     }
 
+    @CheckForNull
     private static String getRelativePath(String url) {
         FileObject fo;
         try {
@@ -299,7 +304,8 @@ public final class NILocationVisualizer implements Consumer<String> {
         return intervals;
     }
 
-    private static Interval createInterval(CompilationUnitTree cut, SourcePositions sourcePositions, LineMap lineMap, Tree tree, Tree enclosingTree) {
+    @CheckForNull
+    private static Interval createInterval(CompilationUnitTree cut, SourcePositions sourcePositions, LineMap lineMap, Tree tree, @NullAllowed Tree enclosingTree) {
         long start = sourcePositions.getStartPosition(tree);
         long end = sourcePositions.getEndPosition(tree);
         if (start != Diagnostic.NOPOS && end != Diagnostic.NOPOS) {
@@ -383,6 +389,7 @@ public final class NILocationVisualizer implements Consumer<String> {
         }
 
         // If a whole interval is covered, include its enclosing interval
+        @CheckForNull
         private int[] extendRange(int start, int end) {
             int xStartL = -1;
             int xStartC = -1;
@@ -415,9 +422,9 @@ public final class NILocationVisualizer implements Consumer<String> {
         private final int c1;
         private final int l2;
         private final int c2;
-        private final Interval enclosing;
+        @NullAllowed private final Interval enclosing;
 
-        Interval(int l1, int c1, int l2, int c2, Interval enclosing) {
+        Interval(int l1, int c1, int l2, int c2, @NullAllowed Interval enclosing) {
             assert l1 <= l2;
             this.l1 = l1;
             this.c1 = c1;

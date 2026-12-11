@@ -272,7 +272,7 @@ public class SourceLevelQuery {
 
         private final @NonNull Union2<SourceLevelQueryImplementation2.Result,FileObject> delegate;
         private final ChangeSupport cs = new ChangeSupport(this);
-        private /**@GuardedBy("this")*/ ChangeListener spiListener;
+        @NullAllowed private /**@GuardedBy("this")*/ ChangeListener spiListener;
 
         private Result(@NonNull final SourceLevelQueryImplementation2.Result delegate) {
             Parameters.notNull("delegate", delegate);   //NOI18N
@@ -386,6 +386,7 @@ public class SourceLevelQuery {
             return getDelegate() != null;
         }
 
+        @CheckForNull
         private SourceLevelQueryImplementation2.Result getDelegate() {
             return delegate.hasFirst() ? delegate.first() : null;
         }

@@ -54,7 +54,7 @@ public final class ClassIndexEventsTransaction extends TransactionContext.Servic
     private Collection<ElementHandle<TypeElement>> changedTypes;
     private Collection<File> addedFiles;
     private Collection<File> removedFiles;
-    private URL addedRoot;
+    @NullAllowed private URL addedRoot;
     private URL changesInRoot;
     private boolean closed;
 
@@ -273,7 +273,7 @@ public final class ClassIndexEventsTransaction extends TransactionContext.Servic
         closed = true;
     }
     
-    private static <T> T reduce(T oldValue, T newValue) {
+    private static <T> T reduce(T oldValue, @NullAllowed T newValue) {
         return newValue != null ?
                 newValue :
                 oldValue;

@@ -19,6 +19,7 @@
 package org.netbeans.modules.git.ui.fetch;
 
 import java.text.MessageFormat;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.git.GitBranch;
 import org.netbeans.libs.git.GitRemoteConfig;
 import org.netbeans.modules.git.options.AnnotationColorProvider;
@@ -44,7 +45,7 @@ public class BranchMapping extends ItemSelector.Item {
     private static final String COLOR_MODIFIED = GitUtils.getColorString(AnnotationColorProvider.getInstance().MODIFIED_FILE.getActualColor());
     private static final String COLOR_REMOVED = GitUtils.getColorString(AnnotationColorProvider.getInstance().REMOVED_FILE.getActualColor());
 
-    public BranchMapping (String remoteBranchName, String remoteBranchId, GitBranch localBranch, GitRemoteConfig remote, boolean preselected) {
+    public BranchMapping (@NullAllowed String remoteBranchName, String remoteBranchId, GitBranch localBranch, GitRemoteConfig remote, boolean preselected) {
         super(preselected, remoteBranchName == null);
         this.remoteBranchName = remoteBranchName;
         this.localBranch = localBranch;

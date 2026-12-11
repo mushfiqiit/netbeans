@@ -31,6 +31,8 @@ import java.net.URL;
 import java.net.URLConnection;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.parsing.api.Snapshot;
 
@@ -48,6 +50,7 @@ public class Utils {
      * 
      * Returns null if the converted document offsets are invalid.
      */
+    @CheckForNull
     public static OffsetRange getValidDocumentOffsetRange(int efrom, int eto, Snapshot snapshot) {
         if(efrom == -1 || eto == -1) {
             throw new IllegalArgumentException(String.format("bad range: %s - %s", efrom, eto));
@@ -68,14 +71,14 @@ public class Utils {
         return Integer.toHexString(c.getRGB()).substring(2);
     }
 
-    public static String getContentAsString(URL url, Charset charset) throws IOException {
+    public static String getContentAsString(URL url, @NullAllowed Charset charset) throws IOException {
         StringWriter writer = new StringWriter();
         loadURL(url, writer, charset);
         return writer.getBuffer().toString();
        
     }
     
-    public static void loadURL(URL url, Writer writer, Charset charset) throws IOException {
+    public static void loadURL(URL url, Writer writer, @NullAllowed Charset charset) throws IOException {
         if (charset == null) {
             charset = Charset.defaultCharset();
         }

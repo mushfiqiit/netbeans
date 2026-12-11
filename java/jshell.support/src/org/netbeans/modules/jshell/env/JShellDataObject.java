@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.jshell.env;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.jshell.editor.ConsoleEditor;
 import java.io.IOException;
 import org.openide.cookies.CloseCookie;
@@ -69,7 +70,7 @@ class JShellDataObject extends MultiDataObject {
                 LineCookie.class,
                 SimpleES.class,
             }, new CookieSet.Factory() {
-            private CloneableEditorSupport supp;
+            @NullAllowed private CloneableEditorSupport supp;
             public <T extends Node.Cookie> T createCookie(Class<T> klass) {
                 if (supp != null) {
                     return klass.cast(supp);

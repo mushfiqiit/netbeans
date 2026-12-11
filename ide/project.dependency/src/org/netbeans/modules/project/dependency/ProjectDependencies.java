@@ -26,6 +26,8 @@ import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.project.dependency.impl.ProjectModificationResultImpl;
 import org.netbeans.modules.project.dependency.spi.ProjectDependenciesImplementation;
@@ -75,8 +77,8 @@ public final class ProjectDependencies {
      * Builder that can create {@link DependencyQuery} instance.
      */
     public static final class DependencyQueryBuilder {
-        private Set<Scope> scopes;
-        private Dependency.Filter filter;
+        @NullAllowed private Set<Scope> scopes;
+        @NullAllowed private Dependency.Filter filter;
         private boolean offline = true;
         private boolean flush;
         
@@ -124,11 +126,11 @@ public final class ProjectDependencies {
     
     public static final class DependencyQuery {
         private final Set<Scope> scopes;
-        private final Dependency.Filter filter;
+        @NullAllowed private final Dependency.Filter filter;
         private final boolean offline;
         private final boolean flushChaches;
 
-        private DependencyQuery(Set<Scope> scopes, Dependency.Filter filter, boolean offline, boolean flushCaches) {
+        private DependencyQuery(@NullAllowed Set<Scope> scopes, @NullAllowed Dependency.Filter filter, boolean offline, boolean flushCaches) {
             this.scopes = scopes == null ? Collections.emptySet() : Collections.unmodifiableSet(new LinkedHashSet<>(scopes));
             this.filter = filter;
             this.offline = offline;
@@ -139,6 +141,7 @@ public final class ProjectDependencies {
             return scopes;
         }
 
+        @CheckForNull
         public Dependency.Filter getFilter() {
             return filter;
         }

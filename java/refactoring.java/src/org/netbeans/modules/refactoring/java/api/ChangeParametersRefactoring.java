@@ -42,14 +42,14 @@ import org.openide.util.lookup.Lookups;
  */
 public final class ChangeParametersRefactoring extends AbstractRefactoring {
     
-    private Object selectedObject;
+    @NullAllowed private Object selectedObject;
     // table of all the changes - it contains all the new parameters and also
     // changes in order
     private ParameterInfo[] paramTable;
     // new modifier
-    private Set<Modifier> modifiers;
-    private String methodName;
-    private String returnType;
+    @NullAllowed private Set<Modifier> modifiers;
+    @NullAllowed private String methodName;
+    @NullAllowed private String returnType;
     private boolean overloadMethod;
     
     /**
@@ -73,6 +73,7 @@ public final class ChangeParametersRefactoring extends AbstractRefactoring {
      * Getter for new modifiers
      * @return modifiers
      */
+    @CheckForNull
     public Set<Modifier> getModifiers() {
         return modifiers;
     }
@@ -109,7 +110,7 @@ public final class ChangeParametersRefactoring extends AbstractRefactoring {
      * Sets modifiers for method
      * @param modifiers new modifiers
      */
-    public void setModifiers(Set<Modifier> modifiers) {
+    public void setModifiers(@NullAllowed Set<Modifier> modifiers) {
         this.modifiers = modifiers;
     }
     
@@ -199,7 +200,7 @@ public final class ChangeParametersRefactoring extends AbstractRefactoring {
         int origIndex;
         String name;
         String type;
-        String defaultVal;
+        @NullAllowed String defaultVal;
 
         /**
          * Creates a new instanceof of ParameterInfo. This constructor can be
@@ -215,7 +216,7 @@ public final class ChangeParametersRefactoring extends AbstractRefactoring {
          * @param  defaultVal should be provided for the all new parameters.
          *                    For changed parameters, it is ignored.
          */
-        public ParameterInfo(int origIndex, String name, String type, String defaultVal) {
+        public ParameterInfo(int origIndex, String name, String type, @NullAllowed String defaultVal) {
             // new parameter
             // if (origIndex == -1 && (name == null || defaultVal == null || type == null || name.length() == 0 || defaultVal.length() == 0)) {
             //    throw new IllegalArgumentException(NbBundle.getMessage(ChangeParameters.class, "ERR_NoValues"));

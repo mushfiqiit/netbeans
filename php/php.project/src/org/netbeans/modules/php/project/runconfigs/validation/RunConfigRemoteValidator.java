@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.php.project.runconfigs.validation;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.api.util.StringUtils;
 import org.netbeans.modules.php.api.validation.ValidationResult;
 import org.netbeans.modules.php.project.connections.RemoteConnections;
@@ -36,14 +37,17 @@ public final class RunConfigRemoteValidator {
     private RunConfigRemoteValidator() {
     }
 
+    @CheckForNull
     public static String validateNewProject(RunConfigRemote config) {
         return validate(config, false);
     }
 
+    @CheckForNull
     public static String validateCustomizer(RunConfigRemote config) {
         return validate(config, true);
     }
 
+    @CheckForNull
     public static String validateRemoteTransfer(RunConfigRemote config) {
         String error;
         error = validateRemoteConfiguration(config.getRemoteConfiguration());
@@ -60,10 +64,12 @@ public final class RunConfigRemoteValidator {
         return null;
     }
 
+    @CheckForNull
     public static String validateConfigAction(RunConfigRemote config, boolean validateIndex) {
         return validate(config, validateIndex);
     }
 
+    @CheckForNull
     private static String validate(RunConfigRemote config, boolean validateIndex) {
         String error;
         error = RunConfigWebValidator.validateUrl(config.getUrl());
@@ -97,6 +103,7 @@ public final class RunConfigRemoteValidator {
         return null;
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "# {0} - error",
         "RunConfigRemoteValidator.error.remoteConnection=Remote Connection: {0}"
@@ -115,10 +122,12 @@ public final class RunConfigRemoteValidator {
         return null;
     }
 
+    @CheckForNull
     static String validateUploadDirectory(String uploadDirectory) {
         return RemoteValidator.validateUploadDirectory(uploadDirectory);
     }
 
+    @CheckForNull
     @NbBundle.Messages("RunConfigRemoteValidator.error.uploadFilesType.none=Upload files type must be selected.")
     static String validateUploadFilesType(UploadFiles uploadFilesType) {
         if (uploadFilesType == null) {

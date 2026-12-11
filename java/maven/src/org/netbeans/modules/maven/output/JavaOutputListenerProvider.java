@@ -24,6 +24,7 @@ import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.apache.maven.artifact.versioning.ComparableVersion;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.api.output.OutputProcessor;
 import org.netbeans.modules.maven.api.output.OutputVisitor;
 import org.netbeans.api.java.project.JavaProjectConstants;
@@ -68,10 +69,10 @@ public class JavaOutputListenerProvider implements OutputProcessor {
     };
     
     private final Pattern failPattern;
-    private String windowsDrive; // #197381
+    @NullAllowed private String windowsDrive; // #197381
     /** @see org.codehaus.plexus.compiler.javac.JavacCompiler#compile */
     private final RunConfig config;
-    private Boolean jdk9compilerVersionOK;
+    @NullAllowed private Boolean jdk9compilerVersionOK;
     private static final String GROUP_CLAZZ_NAME = "clazz";
     private static final String GROUP_LINE_NR = "linenr";
     private static final String GROUP_TEXT = "text";

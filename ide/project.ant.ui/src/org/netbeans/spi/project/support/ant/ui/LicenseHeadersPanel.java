@@ -25,6 +25,7 @@ import javax.swing.Action;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.project.ui.support.ProjectCustomizer;
 import org.openide.filesystems.FileAttributeEvent;
 import org.openide.filesystems.FileChangeAdapter;
@@ -438,9 +439,9 @@ class LicenseHeadersPanel extends javax.swing.JPanel {
     private class GlobalItem {
         
         final String displayName;
-        final FileObject fileObject;
+        @NullAllowed final FileObject fileObject;
 
-        public GlobalItem(String name, FileObject fileObject) {
+        public GlobalItem(String name, @NullAllowed FileObject fileObject) {
             this.displayName = name;
             this.fileObject = fileObject;
         }

@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.parsing.spi.indexing;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.modules.parsing.api.Snapshot;
 import org.netbeans.modules.parsing.spi.indexing.support.IndexingSupport;
@@ -40,6 +41,7 @@ public abstract class EmbeddingIndexerFactory extends SourceIndexerFactory {
      * @param snapshot for which the indexer should be created
      * @return an indexer
      */
+    @CheckForNull
     public abstract EmbeddingIndexer createIndexer (final Indexable indexable, final Snapshot snapshot);
     
 }

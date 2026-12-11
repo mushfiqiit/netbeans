@@ -38,7 +38,7 @@ import org.openide.util.lookup.ServiceProvider;
  */
 public class J2SEPlatformFactory implements JavaPlatformFactory {
     
-    private static volatile J2SEPlatformFactory instance;
+    @NullAllowed private static volatile J2SEPlatformFactory instance;
     
     private J2SEPlatformFactory() {}
 

@@ -21,6 +21,7 @@ package org.netbeans.modules.visual.util;
 import java.awt.*;
 import java.awt.geom.Rectangle2D;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * @author David Kaspar
@@ -92,7 +93,7 @@ public final class GeomUtil {
      * @param o2 the second object; cound be null
      * @return true, if they are equal
      */
-    public static boolean equals (Object o1, Object o2) {
+    public static boolean equals (@NullAllowed Object o1, @NullAllowed Object o2) {
         return o1 == null ? o2 == null : o1.equals (o2);
     }
 

@@ -32,6 +32,7 @@ import javax.lang.model.element.ElementKind;
 import javax.lang.model.type.DeclaredType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.java.hints.errors.Utilities;
 import org.netbeans.spi.editor.hints.ErrorDescription;
 import org.netbeans.spi.editor.hints.Fix;
@@ -65,6 +66,7 @@ public class ConvertIfToSwitch {
     public static final String OPTION_GENERATE_EMPTY_DEFAULT = "iftoswitch.generate.default"; // NOI18N
     
     
+    @CheckForNull
     @NbBundle.Messages({
         "# {0} - string literal value",
         "TEXT_ChainedIfContainsSameValues=The constant value `{0}'' used in comparison appears earlier in the chained if-else-if statement. This condition never evaluates to true",
@@ -88,6 +90,7 @@ public class ConvertIfToSwitch {
         IfToSwitchSupport eval = new IfToSwitchSupport(ctx) {
                 boolean controlTypeChecked = false;
                 
+                @CheckForNull
                 @Override
                 protected TypeMirror acceptArgType(TypeMirror controlType, TypeMirror argType) {
                     if (!controlTypeChecked) {
@@ -111,6 +114,7 @@ public class ConvertIfToSwitch {
                 }
             
             
+            @CheckForNull
             protected TreePath matches(TreePath test, boolean initial) {
                 for (String pat : ConvertIfToSwitch.PATTERNS_INIT) {
                     if (MatcherUtilities.matches(ctx, test, pat, true)) {
@@ -122,6 +126,7 @@ public class ConvertIfToSwitch {
                 return null;
             }
 
+            @CheckForNull
             protected TreePath matchesChainedItem(TreePath test, TreePath variable) {
                 List<String> pats = new ArrayList<>(Arrays.asList(ConvertIfToSwitch.PATTERNS_ID));
                 if (getVariableMirror().getKind() == TypeKind.DECLARED) {

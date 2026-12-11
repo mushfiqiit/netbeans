@@ -40,11 +40,11 @@ import org.openide.util.Parameters;
  */
 public class ProxyLibraryImplementation extends ForwardingLibraryImplementation {
     private final LibrariesModel model;
-    private Map<String,List<URL>> newContents;
-    private String newName;
-    private String newDisplayName;
-    private String newDescription;
-    private Map<String,List<URI>> newURIContents;
+    @NullAllowed private Map<String,List<URL>> newContents;
+    @NullAllowed private String newName;
+    @NullAllowed private String newDisplayName;
+    @NullAllowed private String newDescription;
+    @NullAllowed private Map<String,List<URI>> newURIContents;
 
     @SuppressWarnings("LeakingThisInConstructor")
     private ProxyLibraryImplementation (
@@ -73,6 +73,7 @@ public class ProxyLibraryImplementation extends ForwardingLibraryImplementation 
         }
     }
 
+    @CheckForNull
     @Override
     public synchronized String getDescription() {
         if (this.newDescription != null) {
@@ -91,6 +92,7 @@ public class ProxyLibraryImplementation extends ForwardingLibraryImplementation 
         }
     }
 
+    @CheckForNull
     @Override
     public String getDisplayName() {
         if (!LibrariesSupport.supportsDisplayName(getDelegate())) {
@@ -116,7 +118,7 @@ public class ProxyLibraryImplementation extends ForwardingLibraryImplementation 
     }
     
     @Override
-    public void setDescription(String text) {
+    public void setDescription(@NullAllowed String text) {
         final String oldDescription;
         synchronized (this) {
             oldDescription = getDescription();

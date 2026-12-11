@@ -90,7 +90,9 @@ import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.Elements;
 import javax.lang.model.util.Types;
 import javax.tools.JavaFileObject;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import static org.netbeans.modules.java.source.save.PositionEstimator.*;
 
 /**
@@ -158,7 +160,7 @@ public class TreeFactory {
         return make.at(NOPOS).Indexed((JCExpression)array, (JCExpression)index);
     }
     
-    public ArrayTypeTree ArrayType(Tree type) {
+    public ArrayTypeTree ArrayType(@NullAllowed Tree type) {
         return make.at(NOPOS).TypeArray((JCExpression)type);
     }
     
@@ -166,7 +168,7 @@ public class TreeFactory {
         return make.at(NOPOS).Assert((JCExpression)condition, (JCExpression)detail);
     }
     
-    public AssignmentTree Assignment(ExpressionTree variable, ExpressionTree expression) {
+    public AssignmentTree Assignment(@NullAllowed ExpressionTree variable, ExpressionTree expression) {
         return make.at(NOPOS).Assign((JCExpression)variable, (JCExpression)expression);
     }
     
@@ -205,7 +207,7 @@ public class TreeFactory {
         return make.at(NOPOS).Block(isStatic ? Flags.STATIC : 0L, lb.toList());
     }
     
-    public BreakTree Break(CharSequence label) {
+    public BreakTree Break(@NullAllowed CharSequence label) {
         Name n = label != null ? names.fromString(label.toString()) : null;
         return make.at(NOPOS).Break(n);
     }
@@ -237,7 +239,7 @@ public class TreeFactory {
         return make.at(NOPOS).RecordPattern((JCExpression) deconstructor, pats.toList());
     }
 
-    public CaseTree Case(ExpressionTree expression, List<? extends StatementTree> statements) {
+    public CaseTree Case(@NullAllowed ExpressionTree expression, List<? extends StatementTree> statements) {
         return Case(expression != null ? Collections.singletonList(expression) : Collections.emptyList(), statements);
     }
     
@@ -249,7 +251,7 @@ public class TreeFactory {
         return CaseMultiplePatterns(expressions.stream().map(this::ConstantCaseLabel).toList(), null, body);
     }
     
-    public CaseTree CaseMultiplePatterns(List<? extends CaseLabelTree> expressions, ExpressionTree guard, Tree body) {
+    public CaseTree CaseMultiplePatterns(List<? extends CaseLabelTree> expressions, @NullAllowed ExpressionTree guard, Tree body) {
         if (expressions.isEmpty()) {
             expressions = Collections.singletonList(DefaultCaseLabel());
         }
@@ -261,7 +263,7 @@ public class TreeFactory {
         return make.at(NOPOS).Case(CaseKind.RULE, exprs.toList(), (JCExpression) guard, lb.toList(), (JCTree) body);
     }
 
-    public CaseTree CaseMultiplePatterns(List<? extends CaseLabelTree> expressions, ExpressionTree guard, List<? extends StatementTree> statements) {
+    public CaseTree CaseMultiplePatterns(List<? extends CaseLabelTree> expressions, @NullAllowed ExpressionTree guard, List<? extends StatementTree> statements) {
         if (expressions.isEmpty()) {
             expressions = Collections.singletonList(DefaultCaseLabel());
         }
@@ -281,7 +283,7 @@ public class TreeFactory {
     public ClassTree Class(ModifiersTree modifiers, 
                      CharSequence simpleName,
                      List<? extends TypeParameterTree> typeParameters,
-                     Tree extendsClause,
+                     @NullAllowed Tree extendsClause,
                      List<? extends Tree> implementsClauses,
                      List<? extends Tree> permitsClauses,
                      List<? extends Tree> memberDecls) 
@@ -334,8 +336,8 @@ public class TreeFactory {
         return Class(flags, (com.sun.tools.javac.util.List<JCAnnotation>) modifiers.getAnnotations(), simpleName, Collections.<TypeParameterTree>emptyList(), null, implementsClauses, Collections.emptyList(), memberDecls);
     }
     
-    public CompilationUnitTree CompilationUnit(PackageTree packageDecl,
-                                               List<? extends ImportTree> importDecls, 
+    public CompilationUnitTree CompilationUnit(@NullAllowed PackageTree packageDecl,
+                                               @NullAllowed List<? extends ImportTree> importDecls, 
                                                List<? extends Tree> typeDecls, 
                                                JavaFileObject sourceFile) {
 
@@ -359,8 +361,8 @@ public class TreeFactory {
     }
     
     public CompilationUnitTree CompilationUnit(@NonNull List<? extends AnnotationTree> packageAnnotations,
-                                               ExpressionTree packageDecl,
-                                               List<? extends ImportTree> importDecls, 
+                                               @NullAllowed ExpressionTree packageDecl,
+                                               @NullAllowed List<? extends ImportTree> importDecls, 
                                                List<? extends Tree> typeDecls, 
                                                JavaFileObject sourceFile) {
 
@@ -473,11 +475,11 @@ public class TreeFactory {
         return make.at(NOPOS).Ident(names.fromString(name.toString()));
     }
     
-    public IdentifierTree Identifier(Element element) {
+    public IdentifierTree Identifier(@NullAllowed Element element) {
         return make.at(NOPOS).Ident((Symbol)element);
     }
     
-    public IfTree If(ExpressionTree condition, StatementTree thenStatement, StatementTree elseStatement) {
+    public IfTree If(@NullAllowed ExpressionTree condition, @NullAllowed StatementTree thenStatement, @NullAllowed StatementTree elseStatement) {
         if (thenStatement != null &&
             thenStatement.getKind() == Tree.Kind.IF &&
             elseStatement != null && 
@@ -528,7 +530,7 @@ public class TreeFactory {
         return make.at(NOPOS).Lambda(params.toList(), (JCTree) body);
     }
 
-    public LiteralTree Literal(Object value) {
+    public LiteralTree Literal(@NullAllowed Object value) {
         try {
             if (value instanceof Boolean)  // workaround for javac issue 6504896
                 return make.at(NOPOS).Literal(TypeTag.BOOLEAN, value == Boolean.FALSE ? 0 : 1);
@@ -572,23 +574,23 @@ public class TreeFactory {
     
     public MethodTree Method(ModifiersTree modifiers,
                              CharSequence name,
-                             Tree returnType,
+                             @NullAllowed Tree returnType,
                              List<? extends TypeParameterTree> typeParameters,
                              List<? extends VariableTree> parameters,
                              List<? extends ExpressionTree> throwsList,
-                             BlockTree body,
-                             ExpressionTree defaultValue) {
+                             @NullAllowed BlockTree body,
+                             @NullAllowed ExpressionTree defaultValue) {
         return Method(modifiers, name, returnType, typeParameters, parameters, throwsList, body, defaultValue, false);
     }
     
     public MethodTree Method(ModifiersTree modifiers,
                              CharSequence name,
-                             Tree returnType,
+                             @NullAllowed Tree returnType,
                              List<? extends TypeParameterTree> typeParameters,
                              List<? extends VariableTree> parameters,
                              List<? extends ExpressionTree> throwsList,
-                             BlockTree body,
-                             ExpressionTree defaultValue,
+                             @NullAllowed BlockTree body,
+                             @NullAllowed ExpressionTree defaultValue,
                              boolean isVarArgs) {
         ListBuffer<JCTypeParameter> typarams = new ListBuffer<JCTypeParameter>();
         for (TypeParameterTree t : typeParameters)
@@ -687,9 +689,9 @@ public class TreeFactory {
         return make.at(NOPOS).Modifiers(((JCModifiers)oldMods).flags, anns.toList());
     }
     
-    public NewArrayTree NewArray(Tree elemtype, 
+    public NewArrayTree NewArray(@NullAllowed Tree elemtype, 
                                  List<? extends ExpressionTree> dimensions,
-                                 List<? extends ExpressionTree> initializers) {
+                                 @NullAllowed List<? extends ExpressionTree> initializers) {
         ListBuffer<JCExpression> dims = new ListBuffer<JCExpression>();
         for (ExpressionTree t : dimensions)
             dims.append((JCExpression)t);
@@ -702,11 +704,11 @@ public class TreeFactory {
         return make.at(NOPOS).NewArray((JCExpression)elemtype, dims.toList(), elems != null ? elems.toList() : null);
     }
     
-    public NewClassTree NewClass(ExpressionTree enclosingExpression, 
+    public NewClassTree NewClass(@NullAllowed ExpressionTree enclosingExpression, 
                           List<? extends ExpressionTree> typeArguments,
                           ExpressionTree identifier,
                           List<? extends ExpressionTree> arguments,
-                          ClassTree classBody) {
+                          @NullAllowed ClassTree classBody) {
         ListBuffer<JCExpression> typeargs = new ListBuffer<JCExpression>();
         for (ExpressionTree t : typeArguments)
             typeargs.append((JCExpression)t);
@@ -829,7 +831,7 @@ public class TreeFactory {
         return result;
     }
     
-    public ReturnTree Return(ExpressionTree expression) {
+    public ReturnTree Return(@NullAllowed ExpressionTree expression) {
         return make.at(NOPOS).Return((JCExpression)expression);
     }
     
@@ -859,7 +861,7 @@ public class TreeFactory {
     public TryTree Try(List<? extends Tree> resources,
                        BlockTree tryBlock,
                        List<? extends CatchTree> catchList, 
-                       BlockTree finallyBlock) {
+                       @NullAllowed BlockTree finallyBlock) {
         ListBuffer<JCTree> res = new ListBuffer<JCTree>();
         for (Tree t : resources)
             res.append((JCTree)t);
@@ -944,8 +946,8 @@ public class TreeFactory {
 
     public VariableTree Variable(ModifiersTree modifiers,
                                  CharSequence name,
-                                 Tree type,
-                                 ExpressionTree initializer) {
+                                 @NullAllowed Tree type,
+                                 @NullAllowed ExpressionTree initializer) {
         DeclKind kind = switch (type) {
             case null -> DeclKind.IMPLICIT;
             case VarTypeTree vtt -> DeclKind.VAR;
@@ -977,7 +979,7 @@ public class TreeFactory {
         return make.at(NOPOS).BindingPattern((JCVariableDecl) vt);
     }
 
-    public VariableTree Variable(VariableElement variable, ExpressionTree initializer) {
+    public VariableTree Variable(VariableElement variable, @NullAllowed ExpressionTree initializer) {
         return make.at(NOPOS).VarDef((Symbol.VarSymbol)variable, (JCExpression)initializer);
     }
     
@@ -985,7 +987,7 @@ public class TreeFactory {
         return make.at(NOPOS).WhileLoop((JCExpression)condition, (JCStatement)statement);
     }
     
-    public WildcardTree Wildcard(Kind kind, Tree type) {
+    public WildcardTree Wildcard(Kind kind, @NullAllowed Tree type) {
         final BoundKind boundKind;
         switch (kind) {
             case UNBOUNDED_WILDCARD:
@@ -1023,7 +1025,7 @@ public class TreeFactory {
         return modifyAnnotationAttrValue(annotation, index, null, Operation.REMOVE);
     }
 
-    private AnnotationTree modifyAnnotationAttrValue(AnnotationTree annotation, int index, ExpressionTree attrValue, Operation op) {
+    private AnnotationTree modifyAnnotationAttrValue(AnnotationTree annotation, int index, @NullAllowed ExpressionTree attrValue, Operation op) {
         AnnotationTree copy = annotation.getKind() == Kind.ANNOTATION
                 ? Annotation(annotation.getAnnotationType(), c(annotation.getArguments(), index, attrValue, op))
                 : TypeAnnotation(annotation.getAnnotationType(), c(annotation.getArguments(), index, attrValue, op));
@@ -1047,7 +1049,7 @@ public class TreeFactory {
         return modifyBlockStatement(block, index, null, Operation.REMOVE);
     }
     
-    private BlockTree modifyBlockStatement(BlockTree block, int index, StatementTree statement, Operation op) {
+    private BlockTree modifyBlockStatement(BlockTree block, int index, @NullAllowed StatementTree statement, Operation op) {
         BlockTree copy = Block(
             c(block.getStatements(), index, statement, op),
             block.isStatic()
@@ -1072,7 +1074,7 @@ public class TreeFactory {
         return modifyCaseStatement(kejs, index, null, Operation.REMOVE);
     }
     
-    private CaseTree modifyCaseStatement(CaseTree kejs, int index, StatementTree statement, Operation op) {
+    private CaseTree modifyCaseStatement(CaseTree kejs, int index, @NullAllowed StatementTree statement, Operation op) {
         CaseTree copy = CaseMultiplePatterns(
                 kejs.getLabels(),
                 kejs.getGuard(),
@@ -1098,7 +1100,7 @@ public class TreeFactory {
         return modifyModuleDirective(modle, index, null, Operation.REMOVE);
     }
     
-    private ModuleTree modifyModuleDirective(ModuleTree modle, int index, DirectiveTree directive, Operation op) {
+    private ModuleTree modifyModuleDirective(ModuleTree modle, int index, @NullAllowed DirectiveTree directive, Operation op) {
         ModuleTree copy = Module(Modifiers(0, modle.getAnnotations()),
                 modle.getModuleType(), modle.getName(),
                 c(modle.getDirectives(), index, directive, op));
@@ -1107,11 +1109,11 @@ public class TreeFactory {
     
     
     // ClassTree
-    public ClassTree addClassMember(ClassTree clazz, Tree member) {
+    public ClassTree addClassMember(ClassTree clazz, @NullAllowed Tree member) {
         return modifyClassMember(clazz, -1, member, Operation.ADD);
     }
     
-    public ClassTree insertClassMember(ClassTree clazz, int index, Tree member) {
+    public ClassTree insertClassMember(ClassTree clazz, int index, @NullAllowed Tree member) {
         return modifyClassMember(clazz, index, member, Operation.ADD);
     }
     
@@ -1123,7 +1125,7 @@ public class TreeFactory {
         return modifyClassMember(clazz, index, null, Operation.REMOVE);
     }
     
-    private ClassTree modifyClassMember(ClassTree clazz, int index, Tree member, Operation op) {
+    private ClassTree modifyClassMember(ClassTree clazz, int index, @NullAllowed Tree member, Operation op) {
         ClassTree copy = Class(
             clazz.getModifiers(),
             clazz.getSimpleName(),
@@ -1152,7 +1154,7 @@ public class TreeFactory {
         return modifyClassTypeParameter(clazz, index, null, Operation.REMOVE);
     }
 
-    private ClassTree modifyClassTypeParameter(ClassTree clazz, int index, TypeParameterTree typeParameter, Operation op) {
+    private ClassTree modifyClassTypeParameter(ClassTree clazz, int index, @NullAllowed TypeParameterTree typeParameter, Operation op) {
         ClassTree copy = Class(
             clazz.getModifiers(),
             clazz.getSimpleName(),
@@ -1181,7 +1183,7 @@ public class TreeFactory {
         return modifyClassImplementsClause(clazz, index, null, Operation.REMOVE);
     }
     
-    private ClassTree modifyClassImplementsClause(ClassTree clazz, int index, Tree implementsClause, Operation op) {
+    private ClassTree modifyClassImplementsClause(ClassTree clazz, int index, @NullAllowed Tree implementsClause, Operation op) {
         ClassTree copy = Class(
             clazz.getModifiers(),
             clazz.getSimpleName(),
@@ -1211,7 +1213,7 @@ public class TreeFactory {
         return modifyCompUnitTypeDecl(compilationUnit, index, null, Operation.REMOVE);
     }
     
-    private CompilationUnitTree modifyCompUnitTypeDecl(CompilationUnitTree compilationUnit, int index, Tree typeDeclaration, Operation op) {
+    private CompilationUnitTree modifyCompUnitTypeDecl(CompilationUnitTree compilationUnit, int index, @NullAllowed Tree typeDeclaration, Operation op) {
         CompilationUnitTree copy = CompilationUnit(
             compilationUnit.getPackageAnnotations(),
             compilationUnit.getPackageName(),
@@ -1239,7 +1241,7 @@ public class TreeFactory {
         return modifyCompUnitImport(compilationUnit, index, null, Operation.REMOVE);
     }
     
-    private CompilationUnitTree modifyCompUnitImport(CompilationUnitTree compilationUnit, int index, ImportTree importt, Operation op) {
+    private CompilationUnitTree modifyCompUnitImport(CompilationUnitTree compilationUnit, int index, @NullAllowed ImportTree importt, Operation op) {
         CompilationUnitTree copy = CompilationUnit(
             compilationUnit.getPackageAnnotations(),
             compilationUnit.getPackageName(),
@@ -1266,7 +1268,7 @@ public class TreeFactory {
         return modifyPackageAnnotation(cut, index, null, Operation.REMOVE);
     }
 
-    private CompilationUnitTree modifyPackageAnnotation(CompilationUnitTree cut, int index, AnnotationTree annotation, Operation op) {
+    private CompilationUnitTree modifyPackageAnnotation(CompilationUnitTree cut, int index, @NullAllowed AnnotationTree annotation, Operation op) {
         CompilationUnitTree copy = CompilationUnit(
                 c(cut.getPackageAnnotations(), index, annotation, op),
                 cut.getPackageName(),
@@ -1296,7 +1298,7 @@ public class TreeFactory {
         return modifyForLoopInitializer(forLoop, index, null, Operation.REMOVE);
     }
     
-    private ForLoopTree modifyForLoopInitializer(ForLoopTree forLoop, int index, StatementTree statement, Operation op) {
+    private ForLoopTree modifyForLoopInitializer(ForLoopTree forLoop, int index, @NullAllowed StatementTree statement, Operation op) {
         ForLoopTree copy = ForLoop(
             c(forLoop.getInitializer(), index, statement, op),
             forLoop.getCondition(),
@@ -1322,7 +1324,7 @@ public class TreeFactory {
         return modifyForLoopUpdate(forLoop, index, null, Operation.REMOVE);
     }
 
-    private ForLoopTree modifyForLoopUpdate(ForLoopTree forLoop, int index, ExpressionStatementTree update, Operation op) {
+    private ForLoopTree modifyForLoopUpdate(ForLoopTree forLoop, int index, @NullAllowed ExpressionStatementTree update, Operation op) {
         ForLoopTree copy = ForLoop(
             forLoop.getInitializer(),
             forLoop.getCondition(),
@@ -1349,7 +1351,7 @@ public class TreeFactory {
         return modifyMethodInvocationArgument(methodInvocation, index, null, Operation.REMOVE);
     }
     
-    private MethodInvocationTree modifyMethodInvocationArgument(MethodInvocationTree methodInvocation, int index, ExpressionTree argument, Operation op) {
+    private MethodInvocationTree modifyMethodInvocationArgument(MethodInvocationTree methodInvocation, int index, @NullAllowed ExpressionTree argument, Operation op) {
         MethodInvocationTree copy = MethodInvocation(
             (List<? extends ExpressionTree>) methodInvocation.getTypeArguments(),
             methodInvocation.getMethodSelect(),
@@ -1400,7 +1402,7 @@ public class TreeFactory {
         return modifyMethodTypeParameter(method, index, null, Operation.REMOVE);
     }
     
-    private MethodTree modifyMethodTypeParameter(MethodTree method, int index, TypeParameterTree typeParameter, Operation op) {
+    private MethodTree modifyMethodTypeParameter(MethodTree method, int index, @NullAllowed TypeParameterTree typeParameter, Operation op) {
         MethodTree copy = Method(
                 method.getModifiers(),
                 method.getName(),
@@ -1430,7 +1432,7 @@ public class TreeFactory {
         return modifyMethodParameter(method, index, null, Operation.REMOVE);
     }
     
-    private MethodTree modifyMethodParameter(MethodTree method, int index, VariableTree parameter, Operation op) {
+    private MethodTree modifyMethodParameter(MethodTree method, int index, @NullAllowed VariableTree parameter, Operation op) {
         MethodTree copy = Method(
                 method.getModifiers(),
                 method.getName(),
@@ -1460,7 +1462,7 @@ public class TreeFactory {
         return modifyMethodThrows(method, index, null, Operation.REMOVE);
     }
     
-    private MethodTree modifyMethodThrows(MethodTree method, int index, ExpressionTree throwz, Operation op) {
+    private MethodTree modifyMethodThrows(MethodTree method, int index, @NullAllowed ExpressionTree throwz, Operation op) {
         MethodTree copy = Method(
                 method.getModifiers(),
                 method.getName(),
@@ -1475,7 +1477,7 @@ public class TreeFactory {
     }
     
     // Modifiers
-    public ModifiersTree addModifiersAnnotation(ModifiersTree modifiers, AnnotationTree annotation) {
+    public ModifiersTree addModifiersAnnotation(ModifiersTree modifiers, @NullAllowed AnnotationTree annotation) {
         return modifyModifiersAnnotation(modifiers, -1, annotation, Operation.ADD);
     }
 
@@ -1483,7 +1485,7 @@ public class TreeFactory {
         return modifyModifiersAnnotation(modifiers, index, annotation, Operation.ADD);
     }
     
-    public ModifiersTree removeModifiersAnnotation(ModifiersTree modifiers, AnnotationTree annotation) {
+    public ModifiersTree removeModifiersAnnotation(ModifiersTree modifiers, @NullAllowed AnnotationTree annotation) {
         return modifyModifiersAnnotation(modifiers, -1, annotation, Operation.REMOVE);
     }
 
@@ -1491,7 +1493,7 @@ public class TreeFactory {
         return modifyModifiersAnnotation(modifiers, index, null, Operation.REMOVE);
     }
     
-    private ModifiersTree modifyModifiersAnnotation(ModifiersTree modifiers, int index, AnnotationTree annotation, Operation op) {
+    private ModifiersTree modifyModifiersAnnotation(ModifiersTree modifiers, int index, @NullAllowed AnnotationTree annotation, Operation op) {
         ModifiersTree copy = Modifiers(
             ((JCModifiers) modifiers).flags,
             c(modifiers.getAnnotations(), index, annotation, op)
@@ -1516,7 +1518,7 @@ public class TreeFactory {
         return modifyNewArrayDimension(newArray, index, null, Operation.REMOVE);
     }
     
-    private NewArrayTree modifyNewArrayDimension(NewArrayTree newArray, int index, ExpressionTree dimension, Operation op) {
+    private NewArrayTree modifyNewArrayDimension(NewArrayTree newArray, int index, @NullAllowed ExpressionTree dimension, Operation op) {
         NewArrayTree copy = NewArray(
             newArray.getType(),
             c(newArray.getDimensions(), index, dimension, op),
@@ -1541,7 +1543,7 @@ public class TreeFactory {
         return modifyNewArrayInitializer(newArray, index, null, Operation.REMOVE);
     }
     
-    private NewArrayTree modifyNewArrayInitializer(NewArrayTree newArray, int index, ExpressionTree initializer, Operation op) {
+    private NewArrayTree modifyNewArrayInitializer(NewArrayTree newArray, int index, @NullAllowed ExpressionTree initializer, Operation op) {
         NewArrayTree copy = NewArray(
             newArray.getType(),
             newArray.getDimensions(),
@@ -1567,7 +1569,7 @@ public class TreeFactory {
         return modifyNewClassArgument(newClass, index, null, Operation.REMOVE);
     }
     
-    private NewClassTree modifyNewClassArgument(NewClassTree newClass, int index, ExpressionTree argument, Operation op) {
+    private NewClassTree modifyNewClassArgument(NewClassTree newClass, int index, @NullAllowed ExpressionTree argument, Operation op) {
         NewClassTree copy = NewClass(
             newClass.getEnclosingExpression(),
             (List<ExpressionTree>) newClass.getTypeArguments(),
@@ -1594,7 +1596,7 @@ public class TreeFactory {
         return modifyNewClassTypeArgument(newClass, index, null, Operation.REMOVE);
     }
     
-    private NewClassTree modifyNewClassTypeArgument(NewClassTree newClass, int index, ExpressionTree typeArgument, Operation op) {
+    private NewClassTree modifyNewClassTypeArgument(NewClassTree newClass, int index, @NullAllowed ExpressionTree typeArgument, Operation op) {
         NewClassTree copy = NewClass(
             newClass.getEnclosingExpression(),
             c((List<ExpressionTree>) newClass.getTypeArguments(), index, typeArgument, op),
@@ -1622,7 +1624,7 @@ public class TreeFactory {
         return modifyParameterizedTypeTypeArgument(parameterizedType, index, null, Operation.REMOVE);
     }
     
-    private ParameterizedTypeTree modifyParameterizedTypeTypeArgument(ParameterizedTypeTree parameterizedType, int index, ExpressionTree argument, Operation op) {
+    private ParameterizedTypeTree modifyParameterizedTypeTypeArgument(ParameterizedTypeTree parameterizedType, int index, @NullAllowed ExpressionTree argument, Operation op) {
         ParameterizedTypeTree copy = ParameterizedType(
             parameterizedType.getType(),
             c((List<ExpressionTree>) parameterizedType.getTypeArguments(), index, argument, op)
@@ -1647,7 +1649,7 @@ public class TreeFactory {
         return modifySwitchCase(swic, index, null, Operation.REMOVE);
     }
 
-    private SwitchTree modifySwitchCase(SwitchTree swic, int index, CaseTree kejs, Operation op) {
+    private SwitchTree modifySwitchCase(SwitchTree swic, int index, @NullAllowed CaseTree kejs, Operation op) {
         SwitchTree copy = Switch(
             swic.getExpression(),
             c(swic.getCases(), index, kejs, op)
@@ -1672,7 +1674,7 @@ public class TreeFactory {
         return modifyTryCatch(traj, index, null, Operation.REMOVE);
     }
 
-    private TryTree modifyTryCatch(TryTree traj, int index, CatchTree kec, Operation op) {
+    private TryTree modifyTryCatch(TryTree traj, int index, @NullAllowed CatchTree kec, Operation op) {
         TryTree copy = Try(
             traj.getResources(),
             traj.getBlock(),
@@ -1698,7 +1700,7 @@ public class TreeFactory {
         return modifyTypeParameterBound(typeParameter, index, null, Operation.REMOVE);
     }
             
-    private TypeParameterTree modifyTypeParameterBound(TypeParameterTree typeParameter, int index, ExpressionTree bound, Operation op) {
+    private TypeParameterTree modifyTypeParameterBound(TypeParameterTree typeParameter, int index, @NullAllowed ExpressionTree bound, Operation op) {
         TypeParameterTree copy = TypeParameter(
             typeParameter.getName(),
             c((List<ExpressionTree>) typeParameter.getBounds(), index, bound, op)
@@ -1722,7 +1724,7 @@ public class TreeFactory {
         return modifyLambdaParameter(method, index, null, Operation.REMOVE);
     }
     
-    private LambdaExpressionTree modifyLambdaParameter(LambdaExpressionTree method, int index, VariableTree parameter, Operation op) {
+    private LambdaExpressionTree modifyLambdaParameter(LambdaExpressionTree method, int index, @NullAllowed VariableTree parameter, Operation op) {
         LambdaExpressionTree copy = LambdaExpression(
                 c(method.getParameters(), index, parameter, op),
                 method.getBody()
@@ -1737,7 +1739,7 @@ public class TreeFactory {
         return LambdaExpression(method.getParameters(),newBody);
     }
     
-    private <E extends Tree> List<E> c(List<? extends E> originalList, int index, E item, Operation operation) {
+    private <E extends Tree> List<E> c(List<? extends E> originalList, int index, @NullAllowed E item, Operation operation) {
         List<E> copy = new ArrayList<E>(originalList);
         switch (operation) {
             case ADD:
@@ -1780,7 +1782,7 @@ public class TreeFactory {
                      com.sun.tools.javac.util.List<JCAnnotation> annotations,
                      CharSequence simpleName,
                      List<? extends TypeParameterTree> typeParameters,
-                     Tree extendsClause,
+                     @NullAllowed Tree extendsClause,
                      List<? extends Tree> implementsClauses,
                      List<? extends Tree> permitsClauses,
                      List<? extends Tree> memberDecls) {
@@ -2007,7 +2009,7 @@ public class TreeFactory {
         return docMake.at(NOPOS).newLinkPlainTree(ref, label);
     }
 
-    public ReferenceTree Reference(ExpressionTree qualExpr, CharSequence member, List<? extends Tree> paramTypes) {
+    public ReferenceTree Reference(@NullAllowed ExpressionTree qualExpr, @NullAllowed CharSequence member, @NullAllowed List<? extends Tree> paramTypes) {
         try {
             com.sun.tools.javac.util.List<JCTree> paramTypesParam = null;
             if (paramTypes != null) {
@@ -2068,6 +2070,7 @@ public class TreeFactory {
             return "";
         }
 
+        @CheckForNull
         @Override
         public JCDiagnostic.DiagnosticPosition getPos() {
             return null;

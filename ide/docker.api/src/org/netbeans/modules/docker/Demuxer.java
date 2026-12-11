@@ -24,6 +24,7 @@ import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  *
@@ -44,6 +45,7 @@ public class Demuxer implements StreamItem.Fetcher {
         this.is = is;
     }
 
+    @CheckForNull
     @Override
     public StreamItem fetch() {
         try {

@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.javascript2.model;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript2.model.api.ModelUtils;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -57,13 +59,13 @@ public class JsObjectImpl extends JsElementImpl implements JsObject {
     private final NavigableMap<Integer, Collection<TypeUsage>> assignments = new TreeMap<>();
     private final Map<String, Integer>assignmentsReverse = new HashMap<>();
     private boolean hasName;
-    private Documentation documentation;
-    protected JsElement.Kind kind;
+    @NullAllowed private Documentation documentation;
+    @NullAllowed protected JsElement.Kind kind;
     private boolean isVirtual;
     private boolean isAnonymous;
 
     public JsObjectImpl(JsObject parent, Identifier name, OffsetRange offsetRange,
-            String mimeType, String sourceLabel) {
+            @NullAllowed String mimeType, @NullAllowed String sourceLabel) {
         super((parent != null ? parent.getFileObject() : null), name.getName(),
                 ModelUtils.PROTOTYPE.equals(name.getName()), offsetRange, EnumSet.of(Modifier.PUBLIC), mimeType, sourceLabel);
         this.declarationName = name;
@@ -75,7 +77,7 @@ public class JsObjectImpl extends JsElementImpl implements JsObject {
     }
 
     public JsObjectImpl(JsObject parent, Identifier name, OffsetRange offsetRange,
-            boolean isDeclared, Set<Modifier> modifiers, String mimeType, String sourceLabel) {
+            boolean isDeclared, Set<Modifier> modifiers, @NullAllowed String mimeType, @NullAllowed String sourceLabel) {
         super((parent != null ? parent.getFileObject() : null), name.getName(),
                 isDeclared, offsetRange, modifiers, mimeType, sourceLabel);
         this.declarationName = name;
@@ -86,12 +88,12 @@ public class JsObjectImpl extends JsElementImpl implements JsObject {
     }
 
     public JsObjectImpl(JsObject parent, Identifier name, OffsetRange offsetRange,
-            boolean isDeclared, String mimeType, String sourceLabel) {
+            boolean isDeclared, @NullAllowed String mimeType, @NullAllowed String sourceLabel) {
         this(parent, name, offsetRange, isDeclared, EnumSet.of(Modifier.PUBLIC), mimeType, sourceLabel);
     }
 
     protected JsObjectImpl(JsObject parent, String name, boolean isDeclared,
-            OffsetRange offsetRange, Set<Modifier> modifiers, String mimeType, String sourceLabel) {
+            OffsetRange offsetRange, Set<Modifier> modifiers, @NullAllowed String mimeType, @NullAllowed String sourceLabel) {
         super((parent != null ? parent.getFileObject() : null), name, isDeclared,
                 offsetRange, modifiers, mimeType, sourceLabel);
         this.declarationName = null;
@@ -670,6 +672,7 @@ public class JsObjectImpl extends JsElementImpl implements JsObject {
      * @param offset
      * @return return the object
      */
+    @CheckForNull
     private JsObjectImpl findRightTypeAssignment(int offset, JsObject global) {
         Collection<? extends TypeUsage> findedAssignments;
         JsObject current;
@@ -699,13 +702,14 @@ public class JsObjectImpl extends JsElementImpl implements JsObject {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Documentation getDocumentation() {
         return documentation;
     }
 
     @Override
-    public void setDocumentation(Documentation doc) {
+    public void setDocumentation(@NullAllowed Documentation doc) {
         this.documentation = doc;
     }
 
@@ -774,6 +778,7 @@ public class JsObjectImpl extends JsElementImpl implements JsObject {
      * @param toType    the new type or part of a type
      * @return null, if it's not possible to replace or the result FQN
      */
+    @CheckForNull
     protected String replaceTypeInFQN(String typeFQN, String fromType, String toType) {
         String typeR = null;
         if (typeFQN.isEmpty()) {

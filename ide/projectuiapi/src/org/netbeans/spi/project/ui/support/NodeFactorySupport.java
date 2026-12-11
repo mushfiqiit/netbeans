@@ -29,6 +29,7 @@ import java.util.List;
 import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.openide.nodes.AbstractNode;
@@ -118,9 +119,9 @@ public class NodeFactorySupport {
         private Project project;
         private List<NodeList<?>> nodeLists = new ArrayList<NodeList<?>>();
         private List<NodeFactory> factories = new ArrayList<NodeFactory>();
-        private Lookup.Result<NodeFactory> result;
+        @NullAllowed private Lookup.Result<NodeFactory> result;
         private final HashMap<NodeList<?>, List<NodeListKeyWrapper>> keys;
-        private RequestProcessor.Task task;
+        @NullAllowed private RequestProcessor.Task task;
         
         public DelegateChildren(Project proj, String path) {
             folderPath = path;
@@ -344,9 +345,9 @@ public class NodeFactorySupport {
      */ 
     private static class NodeListKeyWrapper  {
         NodeList nodeList;
-        Object object;
+        @NullAllowed Object object;
 
-        NodeListKeyWrapper(Object obj, NodeList list) {
+        NodeListKeyWrapper(@NullAllowed Object obj, NodeList list) {
             nodeList = list;
             object = obj;
         }

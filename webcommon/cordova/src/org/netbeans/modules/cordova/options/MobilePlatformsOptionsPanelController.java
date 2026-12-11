@@ -22,6 +22,7 @@ import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.webkit.debugging.api.network.Network;
 import org.netbeans.spi.options.OptionsPanelController;
 import org.openide.util.ChangeSupport;
@@ -41,7 +42,7 @@ import org.openide.util.RequestProcessor;
 })
 public final class MobilePlatformsOptionsPanelController extends OptionsPanelController {
 
-    private MobilePlatformsPanel panel;
+    @NullAllowed private MobilePlatformsPanel panel;
     private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
     private final ChangeSupport cs = new ChangeSupport(this);
     private boolean changed;

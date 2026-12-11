@@ -22,6 +22,7 @@ package org.netbeans.modules.php.editor.lexer;
 import java.io.IOException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.modules.php.project.api.PhpLanguageProperties;
 import org.netbeans.spi.lexer.Lexer;
@@ -59,6 +60,7 @@ public final class GSFPHPLexer implements Lexer<PHPTokenId> {
         }
     }
 
+    @CheckForNull
     @Override
     public Token<PHPTokenId> nextToken() {
         try {

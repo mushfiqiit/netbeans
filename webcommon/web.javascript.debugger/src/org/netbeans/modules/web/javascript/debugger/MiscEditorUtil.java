@@ -39,6 +39,8 @@ import javax.swing.SwingUtilities;
 import javax.swing.text.AbstractDocument;
 import javax.swing.text.Document;
 import javax.swing.text.StyledDocument;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.Session;
@@ -165,6 +167,7 @@ public final class MiscEditorUtil {
         }
     }
     
+    @CheckForNull
     public static NamesTranslator createNamesTranslator(Debugger debugger, Project project, String scriptURL, int lineNumber, int columnNumber) {
         if (!USE_SOURCE_MAPS) {
             return null;
@@ -182,6 +185,7 @@ public final class MiscEditorUtil {
      * and no project specific URL conversion is required. For example deserializing 
      * file:// protocol URLs or handling local file URLs directly entered by user.
      */
+    @CheckForNull
     public static Line getLine(final String filePath, final int lineNumber, final int columnNumber) {
         return getLineImpl(null, null, filePath, lineNumber, columnNumber);
     }
@@ -194,15 +198,18 @@ public final class MiscEditorUtil {
      * As this happens mainly when URL is coming from browser the Script parameter
      * is used in this method signature.
      */
-    public static Line getLine(final Debugger debugger, final Project project, final Script script, final int lineNumber, final int columnNumber) {
+    @CheckForNull
+    public static Line getLine(@NullAllowed final Debugger debugger, @NullAllowed final Project project, final Script script, final int lineNumber, final int columnNumber) {
         return getLineImpl(debugger, project, script.getURL(), lineNumber, columnNumber);
     }
     
+    @CheckForNull
     public static Line getLine(final Debugger debugger, final Project project, final String stringURL, final int lineNumber, final int columnNumber) {
         return getLineImpl(debugger, project, stringURL, lineNumber, columnNumber);
     }
     
-    private static Line getLineImpl(final Debugger debugger, Project project, final String filePath, int lineNumber, int columnNumber) {
+    @CheckForNull
+    private static Line getLineImpl(@NullAllowed final Debugger debugger, @NullAllowed Project project, final String filePath, int lineNumber, int columnNumber) {
         if (filePath == null || lineNumber < 0) {
             return null;
         }
@@ -239,7 +246,8 @@ public final class MiscEditorUtil {
         }
     }
     
-    private static FileObject getFile(Project project, String filePath) {
+    @CheckForNull
+    private static FileObject getFile(@NullAllowed Project project, String filePath) {
         FileObject fileObject = null;
         try {
             URI uri = URI.create(filePath);
@@ -303,6 +311,7 @@ public final class MiscEditorUtil {
         return mappedSourceFiles;
     }
 
+    @CheckForNull
     public static Line getLine(final FileObject fileObject, final int lineNumber) {
         if (fileObject != null) {
             LineCookie lineCookie = MiscEditorUtil.getLineCookie(fileObject);
@@ -325,6 +334,7 @@ public final class MiscEditorUtil {
         return null;
     }
 
+    @CheckForNull
     public static LineCookie getLineCookie(final FileObject fo) {
         LineCookie result = null;
         try {
@@ -338,7 +348,7 @@ public final class MiscEditorUtil {
         return result;
     }
 
-    public static void showLine(final Line line, final boolean toFront) {
+    public static void showLine(@NullAllowed final Line line, final boolean toFront) {
         if (line == null) {
             return;
         }
@@ -362,6 +372,7 @@ public final class MiscEditorUtil {
      * {@link NbJSUtil#isJavascriptSource supported mime-types}. For unsupported
      * ones returns <code>null</code>.
      */
+    @CheckForNull
     public static Line getCurrentLine() {
         FileObject fo = EditorContextDispatcher.getDefault().getCurrentFile();
         if (fo == null) {
@@ -561,6 +572,7 @@ public final class MiscEditorUtil {
         }
     }
 
+    @CheckForNull
     private static Context retrieveContext(DebuggerEngine en) {
         CallFrame cf = null;
         Debugger d = null;
@@ -608,7 +620,7 @@ public final class MiscEditorUtil {
         setupContext(editorPane, url, line, null);
     }
 
-    public static void setupContext(final JEditorPane editorPane, String url, final int line, final Debugger debugger) {
+    public static void setupContext(final JEditorPane editorPane, @NullAllowed String url, final int line, @NullAllowed final Debugger debugger) {
         final FileObject file;
         try {
             file = URLMapper.findFileObject (new URL (url));
@@ -675,9 +687,9 @@ public final class MiscEditorUtil {
     }
 
     private static final class Context {
-        public String url;
+        @NullAllowed public String url;
         public int line;
-        public Debugger debugger;
+        @NullAllowed public Debugger debugger;
     }
     
     private static class SourceMapsTranslatorDelegate implements SourceMapsTranslator {
@@ -701,7 +713,7 @@ public final class MiscEditorUtil {
         }
 
         @Override
-        public void unregisterTranslation(FileObject source) {
+        public void unregisterTranslation(@NullAllowed FileObject source) {
             smt1.unregisterTranslation(source);
         }
         
@@ -732,6 +744,7 @@ public final class MiscEditorUtil {
             return l;
         }
 
+        @CheckForNull
         @Override
         public List<FileObject> getSourceFiles(FileObject compiledFile) {
             List<FileObject> sourceFiles = smt1.getSourceFiles(compiledFile);

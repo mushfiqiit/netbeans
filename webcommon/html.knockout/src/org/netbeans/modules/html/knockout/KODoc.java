@@ -35,6 +35,7 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.modules.html.knockout.model.Binding;
 import org.openide.modules.Places;
@@ -54,7 +55,7 @@ public class KODoc {
 
     private static final Logger LOG = Logger.getLogger(KODoc.class.getSimpleName()); //NOI18N
     private static RequestProcessor RP = new RequestProcessor(KODoc.class);
-    private static KODoc INSTANCE;
+    @NullAllowed private static KODoc INSTANCE;
     private boolean loadingStarted;
     
     private static final String CACHE_FOLDER_NAME = "knockout-doc"; //NOI18N
@@ -156,7 +157,7 @@ public class KODoc {
             LOG.log(Level.FINE, "Loading doc finished."); //NOI18N
         }
     }
-    private KOHelpItem binding;
+    @NullAllowed private KOHelpItem binding;
     private Iterator<KOHelpItem> bindings;
     private ProgressHandle progress;
     private int loaded = 0;

@@ -26,6 +26,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.Set;
 import javax.tools.JavaFileObject;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
@@ -48,6 +49,7 @@ abstract class ProxyArchive implements Archive {
         this.delegates = delegates;
     }
 
+    @CheckForNull
     @Override
     public JavaFileObject getFile(String name) throws IOException {
         for (Archive delegate : delegates) {
@@ -59,6 +61,7 @@ abstract class ProxyArchive implements Archive {
         return null;
     }
 
+    @CheckForNull
     @Override
     public URI getDirectory(String dirName) throws IOException {
         for (Archive delegate : delegates) {
@@ -77,8 +80,9 @@ abstract class ProxyArchive implements Archive {
         }
     }
 
+    @CheckForNull
     @Override
-    public JavaFileObject create(String relativeName, JavaFileFilterImplementation filter) throws UnsupportedOperationException {
+    public JavaFileObject create(String relativeName, @NullAllowed JavaFileFilterImplementation filter) throws UnsupportedOperationException {
         for (Archive delegate : delegates) {
             try {
                 return delegate.create(relativeName, filter);

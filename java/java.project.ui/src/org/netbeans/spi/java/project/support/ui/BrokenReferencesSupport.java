@@ -420,7 +420,7 @@ public class BrokenReferencesSupport {
 
     private static final class ProjectDecorator implements Project {
 
-        private final Project delegate;
+        @NullAllowed private final Project delegate;
         private final Lookup lookup;
 
         private ProjectDecorator(

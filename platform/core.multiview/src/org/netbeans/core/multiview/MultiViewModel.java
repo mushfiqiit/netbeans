@@ -27,6 +27,7 @@ import java.util.HashSet;
 import java.util.Map;
 import javax.swing.ButtonGroup;
 import javax.swing.ButtonModel;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.core.api.multiview.MultiViewPerspective;
 import org.netbeans.core.spi.multiview.MultiViewDescription;
 import org.netbeans.core.spi.multiview.MultiViewElement;
@@ -50,7 +51,7 @@ class MultiViewModel {
     private ButtonGroup group;
     private ButtonGroup groupSplit;
     private Collection<MultiViewElement> shownElements;
-    private ArrayList<ElementSelectionListener> listeners;
+    @NullAllowed private ArrayList<ElementSelectionListener> listeners;
     private ActionRequestObserverFactory observerFactory;
     
     MultiViewModel(MultiViewDescription[] descs, MultiViewDescription defaultDescr, 
@@ -61,7 +62,7 @@ class MultiViewModel {
     /**
      * constructor used at deserialization...
      */
-    MultiViewModel(MultiViewDescription[] descs, MultiViewDescription defaultDescr, 
+    MultiViewModel(MultiViewDescription[] descs, @NullAllowed MultiViewDescription defaultDescr, 
                    MultiViewModel.ActionRequestObserverFactory factory, Map<MultiViewDescription, MultiViewElement> existingElements) {
         observerFactory = factory;
         nestedElements = new HashMap<MultiViewDescription, MultiViewElement>();

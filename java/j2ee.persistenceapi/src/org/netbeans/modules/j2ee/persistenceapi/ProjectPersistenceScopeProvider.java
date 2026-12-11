@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.j2ee.persistenceapi;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.j2ee.persistence.api.PersistenceScope;
@@ -32,6 +33,7 @@ import org.openide.filesystems.FileObject;
 @org.openide.util.lookup.ServiceProvider(service=org.netbeans.modules.j2ee.persistence.spi.PersistenceScopeProvider.class)
 public class ProjectPersistenceScopeProvider implements PersistenceScopeProvider {
 
+    @CheckForNull
     public PersistenceScope findPersistenceScope(FileObject fo) {
         Project project = FileOwnerQuery.getOwner(fo);
         if (project != null) {

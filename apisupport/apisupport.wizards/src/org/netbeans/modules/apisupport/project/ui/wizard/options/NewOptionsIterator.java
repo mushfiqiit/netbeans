@@ -28,6 +28,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.api.UIUtil;
 import org.netbeans.modules.apisupport.project.ui.wizard.common.CreatedModifiedFiles;
 import org.netbeans.modules.apisupport.project.api.Util;
@@ -60,7 +61,7 @@ import org.openide.util.NbBundle;
 @Messages("template_options=Options Panel")
 public final class NewOptionsIterator extends BasicWizardIterator {
     
-    private NewOptionsIterator.DataModel data;
+    @NullAllowed private NewOptionsIterator.DataModel data;
     
     private NewOptionsIterator() {  /* Use factory method. */ }
     

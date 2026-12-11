@@ -23,6 +23,7 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Cancellable;
 import org.openide.util.Exceptions;
 
@@ -31,7 +32,7 @@ import org.openide.util.Exceptions;
  */
 class BackendLauncher {
     private final Callable<Cancellable> launcher;
-    Future<Cancellable> futureCancellable;
+    @NullAllowed Future<Cancellable> futureCancellable;
 
     BackendLauncher(Callable<Cancellable> launcher) {
         this.launcher = launcher;

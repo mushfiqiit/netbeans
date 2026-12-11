@@ -22,6 +22,7 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.classpath.GlobalPathRegistry;
 import org.netbeans.modules.java.hints.spiimpl.batch.BatchSearch.Folder;
@@ -101,6 +102,7 @@ public class Scopes {
         };
     }
     
+    @CheckForNull
     public static IndexEnquirer findIndexEnquirer(FileObject root, ProgressHandleWrapper progress, boolean recursive) {
         for (MapIndices mi : Lookup.getDefault().lookupAll(MapIndices.class)) {
             IndexEnquirer r = mi.findIndex(root, progress, recursive);

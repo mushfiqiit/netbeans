@@ -23,6 +23,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 import org.gradle.tooling.ConfigurableLauncher;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
@@ -78,7 +79,7 @@ public final class GradleExecConfiguration implements ProjectConfiguration {
     /**
      * Descriptive name. Used mainly for builtin configurations. May be {@code null}
      */
-    private String displayName;
+    @NullAllowed private String displayName;
     
     /**
      * Project properties effective in this configuration.
@@ -109,6 +110,7 @@ public final class GradleExecConfiguration implements ProjectConfiguration {
         return id;
     }
 
+    @CheckForNull
     public String getName() {
         return displayName;
     }
@@ -130,7 +132,7 @@ public final class GradleExecConfiguration implements ProjectConfiguration {
         }
     }
     
-    void setDisplayName(String displayName) {
+    void setDisplayName(@NullAllowed String displayName) {
         if (displayName == null || "".equals(displayName.trim())) {
             this.displayName = null;
         } else {
@@ -154,7 +156,7 @@ public final class GradleExecConfiguration implements ProjectConfiguration {
     }
 
     @Override
-    public boolean equals(Object obj) {
+    public boolean equals(@NullAllowed Object obj) {
         if (this == obj) {
             return true;
         }
@@ -211,7 +213,7 @@ public final class GradleExecConfiguration implements ProjectConfiguration {
     static {
         GradleExecAccessor.setInstance(new GradleExecAccessor() {
             @Override
-            public GradleExecConfiguration create(String id, String dispName, Map<String, String> projectProps, String cmdline) {
+            public GradleExecConfiguration create(String id, @NullAllowed String dispName, Map<String, String> projectProps, @NullAllowed String cmdline) {
                 GradleExecConfiguration cfg = new GradleExecConfiguration(id);
                 cfg.setDisplayName(dispName == null || dispName.trim().isEmpty() ? null : dispName.trim());
                 cfg.setCommandLineArgs(cmdline == null || cmdline.trim().isEmpty() ? "" : cmdline.trim());
@@ -221,7 +223,7 @@ public final class GradleExecConfiguration implements ProjectConfiguration {
 
             public GradleExecConfiguration update(
                     GradleExecConfiguration conf,
-                    String dispName, Map<String, String> projectProps, String cmdline) {
+                    @NullAllowed String dispName, @NullAllowed Map<String, String> projectProps, @NullAllowed String cmdline) {
                 conf.setDisplayName(dispName == null || dispName.trim().isEmpty() ? null : dispName.trim());
                 conf.setCommandLineArgs(cmdline == null || cmdline.trim().isEmpty() ? "" : cmdline.trim());
                 conf.setProjectProperties(new LinkedHashMap<>(projectProps == null ? Collections.emptyMap() : projectProps));

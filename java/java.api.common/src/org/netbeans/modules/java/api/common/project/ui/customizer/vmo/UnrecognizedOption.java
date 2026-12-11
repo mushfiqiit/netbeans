@@ -21,17 +21,18 @@ package org.netbeans.modules.java.api.common.project.ui.customizer.vmo;
 import org.antlr.runtime.RecognitionException;
 import org.antlr.runtime.Token;
 import org.antlr.runtime.TokenStream;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * @author Rastislav Komara
  */
 public class UnrecognizedOption extends SwitchNode {
-    private final TokenStream input;
+    @NullAllowed private final TokenStream input;
     private final Token start;
     private final Token stop;
     private final RecognitionException e;
 
-    public UnrecognizedOption(TokenStream input, Token start, Token stop, RecognitionException e) {
+    public UnrecognizedOption(@NullAllowed TokenStream input, Token start, Token stop, RecognitionException e) {
         super(start);        
         this.input = input;
         this.start = start;

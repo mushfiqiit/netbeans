@@ -24,6 +24,8 @@ import javax.lang.model.element.Element;
 import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.Modifier;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.*;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
 import org.netbeans.modules.refactoring.api.Problem;
@@ -57,6 +59,7 @@ public final class PullUpRefactoringPlugin extends JavaRefactoringPlugin {
         this.treePathHandle = refactoring.getSourceType();
     }
 
+    @CheckForNull
     @Override
     protected JavaSource getJavaSource(Phase p) {
         switch (p) {
@@ -65,6 +68,7 @@ public final class PullUpRefactoringPlugin extends JavaRefactoringPlugin {
         }
     }
 
+    @CheckForNull
     @Override
     protected Problem preCheck(CompilationController cc) throws IOException {
         fireProgressListenerStart(AbstractRefactoring.PRE_CHECK, 4);
@@ -119,6 +123,7 @@ public final class PullUpRefactoringPlugin extends JavaRefactoringPlugin {
     }
 
     
+    @CheckForNull
     @Override
     public Problem fastCheckParameters() {
         MemberInfo<ElementHandle<? extends Element>>[] info = refactoring.getMembers();
@@ -164,6 +169,7 @@ public final class PullUpRefactoringPlugin extends JavaRefactoringPlugin {
         return p;
     }
 
+    @CheckForNull
     @Override
     protected Problem checkParameters(CompilationController cc) throws IOException {
         fireProgressListenerStart(AbstractRefactoring.PRE_CHECK, 4);
@@ -249,6 +255,7 @@ public final class PullUpRefactoringPlugin extends JavaRefactoringPlugin {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Problem prepare(RefactoringElementsBag refactoringElements) {
         ClasspathInfo cpInfo = getClasspathInfo(refactoring);
@@ -263,6 +270,7 @@ public final class PullUpRefactoringPlugin extends JavaRefactoringPlugin {
         return problem;
     }
 
+    @CheckForNull
     protected FileObject getFileObject() {
         return treePathHandle.getFileObject();
     }
@@ -271,6 +279,7 @@ public final class PullUpRefactoringPlugin extends JavaRefactoringPlugin {
      * @param handle
      * @return
      */
+    @CheckForNull
     private static Collection<FileObject> getSuperTypesFiles(TreePathHandle handle) {
         try {
             SuperTypesTask ff;
@@ -284,7 +293,7 @@ public final class PullUpRefactoringPlugin extends JavaRefactoringPlugin {
 
     private static class SuperTypesTask implements CancellableTask<CompilationController> {
 
-        private Collection<FileObject> files;
+        @NullAllowed private Collection<FileObject> files;
         TreePathHandle handle;
 
         SuperTypesTask(TreePathHandle handle) {
@@ -306,6 +315,7 @@ public final class PullUpRefactoringPlugin extends JavaRefactoringPlugin {
             files = RefactoringUtils.elementsToFile(JavaRefactoringUtils.getSuperTypes((TypeElement) el, cc, true), cc.getClasspathInfo());
         }
 
+        @CheckForNull
         public Collection<FileObject> getFileObjects() {
             return files;
         }

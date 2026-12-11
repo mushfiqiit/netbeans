@@ -23,6 +23,7 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.util.concurrent.CancellationException;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.Session;
 import org.netbeans.api.debugger.jpda.CallStackFrame;
@@ -67,6 +68,7 @@ public final class ToolTipAnnotation extends AbstractJSToolTipAnnotation {
         });
     }
     
+    @CheckForNull
     @Override
     protected Pair<String, Object> evaluate(String expression, DebuggerEngine engine) throws CancellationException {
         Session session = engine.lookupFirst(null, Session.class);

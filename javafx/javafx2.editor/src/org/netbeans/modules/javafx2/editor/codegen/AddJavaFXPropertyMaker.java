@@ -44,6 +44,8 @@ import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.ElementFilter;
 import javax.lang.model.util.Elements;
 import javax.lang.model.util.Types;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.TreeMaker;
 import org.netbeans.api.java.source.TreeUtilities;
 import org.netbeans.api.java.source.WorkingCopy;
@@ -59,7 +61,7 @@ public class AddJavaFXPropertyMaker {
     private Scope scope;
     private TreeMaker make;
     private AddFxPropertyConfig config;
-    private String getterMethod;
+    @NullAllowed private String getterMethod;
     private boolean hasGet;
 
     public AddJavaFXPropertyMaker(WorkingCopy javac, Scope scope, TreeMaker make, AddFxPropertyConfig config) {
@@ -104,7 +106,7 @@ public class AddJavaFXPropertyMaker {
         return getter;
     }
 
-    private MethodTree createProperty(ModifiersTree mods, DeclaredType selectedType, ExecutableElement wrapperMethod) {
+    private MethodTree createProperty(ModifiersTree mods, DeclaredType selectedType, @NullAllowed ExecutableElement wrapperMethod) {
         String getterName = config.getName() + "Property";
         ExpressionTree expression;
         if (wrapperMethod == null) {
@@ -118,6 +120,7 @@ public class AddJavaFXPropertyMaker {
         return getter;
     }
 
+    @CheckForNull
     public List<Tree> createMembers() {
         Elements elements = javac.getElements();
         TypeElement readOnlyProperty = elements.getTypeElement("javafx.beans.property.ReadOnlyProperty");

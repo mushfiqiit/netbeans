@@ -19,9 +19,11 @@
 package org.netbeans.modules.autoupdate.updateprovider;
 
 import java.util.Objects;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 public class MessageDigestValue {
-    private String algorithm;
+    @NullAllowed private String algorithm;
     private String value;
 
     public MessageDigestValue() {
@@ -32,6 +34,7 @@ public class MessageDigestValue {
         this.value = value;
     }
 
+    @CheckForNull
     public String getAlgorithm() {
         return algorithm;
     }

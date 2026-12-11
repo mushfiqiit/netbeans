@@ -34,6 +34,7 @@ import javax.swing.AbstractAction;
 import javax.swing.Action;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectInformation;
 import org.netbeans.api.project.ProjectManager;
@@ -213,9 +214,9 @@ public class ModulesNodeFactory implements NodeFactory {
     static final class AddNewLibraryWrapperAction extends AbstractAction {
 
         private final Project suiteProvider;
-        private final NbModuleProject target;
+        @NullAllowed private final NbModuleProject target;
 
-        public AddNewLibraryWrapperAction(final Project suiteProvider, final NbModuleProject target) {
+        public AddNewLibraryWrapperAction(final Project suiteProvider, @NullAllowed final NbModuleProject target) {
             super(getMessage("CTL_AddNewLibrary"));
             this.suiteProvider = suiteProvider;
             this.target = target;

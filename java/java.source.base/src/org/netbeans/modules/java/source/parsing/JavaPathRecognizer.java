@@ -23,6 +23,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.modules.parsing.spi.indexing.PathRecognizer;
 
@@ -52,6 +53,7 @@ public class JavaPathRecognizer extends PathRecognizer {
         return BINARIES;
     }
 
+    @CheckForNull
     @Override
     public Set<String> getLibraryPathIds() {
         return null;

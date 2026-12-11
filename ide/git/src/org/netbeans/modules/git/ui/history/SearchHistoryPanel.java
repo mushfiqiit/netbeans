@@ -22,6 +22,7 @@ package org.netbeans.modules.git.ui.history;
 import java.awt.Color;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.NbBundle;
 import org.openide.explorer.ExplorerManager;
 import org.openide.nodes.Node;
@@ -87,12 +88,12 @@ class SearchHistoryPanel extends javax.swing.JPanel implements ExplorerManager.P
     
     private Action                  searchAction;
     private SearchExecutor          currentSearch;
-    private Search                  currentAdditionalSearch;
+    @NullAllowed private Search                  currentAdditionalSearch;
 
     private boolean                 criteriaVisible;
     private boolean                 searchInProgress;
     private List<RepositoryRevision> results;
-    private SummaryView             summaryView;    
+    @NullAllowed private SummaryView             summaryView;    
     private DiffResultsView         diffView;
     private Action nextAction;
     private Action prevAction;
@@ -103,11 +104,11 @@ class SearchHistoryPanel extends javax.swing.JPanel implements ExplorerManager.P
     private static final Icon ICON_EXPANDED = UIManager.getIcon("Tree.expandedIcon"); //NOI18N
     
     private int showingResults;
-    private List<GitLogEntry> logEntries;
+    @NullAllowed private List<GitLogEntry> logEntries;
     private boolean selectFirstRevision;
     private DiffResultsViewFactory diffViewFactory;
     private boolean searchStarted;
-    private String currentBranch;
+    @NullAllowed private String currentBranch;
     private final RepositoryInfo info;
     private final PropertyChangeListener list;
 
@@ -335,11 +336,11 @@ class SearchHistoryPanel extends javax.swing.JPanel implements ExplorerManager.P
         prevAction.setEnabled(!tbSummary.isSelected() && diffView != null && diffView.isPrevEnabled());
     }
 
-    void setResults(List<RepositoryRevision> newResults, int limit) {
+    void setResults(@NullAllowed List<RepositoryRevision> newResults, int limit) {
         setResults(newResults, false, limit);
     }
 
-    private void setResults(List<RepositoryRevision> newResults, boolean searching, int limit) {
+    private void setResults(@NullAllowed List<RepositoryRevision> newResults, boolean searching, int limit) {
         this.results = newResults;
         this.searchInProgress = searching;
         showingResults = limit;

@@ -24,6 +24,7 @@ import java.awt.Graphics;
 import java.awt.Insets;
 import java.awt.Rectangle;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.editor.Coloring;
 import org.netbeans.editor.EditorUI;
 
@@ -64,6 +65,7 @@ public abstract class EditorUiAccessor {
     public abstract int getLineHeight(EditorUI eui);
     public abstract Coloring getDefaultColoring(EditorUI eui);
     public abstract int getDefaultSpaceWidth(EditorUI eui);
+    @CheckForNull
     public abstract Map<?, ?> getRenderingHints(EditorUI eui);
     public abstract Rectangle getExtentBounds(EditorUI eui);
     public abstract Insets getTextMargin(EditorUI eui);

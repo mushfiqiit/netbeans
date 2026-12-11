@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.junit.ui;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.filesystems.FileObject;
 import org.openide.loaders.DataFolder;
 import org.openide.loaders.DataObject;
@@ -91,6 +92,7 @@ abstract class TestAction extends NodeAction {
 
     /**
      */
+    @CheckForNull
     static SourceGroup getSourceGroup(FileObject file, Project prj) {
         Sources src = ProjectUtils.getSources(prj);
         SourceGroup[] srcGrps = src.getSourceGroups(JavaProjectConstants.SOURCES_TYPE_JAVA);

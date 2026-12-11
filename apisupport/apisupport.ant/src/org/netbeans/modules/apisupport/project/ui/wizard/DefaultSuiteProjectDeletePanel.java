@@ -29,6 +29,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.api.progress.ProgressHandleFactory;
 import org.netbeans.modules.apisupport.project.ui.wizard.DefaultSuiteProjectOperationsImplementation.InvalidablePanel;
@@ -44,7 +45,7 @@ final class DefaultSuiteProjectDeletePanel extends javax.swing.JPanel implements
     private boolean enableDeleteModulesCheckBox;
     private ProgressHandle handle;
     private JComponent progressComponent;
-    private ProgressBar progressBar;
+    @NullAllowed private ProgressBar progressBar;
     
     public DefaultSuiteProjectDeletePanel(ProgressHandle handle, String projectDisplaName, String projectFolder, boolean hasSourcesToDelete, boolean enableDeleteModulesCheckBox) {
         this.projectDisplaName = projectDisplaName;

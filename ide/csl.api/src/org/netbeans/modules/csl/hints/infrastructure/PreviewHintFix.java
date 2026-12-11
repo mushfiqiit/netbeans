@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.csl.hints.infrastructure;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.PreviewableFix;
 import org.netbeans.modules.csl.api.EditList;
 import java.awt.Dialog;
@@ -69,6 +70,7 @@ final class PreviewHintFix implements EnhancedFix {
         return "    " + NbBundle.getMessage(PreviewHintFix.class, "PreviewHint");
     }
 
+    @CheckForNull
     public ChangeInfo implement() throws Exception {
         EditList edits = fix.getEditList();
 

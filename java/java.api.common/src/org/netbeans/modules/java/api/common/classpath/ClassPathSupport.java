@@ -33,8 +33,10 @@ import java.util.Set;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.project.ant.AntArtifact;
 import org.netbeans.api.project.libraries.Library;
@@ -79,7 +81,7 @@ public final class ClassPathSupport {
     private AntProjectHelper antProjectHelper;
     private UpdateHelper updateHelper;
     //@GuardedBy("ClassPathSupport.class")
-    private static Set<String> wellKnownPaths;
+    @NullAllowed private static Set<String> wellKnownPaths;
     private static String antArtifactPrefix = ANT_ARTIFACT_PREFIX;
         
     private Callback callback;
@@ -89,7 +91,7 @@ public final class ClassPathSupport {
                               ReferenceHelper referenceHelper,
                               AntProjectHelper antProjectHelper,
                               UpdateHelper updateHelper,
-                              Callback callback) {
+                              @NullAllowed Callback callback) {
         assert referenceHelper != null;
         this.evaluator = evaluator;
         this.referenceHelper = referenceHelper;
@@ -104,7 +106,7 @@ public final class ClassPathSupport {
         return itemsIterator(propertyValue, null);
     }
     
-    public Iterator<Item> itemsIterator( String propertyValue, String projectXMLElement ) {
+    public Iterator<Item> itemsIterator( String propertyValue, @NullAllowed String projectXMLElement ) {
         // XXX More performance frendly impl. would retrun a lazzy iterator.
         return itemsList( propertyValue, projectXMLElement ).iterator();
     }
@@ -113,7 +115,7 @@ public final class ClassPathSupport {
         return itemsList(propertyValue, null);
     }
     
-    public List<Item> itemsList( String propertyValue, String projectXMLElement ) {    
+    public List<Item> itemsList( String propertyValue, @NullAllowed String projectXMLElement ) {    
         
         String pe[] = PropertyUtils.tokenizePath( propertyValue == null ? "": propertyValue ); // NOI18N        
         List<Item> items = new ArrayList<Item>( pe.length );        
@@ -211,7 +213,7 @@ out:                for (int tmp = 0; tmp == 0; tmp++) {
     public String[] encodeToStrings(List<Item> classpath) {
         return encodeToStrings(classpath, null);
     }
-    public String[] encodeToStrings( List<Item> classpath, String projectXMLElement) {
+    public String[] encodeToStrings( List<Item> classpath, @NullAllowed String projectXMLElement) {
         return encodeToStrings(classpath, projectXMLElement, "classpath");
     }
     
@@ -223,7 +225,7 @@ out:                for (int tmp = 0; tmp == 0; tmp++) {
      * @return
      * @since 1.22
      */
-    public String[] encodeToStrings( List<Item> classpath, String projectXMLElement, String libraryVolumeType ) {
+    public String[] encodeToStrings( List<Item> classpath, @NullAllowed String projectXMLElement, String libraryVolumeType ) {
         List<String> items = new ArrayList<String>();
         for (Item item : classpath) {
             String reference = null;
@@ -361,17 +363,17 @@ out:                for (int tmp = 0; tmp == 0; tmp++) {
         private int type;
         private String property;
         private boolean broken;
-        private String sourceFilePath;
-        private String javadocFilePath;
+        @NullAllowed private String sourceFilePath;
+        @NullAllowed private String javadocFilePath;
         
-        private String initialSourceFilePath;
-        private String initialJavadocFilePath;
+        @NullAllowed private String initialSourceFilePath;
+        @NullAllowed private String initialJavadocFilePath;
         private String libraryName;
-        private String variableBasedProperty;
+        @NullAllowed private String variableBasedProperty;
         
         private Map<String, String> additionalProperties = new HashMap<String, String>();
 
-        private Item( int type, Object object, String property, boolean broken) {
+        private Item( int type, @NullAllowed Object object, String property, boolean broken) {
             this.type = type;
             this.object = object;
             this.broken = broken;
@@ -385,12 +387,12 @@ out:                for (int tmp = 0; tmp == 0; tmp++) {
             }
         }
         
-        private Item( int type, Object object, URI artifactURI, String property) {
+        private Item( int type, Object object, URI artifactURI, @NullAllowed String property) {
             this( type, object, property);
             this.artifactURI = artifactURI;
         }
         
-        private Item(int type, Object object, String property) {
+        private Item(int type, @NullAllowed Object object, @NullAllowed String property) {
             this(type, object, property, false);
         }
               
@@ -398,14 +400,14 @@ out:                for (int tmp = 0; tmp == 0; tmp++) {
             return additionalProperties.get(key);
         }
         
-        public void setAdditionalProperty(String key, String value) {
+        public void setAdditionalProperty(String key, @NullAllowed String value) {
             additionalProperties.put(key, value);
         }
         
         // Factory methods -----------------------------------------------------
         
         
-        public static Item create( Library library, String property) {
+        public static Item create( Library library, @NullAllowed String property) {
             if ( library == null ) {
                 throw new IllegalArgumentException( "library must not be null" ); // NOI18N
             }
@@ -417,7 +419,7 @@ out:                for (int tmp = 0; tmp == 0; tmp++) {
             return itm;
         }
         
-        public static Item create( AntArtifact artifact, URI artifactURI, String property) {
+        public static Item create( AntArtifact artifact, URI artifactURI, @NullAllowed String property) {
             if ( artifactURI == null ) {
                 throw new IllegalArgumentException( "artifactURI must not be null" ); // NOI18N
             }
@@ -427,7 +429,7 @@ out:                for (int tmp = 0; tmp == 0; tmp++) {
             return new Item( TYPE_ARTIFACT, artifact, artifactURI, property);
         }
         
-        public static Item create( String filePath, File base, String property, String variableBasedProperty) {
+        public static Item create( String filePath, File base, @NullAllowed String property, @NullAllowed String variableBasedProperty) {
             if ( filePath == null ) {
                 throw new IllegalArgumentException( "file path must not be null" ); // NOI18N
             }
@@ -501,6 +503,7 @@ out:                for (int tmp = 0; tmp == 0; tmp++) {
             return ((RelativePath)object).getFilePath();
         }
         
+        @CheckForNull
         public String getVariableBasedProperty() {
             if ( getType() != TYPE_JAR ) {
                 throw new IllegalArgumentException( "Item is not of required type - JAR" ); // NOI18N
@@ -600,6 +603,7 @@ out:                for (int tmp = 0; tmp == 0; tmp++) {
          * 
          * @return
          */
+        @CheckForNull
         public String getSourceFilePath() {
             return sourceFilePath;
         }
@@ -609,6 +613,7 @@ out:                for (int tmp = 0; tmp == 0; tmp++) {
          * 
          * @return
          */
+        @CheckForNull
         public String getJavadocFilePath() {
             return javadocFilePath;
         }
@@ -617,7 +622,7 @@ out:                for (int tmp = 0; tmp == 0; tmp++) {
          * only applicable to TYPE_JAR
          * 
          */
-        public void setJavadocFilePath(String javadoc) {
+        public void setJavadocFilePath(@NullAllowed String javadoc) {
             javadocFilePath = javadoc;
         }
         
@@ -625,11 +630,11 @@ out:                for (int tmp = 0; tmp == 0; tmp++) {
          * only applicable to TYPE_JAR
          * 
          */
-        public void setSourceFilePath(String source) {
+        public void setSourceFilePath(@NullAllowed String source) {
             sourceFilePath = source;
         }
         
-        private void setInitialSourceAndJavadoc(String source, String javadoc) {
+        private void setInitialSourceAndJavadoc(@NullAllowed String source, @NullAllowed String javadoc) {
             initialSourceFilePath = source;
             initialJavadocFilePath = javadoc;
             sourceFilePath = source;

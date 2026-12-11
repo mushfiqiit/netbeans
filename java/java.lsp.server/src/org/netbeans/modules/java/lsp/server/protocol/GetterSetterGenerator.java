@@ -46,6 +46,7 @@ import org.eclipse.lsp4j.CodeActionParams;
 import org.eclipse.lsp4j.Range;
 import org.eclipse.lsp4j.TextEdit;
 import org.eclipse.lsp4j.WorkspaceEdit;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CodeStyle;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.CompilationInfo;
@@ -176,6 +177,7 @@ public final class GetterSetterGenerator extends CodeActionsProvider {
         return future;
     }
 
+    @CheckForNull
     private WorkspaceEdit generate(int kind, String uri, int offset, List<QuickPickItem> fields) throws IOException, IllegalArgumentException {
         FileObject file = Utils.fromUri(uri);
         JavaSource js = JavaSource.forFileObject(file);

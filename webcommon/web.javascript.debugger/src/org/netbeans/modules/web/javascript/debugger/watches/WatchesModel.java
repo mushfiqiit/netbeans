@@ -24,6 +24,8 @@ import java.beans.PropertyChangeListener;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.DebuggerManagerAdapter;
 import org.netbeans.api.debugger.Watch;
@@ -50,7 +52,7 @@ public final class WatchesModel extends VariablesModel implements TreeModelFilte
             WatchesModel.class.getCanonicalName());
     
     private final Map<Watch, ScopedRemoteObject> evaluatedWatches = new HashMap<Watch, ScopedRemoteObject>();
-    private CallFrame evaluatedWatchesFrame;
+    @NullAllowed private CallFrame evaluatedWatchesFrame;
     private WatchesListener listener;
     
     public WatchesModel(final ContextProvider contextProvider) {
@@ -216,6 +218,7 @@ public final class WatchesModel extends VariablesModel implements TreeModelFilte
 
     // TableModel implementation ...............................................
 
+    @CheckForNull
     @Override
     public Object getValueAt(Object node, String columnID) throws
             UnknownTypeException {

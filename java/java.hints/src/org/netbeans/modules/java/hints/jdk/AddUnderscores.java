@@ -22,6 +22,7 @@ import com.sun.source.tree.Tree.Kind;
 import com.sun.source.util.TreePath;
 import java.util.prefs.Preferences;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.WorkingCopy;
 import org.netbeans.api.lexer.TokenSequence;
@@ -46,6 +47,7 @@ import org.openide.util.NbBundle;
 public class AddUnderscores {
     public static final String ID = "org.netbeans.modules.java.hints.jdk.AddUnderscores";
 
+    @CheckForNull
     @TriggerTreeKind({Kind.INT_LITERAL, Kind.LONG_LITERAL})
     public static ErrorDescription hint(HintContext ctx) {
         TreePath tp = ctx.getPath();

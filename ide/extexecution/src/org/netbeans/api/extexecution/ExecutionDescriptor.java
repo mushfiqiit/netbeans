@@ -25,6 +25,7 @@ import java.util.function.Consumer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.CheckReturnValue;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
@@ -51,9 +52,9 @@ public final class ExecutionDescriptor {
 
     // TODO provide constants for common descriptors (are there any?)
 
-    private final Runnable preExecution;
+    @NullAllowed private final Runnable preExecution;
 
-    private final Consumer<? super Integer> postExecution;
+    @NullAllowed private final Consumer<? super Integer> postExecution;
 
     private final boolean suspend;
 
@@ -73,27 +74,27 @@ public final class ExecutionDescriptor {
 
     private final boolean frontWindowOnError;
 
-    private final LineConvertorFactory outConvertorFactory;
+    @NullAllowed private final LineConvertorFactory outConvertorFactory;
 
-    private final LineConvertorFactory errConvertorFactory;
+    @NullAllowed private final LineConvertorFactory errConvertorFactory;
 
-    private final InputProcessorFactory outProcessorFactory;
+    @NullAllowed private final InputProcessorFactory outProcessorFactory;
     
-    private final InputProcessorFactory2 outProcessorFactory2;
+    @NullAllowed private final InputProcessorFactory2 outProcessorFactory2;
 
-    private final InputProcessorFactory errProcessorFactory;
+    @NullAllowed private final InputProcessorFactory errProcessorFactory;
     
-    private final InputProcessorFactory2 errProcessorFactory2;
+    @NullAllowed private final InputProcessorFactory2 errProcessorFactory2;
 
-    private final InputOutput inputOutput;
+    @NullAllowed private final InputOutput inputOutput;
 
-    private final RerunCondition rerunCondition;
+    @NullAllowed private final RerunCondition rerunCondition;
 
-    private final RerunCallback rerunCallback;
+    @NullAllowed private final RerunCallback rerunCallback;
 
-    private final String optionsPath;
+    @NullAllowed private final String optionsPath;
 
-    private final Charset charset;
+    @NullAllowed private final Charset charset;
 
     /**
      * Creates the new descriptor. All properties are initalized to
@@ -152,6 +153,7 @@ public final class ExecutionDescriptor {
         return new ExecutionDescriptor(data.inputOutput(io));
     }
 
+    @CheckForNull
     InputOutput getInputOutput() {
         return inputOutput;
     }
@@ -405,6 +407,7 @@ public final class ExecutionDescriptor {
         return new ExecutionDescriptor(data.outProcessorFactory(outProcessorFactory));
     }
 
+    @CheckForNull
     InputProcessorFactory getOutProcessorFactory() {
         return outProcessorFactory;
     }
@@ -444,6 +447,7 @@ public final class ExecutionDescriptor {
         return new ExecutionDescriptor(data.outProcessorFactory(outProcessorFactory));
     }
 
+    @CheckForNull
     InputProcessorFactory2 getOutProcessorFactory2() {
         return outProcessorFactory2;
     }
@@ -480,6 +484,7 @@ public final class ExecutionDescriptor {
         return new ExecutionDescriptor(data.errProcessorFactory(errProcessorFactory));
     }
 
+    @CheckForNull
     InputProcessorFactory getErrProcessorFactory() {
         return errProcessorFactory;
     }
@@ -519,6 +524,7 @@ public final class ExecutionDescriptor {
         return new ExecutionDescriptor(data.errProcessorFactory(errProcessorFactory));
     }
 
+    @CheckForNull
     InputProcessorFactory2 getErrProcessorFactory2() {
         return errProcessorFactory2;
     }
@@ -550,6 +556,7 @@ public final class ExecutionDescriptor {
         return new ExecutionDescriptor(data.outConvertorFactory(convertorFactory));
     }
 
+    @CheckForNull
     LineConvertorFactory getOutConvertorFactory() {
         return outConvertorFactory;
     }
@@ -581,6 +588,7 @@ public final class ExecutionDescriptor {
         return new ExecutionDescriptor(data.errConvertorFactory(convertorFactory));
     }
 
+    @CheckForNull
     LineConvertorFactory getErrConvertorFactory() {
         return errConvertorFactory;
     }
@@ -605,6 +613,7 @@ public final class ExecutionDescriptor {
         return new ExecutionDescriptor(data.preExecution(preExecution));
     }
 
+    @CheckForNull
     Runnable getPreExecution() {
         return preExecution;
     }
@@ -652,6 +661,7 @@ public final class ExecutionDescriptor {
         return new ExecutionDescriptor(data.postExecution(postExecution));
     }
 
+    @CheckForNull
     Consumer<? super Integer> getPostExecution() {
         return postExecution;
     }
@@ -677,6 +687,7 @@ public final class ExecutionDescriptor {
         return new ExecutionDescriptor(data.rerunCondition(rerunCondition));
     }
 
+    @CheckForNull
     RerunCondition getRerunCondition() {
         return rerunCondition;
     }
@@ -702,6 +713,7 @@ public final class ExecutionDescriptor {
         return new ExecutionDescriptor(data.rerunCallback(rerunCallback));
     }
 
+    @CheckForNull
     RerunCallback getRerunCallback() {
         return rerunCallback;
     }
@@ -733,6 +745,7 @@ public final class ExecutionDescriptor {
         return new ExecutionDescriptor(data.optionsPath(optionsPath));
     }
 
+    @CheckForNull
     String getOptionsPath() {
         return optionsPath;
     }
@@ -762,6 +775,7 @@ public final class ExecutionDescriptor {
         return new ExecutionDescriptor(data.charset(charset));
     }
 
+    @CheckForNull
     Charset getCharset() {
         return charset;
     }
@@ -863,9 +877,9 @@ public final class ExecutionDescriptor {
 
     private static final class DescriptorData {
 
-        private Runnable preExecution;
+        @NullAllowed private Runnable preExecution;
 
-        private Consumer<? super Integer> postExecution;
+        @NullAllowed private Consumer<? super Integer> postExecution;
 
         private boolean suspend;
 
@@ -885,27 +899,27 @@ public final class ExecutionDescriptor {
 
         private boolean frontWindowOnError;
 
-        private LineConvertorFactory outConvertorFactory;
+        @NullAllowed private LineConvertorFactory outConvertorFactory;
 
-        private LineConvertorFactory errConvertorFactory;
+        @NullAllowed private LineConvertorFactory errConvertorFactory;
 
-        private InputProcessorFactory outProcessorFactory;
+        @NullAllowed private InputProcessorFactory outProcessorFactory;
         
-        private InputProcessorFactory2 outProcessorFactory2;
+        @NullAllowed private InputProcessorFactory2 outProcessorFactory2;
 
-        private InputProcessorFactory errProcessorFactory;
+        @NullAllowed private InputProcessorFactory errProcessorFactory;
         
-        private InputProcessorFactory2 errProcessorFactory2;
+        @NullAllowed private InputProcessorFactory2 errProcessorFactory2;
 
-        private InputOutput inputOutput;
+        @NullAllowed private InputOutput inputOutput;
 
-        private ExecutionDescriptor.RerunCondition rerunCondition;
+        @NullAllowed private ExecutionDescriptor.RerunCondition rerunCondition;
 
-        private ExecutionDescriptor.RerunCallback rerunCallback;
+        @NullAllowed private ExecutionDescriptor.RerunCallback rerunCallback;
 
-        private String optionsPath;
+        @NullAllowed private String optionsPath;
 
-        private Charset charset;
+        @NullAllowed private Charset charset;
 
         public DescriptorData() {
             super();
@@ -936,7 +950,7 @@ public final class ExecutionDescriptor {
             this.noReset = descriptor.noReset;
         }
 
-        public DescriptorData inputOutput(InputOutput io) {
+        public DescriptorData inputOutput(@NullAllowed InputOutput io) {
             this.inputOutput = io;
             return this;
         }
@@ -986,62 +1000,62 @@ public final class ExecutionDescriptor {
             return this;
         }
 
-        public DescriptorData outProcessorFactory(InputProcessorFactory outProcessorFactory) {
+        public DescriptorData outProcessorFactory(@NullAllowed InputProcessorFactory outProcessorFactory) {
             this.outProcessorFactory = outProcessorFactory;
             return this;
         }
         
-        public DescriptorData outProcessorFactory(InputProcessorFactory2 outProcessorFactory) {
+        public DescriptorData outProcessorFactory(@NullAllowed InputProcessorFactory2 outProcessorFactory) {
             this.outProcessorFactory2 = outProcessorFactory;
             return this;
         }
 
-        public DescriptorData errProcessorFactory(InputProcessorFactory errProcessorFactory) {
+        public DescriptorData errProcessorFactory(@NullAllowed InputProcessorFactory errProcessorFactory) {
             this.errProcessorFactory = errProcessorFactory;
             return this;
         }
         
-        public DescriptorData errProcessorFactory(InputProcessorFactory2 errProcessorFactory) {
+        public DescriptorData errProcessorFactory(@NullAllowed InputProcessorFactory2 errProcessorFactory) {
             this.errProcessorFactory2 = errProcessorFactory;
             return this;
         }
 
-        public DescriptorData outConvertorFactory(LineConvertorFactory convertorFactory) {
+        public DescriptorData outConvertorFactory(@NullAllowed LineConvertorFactory convertorFactory) {
             this.outConvertorFactory = convertorFactory;
             return this;
         }
 
-        public DescriptorData errConvertorFactory(LineConvertorFactory convertorFactory) {
+        public DescriptorData errConvertorFactory(@NullAllowed LineConvertorFactory convertorFactory) {
             this.errConvertorFactory = convertorFactory;
             return this;
         }
 
-        public DescriptorData preExecution(Runnable preExecution) {
+        public DescriptorData preExecution(@NullAllowed Runnable preExecution) {
             this.preExecution = preExecution;
             return this;
         }
 
-        public DescriptorData postExecution(Consumer<Integer> postExecution) {
+        public DescriptorData postExecution(@NullAllowed Consumer<Integer> postExecution) {
             this.postExecution = postExecution;
             return this;
         }
 
-        public DescriptorData rerunCondition(ExecutionDescriptor.RerunCondition rerunCondition) {
+        public DescriptorData rerunCondition(@NullAllowed ExecutionDescriptor.RerunCondition rerunCondition) {
             this.rerunCondition = rerunCondition;
             return this;
         }
 
-        public DescriptorData rerunCallback(ExecutionDescriptor.RerunCallback rerunCallback) {
+        public DescriptorData rerunCallback(@NullAllowed ExecutionDescriptor.RerunCallback rerunCallback) {
             this.rerunCallback = rerunCallback;
             return this;
         }
 
-        public DescriptorData optionsPath(String optionsPath) {
+        public DescriptorData optionsPath(@NullAllowed String optionsPath) {
             this.optionsPath = optionsPath;
             return this;
         }
 
-        public DescriptorData charset(Charset charset) {
+        public DescriptorData charset(@NullAllowed Charset charset) {
             this.charset = charset;
             return this;
         }

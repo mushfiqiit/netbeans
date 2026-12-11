@@ -20,6 +20,7 @@ package org.netbeans.modules.html.knockout;
 
 import java.net.MalformedURLException;
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.html.editor.lib.api.HelpItem;
 import org.netbeans.modules.html.editor.lib.api.HelpResolver;
 import org.openide.util.Exceptions;
@@ -36,6 +37,7 @@ public class HelpItemImpl implements HelpItem {
         this.item = binding;
     }
 
+    @CheckForNull
     @Override
     public String getHelpHeader() {
         return null; //no header
@@ -46,6 +48,7 @@ public class HelpItemImpl implements HelpItem {
         return KODoc.getDefault().getDirectiveDocumentation(item);
     }
 
+    @CheckForNull
     @Override
     public URL getHelpURL() {
         try {

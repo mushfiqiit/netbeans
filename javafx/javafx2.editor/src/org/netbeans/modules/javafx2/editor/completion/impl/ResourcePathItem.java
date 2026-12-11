@@ -21,6 +21,7 @@ package org.netbeans.modules.javafx2.editor.completion.impl;
 import java.beans.BeanInfo;
 import javax.swing.ImageIcon;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.loaders.DataObject;
 import org.openide.util.ImageUtilities;
 
@@ -30,10 +31,10 @@ import org.openide.util.ImageUtilities;
  */
 final  class ResourcePathItem extends AbstractCompletionItem {
     private DataObject  target;
-    private ImageIcon   icon;
-    private String      right;
+    @NullAllowed private ImageIcon   icon;
+    @NullAllowed private String      right;
     
-    public ResourcePathItem(DataObject target, CompletionContext ctx, String text, String right) {
+    public ResourcePathItem(DataObject target, CompletionContext ctx, String text, @NullAllowed String right) {
         super(ctx, text);
         this.target = target;
         this.right = right;

@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.xml.text.dom;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.xml.text.api.dom.XMLSyntaxSupport;
 import org.netbeans.api.lexer.Token;
 import org.w3c.dom.*;
@@ -36,7 +38,7 @@ import org.netbeans.modules.xml.spi.dom.*;
 public class TextImpl extends SyntaxNode implements org.w3c.dom.Text {
 
     // if attribute text node then parent otherwise null
-    private AttrImpl parent;
+    @NullAllowed private AttrImpl parent;
     
     /**
      * Create content text node.
@@ -65,11 +67,13 @@ public class TextImpl extends SyntaxNode implements org.w3c.dom.Text {
         }
     }
 
+    @CheckForNull
     public Node getPreviousSibling() {
         if (parent == null) return super.getPreviousSibling();
         return parent.getPreviousSibling(this);
     }
     
+    @CheckForNull
     public Node getNextSibling() {
         if (parent == null) return super.getNextSibling();
         return parent.getNextSibling(this);

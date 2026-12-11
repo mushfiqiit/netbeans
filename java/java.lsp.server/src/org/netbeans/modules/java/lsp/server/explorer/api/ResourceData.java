@@ -18,27 +18,33 @@
  */
 package org.netbeans.modules.java.lsp.server.explorer.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  *
  * @author sdedic
  */
 public final class ResourceData {
-    private String  contentType;
-    private String  encoding;
-    private String  content;
+    @NullAllowed private String  contentType;
+    @NullAllowed private String  encoding;
+    @NullAllowed private String  content;
     private long    contentSize;
 
     public ResourceData() {
     }
 
+    @CheckForNull
     public String getContentType() {
         return contentType;
     }
 
-    public void setContentType(String contentType) {
+    public void setContentType(@NullAllowed String contentType) {
         this.contentType = contentType;
     }
 
+    @CheckForNull
     public String getEncoding() {
         return encoding;
     }
@@ -47,6 +53,7 @@ public final class ResourceData {
         this.encoding = encoding;
     }
 
+    @CheckForNull
     public String getContent() {
         return content;
     }

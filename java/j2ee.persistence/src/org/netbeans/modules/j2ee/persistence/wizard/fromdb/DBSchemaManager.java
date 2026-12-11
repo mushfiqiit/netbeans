@@ -30,6 +30,8 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.db.explorer.ConnectionManager;
 import org.netbeans.api.db.explorer.DatabaseConnection;
 import org.netbeans.modules.dbschema.DBException;
@@ -54,16 +56,17 @@ public class DBSchemaManager {
 
     public static final String DBSCHEMA_EXT = "dbschema"; // NOI18N
 
-    private DatabaseConnection oldDBConn;
+    @NullAllowed private DatabaseConnection oldDBConn;
     private boolean oldDBConnWasConnected;
-    private Connection conn;
-    private SchemaElement schemaElement;
+    @NullAllowed private Connection conn;
+    @NullAllowed private SchemaElement schemaElement;
 
-    private SQLException exception;
+    @NullAllowed private SQLException exception;
 
-    private FileObject schemaFileObject;
-    private SchemaElement fileSchemaElement;
+    @NullAllowed private FileObject schemaFileObject;
+    @NullAllowed private SchemaElement fileSchemaElement;
 
+    @CheckForNull
     public SchemaElement getSchemaElement(final DatabaseConnection dbconn) throws SQLException {
         assert SwingUtilities.isEventDispatchThread();
 
@@ -111,7 +114,7 @@ public class DBSchemaManager {
 
         actions.add(new ProgressSupport.Action() {
             
-            private SchemaElementImpl schemaElementImpl;
+            @NullAllowed private SchemaElementImpl schemaElementImpl;
             private boolean cancelled;
 
             @Override
@@ -223,6 +226,7 @@ public class DBSchemaManager {
         return schemaElement;
     }
 
+    @CheckForNull
     public SchemaElement getSchemaElement(final FileObject fo) {
         assert SwingUtilities.isEventDispatchThread();
 
@@ -270,6 +274,7 @@ public class DBSchemaManager {
      * {@link #updateDBSchemas(SchemaElement, DBSchemaFileList, FileObject, String)}
      * and returns the last one.
      */
+    @CheckForNull
     private static FileObject updateDBSchemas(SchemaElement schemaElement, DBSchemaFileList dbschemaFileList) throws IOException {
         FileObject updatedDBSchemaFile = null;
         DBIdentifier schemaFullName = schemaElement.getSchema();

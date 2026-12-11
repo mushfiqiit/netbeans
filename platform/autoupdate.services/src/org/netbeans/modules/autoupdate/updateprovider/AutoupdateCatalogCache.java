@@ -29,6 +29,8 @@ import java.net.URL;
 import java.nio.file.Files;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.autoupdate.services.AutoupdateSettings;
 import org.openide.modules.Places;
 import org.openide.util.Utilities;
@@ -49,7 +51,7 @@ public final class AutoupdateCatalogCache {
     
     private final File cacheDir;
     
-    private static AutoupdateCatalogCache INSTANCE;
+    @NullAllowed private static AutoupdateCatalogCache INSTANCE;
     
     private static final Logger err = Logger.getLogger (AutoupdateCatalogCache.class.getName());
     
@@ -65,6 +67,7 @@ public final class AutoupdateCatalogCache {
         return cacheDir;
     }
     
+    @CheckForNull
     public URL writeCatalogToCache (String codeName, URL original) throws IOException {
             URL url = null;
             File dir = getCatalogCache ();
@@ -81,6 +84,7 @@ public final class AutoupdateCatalogCache {
             return url;        
     }
     
+    @CheckForNull
     public URL getCatalogURL(String codeName) {
         File dir = getCatalogCache();
         File cache = new File(dir, codeName);
@@ -110,11 +114,13 @@ public final class AutoupdateCatalogCache {
         return new File(getLicenseDir(), name);
     }
 
+    @CheckForNull
     public String getLicense(String name) {
         return getLicense(name, null);
     }
 
-    public String getLicense(String name, URL url) {
+    @CheckForNull
+    public String getLicense(String name, @NullAllowed URL url) {
         File file = getLicenseFile(name);
         synchronized (name.intern()) {            
             if (!file.exists()) {
@@ -153,6 +159,7 @@ public final class AutoupdateCatalogCache {
         }
     }
     
+    @CheckForNull
     private String readLicenseFile(String name) {
         File file = getLicenseFile(name);
         FileInputStream fr = null;

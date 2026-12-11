@@ -54,6 +54,8 @@ import java.util.prefs.Preferences;
 import javax.swing.event.ChangeListener;
 import javax.swing.text.Document;
 import javax.tools.Diagnostic;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.classpath.JavaClassPathConstants;
@@ -177,7 +179,7 @@ public class HintTest {
     private final List<FileObject> checkCompilable = new ArrayList<>();
     private String sourceLevel = "1.5";
     private List<String> extraOptions = new ArrayList<>();
-    private Character caretMarker;
+    @NullAllowed private Character caretMarker;
     private FileObject testFile;
     private int caret = -1;
     private ClassPath sourcePath;
@@ -464,7 +466,7 @@ public class HintTest {
      * @param hintCode if not {@code null}, only hints with the same id will be run
      * @return a wrapper over the hint output that allows verifying results of the hint
      */
-    public HintOutput run(Class<?> hint, String hintCode) throws Exception {
+    public HintOutput run(Class<?> hint, @NullAllowed String hintCode) throws Exception {
         IndexingManager.getDefault().refreshIndexAndWait(sourceRoot.toURL(), null);
         
         for (FileObject file : checkCompilable) {
@@ -561,6 +563,7 @@ public class HintTest {
     //so that assertGC is able to provide a useful trace of references:
     private static Set<List<ErrorDescription>> DEBUGGING_HELPER = Collections.newSetFromMap(new IdentityHashMap<>());
 
+    @CheckForNull
     private CompilationInfo parse(FileObject file) throws DataObjectNotFoundException, IllegalArgumentException, IOException {
         DataObject od = DataObject.find(file);
         EditorCookie ec = od.getLookup().lookup(EditorCookie.class);
@@ -593,7 +596,7 @@ public class HintTest {
 
     private static class TempPreferences extends AbstractPreferences {
 
-        /*private*/Properties properties;
+        /*private*/@NullAllowed Properties properties;
 
         private TempPreferences() {
             super(null, "");
@@ -703,6 +706,7 @@ public class HintTest {
 
     private class TestProxyClassPathProvider implements ClassPathProvider {
 
+        @CheckForNull
         @Override
         public ClassPath findClassPath(FileObject file, String type) {
             try {
@@ -786,7 +790,7 @@ public class HintTest {
     private static class DeadlockTask implements Task<CompilationController> {
 
         private final Phase phase;
-        private CompilationInfo info;
+        @NullAllowed private CompilationInfo info;
 
         public DeadlockTask(Phase phase) {
             assert phase != null;

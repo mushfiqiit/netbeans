@@ -29,6 +29,7 @@ import javax.swing.Action;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.completion.Completion;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.html.lexer.HTMLTokenId;
@@ -196,9 +197,9 @@ public class HtmlCompletionProvider implements CompletionProvider {
 
     public static class DocQuery extends AbstractQuery {
 
-        private CompletionItem item;
+        @NullAllowed private CompletionItem item;
 
-        public DocQuery(HtmlCompletionItem item, boolean triggeredByAutocompletion) {
+        public DocQuery(@NullAllowed HtmlCompletionItem item, boolean triggeredByAutocompletion) {
             super(triggeredByAutocompletion);
             this.item = item;
         }
@@ -448,10 +449,10 @@ public class HtmlCompletionProvider implements CompletionProvider {
 
     private static class LinkDocItem implements CompletionDocumentation {
 
-        private URL url;
+        @NullAllowed private URL url;
         private HelpResolver resolver;
 
-        public LinkDocItem(HelpResolver resolver, URL url) {
+        public LinkDocItem(HelpResolver resolver, @NullAllowed URL url) {
             this.url = url;
             this.resolver = resolver;
         }

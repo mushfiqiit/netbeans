@@ -26,6 +26,7 @@ import javax.lang.model.element.Element;
 import javax.lang.model.element.Modifier;
 import javax.lang.model.element.NestingKind;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.GeneratorUtilities;
 import org.netbeans.api.java.source.TreeMaker;
 import org.netbeans.api.java.source.TreePathHandle;
@@ -55,6 +56,7 @@ import org.openide.util.NbBundle;
     suppressWarnings = { "InitializerMayBeStatic", "", "ClassInitializerMayBeStatic" }
 )
 public class InitializerCanBeStatic {
+    @CheckForNull
     @TriggerTreeKind(Tree.Kind.BLOCK)
     public static ErrorDescription run(HintContext ctx) {
         TreePath path = ctx.getPath();

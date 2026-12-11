@@ -62,11 +62,11 @@ public final class ProcessorGenerated extends TransactionContext.Service {
     }
     
     private final URL root;
-    private final URL aptRoot;
+    @NullAllowed private final URL aptRoot;
     private final Map<URL,Pair<Set<javax.tools.FileObject>,Set<javax.tools.FileObject>>> generated = new HashMap<>();
-    private File cachedFile;
+    @NullAllowed private File cachedFile;
     private StringBuilder cachedValue;
-    private Set<String> cachedResources;
+    @NullAllowed private Set<String> cachedResources;
     private boolean cacheChanged;
     private boolean closedTx;
     
@@ -76,7 +76,8 @@ public final class ProcessorGenerated extends TransactionContext.Service {
         this.aptRoot = root == null ? null : AptCacheForSourceQuery.getAptFolder(root);
     }
     
-    public Set<javax.tools.FileObject> getGeneratedSources(final URL forSource) {
+    @CheckForNull
+    public Set<javax.tools.FileObject> getGeneratedSources(@NullAllowed final URL forSource) {
         Pair<Set<javax.tools.FileObject>,Set<javax.tools.FileObject>> res = 
             generated.get(forSource);
         return res == null ? null : res.first();

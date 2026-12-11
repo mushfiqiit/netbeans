@@ -19,6 +19,8 @@
 
 package org.netbeans.api.jumpto.type;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.jumpto.type.GoToTypeAction;
 import org.netbeans.spi.jumpto.type.TypeDescriptor;
 import org.netbeans.spi.jumpto.type.TypeProvider;
@@ -42,7 +44,8 @@ public final class TypeBrowser {
      * if none specified, all type providers from default lookup will be used
      * @return selected type or null if dialog was canceled
      */
-    public static TypeDescriptor browse(String title, Filter filter, TypeProvider... typeProviders) {
+    @CheckForNull
+    public static TypeDescriptor browse(String title, @NullAllowed Filter filter, TypeProvider... typeProviders) {
         return browse(title, null, filter, typeProviders);
     }
 
@@ -57,7 +60,8 @@ public final class TypeBrowser {
      * @return selected type or null if dialog was canceled
      * @since 1.25
      */
-    public static TypeDescriptor browse(String title, String initialText, Filter filter, TypeProvider... typeProviders) {
+    @CheckForNull
+    public static TypeDescriptor browse(String title, @NullAllowed String initialText, @NullAllowed Filter filter, TypeProvider... typeProviders) {
         GoToTypeAction goToTypeAction = new GoToTypeAction(title, filter, false, typeProviders);
         final Iterable<? extends TypeDescriptor> tds = goToTypeAction.getSelectedTypes(true, initialText);
         return tds.iterator().hasNext() ? tds.iterator().next() : null;

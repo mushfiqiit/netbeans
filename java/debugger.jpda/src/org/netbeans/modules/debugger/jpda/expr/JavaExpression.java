@@ -20,6 +20,7 @@
 package org.netbeans.modules.debugger.jpda.expr;
 
 import java.util.Random;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Represents an pre-parsed Java expression to be later evaluated in a specific JVM context.
@@ -123,7 +124,7 @@ public class JavaExpression {
      * @return the evaluator engine
      */
     public TreeEvaluator evaluator(EvaluationContext context,
-                                   CompilationInfoHolder ciHolder) {
+                                   @NullAllowed CompilationInfoHolder ciHolder) {
         return new TreeEvaluator(this, context, ciHolder);
     }
 

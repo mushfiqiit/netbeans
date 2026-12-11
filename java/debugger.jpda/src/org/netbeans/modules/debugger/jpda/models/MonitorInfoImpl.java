@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.debugger.jpda.models;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.jpda.CallStackFrame;
 import org.netbeans.api.debugger.jpda.JPDAThread;
 import org.netbeans.api.debugger.jpda.MonitorInfo;
@@ -31,11 +32,11 @@ import org.netbeans.api.debugger.jpda.Variable;
  */
 public class MonitorInfoImpl implements MonitorInfo {
     
-    private JPDAThread thread;
-    private CallStackFrame frame;
+    @NullAllowed private JPDAThread thread;
+    @NullAllowed private CallStackFrame frame;
     private ObjectVariable monitor;
     
-    MonitorInfoImpl(JPDAThread thread, CallStackFrame frame, ObjectVariable monitor) {
+    MonitorInfoImpl(@NullAllowed JPDAThread thread, @NullAllowed CallStackFrame frame, ObjectVariable monitor) {
         this.thread = thread;
         this.frame = frame;
         this.monitor = monitor;

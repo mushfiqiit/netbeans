@@ -21,6 +21,7 @@ package org.netbeans.modules.git.ui.history;
 
 import java.awt.EventQueue;
 import java.io.File;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.libs.git.GitBranch;
 import org.netbeans.modules.git.ui.actions.MultipleRepositoryAction;
 import org.netbeans.modules.git.ui.repository.RepositoryInfo;
@@ -48,6 +49,7 @@ public class SearchOutgoing extends MultipleRepositoryAction {
         this.searchInContext = searchInContext;
     }
 
+    @CheckForNull
     @Override
     protected RequestProcessor.Task performAction (final File repository, final File[] roots, final VCSContext context) {
         openSearch(repository, roots, Utils.getContextDisplayName(context));

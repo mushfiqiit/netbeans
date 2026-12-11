@@ -28,6 +28,7 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.Caret;
 import javax.swing.text.Document;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.BaseDocument;
 import org.netbeans.modules.xml.api.model.GrammarQuery;
 import org.netbeans.modules.xml.api.model.HintContext;
@@ -65,11 +66,11 @@ public final class NodeSelector {
     
     private JEditorPane pane;
     
-    private XMLSyntaxSupport syntaxSupport;
+    @NullAllowed private XMLSyntaxSupport syntaxSupport;
     
-    private Node originalUINode;
+    @NullAllowed private Node originalUINode;
     
-    HintContext hintContext;
+    @NullAllowed HintContext hintContext;
     
     /** Creates a new instance of NodeSelector */
     public NodeSelector(final JEditorPane pane) {
@@ -161,13 +162,13 @@ public final class NodeSelector {
     
     private class DelegatingNode extends FilterNode {
         
-        GrammarQuery grammarQuery;
+        @NullAllowed GrammarQuery grammarQuery;
         
         HintContext hintContext;
         
-        Sheet propSheet;
+        @NullAllowed Sheet propSheet;
         
-        public DelegatingNode(Node peer, GrammarQuery grammarQuery, HintContext hintContext) {
+        public DelegatingNode(Node peer, @NullAllowed GrammarQuery grammarQuery, HintContext hintContext) {
             super(peer);
             this.grammarQuery = grammarQuery;
             this.hintContext = hintContext;

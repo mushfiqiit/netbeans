@@ -29,6 +29,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.ActionsManager;
 import org.netbeans.api.debugger.Session;
 import org.netbeans.api.debugger.jpda.JPDADebugger;
@@ -160,7 +161,7 @@ public class FixClassesSupport {
     
     public static final class ClassesToReload {
 
-        private static ClassesToReload instance;
+        @NullAllowed private static ClassesToReload instance;
 
         // debugger -> src root FileObject -> class name -> class FileObject
         private final Map<JPDADebugger, Map<FileObject, Map<String, FileObject>>> classesByDebugger =
@@ -184,7 +185,7 @@ public class FixClassesSupport {
             pch.removePropertyChangeListener(l);
         }
 
-        public void addClassToReload(JPDADebugger debugger, FileObject src,
+        public void addClassToReload(@NullAllowed JPDADebugger debugger, FileObject src,
                                      String className, FileObject fo) {
             synchronized (this) {
                 Map<FileObject, Map<String, FileObject>> srcRoots = classesByDebugger.get(debugger);

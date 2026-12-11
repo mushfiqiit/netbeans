@@ -20,6 +20,8 @@ package org.netbeans.modules.parsing.spi.indexing;
 
 import java.net.URL;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.impl.indexing.IndexabilityQueryContextAccessor;
 
 /**
@@ -98,14 +100,14 @@ public interface IndexabilityQueryImplementation {
             IndexabilityQueryContextAccessor.setInstance(new Accessor());
         }
 
-        private final String indexerName;
-        private final URL indexable;
-        private final URL root;
+        @NullAllowed private final String indexerName;
+        @NullAllowed private final URL indexable;
+        @NullAllowed private final URL root;
 
         private IndexabilityQueryContext(
-                URL indexable,
-                String indexerName,
-                URL rootUrl) {
+                @NullAllowed URL indexable,
+                @NullAllowed String indexerName,
+                @NullAllowed URL rootUrl) {
             this.indexerName = indexerName;
             this.indexable = indexable;
             this.root = rootUrl;
@@ -114,6 +116,7 @@ public interface IndexabilityQueryImplementation {
         /**
          * @return the file that is to be indexed, never {@code null}.
          */
+        @CheckForNull
         public URL getIndexable() {
             return this.indexable;
         }
@@ -122,6 +125,7 @@ public interface IndexabilityQueryImplementation {
          * @return name of the indexer that is about to index the file. Will be
          * {@code null} to query general indexability of the supplied indexable.
          */
+        @CheckForNull
         public String getIndexerName() {
             return this.indexerName;
         }
@@ -129,6 +133,7 @@ public interface IndexabilityQueryImplementation {
         /**
          * @return the root of the scanning process, can be {@code null}
          */
+        @CheckForNull
         public URL getRoot() {
             return this.root;
         }
@@ -136,7 +141,7 @@ public interface IndexabilityQueryImplementation {
         private static class Accessor extends IndexabilityQueryContextAccessor {
 
             @Override
-            public IndexabilityQueryContext createContext(URL indexable, String indexerName, URL root) {
+            public IndexabilityQueryContext createContext(@NullAllowed URL indexable, @NullAllowed String indexerName, @NullAllowed URL root) {
                 return new IndexabilityQueryContext(indexable, indexerName, root);
             }
 

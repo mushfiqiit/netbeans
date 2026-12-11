@@ -23,6 +23,8 @@ import java.io.IOException;
 import java.net.URI;
 import java.net.URL;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.classpath.JavaClassPathConstants;
 import org.netbeans.api.java.project.JavaProjectConstants;
@@ -61,7 +63,7 @@ public final class ClassPathModifier extends ProjectClassPathModifierImplementat
     /** Creates a new instance of J2SEProjectClassPathModifier */
     public ClassPathModifier(final Project project, final UpdateHelper helper, 
             final PropertyEvaluator eval, final ReferenceHelper refHelper, 
-            ClassPathSupport.Callback cpSupportCallback, 
+            @NullAllowed ClassPathSupport.Callback cpSupportCallback, 
             ClassPathModifier.Callback cpModifierCallback,
             ClassPathUiSupport.Callback cpUiSupportCallback) {
         assert project != null;
@@ -126,7 +128,7 @@ public final class ClassPathModifier extends ProjectClassPathModifierImplementat
         return handleRoots (classPathRoots, classPathProperty, cpModifierCallback.getElementName(classPathProperty), operation);
     }
     
-    boolean handleRoots (final URI[] classPathRoots, final String classPathProperty, final String projectXMLElementName, final int operation) throws IOException, UnsupportedOperationException {
+    boolean handleRoots (final URI[] classPathRoots, final String classPathProperty, @NullAllowed final String projectXMLElementName, final int operation) throws IOException, UnsupportedOperationException {
         assert classPathRoots != null : "The classPathRoots cannot be null";      //NOI18N        
         assert classPathProperty != null;
         return ClassPathModifierSupport.handleRoots(project, updateHelper, cs, eval, refHelper, cpUiSupportCallback, classPathRoots, classPathProperty, projectXMLElementName, operation);
@@ -144,7 +146,7 @@ public final class ClassPathModifier extends ProjectClassPathModifierImplementat
         return handleAntArtifacts (artifacts, artifactElements, classPathProperty, cpModifierCallback.getElementName(classPathProperty), ADD);
     }
     
-    boolean handleAntArtifacts (final AntArtifact[] artifacts, final URI[] artifactElements, final String classPathProperty, final String projectXMLElementName, final int operation) throws IOException, UnsupportedOperationException {
+    boolean handleAntArtifacts (final AntArtifact[] artifacts, final URI[] artifactElements, final String classPathProperty, @NullAllowed final String projectXMLElementName, final int operation) throws IOException, UnsupportedOperationException {
         return ClassPathModifierSupport.handleAntArtifacts(project, updateHelper, cs, eval, refHelper, cpUiSupportCallback, artifacts, artifactElements, classPathProperty, projectXMLElementName, operation);
     }
     
@@ -160,7 +162,7 @@ public final class ClassPathModifier extends ProjectClassPathModifierImplementat
         return handleLibraries (libraries, classPathProperty, cpModifierCallback.getElementName(classPathProperty), ADD);
     }
     
-    boolean handleLibraries (final Library[] libraries, final String classPathProperty, final String projectXMLElementName, final int operation) throws IOException, UnsupportedOperationException {
+    boolean handleLibraries (final Library[] libraries, final String classPathProperty, @NullAllowed final String projectXMLElementName, final int operation) throws IOException, UnsupportedOperationException {
         return ClassPathModifierSupport.handleLibraries(project, updateHelper.getAntProjectHelper(), cs, eval, cpUiSupportCallback, refHelper, libraries, classPathProperty, projectXMLElementName, operation);
     }
     
@@ -185,6 +187,7 @@ public final class ClassPathModifier extends ProjectClassPathModifierImplementat
          * is stored. See also {@link ClassPathSupport.Callback}
          * @return can return null if not applicable
          */
+        @CheckForNull
         String getElementName(String classpathProperty);
     }
 }

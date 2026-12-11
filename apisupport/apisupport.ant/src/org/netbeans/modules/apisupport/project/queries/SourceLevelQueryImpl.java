@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.apisupport.project.queries;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.apisupport.project.NbModuleProject;
 import org.netbeans.spi.java.queries.SourceLevelQueryImplementation;
 import org.openide.filesystems.FileObject;
@@ -35,6 +36,7 @@ public class SourceLevelQueryImpl implements SourceLevelQueryImplementation {
         this.project = project;
     }
 
+    @CheckForNull
     public String getSourceLevel(FileObject javaFile) {
         // XXX should check if it is in a known source root?
         return project.getJavacSource();

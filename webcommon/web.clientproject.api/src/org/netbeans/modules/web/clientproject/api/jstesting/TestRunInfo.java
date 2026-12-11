@@ -47,7 +47,7 @@ public final class TestRunInfo {
     }
 
     private final SessionType sessionType;
-    private final String testFile;
+    @NullAllowed private final String testFile;
 
 
     private TestRunInfo(Builder builder) {
@@ -91,7 +91,7 @@ public final class TestRunInfo {
     public static final class Builder {
 
         SessionType sessionType = SessionType.TEST;
-        String testFile;
+        @NullAllowed String testFile;
 
 
         /**

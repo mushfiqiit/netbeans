@@ -23,6 +23,7 @@ import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.impl.indexing.DeletedIndexable;
 import org.netbeans.modules.parsing.impl.indexing.FileObjectIndexable;
 import org.netbeans.modules.parsing.impl.indexing.SPIAccessor;
@@ -43,8 +44,8 @@ public final class IndexResult {
     private final org.netbeans.modules.parsing.lucene.support.IndexDocument spi;
     private final URL root;
 
-    private volatile URL cachedUrl;
-    private volatile FileObject cachedFile;
+    @NullAllowed private volatile URL cachedUrl;
+    @NullAllowed private volatile FileObject cachedFile;
 
     IndexResult (final org.netbeans.modules.parsing.lucene.support.IndexDocument spi, final URL root) {
         assert spi != null;

@@ -199,7 +199,7 @@ public final class WhiteListQuery {
         
         private final String ruleName;
         private final String ruleDescription;
-        private final String whiteListID;
+        @NullAllowed private final String whiteListID;
 
         /**
          * @param ruleName rule name

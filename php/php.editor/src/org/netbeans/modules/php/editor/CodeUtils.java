@@ -29,6 +29,7 @@ import java.util.regex.Pattern;
 import javax.swing.text.Document;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.php.api.PhpVersion;
 import org.netbeans.modules.php.editor.model.UseScope;
@@ -379,6 +380,7 @@ public final class CodeUtils {
         return extractUnqualifiedName(dispatcher);
     }
 
+    @CheckForNull
     public static String extractUnqualifiedTypeName(FormalParameter param) {
         Parameters.notNull("param", param);
         Expression typeName = param.getParameterType();
@@ -399,6 +401,7 @@ public final class CodeUtils {
         return typeNames;
     }
 
+    @CheckForNull
     public static String extractUnqualifiedSuperClassName(ClassDeclaration clsDeclaration) {
         Parameters.notNull("clsDeclaration", clsDeclaration);
         Expression clsName = clsDeclaration.getSuperClass();
@@ -477,7 +480,7 @@ public final class CodeUtils {
 
     private static final class VariableNameVisitor extends DefaultVisitor {
 
-        private String name = null;
+        @NullAllowed private String name = null;
         private boolean isDollared = false;
 
         private VariableNameVisitor() {
@@ -491,7 +494,8 @@ public final class CodeUtils {
             return SingletonHolder.INSTANCE;
         }
 
-        public String findName(Variable var) {
+        @CheckForNull
+        public String findName(@NullAllowed Variable var) {
             name = null;
             scan(var);
             return name;
@@ -531,7 +535,7 @@ public final class CodeUtils {
 
 
     @CheckForNull // null for RelectionVariable
-    public static String extractVariableName(Variable var) {
+    public static String extractVariableName(@NullAllowed Variable var) {
         String variableName = VariableNameVisitor.getInstance().findName(var);
         if (variableName == null) {
             LOGGER.log(Level.FINE, "Can not retrieve variable name: {0}", var);
@@ -555,6 +559,7 @@ public final class CodeUtils {
         return null;
     }
 
+    @CheckForNull
     public static String extractVariableType(Assignment assignment) {
         Expression rightSideExpression = assignment.getRightHandSide();
 
@@ -861,7 +866,7 @@ public final class CodeUtils {
      * @return {@code true} if the name starts with "?", otherwise
      * {@code false}
      */
-    public static boolean isNullableType(String typeName) {
+    public static boolean isNullableType(@NullAllowed String typeName) {
         if (typeName == null || typeName.isEmpty()) {
             return false;
         }
@@ -903,7 +908,7 @@ public final class CodeUtils {
         return false;
     }
 
-    public static boolean isTypeDeclaration(ASTNode node) {
+    public static boolean isTypeDeclaration(@NullAllowed ASTNode node) {
         return node instanceof TypeDeclaration
                 || ((node instanceof ClassInstanceCreation) && ((ClassInstanceCreation) node).isAnonymous());
     }

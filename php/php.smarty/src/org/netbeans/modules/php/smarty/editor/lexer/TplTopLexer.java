@@ -21,6 +21,8 @@ package org.netbeans.modules.php.smarty.editor.lexer;
 import java.util.Objects;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.InputAttributes;
 import org.netbeans.api.lexer.LanguagePath;
 import org.netbeans.api.lexer.Token;
@@ -53,9 +55,9 @@ public class TplTopLexer implements Lexer<TplTopTokenId> {
         private SubState lexerSubState;
         private int embeddingLevel;
         private TplTopTokenId lastState;
-        private String stringDelimiter;
+        @NullAllowed private String stringDelimiter;
 
-        public CompoundState(State lexerState, SubState lexerSubState, int embeddingLevel, TplTopTokenId lastState, String stringDelimiter) {
+        public CompoundState(State lexerState, SubState lexerSubState, int embeddingLevel, TplTopTokenId lastState, @NullAllowed String stringDelimiter) {
             this.lexerState = lexerState;
             this.lexerSubState = lexerSubState;
             this.embeddingLevel = embeddingLevel;
@@ -188,7 +190,7 @@ public class TplTopLexer implements Lexer<TplTopTokenId> {
         private SubState subState;
         private int embeddingLevel;
         private TplTopTokenId lastState;
-        private String stringDelimiter;
+        @NullAllowed private String stringDelimiter;
 
         public TplTopColoringLexer(LexerRestartInfo<TplTopTokenId> info, CompoundState state, TplMetaData metadata) {
             this.input = info.input();
@@ -204,6 +206,7 @@ public class TplTopLexer implements Lexer<TplTopTokenId> {
             }
         }
 
+        @CheckForNull
         public TplTopTokenId nextToken() {
             int c = input.read();
             CharSequence text;
@@ -499,6 +502,7 @@ public class TplTopLexer implements Lexer<TplTopTokenId> {
             return new CompoundState(state, subState, embeddingLevel, lastState, stringDelimiter);
         }
 
+        @CheckForNull
         private String endingStringDelimiter(CharSequence text) {
             if (CharSequenceUtilities.endsWith(text, "\"")) {       //NOI18N
                 return "\"";                                        //NOI18N

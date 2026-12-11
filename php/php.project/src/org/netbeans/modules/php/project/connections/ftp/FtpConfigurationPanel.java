@@ -41,6 +41,8 @@ import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.plaf.UIResource;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.StringUtils;
 import org.netbeans.modules.php.api.validation.ValidationResult;
 import org.netbeans.modules.php.project.connections.ConfigManager.Configuration;
@@ -57,8 +59,8 @@ import org.openide.util.NbBundle;
 public final class FtpConfigurationPanel extends JPanel implements RemoteConfigurationPanel {
 
     private final ChangeSupport changeSupport = new ChangeSupport(this);
-    private String error = null;
-    private String warning = null;
+    @NullAllowed private String error = null;
+    @NullAllowed private String warning = null;
     private boolean passwordRead = false;
 
 
@@ -106,21 +108,23 @@ public final class FtpConfigurationPanel extends JPanel implements RemoteConfigu
         return true;
     }
 
+    @CheckForNull
     @Override
     public String getError() {
         return error;
     }
 
-    protected void setError(String error) {
+    protected void setError(@NullAllowed String error) {
         this.error = error;
     }
 
+    @CheckForNull
     @Override
     public String getWarning() {
         return warning;
     }
 
-    public void setWarning(String warning) {
+    public void setWarning(@NullAllowed String warning) {
         this.warning = warning;
     }
 

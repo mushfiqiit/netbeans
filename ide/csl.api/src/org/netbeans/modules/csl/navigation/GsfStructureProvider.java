@@ -26,6 +26,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.document.LineDocument;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.modules.csl.api.StructureItem;
@@ -116,6 +117,7 @@ public class GsfStructureProvider implements StructureProvider {
             sb = new StringBuilder();
         }
 
+        @CheckForNull
         static String stripHtml( String htmlText ) {
             if( null == htmlText )
                 return null;

@@ -40,6 +40,7 @@ import javax.lang.model.element.Modifier;
 import javax.lang.model.element.VariableElement;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.java.source.GeneratorUtilities;
@@ -320,6 +321,7 @@ public class NotInitializedVariable implements ErrorRule<Void> {
             return Bundle.LBL_AddCtorParameter_fix(ctorHeader);
         }
 
+        @CheckForNull
         public ChangeInfo implement() throws Exception {
             ModificationResult result = getModificationResult();
             if (result != null) {
@@ -341,6 +343,7 @@ public class NotInitializedVariable implements ErrorRule<Void> {
             return results;
         }
 
+        @CheckForNull
         @Override
         public ModificationResult getModificationResult() throws IOException {
             FileObject fo = tph.getFileObject();

@@ -536,7 +536,7 @@ nextCpE:for (ClassPath.Entry e : cp.entries()) {
 
     private static final class ProfileProvider {
 
-        private final SourceLevelQuery.Profile profile;
+        @NullAllowed private final SourceLevelQuery.Profile profile;
 
         ProfileProvider (@NonNull Context ctx) {
             final Preferences prefs = ctx.getSettings();

@@ -29,6 +29,7 @@ import javax.swing.JEditorPane;
 import javax.swing.JToggleButton;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.BaseAction;
 import org.openide.util.ContextAwareAction;
 import org.openide.util.ImageUtilities;
@@ -47,9 +48,9 @@ public class ToggleDebuggingAction extends BaseAction implements Presenter.Toolb
     static final Set<Document> debuggingEnabled = Collections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap<>()));
     static final Set<ToggleDebuggingAction> actions = Collections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap<>()));
     
-    private JEditorPane pane;
+    @NullAllowed private JEditorPane pane;
 
-    private JToggleButton toggleButton;
+    @NullAllowed private JToggleButton toggleButton;
 
     public ToggleDebuggingAction() {
         super(toggleDebuggingAction);

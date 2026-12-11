@@ -19,14 +19,17 @@
 package org.netbeans.modules.web.common.cssprep;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.common.api.CssPreprocessor;
 import org.netbeans.modules.web.common.api.CssPreprocessors;
 
 public abstract class CssPreprocessorsAccessor {
 
-    private static volatile CssPreprocessorsAccessor accessor;
+    @NullAllowed private static volatile CssPreprocessorsAccessor accessor;
 
 
+    @CheckForNull
     public static synchronized CssPreprocessorsAccessor getDefault() {
         if (accessor != null) {
             return accessor;

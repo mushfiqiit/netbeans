@@ -21,6 +21,7 @@ package org.netbeans.modules.refactoring.spi;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.refactoring.api.impl.SPIAccessor;
 import org.netbeans.modules.refactoring.api.impl.APIAccessor;
 import org.netbeans.modules.refactoring.api.RefactoringSession;
@@ -52,6 +53,7 @@ final class AccessorImpl extends SPIAccessor {
         return bag.fileChanges;
     }
     
+    @CheckForNull
     @Override
     public String getNewFileContent(SimpleRefactoringElementImplementation impl) {
         return impl.getNewFileContent();

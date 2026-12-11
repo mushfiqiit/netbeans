@@ -22,6 +22,8 @@ package org.netbeans.modules.java.source.classpath;
 import java.io.IOException;
 import java.net.URL;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.GlobalPathRegistry;
 import org.netbeans.api.java.queries.AnnotationProcessingQuery;
 import org.netbeans.api.java.queries.SourceForBinaryQuery;
@@ -46,6 +48,7 @@ public class CacheSourceForBinaryQueryImpl implements SourceForBinaryQueryImplem
     public CacheSourceForBinaryQueryImpl() {
     }
 
+    @CheckForNull
     public SourceForBinaryQuery.Result findSourceRoots(URL binaryRoot) {
         if (!FILE_PROTOCOL.equals (binaryRoot.getProtocol())) {
             return null;
@@ -68,9 +71,9 @@ public class CacheSourceForBinaryQueryImpl implements SourceForBinaryQueryImplem
 
     private static class R implements SourceForBinaryQuery.Result {
         private final FileObject sourceRoot;
-        private final SourceForBinaryQuery.Result delegate;
+        @NullAllowed private final SourceForBinaryQuery.Result delegate;
 
-        public R (final URL sourceRootURL, final SourceForBinaryQuery.Result delegate) {
+        public R (final URL sourceRootURL, @NullAllowed final SourceForBinaryQuery.Result delegate) {
             assert sourceRootURL != null;
             this.sourceRoot = URLMapper.findFileObject(sourceRootURL);
             this.delegate = delegate;

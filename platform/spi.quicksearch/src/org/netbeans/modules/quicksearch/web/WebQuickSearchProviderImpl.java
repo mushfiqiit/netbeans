@@ -23,6 +23,7 @@ import java.awt.Toolkit;
 import java.net.URL;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.quicksearch.SearchProvider;
 import org.netbeans.spi.quicksearch.SearchRequest;
 import org.netbeans.spi.quicksearch.SearchResponse;
@@ -36,7 +37,7 @@ import org.openide.util.NbBundle;
  */
 public class WebQuickSearchProviderImpl implements SearchProvider {
 
-    private Query query;
+    @NullAllowed private Query query;
     
     public void evaluate(SearchRequest request, SearchResponse response) {
         if( null == query ) {

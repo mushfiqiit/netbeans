@@ -29,6 +29,8 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.TreePathHandle;
 import org.openide.util.NbBundle;
 import org.openide.util.RequestProcessor;
@@ -45,13 +47,13 @@ class NameChangeSupport extends FocusAdapter implements DocumentListener, Runnab
     private static final RequestProcessor CHANGE_RP = new RequestProcessor(NameChangeSupport.class);
     
     private final JTextField    control;
-    private MemberValidator  validator;
+    @NullAllowed private MemberValidator  validator;
     private RequestProcessor.Task   validateTask = CHANGE_RP.create(this, true);
-    private ChangeListener  listener;
+    @NullAllowed private ChangeListener  listener;
     private TreePathHandle  target;
-    private Modifier minAccess;
+    @NullAllowed private Modifier minAccess;
     private boolean valid;
-    private String validateName;
+    @NullAllowed private String validateName;
 
     public NameChangeSupport(JTextField control) {
         this(control, false);
@@ -102,6 +104,7 @@ class NameChangeSupport extends FocusAdapter implements DocumentListener, Runnab
         validateTask.run();
     }
     
+    @CheckForNull
     public synchronized Modifier getMinAccess() {
         return minAccess;
     }
@@ -184,7 +187,7 @@ class NameChangeSupport extends FocusAdapter implements DocumentListener, Runnab
      * @param result
      * @return 
      */
-    protected boolean updateUI(MemberSearchResult result) {
+    protected boolean updateUI(@NullAllowed MemberSearchResult result) {
         return true;
     }
     

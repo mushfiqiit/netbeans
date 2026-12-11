@@ -19,6 +19,8 @@
 package org.netbeans.modules.html.angular.index;
 
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -57,14 +59,14 @@ public class AngularJsController {
     public static class ModuleConfigRegistration {
 
         private final String controllerName;
-        private final String controllerAsName;
+        @NullAllowed private final String controllerAsName;
 
         public ModuleConfigRegistration(String controllerName) {
             this.controllerName = controllerName;
             this.controllerAsName = null;
         }
 
-        public ModuleConfigRegistration(String controllerName, String controllerAsName) {
+        public ModuleConfigRegistration(String controllerName, @NullAllowed String controllerAsName) {
             this.controllerName = controllerName;
             this.controllerAsName = controllerAsName;
         }
@@ -73,6 +75,7 @@ public class AngularJsController {
             return controllerName;
         }
 
+        @CheckForNull
         public String getControllerAsName() {
             return controllerAsName;
         }

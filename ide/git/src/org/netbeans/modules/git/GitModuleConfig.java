@@ -37,6 +37,8 @@ import java.util.StringJoiner;
 import java.util.logging.Level;
 import java.util.prefs.Preferences;
 import javax.swing.SortOrder;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.git.GitURI;
 import org.netbeans.modules.git.FileInformation.Mode;
 import org.netbeans.modules.git.ui.repository.RepositoryInfo;
@@ -51,7 +53,7 @@ import org.openide.util.NbPreferences;
  */
 public final class GitModuleConfig {
     
-    private static GitModuleConfig instance;
+    @NullAllowed private static GitModuleConfig instance;
     private static final String AUTO_OPEN_OUTPUT_WINDOW = "autoOpenOutput";     // NOI18N
     private static final String AUTO_REPLACE_INVALID_BRANCH_NAME_CHARACTERS = "autoReplaceInvalidBranchNameCharacters";
     public static final String PROP_COMMIT_EXCLUSIONS          = "commitExclusions";   // NOI18N
@@ -82,7 +84,7 @@ public final class GitModuleConfig {
     private static final String PROP_ANNOTATIONFORMAT_PROJECT = "annotationFormat.project"; //NOI18N
     private static final String KEY_ANNOTATION_DISPLAYED_FIELDS = "annotate.displayedFields"; //NOI18N
     
-    private String lastCanceledCommitMessage;
+    @NullAllowed private String lastCanceledCommitMessage;
     private static final String DEFAULT_ANNOTATION_PROJECT = Annotator.DEFAULT_ANNOTATION_PROJECT;
     
     public static GitModuleConfig getDefault () {
@@ -91,7 +93,7 @@ public final class GitModuleConfig {
         }
         return instance;
     }
-    private Set<String> exclusions;
+    @NullAllowed private Set<String> exclusions;
     
     private GitModuleConfig() { }
 
@@ -404,6 +406,7 @@ public final class GitModuleConfig {
         return ret;
     }
     
+    @CheckForNull
     public ConnectionSettings getConnectionSettings (String uriString) {
         assert !EventQueue.isDispatchThread();
         ConnectionSettings retval = null;
@@ -544,8 +547,9 @@ public final class GitModuleConfig {
     
     private static class GitConnectionSettingsEntry {
         final String guriString;
-        private String stringValue;
+        @NullAllowed private String stringValue;
         private final ConnectionSettings settings;
+        @CheckForNull
         static GitConnectionSettingsEntry create (String entryString) {
             String[] s = entryString.split(DELIMITER);
             assert s.length > 0;

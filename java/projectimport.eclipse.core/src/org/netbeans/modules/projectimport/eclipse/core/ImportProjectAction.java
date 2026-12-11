@@ -27,6 +27,7 @@ import java.util.List;
 import javax.swing.JDialog;
 import javax.swing.Timer;
 import javax.swing.WindowConstants;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ui.OpenProjects;
 import org.netbeans.modules.projectimport.eclipse.core.wizard.ProgressPanel;
@@ -55,7 +56,7 @@ public class ImportProjectAction implements ActionListener {
                 wizard.getNumberOfImportedProject(), true, true, null, null);
     }
     
-    public static void performImport(List<EclipseProject> eclProjects, String destination, List<WizardDescriptor.Panel<WizardDescriptor>> extraPanels, int numberOfImportedProject, final boolean showReport, final boolean openProjects, final List<String> importProblems, final List<Project> createdProjects) {
+    public static void performImport(List<EclipseProject> eclProjects, @NullAllowed String destination, @NullAllowed List<WizardDescriptor.Panel<WizardDescriptor>> extraPanels, int numberOfImportedProject, final boolean showReport, final boolean openProjects, @NullAllowed final List<String> importProblems, @NullAllowed final List<Project> createdProjects) {
         
         final Importer importer = new Importer(eclProjects, destination, extraPanels);
         

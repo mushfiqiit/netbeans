@@ -22,6 +22,8 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript.cdnjs.Library;
 import org.openide.nodes.AbstractNode;
 import org.openide.nodes.Children;
@@ -42,7 +44,7 @@ public class FilesNode extends AbstractNode {
      * @param version library version that should be represented by the node.
      * @param installedFiles installed files of the library (can be {@code null}).
      */
-    public FilesNode(Library.Version version, String[] installedFiles) {
+    public FilesNode(Library.Version version, @NullAllowed String[] installedFiles) {
         super(new FilesChildren(version, installedFiles));
         this.version = version;
     }
@@ -54,6 +56,7 @@ public class FilesNode extends AbstractNode {
      * @return library version whose files reflect the selection made
      * by the user.
      */
+    @CheckForNull
     Library.Version getSelection() {
         if (version == null) {
             return null;
@@ -82,7 +85,7 @@ public class FilesNode extends AbstractNode {
      */
     static class FilesChildren extends Children.Keys<String> {
         /** Installed files of the library. */
-        private final Set<String> installedFiles;
+        @NullAllowed private final Set<String> installedFiles;
 
         /**
          * Creates a new {@code FilesChildren} for the given library version.
@@ -90,7 +93,7 @@ public class FilesNode extends AbstractNode {
          * @param version library that should be represented by the node.
          * @param installedFiles installed files of the library.
          */
-        FilesChildren(Library.Version version, String[] installedFiles) {
+        FilesChildren(Library.Version version, @NullAllowed String[] installedFiles) {
             if (installedFiles == null) {
                 this.installedFiles = null;
             } else {

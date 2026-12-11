@@ -21,6 +21,8 @@ package org.netbeans.modules.autoupdate.updateprovider;
 
 import java.util.HashSet;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.autoupdate.services.UpdateLicenseImpl;
 import org.openide.modules.Dependency;
 
@@ -33,10 +35,10 @@ public class FeatureItem extends UpdateItemImpl {
     private String codeName;
     private String specificationVersion;
     private Set<String> dependenciesToModules;
-    private Set<String> moduleCodeNames;
+    @NullAllowed private Set<String> moduleCodeNames;
     private String displayName;
     private String description;
-    private String category;
+    @NullAllowed private String category;
 
     public FeatureItem (
             String codeName,
@@ -44,7 +46,7 @@ public class FeatureItem extends UpdateItemImpl {
             Set<String> dependencies,
             String displayName,
             String description,
-            String category) {
+            @NullAllowed String category) {
         if (dependencies == null) {
             throw new IllegalArgumentException ("Cannot create FeatureItem " + codeName + " with null modules."); // NOI18N
         }
@@ -103,6 +105,7 @@ public class FeatureItem extends UpdateItemImpl {
         return null;
     }
 
+    @CheckForNull
     @Override
     public String getCategory () {
         return category;

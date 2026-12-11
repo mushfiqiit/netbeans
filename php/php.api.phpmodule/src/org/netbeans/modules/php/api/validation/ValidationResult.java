@@ -167,7 +167,7 @@ public final class ValidationResult {
 
         private final Object source;
         private final String message;
-        private final String type;
+        @NullAllowed private final String type;
 
 
         /**

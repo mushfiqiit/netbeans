@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import javax.xml.namespace.QName;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.maven.model.pom.*;
 import org.netbeans.modules.maven.model.pom.impl.POMComponentImpl;
 import org.netbeans.modules.xml.xam.dom.Attribute;
@@ -65,6 +66,7 @@ public class POMExtensibilityElementBase extends POMComponentImpl
         public Class getType() { return String.class; }
         @Override
         public String getName() { return name; }
+        @CheckForNull
         @Override
         public Class getMemberType() { return null; }
     }

@@ -37,11 +37,11 @@ public final class CurrentSearch<T> {
     private final Callable<AbstractModelFilter<T>> filterFactory;
 
     //@GuardedBy("this")
-    private String currentText;
+    @NullAllowed private String currentText;
     //@GuardedBy("this")
-    private SearchType currentType;
+    @NullAllowed private SearchType currentType;
     //@GuardedBy("this")
-    private String currentScope;
+    @NullAllowed private String currentScope;
     //@GuardedBy("this")
     private AbstractModelFilter<T> filter;
 

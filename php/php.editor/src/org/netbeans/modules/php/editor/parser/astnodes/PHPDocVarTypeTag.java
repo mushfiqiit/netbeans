@@ -19,6 +19,7 @@
 package org.netbeans.modules.php.editor.parser.astnodes;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.spi.annotation.AnnotationParsedLine;
 
 /**
@@ -43,6 +44,7 @@ public class PHPDocVarTypeTag extends PHPDocTypeTag {
         return variable;
     }
 
+    @CheckForNull
     @Override
     public String getDocumentation() {
         if (documentation == null) {

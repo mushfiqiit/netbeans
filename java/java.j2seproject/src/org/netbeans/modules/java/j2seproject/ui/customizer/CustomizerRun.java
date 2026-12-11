@@ -646,7 +646,7 @@ public class CustomizerRun extends JPanel implements HelpCtx.Provider {
         }
     }//GEN-LAST:event_jTextVMOptionsKeyPressed
 
-    private void configChanged(String activeConfig) {
+    private void configChanged(@NullAllowed String activeConfig) {
         DefaultComboBoxModel model = new DefaultComboBoxModel();
         model.addElement("");
         SortedSet<String> alphaConfigs = new TreeSet<String>(new Comparator<String>() {
@@ -824,7 +824,7 @@ public class CustomizerRun extends JPanel implements HelpCtx.Provider {
 
     private static final class PlatformKey implements Comparable<PlatformKey> {
 
-        private final JavaPlatform platform;
+        @NullAllowed private final JavaPlatform platform;
         private final String displayName;
 
         private PlatformKey() {
@@ -1034,7 +1034,7 @@ public class CustomizerRun extends JPanel implements HelpCtx.Provider {
         }
 
         @Override
-        void update(String activeConfig) {
+        void update(@NullAllowed String activeConfig) {
             String antName = getPropertyValue(activeConfig, getPropertyName());
             if (antName == null) {
                 antName = "";   //NOI18N

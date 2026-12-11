@@ -19,6 +19,8 @@
 package org.netbeans.modules.maven.model.pom;
 
 import java.util.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -90,21 +92,21 @@ public interface Project extends VersionablePOMComponent, DependencyContainer, R
      * @return
      */
     public String getPackaging();
-    public void setPackaging(String pack);
+    public void setPackaging(@NullAllowed String pack);
 
     /**
      * POM RELATED PROPERTY
      * @return
      */
     public String getName();
-    public void setName(String name);
+    public void setName(@NullAllowed String name);
 
     /**
      * POM RELATED PROPERTY
      * @return
      */
     public String getDescription();
-    public void setDescription(String description);
+    public void setDescription(@NullAllowed String description);
 
     /**
      * POM RELATED PROPERTY
@@ -139,12 +141,13 @@ public interface Project extends VersionablePOMComponent, DependencyContainer, R
      * @return
      */
     public CiManagement getCiManagement();
-    public void setCiManagement(CiManagement ciManagement);
+    public void setCiManagement(@NullAllowed CiManagement ciManagement);
 
     /**
      * POM RELATED PROPERTY
      * @return
      */
+    @CheckForNull
     public List<MailingList> getMailingLists();
     public void addMailingList(MailingList mailingList);
     public void removeMailingList(MailingList mailingList);
@@ -153,6 +156,7 @@ public interface Project extends VersionablePOMComponent, DependencyContainer, R
      * POM RELATED PROPERTY
      * @return
      */
+    @CheckForNull
     public List<Developer> getDevelopers();
     public void addDeveloper(Developer developer);
     public void removeDeveloper(Developer developer);
@@ -161,6 +165,7 @@ public interface Project extends VersionablePOMComponent, DependencyContainer, R
      * POM RELATED PROPERTY
      * @return
      */
+    @CheckForNull
     public List<Contributor> getContributors();
     public void addContributor(Contributor contributor);
     public void removeContributor(Contributor contributor);
@@ -169,6 +174,7 @@ public interface Project extends VersionablePOMComponent, DependencyContainer, R
      * POM RELATED PROPERTY
      * @return
      */
+    @CheckForNull
     public List<License> getLicenses();
     public void addLicense(License license);
     public void removeLicense(License license);
@@ -198,11 +204,14 @@ public interface Project extends VersionablePOMComponent, DependencyContainer, R
      * POM RELATED PROPERTY
      * @return
      */
+    @CheckForNull
     public List<Profile> getProfiles();
     public void addProfile(Profile profile);
     public void removeProfile(Profile profile);
+    @CheckForNull
     Profile findProfileById(String id);
 
+    @CheckForNull
     public List<String> getModules();
     public void addModule(String module);
     public void removeModule(String module);

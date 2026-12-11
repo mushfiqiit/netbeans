@@ -37,6 +37,8 @@ import java.util.Set;
 import java.util.concurrent.locks.Lock;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.ActionsManager;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.Properties;
@@ -99,13 +101,13 @@ public class StepActionProvider extends JPDADebuggerActionProvider
 implements Executor {
 
     private final ContextProvider   lookupProvider;
-    private MethodExitBreakpointListener lastMethodExitBreakpointListener;
+    @NullAllowed private MethodExitBreakpointListener lastMethodExitBreakpointListener;
     private int                     syntheticStep;
     //private SingleThreadedStepWatch stepWatch;
     private boolean smartSteppingStepOut;
     private final Properties p;
-    private String className;
-    private String methodName;
+    @NullAllowed private String className;
+    @NullAllowed private String methodName;
     private int depth;
     private boolean steppingFromFilteredLocation = false;
     private boolean steppingFromCompoundFilteredLocation = false;
@@ -198,7 +200,7 @@ implements Executor {
         runAction(getJDIAction(action), StepRequest.STEP_LINE, true, null, null, null);
     }
 
-    private void runAction(final int stepDepth, final int stepSize, boolean doResume, Lock lock,
+    private void runAction(final int stepDepth, final int stepSize, boolean doResume, @NullAllowed Lock lock,
                            Boolean isSteppingFromFilteredLocation,
                            Boolean isSteppingFromCompoundFilteredLocation) {
         //S ystem.out.println("\nStepAction.doAction");
@@ -331,6 +333,7 @@ implements Executor {
         //S ystem.out.println("/nStepAction.doAction end");
     }
     
+    @CheckForNull
     static CallStackFrame getTopFrame(JPDAThread thread) {
         CallStackFrame topFrame = null;
         try {
@@ -612,7 +615,7 @@ implements Executor {
         }
     }
 
-    public static int setLastOperation(ThreadReference tr, JPDADebuggerImpl debugger, Variable returnValue) throws VMDisconnectedExceptionWrapper {
+    public static int setLastOperation(ThreadReference tr, JPDADebuggerImpl debugger, @NullAllowed Variable returnValue) throws VMDisconnectedExceptionWrapper {
         Location loc;
         try {
             loc = StackFrameWrapper.location(ThreadReferenceWrapper.frame(tr, 0));
@@ -758,7 +761,7 @@ implements Executor {
         }
     }
     
-    private StepIntoActionProvider stepIntoActionProvider;
+    @NullAllowed private StepIntoActionProvider stepIntoActionProvider;
     
     private StepIntoActionProvider getStepIntoActionProvider () {
         if (stepIntoActionProvider == null) {

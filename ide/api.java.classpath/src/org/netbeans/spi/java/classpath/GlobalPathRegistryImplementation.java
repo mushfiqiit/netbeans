@@ -20,6 +20,7 @@ package org.netbeans.spi.java.classpath;
 
 import java.util.Set;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.classpath.GlobalPathRegistry;
 import org.netbeans.modules.java.classpath.SPIAccessor;
@@ -42,7 +43,7 @@ public abstract class GlobalPathRegistryImplementation {
         SPIAccessor.setInstance(new AccessorImpl());
     }
 
-    private volatile GlobalPathRegistry owner;
+    @NullAllowed private volatile GlobalPathRegistry owner;
 
     /**
      * Find all paths of a certain type.

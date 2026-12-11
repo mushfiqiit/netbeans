@@ -44,6 +44,7 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.classpath.GlobalPathRegistry;
 import org.netbeans.api.java.project.JavaProjectConstants;
@@ -409,6 +410,7 @@ public final class NbModuleProject implements Project {
         return eval;
     }
     
+    @CheckForNull
     private FileObject getDir(String prop) {
         String v = evaluator().getProperty(prop);
         if (v == null) {
@@ -423,10 +425,12 @@ public final class NbModuleProject implements Project {
         return getDir("src.dir"); // NOI18N
     }
     
+    @CheckForNull
     public FileObject getTestSourceDirectory(String type) {
         return getDir("test." + type + ".src.dir"); // NOI18N
     }
 
+    @CheckForNull
     private File getTestSourceDirectoryFile(String type) {
         String dir = evaluator().getProperty("test." + type + ".src.dir"); // NOI18N
         return dir != null ? helper.resolveFile(dir) : null;
@@ -454,6 +458,7 @@ public final class NbModuleProject implements Project {
         return new File(clazz.getParentFile(), clazz.getName() + "-generated"); // NOI18N
     }
     
+    @CheckForNull
     public FileObject getJavaHelpDirectory() {
         if (helper.resolveFileObject("javahelp/manifest.mf") != null) { // NOI18N
             // Special hack for core.
@@ -483,6 +488,7 @@ public final class NbModuleProject implements Project {
         }
     }
     
+    @CheckForNull
     private String getModuleName() {
         Manifest m = getManifest();
         if (m != null) {
@@ -513,6 +519,7 @@ public final class NbModuleProject implements Project {
     /**
      * Slash-separated path inside netbeans.org sources, or null for external modules.
      */
+    @CheckForNull
     public String getPathWithinNetBeansOrg() {
         FileObject nbroot = getNbrootFileObject(null);
         if (nbroot != null) {
@@ -522,6 +529,7 @@ public final class NbModuleProject implements Project {
         }
     }
     
+    @CheckForNull
     private File getNbroot() {
         File dir = getProjectDirectoryFile();
         File nbroot = ModuleList.findNetBeansOrg(dir);
@@ -546,6 +554,7 @@ public final class NbModuleProject implements Project {
         }
     }
     
+    @CheckForNull
     public File getNbrootFile(String path) {
         File nbroot = getNbroot();
         if (nbroot != null) {
@@ -555,7 +564,8 @@ public final class NbModuleProject implements Project {
         }
     }
     
-    public FileObject getNbrootFileObject(String path) {
+    @CheckForNull
+    public FileObject getNbrootFileObject(@NullAllowed String path) {
         File f = path != null ? getNbrootFile(path) : getNbroot();
         if (f != null) {
             return FileUtil.toFileObject(f);
@@ -607,6 +617,7 @@ public final class NbModuleProject implements Project {
      *         platform specified, or an invalid platform is specified, or even if
      *         fallback is true but even the default platform is not available
      */
+    @CheckForNull
     public NbPlatform getPlatform(boolean fallback) {
         NbPlatform p = getPlatform();
         if (fallback && (p == null || !p.isValid())) {
@@ -615,6 +626,7 @@ public final class NbModuleProject implements Project {
         return p;
     }
     
+    @CheckForNull
     private NbPlatform getPlatform() {
         File file = getPlatformFile();
         if (file == null) {
@@ -624,6 +636,7 @@ public final class NbModuleProject implements Project {
         return NbPlatform.getPlatformByDestDir(file, harnessDir != null ? getHelper().resolveFile(harnessDir) : null);
     }
     
+    @CheckForNull
     File getPlatformFile() {
         String prop = evaluator().getProperty(ModuleList.NETBEANS_DEST_DIR);
         if (prop == null) {
@@ -690,6 +703,7 @@ public final class NbModuleProject implements Project {
     }
     
     /** Get the Java source level used for this module. Default is 1.4. */
+    @CheckForNull
     public String getJavacSource() {
         String sourceLevel = evaluator().getProperty(SingleModuleProperties.JAVAC_RELEASE);
         if (sourceLevel != null && !sourceLevel.isEmpty()) {
@@ -808,8 +822,8 @@ public final class NbModuleProject implements Project {
         private final PropertyChangeSupport changeSupport = new PropertyChangeSupport(this);
 
         private final String name;
-        private final String openideModuleName;
-        private String displayName;
+        @NullAllowed private final String openideModuleName;
+        @NullAllowed private String displayName;
         
         Info() {
             String cnb = getCodeNameBase();
@@ -822,6 +836,7 @@ public final class NbModuleProject implements Project {
             return name;
         }
 
+        @CheckForNull
         private String getOpenideModuleName() {
             return openideModuleName;
         }
@@ -898,7 +913,7 @@ public final class NbModuleProject implements Project {
         refreshBuildScripts(checkForProjectXmlModified, getPlatform(true));
     }
     
-    public void refreshBuildScripts(boolean checkForProjectXmlModified, NbPlatform customPlatform) throws IOException {
+    public void refreshBuildScripts(boolean checkForProjectXmlModified, @NullAllowed NbPlatform customPlatform) throws IOException {
         if (customPlatform == null) { // #181798
             return;
         }
@@ -973,10 +988,11 @@ public final class NbModuleProject implements Project {
 
     private final class LocalizedBundleInfoProvider extends FileChangeAdapter implements LocalizedBundleInfo.Provider {
 
-        private LocalizedBundleInfo bundleInfo;
-        private FileObject manifestFO;
+        @NullAllowed private LocalizedBundleInfo bundleInfo;
+        @NullAllowed private FileObject manifestFO;
         private final FileChangeListener listener = FileUtil.weakFileChangeListener(this, null);
 
+        @CheckForNull
         @Override public LocalizedBundleInfo getLocalizedBundleInfo() {
             if (bundleInfo == null) {
                 Manifest mf = getManifest();
@@ -1058,6 +1074,7 @@ public final class NbModuleProject implements Project {
         private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
         private final AtomicReference<Map<String, String>> cache = new AtomicReference<Map<String, String>>();
 
+        @CheckForNull
         @Override public String getProperty(String prop) {
             return getProperties().get(prop);
         }

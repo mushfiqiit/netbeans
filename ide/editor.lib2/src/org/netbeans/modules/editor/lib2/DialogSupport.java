@@ -28,6 +28,7 @@ import java.awt.GridLayout;
 import java.util.Collection;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Lookup;
 
 /**
@@ -41,9 +42,9 @@ import org.openide.util.Lookup;
  */
 public final class DialogSupport {
 
-    private static DialogSupport instance;
+    @NullAllowed private static DialogSupport instance;
     
-    private DialogFactory externalFactory;
+    @NullAllowed private DialogFactory externalFactory;
     private Lookup.Result<DialogFactory> result;
 
     public static synchronized DialogSupport getInstance() {

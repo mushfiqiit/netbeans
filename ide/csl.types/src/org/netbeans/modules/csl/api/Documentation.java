@@ -21,6 +21,7 @@ package org.netbeans.modules.csl.api;
 import java.net.URL;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Parameters;
 
 /**
@@ -33,9 +34,9 @@ public final class Documentation {
 
     private final String content;
 
-    private final URL url;
+    @NullAllowed private final URL url;
 
-    private Documentation(String content, URL url) {
+    private Documentation(String content, @NullAllowed URL url) {
         assert content != null;
         this.content = content;
         this.url = url;
@@ -48,7 +49,7 @@ public final class Documentation {
     }
 
     @NonNull
-    public static Documentation create(@NonNull String content, URL url) {
+    public static Documentation create(@NonNull String content, @NullAllowed URL url) {
         Parameters.notNull("content", content);
         return new Documentation(content, url);
     }

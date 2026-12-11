@@ -25,6 +25,7 @@ import java.util.Enumeration;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Map.Entry;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.cookies.SaveCookie;
 import org.openide.filesystems.FileObject;
 import org.openide.loaders.*;
@@ -176,7 +177,7 @@ public final class SaveAsTemplateAction extends NodeAction {
     static final class FolderNodeAcceptor implements NodeAcceptor {
 
         /** an instance */
-        private static FolderNodeAcceptor instance;
+        @NullAllowed private static FolderNodeAcceptor instance;
 
         private DataFolder rootFolder;
 

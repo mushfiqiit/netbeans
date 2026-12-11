@@ -124,6 +124,7 @@ public abstract class PhpFrameworkProvider {
      * The default implementation returns {@code null}.
      * @return the {@link BadgeIcon badge icon} for this PHP framework or {@code null}
      */
+    @CheckForNull
     public BadgeIcon getBadgeIcon() {
         return null;
     }
@@ -185,6 +186,7 @@ public abstract class PhpFrameworkProvider {
      *         extending (either PHP modules in general or the particular PHP module
      *         passed in the <code>phpModule</code> parameter).
      */
+    @CheckForNull
     public abstract PhpModuleExtender createPhpModuleExtender(PhpModule phpModule);
 
     /**
@@ -201,6 +203,7 @@ public abstract class PhpFrameworkProvider {
      * @return a new PHP module customizer extender; can be {@code null} if the framework doesn't need
      *         to store/read any PHP module specific properties (or does not need to be added to PHP module)
      */
+    @CheckForNull
     public PhpModuleCustomizerExtender createPhpModuleCustomizerExtender(PhpModule phpModule) {
         return null;
     }
@@ -226,6 +229,7 @@ public abstract class PhpFrameworkProvider {
      * @return a new PHP module actions extender, can be <code>null</code> if the framework doesn't support
      *         extending of actions
      */
+    @CheckForNull
     public abstract PhpModuleActionsExtender getActionsExtender(PhpModule phpModule);
 
     /**
@@ -238,6 +242,7 @@ public abstract class PhpFrameworkProvider {
      * @return PHP module ignored files extender, can be <code>null</code> if the framework doesn't need
      *         to recommend to hide any files or folders
      */
+    @CheckForNull
     public abstract PhpModuleIgnoredFilesExtender getIgnoredFilesExtender(PhpModule phpModule);
 
     /**
@@ -250,6 +255,7 @@ public abstract class PhpFrameworkProvider {
      * @return framework command support, can be <code>null</code> if the framework doesn't support
      *         running external commands
      */
+    @CheckForNull
     public abstract FrameworkCommandSupport getFrameworkCommandSupport(PhpModule phpModule);
 
     /**
@@ -262,6 +268,7 @@ public abstract class PhpFrameworkProvider {
      * @return editor extender, can be <code>null</code> if the framework doesn't provide
      *         any additional fields/classes etx. to code completion etc.
      */
+    @CheckForNull
     public EditorExtender getEditorExtender(PhpModule phpModule) {
         return null;
     }

@@ -19,6 +19,10 @@
 
 package org.netbeans.editor;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
 * Base implementation of the token-id.
 *
@@ -32,7 +36,7 @@ public class BaseTokenID implements TokenID {
 
     private final int numericID;
 
-    private final TokenCategory category;
+    @NullAllowed private final TokenCategory category;
 
     public BaseTokenID(String name) {
         this(name, 0);
@@ -46,7 +50,7 @@ public class BaseTokenID implements TokenID {
         this(name, 0, category);
     }
 
-    public BaseTokenID(String name, int numericID, TokenCategory category) {
+    public BaseTokenID(String name, int numericID, @NullAllowed TokenCategory category) {
         this.name = name;
         this.numericID = numericID;
         this.category = category;
@@ -60,6 +64,7 @@ public class BaseTokenID implements TokenID {
         return numericID;
     }
 
+    @CheckForNull
     public TokenCategory getCategory() {
         return category;
     }

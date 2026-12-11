@@ -591,7 +591,7 @@ public class ProjectRunnerImpl implements JavaRunnerImplementation {
         }, InputOutput.NULL);
     }
 
-    private static void setProperty(Map<String,String> antProps, String property, String value) {
+    private static void setProperty(Map<String,String> antProps, String property, @NullAllowed String value) {
         if (value != null) {
             antProps.put(property, value);
         }
@@ -652,6 +652,7 @@ public class ProjectRunnerImpl implements JavaRunnerImplementation {
         return ProjectRunnerImpl.class.getResource("/org/netbeans/modules/java/source/ant/resources/" + actionName + "-snippet.xml");
     }
 
+    @CheckForNull
     private static FileObject buildScript(String actionName, boolean forceCopy) throws IOException {
         URL script = locateScript(actionName);
 
@@ -730,6 +731,7 @@ public class ProjectRunnerImpl implements JavaRunnerImplementation {
             return this.apc.getDocument();
         }
 
+        @CheckForNull
         public Element getProjectElement() {
             Element element = apc.getProjectElement();
             if (element == null || this.apc.getParseException() != null) {
@@ -1024,7 +1026,7 @@ public class ProjectRunnerImpl implements JavaRunnerImplementation {
         private final Map<String,?> properties;
         private final AtomicReference<Runnable> callBack;
         //@GuardedBy("this")
-        private Union2<ExecutorTask,Throwable> result;
+        @NullAllowed private Union2<ExecutorTask,Throwable> result;
         //@GuardedBy("this")
         private boolean stopped;
 
@@ -1084,6 +1086,7 @@ public class ProjectRunnerImpl implements JavaRunnerImplementation {
             this.notifyAll();
         }
 
+        @CheckForNull
         private synchronized Union2<ExecutorTask,Throwable> getResult() {
             while (result == null) {
                 try {

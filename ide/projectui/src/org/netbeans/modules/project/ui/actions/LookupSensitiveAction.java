@@ -30,6 +30,7 @@ import javax.swing.Icon;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JMenuItem;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.awt.DynamicMenuContent;
 import org.openide.nodes.Node;
 import org.openide.util.Lookup;
@@ -57,7 +58,7 @@ abstract class LookupSensitiveAction extends BasicAction implements Runnable, Lo
     
     private final Object RESULTS_LOCK = new Object();
     private boolean initialized = false;
-    private Lookup.Result results[];
+    @NullAllowed private Lookup.Result results[];
 
     private boolean refreshing = false;
 
@@ -65,7 +66,7 @@ abstract class LookupSensitiveAction extends BasicAction implements Runnable, Lo
      * Constructor for global actions. E.g. actions in main menu which
      * listen to the global context.
      */
-    public LookupSensitiveAction(Icon icon, Lookup lookup, Class[] watch ) {
+    public LookupSensitiveAction(@NullAllowed Icon icon, @NullAllowed Lookup lookup, Class[] watch ) {
         super( null, icon );
         if (lookup == null) {
             lookup = LastActivatedWindowLookup.INSTANCE;
@@ -190,7 +191,7 @@ abstract class LookupSensitiveAction extends BasicAction implements Runnable, Lo
     // Implementation of LookupListener ----------------------------------------
 
     @Override
-    public void resultChanged( LookupEvent e ) {
+    public void resultChanged( @NullAllowed LookupEvent e ) {
         if ( refreshing ) {
             return;
         }

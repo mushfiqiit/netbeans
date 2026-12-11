@@ -31,6 +31,7 @@ import java.util.stream.Collectors;
 import javax.swing.Action;
 
 import org.apache.tools.ant.module.api.support.ActionUtils;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.modules.java.openjdk.common.BuildUtils;
 import org.netbeans.modules.java.openjdk.common.BuildUtils.ExtraMakeTargets;
@@ -285,9 +286,9 @@ public class ActionProviderImpl implements ActionProvider {
     private static final class RunSingleConfig {
         public final String propertyName;
         public final Type valueType;
-        public final String separator;
+        @NullAllowed public final String separator;
 
-        public RunSingleConfig(String propertyName, Type valueType, String separator) {
+        public RunSingleConfig(String propertyName, Type valueType, @NullAllowed String separator) {
             this.propertyName = propertyName;
             this.valueType = valueType;
             this.separator = separator;

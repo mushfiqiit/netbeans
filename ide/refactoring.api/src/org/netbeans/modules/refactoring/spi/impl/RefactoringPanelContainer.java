@@ -25,6 +25,8 @@ import java.beans.PropertyChangeListener;
 import javax.swing.ActionMap;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.awt.MouseUtils;
 import org.openide.util.HelpCtx;
 import org.openide.util.ImageUtilities;
@@ -45,8 +47,8 @@ import org.openide.util.NbBundle;
  */
 public class RefactoringPanelContainer extends TopComponent {
     
-    private static RefactoringPanelContainer usages = null;
-    private static RefactoringPanelContainer refactorings = null;
+    @NullAllowed private static RefactoringPanelContainer usages = null;
+    @NullAllowed private static RefactoringPanelContainer refactorings = null;
     private transient boolean isVisible = false;
     private JPopupMenu pop;
     /** Popup menu listener */
@@ -117,7 +119,7 @@ public class RefactoringPanelContainer extends TopComponent {
         requestActive();
     }
     
-    void removePanel(JPanel panel) {
+    void removePanel(@NullAllowed JPanel panel) {
         RefactoringPanel.checkEventThread();
         Component comp = getComponentCount() > 0 ? getComponent(0) : null;
         if (comp instanceof JTabbedPane) {
@@ -247,6 +249,7 @@ public class RefactoringPanelContainer extends TopComponent {
         }
     }
     
+    @CheckForNull
     private Component getRefactoringPanelComp() {
         RefactoringPanel.checkEventThread();
         Component comp = getComponentCount() > 0 ? getComponent(0) : null;
@@ -275,6 +278,7 @@ public class RefactoringPanelContainer extends TopComponent {
         map.put("jumpPrev", new PrevNextAction (true)); // NOI18N
     }
     
+    @CheckForNull
     public RefactoringPanel getCurrentPanel() {
         if (getComponentCount() > 0) {
             Component comp = getComponent(0);

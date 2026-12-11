@@ -47,6 +47,8 @@ import javax.swing.table.AbstractTableModel;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.TableCellRenderer;
 import javax.swing.table.TableColumnModel;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.javascript.bower.file.BowerJson;
 import org.openide.DialogDescriptor;
@@ -74,9 +76,9 @@ public class DependenciesPanel extends javax.swing.JPanel {
     /** Determines whether the installed libraries were set. */
     private boolean installedLibrariesSet;
     /** Owning project. */
-    private Project project;
+    @NullAllowed private Project project;
     /** Panel for searching Bower libraries. */
-    private SearchPanel searchPanel;
+    @NullAllowed private SearchPanel searchPanel;
     /** Type of dependencies customizer by this panel. */
     private Dependency.Type dependencyType;
 
@@ -352,7 +354,7 @@ public class DependenciesPanel extends javax.swing.JPanel {
      * @param requiredVersion required version of the library/package.
      * @param installedVersion installed version of the library/package.
      */
-    private void addLibrary(String libraryName, String requiredVersion, String installedVersion) {
+    private void addLibrary(String libraryName, String requiredVersion, @NullAllowed String installedVersion) {
         int index = findDependency(libraryName);
         Dependency dependency;
         if (index == -1) { // Add
@@ -760,6 +762,7 @@ public class DependenciesPanel extends javax.swing.JPanel {
             return columnName;
         }
 
+        @CheckForNull
         @Override
         @NbBundle.Messages({
             "DependenciesPanel.table.latestVersionPlaceholder=latest"

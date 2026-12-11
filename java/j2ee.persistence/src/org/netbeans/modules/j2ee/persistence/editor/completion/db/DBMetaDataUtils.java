@@ -20,6 +20,7 @@
 package org.netbeans.modules.j2ee.persistence.editor.completion.db;
 
 import java.sql.SQLException;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.dbschema.TableElement;
 
 /**
@@ -32,6 +33,7 @@ public class DBMetaDataUtils {
         assert false;
     }
     
+    @CheckForNull
     public static Schema getSchema(DBMetaDataProvider provider, String catalogName, String schemaName) throws SQLException {
         Catalog catalog = provider.getCatalog(catalogName);
         if (catalog != null) {
@@ -41,6 +43,7 @@ public class DBMetaDataUtils {
         
     }
     
+    @CheckForNull
     public static TableElement getTable(DBMetaDataProvider provider, String catalogName, String schemaName, String tableName) throws SQLException {
         Schema schema = getSchema(provider, catalogName, schemaName);
         if (schema != null) {

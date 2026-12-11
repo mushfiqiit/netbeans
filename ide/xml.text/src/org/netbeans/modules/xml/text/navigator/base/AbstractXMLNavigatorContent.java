@@ -31,6 +31,7 @@ import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.explorer.ExplorerManager;
 import org.openide.explorer.view.BeanTreeView;
 import org.openide.explorer.view.TreeView;
@@ -54,7 +55,7 @@ public abstract class AbstractXMLNavigatorContent extends javax.swing.JPanel
     protected TreeView treeView;
     private final JPanel emptyPanel;
     private JLabel msgLabel;
-    private Icon waitIcon;
+    @NullAllowed private Icon waitIcon;
     
     //Error messages that can be used in showError() call.
     public static String ERROR_NO_DATA_AVAILABLE    = "LBL_NotAvailable";       //NOI18N

@@ -41,6 +41,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 import javax.lang.model.element.Name;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.lexer.JavaTokenId;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.CompilationInfo;
@@ -290,6 +291,7 @@ public class SearchModuleDependency implements org.netbeans.modules.java.hints.s
     }
 
     //copyed from ImportClass
+    @CheckForNull
     private static Token findUnresolvedElementToken(CompilationInfo info, int offset) throws IOException {
         TokenHierarchy<?> th = info.getTokenHierarchy();
         TokenSequence<JavaTokenId> ts = th.tokenSequence(JavaTokenId.language());
@@ -372,6 +374,7 @@ public class SearchModuleDependency implements org.netbeans.modules.java.hints.s
             return NbBundle.getMessage(OpenDependencyDialogFix.class, "FIX_Module_Dependency_Search", clazz);
         }
 
+        @CheckForNull
         @Override
         public ChangeInfo implement() throws Exception {
             SingleModuleProperties props = SingleModuleProperties.getInstance(project);

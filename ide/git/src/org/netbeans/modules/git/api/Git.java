@@ -28,6 +28,7 @@ import java.net.URISyntaxException;
 import java.util.Arrays;
 import java.util.Collections;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.libs.git.GitException;
 import org.netbeans.libs.git.GitRemoteConfig;
 import org.netbeans.libs.git.GitURI;
@@ -46,6 +47,7 @@ import org.netbeans.modules.versioning.spi.VersioningSupport;
  */
 public final class Git {
 
+    @CheckForNull
     public static File cloneRepository (String url, String userName, char[] password) throws URISyntaxException {
         assert !SwingUtilities.isEventDispatchThread() : "Accessing remote repository. Do not call in awt!";
         

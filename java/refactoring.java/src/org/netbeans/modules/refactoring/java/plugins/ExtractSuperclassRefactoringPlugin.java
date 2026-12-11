@@ -29,6 +29,8 @@ import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.ElementFilter;
 import javax.lang.model.util.Types;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.source.*;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
@@ -65,11 +67,13 @@ public final class ExtractSuperclassRefactoringPlugin extends JavaRefactoringPlu
         this.refactoring = refactoring;
     }
 
+    @CheckForNull
     @Override
     protected JavaSource getJavaSource(Phase p) {
         return JavaSource.forFileObject(refactoring.getSourceType().getFileObject());
     }
 
+    @CheckForNull
     @Override
     protected Problem preCheck(CompilationController javac) throws IOException {
         // fire operation start on the registered progress listeners (2 step)
@@ -116,6 +120,7 @@ public final class ExtractSuperclassRefactoringPlugin extends JavaRefactoringPlu
         }
     }
     
+    @CheckForNull
     @Override
     public Problem fastCheckParameters() {
         Problem result = null;
@@ -140,6 +145,7 @@ public final class ExtractSuperclassRefactoringPlugin extends JavaRefactoringPlu
         return super.fastCheckParameters();
     }
 
+    @CheckForNull
     @Override
     protected Problem fastCheckParameters(CompilationController javac) throws IOException {
         Problem result = null;
@@ -152,6 +158,7 @@ public final class ExtractSuperclassRefactoringPlugin extends JavaRefactoringPlu
         return super.fastCheckParameters(javac);
     }
 
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         MemberInfo[] members = refactoring.getMembers();
@@ -162,6 +169,7 @@ public final class ExtractSuperclassRefactoringPlugin extends JavaRefactoringPlu
 
     }
     
+    @CheckForNull
     @Override
     protected Problem checkParameters(CompilationController javac) throws IOException {
         javac.toPhase(JavaSource.Phase.RESOLVED);
@@ -205,7 +213,8 @@ public final class ExtractSuperclassRefactoringPlugin extends JavaRefactoringPlu
         return null;
     }
     
-    private Problem checkFieldParameter(CompilationController javac, VariableElement elm, Set<? extends Element> members) throws IOException {
+    @CheckForNull
+    private Problem checkFieldParameter(CompilationController javac, @NullAllowed VariableElement elm, Set<? extends Element> members) throws IOException {
         if (elm == null) {
             return new Problem(true, NbBundle.getMessage(ExtractSuperclassRefactoringPlugin.class, "ERR_ElementNotAvailable")); // NOI18N
         }
@@ -228,7 +237,8 @@ public final class ExtractSuperclassRefactoringPlugin extends JavaRefactoringPlu
         return null;
     }
     
-    private Problem checkMethodParameter(CompilationController javac, ExecutableElement elm, Set<? extends Element> members) throws IOException {
+    @CheckForNull
+    private Problem checkMethodParameter(CompilationController javac, @NullAllowed ExecutableElement elm, Set<? extends Element> members) throws IOException {
         if (elm == null) {
             return new Problem(true, NbBundle.getMessage(ExtractSuperclassRefactoringPlugin.class, "ERR_ElementNotAvailable")); // NOI18N
         }
@@ -260,6 +270,7 @@ public final class ExtractSuperclassRefactoringPlugin extends JavaRefactoringPlu
         return cpInfo;
     }
     
+    @CheckForNull
     @Override
     public Problem prepare(RefactoringElementsBag bag) {
         RefactoringVisitor visitor = new ExtractSuperclassTransformer(refactoring, classHandle);

@@ -23,6 +23,7 @@ import java.awt.event.ActionEvent;
 import java.util.Collection;
 import javax.swing.Action;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.debugger.ui.BreakpointAnnotation;
 import org.openide.util.ContextAwareAction;
 import org.openide.util.HelpCtx;
@@ -37,7 +38,7 @@ import org.openide.util.actions.SystemAction;
 public class BreakpointToggleActionOnBreakpoint extends SystemAction implements ContextAwareAction {
 
     private boolean onBreakpoint;
-    private Action action;
+    @NullAllowed private Action action;
 
     public BreakpointToggleActionOnBreakpoint() {
         setEnabled(false);

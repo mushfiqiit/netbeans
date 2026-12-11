@@ -18,16 +18,20 @@
  */
 package org.netbeans.modules.css.model.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 /**
  *
  * @author marekfukala
  */
 public interface ImportItem extends Element {
     
+    @CheckForNull
     public ResourceIdentifier getResourceIdentifier();
     
     public void setResourceIdentifier(ResourceIdentifier resourceIdentifier);
     
+    @CheckForNull
     public MediaQueryList getMediaQueryList();
     
     public void setMediaQueryList(MediaQueryList mediaQueryList);

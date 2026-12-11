@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.html.editor.refactoring.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
 import org.openide.filesystems.FileObject;
@@ -40,18 +42,19 @@ public class ExtractInlinedStyleRefactoring extends AbstractRefactoring {
 
     private Mode mode;
     private SelectorType selectorType;
-    private OffsetRange existingEmbeddedCssSection;
+    @NullAllowed private OffsetRange existingEmbeddedCssSection;
     private FileObject externalSheet;
 
     public ExtractInlinedStyleRefactoring(Lookup refactoringSource) {
         super(refactoringSource);
     }
 
+    @CheckForNull
     public OffsetRange getExistingEmbeddedCssSection() {
         return existingEmbeddedCssSection;
     }
 
-    public void setExistingEmbeddedCssSection(OffsetRange existingEmbeddedCssSection) {
+    public void setExistingEmbeddedCssSection(@NullAllowed OffsetRange existingEmbeddedCssSection) {
         this.existingEmbeddedCssSection = existingEmbeddedCssSection;
     }
 

@@ -23,6 +23,8 @@ import java.util.*;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.profiler.heap.Field;
 import org.netbeans.lib.profiler.heap.GCRoot;
 import org.netbeans.lib.profiler.heap.Heap;
@@ -47,7 +49,7 @@ public class Snapshot {
     private final Heap delegate;
     private JavaClass weakReferenceClass;
     private int referentFieldIndex;
-    private ReachableExcludes reachableExcludes;
+    @NullAllowed private ReachableExcludes reachableExcludes;
     private final OQLEngine engine;
     
     public Snapshot(Heap heap, OQLEngine engine) {
@@ -128,6 +130,7 @@ public class Snapshot {
         return delegate.getInstanceByID(objectId);
     }
 
+    @CheckForNull
     public GCRoot findRoot(Instance object) {
         Instance gcInstance = object;
         do {
@@ -322,10 +325,10 @@ public class Snapshot {
     public ReferenceChain[] rootsetReferencesTo(Instance target, boolean includeWeak) {
         class State {
             private Iterator<Instance> iterator;
-            private ReferenceChain path;
+            @NullAllowed private ReferenceChain path;
             private AtomicLong hits = new AtomicLong(0);
 
-            public State(ReferenceChain path, Iterator<Instance> iterator) {
+            public State(@NullAllowed ReferenceChain path, Iterator<Instance> iterator) {
                 this.iterator = iterator;
                 this.path = path;
             }
@@ -400,10 +403,12 @@ public class Snapshot {
         reachableExcludes = e;
     }
 
+    @CheckForNull
     public ReachableExcludes getReachableExcludes() {
         return reachableExcludes;
     }
 
+    @CheckForNull
     public String valueString(Instance instance) {
         if (instance == null) return null;
         try {

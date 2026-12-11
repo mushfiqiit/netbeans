@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.javafx2.editor.parser;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javafx2.editor.completion.model.FxTreeUtilities;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.lexer.TokenHierarchy;
@@ -37,17 +39,17 @@ public final class BuildEnvironment implements FxBeanProvider, ErrorReporter {
     /**
      * Javac compilation info
      */
-    private CompilationInfo info;
+    @NullAllowed private CompilationInfo info;
     
     /**
      * Error reporting sink
      */
-    private ErrorReporter   reporter;
+    @NullAllowed private ErrorReporter   reporter;
     
     /**
      * Factory for BeanInfos, tied to the CompilationInfo
      */
-    private FxBeanProvider beanProvider;
+    @NullAllowed private FxBeanProvider beanProvider;
     
     /**
      * Accessor for model elements
@@ -90,7 +92,7 @@ public final class BuildEnvironment implements FxBeanProvider, ErrorReporter {
         this.accessor = accessor;
     }
     
-    void setCompilationInfo(CompilationInfo info) {
+    void setCompilationInfo(@NullAllowed CompilationInfo info) {
         this.info = info;
     }
     
@@ -113,8 +115,9 @@ public final class BuildEnvironment implements FxBeanProvider, ErrorReporter {
         this.reporter = reporter;
     }
 
+    @CheckForNull
     @Override
-    public FxBean getBeanInfo(String className) {
+    public FxBean getBeanInfo(@NullAllowed String className) {
         if (beanProvider == null) {
             return null;
         } else {

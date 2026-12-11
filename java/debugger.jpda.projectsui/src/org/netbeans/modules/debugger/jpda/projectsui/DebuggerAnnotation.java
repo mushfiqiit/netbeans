@@ -21,6 +21,7 @@ package org.netbeans.modules.debugger.jpda.projectsui;
 
 import javax.swing.text.AttributeSet;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.jpda.JPDAThread;
 import org.netbeans.spi.debugger.jpda.EditorContext;
 import org.netbeans.spi.editor.highlighting.support.OffsetsBag;
@@ -47,10 +48,10 @@ public class DebuggerAnnotation extends Annotation implements Lookup.Provider {
 
     private final Line        line;
     private final String      type;
-    private final JPDAThread  thread;
+    @NullAllowed private final JPDAThread  thread;
 
 
-    DebuggerAnnotation (String type, Line line, JPDAThread thread) {
+    DebuggerAnnotation (String type, Line line, @NullAllowed JPDAThread thread) {
         this.type = type;
         this.line = line;
         this.thread = thread;
@@ -122,7 +123,7 @@ public class DebuggerAnnotation extends Annotation implements Lookup.Provider {
         private AttributeSet attrs;
         private int start;
         private int end;
-        private Document doc;
+        @NullAllowed private Document doc;
         
         public HighlightAnnotatable(AttributeSet attrs, int start, int end, FileObject fo) {
             this.attrs = attrs;

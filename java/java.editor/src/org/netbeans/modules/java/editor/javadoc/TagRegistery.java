@@ -24,6 +24,7 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
 import javax.lang.model.element.ElementKind;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -133,6 +134,6 @@ final class TagRegistery {
         String name;
         boolean isInline;
         Set<ElementKind> whereUsed;
-        String format;
+        @NullAllowed String format;
     }
 }

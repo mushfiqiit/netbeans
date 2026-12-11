@@ -18,6 +18,7 @@
  */
 package org.openide.awt;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.NbBundle;
 
 import java.awt.*;
@@ -128,8 +129,8 @@ public class SplittedPanel extends JComponent implements Accessible {
 
     /** constant for splitter component types - default splitter (raised)*/
     public static final int DEFAULT_SPLITTER = RAISED_SPLITTER;
-    private static MessageFormat nameFormat = null;
-    private static MessageFormat descriptionFormat = null;
+    @NullAllowed private static MessageFormat nameFormat = null;
+    @NullAllowed private static MessageFormat descriptionFormat = null;
 
     /** The default split type */
     private static final int DEFAULT_SPLIT_TYPE = HORIZONTAL;
@@ -138,7 +139,7 @@ public class SplittedPanel extends JComponent implements Accessible {
     private int resetPosition = FIRST_PREFERRED;
 
     /** Is popup menu enabled?*/
-    private Boolean popupMenuEnabled;
+    @NullAllowed private Boolean popupMenuEnabled;
     private boolean drawBumps;
 
     // Private variables //
@@ -146,7 +147,7 @@ public class SplittedPanel extends JComponent implements Accessible {
     private Component firstComponent = null;
 
     /** the second (right/bottom) component */
-    private Component secondComponent = null;
+    @NullAllowed private Component secondComponent = null;
 
     /** the splitter component */
     private Component splitter = null;
@@ -199,10 +200,10 @@ public class SplittedPanel extends JComponent implements Accessible {
     private transient JMenuItem splitterCMI;
 
     /** A Vector of SplitChangeListeners */
-    private transient Vector<SplitChangeListener> listeners;
+    @NullAllowed private transient Vector<SplitChangeListener> listeners;
 
     /** Accessible context */
-    private AccessibleContext accessibleContext;
+    @NullAllowed private AccessibleContext accessibleContext;
 
     /** Constructs a new empty SplittedPanel with no spliting.
     */
@@ -854,7 +855,7 @@ public class SplittedPanel extends JComponent implements Accessible {
         /** generated Serialized Version UID */
         static final long serialVersionUID = 929648193440460693L;
         private int width;
-        private AccessibleContext accessibleContext;
+        @NullAllowed private AccessibleContext accessibleContext;
 
         public EmptySplitter() {
             this(0);

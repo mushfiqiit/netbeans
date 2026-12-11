@@ -25,6 +25,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.templates.TemplateRegistration;
 import org.netbeans.modules.apisupport.project.api.UIUtil;
 import org.netbeans.modules.apisupport.project.ui.wizard.common.BasicWizardIterator;
@@ -144,11 +146,11 @@ public class NewCodeGeneratorIterator extends BasicWizardIterator {
 
         private CreatedModifiedFiles files;
         /** mimetype for which the code generator is registered */
-        private String mimeType;
+        @NullAllowed private String mimeType;
         /** codeGenerator filename */
-        private String fileName;
+        @NullAllowed private String fileName;
         /** fileName for contex provider */
-        private String providerFileName;
+        @NullAllowed private String providerFileName;
         /** checkbox state */
         private boolean contextProviderRequired;
         
@@ -176,14 +178,17 @@ public class NewCodeGeneratorIterator extends BasicWizardIterator {
             this.mimeType = mimeType;
         }
         
+        @CheckForNull
         public String getFileName() {
             return fileName;
         }
         
+        @CheckForNull
         public String getMimeType() {
             return mimeType;
         }
 
+        @CheckForNull
         public String getProviderFileName() {
             return providerFileName;
         }

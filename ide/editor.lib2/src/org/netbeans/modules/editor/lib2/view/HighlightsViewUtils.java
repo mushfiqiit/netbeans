@@ -38,6 +38,8 @@ import javax.swing.text.Position;
 import javax.swing.text.Position.Bias;
 import javax.swing.text.StyleConstants;
 import javax.swing.text.View;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.caret.CaretInfo;
 import org.netbeans.api.editor.caret.EditorCaret;
 import org.netbeans.api.editor.settings.EditorStyleConstants;
@@ -62,13 +64,14 @@ public class HighlightsViewUtils {
     private HighlightsViewUtils() {
     }
 
-    private static Color foreColor(AttributeSet attrs) {
+    @CheckForNull
+    private static Color foreColor(@NullAllowed AttributeSet attrs) {
         return (attrs != null)
                 ? (Color) attrs.getAttribute(StyleConstants.Foreground)
                 : null;
     }
     
-    private static Color validForeColor(AttributeSet attrs, JTextComponent textComponent) {
+    private static Color validForeColor(@NullAllowed AttributeSet attrs, JTextComponent textComponent) {
         Color foreColor = foreColor(attrs);
         if (foreColor == null) {
             foreColor = textComponent.getForeground();
@@ -79,7 +82,7 @@ public class HighlightsViewUtils {
         return foreColor;
     }
 
-    static Shape indexToView(TextLayout textLayout, Rectangle2D textLayoutBounds,
+    static Shape indexToView(TextLayout textLayout, @NullAllowed Rectangle2D textLayoutBounds,
              int index, Position.Bias bias, int maxIndex, Shape alloc)
     {
         if (textLayout == null) {
@@ -518,7 +521,7 @@ public class HighlightsViewUtils {
         }
     }
 
-    static void fillBackground(Graphics2D g, Shape partAlloc, AttributeSet attrs, JTextComponent c) {
+    static void fillBackground(Graphics2D g, Shape partAlloc, @NullAllowed AttributeSet attrs, JTextComponent c) {
         // Render background
         if (ViewUtils.applyBackgroundColor(g, attrs, c)) {
             // Fill the alloc (not allocBounds) since it may be non-rectangular
@@ -534,7 +537,7 @@ public class HighlightsViewUtils {
      * @param attrs
      * @param docView 
      */
-    static void paintBackgroundHighlights(Graphics2D g, Shape partAlloc, AttributeSet attrs, DocumentView docView) {
+    static void paintBackgroundHighlights(Graphics2D g, Shape partAlloc, @NullAllowed AttributeSet attrs, DocumentView docView) {
         // Paint background
         Rectangle2D partAllocBounds = ViewUtils.shapeAsRect(partAlloc);
         // Also get integer coords for text limit line and other renderings
@@ -640,7 +643,7 @@ public class HighlightsViewUtils {
      * @param docView
      */
     static void paintStrikeThrough(Graphics2D g, Rectangle2D textLayoutBounds,
-            Object strikeThroughValue, AttributeSet attrs, DocumentView docView)
+            Object strikeThroughValue, @NullAllowed AttributeSet attrs, DocumentView docView)
     {
         Color strikeThroughColor;
         if (strikeThroughValue instanceof Boolean) { // Correct swing-way
@@ -677,6 +680,7 @@ public class HighlightsViewUtils {
         textLayout.draw(g, x, ascentedY);
     }
 
+    @CheckForNull
     static View breakView(int axis, int breakPartStartOffset, float x, float len,
             HighlightsView fullView, int partShift, int partLength, TextLayout partTextLayout)
     {

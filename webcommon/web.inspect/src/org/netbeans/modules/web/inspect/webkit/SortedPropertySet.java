@@ -21,6 +21,7 @@ package org.netbeans.modules.web.inspect.webkit;
 import java.util.Comparator;
 import java.util.SortedMap;
 import java.util.TreeMap;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.nodes.Node;
 
 /**
@@ -75,6 +76,7 @@ abstract class SortedPropertySet<T extends Node.Property> extends Node.PropertyS
      * @param name name of the requested property.
      * @return property of the specified name.
      */
+    @CheckForNull
     synchronized T getProperty(String name) {
         return properties.get(name);
     }

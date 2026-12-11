@@ -29,6 +29,7 @@ import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Exceptions;
 import org.openide.util.NbCollections;
 import org.openide.util.Utilities;
@@ -38,8 +39,8 @@ final class LocallDownloadDnD implements DropTargetListener {
     private final LocalDownloadSupport localDownloadSupport;
     private final LocallyDownloadedTableModel model;
     private final PluginManagerUI outer;
-    private DataFlavor accept;
-    private Object value;
+    @NullAllowed private DataFlavor accept;
+    @NullAllowed private Object value;
 
     LocallDownloadDnD(
         LocalDownloadSupport localDownloadSupport, 

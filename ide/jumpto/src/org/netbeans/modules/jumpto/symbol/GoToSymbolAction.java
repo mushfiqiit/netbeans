@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.jumpto.symbol;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.jumpto.symbol.SymbolDescriptor;
 import java.awt.Dialog;
 import java.awt.event.ActionEvent;
@@ -66,6 +67,7 @@ public class GoToSymbolAction extends AbstractAction {
         }
     }
             
+    @CheckForNull
     public SymbolDescriptor getSelectedSymbol() {
         SymbolDescriptor result = null;
         try {

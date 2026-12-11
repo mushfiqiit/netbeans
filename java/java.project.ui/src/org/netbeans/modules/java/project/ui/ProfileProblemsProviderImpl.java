@@ -110,9 +110,9 @@ final class ProfileProblemsProviderImpl implements ProjectProblemsProvider, Prop
     private final RequestProcessor.Task firer;
     private final Object listenersInitLock = new Object();
     //@GuardedBy("listenersInitLock")
-    private ClassPath classPath;
+    @NullAllowed private ClassPath classPath;
     //@GuardedBy("listenersInitLock")
-    private SourceLevelQuery.Result slRes;
+    @NullAllowed private SourceLevelQuery.Result slRes;
 
     ProfileProblemsProviderImpl(
             @NonNull final AntProjectHelper antProjectHelper,
@@ -438,7 +438,7 @@ final class ProfileProblemsProviderImpl implements ProjectProblemsProvider, Prop
 
         private final String classPathId;
         private final String rawId;
-        private final Profile requiredProfile;
+        @NullAllowed private final Profile requiredProfile;
 
         private Reference(
                 @NonNull final String classPathId,

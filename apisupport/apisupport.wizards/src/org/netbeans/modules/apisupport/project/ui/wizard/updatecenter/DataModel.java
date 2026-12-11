@@ -25,6 +25,7 @@ import java.util.Map;
 import java.util.jar.Manifest;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.ui.wizard.common.CreatedModifiedFiles;
 import org.netbeans.modules.apisupport.project.api.ManifestManager;
 import org.netbeans.modules.apisupport.project.api.Util;
@@ -48,11 +49,11 @@ final class DataModel extends BasicWizardIterator.BasicDataModel {
     private static String AUTOUPDATE_MODULE = "org.netbeans.modules.autoupdate"; // NOI18N
     private static String AUTOUPDATE_MODULE_NEW = "org.netbeans.modules.autoupdate.services"; // NOI18N
 
-    private CreatedModifiedFiles cmf;
+    @NullAllowed private CreatedModifiedFiles cmf;
     
     // third panel data (Name, and Location)
-    private String ucUrl;
-    private String ucDisplayName;
+    @NullAllowed private String ucUrl;
+    @NullAllowed private String ucDisplayName;
 
     DataModel(WizardDescriptor wiz) {
         super(wiz);

@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.php.api.executable;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.FileUtils;
@@ -45,6 +46,7 @@ public final class PhpExecutableValidator {
      * @param executableName the name of the executable (e.g. "Doctrine script"), can be {@code null} (in such case, "File" is used)
      * @return error if it is not valid, {@code null} otherwise
      */
+    @CheckForNull
     public static String validateCommand(@NullAllowed String command, @NullAllowed String executableName) {
         String executable = null;
         if (command != null) {

@@ -21,6 +21,7 @@ package org.netbeans.modules.javascript.v8debug.ui.eval;
 
 import java.awt.Color;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.modules.javascript.v8debug.V8DebuggerEngineProvider;
@@ -168,6 +169,7 @@ public class EvaluationResultsModel extends VariablesModel {
         return super.getDisplayName(node);
     }
 
+    @CheckForNull
     @NbBundle.Messages("CTL_EvaluatorHistoryNodeDescr=Evaluation History")
     @Override
     public String getShortDescription(Object node) throws UnknownTypeException {

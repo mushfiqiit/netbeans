@@ -25,6 +25,7 @@ import javax.swing.JFileChooser;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.spi.project.ui.support.ProjectChooser;
@@ -338,6 +339,7 @@ public class PanelProjectLocationVisual extends SettingsPanel implements Documen
     // End of variables declaration//GEN-END:variables
 
     // Private methods ---------------------------------------------------------
+    @CheckForNull
     private String validFreeProjectName(final File parentFolder, final String formater, final int index) {
         String name = MessageFormat.format(formater, new Object[]{index});
         File file = new File(parentFolder, name);

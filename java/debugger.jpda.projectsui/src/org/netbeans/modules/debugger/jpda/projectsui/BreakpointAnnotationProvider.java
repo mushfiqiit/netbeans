@@ -35,6 +35,8 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.Breakpoint.VALIDITY;
 import org.netbeans.api.debugger.DebuggerManager;
@@ -70,7 +72,7 @@ public class BreakpointAnnotationProvider implements AnnotationProvider {
     private final Map<JPDABreakpoint, Set<Annotation>> breakpointToAnnotations =
             new IdentityHashMap<JPDABreakpoint, Set<Annotation>>();
     private final Set<FileObject> annotatedFiles = Collections.newSetFromMap(new WeakHashMap<>());
-    private Set<PropertyChangeListener> dataObjectListeners;
+    @NullAllowed private Set<PropertyChangeListener> dataObjectListeners;
     private volatile boolean breakpointsActive = true;
     private RequestProcessor annotationProcessor = new RequestProcessor("Annotation Refresh", 1);
     private RequestProcessor contextWaitingProcessor = new RequestProcessor("Annotation Refresh Context Waiting", 1);
@@ -155,10 +157,10 @@ public class BreakpointAnnotationProvider implements AnnotationProvider {
     
     private final class AnnotationRefresh implements Runnable {
         
-        private final JPDABreakpoint b;
+        @NullAllowed private final JPDABreakpoint b;
         private final boolean remove, add;
         
-        public AnnotationRefresh(JPDABreakpoint b, boolean remove, boolean add) {
+        public AnnotationRefresh(@NullAllowed JPDABreakpoint b, boolean remove, boolean add) {
             this.b = b;
             this.remove = remove;
             this.add = add;
@@ -237,6 +239,7 @@ public class BreakpointAnnotationProvider implements AnnotationProvider {
     }
     
     /** @return The annotation lines or <code>null</code>. */
+    @CheckForNull
     private int[] getAnnotationLines(JPDABreakpoint b, FileObject fo) {
         if (b instanceof LineBreakpoint) {
             LineBreakpoint lb = (LineBreakpoint) b;
@@ -393,7 +396,7 @@ public class BreakpointAnnotationProvider implements AnnotationProvider {
     }
 
     // Is called under synchronized (breakpointToAnnotations)
-    private void addAnnotationTo(JPDABreakpoint b, FileObject fo, int[] lines) {
+    private void addAnnotationTo(JPDABreakpoint b, FileObject fo, @NullAllowed int[] lines) {
         if (lines == null || lines.length == 0) {
             return ;
         }

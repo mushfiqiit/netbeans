@@ -18,6 +18,8 @@
  */
 package org.netbeans.api.visual.action;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.widget.Widget;
 
 import javax.swing.*;
@@ -100,6 +102,7 @@ public interface InplaceEditorProvider<C extends JComponent> {
          * @return invocation type
          * @since 2.16
          */
+        @CheckForNull
         EditorInvocationType getEditorInvocationType ();
 
     }
@@ -146,7 +149,7 @@ public interface InplaceEditorProvider<C extends JComponent> {
      * @param commit true, if the current value is approved by user and
      *     should be used; false if the current value is discarded by an user
      */
-    void notifyClosing (EditorController controller, Widget widget, C editor, boolean commit);
+    void notifyClosing (EditorController controller, @NullAllowed Widget widget, C editor, boolean commit);
 
     /**
      * Creates an in-place editor component for a specified widget. Called to acquire the component which should be added into the scene.
@@ -154,6 +157,7 @@ public interface InplaceEditorProvider<C extends JComponent> {
      * @param widget the widget where the editor is going to be opened
      * @return the editor component
      */
+    @CheckForNull
     C createEditorComponent (EditorController controller, Widget widget);
     
     /**
@@ -165,6 +169,7 @@ public interface InplaceEditorProvider<C extends JComponent> {
      * @return the boundary of editor component in view coordination system;
      *     if null, then the viewBounds are automatically used
      */
+    @CheckForNull
     public Rectangle getInitialEditorComponentBounds(EditorController controller, Widget widget, C editor, Rectangle viewBounds);
 
     /**
@@ -175,6 +180,7 @@ public interface InplaceEditorProvider<C extends JComponent> {
      * @return the set of directions where the editor component can expand to;
      *     if null, then the editor component is not expanded to any direction
      */
-    public EnumSet<ExpansionDirection> getExpansionDirections (EditorController controller, Widget widget, C editor);
+    @CheckForNull
+    public EnumSet<ExpansionDirection> getExpansionDirections (EditorController controller, @NullAllowed Widget widget, @NullAllowed C editor);
     
 }

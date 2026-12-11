@@ -30,6 +30,7 @@ import java.util.Set;
 import java.util.WeakHashMap;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.source.indexing.JavaIndex;
 import org.openide.util.Exceptions;
 
@@ -41,7 +42,7 @@ public class ExecutableFilesIndex {
     
     public static final ExecutableFilesIndex DEFAULT = new ExecutableFilesIndex();
     
-    private URL lastLoadURL;
+    @NullAllowed private URL lastLoadURL;
     private Set<String> mainSources;
     
     public synchronized boolean isMainClass(URL root, URL source) {

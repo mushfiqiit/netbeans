@@ -51,6 +51,8 @@ import javax.swing.border.LineBorder;
 import javax.swing.table.TableCellRenderer;
 import javax.swing.table.TableColumn;
 import javax.swing.table.TableColumnModel;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.editor.bookmarks.BookmarkHistory;
 import org.netbeans.modules.editor.bookmarks.BookmarkInfo;
 import org.netbeans.modules.editor.bookmarks.BookmarkUtils;
@@ -72,7 +74,7 @@ public final class BookmarkHistoryPopup implements KeyListener {
         return INSTANCE;
     }
 
-    private JDialog popup;
+    @NullAllowed private JDialog popup;
     
     private JTable table;
     
@@ -80,15 +82,15 @@ public final class BookmarkHistoryPopup implements KeyListener {
     
     private int selectedEntryIndex;
     
-    private JLabel descriptionLabel;
+    @NullAllowed private JLabel descriptionLabel;
     
-    private Component lastFocusedComponent;
+    @NullAllowed private Component lastFocusedComponent;
     
     private int keepOpenedModifiers;
     
-    private KeyStroke gotoNextKeyStroke;
+    @NullAllowed private KeyStroke gotoNextKeyStroke;
     
-    private KeyStroke gotoPreviousKeyStroke;
+    @NullAllowed private KeyStroke gotoPreviousKeyStroke;
     
     private BookmarkHistoryPopup() {
     }
@@ -265,7 +267,7 @@ public final class BookmarkHistoryPopup implements KeyListener {
         selectEntry(prevIndex);
     }
     
-    private void openBookmark(BookmarkInfo bookmark) {
+    private void openBookmark(@NullAllowed BookmarkInfo bookmark) {
         if (bookmark != null) {
             if (bookmark == BookmarkInfo.BOOKMARKS_WINDOW) {
                 BookmarksView.openView();
@@ -275,6 +277,7 @@ public final class BookmarkHistoryPopup implements KeyListener {
         }
     }
     
+    @CheckForNull
     private BookmarkInfo getSelectedBookmark() {
         return (selectedEntryIndex != -1) ? tableModel.getEntry(selectedEntryIndex).getBookmarkInfo() : null;
     }

@@ -19,6 +19,7 @@
 package org.netbeans.modules.visual.router;
 
 import java.util.EnumSet;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.anchor.Anchor;
 import org.netbeans.api.visual.router.Router;
 import org.netbeans.api.visual.router.CollisionsCollector;
@@ -41,7 +42,7 @@ public final class OrthogonalSearchRouter implements Router {
     static final int SPACING_EDGE = 8;
     static final int SPACING_NODE = 16;
 
-    private CollisionsCollector collector;
+    @NullAllowed private CollisionsCollector collector;
     private ConnectionWidgetCollisionsCollector connectionWidgetCollector;
 
     public OrthogonalSearchRouter (CollisionsCollector collector) {
@@ -224,9 +225,9 @@ public final class OrthogonalSearchRouter implements Router {
     static final class Solution implements Comparable<Solution> {
 
         private int price;
-        private List<Point> points;
+        @NullAllowed private List<Point> points;
 
-        public Solution (int price, List<Point> points) {
+        public Solution (int price, @NullAllowed List<Point> points) {
             this.price = price;
             this.points = points;
         }

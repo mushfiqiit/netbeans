@@ -20,6 +20,8 @@ package org.netbeans.modules.maven.model.pom.impl;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.model.pom.*;
 import org.netbeans.modules.maven.model.util.ModelImplUtils;
 import org.w3c.dom.Element;
@@ -106,11 +108,12 @@ public class ProjectImpl extends VersionablePOMComponentImpl implements Project 
     }
 
     @Override
-    public void setCiManagement(CiManagement ciManagement) {
+    public void setCiManagement(@NullAllowed CiManagement ciManagement) {
         setChild(CiManagement.class, getModel().getPOMQNames().CIMANAGEMENT.getName(), ciManagement,
                 getClassesBefore(ORDER, CiManagement.class));
     }
 
+    @CheckForNull
     @Override
     public List<MailingList> getMailingLists() {
         ModelList<MailingList> childs = getChild(MailingListImpl.List.class);
@@ -139,6 +142,7 @@ public class ProjectImpl extends VersionablePOMComponentImpl implements Project 
         remove(mailingList, getModel().getPOMQNames().MAILINGLISTS.getName(), MailingListImpl.List.class);
     }
 
+    @CheckForNull
     @Override
     public List<Developer> getDevelopers() {
         ModelList<Developer> childs = getChild(DeveloperImpl.List.class);
@@ -167,6 +171,7 @@ public class ProjectImpl extends VersionablePOMComponentImpl implements Project 
         remove(dev, getModel().getPOMQNames().DEVELOPERS.getName(), DeveloperImpl.List.class);
     }
 
+    @CheckForNull
     @Override
     public List<Contributor> getContributors() {
         ModelList<Contributor> childs = getChild(ContributorImpl.List.class);
@@ -195,6 +200,7 @@ public class ProjectImpl extends VersionablePOMComponentImpl implements Project 
         remove(contributor, getModel().getPOMQNames().CONTRIBUTORS.getName(), ContributorImpl.List.class);
     }
 
+    @CheckForNull
     @Override
     public List<License> getLicenses() {
         ModelList<License> childs = getChild(LicenseImpl.List.class);
@@ -256,6 +262,7 @@ public class ProjectImpl extends VersionablePOMComponentImpl implements Project 
                 getClassesBefore(ORDER, Build.class));
     }
 
+    @CheckForNull
     @Override
     public List<Profile> getProfiles() {
         ModelList<Profile> childs = getChild(ProfileImpl.List.class);
@@ -285,6 +292,7 @@ public class ProjectImpl extends VersionablePOMComponentImpl implements Project 
     }
 
 
+    @CheckForNull
     @Override
     public List<Repository> getRepositories() {
         ModelList<Repository> childs = getChild(RepositoryImpl.RepoList.class);
@@ -313,6 +321,7 @@ public class ProjectImpl extends VersionablePOMComponentImpl implements Project 
         remove(repo, getModel().getPOMQNames().REPOSITORIES.getName(), RepositoryImpl.RepoList.class);
     }
 
+    @CheckForNull
     @Override
     public List<Repository> getPluginRepositories() {
         ModelList<Repository> childs = getChild(RepositoryImpl.PluginRepoList.class);
@@ -421,7 +430,7 @@ public class ProjectImpl extends VersionablePOMComponentImpl implements Project 
     }
 
     @Override
-    public void setPackaging(String pack) {
+    public void setPackaging(@NullAllowed String pack) {
         setChildElementText(getModel().getPOMQNames().PACKAGING.getName(), pack,
                 getModel().getPOMQNames().PACKAGING.getQName());
     }
@@ -432,7 +441,7 @@ public class ProjectImpl extends VersionablePOMComponentImpl implements Project 
     }
 
     @Override
-    public void setName(String name) {
+    public void setName(@NullAllowed String name) {
         setChildElementText(getModel().getPOMQNames().NAME.getName(), name,
                 getModel().getPOMQNames().NAME.getQName());
     }
@@ -443,7 +452,7 @@ public class ProjectImpl extends VersionablePOMComponentImpl implements Project 
     }
 
     @Override
-    public void setDescription(String description) {
+    public void setDescription(@NullAllowed String description) {
         setChildElementText(getModel().getPOMQNames().DESCRIPTION.getName(), description,
                 getModel().getPOMQNames().DESCRIPTION.getQName());
     }
@@ -481,6 +490,7 @@ public class ProjectImpl extends VersionablePOMComponentImpl implements Project 
                 getClassesBefore(ORDER, Properties.class));
     }
 
+    @CheckForNull
     @Override
     public List<String> getModules() {
         List<StringList> lists = getChildren(StringList.class);
@@ -525,8 +535,9 @@ public class ProjectImpl extends VersionablePOMComponentImpl implements Project 
         }
     }
 
+    @CheckForNull
     @Override
-    public Dependency findDependencyById(String groupId, String artifactId, String classifier) {
+    public Dependency findDependencyById(String groupId, String artifactId, @NullAllowed String classifier) {
         assert groupId != null;
         assert artifactId != null;
         List<Dependency> deps = getDependencies();
@@ -551,6 +562,7 @@ public class ProjectImpl extends VersionablePOMComponentImpl implements Project 
         return null;
     }
 
+    @CheckForNull
     @Override
     public Profile findProfileById(String id) {
         assert id != null;

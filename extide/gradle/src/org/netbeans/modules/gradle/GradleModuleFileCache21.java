@@ -30,6 +30,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Stream;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.spi.GradleSettings;
 
 /**
@@ -89,6 +91,7 @@ public final class GradleModuleFileCache21 {
                 return CachedArtifactVersion.this.getOrganization();
             }
 
+            @CheckForNull
             public String getClassifier() {
                 String ret = null;
                 String prefix = getModule() + "-" + getVersion() + "-";
@@ -166,23 +169,28 @@ public final class GradleModuleFileCache21 {
             return Collections.unmodifiableMap(entries);
         }
 
+        @CheckForNull
         public Entry getSources() {
             return getClassifiedEntry(CLASSIFIER_SOURCES, EXT_JAR);
         }
 
+        @CheckForNull
         public Entry getJavaDoc() {
             return getClassifiedEntry(CLASSIFIER_JAVADOC, EXT_JAR);
         }
 
+        @CheckForNull
         public Entry getBinary() {
             return getClassifiedEntry(null, EXT_JAR);
         }
 
+        @CheckForNull
         public Entry getPom() {
             return getClassifiedEntry(null, EXT_POM);
         }
 
-        public Entry getClassifiedEntry(String classifier, String extension) {
+        @CheckForNull
+        public Entry getClassifiedEntry(@NullAllowed String classifier, String extension) {
             String name = getModule() + "-" + getVersion() + (classifier != null ? "-" + classifier : "") + "." + extension;
             if(entries.isEmpty() && Files.exists(path)) {
                 try {
@@ -221,6 +229,7 @@ public final class GradleModuleFileCache21 {
         return path.startsWith(cacheBaseDir);
     }
 
+    @CheckForNull
     public CachedArtifactVersion resolveCachedArtifactVersion(Path artifact) throws IllegalArgumentException {
         return artifact == null
                 || artifact.getParent() == null
@@ -229,6 +238,7 @@ public final class GradleModuleFileCache21 {
                 :  new CachedArtifactVersion(artifact.getParent().getParent());
     }
 
+    @CheckForNull
     public CachedArtifactVersion.Entry resolveEntry(Path artifact) throws IllegalArgumentException {
         CachedArtifactVersion av = resolveCachedArtifactVersion(artifact);
         return av != null ? av.entries.get(artifact.getFileName().toString()) : null;

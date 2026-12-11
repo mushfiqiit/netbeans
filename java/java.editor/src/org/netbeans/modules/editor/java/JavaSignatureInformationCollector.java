@@ -23,6 +23,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.function.Consumer;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.lsp.SignatureInformation;
 import org.netbeans.modules.java.completion.JavaTooltipTask;
@@ -40,7 +41,7 @@ import org.openide.util.Exceptions;
 public final class JavaSignatureInformationCollector implements SignatureInformationCollector {
 
     @Override
-    public void collectSignatureInformation(Document doc, int offset, SignatureInformation.Context context, Consumer<SignatureInformation> consumer) {
+    public void collectSignatureInformation(Document doc, int offset, @NullAllowed SignatureInformation.Context context, Consumer<SignatureInformation> consumer) {
         if (context == null || context.getTriggerKind() != SignatureInformation.TriggerKind.TriggerCharacter || context.getTriggerCharacter() == '(') {
             try {
                 JavaTooltipTask task = JavaTooltipTask.create(offset, () -> false);

@@ -25,6 +25,7 @@ import java.net.URL;
 import java.util.Collection;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.web.browser.api.Page;
 import org.netbeans.modules.web.browser.api.PageInspector;
@@ -55,9 +56,9 @@ public class PageInspectorListener implements Runnable, PropertyChangeListener {
 
     private static final Logger LOGGER = Logger.getLogger(PageInspectorListener.class.getSimpleName());
     private PageInspector pageInspector;
-    private Project project;
+    @NullAllowed private Project project;
     private Page page;
-    private FileObject file;
+    @NullAllowed private FileObject file;
     private Result<PageInspector> lookupResult;
 
     @Override

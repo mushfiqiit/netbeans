@@ -19,6 +19,8 @@
 package org.netbeans.modules.javascript2.model;
 
 import java.util.Collections;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.Documentation;
 import org.netbeans.modules.javascript2.doc.api.JsDocumentationSupport;
 import org.netbeans.modules.javascript2.doc.api.JsDocumentationPrinter;
@@ -43,7 +45,7 @@ import org.openide.util.Exceptions;
  */
 public class ParameterObject extends JsObjectImpl {
 
-    public ParameterObject(JsObject parent, Identifier name, String mimeType, String sourceLabel) {
+    public ParameterObject(JsObject parent, Identifier name, @NullAllowed String mimeType, @NullAllowed String sourceLabel) {
         super(parent, name, name.getOffsetRange(), mimeType, sourceLabel);
         if (hasExactName()) {
             addOccurrence(name.getOffsetRange());
@@ -60,6 +62,7 @@ public class ParameterObject extends JsObjectImpl {
         return JsElement.Kind.PARAMETER;
     }
 
+    @CheckForNull
     @Override
     public Documentation getDocumentation() {
         final String[] result = new String[1];

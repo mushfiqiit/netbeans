@@ -19,6 +19,7 @@
 package org.netbeans.modules.cordova.project;
 
 import java.awt.Image;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.browser.api.BrowserFamilyId;
 import org.netbeans.modules.web.browser.spi.BrowserURLMapperImplementation;
 import org.netbeans.modules.web.browser.spi.BrowserURLMapperProvider;
@@ -41,7 +42,7 @@ import org.openide.util.lookup.ServiceProvider;
 })
 public abstract class CordovaBrowserFactory implements EnhancedBrowserFactory, HtmlBrowser.Factory, BrowserURLMapperProvider {
 
-    private CordovaURLMapper mapper;
+    @NullAllowed private CordovaURLMapper mapper;
     
     @Override
     public HtmlBrowser.Impl createHtmlBrowserImpl() {

@@ -37,6 +37,7 @@ import java.util.logging.Logger;
 import javax.swing.AbstractAction;
 import javax.swing.SwingUtilities;
 import org.apache.maven.artifact.Artifact;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.SuppressWarnings;
 import org.netbeans.modules.maven.embedder.MavenEmbedder;
 import org.apache.maven.project.MavenProject;
@@ -143,7 +144,7 @@ public class CreateLibraryAction extends AbstractAction implements LookupListene
         "# {0} - Maven coordinates", "MSG_NoJar=No jar file available for {0}"
     })
     @SuppressWarnings("RV_RETURN_VALUE_IGNORED_BAD_PRACTICE") // baseFolder.mkdirs; will throw IOE later from getJarUri
-    private static @CheckForNull Library createLibrary(LibraryManager libraryManager, String libraryName, List<Artifact> includeArtifacts, boolean allSourceAndJavadoc, MavenProject project, String copyTo) {
+    private static @CheckForNull Library createLibrary(LibraryManager libraryManager, String libraryName, List<Artifact> includeArtifacts, boolean allSourceAndJavadoc, MavenProject project, @NullAllowed String copyTo) {
         ProgressHandle handle = ProgressHandle.createHandle(MSG_Create_Library(),
                 ProgressTransferListener.cancellable());
         int count = includeArtifacts.size() * (allSourceAndJavadoc ? 3 : 1) + 5;
@@ -274,7 +275,7 @@ public class CreateLibraryAction extends AbstractAction implements LookupListene
     }
 
     /** append path to given jar root uri */
-    private static URI appendJarFolder(URI u, String jarFolder) {
+    private static URI appendJarFolder(URI u, @NullAllowed String jarFolder) {
         try {
             if (u.isAbsolute()) {
                 return new URI("jar:" + u.toString() + "!/" + (jarFolder == null ? "" : jarFolder.replace('\\', '/'))); // NOI18N
@@ -288,7 +289,7 @@ public class CreateLibraryAction extends AbstractAction implements LookupListene
 
     private enum ClassifierType {BINARY, JAVADOC, SOURCES}
 
-    private static URI getJarUri(Artifact a, File copyTo, File nonDefaultLibBase, ClassifierType type) throws IOException {
+    private static URI getJarUri(Artifact a, @NullAllowed File copyTo, @NullAllowed File nonDefaultLibBase, ClassifierType type) throws IOException {
         File res = a.getFile();        
         URI uri = Utilities.toURI(res);
         String jarPath = null;

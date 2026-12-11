@@ -22,6 +22,7 @@ import javax.swing.Icon;
 import org.eclipse.lsp4j.SymbolInformation;
 import org.eclipse.lsp4j.WorkspaceSymbol;
 import org.eclipse.lsp4j.jsonrpc.messages.Either;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.jumpto.symbol.SymbolDescriptor;
 import org.netbeans.spi.jumpto.symbol.SymbolProvider;
 import org.openide.filesystems.FileObject;
@@ -81,16 +82,19 @@ public class SymbolProviderImpl extends BaseSymbolProvider implements SymbolProv
             return BaseSymbolDescriptor.super.getOwnerName();
         }
 
+        @CheckForNull
         @Override
         public String getProjectName() {
             return BaseSymbolDescriptor.super.getProjectName();
         }
 
+        @CheckForNull
         @Override
         public Icon getProjectIcon() {
             return BaseSymbolDescriptor.super.getProjectIcon();
         }
 
+        @CheckForNull
         @Override
         public FileObject getFileObject() {
             return BaseSymbolDescriptor.super.getFileObject();

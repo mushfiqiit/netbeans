@@ -27,6 +27,8 @@ import java.util.List;
 import java.util.Set;
 import javax.swing.SwingUtilities;
 import javax.swing.table.AbstractTableModel;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.UpdateUnitProvider;
 import org.netbeans.api.autoupdate.UpdateUnitProviderFactory;
 import org.openide.util.NbBundle;
@@ -48,7 +50,7 @@ public class SettingsTableModel extends AbstractTableModel {
         /*String.class*/
     };
     private List<UpdateUnitProvider> updateProviders;
-    private Set<String> originalProviders;
+    @NullAllowed private Set<String> originalProviders;
     private SettingsTab settingsTab = null;
     
     /** Creates a new instance of SettingsTableModel */
@@ -167,6 +169,7 @@ public class SettingsTableModel extends AbstractTableModel {
         }
     }
     
+    @CheckForNull
     @Override
     public Object getValueAt (int rowIndex, int columnIndex) {
         Object retval = null;

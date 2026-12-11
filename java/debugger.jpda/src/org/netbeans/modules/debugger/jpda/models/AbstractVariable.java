@@ -55,6 +55,8 @@ import java.io.InvalidObjectException;
 import java.util.HashSet;
 import java.util.Set;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.jpda.InvalidExpressionException;
 import org.netbeans.api.debugger.jpda.JPDAClassType;
 import org.netbeans.api.debugger.jpda.JPDAThread;
@@ -89,7 +91,7 @@ public class AbstractVariable implements JDIVariable, Customizer, Cloneable {
     // Customized for add/removePropertyChangeListener
     // Cloneable for fixed watches
 
-    private Value   value;
+    @NullAllowed private Value   value;
     private final JPDADebuggerImpl debugger;
     private String          id;
     private boolean silent;
@@ -99,8 +101,8 @@ public class AbstractVariable implements JDIVariable, Customizer, Cloneable {
 
     public AbstractVariable (
         JPDADebuggerImpl debugger,
-        Value value,
-        String id
+        @NullAllowed Value value,
+        @NullAllowed String id
     ) {
         this.debugger = debugger;
         this.value = value;
@@ -124,7 +126,7 @@ public class AbstractVariable implements JDIVariable, Customizer, Cloneable {
         return getValue(v);
     }
 
-    static String getValue (Value v) {
+    static String getValue (@NullAllowed Value v) {
         if (v == null) {
             return "null";
         }
@@ -370,6 +372,7 @@ public class AbstractVariable implements JDIVariable, Customizer, Cloneable {
         }
     }
 
+    @CheckForNull
     public JPDAClassType getClassType() {
         Value innerValue = getInnerValue();
         if (innerValue == null) {
@@ -404,11 +407,12 @@ public class AbstractVariable implements JDIVariable, Customizer, Cloneable {
 
     // other methods............................................................
 
+    @CheckForNull
     public Value getInnerValue () {
         return value;
     }
 
-    protected void setInnerValue (Value v) {
+    protected void setInnerValue (@NullAllowed Value v) {
         value = v;
         if (!silent) {
             // refresh tree
@@ -460,6 +464,7 @@ public class AbstractVariable implements JDIVariable, Customizer, Cloneable {
         return clone();
     }
 
+    @CheckForNull
     @Override
     public Object createMirrorObject() {
         Value v = getJDIValue();
@@ -517,6 +522,7 @@ public class AbstractVariable implements JDIVariable, Customizer, Cloneable {
         }
     }
 
+    @CheckForNull
     @Override
     public String toString () {
         return "Variable ";

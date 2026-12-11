@@ -21,6 +21,7 @@ package org.netbeans.modules.git.ui.commit;
 import java.io.File;
 import java.util.LinkedList;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.git.GitModuleConfig;
 import org.netbeans.modules.git.ui.actions.MultipleRepositoryAction;
 import org.netbeans.modules.versioning.spi.VCSContext;
@@ -42,6 +43,7 @@ import org.openide.util.actions.SystemAction;
 })
 public class ExcludeFromCommitAction extends MultipleRepositoryAction {
 
+    @CheckForNull
     @Override
     protected Task performAction (File repository, File[] roots, VCSContext context) {
         return exclude(repository, roots);
@@ -63,6 +65,7 @@ public class ExcludeFromCommitAction extends MultipleRepositoryAction {
         return enabled;
     }
 
+    @CheckForNull
     public Task exclude (File repository, File[] roots) {
         List<String> toExclude = filterRoots(roots);
         GitModuleConfig config = GitModuleConfig.getDefault();

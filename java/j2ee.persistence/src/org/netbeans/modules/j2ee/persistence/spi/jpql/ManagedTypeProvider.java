@@ -29,6 +29,8 @@ import org.eclipse.persistence.jpa.jpql.tools.spi.IManagedTypeProvider;
 import org.eclipse.persistence.jpa.jpql.tools.spi.IMappedSuperclass;
 import org.eclipse.persistence.jpa.jpql.tools.spi.IType;
 import org.eclipse.persistence.jpa.jpql.tools.spi.ITypeRepository;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.j2ee.persistence.api.metadata.orm.EntityMappings;
 import org.netbeans.modules.j2ee.persistence.api.metadata.orm.EntityMappingsMetadata;
@@ -44,7 +46,7 @@ public class ManagedTypeProvider implements IManagedTypeProvider {
     private Map<String, IEntity> entities;
     private Map<String, IMappedSuperclass> mSuperclasses;
     private Map<String, IEmbeddable> embeddables;
-    private ITypeRepository typeRepository;
+    @NullAllowed private ITypeRepository typeRepository;
     private final EntityMappings mappings;
     private boolean valid = true;//used to conrol long tasks, if not valid long tasks should be either terminated or goes short way
     private final Elements elements;
@@ -73,6 +75,7 @@ public class ManagedTypeProvider implements IManagedTypeProvider {
 //        return Collections.unmodifiableCollection(abstractSchemaTypes);
 //    }
 
+    @CheckForNull
     @Override
     public IManagedType getManagedType(IType itype) {
         initializeManagedTypes();
@@ -84,6 +87,7 @@ public class ManagedTypeProvider implements IManagedTypeProvider {
         return null;
     }
 
+    @CheckForNull
     @Override
     public IManagedType getManagedType(String name) {
         initializeManagedTypes();
@@ -127,12 +131,14 @@ public class ManagedTypeProvider implements IManagedTypeProvider {
         return entities.values();
     }
 
+    @CheckForNull
     @Override
     public IEmbeddable getEmbeddable(IType itype) {
         initializeManagedTypes();
         return getEmbeddable(itype.getName());
     }
 
+    @CheckForNull
     @Override
     public IEmbeddable getEmbeddable(String tName) {
         initializeManagedTypes();
@@ -154,12 +160,14 @@ public class ManagedTypeProvider implements IManagedTypeProvider {
         return ret;
     }
 
+    @CheckForNull
     @Override
     public IEntity getEntity(IType itype) {
         initializeManagedTypes();
         return getEntity(itype.getName());
     }
 
+    @CheckForNull
     @Override
     public IEntity getEntity(String tName) {
         initializeManagedTypes();
@@ -181,18 +189,21 @@ public class ManagedTypeProvider implements IManagedTypeProvider {
         return ret;
     }
 
+    @CheckForNull
     @Override
     public IEntity getEntityNamed(String name) {
         initializeManagedTypes();
         return entities.get(name);
     }
 
+    @CheckForNull
     @Override
     public IMappedSuperclass getMappedSuperclass(IType itype) {
         initializeManagedTypes();
         return getMappedSuperclass(itype.getName());
     }
 
+    @CheckForNull
     @Override
     public IMappedSuperclass getMappedSuperclass(String tName) {
         initializeManagedTypes();

@@ -30,6 +30,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.apisupport.project.ApisupportAntUtils;
@@ -79,6 +80,7 @@ public final class ClusterUtils {
      * @return Path to cluster dir or <tt>null</tt> if e.g. wrong type of project.
      */
     // TODO: might be useful as public method, this usage exists elsewhere
+    @CheckForNull
     private static File getClusterDirectory(NbModuleProvider nbmp) {
         if (nbmp != null) {
             File jar = nbmp.getModuleJarLocation();

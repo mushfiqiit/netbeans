@@ -23,6 +23,8 @@ import java.net.URI;
 import org.eclipse.lsp4j.jsonrpc.messages.Either;
 import org.eclipse.xtext.xbase.lib.Pure;
 import org.eclipse.xtext.xbase.lib.util.ToStringBuilder;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -30,34 +32,34 @@ import org.eclipse.xtext.xbase.lib.util.ToStringBuilder;
  */
 public final class DecorationRenderOptions {
 
-    private ThemableDecorationAttachmentRenderOptions after;
-    private Either<String, ThemeColor> backgroundColor;
-    private ThemableDecorationAttachmentRenderOptions before;
-    private String border;
-    private Either<String, ThemeColor> borderColor;
-    private String borderRadius;
-    private String borderSpacing;
-    private String borderStyle;
-    private String borderWidth;
-    private Either<String, ThemeColor> color;
-    private String cursor;
-    private ThemableDecorationRenderOptions dark;
-    private String fontStyle;
-    private String fontWeight;
-    private Either<String, URI> gutterIconPath;
-    private String gutterIconSize;
+    @NullAllowed private ThemableDecorationAttachmentRenderOptions after;
+    @NullAllowed private Either<String, ThemeColor> backgroundColor;
+    @NullAllowed private ThemableDecorationAttachmentRenderOptions before;
+    @NullAllowed private String border;
+    @NullAllowed private Either<String, ThemeColor> borderColor;
+    @NullAllowed private String borderRadius;
+    @NullAllowed private String borderSpacing;
+    @NullAllowed private String borderStyle;
+    @NullAllowed private String borderWidth;
+    @NullAllowed private Either<String, ThemeColor> color;
+    @NullAllowed private String cursor;
+    @NullAllowed private ThemableDecorationRenderOptions dark;
+    @NullAllowed private String fontStyle;
+    @NullAllowed private String fontWeight;
+    @NullAllowed private Either<String, URI> gutterIconPath;
+    @NullAllowed private String gutterIconSize;
     private boolean isWholeLine;
-    private String letterSpacing;
-    private ThemableDecorationRenderOptions light;
-    private String opacity;
-    private String outline;
-    private Either<String, ThemeColor> outlineColor;
-    private String outlineStyle;
-    private String outlineWidth;
-    private Either<String, ThemeColor> overviewRulerColor;
-    private OverviewRulerLane overviewRulerLane;
+    @NullAllowed private String letterSpacing;
+    @NullAllowed private ThemableDecorationRenderOptions light;
+    @NullAllowed private String opacity;
+    @NullAllowed private String outline;
+    @NullAllowed private Either<String, ThemeColor> outlineColor;
+    @NullAllowed private String outlineStyle;
+    @NullAllowed private String outlineWidth;
+    @NullAllowed private Either<String, ThemeColor> overviewRulerColor;
+    @NullAllowed private OverviewRulerLane overviewRulerLane;
     //private DecorationRangeBehavior rangeBehavior;
-    private String textDecoration;
+    @NullAllowed private String textDecoration;
 
     @Pure
     @Override
@@ -93,6 +95,7 @@ public final class DecorationRenderOptions {
         return b.toString();
     }
 
+    @CheckForNull
     public ThemableDecorationAttachmentRenderOptions getAfter() {
         return after;
     }
@@ -101,6 +104,7 @@ public final class DecorationRenderOptions {
         this.after = after;
     }
 
+    @CheckForNull
     public Either<String, ThemeColor> getBackgroundColor() {
         return backgroundColor;
     }
@@ -109,6 +113,7 @@ public final class DecorationRenderOptions {
         this.backgroundColor = backgroundColor;
     }
 
+    @CheckForNull
     public ThemableDecorationAttachmentRenderOptions getBefore() {
         return before;
     }
@@ -117,6 +122,7 @@ public final class DecorationRenderOptions {
         this.before = before;
     }
 
+    @CheckForNull
     public String getBorder() {
         return border;
     }
@@ -125,6 +131,7 @@ public final class DecorationRenderOptions {
         this.border = border;
     }
 
+    @CheckForNull
     public Either<String, ThemeColor> getBorderColor() {
         return borderColor;
     }
@@ -133,6 +140,7 @@ public final class DecorationRenderOptions {
         this.borderColor = borderColor;
     }
 
+    @CheckForNull
     public String getBorderRadius() {
         return borderRadius;
     }
@@ -141,6 +149,7 @@ public final class DecorationRenderOptions {
         this.borderRadius = borderRadius;
     }
 
+    @CheckForNull
     public String getBorderSpacing() {
         return borderSpacing;
     }
@@ -149,6 +158,7 @@ public final class DecorationRenderOptions {
         this.borderSpacing = borderSpacing;
     }
 
+    @CheckForNull
     public String getBorderStyle() {
         return borderStyle;
     }
@@ -157,6 +167,7 @@ public final class DecorationRenderOptions {
         this.borderStyle = borderStyle;
     }
 
+    @CheckForNull
     public String getBorderWidth() {
         return borderWidth;
     }
@@ -165,6 +176,7 @@ public final class DecorationRenderOptions {
         this.borderWidth = borderWidth;
     }
 
+    @CheckForNull
     public Either<String, ThemeColor> getColor() {
         return color;
     }
@@ -173,6 +185,7 @@ public final class DecorationRenderOptions {
         this.color = color;
     }
 
+    @CheckForNull
     public String getCursor() {
         return cursor;
     }
@@ -181,6 +194,7 @@ public final class DecorationRenderOptions {
         this.cursor = cursor;
     }
 
+    @CheckForNull
     public ThemableDecorationRenderOptions getDark() {
         return dark;
     }
@@ -189,6 +203,7 @@ public final class DecorationRenderOptions {
         this.dark = dark;
     }
 
+    @CheckForNull
     public String getFontStyle() {
         return fontStyle;
     }
@@ -197,6 +212,7 @@ public final class DecorationRenderOptions {
         this.fontStyle = fontStyle;
     }
 
+    @CheckForNull
     public String getFontWeight() {
         return fontWeight;
     }
@@ -205,6 +221,7 @@ public final class DecorationRenderOptions {
         this.fontWeight = fontWeight;
     }
 
+    @CheckForNull
     public Either<String, URI> getGutterIconPath() {
         return gutterIconPath;
     }
@@ -213,6 +230,7 @@ public final class DecorationRenderOptions {
         this.gutterIconPath = gutterIconPath;
     }
 
+    @CheckForNull
     public String getGutterIconSize() {
         return gutterIconSize;
     }
@@ -229,6 +247,7 @@ public final class DecorationRenderOptions {
         this.isWholeLine = isWholeLine;
     }
 
+    @CheckForNull
     public String getLetterSpacing() {
         return letterSpacing;
     }
@@ -237,6 +256,7 @@ public final class DecorationRenderOptions {
         this.letterSpacing = letterSpacing;
     }
 
+    @CheckForNull
     public ThemableDecorationRenderOptions getLight() {
         return light;
     }
@@ -245,6 +265,7 @@ public final class DecorationRenderOptions {
         this.light = light;
     }
 
+    @CheckForNull
     public String getOpacity() {
         return opacity;
     }
@@ -253,6 +274,7 @@ public final class DecorationRenderOptions {
         this.opacity = opacity;
     }
 
+    @CheckForNull
     public String getOutline() {
         return outline;
     }
@@ -261,6 +283,7 @@ public final class DecorationRenderOptions {
         this.outline = outline;
     }
 
+    @CheckForNull
     public Either<String, ThemeColor> getOutlineColor() {
         return outlineColor;
     }
@@ -269,6 +292,7 @@ public final class DecorationRenderOptions {
         this.outlineColor = outlineColor;
     }
 
+    @CheckForNull
     public String getOutlineStyle() {
         return outlineStyle;
     }
@@ -277,6 +301,7 @@ public final class DecorationRenderOptions {
         this.outlineStyle = outlineStyle;
     }
 
+    @CheckForNull
     public String getOutlineWidth() {
         return outlineWidth;
     }
@@ -285,6 +310,7 @@ public final class DecorationRenderOptions {
         this.outlineWidth = outlineWidth;
     }
 
+    @CheckForNull
     public Either<String, ThemeColor> getOverviewRulerColor() {
         return overviewRulerColor;
     }
@@ -293,6 +319,7 @@ public final class DecorationRenderOptions {
         this.overviewRulerColor = overviewRulerColor;
     }
 
+    @CheckForNull
     public OverviewRulerLane getOverviewRulerLane() {
         return overviewRulerLane;
     }
@@ -301,6 +328,7 @@ public final class DecorationRenderOptions {
         this.overviewRulerLane = overviewRulerLane;
     }
 
+    @CheckForNull
     public String getTextDecoration() {
         return textDecoration;
     }

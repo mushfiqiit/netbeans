@@ -21,6 +21,8 @@ package org.netbeans.modules.refactoring.spi.impl;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.refactoring.api.Scope;
 import org.netbeans.modules.refactoring.spi.ui.ScopeProvider;
 import org.openide.util.ImageUtilities;
@@ -30,10 +32,10 @@ public class DelegatingCustomScopeProvider extends ScopeProvider.CustomScopeProv
 
     private final Map<?, ?> map;
     private final String id;
-    private final String displayName;
+    @NullAllowed private final String displayName;
     private final int position;
-    private Icon icon;
-    private CustomScopeProvider delegate;
+    @NullAllowed private Icon icon;
+    @NullAllowed private CustomScopeProvider delegate;
 
     public static DelegatingCustomScopeProvider create(Map<?, ?> map) {
         return new DelegatingCustomScopeProvider(map);
@@ -57,6 +59,7 @@ public class DelegatingCustomScopeProvider extends ScopeProvider.CustomScopeProv
         position = (Integer) map.get("position"); //NOI18N
     }
 
+    @CheckForNull
     public CustomScopeProvider getDelegate() {
         if (delegate == null) {
             assert map != null;
@@ -71,12 +74,14 @@ public class DelegatingCustomScopeProvider extends ScopeProvider.CustomScopeProv
         return d != null ? d.initialize(context, cancel) : null;
     }
 
+    @CheckForNull
     @Override
     public Scope getScope() {
         ScopeProvider d = getDelegate();
         return d != null ? d.getScope() : null;
     }
     
+    @CheckForNull
     @Override
     public Icon getIcon() {
         Icon delegateIcon = null;
@@ -87,6 +92,7 @@ public class DelegatingCustomScopeProvider extends ScopeProvider.CustomScopeProv
         return delegateIcon == null? icon : delegateIcon;
     }
 
+    @CheckForNull
     @Override
     public String getDisplayName() {
         String detail = null;
@@ -98,7 +104,7 @@ public class DelegatingCustomScopeProvider extends ScopeProvider.CustomScopeProv
     }
 
     @Override
-    public void setScope(Scope currentScope) {
+    public void setScope(@NullAllowed Scope currentScope) {
         CustomScopeProvider d = getDelegate();
         if(d != null) {
             d.setScope(currentScope);

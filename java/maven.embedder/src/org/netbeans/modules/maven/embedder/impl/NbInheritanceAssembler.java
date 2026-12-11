@@ -27,6 +27,7 @@ import org.apache.maven.model.building.ModelBuildingRequest;
 import org.apache.maven.model.building.ModelProblemCollector;
 import org.apache.maven.model.inheritance.DefaultInheritanceAssembler;
 import org.codehaus.plexus.util.StringUtils;
+import org.netbeans.api.annotations.common.CheckForNull;
 /**
  *
  * just a piece of experimental code, that allows one collecting the entire inheritance sequence
@@ -68,6 +69,7 @@ public class NbInheritanceAssembler extends DefaultInheritanceAssembler {
      * @param model null if the data is not present in the model, otherwise an array of InputSource instance, first one is the current model.
      * @return 
      */
+    @CheckForNull
     public static InputSource[] getInheritanceSource(Model model) {
         InputLocation location = model.getLocation(NETBEANS_INHERITANCE);
         if (location != null) {

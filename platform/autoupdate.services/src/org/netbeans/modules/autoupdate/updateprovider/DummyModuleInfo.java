@@ -21,6 +21,7 @@ package org.netbeans.modules.autoupdate.updateprovider;
 
 import java.util.*;
 import java.util.jar.Attributes;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.modules.Dependency;
 import org.openide.modules.ModuleInfo;
 import org.openide.modules.SpecificationVersion;
@@ -71,10 +72,10 @@ public final class DummyModuleInfo extends ModuleInfo {
     private final Set<Dependency> deps;
     private final String[] provides;
     
-    private SpecificationVersion specVersion = null;
-    private String codeName = null;
-    private String codeNameBase = null;
-    private Integer codeNameRelease = null;
+    @NullAllowed private SpecificationVersion specVersion = null;
+    @NullAllowed private String codeName = null;
+    @NullAllowed private String codeNameBase = null;
+    @NullAllowed private Integer codeNameRelease = null;
     
     /** Create a new fake module based on manifest.
      * Only main attributes need be presented, so

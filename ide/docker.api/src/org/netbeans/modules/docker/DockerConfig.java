@@ -43,6 +43,8 @@ import java.util.Set;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.docker.api.Credentials;
 import org.openide.filesystems.FileAttributeEvent;
 import org.openide.filesystems.FileChangeListener;
@@ -61,7 +63,7 @@ public final class DockerConfig {
 
     private static final String DOCKER_HUB_REGISTRY = "https://" + DOCKER_HUB_DOMAIN + "/v1/";
 
-    private static DockerConfig instance;
+    @NullAllowed private static DockerConfig instance;
 
     private final ConfigListener listener = new ConfigListener();
 
@@ -69,7 +71,7 @@ public final class DockerConfig {
     private JSONObject auths;
 
     // GuardedBy("this")
-    private Map<String, String> httpHeaders;
+    @NullAllowed private Map<String, String> httpHeaders;
 
     private DockerConfig() {
         super();
@@ -107,7 +109,8 @@ public final class DockerConfig {
         return ret;
     }
 
-    public Credentials getCredentials(String registry) throws IOException {
+    @CheckForNull
+    public Credentials getCredentials(@NullAllowed String registry) throws IOException {
         JSONObject currentAuths;
         synchronized (this) {
             loadCache();
@@ -266,6 +269,7 @@ public final class DockerConfig {
         }
     }
 
+    @CheckForNull
     private Pair<JSONObject, Boolean> parse() throws IOException {
         Pair<File, Boolean> fileDesc = getConfigFile();
         synchronized (this) {
@@ -290,7 +294,8 @@ public final class DockerConfig {
         }
     }
 
-    private static Credentials createCredentials(String registry, JSONObject value) throws IOException {
+    @CheckForNull
+    private static Credentials createCredentials(@NullAllowed String registry, JSONObject value) throws IOException {
         if (value == null) {
             return null;
         }
@@ -345,7 +350,7 @@ public final class DockerConfig {
         return new File(System.getProperty("user.home"), ".dockercfg");
     }
 
-    private static Set<String> generateRegistryNames(String registry) {
+    private static Set<String> generateRegistryNames(@NullAllowed String registry) {
         Set<String> result = new LinkedHashSet<>();
 
         if (registry == null) {

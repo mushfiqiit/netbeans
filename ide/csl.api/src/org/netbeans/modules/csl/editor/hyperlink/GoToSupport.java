@@ -34,6 +34,8 @@ import javax.swing.SwingUtilities;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.api.lsp.HyperlinkLocation;
 import org.netbeans.api.progress.BaseProgressUtils;
@@ -79,6 +81,7 @@ public class GoToSupport {
     private GoToSupport() {
     }
 
+    @CheckForNull
     public static String getGoToElementTooltip(final Document doc, final int offset) {
         return perform(doc, offset, true, null, new AtomicBoolean());
     }
@@ -102,7 +105,8 @@ public class GoToSupport {
                 null : HyperlinkLocationProvider.createHyperlinkLocation(location[0].getFileObject(), location[0].getOffset(), location[0].getOffset()));
     }
 
-    private static String perform(final Document doc, final int offset, final boolean tooltip, final DeclarationLocation[] location, final AtomicBoolean cancel) {
+    @CheckForNull
+    private static String perform(final Document doc, final int offset, final boolean tooltip, @NullAllowed final DeclarationLocation[] location, final AtomicBoolean cancel) {
         if (tooltip && PopupUtil.isPopupShowing()) {
             return null;
         }
@@ -245,6 +249,7 @@ public class GoToSupport {
      * @todo refactor this to some CSL's api utility class. It's a copy of
      * WebUtils class in web.common module. The location there is not so much fitting though...
      */
+    @CheckForNull
     private static ResultIterator getResultIterator(ResultIterator ri, String mimetype) {
         if (ri.getSnapshot().getMimeType().equals(mimetype)) {
             return ri;
@@ -275,6 +280,7 @@ public class GoToSupport {
     }
 
     /** TODO - MOVE TO UTILITTY LIBRARY */
+    @CheckForNull
     private static JTextComponent findEditor(Document doc) {
         JTextComponent comp = EditorRegistry.lastFocusedComponent();
         if (comp.getDocument() == doc) {
@@ -343,6 +349,7 @@ public class GoToSupport {
         return DataLoadersBridge.getDefault().getFileObject(doc);
     }
 
+    @CheckForNull
     public static int[] getIdentifierSpan(Document doc, int offset) {
         Language lang = identifyActiveFindersLanguage(doc, offset);
         if(lang == null) {
@@ -364,6 +371,7 @@ public class GoToSupport {
         return new int[]{range.getStart(), range.getEnd()};
     }
 
+    @CheckForNull
     private static Language identifyActiveFindersLanguage(Document doc, int offset) {
         FileObject fo = getFileObject(doc);
 

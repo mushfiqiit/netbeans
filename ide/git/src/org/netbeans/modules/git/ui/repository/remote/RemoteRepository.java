@@ -49,6 +49,8 @@ import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.options.OptionsDisplayer;
 import org.netbeans.libs.git.GitURI;
 import org.netbeans.modules.git.Git;
@@ -69,15 +71,15 @@ import org.openide.util.Utilities;
  */
 public class RemoteRepository implements DocumentListener, ActionListener, ItemListener {
     private boolean valid;
-    private Message msg;
+    @NullAllowed private Message msg;
 
     private ChangeSupport support = new ChangeSupport(this);
     private final boolean urlFixed;
     private final ConnectionSettingsType[] settingTypes;
     private ConnectionSettingsType activeSettingsType;
     private boolean enabled = true;
-    private String[] sortedModelUrls;
-    private String[] schemeUris;
+    @NullAllowed private String[] sortedModelUrls;
+    @NullAllowed private String[] schemeUris;
     private boolean urlComboEnabled = true;
 
     private enum Scheme {
@@ -115,11 +117,11 @@ public class RemoteRepository implements DocumentListener, ActionListener, ItemL
         this(null, forPath);
     }
 
-    public RemoteRepository(PasswordAuthentication pa, String forPath) {
+    public RemoteRepository(@NullAllowed PasswordAuthentication pa, String forPath) {
         this(pa, forPath, false);
     }
     
-    private RemoteRepository(PasswordAuthentication pa, String forPath, boolean fixedUrl) {
+    private RemoteRepository(@NullAllowed PasswordAuthentication pa, String forPath, boolean fixedUrl) {
         assert !fixedUrl || forPath != null && !forPath.trim().isEmpty();
         this.panel = new RemoteRepositoryPanel();
         
@@ -146,6 +148,7 @@ public class RemoteRepository implements DocumentListener, ActionListener, ItemL
         return valid;
     }
     
+    @CheckForNull
     public Message getMessage() {
         return msg;
     }
@@ -388,7 +391,7 @@ public class RemoteRepository implements DocumentListener, ActionListener, ItemL
     }
     
     private Map<String, ConnectionSettings> recentConnectionSettings = new HashMap<String, ConnectionSettings>();
-    private void initUrlComboValues(final String forPath, final PasswordAuthentication pa) {
+    private void initUrlComboValues(final String forPath, @NullAllowed final PasswordAuthentication pa) {
         enableUrlCombo(false);
         Git.getInstance().getRequestProcessor().post(new Runnable() {
             @Override
@@ -520,7 +523,7 @@ public class RemoteRepository implements DocumentListener, ActionListener, ItemL
         protected abstract void store ();
         protected abstract boolean acceptUri (GitURI uri);
         protected int getPreferedPanelHeight () { return 0; }
-        protected void populateFields (ConnectionSettings connSettings) { }
+        protected void populateFields (@NullAllowed ConnectionSettings connSettings) { }
         protected void populateCredentials(PasswordAuthentication pa) { }
         protected void requestFocusInWindow () { }
     }
@@ -556,7 +559,7 @@ public class RemoteRepository implements DocumentListener, ActionListener, ItemL
         }
         
         @Override
-        protected void populateFields (ConnectionSettings settings) {
+        protected void populateFields (@NullAllowed ConnectionSettings settings) {
             if (settings == null) {
                 // reset to defaults
                 settingsPanel.userTextField.setText(""); //NOI18N
@@ -706,7 +709,7 @@ public class RemoteRepository implements DocumentListener, ActionListener, ItemL
         }
         
         @Override
-        protected void populateFields (ConnectionSettings settings) {
+        protected void populateFields (@NullAllowed ConnectionSettings settings) {
             if(settings == null) {
                 // reset to defaults
                 settingsPanel.userTextField.setText(""); //NOI18N

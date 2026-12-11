@@ -22,6 +22,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.*;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.profiler.api.java.SourceClassInfo;
@@ -72,6 +73,7 @@ public class ProjectProfilerTypeUtilsImpl extends BaseProfilerTypeUtilsImpl {
         return classes;
     }
 
+    @CheckForNull
     @Override
     protected ClasspathInfo getClasspathInfo() {
         if (project != null) {
@@ -85,6 +87,7 @@ public class ProjectProfilerTypeUtilsImpl extends BaseProfilerTypeUtilsImpl {
         return ClasspathInfoFactory.infoFor(project, subprojects, source, deps);
     }
     
+    @CheckForNull
     private SourceClassInfo resolveClass(ElementHandle<TypeElement> h) {
         ClasspathInfo cpInfo = getClasspathInfo();
         if (cpInfo != null) {

@@ -22,6 +22,7 @@ import java.awt.Image;
 import java.io.IOException;
 import java.io.InputStream;
 import javax.imageio.ImageIO;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 import org.openide.nodes.Node;
 import org.openide.util.Exceptions;
@@ -32,7 +33,7 @@ import org.openide.util.Exceptions;
  */
 public class Utils {
     
-    public static Image loadIcon(FileObject iconFile, int type) {
+    public static Image loadIcon(@NullAllowed FileObject iconFile, int type) {
         if (iconFile != null && iconFile.isData()) {
             try (InputStream in = iconFile.getInputStream()) {
                 return ImageIO.read(in);

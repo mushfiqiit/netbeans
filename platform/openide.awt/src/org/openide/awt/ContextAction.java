@@ -37,6 +37,8 @@ import java.util.logging.Logger;
 import javax.swing.Action;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.ContextAwareAction;
 import org.openide.util.Lookup;
 import org.openide.util.Mutex;
@@ -62,7 +64,7 @@ implements Action, ContextAwareAction, ChangeListener, Runnable {
     final ContextManager global;
 
     /** support for listeners */
-    private PropertyChangeSupport support;
+    @NullAllowed private PropertyChangeSupport support;
 
     /** was this action enabled or not*/
     private boolean previousEnabled;
@@ -78,7 +80,7 @@ implements Action, ContextAwareAction, ChangeListener, Runnable {
         ContextSelection selectMode,
         Lookup actionContext,
         Class<T> type,
-        boolean surviveFocusChange, StatefulMonitor enableMonitor
+        boolean surviveFocusChange, @NullAllowed StatefulMonitor enableMonitor
     ) {
         if (performerSupplier == null) {
             throw new NullPointerException("Has to performerSupplier a key!"); // NOI18N
@@ -196,6 +198,7 @@ implements Action, ContextAwareAction, ChangeListener, Runnable {
     public void putValue(String key, Object o) {
     }
 
+    @CheckForNull
     @Override
     public Object getValue(String key) {
         if ("enabler".equals(key)) { // NOI18N
@@ -303,7 +306,7 @@ implements Action, ContextAwareAction, ChangeListener, Runnable {
 
     static class Performer<Data> {
         final Map delegate;
-        Reference<Object> instDelegate = null;
+        @NullAllowed Reference<Object> instDelegate = null;
 
         public Performer(Map delegate) {
             this.delegate = delegate;
@@ -336,10 +339,12 @@ implements Action, ContextAwareAction, ChangeListener, Runnable {
          * @param data
          * @return
          */
+        @CheckForNull
         Object delegate(Lookup.Provider everything, List<?> data) {
             return delegate0(everything, data, true);
         }
 
+        @CheckForNull
         private Object delegate0(Lookup.Provider everything, List<?> data, boolean getAction) {
             Object d = instDelegate != null ? instDelegate.get() : null;
             if (d != null) {
@@ -384,6 +389,7 @@ implements Action, ContextAwareAction, ChangeListener, Runnable {
             return false;
         }
 
+        @CheckForNull
         protected Object createDelegate(Lookup.Provider everything, List<?> data) {
             Object obj = delegate.get("delegate"); // NOI18N
             if (obj instanceof ContextActionPerformer) {
@@ -463,7 +469,7 @@ implements Action, ContextAwareAction, ChangeListener, Runnable {
          * Factory interface allows first to evaluate guard conditions, then
          * query action; delays action creation.
          */
-        public boolean enabled(List<? extends T> data, Supplier<Action> actionFactory);
+        public boolean enabled(List<? extends T> data, @NullAllowed Supplier<Action> actionFactory);
         public Class<?> getType();
         public StatefulMonitor<T> createContextMonitor(Lookup context);
     }

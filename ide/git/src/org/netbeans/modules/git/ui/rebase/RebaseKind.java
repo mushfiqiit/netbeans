@@ -25,6 +25,8 @@ import java.beans.PropertyChangeSupport;
 import java.io.File;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.git.GitBranch;
 import org.netbeans.modules.git.ui.repository.Revision;
 import org.netbeans.modules.git.ui.repository.RevisionPicker;
@@ -51,10 +53,12 @@ abstract class RebaseKind {
     
     public abstract JPanel getPanel ();
 
+    @CheckForNull
     public abstract String getUpstream ();
 
     public abstract String getSource ();
 
+    @CheckForNull
     public abstract String getDest ();
 
     public final String getId () {
@@ -87,7 +91,7 @@ abstract class RebaseKind {
         
         private final BasicPanel basicPanel;
         private final String currentBranch;
-        private String dest;
+        @NullAllowed private String dest;
 
         public BasicKind (GitBranch currentBranch) {
             super(BasicKind.class.getName());
@@ -114,6 +118,7 @@ abstract class RebaseKind {
             return basicPanel;
         }
 
+        @CheckForNull
         @Override
         public String getUpstream () {
             return dest;
@@ -124,6 +129,7 @@ abstract class RebaseKind {
             return currentBranch;
         }
 
+        @CheckForNull
         @Override
         public String getDest () {
             return dest;

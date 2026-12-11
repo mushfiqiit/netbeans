@@ -35,6 +35,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.debugger.registry.ContextAwareServiceHandler;
 import org.netbeans.debugger.registry.ContextAwareServicePath;
 import org.openide.filesystems.FileObject;
@@ -167,15 +169,15 @@ public abstract class ActionsProvider {
 
         private static final String ERROR = "error in getting MIMEType";    // NOI18N
 
-        private String path;        // The file path, that declares this service, or null if not known.
+        @NullAllowed private String path;        // The file path, that declares this service, or null if not known.
         private String serviceName;
-        private ContextProvider context;
-        private ActionsProvider delegate;
+        @NullAllowed private ContextProvider context;
+        @NullAllowed private ActionsProvider delegate;
 
         private Set actions;
         private Set<String> enabledOnMIMETypes;
         private List<ActionsProviderListener> listeners = new ArrayList<ActionsProviderListener>();
-        private PropertyChangeListener contextDispatcherListener;
+        @NullAllowed private PropertyChangeListener contextDispatcherListener;
 
         private ContextAware(String serviceName, Set actions, Set<String> enabledOnMIMETypes) {
             this.serviceName = serviceName;
@@ -329,7 +331,8 @@ public abstract class ActionsProvider {
             return ca;
         }
 
-        private static String[] parseArray(String strArray) {
+        @CheckForNull
+        private static String[] parseArray(@NullAllowed String strArray) {
             if (strArray == null) {
                 return null;
             }
@@ -361,7 +364,7 @@ public abstract class ActionsProvider {
             return strings.toArray(new String[0]);
         }
 
-        private static <T> Set<T> createSet(T[] array) {
+        private static <T> Set<T> createSet(@NullAllowed T[] array) {
             if (array != null) {
                 return Collections.unmodifiableSet(new HashSet(Arrays.asList(array)));
             } else {
@@ -369,6 +372,7 @@ public abstract class ActionsProvider {
             }
         }
 
+        @CheckForNull
         private static Boolean isCurrentMIMETypeIn(Set<String> mimeTypes) {
             // Ask EditorContextDispatcher.getDefault().getMostRecentFile()
             // It's not in a dependent module, therefore we have to find it dynamically:
@@ -406,6 +410,7 @@ public abstract class ActionsProvider {
             return null;
         }
 
+        @CheckForNull
         private PropertyChangeListener attachContextDispatcherListener() {
             // Call EditorContextDispatcher.getDefault().addPropertyChangeListener(String MIMEType, PropertyChangeListener l)
             // It's not in a dependent module, therefore we have to find it dynamically:

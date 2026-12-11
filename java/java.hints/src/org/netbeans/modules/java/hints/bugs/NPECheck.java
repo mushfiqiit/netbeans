@@ -48,6 +48,7 @@ import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.ElementFilter;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.support.CancellableTreeScanner;
 import org.netbeans.spi.editor.hints.ErrorDescription;
@@ -77,6 +78,7 @@ public class NPECheck {
     @BooleanOption(displayName = "#LBL_NPECheck.UNBOXING_UNKNOWN_VALUES", tooltip = "#TP_NPECheck.UNBOXING_UNKNOWN_VALUES", defaultValue=DEF_UNBOXING_UNKNOWN_VALUES)
     static final String KEY_UNBOXING_UNKNOWN_VALUES = "unboxing-unknown"; // NOI18N
     
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern("$mods$ $type $var = $expr;"),
         @TriggerPattern("$var = $expr")
@@ -113,6 +115,7 @@ public class NPECheck {
     }
     
     
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(value = "$expr ? $trueExpr : $falseExpr", constraints = {
             @ConstraintVariableType(variable = "$trueExpr", type = "double"),
@@ -227,6 +230,7 @@ public class NPECheck {
     }
     
     
+    @CheckForNull
     @TriggerTreeKind({Kind.SWITCH, Kind.SWITCH_EXPRESSION})
     public static ErrorDescription switchExpression(HintContext ctx) {
         ExpressionTree selector;
@@ -278,6 +282,7 @@ public class NPECheck {
         return null;
     }
     
+    @CheckForNull
     @TriggerPattern("for ($type $var : $expr) $stmts$")
     public static ErrorDescription enhancedFor(HintContext ctx) {
         TreePath colExpr = ctx.getVariables().get("$expr");
@@ -299,6 +304,7 @@ public class NPECheck {
         return null;
     }
     
+    @CheckForNull
     @TriggerPattern("$select.$variable")
     public static ErrorDescription memberSelect(HintContext ctx) {
         TreePath select = ctx.getVariables().get("$select");
@@ -330,6 +336,7 @@ public class NPECheck {
         return r != null && r.isNotNull();
     }
     
+    @CheckForNull
     @TriggerTreeKind(Kind.METHOD_INVOCATION)
     public static List<ErrorDescription> methodInvocation(HintContext ctx) {
         MethodInvocationTree mit = (MethodInvocationTree) ctx.getPath().getLeaf();
@@ -370,6 +377,7 @@ public class NPECheck {
         return result;
     }
     
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern("$variable != null"),
         @TriggerPattern("null != $variable"),
@@ -387,6 +395,7 @@ public class NPECheck {
         return null;
     }
     
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern("$variable == null"),
         @TriggerPattern("null == $variable")
@@ -454,6 +463,7 @@ public class NPECheck {
                || bt.getRightOperand().getKind() == Kind.NULL_LITERAL;
     }
     
+    @CheckForNull
     @TriggerPattern("return $expression;")
     public static ErrorDescription returnNull(HintContext ctx) {
         TreePath expression = ctx.getVariables().get("$expression");
@@ -598,8 +608,8 @@ public class NPECheck {
         private boolean not;
         private boolean doNotRecord;
         private final TypeElement throwableEl;
-        private final TypeMirror runtimeExceptionType;
-        private final TypeMirror errorType;
+        @NullAllowed private final TypeMirror runtimeExceptionType;
+        @NullAllowed private final TypeMirror errorType;
  
         /**
          * For a Tree, collects variables scoped into that tree. The Map is used
@@ -608,7 +618,7 @@ public class NPECheck {
          */
         private final Map<Tree, Collection<VariableElement>> scopedVariables = new IdentityHashMap<>();
                 
-        public VisitorImpl(HintContext ctx, CompilationInfo aInfo, AtomicBoolean cancel) {
+        public VisitorImpl(HintContext ctx, CompilationInfo aInfo, @NullAllowed AtomicBoolean cancel) {
             this.ctx = ctx;
             if (ctx != null) {
                 this.info = ctx.getInfo();
@@ -654,6 +664,7 @@ public class NPECheck {
             return currentPath;
         }
 
+        @CheckForNull
         public State scan(TreePath path, Void p) {
             TreePath oldPath = currentPath;
             try {
@@ -664,8 +675,9 @@ public class NPECheck {
             }
         }
 
+        @CheckForNull
         @Override
-        public State scan(Tree tree, Void p) {
+        public State scan(@NullAllowed Tree tree, Void p) {
             resume(tree, resumeBefore);
 
             State r;
@@ -708,7 +720,7 @@ public class NPECheck {
             return r;
         }
 
-        private void resume(Tree tree, Map<Tree, Collection<Map<VariableElement, State>>> resume) {
+        private void resume(@NullAllowed Tree tree, Map<Tree, Collection<Map<VariableElement, State>>> resume) {
             Collection<Map<VariableElement, State>> toResume = resume.remove(tree);
 
             if (toResume != null) {
@@ -718,6 +730,7 @@ public class NPECheck {
             }
         }
 
+        @CheckForNull
         @Override
         public State visitAssignment(AssignmentTree node, Void p) {
             Element e = info.getTrees().getElement(new TreePath(getCurrentPath(), node.getVariable()));
@@ -735,6 +748,7 @@ public class NPECheck {
             return r;
         }
 
+        @CheckForNull
         @Override
         public State visitCompoundAssignment(CompoundAssignmentTree node, Void p) {
             Map<VariableElement, State> orig = new HashMap<>(variable2State);
@@ -756,6 +770,7 @@ public class NPECheck {
             c.add(ve);
         }
 
+        @CheckForNull
         @Override
         public State visitVariable(VariableTree node, Void p) {
             Element e = info.getTrees().getElement(getCurrentPath());
@@ -812,6 +827,7 @@ public class NPECheck {
             }
         }
 
+        @CheckForNull
         @Override
         public State visitIf(IfTree node, Void p) {
             Map<VariableElement, State> oldVariable2StateBeforeCondition = new HashMap<>(variable2State);
@@ -845,6 +861,7 @@ public class NPECheck {
             return null;
         }
 
+        @CheckForNull
         @Override
         public State visitBinary(BinaryTree node, Void p) {
             Kind kind = node.getKind();
@@ -946,6 +963,7 @@ public class NPECheck {
             return null;
         }
 
+        @CheckForNull
         @Override
         public State visitInstanceOf(InstanceOfTree node, Void p) {
             super.visitInstanceOf(node, p);
@@ -968,6 +986,7 @@ public class NPECheck {
             return null;
         }
 
+        @CheckForNull
         @Override
         public State visitConditionalExpression(ConditionalExpressionTree node, Void p) {
             //TODO: handle the condition similarly to visitIf
@@ -1048,6 +1067,7 @@ public class NPECheck {
             return getStateFromAnnotations(info, e);
         }
         
+        @CheckForNull
         private State visitPrimitiveWrapperMethods(MethodInvocationTree node, Element e) {
             if (!Utilities.isPrimitiveWrapperType(e.getEnclosingElement().asType())) {
                 return null;
@@ -1142,16 +1162,19 @@ public class NPECheck {
             return getStateFromAnnotations(info, e);
         }
 
+        @CheckForNull
         @Override
         public State visitWhileLoop(WhileLoopTree node, Void p) {
             return handleGeneralizedFor(null, node.getCondition(), null, node.getStatement(), p);
         }
 
+        @CheckForNull
         @Override
         public State visitDoWhileLoop(DoWhileLoopTree node, Void p) {
             return handleGeneralizedFor(Collections.singletonList(node.getStatement()), node.getCondition(), null, node.getStatement(), p);
         }
 
+        @CheckForNull
         @Override
         public State visitUnary(UnaryTree node, Void p) {
             boolean oldNot = not;
@@ -1196,11 +1219,13 @@ public class NPECheck {
             }
         }
 
+        @CheckForNull
         @Override
         public State visitForLoop(ForLoopTree node, Void p) {
             return handleGeneralizedFor(node.getInitializer(), node.getCondition(), node.getUpdate(), node.getStatement(), p);
         }
 
+        @CheckForNull
         @Override
         public State visitEnhancedForLoop(EnhancedForLoopTree node, Void p) {
             return handleGeneralizedFor(Arrays.asList(node.getVariable(), node.getExpression()), null, null, node.getStatement(), p);
@@ -1224,7 +1249,8 @@ public class NPECheck {
             return m;
         }
         
-        private State handleGeneralizedFor(Iterable<? extends Tree> initializer, Tree condition, Iterable<? extends Tree> update, Tree statement, Void p) {
+        @CheckForNull
+        private State handleGeneralizedFor(@NullAllowed Iterable<? extends Tree> initializer, @NullAllowed Tree condition, @NullAllowed Iterable<? extends Tree> update, Tree statement, Void p) {
             scan(initializer, p);
             
             Map<VariableElement, State> oldVariable2State = new HashMap<>(variable2State);
@@ -1270,6 +1296,7 @@ public class NPECheck {
             return null;
         }
 
+        @CheckForNull
         @Override
         public State visitAssert(AssertTree node, Void p) {
             scan(node.getCondition(), p);
@@ -1284,12 +1311,14 @@ public class NPECheck {
             return State.POSSIBLE_NULL;
         }
 
+        @CheckForNull
         @Override
         public State visitSwitch(SwitchTree node, Void p) {
             handleGeneralizedSwitch(node, node.getExpression(), node.getCases());
             return null;
         }
 
+        @CheckForNull
         @Override
         public State visitSwitchExpression(SwitchExpressionTree node, Void p) {
             List<State> oldPendingYields = pendingYields;
@@ -1357,6 +1386,7 @@ public class NPECheck {
             }
         }
 
+        @CheckForNull
         @Override
         public State visitBreak(BreakTree node, Void p) {
             super.visitBreak(node, p);
@@ -1368,6 +1398,7 @@ public class NPECheck {
             return null;
         }
 
+        @CheckForNull
         @Override
         public State visitYield(YieldTree node, Void p) {
             pendingYields.add(scan(node.getValue(), p));
@@ -1385,6 +1416,7 @@ public class NPECheck {
             variable2State = new HashMap<>(); //XXX: fields?
         }
 
+        @CheckForNull
         @Override
         public State visitTry(TryTree node, Void p) {
             Map<TypeMirror, Map<VariableElement, State>> oldResumeOnExceptionHandler = resumeOnExceptionHandler;
@@ -1507,7 +1539,7 @@ public class NPECheck {
             recordResumeOnExceptionHandler(exc.asType());
         }
 
-        private void recordResumeOnExceptionHandler(TypeMirror thrown) {
+        private void recordResumeOnExceptionHandler(@NullAllowed TypeMirror thrown) {
             recordResumeOnExceptionHandler(thrown, variable2State);
         }
         
@@ -1519,7 +1551,7 @@ public class NPECheck {
          * 
          * @param thrown thrown exception type
          */
-        private void recordResumeOnExceptionHandler(TypeMirror thrown, Map<VariableElement, State> variable2State) {
+        private void recordResumeOnExceptionHandler(@NullAllowed TypeMirror thrown, Map<VariableElement, State> variable2State) {
             
             TypeMirror curT = thrown;
             
@@ -1594,7 +1626,8 @@ public class NPECheck {
             }
         }
         
-        private State mergeIn(Map m, Object k, State nue) {
+        @CheckForNull
+        private State mergeIn(Map m, @NullAllowed Object k, State nue) {
             if (m.containsKey(k)) {
                 State prev = (State)m.get(k);
                 return State.collect(nue, prev);
@@ -1677,7 +1710,8 @@ public class NPECheck {
             return this == NOT_NULL || this == NOT_NULL_BE_NPE || this == NOT_NULL_HYPOTHETICAL || this == INSTANCE_OF_TRUE;
         }
         
-        public static State collect(State s1, State s2) {
+        @CheckForNull
+        public static State collect(@NullAllowed State s1, @NullAllowed State s2) {
             if (s1 == s2) return s1;
             if (s1 == NULL || s2 == NULL || s1 == NULL_HYPOTHETICAL || s2 == NULL_HYPOTHETICAL) return POSSIBLE_NULL_REPORT;
             if (s1 == POSSIBLE_NULL_REPORT || s2 == POSSIBLE_NULL_REPORT || s2 == INSTANCE_OF_FALSE) return POSSIBLE_NULL_REPORT;

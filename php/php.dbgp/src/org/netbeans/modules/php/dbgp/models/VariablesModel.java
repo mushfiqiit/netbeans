@@ -31,6 +31,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JToolTip;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.dbgp.DebugSession;
 import org.netbeans.modules.php.dbgp.ModelNode;
 import org.netbeans.modules.php.dbgp.SessionId;
@@ -275,6 +276,7 @@ public class VariablesModel extends ViewModelSupport implements TreeModel, Table
         throw new UnknownTypeException(node);
     }
 
+    @CheckForNull
     @Override
     public String getShortDescription(Object node) throws UnknownTypeException {
         if (node == null || node == ROOT) {

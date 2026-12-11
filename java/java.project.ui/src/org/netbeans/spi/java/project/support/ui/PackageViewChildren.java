@@ -39,6 +39,8 @@ import javax.swing.Action;
 import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.fileinfo.NonRecursiveFolder;
 import org.netbeans.api.java.queries.AccessibilityQuery;
 import org.netbeans.api.progress.ProgressHandle;
@@ -340,7 +342,7 @@ final class PackageViewChildren extends Children.Keys<String> implements FileCha
                 FileUtil.getFileDisplayName(root));
         }
     }
-    private RequestProcessor.Task refreshLazilyTask;
+    @NullAllowed private RequestProcessor.Task refreshLazilyTask;
 
     private void remove( FileObject fo ) {
         final String path = FileUtil.getRelativePath( root, fo );
@@ -377,6 +379,7 @@ final class PackageViewChildren extends Children.Keys<String> implements FileCha
         
     }
 
+    @CheckForNull
     private PackageNode get( FileObject fo ) {
         String path = FileUtil.getRelativePath( root, fo );        
         assert path != null : "Asking for wrong folder" + fo;
@@ -396,10 +399,11 @@ final class PackageViewChildren extends Children.Keys<String> implements FileCha
         return names2nodes.get( path ) != null;
     }
     
-    private boolean isNodeCreated( Object o ) {
+    private boolean isNodeCreated( @NullAllowed Object o ) {
         return o instanceof Node;
     }
     
+    @CheckForNull
     private PackageNode updatePath( String oldPath, String newPath ) {
         assert newPath != null;
         Object o = names2nodes.get( oldPath );
@@ -678,13 +682,13 @@ final class PackageViewChildren extends Children.Keys<String> implements FileCha
     
     final class PackageNode extends FilterNode implements ChangeListener {
         
-        private Action actions[];
+        @NullAllowed private Action actions[];
         
         private final FileObject root;
         private DataFolder dataFolder;
         private boolean isDefaultPackage;
         private final AtomicReference<AccessibilityQuery.Result> accRes;
-        private volatile AccessibilityQuery.Accessibility accessibility;
+        @NullAllowed private volatile AccessibilityQuery.Accessibility accessibility;
         
         public PackageNode( FileObject root, DataFolder dataFolder ) {
             this( root, dataFolder, isEmpty( dataFolder ) );
@@ -837,6 +841,7 @@ final class PackageViewChildren extends Children.Keys<String> implements FileCha
             }
         }
         
+        @CheckForNull
         @Override
         public /*@Override*/ PasteType getDropType (Transferable t, int action, int index) {
             if (t.isDataFlavorSupported(ExTransferable.multiFlavor)) {
@@ -880,6 +885,7 @@ final class PackageViewChildren extends Children.Keys<String> implements FileCha
             return false;
         }
 
+        @CheckForNull
         private synchronized PackageRenameHandler getRenameHandler() {
             Collection<? extends PackageRenameHandler> handlers = Lookup.getDefault().lookupAll(PackageRenameHandler.class);
             if (handlers.size()==0)

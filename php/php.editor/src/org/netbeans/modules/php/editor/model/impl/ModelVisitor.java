@@ -162,7 +162,7 @@ public final class ModelVisitor extends DefaultTreePathVisitor {
 
     private final FileScopeImpl fileScope;
     //@GuardedBy("this")
-    private IndexScope indexScope;
+    @NullAllowed private IndexScope indexScope;
     private Map<Scope, Map<String, VariableNameImpl>> vars;
     private final Map<String, List<PhpDocTypeTagInfo>> varTypeComments;
     private volatile OccurenceBuilder occurencesBuilder;
@@ -176,7 +176,7 @@ public final class ModelVisitor extends DefaultTreePathVisitor {
     private final Cache<Scope, Map<String, AssignmentImpl>> assignmentMapCache = new Cache<>();
 
     private boolean lazyScan = true;
-    private volatile Scope previousScope;
+    @NullAllowed private volatile Scope previousScope;
     private volatile List<String> currentLexicalVariables = new LinkedList<>();
     private volatile boolean isReturnType = false;
     private volatile boolean isLexicalVariable = false;
@@ -196,7 +196,7 @@ public final class ModelVisitor extends DefaultTreePathVisitor {
     }
 
     @Override
-    public void scan(ASTNode node) {
+    public void scan(@NullAllowed ASTNode node) {
         super.scan(node);
     }
 
@@ -359,6 +359,7 @@ public final class ModelVisitor extends DefaultTreePathVisitor {
         return null;
     }
 
+    @CheckForNull
     public static String getName(String semiType, VariousUtils.Kind kind, boolean strict) {
         if (semiType != null) {
             String prefix = VariousUtils.PRE_OPERATION_TYPE_DELIMITER + kind.toString(); // NOI18N
@@ -1515,6 +1516,7 @@ public final class ModelVisitor extends DefaultTreePathVisitor {
                 || node.getKind() == PHPDocTag.Type.PARAM;
     }
 
+    @CheckForNull
     private String getDefaultType(PHPDocVarTypeTag node) {
         // e.g. @property (X&Y)|Z $prop description
         String[] values = node.getValue().trim().split(" ", 2); // NOI18N
@@ -1526,6 +1528,7 @@ public final class ModelVisitor extends DefaultTreePathVisitor {
         return defaultType;
     }
 
+    @CheckForNull
     private String getFqName(String defaultType, PHPDocVarTypeTag node, Scope currentScope) {
         int typeStart = 0;
         String fqType = null;
@@ -1600,6 +1603,7 @@ public final class ModelVisitor extends DefaultTreePathVisitor {
         }
     }
 
+    @CheckForNull
     private VariableNameImpl findVariable(Scope scope, String varName) {
         VariableNameImpl retval = null;
         Scope scopeToInspect = scope;
@@ -1619,6 +1623,7 @@ public final class ModelVisitor extends DefaultTreePathVisitor {
         return retval;
     }
 
+    @CheckForNull
     private VariableNameImpl findVariable(Scope scope, final VariableBase leftHandSide) {
         String varName = null;
         if (leftHandSide instanceof Variable) {
@@ -1627,6 +1632,7 @@ public final class ModelVisitor extends DefaultTreePathVisitor {
         return varName != null ? findVariable(scope, varName) : null;
     }
 
+    @CheckForNull
     private VariableNameImpl createParameter(ScopeImpl scope, ParameterElement parameter) {
         assert scope instanceof VariableNameFactory;
         VariableNameFactory varContainer = (VariableNameFactory) scope;
@@ -1693,7 +1699,8 @@ public final class ModelVisitor extends DefaultTreePathVisitor {
         return null;
     }
 
-    private CodeMarker findStrictCodeMarker(FileScopeImpl scope, int offset, CodeMarker atOffset) {
+    @CheckForNull
+    private CodeMarker findStrictCodeMarker(FileScopeImpl scope, int offset, @NullAllowed CodeMarker atOffset) {
         CodeMarker result = atOffset;
         List<? extends CodeMarker> markers = scope.getMarkers();
         for (CodeMarker codeMarker : markers) {
@@ -1721,6 +1728,7 @@ public final class ModelVisitor extends DefaultTreePathVisitor {
         return Collections.emptyList();
     }
 
+    @CheckForNull
     public ModelElement findDeclaration(PhpElement element) {
         final int offset = element.getOffset();
         final List<? extends ModelElement> elements = ModelUtils.getElements(getFileScope(), true);
@@ -1740,6 +1748,7 @@ public final class ModelVisitor extends DefaultTreePathVisitor {
         return inner.getStart() >= outer.getStart() && inner.getEnd() <= outer.getEnd();
     }
 
+    @CheckForNull
     public VariableScope getNearestVariableScope(int offset) {
         return VariableScopeFinder.create().findNearestVarScope((FileScopeImpl) getFileScope(), offset, null);
     }
@@ -1763,7 +1772,7 @@ public final class ModelVisitor extends DefaultTreePathVisitor {
         ASTNode conditionalNode = findConditionalStatement(getPath());
         return getBlockRange(conditionalNode, currentScope);
     }
-    private OffsetRange getBlockRange(ASTNode conditionalNode, Scope currentScope) {
+    private OffsetRange getBlockRange(@NullAllowed ASTNode conditionalNode, Scope currentScope) {
         OffsetRange scopeRange = (conditionalNode != null) ? new OffsetRange(conditionalNode.getStartOffset(), conditionalNode.getEndOffset()) : currentScope.getBlockRange();
         return scopeRange;
     }
@@ -1851,7 +1860,7 @@ public final class ModelVisitor extends DefaultTreePathVisitor {
         }
     }
 
-    void scanNoLazy(ASTNode node, Scope inScope) {
+    void scanNoLazy(@NullAllowed ASTNode node, Scope inScope) {
         // Remember the old scope. It can happen that will be needed scanned constructor
         // in non lazy mode as well.
         Scope originalScope = modelBuilder.getCurrentScope();

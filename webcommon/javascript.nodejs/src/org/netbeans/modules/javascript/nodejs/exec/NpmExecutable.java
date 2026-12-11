@@ -101,7 +101,7 @@ public class NpmExecutable {
         return createExecutable(NodeJsOptions.getInstance().getNpm(), project);
     }
 
-    private static NpmExecutable createExecutable(String npm, Project project) {
+    private static NpmExecutable createExecutable(String npm, @NullAllowed Project project) {
         if (Utilities.isMac()) {
             return new MacNpmExecutable(npm, project);
         }
@@ -352,7 +352,7 @@ public class NpmExecutable {
         private static final String BASH_COMMAND = "/bin/bash -lc"; // NOI18N
 
 
-        MacNpmExecutable(String npmPath, Project project) {
+        MacNpmExecutable(String npmPath, @NullAllowed Project project) {
             super(npmPath, project);
         }
 

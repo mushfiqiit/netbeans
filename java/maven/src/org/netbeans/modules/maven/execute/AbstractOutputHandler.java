@@ -26,6 +26,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.modules.maven.api.execute.RunConfig;
 import org.netbeans.modules.maven.api.output.ContextOutputProcessorFactory;
@@ -63,9 +64,9 @@ public abstract class AbstractOutputHandler {
     protected Set<OutputProcessor> currentProcessors;
     protected Set<NotifyFinishOutputProcessor> toFinishProcessors;
     protected OutputVisitor visitor;
-    private IndexingBridge.Lock protectedMode; // #211005
+    @NullAllowed private IndexingBridge.Lock protectedMode; // #211005
     private final Object protectedModeLock = new Object();
-    private RequestProcessor.Task sleepTask;
+    @NullAllowed private RequestProcessor.Task sleepTask;
     private static final int SLEEP_DELAY = Integer.getInteger(AbstractOutputHandler.class.getName() + ".SLEEP_DELAY", 15000); // #270005
 
     protected AbstractOutputHandler(Project proj, final ProgressHandle hand, RunConfig config, OutputVisitor visitor) {
@@ -135,7 +136,7 @@ public abstract class AbstractOutputHandler {
     
 //TODO - replacement?    abstract MavenEmbedderLogger getLogger();
 
-    protected final String getEventId(String eventName, String target) {
+    protected final String getEventId(String eventName, @NullAllowed String target) {
         if (PRJ_EXECUTE.equals(eventName) || SESSION_EXECUTE.equals(eventName)) {
             return eventName;
         }

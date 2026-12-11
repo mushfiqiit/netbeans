@@ -39,6 +39,7 @@ import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JTextField;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CancellableTask;
 import org.netbeans.api.java.source.JavaSource;
 import org.netbeans.api.java.source.TreeMaker;
@@ -205,7 +206,7 @@ class TemplateWizardIterator implements WizardDescriptor.AsynchronousInstantiati
 
     static class SuperclassWizardPanel implements WizardDescriptor.FinishablePanel {
 
-        private SuperclassPanel panelUI;
+        @NullAllowed private SuperclassPanel panelUI;
 
         String getSuperclassName() {
             String name = panelUI != null ?

@@ -43,6 +43,7 @@ import org.apache.maven.model.ModelBase;
 import org.apache.maven.model.Parent;
 import org.apache.maven.model.Profile;
 import org.apache.maven.model.io.ModelReader;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.classpath.GlobalPathRegistry;
 import org.netbeans.api.project.FileOwnerQuery;
@@ -84,7 +85,7 @@ public class ProjectOpenedHookImpl extends ProjectOpenedHook {
     private static final String PROP_SOURCE_CHECKED = "sourceChecked";
    
     private final Project proj;
-    private TransientRepositories transRepos;
+    @NullAllowed private TransientRepositories transRepos;
     private final List<URI> uriReferences = new ArrayList<>();
 
     // ui logging

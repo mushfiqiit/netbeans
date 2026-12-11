@@ -23,6 +23,8 @@ import java.beans.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.execution.NbProcessDescriptor;
 import org.openide.util.NbBundle;
 import org.openide.awt.HtmlBrowser;
@@ -58,7 +60,7 @@ public class ExtWebBrowser implements HtmlBrowser.Factory, java.io.Serializable,
     /** Logger for extbrowser module. */
     private static final Logger err = Logger.getLogger("org.netbeans.modules.extbrowser");   // NOI18N
 
-    protected String name;
+    @NullAllowed protected String name;
 
     private PrivateBrowserFamilyId family;
 
@@ -96,7 +98,7 @@ public class ExtWebBrowser implements HtmlBrowser.Factory, java.io.Serializable,
         }
     }
 
-    private ExtWebBrowser browserExecutableDelegate = null;
+    @NullAllowed private ExtWebBrowser browserExecutableDelegate = null;
 
     /**
      * This method allows browser factory to delegate its browser executable
@@ -110,6 +112,7 @@ public class ExtWebBrowser implements HtmlBrowser.Factory, java.io.Serializable,
     }
 
     // getter for browser name - should be overriden in subclasses
+    @CheckForNull
     public String getName() {
         return name;
     }
@@ -176,6 +179,7 @@ public class ExtWebBrowser implements HtmlBrowser.Factory, java.io.Serializable,
      *
      * @return netscape without any argument.
      */
+    @CheckForNull
     protected NbProcessDescriptor defaultBrowserExecutable () {
         String b = "mozilla";  // NOI18N
         if (err.isLoggable(Level.FINE)) {

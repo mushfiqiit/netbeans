@@ -21,6 +21,8 @@ package org.netbeans.modules.refactoring.java.plugins;
 import com.sun.source.tree.*;
 import com.sun.source.tree.Tree.Kind;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import com.sun.source.util.Trees;
 import java.io.IOException;
@@ -86,6 +88,7 @@ public class FindUsagesVisitor extends ErrorAwareTreePathScanner<Tree, Element> 
         this.methods = new LinkedList<>();
     }
 
+    @CheckForNull
     @Override
     public Tree visitCompilationUnit(CompilationUnitTree node, Element p) {
         if (findInComments) {
@@ -229,6 +232,7 @@ public class FindUsagesVisitor extends ErrorAwareTreePathScanner<Tree, Element> 
             "isEmpty", "indexOf"));
     private Set<String> readWriteMethods = new HashSet<>(Arrays.asList(
             "sort", "set", "put", "putIfAbsent", "replace"));
+    @CheckForNull
     private JavaWhereUsedFilters.ReadWrite analyzeCollectionAccess(TreePath path) {
         JavaWhereUsedFilters.ReadWrite result = null;
         TreePath parentPath = path.getParentPath();
@@ -321,7 +325,7 @@ public class FindUsagesVisitor extends ErrorAwareTreePathScanner<Tree, Element> 
         }
     }
     
-    protected void addUsage(TreePath tp, JavaWhereUsedFilters.ReadWrite access) {
+    protected void addUsage(TreePath tp, @NullAllowed JavaWhereUsedFilters.ReadWrite access) {
         assert tp != null;
         elements.add(WhereUsedElement.create(workingCopy, tp, access, fromTestRoot, fromPlatform, fromDependency, inImport));
         usages.add(tp);
@@ -354,6 +358,7 @@ public class FindUsagesVisitor extends ErrorAwareTreePathScanner<Tree, Element> 
         return usages;
     }
 
+    @CheckForNull
     @Override
     public Tree visitMemberReference(MemberReferenceTree node, Element p) {
         if(isCancelled.get()) {
@@ -363,6 +368,7 @@ public class FindUsagesVisitor extends ErrorAwareTreePathScanner<Tree, Element> 
         return super.visitMemberReference(node, p);
     }
 
+    @CheckForNull
     @Override
     public Tree visitIdentifier(IdentifierTree node, Element p) {
         if(isCancelled.get()) {
@@ -372,6 +378,7 @@ public class FindUsagesVisitor extends ErrorAwareTreePathScanner<Tree, Element> 
         return super.visitIdentifier(node, p);
     }
 
+    @CheckForNull
     @Override
     public Tree visitMemberSelect(MemberSelectTree node, Element p) {
         if(isCancelled.get()) {
@@ -381,6 +388,7 @@ public class FindUsagesVisitor extends ErrorAwareTreePathScanner<Tree, Element> 
         return super.visitMemberSelect(node, p);
     }
 
+    @CheckForNull
     @Override
     public Tree visitNewClass(NewClassTree node, Element p) {
         if(isCancelled.get()) {

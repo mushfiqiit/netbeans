@@ -20,6 +20,7 @@ package org.netbeans.modules.web.inspect.webkit.ui;
 
 import java.lang.reflect.InvocationTargetException;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.inspect.CSSUtils;
 import org.netbeans.modules.web.inspect.actions.Resource;
 import org.netbeans.modules.web.inspect.webkit.Utilities;
@@ -44,11 +45,11 @@ public class MatchedPropertyNode extends AbstractNode {
     /** Name of an attribute that determines whether the matched property determines some color. */
     static final String COLOR_PROPERTY = "color"; // NOI18N
     /** Property sets of this node. */
-    private PropertySet[] propertySets;
+    @NullAllowed private PropertySet[] propertySets;
     /** Property represented by this node. */
     org.netbeans.modules.web.webkit.debugging.api.css.Property property;
     /** Preferred action. */
-    private Action preferredAction;
+    @NullAllowed private Action preferredAction;
 
     /**
      * Creates a new {@code MatchedPropertyNode}.

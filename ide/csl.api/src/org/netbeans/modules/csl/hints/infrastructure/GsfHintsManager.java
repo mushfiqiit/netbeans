@@ -36,6 +36,8 @@ import java.util.prefs.Preferences;
 import javax.swing.tree.DefaultMutableTreeNode;
 import javax.swing.tree.DefaultTreeModel;
 import javax.swing.tree.TreeModel;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.BaseDocument;
 import org.netbeans.modules.csl.core.Language;
 import org.netbeans.modules.csl.core.LanguageRegistry;
@@ -463,6 +465,7 @@ public class GsfHintsManager extends HintsProvider.HintsManager {
         dest.add(rule);
     }
     
+    @CheckForNull
     private static Rule instantiateRule( FileObject fileObject ) {
         try {
             DataObject dobj = DataObject.find(fileObject);
@@ -678,7 +681,7 @@ public class GsfHintsManager extends HintsProvider.HintsManager {
     
     boolean isTest = false;
     
-    private OptionsPanelController panelController;
+    @NullAllowed private OptionsPanelController panelController;
     @Override
     public synchronized OptionsPanelController getOptionsController() {
         if ( panelController == null ) {

@@ -40,6 +40,8 @@ import org.apache.maven.model.Plugin;
 import org.apache.maven.model.PluginExecution;
 import org.apache.maven.project.MavenProject;
 import org.codehaus.plexus.util.xml.Xpp3Dom;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectActionContext;
 import org.netbeans.modules.maven.api.Constants;
@@ -68,6 +70,7 @@ public class MavenArtifactsImplementation implements ProjectArtifactsImplementat
         this.project = project;
     }
 
+    @CheckForNull
     @Override
     public Res evaluate(ProjectArtifactsQuery.Filter query) {
         ProjectActionContext ctx = query.getBuildContext();
@@ -113,6 +116,7 @@ public class MavenArtifactsImplementation implements ProjectArtifactsImplementat
         return r.getArtifacts();
     }
 
+    @CheckForNull
     @Override
     public Collection<ArtifactSpec> findExcludedArtifacts(Res r) {
         return r.getExcludedArtifacts();
@@ -137,7 +141,7 @@ public class MavenArtifactsImplementation implements ProjectArtifactsImplementat
         final Project project;
         final NbMavenProject nbMavenProject;
         final ProjectArtifactsQuery.Filter filter;
-        MavenProject evalProject;
+        @NullAllowed MavenProject evalProject;
 
         List<ArtifactSpec> specs;
         
@@ -168,20 +172,20 @@ public class MavenArtifactsImplementation implements ProjectArtifactsImplementat
 
             private final MavenProject evalProject;
             private final PluginExecution exec;
-            private String t;
-            private String c;
+            @NullAllowed private String t;
+            @NullAllowed private String c;
 
-            String classifier;
-            String outputDir;
-            String outputFile;
-            String finalName;
-            String artifactId;
+            @NullAllowed String classifier;
+            @NullAllowed String outputDir;
+            @NullAllowed String outputFile;
+            @NullAllowed String finalName;
+            @NullAllowed String artifactId;
             boolean attached;
             boolean createSourcesJar;
             boolean createTestJar;
             boolean createTestSourcesJar;
-            String outD;
-            String name;
+            @NullAllowed String outD;
+            @NullAllowed String name;
             Path basePath;
             Artifact mA;
             boolean any;
@@ -395,11 +399,13 @@ public class MavenArtifactsImplementation implements ProjectArtifactsImplementat
             }
         }
 
+        @CheckForNull
         private static String getValueOrNull(Xpp3Dom parent, String childName) {
             return getChildValue(parent, childName, null);
         }
 
-        private static String getChildValue(Xpp3Dom parent, String childName, String defValue) {
+        @CheckForNull
+        private static String getChildValue(Xpp3Dom parent, String childName, @NullAllowed String defValue) {
             Xpp3Dom child = null;
             if (parent != null) {
                 child = parent.getChild(childName);
@@ -411,7 +417,7 @@ public class MavenArtifactsImplementation implements ProjectArtifactsImplementat
             appendPluginOutput(evalProject, pluginId, goal, packagingAndType, packagingAndType, null);
         }
 
-        private void appendPluginOutput(MavenProject evalProject, String pluginId, String goal, String type, String packaging, String defaultClassifier, String... tags) {
+        private void appendPluginOutput(MavenProject evalProject, String pluginId, String goal, String type, String packaging, @NullAllowed String defaultClassifier, String... tags) {
             if (filter != null) {
                 if (filter.getArtifactType() == null) {
                     if (!evalProject.getPackaging().equals(packaging)) {
@@ -525,11 +531,11 @@ public class MavenArtifactsImplementation implements ProjectArtifactsImplementat
         private final ProjectArtifactsQuery.Filter filter;
 
         // @GuardedBy(this)
-        private List<ArtifactSpec> artifacts;
+        @NullAllowed private List<ArtifactSpec> artifacts;
         // @GuardedBy(this)
         private List<ChangeListener> listeners;
 
-        private RequestProcessor.Task refreshTask;
+        @NullAllowed private RequestProcessor.Task refreshTask;
 
         public Res(Project project, ProjectArtifactsQuery.Filter filter) {
             this.project = project;
@@ -579,6 +585,7 @@ public class MavenArtifactsImplementation implements ProjectArtifactsImplementat
             }
         }
 
+        @CheckForNull
         public Collection<ArtifactSpec> getExcludedArtifacts() {
             return null;
         }

@@ -22,6 +22,7 @@ package org.netbeans.modules.projectimport.eclipse.core.wizard;
 import java.awt.Component;
 import java.io.File;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.projectimport.eclipse.core.EclipseProject;
 import org.netbeans.modules.projectimport.eclipse.core.EclipseUtils;
 import org.openide.WizardDescriptor;
@@ -55,6 +56,7 @@ final class ProjectWizardPanel extends ImporterWizardPanel implements WizardDesc
         return panel.getNumberOfImportedProject();
     }
     
+    @CheckForNull
     String getDestination() {
         return panel.getDestination();
     }

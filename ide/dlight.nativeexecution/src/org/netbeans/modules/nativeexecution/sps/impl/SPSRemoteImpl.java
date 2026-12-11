@@ -29,6 +29,8 @@ import java.io.PrintWriter;
 import java.io.Reader;
 import java.security.acl.NotOwnerException;
 import java.util.Collection;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.nativeexecution.api.util.ConnectionManager.CancellationException;
 import java.util.logging.Level;
 import org.netbeans.modules.nativeexecution.ConnectionManagerAccessor;
@@ -45,7 +47,7 @@ import org.openide.util.NbBundle;
 public final class SPSRemoteImpl extends SPSCommonImpl {
 
     private final ExecutionEnvironment execEnv;
-    private String pid = null;
+    @NullAllowed private String pid = null;
 
     private SPSRemoteImpl(ExecutionEnvironment execEnv) {
         super(execEnv);
@@ -56,6 +58,7 @@ public final class SPSRemoteImpl extends SPSCommonImpl {
         return new SPSRemoteImpl(execEnv);
     }
 
+    @CheckForNull
     @Override
     synchronized String getPID() {
         if (pid != null) {

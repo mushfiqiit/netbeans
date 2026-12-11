@@ -20,6 +20,7 @@ package org.netbeans.modules.javafx2.editor.completion.model;
 
 import javax.lang.model.element.TypeElement;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.java.source.TypeMirrorHandle;
 import org.netbeans.modules.javafx2.editor.completion.beans.FxBean;
@@ -41,9 +42,9 @@ public abstract class FxObjectBase extends FxNode {
     /**
      * Resolved java type, if it exists
      */
-    private ElementHandle<TypeElement>   javaType;
+    @NullAllowed private ElementHandle<TypeElement>   javaType;
     
-    private FxBean info;
+    @NullAllowed private FxBean info;
     
     /**
      * Class name as it appears in the source text
@@ -68,7 +69,7 @@ public abstract class FxObjectBase extends FxNode {
         return javaType;
     }
 
-    void setJavaType(ElementHandle<TypeElement> javaType) {
+    void setJavaType(@NullAllowed ElementHandle<TypeElement> javaType) {
         this.javaType = javaType;
     }
     
@@ -78,7 +79,7 @@ public abstract class FxObjectBase extends FxNode {
 
     @SuppressWarnings("unchecked")
     @Override
-    void resolve(ElementHandle nameHandle, TypeMirrorHandle typeHandle, ElementHandle<TypeElement> sourceTypeHandle, FxDefinition info) {
+    void resolve(@NullAllowed ElementHandle nameHandle, @NullAllowed TypeMirrorHandle typeHandle, @NullAllowed ElementHandle<TypeElement> sourceTypeHandle, @NullAllowed FxDefinition info) {
         this.javaType = nameHandle;
         this.info = (FxBean)info;
     }

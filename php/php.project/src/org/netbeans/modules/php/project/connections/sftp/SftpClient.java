@@ -46,6 +46,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.jsch.agentproxy.ConnectorFactory;
 import org.netbeans.modules.php.api.util.StringUtils;
 import org.netbeans.modules.php.project.connections.RemoteException;
@@ -79,11 +81,11 @@ public class SftpClient implements RemoteClient {
     private final SftpConfiguration configuration;
     private final SftpLogger sftpLogger;
     // @GuardedBy("this")
-    private Session sftpSession;
+    @NullAllowed private Session sftpSession;
     // @GuardedBy("this")
     private ChannelSftp sftpClient;
 
-    public SftpClient(SftpConfiguration configuration, InputOutput io) {
+    public SftpClient(SftpConfiguration configuration, @NullAllowed InputOutput io) {
         assert configuration != null;
         this.configuration = configuration;
 
@@ -292,12 +294,14 @@ public class SftpClient implements RemoteClient {
     }
 
     /** not supported by JSCh */
+    @CheckForNull
     @Override
     public String getReplyString() {
         return null;
     }
 
     /** not supported by JSCh */
+    @CheckForNull
     @Override
     public String getNegativeReplyString() {
         return null;
@@ -414,6 +418,7 @@ public class SftpClient implements RemoteClient {
         return result;
     }
 
+    @CheckForNull
     @Override
     public synchronized RemoteFile listFile(String absolutePath) throws RemoteException {
         assert absolutePath.startsWith(TransferFile.REMOTE_PATH_SEPARATOR) : "Not absolute path give but: " + absolutePath;
@@ -545,6 +550,7 @@ public class SftpClient implements RemoteClient {
         return false;
     }
 
+    @CheckForNull
     private ChannelSftp.LsEntry getFile(String path) throws SftpException {
         assert Thread.holdsLock(this);
         assert path != null && path.trim().length() > 0;
@@ -559,6 +565,7 @@ public class SftpClient implements RemoteClient {
         return null;
     }
 
+    @CheckForNull
     static String getPasswordForUser(SftpConfiguration configuration) {
         String password = PASSWORDS.get(configuration.hashCode());
         if (password == null) {
@@ -571,6 +578,7 @@ public class SftpClient implements RemoteClient {
         return password;
     }
 
+    @CheckForNull
     static String getPasswordForCertificate(SftpConfiguration configuration) {
         String password = PASSPHRASES.get(configuration.hashCode());
         if (password == null) {
@@ -671,9 +679,9 @@ public class SftpClient implements RemoteClient {
     }
 
     private static class SftpLogger implements com.jcraft.jsch.Logger {
-        private final InputOutput io;
+        @NullAllowed private final InputOutput io;
 
-        public SftpLogger(InputOutput io) {
+        public SftpLogger(@NullAllowed InputOutput io) {
             this.io = io;
         }
 
@@ -734,8 +742,8 @@ public class SftpClient implements RemoteClient {
         private static final Logger LOGGER = Logger.getLogger(SftpUserInfo.class.getName());
 
         private final SftpConfiguration configuration;
-        private volatile String passwd;
-        private volatile String passphrase;
+        @NullAllowed private volatile String passwd;
+        @NullAllowed private volatile String passphrase;
 
         public SftpUserInfo(SftpConfiguration configuration) {
             assert configuration != null;
@@ -755,6 +763,7 @@ public class SftpClient implements RemoteClient {
             return DialogDisplayer.getDefault().notify(descriptor) == NotifyDescriptor.YES_OPTION;
         }
 
+        @CheckForNull
         @Override
         public String getPassphrase() {
             return passphrase;
@@ -766,6 +775,7 @@ public class SftpClient implements RemoteClient {
             return passphrase != null;
         }
 
+        @CheckForNull
         @Override
         public String getPassword() {
             return passwd;
@@ -782,6 +792,7 @@ public class SftpClient implements RemoteClient {
             showMessageForConfiguration(configuration, message);
         }
 
+        @CheckForNull
         @Override
         public String[] promptKeyboardInteractive(String destination, String name, String instruction,
                 String[] prompt, boolean[] echo) {

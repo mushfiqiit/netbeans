@@ -28,6 +28,7 @@ import java.util.HashSet;
 import javax.lang.model.element.Element;
 import javax.lang.model.element.Modifier;
 import javax.swing.JOptionPane;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.JavaSource.Phase;
 import org.netbeans.api.java.source.*;
 import org.netbeans.modules.refactoring.spi.ui.RefactoringUI;
@@ -47,7 +48,7 @@ import org.openide.windows.TopComponent;
 abstract class PackagetoTreePathHandleTask implements Runnable, CancellableTask<CompilationController> {
 
     private static final String JAVA_EXTENSION = "java";
-    public CompilationInfo cinfo;
+    @NullAllowed public CompilationInfo cinfo;
     private final Collection<FileObject> javaFileObjects = new HashSet<FileObject>();
     private final Collection<TreePathHandle> handles = new ArrayList<TreePathHandle>();
     
@@ -113,7 +114,7 @@ abstract class PackagetoTreePathHandleTask implements Runnable, CancellableTask<
         return javaFileObjects.toArray(new FileObject[0]);
     }
 
-    protected abstract RefactoringUI createRefactoringUI(Collection<TreePathHandle> handles, CompilationInfo info);
+    protected abstract RefactoringUI createRefactoringUI(Collection<TreePathHandle> handles, @NullAllowed CompilationInfo info);
 
     public static Collection<FileObject> findJavaSourceFiles(FileObject pkg) {
         Collection<FileObject> javaSrcFiles = new ArrayList<FileObject>();

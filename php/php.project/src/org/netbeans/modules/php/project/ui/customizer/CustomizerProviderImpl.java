@@ -27,6 +27,7 @@ import java.awt.event.WindowEvent;
 import java.text.MessageFormat;
 import java.util.HashMap;
 import java.util.Map;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.modules.php.api.util.UiUtils;
@@ -62,7 +63,7 @@ public class CustomizerProviderImpl implements CustomizerProvider2 {
     }
 
     @Override
-    public void showCustomizer(final String preselectedCategory, String preselectedSubCategory) {
+    public void showCustomizer(@NullAllowed final String preselectedCategory, @NullAllowed String preselectedSubCategory) {
         if (PhpProjectValidator.isFatallyBroken(project)) {
             // metadata corrupted
             UiUtils.warnBrokenProject(project.getPhpModule());

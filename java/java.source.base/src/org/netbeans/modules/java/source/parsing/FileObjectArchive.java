@@ -33,6 +33,7 @@ import java.util.logging.Logger;
 import javax.lang.model.SourceVersion;
 import javax.tools.JavaFileObject;
 import javax.tools.JavaFileObject.Kind;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
@@ -50,7 +51,7 @@ public class FileObjectArchive implements Archive {
     private static final Logger LOG = Logger.getLogger(FileObjectArchive.class.getName());
     
     private final FileObject root;
-    private volatile Boolean multiRelease;
+    @NullAllowed private volatile Boolean multiRelease;
     
     /** Creates a new instance of FileObjectArchive */
     public FileObjectArchive (final FileObject root) {
@@ -104,7 +105,7 @@ public class FileObjectArchive implements Archive {
     }
 
     @Override
-    public JavaFileObject create (final String relativePath, final JavaFileFilterImplementation filter) {
+    public JavaFileObject create (final String relativePath, @NullAllowed final JavaFileFilterImplementation filter) {
         throw new UnsupportedOperationException("Write not supported");   //NOI18N
     }
 
@@ -113,12 +114,14 @@ public class FileObjectArchive implements Archive {
         multiRelease = null;
     }
 
+    @CheckForNull
     @Override
     public JavaFileObject getFile(String name) throws IOException {
         final FileObject file = root.getFileObject(name);
         return file == null ? null : FileObjects.sourceFileObject(file, root, null, false);
     }
 
+    @CheckForNull
     @Override
     public URI getDirectory(String dirName) throws IOException {
         FileObject dir = root.getFileObject(dirName);

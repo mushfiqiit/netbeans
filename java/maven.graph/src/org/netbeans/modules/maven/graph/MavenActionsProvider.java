@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.maven.graph;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.graph.GraphNode;
 import org.netbeans.modules.java.graph.DependencyGraphScene;
 import java.util.Set;
@@ -37,20 +39,22 @@ import org.openide.util.NbBundle;
 public class MavenActionsProvider implements DependencyGraphScene.ActionsProvider<MavenDependencyNode> {
 
     private final Project project;
-    private final POMModel model;
+    @NullAllowed private final POMModel model;
     private final DependencyGraphTopComponent ownerTC;
     
-    public MavenActionsProvider(DependencyGraphTopComponent ownerTC, Project project, POMModel model) {
+    public MavenActionsProvider(DependencyGraphTopComponent ownerTC, Project project, @NullAllowed POMModel model) {
         this.project = project;
         this.model = model;
         this.ownerTC = ownerTC;
     }
 
+    @CheckForNull
     @Override
     public Action createExcludeDepAction(DependencyGraphScene scene, GraphNode<MavenDependencyNode> rootNode, GraphNode<MavenDependencyNode> node) {
         return model != null && node.getPrimaryLevel() > 1 ? new ExcludeDepAction(ownerTC, scene, rootNode, node, model, project) : null;
     }
 
+    @CheckForNull
     @Override
     public Action createFixVersionConflictAction(DependencyGraphScene scene, GraphNode<MavenDependencyNode> rootNode, GraphNode<MavenDependencyNode> node) {
         return model != null && isFixCandidate(node) ? new FixVersionConflictAction(ownerTC, scene, rootNode, node, model, project) : null;

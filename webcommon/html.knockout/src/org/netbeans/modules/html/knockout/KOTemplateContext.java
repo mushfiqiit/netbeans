@@ -24,6 +24,7 @@ import java.util.LinkedList;
 import java.util.Set;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.html.lexer.HTMLTokenId;
 import org.netbeans.api.lexer.Token;
 import org.openide.util.Pair;
@@ -40,6 +41,7 @@ public class KOTemplateContext {
 
     private boolean isId;
 
+    @CheckForNull
     @SuppressWarnings("fallthrough")
     public Pair<Boolean, String> process(@NonNull Token<HTMLTokenId> token) {
         switch (token.id()) {
@@ -128,6 +130,7 @@ public class KOTemplateContext {
             return Collections.unmodifiableSet(parentTemplatesNames);
         }
 
+        @CheckForNull
         public String getParentTemplateName() {
             if (parentTemplatesNames.isEmpty()) {
                 return null;
@@ -138,8 +141,9 @@ public class KOTemplateContext {
 
     private static class StackItem {
 
-        private String id;
+        @NullAllowed private String id;
 
+        @CheckForNull
         public String getId() {
             return id;
         }

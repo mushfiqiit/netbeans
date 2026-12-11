@@ -25,6 +25,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.ErrorManager;
 import org.openide.filesystems.*;
 import org.openide.nodes.AbstractNode;
@@ -41,8 +42,8 @@ import org.openide.util.RequestProcessor;
 public abstract class AnnotatedAbstractNode extends AbstractNode implements FileStatusListener, Runnable {
 
     private Set<FileObject> files;
-    private Map<FileSystem, FileStatusListener> fileSystemListeners;
-    private RequestProcessor.Task task;
+    @NullAllowed private Map<FileSystem, FileStatusListener> fileSystemListeners;
+    @NullAllowed private RequestProcessor.Task task;
     private final Object privateLock = new Object();
     private boolean iconChange;
     private boolean nameChange;

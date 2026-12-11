@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.php.composer.output.model;
 
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * Value object for search result of Composer.
  */
@@ -27,7 +29,7 @@ public final class SearchResult {
     private final String description;
 
 
-    public SearchResult(String name, String description) {
+    public SearchResult(@NullAllowed String name, String description) {
         this.name = name;
         this.description = description;
     }

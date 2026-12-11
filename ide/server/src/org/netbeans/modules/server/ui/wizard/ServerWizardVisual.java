@@ -39,6 +39,7 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.event.ListDataEvent;
 import javax.swing.event.ListDataListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.server.ServerInstance;
 import org.netbeans.modules.server.ServerRegistry;
 import org.netbeans.spi.server.ServerInstanceProvider;
@@ -368,7 +369,7 @@ private void serverListBoxValueChanged(javax.swing.event.ListSelectionEvent evt)
         }
 
         @Override
-        public final void resultChanged(LookupEvent ev) {
+        public final void resultChanged(@NullAllowed LookupEvent ev) {
             List<WizardAdapter> fresh = new ArrayList<WizardAdapter>();
             for (ServerWizardProvider wizard : result.allInstances()) {
 

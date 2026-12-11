@@ -19,6 +19,7 @@
 package org.netbeans.modules.java.project;
 
 import java.util.Optional;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.spi.java.queries.CompilerOptionsQueryImplementation;
 import org.openide.filesystems.FileObject;
@@ -31,6 +32,7 @@ import org.openide.util.lookup.ServiceProvider;
 @ServiceProvider(service = CompilerOptionsQueryImplementation.class, position = 100)
 public final class ProjectCompilerOptionsQueryImplementation implements CompilerOptionsQueryImplementation {
 
+    @CheckForNull
     @Override
     public Result getOptions(FileObject file) {
         return Optional.ofNullable(FileOwnerQuery.getOwner(file))

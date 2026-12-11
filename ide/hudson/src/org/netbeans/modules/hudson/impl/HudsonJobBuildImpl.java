@@ -25,6 +25,7 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.hudson.api.HudsonJob;
 import org.netbeans.modules.hudson.api.HudsonJob.Color;
 import org.netbeans.modules.hudson.api.HudsonJobBuild;
@@ -48,10 +49,10 @@ public class HudsonJobBuildImpl implements HudsonJobBuild, OpenableInBrowser {
     private final HudsonJobImpl job;
     private final int build;
     private boolean building;
-    private Result result;
+    @NullAllowed private Result result;
     private final BuilderConnector connector;
 
-    HudsonJobBuildImpl(BuilderConnector connector, HudsonJobImpl job, int build, boolean building, Result result) {
+    HudsonJobBuildImpl(BuilderConnector connector, HudsonJobImpl job, int build, boolean building, @NullAllowed Result result) {
         this.connector = connector;
         this.job = job;
         this.build = build;
@@ -91,7 +92,7 @@ public class HudsonJobBuildImpl implements HudsonJobBuild, OpenableInBrowser {
         return result != null ? result : Result.NOT_BUILT;
     }
 
-    private Collection<? extends HudsonJobChangeItem> changes;
+    @NullAllowed private Collection<? extends HudsonJobChangeItem> changes;
     public Collection<? extends HudsonJobChangeItem> getChanges() {
         if (changes == null || /* #171978 */changes.isEmpty()) {
             changes = connector.getJobBuildChanges(this);

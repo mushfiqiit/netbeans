@@ -37,6 +37,8 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.api.editor.settings.FontColorSettings;
@@ -108,6 +110,7 @@ public final class HighlightingManager {
      * @param container non-null container.
      * @return layer that uses the container or null if none does.
      */
+    @CheckForNull
     public HighlightsLayer findLayer(HighlightsContainer container) {
         return highlighting.findLayer(container);
     }
@@ -158,23 +161,23 @@ public final class HighlightingManager {
         private static final String PROP_HL_EXCLUDES = "HighlightsLayerExcludes"; //NOI18N
 
         // The factories changes tracking
-        private Lookup.Result<HighlightsLayerFactory> factories = null;
+        @NullAllowed private Lookup.Result<HighlightsLayerFactory> factories = null;
         private final LookupListener factoriesTracker = new LookupListener() {
             public @Override void resultChanged(LookupEvent ev) {
                 rebuildAllLayers();
             }
         };
-        private LookupListener weakFactoriesTracker = null;
+        @NullAllowed private LookupListener weakFactoriesTracker = null;
 
         // The FontColorSettings changes tracking
-        private Lookup.Result<FontColorSettings> settings = null;
+        @NullAllowed private Lookup.Result<FontColorSettings> settings = null;
         private final LookupListener settingsTracker = new LookupListener() {
             public @Override void resultChanged(LookupEvent ev) {
 //                System.out.println("Settings tracker for '" + (lastKnownMimePaths == null ? "null" : lastKnownMimePaths[0].getPath()) + "'");
                 rebuildAllLayers();
             }
         };
-        private LookupListener weakSettingsTracker = null;
+        @NullAllowed private LookupListener weakSettingsTracker = null;
 
         private final HighlightingManager manager; // For proper change firing
         private final JTextComponent pane;
@@ -191,7 +194,7 @@ public final class HighlightingManager {
         /**
          * Single container for unit testing of view hierarchy.
          */
-        HighlightsContainer testSingleContainer;
+        @NullAllowed HighlightsContainer testSingleContainer;
         
         @SuppressWarnings("LeakingThisInConstructor")
         public Highlighting(HighlightingManager manager, JTextComponent pane) {
@@ -230,6 +233,7 @@ public final class HighlightingManager {
                 
         }
         
+        @CheckForNull
         synchronized HighlightsLayer findLayer(HighlightsContainer container) {
             for (HighlightsLayer layer : sortedLayers) {
                 if (HighlightingSpiPackageAccessor.get().getHighlightsLayerAccessor(layer).getContainer() == container) {
@@ -587,7 +591,7 @@ public final class HighlightingManager {
         }
     } // End of RegExpFilter class
     
-    private static String simpleToString(Object o) {
+    private static String simpleToString(@NullAllowed Object o) {
         return o == null ? "null" : o.getClass().getName() + "@" + Integer.toHexString(System.identityHashCode(o)); //NOI18N
     }
     

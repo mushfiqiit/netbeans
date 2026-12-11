@@ -25,6 +25,7 @@ import javax.lang.model.type.ArrayType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.ElementFilter;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.modules.java.hints.ArithmeticUtilities;
 import org.netbeans.modules.java.hints.errors.Utilities;
@@ -375,6 +376,7 @@ public class Tiny {
         }
     }
     
+    @CheckForNull
     @Hint(displayName="#DN_assertEqualsMismatchedConstantVSReal",
           description="#DESC_assertEqualsMismatchedConstantVSReal",
           category="testing",
@@ -418,6 +420,7 @@ public class Tiny {
         return Utilities.isConstantString(ctx.getInfo(), variablePath, true) || ArithmeticUtilities.compute(ctx.getInfo(), variablePath, true) != null;
     }
 
+    @CheckForNull
     @Hint(displayName="#DN_assertEqualsIncovertibleTypes",
           description="#DESC_assertEqualsIncovertibleTypes",
           category="testing",

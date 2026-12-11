@@ -34,6 +34,8 @@ import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.chrome_devtools_protocol.debugger.BreakpointResolved;
 import org.netbeans.lib.chrome_devtools_protocol.debugger.CallFrame;
 import org.netbeans.lib.chrome_devtools_protocol.debugger.Paused;
@@ -65,7 +67,7 @@ public class BreakpointsHandler implements CDTDebugger.Listener {
     private final Map<JSLineBreakpoint, String[]> submittedBreakpoints = new HashMap<>();
     private final Map<String, JSLineBreakpoint> breakpointsById = new HashMap<>();
     private final List<ActiveBreakpointListener> abListeners = new CopyOnWriteArrayList<>();
-    private volatile JSLineBreakpoint activeBreakpoint;
+    @NullAllowed private volatile JSLineBreakpoint activeBreakpoint;
     private final List<BreakpointsActiveListener> acListeners = new CopyOnWriteArrayList<>();
     private volatile boolean areBreakpointsActive = true;
     private final PropertyChangeListener bpChangeListener = (PropertyChangeEvent evt) -> {
@@ -228,7 +230,7 @@ public class BreakpointsHandler implements CDTDebugger.Listener {
     }
 
     @Override
-    public void notifyCurrentFrame(CallFrame cf) {
+    public void notifyCurrentFrame(@NullAllowed CallFrame cf) {
     }
 
     @Override
@@ -244,11 +246,12 @@ public class BreakpointsHandler implements CDTDebugger.Listener {
         setActiveBreakpoint(null);
     }
 
+    @CheckForNull
     public JSLineBreakpoint getActiveBreakpoint() {
         return activeBreakpoint;
     }
 
-    private void setActiveBreakpoint(JSLineBreakpoint activeBreakpoint) {
+    private void setActiveBreakpoint(@NullAllowed JSLineBreakpoint activeBreakpoint) {
         this.activeBreakpoint = activeBreakpoint;
         JSBreakpointStatus.setActive(activeBreakpoint);
         for (ActiveBreakpointListener abl : abListeners) {
@@ -294,7 +297,7 @@ public class BreakpointsHandler implements CDTDebugger.Listener {
     /** Fired when an active (hit) breakpoint changes. */
     public static interface ActiveBreakpointListener {
 
-        void notifyActiveBreakpoint(JSLineBreakpoint activeBreakpoint);
+        void notifyActiveBreakpoint(@NullAllowed JSLineBreakpoint activeBreakpoint);
     }
 
     /** Fired when breakpoints are activated/deactivated */

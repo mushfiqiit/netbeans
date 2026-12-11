@@ -20,6 +20,7 @@
 package org.netbeans.editor;
 
 import java.util.HashMap;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
 * Immutable and 'interned' wrapper holding
@@ -49,12 +50,12 @@ public final class TokenContextPath {
     private TokenContextPath parent;
 
     /** Path corresponding to the first context in the context-array. */
-    private TokenContextPath base;
+    @NullAllowed private TokenContextPath base;
 
     /** Full name-prefix consisting of the prefixes
     * of all the contexts in the path. 
     */
-    private String namePrefix;
+    @NullAllowed private String namePrefix;
 
     /** Map holding [token-name, prefixed-token-name] pairs. */
     private final HashMap tokenNameCache = new HashMap();

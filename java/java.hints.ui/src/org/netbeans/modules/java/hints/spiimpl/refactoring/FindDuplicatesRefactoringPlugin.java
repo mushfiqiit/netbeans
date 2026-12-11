@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedList;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.java.hints.providers.spi.HintDescription;
 import org.netbeans.modules.java.hints.providers.spi.HintMetadata.Options;
 import org.netbeans.modules.java.hints.spiimpl.MessageImpl;
@@ -45,18 +46,22 @@ public class FindDuplicatesRefactoringPlugin extends AbstractApplyHintsRefactori
         this.refactoring = refactoring;
     }
 
+    @CheckForNull
     public Problem preCheck() {
         return null;
     }
 
+    @CheckForNull
     public Problem checkParameters() {
         return null;
     }
 
+    @CheckForNull
     public Problem fastCheckParameters() {
         return null;
     }
 
+     @CheckForNull
      public Problem prepare(RefactoringElementsBag refactoringElements) {
         cancel.set(false);
 

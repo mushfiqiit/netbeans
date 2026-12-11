@@ -207,7 +207,7 @@ public final class RepositoryQueries {
         ResultImplementation<T> call(RepositoryIndexQueryProvider queryProvider, List<RepositoryInfo> providerRepos);
     }
     
-    private static <T> Result<T> getQueryResult(List<RepositoryInfo> repos, QueryCall<T> c) {
+    private static <T> Result<T> getQueryResult(@NullAllowed List<RepositoryInfo> repos, QueryCall<T> c) {
         List<ResultImplementation<T>> results = new LinkedList<>();
         if (repos == null) {
             repos = RepositoryPreferences.getInstance().getRepositoryInfos();
@@ -303,7 +303,7 @@ public final class RepositoryQueries {
      * @return 
      * @since 2.9
      */
-    public static Result<NBVersionInfo> getVersionsResult(String groupId, String artifactId, @NullAllowed List<RepositoryInfo> repos) {
+    public static Result<NBVersionInfo> getVersionsResult(@NullAllowed String groupId, @NullAllowed String artifactId, @NullAllowed List<RepositoryInfo> repos) {
         return getQueryResult(repos, (RepositoryIndexQueryProvider queryProvider, List<RepositoryInfo> providerRepos) -> {
             BaseQueries baseQueries = queryProvider.getBaseQueries();
             assert baseQueries != null: "RepositoryIndexQueryProvider.getBaseQueries not allowed to return null";

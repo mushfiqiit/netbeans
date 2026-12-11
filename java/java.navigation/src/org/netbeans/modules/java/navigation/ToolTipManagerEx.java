@@ -42,6 +42,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.Timer;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.api.editor.settings.SimpleValueNames;
@@ -63,44 +64,45 @@ final class ToolTipManagerEx extends MouseAdapter implements MouseMotionListener
     
     private Timer enterTimer;
     private Timer  exitTimer;
-    private String toolTipText;
-    private JComponent insideComponent;
-    private MouseEvent mouseEvent;
+    @NullAllowed private String toolTipText;
+    @NullAllowed private JComponent insideComponent;
+    @NullAllowed private MouseEvent mouseEvent;
     private boolean showImmediately;
-    private transient Popup tipWindow;
+    @NullAllowed private transient Popup tipWindow;
     private volatile boolean cancelled;
     /** The Window tip is being displayed in. This will be non-null if
      * the Window tip is in differs from that of insideComponent's Window.
      */
-    private Window window;
+    @NullAllowed private Window window;
     private ToolTipEx tip;
 
-    private Rectangle popupRect = null;
+    @NullAllowed private Rectangle popupRect = null;
 
     boolean enabled = true;
     private boolean tipShowing = false;
    
-    private MouseMotionListener moveBeforeEnterListener = null;
+    @NullAllowed private MouseMotionListener moveBeforeEnterListener = null;
 
     private ToolTipProvider provider;
     
     private static final String WAITING_TEXT = NbBundle.getMessage( ToolTipManagerEx.class, "LBL_PleaseWait" ); //NOI18N
     
-    private AWTEventListener awtListener;
+    @NullAllowed private AWTEventListener awtListener;
     
     /** holds last object for which the tooltip was built */
-    private Rectangle lastTooltipForRect;
-    private String lastTooltipText;
+    @NullAllowed private Rectangle lastTooltipForRect;
+    @NullAllowed private String lastTooltipText;
     /** task that calculates tooltip */
-    private RequestProcessor.Task tooltipTask;
+    @NullAllowed private RequestProcessor.Task tooltipTask;
     /** data lock for tooltip calculations */
     private static final Object TOOLTIP_DATA_LOCK = new Object();
 
     static interface ToolTipProvider {
         JComponent getComponent();
+        @CheckForNull
         Rectangle getToolTipSourceBounds( Point loc );
         Point getToolTipLocation( Point mouseLocation, Dimension toolTipSize );
-        void invokeUserAction( MouseEvent me );
+        void invokeUserAction( @NullAllowed MouseEvent me );
         @CheckForNull
         Node findNode(@NonNull Point loc);
         @CheckForNull
@@ -644,6 +646,7 @@ final class ToolTipManagerEx extends MouseAdapter implements MouseMotionListener
         return awtListener;
     }
     
+    @CheckForNull
     private String startToolTipCalculation( Rectangle tooltipForRect, Point loc ) {
         synchronized (TOOLTIP_DATA_LOCK) {
             if( tooltipForRect.equals( lastTooltipForRect ) ) {
@@ -672,7 +675,7 @@ final class ToolTipManagerEx extends MouseAdapter implements MouseMotionListener
     /** calculates tooltip and invokes tooltip refresh */
     private final class TooltipCalculator implements Runnable {
         
-        private Node node;
+        @NullAllowed private Node node;
         private Rectangle tooltipForRect;
         
         TooltipCalculator( Rectangle tooltipForRect, Point loc ) {
@@ -719,6 +722,7 @@ final class ToolTipManagerEx extends MouseAdapter implements MouseMotionListener
         return dim != null ? dim : new Dimension(500,300);
     }
     
+    @CheckForNull
     private static Dimension parseDimension(String s) {
         StringTokenizer st = new StringTokenizer(s, ","); // NOI18N
 
@@ -771,7 +775,7 @@ final class ToolTipManagerEx extends MouseAdapter implements MouseMotionListener
             add( shortcut, new GridBagConstraints(0,1,1,1,0.0,0.0,GridBagConstraints.CENTER,GridBagConstraints.BOTH,new Insets(0,0,0,0),0,0) );
         }
 
-        public void setTipText(String text) {
+        public void setTipText(@NullAllowed String text) {
             if( WAITING_TEXT.equals(text) ) {
                 content.setContent( WAITING_TEXT, null );
                 shortcut.setVisible( false );

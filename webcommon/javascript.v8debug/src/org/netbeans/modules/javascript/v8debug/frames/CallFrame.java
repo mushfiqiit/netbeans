@@ -22,6 +22,7 @@ package org.netbeans.modules.javascript.v8debug.frames;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.v8debug.V8Frame;
 import org.netbeans.lib.v8debug.V8Script;
 import org.netbeans.lib.v8debug.vars.ReferencedValue;
@@ -46,7 +47,7 @@ public final class CallFrame {
     private final V8Frame frame;
     private final ReferencedValues rvals;
     private final boolean topFrame;
-    private NamesTranslator nt;
+    @NullAllowed private NamesTranslator nt;
     private final AtomicBoolean checkNamesTranslator = new AtomicBoolean(true);
     
     public CallFrame(V8Debugger dbg, V8Frame frame, ReferencedValues rvals, boolean topFrame) {

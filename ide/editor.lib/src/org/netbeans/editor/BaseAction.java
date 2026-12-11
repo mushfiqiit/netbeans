@@ -30,6 +30,8 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.Caret;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.TextAction;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.editor.lib2.actions.MacroRecording;
 import org.openide.util.NbBundle;
 import org.openide.util.RequestProcessor;
@@ -122,11 +124,11 @@ public abstract class BaseAction extends TextAction {
         this(null, updateMask);
     }
 
-    public BaseAction(String name) {
+    public BaseAction(@NullAllowed String name) {
         this(name, 0);
     }
 
-    public BaseAction(String name, int updateMask) {
+    public BaseAction(@NullAllowed String name, int updateMask) {
         super(name);
         this.updateMask = updateMask;
     }
@@ -154,7 +156,7 @@ public abstract class BaseAction extends TextAction {
     }
 
     @Override
-    public void putValue(String key, Object value) {
+    public void putValue(String key, @NullAllowed Object value) {
         super.putValue(key, value);
         if (Action.NAME.equals(key) && value instanceof String) {
             actionNameUpdate((String)value);
@@ -224,6 +226,7 @@ public abstract class BaseAction extends TextAction {
      * <br>
      * By default this method returns null.
      */
+    @CheckForNull
     protected Class getShortDescriptionBundleClass() {
         return null;
     }
@@ -342,6 +345,7 @@ public abstract class BaseAction extends TextAction {
     /**
      * Use MacroRecording from editor.lib2
      */
+    @CheckForNull
     @Deprecated
     String stopRecording( JTextComponent target ) {
         String s = MacroRecording.get().stopRecording();
@@ -364,11 +368,12 @@ public abstract class BaseAction extends TextAction {
         return false;
     }
 
+    @CheckForNull
     public JMenuItem getPopupMenuItem(JTextComponent target) {
         return null;
     }
 
-    public String getPopupMenuText(JTextComponent target) {
+    public String getPopupMenuText(@NullAllowed JTextComponent target) {
         String txt = (String)getValue(POPUP_MENU_TEXT);
         if (txt == null) {
             txt = (String)getValue(NAME);

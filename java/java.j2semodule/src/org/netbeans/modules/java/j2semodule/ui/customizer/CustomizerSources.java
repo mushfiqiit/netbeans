@@ -32,6 +32,7 @@ import javax.swing.event.ListDataEvent;
 import javax.swing.event.ListDataListener;
 import javax.swing.table.TableColumn;
 import javax.swing.table.TableModel;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.api.common.project.ProjectProperties;
 import org.netbeans.modules.java.api.common.project.ui.customizer.SourceRootsUi;
 import org.netbeans.spi.java.project.support.ui.IncludeExcludeVisualizer;
@@ -51,7 +52,7 @@ import org.openide.util.NbBundle;
 public class CustomizerSources extends javax.swing.JPanel implements HelpCtx.Provider {
     
     
-    private String originalEncoding;
+    @NullAllowed private String originalEncoding;
     private boolean notified;
 
     private final J2SEModularProjectProperties uiProperties;

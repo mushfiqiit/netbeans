@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.maven.customizer;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.maven.NbMavenProjectImpl;
 import org.netbeans.modules.maven.api.NbMavenProject;
 import org.netbeans.modules.maven.api.customizer.ModelHandle2;
@@ -38,6 +39,7 @@ import org.openide.util.NbBundle.Messages;
 )
 public class RunJarPanelProvider implements ProjectCustomizer.CompositeCategoryProvider {
     
+    @CheckForNull
     @Override
     @Messages("TIT_Run=Run")
     public Category createCategory(Lookup context) {

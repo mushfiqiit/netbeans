@@ -36,6 +36,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.ActionsManager;
 import org.netbeans.api.debugger.LazyActionsManagerListener;
 import org.netbeans.lib.v8debug.PropertyBoolean;
@@ -108,7 +109,7 @@ public final class ChangeLiveSupport {
         dbg.addListener(new V8Debugger.Listener() {
             @Override public void notifySuspended(boolean suspended) {}
 
-            @Override public void notifyCurrentFrame(CallFrame cf) {}
+            @Override public void notifyCurrentFrame(@NullAllowed CallFrame cf) {}
 
             @Override public void notifyFinished() {
                 destroy();
@@ -204,7 +205,7 @@ public final class ChangeLiveSupport {
             LOG.log(Level.FINE, "Running ChangeLive command for script {0}", script.getName());
             V8Request sendCLRequest = dbg.sendCommandRequest(V8Command.Changelive, changeLiveArgs, new V8Debugger.CommandResponseCallback() {
                 @Override
-                public void notifyResponse(V8Request request, V8Response response) {
+                public void notifyResponse(V8Request request, @NullAllowed V8Response response) {
                     try {
                         if (response != null) {
                             ChangeLive.ResponseBody clrb = (ChangeLive.ResponseBody) response.getBody();
@@ -243,7 +244,7 @@ public final class ChangeLiveSupport {
             final CountDownLatch cdl = new CountDownLatch(1);
             Continue.Arguments ca = new Continue.Arguments(V8StepAction.in);
             V8Request stepInRequest = dbg.sendCommandRequest(V8Command.Continue, ca, new V8Debugger.CommandResponseCallback() {
-                @Override public void notifyResponse(V8Request request, V8Response response) {
+                @Override public void notifyResponse(V8Request request, @NullAllowed V8Response response) {
                     if (response != null) {
                         dbg.addListener(new V8Debugger.Listener() {
 
@@ -254,7 +255,7 @@ public final class ChangeLiveSupport {
                                 }
                             }
 
-                            @Override public void notifyCurrentFrame(CallFrame cf) {}
+                            @Override public void notifyCurrentFrame(@NullAllowed CallFrame cf) {}
 
                             @Override public void notifyFinished() {
                                 cdl.countDown();

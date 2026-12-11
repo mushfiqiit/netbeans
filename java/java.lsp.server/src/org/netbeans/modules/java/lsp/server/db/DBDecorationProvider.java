@@ -20,6 +20,7 @@ package org.netbeans.modules.java.lsp.server.db;
 
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.db.explorer.DatabaseConnection;
 import org.netbeans.modules.java.lsp.server.explorer.api.TreeDataListener;
 import org.netbeans.modules.java.lsp.server.explorer.api.TreeDataProvider;
@@ -47,6 +48,7 @@ public class DBDecorationProvider implements TreeDataProvider.Factory {
 
     private static class DBDataProvider implements TreeDataProvider {
 
+        @CheckForNull
         @Override
         public TreeItemData createDecorations(Node n, boolean expanded) {
             DatabaseConnection conn = n.getLookup().lookup(DatabaseConnection.class);

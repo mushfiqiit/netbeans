@@ -20,6 +20,7 @@
 package org.netbeans.modules.gradle;
 
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.gradle.api.GradleBaseProject;
 import org.netbeans.modules.gradle.api.NbGradleProject;
 import java.io.File;
@@ -52,6 +53,7 @@ public class TemplateAttrProvider implements  CreateFromTemplateAttributes {
         this.project = project;
     }
 
+    @CheckForNull
     @Override
     public Map<String, ?> attributesFor(CreateDescriptor desc) {
         Map<String, Object> values = new TreeMap<>();
@@ -95,11 +97,13 @@ public class TemplateAttrProvider implements  CreateFromTemplateAttributes {
         return !values.isEmpty() ? Collections.singletonMap("project", values) : null;
     }
 
+    @CheckForNull
     public static String findLicensePathInTemplates(String lic) {
         FileObject fo = FileUtil.getConfigFile("Templates/Licenses/license-" + lic + ".txt"); //NOI18N
         return fo != null ? DEFAULT_LICENSE_PREFIX + lic + ".txt" : null; //NOI18N
     }
 
+    @CheckForNull
     public static String findLicenseByMavenProjectContent(String url) {
         // try to match the project's license URL and the mavenLicenseURL attribute of license template
         FileObject licensesFO = FileUtil.getConfigFile("Templates/Licenses"); //NOI18N

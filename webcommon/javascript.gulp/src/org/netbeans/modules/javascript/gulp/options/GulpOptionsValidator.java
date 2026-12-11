@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.javascript.gulp.options;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.common.api.ValidationResult;
 import org.netbeans.modules.web.common.ui.api.ExternalExecutableValidator;
 import org.openide.util.NbBundle;
@@ -38,7 +39,7 @@ public final class GulpOptionsValidator {
     }
 
     @NbBundle.Messages("GulpOptionsValidator.gulp.name=Gulp")
-    public GulpOptionsValidator validateGulp(String gulp) {
+    public GulpOptionsValidator validateGulp(@NullAllowed String gulp) {
         String warning = ExternalExecutableValidator.validateCommand(gulp, Bundle.GulpOptionsValidator_gulp_name());
         if (warning != null) {
             result.addWarning(new ValidationResult.Message(GULP_PATH, warning));

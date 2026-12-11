@@ -81,7 +81,7 @@ public final class Psalm {
         return getCustom(AnalysisOptions.getInstance().getPsalmPath());
     }
 
-    public static Psalm getCustom(String psalmPath) throws InvalidPhpExecutableException {
+    public static Psalm getCustom(@NullAllowed String psalmPath) throws InvalidPhpExecutableException {
         String error = validate(psalmPath);
         if (error != null) {
             throw new InvalidPhpExecutableException(error);
@@ -89,8 +89,9 @@ public final class Psalm {
         return new Psalm(psalmPath);
     }
 
+    @CheckForNull
     @NbBundle.Messages("Psalm.script.label=Psalm")
-    public static String validate(String psalmPath) {
+    public static String validate(@NullAllowed String psalmPath) {
         return PhpExecutableValidator.validateCommand(psalmPath, Bundle.Psalm_script_label());
     }
 
@@ -179,7 +180,7 @@ public final class Psalm {
                 });
     }
 
-    private List<String> getParameters(PsalmParams parameters, FileObject file) {
+    private List<String> getParameters(PsalmParams parameters, @NullAllowed FileObject file) {
         // /path/to/{dir|file}
         List<String> params = new ArrayList<>();
         params.addAll(ANALYZE_DEFAULT_PARAMS);

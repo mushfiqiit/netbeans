@@ -24,6 +24,7 @@ import java.util.Objects;
 import java.util.Optional;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * JavaRuntimeManager is to provide Java Runtime for Gradle execution. Gradle
@@ -107,7 +108,7 @@ public interface JavaRuntimeManager {
         final String displayName;
         final File javaHome;
 
-        private JavaRuntime(@NonNull String id, String displayName, File javaHome) {
+        private JavaRuntime(@NonNull String id, @NullAllowed String displayName, File javaHome) {
             this.id = id;
             this.displayName = displayName != null ? displayName : id;
             this.javaHome = javaHome;

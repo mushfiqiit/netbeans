@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.php.editor.parser.astnodes.visitors;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.editor.parser.astnodes.ASTError;
 import org.netbeans.modules.php.editor.parser.astnodes.ASTErrorExpression;
 import org.netbeans.modules.php.editor.parser.astnodes.ASTNode;
@@ -141,13 +142,13 @@ import org.netbeans.modules.php.editor.parser.astnodes.YieldFromExpression;
  */
 public class DefaultVisitor implements Visitor {
 
-    public void scan(ASTNode node) {
+    public void scan(@NullAllowed ASTNode node) {
         if (node != null) {
             node.accept(this);
         }
     }
 
-    public void scan(Iterable<? extends ASTNode> nodes) {
+    public void scan(@NullAllowed Iterable<? extends ASTNode> nodes) {
         if (nodes != null) {
             for (ASTNode n : nodes) {
                 scan(n);

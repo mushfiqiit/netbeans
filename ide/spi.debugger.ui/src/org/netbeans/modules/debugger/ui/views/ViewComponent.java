@@ -22,6 +22,7 @@ import java.awt.BorderLayout;
 import javax.swing.JComponent;
 import javax.swing.JToolBar;
 import javax.swing.UIManager;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.HelpCtx;
 import org.openide.util.ImageUtilities;
 
@@ -34,11 +35,11 @@ public class ViewComponent extends JComponent implements org.openide.util.HelpCt
     private String icon;
     private String name;
     private String helpID;
-    private String propertiesHelpID;
+    @NullAllowed private String propertiesHelpID;
     private transient JComponent contentComponent;
     private ViewModelListener viewModelListener;
     
-    public ViewComponent(String icon, String name, String helpID, String propertiesHelpID) {
+    public ViewComponent(String icon, String name, String helpID, @NullAllowed String propertiesHelpID) {
         this.icon = icon;
         this.name = name;
         this.helpID = helpID;

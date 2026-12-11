@@ -21,6 +21,8 @@ package org.netbeans.modules.html.editor.lib;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.html.editor.lib.api.ProblemDescription;
 import org.netbeans.modules.html.editor.lib.api.elements.*;
 import org.netbeans.modules.web.common.api.LexerUtils;
@@ -36,7 +38,7 @@ public class XmlSTElements {
 
         private CharSequence source;
         private int from, to;
-        private Node parent;
+        @NullAllowed private Node parent;
 
         public ElementBase(CharSequence source, int from, int to) {
             this.source = source;
@@ -73,6 +75,7 @@ public class XmlSTElements {
             this.parent = parent;
         }
 
+        @CheckForNull
         @Override
         public Node parent() {
             return parent;
@@ -167,6 +170,7 @@ public class XmlSTElements {
             return true;
         }
 
+        @CheckForNull
         @Override
         public CloseTag matchingCloseTag() {
             return null;
@@ -205,8 +209,8 @@ public class XmlSTElements {
 
     static class OT extends EmptyOT {
 
-        private Collection<Element> children;
-        private CloseTag matchingEndTag;
+        @NullAllowed private Collection<Element> children;
+        @NullAllowed private CloseTag matchingEndTag;
         private int logicalEndOffset;
 
         public OT(Collection<Attribute> attrs, CharSequence name, CharSequence source, int from, int to) {
@@ -223,6 +227,7 @@ public class XmlSTElements {
             this.matchingEndTag = endTag;
         }
 
+        @CheckForNull
         @Override
         public CloseTag matchingCloseTag() {
             return matchingEndTag;
@@ -286,7 +291,7 @@ public class XmlSTElements {
 
     static class ET extends NamedElement implements CloseTag {
 
-        private OpenTag matchingOpenTag;
+        @NullAllowed private OpenTag matchingOpenTag;
 
         public ET(CharSequence name, CharSequence source, int from, int to) {
             super(name, source, from, to);
@@ -297,6 +302,7 @@ public class XmlSTElements {
             return ElementType.CLOSE_TAG;
         }
 
+        @CheckForNull
         @Override
         public OpenTag matchingOpenTag() {
             return matchingOpenTag;
@@ -333,9 +339,9 @@ public class XmlSTElements {
 
     public static class Root extends OT implements FeaturedNode {
 
-        private String namespace;
+        @NullAllowed private String namespace;
 
-        public Root(String namespace, CharSequence source) {
+        public Root(@NullAllowed String namespace, CharSequence source) {
             super(Collections.<Attribute>emptyList(), "root", source, 0, source.length());
             this.namespace = namespace;
         }
@@ -345,6 +351,7 @@ public class XmlSTElements {
             return ElementType.ROOT;
         }
 
+        @CheckForNull
         @Override
         public Object getProperty(String propertyName) {
             if (propertyName.equalsIgnoreCase("namespace")) { //NOI18N

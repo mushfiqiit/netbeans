@@ -61,6 +61,8 @@ import javax.swing.tree.TreeModel;
 import javax.swing.tree.TreeNode;
 import javax.swing.tree.TreePath;
 import javax.swing.tree.TreeSelectionModel;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.editor.BaseDocument;
@@ -98,14 +100,14 @@ public class NavigatorContent extends AbstractXMLNavigatorContent implements Car
     static boolean showAttributes = true;
     static boolean showContent = true;
     
-    private volatile DataObject peerDO = null;
-    private PropertyChangeListener peerWL = null;
+    @NullAllowed private volatile DataObject peerDO = null;
+    @NullAllowed private PropertyChangeListener peerWL = null;
     // @GuardedBy(self)
     private final WeakHashMap uiCache = new WeakHashMap();
     // @GuardedBy(EDT)
-    private Reference<JTextComponent> activeEditor;
+    @NullAllowed private Reference<JTextComponent> activeEditor;
     // @GuardedBy(EDT)
-    private CaretListener wCaretL;
+    @NullAllowed private CaretListener wCaretL;
     
     public NavigatorContent() {
         setLayout(new BorderLayout());
@@ -178,6 +180,7 @@ public class NavigatorContent extends AbstractXMLNavigatorContent implements Car
         panel.selectTreeNode(offset);
     }
     
+    @CheckForNull
     private JTextComponent findActivePane() {
         DataObject d = peerDO;
         LOG.fine(this + ": findActivePane DataObject=" + d);
@@ -383,7 +386,7 @@ public class NavigatorContent extends AbstractXMLNavigatorContent implements Car
     /** A hacky fix for XMLSyncSupport - I need to call EditorCookie.close when the navigator
      * is deactivated and there is not view pane for the navigated document. Then a the synchronization
      * support releases a strong reference to NbEditorDocument. */
-    private void attachDataObject(DataObject replaceObject) {
+    private void attachDataObject(@NullAllowed DataObject replaceObject) {
         final DataObject dobj;
         synchronized (this) {
             dobj = peerDO;

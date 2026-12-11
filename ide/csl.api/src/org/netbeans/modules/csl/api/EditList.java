@@ -28,7 +28,9 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.Position;
 import javax.swing.text.StyledDocument;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.AtomicLockDocument;
 import org.netbeans.api.editor.document.LineDocument;
 import org.netbeans.api.editor.document.LineDocumentUtils;
@@ -95,7 +97,7 @@ public class EditList {
         return pos;
     }
 
-    public EditList replace(int offset, int removeLen, String insertText, boolean format, int offsetOrdinal) {
+    public EditList replace(int offset, int removeLen, @NullAllowed String insertText, boolean format, int offsetOrdinal) {
         edits.add(new Edit(offset, removeLen, insertText, format, offsetOrdinal));
         
         return this;
@@ -291,11 +293,11 @@ public class EditList {
 
         int offset;
         int removeLen;
-        String insertText;
+        @NullAllowed String insertText;
         boolean format;
         int offsetOrdinal;
 
-        private Edit(int offset, int removeLen, String insertText, boolean format) {
+        private Edit(int offset, int removeLen, @NullAllowed String insertText, boolean format) {
             super();
             this.offset = offset;
             this.removeLen = removeLen;
@@ -304,7 +306,7 @@ public class EditList {
         }
 
         /** The offsetOrdinal is used to choose among multiple edits at the same offset */
-        private Edit(int offset, int removeLen, String insertText, boolean format, int offsetOrdinal) {
+        private Edit(int offset, int removeLen, @NullAllowed String insertText, boolean format, int offsetOrdinal) {
             this(offset, removeLen, insertText, format);
             this.offsetOrdinal = offsetOrdinal;
         }
@@ -324,6 +326,7 @@ public class EditList {
             return removeLen;
         }
 
+        @CheckForNull
         public String getInsertText() {
             return insertText;
         }
@@ -336,7 +339,7 @@ public class EditList {
     
     private class DelegatedPosition implements Position {
         private int originalOffset;
-        private Position delegate;
+        @NullAllowed private Position delegate;
         private Position.Bias bias;
 
         private DelegatedPosition(int offset, Position.Bias bias) {

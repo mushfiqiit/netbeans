@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.gradle.java.execute;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.gradle.java.api.GradleJavaProject;
 import org.netbeans.modules.gradle.java.api.GradleJavaSourceSet;
 import org.netbeans.modules.gradle.spi.actions.AfterBuildActionHook;
@@ -175,6 +176,7 @@ public class DebugFixHooks implements BeforeBuildActionHook, AfterBuildActionHoo
         }
     }
 
+    @CheckForNull
     private static String classToSourceURL(FileObject fo, PrintWriter logger) {
         ClassPath cp = ClassPath.getClassPath(fo, ClassPath.EXECUTE);
         if (cp == null) {

@@ -22,6 +22,7 @@ import com.sun.source.util.TreePath;
 import java.io.IOException;
 import java.util.*;
 import javax.lang.model.element.*;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.JavaSource;
 import org.netbeans.api.java.source.TreePathHandle;
@@ -78,11 +79,13 @@ public final class EncapsulateFieldsPlugin extends JavaRefactoringPlugin {
         this.refactoring = refactoring;
     }
 
+    @CheckForNull
     @Override
     protected Problem checkParameters(CompilationController javac) throws IOException {
         return validation(2, javac);
     }
     
+    @CheckForNull
     @Override
     public Problem fastCheckParameters() {
         Collection<EncapsulateFieldInfo> fields = refactoring.getRefactorFields();
@@ -102,6 +105,7 @@ public final class EncapsulateFieldsPlugin extends JavaRefactoringPlugin {
         }
     }
 
+    @CheckForNull
     @Override
     protected Problem preCheck(CompilationController javac) throws IOException {
         javac.toPhase(JavaSource.Phase.RESOLVED);
@@ -158,6 +162,7 @@ public final class EncapsulateFieldsPlugin extends JavaRefactoringPlugin {
         return new Problem(true, NbBundle.getMessage(EncapsulateFieldsPlugin.class, "ERR_EncapsulateNoFields", clazzElm.getQualifiedName()));
     }
     
+    @CheckForNull
     @Override
     public Problem prepare(RefactoringElementsBag elements) {
         Problem problem = null;
@@ -206,6 +211,7 @@ public final class EncapsulateFieldsPlugin extends JavaRefactoringPlugin {
         }
     }
     
+    @CheckForNull
     private Problem validation(int phase, CompilationController javac) throws IOException {
         Problem result = null;
         for (EncapsulateFieldRefactoringPlugin ref : refactorings) {
@@ -233,6 +239,7 @@ public final class EncapsulateFieldsPlugin extends JavaRefactoringPlugin {
         return result;
     }
 
+    @CheckForNull
     @Override
     protected JavaSource getJavaSource(Phase p) {
         TreePathHandle selectedField = refactoring.getSelectedObject();

@@ -22,6 +22,8 @@ package org.netbeans.modules.git.ui.repository.remote;
 import java.awt.EventQueue;
 import java.awt.event.ItemEvent;
 import javax.swing.event.ChangeEvent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.git.GitException;
 import org.netbeans.libs.git.GitURI;
 import org.netbeans.modules.git.ui.wizards.AbstractWizardPanel;
@@ -65,10 +67,10 @@ public class SelectUriStep extends AbstractWizardPanel implements ActionListener
     private final Map<String, GitRemoteConfig> remotes;
     private final SelectUriPanel panel;
     private final JComponent[] inputFields;
-    private GitProgressSupport supp;
+    @NullAllowed private GitProgressSupport supp;
     private final File repositoryFile;
-    private Map<String, GitBranch> remoteBranches;
-    private Map<String, String> remoteTags;
+    @NullAllowed private Map<String, GitBranch> remoteBranches;
+    @NullAllowed private Map<String, String> remoteTags;
     private final RemoteRepository repository;
     private final Mode mode;
     private final Timer remoteNameEditTimer;
@@ -338,10 +340,12 @@ public class SelectUriStep extends AbstractWizardPanel implements ActionListener
         }
     }
 
+    @CheckForNull
     public Map<String, GitBranch> getRemoteBranches () {
         return remoteBranches;
     }
 
+    @CheckForNull
     public Map<String, String> getRemoteTags () {
         return remoteTags;
     }

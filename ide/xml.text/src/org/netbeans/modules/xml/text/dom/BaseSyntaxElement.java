@@ -21,6 +21,8 @@
 package org.netbeans.modules.xml.text.dom;
 
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.xml.text.api.dom.XMLSyntaxSupport;
 import java.lang.ref.WeakReference;
 import javax.swing.text.BadLocationException;
@@ -46,8 +48,8 @@ public abstract class BaseSyntaxElement implements org.netbeans.modules.xml.text
     
     protected XMLSyntaxSupport support;
     private WeakReference<Token> first; //a weak reference to the fist TokenItem of this SE
-    private WeakReference<BaseSyntaxElement> previous;    // WR to the cached previous element
-    private WeakReference<BaseSyntaxElement> next;        // WR to the cached next element
+    @NullAllowed private WeakReference<BaseSyntaxElement> previous;    // WR to the cached previous element
+    @NullAllowed private WeakReference<BaseSyntaxElement> next;        // WR to the cached next element
     
     // let it be visible by static inner classes extending us
     protected int offset;     // original position in document
@@ -109,6 +111,7 @@ public abstract class BaseSyntaxElement implements org.netbeans.modules.xml.text
      * @return previous SyntaxElement or <code>null</code> at document begining
      * or illegal location.
      */
+    @CheckForNull
     public BaseSyntaxElement getPrevious() {
         BaseSyntaxElement cached_previous = (previous == null) ? null : previous.get();
         if( cached_previous != null )
@@ -138,6 +141,7 @@ public abstract class BaseSyntaxElement implements org.netbeans.modules.xml.text
      * @return next SyntaxElement or <code>null</code> at document end
      * or illegal location.
      */
+    @CheckForNull
     public BaseSyntaxElement getNext() {
         BaseSyntaxElement cached_next = next == null ? null : next.get();
         if( cached_next != null )
@@ -183,6 +187,7 @@ public abstract class BaseSyntaxElement implements org.netbeans.modules.xml.text
         return false;
     }
         
+    @CheckForNull
     public String getName() {
         return null;
     }
@@ -204,11 +209,13 @@ public abstract class BaseSyntaxElement implements org.netbeans.modules.xml.text
             return NODE_ERROR;
         }
 
+        @CheckForNull
         @Override
         public Node getNode() {
             return null;
         }
 
+        @CheckForNull
         @Override
         public SyntaxElement getParentElement() {
             BaseSyntaxElement x = this;

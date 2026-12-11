@@ -20,11 +20,12 @@ package org.netbeans.modules.apisupport.project.ui.customizer;
 
 import java.awt.Component;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.WizardDescriptor;
 import org.openide.util.HelpCtx;
 
 public class ClusterizeWizardPanel3 implements WizardDescriptor.Panel<Clusterize> {
-    private Component component;
+    @NullAllowed private Component component;
     Clusterize settings;
 
     ClusterizeWizardPanel3() {

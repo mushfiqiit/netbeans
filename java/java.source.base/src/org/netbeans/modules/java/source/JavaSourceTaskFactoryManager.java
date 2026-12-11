@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.java.source;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.JavaSourceTaskFactory;
 import org.openide.util.Lookup;
 import org.openide.util.LookupEvent;
@@ -30,7 +31,7 @@ import org.openide.util.RequestProcessor;
  */
 public final class JavaSourceTaskFactoryManager {
     
-    private static JavaSourceTaskFactoryManager INSTANCE;
+    @NullAllowed private static JavaSourceTaskFactoryManager INSTANCE;
     
     public static synchronized void register() {
         INSTANCE = new JavaSourceTaskFactoryManager();

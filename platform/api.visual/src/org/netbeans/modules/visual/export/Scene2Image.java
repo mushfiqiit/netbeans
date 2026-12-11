@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.visual.export;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.export.WidgetPolygonalCoordinates;
 import java.awt.Graphics2D;
 import java.awt.Point;
@@ -53,7 +54,7 @@ public class Scene2Image {
 
     private final File file;
     private final Scene scene;
-    private Set<?> selectedObjects;
+    @NullAllowed private Set<?> selectedObjects;
     private int imageHeight;
     private int imageWidth;
     private double scale;

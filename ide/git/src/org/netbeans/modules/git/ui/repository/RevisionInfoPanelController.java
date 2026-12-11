@@ -26,6 +26,8 @@ import java.io.File;
 import java.text.DateFormat;
 import java.util.Date;
 import org.eclipse.jgit.errors.AmbiguousObjectException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.git.client.GitClient;
 import org.netbeans.libs.git.GitException;
 import org.netbeans.libs.git.GitRevisionInfo;
@@ -52,8 +54,8 @@ public class RevisionInfoPanelController {
     private boolean valid;
     private final PropertyChangeSupport support;
     public static final String PROP_VALID = "RevisionInfoPanelController.valid"; //NOI18N
-    private String mergingInto;
-    private Revision info;
+    @NullAllowed private String mergingInto;
+    @NullAllowed private Revision info;
 
     public RevisionInfoPanelController (File repository) {
         this.repository = repository;
@@ -67,7 +69,7 @@ public class RevisionInfoPanelController {
         return panel;
     }
 
-    public void loadInfo (String revision) {
+    public void loadInfo (@NullAllowed String revision) {
         loadInfoTask.cancel();
         loadInfoWorker.monitor.cancel();
         currentCommit = revision;
@@ -80,10 +82,11 @@ public class RevisionInfoPanelController {
         }
     }
 
-    void displayMergedStatus (String revision) {
+    void displayMergedStatus (@NullAllowed String revision) {
         this.mergingInto = revision;
     }
 
+    @CheckForNull
     Revision getInfo () {
         return info;
     }
@@ -95,7 +98,7 @@ public class RevisionInfoPanelController {
         panel.tbRevisionId.setText(MSG_LOADING);
     }
 
-    private void updateInfoFields (String revision, GitRevisionInfo info, Boolean revisionMerged) {
+    private void updateInfoFields (String revision, GitRevisionInfo info, @NullAllowed Boolean revisionMerged) {
         assert EventQueue.isDispatchThread();
         panel.tbAuthor.setText(info.getAuthor().toString());
         if (!panel.tbAuthor.getText().isEmpty()) {
@@ -153,7 +156,7 @@ public class RevisionInfoPanelController {
     }
 
     @NbBundle.Messages("MSG_RevisionMerged.status= [merged]")
-    private String getMergedStatus (Boolean revisionMerged) {
+    private String getMergedStatus (@NullAllowed Boolean revisionMerged) {
         if (Boolean.TRUE.equals(revisionMerged)) {
             return Bundle.MSG_RevisionMerged_status();
         } else {

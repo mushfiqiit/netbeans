@@ -27,6 +27,8 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.text.JTextComponent;
 import org.apache.maven.artifact.versioning.ComparableVersion;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.queries.CollocationQuery;
 import org.netbeans.modules.maven.api.FileUtilities;
@@ -265,8 +267,8 @@ public class InstallerPanel extends JPanel implements HelpCtx.Provider {
 
         private final String property;
         private final boolean dflt;
-        private Boolean modifiedValue;
-        private final String pomValue;
+        @NullAllowed private Boolean modifiedValue;
+        @NullAllowed private final String pomValue;
 
         BooleanPropUpdater(String property, boolean dflt, JCheckBox comp) {
             super(comp);
@@ -319,8 +321,8 @@ public class InstallerPanel extends JPanel implements HelpCtx.Provider {
     private class StringPropUpdater extends TextComponentUpdater implements ModelOperation<POMModel>{
 
         private final String property;
-        private String modifiedValue;
-        private String pomValue;
+        @NullAllowed private String modifiedValue;
+        @NullAllowed private String pomValue;
 
 
         StringPropUpdater(String property, JTextComponent comp, JLabel label) {
@@ -374,6 +376,7 @@ public class InstallerPanel extends JPanel implements HelpCtx.Provider {
     @ProjectCustomizer.CompositeCategoryProvider.Registration(projectType="org-netbeans-modules-maven", category="Build", position=1000)
     public static class Provider implements ProjectCustomizer.CompositeCategoryProvider {
 
+        @CheckForNull
         @Messages("LBL_InstallerPanel=Installer")
         @Override public ProjectCustomizer.Category createCategory(Lookup context) {
             Project project = context.lookup(Project.class);

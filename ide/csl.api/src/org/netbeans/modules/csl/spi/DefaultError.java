@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.csl.spi;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.Error;
@@ -33,16 +34,16 @@ import org.openide.filesystems.FileObject;
  */
 public class DefaultError implements Error {
     private String displayName;
-    private String description;
+    @NullAllowed private String description;
 
     //private List<Fix> fixes;
     private FileObject file;
     private int start;
     private int end;
     private boolean lineError;
-    private String key;
+    @NullAllowed private String key;
     private Severity severity;
-    private Object[] parameters;
+    @NullAllowed private Object[] parameters;
 
     public static Error createDefaultError(@NullAllowed String key,
             @NonNull String displayName,
@@ -91,6 +92,7 @@ public class DefaultError implements Error {
         return displayName;
     }
 
+    @CheckForNull
     public String getDescription() {
         return description;
     }
@@ -114,10 +116,12 @@ public class DefaultError implements Error {
         return "DefaultError[" + displayName + ", " + description + ", " + severity + "]";
     }
 
+    @CheckForNull
     public String getKey() {
         return key;
     }
 
+    @CheckForNull
     public Object[] getParameters() {
         return parameters;
     }

@@ -62,7 +62,9 @@ import javax.swing.text.MutableAttributeSet;
 import javax.swing.text.html.HTML;
 import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.parser.ParserDelegator;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ClasspathInfo;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.java.source.JavaSource;
@@ -85,6 +87,7 @@ public class ParameterNameProviderImpl {
             Class<?> c = Class.forName("com.sun.source.util.ParameterNameProvider");
             ParameterNameProviderImpl impl = new ParameterNameProviderImpl(cpInfo, task);
             InvocationHandler h = new InvocationHandler() {
+                @CheckForNull
                 @Override
                 public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
                     if (method.getName().equals("getParameterName")) {
@@ -115,6 +118,7 @@ public class ParameterNameProviderImpl {
         this.task = task;
     }
 
+    @CheckForNull
     public CharSequence getParameterName(VariableElement parameter) {
         if (DISABLE_PARAMETER_NAMES_LOADING) {
             return null;
@@ -237,8 +241,8 @@ public class ParameterNameProviderImpl {
                 parser.parse(reader, new HTMLEditorKit.ParserCallback() {
 
                     private int state = 0; //init
-                    private String signature = null;
-                    private StringBuilder sb = null;
+                    @NullAllowed private String signature = null;
+                    @NullAllowed private StringBuilder sb = null;
 
                     @Override
                     public void handleStartTag(HTML.Tag t, MutableAttributeSet a, int pos) {

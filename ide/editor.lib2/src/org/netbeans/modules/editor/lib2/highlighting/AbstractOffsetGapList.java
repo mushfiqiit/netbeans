@@ -20,6 +20,7 @@
 package org.netbeans.modules.editor.lib2.highlighting;
 
 import java.util.Collection;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.lib.editor.util.GapList;
 
 /**
@@ -341,6 +342,7 @@ public abstract class AbstractOffsetGapList<E> extends GapList<E> {
      * @return The type-casted version of the object (i.e. an element of this list)
      *         or <code>null</code> if the element does not belong to the list.
      */
+    @CheckForNull
     protected abstract E getAttachedElement(Object o);
     
     /**

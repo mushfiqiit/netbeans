@@ -22,6 +22,7 @@ package org.netbeans.modules.maven.hints.pom.spi;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.editor.hints.Severity;
 import org.openide.util.NbPreferences;
 
@@ -112,6 +113,7 @@ public final class Configuration {
         p.put(SEVERITY_KEY, severity.toPreferenceString());
     }
     
+    @CheckForNull
     public Object getSavedValue(String key) {
         return id2Saved.get(key);
     }
@@ -143,6 +145,7 @@ public final class Configuration {
             }
         }
 
+        @CheckForNull
         public String toPreferenceString() {
             switch ( this ) {
                 case ERROR:

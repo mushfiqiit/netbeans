@@ -28,6 +28,8 @@ import javax.lang.model.element.PackageElement;
 import javax.lang.model.element.TypeElement;
 import javax.swing.ImageIcon;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.java.source.ClassIndex;
 import org.netbeans.api.java.source.ElementHandle;
@@ -55,7 +57,7 @@ public class ImportCompleter implements Completer, Completer.Factory {
     private static final String PI_IMPORT2 = FxXmlSymbols.FX_IMPORT;
     
     private final CompletionContext ctx;
-    private List<CompletionItem>    results;
+    @NullAllowed private List<CompletionItem>    results;
     
     public ImportCompleter() {
         ctx = null;
@@ -81,6 +83,7 @@ public class ImportCompleter implements Completer, Completer.Factory {
         return false;
     }
 
+    @CheckForNull
     private CompletionItem completeTarget() {
         String prefix = ctx.getPrefix();
         if (!("<?".startsWith(prefix) ||
@@ -90,6 +93,7 @@ public class ImportCompleter implements Completer, Completer.Factory {
         return new ImportInstruction(ctx);
     }
     
+    @CheckForNull
     @Override
     public List<CompletionItem> complete() {
         if (ctx.getType() == CompletionContext.Type.INSTRUCTION_TARGET || ctx.getType() == CompletionContext.Type.ROOT) {
@@ -123,6 +127,7 @@ public class ImportCompleter implements Completer, Completer.Factory {
         return results;
     }
 
+    @CheckForNull
     @Override
     public Completer createCompleter(CompletionContext ctx) {
         switch (ctx.getType()) {
@@ -141,7 +146,7 @@ public class ImportCompleter implements Completer, Completer.Factory {
     private static final String FMT_INSTRUCTION = "<font color=#000099>{0}</font>"; //NOI18N
 
     private static class ImportInstruction extends AbstractCompletionItem {
-        private static ImageIcon  ICON;
+        @NullAllowed private static ImageIcon  ICON;
         
         public ImportInstruction(CompletionContext ctx) {
             super(ctx, ctx.getPrefix().isEmpty() || ctx.getPrefix().startsWith("<") ? PI_IMPORT : PI_IMPORT2 + " ");

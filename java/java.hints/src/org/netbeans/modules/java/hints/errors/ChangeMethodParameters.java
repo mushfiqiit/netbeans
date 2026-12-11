@@ -27,6 +27,7 @@ import javax.lang.model.type.DeclaredType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.ElementFilter;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.java.source.JavaSource;
@@ -293,6 +294,7 @@ public class ChangeMethodParameters implements ErrorRule<Void> {
         return buf.toString();
     }
 
+    @CheckForNull
     private TreePath findEnclosingType(TreePath parentPath) {
         TreePath klazz = parentPath;
         while(klazz != null) {
@@ -303,6 +305,7 @@ public class ChangeMethodParameters implements ErrorRule<Void> {
         return null;
     }
 
+    @CheckForNull
     private ParameterInfo findNextByType(CompilationInfo info, ParameterInfo[] parameterInfo, String type, TypeElement scopeType) {
         for (int i = 0; i < parameterInfo.length; i++) {
             ParameterInfo param = parameterInfo[i];

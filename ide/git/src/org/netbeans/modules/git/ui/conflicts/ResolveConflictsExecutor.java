@@ -30,6 +30,7 @@ import java.nio.charset.Charset;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JButton;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.diff.*;
 
 import org.openide.util.*;
@@ -67,14 +68,14 @@ public class ResolveConflictsExecutor extends GitProgressSupport {
     static final String CHANGE_DELIMETER = "======="; // NOI18N
     static final String CHANGE_BASE_DELIMETER = "|||||||"; // NOI18N
     
-    private String leftFileRevision = null;
-    private String rightFileRevision = null;
+    @NullAllowed private String leftFileRevision = null;
+    @NullAllowed private String rightFileRevision = null;
 
     private static final Logger LOG = Logger.getLogger(ResolveConflictsExecutor.class.getName());
 
     private final File[] files;
     private final Set<File> toResolve;
-    private String newLineString;
+    @NullAllowed private String newLineString;
     private static final String SYSTEM_LINE_SEPARATOR = System.getProperty("line.separator");
 
     public ResolveConflictsExecutor(File[] files) {
@@ -462,18 +463,18 @@ public class ResolveConflictsExecutor extends GitProgressSupport {
     private static class MergeResultWriterInfo extends StreamSource {
         
         private File tempf1, tempf2, tempf3, outputFile;
-        private File fileToRepairEntriesOf;
+        @NullAllowed private File fileToRepairEntriesOf;
         private String mimeType;
-        private String leftFileRevision;
-        private String rightFileRevision;
-        private FileObject fo;
+        @NullAllowed private String leftFileRevision;
+        @NullAllowed private String rightFileRevision;
+        @NullAllowed private FileObject fo;
         private FileLock lock;
         private Charset encoding;
         private final String newLineString;
         
         public MergeResultWriterInfo(File tempf1, File tempf2, File tempf3,
                                      File outputFile, String mimeType,
-                                     String leftFileRevision, String rightFileRevision,
+                                     @NullAllowed String leftFileRevision, @NullAllowed String rightFileRevision,
                                      FileObject fo, FileLock lock, Charset encoding,
                                      String newLineString) {
             this.tempf1 = tempf1;
@@ -565,14 +566,14 @@ public class ResolveConflictsExecutor extends GitProgressSupport {
         private Difference[] conflicts;
         private int lineNumber;
         private int currentConflict;
-        private String leftName;
-        private String rightName;
-        private FileObject fo;
+        @NullAllowed private String leftName;
+        @NullAllowed private String rightName;
+        @NullAllowed private FileObject fo;
         private final String newLineString;
         
-        public MergeConflictFileWriter(Writer delegate, FileObject fo,
-                                       Difference[] conflicts, String leftName,
-                                       String rightName, String newLineString) throws IOException {
+        public MergeConflictFileWriter(Writer delegate, @NullAllowed FileObject fo,
+                                       Difference[] conflicts, @NullAllowed String leftName,
+                                       @NullAllowed String rightName, String newLineString) throws IOException {
             super(delegate);
             this.conflicts = conflicts;
             this.leftName = leftName;

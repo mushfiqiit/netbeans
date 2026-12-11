@@ -30,6 +30,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
@@ -61,7 +63,7 @@ public class BookmarkManager {
     
     private List<BookmarkManagerListener> listenerList = new CopyOnWriteArrayList<BookmarkManagerListener>();
     
-    private Thread locker;
+    @NullAllowed private Thread locker;
     
     private int lockDepth;
     
@@ -127,6 +129,7 @@ public class BookmarkManager {
         BookmarksPersistence.get().keepOpenProjectsBookmarksLoaded();
     }
     
+    @CheckForNull
     public BookmarkInfo findBookmarkByNameOrKey(String nameOrKey, boolean byKey) {
         for (ProjectBookmarks projectBookmarks : activeProjectBookmarks()) {
             for (FileBookmarks fileBookmarks : projectBookmarks.getFileBookmarks()) {
@@ -236,6 +239,7 @@ public class BookmarkManager {
      * 
      * @param document non-null document for which the bookmarks should be loaded.
      */
+    @CheckForNull
     public FileBookmarks getFileBookmarks(Document document) {
         ProjectBookmarks projectBookmarks = getProjectBookmarks(document);
         if (projectBookmarks != null) {
@@ -246,11 +250,13 @@ public class BookmarkManager {
         return null;
     }
 
+    @CheckForNull
     public ProjectBookmarks getProjectBookmarks(Document document) {
         FileObject fo = NbEditorUtilities.getFileObject(document);
         return getProjectBookmarks(fo);
     }
     
+    @CheckForNull
     public ProjectBookmarks getProjectBookmarks(FileObject fo) {
         ProjectBookmarks projectBookmarks = null;
         if (fo != null) {
@@ -260,12 +266,14 @@ public class BookmarkManager {
         return projectBookmarks;
     }
     
+    @CheckForNull
     public ProjectBookmarks getProjectBookmarks(Project project, boolean load, boolean forceCreation) {
         URI projectURI = (project != null) ? project.getProjectDirectory().toURI() : null;
         return getProjectBookmarks(project, projectURI, load, forceCreation);
     }
 
-    ProjectBookmarks getProjectBookmarks(final Project project, URI projectURI,
+    @CheckForNull
+    ProjectBookmarks getProjectBookmarks(final Project project, @NullAllowed URI projectURI,
             boolean load, boolean forceCreation)
     {
         ProjectBookmarks projectBookmarks;

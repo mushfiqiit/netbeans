@@ -19,11 +19,12 @@
 
 package org.netbeans.modules.j2ee.persistenceapi.metadata.orm.annotation;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.j2ee.persistence.api.metadata.orm.*;
 
 public class NamedQueryImpl implements NamedQuery {
 
-    private String name;
+    @NullAllowed private String name;
     private String query;
     
     /**
@@ -32,7 +33,7 @@ public class NamedQueryImpl implements NamedQuery {
      * @param name
      * @param query 
      */
-    public NamedQueryImpl(String name, String query){
+    public NamedQueryImpl(@NullAllowed String name, String query){
         this.name = name;
         this.query = query;
     }

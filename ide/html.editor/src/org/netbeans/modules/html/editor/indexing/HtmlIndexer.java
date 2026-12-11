@@ -24,6 +24,7 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.html.editor.api.HtmlKit;
@@ -117,6 +118,7 @@ public class HtmlIndexer extends EmbeddingIndexer {
 
     public static class Factory extends EmbeddingIndexerFactory {
 
+        @CheckForNull
         @Override
         public EmbeddingIndexer createIndexer(Indexable indexable, Snapshot snapshot) {
             if (isIndexable(snapshot)) {

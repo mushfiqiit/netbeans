@@ -32,6 +32,7 @@ import java.util.concurrent.Future;
 import java.util.concurrent.FutureTask;
 import java.util.concurrent.atomic.AtomicBoolean;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.PluginInstaller;
@@ -86,8 +87,8 @@ public class MissingModulesProblemProvider implements ProjectProblemsProvider {
     
     private final PropertyChangeSupport support = new PropertyChangeSupport(this);
     private final Project project;
-    private EnablementListener listener;
-    private String lastPackaging;
+    @NullAllowed private EnablementListener listener;
+    @NullAllowed private String lastPackaging;
     private final AtomicBoolean projectListenerSet = new AtomicBoolean(false);
     private final PropertyChangeListener projectListener = new PropertyChangeListener() {
 
@@ -170,6 +171,7 @@ public class MissingModulesProblemProvider implements ProjectProblemsProvider {
         support.firePropertyChange(ProjectProblemsProvider.PROP_PROBLEMS, null, null);
     }
 
+    @CheckForNull
     private ModuleInfo findModule(@NonNull String codenamebase) {
         Collection<? extends ModuleInfo> infos = Lookup.getDefault().lookupAll(ModuleInfo.class);
         for (ModuleInfo info : infos) {

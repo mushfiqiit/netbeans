@@ -26,6 +26,7 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import javax.tools.Diagnostic;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.modules.java.hints.friendapi.OverrideErrorMessage;
 import org.netbeans.modules.java.hints.spi.ErrorRule;
@@ -49,6 +50,7 @@ import static org.netbeans.modules.jshell.support.Bundle.*;
 public class LocationSuppressRule implements OverrideErrorMessage {
     private static final Set ALL_CODES = new HashSet<>(Arrays.asList("*"));
     private static final Pattern LOCATION_LINE = Pattern.compile("^\\p{Space}*location:\\p{Space}*(.+)", Pattern.MULTILINE);
+    @CheckForNull
     @Override
     public String createMessage(CompilationInfo info, Diagnostic d, int offset, TreePath treePath, ErrorRule.Data data) {
         String msg = d.getMessage(null);

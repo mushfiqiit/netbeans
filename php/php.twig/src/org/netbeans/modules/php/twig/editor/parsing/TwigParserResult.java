@@ -23,6 +23,8 @@ package org.netbeans.modules.php.twig.editor.parsing;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.Severity;
 import org.netbeans.modules.csl.spi.ParserResult;
 import org.netbeans.modules.parsing.api.Snapshot;
@@ -44,7 +46,7 @@ public class TwigParserResult extends ParserResult {
         return new ArrayList<>(blockList);
     }
 
-    public void addBlock(CharSequence function, int offset, int length, CharSequence extra) {
+    public void addBlock(CharSequence function, int offset, int length, @NullAllowed CharSequence extra) {
         blockList.add(new Block(function, offset, length, extra));
     }
 
@@ -110,6 +112,7 @@ public class TwigParserResult extends ParserResult {
             return Severity.ERROR;
         }
 
+        @CheckForNull
         @Override
         public Object[] getParameters() {
             return null;
@@ -120,15 +123,16 @@ public class TwigParserResult extends ParserResult {
         private final CharSequence function;
         private final int offset;
         private final int length;
-        private final CharSequence extra;
+        @NullAllowed private final CharSequence extra;
 
-        public Block(CharSequence function, int offset, int length, CharSequence extra) {
+        public Block(CharSequence function, int offset, int length, @NullAllowed CharSequence extra) {
             this.function = function;
             this.offset = offset;
             this.length = length;
             this.extra = extra;
         }
 
+        @CheckForNull
         public CharSequence getExtra() {
             return extra;
         }

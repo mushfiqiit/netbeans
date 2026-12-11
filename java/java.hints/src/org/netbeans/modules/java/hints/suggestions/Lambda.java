@@ -42,6 +42,7 @@ import com.sun.source.tree.Tree.Kind;
 import com.sun.source.tree.TypeParameterTree;
 import com.sun.source.tree.VariableTree;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -91,6 +92,7 @@ public class Lambda {
     
     private static final String[] LAMBDA_PARAMETER_ERROR_CODES = {"compiler.err.invalid.lambda.parameter.declaration"};// NOI18N
 
+    @CheckForNull
     @Hint(displayName="#DN_lambda2Class", description="#DESC_lambda2Class", category="suggestions", hintKind=Hint.Kind.ACTION,
             minSourceVersion = "8")
     @Messages({
@@ -109,6 +111,7 @@ public class Lambda {
         return ErrorDescriptionFactory.forTree(ctx, ctx.getPath(), Bundle.ERR_lambda2Class(), new Lambda2Anonymous(ctx.getInfo(), ctx.getPath()).toEditorFix());
     }
     
+    @CheckForNull
     @Hint(displayName="#DN_lambda2MemberReference", description="#DESC_lambda2MemberReference", category="suggestions", hintKind=Hint.Kind.ACTION,
             minSourceVersion = "8")
     @Messages({
@@ -176,6 +179,7 @@ public class Lambda {
         return ErrorDescriptionFactory.forTree(ctx, ctx.getPath(), Bundle.ERR_lambda2MemberReference(), new Lambda2MemberReference(ctx.getInfo(), ctx.getPath()).toEditorFix());
     }
     
+    @CheckForNull
     @Hint(displayName="#DN_expression2Return", description="#DESC_expression2Return", category="suggestions", hintKind=Hint.Kind.ACTION,
             minSourceVersion = "8")
     @Messages({
@@ -198,6 +202,7 @@ public class Lambda {
         return ErrorDescriptionFactory.forTree(ctx, ctx.getPath(), Bundle.ERR_expression2Return(), JavaFixUtilities.rewriteFix(ctx, Bundle.FIX_expression2Return(), ctx.getPath(), target));
     }
     
+    @CheckForNull
     @Hint(displayName="#DN_memberReference2Lambda", description="#DESC_memberReference2Lambda", category="suggestions", hintKind=Hint.Kind.ACTION)
     @Messages({
         "DN_memberReference2Lambda=Convert Member Reference to Lambda Expression",
@@ -215,6 +220,7 @@ public class Lambda {
         return ErrorDescriptionFactory.forTree(ctx, ctx.getPath(), Bundle.ERR_memberReference2Lambda(), new MemberReference2Lambda(ctx.getInfo(), ctx.getPath()).toEditorFix());
     }
     
+    @CheckForNull
     @Hint(displayName="#DN_addExplicitLambdaParameters", description="#DESC_addExplicitLambdaParameters", category="suggestions", hintKind=Hint.Kind.ACTION)
     @Messages({
         "DN_addExplicitLambdaParameters=Convert Lambda to Use Explicit Parameter Types",
@@ -243,6 +249,7 @@ public class Lambda {
         return ErrorDescriptionFactory.forName(ctx, ctx.getPath(), Bundle.ERR_addExplicitLambdaParameters(), new AddExplicitLambdaParameterTypes(ctx.getInfo(), ctx.getPath()).toEditorFix());
     }
     
+    @CheckForNull
     @Hint(displayName = "#DN_ConvertVarLambdaParameters", description = "#DESC_ConvertVarLambdaParameters", category = "suggestions", hintKind = Hint.Kind.ACTION, minSourceVersion = "11")
     @TriggerTreeKind(Kind.LAMBDA_EXPRESSION)
     public static ErrorDescription implicitVarParameterTypes(HintContext ctx) {
@@ -267,6 +274,7 @@ public class Lambda {
         return ErrorDescriptionFactory.forName(ctx, ctx.getPath(), NbBundle.getMessage(Lambda.class, "ERR_ConvertVarLambdaParameters"), new AddVarLambdaParameterTypes(ctx.getInfo(), ctx.getPath()).toEditorFix());
     }
 
+    @CheckForNull
     private static ExecutableElement findAbstractMethod(CompilationInfo info, TypeMirror type) {
         if (type.getKind() != TypeKind.DECLARED) {
             return null;

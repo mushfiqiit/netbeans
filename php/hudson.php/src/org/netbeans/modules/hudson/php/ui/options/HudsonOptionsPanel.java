@@ -41,6 +41,7 @@ import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.filechooser.FileFilter;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.hudson.php.options.HudsonOptions;
 import org.netbeans.modules.hudson.php.options.HudsonOptionsValidator;
 import org.netbeans.modules.php.api.util.FileUtils;
@@ -95,7 +96,7 @@ public class HudsonOptionsPanel extends JPanel {
         return buildXmlTextField.getText();
     }
 
-    public void setBuildXml(String buildXml) {
+    public void setBuildXml(@NullAllowed String buildXml) {
         buildXmlTextField.setText(buildXml);
     }
 
@@ -103,7 +104,7 @@ public class HudsonOptionsPanel extends JPanel {
         return jobConfigTextField.getText();
     }
 
-    public void setJobConfig(String jobConfig) {
+    public void setJobConfig(@NullAllowed String jobConfig) {
         jobConfigTextField.setText(jobConfig);
     }
 
@@ -111,7 +112,7 @@ public class HudsonOptionsPanel extends JPanel {
         return phpUnitConfigTextField.getText();
     }
 
-    public void setPhpUnitConfig(String phpUnitConfig) {
+    public void setPhpUnitConfig(@NullAllowed String phpUnitConfig) {
         phpUnitConfigTextField.setText(phpUnitConfig);
     }
 

@@ -21,6 +21,8 @@ package org.netbeans.jellytools;
 import java.awt.Component;
 import java.awt.Point;
 import javax.swing.tree.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.jellytools.nodes.OutlineNode;
 import org.netbeans.jemmy.*;
 import org.netbeans.jemmy.operators.ContainerOperator;
@@ -394,7 +396,7 @@ public class OutlineOperator extends JTableOperator {
     private class NodeWaiter implements Waitable {
 
         private TreePath parentPath;
-        private int[] rowsToSearch = null;
+        @NullAllowed private int[] rowsToSearch = null;
         private String name;
         private int index;
 
@@ -431,6 +433,7 @@ public class OutlineOperator extends JTableOperator {
             return rowsToSearch;
         }
 
+        @CheckForNull
         @Override
         public Object actionProduced(Object anObject) {
             TreePath lrPath;

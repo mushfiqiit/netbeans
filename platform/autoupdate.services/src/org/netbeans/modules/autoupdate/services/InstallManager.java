@@ -30,6 +30,8 @@ import java.util.jar.JarFile;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.Module;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.OperationException;
 import org.netbeans.api.autoupdate.UpdateElement;
 import org.netbeans.core.startup.MainLookup;
@@ -60,7 +62,7 @@ public class InstallManager extends InstalledFileLocator{
     private static final Logger ERR = Logger.getLogger ("org.netbeans.modules.autoupdate.services.InstallManager");
     private static final List<File> clusters = new ArrayList<File>();
     
-    static File findTargetDirectory (UpdateElement installed, UpdateElementImpl update, Boolean globalOrLocal, boolean useUserdirAsFallback) throws OperationException {
+    static File findTargetDirectory (UpdateElement installed, UpdateElementImpl update, @NullAllowed Boolean globalOrLocal, boolean useUserdirAsFallback) throws OperationException {
         File res;
         if (globalOrLocal == null) {
             globalOrLocal = isGlobalInstallation();
@@ -130,7 +132,8 @@ public class InstallManager extends InstalledFileLocator{
         return res;
     }
     
-    private static File checkTargetCluster(UpdateElementImpl update, String targetCluster, boolean isGlobal, boolean useUserdirAsFallback) throws OperationException {
+    @CheckForNull
+    private static File checkTargetCluster(UpdateElementImpl update, @NullAllowed String targetCluster, boolean isGlobal, boolean useUserdirAsFallback) throws OperationException {
         if (targetCluster == null || targetCluster.length () == 0) {
             return null;
         }
@@ -165,6 +168,7 @@ public class InstallManager extends InstalledFileLocator{
         return res;
     }
     
+    @CheckForNull
     private static File createNonExistingCluster (String targetCluster) {
         File res = null;
         for (AutoupdateClusterCreator creator : Lookup.getDefault ().lookupAll (AutoupdateClusterCreator.class)) {
@@ -411,6 +415,7 @@ public class InstallManager extends InstalledFileLocator{
         return FileUtil.normalizeFile(new File(dir, prefix.replace('/', File.separatorChar) + name));
     }
     
+    @CheckForNull
     private static Boolean isGlobalInstallation() {
         String s = System.getProperty("plugin.manager.install.global"); // NOI18N
         

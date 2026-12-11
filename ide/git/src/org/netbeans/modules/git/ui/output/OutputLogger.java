@@ -30,6 +30,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.AbstractAction;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.git.GitModuleConfig;
 import org.netbeans.modules.versioning.util.OpenInEditorAction;
 import org.openide.util.RequestProcessor;
@@ -47,21 +48,21 @@ import org.openide.windows.OutputWriter;
  */
 public class OutputLogger {
 
-    private InputOutput log;
+    @NullAllowed private InputOutput log;
     private File repositoryRoot;
     private boolean writable;
     private static final RequestProcessor rp = new RequestProcessor("GitOutput", 1); //NOI18N
     private static final Logger LOG = Logger.getLogger(OutputLogger.class.getName());
     private static final Set<InputOutput> openWindows = Collections.newSetFromMap(new WeakHashMap<>(5));
 
-    public static OutputLogger getLogger (File repositoryRoot) {
+    public static OutputLogger getLogger (@NullAllowed File repositoryRoot) {
         if (repositoryRoot != null) {
             return new OutputLogger(repositoryRoot);
         } else {
             return new NullLogger();
         }
     }
-    private AbstractAction action;
+    @NullAllowed private AbstractAction action;
 
     private OutputLogger (File repositoryRoot) {
         this.repositoryRoot = repositoryRoot;

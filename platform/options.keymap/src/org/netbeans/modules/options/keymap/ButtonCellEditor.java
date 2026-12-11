@@ -40,6 +40,7 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
 import javax.swing.plaf.ColorUIResource;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.core.options.keymap.api.ShortcutAction;
 import org.openide.DialogDescriptor;
 import org.openide.DialogDisplayer;
@@ -54,7 +55,7 @@ class ButtonCellEditor extends DefaultCellEditor {
 
     private Object              action;
     private KeymapViewModel     model;
-    private String              orig;
+    @NullAllowed private String              orig;
     
     private KeyAdapter escapeAdapter = new KeyAdapter() {
 

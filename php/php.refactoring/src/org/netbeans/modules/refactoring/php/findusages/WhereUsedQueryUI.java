@@ -21,6 +21,8 @@ package org.netbeans.modules.refactoring.php.findusages;
 import java.text.MessageFormat;
 import java.util.ResourceBundle;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.ElementKind;
 import org.netbeans.modules.php.editor.model.ModelElement;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
@@ -62,6 +64,7 @@ public class WhereUsedQueryUI implements RefactoringUI {
         return panel;
     }
 
+    @CheckForNull
     @Override
     public org.netbeans.modules.refactoring.api.Problem setParameters() {
         query.putValue(WhereUsedQuery.SEARCH_IN_COMMENTS, panel.isSearchInComments());
@@ -95,6 +98,7 @@ public class WhereUsedQueryUI implements RefactoringUI {
         query.putValue(WhereUsedQuery.FIND_REFERENCES, panel.isClassFindUsages());
     }
 
+    @CheckForNull
     @Override
     public org.netbeans.modules.refactoring.api.Problem checkParameters() {
         if (kind == ElementKind.METHOD) {
@@ -120,7 +124,7 @@ public class WhereUsedQueryUI implements RefactoringUI {
                 ? "DSC_WhereUsedFindDirectSubTypes" : "DSC_WhereUsed"; //NOI18N
         return getString(bundleKey, nameText);
     }
-    private ResourceBundle bundle;
+    @NullAllowed private ResourceBundle bundle;
 
     private String getString(String key) {
         if (bundle == null) {

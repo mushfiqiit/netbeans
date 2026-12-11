@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.gradle.execute;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.api.execute.GradleCommandLine;
 import javax.swing.text.EditorKit;
 import org.netbeans.api.project.Project;
@@ -33,9 +34,9 @@ import org.openide.text.CloneableEditorSupport;
  */
 public class GradleExecutorOptionsPanel extends javax.swing.JPanel {
 
-    final Project project;
+    @NullAllowed final Project project;
     
-    private GradleExecConfiguration execConfig;
+    @NullAllowed private GradleExecConfiguration execConfig;
     
     public GradleExecutorOptionsPanel() {
         this(null);
@@ -44,7 +45,7 @@ public class GradleExecutorOptionsPanel extends javax.swing.JPanel {
     /**
      * Creates new form GradleExecutorOptionsPanel
      */
-    public GradleExecutorOptionsPanel(Project project) {
+    public GradleExecutorOptionsPanel(@NullAllowed Project project) {
         this.project = project;
         initComponents();
         EditorKit kit = CloneableEditorSupport.getEditorKit("text/x-gradle-cli"); //NOI18N
@@ -58,7 +59,7 @@ public class GradleExecutorOptionsPanel extends javax.swing.JPanel {
         epCLI.requestFocus();
     }
 
-    public void setCommandLine(GradleCommandLine cmd, GradleExecConfiguration cfg) {
+    public void setCommandLine(GradleCommandLine cmd, @NullAllowed GradleExecConfiguration cfg) {
         this.execConfig = cfg;
         GradleCommandLine text = new GradleCommandLine(cmd);
         execOptions.setCommandLine(text);

@@ -33,6 +33,8 @@ import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.TypeElement;
 import javax.swing.JEditorPane;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.fileinfo.NonRecursiveFolder;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.source.CompilationInfo;
@@ -59,22 +61,22 @@ import org.openide.util.lookup.Lookups;
 
 public class MoveClassUI implements RefactoringUI, RefactoringUIBypass {
 
-    private DataObject javaObject;
-    private MoveClassPanel panel;
+    @NullAllowed private DataObject javaObject;
+    @NullAllowed private MoveClassPanel panel;
     private MoveRefactoring refactoring;
     private String targetPkgName = "";
     private boolean disable;
     private final boolean needsByPass;
     private TreePathHandle javaClass;
-    private FileObject targetFolder;
-    private PasteType pasteType;
+    @NullAllowed private FileObject targetFolder;
+    @NullAllowed private PasteType pasteType;
     private final String sourceName;
 
     public MoveClassUI(DataObject javaObject) {
         this(javaObject, null, null, false);
     }
 
-    public MoveClassUI(DataObject javaObject, FileObject targetFolder, PasteType pasteType) {
+    public MoveClassUI(DataObject javaObject, @NullAllowed FileObject targetFolder, @NullAllowed PasteType pasteType) {
         this(javaObject, targetFolder, pasteType, false);
     }
     
@@ -82,7 +84,7 @@ public class MoveClassUI implements RefactoringUI, RefactoringUIBypass {
         this(javaClass, null, null, sourceName);
     }
 
-    public MoveClassUI(DataObject javaObject, FileObject targetFolder, PasteType pasteType, boolean needsByPass) {
+    public MoveClassUI(DataObject javaObject, @NullAllowed FileObject targetFolder, @NullAllowed PasteType pasteType, boolean needsByPass) {
         this.needsByPass = needsByPass;
         this.disable = targetFolder != null;
         this.targetFolder = targetFolder;
@@ -93,7 +95,7 @@ public class MoveClassUI implements RefactoringUI, RefactoringUIBypass {
         this.refactoring.getContext().add(JavaRefactoringUtils.getClasspathInfoFor(javaObject.getPrimaryFile()));
     }
 
-    public MoveClassUI(TreePathHandle javaClass, FileObject targetFolder, PasteType pasteType, String sourceName) {
+    public MoveClassUI(TreePathHandle javaClass, @NullAllowed FileObject targetFolder, @NullAllowed PasteType pasteType, String sourceName) {
         this.needsByPass = false;
         this.disable = targetFolder != null;
         this.javaClass = javaClass;
@@ -161,6 +163,7 @@ public class MoveClassUI implements RefactoringUI, RefactoringUIBypass {
         return targetPkgName.trim().length() == 0 ? NbBundle.getMessage(MoveClassUI.class, "LBL_DefaultPackage") : targetPkgName.trim();
     }
 
+    @CheckForNull
     private Problem setParameters(boolean checkOnly) {
         if (panel == null) {
             return null;
@@ -185,11 +188,13 @@ public class MoveClassUI implements RefactoringUI, RefactoringUIBypass {
         }
     }
 
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         return setParameters(true);
     }
 
+    @CheckForNull
     @Override
     public Problem setParameters() {
         return setParameters(false);
@@ -232,6 +237,7 @@ public class MoveClassUI implements RefactoringUI, RefactoringUIBypass {
             this.lookup = lookup;
         }
 
+        @CheckForNull
         @Override
         public RefactoringUI create(CompilationInfo info, TreePathHandle[] handles, FileObject[] files, NonRecursiveFolder[] packages) {
             PasteType paste = RefactoringActionsProvider.getPaste(lookup);

@@ -25,6 +25,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.extexecution.ExecutionDescriptor;
 import org.netbeans.modules.php.api.framework.ui.commands.FrameworkCommandChooser;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
@@ -51,7 +53,7 @@ public abstract class FrameworkCommandSupport {
     protected final PhpModule phpModule;
 
     // @GuardedBy(this)
-    private PluginListener pluginListener;
+    @NullAllowed private PluginListener pluginListener;
 
 
     protected FrameworkCommandSupport(PhpModule phpModule) {
@@ -76,6 +78,7 @@ public abstract class FrameworkCommandSupport {
      * Get options path for {@link ExecutionDescriptor execution descriptor}, can be <code>null</code>.
      * @return options path, can be <code>null</code> if not needed.
      */
+    @CheckForNull
     protected abstract String getOptionsPath();
 
     /**
@@ -83,6 +86,7 @@ public abstract class FrameworkCommandSupport {
      * (commands are refreshed if any change in this directory happens).
      * @return the plugin directory or <code>null</code> if the framework does not have such directory
      */
+    @CheckForNull
     protected abstract File getPluginsDirectory();
 
     /**
@@ -90,6 +94,7 @@ public abstract class FrameworkCommandSupport {
      * so the list of {@link FrameworkCommand commands} can be returned.
      * @return list of {@link FrameworkCommand commands}, can be <code>null</code> (typically if any error occurs).
      */
+    @CheckForNull
     protected abstract List<FrameworkCommand> getFrameworkCommandsInternal();
 
     /**
@@ -104,6 +109,7 @@ public abstract class FrameworkCommandSupport {
      * Get framework commands, can be empty or <code>null</code> if not known already.
      * @return list of {@link FrameworkCommand framework commands} or <code>null</code> if not known already.
      */
+    @CheckForNull
     public final List<FrameworkCommand> getFrameworkCommands() {
         List<FrameworkCommand> frameworkCommands = null;
         synchronized (COMMANDS_CACHE) {
@@ -151,7 +157,7 @@ public abstract class FrameworkCommandSupport {
      * Refresh framework commands in background.
      * @param post {@link Runnable} that is run afterwards, can be <code>null</code>.
      */
-    public final void refreshFrameworkCommandsLater(final Runnable post) {
+    public final void refreshFrameworkCommandsLater(@NullAllowed final Runnable post) {
         RP.execute(new Runnable() {
             @Override
             public void run() {

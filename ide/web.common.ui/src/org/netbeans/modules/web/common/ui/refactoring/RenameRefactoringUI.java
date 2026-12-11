@@ -20,6 +20,7 @@ package org.netbeans.modules.web.common.ui.refactoring;
 
 import java.io.IOException;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
 import org.netbeans.modules.refactoring.api.Problem;
 import org.netbeans.modules.refactoring.api.RenameRefactoring;
@@ -82,6 +83,7 @@ public class RenameRefactoringUI implements RefactoringUI, RefactoringUIBypass {
 	return panel;
     }
 
+    @CheckForNull
     @Override
     public Problem setParameters() {
 	String newName = panel.getNameValue();
@@ -91,6 +93,7 @@ public class RenameRefactoringUI implements RefactoringUI, RefactoringUIBypass {
 	return refactoring.checkParameters();
     }
 
+    @CheckForNull
     @Override
     public Problem checkParameters() {
 	if (refactoring instanceof RenameRefactoring) {
@@ -109,6 +112,7 @@ public class RenameRefactoringUI implements RefactoringUI, RefactoringUIBypass {
 	return this.refactoring;
     }
 
+    @CheckForNull
     @Override
     public HelpCtx getHelpCtx() {
 	return null;

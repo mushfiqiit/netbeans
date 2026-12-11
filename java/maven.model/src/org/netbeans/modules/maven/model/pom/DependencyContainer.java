@@ -19,6 +19,8 @@
 package org.netbeans.modules.maven.model.pom;
 
 import java.util.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -36,6 +38,7 @@ public interface DependencyContainer extends POMComponent {
     public List<Dependency> getDependencies();
     public void addDependency(Dependency dependency);
     public void removeDependency(Dependency dependency);
-    Dependency findDependencyById(String groupId, String artifactId, String classifier);
+    @CheckForNull
+    Dependency findDependencyById(String groupId, String artifactId, @NullAllowed String classifier);
 
 }

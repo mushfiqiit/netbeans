@@ -23,6 +23,8 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Properties;
 import org.netbeans.api.debugger.jpda.JPDAClassType;
 import org.netbeans.modules.debugger.jpda.models.JPDAClassTypeImpl;
@@ -39,10 +41,10 @@ public final class Formatters {
     
     private static final Formatters INSTANCE = new Formatters();
     
-    private VariablesFormatter[] formatters;
+    @NullAllowed private VariablesFormatter[] formatters;
     private final Object formattersLock = new Object();
-    private Properties jpdaProperties;
-    private PropertyChangeListener formattersChangeListener;
+    @NullAllowed private Properties jpdaProperties;
+    @NullAllowed private PropertyChangeListener formattersChangeListener;
     private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
     
     private Formatters() {}
@@ -75,6 +77,7 @@ public final class Formatters {
         }
     }
     
+    @CheckForNull
     public static VariablesFormatter getFormatterForType(JPDAClassType ct, VariablesFormatter[] formatters) {
         FormatterCache cache = FormatterCache.get(formatters);
         VariablesFormatter typeFormatter = cache.getFormatter(ct);
@@ -138,13 +141,14 @@ public final class Formatters {
             return fc;
         }
         
+        @CheckForNull
         VariablesFormatter getFormatter(JPDAClassType ct) {
             synchronized (formatters) {
                 return formatters.get(ct);
             }
         }
         
-        void setFormatter(JPDAClassType ct, VariablesFormatter vf) {
+        void setFormatter(JPDAClassType ct, @NullAllowed VariablesFormatter vf) {
             if (vf == null) {
                 vf = NO_FORMATTER;
             }

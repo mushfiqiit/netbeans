@@ -28,6 +28,8 @@ import java.util.Map;
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.modules.php.project.PhpProject;
 import org.netbeans.modules.php.project.ProjectPropertiesSupport;
@@ -92,6 +94,7 @@ public final class ClassPathProviderImpl implements ClassPathProvider, PhpSource
         evaluator.addPropertyChangeListener(WeakListeners.propertyChange(this, evaluator));
     }
 
+    @CheckForNull
     private List<FileObject> getDirs(String propname) {
         List<FileObject> dirs = dirCache.get(propname);
         if (!checkDirs(dirs)) {
@@ -113,7 +116,7 @@ public final class ClassPathProviderImpl implements ClassPathProvider, PhpSource
         return dirs;
     }
 
-    private boolean checkDirs(List<FileObject> dirs) {
+    private boolean checkDirs(@NullAllowed List<FileObject> dirs) {
         if (dirs == null) {
             return false;
         }
@@ -177,6 +180,7 @@ public final class ClassPathProviderImpl implements ClassPathProvider, PhpSource
         return new ArrayList<>(getPlatformPath());
     }
 
+    @CheckForNull
     @Override
     public FileObject resolveFile(FileObject directory, String fileName) {
         FileObject resolved = directory.getFileObject(fileName);
@@ -192,10 +196,12 @@ public final class ClassPathProviderImpl implements ClassPathProvider, PhpSource
         return null;
     }
 
+    @CheckForNull
     private ClassPath getSourcePath(FileObject file) {
         return getSourcePath(getFileType(file));
     }
 
+    @CheckForNull
     private ClassPath getSourcePath(FileType type) {
         ClassPath cp = null;
         switch (type) {
@@ -245,10 +251,12 @@ public final class ClassPathProviderImpl implements ClassPathProvider, PhpSource
         return cp;
     }
 
+    @CheckForNull
     private ClassPath getProjectBootClassPath() {
         return getSourcePath(FileType.SOURCE);
     }
 
+    @CheckForNull
     @Override
     public ClassPath findClassPath(FileObject file, String type) {
         if (type.equals(PhpSourcePath.BOOT_CP)) {

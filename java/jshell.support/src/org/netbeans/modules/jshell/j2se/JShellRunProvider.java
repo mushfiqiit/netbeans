@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.jshell.j2se;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.jshell.project.JShellOptions2;
 import java.util.Map;
 import javax.swing.JComponent;
@@ -37,7 +38,7 @@ import org.netbeans.spi.project.ProjectServiceProvider;
         }
 )
 public class JShellRunProvider implements J2SECategoryExtensionProvider{
-    private JShellOptions2  component;
+    @NullAllowed private JShellOptions2  component;
     
     @Override
     public ExtensibleCategory getCategory() {

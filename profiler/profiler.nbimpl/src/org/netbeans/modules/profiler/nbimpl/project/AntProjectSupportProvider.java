@@ -20,6 +20,7 @@ package org.netbeans.modules.profiler.nbimpl.project;
 
 import java.util.Map;
 import java.util.Properties;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.openide.filesystems.FileObject;
 
@@ -34,6 +35,7 @@ public abstract class AntProjectSupportProvider {
      * 
      * @return build script of a project
      */
+    @CheckForNull
     public abstract FileObject getProjectBuildScript();
     
     /**
@@ -42,6 +44,7 @@ public abstract class AntProjectSupportProvider {
      * @param buildFileName file name of the build script
      * @return build script according to provided file name
      */
+    @CheckForNull
     public abstract FileObject getProjectBuildScript(String buildFileName);
     
     /**
@@ -55,11 +58,13 @@ public abstract class AntProjectSupportProvider {
     
     static class Basic extends AntProjectSupportProvider {
         
+        @CheckForNull
         @Override
         public FileObject getProjectBuildScript() {
             return null;
         }
 
+        @CheckForNull
         @Override
         public FileObject getProjectBuildScript(String buildFileName) {
             return null;

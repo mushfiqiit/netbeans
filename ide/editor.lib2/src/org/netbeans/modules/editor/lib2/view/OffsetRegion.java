@@ -22,6 +22,8 @@ package org.netbeans.modules.editor.lib2.view;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Immutable pair of start and end offset held as positions.
@@ -41,7 +43,7 @@ public final class OffsetRegion {
         return new OffsetRegion(startPos, endPos);
     }
     
-    public static OffsetRegion union(OffsetRegion region, Document doc,
+    public static OffsetRegion union(@NullAllowed OffsetRegion region, Document doc,
             int startOffset, int endOffset, boolean ignoreEmpty)
     {
         return (region != null)
@@ -49,7 +51,7 @@ public final class OffsetRegion {
                 : create(doc, startOffset, endOffset);
     }
 
-    public static OffsetRegion union(OffsetRegion region1, OffsetRegion region2, boolean ignoreEmpty) {
+    public static OffsetRegion union(@NullAllowed OffsetRegion region1, OffsetRegion region2, boolean ignoreEmpty) {
         return (region1 != null) ? region1.union(region2, ignoreEmpty) : region2;
     }
 
@@ -180,6 +182,7 @@ public final class OffsetRegion {
      *   <code>startOffset &gt; this.endOffset || this.startOffset &gt; endOffset</code>.
      * @return intersection region.
      */
+    @CheckForNull
     public OffsetRegion intersection(Document doc, int startOffset, int endOffset, boolean nullIfOutside) {
         checkBounds(startOffset, endOffset);
         int thisStartOffset = startOffset();
@@ -217,6 +220,7 @@ public final class OffsetRegion {
      *   <code>region.startOffset &gt; this.endOffset || this.startOffset &gt; region.endOffset</code>.
      * @return intersection region.
      */
+    @CheckForNull
     public OffsetRegion intersection(OffsetRegion region, boolean nullIfOutside) {
         int thisStartOffset = startOffset();
         int thisEndOffset = endOffset();

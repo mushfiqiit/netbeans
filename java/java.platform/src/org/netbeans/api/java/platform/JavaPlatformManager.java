@@ -19,6 +19,7 @@
 
 package org.netbeans.api.java.platform;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.platform.implspi.JavaPlatformProvider;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeEvent;
@@ -53,13 +54,13 @@ public final class JavaPlatformManager {
      */
     public static final String PROP_INSTALLED_PLATFORMS="installedPlatforms";   //NOI18N
 
-    private static JavaPlatformManager instance = null;
+    @NullAllowed private static JavaPlatformManager instance = null;
 
-    private Lookup.Result<JavaPlatformProvider> providers;
+    @NullAllowed private Lookup.Result<JavaPlatformProvider> providers;
     private Collection<? extends JavaPlatformProvider> lastProviders = Collections.emptySet();
     private boolean providersValid = false;
-    private PropertyChangeListener pListener;
-    private Collection<JavaPlatform> cachedPlatforms;
+    @NullAllowed private PropertyChangeListener pListener;
+    @NullAllowed private Collection<JavaPlatform> cachedPlatforms;
     private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
 
     /** Creates a new instance of JavaPlatformManager */
@@ -119,7 +120,7 @@ public final class JavaPlatformManager {
      * @return JavaPlatform[], never returns null, may return empty array when no platform matches given
      * query.
      */
-    public JavaPlatform[] getPlatforms (String platformDisplayName, Specification platformSpec) {
+    public JavaPlatform[] getPlatforms (@NullAllowed String platformDisplayName, @NullAllowed Specification platformSpec) {
         Collection<JavaPlatform> result = new ArrayList<JavaPlatform>();
         for (JavaPlatform platform : getInstalledPlatforms()) {
             String name = platformDisplayName == null ? null : platform.getDisplayName(); //Don't ask for display name when not needed
@@ -163,7 +164,7 @@ public final class JavaPlatformManager {
             compatibleProfiles (platformSpec.getProfiles(), query.getProfiles()));
     }
 
-    private static boolean compatibleProfiles (Profile[] platformProfiles, Profile[] query) {
+    private static boolean compatibleProfiles (@NullAllowed Profile[] platformProfiles, @NullAllowed Profile[] query) {
         if (query == null) {
             return true;
         }

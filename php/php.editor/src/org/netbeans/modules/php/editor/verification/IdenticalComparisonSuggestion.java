@@ -21,6 +21,8 @@ package org.netbeans.modules.php.editor.verification;
 import java.util.Collection;
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.BaseDocument;
 import org.netbeans.modules.csl.api.EditList;
 import org.netbeans.modules.csl.api.Hint;
@@ -111,7 +113,7 @@ public class IdenticalComparisonSuggestion extends SuggestionRule {
         }
 
         @Override
-        public void scan(ASTNode node) {
+        public void scan(@NullAllowed ASTNode node) {
             if (CancelSupport.getDefault().isCancelled()) {
                 return;
             }
@@ -159,7 +161,8 @@ public class IdenticalComparisonSuggestion extends SuggestionRule {
             return getCastableType(typeNames);
         }
 
-        private VariableName getExactVariable(Collection<? extends VariableName> declaredVariables, String originalVariableName) {
+        @CheckForNull
+        private VariableName getExactVariable(Collection<? extends VariableName> declaredVariables, @NullAllowed String originalVariableName) {
             VariableName retval = null;
             for (VariableName variableName : declaredVariables) {
                 if (variableName.getName().equals(originalVariableName)) {
@@ -170,7 +173,8 @@ public class IdenticalComparisonSuggestion extends SuggestionRule {
             return retval;
         }
 
-        private Collection<? extends String> getTypeNames(VariableName variableName, int offset) {
+        @CheckForNull
+        private Collection<? extends String> getTypeNames(@NullAllowed VariableName variableName, int offset) {
             Collection<? extends String> retval = null;
             if (variableName != null) {
                 retval = variableName.getTypeNames(offset);
@@ -178,7 +182,7 @@ public class IdenticalComparisonSuggestion extends SuggestionRule {
             return retval;
         }
 
-        private String getCastableType(Collection<? extends String> typeNames) {
+        private String getCastableType(@NullAllowed Collection<? extends String> typeNames) {
             String retval = ""; //NOI18N
             if (typeNames != null && typeNames.size() == 1) {
                 String typeName = ModelUtils.getFirst(typeNames);

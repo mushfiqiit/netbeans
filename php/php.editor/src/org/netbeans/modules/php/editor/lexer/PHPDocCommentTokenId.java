@@ -21,6 +21,8 @@ package org.netbeans.modules.php.editor.lexer;
 import java.util.Collection;
 import java.util.EnumSet;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Language;
 import org.netbeans.api.lexer.TokenId;
 import org.netbeans.spi.lexer.LanguageHierarchy;
@@ -38,10 +40,10 @@ public enum PHPDocCommentTokenId implements TokenId {
     PHPDOC_ANNOTATION(null, "phpdockeyword"); //NOI18N
 
     public static final String MIME_TYPE = "text/x-php-doccomment";
-    private final String fixedText;
+    @NullAllowed private final String fixedText;
     private final String primaryCategory;
 
-    PHPDocCommentTokenId(String fixedText, String primaryCategory) {
+    PHPDocCommentTokenId(@NullAllowed String fixedText, String primaryCategory) {
         this.fixedText = fixedText;
         this.primaryCategory = primaryCategory;
     }
@@ -51,6 +53,7 @@ public enum PHPDocCommentTokenId implements TokenId {
         return primaryCategory;
     }
 
+    @CheckForNull
     public String fixedText() {
         return fixedText;
     }

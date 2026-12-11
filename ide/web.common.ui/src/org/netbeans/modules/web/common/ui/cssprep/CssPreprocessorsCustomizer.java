@@ -19,6 +19,7 @@
 package org.netbeans.modules.web.common.ui.cssprep;
 
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.web.common.spi.ProjectWebRootQuery;
 import org.netbeans.modules.web.common.ui.api.CssPreprocessorsUI;
@@ -28,6 +29,7 @@ import org.openide.util.NbBundle;
 
 public final class CssPreprocessorsCustomizer implements ProjectCustomizer.CompositeCategoryProvider {
 
+    @CheckForNull
     @NbBundle.Messages("CssPreprocessorsCustomizer.displayName=CSS Preprocessors")
     @Override
     public ProjectCustomizer.Category createCategory(Lookup context) {

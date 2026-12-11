@@ -46,6 +46,8 @@ import java.util.concurrent.locks.Lock;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.Properties;
 import org.netbeans.api.debugger.Session;
@@ -102,21 +104,21 @@ public class JPDAStepImpl extends JPDAStep implements Executor {
 
     /** The source tree with location info of this step */
     //private ASTL stepASTL;
-    private Operation[] currentOperations;
+    @NullAllowed private Operation[] currentOperations;
     private Operation lastOperation;
     private ExpressionPool.Interval currentExpInterval;
-    private MethodExitBreakpointListener lastMethodExitBreakpointListener;
-    private Set<BreakpointRequest> operationBreakpoints;
-    private StepRequest boundaryStepRequest;
+    @NullAllowed private MethodExitBreakpointListener lastMethodExitBreakpointListener;
+    @NullAllowed private Set<BreakpointRequest> operationBreakpoints;
+    @NullAllowed private StepRequest boundaryStepRequest;
     //private SingleThreadedStepWatch stepWatch;
     private final Set<EventRequest> requestsToCancel = new HashSet<EventRequest>();
-    private volatile StepPatternDepth stepPatternDepth;
+    @NullAllowed private volatile StepPatternDepth stepPatternDepth;
     private boolean ignoreStepFilters = false;
     private boolean steppingFromFilteredLocation;
     private boolean steppingFromCompoundFilteredLocation;
     private boolean isInBoxingUnboxingLocation;
     private boolean wasInBoxingUnboxingLocation;
-    private StopHereCheck stopHereCheck;
+    @NullAllowed private StopHereCheck stopHereCheck;
     private final Properties p;
     private final SmartSteppingFilterWrapper smartSteppingFilter;
     
@@ -1114,6 +1116,7 @@ public class JPDAStepImpl extends JPDAStep implements Executor {
         return TypeComponentWrapper.isSynthetic(m) ? -1 : 0;
     }
     
+    @CheckForNull
     private static CallStackFrame getTopFrame(JPDAThread thread) {
         CallStackFrame topFrame = null;
         try {
@@ -1180,7 +1183,7 @@ public class JPDAStepImpl extends JPDAStep implements Executor {
     public static final class MethodExitBreakpointListener implements JPDABreakpointListener {
         
         private final MethodBreakpoint mb;
-        private Variable returnValue;
+        @NullAllowed private Variable returnValue;
         
         public MethodExitBreakpointListener(MethodBreakpoint mb) {
             this.mb = mb;
@@ -1191,6 +1194,7 @@ public class JPDAStepImpl extends JPDAStep implements Executor {
             returnValue = event.getVariable();
         }
         
+        @CheckForNull
         public Variable getReturnValue() {
             return returnValue;
         }

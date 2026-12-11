@@ -120,17 +120,17 @@ public final class PhpExecutable {
     private final String command;
     final List<String> fullCommand = new CopyOnWriteArrayList<>();
 
-    private String executableName = null;
-    private String displayName = null;
-    private String optionsSubcategory = null;
+    @NullAllowed private String executableName = null;
+    @NullAllowed private String displayName = null;
+    @NullAllowed private String optionsSubcategory = null;
     private boolean viaPhpInterpreter = false;
     private boolean viaAutodetection = true;
     private boolean redirectErrorStream = false;
-    private File workDir = null;
+    @NullAllowed private File workDir = null;
     private boolean warnUser = true;
     private List<String> additionalParameters = Collections.<String>emptyList();
     private Map<String, String> environmentVariables = Collections.<String, String>emptyMap();
-    private PhpExecutableValidator.ValidationHandler validationHandler = null;
+    @NullAllowed private PhpExecutableValidator.ValidationHandler validationHandler = null;
     private File fileOutput = null;
     private Charset outputCharset = null;
     private boolean fileOutputOnly = false;
@@ -637,7 +637,7 @@ public final class PhpExecutable {
     }
 
     @CheckForNull
-    private Future<Integer> runInternal(ExecutionDescriptor executionDescriptor, ExecutionDescriptor.InputProcessorFactory2 outProcessorFactory, boolean debug) {
+    private Future<Integer> runInternal(ExecutionDescriptor executionDescriptor, @NullAllowed ExecutionDescriptor.InputProcessorFactory2 outProcessorFactory, boolean debug) {
         Parameters.notNull("executionDescriptor", executionDescriptor); // NOI18N
         String error;
         if (validationHandler == null) {
@@ -761,6 +761,7 @@ public final class PhpExecutable {
         return buffer.toString();
     }
 
+    @CheckForNull
     static Integer getResult(Future<Integer> result) throws ExecutionException {
         try {
             return getResult(result, null);
@@ -771,7 +772,8 @@ public final class PhpExecutable {
         return null;
     }
 
-    private static Integer getResult(Future<Integer> result, Long timeout) throws TimeoutException, ExecutionException {
+    @CheckForNull
+    private static Integer getResult(Future<Integer> result, @NullAllowed Long timeout) throws TimeoutException, ExecutionException {
         try {
             if (timeout != null) {
                 return result.get(timeout, TimeUnit.MILLISECONDS);
@@ -783,7 +785,7 @@ public final class PhpExecutable {
         return null;
     }
 
-    private ExecutionDescriptor getExecutionDescriptor(ExecutionDescriptor executionDescriptor, ExecutionDescriptor.InputProcessorFactory2 outProcessorFactory) {
+    private ExecutionDescriptor getExecutionDescriptor(ExecutionDescriptor executionDescriptor, @NullAllowed ExecutionDescriptor.InputProcessorFactory2 outProcessorFactory) {
         final List<ExecutionDescriptor.InputProcessorFactory2> inputProcessors = new CopyOnWriteArrayList<>();
         // colors
         ExecutionDescriptor.InputProcessorFactory2 infoOutProcessorFactory = getInfoOutputProcessorFactory();
@@ -819,6 +821,7 @@ public final class PhpExecutable {
         return executionDescriptor;
     }
 
+    @CheckForNull
     private ExecutionDescriptor.InputProcessorFactory2 getInfoOutputProcessorFactory() {
         if (noInfo) {
             // no info
@@ -832,6 +835,7 @@ public final class PhpExecutable {
         };
     }
 
+    @CheckForNull
     private ExecutionDescriptor.InputProcessorFactory2 getFileOutputProcessorFactory() {
         if (fileOutput == null) {
             return null;
@@ -927,7 +931,7 @@ public final class PhpExecutable {
         private final File fileOuput;
         private final Charset outputCharset;
 
-        private OutputStream outputStream;
+        @NullAllowed private OutputStream outputStream;
 
 
         public RedirectOutputProcessor(File fileOuput, Charset outputCharset) {

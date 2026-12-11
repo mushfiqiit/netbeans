@@ -32,6 +32,8 @@ import javax.lang.model.element.Modifier;
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.source.*;
 import org.netbeans.modules.refactoring.java.api.ReplaceConstructorWithBuilderRefactoring.Setter;
@@ -69,6 +71,7 @@ public class ReplaceConstructorWithBuilderPlugin extends JavaRefactoringPlugin {
         this.treePathHandle = refactoring.getRefactoringSource().lookup(TreePathHandle.class);
     }
 
+    @CheckForNull
     @Override
     protected Problem preCheck(CompilationController javac) throws IOException {
         javac.toPhase(JavaSource.Phase.RESOLVED);
@@ -89,6 +92,7 @@ public class ReplaceConstructorWithBuilderPlugin extends JavaRefactoringPlugin {
         return null;
     }
 
+    @CheckForNull
     @Override
     protected Problem checkParameters(CompilationController javac) throws IOException {
         Problem problem = null;
@@ -109,6 +113,7 @@ public class ReplaceConstructorWithBuilderPlugin extends JavaRefactoringPlugin {
         return problem;
     }
 
+    @CheckForNull
     @Override
     public Problem fastCheckParameters() {
         String builderName = refactoring.getBuilderName();
@@ -141,6 +146,7 @@ public class ReplaceConstructorWithBuilderPlugin extends JavaRefactoringPlugin {
         return problem;
     }
 
+    @CheckForNull
     @Override
     public final Problem prepare(RefactoringElementsBag refactoringElements) {
         cancel.set(false);
@@ -405,7 +411,7 @@ public class ReplaceConstructorWithBuilderPlugin extends JavaRefactoringPlugin {
     }
 
 
-    private boolean treeEquals(WorkingCopy copy, Tree value, String defaultValue) {
+    private boolean treeEquals(WorkingCopy copy, Tree value, @NullAllowed String defaultValue) {
         if (defaultValue == null) {
             return false;
         }
@@ -419,7 +425,7 @@ public class ReplaceConstructorWithBuilderPlugin extends JavaRefactoringPlugin {
         return defaultValue.equals(value.toString());
     }
     
-    private boolean treeEquals(WorkingCopy copy, Collection<? extends TreePath> value, String defaultValue) {
+    private boolean treeEquals(WorkingCopy copy, Collection<? extends TreePath> value, @NullAllowed String defaultValue) {
         if (defaultValue == null) {
             return false;
         }

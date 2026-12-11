@@ -101,14 +101,14 @@ public class BreadCrumbsNodeImpl implements BreadcrumbsElement {
 
     private static final String COLOR = "#707070";
     private final Lookup lookup;
-    private final BreadCrumbsNodeImpl parent;
+    @NullAllowed private final BreadCrumbsNodeImpl parent;
     private final TreePathHandle tph;
     private final Callable<? extends Image> iconProvider;
     private final String htmlDisplayName;
 //    private OpenAction openAction;
 
-    public BreadCrumbsNodeImpl(final BreadCrumbsNodeImpl parent, final TreePathHandle tph,
-        final Image icon, final String htmlDisplayName, final FileObject fileObject, final int[] pos) {
+    public BreadCrumbsNodeImpl(@NullAllowed final BreadCrumbsNodeImpl parent, final TreePathHandle tph,
+        @NullAllowed final Image icon, final String htmlDisplayName, final FileObject fileObject, final int[] pos) {
         this(
             parent,
             tph,
@@ -161,7 +161,7 @@ public class BreadCrumbsNodeImpl implements BreadcrumbsElement {
     private static final String CONSTRUCTOR_NAME = "<init>";
     private static final String ERR_NAME = "<error>";
     
-    public static BreadCrumbsNodeImpl createBreadcrumbs(BreadCrumbsNodeImpl parent, final CompilationInfo info, TreePath path, boolean elseSection) {
+    public static BreadCrumbsNodeImpl createBreadcrumbs(@NullAllowed BreadCrumbsNodeImpl parent, final CompilationInfo info, TreePath path, boolean elseSection) {
         final Trees trees = info.getTrees();
         final SourcePositions sp = trees.getSourcePositions();
         int[] pos = new int[] {(int) sp.getStartPosition(path.getLeaf()), (int) sp.getEndPosition(path.getLeaf())};
@@ -386,6 +386,7 @@ public class BreadCrumbsNodeImpl implements BreadcrumbsElement {
     }
 
     private static final Pattern UNICODE_SEQUENCE = Pattern.compile("\\\\u([0-9a-zA-Z][0-9a-zA-Z][0-9a-zA-Z][0-9a-zA-Z])");
+    @CheckForNull
     static String escape(String s) {
         if (s != null) {
             //unescape unicode sequences first (would be better if Pretty would not print them, but that might be more difficult):
@@ -436,6 +437,7 @@ public class BreadCrumbsNodeImpl implements BreadcrumbsElement {
         };
     }
     
+    @CheckForNull
     private static ModuleElement.DirectiveKind directiveKind(Kind treeKind) {
         switch (treeKind) {
             case EXPORTS:
@@ -557,6 +559,7 @@ public class BreadCrumbsNodeImpl implements BreadcrumbsElement {
         return lookup;
     }
 
+    @CheckForNull
     @Override
     public BreadcrumbsElement getParent() {
         return parent;

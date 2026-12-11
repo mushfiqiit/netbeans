@@ -22,6 +22,8 @@ package org.netbeans.modules.extbrowser;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.awt.HtmlBrowser;
 import org.openide.util.Lookup;
 import org.openide.util.RequestProcessor;
@@ -39,7 +41,7 @@ public abstract class ExtBrowserImpl extends HtmlBrowser.Impl {
     protected PropertyChangeSupport pcs;
 
     /** requested URL */
-    private URL url;
+    @NullAllowed private URL url;
     protected String title = "";      // NOI18N
 
     /** reference to a factory to get settings */
@@ -112,6 +114,7 @@ public abstract class ExtBrowserImpl extends HtmlBrowser.Impl {
      *
      * @return current URL.
      */
+    @CheckForNull
     @Override
     public URL getURL() {
         return url;
@@ -148,6 +151,7 @@ public abstract class ExtBrowserImpl extends HtmlBrowser.Impl {
      *
      * @return visual component of html browser.
      */
+    @CheckForNull
     @Override
     public final java.awt.Component getComponent() {
         return null;

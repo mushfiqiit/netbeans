@@ -24,6 +24,7 @@ import java.net.URL;
 import java.util.Arrays;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.queries.JavadocForBinaryQuery;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
@@ -42,6 +43,7 @@ public class JavadocForBinaryQueryImpl implements JavadocForBinaryQueryImplement
     public JavadocForBinaryQueryImpl() {
     }
     
+    @CheckForNull
     public JavadocForBinaryQuery.Result findJavadoc(URL binary) {
         boolean log = LOG.isLoggable(Level.FINE);
         Project project = FileOwnerQuery.getOwner(URI.create(binary.toString()));

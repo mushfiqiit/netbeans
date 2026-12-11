@@ -38,6 +38,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
@@ -84,8 +85,9 @@ public class DeclarativeHintRegistry implements HintProvider, ClassPathBasedHint
         return readHints(findGlobalFiles());
     }
 
+    @CheckForNull
     @Override
-    public Collection<? extends HintDescription> computeHints(final ClassPath cp, AtomicBoolean cancel) {
+    public Collection<? extends HintDescription> computeHints(final ClassPath cp, @NullAllowed AtomicBoolean cancel) {
         final AtomicReference<Collection<? extends FileObject>> foundFiles = new AtomicReference<>();
 
         Task task = ASYNCHRONOUS.post(() -> foundFiles.set(findFiles(cp)));
@@ -389,7 +391,7 @@ public class DeclarativeHintRegistry implements HintProvider, ClassPathBasedHint
         }
     }
 
-    private static @NonNull String resolveDisplayName(@NonNull FileObject hintFile, @NullAllowed ResourceBundle bundle, String displayNameSpec, boolean fallbackToFileName, String def) {
+    private static @NonNull String resolveDisplayName(@NonNull FileObject hintFile, @NullAllowed ResourceBundle bundle, @NullAllowed String displayNameSpec, boolean fallbackToFileName, String def) {
         if (bundle != null) {
             if (displayNameSpec == null) {
                 if (!fallbackToFileName) {

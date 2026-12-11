@@ -38,6 +38,7 @@ import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.KeyStroke;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.queries.SourceLevelQuery;
 import org.netbeans.api.java.queries.SourceLevelQuery.Profile;
 import org.netbeans.api.progress.BaseProgressUtils;
@@ -374,7 +375,7 @@ final class RemotePlatformNode extends AbstractNode {
         return sheet;
     }
 
-    private void updateConnectionMethod(String host, Integer port, String username, String password, File keyFile, String passphrase) {
+    private void updateConnectionMethod(@NullAllowed String host, @NullAllowed Integer port, String username, String password, File keyFile, String passphrase) {
         ConnectionMethod cm = null;
         if (host == null) {
             host = getPlatform().getConnectionMethod().getHost();
@@ -404,7 +405,7 @@ final class RemotePlatformNode extends AbstractNode {
 
     public static class PasswordPropertyEditor extends PropertyEditorSupport implements ExPropertyEditor, InplaceEditor.Factory {
 
-        private InplaceEditor editor;
+        @NullAllowed private InplaceEditor editor;
 
         @Override
         public void attachEnv(PropertyEnv env) {
@@ -447,7 +448,7 @@ final class RemotePlatformNode extends AbstractNode {
 
             private JPasswordField password;
             private PropertyEditor editor = null;
-            private PropertyModel model;
+            @NullAllowed private PropertyModel model;
 
             public PasswordInplaceEditor() {
                 this.password = new JPasswordField();

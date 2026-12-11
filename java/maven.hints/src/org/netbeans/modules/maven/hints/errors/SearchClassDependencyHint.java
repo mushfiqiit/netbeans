@@ -28,6 +28,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.prefs.Preferences;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.hints.ui.customizers.SearchDependencyCustomizer;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.modules.java.hints.spi.AbstractHint;
@@ -41,7 +42,7 @@ import org.openide.util.NbBundle;
 public class SearchClassDependencyHint extends AbstractHint {
 
     public static final String OPTION_DIALOG = "maven_search_dialog";//NOI18N
-    public static SearchClassDependencyHint hint;
+    @NullAllowed public static SearchClassDependencyHint hint;
 
     public SearchClassDependencyHint() {
         super(true, false, null);

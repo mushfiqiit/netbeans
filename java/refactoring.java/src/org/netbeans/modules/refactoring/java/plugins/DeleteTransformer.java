@@ -27,6 +27,7 @@ import java.util.logging.Logger;
 import javax.lang.model.element.Element;
 import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.ExecutableElement;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.java.source.TreeUtilities;
 import org.netbeans.modules.refactoring.java.spi.RefactoringVisitor;
@@ -46,6 +47,7 @@ public class DeleteTransformer extends RefactoringVisitor {
         this.files = files;
     }
 
+    @CheckForNull
     @Override
     public Tree visitCompilationUnit(CompilationUnitTree node, Element p) {
         if(files.contains(workingCopy.getFileObject())) {

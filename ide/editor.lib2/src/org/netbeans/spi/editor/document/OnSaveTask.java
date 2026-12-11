@@ -21,7 +21,9 @@ package org.netbeans.spi.editor.document;
 import javax.swing.text.Document;
 import javax.swing.text.Element;
 import javax.swing.undo.UndoableEdit;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.editor.lib2.document.DocumentSpiPackageAccessor;
 import org.netbeans.modules.editor.lib2.document.ModRootElement;
 import org.netbeans.spi.editor.mimelookup.MimeLocation;
@@ -82,6 +84,7 @@ public interface OnSaveTask extends Cancellable {
          * @param context non-null context containing info for the task.
          * @return task instance or null if the task is not appropriate for the given context.
          */
+        @CheckForNull
         OnSaveTask createTask(@NonNull Context context);
 
     }
@@ -97,7 +100,7 @@ public interface OnSaveTask extends Cancellable {
 
         private final Document doc;
         
-        private UndoableEdit undoEdit;
+        @NullAllowed private UndoableEdit undoEdit;
         
         private boolean taskStarted;
 
@@ -149,7 +152,7 @@ public interface OnSaveTask extends Cancellable {
             return ModRootElement.get(doc);
         }
 
-        void setUndoEdit(UndoableEdit undoEdit) {
+        void setUndoEdit(@NullAllowed UndoableEdit undoEdit) {
             this.undoEdit = undoEdit;
         }
         
@@ -167,7 +170,7 @@ public interface OnSaveTask extends Cancellable {
         }
 
         @Override
-        public void setUndoEdit(Context context, UndoableEdit undoEdit) {
+        public void setUndoEdit(Context context, @NullAllowed UndoableEdit undoEdit) {
             context.setUndoEdit(undoEdit);
         }
         

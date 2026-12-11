@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.php.codeception.options;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.validation.ValidationResult;
 import org.netbeans.modules.php.codeception.util.CodeceptionUtils;
 
@@ -26,7 +27,7 @@ public final class CodeceptionOptionsValidator {
     private final ValidationResult result = new ValidationResult();
 
 
-    public CodeceptionOptionsValidator validateCodeceptionPath(String codeceptionPath) {
+    public CodeceptionOptionsValidator validateCodeceptionPath(@NullAllowed String codeceptionPath) {
         String warning = CodeceptionUtils.validateCodeceptPath(codeceptionPath);
         if (warning != null) {
             result.addWarning(new ValidationResult.Message("codeceptionPath", warning)); // NOI18N

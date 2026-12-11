@@ -28,6 +28,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.apache.maven.model.Model;
 import org.apache.maven.model.building.ModelBuildingException;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.maven.api.Constants;
 import org.netbeans.modules.maven.spi.PackagingProvider;
@@ -59,7 +60,7 @@ public class MavenProjectPropsImpl {
     private final AuxiliaryConfiguration aux;
     private boolean sharedChanged;
     private final NbMavenProjectImpl nbprji;
-    private Mutex mutex;
+    @NullAllowed private Mutex mutex;
 
     MavenProjectPropsImpl(AuxiliaryConfiguration aux, NbMavenProjectImpl pr) {
         this.aux = aux;

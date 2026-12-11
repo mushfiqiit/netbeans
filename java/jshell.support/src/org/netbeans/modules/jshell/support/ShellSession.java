@@ -20,6 +20,8 @@ package org.netbeans.modules.jshell.support;
 
 import com.sun.jdi.connect.VMStartException;
 import java.beans.PropertyChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.jshell.tool.JShellLauncher;
 import org.netbeans.modules.jshell.tool.JShellTool;
 import org.netbeans.modules.jshell.parsing.ModelAccessor;
@@ -329,7 +331,7 @@ public class ShellSession  {
      * that an event worth parsing is coming.
      */
     private class DocumentOutput extends Writer {
-        private Throwable exception;
+        @NullAllowed private Throwable exception;
         
         @Override
         public void write(char[] cbuf, int off, int len) throws IOException {
@@ -375,6 +377,7 @@ public class ShellSession  {
      * @param editedSnippetIndex
      * @return 
      */
+    @CheckForNull
     public FileObject   snippetFile(SnippetHandle snippet, int editedSnippetIndex) {
         if (launcher == null) {
             return null;
@@ -535,9 +538,9 @@ public class ShellSession  {
         return documentWriter;
     }
     
-    private RemoteJShellService exec;
+    @NullAllowed private RemoteJShellService exec;
     
-    private String addRoots(String prev, ClassPath cp) {
+    private String addRoots(String prev, @NullAllowed ClassPath cp) {
         if (cp == null) {
             return prev;
         }
@@ -600,9 +603,9 @@ public class ShellSession  {
     }
     
     private class Launcher extends JShellLauncher implements Consumer<SnippetEvent> {
-        Subscription subscription;
+        @NullAllowed Subscription subscription;
         
-        public Launcher(ExecutionControlProvider execEnv) throws IOException {
+        public Launcher(@NullAllowed ExecutionControlProvider execEnv) throws IOException {
             super(
                 createShellPreferences(),
                 shellControlOutput, 
@@ -701,7 +704,7 @@ public class ShellSession  {
         
     }
     
-    private SwitchingJavaFileManger fileman;
+    @NullAllowed private SwitchingJavaFileManger fileman;
     
     private JShell.Builder customizeBuilder(JShell.Builder b) {
         SpecificationVersion v = findSourceVersion();
@@ -997,6 +1000,7 @@ public class ShellSession  {
         writeToShellDocument(sb.toString());
     }
 
+    @CheckForNull
     private static VMStartException findVMStartException(Throwable thrw) {
         Throwable curr = thrw;
         while (true) {
@@ -1079,7 +1083,7 @@ public class ShellSession  {
         FORCE_CLOSE_RP.post(() -> { closed(); }, 300);
     }
 
-    private synchronized void init(ShellSession prev) {
+    private synchronized void init(@NullAllowed ShellSession prev) {
         ConsoleModel.initModel();
         evaluator = new RequestProcessor("Evaluator for " + displayName);
         initClasspath();
@@ -1113,7 +1117,7 @@ public class ShellSession  {
         gsProvider = hack;
         
     }
-    private AbstractGuardedSectionsProvider gsProvider;
+    @NullAllowed private AbstractGuardedSectionsProvider gsProvider;
     private GuardedSectionManager gsm;
 
     private void initClasspath() {
@@ -1173,6 +1177,7 @@ public class ShellSession  {
         return new ShellSession(env);
     }
     
+    @CheckForNull
     public static ShellSession get(FileObject f) {
         EditorCookie cake = f.getLookup().lookup(EditorCookie.class);
         if (cake == null) {
@@ -1185,6 +1190,7 @@ public class ShellSession  {
         return get(d);
     }
 
+    @CheckForNull
     public static ShellSession get(Document d) {
         if (d == null) {
             return null;
@@ -1238,13 +1244,14 @@ public class ShellSession  {
 
     private boolean recordNoSave = false;
     
-    private String executionLabel;
+    @NullAllowed private String executionLabel;
 
+    @CheckForNull
     public String getExecutionLabel() {
         return executionLabel;
     }
     
-    public void evaluate(String command) throws IOException {
+    public void evaluate(@NullAllowed String command) throws IOException {
         evaluate(command, false, null);
     }
     
@@ -1269,7 +1276,7 @@ public class ShellSession  {
         });
     }
     
-    public void evaluate(String command, boolean excludeFromSave, String label) throws IOException {
+    public void evaluate(@NullAllowed String command, boolean excludeFromSave, @NullAllowed String label) throws IOException {
         // evaluate even though the connection is not active; perhaps
         // we get access to the history.
         post(() -> {
@@ -1306,7 +1313,7 @@ public class ShellSession  {
         "MSG_ErrorExecutingCommand=Note: You may need to restart the Java Shell to resume proper operation",
         "MSG_JShellCannotExecute=Java Shell cannot execute commands. Restart Java Shell or its host process."
     })
-    private void doExecuteCommands(final String cmd) {
+    private void doExecuteCommands(@NullAllowed final String cmd) {
         ConsoleSection sec = model.processInputSection(true);
         if (sec == null) {
             return;
@@ -1320,14 +1327,14 @@ public class ShellSession  {
     }
     
     private class Executor implements Runnable, Consumer<SnippetEvent> {
-        private final String          cmd;
+        @NullAllowed private final String          cmd;
         private final ConsoleSection  exec;
         
         private final List<String>    toExec = new ArrayList<>();
         private boolean         erroneous;
         private int             execOffset;
 
-        public Executor(String cmd, ConsoleSection exec) {
+        public Executor(@NullAllowed String cmd, ConsoleSection exec) {
             this.cmd = cmd;
             this.exec = exec;
         }

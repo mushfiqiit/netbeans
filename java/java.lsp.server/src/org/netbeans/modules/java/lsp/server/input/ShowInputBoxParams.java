@@ -23,6 +23,7 @@ import org.eclipse.lsp4j.jsonrpc.util.Preconditions;
 import org.eclipse.lsp4j.jsonrpc.validation.NonNull;
 import org.eclipse.xtext.xbase.lib.Pure;
 import org.eclipse.xtext.xbase.lib.util.ToStringBuilder;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -62,7 +63,7 @@ public class ShowInputBoxParams {
         this.value = Preconditions.checkNotNull(value, "value");
     }
 
-    public ShowInputBoxParams(final String title, @NonNull final String prompt, @NonNull final String value, final boolean password) {
+    public ShowInputBoxParams(@NullAllowed final String title, @NonNull final String prompt, @NonNull final String value, final boolean password) {
         this(prompt, value);
         this.title = title;
         this.password = password;

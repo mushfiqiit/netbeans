@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.gradle.java.classpath;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.api.NbGradleProject;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
@@ -50,7 +51,7 @@ abstract class AbstractGradleClassPathImpl implements FlaggedClassPathImplementa
     private final PropertyChangeSupport support = new PropertyChangeSupport(this);
     private final PropertyChangeListener listener;
     private List<URL> rawResources;
-    private List<PathResourceImplementation> resources;
+    @NullAllowed private List<PathResourceImplementation> resources;
 
     protected final Project project;
     private final NbGradleProject watcher;

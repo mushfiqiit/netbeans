@@ -25,6 +25,8 @@ import javax.swing.JCheckBox;
 import javax.swing.event.AncestorEvent;
 import javax.swing.event.AncestorListener;
 import static org.netbeans.modules.maven.api.customizer.support.Bundle.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.NbBundle.Messages;
 
 /**
@@ -42,6 +44,7 @@ public abstract class CheckBoxUpdater implements ItemListener, AncestorListener 
         component.addAncestorListener(this);
     }
 
+    @CheckForNull
     public abstract Boolean getValue();
 
     public abstract boolean getDefaultValue();
@@ -84,7 +87,7 @@ public abstract class CheckBoxUpdater implements ItemListener, AncestorListener 
     public void ancestorMoved(AncestorEvent event) {
     }
 
-    private void setCheckBoxValue(Boolean value, boolean defValue, JCheckBox component) {
+    private void setCheckBoxValue(@NullAllowed Boolean value, boolean defValue, JCheckBox component) {
         if (value != null) {
             component.setSelected(value);
             component.setToolTipText(null);

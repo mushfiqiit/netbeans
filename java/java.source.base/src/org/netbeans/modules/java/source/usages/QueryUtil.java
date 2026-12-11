@@ -163,6 +163,7 @@ class QueryUtil {
             this.all = value.length() == 0;
         }
         
+        @CheckForNull
         @Override
         public String convert(BytesRef currentTerm) {
             String currentText = currentTerm.utf8ToString();

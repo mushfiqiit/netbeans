@@ -19,6 +19,8 @@
 
 package org.netbeans.spi.gototest;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 
 /**
@@ -117,7 +119,7 @@ public interface TestLocator {
     public static class LocationResult {
         private FileObject file;
         private int offset;
-        private String error;
+        @NullAllowed private String error;
 
         /**
          * Construct a Location from a given file and offset.
@@ -134,7 +136,7 @@ public interface TestLocator {
          * Construct an invalid location with a given error message.
          * @param error The error message
          */
-        public LocationResult(String error) {
+        public LocationResult(@NullAllowed String error) {
             this.error = error;
         }
 
@@ -162,6 +164,7 @@ public interface TestLocator {
          * location.
          * @return The localized error message
          */
+        @CheckForNull
         public String getErrorMessage() {
             return error;
         }

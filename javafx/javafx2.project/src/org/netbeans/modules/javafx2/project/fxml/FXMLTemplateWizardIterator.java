@@ -28,6 +28,8 @@ import javax.swing.UIManager;
 import javax.swing.event.ChangeListener;
 import javax.swing.filechooser.FileFilter;
 import javax.swing.filechooser.FileSystemView;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
@@ -356,6 +358,7 @@ public class FXMLTemplateWizardIterator implements WizardDescriptor.Instantiatin
      * instance if there is a well-defined package but it is not listed among
      * the packages shown in the list model.
      */
+    @CheckForNull
     static Object getPreselectedPackage(SourceGroupProxy group, FileObject folder) {
         if (folder == null) {
             return null;
@@ -407,7 +410,7 @@ public class FXMLTemplateWizardIterator implements WizardDescriptor.Instantiatin
         return true;
     }
 
-    public static boolean isValidPackage(FileObject root, final String path) {
+    public static boolean isValidPackage(@NullAllowed FileObject root, final String path) {
         //May be null when nothing selected in the GUI.
         if (root == null || path == null) {
             return false;
@@ -425,6 +428,7 @@ public class FXMLTemplateWizardIterator implements WizardDescriptor.Instantiatin
         return true;
     }
 
+    @CheckForNull
     static String fileExist(String fileName) {
         if (!new File(fileName).exists()) {
             return NbBundle.getMessage(FXMLTemplateWizardIterator.class, "MSG_file_doesnt_exist", fileName); // NOI18N
@@ -432,7 +436,7 @@ public class FXMLTemplateWizardIterator implements WizardDescriptor.Instantiatin
         return null;
     }
     
-    static boolean validFileName(String name) {
+    static boolean validFileName(@NullAllowed String name) {
         if(name == null) {
             return false;
         }
@@ -446,7 +450,8 @@ public class FXMLTemplateWizardIterator implements WizardDescriptor.Instantiatin
         return true;
     }
 
-    public static String canUseFileName(File rootFolder, String fileName) {
+    @CheckForNull
+    public static String canUseFileName(File rootFolder, @NullAllowed String fileName) {
         assert rootFolder != null;
         String relFileName = rootFolder.getPath() + File.separatorChar + fileName;
 
@@ -479,7 +484,7 @@ public class FXMLTemplateWizardIterator implements WizardDescriptor.Instantiatin
      * @param extension extension of created file
      * @return localized error message or null if all right
      */
-    static String canUseFileName(FileObject targetFolder, String folderName, String newObjectName, String extension) {
+    static String canUseFileName(@NullAllowed FileObject targetFolder, String folderName, String newObjectName, String extension) {
         String newObjectNameToDisplay = newObjectName;
         if (newObjectName != null) {
             newObjectName = newObjectName.replace('.', '/'); // NOI18N

@@ -20,6 +20,7 @@
 package org.netbeans.modules.autoupdate.updateprovider;
 
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.autoupdate.CustomInstaller;
 
 /**
@@ -35,6 +36,7 @@ public final class InstallInfo {
         this.item = item;
     }
     
+    @CheckForNull
     public String getTargetCluster () {
         String res = null;
         if (item instanceof ModuleItem) {
@@ -49,6 +51,7 @@ public final class InstallInfo {
         return res;
     }
     
+    @CheckForNull
     public Boolean needsRestart () {
         Boolean res = null;
         if (item instanceof ModuleItem) {
@@ -63,6 +66,7 @@ public final class InstallInfo {
         return res;
     }
     
+    @CheckForNull
     public Boolean isGlobal () {
         Boolean res = null;
         if (item instanceof ModuleItem) {

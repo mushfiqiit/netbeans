@@ -38,6 +38,8 @@ import javax.swing.Icon;
 import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
@@ -212,7 +214,7 @@ public final class JavaSourceNodeFactory implements NodeFactory {
         }
         
         @Override
-        public void stateChanged(ChangeEvent e) {
+        public void stateChanged(@NullAllowed ChangeEvent e) {
             // setKeys(getKeys());
             // The caller holds ProjectManager.mutex() read lock
             SwingUtilities.invokeLater(new Runnable() {
@@ -302,6 +304,7 @@ public final class JavaSourceNodeFactory implements NodeFactory {
             }
         }
 
+        @CheckForNull
         @Override
         public Icon getIcon(boolean opened) {
             return null;

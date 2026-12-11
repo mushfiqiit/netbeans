@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.Collections;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.refactoring.api.impl.CannotUndoRefactoring;
 import org.netbeans.modules.refactoring.spi.BackupFacility;
 import org.netbeans.modules.refactoring.spi.RefactoringElementsBag;
@@ -112,6 +113,7 @@ public class DeleteFile extends SimpleRefactoringElementImplementation {
         return URLMapper.findFileObject(res);
     }
 
+    @CheckForNull
     @Override
     public PositionBounds getPosition() {
         return null;

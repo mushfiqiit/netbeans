@@ -37,6 +37,8 @@ import javax.swing.SwingUtilities;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Element;
 import javax.swing.text.StyledDocument;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.jpda.CallStackFrame;
@@ -95,9 +97,10 @@ public class ToolTipAnnotation extends Annotation implements Runnable {
 
     private static final int MAX_STRING_LENGTH = 100000;
 
-    private Part lp;
-    private EditorCookie ec;
+    @NullAllowed private Part lp;
+    @NullAllowed private EditorCookie ec;
 
+    @CheckForNull
     @Override
     public String getShortDescription () {
         // [TODO] hack for org.netbeans.modules.debugger.jpda.actions.MethodChooser that disables tooltips
@@ -321,6 +324,7 @@ public class ToolTipAnnotation extends Annotation implements Runnable {
         return null; // Currently return null annotation type
     }
 
+    @CheckForNull
     private static String getIdentifier (
         JPDADebugger debugger,
         StyledDocument doc,
@@ -564,6 +568,7 @@ public class ToolTipAnnotation extends Annotation implements Runnable {
         return true;
     }
 
+    @CheckForNull
     private static String findRelativeClassReference(String currentCassName,
                                                      String binaryClassName,
                                                      boolean isStatic) {
@@ -683,6 +688,7 @@ public class ToolTipAnnotation extends Annotation implements Runnable {
      * @param fieldName the name of the field
      * @return the field, or <code>null</code> when not found.
      */
+    @CheckForNull
     private Variable findField(CallStackFrame csf, String fieldClass, String fieldName) {
         This thisVariable = csf.getThisVariable();
         if (thisVariable == null) {

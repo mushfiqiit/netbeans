@@ -68,6 +68,8 @@ import javax.swing.JToolBar;
 import javax.swing.SwingUtilities;
 import javax.swing.filechooser.FileNameExtensionFilter;
 import org.netbeans.api.actions.Savable;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.modules.debugger.jpda.visual.JavaComponentInfo;
@@ -105,7 +107,7 @@ public class ScreenshotComponent extends TopComponent {
     
     private static final Map<DebuggerEngine, Set<ScreenshotComponent>> openedScreenshots =
                          new HashMap<DebuggerEngine, Set<ScreenshotComponent>>();
-    private static volatile ScreenshotComponent activeScreenshotComponent;
+    @NullAllowed private static volatile ScreenshotComponent activeScreenshotComponent;
     
     private static final String[] ZOOM_PERCENTS = { "10%", "25%", "50%", "75%", "100%", "150%", "200%", "300%" }; // NOI18N
     private static final String PROP_ZOOM = "zoom";     // NOI18N
@@ -400,6 +402,7 @@ public class ScreenshotComponent extends TopComponent {
         return jtb;
     }
     
+    @CheckForNull
     private static ComponentInfo getFirstCustomComponent(Node node) {
         ComponentInfo ci = node.getLookup().lookup(ComponentInfo.class);
         if (ci instanceof JavaComponentInfo && ((JavaComponentInfo) ci).isCustomType()) {
@@ -416,6 +419,7 @@ public class ScreenshotComponent extends TopComponent {
         return null;
     }
     
+    @CheckForNull
     public static ScreenshotComponent getActive() {
         return activeScreenshotComponent;
         /*
@@ -438,6 +442,7 @@ public class ScreenshotComponent extends TopComponent {
         return manager;
     }
     
+    @CheckForNull
     public ComponentInfo getSelectedComponent() {
         Node[] nodes = getActivatedNodes();
         if (nodes.length > 0) {
@@ -824,7 +829,7 @@ public class ScreenshotComponent extends TopComponent {
                 selectComponent(ci, reActivated);
             }
             
-            private void selectComponent(ComponentInfo ci, boolean reActivated) {
+            private void selectComponent(@NullAllowed ComponentInfo ci, boolean reActivated) {
                 Node node = null;
                 if (ci != null) {
                     Rectangle oldSelection = null;

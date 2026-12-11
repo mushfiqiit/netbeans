@@ -40,7 +40,9 @@ import java.util.Properties;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.impl.indexing.implspi.CacheFolderProvider;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileUtil;
@@ -67,10 +69,11 @@ public final class TimeStamps {
         this.impl = impl;
     }
 
-    public boolean checkAndStoreTimestamp(FileObject f, String relativePath) {
+    public boolean checkAndStoreTimestamp(FileObject f, @NullAllowed String relativePath) {
         return impl.checkAndStoreTimestamp(f, relativePath);
     }
 
+    @CheckForNull
     public Set<String> getUnseenFiles() {
         return impl.getUnseenFiles();
     }
@@ -124,7 +127,8 @@ public final class TimeStamps {
     }
 
     private static interface Implementation {
-        boolean checkAndStoreTimestamp(FileObject root, String relativePath);
+        boolean checkAndStoreTimestamp(FileObject root, @NullAllowed String relativePath);
+        @CheckForNull
         Set<String> getUnseenFiles();
         void reset(long time);
         void remove(@NonNull Iterable<? extends String> relativePaths);
@@ -137,8 +141,8 @@ public final class TimeStamps {
 
         private final URL root;
         private final LongHashMap<String> timestamps = new LongHashMap<>();
-        private final Set<String> unseen;
-        private FileObject rootFoCache;
+        @NullAllowed private final Set<String> unseen;
+        @NullAllowed private FileObject rootFoCache;
 
         private RegularImpl(
                 @NonNull final URL root,
@@ -150,7 +154,7 @@ public final class TimeStamps {
         }
 
         @Override
-        public boolean checkAndStoreTimestamp(FileObject f, String relativePath) {
+        public boolean checkAndStoreTimestamp(FileObject f, @NullAllowed String relativePath) {
             if (rootFoCache == null) {
                 rootFoCache = URLMapper.findFileObject(root);
             }
@@ -185,6 +189,7 @@ public final class TimeStamps {
             return isUpToDate;
         }
 
+        @CheckForNull
         @Override
         public Set<String> getUnseenFiles() {
             return unseen;
@@ -379,7 +384,7 @@ public final class TimeStamps {
     private static class AllChangedTransientImpl implements Implementation {
 
         @Override
-        public boolean checkAndStoreTimestamp(FileObject root, String relativePath) {
+        public boolean checkAndStoreTimestamp(FileObject root, @NullAllowed String relativePath) {
             return false;
         }
 

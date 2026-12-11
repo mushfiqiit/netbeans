@@ -20,6 +20,7 @@
 package org.netbeans.modules.csl.navigation;
 
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.core.Language;
 import org.netbeans.modules.csl.core.LanguageRegistry;
 import org.netbeans.modules.csl.spi.ParserResult;
@@ -44,14 +45,14 @@ import org.openide.util.RequestProcessor;
  */
 public class ClassMemberPanel implements NavigatorPanel {
 
-    private ClassMemberPanelUI component;
+    @NullAllowed private ClassMemberPanelUI component;
 
-    private static ClassMemberPanel INSTANCE;  //Apparently not accessed in event dispatch thread in CaretListeningTask
+    @NullAllowed private static ClassMemberPanel INSTANCE;  //Apparently not accessed in event dispatch thread in CaretListeningTask
 
     private static final RequestProcessor RP = new RequestProcessor(ClassMemberPanel.class.getName(),1);
     
     //Bugfix BZ#191289 - switching between files doesn't change navigator content
-    private Lookup.Result selection;
+    @NullAllowed private Lookup.Result selection;
     private final LookupListener selectionListener = new LookupListener() {
         public void resultChanged(LookupEvent ev) {
             if(selection == null)
@@ -138,7 +139,7 @@ public class ClassMemberPanel implements NavigatorPanel {
         getClassMemberPanelUI().selectElementNode(info, offset);
     }
     
-    private synchronized ClassMemberPanelUI getClassMemberPanelUI(Language language) {
+    private synchronized ClassMemberPanelUI getClassMemberPanelUI(@NullAllowed Language language) {
         if (this.component == null) {
             this.component = new ClassMemberPanelUI(language);
         }

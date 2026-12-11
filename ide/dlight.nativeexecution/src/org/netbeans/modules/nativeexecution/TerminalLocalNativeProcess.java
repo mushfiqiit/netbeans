@@ -36,6 +36,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 import java.util.logging.Level;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironmentFactory;
 import org.netbeans.modules.nativeexecution.api.HostInfo.OSFamily;
 import org.netbeans.modules.nativeexecution.api.util.CommonTasksSupport;
@@ -61,7 +63,7 @@ public final class TerminalLocalNativeProcess extends AbstractNativeProcess {
     private static final java.util.logging.Logger log = Logger.getInstance();
     private static final File dorunScript;
     private ExternalTerminal terminal;
-    private File resultFile;
+    @NullAllowed private File resultFile;
     private final OSFamily osFamily;
 
     static {
@@ -382,6 +384,7 @@ public final class TerminalLocalNativeProcess extends AbstractNativeProcess {
         return NbBundle.getMessage(TerminalLocalNativeProcess.class, key, params);
     }
 
+    @CheckForNull
     private String getExecutableName() {
         String exec = info.getExecutable();
 

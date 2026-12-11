@@ -20,6 +20,7 @@
 package org.netbeans.api.debugger;
 
 import java.beans.PropertyChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * This listener notifies about changes in the
@@ -35,6 +36,7 @@ public interface DebuggerManagerListener extends PropertyChangeListener {
      *
      * @return initial set of breakpoints
      */
+    @CheckForNull
     public Breakpoint[] initBreakpoints ();
 
     /**

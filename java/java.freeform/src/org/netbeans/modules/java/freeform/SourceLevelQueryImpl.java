@@ -25,6 +25,8 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.spi.java.queries.SourceLevelQueryImplementation2;
 import org.netbeans.spi.project.AuxiliaryConfiguration;
@@ -52,7 +54,7 @@ final class SourceLevelQueryImpl implements SourceLevelQueryImplementation2, Ant
     /**
      * Map from package roots to source levels.
      */
-    private Map<FileObject,R> sourceLevels;
+    @NullAllowed private Map<FileObject,R> sourceLevels;
     
     public SourceLevelQueryImpl(AntProjectHelper helper, PropertyEvaluator evaluator, AuxiliaryConfiguration aux) {
         this.helper = helper;
@@ -146,6 +148,7 @@ final class SourceLevelQueryImpl implements SourceLevelQueryImplementation2, Ant
     /**
      * Get the source level indicated in a compilation unit (or null if none is indicated).
      */
+    @CheckForNull
     private String getLevel(Element compilationUnitEl) {
         Element sourceLevelEl = XMLUtil.findElement(compilationUnitEl, "source-level", JavaProjectNature.NS_JAVA_LASTEST);
         if (sourceLevelEl != null) {
@@ -158,17 +161,18 @@ final class SourceLevelQueryImpl implements SourceLevelQueryImplementation2, Ant
     private static class R implements Result {
 
         private final ChangeSupport changeSuppport = new ChangeSupport(this);
-        private volatile String sourceLevel;
+        @NullAllowed private volatile String sourceLevel;
 
-        private R(final String sourceLevel) {
+        private R(@NullAllowed final String sourceLevel) {
             this.sourceLevel = sourceLevel;
         }
 
-        private void update(final String sourceLevel) {
+        private void update(@NullAllowed final String sourceLevel) {
             this.sourceLevel = sourceLevel;
             this.changeSuppport.fireChange();
         }
 
+        @CheckForNull
         @Override
         public String getSourceLevel() {
             return sourceLevel;

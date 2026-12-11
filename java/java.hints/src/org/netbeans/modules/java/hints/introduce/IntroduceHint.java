@@ -34,6 +34,8 @@ import com.sun.source.tree.Tree.Kind;
 import com.sun.source.tree.TypeParameterTree;
 import com.sun.source.tree.VariableTree;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import org.netbeans.api.java.source.support.ErrorAwareTreeScanner;
 import java.awt.Color;
@@ -117,10 +119,12 @@ public class IntroduceHint implements CancellableTask<CompilationInfo> {
 
     private static final Set<TypeKind> NOT_ACCEPTED_TYPES = EnumSet.of(TypeKind.ERROR, TypeKind.NONE, TypeKind.OTHER, TypeKind.VOID, TypeKind.EXECUTABLE);
 
+    @CheckForNull
     static TreePath validateSelection(CompilationInfo ci, int start, int end) {
         return validateSelection(ci, start, end, NOT_ACCEPTED_TYPES);
     }
 
+    @CheckForNull
     public static TreePath validateSelection(CompilationInfo ci, int start, int end, Set<TypeKind> ignoredTypes) {
         int[] span = TreeUtils.ignoreWhitespaces(ci, Math.min(start, end), Math.max(start, end));
 
@@ -222,7 +226,7 @@ public class IntroduceHint implements CancellableTask<CompilationInfo> {
         cancel.set(true);
     }
     
-    private static void addExpressionFixes(CompilationInfo info, int start, int end, List<Fix> fixes, Map<IntroduceKind, Fix> fixesMap, AtomicBoolean cancel) {
+    private static void addExpressionFixes(CompilationInfo info, int start, int end, List<Fix> fixes, @NullAllowed Map<IntroduceKind, Fix> fixesMap, AtomicBoolean cancel) {
         TreePath resolved = validateSelection(info, start, end);
         if (resolved == null) {
             return;
@@ -387,7 +391,7 @@ public class IntroduceHint implements CancellableTask<CompilationInfo> {
         return finder.containsLocalReferences();
     }
 
-    public static List<ErrorDescription> computeError(CompilationInfo info, int start, int end, Map<IntroduceKind, Fix> fixesMap, Map<IntroduceKind, String> errorMessage, AtomicBoolean cancel) {
+    public static List<ErrorDescription> computeError(CompilationInfo info, int start, int end, @NullAllowed Map<IntroduceKind, Fix> fixesMap, Map<IntroduceKind, String> errorMessage, AtomicBoolean cancel) {
         List<ErrorDescription> hints = new LinkedList<ErrorDescription>();
         List<Fix> fixes = new LinkedList<Fix>();
 
@@ -429,6 +433,7 @@ public class IntroduceHint implements CancellableTask<CompilationInfo> {
         }
 
         class Result extends RuntimeException {
+            @CheckForNull
             @Override
             public synchronized Throwable fillInStackTrace() {
                 return null;
@@ -915,7 +920,7 @@ public class IntroduceHint implements CancellableTask<CompilationInfo> {
     }
     
     static class InsertClassMember {
-        public ClassTree insertClassMember(WorkingCopy wc, ClassTree clazz, Tree member, int offset) throws IllegalStateException {
+        public ClassTree insertClassMember(WorkingCopy wc, ClassTree clazz, @NullAllowed Tree member, int offset) throws IllegalStateException {
             return GeneratorUtils.insertClassMember(wc, clazz, member, offset);
         }
     }

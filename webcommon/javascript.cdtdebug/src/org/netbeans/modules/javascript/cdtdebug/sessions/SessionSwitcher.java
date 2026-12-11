@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.javascript.cdtdebug.sessions;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.LazyActionsManagerListener;
 import org.netbeans.api.debugger.Session;
@@ -33,7 +34,7 @@ import org.netbeans.spi.debugger.ContextProvider;
 public class SessionSwitcher extends LazyActionsManagerListener implements CDTDebugger.Listener {
 
     private CDTDebugger d;
-    private Session s;
+    @NullAllowed private Session s;
 
     @SuppressWarnings("LeakingThisInConstructor")
     public SessionSwitcher(ContextProvider lookupProvider) {
@@ -50,7 +51,7 @@ public class SessionSwitcher extends LazyActionsManagerListener implements CDTDe
     }
 
     @Override
-    public void notifyCurrentFrame(CallFrame cf) {
+    public void notifyCurrentFrame(@NullAllowed CallFrame cf) {
     }
 
     @Override

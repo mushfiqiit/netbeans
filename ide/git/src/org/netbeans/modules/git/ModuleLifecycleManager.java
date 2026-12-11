@@ -21,6 +21,7 @@ package org.netbeans.modules.git;
 
 import java.awt.Color;
 import java.io.OutputStream;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileLock;
 import org.openide.filesystems.FileObject;
 import org.openide.util.RequestProcessor;
@@ -44,7 +45,7 @@ import org.openide.xml.XMLUtil;
 
 public final class ModuleLifecycleManager implements ErrorHandler, EntityResolver {
 
-    private static ModuleLifecycleManager instance;
+    @NullAllowed private static ModuleLifecycleManager instance;
     private static final String [] otherGitModules = {
         "org.nbgit" // NOI18N
     };

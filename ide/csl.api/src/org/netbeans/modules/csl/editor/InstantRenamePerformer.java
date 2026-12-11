@@ -36,6 +36,7 @@ import javax.swing.text.JTextComponent;
 import javax.swing.text.Position;
 import javax.swing.text.Position.Bias;
 import javax.swing.text.StyleConstants;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.netbeans.api.editor.settings.AttributesUtilities;
@@ -64,17 +65,17 @@ public class InstantRenamePerformer implements DocumentListener, KeyListener {
     private Document doc;
     private JTextComponent target;
     
-    private AttributeSet attribs = null;
-    private AttributeSet attribsLeft = null;
-    private AttributeSet attribsRight = null;
-    private AttributeSet attribsMiddle = null;
-    private AttributeSet attribsAll = null;
+    @NullAllowed private AttributeSet attribs = null;
+    @NullAllowed private AttributeSet attribsLeft = null;
+    @NullAllowed private AttributeSet attribsRight = null;
+    @NullAllowed private AttributeSet attribsMiddle = null;
+    @NullAllowed private AttributeSet attribsAll = null;
     
-    private AttributeSet attribsSlave = null;
-    private AttributeSet attribsSlaveLeft = null;
-    private AttributeSet attribsSlaveRight = null;
-    private AttributeSet attribsSlaveMiddle = null;
-    private AttributeSet attribsSlaveAll = null;
+    @NullAllowed private AttributeSet attribsSlave = null;
+    @NullAllowed private AttributeSet attribsSlaveLeft = null;
+    @NullAllowed private AttributeSet attribsSlaveRight = null;
+    @NullAllowed private AttributeSet attribsSlaveMiddle = null;
+    @NullAllowed private AttributeSet attribsSlaveAll = null;
     
     /** Creates a new instance of InstantRenamePerformer */
     private InstantRenamePerformer(JTextComponent target, Set<OffsetRange> highlights, int caretOffset) throws BadLocationException {

@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.css.editor.module.spi;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 /**
  * A modification of Runnable allowing to pass params and return a value.
  *
@@ -25,6 +27,7 @@ package org.netbeans.modules.css.editor.module.spi;
  */
 public interface FutureParamTask<T, P> {
     
+    @CheckForNull
     public T run(P p);
     
 }

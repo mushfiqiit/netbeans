@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.visual.action;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.action.ContiguousSelectEvent;
 import org.netbeans.api.visual.action.ContiguousSelectProvider;
 import org.netbeans.api.visual.action.WidgetAction;
@@ -33,8 +34,8 @@ import java.awt.event.MouseEvent;
 public final class ContiguousSelectAction extends WidgetAction.Adapter {
 
     private ContiguousSelectProvider provider;
-    private Widget previousWidget;
-    private Point previousLocalLocation;
+    @NullAllowed private Widget previousWidget;
+    @NullAllowed private Point previousLocalLocation;
 
     public ContiguousSelectAction (ContiguousSelectProvider provider) {
         this.provider = provider;
@@ -50,7 +51,7 @@ public final class ContiguousSelectAction extends WidgetAction.Adapter {
         return State.REJECTED;
     }
 
-    private boolean process (Widget widget, Point localLocation, int modifiers) {
+    private boolean process (Widget widget, @NullAllowed Point localLocation, int modifiers) {
         boolean ctrl = (modifiers & MouseEvent.CTRL_DOWN_MASK) != 0;
         boolean shift = (modifiers & MouseEvent.SHIFT_DOWN_MASK) != 0;
         ContiguousSelectEvent.SelectionType type = ctrl

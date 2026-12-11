@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.javascript2.editor;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.lexer.Language;
 import org.netbeans.core.spi.multiview.MultiViewElement;
 import org.netbeans.core.spi.multiview.text.MultiViewEditorElement;
@@ -104,6 +105,7 @@ public class JsonLanguage extends DefaultLanguageConfig {
         return NAVIGATOR;
     }
 
+    @CheckForNull
     @Override
     public StructureScanner getStructureScanner() {
         return NAVIGATOR ?
@@ -127,6 +129,7 @@ public class JsonLanguage extends DefaultLanguageConfig {
         return FINDER;
     }
 
+    @CheckForNull
     @Override
     public OccurrencesFinder getOccurrencesFinder() {
         return FINDER ?

@@ -34,7 +34,9 @@ import java.util.jar.Attributes;
 import java.util.jar.Manifest;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.whitelist.WhiteListQuery;
@@ -53,7 +55,7 @@ import org.openide.util.RequestProcessor;
 public class ProjectWhiteListQueryImplementation implements WhiteListQueryImplementation {
 
     private NbModuleProject project;
-    private SoftReference<TreeSet<String>> cachedPrivatePackages;
+    @NullAllowed private SoftReference<TreeSet<String>> cachedPrivatePackages;
     private boolean isCached = false;
     private static final WhiteListQuery.Result OK = new WhiteListQuery.Result();
     private final Set<ProjectWhiteListImplementation> results = Collections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap<>()));
@@ -72,6 +74,7 @@ public class ProjectWhiteListQueryImplementation implements WhiteListQueryImplem
      * @param file
      * @return 
      */
+    @CheckForNull
     @Override
     public WhiteListImplementation getWhiteList(FileObject file) {
 
@@ -122,6 +125,7 @@ public class ProjectWhiteListQueryImplementation implements WhiteListQueryImplem
 
 
 
+    @CheckForNull
     private Manifest getManifest(FileObject root) {
         FileObject manifestFo = root.getFileObject("META-INF/MANIFEST.MF");
         if (manifestFo != null) {

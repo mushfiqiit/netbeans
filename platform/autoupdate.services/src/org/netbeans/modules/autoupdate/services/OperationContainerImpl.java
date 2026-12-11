@@ -31,6 +31,8 @@ import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.*;
 import org.netbeans.api.autoupdate.OperationContainer.OperationInfo;
 import org.openide.modules.Dependency;
@@ -42,11 +44,11 @@ import org.openide.modules.ModuleInfo;
  */
 public final class OperationContainerImpl<Support> {
     private boolean upToDate = false;
-    private File unpack200;
+    @NullAllowed private File unpack200;
     private OperationContainerImpl () {}
     public static final Logger LOGGER = Logger.getLogger (OperationContainerImpl.class.getName ());    
     private final List<OperationInfo<Support>> operations = new CopyOnWriteArrayList<OperationInfo<Support>>();
-    private Throwable lastModified;
+    @NullAllowed private Throwable lastModified;
     private final Collection<OperationInfo<Support>> affectedEagers = new HashSet<OperationInfo<Support>> ();
     public static OperationContainerImpl<InstallSupport> createForInstall () {
         return new OperationContainerImpl<InstallSupport> (OperationType.INSTALL);
@@ -158,6 +160,7 @@ public final class OperationContainerImpl<Support> {
         return find (updateElement) != null;
     }
     
+    @CheckForNull
     private OperationInfo<Support> find (UpdateElement updateElement) {
         OperationInfo<Support> toRemove = null;
         for (OperationInfo<Support> info : listAll ()) {
@@ -415,7 +418,7 @@ public final class OperationContainerImpl<Support> {
     public class OperationInfoImpl<Support> {
         private final UpdateElement updateElement;
         private final UpdateUnit uUnit;
-        private Set<String> brokenDeps = null;
+        @NullAllowed private Set<String> brokenDeps = null;
         private OperationInfoImpl (UpdateUnit uUnit, UpdateElement updateElement) {
             this.updateElement = updateElement;
             this.uUnit = uUnit;
@@ -426,7 +429,7 @@ public final class OperationContainerImpl<Support> {
         public UpdateUnit/*or null*/ getUpdateUnit () {
             return uUnit;
         }
-        private List<UpdateElement> requiredElements;
+        @NullAllowed private List<UpdateElement> requiredElements;
         public List<UpdateElement> getRequiredElements (){
             if (upToDate && requiredElements != null) {
                 return requiredElements;
@@ -531,11 +534,12 @@ public final class OperationContainerImpl<Support> {
         CUSTOM_UNINSTALL
     }
     private OperationType type;
-    private OperationContainer delegate;
+    @NullAllowed private OperationContainer delegate;
 
     /**
      * @return the unpack200 executable or {@code null}
      */
+    @CheckForNull
     public final File getUnpack200() {
         NO_PACK: if (unpack200 == null) {
             final String jreHome = System.getProperty("java.home"); // NOI18N

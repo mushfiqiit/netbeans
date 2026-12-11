@@ -20,6 +20,7 @@ package org.netbeans.modules.refactoring.api;
 
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Parameters;
 
 /** Class used to represent problems encountered when performing
@@ -31,8 +32,8 @@ import org.openide.util.Parameters;
 public final class Problem {
     private final boolean fatal;
     private final String message;
-    private Problem next = null;
-    private ProblemDetails details;
+    @NullAllowed private Problem next = null;
+    @NullAllowed private ProblemDetails details;
 
     /** Creates new instance of Problem class.
      * @param fatal Indicates whether the problem is fatal.
@@ -48,7 +49,7 @@ public final class Problem {
      * @param details Problem details
      * @see ProblemDetails
      */
-    public Problem(boolean fatal, @NonNull String message, ProblemDetails details) {
+    public Problem(boolean fatal, @NonNull String message, @NullAllowed ProblemDetails details) {
         Parameters.notNull("message", message); // NOI18N
         this.fatal = fatal;
         this.message = message;

@@ -20,6 +20,7 @@ package org.netbeans.modules.javascript2.model;
 
 import java.util.Collection;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.Modifier;
 import org.netbeans.modules.javascript2.model.api.JsArray;
 import org.netbeans.modules.javascript2.model.api.JsObject;
@@ -35,7 +36,7 @@ public class JsArrayReference extends JsObjectReference implements JsArray {
     private final JsArray original;
 
     public JsArrayReference(JsObject parent, Identifier declarationName,
-            JsArray original, boolean isDeclared, Set<Modifier> modifiers) {
+            JsArray original, boolean isDeclared, @NullAllowed Set<Modifier> modifiers) {
         super(parent, declarationName, original, isDeclared, modifiers);
         this.original = original;
     }

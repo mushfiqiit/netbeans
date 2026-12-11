@@ -48,6 +48,8 @@ import org.apache.maven.model.Model;
 import org.apache.maven.model.Parent;
 import org.apache.maven.model.building.ModelBuildingException;
 import org.apache.maven.model.building.ModelProblem;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.modules.editor.NbEditorUtilities;
 import org.netbeans.modules.maven.api.Constants;
@@ -88,8 +90,8 @@ public class POMModelPanel extends javax.swing.JPanel implements ExplorerManager
     private final transient ExplorerManager explorerManager = new ExplorerManager();
     
     private final BeanTreeView treeView;
-    private DataObject current;
-    private Reference<JTextComponent> currentComponent;
+    @NullAllowed private DataObject current;
+    @NullAllowed private Reference<JTextComponent> currentComponent;
     private int currentDot = -1;
     private static final RequestProcessor RP = new RequestProcessor(POMModelPanel.class.getName(), 2);
     private final RequestProcessor.Task caretTask = RP.create(new Runnable() {
@@ -145,7 +147,7 @@ public class POMModelPanel extends javax.swing.JPanel implements ExplorerManager
     static void selectByNode(Node nd, int layer) {
         selectByNode(nd, null, layer, null);
     }
-    private static void selectByNode(Node nd, String elementName, int layer, String elementValue) {
+    private static void selectByNode(Node nd, @NullAllowed String elementName, int layer, String elementValue) {
         if (nd == null) {
             return;
         }
@@ -196,6 +198,7 @@ public class POMModelPanel extends javax.swing.JPanel implements ExplorerManager
     }
     
     // a custom method for getting the text of the element getTextContent() doesn't work/not implemented.
+    @CheckForNull
     private static String getText(org.w3c.dom.Element el) {
         NodeList nl = el.getChildNodes();
         if (nl.getLength() > 0) {
@@ -607,6 +610,7 @@ public class POMModelPanel extends javax.swing.JPanel implements ExplorerManager
      * gets the first defined value from the list. Assuming the first index is the
      * current pom and the next value is it's parent, etc.
      */
+    @CheckForNull
     static String getValidValue(String[] values) {
         for (int i = 0; i < values.length; i++) {
             if (values[i] != null) {

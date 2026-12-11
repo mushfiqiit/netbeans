@@ -648,10 +648,10 @@ public class ProjectProblemsProviders {
 
     private static class PlatformResolver extends BaseResolver {
         private final String propertyName;
-        private final String platformType;
+        @NullAllowed private final String platformType;
         private final PropertyEvaluator eval;
         private final AntProjectHelper helper;
-        private final BrokenReferencesSupport.PlatformUpdatedCallBack callback;
+        @NullAllowed private final BrokenReferencesSupport.PlatformUpdatedCallBack callback;
 
         PlatformResolver(
                 @NonNull final String id,
@@ -816,7 +816,7 @@ public class ProjectProblemsProviders {
 
     private abstract static class ReferenceResolver extends BaseResolver {
 
-        static File lastSelectedFile;
+        @NullAllowed static File lastSelectedFile;
 
         private final Reference<AntProjectHelper> antProjectHelper;
 
@@ -962,7 +962,7 @@ public class ProjectProblemsProviders {
         private final SpecificationVersion platformVersion;
         private final SpecificationVersion minProjectSupportedVersion;
         private final Reference<AntProjectHelper> helperRef;
-        private final BrokenReferencesSupport.PlatformUpdatedCallBack hook;
+        @NullAllowed private final BrokenReferencesSupport.PlatformUpdatedCallBack hook;
 
         SourceTargetResolver(
             @NonNull final AntProjectHelper helper,
@@ -1158,7 +1158,7 @@ public class ProjectProblemsProviders {
         private final AntProjectHelper helper;
         private final PropertyEvaluator eval;
         private final ReferenceHelper refHelper;
-        private final BrokenReferencesSupport.PlatformUpdatedCallBack callback;
+        @NullAllowed private final BrokenReferencesSupport.PlatformUpdatedCallBack callback;
         private final String[] refProps;
         private final String[] platformProps;
         //@GuardedBy("this")
@@ -1330,7 +1330,7 @@ public class ProjectProblemsProviders {
 
         private final AntProjectHelper helper;
         private final PropertyEvaluator eval;
-        private final BrokenReferencesSupport.PlatformUpdatedCallBack hook;
+        @NullAllowed private final BrokenReferencesSupport.PlatformUpdatedCallBack hook;
         private final String platformType;
         private final SpecificationVersion minimalVersion;
         private final String platformProp;

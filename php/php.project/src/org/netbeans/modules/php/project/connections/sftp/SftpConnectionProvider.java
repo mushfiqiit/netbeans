@@ -23,6 +23,8 @@ import java.io.File;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.validation.ValidationResult;
 import org.netbeans.modules.php.project.connections.ConfigManager;
 import org.netbeans.modules.php.project.connections.spi.RemoteClient;
@@ -103,6 +105,7 @@ public final class SftpConnectionProvider implements RemoteConnectionProvider {
         return new SftpConfiguration(configuration);
     }
 
+    @CheckForNull
     @Override
     public RemoteConfiguration getRemoteConfiguration(ConfigManager.Configuration configuration) {
         if (accept(configuration)) {
@@ -111,14 +114,16 @@ public final class SftpConnectionProvider implements RemoteConnectionProvider {
         return null;
     }
 
+    @CheckForNull
     @Override
-    public RemoteClient getRemoteClient(RemoteConfiguration remoteConfiguration, InputOutput io) {
+    public RemoteClient getRemoteClient(RemoteConfiguration remoteConfiguration, @NullAllowed InputOutput io) {
         if (remoteConfiguration instanceof SftpConfiguration) {
             return new SftpClient((SftpConfiguration) remoteConfiguration, io);
         }
         return null;
     }
 
+    @CheckForNull
     @Override
     public RemoteConfigurationPanel getRemoteConfigurationPanel(ConfigManager.Configuration configuration) {
         if (accept(configuration)) {
@@ -127,6 +132,7 @@ public final class SftpConnectionProvider implements RemoteConnectionProvider {
         return null;
     }
 
+    @CheckForNull
     @Override
     public ValidationResult validate(RemoteConfiguration remoteConfiguration) {
         if (remoteConfiguration instanceof SftpConfiguration) {

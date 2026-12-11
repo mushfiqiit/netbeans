@@ -47,6 +47,8 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.table.AbstractTableModel;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.java.platform.JavaPlatformManager;
 import org.netbeans.api.java.platform.PlatformsCustomizer;
@@ -98,7 +100,7 @@ public class SettingsPanel extends javax.swing.JPanel {
     private final List<String>       predefinedRuntimes = new ArrayList<>();
     private final DefaultComboBoxModel mavenHomeDataModel = new DefaultComboBoxModel();
     private final DefaultComboBoxModel jdkHomeDataModel = new DefaultComboBoxModel();
-    private String             mavenRuntimeHome = null;
+    @NullAllowed private String             mavenRuntimeHome = null;
     private int                lastSelected = -1;
     private int                lastSelectedSettingsXml = 0;
     private static final RequestProcessor RP = new RequestProcessor(SettingsPanel.class);
@@ -284,6 +286,7 @@ public class SettingsPanel extends javax.swing.JPanel {
         return Arrays.asList(AVAILABLE_OPTIONS);
     }
 
+    @CheckForNull
     private String getSelectedRuntime(int selected) {
         if (selected < 0) {
             return null;
@@ -1419,6 +1422,7 @@ public class SettingsPanel extends javax.swing.JPanel {
         return name[0];
     }
 
+    @CheckForNull
     private final JavaPlatform findSelectedJdk(String[] name) {
         if (jdkHomeDataModel == null) {
             name[0] = "";

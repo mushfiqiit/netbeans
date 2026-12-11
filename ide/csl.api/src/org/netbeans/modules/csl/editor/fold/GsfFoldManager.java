@@ -37,6 +37,8 @@ import java.util.prefs.Preferences;
 import javax.swing.event.DocumentEvent;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.editor.fold.Fold;
 import org.netbeans.spi.editor.fold.FoldInfo;
@@ -156,10 +158,10 @@ public class GsfFoldManager implements FoldManager {
     }
     
     private FoldOperation operation;
-    private FileObject    file;
-    private volatile JavaElementFoldTask task;
+    @NullAllowed private FileObject    file;
+    @NullAllowed private volatile JavaElementFoldTask task;
     
-    private volatile Preferences prefs;
+    @NullAllowed private volatile Preferences prefs;
     
     /** Creates a new instance of GsfFoldManager */
     public GsfFoldManager() {
@@ -245,9 +247,9 @@ public class GsfFoldManager implements FoldManager {
         
         private final AtomicBoolean cancelled = new AtomicBoolean(false);
         
-        private FoldInfo initComment;
+        @NullAllowed private FoldInfo initComment;
         
-        private FoldInfo imports;
+        @NullAllowed private FoldInfo imports;
         
         public JavaElementFoldTask() {
             super(TaskIndexingMode.ALLOWED_DURING_SCAN);
@@ -272,7 +274,7 @@ public class GsfFoldManager implements FoldManager {
         
         private Collection<Reference<GsfFoldManager>> managers = new ArrayList<Reference<GsfFoldManager>>(2);
         
-        synchronized void setGsfFoldManager(GsfFoldManager manager, FileObject file) {
+        synchronized void setGsfFoldManager(GsfFoldManager manager, @NullAllowed FileObject file) {
             if (file == null) {
                 if (LOG.isLoggable(Level.FINE)) {
                     LOG.log(Level.FINE, "Got null file, unregistering {0}, task {1}", new Object[] { manager, this });
@@ -294,6 +296,7 @@ public class GsfFoldManager implements FoldManager {
             }
         }
         
+        @CheckForNull
         private synchronized Object findLiveManagers() {
             GsfFoldManager oneMgr = null;
             List<GsfFoldManager> result = null;
@@ -611,11 +614,11 @@ public class GsfFoldManager implements FoldManager {
         private boolean insideRender;
         private Collection<FoldInfo> infos;
         private long startTime;
-        private FoldInfo    initComment;
-        private FoldInfo    imports;
+        @NullAllowed private FoldInfo    initComment;
+        @NullAllowed private FoldInfo    imports;
         private final AtomicBoolean cancel;
         
-        public CommitFolds(Collection<FoldInfo> infos, FoldInfo initComment, FoldInfo imports, Document scannedDocument, Source s,
+        public CommitFolds(Collection<FoldInfo> infos, @NullAllowed FoldInfo initComment, @NullAllowed FoldInfo imports, Document scannedDocument, Source s,
                 AtomicBoolean cancel) {
             this.infos = infos;
             this.initComment = initComment;
@@ -630,7 +633,7 @@ public class GsfFoldManager implements FoldManager {
          * ignores the default state, and takes it from the actual state of
          * existing fold.
          */
-        private void mergeSpecialFoldState(FoldInfo fi, Fold f) {
+        private void mergeSpecialFoldState(@NullAllowed FoldInfo fi, @NullAllowed Fold f) {
             if (fi != null && f != null) {
                 fi.collapsed(f.isCollapsed());
             }
@@ -689,8 +692,8 @@ public class GsfFoldManager implements FoldManager {
         }
     }
     
-    private Fold initialCommentFold;
-    private Fold importsFold;
+    @NullAllowed private Fold initialCommentFold;
+    @NullAllowed private Fold importsFold;
 
     private static boolean hasErrors(ParserResult r) {
         for(org.netbeans.modules.csl.api.Error e : r.getDiagnostics()) {

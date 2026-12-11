@@ -45,14 +45,15 @@ import java.util.Optional;
 import java.util.concurrent.Future;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 public class Client {
 
     private static final Client INSTANCE = new Client();
 
-    private DiscoClient client = null;
-    private List<MajorVersion> majorVersions;
-    private List<Distribution> distributions;
+    @NullAllowed private DiscoClient client = null;
+    @NullAllowed private List<MajorVersion> majorVersions;
+    @NullAllowed private List<Distribution> distributions;
 
     private Client() {}
 

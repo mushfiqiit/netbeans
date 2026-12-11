@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.web.inspect.webkit;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.html.editor.lib.api.HtmlParsingResult;
 import org.netbeans.modules.html.editor.lib.api.SourceElementHandle;
@@ -64,6 +65,7 @@ public class DOMSourceElementHandle implements SourceElementHandle {
         return result;
     }
 
+    @CheckForNull
     @Override
     public org.netbeans.modules.html.editor.lib.api.elements.Node resolve(Parser.Result result) {
         org.netbeans.modules.html.editor.lib.api.elements.Node node = null;

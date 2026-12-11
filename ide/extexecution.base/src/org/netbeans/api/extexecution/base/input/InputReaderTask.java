@@ -85,7 +85,7 @@ public final class InputReaderTask implements Runnable, Cancellable {
 
     private final InputReader inputReader;
 
-    private final InputProcessor inputProcessor;
+    @NullAllowed private final InputProcessor inputProcessor;
 
     private final boolean draining;
 
@@ -93,7 +93,7 @@ public final class InputReaderTask implements Runnable, Cancellable {
 
     private boolean running;
 
-    private InputReaderTask(InputReader inputReader, InputProcessor inputProcessor, boolean draining) {
+    private InputReaderTask(InputReader inputReader, @NullAllowed InputProcessor inputProcessor, boolean draining) {
         this.inputReader = inputReader;
         this.inputProcessor = inputProcessor;
         this.draining = draining;

@@ -22,6 +22,7 @@ package org.netbeans.modules.apisupport.project.universe;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  *
@@ -58,6 +59,7 @@ public interface SourceRootsProvider {
      * When no source roots are explicitly given, this may return default ones.
      * @return default source roots or <tt>null</tt>
      */
+    @CheckForNull
     URL[] getDefaultSourceRoots();
 
     /**

@@ -26,6 +26,8 @@ import java.util.prefs.BackingStoreException;
 import java.util.prefs.NodeChangeListener;
 import java.util.prefs.PreferenceChangeListener;
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.modules.java.hints.providers.spi.HintMetadata;
 import org.netbeans.spi.editor.hints.Severity;
@@ -58,9 +60,9 @@ public abstract class HintsSettings {
 
         private final Preferences preferences;
         private final boolean useDefaultEnabled;
-        private final Severity overrideSeverity;
+        @NullAllowed private final Severity overrideSeverity;
 
-        public PreferencesBasedHintsSettings(Preferences preferences, boolean useDefaultEnabled, Severity overrideSeverity) {
+        public PreferencesBasedHintsSettings(Preferences preferences, boolean useDefaultEnabled, @NullAllowed Severity overrideSeverity) {
             Parameters.notNull("preferences", preferences);
             this.preferences = preferences;
             this.useDefaultEnabled = useDefaultEnabled;
@@ -82,6 +84,7 @@ public abstract class HintsSettings {
             return preferences.node(hint.id);
         }
 
+        @CheckForNull
         @Override
         public Severity getSeverity(HintMetadata hint) {
             Preferences prefs = getHintPreferences(hint);
@@ -106,7 +109,7 @@ public abstract class HintsSettings {
         }
     }
     
-    public static HintsSettings createPreferencesBasedHintsSettings(Preferences preferences, boolean useDefaultEnabled, Severity overrideSeverity) {
+    public static HintsSettings createPreferencesBasedHintsSettings(Preferences preferences, boolean useDefaultEnabled, @NullAllowed Severity overrideSeverity) {
         return new PreferencesBasedHintsSettings(
             new HintPreferencesCache(preferences), useDefaultEnabled, overrideSeverity
         );
@@ -149,13 +152,13 @@ public abstract class HintsSettings {
         private final Preferences delegate;
         private final Map<String, String> cache;
         private final Map<String, HintPreferencesCache> nodes;
-        private final Preferences parent;
+        @NullAllowed private final Preferences parent;
         
         public HintPreferencesCache(Preferences delegate) {
             this(null, delegate);
         }
         
-        public HintPreferencesCache(Preferences parent, Preferences delegate) {
+        public HintPreferencesCache(@NullAllowed Preferences parent, Preferences delegate) {
             this.parent = parent;
             this.delegate = delegate;
             this.cache = new HashMap<>();

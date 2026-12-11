@@ -117,7 +117,8 @@ public final class TypeElementFinder {
     
     // private
     
-    private static JavaTypeDescription toJavaTypeDescription(TypeDescriptor typeDescriptor) {
+    @CheckForNull
+    private static JavaTypeDescription toJavaTypeDescription(@NullAllowed TypeDescriptor typeDescriptor) {
         if (typeDescriptor instanceof JavaTypeDescription) {
             return (JavaTypeDescription) typeDescriptor;
         }

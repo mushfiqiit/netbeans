@@ -272,9 +272,9 @@ public class PhingExecutable {
         private final Future<Integer> task;
         private final PhingTargetsLineProcessor processor;
 
-        private volatile Integer result;
+        @NullAllowed private volatile Integer result;
         // @GuardedBy("this")
-        private List<String> phingTargets = null;
+        @NullAllowed private List<String> phingTargets = null;
 
 
         TargetList(PhingExecutable phing, Future<Integer> task, PhingTargetsLineProcessor processor) {

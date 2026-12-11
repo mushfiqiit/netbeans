@@ -35,6 +35,7 @@ import javax.swing.JTextField;
 import javax.swing.LayoutStyle;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.analysis.commands.Psalm;
 import org.netbeans.modules.php.analysis.options.AnalysisOptions;
 import org.netbeans.modules.php.analysis.options.AnalysisOptionsValidator;
@@ -357,7 +358,7 @@ public class PsalmOptionsPanel extends AnalysisCategoryPanel {
         return psalmTextField.getText().trim();
     }
 
-    private void setPsalmPath(String path) {
+    private void setPsalmPath(@NullAllowed String path) {
         psalmTextField.setText(path);
     }
 
@@ -365,7 +366,7 @@ public class PsalmOptionsPanel extends AnalysisCategoryPanel {
         return psalmConfigurationTextField.getText().trim();
     }
 
-    private void setPsalmConfigurationPath(String path) {
+    private void setPsalmConfigurationPath(@NullAllowed String path) {
         psalmConfigurationTextField.setText(path);
     }
 

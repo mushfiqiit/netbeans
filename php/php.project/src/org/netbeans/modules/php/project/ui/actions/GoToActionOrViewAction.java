@@ -23,6 +23,8 @@ import java.awt.event.ActionEvent;
 import javax.swing.Action;
 import javax.swing.JEditorPane;
 import javax.swing.text.TextAction;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.editor.NbEditorUtilities;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.api.util.FileUtils;
@@ -86,7 +88,8 @@ public final class GoToActionOrViewAction extends TextAction implements ContextA
         }
     }
 
-    private Action getGoToAction(FileObject fo, int offset) {
+    @CheckForNull
+    private Action getGoToAction(@NullAllowed FileObject fo, int offset) {
         if (fo == null) {
             return null;
         }

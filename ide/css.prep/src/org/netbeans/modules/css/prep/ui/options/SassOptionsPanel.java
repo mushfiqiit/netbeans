@@ -43,6 +43,7 @@ import javax.swing.SwingConstants;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.prep.sass.SassCli;
 import org.netbeans.modules.css.prep.util.FileUtils;
 import org.netbeans.modules.web.common.ui.api.CssPreprocessorsUI;
@@ -88,7 +89,7 @@ public final class SassOptionsPanel extends JPanel {
         return sassPathTextField.getText();
     }
 
-    public void setSassPath(String path) {
+    public void setSassPath(@NullAllowed String path) {
         sassPathTextField.setText(path);
     }
 

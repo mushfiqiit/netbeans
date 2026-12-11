@@ -32,6 +32,8 @@ import java.util.Map;
 import java.util.Properties;
 import java.util.TimeZone;
 import java.util.logging.Level;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 import org.netbeans.modules.nativeexecution.api.HostInfo;
 import org.netbeans.modules.nativeexecution.api.HostInfo.Bitness;
@@ -207,8 +209,8 @@ public final class HostInfoFactory {
 
         private OS os;
         private CpuFamily cpuFamily;
-        private String hostname;
-        private String loginShell;
+        @NullAllowed private String hostname;
+        @NullAllowed private String loginShell;
         private String tempDir;
         private String userDir;
         private int cpuNum;
@@ -219,7 +221,7 @@ public final class HostInfoFactory {
         private int[] gids = new int[0];
         private String group = "";
         private String[] groups = new String[0];
-        private String envfile;
+        @NullAllowed private String envfile;
 
         @Override
         public OS getOS() {
@@ -241,11 +243,13 @@ public final class HostInfoFactory {
             return os.getFamily();
         }
 
+        @CheckForNull
         @Override
         public String getHostname() {
             return hostname;
         }
 
+        @CheckForNull
         @Override
         public String getLoginShell() {
             return loginShell;
@@ -333,6 +337,7 @@ public final class HostInfoFactory {
             return environment;
         }
 
+        @CheckForNull
         @Override
         public String getEnvironmentFile() {
             return envfile;

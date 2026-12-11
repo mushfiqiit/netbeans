@@ -26,6 +26,8 @@ import java.util.Set;
 import javax.swing.ImageIcon;
 import javax.swing.JColorChooser;
 import javax.swing.JDialog;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.api.editor.completion.Completion;
 import org.netbeans.modules.csl.api.CompletionProposal;
@@ -66,8 +68,8 @@ import org.openide.util.RequestProcessor;
 public abstract class CssCompletionItem extends DefaultCompletionProposal {
 
     private int anchorOffset;
-    private String value;
-    private ElementHandle element;
+    @NullAllowed private String value;
+    @NullAllowed private ElementHandle element;
     protected boolean addSemicolon;
 
     /**
@@ -121,7 +123,7 @@ public abstract class CssCompletionItem extends DefaultCompletionProposal {
         return new PropertyCompletionItem(element, property, propertyInsertPrefix, anchorOffset, addSemicolon);
     }
 
-    public static CssCompletionItem createRAWCompletionItem(CssElement element,
+    public static CssCompletionItem createRAWCompletionItem(@NullAllowed CssElement element,
             String value,
             ElementKind kind,
             int anchorOffset,
@@ -164,7 +166,7 @@ public abstract class CssCompletionItem extends DefaultCompletionProposal {
     public static CssCompletionItem createFileCompletionItem(CssElement element,
             String value,
             int anchorOffset,
-            Color color,
+            @NullAllowed Color color,
             ImageIcon icon,
             boolean addQuotes,
             boolean addSemicolon) {
@@ -181,7 +183,7 @@ public abstract class CssCompletionItem extends DefaultCompletionProposal {
     private CssCompletionItem() {
     }
 
-    protected CssCompletionItem(ElementHandle element, String value, int anchorOffset, boolean addSemicolon) {
+    protected CssCompletionItem(@NullAllowed ElementHandle element, @NullAllowed String value, int anchorOffset, boolean addSemicolon) {
         this.anchorOffset = anchorOffset;
         this.value = value;
         this.element = element;
@@ -208,6 +210,7 @@ public abstract class CssCompletionItem extends DefaultCompletionProposal {
         return getName();
     }
 
+    @CheckForNull
     @Override
     public ImageIcon getIcon() {
         return null;
@@ -219,6 +222,7 @@ public abstract class CssCompletionItem extends DefaultCompletionProposal {
         return formatter.getText();
     }
 
+    @CheckForNull
     @Override
     public String getRhsHtml(HtmlFormatter formatter) {
         return null;
@@ -258,7 +262,7 @@ public abstract class CssCompletionItem extends DefaultCompletionProposal {
 
         private ElementKind kind;
 
-        public RAWCompletionItem(CssElement element, ElementKind kind, String value, int anchorOffset, boolean addSemicolon) {
+        public RAWCompletionItem(@NullAllowed CssElement element, ElementKind kind, String value, int anchorOffset, boolean addSemicolon) {
             super(element, value, anchorOffset, addSemicolon);
             this.kind = kind;
         }
@@ -386,8 +390,8 @@ public abstract class CssCompletionItem extends DefaultCompletionProposal {
 
     static class ColorChooserItem extends DefaultCompletionProposal {
 
-        private static JColorChooser COLOR_CHOOSER;
-        private Color color;
+        @NullAllowed private static JColorChooser COLOR_CHOOSER;
+        @NullAllowed private Color color;
         private boolean addSemicolon;
         private String origin;
 
@@ -627,6 +631,7 @@ public abstract class CssCompletionItem extends DefaultCompletionProposal {
          * @param input
          * @return
          */
+        @CheckForNull
         static String escape(String input) {
             if(input == null) {
                 return null;
@@ -664,13 +669,13 @@ public abstract class CssCompletionItem extends DefaultCompletionProposal {
     private static class FileCompletionItem extends CssCompletionItem {
 
         private final ImageIcon icon;
-        private final String colorCode;
+        @NullAllowed private final String colorCode;
         private final boolean addQuotes;
 
         private FileCompletionItem(CssElement element,
                 String value,
                 int anchorOffset,
-                Color color,
+                @NullAllowed Color color,
                 ImageIcon icon,
                 boolean addQuotes,
                 boolean addSemicolon) {

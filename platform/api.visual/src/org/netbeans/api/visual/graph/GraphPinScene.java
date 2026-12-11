@@ -18,6 +18,8 @@
  */
 package org.netbeans.api.visual.graph;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.model.ObjectScene;
 import org.netbeans.api.visual.widget.Widget;
 import org.netbeans.modules.visual.util.GeomUtil;
@@ -217,7 +219,7 @@ public abstract class GraphPinScene<N, E, P> extends ObjectScene {
      * @param pin the pin
      * @return the node where the pin assigned to.
      */
-    public final N getPinNode (P pin) {
+    public final N getPinNode (@NullAllowed P pin) {
         return pinNodes.get (pin);
     }
 
@@ -295,6 +297,7 @@ public abstract class GraphPinScene<N, E, P> extends ObjectScene {
      * @param edge the edge
      * @return the edge target; null, if edge does not have target attached
      */
+    @CheckForNull
     public final P getEdgeTarget (E edge) {
         return edgeTargetPins.get (edge);
     }

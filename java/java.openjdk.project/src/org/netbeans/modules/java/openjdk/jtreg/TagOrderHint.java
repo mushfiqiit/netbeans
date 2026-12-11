@@ -24,6 +24,7 @@ import java.util.List;
 
 import com.sun.source.tree.Tree.Kind;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.modules.java.openjdk.jtreg.TagParser.Result;
 import org.netbeans.spi.editor.hints.ErrorDescription;
@@ -41,6 +42,7 @@ import org.openide.util.NbBundle.Messages;
 })
 public class TagOrderHint {
 
+    @CheckForNull
     @TriggerTreeKind(Kind.COMPILATION_UNIT)
     @Messages("ERR_TagOrderHint=Incorrect tag order")
     public static ErrorDescription computeWarning(HintContext ctx) {

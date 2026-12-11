@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.php.editor.api.QualifiedName;
 import org.netbeans.modules.php.editor.api.elements.ParameterElement;
@@ -43,7 +44,7 @@ public class FunctionDeclarationInfo extends ASTNodeInfo<FunctionDeclaration> {
 
     private final Map<String, Pair<String /*declared type*/, List<Pair<QualifiedName, Boolean>>>> paramDocTypes;
 
-    protected FunctionDeclarationInfo(Program program, FunctionDeclaration node) {
+    protected FunctionDeclarationInfo(@NullAllowed Program program, FunctionDeclaration node) {
         super(node);
         if (program != null) {
             paramDocTypes = VariousUtils.getParamTypesFromPHPDoc(program, node);

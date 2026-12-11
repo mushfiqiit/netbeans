@@ -23,6 +23,7 @@ import javax.swing.text.AbstractDocument;
 import javax.swing.text.AttributeSet;
 import javax.swing.text.Position;
 import javax.swing.text.SimpleAttributeSet;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Line element implementation.
@@ -40,7 +41,7 @@ public final class LineElement extends AbstractPositionElement implements Positi
     /**
      * Attributes of this line element
      */
-    private Object attributes; // 20(super) + 4 = 24 bytes
+    @NullAllowed private Object attributes; // 20(super) + 4 = 24 bytes
     
     LineElement(LineRootElement root, Position startPos, Position endPos) {
         super(root, startPos, endPos);
@@ -70,7 +71,7 @@ public final class LineElement extends AbstractPositionElement implements Positi
         return attributes;
     }
     
-    public void legacySetAttributesObject(Object attributes) {
+    public void legacySetAttributesObject(@NullAllowed Object attributes) {
         this.attributes = attributes;
     }
 

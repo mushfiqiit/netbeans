@@ -43,6 +43,8 @@ import javax.lang.model.element.VariableElement;
 import javax.lang.model.type.DeclaredType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CancellableTask;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.JavaSource;
@@ -83,6 +85,7 @@ public abstract class AbstractRefactoringPlugin implements RefactoringPlugin {
     /** Checks pre-conditions of the refactoring and returns problems.
      * @return Problems found or null (if no problems were identified)
      */
+    @CheckForNull
     public Problem preCheck() {
         return null;
     }
@@ -90,6 +93,7 @@ public abstract class AbstractRefactoringPlugin implements RefactoringPlugin {
     /** Checks parameters of the refactoring.
      * @return Problems found or null (if no problems were identified)
      */
+    @CheckForNull
     public Problem checkParameters() {
         return null;
     }
@@ -125,7 +129,7 @@ public abstract class AbstractRefactoringPlugin implements RefactoringPlugin {
     }
     
    protected static class InfoHolder {
-        public String name = null;
+        @NullAllowed public String name = null;
         public String fullName = null;
         public boolean isClass = false;
         public boolean isMethod = false;
@@ -201,7 +205,8 @@ public abstract class AbstractRefactoringPlugin implements RefactoringPlugin {
        return infoholder;
    }
 
-    private static Manifest getManifest(FileObject manifestFO) {
+    @CheckForNull
+    private static Manifest getManifest(@NullAllowed FileObject manifestFO) {
         if (manifestFO != null) {
             try {
                 InputStream is = manifestFO.getInputStream();
@@ -361,6 +366,7 @@ public abstract class AbstractRefactoringPlugin implements RefactoringPlugin {
         
     }
     
+    @CheckForNull
     protected final Problem checkMethodLayer(InfoHolder info, FileObject fo, RefactoringElementsBag refactoringElements) {
         Problem problem = null;
         // do our check just on static methods
@@ -383,6 +389,7 @@ public abstract class AbstractRefactoringPlugin implements RefactoringPlugin {
         return problem;
     }
     
+    @CheckForNull
     protected final Problem checkConstructorLayer(InfoHolder info, FileObject fo, RefactoringElementsBag refactoringElements) {
         Problem problem = null;
         // just consider public constructors with no params..
@@ -400,7 +407,7 @@ public abstract class AbstractRefactoringPlugin implements RefactoringPlugin {
         return problem;
     }
     
-    private void checkFileObject(FileObject fo, String method, String constructor, String fqname,
+    private void checkFileObject(FileObject fo, @NullAllowed String method, @NullAllowed String constructor, String fqname,
             RefactoringElementsBag refactoringElements, LayerHandle handle) {
         if (fo.isFolder()) {
             FileObject[] childs = fo.getChildren();
@@ -457,6 +464,7 @@ public abstract class AbstractRefactoringPlugin implements RefactoringPlugin {
      * @param section 
      * @return 
      */
+    @CheckForNull
     protected abstract RefactoringElementImplementation createManifestRefactoring(
             String fqname, 
             FileObject manifestFile,
@@ -464,6 +472,7 @@ public abstract class AbstractRefactoringPlugin implements RefactoringPlugin {
             String attributeValue,
             String section);
     
+    @CheckForNull
     protected RefactoringElementImplementation createLayerRefactoring(String fqname,
             LayerHandle handle,
             FileObject layerFileObject,
@@ -471,6 +480,7 @@ public abstract class AbstractRefactoringPlugin implements RefactoringPlugin {
         throw new AssertionError("if you call checkLayer(), you need to implement this method");
     }
     
+    @CheckForNull
     protected RefactoringElementImplementation createMethodLayerRefactoring(String method, String fqname,
             LayerHandle handle,
             FileObject layerFileObject,
@@ -478,6 +488,7 @@ public abstract class AbstractRefactoringPlugin implements RefactoringPlugin {
         throw new AssertionError("if you call checkLayer(), you need to implement this method");
     }
     
+    @CheckForNull
     protected RefactoringElementImplementation createConstructorLayerRefactoring(String constructor, String fqname,
             LayerHandle handle,
             FileObject layerFileObject,

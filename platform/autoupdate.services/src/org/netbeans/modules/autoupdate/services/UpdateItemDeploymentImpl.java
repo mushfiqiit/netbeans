@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.autoupdate.services;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.autoupdate.CustomInstaller;
 import org.netbeans.spi.autoupdate.CustomUninstaller;
 
@@ -27,14 +29,14 @@ import org.netbeans.spi.autoupdate.CustomUninstaller;
  * @author Jiri Rechtacek
  */
 public class UpdateItemDeploymentImpl {
-    private Boolean needsRestart;
-    private Boolean isGlobal;
-    private String targetCluster;
-    private CustomInstaller installer;
+    @NullAllowed private Boolean needsRestart;
+    @NullAllowed private Boolean isGlobal;
+    @NullAllowed private String targetCluster;
+    @NullAllowed private CustomInstaller installer;
     private CustomUninstaller uninstaller;
     
     /** Creates a new instance of UpdateDeploymentImpl */
-    public UpdateItemDeploymentImpl (Boolean needsRestart, Boolean isGlobal, String targetCluster, CustomInstaller installer, CustomUninstaller uninstaller) {
+    public UpdateItemDeploymentImpl (@NullAllowed Boolean needsRestart, @NullAllowed Boolean isGlobal, @NullAllowed String targetCluster, @NullAllowed CustomInstaller installer, CustomUninstaller uninstaller) {
         this.needsRestart = needsRestart;
         this.isGlobal = isGlobal;
         this.targetCluster = targetCluster;
@@ -42,10 +44,12 @@ public class UpdateItemDeploymentImpl {
         this.uninstaller = uninstaller;
     }
     
+    @CheckForNull
     public String getTargetCluster () {
         return targetCluster;
     }
     
+    @CheckForNull
     public Boolean needsRestart () {
         return needsRestart;
     }
@@ -54,10 +58,12 @@ public class UpdateItemDeploymentImpl {
         this.needsRestart = needsRestart;
     }
     
+    @CheckForNull
     public Boolean isGlobal () {
         return isGlobal;
     }
     
+    @CheckForNull
     public CustomInstaller getCustomInstaller () {
         return installer;
     }

@@ -24,6 +24,7 @@ import java.util.Set;
 import javax.lang.model.element.Element;
 import javax.lang.model.element.TypeElement;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.fileinfo.NonRecursiveFolder;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.TreePathHandle;
@@ -107,12 +108,14 @@ public class PushDownRefactoringUI implements RefactoringUI, JavaRefactoringUIFa
         return panel;
     }
 
+    @CheckForNull
     @Override
     public Problem setParameters() {
         captureParameters();
         return refactoring.checkParameters();
     }
     
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         captureParameters();
@@ -153,6 +156,7 @@ public class PushDownRefactoringUI implements RefactoringUI, JavaRefactoringUIFa
         refactoring.setMembers(panel.getMembers());
     }
 
+    @CheckForNull
     static TreePathHandle resolveSelection(TreePathHandle source, CompilationInfo javac) {
         TreePath resolvedPath = source.resolve(javac);
         TreePath path = resolvedPath;
@@ -168,6 +172,7 @@ public class PushDownRefactoringUI implements RefactoringUI, JavaRefactoringUIFa
         return path == resolvedPath ? source : TreePathHandle.create(path, javac);
     }
 
+    @CheckForNull
     @Override
     public RefactoringUI create(CompilationInfo info, TreePathHandle[] handles, FileObject[] files, NonRecursiveFolder[] packages) {
         assert handles.length == 1;

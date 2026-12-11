@@ -32,6 +32,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.sendopts.CommandException;
 import org.openide.util.Exceptions;
 import org.openide.util.NbBundle;
@@ -45,14 +46,14 @@ import org.openide.util.Pair;
     "MSG_PortParseError=Cannot parse '{1}' as port in '{0}'"
 })
 final class ConnectionSpec implements Closeable {
-    private final Boolean listen;
+    @NullAllowed private final Boolean listen;
     private final int port;
     // @GuardedBy (this)
     private final List<Closeable> close = new CopyOnWriteArrayList<>();
     // @GuardedBy (this)
     private final List<Closeable> closed = new ArrayList<>();
 
-    private ConnectionSpec(Boolean listen, int port) {
+    private ConnectionSpec(@NullAllowed Boolean listen, int port) {
         this.listen = listen;
         this.port = port;
     }

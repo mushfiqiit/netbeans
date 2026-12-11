@@ -22,6 +22,7 @@ import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import javax.swing.JComponent;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.options.OptionsPanelController;
 import org.openide.util.HelpCtx;
 import org.openide.util.Lookup;
@@ -36,7 +37,7 @@ import org.openide.util.Lookup;
 @org.openide.util.NbBundle.Messages({"AdvancedOption_DisplayName_LanguageServers=Language Servers", "AdvancedOption_Keywords_LanguageServers=lsp highlighting code completion"})
 public final class LanguageServersOptionsPanelController extends OptionsPanelController {
 
-    private LanguageServersPanel panel;
+    @NullAllowed private LanguageServersPanel panel;
     private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
     private boolean changed;
 

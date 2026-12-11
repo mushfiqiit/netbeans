@@ -25,6 +25,7 @@ import java.awt.datatransfer.StringSelection;
 import java.awt.datatransfer.Transferable;
 import java.util.List;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.chrome_devtools_protocol.debugger.CallFrame;
 import org.netbeans.modules.javascript.cdtdebug.CDTDebugger;
 import org.netbeans.modules.javascript.cdtdebug.CDTDebuggerSessionProvider;
@@ -52,7 +53,7 @@ public class DebuggingActionsModel implements NodeActionsProvider {
 
     private final CDTDebugger dbg;
 
-    private Action GO_TO_SOURCE;
+    @NullAllowed private Action GO_TO_SOURCE;
     private Action MAKE_CURRENT_ACTION = Models.createAction (
         Bundle.CTL_DebuggingActionsModel_MakeCurrent_Label(),
         new Models.ActionPerformer() {

@@ -29,6 +29,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.StyledDocument;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.JavaSource;
@@ -150,6 +151,7 @@ public class ProjectEditorSupportImpl extends EditorSupportProvider {
         try {
             return performOnAWT(new Callable<FileObject>() {
 
+                @CheckForNull
                 @Override
                 public FileObject call() throws Exception {
                     TopComponent tc = TopComponent.getRegistry().getActivated();
@@ -287,6 +289,7 @@ public class ProjectEditorSupportImpl extends EditorSupportProvider {
         try {
             return performOnAWT(new Callable<Lookup.Provider>() {
 
+                @CheckForNull
                 @Override
                 public Lookup.Provider call() throws Exception {
                     TopComponent tc = TopComponent.getRegistry().getActivated();
@@ -372,6 +375,7 @@ public class ProjectEditorSupportImpl extends EditorSupportProvider {
         return validated[0];
     }
 
+    @CheckForNull
     @NbBundle.Messages("TXT_Question=Question")
     private static StyledDocument getDocument(EditorCookie ec) throws IOException {
         StyledDocument doc;

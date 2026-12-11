@@ -20,6 +20,7 @@ package org.netbeans.modules.javafx2.platform.api;
 
 import java.io.File;
 import java.util.Collection;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.platform.JavaPlatform;
@@ -110,6 +111,7 @@ public final class JavaFXPlatformUtils {
      * prefer the default platform if possible.
      * @return platform with JavaFX RT or null if none such exists
      */
+    @CheckForNull
     public static JavaPlatform findJavaFXPlatform() {
         JavaPlatform defaultPlatform = JavaPlatformManager.getDefault().getDefaultPlatform();
         if(JavaFXPlatformUtils.isJavaFXEnabled(defaultPlatform)) {
@@ -129,6 +131,7 @@ public final class JavaFXPlatformUtils {
      * @param platform
      * @return 
      */
+    @CheckForNull
     public static String getPlatformAntName(@NonNull final JavaPlatform platform) {
         return platform.getProperties().get(JavaFXPlatformUtils.PLATFORM_ANT_NAME);
     }
@@ -162,6 +165,7 @@ public final class JavaFXPlatformUtils {
      * @param dir
      * @return 
      */
+    @CheckForNull
     private static String getJavaFXRuntimeJar(@NonNull String root) {
         for(String rel : JFXRT_RELATIVE_LOCATIONS) {
             String path = root + File.separatorChar + rel + File.separatorChar + JFXRT_JAR_NAME;
@@ -178,6 +182,7 @@ public final class JavaFXPlatformUtils {
      * @param platform
      * @return 
      */
+    @CheckForNull
     public static String getJavaFXRuntimeJar(@NonNull JavaPlatform platform) {
         for(FileObject root : platform.getInstallFolders()) {
             if(root.isFolder()) {

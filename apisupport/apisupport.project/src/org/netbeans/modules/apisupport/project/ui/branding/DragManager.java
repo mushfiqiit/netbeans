@@ -51,6 +51,8 @@ import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -73,7 +75,7 @@ final class DragManager implements DragGestureListener, DragSourceListener,
     private final Cursor oCursor;
     
     List<DragItem> allItems = new ArrayList<DragItem>();
-    private DragItem activeDragItem = null;
+    @NullAllowed private DragItem activeDragItem = null;
     
     /** Creates a new instance of SplashDnDSupport */
     DragManager(JComponent component) {
@@ -204,6 +206,7 @@ final class DragManager implements DragGestureListener, DragSourceListener,
         }
     }
     
+    @CheckForNull
     DragItem getDragItem(Point p2Compare) {
         DragItem retval = null;
         for (DragItem elem : allItems) {
@@ -223,9 +226,9 @@ final class DragManager implements DragGestureListener, DragSourceListener,
         private Point gesturePoint = new Point();
         private Rectangle rectangle = new Rectangle();
         private Rectangle currentDragRect = new Rectangle();
-        private Mode dragMode;//DnDController should have instead of Mode -> RectangleEntity
-        private DropHandler dHandler;
-        private Rectangle bounds;
+        @NullAllowed private Mode dragMode;//DnDController should have instead of Mode -> RectangleEntity
+        @NullAllowed private DropHandler dHandler;
+        @NullAllowed private Rectangle bounds;
         private Mode[] allmodes = new Mode[9];
         private boolean enabled = true;
         DragItem(){
@@ -344,6 +347,7 @@ final class DragManager implements DragGestureListener, DragSourceListener,
             }
         }
         
+        @CheckForNull
         public Cursor getCursor() {
             return (dragMode != null) ? dragMode.getCursor() : null;
         }
@@ -414,6 +418,7 @@ final class DragManager implements DragGestureListener, DragSourceListener,
                 g.fillRect(rec.x, rec.y, rec.width, rec.height);
             }
             
+            @CheckForNull
             public Cursor getCursor() {
                 assert resizeMode != -1;
                 assert rec != null;
@@ -523,6 +528,7 @@ final class DragManager implements DragGestureListener, DragSourceListener,
                 g2d.setStroke(oStroke);
             }
             
+            @CheckForNull
             public Cursor getCursor() {
                 assert resizeMode != -1;
                 assert rec != null;
@@ -580,6 +586,7 @@ final class DragManager implements DragGestureListener, DragSourceListener,
         void updateSize(Rectangle rec);
         void recalculateSize(Point p);
         void paint(Graphics g);
+        @CheckForNull
         Cursor getCursor();
     }
 }

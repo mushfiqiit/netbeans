@@ -45,6 +45,8 @@ import javax.swing.ListCellRenderer;
 import javax.swing.SpinnerModel;
 import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
@@ -80,23 +82,23 @@ public class PropertyValuesEditor extends PropertyEditorSupport implements ExPro
     private Collection<UnitGrammarElement> unitElements;
     private Collection<FixedTextGrammarElement> fixedElements;
     private boolean addNoneProperty;
-    private List<String> tags;
+    @NullAllowed private List<String> tags;
     private Map<String, FixedTextGrammarElement> tags2fixedElement = new HashMap<>();
     private boolean containsColor;
     private FileObject file;
-    private PropertyDefinition pmodel;
+    @NullAllowed private PropertyDefinition pmodel;
     private RuleEditorPanel panel;
     private final boolean isAggregatedProperty;
     private static final String CHOOSE_COLOR_ITEM = new StringBuilder().append("<html><b>").append(Bundle.choose_color_item()).append("</b></html>").toString();  //NOI18N
-    private static JColorChooser COLOR_CHOOSER;
-    private PropertyDeclaration declaration;
+    @NullAllowed private static JColorChooser COLOR_CHOOSER;
+    @NullAllowed private PropertyDeclaration declaration;
     
     public PropertyValuesEditor(RuleEditorPanel panel, 
-            PropertyDefinition pmodel, 
+            @NullAllowed PropertyDefinition pmodel, 
             Model model, 
             Collection<FixedTextGrammarElement> fixedElements, 
             Collection<UnitGrammarElement> unitElements, 
-            PropertyDeclaration declaration,
+            @NullAllowed PropertyDeclaration declaration,
             boolean addNoneProperty) {
         this.panel = panel;
         this.fixedElements = fixedElements;
@@ -146,11 +148,13 @@ public class PropertyValuesEditor extends PropertyEditorSupport implements ExPro
         return false; //none of the number acceptors accepts the value
     }
     
+    @CheckForNull
     @Override
     public Component getCustomEditor() {
         return null;
     }
 
+    @CheckForNull
     @Override
     public synchronized String[] getTags() {
 //        if (isAggregatedProperty) {
@@ -322,6 +326,7 @@ public class PropertyValuesEditor extends PropertyEditorSupport implements ExPro
 
         if(canIncrementDecrement()) {
             env.getFeatureDescriptor().setValue("valueIncrement", new SpinnerModel() { //NOI18N
+                @CheckForNull
                 private String getNextValue(boolean forward) {
                     String value = getAsText();
                     for (TokenAcceptor genericAcceptor : TokenAcceptor.ACCEPTORS) {
@@ -358,6 +363,7 @@ public class PropertyValuesEditor extends PropertyEditorSupport implements ExPro
                     return null;
                 }
 
+                @CheckForNull
                 @Override
                 public Object getValue() {
                     //no-op
@@ -369,11 +375,13 @@ public class PropertyValuesEditor extends PropertyEditorSupport implements ExPro
                     //no-op
                 }
 
+                @CheckForNull
                 @Override
                 public Object getNextValue() {
                     return getNextValue(true);
                 }
 
+                @CheckForNull
                 @Override
                 public Object getPreviousValue() {
                     return getNextValue(false);

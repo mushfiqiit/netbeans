@@ -35,6 +35,8 @@ import java.util.Map.Entry;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.zip.CRC32;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import static org.netbeans.modules.autoupdate.services.Utilities.hexDecode;
 
 public class ExternalFile {
@@ -129,10 +131,10 @@ public class ExternalFile {
         return ext;
     }
 
-    private String name;
+    @NullAllowed private String name;
     private final List<String> urls = new ArrayList<>();
     private Long crc32 = null;
-    private Integer size = null;
+    @NullAllowed private Integer size = null;
     private final Map<String,byte[]> messageDigest = new HashMap<>();
 
     private ExternalFile() {
@@ -164,6 +166,7 @@ public class ExternalFile {
         this.crc32 = crc32;
     }
 
+    @CheckForNull
     public Integer getSize() {
         return size;
     }
@@ -172,6 +175,7 @@ public class ExternalFile {
         this.size = size;
     }
 
+    @CheckForNull
     public String getName() {
         return name;
     }

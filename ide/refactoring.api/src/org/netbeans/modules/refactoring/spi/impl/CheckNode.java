@@ -25,6 +25,8 @@ import java.util.List;
 import javax.swing.Icon;
 import javax.swing.SwingUtilities;
 import javax.swing.tree.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.refactoring.spi.ui.TreeElement;
 import org.openide.text.PositionBounds;
 import org.netbeans.modules.refactoring.api.RefactoringElement;
@@ -49,13 +51,13 @@ public final class CheckNode extends DefaultMutableTreeNode {
     private boolean isQuery;
 
     private String nodeLabel;
-    private Icon icon;
+    @NullAllowed private Icon icon;
     
     private boolean disabled = false;
     private boolean needsRefresh = false;
     private static Icon found = ImageUtilities.loadImageIcon("org/netbeans/modules/refactoring/api/resources/found_item_orange.png", false);
     
-    public CheckNode(Object userObject, String nodeLabel, Icon icon, boolean isQuery) {
+    public CheckNode(Object userObject, String nodeLabel, @NullAllowed Icon icon, boolean isQuery) {
         super(userObject, !(userObject instanceof RefactoringElement) || userObject instanceof ExpandableTreeElement);
         this.isSelected = true;
         setSelectionMode(DIG_IN_SELECTION);
@@ -105,6 +107,7 @@ public final class CheckNode extends DefaultMutableTreeNode {
         this.nodeLabel = nodeLabel;
     }
     
+    @CheckForNull
     Icon getIcon() {
         return icon;
     }
@@ -164,6 +167,7 @@ public final class CheckNode extends DefaultMutableTreeNode {
         return isSelected;
     }
     
+    @CheckForNull
     public PositionBounds getPosition() {
         if (userObject instanceof TreeElement) {
             Object re = ((TreeElement) userObject).getUserObject();
@@ -173,7 +177,8 @@ public final class CheckNode extends DefaultMutableTreeNode {
         return null;
     }
     
-    private String tooltip;
+    @NullAllowed private String tooltip;
+    @CheckForNull
     public String getToolTip() {
         if (tooltip==null) {
             if (userObject instanceof TreeElement) {

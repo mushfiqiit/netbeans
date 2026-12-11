@@ -41,6 +41,7 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.StyledDocument;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.completion.Completion;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.ElementHandle;
@@ -73,14 +74,14 @@ final class JavadocCompletionItem implements CompletionItem {
     
     private final int substitutionOffset;
     private final String txt;
-    private final String leftHtmlText;
+    @NullAllowed private final String leftHtmlText;
     private final String rightHtmlText;
     private final String iconPath;
     private final int sortPriority;
-    private ImageIcon icon = null;
+    @NullAllowed private ImageIcon icon = null;
 
     public JavadocCompletionItem(String txt, int substitutionOffset,
-            String leftHtmlText, String rightHtmlText, String iconPath,
+            @NullAllowed String leftHtmlText, String rightHtmlText, String iconPath,
             int sortPriority) {
         
         this.substitutionOffset = substitutionOffset;
@@ -224,7 +225,7 @@ final class JavadocCompletionItem implements CompletionItem {
         }
 
         @Override
-        public CompletionItem createJavaTypeItem(CompilationInfo info, TypeElement elem, DeclaredType type, int startOffset, ReferencesCount referencesCount, boolean isDeprecated, boolean smartType) {
+        public CompletionItem createJavaTypeItem(CompilationInfo info, TypeElement elem, DeclaredType type, int startOffset, @NullAllowed ReferencesCount referencesCount, boolean isDeprecated, boolean smartType) {
             return JavaCompletionItem.createTypeItem(info, elem, type, startOffset, referencesCount, isDeprecated, false, false, false, smartType, false, null);
         }
 

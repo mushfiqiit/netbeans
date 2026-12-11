@@ -31,6 +31,8 @@ import java.nio.charset.MalformedInputException;
 import java.nio.charset.UnmappableCharacterException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.search.provider.SearchListener;
 import org.openide.filesystems.FileObject;
 import org.openide.util.Exceptions;
@@ -112,9 +114,9 @@ public class BufferedCharSequence implements CharSequence {
     private Source source;
     private Sink sink;
     private final CharsetDecoder decoder;
-    private SearchListener listener;
+    @NullAllowed private SearchListener listener;
     private long maxReadOffset = 0;
-    private CoderResult coderResult;
+    @NullAllowed private CoderResult coderResult;
     private boolean isClosed = false;
     private volatile boolean isTerminated = false;
     private int position = 0; // Invariants: position <= length
@@ -452,6 +454,7 @@ public class BufferedCharSequence implements CharSequence {
         }
     }
 
+    @CheckForNull
     private String check(int index) {
         if(index < 0) {
             return "index = " + index; // NOI18N
@@ -459,6 +462,7 @@ public class BufferedCharSequence implements CharSequence {
         return null; // OK
     }
 
+    @CheckForNull
     private String check(int start, int end) {
         if(start < 0 || end < 0 || start > end) {
             return "start = " + start + ", end = " + end; // NOI18N
@@ -475,7 +479,7 @@ public class BufferedCharSequence implements CharSequence {
 
         private FileObject fo = null;
         private ByteBuffer buffer;
-        private InputStream istream;
+        @NullAllowed private InputStream istream;
         private BufferedInputStream bstream;
         private int bufferSize;
         

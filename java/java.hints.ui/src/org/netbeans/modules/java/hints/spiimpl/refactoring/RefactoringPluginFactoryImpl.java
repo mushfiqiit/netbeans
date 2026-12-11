@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.java.hints.spiimpl.refactoring;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
 import org.netbeans.modules.refactoring.spi.RefactoringPlugin;
 import org.netbeans.modules.refactoring.spi.RefactoringPluginFactory;
@@ -27,6 +28,7 @@ import org.openide.util.lookup.ServiceProvider;
 @ServiceProvider(service=RefactoringPluginFactory.class)
 public class RefactoringPluginFactoryImpl implements RefactoringPluginFactory {
 
+    @CheckForNull
     public RefactoringPlugin createInstance(AbstractRefactoring refactoring) {
         if (refactoring instanceof FindDuplicatesRefactoring) {
             return new FindDuplicatesRefactoringPlugin((FindDuplicatesRefactoring) refactoring);

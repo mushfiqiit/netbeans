@@ -30,6 +30,7 @@ import org.apache.maven.artifact.versioning.ComparableVersion;
 import org.apache.maven.model.Build;
 import org.apache.maven.model.Dependency;
 import org.apache.maven.project.MavenProject;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.java.project.runner.JavaRunner;
@@ -321,6 +322,7 @@ public class CosChecker implements PrerequisitesChecker, LateBoundPrerequisitesC
 
 
 
+    @CheckForNull
     private static File getCoSFile(RunConfig rc, boolean test) {
         if (rc.getProject() == null) {
             return null;
@@ -328,6 +330,7 @@ public class CosChecker implements PrerequisitesChecker, LateBoundPrerequisitesC
         return getCoSFile(rc.getMavenProject(), test);
     }
 
+    @CheckForNull
     private static File getCoSFile(MavenProject mp, boolean test) {
         if (mp == null) {
             return null;

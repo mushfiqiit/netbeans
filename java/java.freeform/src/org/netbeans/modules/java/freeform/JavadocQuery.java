@@ -24,6 +24,7 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.queries.JavadocForBinaryQuery;
 import org.netbeans.spi.java.queries.JavadocForBinaryQueryImplementation;
 import org.netbeans.spi.project.AuxiliaryConfiguration;
@@ -49,6 +50,7 @@ final class JavadocQuery implements JavadocForBinaryQueryImplementation {
         this.aux = aux;
     }
 
+    @CheckForNull
     public JavadocForBinaryQuery.Result findJavadoc(URL binaryRoot) {
         Element data = aux.getConfigurationFragment(JavaProjectNature.EL_JAVA, JavaProjectNature.NS_JAVA_LASTEST, true);
         if (data != null) {

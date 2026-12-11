@@ -20,6 +20,7 @@ package org.netbeans.modules.profiler.nbimpl.providers;
 
 import java.io.IOException;
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
@@ -71,6 +72,7 @@ public final class ProfilerStorageProviderImpl extends ProfilerStorageProvider.A
         return d;
     }
 
+    @CheckForNull
     @Override
     public Lookup.Provider getProjectFromFolder(FileObject settingsFolder) {
         Object o = settingsFolder.getAttribute(SETTINGS_FOR_ATTR);

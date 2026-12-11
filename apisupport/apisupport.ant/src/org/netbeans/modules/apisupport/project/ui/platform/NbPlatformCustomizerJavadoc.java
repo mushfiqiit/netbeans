@@ -26,6 +26,7 @@ import java.util.Locale;
 import javax.swing.JFileChooser;
 import javax.swing.JPanel;
 import javax.swing.filechooser.FileFilter;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.ui.ModuleUISettings;
 import org.netbeans.modules.apisupport.project.ui.platform.NbPlatformCustomizerSources.ListListener;
 import org.netbeans.modules.apisupport.project.universe.JavadocRootsProvider;
@@ -44,7 +45,7 @@ public final class NbPlatformCustomizerJavadoc extends JPanel {
 
     private static final RequestProcessor RP = new RequestProcessor(NbPlatformCustomizerJavadoc.class);
     
-    private JavadocRootsProvider jrp;
+    @NullAllowed private JavadocRootsProvider jrp;
     private PlatformComponentFactory.JavadocRootsModel model;
     private final ListListener listListener;
     

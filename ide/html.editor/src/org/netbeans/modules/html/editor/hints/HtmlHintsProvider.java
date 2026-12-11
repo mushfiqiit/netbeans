@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.html.editor.hints;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.html.editor.hints.other.SurroundWithTag;
 import org.netbeans.modules.html.editor.hints.other.RemoveSurroundingTag;
 import java.io.IOException;
@@ -427,6 +429,7 @@ public class HtmlHintsProvider implements HintsProvider {
      * @return A list of rules that are builtin, or null or an empty list when
      * there are no builtins
      */
+    @CheckForNull
     @Override
     public List<Rule> getBuiltinRules() {
         return null;
@@ -504,7 +507,7 @@ public class HtmlHintsProvider implements HintsProvider {
 
     private static final class DisableErrorChecksFix implements HintFix {
 
-        private Document doc;
+        @NullAllowed private Document doc;
         private FileObject fo;
 
         public DisableErrorChecksFix(Snapshot snapshot) {
@@ -543,7 +546,7 @@ public class HtmlHintsProvider implements HintsProvider {
 
     private static final class EnableErrorChecksFix implements HintFix {
 
-        private Document doc;
+        @NullAllowed private Document doc;
         private FileObject fo;
 
         public EnableErrorChecksFix(Snapshot snapshot) {
@@ -623,7 +626,7 @@ public class HtmlHintsProvider implements HintsProvider {
 
     private abstract static class AbstractErrorChecksForMimetypeFix implements HintFix {
 
-        protected Document doc;
+        @NullAllowed protected Document doc;
         protected String mimeType;
         protected FileObject file;
 

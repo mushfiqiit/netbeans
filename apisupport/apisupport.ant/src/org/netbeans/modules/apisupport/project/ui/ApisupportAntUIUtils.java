@@ -31,6 +31,7 @@ import javax.swing.JFileChooser;
 import javax.swing.UIManager;
 import javax.swing.text.JTextComponent;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.api.project.ProjectUtils;
@@ -70,7 +71,7 @@ public final class ApisupportAntUIUtils {
      * Calls in turn {@link ProjectChooser#setProjectsFolder} if the
      * <code>folder</code> is not <code>null</code> and is a directory.
      */
-    public static void setProjectChooserDir(File folder) {
+    public static void setProjectChooserDir(@NullAllowed File folder) {
         if (folder == null || !folder.isDirectory()) {
             return;
         }
@@ -95,11 +96,12 @@ public final class ApisupportAntUIUtils {
      * Set the <code>text</code> for the <code>textComp</code> and set its
      * caret position to the end of the text.
      */
-    public static void setText(JTextComponent textComp, String text) {
+    public static void setText(JTextComponent textComp, @NullAllowed String text) {
         textComp.setText(text);
         textComp.setCaretPosition(text == null ? 0 : text.length());
     }
     
+    @CheckForNull
     public static NbModuleProject chooseSuiteComponent(Component parent, SuiteProject suite) {
         Project project = chooseProject(parent);
         if (project == null) {
@@ -197,6 +199,7 @@ public final class ApisupportAntUIUtils {
         return project;
     }
     
+    @CheckForNull
     public static Project chooseProject(Component parent) {
         JFileChooser chooser = ProjectChooser.projectChooser();
         int option = chooser.showOpenDialog(parent);
@@ -240,7 +243,7 @@ public final class ApisupportAntUIUtils {
      * @param messageType {@link NotifyDescriptor#WARNING_MESSAGE} or similar
      * @return true if user accepted the dialog
      */
-    public static boolean showAcceptCancelDialog(String title, String message, String acceptButton, String cancelButton, int messageType) {
+    public static boolean showAcceptCancelDialog(String title, String message, String acceptButton, @NullAllowed String cancelButton, int messageType) {
         return showAcceptCancelDialog(title, message, acceptButton, null , 
                 cancelButton, messageType) ;
     }
@@ -258,8 +261,8 @@ public final class ApisupportAntUIUtils {
      * @return true if user accepted the dialog
      */
     public static boolean showAcceptCancelDialog(String title, String message, 
-            String acceptButton, String accDescrAcceptButton , 
-            String cancelButton, int messageType) 
+            String acceptButton, @NullAllowed String accDescrAcceptButton , 
+            @NullAllowed String cancelButton, int messageType) 
     {
         DialogDescriptor d = new DialogDescriptor(message, title);
         d.setModal(true);

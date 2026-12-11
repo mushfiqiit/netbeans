@@ -27,6 +27,7 @@ import javax.swing.event.*;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.text.BadLocationException;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.refactoring.java.api.ReplaceConstructorWithBuilderRefactoring;
 import org.netbeans.modules.refactoring.spi.ui.CustomRefactoringPanel;
 import org.openide.util.Exceptions;
@@ -56,7 +57,7 @@ public class ReplaceConstructorWithBuilderPanel extends javax.swing.JPanel imple
     private final List<String> parameterNames;
 
     public ReplaceConstructorWithBuilderPanel(final @NonNull ChangeListener parent, String initialFQN,
-            String initialBuildMethodName,
+            @NullAllowed String initialBuildMethodName,
             List<String> paramaterNames, List<String> parameterTypes, List<Boolean> parameterTypeVars) {
         initComponents();
         this.parameterTypes = parameterTypes;

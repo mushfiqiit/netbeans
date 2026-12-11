@@ -19,6 +19,7 @@
 package org.netbeans.modules.refactoring.php.findusages;
 
 import javax.swing.text.Position.Bias;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.refactoring.php.RefactoringUtils;
 import org.netbeans.modules.refactoring.spi.RefactoringElementImplementation;
 import org.openide.filesystems.FileObject;
@@ -36,7 +37,7 @@ import org.openide.util.lookup.Lookups;
 public class WarningFileElement implements RefactoringElementImplementation {
 
     private FileObject file;
-    private PositionBounds bounds;
+    @NullAllowed private PositionBounds bounds;
 
     public WarningFileElement (FileObject file) {
         this.file = file;

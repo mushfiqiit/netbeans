@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.nativeexecution;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 import org.netbeans.modules.nativeexecution.api.NativeProcessBuilder;
 import org.netbeans.modules.nativeexecution.api.pty.Pty;
@@ -28,7 +30,7 @@ import org.netbeans.modules.nativeexecution.api.pty.Pty;
  */
 public abstract class NativeProcessBuilderAccessor {
 
-    private static volatile NativeProcessBuilderAccessor DEFAULT;
+    @NullAllowed private static volatile NativeProcessBuilderAccessor DEFAULT;
 
     public static void setDefault(NativeProcessBuilderAccessor accessor) {
         if (DEFAULT != null) {
@@ -39,6 +41,7 @@ public abstract class NativeProcessBuilderAccessor {
         DEFAULT = accessor;
     }
 
+    @CheckForNull
     public static synchronized NativeProcessBuilderAccessor getDefault() {
         if (DEFAULT != null) {
             return DEFAULT;

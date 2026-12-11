@@ -20,6 +20,7 @@
 package org.netbeans.modules.refactoring.spi.ui;
 
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * Tree Elements are shown in Refactoring Preview.
@@ -34,11 +35,13 @@ public interface TreeElement {
      * @param isLogical true if parent in lagical view is requested.
      * @return parent of this TreeElement
      */
+    @CheckForNull
     public TreeElement getParent(boolean isLogical);
     
     /**
      * @return icon for this TreeElement
      */
+    @CheckForNull
     public Icon getIcon();
     /**
      * @param isLogical true if logical description is requested
@@ -48,6 +51,7 @@ public interface TreeElement {
     /**
      * @return corresponding object, usually RefactoringElement, FileObject
      */
+    @CheckForNull
     public Object getUserObject();
 }
 

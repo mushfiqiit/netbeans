@@ -24,6 +24,7 @@ import org.eclipse.persistence.jpa.jpql.tools.spi.IMapping;
 import org.eclipse.persistence.jpa.jpql.tools.spi.IMappingType;
 import org.eclipse.persistence.jpa.jpql.tools.spi.IType;
 import org.eclipse.persistence.jpa.jpql.tools.spi.ITypeDeclaration;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.j2ee.persistence.spi.jpql.support.JPAAttribute;
 
 /**
@@ -33,8 +34,8 @@ import org.netbeans.modules.j2ee.persistence.spi.jpql.support.JPAAttribute;
 public class Mapping implements IMapping {
     
     private final ManagedType parent;
-    private IMappingType mappingType;
-    private IType type;
+    @NullAllowed private IMappingType mappingType;
+    @NullAllowed private IType type;
     private JPAAttribute attribute;
 
 

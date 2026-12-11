@@ -21,6 +21,7 @@ package org.netbeans.modules.javascript2.model;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.javascript2.model.api.JsObject;
 import org.netbeans.modules.javascript2.types.api.DeclarationScope;
@@ -32,12 +33,12 @@ import org.netbeans.modules.javascript2.types.api.Identifier;
  */
 public class DeclarationScopeImpl extends JsObjectImpl implements DeclarationScope {
 
-    private DeclarationScope parentScope;
+    @NullAllowed private DeclarationScope parentScope;
 
     private final List<DeclarationScope> childrenScopes;
 
-    public DeclarationScopeImpl(DeclarationScope inScope, JsObject inObject,
-            Identifier name, OffsetRange offsetRange, String mimeType, String sourceLabel) {
+    public DeclarationScopeImpl(@NullAllowed DeclarationScope inScope, JsObject inObject,
+            Identifier name, OffsetRange offsetRange, @NullAllowed String mimeType, @NullAllowed String sourceLabel) {
         super(inObject, name, offsetRange, mimeType, sourceLabel);
         this.parentScope = inScope;
         this.childrenScopes = new ArrayList<>();

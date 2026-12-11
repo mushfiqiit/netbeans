@@ -27,6 +27,7 @@ import java.io.Writer;
 import java.util.Iterator;
 import org.codehaus.plexus.util.xml.pull.MXSerializer;
 import org.codehaus.plexus.util.xml.pull.XmlSerializer;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.execute.model.ActionToGoalMapping;
 import org.netbeans.modules.maven.execute.model.NetbeansActionMapping;
 import org.netbeans.modules.maven.execute.model.NetbeansActionProfile;
@@ -47,7 +48,7 @@ public class NetbeansBuildActionXpp3Writer {
     /**
      * Field NAMESPACE.
      */
-    private String NAMESPACE;
+    @NullAllowed private String NAMESPACE;
 
 
       //-----------/

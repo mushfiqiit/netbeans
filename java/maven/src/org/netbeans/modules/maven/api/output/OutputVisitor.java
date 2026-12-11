@@ -22,6 +22,7 @@ package org.netbeans.modules.maven.api.output;
 import java.awt.Color;
 import javax.swing.Action;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.openide.windows.IOColors;
 import org.openide.windows.InputOutput;
@@ -33,14 +34,14 @@ import org.openide.windows.OutputListener;
  */
 public final class OutputVisitor {
     
-    private OutputListener outputListener;
-    private Action successAction;
+    @NullAllowed private OutputListener outputListener;
+    @NullAllowed private Action successAction;
     private boolean important;
-    private String line;
+    @NullAllowed private String line;
     private boolean skipLine = false;
-    private IOColors.OutputType outputType;
-    private Color color;
-    private Context context;
+    @NullAllowed private IOColors.OutputType outputType;
+    @NullAllowed private Color color;
+    @NullAllowed private Context context;
     
     /**
      * property for success Action. Holds question text.
@@ -75,6 +76,7 @@ public final class OutputVisitor {
         outputType = null;
     }
     
+    @CheckForNull
     public OutputListener getOutputListener() {
         return outputListener;
     }
@@ -104,6 +106,7 @@ public final class OutputVisitor {
         return important;
     }
 
+    @CheckForNull
     public Action getSuccessAction() {
         return successAction;
     }
@@ -120,6 +123,7 @@ public final class OutputVisitor {
         successAction = sAction;
     }
 
+    @CheckForNull
     public String getLine() {
         return line;
     }
@@ -154,6 +158,7 @@ public final class OutputVisitor {
                 : c;
     }
 
+    @CheckForNull
     public Color getColor() {
         return color;
     }

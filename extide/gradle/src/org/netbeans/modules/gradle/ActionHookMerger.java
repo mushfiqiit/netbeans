@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.gradle;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.api.NbGradleProject;
 import org.netbeans.modules.gradle.spi.actions.AfterBuildActionHook;
 import org.netbeans.modules.gradle.spi.actions.BeforeBuildActionHook;
@@ -49,7 +50,7 @@ final class ActionHookMerger implements BeforeBuildActionHook, BeforeReloadActio
     }
 
     @Override
-    public boolean beforeReload(String action, Lookup context, int result, PrintWriter out) {
+    public boolean beforeReload(String action, Lookup context, int result, @NullAllowed PrintWriter out) {
         boolean ret = true;
         for (BeforeReloadActionHook hook : lookup.lookupAll(BeforeReloadActionHook.class)) {
             ret &= hook.beforeReload(action, context, result, out);

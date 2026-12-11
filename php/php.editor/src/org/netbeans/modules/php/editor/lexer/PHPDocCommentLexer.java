@@ -22,6 +22,7 @@ import java.io.IOException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.spi.lexer.Lexer;
 import org.netbeans.spi.lexer.LexerRestartInfo;
@@ -56,6 +57,7 @@ public final class PHPDocCommentLexer implements Lexer<PHPDocCommentTokenId> {
         return NbPreferences.root().node("org/netbeans/modules/tasklist/docscan");
     }
 
+    @CheckForNull
     @Override
     public Token<PHPDocCommentTokenId> nextToken() {
          try {

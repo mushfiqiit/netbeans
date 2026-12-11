@@ -36,6 +36,7 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.event.TableModelEvent;
 import javax.swing.event.TableModelListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.api.UIUtil;
 import org.netbeans.modules.apisupport.project.ui.ApisupportAntUIUtils;
 import org.netbeans.spi.project.ui.support.ProjectCustomizer;
@@ -55,8 +56,8 @@ final class CustomizerVersioning extends NbPropertyPanel.Single {
     
     private boolean lastAppImplChecked;
     
-    private Dimension lastSize;
-    BasicCustomizer.SubCategoryProvider provider;
+    @NullAllowed private Dimension lastSize;
+    @NullAllowed BasicCustomizer.SubCategoryProvider provider;
     
     
     /** Creates new form CustomizerVersioning */

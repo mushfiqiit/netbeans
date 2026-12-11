@@ -29,6 +29,7 @@ import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.gradle.api.execute.GradleExecConfiguration;
 import org.netbeans.modules.gradle.execute.GradleExecAccessor;
@@ -52,7 +53,7 @@ import org.openide.util.NbBundle;
 public class ConfigurationsPanel extends javax.swing.JPanel implements HelpCtx.Provider {
     private final Project project;
     private final ProjectConfigurationUpdater updater;
-    private GradleExecConfiguration activeConfig;
+    @NullAllowed private GradleExecConfiguration activeConfig;
     private ConfigurationSnapshot handle;
 
     public void setActiveConfig(GradleExecConfiguration activeConfig) {

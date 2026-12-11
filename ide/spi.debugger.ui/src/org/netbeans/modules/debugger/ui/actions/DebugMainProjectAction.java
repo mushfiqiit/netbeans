@@ -47,6 +47,7 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.PopupMenuEvent;
 import javax.swing.event.PopupMenuListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.Properties;
 import org.netbeans.api.project.Project;
@@ -74,7 +75,7 @@ import org.openide.util.actions.Presenter;
  */
 public class DebugMainProjectAction implements Action, Presenter.Toolbar, PopupMenuListener {
 
-    private static Set<AttachHistorySupport> ahs = null;
+    @NullAllowed private static Set<AttachHistorySupport> ahs = null;
     
     private final Action delegate;
     private final DebugHistorySupport debugHistorySupport;
@@ -202,14 +203,14 @@ public class DebugMainProjectAction implements Action, Presenter.Toolbar, PopupM
     
     private static class DebugHistorySupport implements ActionListener, ChangeListener {
 
-        private JPopupMenu menu;
+        @NullAllowed private JPopupMenu menu;
         private JMenuItem[] items = new JMenuItem[0];
         private final JSeparator separator1 = new JPopupMenu.Separator();
         private final JSeparator separator2 = new JPopupMenu.Separator();
         private final BuildExecutionSupportChangeSupport besc;
         private final OpenProjectsListener opl;
         private final LinkedList<DebugActionItem> debugItems = new LinkedList<>();
-        private volatile FileObject selectedProjectRoot;
+        @NullAllowed private volatile FileObject selectedProjectRoot;
         
         private static final int MAX_ITEMS_COUNT = 7;
         private static final String DEBUG_ACTION_ITEM_PROP_NAME = "debug action item";
@@ -319,7 +320,7 @@ public class DebugMainProjectAction implements Action, Presenter.Toolbar, PopupM
             }
         }
 
-        private void setSelectedProject(FileObject projectDirectory) {
+        private void setSelectedProject(@NullAllowed FileObject projectDirectory) {
             selectedProjectRoot = projectDirectory;
         }
         

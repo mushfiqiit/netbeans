@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.html.custom.hints;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.HintFix;
 import org.netbeans.modules.html.custom.conf.Configuration;
 import org.netbeans.modules.html.custom.conf.Tag;
@@ -35,10 +36,10 @@ import org.openide.util.NbBundle;
 })
 public final class RemoveElementFix implements HintFix {
     private final String elementName;
-    private final String elementContextName;
+    @NullAllowed private final String elementContextName;
     private final Snapshot snapshot;
 
-    public RemoveElementFix(String elementName, String elementContextName, Snapshot snapshot) {
+    public RemoveElementFix(String elementName, @NullAllowed String elementContextName, Snapshot snapshot) {
         this.elementName = elementName;
         this.elementContextName = elementContextName;
         this.snapshot = snapshot;

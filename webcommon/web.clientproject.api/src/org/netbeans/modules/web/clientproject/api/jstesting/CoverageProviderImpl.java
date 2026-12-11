@@ -31,7 +31,9 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Logger;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.gsf.codecoverage.api.CoverageManager;
 import org.netbeans.modules.gsf.codecoverage.api.CoverageProvider;
@@ -57,7 +59,7 @@ public final class CoverageProviderImpl implements CoverageProvider, CoverageImp
     private final PropertyChangeSupport propertyChangeSupport = new PropertyChangeSupport(this);
 
     // @GuardedBy("this")
-    private Boolean enabled = null;
+    @NullAllowed private Boolean enabled = null;
 
 
     /**
@@ -73,7 +75,7 @@ public final class CoverageProviderImpl implements CoverageProvider, CoverageImp
      * {@inheritDoc}
      */
     @Override
-    public void addPropertyChangeListener(PropertyChangeListener listener) {
+    public void addPropertyChangeListener(@NullAllowed PropertyChangeListener listener) {
         propertyChangeSupport.addPropertyChangeListener(listener);
     }
 
@@ -81,7 +83,7 @@ public final class CoverageProviderImpl implements CoverageProvider, CoverageImp
      * {@inheritDoc}
      */
     @Override
-    public void removePropertyChangeListener(PropertyChangeListener listener) {
+    public void removePropertyChangeListener(@NullAllowed PropertyChangeListener listener) {
         propertyChangeSupport.removePropertyChangeListener(listener);
     }
 
@@ -164,6 +166,7 @@ public final class CoverageProviderImpl implements CoverageProvider, CoverageImp
     /**
      * {@inheritDoc}
      */
+    @CheckForNull
     @Override
     public FileCoverageDetails getDetails(FileObject fo, Document doc) {
         Coverage.File file = files.get(FileUtil.toFile(fo).getAbsolutePath());
@@ -189,6 +192,7 @@ public final class CoverageProviderImpl implements CoverageProvider, CoverageImp
     /**
      * {@inheritDoc}
      */
+    @CheckForNull
     @Override
     public String getTestAllAction() {
         return null;

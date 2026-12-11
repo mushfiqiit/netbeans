@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.util.*;
 import java.util.logging.Level;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.filesystems.*;
 import org.openide.loaders.DataObjectPool.Item;
 
@@ -68,6 +69,7 @@ public abstract class MultiFileLoader extends DataLoader {
     * @return suitable data object or <CODE>null</CODE> if the handler cannot
     *   recognize this object (or its group)
     */
+    @CheckForNull
     @Override
     protected final DataObject handleFindDataObject (
         FileObject fo, RecognizedFiles recognized ) throws IOException {
@@ -237,6 +239,7 @@ public abstract class MultiFileLoader extends DataLoader {
     * @return the primary file for the file or <code>null</code> if the file is not
     *   recognized by this loader
     */
+    @CheckForNull
     protected abstract FileObject findPrimaryFile (FileObject fo);
 
     /** Creates the right data object for a given primary file.
@@ -276,6 +279,7 @@ public abstract class MultiFileLoader extends DataLoader {
     *    as bellonging to obj data object
     * @return the data object created for this or null
     */
+    @CheckForNull
     DataObject checkCollision (DataObject obj, FileObject file) {
         /* JST: Make protected when necessary. Do not forget to
         * change UniFileDataLoader too.
@@ -363,6 +367,7 @@ public abstract class MultiFileLoader extends DataLoader {
         return createSecondaryEntry (obj, secondaryFile);
     }
 
+    @CheckForNull
     FileObject findPrimaryFileImpl (FileObject fo) {
         return findPrimaryFile (fo);
     }

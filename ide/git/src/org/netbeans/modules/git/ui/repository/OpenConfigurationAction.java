@@ -19,6 +19,7 @@
 package org.netbeans.modules.git.ui.repository;
 
 import java.io.File;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.git.ui.actions.MultipleRepositoryAction;
 import org.netbeans.modules.git.utils.GitUtils;
 import org.netbeans.modules.versioning.spi.VCSContext;
@@ -46,6 +47,7 @@ public class OpenConfigurationAction extends MultipleRepositoryAction {
         return true;
     }
 
+    @CheckForNull
     @Override
     protected RequestProcessor.Task performAction (File repository, File[] roots, VCSContext context) {
         File config = new File(GitUtils.getGitFolderForRoot(repository), "config"); //NOI18N

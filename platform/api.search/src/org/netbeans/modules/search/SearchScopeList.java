@@ -25,6 +25,7 @@ import java.util.Comparator;
 import java.util.List;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.search.SearchScopeDefinition;
 import org.netbeans.spi.search.SearchScopeDefinitionProvider;
 import org.openide.util.Lookup;
@@ -80,7 +81,7 @@ public class SearchScopeList {
      * Remove registered change listener.
      *
      */
-    public void removeChangeListener(ChangeListener changeListener) {
+    public void removeChangeListener(@NullAllowed ChangeListener changeListener) {
         synchronized (changeListeners) {
             this.changeListeners.remove(changeListener);
         }

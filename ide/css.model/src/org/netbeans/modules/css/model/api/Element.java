@@ -21,6 +21,8 @@ package org.netbeans.modules.css.model.api;
 //import java.util.List;
 
 import java.util.Iterator;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -32,10 +34,11 @@ public interface Element {
     
     public Element getParent();
 
-    public void setParent(Element e);
+    public void setParent(@NullAllowed Element e);
     
     public int addElement(Element e);
 
+    @CheckForNull
     public Element removeElement(int index);
     
     public boolean removeElement(Element e);
@@ -48,6 +51,7 @@ public interface Element {
 
     public Element getElementAt(int index);
     
+    @CheckForNull
     public Element setElementAt(int index, Element e);
     
     public Iterator<Element> childrenIterator();

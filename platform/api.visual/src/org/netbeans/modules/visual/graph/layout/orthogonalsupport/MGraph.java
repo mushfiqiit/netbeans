@@ -27,6 +27,8 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.graph.GraphScene;
 import org.netbeans.api.visual.graph.layout.UniversalGraph;
 import org.netbeans.api.visual.widget.Widget;
@@ -38,7 +40,7 @@ public class MGraph<N, E> {
     private Map<E, Edge<E>> edgeMap;
     private Collection<Vertex<N>> vertices;
     private UniversalGraph<N, E> uGraph = null;
-    private GraphScene<N, E> scene = null;
+    @NullAllowed private GraphScene<N, E> scene = null;
 
     /**
      * 
@@ -134,7 +136,7 @@ public class MGraph<N, E> {
      * @param node
      * @return
      */
-    protected Vertex<N> getVertex(N node) {
+    protected Vertex<N> getVertex(@NullAllowed N node) {
         Vertex<N> vertex = vertexMap.get(node);
 
         if (vertex == null) {
@@ -151,7 +153,7 @@ public class MGraph<N, E> {
      * @param node
      * @return
      */
-    protected Vertex<N> createVertex(N node) {
+    protected Vertex<N> createVertex(@NullAllowed N node) {
         return new Vertex<>(node);
     }
 
@@ -234,7 +236,7 @@ public class MGraph<N, E> {
      * @param type
      * @return
      */
-    protected DummyVertex<N> createDummyVertex(Edge<?> originalEdge, DummyVertex.Type type) {
+    protected DummyVertex<N> createDummyVertex(@NullAllowed Edge<?> originalEdge, DummyVertex.Type type) {
         return new DummyVertex<>(originalEdge, type);
     }
 
@@ -262,7 +264,7 @@ public class MGraph<N, E> {
      * @return
      */
     protected DummyEdge<E> createDummyEdge(Vertex<?> v, Vertex<?> w,
-            Edge<E> originalEdge) {
+            @NullAllowed Edge<E> originalEdge) {
         return new DummyEdge<>(v, w, originalEdge);
     }
 
@@ -328,11 +330,11 @@ public class MGraph<N, E> {
      */
     public static class Vertex<N> {
 
-        private N node;
+        @NullAllowed private N node;
         private Collection<Vertex<?>> neighbors;
         private Collection<Edge<?>> edges;
         private int number = -1;
-        private Object vertexData;
+        @NullAllowed private Object vertexData;
         private float x;
         private float y;
         private Dimension size = null;
@@ -341,7 +343,7 @@ public class MGraph<N, E> {
          * 
          * @param node
          */
-        public Vertex(N node) {
+        public Vertex(@NullAllowed N node) {
             this.node = node;
             neighbors = new LinkedHashSet<>();
             edges = new LinkedHashSet<>();
@@ -464,6 +466,7 @@ public class MGraph<N, E> {
          * 
          * @return
          */
+        @CheckForNull
         public N getNodeDesignElement() {
             return node;
         }
@@ -504,6 +507,7 @@ public class MGraph<N, E> {
          * 
          * @return
          */
+        @CheckForNull
         public Object getVertexData() {
             return vertexData;
         }
@@ -526,10 +530,10 @@ public class MGraph<N, E> {
         }
         private Vertex<?> v;
         private Vertex<?> w;
-        private E edge;
-        private Direction direction;
+        @NullAllowed private E edge;
+        @NullAllowed private Direction direction;
         private int weight;
-        private Object edgeData;
+        @NullAllowed private Object edgeData;
 
         /**
          * 
@@ -537,7 +541,7 @@ public class MGraph<N, E> {
          * @param w
          * @param edge
          */
-        public Edge(Vertex<?> v, Vertex<?> w, E edge) {
+        public Edge(Vertex<?> v, Vertex<?> w, @NullAllowed E edge) {
             this.v = v;
             this.w = w;
             this.edge = edge;
@@ -579,6 +583,7 @@ public class MGraph<N, E> {
          * 
          * @return
          */
+        @CheckForNull
         public E getEdgeDesignElement() {
             return edge;
         }
@@ -595,6 +600,7 @@ public class MGraph<N, E> {
          * 
          * @return
          */
+        @CheckForNull
         public Object getEdgeData() {
             return edgeData;
         }
@@ -636,7 +642,7 @@ public class MGraph<N, E> {
          * 
          * @param direction
          */
-        public void setDirection(Direction direction) {
+        public void setDirection(@NullAllowed Direction direction) {
             this.direction = direction;
         }
 
@@ -644,6 +650,7 @@ public class MGraph<N, E> {
          * 
          * @return
          */
+        @CheckForNull
         public Direction getDirection() {
             return direction;
         }
@@ -665,7 +672,7 @@ public class MGraph<N, E> {
         };
         
         private static int counter = 0;
-        private Edge<?> originalEdge;
+        @NullAllowed private Edge<?> originalEdge;
         private Type type;
         private int index;
 
@@ -674,7 +681,7 @@ public class MGraph<N, E> {
          * @param originalEdge
          * @param type
          */
-        public DummyVertex(Edge<?> originalEdge, Type type) {
+        public DummyVertex(@NullAllowed Edge<?> originalEdge, Type type) {
             super(null);
             this.originalEdge = originalEdge;
             this.type = type;
@@ -708,6 +715,7 @@ public class MGraph<N, E> {
          * 
          * @return
          */
+        @CheckForNull
         public Edge<?> getOriginalEdge() {
             return originalEdge;
         }
@@ -731,7 +739,7 @@ public class MGraph<N, E> {
      */
     public static class DummyEdge<E> extends Edge<E> {
 
-        private Edge<?> originalEdge;
+        @NullAllowed private Edge<?> originalEdge;
 
         /**
          * 
@@ -739,7 +747,7 @@ public class MGraph<N, E> {
          * @param w
          * @param originalEdge
          */
-        public DummyEdge(Vertex<?> v, Vertex<?> w, Edge<E> originalEdge) {
+        public DummyEdge(Vertex<?> v, Vertex<?> w, @NullAllowed Edge<E> originalEdge) {
             super(v, w, null);
             this.originalEdge = originalEdge;
         }
@@ -765,6 +773,7 @@ public class MGraph<N, E> {
          * 
          * @return
          */
+        @CheckForNull
         public Edge<?> getOriginalEdge() {
             return originalEdge;
         }

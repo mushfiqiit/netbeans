@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.maven.model.pom.visitor;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.model.pom.*;
 import org.netbeans.modules.xml.xam.AbstractComponent;
 import org.netbeans.modules.xml.xam.Component;
@@ -49,12 +50,12 @@ public class ChildComponentUpdateVisitor<T extends POMComponent> //implements SC
     }
     
     @Override
-    public void update(POMComponent target, POMComponent child, Operation operation) {
+    public void update(POMComponent target, POMComponent child, @NullAllowed Operation operation) {
         update(target, child, -1, operation);
     }
     
     @Override
-    public void update(POMComponent target, POMComponent child, int index, Operation operation) {
+    public void update(POMComponent target, POMComponent child, int index, @NullAllowed Operation operation) {
         assert target != null;
         assert child != null;
 

@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.debugger.jpda;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.jpda.JPDADebugger;
 import org.netbeans.spi.debugger.DebuggerEngineProvider;
@@ -33,7 +35,7 @@ public class JSR45DebuggerEngineProvider extends DebuggerEngineProvider {
 
     private final String language;
     private final RequestProcessor rp;
-    private DebuggerEngine.Destructor desctuctor;
+    @NullAllowed private DebuggerEngine.Destructor desctuctor;
 
     JSR45DebuggerEngineProvider (String language, RequestProcessor rp) {
         this.language = language;
@@ -56,6 +58,7 @@ public class JSR45DebuggerEngineProvider extends DebuggerEngineProvider {
         this.desctuctor = desctuctor;
     }
 
+    @CheckForNull
     public DebuggerEngine.Destructor getDesctuctor() {
         return desctuctor;
     }

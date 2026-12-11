@@ -20,6 +20,8 @@ package org.netbeans.modules.java.lsp.server.explorer.api;
 
 import java.util.Set;
 import org.eclipse.xtext.xbase.lib.Pure;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -27,8 +29,8 @@ import org.eclipse.xtext.xbase.lib.Pure;
  */
 public class NodeChangesParams {
     private int nodeId = -1;
-    private long[] deactivateListeners;
-    private Set<NodeChangeType> types;
+    @NullAllowed private long[] deactivateListeners;
+    @NullAllowed private Set<NodeChangeType> types;
 
     @Pure
     public int getNodeId() {
@@ -39,11 +41,13 @@ public class NodeChangesParams {
         this.nodeId = nodeId;
     }
 
+    @CheckForNull
     @Pure
     public long[] getDeactivateListeners() {
         return deactivateListeners;
     }
 
+    @CheckForNull
     @Pure
     public Set<NodeChangeType> getTypes() {
         return types;

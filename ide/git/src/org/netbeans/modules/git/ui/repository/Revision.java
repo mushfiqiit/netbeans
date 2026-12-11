@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.git.ui.repository;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.git.GitBranch;
 import org.netbeans.modules.git.utils.GitUtils;
 import org.openide.util.NbBundle;
@@ -30,14 +32,14 @@ import org.openide.util.NbBundle;
 public class Revision {
     private final String revision;
     private final String name;
-    private final String shortMessage;
+    @NullAllowed private final String shortMessage;
     private final String fullMessage;
 
     public Revision (String revision, String name) {
         this(revision, name, null, null);
     }
     
-    public Revision (String revision, String name, String shortMessage, String fullMessage) {
+    public Revision (String revision, String name, @NullAllowed String shortMessage, String fullMessage) {
         this.revision = revision;
         this.name = name;
         this.shortMessage = shortMessage;
@@ -94,7 +96,7 @@ public class Revision {
     }
 
     @Override
-    public final boolean equals (Object obj) {
+    public final boolean equals (@NullAllowed Object obj) {
         if (obj == this) {
             return true;
         }
@@ -113,6 +115,7 @@ public class Revision {
         return hash;
     }
 
+    @CheckForNull
     public String getShortMessage () {
         return shortMessage;
     }

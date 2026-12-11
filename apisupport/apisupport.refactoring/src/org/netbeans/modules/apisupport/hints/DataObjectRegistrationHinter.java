@@ -28,6 +28,7 @@ import java.util.Map;
 import java.util.concurrent.Callable;
 import javax.lang.model.element.Element;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.GeneratorUtilities;
 import org.netbeans.api.java.source.TreeMaker;
 import org.netbeans.api.java.source.WorkingCopy;
@@ -157,6 +158,7 @@ public class DataObjectRegistrationHinter implements Hinter {
                                     return text;
                                 }
 
+                                @CheckForNull
                                 @Override
                                 public ChangeInfo implement() throws Exception {
                                     ctx.findAndModifyDeclaration(fixParam, new RegisterActionsDataObject(ctx));

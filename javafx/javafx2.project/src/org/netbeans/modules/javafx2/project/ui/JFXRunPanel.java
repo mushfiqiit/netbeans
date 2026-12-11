@@ -108,7 +108,7 @@ public class JFXRunPanel extends javax.swing.JPanel implements HelpCtx.Provider,
     private static final String WEBSTART_CONFIG_LABEL = JFXProjectUtils.makeSafe(JFXProjectProperties.RunAsType.ASWEBSTART.getDefaultConfig());
     private static final String BROWSER_CONFIG_LABEL = JFXProjectUtils.makeSafe(JFXProjectProperties.RunAsType.INBROWSER.getDefaultConfig());
     
-    private Lookup.Result<ExtWebBrowser> allBrowsers = null;
+    @NullAllowed private Lookup.Result<ExtWebBrowser> allBrowsers = null;
 
     private final Project project;
     private final PropertyEvaluator evaluator;
@@ -117,7 +117,7 @@ public class JFXRunPanel extends javax.swing.JPanel implements HelpCtx.Provider,
     private String[] keys;
     private final JFXProjectProperties.JFXConfigs configs;
     private final JFXProjectProperties jfxProps;
-    private File lastHtmlFolder = null;
+    @NullAllowed private File lastHtmlFolder = null;
     private static final String appParamsColumnNames[] = new String[] {
             NbBundle.getMessage(JFXRunPanel.class, "JFXRunPanel.applicationParams.name"), // NOI18N
             NbBundle.getMessage(JFXRunPanel.class, "JFXRunPanel.applicationParams.value") // NOI18N
@@ -1243,7 +1243,7 @@ private void buttonPreloaderActionPerformed(java.awt.event.ActionEvent evt) {//G
     }
 }//GEN-LAST:event_buttonPreloaderActionPerformed
 
-    private void fillPreloaderCombo(File file, JFXProjectProperties.PreloaderSourceType type, String select, String activeConfig) {
+    private void fillPreloaderCombo(File file, JFXProjectProperties.PreloaderSourceType type, @NullAllowed String select, @NullAllowed String activeConfig) {
         FileObject fileObj = FileUtil.toFileObject(FileUtil.normalizeFile(file));
         if (fileObj != null) {
             if(type == JFXProjectProperties.PreloaderSourceType.PROJECT) {
@@ -1362,7 +1362,7 @@ private void comboBoxWebBrowserActionPerformed(java.awt.event.ActionEvent evt) {
         }
     }//GEN-LAST:event_comboBoxRuntimePlatformActionPerformed
 
-    private void resetPreloaderProperties(String config) {
+    private void resetPreloaderProperties(@NullAllowed String config) {
         if(config == null) {
             configs.setDefaultProperty(JFXProjectProperties.PRELOADER_ENABLED, "false"); // NOI18N
             configs.setDefaultProperty(JFXProjectProperties.PRELOADER_TYPE, JFXProjectProperties.PreloaderSourceType.NONE.getString());
@@ -1384,7 +1384,7 @@ private void comboBoxWebBrowserActionPerformed(java.awt.event.ActionEvent evt) {
         }
     }
 
-    private void configChanged(String activeConfig) {
+    private void configChanged(@NullAllowed String activeConfig) {
         if(!configChangedRunning) {
             configChangedRunning = true;
             DefaultComboBoxModel model = new DefaultComboBoxModel();
@@ -1492,6 +1492,7 @@ private void comboBoxWebBrowserActionPerformed(java.awt.event.ActionEvent evt) {
         return false;
     }
     
+    @CheckForNull
     private String getDefaultKnownBrowser() {
         if(comboBoxWebBrowser.getItemCount() > 0) {
             return comboBoxWebBrowser.getItemAt(0).toString();
@@ -1499,7 +1500,7 @@ private void comboBoxWebBrowserActionPerformed(java.awt.event.ActionEvent evt) {
         return null;
     }
     
-    private void browserSelectionChanged(String config) {
+    private void browserSelectionChanged(@NullAllowed String config) {
         String name = configs.getProperty(config, JFXProjectProperties.RUN_IN_BROWSER);
         String defaultConfigName = configs.getDefaultProperty(JFXProjectProperties.RUN_IN_BROWSER);
         if(isBrowserKnown(name)) {
@@ -1522,7 +1523,7 @@ private void comboBoxWebBrowserActionPerformed(java.awt.event.ActionEvent evt) {
         }
     }
 
-    private void preloaderSelectionChanged(String activeConfig) {
+    private void preloaderSelectionChanged(@NullAllowed String activeConfig) {
         String enabled = configs.getPropertyTransparent(activeConfig, JFXProjectProperties.PRELOADER_ENABLED);
         String projectDir = configs.getPropertyTransparent(activeConfig, JFXProjectProperties.PRELOADER_PROJECT);
         String jarFilePath = configs.getPropertyTransparent(activeConfig, JFXProjectProperties.PRELOADER_JAR_PATH);
@@ -1574,7 +1575,7 @@ private void comboBoxWebBrowserActionPerformed(java.awt.event.ActionEvent evt) {
 //        //buttonPreloaderDefault.setEnabled( (activeConfig != null && change) || (activeConfig == null && isPreloaderDefined(null)) );
     }
 
-    private boolean isPreloaderDefined(String config) {
+    private boolean isPreloaderDefined(@NullAllowed String config) {
         boolean defined = false;
         String p;
         defined |= !JFXProjectProperties.isEqual(configs.getPropertyTransparent(config, JFXProjectProperties.PRELOADER_ENABLED), "false"); //NOI18N
@@ -1600,7 +1601,7 @@ private void comboBoxWebBrowserActionPerformed(java.awt.event.ActionEvent evt) {
         return false;
     }
     
-    private boolean preloaderConfigDiffersFromDefault(String config) {
+    private boolean preloaderConfigDiffersFromDefault(@NullAllowed String config) {
         return !JFXProjectProperties.isEqual(
                 configs.getPropertyTransparent(config, JFXProjectProperties.PRELOADER_ENABLED), 
                 configs.getDefaultProperty(JFXProjectProperties.PRELOADER_ENABLED)) 
@@ -1925,7 +1926,7 @@ private void comboBoxWebBrowserActionPerformed(java.awt.event.ActionEvent evt) {
 
     private static final class PlatformKey implements Comparable<PlatformKey> {
 
-        private final JavaPlatform platform;
+        @NullAllowed private final JavaPlatform platform;
         private final String displayName;
 
         private PlatformKey() {

@@ -18,6 +18,7 @@
  */
 package org.netbeans.spi.java.queries;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.queries.SourceLevelQuery;
 import org.openide.filesystems.FileObject;
 
@@ -39,6 +40,7 @@ public interface SourceLevelQueryImplementation {
      *    e.g. "5" for "1.5". These synonyms are always normalized by
      * {@link SourceLevelQuery#getSourceLevel}.
      */
+    @CheckForNull
     public String getSourceLevel(FileObject javaFile);
 
 }

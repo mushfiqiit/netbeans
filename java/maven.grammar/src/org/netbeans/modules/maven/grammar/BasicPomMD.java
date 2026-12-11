@@ -38,6 +38,7 @@ import javax.swing.JToolBar;
 import javax.swing.SwingConstants;
 import javax.swing.UIManager;
 import org.apache.maven.artifact.Artifact;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.queries.FileEncodingQuery;
 import org.netbeans.core.spi.multiview.CloseOperationState;
 import org.netbeans.core.spi.multiview.MultiViewDescription;
@@ -109,7 +110,7 @@ public class BasicPomMD implements MultiViewDescription, Serializable {
 
         private final Lookup lookup;
         private final RequestProcessor.Task task = RP.create(this);
-        private JToolBar toolbar;
+        @NullAllowed private JToolBar toolbar;
         private JPanel panel;
 
         POMView(Lookup lookup) {

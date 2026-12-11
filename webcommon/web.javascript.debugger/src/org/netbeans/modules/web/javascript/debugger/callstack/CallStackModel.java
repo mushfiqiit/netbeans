@@ -28,6 +28,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
 import javax.swing.JToolTip;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.javascript2.debug.NamesTranslator;
@@ -89,7 +90,7 @@ public final class CallStackModel extends ViewModelSupport implements TreeModel,
         setStackTrace(debugger.isSuspended() ? debugger.getCurrentCallStack() : null);
     }
 
-    private void setStackTrace(List<? extends CallFrame> stackTrace) {
+    private void setStackTrace(@NullAllowed List<? extends CallFrame> stackTrace) {
         if (stackTrace == null) {
             this.stackTrace.set(null);
         } else {

@@ -23,6 +23,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Objects;
 import javax.swing.event.ChangeEvent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.project.dependency.ProjectReload;
 import org.netbeans.modules.project.dependency.ProjectReload.ProjectState;
 import org.netbeans.modules.project.dependency.reload.ProjectReloadInternal.StateParts;
@@ -70,6 +71,7 @@ class Forwarder implements ProjectStateListener {
         }
     }
     
+    @CheckForNull
     static Forwarder create(ProjectState cached, StateParts parts, ProjectState now, boolean check) {
         StateParts oldParts = ReloadApiAccessor.get().getParts(cached);
         Map<ProjectStateData, ProjectStateData> forwardMap = new IdentityHashMap<>();

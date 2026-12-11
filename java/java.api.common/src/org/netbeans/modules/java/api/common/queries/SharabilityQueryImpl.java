@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.java.api.common.queries;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.api.common.SourceRoots;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
@@ -45,13 +46,13 @@ class SharabilityQueryImpl implements SharabilityQueryImplementation2, PropertyC
     private final AntProjectHelper helper;
     private final PropertyEvaluator evaluator;
     private final SourceRoots srcRoots;
-    private final SourceRoots testRoots;
+    @NullAllowed private final SourceRoots testRoots;
     private final List<String> additionalSourceRoots;
-    private SharabilityQueryImplementation2 delegate;
+    @NullAllowed private SharabilityQueryImplementation2 delegate;
 
     @SuppressWarnings("LeakingThisInConstructor")
     public SharabilityQueryImpl(AntProjectHelper helper, PropertyEvaluator evaluator, SourceRoots srcRoots,
-            SourceRoots testRoots, String... additionalSourceRoots) {
+            @NullAllowed SourceRoots testRoots, String... additionalSourceRoots) {
         assert helper != null;
         assert evaluator != null;
         assert srcRoots != null;

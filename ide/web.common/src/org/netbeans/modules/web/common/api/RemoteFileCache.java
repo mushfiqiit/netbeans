@@ -21,6 +21,7 @@ package org.netbeans.modules.web.common.api;
 
 import java.io.IOException;
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.web.common.spi.RemoteFileCacheImplementation;
 import org.openide.filesystems.FileObject;
 import org.openide.util.Lookup;
@@ -49,6 +50,7 @@ public final class RemoteFileCache {
      * Translates local image of remote file back to its original URL.
      * @return null or URL of the remote file
      */
+    @CheckForNull
     public static URL isRemoteFile(FileObject fo) {
         for (RemoteFileCacheImplementation impl : Lookup.getDefault().lookupAll(RemoteFileCacheImplementation.class)) {
             URL url = impl.isRemoteFile(fo);

@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.php.editor.model.impl;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.spi.indexing.support.IndexDocument;
 import org.netbeans.modules.php.editor.api.PhpElementKind;
 import org.netbeans.modules.php.editor.api.QualifiedName;
@@ -28,9 +30,9 @@ import org.netbeans.modules.php.editor.model.nodes.ASTNodeInfo;
 import org.netbeans.modules.php.editor.parser.astnodes.Scalar;
 
 class ScalarConstantElementImpl extends ModelElementImpl implements ConstantElement {
-    private final String value;
+    @NullAllowed private final String value;
 
-    ScalarConstantElementImpl(final NamespaceScopeImpl inScope, final ASTNodeInfo<Scalar> node, final String value) {
+    ScalarConstantElementImpl(final NamespaceScopeImpl inScope, final ASTNodeInfo<Scalar> node, @NullAllowed final String value) {
         super(inScope, node.getName(), inScope.getFile(), node.getRange(), PhpElementKind.CONSTANT, false);
         this.value = value;
     }
@@ -55,6 +57,7 @@ class ScalarConstantElementImpl extends ModelElementImpl implements ConstantElem
         return sb.toString();
     }
 
+    @CheckForNull
     @Override
     public String getValue() {
         return value;

@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.jshell.project;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.jshell.launch.PropertyNames;
 import java.awt.Component;
 import java.awt.event.ActionEvent;
@@ -76,13 +78,13 @@ import static org.netbeans.modules.jshell.launch.PropertyNames.*;
  */
 public class JShellOptions2 extends javax.swing.JPanel implements ItemListener {
     private final Project project;
-    private J2SECategoryExtensionProvider.ConfigChangeListener listener;
-    private ChangeListener  changeListener;
+    @NullAllowed private J2SECategoryExtensionProvider.ConfigChangeListener listener;
+    @NullAllowed private ChangeListener  changeListener;
     private Map<String, String> changedOptions = new HashMap<>();
     private List<JComponent> hideControls = new ArrayList<>();
-    private ElementHandle<TypeElement> targetClass;
-    private String oldText;
-    private ClasspathInfo cpi;
+    @NullAllowed private ElementHandle<TypeElement> targetClass;
+    @NullAllowed private String oldText;
+    @NullAllowed private ClasspathInfo cpi;
     
     /**
      * Creates new form JShellOptions
@@ -143,7 +145,7 @@ public class JShellOptions2 extends javax.swing.JPanel implements ItemListener {
         }
     }
     
-    private void classNameChanged(ActionEvent ac) {
+    private void classNameChanged(@NullAllowed ActionEvent ac) {
         final String s = source.getText().trim();
         if (s.equals(oldText)) {
             return;
@@ -190,12 +192,13 @@ public class JShellOptions2 extends javax.swing.JPanel implements ItemListener {
         storeChanges();
     }
     
-    private String message;
+    @NullAllowed private String message;
     
     public boolean isPanelValid() {
         return message == null;
     }
     
+    @CheckForNull
     public String getErrorMessage() {
         return message;
     }
@@ -636,7 +639,7 @@ public class JShellOptions2 extends javax.swing.JPanel implements ItemListener {
         disableUpdates = false;
     }
     
-    public void setClassName(String name) {
+    public void setClassName(@NullAllowed String name) {
         disableUpdates = true;
         source.setText(name);
         oldText = null;
@@ -644,7 +647,7 @@ public class JShellOptions2 extends javax.swing.JPanel implements ItemListener {
         disableUpdates = false;
     }
     
-    public void setMethodOrFieldName(String clazz, String method, String field) {
+    public void setMethodOrFieldName(@NullAllowed String clazz, @NullAllowed String method, @NullAllowed String field) {
         disableUpdates = true;
         updateMembers();
         for (int i = 0; i < cbMember.getItemCount(); i++) {

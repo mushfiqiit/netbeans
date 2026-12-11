@@ -20,6 +20,7 @@
 package org.netbeans.modules.web.clientproject.jstesting;
 
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.web.clientproject.api.jstesting.JsTestingProviders;
 import org.netbeans.spi.project.ui.support.ProjectCustomizer;
@@ -41,6 +42,7 @@ public final class CompositeCategoryProviderImpl implements ProjectCustomizer.Co
                 null);
     }
 
+    @CheckForNull
     @Override
     public JComponent createComponent(ProjectCustomizer.Category category, Lookup context) {
         if (JsTestingProviders.CUSTOMIZER_IDENT.equals(category.getName())) {

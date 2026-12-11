@@ -29,6 +29,8 @@ import java.util.Set;
 import java.util.concurrent.CompletionException;
 import java.util.concurrent.ExecutionException;
 import java.util.stream.Collectors;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.lib.chrome_devtools_protocol.debugger.CallFrame;
 import org.netbeans.lib.chrome_devtools_protocol.debugger.EvaluateOnCallFrameRequest;
@@ -135,7 +137,7 @@ public class VariablesModel extends ViewModelSupport implements TreeModel,
         }
     }
 
-    protected final Object[] getObjectChildren(Scope scope, String parentObjectPath, RemoteObject remoteObject) {
+    protected final Object[] getObjectChildren(@NullAllowed Scope scope, String parentObjectPath, RemoteObject remoteObject) {
         try {
             return dbg.getConnection()
                     .getRuntime()
@@ -164,7 +166,7 @@ public class VariablesModel extends ViewModelSupport implements TreeModel,
         return isLeaf2(node);
     }
 
-    public static boolean isLeaf2(Object node) {
+    public static boolean isLeaf2(@NullAllowed Object node) {
         if (node == ROOT) {
             return false;
         } else if (node instanceof Scope) {
@@ -247,6 +249,7 @@ public class VariablesModel extends ViewModelSupport implements TreeModel,
         throw new UnsupportedOperationException("Not supported.");
     }
 
+    @CheckForNull
     @Override
     public String getShortDescription(Object node) throws UnknownTypeException {
         if (node instanceof Variable) {
@@ -380,7 +383,7 @@ public class VariablesModel extends ViewModelSupport implements TreeModel,
     }
 
     @Override
-    public void notifyCurrentFrame(CallFrame cf) {
+    public void notifyCurrentFrame(@NullAllowed CallFrame cf) {
         if (cf == null) {
             return ;
         }

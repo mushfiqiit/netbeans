@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.gradle.newproject;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.spi.newproject.TemplateOperation;
 import java.util.Set;
 import org.netbeans.api.templates.TemplateRegistration;
@@ -118,7 +119,7 @@ public class GradleMultiWizardIterator extends BaseGradleWizardIterator {
 
     }
 
-    private static Set<SubProject> parseSubProjects(String text) {
+    private static Set<SubProject> parseSubProjects(@NullAllowed String text) {
         Set<SubProject> ret = new LinkedHashSet<>();
         if (text != null) {
             String[] lines = text.split("\\n");

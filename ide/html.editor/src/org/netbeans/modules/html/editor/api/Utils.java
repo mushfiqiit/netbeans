@@ -20,6 +20,7 @@
 package org.netbeans.modules.html.editor.api;
 
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.html.lexer.HTMLTokenId;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenHierarchy;
@@ -79,6 +80,7 @@ public class Utils {
      * @param ts a TokenSequence to be used
      * @return
      */
+    @CheckForNull
     public static Token<HTMLTokenId> findTagOpenToken(TokenSequence ts) {
         assert ts != null;
 

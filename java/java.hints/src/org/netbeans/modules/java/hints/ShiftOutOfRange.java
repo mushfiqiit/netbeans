@@ -25,6 +25,7 @@ import com.sun.source.util.Trees;
 import java.util.Map;
 import javax.lang.model.type.TypeMirror;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.modules.java.hints.errors.Utilities;
 import org.netbeans.spi.java.hints.Hint;
@@ -44,6 +45,7 @@ import org.openide.util.NbBundle;
 @Hint(displayName = "#DN_org.netbeans.modules.java.hints.ShiftOutOfRange", description = "#DESC_org.netbeans.modules.java.hints.ShiftOutOfRange", category="bitwise_operations", suppressWarnings="ShiftOutOfRange", options=Options.QUERY)
 public class ShiftOutOfRange {
 
+    @CheckForNull
     @TriggerPatterns ({
         @TriggerPattern (value="$v >> $c"),
         @TriggerPattern (value="$v >>> $c"),

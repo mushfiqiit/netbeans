@@ -21,6 +21,8 @@ package org.netbeans.modules.projectimport.eclipse.core.wizard;
 
 import javax.swing.JComponent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.WizardDescriptor;
 import org.openide.util.ChangeSupport;
 import org.openide.util.HelpCtx;
@@ -38,7 +40,7 @@ abstract class ImporterWizardPanel implements WizardDescriptor.Panel<WizardDescr
     private boolean valid;
     
     /** Error message displayed by wizard. */
-    private String errorMessage;
+    @NullAllowed private String errorMessage;
     
     static final String WORKSPACE_LOCATION_STEP =
             ProjectImporterWizard.getMessage("CTL_WorkspaceLocationStep"); // NOI18N
@@ -72,11 +74,11 @@ abstract class ImporterWizardPanel implements WizardDescriptor.Panel<WizardDescr
      * this panel. If the given <code>newError</code> is null panel is
      * considered valid. Invalid otherwise.
      */
-    protected void setErrorMessage(String newError) {
+    protected void setErrorMessage(@NullAllowed String newError) {
         setErrorMessage(newError, newError == null);
     }
     
-    protected void setErrorMessage(String newError, boolean valid) {
+    protected void setErrorMessage(@NullAllowed String newError, boolean valid) {
         boolean changed =
                 (errorMessage == null && newError != null) ||
                 (errorMessage != null && !errorMessage.equals(newError));
@@ -95,6 +97,7 @@ abstract class ImporterWizardPanel implements WizardDescriptor.Panel<WizardDescr
     }
     
     /** Returns error message used by importer wizard. */
+    @CheckForNull
     String getErrorMessage() {
         return errorMessage;
     }

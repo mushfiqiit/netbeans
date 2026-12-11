@@ -32,7 +32,7 @@ import org.openide.util.Lookup;
 public class DiagnosticUtils {
     private static final Diagnostic.ReporterControl DUMMY = new Diagnostic.ReporterControl() {
         @Override
-        public void diagnosticChanged(Collection<FileObject> files, String mimeType) {
+        public void diagnosticChanged(Collection<FileObject> files, @NullAllowed String mimeType) {
         }
     };
     

@@ -24,6 +24,7 @@ import java.beans.PropertyChangeListener;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.model.settings.SettingsModel;
 import org.netbeans.modules.options.java.api.JavaOptions;
 import org.netbeans.spi.options.OptionsPanelController;
@@ -48,8 +49,8 @@ public class MavenOptionController extends OptionsPanelController {
             "<settings xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"" +//NOI18N
             "  xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd\">" +//NOI18N
             "</settings>";//NOI18N
-    private SettingsPanel panel;
-    private SettingsModel setts;
+    @NullAllowed private SettingsPanel panel;
+    @NullAllowed private SettingsModel setts;
     private final List<PropertyChangeListener> listeners;
     /**
      * Creates a new instance of MavenOptionController

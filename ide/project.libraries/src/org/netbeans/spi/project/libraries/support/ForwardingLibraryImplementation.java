@@ -26,6 +26,7 @@ import java.net.URI;
 import java.net.URL;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.project.libraries.LibraryImplementation;
@@ -97,11 +98,13 @@ public class ForwardingLibraryImplementation implements LibraryImplementation,
         return delegate.getName();
     }
 
+    @CheckForNull
     @Override
     public String getDescription() {
         return delegate.getDescription();
     }
 
+    @CheckForNull
     @Override
     public String getLocalizingBundle() {
         return delegate.getLocalizingBundle();
@@ -118,12 +121,12 @@ public class ForwardingLibraryImplementation implements LibraryImplementation,
     }
 
     @Override
-    public void setDescription(String text) {
+    public void setDescription(@NullAllowed String text) {
         delegate.setDescription(text);
     }
 
     @Override
-    public void setLocalizingBundle(String resourceName) {
+    public void setLocalizingBundle(@NullAllowed String resourceName) {
         delegate.setLocalizingBundle(resourceName);
     }
 
@@ -143,7 +146,7 @@ public class ForwardingLibraryImplementation implements LibraryImplementation,
     }
 
     @Override
-    public void setDisplayName(String displayName) {
+    public void setDisplayName(@NullAllowed String displayName) {
         if (!LibrariesSupport.supportsDisplayName(delegate)) {
             throw new UnsupportedOperationException(String.format(
                 "Delegate: %s does not support displayName",       //NOI18N
@@ -152,6 +155,7 @@ public class ForwardingLibraryImplementation implements LibraryImplementation,
         LibrariesSupport.setDisplayName(delegate, displayName);
     }
 
+    @CheckForNull
     @Override
     public String getDisplayName() {
         if (!LibrariesSupport.supportsDisplayName(delegate)) {

@@ -35,9 +35,9 @@ public final class ConvertedLine {
 
     private final String text;
 
-    private final OutputListener listener;
+    @NullAllowed private final OutputListener listener;
 
-    private ConvertedLine(String text, OutputListener listener) {
+    private ConvertedLine(String text, @NullAllowed OutputListener listener) {
         assert text != null;
 
         this.text = text;

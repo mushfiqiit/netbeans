@@ -22,6 +22,7 @@ package org.netbeans.modules.keyring.mac;
 import com.sun.jna.Library;
 import com.sun.jna.Native;
 import com.sun.jna.Pointer;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * @see <a href="http://developer.apple.com/mac/library/DOCUMENTATION/Security/Reference/keychainservices/Reference/reference.html">Security Framework Reference</a>
@@ -31,7 +32,7 @@ public interface SecurityLibrary extends Library {
     SecurityLibrary LIBRARY = Native.load("Security", SecurityLibrary.class);
 
     int SecKeychainAddGenericPassword(
-            Pointer keychain,
+            @NullAllowed Pointer keychain,
             int serviceNameLength,
             byte[] serviceName,
             int accountNameLength,
@@ -43,13 +44,13 @@ public interface SecurityLibrary extends Library {
 
     int SecKeychainItemModifyContent(
             Pointer/*SecKeychainItemRef*/ itemRef,
-            Pointer/*SecKeychainAttributeList**/ attrList,
+            @NullAllowed Pointer/*SecKeychainAttributeList**/ attrList,
             int length,
             byte[] data
     );
 
     int SecKeychainFindGenericPassword(
-            Pointer keychainOrArray,
+            @NullAllowed Pointer keychainOrArray,
             int serviceNameLength,
             byte[] serviceName,
             int accountNameLength,
@@ -65,7 +66,7 @@ public interface SecurityLibrary extends Library {
 
     Pointer/*CFString*/ SecCopyErrorMessageString(
             int status,
-            Pointer reserved
+            @NullAllowed Pointer reserved
             );
 
     // http://developer.apple.com/library/mac/#documentation/CoreFoundation/Reference/CFStringRef/Reference/reference.html

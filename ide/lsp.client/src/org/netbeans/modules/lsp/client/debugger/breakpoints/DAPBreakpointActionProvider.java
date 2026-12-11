@@ -26,6 +26,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.ActionsManager;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.DebuggerManager;
@@ -120,6 +121,7 @@ extends ActionsProviderSupport implements PropertyChangeListener {
         return ACTIONS;
     }
 
+    @CheckForNull
     private static Line getCurrentLine () {
         FileObject fo = EditorContextDispatcher.getDefault().getCurrentFile();
         //System.out.println("n = "+n+", FO = "+fo+" => is ANT = "+isAntFile(fo));

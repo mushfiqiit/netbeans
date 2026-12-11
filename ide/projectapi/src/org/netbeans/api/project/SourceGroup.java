@@ -21,6 +21,7 @@ package org.netbeans.api.project;
 
 import java.beans.PropertyChangeListener;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.filesystems.FileObject;
 
 // XXX should be PROP_* constants for rootFolder, name, displayName, icon
@@ -65,6 +66,7 @@ public interface SourceGroup {
      * @param opened if true, may select an alternative "open" variant
      * @return an icon, or null if no specific icon is needed
      */
+    @CheckForNull
     Icon getIcon(boolean opened);
 
     /**

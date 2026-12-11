@@ -27,6 +27,7 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.project.ui.support.ProjectChooser;
 import org.netbeans.spi.project.ui.templates.support.Templates;
 import org.openide.WizardDescriptor;
@@ -99,6 +100,7 @@ class SampleVisualPanel extends JPanel {
         listeners.remove(listener);
     }
 
+    @CheckForNull
     String getErrorMessage() {
         String error = validateProjectName();
         if (error != null) {
@@ -111,6 +113,7 @@ class SampleVisualPanel extends JPanel {
         return null;
     }
 
+    @CheckForNull
     private String validateProjectName() {
         String projectName = getProjectName();
         if (projectName.isEmpty()) {
@@ -119,6 +122,7 @@ class SampleVisualPanel extends JPanel {
         return null;
     }
 
+    @CheckForNull
     private String validateProjectLocation() {
         File projectLocation = FileUtil.normalizeFile(new File(getProjectLocation()).getAbsoluteFile());
         if (!projectLocation.isDirectory()) {

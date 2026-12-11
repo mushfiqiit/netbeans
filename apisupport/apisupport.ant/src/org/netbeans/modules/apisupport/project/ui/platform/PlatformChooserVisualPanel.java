@@ -27,6 +27,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import javax.swing.JFileChooser;
 import javax.swing.filechooser.FileFilter;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.ui.ModuleUISettings;
 import org.netbeans.modules.apisupport.project.api.BasicVisualPanel;
 import org.netbeans.modules.apisupport.project.universe.NbPlatform;
@@ -129,7 +130,7 @@ public class PlatformChooserVisualPanel extends BasicVisualPanel
         }
     }
     
-    private void setPlafLabel(String label) {
+    private void setPlafLabel(@NullAllowed String label) {
         plafNameValue.setText(label);
         plafNameValue.setCaretPosition(0);
         storeData();

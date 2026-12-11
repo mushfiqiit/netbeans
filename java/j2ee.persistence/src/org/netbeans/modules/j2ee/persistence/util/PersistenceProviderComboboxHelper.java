@@ -35,6 +35,8 @@ import javax.swing.DefaultListCellRenderer;
 import javax.swing.JComboBox;
 import javax.swing.JList;
 import javax.swing.JSeparator;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.project.Project;
@@ -204,6 +206,7 @@ public final class PersistenceProviderComboboxHelper {
      * it has to be the first element in the model.
      * @return the default provider or null if is not supported.
      */ 
+    @CheckForNull
     private Provider getDefaultProvider(ComboBoxModel providers){
         if (!providerSupplier.supportsDefaultProvider()){
             return null;
@@ -243,9 +246,9 @@ public final class PersistenceProviderComboboxHelper {
 
     private static class PersistenceProviderCellRenderer extends DefaultListCellRenderer {
         
-        Provider defaultProvider;
+        @NullAllowed Provider defaultProvider;
         
-        PersistenceProviderCellRenderer(Provider defaultProvider) {
+        PersistenceProviderCellRenderer(@NullAllowed Provider defaultProvider) {
             this.defaultProvider = defaultProvider;
         }
         

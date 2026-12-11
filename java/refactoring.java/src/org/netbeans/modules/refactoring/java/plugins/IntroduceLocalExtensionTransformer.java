@@ -34,6 +34,8 @@ import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.ElementFilter;
 import javax.lang.model.util.Types;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.*;
 import org.netbeans.modules.refactoring.api.Problem;
 import org.netbeans.modules.refactoring.java.RefactoringUtils;
@@ -57,7 +59,7 @@ public class IntroduceLocalExtensionTransformer extends RefactoringVisitor {
     private static final Logger LOG = Logger.getLogger(IntroduceLocalExtensionTransformer.class.getName());
     private static final String DELEGATE = "delegate"; //NOI18N
     private final IntroduceLocalExtensionRefactoring refactoring;
-    private Problem problem;
+    @NullAllowed private Problem problem;
     private String fqn;
     private boolean initialized;
     private final Map<ElementHandle<Element>, String[]> getterSetterMap;
@@ -599,7 +601,7 @@ public class IntroduceLocalExtensionTransformer extends RefactoringVisitor {
         }
     }
 
-    private void addConstructors(final TypeElement origClass, List<Tree> members, Modifier needed) {
+    private void addConstructors(final TypeElement origClass, List<Tree> members, @NullAllowed Modifier needed) {
         final GeneratorUtilities genUtils = GeneratorUtilities.get(workingCopy);
 
         Tree type = make.Type(origClass.asType());
@@ -963,6 +965,7 @@ public class IntroduceLocalExtensionTransformer extends RefactoringVisitor {
         return scan(node.getExpression(), p);
     }
 
+    @CheckForNull
     @Override
     public Tree visitUnary(UnaryTree node, Element p) {
         if (!refactoring.getReplace()) {
@@ -1113,6 +1116,7 @@ public class IntroduceLocalExtensionTransformer extends RefactoringVisitor {
         return name;
     }
 
+    @CheckForNull
     private String trimNewLines(String javadoc) {
         if (javadoc == null) {
             return null;
@@ -1140,6 +1144,7 @@ public class IntroduceLocalExtensionTransformer extends RefactoringVisitor {
         return ((st > 0) || (len < val.length)) ? javadoc.substring(st, len) : javadoc;
     }
 
+    @CheckForNull
     Problem getProblem() {
         return problem;
     }
@@ -1403,9 +1408,9 @@ public class IntroduceLocalExtensionTransformer extends RefactoringVisitor {
 
     private static class SourceVersionAcceptor implements Acceptor {
 
-        private final SourceVersion minimalVersion;
+        @NullAllowed private final SourceVersion minimalVersion;
 
-        public SourceVersionAcceptor(SourceVersion minimalVersion) {
+        public SourceVersionAcceptor(@NullAllowed SourceVersion minimalVersion) {
             this.minimalVersion = minimalVersion;
         }
 
@@ -1424,7 +1429,7 @@ public class IntroduceLocalExtensionTransformer extends RefactoringVisitor {
             this(fqn, methodName, null);
         }
 
-        public MethodExistsAcceptor(String fqn, String methodName, SourceVersion minimalVersion) {
+        public MethodExistsAcceptor(String fqn, String methodName, @NullAllowed SourceVersion minimalVersion) {
             super(minimalVersion);
             this.fqn = fqn;
             this.methodName = methodName;

@@ -42,21 +42,21 @@ public final class RepositoryInfo {
 
     private final String id;
     private final @NonNull String name;
-    private final String repositoryPath;
-    private final String repositoryUrl;
-    private final String indexUpdateUrl;
+    @NullAllowed private final String repositoryPath;
+    @NullAllowed private final String repositoryUrl;
+    @NullAllowed private final String indexUpdateUrl;
     private final List<RepositoryInfo> mirrorOf = new ArrayList<>();
     
     private final PropertyChangeSupport support = new PropertyChangeSupport(this);
     
     private MirrorStrategy mirrorStrategy = MirrorStrategy.NON_WILDCARD;
 
-    public RepositoryInfo(String id, @NullAllowed String name, String repositoryPath, String repositoryUrl) throws URISyntaxException {
+    public RepositoryInfo(String id, @NullAllowed String name, @NullAllowed String repositoryPath, @NullAllowed String repositoryUrl) throws URISyntaxException {
         this(id, name, repositoryPath, repositoryUrl, null);
     }
     @SuppressWarnings("ResultOfObjectAllocationIgnored")
-    RepositoryInfo(String id, @NullAllowed String name, String repositoryPath,
-            String repositoryUrl, String indexUpdateUrl) throws URISyntaxException {
+    RepositoryInfo(String id, @NullAllowed String name, @NullAllowed String repositoryPath,
+            @NullAllowed String repositoryUrl, @NullAllowed String indexUpdateUrl) throws URISyntaxException {
         this.id = id;
         this.name = name != null ? name : id;
         this.repositoryPath = repositoryPath;

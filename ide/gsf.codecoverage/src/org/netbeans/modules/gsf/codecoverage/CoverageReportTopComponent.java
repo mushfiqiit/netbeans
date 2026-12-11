@@ -48,6 +48,8 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.TableCellRenderer;
 import javax.swing.table.TableColumnModel;
 import javax.swing.table.TableModel;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.modules.gsf.codecoverage.api.CoverageProvider;
@@ -79,7 +81,7 @@ final class CoverageReportTopComponent extends TopComponent {
     private static final String PREFERRED_ID = "CoverageReportTopComponent"; // NOI18N
     private final int[] minColumnWidths = {300, 100, 50, 110};
 
-    CoverageReportTopComponent(Project project, List<FileCoverageSummary> results) {
+    CoverageReportTopComponent(Project project, @NullAllowed List<FileCoverageSummary> results) {
         model = new CoverageTableModel(results);
         this.project = project;
         initComponents();
@@ -356,7 +358,7 @@ final class CoverageReportTopComponent extends TopComponent {
         return PREFERRED_ID;
     }
 
-    void updateData(List<FileCoverageSummary> results) {
+    void updateData(@NullAllowed List<FileCoverageSummary> results) {
         assert EventQueue.isDispatchThread();
         model = new CoverageTableModel(results);
         table.setModel(model);
@@ -376,11 +378,11 @@ final class CoverageReportTopComponent extends TopComponent {
     private static class CoverageTableModel implements TableModel {
 
         List<FileCoverageSummary> results;
-        FileCoverageSummary total;
+        @NullAllowed FileCoverageSummary total;
         //List<TableModelListener> listeners = new ArrayList<TableModelListener>();
         float totalCoverage = 0.0f;
 
-        public CoverageTableModel(List<FileCoverageSummary> results) {
+        public CoverageTableModel(@NullAllowed List<FileCoverageSummary> results) {
             if (results == null || results.isEmpty()) {
                 results = new ArrayList<>();
             } else {
@@ -411,6 +413,7 @@ final class CoverageReportTopComponent extends TopComponent {
             this.results = results;
         }
 
+        @CheckForNull
         FileCoverageSummary getCoverageSummary() {
             return total;
         }

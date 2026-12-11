@@ -23,6 +23,8 @@ import java.util.Collection;
 import java.util.HashSet;
 import javax.lang.model.element.ExecutableElement;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CancellableTask;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.ElementHandle;
@@ -37,7 +39,7 @@ import org.openide.util.NbBundle;
 final class OverriddenAbsMethodFinder implements CancellableTask<CompilationController>{
 
     private final HashSet<ElementHandle<ExecutableElement>> allMethods;
-    private Problem problem;
+    @NullAllowed private Problem problem;
     
     OverriddenAbsMethodFinder(HashSet<ElementHandle<ExecutableElement>> allMethods) {
         this.allMethods = allMethods;
@@ -64,6 +66,7 @@ final class OverriddenAbsMethodFinder implements CancellableTask<CompilationCont
         }
     }
 
+    @CheckForNull
     public Problem getProblem() {
         return problem;
     }

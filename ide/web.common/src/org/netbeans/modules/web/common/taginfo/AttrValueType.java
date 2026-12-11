@@ -19,6 +19,10 @@
 
 package org.netbeans.modules.web.common.taginfo;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  *
  * @author Tomasz.Slota@Sun.COM
@@ -34,22 +38,24 @@ public class AttrValueType {
         return new AttrValueType("enum", possibleValues); //NOI18N
     }
 
-    private String name = null;
-    private  String possibleValues[] = null;
+    @NullAllowed private String name = null;
+    @NullAllowed private  String possibleValues[] = null;
 
     protected AttrValueType(String name) {
         this(name, null);
     }
 
-    protected AttrValueType(String name, String possibleValues[]){
+    protected AttrValueType(String name, @NullAllowed String possibleValues[]){
         this.name = name;
         this.possibleValues = possibleValues;
     }
 
+    @CheckForNull
     public String getName() {
         return name;
     }
 
+    @CheckForNull
     public String[] getPossibleValues() {
         return possibleValues;
     }

@@ -65,7 +65,9 @@ import org.eclipse.lsp4j.TextEdit;
 import org.eclipse.lsp4j.VersionedTextDocumentIdentifier;
 import org.eclipse.lsp4j.WorkspaceEdit;
 import org.eclipse.lsp4j.jsonrpc.messages.Either;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.lsp.StructureElement;
 import org.netbeans.modules.editor.java.Utilities;
@@ -174,6 +176,7 @@ public class Utils {
         return SymbolKind.Object;
     }
     
+    @CheckForNull
     public static List<SymbolTag> elementTags2SymbolTags (Set<StructureElement.Tag> tags) {
         if (tags != null) {
             // we now have only deprecated tag
@@ -296,6 +299,7 @@ public class Utils {
         return null;
     }
 
+    @CheckForNull
     public static String detail(CompilationInfo info, Element e, boolean fqn) {
         switch (e.getKind()) {
             case FIELD:
@@ -367,7 +371,7 @@ public class Utils {
         }
     }
 
-    public static int getOffset(StyledDocument doc, Position pos) {
+    public static int getOffset(@NullAllowed StyledDocument doc, Position pos) {
         return NbDocument.findLineOffset(doc,pos.getLine()) + pos.getCharacter();
     }
 
@@ -441,7 +445,7 @@ public class Utils {
      * @param collapseWhitespaces to collapse 
      * @return plaintext
      */
-    public static String html2plain(String s, boolean collapseWhitespaces) {
+    public static String html2plain(@NullAllowed String s, boolean collapseWhitespaces) {
         if (s == null) {
             return null;
         }
@@ -521,11 +525,11 @@ public class Utils {
      * @param s html text
      * @return plaintext
      */
-    public static String html2plain(String s) {
+    public static String html2plain(@NullAllowed String s) {
         return html2plain(s, false);
     }
 
-    public static String encodeCommand(String cmd, NbCodeClientCapabilities capa) {
+    public static String encodeCommand(String cmd, @NullAllowed NbCodeClientCapabilities capa) {
         String prefix = capa != null ? capa.getCommandPrefix()
                                      : DEFAULT_COMMAND_PREFIX;
 
@@ -564,7 +568,7 @@ public class Utils {
         return t == null ? "" : t;
     }
     
-    public static WorkspaceEdit workspaceEditFromApi(org.netbeans.api.lsp.WorkspaceEdit edit, String uri, NbCodeLanguageClient client) {
+    public static WorkspaceEdit workspaceEditFromApi(org.netbeans.api.lsp.WorkspaceEdit edit, @NullAllowed String uri, NbCodeLanguageClient client) {
         Set<String> createdResources = new HashSet<>();
         List<Either<TextDocumentEdit, ResourceOperation>> documentChanges = new ArrayList<>();
         for (Union2<org.netbeans.api.lsp.TextDocumentEdit, org.netbeans.api.lsp.ResourceOperation> parts : edit.getDocumentChanges()) {

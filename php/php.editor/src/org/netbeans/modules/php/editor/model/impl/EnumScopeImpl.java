@@ -26,6 +26,7 @@ import java.util.List;
 import java.util.Set;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.spi.indexing.support.IndexDocument;
 import org.netbeans.modules.php.api.util.StringUtils;
 import org.netbeans.modules.php.editor.api.ElementQuery;
@@ -59,7 +60,7 @@ import org.netbeans.modules.php.editor.parser.astnodes.Variable;
 class EnumScopeImpl extends TypeScopeImpl implements EnumScope, VariableNameFactory {
 
     private final Collection<QualifiedName> usedTraits = new HashSet<>();
-    private final QualifiedName backingType;
+    @NullAllowed private final QualifiedName backingType;
 
     EnumScopeImpl(Scope inScope, EnumDeclarationInfo nodeInfo, boolean isDeprecated) {
         super(inScope, nodeInfo, isDeprecated);

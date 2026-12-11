@@ -24,6 +24,8 @@ import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.Modifier;
 import javax.lang.model.element.TypeElement;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.fileinfo.NonRecursiveFolder;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.TreePathHandle;
@@ -46,7 +48,7 @@ public class InnerToOuterRefactoringUI implements RefactoringUI, JavaRefactoring
     // reference to pull up refactoring this UI object corresponds to
     private InnerToOuterRefactoring refactoring;
     // UI panel for collecting parameters
-    private InnerToOuterPanel panel;
+    @NullAllowed private InnerToOuterPanel panel;
     
     private boolean disableDeclareFields;
 
@@ -81,12 +83,14 @@ public class InnerToOuterRefactoringUI implements RefactoringUI, JavaRefactoring
         return panel;
     }
 
+    @CheckForNull
     @Override
     public Problem setParameters() {
         captureParameters();
         return refactoring.checkParameters();
     }
     
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         captureParameters();
@@ -128,6 +132,7 @@ public class InnerToOuterRefactoringUI implements RefactoringUI, JavaRefactoring
         refactoring.setReferenceName(panel.getReferenceName());
     }
 
+    @CheckForNull
     @Override
     public RefactoringUI create(CompilationInfo info, TreePathHandle[] handles, FileObject[] files, NonRecursiveFolder[] packages) {
         assert handles.length == 1;

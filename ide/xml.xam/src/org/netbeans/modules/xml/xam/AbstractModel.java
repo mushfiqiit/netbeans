@@ -40,6 +40,7 @@ import javax.swing.undo.UndoManager;
 import javax.swing.undo.UndoableEdit;
 import javax.swing.undo.UndoableEditSupport;
 import org.netbeans.api.annotations.common.CheckReturnValue;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.xml.xam.Model.State;
 import org.openide.util.RequestProcessor;
 
@@ -63,9 +64,9 @@ public abstract class AbstractModel<T extends Component<T>>
     private boolean inSync;
     private boolean inUndoRedo;
     private EventListenerList componentListeners;
-    private Transaction transaction;
+    @NullAllowed private Transaction transaction;
     private ModelSource source;
-    private UndoableEditListener[] savedUndoableEditListeners;
+    @NullAllowed private UndoableEditListener[] savedUndoableEditListeners;
     
     public AbstractModel(ModelSource source) {
         this.source = source;
@@ -469,7 +470,7 @@ public abstract class AbstractModel<T extends Component<T>>
         private final List<ComponentEvent> componentListenerEvents;
         private final Thread transactionThread;
         private boolean eventAdded;
-        private Boolean eventsAddedAfterFiring;
+        @NullAllowed private Boolean eventsAddedAfterFiring;
         private boolean hasEvents;
         
         public Transaction() {

@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.git.ui.repository;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.*;
 import org.openide.windows.TopComponent;
 import org.openide.windows.WindowManager;
@@ -44,7 +45,7 @@ public class GitRepositoryTopComponent extends TopComponent implements Externali
     private RepositoryBrowserPanel         repositoryPanel;
     public static final String     PREFERRED_ID = "GitRepositories"; // NOI18N
     
-    private static GitRepositoryTopComponent instance;
+    @NullAllowed private static GitRepositoryTopComponent instance;
 
     public GitRepositoryTopComponent () {
         putClientProperty("SlidingName", NbBundle.getMessage(GitRepositoryTopComponent.class, "CTL_Repository_TopComponent_Title")); //NOI18N

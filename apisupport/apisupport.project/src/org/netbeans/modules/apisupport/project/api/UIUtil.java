@@ -39,6 +39,8 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.filechooser.FileFilter;
 import javax.swing.filechooser.FileView;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.templates.TemplateRegistration;
 import static org.netbeans.modules.apisupport.project.api.Bundle.*;
 import org.netbeans.spi.project.ui.PrivilegedTemplates;
@@ -93,7 +95,7 @@ public final class UIUtil {
         public void changedUpdate(DocumentEvent e) { insertUpdate(null); }
     }
     
-    private static Reference<JFileChooser> iconChooser;
+    @NullAllowed private static Reference<JFileChooser> iconChooser;
     
     /**
      * Returns an instance of {@link javax.swing.JFileChooser} permitting
@@ -135,6 +137,7 @@ public final class UIUtil {
             setMultiSelectionEnabled(false);
             addChoosableFileFilter(new IconFilter());
             setFileView(new FileView() {
+                @CheckForNull
                 public @Override Icon getIcon(File f) {
                     // Show icons right in the chooser, to make it easier to find
                     // the right one.

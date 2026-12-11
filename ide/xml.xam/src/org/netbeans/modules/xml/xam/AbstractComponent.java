@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * An abstract implementation of the Component. It implies modification capabilities.
@@ -35,7 +36,7 @@ import java.util.List;
  * @author Chris Webster
  */
 public abstract class AbstractComponent<C extends Component<C>> implements Component<C> {
-    private C parent;
+    @NullAllowed private C parent;
     private List<C> children = null;
     private AbstractModel model;
     
@@ -73,7 +74,7 @@ public abstract class AbstractComponent<C extends Component<C>> implements Compo
         return parent;
     }
     
-    protected synchronized void setParent(C component) {
+    protected synchronized void setParent(@NullAllowed C component) {
         parent = component;
     }
     
@@ -217,7 +218,7 @@ public abstract class AbstractComponent<C extends Component<C>> implements Compo
         getModel().validateWrite();
     }
     
-    protected void firePropertyChange(String propName, Object oldValue, Object newValue) {
+    protected void firePropertyChange(@NullAllowed String propName, @NullAllowed Object oldValue, @NullAllowed Object newValue) {
         PropertyChangeEvent event =
                 new PropertyChangeEvent(this,propName,oldValue,newValue);
         getModel().firePropertyChangeEvent(event);
@@ -344,9 +345,9 @@ public abstract class AbstractComponent<C extends Component<C>> implements Compo
      * @param index relative to first instance of type, index = firstpos
      * @param type which index should be relative to
      */
-    protected synchronized void insertAtIndex(String propertyName,
+    protected synchronized void insertAtIndex(@NullAllowed String propertyName,
             C component, int index,
-            Class<? extends C> type) {
+            @NullAllowed Class<? extends C> type) {
         verifyWrite();
         checkNullOrDuplicateChild(component);
         if (type != null) {
@@ -395,13 +396,13 @@ public abstract class AbstractComponent<C extends Component<C>> implements Compo
      * empty collection will append the child
      */
     protected void setChild(Class<? extends C> classType, String propertyName,
-            C newComponent, Collection<Class<? extends C>> typeList){
+            @NullAllowed C newComponent, Collection<Class<? extends C>> typeList){
         //
         setChildAfter(classType, propertyName, newComponent, typeList);
     }
     
     protected void setChildAfter(Class<? extends C> classType, 
-            String propertyName, C newComponent,
+            String propertyName, @NullAllowed C newComponent,
             Collection<Class<? extends C>> typeList){
         //
         setChild(classType, propertyName, newComponent, typeList, false);
@@ -415,7 +416,7 @@ public abstract class AbstractComponent<C extends Component<C>> implements Compo
     }
     
     protected synchronized void setChild(Class<? extends C> classType, 
-            String propertyName, C newComponent,
+            String propertyName, @NullAllowed C newComponent,
             Collection<Class<? extends C>> typeList, boolean before){
         //
         //remove all children of type classType

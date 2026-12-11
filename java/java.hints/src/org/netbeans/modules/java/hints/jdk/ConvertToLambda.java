@@ -28,6 +28,7 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.JavaSource.Phase;
 import org.netbeans.api.java.source.WorkingCopy;
@@ -61,6 +62,7 @@ public class ConvertToLambda {
     @BooleanOption(displayName = "#LBL_Javac_canUseLambda_preferMemberReferences", tooltip = "#TP_Javac_canUseLambda_preferMemberReferences", defaultValue=DEF_PREFER_MEMBER_REFERENCES) //NOI18N
     static final String KEY_PREFER_MEMBER_REFERENCES = "prefer-member-references"; //NOI18N
 
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern("new $clazz($params$) { $method; }") //NOI18N
     })

@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.docker.api;
 
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  *
  * @author Petr Hejl
@@ -28,7 +30,7 @@ public class DockerException extends Exception {
         super(message);
     }
 
-    public DockerException(Throwable cause) {
+    public DockerException(@NullAllowed Throwable cause) {
         super(cause);
     }
 

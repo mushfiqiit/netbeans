@@ -30,6 +30,7 @@ import java.util.Set;
 import java.util.concurrent.Callable;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.git.GitBlameResult;
 import org.netbeans.libs.git.GitBranch;
 import org.netbeans.libs.git.GitCherryPickResult;
@@ -73,7 +74,7 @@ import org.openide.util.RequestProcessor;
 public final class GitClient {
     
     private final org.netbeans.libs.git.GitClient delegate;
-    private final GitProgressSupport progressSupport;
+    @NullAllowed private final GitProgressSupport progressSupport;
     private final boolean handleAuthenticationIssues;
     private static final int CLEANUP_TIME = 15000;
     private static final List<org.netbeans.libs.git.GitClient> unusedClients = new LinkedList<org.netbeans.libs.git.GitClient>();
@@ -191,7 +192,7 @@ public final class GitClient {
     private final File repositoryRoot;
     private boolean released;
 
-    public GitClient (File repository, GitProgressSupport progressSupport, boolean handleAuthenticationIssues) throws GitException {
+    public GitClient (File repository, @NullAllowed GitProgressSupport progressSupport, boolean handleAuthenticationIssues) throws GitException {
         this.repositoryRoot = repository;
         delegate = GitRepository.getInstance(repository).createClient();
         this.progressSupport = progressSupport;
@@ -243,7 +244,7 @@ public final class GitClient {
         }, "catIndexEntry"); //NOI18N
     }
 
-    public void checkout (final File[] roots, final String revision, final boolean recursively, final ProgressMonitor monitor) throws GitException.MissingObjectException, GitException {
+    public void checkout (final File[] roots, @NullAllowed final String revision, final boolean recursively, final ProgressMonitor monitor) throws GitException.MissingObjectException, GitException {
         new CommandInvoker().runMethod(new Callable<Void>() {
 
             @Override

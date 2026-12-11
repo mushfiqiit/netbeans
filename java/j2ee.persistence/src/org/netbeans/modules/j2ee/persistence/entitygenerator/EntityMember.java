@@ -19,6 +19,7 @@
 package org.netbeans.modules.j2ee.persistence.entitygenerator;
 
 import java.util.Locale;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.dbschema.ColumnElement;
 import org.netbeans.modules.j2ee.persistence.dd.JavaPersistenceQLKeywords;
 import org.netbeans.modules.j2ee.persistence.entitygenerator.EntityRelation.CollectionType;
@@ -261,6 +262,7 @@ public abstract class EntityMember {
      * @return the length, <code>null</code> if it is not a character type
      * field or there is no length.
      */
+    @CheckForNull
     public abstract Integer getLength();
 
     /** 
@@ -269,6 +271,7 @@ public abstract class EntityMember {
      * @return the precision, <code>null</code> if it is not a numeric type
      * field or there is no precision.
      */
+    @CheckForNull
     public abstract Integer getPrecision();
 
     /** 
@@ -277,6 +280,7 @@ public abstract class EntityMember {
      * @return the scale, <code>null</code> if it is not a numeric type
      * field or there is no scale.
      */
+    @CheckForNull
     public abstract Integer getScale();
     
     /**

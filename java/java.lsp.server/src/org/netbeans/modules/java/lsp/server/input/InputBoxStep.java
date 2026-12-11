@@ -23,6 +23,7 @@ import org.eclipse.lsp4j.jsonrpc.util.Preconditions;
 import org.eclipse.lsp4j.jsonrpc.validation.NonNull;
 import org.eclipse.xtext.xbase.lib.Pure;
 import org.eclipse.xtext.xbase.lib.util.ToStringBuilder;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -52,7 +53,7 @@ public final class InputBoxStep extends ShowInputBoxParams {
         this.stepId = Preconditions.checkNotNull(stepId, "stepId");
     }
 
-    public InputBoxStep(final int totalSteps, @NonNull final String stepId, final String title, @NonNull final String prompt, @NonNull final String value, final boolean password) {
+    public InputBoxStep(final int totalSteps, @NonNull final String stepId, @NullAllowed final String title, @NonNull final String prompt, @NonNull final String value, final boolean password) {
         super(title, prompt, value, password);
         this.totalSteps = totalSteps;
         this.stepId = Preconditions.checkNotNull(stepId, "stepId");

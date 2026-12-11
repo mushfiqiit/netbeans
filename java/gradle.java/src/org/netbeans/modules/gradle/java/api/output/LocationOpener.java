@@ -29,6 +29,7 @@ import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.ExecutableElement;
 import javax.lang.model.util.ElementFilter;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.classpath.GlobalPathRegistry;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.JavaSource;
@@ -119,6 +120,7 @@ public final class LocationOpener {
     }
 
 
+    @CheckForNull
     private Element getClassElement(Element element, String[] classNames, int startIndex) {
         if (element != null && element.getKind() == ElementKind.CLASS &&
                 element.getSimpleName().contentEquals(classNames[startIndex])) {

@@ -35,6 +35,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.modules.project.spi.intern.ProjectIDEServices;
 import org.netbeans.modules.project.spi.intern.ProjectIDEServicesImplementation.UserQuestionExceptionCallback;
@@ -70,10 +72,10 @@ final class ProjectProperties {
     private final Map<String,PP> properties = new HashMap<String,PP>();
     
     /** @see #getStockPropertyPreprovider */
-    private PropertyProvider stockPropertyPreprovider = null;
+    @NullAllowed private PropertyProvider stockPropertyPreprovider = null;
     
     /** @see #getStandardPropertyEvaluator */
-    private PropertyEvaluator standardPropertyEvaluator = null;
+    @NullAllowed private PropertyEvaluator standardPropertyEvaluator = null;
     
     /**
      * Create a project properties helper object.
@@ -143,9 +145,9 @@ final class ProjectProperties {
 
         private final String path;
         private final AntProjectHelper helper;
-        private EditableProperties properties = null;
+        @NullAllowed private EditableProperties properties = null;
         private boolean loaded = false;
-        private Throwable reloadedStackTrace;
+        @NullAllowed private Throwable reloadedStackTrace;
         private final ChangeSupport cs = new ChangeSupport(this);
         /** Atomic actions in use to save XML files. */
         private final Set<AtomicAction> saveActions = Collections.newSetFromMap(new WeakHashMap<>());
@@ -154,7 +156,7 @@ final class ProjectProperties {
         //#239999 - preventing properties file from saving, when no changes are done
 
         private boolean filePropertiesChanged;
-        private EditableProperties cachedPropertiesFromFile;
+        @NullAllowed private EditableProperties cachedPropertiesFromFile;
         
         public PP(String path, AntProjectHelper helper) {
             this.path = path;
@@ -177,6 +179,7 @@ final class ProjectProperties {
          * @return {@link EditableProperties} or null
          * Threading: called under shared lock
          */
+        @CheckForNull
         public EditableProperties getEditablePropertiesOrNull() {
             lazyAttachListener();
             if (!loaded) {
@@ -382,7 +385,7 @@ final class ProjectProperties {
             }
         }
         
-        private void diskChange(FileEvent fe) {
+        private void diskChange(@NullAllowed FileEvent fe) {
             boolean writing = false;
             if (fe != null) {
                 synchronized (saveActions) {
@@ -428,7 +431,7 @@ final class ProjectProperties {
 
     }
     
-    static File antJar;
+    @NullAllowed static File antJar;
     private static synchronized File antJar() {
         if (antJar == null) {
             antJar = InstalledFileLocator.getDefault().locate("ant/lib/ant.jar", "org.apache.tools.ant.module", false); // NOI18N

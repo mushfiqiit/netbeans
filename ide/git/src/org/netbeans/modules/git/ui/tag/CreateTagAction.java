@@ -22,6 +22,7 @@ import java.io.File;
 import java.util.concurrent.Callable;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.libs.git.GitBranch;
 import org.netbeans.modules.git.client.GitClient;
 import org.netbeans.libs.git.GitException;
@@ -94,6 +95,7 @@ public class CreateTagAction extends SingleRepositoryAction {
             this.client = client;
         }
         
+        @CheckForNull
         @Override
         public GitTag call () {
             try {

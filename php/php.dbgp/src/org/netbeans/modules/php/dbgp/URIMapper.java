@@ -32,6 +32,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileUtil;
 import org.openide.util.Exceptions;
@@ -46,16 +48,19 @@ import org.openide.util.Utilities;
 abstract class URIMapper {
     private static final Logger LOGGER = Logger.getLogger(URIMapper.class.getName());
 
+    @CheckForNull
     abstract File toSourceFile(URI remoteURI);
 
+    @CheckForNull
     abstract URI toWebServerURI(File localFile, boolean includeHostPart);
 
+    @CheckForNull
     URI toWebServerURI(File localFile) {
         return toWebServerURI(localFile, true);
     }
 
     static URIMapper.MultiMapper createMultiMapper(URI webServerURI, FileObject sourceFileObj,
-            FileObject sourceRoot, List<Pair<String, String>> pathMapping) {
+            @NullAllowed FileObject sourceRoot, List<Pair<String, String>> pathMapping) {
         //typicaly should be mappers called in this order:
         //- 1. mapper provided by user via project UI if any
         //- 2. base mapper
@@ -101,7 +106,8 @@ abstract class URIMapper {
         return mergedMapper;
     }
 
-    static URIMapper createDefaultMapper(URI webServerURI, FileObject sourceFileObj, FileObject sourceRoot) {
+    @CheckForNull
+    static URIMapper createDefaultMapper(URI webServerURI, FileObject sourceFileObj, @NullAllowed FileObject sourceRoot) {
         if (sourceRoot == null) {
             return null;
         }
@@ -162,6 +168,7 @@ abstract class URIMapper {
                 return retval;
             }
 
+            @CheckForNull
             @Override
             URI toWebServerURI(File localFile, boolean includeHostPart) {
                 File canonicalFile = null;
@@ -258,6 +265,7 @@ abstract class URIMapper {
             assert baseSourceURI.isAbsolute();
         }
 
+        @CheckForNull
         @Override
         File toSourceFile(URI webServerURI) {
             URI relativizedURI = baseWebServerURI.relativize(webServerURI);
@@ -272,6 +280,7 @@ abstract class URIMapper {
             return retval;
         }
 
+        @CheckForNull
         @Override
         URI toWebServerURI(File sourceFile, boolean includeHostPart) {
             URI retval = null;
@@ -307,6 +316,7 @@ abstract class URIMapper {
             return this;
         }
 
+        @CheckForNull
         @Override
         File toSourceFile(URI remoteURI) {
             if ("file".equals(remoteURI.getScheme())) { //NOI18N
@@ -320,6 +330,7 @@ abstract class URIMapper {
             return null;
         }
 
+        @CheckForNull
         @Override
         URI toWebServerURI(File localFile, boolean includeHostPart) {
             for (URIMapper mapperInstance : mappers) {
@@ -333,6 +344,7 @@ abstract class URIMapper {
 
     }
 
+    @CheckForNull
     private static URI createURI(String scheme, String host, String path, String fragment,
             boolean includeHostPart, boolean pathEndsWithSlash) {
         if (pathEndsWithSlash && !path.endsWith("/")) { //NOI18N
@@ -349,6 +361,7 @@ abstract class URIMapper {
         }
     }
 
+    @CheckForNull
     private static URI toURI(File webServerBase, boolean includeHostPart) {
         URI webServerBaseURI = Utilities.toURI(webServerBase);
         return createURI(webServerBaseURI.getScheme(), webServerBaseURI.getHost(),

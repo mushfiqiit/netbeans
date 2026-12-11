@@ -24,6 +24,7 @@ import java.beans.PropertyChangeListener;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.lib.editor.bookmarks.api.BookmarkList;
 import org.openide.modules.ModuleInstall;
@@ -40,7 +41,7 @@ class EditorBookmarksModule extends ModuleInstall {
 
     private static final String         DOCUMENT_TRACKER_PROP = "EditorBookmarksModule.DOCUMENT_TRACKER_PROP"; //NOI18N
     
-    private BookmarksInitializer        bookmarksInitializer;
+    @NullAllowed private BookmarksInitializer        bookmarksInitializer;
 
     @Override
     public void restored () {

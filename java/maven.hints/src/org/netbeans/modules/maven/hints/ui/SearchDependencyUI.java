@@ -39,6 +39,8 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import org.apache.lucene.search.IndexSearcher;
 import org.apache.maven.model.Dependency;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.maven.api.NbMavenProject;
@@ -77,8 +79,8 @@ public class SearchDependencyUI extends javax.swing.JPanel implements ExplorerMa
     private ExplorerManager explorerManager = new ExplorerManager();
     private JButton addButton = new JButton(BTN_Add());
     private BeanTreeView beanTreeView;
-    private NBVersionInfo nbvi;
-    private Tsk task = null;
+    @NullAllowed private NBVersionInfo nbvi;
+    @NullAllowed private Tsk task = null;
     private static final RequestProcessor RP = new RequestProcessor(SearchDependencyUI.class.getName(),10);
     private Project project;
     
@@ -144,6 +146,7 @@ public class SearchDependencyUI extends javax.swing.JPanel implements ExplorerMa
         });
     }
 
+    @CheckForNull
     public NBVersionInfo getSelectedVersion() {
         
         return nbvi;

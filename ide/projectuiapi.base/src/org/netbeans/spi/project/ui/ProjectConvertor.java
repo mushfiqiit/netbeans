@@ -64,8 +64,8 @@ public interface ProjectConvertor {
 
         private final Lookup lkp;
         private final Callable<? extends Project> projectFactory;
-        private final String displayName;
-        private final Icon icon;
+        @NullAllowed private final String displayName;
+        @NullAllowed private final Icon icon;
 
         /**
          * Creates a {@link Result}.

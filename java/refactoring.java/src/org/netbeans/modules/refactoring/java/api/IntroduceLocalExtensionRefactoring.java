@@ -43,9 +43,9 @@ import org.openide.util.lookup.Lookups;
  */
 public final class IntroduceLocalExtensionRefactoring extends AbstractRefactoring {
 
-    private String newName;
-    private String packageName;
-    private FileObject sourceRoot;
+    @NullAllowed private String newName;
+    @NullAllowed private String packageName;
+    @NullAllowed private FileObject sourceRoot;
     private boolean wrap;
     private Equality equality;
     private boolean replace;
@@ -115,7 +115,7 @@ public final class IntroduceLocalExtensionRefactoring extends AbstractRefactorin
      * @see #setPackageName
      * @param sourceRoot
      */
-    public void setSourceRoot(FileObject sourceRoot) {
+    public void setSourceRoot(@NullAllowed FileObject sourceRoot) {
         this.sourceRoot = sourceRoot;
     }
 

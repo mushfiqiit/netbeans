@@ -54,6 +54,7 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableModel;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.db.explorer.ConnectionManager;
 import org.netbeans.api.db.explorer.DatabaseConnection;
 import org.netbeans.api.progress.ProgressHandle;
@@ -103,11 +104,11 @@ public final class JPQLEditorTopComponent extends TopComponent {
     private HashMap<String, PersistenceUnit> puConfigMap = new HashMap<>();
     private static List<Integer> windowCounts = new ArrayList<>();
     private Integer thisWindowCount = 0;
-    private JPQLEditorController controller = null;
+    @NullAllowed private JPQLEditorController controller = null;
     private ProgressHandle ph = null;
-    private ProgressHandle ph2 = null;
+    @NullAllowed private ProgressHandle ph2 = null;
     private RequestProcessor requestProcessor;
-    private RequestProcessor.Task hqlParserTask;
+    @NullAllowed private RequestProcessor.Task hqlParserTask;
     private boolean isSqlTranslationProcessDone = false;
     private DatabaseConnection dbconn = null;
 
@@ -128,7 +129,7 @@ public final class JPQLEditorTopComponent extends TopComponent {
         return puObject;
     }
 
-    public JPQLEditorTopComponent(JPQLEditorController controller) {
+    public JPQLEditorTopComponent(@NullAllowed JPQLEditorController controller) {
         this.controller = controller;
         initComponents();
         
@@ -395,7 +396,7 @@ public final class JPQLEditorTopComponent extends TopComponent {
         switchToSQLView();
     }
 
-    private void showSQLError(String errorResourceKey, String queryProblems) {
+    private void showSQLError(String errorResourceKey, @NullAllowed String queryProblems) {
         if (queryProblems != null) {
             sqlEditorPane.setText(queryProblems);
         } else {

@@ -27,6 +27,7 @@ import java.util.List;
 import javax.lang.model.element.Element;
 import javax.lang.model.element.ExecutableElement;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.java.source.GeneratorUtilities;
@@ -48,6 +49,7 @@ import org.openide.util.NbBundle.Messages;
     "DESC_ImplementMethods=Implement Abstract Methods."
 })
 public class ImplementMethods {
+    @CheckForNull
     @TriggerTreeKind(Kind.CLASS)
     @Messages({
         "# {0} - the FQN of the type whose methods will be implemented",

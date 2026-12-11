@@ -32,6 +32,7 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 import javax.lang.model.type.TypeMirror;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.hints.spiimpl.Utilities;
 import org.netbeans.modules.java.hints.spiimpl.pm.PatternCompiler;
 import org.netbeans.api.java.source.matching.Matcher;
@@ -54,11 +55,11 @@ public class MatcherUtilities {
                 fillInVariablesHack ? ctx.getConstraints() : Map.of());
     }
 
-    public static boolean matches(@NonNull HintContext ctx, @NonNull TreePath variable, @NonNull String pattern, Map<String, TreePath> outVariables, Map<String, Collection<? extends TreePath>> outMultiVariables, Map<String, String> outVariables2Names) {
+    public static boolean matches(@NonNull HintContext ctx, @NonNull TreePath variable, @NonNull String pattern, @NullAllowed Map<String, TreePath> outVariables, Map<String, Collection<? extends TreePath>> outMultiVariables, Map<String, String> outVariables2Names) {
         return matches(ctx, variable, pattern, outVariables, outMultiVariables, outVariables2Names, Map.of());
     }
 
-    public static boolean matches(@NonNull HintContext ctx, @NonNull TreePath variable, @NonNull String pattern, Map<String, TreePath> outVariables, 
+    public static boolean matches(@NonNull HintContext ctx, @NonNull TreePath variable, @NonNull String pattern, @NullAllowed Map<String, TreePath> outVariables, 
                         Map<String, Collection<? extends TreePath>> outMultiVariables, Map<String, String> outVariables2Names, Map<String, TypeMirror> variable2Type) {
         Pattern p = PatternCompiler.compile(ctx.getInfo(), pattern, variable2Type, List.of());
         Map<String, TreePath> variables = new HashMap<>(ctx.getVariables());
@@ -136,7 +137,7 @@ public class MatcherUtilities {
         return false;
     }
 
-    private static <T> void outVariables(Map<String, T> outMap, Map<String, T> currentValues, Map<String, T> origValues) {
+    private static <T> void outVariables(@NullAllowed Map<String, T> outMap, Map<String, T> currentValues, Map<String, T> origValues) {
         if (outMap == null) return;
 
         currentValues.keySet().removeAll(origValues.keySet());

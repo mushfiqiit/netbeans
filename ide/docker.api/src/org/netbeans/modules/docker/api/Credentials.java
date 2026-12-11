@@ -18,31 +18,37 @@
  */
 package org.netbeans.modules.docker.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  *
  * @author Petr Hejl
  */
 public final class Credentials {
 
-    private final String registry;
+    @NullAllowed private final String registry;
 
-    private final String username;
+    @NullAllowed private final String username;
 
     private final char[] password;
 
-    private final String email;
+    @NullAllowed private final String email;
 
-    public Credentials(String registry, String username, char[] password, String email) {
+    public Credentials(@NullAllowed String registry, @NullAllowed String username, char[] password, @NullAllowed String email) {
         this.registry = registry;
         this.username = username;
         this.password = password;
         this.email = email;
     }
 
+    @CheckForNull
     public String getRegistry() {
         return registry;
     }
 
+    @CheckForNull
     public String getUsername() {
         return username;
     }
@@ -51,6 +57,7 @@ public final class Credentials {
         return password;
     }
 
+    @CheckForNull
     public String getEmail() {
         return email;
     }

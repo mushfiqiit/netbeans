@@ -128,6 +128,8 @@ import com.sun.source.tree.VariableTree;
 import com.sun.source.tree.WhileLoopTree;
 import com.sun.source.tree.WildcardTree;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 
 import java.util.ArrayList;
@@ -191,7 +193,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
 
     private static final Value NO_VALUE = new NoValue();
     
-    private Type newArrayType;
+    @NullAllowed private Type newArrayType;
     private JavaExpression expression;
     private Map<Tree, Type> subExpressionTypes = new IdentityHashMap<Tree, Type>();
 
@@ -199,6 +201,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         this.expression = expression;
     }
 
+    @CheckForNull
     private Type getSubExpressionType(Tree t) {
         Type type = subExpressionTypes.get(t);
         if (type != null) {
@@ -211,6 +214,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         }
     }
 
+    @CheckForNull
     @Override
     public Mirror scan(Tree tree, EvaluationContext evaluationContext) {
         Mirror result = super.scan(tree, evaluationContext);
@@ -220,6 +224,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         return result;
     }
 
+    @CheckForNull
     @Override
     public Mirror scan(TreePath path, EvaluationContext evaluationContext) {
         Mirror result = super.scan(path, evaluationContext);
@@ -229,6 +234,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         return result;
     }
 
+    @CheckForNull
     @Override
     public Mirror scan(Iterable<? extends Tree> nodes, EvaluationContext evaluationContext) {
         Mirror result = super.scan(nodes, evaluationContext);
@@ -238,11 +244,13 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         return result;
     }
 
+    @CheckForNull
     @Override
     public Mirror visitAnnotation(AnnotationTree arg0, EvaluationContext evaluationContext) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Mirror visitMethodInvocation(MethodInvocationTree arg0, EvaluationContext evaluationContext) {
         if (!evaluationContext.canInvokeMethods()) {
@@ -473,6 +481,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
      * @param evaluationContext
      * @return The created array, with disabled collection, which needs to get enabled collection after it's use.
      */
+    @CheckForNull
     private ArrayReference transformVarArgsValues(Tree arg0, List<Value> argVals, List<? extends TypeMirror> paramTypes, EvaluationContext evaluationContext) {
         int varIndex = paramTypes.size() - 1;
         TypeMirror tm = paramTypes.get(varIndex);
@@ -544,10 +553,11 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         return null;
     }*/
 
+    @CheckForNull
     private ReferenceType findEnclosingTypeWithMethod(ReferenceType type,
                                                       String enclosingClass,
                                                       String methodName,
-                                                      List<? extends TypeMirror> paramTypes,
+                                                      @NullAllowed List<? extends TypeMirror> paramTypes,
                                                       List<? extends Type> argTypes,
                                                       Method[] methodPtr,
                                                       VMCache vmCache) {
@@ -576,8 +586,8 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
     private static Method getConcreteMethodAndReportProblems(Tree arg0,
                                                              ReferenceType type,
                                                              String methodName,
-                                                             String firstParamSignature,
-                                                             List<? extends TypeMirror> paramTypes,
+                                                             @NullAllowed String firstParamSignature,
+                                                             @NullAllowed List<? extends TypeMirror> paramTypes,
                                                              List<? extends Type> argTypes) {
         Method method;
         try {
@@ -625,7 +635,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
     }
 
     private static Method getConcreteMethod(ReferenceType type, String methodName,
-                                            String firstParamSignature,
+                                            @NullAllowed String firstParamSignature,
                                             List<? extends TypeMirror> typeArguments) throws UnsuitableArgumentsException {
         List<Method> methods = type.methodsByName(methodName);
         String signature = createSignature(firstParamSignature, typeArguments);
@@ -643,6 +653,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         return null;
     }
 
+    @CheckForNull
     private static Method getConcreteMethod2(ReferenceType type, String methodName, List<? extends Type> typeArguments) throws UnsuitableArgumentsException {
         List<Method> methods = type.methodsByName(methodName);
         List<Method> possibleMethods = new ArrayList<Method>();
@@ -825,7 +836,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         return s1.equals(s2);
     }
 
-    private static String createSignature(String firstParamSignature, List<? extends TypeMirror> typeArguments) {
+    private static String createSignature(@NullAllowed String firstParamSignature, List<? extends TypeMirror> typeArguments) {
         StringBuilder signature = new StringBuilder("(");
         if (firstParamSignature != null) {
             signature.append(firstParamSignature);
@@ -980,12 +991,14 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
     }
 
 
+    @CheckForNull
     @Override
     public Mirror visitAssert(AssertTree arg0, EvaluationContext evaluationContext) {
         Assert.error(arg0, "unsupported");
         return null;
     }
 
+    @CheckForNull
     @Override
     public Mirror visitAssignment(AssignmentTree arg0, EvaluationContext evaluationContext) {
         Mirror var = arg0.getVariable().accept(this, evaluationContext);
@@ -994,6 +1007,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         return setToMirror(arg0.getVariable(), value, evaluationContext);
     }
 
+    @CheckForNull
     @Override
     public Mirror visitCompoundAssignment(CompoundAssignmentTree arg0, EvaluationContext evaluationContext) {
         Mirror var = arg0.getVariable().accept(this, evaluationContext);
@@ -1308,6 +1322,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         throw new IllegalStateException("Unknown assignment var type: "+var);
     }
 
+    @CheckForNull
     @Override
     public Mirror visitBinary(BinaryTree arg0, EvaluationContext evaluationContext) {
         VirtualMachine vm = evaluationContext.getDebugger().getVirtualMachine();
@@ -1584,6 +1599,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         }
     }
 
+    @CheckForNull
     @Override
     public Mirror visitBlock(BlockTree arg0, EvaluationContext evaluationContext) {
         Mirror lastResult = null;
@@ -1604,6 +1620,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         return lastResult;
     }
 
+    @CheckForNull
     @Override
     public Mirror visitBreak(BreakTree arg0, EvaluationContext evaluationContext) {
         Name label = arg0.getLabel();
@@ -1621,12 +1638,14 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         return null;
     }
 
+    @CheckForNull
     @Override
     public Mirror visitCatch(CatchTree arg0, EvaluationContext evaluationContext) {
         Assert.error(arg0, "unsupported");
         return null;
     }
 
+    @CheckForNull
     @Override
     public Mirror visitClass(ClassTree arg0, EvaluationContext evaluationContext) {
         Assert.error(arg0, "unsupported");
@@ -1643,6 +1662,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         }
     }
 
+    @CheckForNull
     @Override
     public Mirror visitContinue(ContinueTree arg0, EvaluationContext evaluationContext) {
         Name label = arg0.getLabel();
@@ -1653,6 +1673,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         return new Continue();
     }
 
+    @CheckForNull
     @Override
     public Mirror visitDoWhileLoop(DoWhileLoopTree arg0, EvaluationContext evaluationContext) {
         ExpressionTree condition = arg0.getCondition();
@@ -1677,6 +1698,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         return result;
     }
 
+    @CheckForNull
     @Override
     public Mirror visitErroneous(ErroneousTree arg0, EvaluationContext evaluationContext) {
         Assert.error(arg0, "errorneous");
@@ -1688,6 +1710,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         return arg0.getExpression().accept(this, evaluationContext);
     }
 
+    @CheckForNull
     @Override
     public Mirror visitEnhancedForLoop(EnhancedForLoopTree arg0, EvaluationContext evaluationContext) {
         ExpressionTree exprTree = arg0.getExpression();
@@ -1781,6 +1804,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         return result;
     }
 
+    @CheckForNull
     @Override
     public Mirror visitForLoop(ForLoopTree arg0, EvaluationContext evaluationContext) {
         try {
@@ -1835,6 +1859,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         return ((BooleanValue) conditionValue).value();
     }
 
+    @CheckForNull
     private Mirror getIdentifierByName(IdentifierTree arg0, EvaluationContext evaluationContext) {
         String name = arg0.getName().toString();
         VirtualMachine vm = evaluationContext.getDebugger().getVirtualMachine();
@@ -1955,6 +1980,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         return NO_VALUE;
     }
 
+    @CheckForNull
     @Override
     public Mirror visitIdentifier(IdentifierTree arg0, EvaluationContext evaluationContext) {
         String identifier = arg0.getName().toString();
@@ -2211,6 +2237,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         }
     }
 
+    @CheckForNull
     private ReferenceType findEnclosingType(ReferenceType type, String name, VMCache cache) {
         if (type.name().equals(name)) {
             return type;
@@ -2249,7 +2276,8 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         return false;
     }
 
-    private ObjectReference findEnclosingObject(Tree arg0, ObjectReference object, ReferenceType type, String fieldName, String methodName) {
+    @CheckForNull
+    private ObjectReference findEnclosingObject(Tree arg0, ObjectReference object, ReferenceType type, @NullAllowed String fieldName, @NullAllowed String methodName) {
         if (instanceOf(object.referenceType(), type)) {
             return object;
         }
@@ -2285,6 +2313,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         return outerObject;
     }
 
+    @CheckForNull
     @Override
     public Mirror visitIf(IfTree arg0, EvaluationContext evaluationContext) {
         boolean evaluatedCondition = evaluateCondition(arg0, evaluationContext, arg0.getCondition());
@@ -2306,6 +2335,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         }
     }
 
+    @CheckForNull
     @Override
     public Mirror visitImport(ImportTree arg0, EvaluationContext evaluationContext) {
         Assert.error(arg0, "unsupported");
@@ -2333,12 +2363,14 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         return ((ArrayReference) array).getValue(i);
     }
 
+    @CheckForNull
     @Override
     public Mirror visitLabeledStatement(LabeledStatementTree arg0, EvaluationContext evaluationContext) {
         Assert.error(arg0, "unsupported");
         return null;
     }
 
+    @CheckForNull
     @Override
     public Mirror visitLiteral(LiteralTree arg0, EvaluationContext evaluationContext) {
         VirtualMachine vm = evaluationContext.getDebugger().getVirtualMachine();
@@ -2391,12 +2423,14 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         throw new UnsupportedOperationException("Unsupported value: "+value);
     }
 
+    @CheckForNull
     @Override
     public Mirror visitMethod(MethodTree arg0, EvaluationContext evaluationContext) {
         Assert.error(arg0, "unsupported");
         return null;
     }
 
+    @CheckForNull
     @Override
     public Mirror visitModifiers(ModifiersTree arg0, EvaluationContext evaluationContext) {
         Assert.error(arg0, "unsupported");
@@ -2519,6 +2553,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         return type;
     }
 
+    @CheckForNull
     private Type getPrimitiveType(String name, VirtualMachine vm) {
         if (name.equals(Boolean.TYPE.getName())) {
             return vm.mirrorOf(true).type();
@@ -2547,6 +2582,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         return null;
     }
 
+    @CheckForNull
     @Override
     public Mirror visitNewClass(NewClassTree arg0, EvaluationContext evaluationContext) {
         ClassTree ct = arg0.getClassBody();
@@ -2794,6 +2830,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         return arg0.getExpression().accept(this, evaluationContext);
     }
 
+    @CheckForNull
     @Override
     public Mirror visitReturn(ReturnTree arg0, EvaluationContext evaluationContext) {
         ExpressionTree exprTree = arg0.getExpression();
@@ -2811,6 +2848,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         return new Return(result);
     }
 
+    @CheckForNull
     private Value getEnumConstant(Tree arg0, VariableElement ve, EvaluationContext evaluationContext) {
         String constantName = ve.getSimpleName().toString();
         ReferenceType enumType = getClassType(arg0, ve.asType(), evaluationContext);
@@ -2833,6 +2871,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         return false;
     }
 
+    @CheckForNull
     @Override
     public Mirror visitMemberSelect(MemberSelectTree arg0, EvaluationContext evaluationContext) {
         TreePath currentPath = getCurrentPath();
@@ -3057,11 +3096,13 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         }
     }
 
+    @CheckForNull
     @Override
     public Mirror visitEmptyStatement(EmptyStatementTree arg0, EvaluationContext evaluationContext) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Mirror visitSwitch(SwitchTree arg0, EvaluationContext evaluationContext) {
         Mirror switchValue = arg0.getExpression().accept(this, evaluationContext);
@@ -3114,24 +3155,28 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         return result;
     }
 
+    @CheckForNull
     @Override
     public Mirror visitSynchronized(SynchronizedTree arg0, EvaluationContext evaluationContext) {
         Assert.error(arg0, "unsupported");
         return null;
     }
 
+    @CheckForNull
     @Override
     public Mirror visitThrow(ThrowTree arg0, EvaluationContext evaluationContext) {
         Assert.error(arg0, "unsupported");
         return null;
     }
 
+    @CheckForNull
     @Override
     public Mirror visitCompilationUnit(CompilationUnitTree arg0, EvaluationContext evaluationContext) {
         Assert.error(arg0, "unsupported");
         return null;
     }
 
+    @CheckForNull
     @Override
     public Mirror visitTry(TryTree arg0, EvaluationContext evaluationContext) {
         Assert.error(arg0, "unsupported");
@@ -3143,6 +3188,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         return arg0.getType().accept(this, evaluationContext);
     }
 
+    @CheckForNull
     @Override
     public Mirror visitArrayType(ArrayTypeTree arg0, EvaluationContext evaluationContext) {
         Mirror arrayType = arg0.getType().accept(this, evaluationContext);
@@ -3160,6 +3206,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         }
     }
 
+    @CheckForNull
     @Override
     public Mirror visitTypeCast(TypeCastTree arg0, EvaluationContext evaluationContext) {
         ExpressionTree expTree = arg0.getExpression();
@@ -3230,6 +3277,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         return expr;
     }
 
+    @CheckForNull
     @Override
     public Mirror visitPrimitiveType(PrimitiveTypeTree arg0, EvaluationContext evaluationContext) {
         TypeKind type = arg0.getPrimitiveTypeKind();
@@ -3261,12 +3309,14 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         }
     }
 
+    @CheckForNull
     @Override
     public Mirror visitTypeParameter(TypeParameterTree arg0, EvaluationContext evaluationContext) {
         Assert.error(arg0, "unsupported");
         return null;
     }
 
+    @CheckForNull
     @Override
     public Mirror visitInstanceOf(InstanceOfTree arg0, EvaluationContext evaluationContext) {
         Mirror expr = arg0.getExpression().accept(this, evaluationContext);
@@ -3285,6 +3335,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         return mirrorOf(vm, instanceOf(expressionType, type));
     }
 
+    @CheckForNull
     @Override
     public Mirror visitUnary(UnaryTree arg0, EvaluationContext evaluationContext) {
         Mirror expr = arg0.getExpression().accept(this, evaluationContext);
@@ -3587,6 +3638,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         }
     }
 
+    @CheckForNull
     @Override
     public Mirror visitVariable(VariableTree arg0, EvaluationContext evaluationContext) {
         // Variable declaration
@@ -3622,6 +3674,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         return null;
     }
 
+    @CheckForNull
     @Override
     public Mirror visitWhileLoop(WhileLoopTree arg0, EvaluationContext evaluationContext) {
         ExpressionTree condition = arg0.getCondition();
@@ -3646,18 +3699,21 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         return result;
     }
 
+    @CheckForNull
     @Override
     public Mirror visitWildcard(WildcardTree arg0, EvaluationContext evaluationContext) {
         Assert.error(arg0, "unsupported");
         return null;
     }
 
+    @CheckForNull
     @Override
     public Mirror visitOther(Tree arg0, EvaluationContext evaluationContext) {
         Assert.error(arg0, "unsupported");
         return null;
     }
 
+    @CheckForNull
     @Override
     public Mirror visitUnionType(UnionTypeTree node, EvaluationContext p) {
         // union type expression in a multicatch var declaration
@@ -3754,7 +3810,8 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         return super.visitUses(node, p);
     }
 
-    private Value setToMirror(Tree var, Value value, EvaluationContext evaluationContext) {
+    @CheckForNull
+    private Value setToMirror(Tree var, @NullAllowed Value value, EvaluationContext evaluationContext) {
         VariableInfo varInfo = evaluationContext.getVariableInfo(var);
         if (varInfo == null) {
             Assert.error(var, "unknownVariable", var.toString());
@@ -3775,7 +3832,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
     }
 
     @NbBundle.Messages("MSG_IncompatibleThreadStateMessage=Current thread can not invoke methods.\nProbably was not suspended by an event (breakpoint, step, etc.).")
-    private Value invokeMethod(Tree arg0, Method method, Boolean isStatic, ClassType type,
+    private Value invokeMethod(Tree arg0, Method method, @NullAllowed Boolean isStatic, ClassType type,
                                ObjectReference objectReference, List<Value> argVals,
                                EvaluationContext evaluationContext, boolean nonVirtual) {
         if (!evaluationContext.canInvokeMethods()) {
@@ -3956,7 +4013,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
      */
     static void autoboxArguments(List<Type> types, List<Value> argVals,
                                  ThreadReference evaluationThread,
-                                 EvaluationContext evaluationContext) throws InvalidTypeException,
+                                 @NullAllowed EvaluationContext evaluationContext) throws InvalidTypeException,
                                                                              ClassNotLoadedException,
                                                                              IncompatibleThreadStateException,
                                                                              InvocationException {
@@ -3979,7 +4036,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
     /**
      * Auto-boxes or un-boxes elements of an array.
      */
-    private void autoboxElements(Tree arg0, Type type, List<Value> elements,
+    private void autoboxElements(@NullAllowed Tree arg0, Type type, List<Value> elements,
                                  EvaluationContext evaluationContext) {
         boolean methodCalled = false;
         ThreadReference evaluationThread = null;
@@ -4135,8 +4192,8 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
     }
 
     public static Value unbox(ObjectReference val, PrimitiveType type,
-                              ThreadReference thread,
-                              EvaluationContext context) throws InvalidTypeException,
+                              @NullAllowed ThreadReference thread,
+                              @NullAllowed EvaluationContext context) throws InvalidTypeException,
                                                                 ClassNotLoadedException,
                                                                 IncompatibleThreadStateException,
                                                                 InvocationException {
@@ -4192,7 +4249,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
     }
 
     public static ReferenceType adjustBoxingType(ReferenceType type, PrimitiveType primitiveType,
-                                                  EvaluationContext evaluationContext) {
+                                                  @NullAllowed EvaluationContext evaluationContext) {
         Class typeClass = null;
         if (primitiveType instanceof BooleanType) {
             typeClass = Boolean.class;
@@ -4237,8 +4294,8 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
             })));
 
     public static Value box(PrimitiveValue v, ReferenceType type,
-                            ThreadReference thread,
-                            EvaluationContext evaluationContext) throws InvalidTypeException,
+                            @NullAllowed ThreadReference thread,
+                            @NullAllowed EvaluationContext evaluationContext) throws InvalidTypeException,
                                                                         ClassNotLoadedException,
                                                                         IncompatibleThreadStateException,
                                                                         InvocationException {
@@ -4309,8 +4366,8 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
     }
 
     private static PrimitiveValue invokeUnboxingMethod(ObjectReference reference, String methodName,
-                                                       ThreadReference thread,
-                                                       EvaluationContext evaluationContext) throws InvalidTypeException,
+                                                       @NullAllowed ThreadReference thread,
+                                                       @NullAllowed EvaluationContext evaluationContext) throws InvalidTypeException,
                                                                                                    ClassNotLoadedException,
                                                                                                    IncompatibleThreadStateException,
                                                                                                    InvocationException {
@@ -4376,6 +4433,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         return false; // [TODO]
     }
 
+    @CheckForNull
     private String toString(Tree arg0, Mirror v, EvaluationContext evaluationContext) {
         if (v instanceof PrimitiveValue) {
             PrimitiveValue pv = (PrimitiveValue) v;
@@ -4438,6 +4496,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         }
     }
 
+    @CheckForNull
     private Value mirrorOf(VirtualMachine vm, Object value) {
         if (value instanceof Boolean) {
             return new BooleanVal(vm, ((Boolean)value).booleanValue());
@@ -4580,6 +4639,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
         Assert.error(binaryTree, "cannotApplyOperator", binaryTree.toString());
     }
 
+    @CheckForNull
     private ReferenceType findPreferedType(ReferenceType type, String className) {
         ReferenceType t = type;
         try {
@@ -4627,11 +4687,13 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
 
     abstract static class ArtificialMirror implements Mirror {
 
+        @CheckForNull
         @Override
         public VirtualMachine virtualMachine() {
             return null;
         }
 
+        @CheckForNull
         public abstract Mirror getVMMirror();
 
     }
@@ -4648,6 +4710,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
             return "break"; // NOI18N
         }
 
+        @CheckForNull
         @Override
         public Mirror getVMMirror() {
             return null;
@@ -4663,6 +4726,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
             return "continue"; // NOI18N
         }
 
+        @CheckForNull
         @Override
         public Mirror getVMMirror() {
             return null;
@@ -4672,12 +4736,13 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
 
     private static final class Return extends CommandMirror {
 
-        private Mirror value;
+        @NullAllowed private Mirror value;
 
-        Return (Mirror value) {
+        Return (@NullAllowed Mirror value) {
             this.value = value;
         }
 
+        @CheckForNull
         @Override
         public Mirror getVMMirror() {
             return (value instanceof ArtificialMirror) ?
@@ -5439,6 +5504,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
             return Collections.unmodifiableList(allFields);
         }
 
+        @CheckForNull
         @Override
         public Field fieldByName(String string) {
             for (ReferenceType t : types) {
@@ -5511,6 +5577,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
             return types[0].getValue(field); // Likely throws some appropriate error.
         }
 
+        @CheckForNull
         @Override
         public Map<Field, Value> getValues(List<? extends Field> list) {
             List<Field>[] listByTypes = new List[types.length];
@@ -5572,6 +5639,7 @@ public class EvaluatorVisitor extends ErrorAwareTreePathScanner<Mirror, Evaluati
             throw new AbsentInformationException("IntersectionType");
         }
 
+        @CheckForNull
         @Override
         public List<String> availableStrata() {
             List<String> mstrata = null;

@@ -18,6 +18,7 @@
  */
 package org.netbeans.core.network.proxy.pac.impl;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.core.network.proxy.pac.PacScriptEvaluatorNoProxy;
 import org.netbeans.core.network.proxy.pac.PacParsingException;
 import org.netbeans.core.network.proxy.pac.PacScriptEvaluator;
@@ -37,7 +38,7 @@ import org.openide.util.lookup.ServiceProvider;
 public class NbPacScriptEvaluatorFactory implements PacScriptEvaluatorFactory {
 
     @Override
-    public PacScriptEvaluator createPacScriptEvaluator(String pacSource) throws PacParsingException {
+    public PacScriptEvaluator createPacScriptEvaluator(@NullAllowed String pacSource) throws PacParsingException {
        
         if (pacSource == null || pacSource.isEmpty()) {
             return new PacScriptEvaluatorNoProxy();

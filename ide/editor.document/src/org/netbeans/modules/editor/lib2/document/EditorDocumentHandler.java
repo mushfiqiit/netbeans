@@ -20,6 +20,8 @@ package org.netbeans.modules.editor.lib2.document;
 
 import javax.swing.text.Document;
 import javax.swing.undo.UndoableEdit;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Performer of various document services implemented currently
@@ -33,7 +35,7 @@ public final class EditorDocumentHandler {
         // no instances
     }
 
-    private static Class<? extends Document> editorDocClass;
+    @NullAllowed private static Class<? extends Document> editorDocClass;
     
     private static EditorDocumentServices editorDocServices;
     
@@ -64,6 +66,7 @@ public final class EditorDocumentHandler {
         }
     }
 
+    @CheckForNull
     public static UndoableEdit startOnSaveTasks(Document doc) {
         if (editorDocClass != null && editorDocClass.isInstance(doc)) {
             return editorDocServices.startOnSaveTasks(doc);

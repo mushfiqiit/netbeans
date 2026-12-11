@@ -18,6 +18,7 @@
  */
 package org.netbeans.api.visual.widget;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.action.WidgetAction;
 import org.netbeans.api.visual.action.SelectProvider;
 import org.netbeans.api.visual.action.ActionFactory;
@@ -480,9 +481,9 @@ public class ScrollWidget extends Widget {
 
         private SliderWidget slider;
 
-        private Widget movingWidget = null;
+        @NullAllowed private Widget movingWidget = null;
         private Point dragSceneLocation = null;
-        private Point originalSceneLocation = null;
+        @NullAllowed private Point originalSceneLocation = null;
 
         private SliderAction (SliderWidget slider) {
             this.slider = slider;

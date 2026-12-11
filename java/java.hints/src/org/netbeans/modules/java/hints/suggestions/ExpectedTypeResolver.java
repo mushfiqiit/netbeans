@@ -116,6 +116,8 @@ import javax.lang.model.type.TypeMirror;
 import javax.lang.model.type.UnionType;
 import javax.lang.model.type.WildcardType;
 import javax.lang.model.util.ElementFilter;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.modules.java.hints.errors.Utilities;
 
@@ -153,14 +155,14 @@ public class ExpectedTypeResolver implements TreeVisitor<List<? extends TypeMirr
      * The expected type's tree. Actually only filled when the tree is ultimately assigned to
      * a variable.
      */
-    private TreePath expectedTree;
+    @NullAllowed private TreePath expectedTree;
     private CompilationInfo info;
     
     /**
      * Path to the casted expression. When traversing through typecasts, unnecessary casts may obscure the
      * expression type for analysis
      */
-    private TreePath casted;
+    @NullAllowed private TreePath casted;
     
     private boolean dontResetCast;
     
@@ -174,12 +176,12 @@ public class ExpectedTypeResolver implements TreeVisitor<List<? extends TypeMirr
      * An alternative result, the type may be anything, but castable to this
      * type. This result is produced when the expression is type-casted to some specific type.
      */
-    private TypeMirror castableTo;
+    @NullAllowed private TypeMirror castableTo;
     
     /**
      * The current path
      */
-    private TreePath path;
+    @NullAllowed private TreePath path;
     
     /**
      * Supplemental output: if the expression is a method or ctor parameter, this
@@ -201,7 +203,7 @@ public class ExpectedTypeResolver implements TreeVisitor<List<? extends TypeMirr
      * Type of the target method/ctor argument; specifically for varargs the value can be Type[] for the variable-length
      * argument position and Type for following positions
      */
-    private TypeMirror targetArgType;
+    @NullAllowed private TypeMirror targetArgType;
     
     /**
      * Set to true, if the expression goes through some operator, where the type is intentionally
@@ -235,6 +237,7 @@ public class ExpectedTypeResolver implements TreeVisitor<List<? extends TypeMirr
      * 
      * @return type the expression is casted to
      */
+    @CheckForNull
     public TypeMirror getCastableTo() {
         return castableTo;
     }
@@ -257,7 +260,7 @@ public class ExpectedTypeResolver implements TreeVisitor<List<? extends TypeMirr
         return originalExpression;
     }
 
-    public List<? extends TypeMirror> scan(TreePath path, Object p) {
+    public List<? extends TypeMirror> scan(TreePath path, @NullAllowed Object p) {
         typeCastDepth++;
         if (!dontResetCast) {
             casted = null;
@@ -270,6 +273,7 @@ public class ExpectedTypeResolver implements TreeVisitor<List<? extends TypeMirr
         }
     }
 
+    @CheckForNull
     public List<? extends TypeMirror> scan(Tree tree, Object p) {
         typeCastDepth++;
         if (!dontResetCast) {
@@ -298,6 +302,7 @@ public class ExpectedTypeResolver implements TreeVisitor<List<? extends TypeMirr
         this.originalExpression = this.theExpression = path;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitVariable(VariableTree node, Object p) {
         if (theExpression == null) {
@@ -314,11 +319,13 @@ public class ExpectedTypeResolver implements TreeVisitor<List<? extends TypeMirr
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitVarType(VarTypeTree node, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitDoWhileLoop(DoWhileLoopTree node, Object p) {
         if (theExpression == null) {
@@ -337,6 +344,7 @@ public class ExpectedTypeResolver implements TreeVisitor<List<? extends TypeMirr
         return booleanType();
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitForLoop(ForLoopTree node, Object p) {
         if (theExpression == null) {
@@ -358,6 +366,7 @@ public class ExpectedTypeResolver implements TreeVisitor<List<? extends TypeMirr
         }
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitSwitch(SwitchTree node, Object p) {
         if (theExpression == null) {
@@ -389,6 +398,7 @@ public class ExpectedTypeResolver implements TreeVisitor<List<? extends TypeMirr
      * @param p dummy
      * @return list of possible types for the expression
      */
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitConditionalExpression(ConditionalExpressionTree node, Object p) {
         if (theExpression == null) {
@@ -447,6 +457,7 @@ public class ExpectedTypeResolver implements TreeVisitor<List<? extends TypeMirr
         return parentTypes.isEmpty() ? Collections.singletonList(otherType) : parentTypes;
     }
 
+    @CheckForNull
     private TypeMirror purify(CompilationInfo info, TypeMirror targetType) {
         if (targetType != null && targetType.getKind() == TypeKind.ERROR) {
             targetType = info.getTrees().getOriginalType((ErrorType) targetType);
@@ -476,6 +487,7 @@ public class ExpectedTypeResolver implements TreeVisitor<List<? extends TypeMirr
         return Collections.singletonList(info.getTypes().getNoType(TypeKind.VOID)); //info.getElements().getTypeElement("java.lang.Void").asType()); // NOI18N
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitReturn(ReturnTree node, Object p) {
         if (node.getExpression() == null) {
@@ -575,6 +587,7 @@ public class ExpectedTypeResolver implements TreeVisitor<List<? extends TypeMirr
         return booleanType();
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitMethodInvocation(MethodInvocationTree node, Object p) {
         TypeMirror execType = info.getTrees().getTypeMirror(
@@ -586,6 +599,7 @@ public class ExpectedTypeResolver implements TreeVisitor<List<? extends TypeMirr
                 (ExecutableType)execType);
     }
 
+    @CheckForNull
     private List<? extends TypeMirror> visitMethodOrNew(Tree node, Object p, List<? extends ExpressionTree> args, 
             ExecutableType execType) {
         List<TypeMirror> proposed = new ArrayList<TypeMirror>();
@@ -652,6 +666,7 @@ public class ExpectedTypeResolver implements TreeVisitor<List<? extends TypeMirr
         return null;
     }
     
+    @CheckForNull
     private TypeMirror decapture(TypeMirror argm) {
         if (argm instanceof CapturedType) {
             argm = ((CapturedType)argm).wildcard;
@@ -679,6 +694,7 @@ public class ExpectedTypeResolver implements TreeVisitor<List<? extends TypeMirr
         return argIndex;
     }
     
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitNewClass(NewClassTree node, Object p) {
         TypeMirror tm = info.getTrees().getTypeMirror(getCurrentPath());
@@ -701,6 +717,7 @@ public class ExpectedTypeResolver implements TreeVisitor<List<? extends TypeMirr
         }
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitNewArray(NewArrayTree node, Object p) {
         if (node.getDimensions() == null) {
@@ -742,6 +759,7 @@ public class ExpectedTypeResolver implements TreeVisitor<List<? extends TypeMirr
         return Collections.singletonList(info.getTrees().getTypeMirror(new TreePath(getCurrentPath(), node.getVariable())));
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitUnary(UnaryTree node, Object p) {
         switch (node.getKind()) {
@@ -793,6 +811,7 @@ public class ExpectedTypeResolver implements TreeVisitor<List<? extends TypeMirr
      * In comparison operator, the desired type depends on both the operands and widening conversion.
      * Typecasts to smaller types may not be necessary.
      */
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitBinary(BinaryTree node, Object p) {
         TypeMirror resultType = info.getTrees().getTypeMirror(getCurrentPath());
@@ -945,6 +964,7 @@ public class ExpectedTypeResolver implements TreeVisitor<List<? extends TypeMirr
      * @param p
      * @return 
      */
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitInstanceOf(InstanceOfTree node, Object p) {
         if (theExpression == null) {
@@ -960,6 +980,7 @@ public class ExpectedTypeResolver implements TreeVisitor<List<? extends TypeMirr
     /**
      * Index in array access must be int
      */
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitArrayAccess(ArrayAccessTree node, Object p) {
         if (theExpression == null) {
@@ -977,6 +998,7 @@ public class ExpectedTypeResolver implements TreeVisitor<List<? extends TypeMirr
      * When traversing up the inheritance tree, the return type must be checked, as it may
      * become too general to fit the parent expression's requirements.
      */
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitMemberSelect(MemberSelectTree tree, Object v) {
         if (casted != null) {
@@ -1048,6 +1070,7 @@ public class ExpectedTypeResolver implements TreeVisitor<List<? extends TypeMirr
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitOther(Tree node, Object p) {
         return null;
@@ -1064,6 +1087,7 @@ public class ExpectedTypeResolver implements TreeVisitor<List<? extends TypeMirr
         return scan(getCurrentPath().getParentPath(), null);
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitTypeCast(TypeCastTree node, Object p) {
         // just ingore, and go up:
@@ -1102,7 +1126,7 @@ public class ExpectedTypeResolver implements TreeVisitor<List<? extends TypeMirr
             ExecutableElement method,
             DeclaredType startFrom,
             Collection<? extends TypeMirror> expectedReturnType, 
-            TypeMirror castableToType, 
+            @NullAllowed TypeMirror castableToType, 
             Scope accessor) {
         Set<TypeMirror> seenTypes = new HashSet<TypeMirror>();
         List<TypeMirror> collected = new ArrayList<TypeMirror>();
@@ -1124,7 +1148,7 @@ public class ExpectedTypeResolver implements TreeVisitor<List<? extends TypeMirr
     }
     
     private static void collectMethods(CompilationInfo info, 
-            Scope accessor, ExecutableElement method, Collection<? extends TypeMirror> expectedReturnType, TypeMirror castableToType,
+            Scope accessor, ExecutableElement method, Collection<? extends TypeMirror> expectedReturnType, @NullAllowed TypeMirror castableToType,
             DeclaredType dcc,
             List<TypeMirror> collected, Set<TypeMirror> seenTypes) {
         TypeElement c = (TypeElement)dcc.asElement();
@@ -1199,6 +1223,7 @@ public class ExpectedTypeResolver implements TreeVisitor<List<? extends TypeMirr
     }
 
     // TODO: enh for loop should accept Collections or arrays
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitEnhancedForLoop(EnhancedForLoopTree node, Object p) {
         TypeMirror varType = info.getTrees().getTypeMirror(new TreePath(getCurrentPath(), node.getVariable()));
@@ -1227,216 +1252,259 @@ public class ExpectedTypeResolver implements TreeVisitor<List<? extends TypeMirr
     
     // acceptors for statements, which do not form or use an expression
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitAnnotatedType(AnnotatedTypeTree node, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitAnnotation(AnnotationTree node, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitBlock(BlockTree node, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitBreak(BreakTree node, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitCase(CaseTree node, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitCatch(CatchTree node, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitClass(ClassTree node, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitContinue(ContinueTree node, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitErroneous(ErroneousTree node, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitIdentifier(IdentifierTree node, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitImport(ImportTree node, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitLabeledStatement(LabeledStatementTree node, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitLiteral(LiteralTree node, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitMethod(MethodTree node, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitModifiers(ModifiersTree node, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitLambdaExpression(LambdaExpressionTree node, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitMemberReference(MemberReferenceTree node, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitEmptyStatement(EmptyStatementTree node, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitSynchronized(SynchronizedTree node, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitCompilationUnit(CompilationUnitTree node, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitPackage(PackageTree pt, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitTry(TryTree node, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitParameterizedType(ParameterizedTypeTree node, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitUnionType(UnionTypeTree node, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitIntersectionType(IntersectionTypeTree node, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitArrayType(ArrayTypeTree node, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitPrimitiveType(PrimitiveTypeTree node, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitTypeParameter(TypeParameterTree node, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitWildcard(WildcardTree node, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitModule(ModuleTree node, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitExports(ExportsTree node, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitOpens(OpensTree node, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitProvides(ProvidesTree node, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitRequires(RequiresTree node, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitUses(UsesTree node, Object p) {
         return null;
     }
    
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitBindingPattern(BindingPatternTree bpt, Object p) {
         return null;
     }
     
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitSwitchExpression(SwitchExpressionTree set, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitYield(YieldTree yt, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitDefaultCaseLabel(DefaultCaseLabelTree node, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitConstantCaseLabel(ConstantCaseLabelTree node, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitPatternCaseLabel(PatternCaseLabelTree node, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitDeconstructionPattern(DeconstructionPatternTree node, Object p) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<? extends TypeMirror> visitAnyPattern(AnyPatternTree apt, Object p) {
         return null;

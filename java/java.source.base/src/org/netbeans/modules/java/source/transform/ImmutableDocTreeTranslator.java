@@ -64,6 +64,7 @@ import com.sun.tools.javac.util.Name;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.WorkingCopy;
 
 /**
@@ -72,13 +73,13 @@ import org.netbeans.api.java.source.WorkingCopy;
  */
 public class ImmutableDocTreeTranslator extends ImmutableTreeTranslator implements DocTreeVisitor<DocTree, Object> {
 
-    private Map<DocTree, Object> tree2Tag;
+    @NullAllowed private Map<DocTree, Object> tree2Tag;
 
-    public ImmutableDocTreeTranslator(WorkingCopy copy) {
+    public ImmutableDocTreeTranslator(@NullAllowed WorkingCopy copy) {
         super(copy);
     }
 
-    public DocTree translate(DocTree tree) {
+    public DocTree translate(@NullAllowed DocTree tree) {
         if (tree == null) {
             return null;
         } else if (tree.getKind().name().equals("SNIPPET")){

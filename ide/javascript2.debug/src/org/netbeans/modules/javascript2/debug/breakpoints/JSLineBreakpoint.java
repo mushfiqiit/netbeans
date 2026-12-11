@@ -23,6 +23,7 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.net.URL;
 import java.util.Objects;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.modules.javascript2.debug.EditorLineHandler;
@@ -62,9 +63,9 @@ public class JSLineBreakpoint extends Breakpoint {
     private EditorLineHandler line;
     private boolean isEnabled = true;
     private boolean active = false;
-    private volatile String condition;
+    @NullAllowed private volatile String condition;
     private final FileRemoveListener myListener = new FileRemoveListener();
-    private FileChangeListener myWeakListener;
+    @NullAllowed private FileChangeListener myWeakListener;
     private final LineChangesListener lineChangeslistener = new LineChangesListener();
     private PropertyChangeListener lineChangesWeak;
     
@@ -198,7 +199,7 @@ public class JSLineBreakpoint extends Breakpoint {
         return condition;
     }
 
-    public final void setCondition(String condition) {
+    public final void setCondition(@NullAllowed String condition) {
         String oldCondition = this.condition;
         if (condition != null && condition.equals(oldCondition) ||
             condition == null && oldCondition == null) {
@@ -212,11 +213,11 @@ public class JSLineBreakpoint extends Breakpoint {
         return condition != null && !condition.isEmpty();
     }
     
-    final void setValid(String message) {
+    final void setValid(@NullAllowed String message) {
         setValidity(VALIDITY.VALID, message);
     }
 
-    final void setInvalid(String message) {
+    final void setInvalid(@NullAllowed String message) {
         setValidity(VALIDITY.INVALID, message);
     }
     

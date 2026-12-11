@@ -21,6 +21,7 @@ package org.netbeans.modules.extbrowser;
 
 import java.awt.EventQueue;
 import java.net.URL;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Utilities;
 
 /**
@@ -28,9 +29,9 @@ import org.openide.util.Utilities;
  */
 public class DelegatingWebBrowserImpl extends ExtBrowserImpl {
 
-    private NbDdeBrowserImpl ddeImpl;
-    private UnixBrowserImpl unixImpl;
-    private SimpleExtBrowserImpl simpleImpl;
+    @NullAllowed private NbDdeBrowserImpl ddeImpl;
+    @NullAllowed private UnixBrowserImpl unixImpl;
+    @NullAllowed private SimpleExtBrowserImpl simpleImpl;
 
     /** Creates a new instance of DelegatingWebBrowserImpl */
     public DelegatingWebBrowserImpl() {

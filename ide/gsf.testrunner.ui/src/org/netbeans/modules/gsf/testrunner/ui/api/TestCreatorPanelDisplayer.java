@@ -21,6 +21,7 @@ package org.netbeans.modules.gsf.testrunner.ui.api;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.SourceGroup;
@@ -60,7 +61,7 @@ public final class TestCreatorPanelDisplayer {
      * @param location the location where the new test will be created, can be {@code null}
      * @param testingFramework the framework to be used when the new test will be created, e.g. {@code "JUnit"} or {@code "TestNG"}, can be {@code null}
      */
-    public void displayPanel(FileObject[] activatedFOs, Object location, String testingFramework) {
+    public void displayPanel(FileObject[] activatedFOs, @NullAllowed Object location, String testingFramework) {
 //        TODO - replace this with new parsing.api from tzezula...
 //	final DataObject[] modified = DataObject.getRegistry().getModified();
         CommonTestsCfgOfCreate cfg = new CommonTestsCfgOfCreate(activatedFOs);

@@ -24,6 +24,7 @@ import java.util.stream.Collectors;
 import javax.tools.JavaFileManager.Location;
 import javax.tools.StandardLocation;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 
 /**
@@ -87,7 +88,7 @@ class ModuleLocation implements Location {
         return (ModuleLocation) l;
     }
 
-    static boolean isInstance(final Location l) {
+    static boolean isInstance(@NullAllowed final Location l) {
         return l instanceof ModuleLocation;
     }
 

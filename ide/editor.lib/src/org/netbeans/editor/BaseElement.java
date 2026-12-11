@@ -23,6 +23,7 @@ import javax.swing.text.Document;
 import javax.swing.text.Element;
 import javax.swing.text.AttributeSet;
 import javax.swing.text.SimpleAttributeSet;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
 * Element implementation. It serves as parent class
@@ -63,6 +64,7 @@ public abstract class BaseElement implements Element {
     }
 
     /** Get element name if defined */
+    @CheckForNull
     public String getName() {
         AttributeSet as = attrs;
         if (as != null && as.isDefined(ElementNameAttribute)) {
@@ -91,6 +93,7 @@ public abstract class BaseElement implements Element {
     public abstract Mark getEndMark();
 
     /** Get child of this element at specified index */
+    @CheckForNull
     public abstract Element getElement(int index);
 
     /** Gets the child element index closest to the given offset. */

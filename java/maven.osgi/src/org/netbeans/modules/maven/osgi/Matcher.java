@@ -24,6 +24,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * A matcher for a LIST of PATTERN,
@@ -56,9 +58,9 @@ class Matcher {
          * Null if not, in which case a simple equals match against
          * exact is enough.
          */
-        final Pattern pattern;
+        @NullAllowed final Pattern pattern;
 
-        public Item(boolean returnOnMatch, String exact, Pattern pattern) {
+        public Item(boolean returnOnMatch, String exact, @NullAllowed Pattern pattern) {
             this.returnOnMatch = returnOnMatch;
             this.exact = exact;
             this.pattern = pattern;
@@ -89,6 +91,7 @@ class Matcher {
      * because the value did not contain any ? or *.
      *
      */
+    @CheckForNull
     private static Pattern toPattern(String value) {
         int l = value.length();
         /**

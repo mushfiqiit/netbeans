@@ -21,6 +21,7 @@ package org.netbeans.spi.search.provider;
 import javax.swing.AbstractButton;
 import javax.swing.JComponent;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.search.ui.DefaultSearchResultsPanel;
 import org.netbeans.spi.search.provider.SearchProvider.Presenter;
 import org.openide.explorer.view.OutlineView;
@@ -40,7 +41,7 @@ public final class DefaultSearchResultsDisplayer<U>
             new TrivialResultNodeShiftSupport();
     private final SearchResultsDisplayer.NodeDisplayer<U> helper;
     private final SearchComposition<U> searchComposition;
-    private final Presenter presenter;
+    @NullAllowed private final Presenter presenter;
     private final String title;
     private ResultNodeShiftSupport shiftSupport = DEFAULT_NODE_SHIFT_SUPPORT;
     private DefaultSearchResultsPanel<U> panel = null;
@@ -48,7 +49,7 @@ public final class DefaultSearchResultsDisplayer<U>
     DefaultSearchResultsDisplayer(
             SearchResultsDisplayer.NodeDisplayer<U> helper,
             SearchComposition<U> searchComposition,
-            Presenter presenter, String title) {
+            @NullAllowed Presenter presenter, String title) {
         this.helper = helper;
         this.searchComposition = searchComposition;
         this.presenter = presenter;

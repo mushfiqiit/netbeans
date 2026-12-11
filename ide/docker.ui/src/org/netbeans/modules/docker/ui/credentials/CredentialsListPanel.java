@@ -24,6 +24,7 @@ import java.util.Enumeration;
 import java.util.HashSet;
 import java.util.Set;
 import javax.swing.DefaultListModel;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.docker.api.Credentials;
 import org.netbeans.modules.docker.api.CredentialsManager;
 import org.openide.util.Exceptions;
@@ -74,6 +75,7 @@ public class CredentialsListPanel extends javax.swing.JPanel {
             return credentials;
         }
 
+        @CheckForNull
         @Override
         public String toString() {
             return credentials.getRegistry();

@@ -32,6 +32,8 @@ import java.util.prefs.PreferenceChangeEvent;
 import java.util.prefs.PreferenceChangeListener;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.core.ProxySettings;
 import org.openide.util.RequestProcessor;
 import org.openide.util.lookup.ServiceProvider;
@@ -45,7 +47,7 @@ public final class NbProxySelector extends ProxySelector {
     
     private final ProxySelector original;
     private static final Logger LOG = Logger.getLogger (NbProxySelector.class.getName ());
-    private static Boolean useSystemProxies;
+    @NullAllowed private static Boolean useSystemProxies;
     private static final String DEFAULT_PROXY_SELECTOR_CLASS_NAME = "sun.net.spi.DefaultProxySelector";
     private static final RequestProcessor RP = new RequestProcessor(NbProxySelector.class.getName(), 5);
     private static final int DNS_TIMEOUT = 10000;
@@ -287,7 +289,7 @@ public final class NbProxySelector extends ProxySelector {
         LOG.log (Level.FINE, "Set System''s socksProxyHost/Port to {0}/{1}", new Object[]{socksHost, socksPort});
     }
     
-    private void setOrClearProperty (String key, String value, boolean isInteger) {
+    private void setOrClearProperty (String key, @NullAllowed String value, boolean isInteger) {
         assert key != null;
         if (value == null || value.length () == 0) {
             System.clearProperty (key);
@@ -451,7 +453,7 @@ public final class NbProxySelector extends ProxySelector {
     private static class DnsTimeoutTask implements Runnable {
 
         private final String host;      
-        private String ip = null;
+        @NullAllowed private String ip = null;
         
         public DnsTimeoutTask(String host) {
             this.host = host;
@@ -466,6 +468,7 @@ public final class NbProxySelector extends ProxySelector {
             }
         }
         
+        @CheckForNull
         public String getIp() {
             return ip;
         }

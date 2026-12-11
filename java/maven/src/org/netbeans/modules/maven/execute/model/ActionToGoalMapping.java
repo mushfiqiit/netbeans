@@ -19,6 +19,10 @@
 
 package org.netbeans.modules.maven.execute.model;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
   //---------------------------------/
  //- Imported classes and packages -/
 //---------------------------------/
@@ -43,14 +47,15 @@ public class ActionToGoalMapping implements java.io.Serializable {
      *                     @deprecated is ethe
      * netbeans.hint.packaging POM property instead.
      */
+    @NullAllowed
     @Deprecated
     private String packaging;
 
     /**
      * Field actions.
      */
-    private java.util.List<NetbeansActionMapping> actions;
-    private java.util.List<NetbeansActionProfile> profiles;
+    @NullAllowed private java.util.List<NetbeansActionMapping> actions;
+    @NullAllowed private java.util.List<NetbeansActionProfile> profiles;
 
 
       //-----------/
@@ -93,6 +98,7 @@ public class ActionToGoalMapping implements java.io.Serializable {
      * 
      * @return String
      */
+    @CheckForNull
     @Deprecated
     public String getPackaging()
     {

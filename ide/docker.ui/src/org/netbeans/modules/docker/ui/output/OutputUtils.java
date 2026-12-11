@@ -26,6 +26,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.Action;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.terminalemulator.Term;
 import org.netbeans.modules.docker.api.DockerContainer;
 import org.netbeans.modules.docker.api.DockerException;
@@ -95,8 +96,8 @@ public final class OutputUtils {
         });
     }
 
-    public static void openTerminal(final DockerContainer container, final ActionStreamResult r,
-            final boolean stdin, final boolean logs, final ExceptionHandler handler) {
+    public static void openTerminal(final DockerContainer container, @NullAllowed final ActionStreamResult r,
+            final boolean stdin, final boolean logs, @NullAllowed final ExceptionHandler handler) {
 
         Pair<InputOutput, Boolean> termIO = getTerminalInputOutput(container);
         final InputOutput io = termIO.first();
@@ -195,7 +196,7 @@ public final class OutputUtils {
 
         private final InputOutput io;
 
-        private Future task;
+        @NullAllowed private Future task;
 
         public LogConnect(InputOutput io) {
             this.io = io;

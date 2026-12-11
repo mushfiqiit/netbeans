@@ -50,7 +50,7 @@ public class LambdaFunctionDeclaration extends Expression implements Attributed 
         this(start, end, formalParameters, returnType, lexicalVars, body, isReference, isStatic, Collections.emptyList());
     }
 
-    private LambdaFunctionDeclaration(int start, int end, List<FormalParameter> formalParameters, Expression returnType, List<Expression> lexicalVars, Block body, boolean isReference, boolean isStatic, List<Attribute> attributes) {
+    private LambdaFunctionDeclaration(int start, int end, List<FormalParameter> formalParameters, @NullAllowed Expression returnType, List<Expression> lexicalVars, Block body, boolean isReference, boolean isStatic, List<Attribute> attributes) {
         super(start, end);
 
         this.attributes.addAll(attributes);

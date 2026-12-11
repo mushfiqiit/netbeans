@@ -19,6 +19,7 @@
 package org.netbeans.modules.javascript2.model.spi;
 
 import java.util.Collection;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.parsing.spi.indexing.support.QuerySupport;
 import org.openide.filesystems.FileObject;
 
@@ -28,5 +29,6 @@ import org.openide.filesystems.FileObject;
  */
 public interface QuerySupportFactory {
 
+    @CheckForNull
     QuerySupport get(Collection<FileObject> roots);
 }

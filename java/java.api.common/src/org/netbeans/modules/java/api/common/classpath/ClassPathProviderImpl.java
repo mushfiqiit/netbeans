@@ -332,9 +332,9 @@ public final class ClassPathProviderImpl extends AbstractClassPathProvider {
         private String[] processorModulePath = DEFAULT_PROCESSOR_MODULE_PATH;
         private String[] moduleExecutePath = DEFAULT_MODULE_EXECUTE_PATH;
         private String[] testModuleExecutePath = DEFAULT_TEST_MODULE_EXECUTE_PATH;
-        private String[] bootClasspathProperties;
+        @NullAllowed private String[] bootClasspathProperties;
         private String javacSource = DEFAULT_JAVAC_SOURCE;
-        private Project project;
+        @NullAllowed private Project project;
 
         private Builder(
             @NonNull final AntProjectHelper helper,
@@ -624,6 +624,7 @@ public final class ClassPathProviderImpl extends AbstractClassPathProvider {
     }
 
 
+    @CheckForNull
     private FileObject getDir(@NonNull final String propname) {
         FileObject fo = dirCache.get(propname);
         if (fo == null || !fo.isValid()) {
@@ -646,22 +647,27 @@ public final class ClassPathProviderImpl extends AbstractClassPathProvider {
         return this.testSourceRoots.getRoots();
     }
     
+    @CheckForNull
     private FileObject getBuildClassesDir() {
         return getDir(buildClassesDir);
     }
 
+    @CheckForNull
     private FileObject getBuildGeneratedDir() {
         return getDir(buildGeneratedDir);
     }
 
+    @CheckForNull
     private FileObject getDistJar() {
         return getDir(distJar);
     }
     
+    @CheckForNull
     private FileObject getBuildTestClassesDir() {
         return getDir(buildTestClassesDir);
     }
     
+    @CheckForNull
     private FileObject getAnnotationProcessingSourceOutputDir() {
         return getDir(ProjectProperties.ANNOTATION_PROCESSING_SOURCE_OUTPUT);
     }
@@ -761,6 +767,7 @@ public final class ClassPathProviderImpl extends AbstractClassPathProvider {
         }
     }
 
+    @CheckForNull
     private ClassPath getRunTimeClasspath(FileObject file) {
         int type = getType(file);
         if (type < 0 || type > 4) {
@@ -812,6 +819,7 @@ public final class ClassPathProviderImpl extends AbstractClassPathProvider {
         });
     }
 
+    @CheckForNull
     private ClassPath getSourcepath(FileObject file) {
         int type = getType(file);
         return this.getSourcepath(type);
@@ -1169,6 +1177,7 @@ public final class ClassPathProviderImpl extends AbstractClassPathProvider {
         return prj;
     }
 
+    @CheckForNull
     @Override
     public ClassPath findClassPath(FileObject file, String type) {
         if (type.equals(ClassPath.COMPILE)) {
@@ -1304,6 +1313,7 @@ public final class ClassPathProviderImpl extends AbstractClassPathProvider {
         return null;
     }
 
+    @CheckForNull
     public String[] getPropertyName (final SourceRoots roots, final String type) {
         if (ClassPathSupport.ENDORSED.equals(type)) {
             return endorsedClasspath;
@@ -1350,6 +1360,7 @@ public final class ClassPathProviderImpl extends AbstractClassPathProvider {
         }
     }
 
+    @CheckForNull
     @Override
     public String[] getPropertyName (SourceGroup sg, String type) {
         if (ClassPathSupport.ENDORSED.equals(type)) {
@@ -1453,8 +1464,8 @@ public final class ClassPathProviderImpl extends AbstractClassPathProvider {
     }
     
     private class Filter implements Function<URL, Boolean>{        
-        private final String includeProp;
-        private final String excludeProp;
+        @NullAllowed private final String includeProp;
+        @NullAllowed private final String excludeProp;
         
         Filter(@NullAllowed final String includeProp) {            
             this(includeProp, null);
@@ -1467,6 +1478,7 @@ public final class ClassPathProviderImpl extends AbstractClassPathProvider {
             this.excludeProp = excludeProp;            
         }
 
+        @CheckForNull
         @Override
         public Boolean apply(@NonNull final URL url) {
             final URL aurl = FileUtil.isArchiveArtifact(url) ?
@@ -1496,7 +1508,7 @@ public final class ClassPathProviderImpl extends AbstractClassPathProvider {
         private final String sourceLevelPropName;
         private final List<? extends Supplier<? extends ClassPath>> cpfs;
         private final PropertyChangeSupport listeners;
-        private volatile ClassPath active;
+        @NullAllowed private volatile ClassPath active;
         private volatile ClassPath[] cps;
 
 

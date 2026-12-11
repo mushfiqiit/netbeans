@@ -20,6 +20,7 @@ package org.netbeans.modules.editor.hints.projects.settings;
 
 import java.awt.Toolkit;
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.editor.hints.settings.friend.FileHintPreferencesProvider;
@@ -37,6 +38,7 @@ import org.openide.util.lookup.ServiceProvider;
 @ServiceProvider(service=FileHintPreferencesProvider.class)
 public class FileHintPreferencesProviderImpl implements FileHintPreferencesProvider {
 
+    @CheckForNull
     @Override
     public Preferences getFilePreferences(FileObject file, String mimeType) {
         Project prj = FileOwnerQuery.getOwner(file);

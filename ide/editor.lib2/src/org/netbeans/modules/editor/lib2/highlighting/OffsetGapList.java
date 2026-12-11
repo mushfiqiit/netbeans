@@ -19,6 +19,10 @@
 
 package org.netbeans.modules.editor.lib2.highlighting;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * The implementation of <code>AbstractOffsetGapList</code> with
  * <code>Offset</code> elements.
@@ -52,6 +56,7 @@ public final class OffsetGapList<E extends OffsetGapList.Offset> extends Abstrac
         elem.detach(this);
     }
 
+    @CheckForNull
     protected E getAttachedElement(Object o) {
         if ((o instanceof Offset) && ((Offset) o).checkOwner(this)) {
             @SuppressWarnings("unchecked") //NOI18N
@@ -69,7 +74,7 @@ public final class OffsetGapList<E extends OffsetGapList.Offset> extends Abstrac
     public static class Offset {
         
         private int originalOrRawOffset;
-        private OffsetGapList list;
+        @NullAllowed private OffsetGapList list;
         
         /**
          * Creates a new <code>Offset</code> object and sets its original offset

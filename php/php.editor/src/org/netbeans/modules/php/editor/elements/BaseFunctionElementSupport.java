@@ -267,7 +267,7 @@ public class BaseFunctionElementSupport  {
         }
     }
 
-    private static String parameters2String(final BaseFunctionElement element, final List<ParameterElement> parameterList, OutputType stringOutputType, TypeNameResolver typeNameResolver, PhpVersion phpVersion) {
+    private static String parameters2String(final BaseFunctionElement element, final List<ParameterElement> parameterList, OutputType stringOutputType, TypeNameResolver typeNameResolver, @NullAllowed PhpVersion phpVersion) {
         StringBuilder template = new StringBuilder();
         if (parameterList.size() > 0) {
             for (int i = 0, n = parameterList.size(); i < n; i++) {
@@ -394,6 +394,7 @@ public class BaseFunctionElementSupport  {
                 return false;
             }
 
+            @CheckForNull
             @Override
             public String getDeclaredReturnType() {
                 return null;
@@ -434,7 +435,7 @@ public class BaseFunctionElementSupport  {
             this.declaredReturnType = CodeUtils.extractQualifiedName(node);
         }
 
-        private ReturnTypesImpl(Set<TypeResolver> returnTypes, String declaredType) {
+        private ReturnTypesImpl(Set<TypeResolver> returnTypes, @NullAllowed String declaredType) {
             this.returnTypes = returnTypes;
             this.isUnionType = Type.isUnionType(declaredType);
             this.isIntersectionType = Type.isIntersectionType(declaredType);
@@ -446,6 +447,7 @@ public class BaseFunctionElementSupport  {
             return Collections.unmodifiableSet(returnTypes);
         }
 
+        @CheckForNull
         @Override
         public String getDeclaredReturnType() {
             return declaredReturnType;

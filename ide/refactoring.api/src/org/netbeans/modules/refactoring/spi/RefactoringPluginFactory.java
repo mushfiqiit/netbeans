@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.refactoring.spi;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
 
 /** Factory for a refactoring plugin (implementing {@link RefactoringPlugin} interface).
@@ -34,5 +35,6 @@ public interface RefactoringPluginFactory {
      * @return Instance of RefactoringPlugin or null if the plugin is not applicable to
      * the passed refactoring.
      */
+    @CheckForNull
     RefactoringPlugin createInstance(AbstractRefactoring refactoring);
 }

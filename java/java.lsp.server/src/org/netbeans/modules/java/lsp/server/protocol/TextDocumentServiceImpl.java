@@ -185,6 +185,7 @@ import org.eclipse.lsp4j.services.LanguageClient;
 import org.eclipse.lsp4j.services.LanguageClientAware;
 import org.eclipse.lsp4j.services.TextDocumentService;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.java.lexer.JavaTokenId;
@@ -958,6 +959,7 @@ public class TextDocumentServiceImpl implements TextDocumentService, LanguageCli
         return result;
     }
 
+    @CheckForNull
     private static Range declarationRange(CompilationInfo info, TreePath tp) {
         Tree t = tp.getLeaf();
         int[] span;
@@ -980,7 +982,7 @@ public class TextDocumentServiceImpl implements TextDocumentService, LanguageCli
                          Utils.createPosition(info.getCompilationUnit().getLineMap(), span[1]));
     }
 
-    private static Range toRange(PositionBounds bounds) throws IOException {
+    private static Range toRange(@NullAllowed PositionBounds bounds) throws IOException {
         return bounds != null
                 ? new Range(new Position(bounds.getBegin().getLine(), bounds.getBegin().getColumn()),
                         new Position(bounds.getEnd().getLine(), bounds.getEnd().getColumn()))
@@ -994,6 +996,7 @@ public class TextDocumentServiceImpl implements TextDocumentService, LanguageCli
             protected void process(CompilationInfo arg0, Document arg1, SchedulerEvent arg2) {
                 throw new UnsupportedOperationException("Should not be called.");
             }
+            @CheckForNull
             @Override
             public List<int[]> processImpl(CompilationInfo info, Preferences node, Document doc, int caretPosition) {
                 return super.processImpl(info, node, doc, caretPosition);
@@ -2189,7 +2192,7 @@ public class TextDocumentServiceImpl implements TextDocumentService, LanguageCli
 
     private static final int DELAY = 500;
     public boolean hintsSettingsRead = false;
-    private FileObject hintsPrefsFile = null;
+    @NullAllowed private FileObject hintsPrefsFile = null;
     
     /**
      * Recomputes a specific kinds of diagnostics for the file, and returns a complete set diagnostics for that
@@ -2202,7 +2205,7 @@ public class TextDocumentServiceImpl implements TextDocumentService, LanguageCli
      * @param orgV version of the document. or -1 to obtain the current version.
      * @return complete list of diagnostics for the file.
      */
-    private List<Diagnostic> computeDiags(String uri, int offset, ErrorProvider.Kind errorKind, long orgV, AtomicReference<Document> docHolder) {
+    private List<Diagnostic> computeDiags(String uri, int offset, ErrorProvider.Kind errorKind, long orgV, @NullAllowed AtomicReference<Document> docHolder) {
         List<Diagnostic> result = new ArrayList<>();
         FileObject file = fromURI(uri);
         if (file == null) {
@@ -2315,7 +2318,7 @@ public class TextDocumentServiceImpl implements TextDocumentService, LanguageCli
         return result;
     }
     
-    void updateJavaHintPreferences(JsonObject configuration) {
+    void updateJavaHintPreferences(@NullAllowed JsonObject configuration) {
         this.hintsSettingsRead = true;
         
         if (configuration != null && configuration.has("preferences") && configuration.get("preferences").isJsonPrimitive()) {
@@ -2333,7 +2336,7 @@ public class TextDocumentServiceImpl implements TextDocumentService, LanguageCli
         reRunDiagnostics();
     }
     
-    void updateProjectJDKHome(JsonPrimitive configuration) {
+    void updateProjectJDKHome(@NullAllowed JsonPrimitive configuration) {
         if (configuration == null) {
             client.logMessage(new MessageParams(MessageType.Log,"Project runtime JDK unset, defaults to NBLS JDK"));
         } else {
@@ -2355,6 +2358,7 @@ public class TextDocumentServiceImpl implements TextDocumentService, LanguageCli
         }
     }
 
+    @CheckForNull
     private FileObject fromURI(String uri) {
         return fromURI(uri, false);
     }
@@ -2366,6 +2370,7 @@ public class TextDocumentServiceImpl implements TextDocumentService, LanguageCli
      * @param tryHard if true, will refresh the filesystems first.
      * @return FileObject or null if missing.
      */
+    @CheckForNull
     private FileObject fromURI(String uri, boolean tryHard) {
         try {
             FileObject file = Utils.fromUri(uri);
@@ -2413,7 +2418,7 @@ public class TextDocumentServiceImpl implements TextDocumentService, LanguageCli
     
     private org.netbeans.api.lsp.Diagnostic.ReporterControl reporterControl = new org.netbeans.api.lsp.Diagnostic.ReporterControl() {
         @Override
-        public void diagnosticChanged(Collection<FileObject> files, String mimeType) {
+        public void diagnosticChanged(Collection<FileObject> files, @NullAllowed String mimeType) {
             // possibly duplicities are handled by runDiagnosticTasks
             for (FileObject f : files) {
                 // do not process directories at the moment
@@ -2501,7 +2506,7 @@ public class TextDocumentServiceImpl implements TextDocumentService, LanguageCli
         return fileModifications(changes, file[0], lm[0]);
     }
     
-    private static List<TextEdit> fileModifications(ModificationResult changes, FileObject file, LineMap lm) {
+    private static List<TextEdit> fileModifications(ModificationResult changes, FileObject file, @NullAllowed LineMap lm) {
         //TODO: full, correct and safe edit production:
         List<? extends ModificationResult.Difference> diffs = changes.getDifferences(file);
         if (diffs == null) {
@@ -2520,7 +2525,8 @@ public class TextDocumentServiceImpl implements TextDocumentService, LanguageCli
         return edits;
     }
 
-    private static String getResourceName(TypeElement te, ElementHandle<?> handle) {
+    @CheckForNull
+    private static String getResourceName(@NullAllowed TypeElement te, @NullAllowed ElementHandle<?> handle) {
         String qualifiedName = null;
         if (te != null) {
             qualifiedName = te.getQualifiedName().toString();
@@ -2545,7 +2551,7 @@ public class TextDocumentServiceImpl implements TextDocumentService, LanguageCli
      * For testing only; calls that do not return a result should call
      * this hook, if defined, with the method name and parameter.
      */
-    static BiConsumer<String, Object> HOOK_NOTIFICATION = null;
+    @NullAllowed static BiConsumer<String, Object> HOOK_NOTIFICATION = null;
 
     private static final Map<ColoringAttributes, List<String>> COLORING_TO_TOKEN_TYPE_CANDIDATES = new HashMap<ColoringAttributes, List<String>>() {{
         put(ColoringAttributes.FIELD, Arrays.asList("field", "member"));
@@ -2682,7 +2688,8 @@ public class TextDocumentServiceImpl implements TextDocumentService, LanguageCli
         });
     }
     
-    private static CallHierarchyItem callEntryToItem(FileObject documentFile, CallHierarchyEntry c, StyledDocument lDoc) {
+    @CheckForNull
+    private static CallHierarchyItem callEntryToItem(@NullAllowed FileObject documentFile, CallHierarchyEntry c, @NullAllowed StyledDocument lDoc) {
         FileObject owner = c.getElement().getFile();
         if (owner == null) {
             owner = documentFile;
@@ -2705,7 +2712,8 @@ public class TextDocumentServiceImpl implements TextDocumentService, LanguageCli
         return chi;
     }
     
-    StyledDocument callEntryDocument(CallHierarchyEntry e, StyledDocument documentFile) {
+    @CheckForNull
+    StyledDocument callEntryDocument(CallHierarchyEntry e, @NullAllowed StyledDocument documentFile) {
         FileObject owner = e.getElement().getFile();
         if (owner != null && owner != documentFile) {
             // must open the document
@@ -2726,10 +2734,10 @@ public class TextDocumentServiceImpl implements TextDocumentService, LanguageCli
 
     abstract class HierarchyTask<T> {
         final CallHierarchyItem request;
-        final FileObject file;
-        final CallHierarchyProvider provider;
+        @NullAllowed final FileObject file;
+        @NullAllowed final CallHierarchyProvider provider;
         final AtomicBoolean cancelled = new AtomicBoolean();
-        protected StyledDocument doc;
+        @NullAllowed protected StyledDocument doc;
 
         public HierarchyTask(CallHierarchyItem request) {
             this.request = request;
@@ -2738,6 +2746,7 @@ public class TextDocumentServiceImpl implements TextDocumentService, LanguageCli
                     MimeLookup.getLookup(file.getMIMEType()).lookup(CallHierarchyProvider.class);
         }
         
+        @CheckForNull
         public CompletableFuture<List<T>> processRequest() {
             if (file == null || provider == null) {
                 return null;
@@ -2776,6 +2785,7 @@ public class TextDocumentServiceImpl implements TextDocumentService, LanguageCli
             return callProvider(provider, new CallHierarchyEntry(b.build(), d)).thenApply(this::convert);
         }
         
+        @CheckForNull
         List<T> convert(List<CallHierarchyEntry.Call> l) {
             if (l == null) {
                 return null;
@@ -2799,14 +2809,17 @@ public class TextDocumentServiceImpl implements TextDocumentService, LanguageCli
             return res;
         }
                 
+        @CheckForNull
         protected abstract CompletableFuture<List<CallHierarchyEntry.Call>> callProvider(CallHierarchyProvider p, CallHierarchyEntry e);
         
         protected abstract T createResultItem(CallHierarchyItem item, List<Range> ranges);
     }
     
+    @CheckForNull
     @Override
     public CompletableFuture<List<CallHierarchyIncomingCall>> callHierarchyIncomingCalls(CallHierarchyIncomingCallsParams params) {
         HierarchyTask<CallHierarchyIncomingCall> t =  new HierarchyTask<CallHierarchyIncomingCall>(params.getItem()) {
+            @CheckForNull
             @Override
             protected CompletableFuture<List<CallHierarchyEntry.Call>> callProvider(CallHierarchyProvider p, CallHierarchyEntry e) {
                 return p.findIncomingCalls(e);
@@ -2830,9 +2843,11 @@ public class TextDocumentServiceImpl implements TextDocumentService, LanguageCli
         return new Range(offset2Position(doc, r.getStartOffset()), offset2Position(doc, r.getEndOffset()));
     }
 
+    @CheckForNull
     @Override
     public CompletableFuture<List<CallHierarchyOutgoingCall>> callHierarchyOutgoingCalls(CallHierarchyOutgoingCallsParams params) {
         HierarchyTask<CallHierarchyOutgoingCall> t =  new HierarchyTask<CallHierarchyOutgoingCall>(params.getItem()) {
+            @CheckForNull
             @Override
             protected CompletableFuture<List<CallHierarchyEntry.Call>> callProvider(CallHierarchyProvider p, CallHierarchyEntry e) {
                 return p.findOutgoingCalls(e);

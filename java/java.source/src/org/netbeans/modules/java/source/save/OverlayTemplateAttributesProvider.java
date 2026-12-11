@@ -21,6 +21,7 @@ package org.netbeans.modules.java.source.save;
 
 import java.util.HashMap;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.templates.CreateDescriptor;
 import org.netbeans.api.templates.CreateFromTemplateAttributes;
 import org.netbeans.api.templates.FileBuilder;
@@ -36,6 +37,7 @@ import org.openide.util.lookup.ServiceProvider;
 @ServiceProvider(service=CreateFromTemplateAttributes.class)
 public class OverlayTemplateAttributesProvider implements CreateFromTemplateAttributes {
 
+    @CheckForNull
     @Override
     public Map<String, ?> attributesFor(CreateDescriptor desc) {
         FileObject origFile = (FileObject) desc.getTarget().getAttribute(FileObjectFromTemplateCreator.ATTR_ORIG_FILE);

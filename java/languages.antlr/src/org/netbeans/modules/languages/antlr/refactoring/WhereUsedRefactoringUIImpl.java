@@ -19,6 +19,7 @@
 package org.netbeans.modules.languages.antlr.refactoring;
 
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
 import org.netbeans.modules.refactoring.api.Problem;
 import org.netbeans.modules.refactoring.api.WhereUsedQuery;
@@ -55,16 +56,19 @@ public class WhereUsedRefactoringUIImpl implements RefactoringUI {
         return true;
     }
 
+    @CheckForNull
     @Override
     public CustomRefactoringPanel getPanel(ChangeListener parent) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Problem setParameters() {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         return null;

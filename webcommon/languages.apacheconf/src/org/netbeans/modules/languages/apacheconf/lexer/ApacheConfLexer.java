@@ -21,6 +21,7 @@ package org.netbeans.modules.languages.apacheconf.lexer;
 import java.io.IOException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.spi.lexer.Lexer;
 import org.netbeans.spi.lexer.LexerRestartInfo;
@@ -44,6 +45,7 @@ public class ApacheConfLexer implements Lexer<ApacheConfTokenId> {
         tokenFactory = info.tokenFactory();
     }
 
+    @CheckForNull
     @Override
     public Token<ApacheConfTokenId> nextToken() {
         try {

@@ -23,6 +23,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.javascript2.debug.NamesTranslator;
 import org.netbeans.modules.web.javascript.debugger.browser.ProjectContext;
 import org.netbeans.modules.web.javascript.debugger.locals.VariablesModel.ViewScope;
@@ -58,6 +59,7 @@ public class EvaluatorServiceImpl implements EvaluatorService, Debugger.Listener
         return frame.getCallFrameID() +" - "+ expression;
     }
     
+    @CheckForNull
     @Override
     public ScopedRemoteObject evaluateExpression(CallFrame frame, String expression,
                                                  boolean doCacheResults) {

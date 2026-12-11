@@ -34,6 +34,8 @@ import javax.swing.Icon;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.SourceGroup;
@@ -243,10 +245,10 @@ public class SourcesImpl implements Sources, FileChangeListener, ChangeListener 
 
         //XXX: listeners
         private final SourceGroup delegate;
-        private final Pattern includes;
-        private final Pattern excludes;
+        @NullAllowed private final Pattern includes;
+        @NullAllowed private final Pattern excludes;
 
-        public SourceGroupImpl(SourceGroup delegate, Pattern includes, Pattern excludes) {
+        public SourceGroupImpl(SourceGroup delegate, @NullAllowed Pattern includes, @NullAllowed Pattern excludes) {
             this.delegate = delegate;
             this.includes = includes;
             this.excludes = excludes;
@@ -267,6 +269,7 @@ public class SourcesImpl implements Sources, FileChangeListener, ChangeListener 
             return delegate.getDisplayName();
         }
 
+        @CheckForNull
         @Override
         public Icon getIcon(boolean opened) {
             return delegate.getIcon(opened);

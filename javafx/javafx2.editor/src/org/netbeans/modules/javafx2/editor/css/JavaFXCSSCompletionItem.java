@@ -21,6 +21,7 @@ package org.netbeans.modules.javafx2.editor.css;
 import java.util.Collections;
 import java.util.Set;
 import javax.swing.ImageIcon;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.*;
 
 /**
@@ -64,6 +65,7 @@ public class JavaFXCSSCompletionItem  implements CompletionProposal {
         return anchor;
     }
 
+    @CheckForNull
     @Override
     public ElementHandle getElement() {
         return null;
@@ -84,6 +86,7 @@ public class JavaFXCSSCompletionItem  implements CompletionProposal {
         return prefix;
     }
 
+    @CheckForNull
     @Override
     public ImageIcon getIcon() {
         return null;
@@ -104,6 +107,7 @@ public class JavaFXCSSCompletionItem  implements CompletionProposal {
         return 0;
     }
 
+    @CheckForNull
     @Override
     public String getCustomInsertTemplate() {
         return null;

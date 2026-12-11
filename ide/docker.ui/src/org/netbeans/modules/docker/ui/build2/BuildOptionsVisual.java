@@ -29,6 +29,7 @@ import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.docker.ui.UiUtils;
 import org.openide.util.ChangeSupport;
 import org.openide.util.NbBundle;
@@ -37,7 +38,7 @@ public final class BuildOptionsVisual extends JPanel {
 
     private final ChangeSupport changeSupport = new ChangeSupport(this);
 
-    private String buildContext;
+    @NullAllowed private String buildContext;
 
     public BuildOptionsVisual() {
         initComponents();

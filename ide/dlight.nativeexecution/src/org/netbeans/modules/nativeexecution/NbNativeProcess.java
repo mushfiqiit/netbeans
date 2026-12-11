@@ -24,6 +24,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.nativeexecution.api.HostInfo;
 import org.netbeans.modules.nativeexecution.api.NativeProcessBuilder;
 import org.netbeans.modules.nativeexecution.api.ProcessStatusEx;
@@ -48,8 +50,8 @@ import org.netbeans.modules.nativeexecution.support.Logger;
  */
 public abstract class NbNativeProcess extends AbstractNativeProcess {
 
-    private final String nbStartPath;
-    private volatile ProcessStatusEx statusEx;
+    @NullAllowed private final String nbStartPath;
+    @NullAllowed private volatile ProcessStatusEx statusEx;
 
     public NbNativeProcess(final NativeProcessInfo info) {
         super(new NativeProcessInfo(info, true));
@@ -191,6 +193,7 @@ public abstract class NbNativeProcess extends AbstractNativeProcess {
         return result;
     }
 
+    @CheckForNull
     @Override
     public ProcessStatusEx getExitStatusEx() {
         // Ensure that process is finished
@@ -239,6 +242,7 @@ public abstract class NbNativeProcess extends AbstractNativeProcess {
         return HostInfo.OSFamily.WINDOWS.equals(hostInfo.getOSFamily());
     }
 
+    @CheckForNull
     protected String fixForWindows(String path) {
         return isWindows() ? WindowsSupport.getInstance().convertToCygwinPath(path) : path;
     }

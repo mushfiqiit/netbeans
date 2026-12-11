@@ -20,6 +20,8 @@ package org.netbeans.modules.java.navigation;
 
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CancellableTask;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.JavaSource.Phase;
@@ -37,7 +39,7 @@ import org.openide.util.Lookup;
 @org.openide.util.lookup.ServiceProvider(service=org.netbeans.api.java.source.JavaSourceTaskFactory.class)
 public final class ClassMemberNavigatorJavaSourceFactory extends LookupBasedJavaSourceTaskFactory {
             
-    private ClassMemberPanelUI ui;
+    @NullAllowed private ClassMemberPanelUI ui;
     private static final CancellableTask<CompilationInfo> EMPTY_TASK = new CancellableTask<CompilationInfo>() {
 
         public void cancel() {}
@@ -45,6 +47,7 @@ public final class ClassMemberNavigatorJavaSourceFactory extends LookupBasedJava
         public void run(CompilationInfo parameter) throws Exception {}
     };
     
+    @CheckForNull
     static ClassMemberNavigatorJavaSourceFactory getInstance() {
         for(JavaSourceTaskFactory t : Lookup.getDefault().lookupAll(JavaSourceTaskFactory.class)) {
             if (t instanceof ClassMemberNavigatorJavaSourceFactory) {
@@ -84,7 +87,7 @@ public final class ClassMemberNavigatorJavaSourceFactory extends LookupBasedJava
         return Collections.emptyList();
     }
 
-    public synchronized void setLookup(Lookup l, ClassMemberPanelUI ui) {
+    public synchronized void setLookup(Lookup l, @NullAllowed ClassMemberPanelUI ui) {
         this.ui = ui;
         super.setLookup(l);
     }            

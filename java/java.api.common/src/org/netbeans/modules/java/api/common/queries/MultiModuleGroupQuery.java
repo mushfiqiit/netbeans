@@ -20,6 +20,7 @@ package org.netbeans.modules.java.api.common.queries;
 
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.SourceGroup;
 
 /**
@@ -67,10 +68,10 @@ public interface MultiModuleGroupQuery {
      * structure of the project.
      */
     public static final class Result {
-        private final String  moduleName;
+        @NullAllowed private final String  moduleName;
         private final String  modulePath;
         
-        Result(String moduleName, String modulePath) {
+        Result(@NullAllowed String moduleName, String modulePath) {
             this.moduleName = moduleName;
             this.modulePath = modulePath;
         }
@@ -78,6 +79,7 @@ public interface MultiModuleGroupQuery {
         /**
          * @return name of module owning the source group
          */
+        @CheckForNull
         public String getModuleName() {
             return moduleName;
         }

@@ -34,6 +34,7 @@ import javax.lang.model.element.TypeElement;
 import javax.lang.model.util.ElementFilter;
 import javax.swing.JEditorPane;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.fileinfo.NonRecursiveFolder;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.TreePathHandle;
@@ -86,6 +87,7 @@ public final class EncapsulateFieldUI implements RefactoringUI {
         return panel;
     }
 
+    @CheckForNull
     private Problem setParameters(boolean checkOnly) {
         refactoring.setRefactorFields(panel.getAllFields());
         refactoring.setMethodModifiers(panel.getMethodModifiers());
@@ -122,11 +124,13 @@ public final class EncapsulateFieldUI implements RefactoringUI {
         return NbBundle.getMessage(EncapsulateFieldUI.class, "LBL_EncapsulateFields");
     }
     
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         return setParameters(true);
     }
     
+    @CheckForNull
     @Override
     public Problem setParameters() {
         return setParameters(false);
@@ -146,6 +150,7 @@ public final class EncapsulateFieldUI implements RefactoringUI {
      * returns field in case the selectedObject is field or enclosing class
      * in other cases.
      */
+    @CheckForNull
     private static TreePathHandle resolveSourceType(TreePathHandle selectedObject, CompilationInfo javac) {
         TreePath selectedField = selectedObject.resolve(javac);
         if (selectedField == null) {
@@ -184,6 +189,7 @@ public final class EncapsulateFieldUI implements RefactoringUI {
             this.lookup = lookup;
         }
 
+        @CheckForNull
         private static EncapsulateFieldUI create(CompilationInfo info, int offset, TreePathHandle... selectedObject) {
             if (selectedObject.length == 1) {
                 TreePathHandle sourceType = resolveSourceType(selectedObject[0], info);
@@ -198,6 +204,7 @@ public final class EncapsulateFieldUI implements RefactoringUI {
             }
         }
 
+        @CheckForNull
         @Override
         public RefactoringUI create(CompilationInfo info, TreePathHandle[] handles, FileObject[] files, NonRecursiveFolder[] packages) {
             EditorCookie ec = lookup.lookup(EditorCookie.class);

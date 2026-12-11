@@ -20,6 +20,7 @@ package org.netbeans.modules.refactoring.java.ui;
 
 import java.util.List;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.TreePathHandle;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
 import org.netbeans.modules.refactoring.api.MoveRefactoring;
@@ -75,6 +76,7 @@ public class MoveMembersUI implements RefactoringUI {
         return panel;
     }
 
+    @CheckForNull
     private Problem setParameters(boolean checkOnly) {
         List<? extends TreePathHandle> handles = panel.getHandles();
         ic.set(handles, null);
@@ -91,11 +93,13 @@ public class MoveMembersUI implements RefactoringUI {
         return checkOnly? refactoring.fastCheckParameters() : refactoring.checkParameters();
     }
 
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         return setParameters(true);
     }
 
+    @CheckForNull
     @Override
     public Problem setParameters() {
         return setParameters(false);

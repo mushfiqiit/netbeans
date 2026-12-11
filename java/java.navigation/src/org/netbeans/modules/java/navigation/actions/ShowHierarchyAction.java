@@ -21,6 +21,7 @@ package org.netbeans.modules.java.navigation.actions;
 import java.awt.event.ActionEvent;
 import javax.swing.AbstractAction;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.JavaSource;
 import org.netbeans.modules.java.navigation.hierarchy.HierarchyTopComponent;
 import org.openide.loaders.DataObject;
@@ -62,6 +63,7 @@ public final class ShowHierarchyAction extends AbstractAction {
     }
 
 
+    @CheckForNull
     private JavaSource getContext() {
         FileObject fo = Utilities.actionsGlobalContext().lookup(FileObject.class);
         if (fo == null) {

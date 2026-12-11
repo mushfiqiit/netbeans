@@ -22,6 +22,7 @@ package org.openide.loaders;
 import java.io.IOException;
 import java.util.Set;
 import javax.swing.event.*;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 
 import org.openide.WizardDescriptor;
@@ -46,7 +47,7 @@ implements WizardDescriptor.Iterator, ChangeListener, Runnable {
     private boolean newIteratorInstalled = false;
 
     /** Utility field used by event firing mechanism. */
-    private javax.swing.event.EventListenerList listenerList = null;
+    @NullAllowed private javax.swing.event.EventListenerList listenerList = null;
     
     /** Instance of the template wizard that uses this Iterator.
      */

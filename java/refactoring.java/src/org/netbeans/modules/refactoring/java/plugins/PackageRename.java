@@ -25,6 +25,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.Action;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.fileinfo.NonRecursiveFolder;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.queries.VersioningQuery;
@@ -62,6 +63,7 @@ public class PackageRename implements RefactoringPluginFactory {
     public PackageRename() {
     }
     
+    @CheckForNull
     @Override
     public RefactoringPlugin createInstance(AbstractRefactoring refactoring) {
         if (refactoring instanceof RenameRefactoring) {
@@ -83,17 +85,20 @@ public class PackageRename implements RefactoringPluginFactory {
             this.nonRecursiveFolder = nonRecursiveFolder;
         }
         
+        @CheckForNull
         @Override
         public Problem preCheck() {
             return null;
         }
         
+        @CheckForNull
         @Override
         public Problem prepare(RefactoringElementsBag elements) {
             elements.addFileChange(refactoring, new RenameNonRecursiveFolder(refactoring.getRefactoringSource().lookup(NonRecursiveFolder.class), elements));
             return null;
         }
         
+        @CheckForNull
         @Override
         public Problem fastCheckParameters() {
             String newName = refactoring.getNewName();
@@ -126,6 +131,7 @@ public class PackageRename implements RefactoringPluginFactory {
             return null;
         }
         
+        @CheckForNull
         @Override
         public Problem checkParameters() {
             return null;
@@ -198,6 +204,7 @@ public class PackageRename implements RefactoringPluginFactory {
                 return folder.getParent();
             }
             
+            @CheckForNull
             @Override
             public PositionBounds getPosition() {
                 return null;

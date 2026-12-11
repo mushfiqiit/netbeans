@@ -24,6 +24,7 @@ import java.util.prefs.Preferences;
 import javax.swing.Timer;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.openide.LifecycleManager;
 import org.openide.cookies.SaveCookie;
@@ -45,7 +46,7 @@ public final class AutoSaveController {
 
     public static final boolean KEY_ACTIVE_DEFAULT = false;
 
-    private static AutoSaveController controller;
+    @NullAllowed private static AutoSaveController controller;
 
     private final PropertyChangeListener listener = evt -> {
         final String name = evt.getPropertyName();
@@ -68,7 +69,7 @@ public final class AutoSaveController {
         }
     };
 
-    private Timer timer;
+    @NullAllowed private Timer timer;
 
     public static AutoSaveController getInstance() {
         if (controller == null) {

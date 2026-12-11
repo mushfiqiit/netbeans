@@ -20,6 +20,7 @@ package org.netbeans.jellytools.widgets;
 
 import java.awt.Point;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.widget.ConnectionWidget;
 import org.netbeans.api.visual.widget.Widget;
 import org.netbeans.jellytools.TopComponentOperator;
@@ -94,8 +95,8 @@ public class ConnectionWidgetOperator extends WidgetOperator {
     /** WidgetChooser to find ConnectionWidget with specified source and target widgets. */
     private static final class ConnectionWidgetChooser implements WidgetChooser {
 
-        private WidgetOperator sourceWidgetOper;
-        private WidgetOperator targetWidgetOper;
+        @NullAllowed private WidgetOperator sourceWidgetOper;
+        @NullAllowed private WidgetOperator targetWidgetOper;
 
         /** Used to find ConnectionWidget. */
         public ConnectionWidgetChooser() {

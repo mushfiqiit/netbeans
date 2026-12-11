@@ -24,6 +24,8 @@ import java.beans.PropertyChangeListener;
 import java.util.HashMap;
 import java.util.Map;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.modules.ModuleInfo;
 import org.openide.util.ChangeSupport;
 import org.openide.util.Lookup;
@@ -36,7 +38,7 @@ import org.openide.util.LookupListener;
  */
 final class ModuleCache
 implements PropertyChangeListener, LookupListener {
-    private static ModuleCache INSTANCE;
+    @NullAllowed private static ModuleCache INSTANCE;
 
     private final Lookup.Result<ModuleInfo> result;
     private final ChangeSupport support;
@@ -63,12 +65,13 @@ implements PropertyChangeListener, LookupListener {
         support.removeChangeListener(l);
     }
     
-    public ModuleInfo find(String cnb) {
+    @CheckForNull
+    public ModuleInfo find(@NullAllowed String cnb) {
         return infos.get(cnb);
     }
 
     @Override
-    public void resultChanged(LookupEvent ev) {
+    public void resultChanged(@NullAllowed LookupEvent ev) {
         for (ModuleInfo m : result.allInstances()) {
             m.removePropertyChangeListener(this);
             m.addPropertyChangeListener(this);

@@ -46,6 +46,7 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.tools.SimpleJavaFileObject;
 import javax.tools.ToolProvider;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.queries.AccessibilityQuery;
 import org.netbeans.api.project.FileOwnerQuery;
@@ -69,6 +70,7 @@ public class GenericModuleInfoAccessibilityQuery implements AccessibilityQueryIm
     private final Map<ClassPath, Reference<ClassPathListener>> sourcePath2Listener = new WeakHashMap<>();
     private final Map<FileObject, Reference<Result>> path2Result = new HashMap<>();
 
+    @CheckForNull
     @Override
     public Result isPubliclyAccessible(FileObject folder) {
         Result result;
@@ -278,6 +280,7 @@ public class GenericModuleInfoAccessibilityQuery implements AccessibilityQueryIm
             sourcePath.addPropertyChangeListener(this);
         }
 
+        @CheckForNull
         public Set<String> getExportedPackages() {
             return exportedPackages.get();
         }

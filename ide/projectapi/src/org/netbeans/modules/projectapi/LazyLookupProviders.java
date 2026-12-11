@@ -32,6 +32,8 @@ import java.util.WeakHashMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.spi.project.LookupMerger;
 import org.netbeans.spi.project.LookupProvider;
@@ -89,7 +91,7 @@ public class LazyLookupProviders {
         }
     }
     
-    static Object loadPSPInstance(String implName, String methodName, Lookup lkp) throws Exception {
+    static Object loadPSPInstance(@NullAllowed String implName, @NullAllowed String methodName, Lookup lkp) throws Exception {
         ClassLoader loader = Lookup.getDefault().lookup(ClassLoader.class);
         if (loader == null) {
             loader = Thread.currentThread().getContextClassLoader();
@@ -132,6 +134,7 @@ public class LazyLookupProviders {
         }
         throw new RuntimeException(implName + "." + methodName); // NOI18N
     }
+    @CheckForNull
     private static Object[] valuesFor(Class[] params, Lookup lkp) {
         if (params.length > 2) {
             return null;
@@ -158,8 +161,8 @@ public class LazyLookupProviders {
      */
     public static MetaLookupMerger forLookupMerger(final Map<String,Object> attrs) throws ClassNotFoundException {
         return new MetaLookupMerger() {
-            private final String serviceName = (String) attrs.get("service"); // NOI18N
-            private LookupMerger<?> delegate;
+            @NullAllowed private final String serviceName = (String) attrs.get("service"); // NOI18N
+            @NullAllowed private LookupMerger<?> delegate;
             private final ChangeSupport cs = new ChangeSupport(this);
             @Override
             public void probing(Class<?> service) {
@@ -176,6 +179,7 @@ public class LazyLookupProviders {
                     }
                 }
             }
+            @CheckForNull
             @Override
             public LookupMerger merger() {
                 return delegate;

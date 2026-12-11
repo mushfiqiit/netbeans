@@ -27,6 +27,7 @@ import java.util.HashMap;
 import java.util.Map;
 import javax.swing.UIManager;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 public final class GraphicsUtils {
     private GraphicsUtils() {
@@ -38,8 +39,8 @@ public final class GraphicsUtils {
          ||Boolean.getBoolean("swing.aatext") // NOI18N
          ||(isGTK() && gtkShouldAntialias()) // NOI18N
          || isAqua();
-    private static Boolean gtkAA;
-    private static Map<Object,Object> hintsMap;
+    @NullAllowed private static Boolean gtkAA;
+    @NullAllowed private static Map<Object,Object> hintsMap;
 
     private static boolean isAqua () {
         return "Aqua".equals(UIManager.getLookAndFeel().getID());

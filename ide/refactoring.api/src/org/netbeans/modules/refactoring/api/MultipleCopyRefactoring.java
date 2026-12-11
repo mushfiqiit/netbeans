@@ -21,6 +21,7 @@ package org.netbeans.modules.refactoring.api;
 
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Lookup;
 import org.openide.util.Parameters;
 
@@ -35,7 +36,7 @@ import org.openide.util.Parameters;
  */
 public final class MultipleCopyRefactoring extends AbstractRefactoring {
 
-    private Lookup target;
+    @NullAllowed private Lookup target;
 
     /**
      * Public constructor takes Lookup containing objects to refactor as parameter.

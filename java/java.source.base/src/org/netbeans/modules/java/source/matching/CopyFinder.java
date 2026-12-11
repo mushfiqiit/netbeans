@@ -76,6 +76,7 @@ import com.sun.tools.javac.code.Symbol.ClassSymbol;
 import com.sun.tools.javac.comp.AttrContext;
 import com.sun.tools.javac.comp.Enter;
 import com.sun.tools.javac.comp.Env;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreeScanner;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -128,7 +129,7 @@ public class CopyFinder extends ErrorAwareTreeScanner<Boolean, TreePath> {
     private static final String CLASS = "class"; //NOI18N
     private final Set<Options> options;
 
-    private Map<String, TypeMirror> designedTypeHack;
+    @NullAllowed private Map<String, TypeMirror> designedTypeHack;
 
     private static Set<Options> options(Options... options) {
         Set<Options> result = EnumSet.noneOf(Options.class);
@@ -149,7 +150,7 @@ public class CopyFinder extends ErrorAwareTreeScanner<Boolean, TreePath> {
         this.options = options;
     }
 
-    public static Map<TreePath, VariableAssignments> internalComputeDuplicates(CompilationInfo info, Collection<? extends TreePath> searchingFor, TreePath scope, State preinitializedState, Collection<? extends VariableElement> variablesWithAllowedRemap, Cancel cancel, Map<String, TypeMirror> designedTypeHack, Options... options) {
+    public static Map<TreePath, VariableAssignments> internalComputeDuplicates(CompilationInfo info, Collection<? extends TreePath> searchingFor, TreePath scope, @NullAllowed State preinitializedState, @NullAllowed Collection<? extends VariableElement> variablesWithAllowedRemap, Cancel cancel, Map<String, TypeMirror> designedTypeHack, Options... options) {
         TreePath first = searchingFor.iterator().next();
         Set<Options> optionsSet = EnumSet.noneOf(Options.class);
 
@@ -302,13 +303,13 @@ public class CopyFinder extends ErrorAwareTreeScanner<Boolean, TreePath> {
 
     private static final Set<TypeKind> IGNORE_KINDS = EnumSet.of(TypeKind.EXECUTABLE, TypeKind.PACKAGE, TypeKind.ERROR, TypeKind.OTHER);
 
-    private TreePath currentPath;
+    @NullAllowed private TreePath currentPath;
 
     protected TreePath getCurrentPath() {
         return currentPath;
     }
 
-    protected Boolean scan(TreePath path, TreePath param) {
+    protected Boolean scan(TreePath path, @NullAllowed TreePath param) {
         currentPath = path.getParentPath();
         try {
             return scan(path.getLeaf(), param);
@@ -350,7 +351,7 @@ public class CopyFinder extends ErrorAwareTreeScanner<Boolean, TreePath> {
     }
 
     @Override
-    public Boolean scan(Tree node, TreePath p) {
+    public Boolean scan(@NullAllowed Tree node, @NullAllowed TreePath p) {
         if (cancel.isCancelled()) {
             return false;
         }
@@ -521,7 +522,7 @@ public class CopyFinder extends ErrorAwareTreeScanner<Boolean, TreePath> {
         }
     }
 
-    private Boolean superScan(Tree node, TreePath p) {
+    private Boolean superScan(Tree node, @NullAllowed TreePath p) {
         if (p == null) {
             return doSuperScan(node, p);
         }
@@ -582,7 +583,7 @@ public class CopyFinder extends ErrorAwareTreeScanner<Boolean, TreePath> {
         return doSuperScan(node, p);
     }
 
-    private Boolean doSuperScan(Tree node, TreePath p) {
+    private Boolean doSuperScan(Tree node, @NullAllowed TreePath p) {
         if (node == null) return null;
         TreePath prev = currentPath;
         try {
@@ -593,7 +594,7 @@ public class CopyFinder extends ErrorAwareTreeScanner<Boolean, TreePath> {
         }
     }
 
-    private Boolean scan(Tree node, Tree p, TreePath pOrigin) {
+    private Boolean scan(@NullAllowed Tree node, @NullAllowed Tree p, TreePath pOrigin) {
         if (node == null && p == null)
             return true;
 

@@ -31,6 +31,7 @@ import java.util.Set;
 import java.util.prefs.Preferences;
 import javax.swing.JComponent;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.BaseDocument;
 import org.netbeans.modules.csl.api.Hint;
 import org.netbeans.modules.csl.api.HintSeverity;
@@ -141,8 +142,8 @@ public class UninitializedVariableHint extends HintRule implements CustomisableR
         private final Map<String, Set<BaseFunctionElement>> invocationCache = new HashMap<>();
         private final BaseDocument baseDocument;
         private final Map<ArrowFunctionDeclaration, Set<String>> arrowFunctionParameters = new HashMap<>();
-        private ArrowFunctionDeclaration firstArrowFunction = null;
-        private ArrowFunctionDeclaration currentArrowFunction = null;
+        @NullAllowed private ArrowFunctionDeclaration firstArrowFunction = null;
+        @NullAllowed private ArrowFunctionDeclaration currentArrowFunction = null;
 
         private CheckVisitor(FileObject fileObject, Model model, BaseDocument baseDocument) {
             this.fileObject = fileObject;
@@ -390,7 +391,7 @@ public class UninitializedVariableHint extends HintRule implements CustomisableR
             // intentionally - variables in fields shouldn't be checked
         }
 
-        private void processAllFunctions(Set<BaseFunctionElement> allFunctions, List<Expression> invocationParametersExp) {
+        private void processAllFunctions(@NullAllowed Set<BaseFunctionElement> allFunctions, List<Expression> invocationParametersExp) {
             if (allFunctions != null && !allFunctions.isEmpty()) {
                 BaseFunctionElement methodElement = ModelUtils.getFirst(allFunctions);
                 if (methodElement != null && !UGLY_ELEMENTS.contains(new UglyElementImpl(methodElement))) {
@@ -434,21 +435,21 @@ public class UninitializedVariableHint extends HintRule implements CustomisableR
             return (parentNodes.peek() instanceof Program) || (parentNodes.peek() instanceof NamespaceDeclaration);
         }
 
-        private void initializeVariable(Variable variable) {
+        private void initializeVariable(@NullAllowed Variable variable) {
             if (!isInitialized(variable) && !isUninitialized(variable)) {
                 addInitializedVariable(variable);
             }
         }
 
-        private boolean isInitialized(Variable node) {
+        private boolean isInitialized(@NullAllowed Variable node) {
             return contains(getInitializedVariables(parentNodes.peek()), node);
         }
 
-        private boolean isUninitialized(Variable node) {
+        private boolean isUninitialized(@NullAllowed Variable node) {
             return contains(getUninitializedVariables(parentNodes.peek()), node);
         }
 
-        private boolean contains(List<Variable> scopeVariables, Variable node) {
+        private boolean contains(List<Variable> scopeVariables, @NullAllowed Variable node) {
             boolean retval = false;
             String currentVariableName = getVariableName(node);
             for (Variable variable : scopeVariables) {
@@ -460,7 +461,7 @@ public class UninitializedVariableHint extends HintRule implements CustomisableR
             return retval;
         }
 
-        private String getVariableName(Variable variable) {
+        private String getVariableName(@NullAllowed Variable variable) {
             String retval = "";
             Identifier identifier = getIdentifier(variable);
             if (identifier != null) {
@@ -524,7 +525,7 @@ public class UninitializedVariableHint extends HintRule implements CustomisableR
             }
         }
 
-        private void addInitializedVariable(Variable node) {
+        private void addInitializedVariable(@NullAllowed Variable node) {
             List<Variable> scopeVariables = getInitializedVariables(parentNodes.peek());
             scopeVariables.add(node);
         }
@@ -553,7 +554,7 @@ public class UninitializedVariableHint extends HintRule implements CustomisableR
         }
 
         @CheckForNull
-        private Identifier getIdentifier(Variable variable) {
+        private Identifier getIdentifier(@NullAllowed Variable variable) {
             Identifier retval = null;
             if (variable != null && variable.isDollared()) {
                 if (variable.getName() instanceof Identifier) {

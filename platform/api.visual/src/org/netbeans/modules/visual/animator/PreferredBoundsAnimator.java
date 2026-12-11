@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.visual.animator;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.widget.Widget;
 import org.netbeans.api.visual.animator.Animator;
 import org.netbeans.api.visual.animator.SceneAnimator;
@@ -39,7 +40,7 @@ public final class PreferredBoundsAnimator extends Animator {
         super (sceneAnimator);
     }
 
-    public void setPreferredBounds (Widget widget, Rectangle preferredBounds) {
+    public void setPreferredBounds (Widget widget, @NullAllowed Rectangle preferredBounds) {
         assert widget != null;
         if (!sourceBounds.isEmpty()) {
             sourceBounds.clear ();

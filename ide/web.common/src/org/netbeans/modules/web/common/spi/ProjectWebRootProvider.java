@@ -20,6 +20,7 @@
 package org.netbeans.modules.web.common.spi;
 
 import java.util.Collection;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.openide.filesystems.FileObject;
 
@@ -41,6 +42,7 @@ public interface ProjectWebRootProvider {
      * must contain the searched file. Null is returned if no web root find for
      * the file.
      */
+    @CheckForNull
     public FileObject getWebRoot(FileObject file);
 
     /**

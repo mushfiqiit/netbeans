@@ -28,6 +28,7 @@ import com.sun.tools.javac.api.JavacTool;
 import com.sun.tools.javac.comp.AttrContext;
 import com.sun.tools.javac.comp.Env;
 import com.sun.tools.javac.main.JavaCompiler;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.lib.nbjavac.services.CancelService;
 
 import com.sun.tools.javac.util.Context;
@@ -182,7 +183,7 @@ public class JavacParser extends Parser {
     //File processed by this javac
     private FileObject file;
     //Root owning the file
-    private FileObject root;
+    @NullAllowed private FileObject root;
     //ClassPaths used by the parser
     private ClasspathInfo cpInfo;
     //all the files for which parser was created for
@@ -208,9 +209,9 @@ public class JavacParser extends Parser {
     //Lamport clock of parse calls
     private long parseId;
     //Weak Change listener on ClasspathInfo, created by init
-    private ChangeListener weakCpListener;
+    @NullAllowed private ChangeListener weakCpListener;
     //Current source for parse optmalization of task with no Source (identity)
-    private Reference<JavaSource> currentSource;
+    @NullAllowed private Reference<JavaSource> currentSource;
     private final boolean perFileProcessing;
 
     JavacParser (final Collection<Snapshot> snapshots, boolean privateParser) {
@@ -343,7 +344,7 @@ public class JavacParser extends Parser {
 
     //@GuardedBy (org.netbeans.modules.parsing.impl.TaskProcessor.parserLock)
     @Override
-    public void parse(final Snapshot snapshot, final Task task, SourceModificationEvent event) throws ParseException {
+    public void parse(final Snapshot snapshot, final Task task, @NullAllowed SourceModificationEvent event) throws ParseException {
         try {
             checkSourceModification(event);
             parseImpl(snapshot, task);
@@ -465,6 +466,7 @@ public class JavacParser extends Parser {
     }
 
     //@GuardedBy (org.netbeans.modules.parsing.impl.TaskProcessor.parserLock)
+    @CheckForNull
     @Override
     public JavacParserResult getResult (final Task task) throws ParseException {
         assert privateParser || Utilities.holdsParserLock();
@@ -798,9 +800,9 @@ public class JavacParser extends Parser {
 
     private static CompilationInfoImpl createCurrentInfo (final JavacParser parser,
             final FileObject file,
-            final FileObject root,
+            @NullAllowed final FileObject root,
             final Snapshot snapshot,
-            final JavacTaskImpl javac,
+            @NullAllowed final JavacTaskImpl javac,
             final DiagnosticListener<JavaFileObject> diagnosticListener,
             final Map<JavaFileObject, CompilationUnitTree> parsedTrees,
             final Map<FileObject, AbstractSourceFileObject> ide2javacFileObject,
@@ -819,7 +821,7 @@ public class JavacParser extends Parser {
             final Iterable<? extends JavaFileObject> jfos,
             final FileObject root,
             final ClasspathInfo cpInfo,
-            final JavacParser parser,
+            @NullAllowed final JavacParser parser,
             final DiagnosticListener<? super JavaFileObject> diagnosticListener,
             final boolean detached) {
         if (file != null) {
@@ -1076,7 +1078,8 @@ public class JavacParser extends Parser {
         return task;
     }
 
-    private static String useRelease(final String requestedSource, com.sun.tools.javac.code.Source validatedSourceLevel) {
+    @CheckForNull
+    private static String useRelease(@NullAllowed final String requestedSource, com.sun.tools.javac.code.Source validatedSourceLevel) {
         if (requestedSource == null || validatedSourceLevel == null) {
             return null;
         }
@@ -1307,6 +1310,7 @@ public class JavacParser extends Parser {
         TIME_LOGGER.log(Level.FINE, message, new Object[] {source, time});
     }
 
+    @CheckForNull
     public static File createDumpFile(CompilationInfoImpl info) {
         String userDir = System.getProperty("netbeans.user");
         if (userDir == null) {
@@ -1400,6 +1404,7 @@ public class JavacParser extends Parser {
             context.put(cancelServiceKey, cancelServiceToRegister);
         }
 
+        @CheckForNull
         public static DefaultCancelService instance(final Context ctx) {
             assert ctx != null;
             final CancelService cancelService = CancelService.instance(ctx);
@@ -1420,7 +1425,7 @@ public class JavacParser extends Parser {
         }
     }
 
-    private void checkSourceModification(SourceModificationEvent evt) {
+    private void checkSourceModification(@NullAllowed SourceModificationEvent evt) {
         if (evt instanceof SourceModificationEvent.Composite composite) {
             evt = composite.getWriteEvent();
         }
@@ -1506,13 +1511,14 @@ public class JavacParser extends Parser {
             return instance;
         }
 
-        private Collection<? extends Processor> processors;
+        @NullAllowed private Collection<? extends Processor> processors;
 
         @SuppressWarnings("AssignmentToCollectionOrArrayFieldFromParameter")
-        public void setProcessors(Collection<? extends Processor> processors) {
+        public void setProcessors(@NullAllowed Collection<? extends Processor> processors) {
             this.processors = processors;
         }
 
+        @CheckForNull
         @SuppressWarnings("ReturnOfCollectionOrArrayField")
         public Collection<? extends Processor> getProcessors() {
             return processors;
@@ -1524,7 +1530,7 @@ public class JavacParser extends Parser {
     }
     
     public static interface DuplicateClassRegistry {
-        public void enhance(Context context, FQN2Files fqn2Files);
+        public void enhance(Context context, @NullAllowed FQN2Files fqn2Files);
     }
     
     public static interface ContextEnhancer {

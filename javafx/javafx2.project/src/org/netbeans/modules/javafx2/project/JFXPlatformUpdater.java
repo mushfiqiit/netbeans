@@ -24,6 +24,7 @@ import java.io.IOException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.java.j2seproject.api.J2SEPropertyEvaluator;
 import org.netbeans.spi.project.ProjectServiceProvider;
@@ -42,7 +43,7 @@ public class JFXPlatformUpdater {
     private static final Logger LOGGER = Logger.getLogger("javafx"); // NOI18N
     private final Project prj;
     private final J2SEPropertyEvaluator eval;
-    volatile PropertyChangeListener listener;
+    @NullAllowed volatile PropertyChangeListener listener;
     volatile boolean updated;
     
     public JFXPlatformUpdater(final Lookup lkp) {

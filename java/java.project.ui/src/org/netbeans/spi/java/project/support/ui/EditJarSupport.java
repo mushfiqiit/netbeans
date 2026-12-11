@@ -20,6 +20,8 @@
 package org.netbeans.spi.java.project.support.ui;
 
 import static org.netbeans.spi.java.project.support.ui.Bundle.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.project.support.ant.AntProjectHelper;
 import org.openide.DialogDescriptor;
 import org.openide.DialogDisplayer;
@@ -43,6 +45,7 @@ public final class EditJarSupport {
      * @param item - bean with currently used values for classpath jar, source and javadoc jars location
      * @return null if dialog cancelled, or the original item with modified values
      */
+    @CheckForNull
     @Messages("TIT_Edit_jar_reference=Edit Jar Reference")
     public static Item showEditDialog(AntProjectHelper helper, Item item) {
         EditJarPanel panel = new EditJarPanel(item, helper);
@@ -61,8 +64,8 @@ public final class EditJarSupport {
      */
     public static final class Item {
         private String jarFile;
-        private String sourceFile;
-        private String javadocFile;
+        @NullAllowed private String sourceFile;
+        @NullAllowed private String javadocFile;
 
         /**
          * classpath file location, can be relative or absolute path (relative to project basedir)
@@ -78,22 +81,24 @@ public final class EditJarSupport {
         /**
          * source file location, can be relative or absolute path (relative to project basedir)
          */
+        @CheckForNull
         public String getSourceFile() {
             return sourceFile;
         }
 
-        public void setSourceFile(String sourceFile) {
+        public void setSourceFile(@NullAllowed String sourceFile) {
             this.sourceFile = sourceFile;
         }
 
         /**
          * javadoc file location, can be relative or absolute path (relative to project basedir)
          */
+        @CheckForNull
         public String getJavadocFile() {
             return javadocFile;
         }
 
-        public void setJavadocFile(String javadocFile) {
+        public void setJavadocFile(@NullAllowed String javadocFile) {
             this.javadocFile = javadocFile;
         }
     }

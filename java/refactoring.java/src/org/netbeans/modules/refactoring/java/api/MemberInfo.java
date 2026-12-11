@@ -27,6 +27,8 @@ import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.Modifier;
 import javax.lang.model.type.TypeMirror;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.java.source.TreePathHandle;
@@ -43,7 +45,7 @@ public final class MemberInfo<H> {
     private H member;
     private String htmlText;
     private Icon icon;
-    private Group group;
+    @NullAllowed private Group group;
     private Set<Modifier> modifiers;
     private boolean makeAbstract;
     private String name;
@@ -134,6 +136,7 @@ public final class MemberInfo<H> {
         return mi;
     }
 
+    @CheckForNull
     public static MemberInfo<TreePathHandle> create(TreePath tpath, CompilationInfo c) {
         String format = ElementHeaders.NAME;
         Group g = null;

@@ -26,6 +26,7 @@ import javax.swing.text.DefaultHighlighter;
 import javax.swing.text.Document;
 import javax.swing.text.Highlighter;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -42,7 +43,7 @@ public class ColorHighlighter {
         this.painter = new ColorHighlightPainter(c);
     }
 
-    public int highlight(String word) {        
+    public int highlight(@NullAllowed String word) {        
         Highlighter highlighter = comp.getHighlighter();
 
         // remove old highlight before applying new one

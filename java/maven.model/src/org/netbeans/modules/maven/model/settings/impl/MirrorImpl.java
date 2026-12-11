@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.maven.model.settings.impl;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.maven.model.settings.Mirror;
 import org.netbeans.modules.maven.model.settings.SettingsComponent;
 import org.netbeans.modules.maven.model.settings.SettingsComponentVisitor;
@@ -98,6 +99,7 @@ public class MirrorImpl extends SettingsComponentImpl implements Mirror {
                 getModel().getSettingsQNames().ID.getQName());
     }
 
+    @CheckForNull
     @Override
     public String getLayout() {
         final SettingsQName MIRROR_LAYOUT = getModel().getSettingsQNames().MIRROR_LAYOUT_110;
@@ -118,6 +120,7 @@ public class MirrorImpl extends SettingsComponentImpl implements Mirror {
         }
     }
 
+    @CheckForNull
     @Override
     public String getMirrorOfLayouts() {
         final SettingsQName MIRROR_OF_LAYOUTS = getModel().getSettingsQNames().MIRROR_OF_LAYOUTS_110;

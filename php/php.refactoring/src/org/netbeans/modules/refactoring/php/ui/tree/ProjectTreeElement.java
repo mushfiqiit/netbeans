@@ -20,6 +20,7 @@ package org.netbeans.modules.refactoring.php.ui.tree;
 
 import java.lang.ref.WeakReference;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectInformation;
@@ -46,6 +47,7 @@ public class ProjectTreeElement implements TreeElement {
         projectDirectory = project.getProjectDirectory();
     }
 
+    @CheckForNull
     @Override
     public TreeElement getParent(boolean isLogical) {
         return null;

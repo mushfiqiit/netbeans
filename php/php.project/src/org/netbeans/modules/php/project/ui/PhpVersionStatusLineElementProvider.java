@@ -49,6 +49,7 @@ import javax.swing.border.LineBorder;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.modules.editor.NbEditorUtilities;
 import org.netbeans.modules.php.api.PhpVersion;
@@ -175,7 +176,7 @@ public class PhpVersionStatusLineElementProvider implements StatusLineElementPro
             });
         }
 
-        private void showPhpVersionOnDispatchThread(String projectName, PhpVersion phpVersion) {
+        private void showPhpVersionOnDispatchThread(@NullAllowed String projectName, @NullAllowed PhpVersion phpVersion) {
             if (EventQueue.isDispatchThread()) {
                 showPhpVersion(projectName, phpVersion);
             } else {
@@ -183,7 +184,7 @@ public class PhpVersionStatusLineElementProvider implements StatusLineElementPro
             }
         }
 
-        private void showPhpVersion(String projectName, PhpVersion phpVersion) {
+        private void showPhpVersion(@NullAllowed String projectName, @NullAllowed PhpVersion phpVersion) {
             assert EventQueue.isDispatchThread();
             if (projectName != null && phpVersion != null) {
                 setToolTipText(projectName);

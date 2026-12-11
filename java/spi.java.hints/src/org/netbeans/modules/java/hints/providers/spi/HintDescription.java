@@ -23,6 +23,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.java.hints.providers.spi.HintMetadata.Options;
 import org.netbeans.spi.editor.hints.ErrorDescription;
 import org.netbeans.spi.java.hints.HintContext;
@@ -66,6 +67,7 @@ public record HintDescription(
 
     public static interface Worker {
 
+        @CheckForNull
         public Collection<? extends ErrorDescription> createErrors(HintContext ctx);
 
     }

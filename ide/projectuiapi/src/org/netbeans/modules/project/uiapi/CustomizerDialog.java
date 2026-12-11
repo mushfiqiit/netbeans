@@ -85,7 +85,7 @@ public class CustomizerDialog {
     private static final String CUSTOMIZER_DIALOG_HEIGHT = "CustomizerDialog.dialog.height";
 
     public static Dialog createDialog(@NonNull ActionListener okOptionListener, @NullAllowed ActionListener storeListener, final CustomizerPane innerPane,
-            HelpCtx helpCtx, final ProjectCustomizer.Category[] categories, 
+            @NullAllowed HelpCtx helpCtx, final ProjectCustomizer.Category[] categories, 
            //#97998 related
             ProjectCustomizer.CategoryComponentProvider componentProvider ) {
 
@@ -230,7 +230,7 @@ public class CustomizerDialog {
         private @NonNull ActionListener okOptionListener;
         private @NullAllowed ActionListener storeListener;
         private ProjectCustomizer.Category[] categories;
-        private Lookup.Provider prov;
+        @NullAllowed private Lookup.Provider prov;
 
         OptionListener(@NonNull ActionListener okOptionListener, @NullAllowed ActionListener storeListener, ProjectCustomizer.Category[] categs,
                 ProjectCustomizer.CategoryComponentProvider componentProvider) {

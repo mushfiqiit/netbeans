@@ -38,6 +38,8 @@ import javax.swing.JButton;
 import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.parsers.SAXParser;
 import javax.xml.parsers.SAXParserFactory;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.api.project.ProjectUtils;
@@ -818,6 +820,7 @@ final class JavaActions implements ActionProvider {
      * @param sources a source root in the project (as a virtual Ant name)
      * @return the compilation unit owning it, or null if not found
      */
+    @CheckForNull
     private Element findCompilationUnit(String sources) {
         for (Element compilationUnitEl : compilationUnits()) {
             for (Element packageRoot : XMLUtil.findSubElements(compilationUnitEl)) {
@@ -836,6 +839,7 @@ final class JavaActions implements ActionProvider {
      * @param sources a source root in the project (as a virtual Ant name)
      * @return an output directory (never a JAR), as a virtual name, or null if none could be found
      */
+    @CheckForNull
     String findClassesOutputDir(String sources) {
         Element compilationUnitEl = findCompilationUnit(sources);
         if (compilationUnitEl != null) {
@@ -848,6 +852,7 @@ final class JavaActions implements ActionProvider {
     /**
      * Find output classes given a compilation unit from project.xml.
      */
+    @CheckForNull
     private String findClassesOutputDir(Element compilationUnitEl) {
         // Look for an appropriate <built-to>.
         for (Element builtTo : XMLUtil.findSubElements(compilationUnitEl)) {
@@ -878,6 +883,7 @@ final class JavaActions implements ActionProvider {
      * @param sources a source root in the project (as a virtual Ant name)
      * @return the source level, or null if none was specified or there was no such source root
      */
+    @CheckForNull
     String findSourceLevel(String sources) {
         Element compilationUnitEl = findCompilationUnit(sources);
         if (compilationUnitEl != null) {
@@ -894,6 +900,7 @@ final class JavaActions implements ActionProvider {
      * @param sources a source root in the project (as a virtual Ant name)
      * @return the classpath (in Ant form), or null if none was specified or there was no such source root
      */
+    @CheckForNull
     String findCUClasspath(String sources, String moud) {
         Element compilationUnitEl = findCompilationUnit(sources);
         if (compilationUnitEl != null) {
@@ -942,7 +949,7 @@ final class JavaActions implements ActionProvider {
      * @param format the format to use
      * @param separator the separator to use for multiple files, or null for single file only
      */
-    void addBinding(String command, String scriptPath, String target, String propertyName, String dir, String pattern, String format, String separator) throws IOException {
+    void addBinding(String command, String scriptPath, String target, @NullAllowed String propertyName, String dir, String pattern, String format, @NullAllowed String separator) throws IOException {
         // XXX cannot use FreeformProjectGenerator since that is currently not a public support SPI from ant/freeform
         // XXX should this try to find an existing binding? probably not, since it is assumed that if there was one, we would never get here to begin with
         Element data = Util.getPrimaryConfigurationData(helper);
@@ -1101,6 +1108,7 @@ final class JavaActions implements ActionProvider {
      * @param command an {@link ActionProvider} command
      * @return the XML for the target if it could be found (and there was no more than one target bound), else null
      */
+    @CheckForNull
     Element findExistingBuildTarget(String command) throws IOException, SAXException {
         String[] binding = findCommandBinding(command);
         if (binding == null) {
@@ -1202,6 +1210,7 @@ final class JavaActions implements ActionProvider {
      * @param taskName the (unqualified) name of an Ant task
      * @return a task element with that name, or null if there is none or more than one
      */
+    @CheckForNull
     Element targetUsesTaskExactlyOnce(Element target, String taskName) {
         // XXX should maybe also look for any other usage of the task in the same script in case there is none in the mentioned target
         Element foundTask = null;
@@ -1405,6 +1414,7 @@ final class JavaActions implements ActionProvider {
     /**
      * Get value of depends attribute of target mapped as Run target by user
      */
+    @CheckForNull
     String[] getRunDepends() throws IOException, SAXException {
         String depends[] = null;
         Element targetElem = findExistingBuildTarget(ActionProvider.COMMAND_RUN);
@@ -1443,8 +1453,8 @@ final class JavaActions implements ActionProvider {
     /**
      * Creates path or classpath element according to params
      */
-    Element createPathLikeElem(Document doc, String type, String id,
-                String[] paths, String[] locations, String refid, String comm) {
+    Element createPathLikeElem(Document doc, String type, @NullAllowed String id,
+                @NullAllowed String[] paths, String[] locations, String refid, String comm) {
 
         Element pElem = doc.createElement(type); // NOI18N
         if (id != null)

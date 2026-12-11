@@ -144,6 +144,7 @@ class PlatformNode extends AbstractNode implements ChangeListener {
         return name;
     }
     
+    @CheckForNull
     @Override
     public String getHtmlDisplayName () {
         final Pair<String,JavaPlatform> platHolder = pp.getPlatform();
@@ -463,6 +464,7 @@ class PlatformNode extends AbstractNode implements ChangeListener {
         PathFinder() {
         }
 
+        @CheckForNull
         @Override
         public Node findPath(Node root, Object target) {
             Node result = null;

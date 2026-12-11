@@ -22,6 +22,8 @@ import java.awt.Component;
 import java.beans.PropertyChangeListener;
 import java.net.MalformedURLException;
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.awt.HtmlBrowser;
 import org.openide.util.Exceptions;
 import org.openide.util.NbBundle;
@@ -31,8 +33,9 @@ import org.openide.util.NbBundle;
  * @author Jan Becicka
  */
 public class CordovaBrowser extends HtmlBrowser.Impl {
-    private URL url;
+    @NullAllowed private URL url;
 
+    @CheckForNull
     @Override
     public Component getComponent() {
         return null;
@@ -51,6 +54,7 @@ public class CordovaBrowser extends HtmlBrowser.Impl {
         this.url=url;
     }
 
+    @CheckForNull
     @Override
     public URL getURL() {
         return url;

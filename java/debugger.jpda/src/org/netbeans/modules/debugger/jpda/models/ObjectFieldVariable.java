@@ -31,6 +31,8 @@ import java.util.logging.Logger;
 import javax.security.auth.RefreshFailedException;
 import javax.security.auth.Refreshable;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.jpda.InvalidExpressionException;
 import org.netbeans.api.debugger.jpda.JPDAClassType;
 import org.netbeans.api.debugger.jpda.MutableVariable;
@@ -61,21 +63,21 @@ public class ObjectFieldVariable extends AbstractObjectVariable
     private static final Logger logger = Logger.getLogger("org.netbeans.modules.debugger.jpda.getValue"); // NOI18N
 
     protected Field field;
-    protected ObjectReference objectReference;    // ObjectReference to retrieve value of an instance field from.
-    protected ReferenceType classType;            // ReferenceType to retrieve value of a static field from.
-    protected String genericSignature;
+    @NullAllowed protected ObjectReference objectReference;    // ObjectReference to retrieve value of an instance field from.
+    @NullAllowed protected ReferenceType classType;            // ReferenceType to retrieve value of a static field from.
+    @NullAllowed protected String genericSignature;
     private boolean valueSet = true;
     private final Object valueLock = new Object();
     private boolean valueRetrieved = false;
-    private ObjectReference value;
+    @NullAllowed private ObjectReference value;
     
     private ObjectFieldVariable (
         JPDADebuggerImpl debugger,
-        ObjectReference value,
+        @NullAllowed ObjectReference value,
         //String className,
         Field field,
-        String parentID,
-        ObjectReference objectReference
+        @NullAllowed String parentID,
+        @NullAllowed ObjectReference objectReference
     ) {
         super (
             debugger,
@@ -87,7 +89,7 @@ public class ObjectFieldVariable extends AbstractObjectVariable
         this.objectReference = objectReference;
     }
 
-    private static String getID(String parentID, Field field) {
+    private static String getID(@NullAllowed String parentID, Field field) {
         try {
             return parentID + '.' + TypeComponentWrapper.name(field) + "^";
         } catch (InternalExceptionWrapper ex) {
@@ -99,12 +101,12 @@ public class ObjectFieldVariable extends AbstractObjectVariable
 
     protected ObjectFieldVariable (
         JPDADebuggerImpl debugger, 
-        ObjectReference value, 
+        @NullAllowed ObjectReference value, 
         //String className,
         Field field,
-        String parentID,
-        String genericSignature,
-        ObjectReference objectReference
+        @NullAllowed String parentID,
+        @NullAllowed String genericSignature,
+        @NullAllowed ObjectReference objectReference
     ) {
         this (
             debugger,
@@ -119,9 +121,9 @@ public class ObjectFieldVariable extends AbstractObjectVariable
     public ObjectFieldVariable (
         JPDADebuggerImpl debugger,
         Field field,
-        String parentID,
-        String genericSignature,
-        ObjectReference objectReference
+        @NullAllowed String parentID,
+        @NullAllowed String genericSignature,
+        @NullAllowed ObjectReference objectReference
     ) {
         this (
             debugger,
@@ -193,6 +195,7 @@ public class ObjectFieldVariable extends AbstractObjectVariable
         }
     }
 
+    @CheckForNull
     public JPDAClassType getClassType() {
         Value value = getInnerValue();
         if (value != null) {
@@ -237,6 +240,7 @@ public class ObjectFieldVariable extends AbstractObjectVariable
         }
     }
     
+    @CheckForNull
     @Override
     public Value getInnerValue() {
         if (valueSet) {
@@ -357,6 +361,7 @@ public class ObjectFieldVariable extends AbstractObjectVariable
     
     // other methods ...........................................................
 
+    @CheckForNull
     @Override
     public String toString () {
         try {

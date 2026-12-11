@@ -23,6 +23,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.StringTokenizer;
 import java.util.concurrent.atomic.AtomicReference;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.modules.css.model.api.Element;
 import org.netbeans.modules.css.model.api.ElementHandle;
@@ -43,6 +44,7 @@ public class ElementHandleImpl implements ElementHandle {
         this.elementId = createPath(element);
     }
 
+    @CheckForNull
     @Override
     public Element resolve(Model model) {
         final AtomicReference<Element> elementRef = new AtomicReference<>();

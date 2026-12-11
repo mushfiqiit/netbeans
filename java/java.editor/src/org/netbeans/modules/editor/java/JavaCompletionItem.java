@@ -49,6 +49,8 @@ import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.Position;
 import javax.swing.text.Position.Bias;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 
 import org.netbeans.api.editor.completion.Completion;
@@ -100,7 +102,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
     private static final String GENERATE_TEXT = NbBundle.getMessage(JavaCompletionItem.class, "generate_Lbl");
     private static final Logger LOGGER = Logger.getLogger(JavaCompletionItem.class.getName());
 
-    public static JavaCompletionItem createKeywordItem(String kwd, String postfix, int substitutionOffset, boolean smartType) {
+    public static JavaCompletionItem createKeywordItem(String kwd, @NullAllowed String postfix, int substitutionOffset, boolean smartType) {
         return new KeywordItem(kwd, 0, postfix, substitutionOffset, smartType);
     }
 
@@ -112,7 +114,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
         return new PackageItem(pkgFQN, substitutionOffset, inPackageStatement);
     }
 
-    public static JavaCompletionItem createTypeItem(CompilationInfo info, TypeElement elem, DeclaredType type, int substitutionOffset, ReferencesCount referencesCount, boolean isDeprecated, boolean insideNew, boolean addTypeVars, boolean addSimpleName, boolean smartType, boolean autoImportEnclosingType, WhiteListQuery.WhiteList whiteList) {
+    public static JavaCompletionItem createTypeItem(CompilationInfo info, TypeElement elem, DeclaredType type, int substitutionOffset, @NullAllowed ReferencesCount referencesCount, boolean isDeprecated, boolean insideNew, boolean addTypeVars, boolean addSimpleName, boolean smartType, boolean autoImportEnclosingType, @NullAllowed WhiteListQuery.WhiteList whiteList) {
         switch (elem.getKind()) {
             case CLASS:
                 return new ClassItem(info, elem, type, 0, substitutionOffset, referencesCount, isDeprecated, insideNew, addTypeVars, addSimpleName, smartType, autoImportEnclosingType, whiteList);
@@ -129,7 +131,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
         }
     }
 
-    public static JavaCompletionItem createRecordPatternItem(CompilationInfo info, TypeElement elem, DeclaredType type, int substitutionOffset, ReferencesCount referencesCount, boolean isDeprecated, boolean insideNew, boolean addTypeVars) {
+    public static JavaCompletionItem createRecordPatternItem(CompilationInfo info, TypeElement elem, DeclaredType type, int substitutionOffset, @NullAllowed ReferencesCount referencesCount, boolean isDeprecated, boolean insideNew, boolean addTypeVars) {
         if(elem.getKind() == ElementKind.RECORD) {
             return new RecordPatternItem(info, elem, type, 0, substitutionOffset, referencesCount, isDeprecated, insideNew);
         }
@@ -138,7 +140,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
         }
     }
 
-    public static JavaCompletionItem createArrayItem(CompilationInfo info, ArrayType type, int substitutionOffset, ReferencesCount referencesCount, Elements elements, WhiteListQuery.WhiteList whiteList) {
+    public static JavaCompletionItem createArrayItem(CompilationInfo info, ArrayType type, int substitutionOffset, ReferencesCount referencesCount, Elements elements, @NullAllowed WhiteListQuery.WhiteList whiteList) {
         int dim = 0;
         TypeMirror tm = type;
         while(tm.getKind() == TypeKind.ARRAY) {
@@ -169,7 +171,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
         return new TypeParameterItem(elem, substitutionOffset);
     }
 
-    public static JavaCompletionItem createVariableItem(CompilationInfo info, VariableElement elem, TypeMirror type, TypeMirror castType, int substitutionOffset, ReferencesCount referencesCount, boolean isInherited, boolean isDeprecated, boolean smartType, int assignToVarOffset, WhiteListQuery.WhiteList whiteList) {
+    public static JavaCompletionItem createVariableItem(CompilationInfo info, VariableElement elem, TypeMirror type, @NullAllowed TypeMirror castType, int substitutionOffset, @NullAllowed ReferencesCount referencesCount, boolean isInherited, boolean isDeprecated, boolean smartType, int assignToVarOffset, @NullAllowed WhiteListQuery.WhiteList whiteList) {
         switch (elem.getKind()) {
             case LOCAL_VARIABLE:
             case RESOURCE_VARIABLE:
@@ -189,7 +191,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
         return new VariableItem(info, null, varName, substitutionOffset, newVarName, smartType, -1);
     }
 
-    public static JavaCompletionItem createExecutableItem(CompilationInfo info, ExecutableElement elem, ExecutableType type, TypeMirror castType, int substitutionOffset, ReferencesCount referencesCount, boolean isInherited, boolean isDeprecated, boolean inImport, boolean addSemicolon, boolean afterConstructorTypeParams, boolean smartType, int assignToVarOffset, boolean memberRef, boolean substituteTextParams, WhiteListQuery.WhiteList whiteList) {
+    public static JavaCompletionItem createExecutableItem(CompilationInfo info, ExecutableElement elem, ExecutableType type, @NullAllowed TypeMirror castType, int substitutionOffset, @NullAllowed ReferencesCount referencesCount, boolean isInherited, boolean isDeprecated, boolean inImport, boolean addSemicolon, boolean afterConstructorTypeParams, boolean smartType, int assignToVarOffset, boolean memberRef, boolean substituteTextParams, @NullAllowed WhiteListQuery.WhiteList whiteList) {
         switch (elem.getKind()) {
             case METHOD:
                 return new MethodItem(info, elem, type, castType, substitutionOffset, referencesCount, isInherited, isDeprecated, inImport, addSemicolon, smartType, assignToVarOffset, memberRef, substituteTextParams, whiteList);
@@ -200,14 +202,14 @@ public abstract class JavaCompletionItem implements CompletionItem {
         }
     }
 
-    public static JavaCompletionItem createThisOrSuperConstructorItem(CompilationInfo info, ExecutableElement elem, ExecutableType type, int substitutionOffset, boolean isDeprecated, String name, boolean substituteTextParams, WhiteListQuery.WhiteList whiteList) {
+    public static JavaCompletionItem createThisOrSuperConstructorItem(CompilationInfo info, ExecutableElement elem, ExecutableType type, int substitutionOffset, boolean isDeprecated, String name, boolean substituteTextParams, @NullAllowed WhiteListQuery.WhiteList whiteList) {
         if (elem.getKind() == ElementKind.CONSTRUCTOR) {
             return new ConstructorItem(info, elem, type, substitutionOffset, isDeprecated, false, false, name, substituteTextParams, whiteList);
         }
         throw new IllegalArgumentException("kind=" + elem.getKind());
     }
 
-    public static JavaCompletionItem createOverrideMethodItem(CompilationInfo info, ExecutableElement elem, ExecutableType type, int substitutionOffset, boolean implement, WhiteListQuery.WhiteList whiteList) {
+    public static JavaCompletionItem createOverrideMethodItem(CompilationInfo info, ExecutableElement elem, ExecutableType type, int substitutionOffset, boolean implement, @NullAllowed WhiteListQuery.WhiteList whiteList) {
         switch (elem.getKind()) {
             case METHOD:
                 return new OverrideMethodItem(info, elem, type, substitutionOffset, implement, whiteList);
@@ -230,11 +232,11 @@ public abstract class JavaCompletionItem implements CompletionItem {
         return new DefaultConstructorItem(elem, substitutionOffset, smartType);
     }
 
-    public static JavaCompletionItem createParametersItem(CompilationInfo info, ExecutableElement elem, ExecutableType type, int substitutionOffset, boolean isDeprecated, int activeParamIndex, String name) {
+    public static JavaCompletionItem createParametersItem(CompilationInfo info, ExecutableElement elem, ExecutableType type, int substitutionOffset, boolean isDeprecated, int activeParamIndex, @NullAllowed String name) {
         return new ParametersItem(info, elem, type, substitutionOffset, isDeprecated, activeParamIndex, name);
     }
 
-    public static JavaCompletionItem createAnnotationItem(CompilationInfo info, TypeElement elem, DeclaredType type, int substitutionOffset, ReferencesCount referencesCount, boolean isDeprecated, WhiteListQuery.WhiteList whiteList) {
+    public static JavaCompletionItem createAnnotationItem(CompilationInfo info, TypeElement elem, DeclaredType type, int substitutionOffset, ReferencesCount referencesCount, boolean isDeprecated, @NullAllowed WhiteListQuery.WhiteList whiteList) {
         return new AnnotationItem(info, elem, type, substitutionOffset, referencesCount, isDeprecated, true, whiteList);
     }
 
@@ -242,11 +244,11 @@ public abstract class JavaCompletionItem implements CompletionItem {
         return new AttributeItem(info, elem, type, substitutionOffset, isDeprecated);
     }
 
-    public static JavaCompletionItem createAttributeValueItem(CompilationInfo info, String value, String documentation, TypeElement element, int substitutionOffset, ReferencesCount referencesCount, WhiteListQuery.WhiteList whiteList) {
+    public static JavaCompletionItem createAttributeValueItem(CompilationInfo info, String value, String documentation, @NullAllowed TypeElement element, int substitutionOffset, ReferencesCount referencesCount, @NullAllowed WhiteListQuery.WhiteList whiteList) {
         return new AttributeValueItem(info, value, documentation, element, substitutionOffset, referencesCount, whiteList);
     }
 
-    public static JavaCompletionItem createStaticMemberItem(CompilationInfo info, DeclaredType type, Element memberElem, TypeMirror memberType, boolean multipleVersions, int substitutionOffset, boolean isDeprecated, boolean addSemicolon, boolean smartType, WhiteListQuery.WhiteList whiteList) {
+    public static JavaCompletionItem createStaticMemberItem(CompilationInfo info, DeclaredType type, Element memberElem, TypeMirror memberType, boolean multipleVersions, int substitutionOffset, boolean isDeprecated, boolean addSemicolon, boolean smartType, @NullAllowed WhiteListQuery.WhiteList whiteList) {
         switch (memberElem.getKind()) {
             case METHOD:
             case ENUM_CONSTANT:
@@ -257,11 +259,11 @@ public abstract class JavaCompletionItem implements CompletionItem {
         }
     }
 
-    public static JavaCompletionItem createChainedMembersItem(CompilationInfo info, List<? extends Element> chainedElems, List<? extends TypeMirror> chainedTypes, int substitutionOffset, boolean isDeprecated, boolean addSemicolon, WhiteListQuery.WhiteList whiteList) {
+    public static JavaCompletionItem createChainedMembersItem(CompilationInfo info, List<? extends Element> chainedElems, List<? extends TypeMirror> chainedTypes, int substitutionOffset, boolean isDeprecated, boolean addSemicolon, @NullAllowed WhiteListQuery.WhiteList whiteList) {
         return new ChainedMembersItem(info, chainedElems, chainedTypes, substitutionOffset, isDeprecated, addSemicolon, whiteList);
     }
 
-    public static JavaCompletionItem createInitializeAllConstructorItem(CompilationInfo info, boolean isDefault, Iterable<? extends VariableElement> fields, ExecutableElement superConstructor, TypeElement parent, int substitutionOffset) {
+    public static JavaCompletionItem createInitializeAllConstructorItem(CompilationInfo info, boolean isDefault, Iterable<? extends VariableElement> fields, @NullAllowed ExecutableElement superConstructor, TypeElement parent, int substitutionOffset) {
         return new InitializeAllConstructorItem(info, isDefault, fields, superConstructor, parent, substitutionOffset);
     }
 
@@ -269,7 +271,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
         return new LambdaCompletionItem(info, elem, type, substitutionOffset, expression, addSemicolon);
     }
 
-    private static CompletionItem createExcludeItem(CharSequence name) {
+    private static CompletionItem createExcludeItem(@NullAllowed CharSequence name) {
         if (name == null) {
             ExcludeFromCompletionItem item = ExcludeFromCompletionItem.CONFIGURE_ITEM != null ? ExcludeFromCompletionItem.CONFIGURE_ITEM.get() : null;
             if (item == null) {
@@ -380,11 +382,13 @@ public abstract class JavaCompletionItem implements CompletionItem {
         return true;
     }
 
+    @CheckForNull
     @Override
     public CompletionTask createDocumentationTask() {
         return null;
     }
 
+    @CheckForNull
     @Override
     public CompletionTask createToolTipTask() {
         return null;
@@ -400,6 +404,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
         CompletionUtilities.renderHtml(getIcon(), getLeftHtmlText(), getRightHtmlText(), g, defaultFont, defaultColor, width, height, selected);
     }
 
+    @CheckForNull
     protected ImageIcon getIcon() {
         return null;
     }
@@ -408,14 +413,17 @@ public abstract class JavaCompletionItem implements CompletionItem {
         return null;
     }
 
+    @CheckForNull
     protected String getRightHtmlText() {
         return null;
     }
 
+    @CheckForNull
     protected CharSequence getInsertPostfix(JTextComponent c) {
         return null;
     }
 
+    @CheckForNull
     protected CharSequence getCastText() {
         return null;
     }
@@ -428,6 +436,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
         return -1;
     }
 
+    @CheckForNull
     protected CharSequence getAssignToVarText() {
         return null;
     }
@@ -585,6 +594,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
         }
     }
 
+    @CheckForNull
     protected CharSequence substituteText(final JTextComponent c, final int offset, final int length, final CharSequence text, final CharSequence toAdd) {
         final StringBuilder sb = new StringBuilder();
         if (text != null) {
@@ -616,15 +626,15 @@ public abstract class JavaCompletionItem implements CompletionItem {
     abstract static class WhiteListJavaCompletionItem<T extends Element> extends JavaCompletionItem {
 
         private static final String WARNING = "org/netbeans/modules/java/editor/resources/warning_badge.gif";   //NOI18N
-        private static Icon warningIcon;
-        private final WhiteListQuery.WhiteList whiteList;
+        @NullAllowed private static Icon warningIcon;
+        @NullAllowed private final WhiteListQuery.WhiteList whiteList;
         private final List<ElementHandle<? extends Element>> handles;
-        private Boolean isBlackListed;
+        @NullAllowed private Boolean isBlackListed;
 
         protected WhiteListJavaCompletionItem(
                 final int substitutionOffset,
-                final ElementHandle<? extends Element> handle,
-                final WhiteListQuery.WhiteList whiteList) {
+                @NullAllowed final ElementHandle<? extends Element> handle,
+                @NullAllowed final WhiteListQuery.WhiteList whiteList) {
             super(substitutionOffset);
             this.handles = (List<ElementHandle<? extends Element>>) Collections.singletonList(handle);
             this.whiteList = whiteList;
@@ -633,7 +643,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
         protected WhiteListJavaCompletionItem(
                 final int substitutionOffset,
                 final List<? extends Element> elements,
-                final WhiteListQuery.WhiteList whiteList) {
+                @NullAllowed final WhiteListQuery.WhiteList whiteList) {
             super(substitutionOffset);
             this.handles = new ArrayList<>(elements.size());
             for (Element e : elements) {
@@ -642,6 +652,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
             this.whiteList = whiteList;
         }
 
+        @CheckForNull
         protected final WhiteListQuery.WhiteList getWhiteList() {
             return this.whiteList;
         }
@@ -674,6 +685,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
             return isBlackListed() ? false : super.instantSubstitution(component);
         }
 
+        @CheckForNull
         @Override
         public final ImageIcon getIcon() {
             final ImageIcon base = getBaseIcon();
@@ -687,6 +699,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
             return ImageUtilities.icon2ImageIcon(ImageUtilities.mergeIcons(base, warningIcon, 8, 8));
         }
 
+        @CheckForNull
         protected ImageIcon getBaseIcon() {
             return super.getIcon();
         }
@@ -696,15 +709,15 @@ public abstract class JavaCompletionItem implements CompletionItem {
 
         private static final String JAVA_KEYWORD = "org/netbeans/modules/java/editor/resources/javakw_16.png"; //NOI18N
         private static final String KEYWORD_COLOR = Utilities.getHTMLColor(64, 64, 217);
-        private static ImageIcon icon;
+        @NullAllowed private static ImageIcon icon;
 
         private String kwd;
         private int dim;
-        private String postfix;
+        @NullAllowed private String postfix;
         private boolean smartType;
-        private String leftText;
+        @NullAllowed private String leftText;
 
-        private KeywordItem(String kwd, int dim, String postfix, int substitutionOffset, boolean smartType) {
+        private KeywordItem(String kwd, int dim, @NullAllowed String postfix, int substitutionOffset, boolean smartType) {
             super(substitutionOffset);
             this.kwd = kwd;
             this.dim = dim;
@@ -752,6 +765,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
             return leftText;
         }
 
+        @CheckForNull
         @Override
         protected CharSequence getInsertPostfix(JTextComponent c) {
             StringBuilder sb = new StringBuilder();
@@ -764,6 +778,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
             return sb.length() > 0 ? sb.toString() : null;
         }
 
+        @CheckForNull
         @Override
         protected CharSequence substituteText(final JTextComponent c, final int offset, final int length, final CharSequence text, final CharSequence toAdd) {
             if (toAdd != null) {
@@ -807,10 +822,10 @@ public abstract class JavaCompletionItem implements CompletionItem {
         @StaticResource
         private static final String MODULE = "org/netbeans/modules/java/editor/resources/module.png"; // NOI18N
         private static final String MODULE_COLOR = Utilities.getHTMLColor(64, 150, 64);
-        private static ImageIcon icon;
+        @NullAllowed private static ImageIcon icon;
 
         private String name;
-        private String leftText;
+        @NullAllowed private String leftText;
 
         private ModuleItem(String moduleName, int substitutionOffset) {
             super(substitutionOffset);
@@ -862,12 +877,12 @@ public abstract class JavaCompletionItem implements CompletionItem {
 
         private static final String PACKAGE = "org/netbeans/modules/java/editor/resources/package.gif"; // NOI18N
         private static final String PACKAGE_COLOR = Utilities.getHTMLColor(64, 150, 64);
-        private static ImageIcon icon;
+        @NullAllowed private static ImageIcon icon;
 
         private boolean inPackageStatement;
         private String simpleName;
         private String sortText;
-        private String leftText;
+        @NullAllowed private String leftText;
 
         private PackageItem(String pkgFQN, int substitutionOffset, boolean inPackageStatement) {
             super(substitutionOffset);
@@ -923,6 +938,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
             }
         }
 
+        @CheckForNull
         @Override
         protected String getInsertPostfix(JTextComponent c) {
             return inPackageStatement ? null : "."; //NOI18N
@@ -939,7 +955,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
         private static final String CLASS = "org/netbeans/modules/editor/resources/completion/class_16.png"; //NOI18N
         private static final String CLASS_COLOR = Utilities.getHTMLColor(150, 64, 64);
         private static final String PKG_COLOR = Utilities.getHTMLColor(192, 192, 192);
-        private static ImageIcon icon;
+        @NullAllowed private static ImageIcon icon;
 
         protected TypeMirrorHandle<DeclaredType> typeHandle;
         private int dim;
@@ -951,13 +967,13 @@ public abstract class JavaCompletionItem implements CompletionItem {
         private boolean smartType;
         private String simpleName;
         private String typeName;
-        private String enclName;
+        @NullAllowed private String enclName;
         private CharSequence sortText;
-        private String leftText;
+        @NullAllowed private String leftText;
         private boolean autoImportEnclosingType;
         private List<CompletionItem> subItems = new ArrayList<>();
 
-        private ClassItem(CompilationInfo info, TypeElement elem, DeclaredType type, int dim, int substitutionOffset, ReferencesCount referencesCount, boolean isDeprecated, boolean insideNew, boolean addTypeVars, boolean addSimpleName, boolean smartType, boolean autoImportEnclosingType, WhiteListQuery.WhiteList whiteList) {
+        private ClassItem(CompilationInfo info, TypeElement elem, DeclaredType type, int dim, int substitutionOffset, @NullAllowed ReferencesCount referencesCount, boolean isDeprecated, boolean insideNew, boolean addTypeVars, boolean addSimpleName, boolean smartType, boolean autoImportEnclosingType, @NullAllowed WhiteListQuery.WhiteList whiteList) {
             super(substitutionOffset, ElementHandle.create(elem), whiteList);
             this.typeHandle = TypeMirrorHandle.create(type);
             this.dim = dim;
@@ -1012,6 +1028,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
             return false;
         }
 
+        @CheckForNull
         @Override
         public CompletionTask createDocumentationTask() {
             return typeHandle.getKind() == TypeKind.DECLARED ? JavaCompletionProvider.createDocTask(ElementHandle.from(typeHandle)) : null;
@@ -1057,6 +1074,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
             return CLASS_COLOR;
         }
 
+        @CheckForNull
         @Override
         protected String getInsertPostfix(JTextComponent c) {
             StringBuilder sb = new StringBuilder();
@@ -1288,9 +1306,9 @@ public abstract class JavaCompletionItem implements CompletionItem {
 
         private static final String INTERFACE = "org/netbeans/modules/editor/resources/completion/interface.png"; // NOI18N
         private static final String INTERFACE_COLOR = Utilities.getHTMLColor(128, 128, 128);
-        private static ImageIcon icon;
+        @NullAllowed private static ImageIcon icon;
 
-        private InterfaceItem(CompilationInfo info, TypeElement elem, DeclaredType type, int dim, int substitutionOffset, ReferencesCount referencesCount, boolean isDeprecated, boolean insideNew, boolean addTypeVars, boolean addSimpleName, boolean smartType, boolean autoImport, WhiteListQuery.WhiteList whiteList) {
+        private InterfaceItem(CompilationInfo info, TypeElement elem, DeclaredType type, int dim, int substitutionOffset, @NullAllowed ReferencesCount referencesCount, boolean isDeprecated, boolean insideNew, boolean addTypeVars, boolean addSimpleName, boolean smartType, boolean autoImport, @NullAllowed WhiteListQuery.WhiteList whiteList) {
             super(info, elem, type, dim, substitutionOffset, referencesCount, isDeprecated, insideNew, addTypeVars, addSimpleName, smartType, autoImport, whiteList);
         }
 
@@ -1311,9 +1329,9 @@ public abstract class JavaCompletionItem implements CompletionItem {
     static class EnumItem extends ClassItem {
 
         private static final String ENUM = "org/netbeans/modules/editor/resources/completion/enum.png"; // NOI18N
-        private static ImageIcon icon;
+        @NullAllowed private static ImageIcon icon;
 
-        private EnumItem(CompilationInfo info, TypeElement elem, DeclaredType type, int dim, int substitutionOffset, ReferencesCount referencesCount, boolean isDeprecated, boolean insideNew, boolean addSimpleName, boolean smartType, boolean autoImport, WhiteListQuery.WhiteList whiteList) {
+        private EnumItem(CompilationInfo info, TypeElement elem, DeclaredType type, int dim, int substitutionOffset, @NullAllowed ReferencesCount referencesCount, boolean isDeprecated, boolean insideNew, boolean addSimpleName, boolean smartType, boolean autoImport, @NullAllowed WhiteListQuery.WhiteList whiteList) {
             super(info, elem, type, dim, substitutionOffset, referencesCount, isDeprecated, insideNew, false, addSimpleName, smartType, autoImport, whiteList);
         }
 
@@ -1329,9 +1347,9 @@ public abstract class JavaCompletionItem implements CompletionItem {
     static class RecordItem extends ClassItem {
 
         private static final String RECORD = "org/netbeans/modules/editor/resources/completion/record.png"; // NOI18N
-        private static ImageIcon icon;
+        @NullAllowed private static ImageIcon icon;
 
-        private RecordItem(CompilationInfo info, TypeElement elem, DeclaredType type, int dim, int substitutionOffset, ReferencesCount referencesCount, boolean isDeprecated, boolean insideNew, boolean addSimpleName, boolean smartType, boolean autoImport, WhiteListQuery.WhiteList whiteList) {
+        private RecordItem(CompilationInfo info, TypeElement elem, DeclaredType type, int dim, int substitutionOffset, @NullAllowed ReferencesCount referencesCount, boolean isDeprecated, boolean insideNew, boolean addSimpleName, boolean smartType, boolean autoImport, @NullAllowed WhiteListQuery.WhiteList whiteList) {
             super(info, elem, type, dim, substitutionOffset, referencesCount, isDeprecated, insideNew, false, addSimpleName, smartType, autoImport, whiteList);
         }
 
@@ -1349,7 +1367,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
         private String simpleName;
         private String recordParams;
 
-        private RecordPatternItem(CompilationInfo info, TypeElement elem, DeclaredType type, int dim, int substitutionOffset, ReferencesCount referencesCount, boolean isDeprecated, boolean insideNew) {
+        private RecordPatternItem(CompilationInfo info, TypeElement elem, DeclaredType type, int dim, int substitutionOffset, @NullAllowed ReferencesCount referencesCount, boolean isDeprecated, boolean insideNew) {
             super(info, elem, type, dim, substitutionOffset, referencesCount, isDeprecated, insideNew, false, false, false, false, null);
             simpleName = elem.getSimpleName().toString();
             Iterator<? extends RecordComponentElement> it = elem.getRecordComponents().iterator();
@@ -1388,9 +1406,9 @@ public abstract class JavaCompletionItem implements CompletionItem {
     static class AnnotationTypeItem extends ClassItem {
 
         private static final String ANNOTATION = "org/netbeans/modules/editor/resources/completion/annotation_type.png"; // NOI18N
-        private static ImageIcon icon;
+        @NullAllowed private static ImageIcon icon;
 
-        private AnnotationTypeItem(CompilationInfo info, TypeElement elem, DeclaredType type, int dim, int substitutionOffset, ReferencesCount referencesCount, boolean isDeprecated, boolean insideNew, boolean addSimpleName, boolean smartType, boolean autoImport, WhiteListQuery.WhiteList whiteList) {
+        private AnnotationTypeItem(CompilationInfo info, TypeElement elem, DeclaredType type, int dim, int substitutionOffset, @NullAllowed ReferencesCount referencesCount, boolean isDeprecated, boolean insideNew, boolean addSimpleName, boolean smartType, boolean autoImport, @NullAllowed WhiteListQuery.WhiteList whiteList) {
             super(info, elem, type, dim, substitutionOffset, referencesCount, isDeprecated, insideNew, false, addSimpleName, smartType, autoImport, whiteList);
         }
 
@@ -1406,7 +1424,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
     static class TypeParameterItem extends JavaCompletionItem {
 
         private String simpleName;
-        private String leftText;
+        @NullAllowed private String leftText;
 
         private TypeParameterItem(TypeParameterElement elem, int substitutionOffset) {
             super(substitutionOffset);
@@ -1446,18 +1464,18 @@ public abstract class JavaCompletionItem implements CompletionItem {
 
         private static final String LOCAL_VARIABLE = "org/netbeans/modules/editor/resources/completion/localVariable.gif"; //NOI18N
         private static final String PARAMETER_COLOR = Utilities.getHTMLColor(64, 64, 188);
-        private static ImageIcon icon;
+        @NullAllowed private static ImageIcon icon;
 
         private String varName;
         private boolean newVarName;
         private boolean smartType;
-        private String typeName;
-        private String leftText;
-        private String rightText;
+        @NullAllowed private String typeName;
+        @NullAllowed private String leftText;
+        @NullAllowed private String rightText;
         private int assignToVarOffset;
-        private CharSequence assignToVarText;
+        @NullAllowed private CharSequence assignToVarText;
 
-        private VariableItem(CompilationInfo info, TypeMirror type, String varName, int substitutionOffset, boolean newVarName, boolean smartType, int assignToVarOffset) {
+        private VariableItem(CompilationInfo info, @NullAllowed TypeMirror type, String varName, int substitutionOffset, boolean newVarName, boolean smartType, int assignToVarOffset) {
             super(substitutionOffset);
             this.varName = varName;
             this.newVarName = newVarName;
@@ -1490,6 +1508,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
             return leftText;
         }
 
+        @CheckForNull
         @Override
         protected String getRightHtmlText() {
             if (rightText == null) {
@@ -1511,6 +1530,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
             return assignToVarOffset;
         }
 
+        @CheckForNull
         @Override
         public CharSequence getAssignToVarText() {
             return assignToVarText;
@@ -1541,17 +1561,17 @@ public abstract class JavaCompletionItem implements CompletionItem {
         private String simpleName;
         private Set<Modifier> modifiers;
         private String typeName;
-        private String leftText;
-        private String rightText;
-        private CharSequence sortText;
+        @NullAllowed private String leftText;
+        @NullAllowed private String rightText;
+        @NullAllowed private CharSequence sortText;
         private boolean autoImportEnclosingType;
         private CharSequence enclSortText;
         private int castEndOffset;
-        private CharSequence castText;
+        @NullAllowed private CharSequence castText;
         private int startOffset;
-        private CharSequence assignToVarText;
+        @NullAllowed private CharSequence assignToVarText;
 
-        private FieldItem(CompilationInfo info, VariableElement elem, TypeMirror type, TypeMirror castType, int substitutionOffset, ReferencesCount referencesCount, boolean isInherited, boolean isDeprecated, boolean smartType, int assignToVarOffset, WhiteListQuery.WhiteList whiteList) {
+        private FieldItem(CompilationInfo info, VariableElement elem, TypeMirror type, @NullAllowed TypeMirror castType, int substitutionOffset, @NullAllowed ReferencesCount referencesCount, boolean isInherited, boolean isDeprecated, boolean smartType, int assignToVarOffset, @NullAllowed WhiteListQuery.WhiteList whiteList) {
             super(substitutionOffset, ElementHandle.create(elem), whiteList);
             this.isInherited = isInherited;
             this.isDeprecated = isDeprecated;
@@ -1636,6 +1656,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
             return leftText;
         }
 
+        @CheckForNull
         @Override
         protected String getRightHtmlText() {
             if (rightText == null) {
@@ -1689,6 +1710,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
             return newIcon;
         }
 
+        @CheckForNull
         @Override
         public CharSequence getCastText() {
             return castText;
@@ -1704,11 +1726,13 @@ public abstract class JavaCompletionItem implements CompletionItem {
             return startOffset;
         }
 
+        @CheckForNull
         @Override
         public CharSequence getAssignToVarText() {
             return assignToVarText;
         }
 
+        @CheckForNull
         @Override
         protected CharSequence substituteText(final JTextComponent c, final int offset, final int length, final CharSequence text, final CharSequence toAdd) {
             final AtomicBoolean findPrefix = new AtomicBoolean();
@@ -1829,18 +1853,18 @@ public abstract class JavaCompletionItem implements CompletionItem {
         protected List<ParamDesc> params;
         private String typeName;
         private boolean addSemicolon;
-        private CharSequence sortText;
-        private String leftText;
-        private String rightText;
+        @NullAllowed private CharSequence sortText;
+        @NullAllowed private String leftText;
+        @NullAllowed private String rightText;
         private boolean autoImportEnclosingType;
         private CharSequence enclSortText;
         private int castEndOffset;
-        private CharSequence castText;
+        @NullAllowed private CharSequence castText;
         private int startOffset;
-        private CharSequence assignToVarText;
+        @NullAllowed private CharSequence assignToVarText;
         private final boolean substituteTextParams;
 
-        private MethodItem(CompilationInfo info, ExecutableElement elem, ExecutableType type, TypeMirror castType, int substitutionOffset, ReferencesCount referencesCount, boolean isInherited, boolean isDeprecated, boolean inImport, boolean addSemicolon, boolean smartType, int assignToVarOffset, boolean memberRef, boolean substituteTextParams, WhiteListQuery.WhiteList whiteList) {
+        private MethodItem(CompilationInfo info, ExecutableElement elem, ExecutableType type, @NullAllowed TypeMirror castType, int substitutionOffset, @NullAllowed ReferencesCount referencesCount, boolean isInherited, boolean isDeprecated, boolean inImport, boolean addSemicolon, boolean smartType, int assignToVarOffset, boolean memberRef, boolean substituteTextParams, @NullAllowed WhiteListQuery.WhiteList whiteList) {
             super(substitutionOffset, ElementHandle.create(elem), whiteList);
             Color c = LFCustoms.getTextFgColor();
             this.isInherited = isInherited;
@@ -1961,6 +1985,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
             return leftText;
         }
 
+        @CheckForNull
         @Override
         protected String getRightHtmlText() {
             if (rightText == null) {
@@ -2035,6 +2060,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
             return sb;
         }
 
+        @CheckForNull
         @Override
         public CharSequence getCastText() {
             return castText;
@@ -2050,11 +2076,13 @@ public abstract class JavaCompletionItem implements CompletionItem {
             return startOffset;
         }
 
+        @CheckForNull
         @Override
         public CharSequence getAssignToVarText() {
             return assignToVarText;
         }
 
+        @CheckForNull
         @Override
         protected CharSequence substituteText(final JTextComponent c, final int offset, final int length, final CharSequence text, final CharSequence toAdd) {
             final BaseDocument doc = (BaseDocument)c.getDocument();
@@ -2179,9 +2207,9 @@ public abstract class JavaCompletionItem implements CompletionItem {
         private static ImageIcon merged_icon[][] = new ImageIcon[2][4];
 
         private boolean implement;
-        private String leftText;
+        @NullAllowed private String leftText;
 
-        private OverrideMethodItem(CompilationInfo info, ExecutableElement elem, ExecutableType type, int substitutionOffset, boolean implement, WhiteListQuery.WhiteList whiteList) {
+        private OverrideMethodItem(CompilationInfo info, ExecutableElement elem, ExecutableType type, int substitutionOffset, boolean implement, @NullAllowed WhiteListQuery.WhiteList whiteList) {
             super(info, elem, type, null, substitutionOffset, null, false, false, false, false, false, -1, false, true, whiteList);
             CodeStyle cs = null;
             try {
@@ -2226,6 +2254,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
         }
 
 
+        @CheckForNull
         @Override
         protected CharSequence substituteText(final JTextComponent c, final int offset, final int length, final CharSequence text, final CharSequence toAdd) {
             final BaseDocument doc = (BaseDocument)c.getDocument();
@@ -2299,7 +2328,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
         private static final String SETTER_BADGE_PATH = "org/netbeans/modules/java/editor/resources/setter_badge.png"; //NOI18N
         private static final String PARAMETER_NAME_COLOR = Utilities.getHTMLColor(224, 160, 65);
 
-        private static Icon superIcon;
+        @NullAllowed private static Icon superIcon;
         private static ImageIcon[] merged_icons = new ImageIcon[2];
 
         protected ElementHandle<VariableElement> elementHandle;
@@ -2307,9 +2336,9 @@ public abstract class JavaCompletionItem implements CompletionItem {
         private String paramName;
         private String name;
         private String typeName;
-        private String sortText;
-        private String leftText;
-        private String rightText;
+        @NullAllowed private String sortText;
+        @NullAllowed private String leftText;
+        @NullAllowed private String rightText;
 
         private GetterSetterMethodItem(CompilationInfo info, VariableElement elem, TypeMirror type, int substitutionOffset, String name, boolean setter) {
             super(substitutionOffset);
@@ -2383,6 +2412,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
             return leftText;
         }
 
+        @CheckForNull
         @Override
         protected String getRightHtmlText() {
             if (rightText == null) {
@@ -2410,6 +2440,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
             return merged_icons[setter ? 1 : 0];
         }
 
+        @CheckForNull
         @Override
         protected CharSequence substituteText(final JTextComponent c, final int offset, final int length, final CharSequence text, final CharSequence toAdd) {
             final BaseDocument doc = (BaseDocument)c.getDocument();
@@ -2496,11 +2527,11 @@ public abstract class JavaCompletionItem implements CompletionItem {
         private boolean isAbstract;
         private boolean isProtected;
         private boolean insertName;
-        private String sortText;
-        private String leftText;
+        @NullAllowed private String sortText;
+        @NullAllowed private String leftText;
         private final boolean substituteTextParams;
 
-        private ConstructorItem(CompilationInfo info, ExecutableElement elem, ExecutableType type, int substitutionOffset, boolean isDeprecated, boolean afterConstructorTypeParams, boolean smartType, String name, boolean substituteTextParams, WhiteListQuery.WhiteList whiteList) {
+        private ConstructorItem(CompilationInfo info, ExecutableElement elem, ExecutableType type, int substitutionOffset, boolean isDeprecated, boolean afterConstructorTypeParams, boolean smartType, @NullAllowed String name, boolean substituteTextParams, @NullAllowed WhiteListQuery.WhiteList whiteList) {
             super(substitutionOffset, ElementHandle.create(elem), whiteList);
             this.isDeprecated = isDeprecated;
             this.smartType = smartType;
@@ -2640,6 +2671,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
             return sb;
         }
 
+        @CheckForNull
         @Override
         protected CharSequence substituteText(final JTextComponent c, final int offset, final int length, final CharSequence text, final CharSequence toAdd) {
             BaseDocument doc = (BaseDocument) c.getDocument();
@@ -2750,13 +2782,13 @@ public abstract class JavaCompletionItem implements CompletionItem {
 
         private static final String CONSTRUCTOR = "org/netbeans/modules/java/editor/resources/new_constructor_16.png"; //NOI18N
         private static final String CONSTRUCTOR_COLOR = Utilities.getHTMLColor(242, 203, 64);
-        private static ImageIcon icon;
+        @NullAllowed private static ImageIcon icon;
 
         private boolean smartType;
         private String simpleName;
         private boolean isAbstract;
-        private String sortText;
-        private String leftText;
+        @NullAllowed private String sortText;
+        @NullAllowed private String leftText;
 
         private DefaultConstructorItem(TypeElement elem, int substitutionOffset, boolean smartType) {
             super(substitutionOffset);
@@ -2815,6 +2847,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
             return sb;
         }
 
+        @CheckForNull
         @Override
         protected CharSequence substituteText(final JTextComponent c, final int offset, final int length, final CharSequence text, final CharSequence toAdd) {
             BaseDocument doc = (BaseDocument) c.getDocument();
@@ -2881,11 +2914,11 @@ public abstract class JavaCompletionItem implements CompletionItem {
         private String simpleName;
         private ArrayList<ParamDesc> params;
         private String typeName;
-        private String sortText;
-        private String leftText;
-        private String rightText;
+        @NullAllowed private String sortText;
+        @NullAllowed private String leftText;
+        @NullAllowed private String rightText;
 
-        private ParametersItem(CompilationInfo info, ExecutableElement elem, ExecutableType type, int substitutionOffset, boolean isDeprecated, int activeParamsIndex, String name) {
+        private ParametersItem(CompilationInfo info, ExecutableElement elem, ExecutableType type, int substitutionOffset, boolean isDeprecated, int activeParamsIndex, @NullAllowed String name) {
             super(substitutionOffset);
             this.elementHandle = ElementHandle.create(elem);
             this.isDeprecated = isDeprecated;
@@ -3039,7 +3072,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
 
     static class AnnotationItem extends AnnotationTypeItem {
 
-        private AnnotationItem(CompilationInfo info, TypeElement elem, DeclaredType type, int substitutionOffset, ReferencesCount referencesCount, boolean isDeprecated, boolean smartType, WhiteListQuery.WhiteList whiteList) {
+        private AnnotationItem(CompilationInfo info, TypeElement elem, DeclaredType type, int substitutionOffset, ReferencesCount referencesCount, boolean isDeprecated, boolean smartType, @NullAllowed WhiteListQuery.WhiteList whiteList) {
             super(info, elem, type, 0, substitutionOffset, referencesCount, isDeprecated, false, false, smartType, false, whiteList);
         }
 
@@ -3104,15 +3137,15 @@ public abstract class JavaCompletionItem implements CompletionItem {
         private static final String ATTRIBUTE = "org/netbeans/modules/java/editor/resources/attribute_16.png"; // NOI18N
         private static final String ATTRIBUTE_COLOR = Utilities.getHTMLColor(128, 128, 128);
         private static final String VALUE_COLOR = Utilities.getHTMLColor(192, 192, 192);
-        private static ImageIcon icon;
+        @NullAllowed private static ImageIcon icon;
 
         private ElementHandle<ExecutableElement> elementHandle;
         private boolean isDeprecated;
         private String simpleName;
         private String typeName;
-        private String defaultValue;
-        private String leftText;
-        private String rightText;
+        @NullAllowed private String defaultValue;
+        @NullAllowed private String leftText;
+        @NullAllowed private String rightText;
 
         private AttributeItem(CompilationInfo info, ExecutableElement elem, ExecutableType type, int substitutionOffset, boolean isDeprecated) {
             super(substitutionOffset);
@@ -3181,6 +3214,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
             return leftText;
         }
 
+        @CheckForNull
         @Override
         protected String getRightHtmlText() {
             if (rightText == null) {
@@ -3204,14 +3238,14 @@ public abstract class JavaCompletionItem implements CompletionItem {
 
         private static final String ATTRIBUTE_VALUE = "org/netbeans/modules/java/editor/resources/attribute_value_16.png"; // NOI18N
         private static final String ATTRIBUTE_VALUE_COLOR = Utilities.getHTMLColor(128, 128, 128);
-        private static ImageIcon icon;
+        @NullAllowed private static ImageIcon icon;
 
-        private JavaCompletionItem delegate;
+        @NullAllowed private JavaCompletionItem delegate;
         private String value;
         private String documentation;
         private String leftText;
 
-        private AttributeValueItem(CompilationInfo info, String value, String documentation, TypeElement element, int substitutionOffset, ReferencesCount referencesCount, WhiteListQuery.WhiteList whiteList) {
+        private AttributeValueItem(CompilationInfo info, String value, String documentation, @NullAllowed TypeElement element, int substitutionOffset, ReferencesCount referencesCount, @NullAllowed WhiteListQuery.WhiteList whiteList) {
             super(substitutionOffset, element != null ? ElementHandle.create(element) : null, whiteList);
             this.value = value;
             this.documentation = documentation;
@@ -3235,6 +3269,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
             return delegate != null ? delegate.getInsertPrefix() : value; //NOI18N
         }
 
+        @CheckForNull
         @Override
         public CompletionTask createDocumentationTask() {
             return documentation == null ? null : new CompletionTask() {
@@ -3278,6 +3313,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
             };
         }
 
+        @CheckForNull
         @Override
         protected ImageIcon getBaseIcon() {
             if (delegate != null) {
@@ -3305,6 +3341,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
             return leftText;
         }
 
+        @CheckForNull
         @Override
         protected CharSequence getInsertPostfix(JTextComponent c) {
             if (delegate != null || value.endsWith(".class")) {
@@ -3315,6 +3352,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
             return null;
         }
 
+        @CheckForNull
         @Override
         protected CharSequence substituteText(final JTextComponent c, final int offset, final int length, final CharSequence text, final CharSequence toAdd) {
             if (delegate != null) {
@@ -3363,13 +3401,13 @@ public abstract class JavaCompletionItem implements CompletionItem {
         private String memberTypeName;
         private boolean addSemicolon;
         private Set<Modifier> modifiers;
-        private List<ParamDesc> params;
-        private String sortText;
-        private String leftText;
-        private String rightText;
+        @NullAllowed private List<ParamDesc> params;
+        @NullAllowed private String sortText;
+        @NullAllowed private String leftText;
+        @NullAllowed private String rightText;
         private final boolean smartType;
 
-        private StaticMemberItem(CompilationInfo info, DeclaredType type, Element memberElem, TypeMirror memberType, boolean multipleVersions, int substitutionOffset, boolean isDeprecated, boolean addSemicolon, boolean smartType, WhiteListQuery.WhiteList whiteList) {
+        private StaticMemberItem(CompilationInfo info, DeclaredType type, Element memberElem, TypeMirror memberType, boolean multipleVersions, int substitutionOffset, boolean isDeprecated, boolean addSemicolon, boolean smartType, @NullAllowed WhiteListQuery.WhiteList whiteList) {
             super(substitutionOffset, ElementHandle.create(memberElem), whiteList);
             type = (DeclaredType) info.getTypes().erasure(type);
             this.typeHandle = TypeMirrorHandle.create(type);
@@ -3431,6 +3469,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
             return typeName + "." + memberName; //NOI18N
         }
 
+        @CheckForNull
         @Override
         protected CharSequence getInsertPostfix(JTextComponent c) {
             return addSemicolon ? new StringBuilder().append(';') : null;
@@ -3480,6 +3519,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
             return leftText;
         }
 
+        @CheckForNull
         @Override
         protected String getRightHtmlText() {
             if (rightText == null) {
@@ -3488,6 +3528,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
             return rightText;
         }
 
+        @CheckForNull
         @Override
         protected ImageIcon getBaseIcon(){
             int level = getProtectionLevel(modifiers);
@@ -3536,6 +3577,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
             return newIcon;
         }
 
+        @CheckForNull
         @Override
         protected CharSequence substituteText(final JTextComponent c, final int offset, final int length, final CharSequence text, CharSequence toAdd) {
             if (toAdd.length() > 0 && toAdd.charAt(toAdd.length() - 1) == '.') {
@@ -3713,11 +3755,11 @@ public abstract class JavaCompletionItem implements CompletionItem {
         private boolean isDeprecated;
         private boolean addSemicolon;
         private Set<Modifier> modifiers;
-        private String sortText;
-        private String leftText;
-        private String rightText;
+        @NullAllowed private String sortText;
+        @NullAllowed private String leftText;
+        @NullAllowed private String rightText;
 
-        private ChainedMembersItem(CompilationInfo info, List<? extends Element> chainedElems, List<? extends TypeMirror> chainedTypes, int substitutionOffset, boolean isDeprecated, boolean addSemicolon, WhiteListQuery.WhiteList whiteList) {
+        private ChainedMembersItem(CompilationInfo info, List<? extends Element> chainedElems, List<? extends TypeMirror> chainedTypes, int substitutionOffset, boolean isDeprecated, boolean addSemicolon, @NullAllowed WhiteListQuery.WhiteList whiteList) {
             super(substitutionOffset, chainedElems, whiteList);
             assert chainedElems.size() == chainedTypes.size();
             this.isDeprecated = isDeprecated;
@@ -3868,6 +3910,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
             return leftText;
         }
 
+        @CheckForNull
         @Override
         protected String getRightHtmlText() {
             if (rightText == null) {
@@ -3876,6 +3919,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
             return rightText;
         }
 
+        @CheckForNull
         @Override
         protected ImageIcon getBaseIcon(){
             int level = getProtectionLevel(modifiers);
@@ -3924,6 +3968,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
             return newIcon;
         }
 
+        @CheckForNull
         @Override
         protected CharSequence substituteText(final JTextComponent c, final int offset, final int length, final CharSequence text, CharSequence toAdd) {
             if (toAdd.length() > 0 && toAdd.charAt(toAdd.length() - 1) == '.') {
@@ -4015,18 +4060,18 @@ public abstract class JavaCompletionItem implements CompletionItem {
         private static final String CONSTRUCTOR_PUBLIC = "org/netbeans/modules/java/editor/resources/new_constructor_16.png"; //NOI18N
         private static final String CONSTRUCTOR_COLOR = Utilities.getHTMLColor(242, 203, 64);
         private static final String PARAMETER_NAME_COLOR = Utilities.getHTMLColor(242, 64, 242);
-        private static ImageIcon icon;
+        @NullAllowed private static ImageIcon icon;
 
         private boolean isDefault;
         private List<ElementHandle<VariableElement>> fieldHandles;
         private ElementHandle<TypeElement> parentHandle;
-        private ElementHandle<ExecutableElement> superConstructorHandle;
+        @NullAllowed private ElementHandle<ExecutableElement> superConstructorHandle;
         private String simpleName;
         private List<ParamDesc> params;
-        private String sortText;
-        private String leftText;
+        @NullAllowed private String sortText;
+        @NullAllowed private String leftText;
 
-        private InitializeAllConstructorItem(CompilationInfo info, boolean isDefault, Iterable<? extends VariableElement> fields, ExecutableElement superConstructor, TypeElement parent, int substitutionOffset) {
+        private InitializeAllConstructorItem(CompilationInfo info, boolean isDefault, Iterable<? extends VariableElement> fields, @NullAllowed ExecutableElement superConstructor, TypeElement parent, int substitutionOffset) {
             super(substitutionOffset);
             CodeStyle cs = null;
             try {
@@ -4136,6 +4181,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
             return simpleName;
         }
 
+        @CheckForNull
         @Override
         protected CharSequence substituteText(final JTextComponent c, final int offset, final int length, final CharSequence text, final CharSequence toAdd) {
             final BaseDocument doc = (BaseDocument)c.getDocument();
@@ -4212,16 +4258,16 @@ public abstract class JavaCompletionItem implements CompletionItem {
 
         private static final String METHOD_PUBLIC = "org/netbeans/modules/editor/resources/completion/method_16.png"; //NOI18N
         private static final String PARAMETER_NAME_COLOR = Utilities.getHTMLColor(224, 160, 65);
-        private static ImageIcon icon;
+        @NullAllowed private static ImageIcon icon;
 
         private ElementHandle<ExecutableElement> handle;
         private ArrayList<ParamDesc> params;
         private final boolean expression;
         private final boolean addSemicolon;
         private final String typeName;
-        private String sortText;
-        private String leftText;
-        private String rightText;
+        @NullAllowed private String sortText;
+        @NullAllowed private String leftText;
+        @NullAllowed private String rightText;
         
         public LambdaCompletionItem(CompilationInfo info, TypeElement elem, DeclaredType type, int substitutionOffset, boolean expression, boolean addSemicolon) {
             super(substitutionOffset);
@@ -4296,6 +4342,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
             return leftText;
         }
 
+        @CheckForNull
         @Override
         protected String getRightHtmlText() {
             if (rightText == null) {
@@ -4330,6 +4377,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
             return sb;
         }
 
+        @CheckForNull
         @Override
         protected CharSequence substituteText(final JTextComponent c, final int offset, final int length, final CharSequence text, final CharSequence toAdd) {
             BaseDocument doc = (BaseDocument) c.getDocument();
@@ -4443,11 +4491,11 @@ public abstract class JavaCompletionItem implements CompletionItem {
     private static class ExcludeFromCompletionItem implements CompletionItem {
 
         private static final ImageIcon icon = ImageUtilities.loadImageIcon("org/netbeans/modules/editor/hints/resources/suggestion.gif", false); // NOI18N
-        private static WeakReference<ExcludeFromCompletionItem> CONFIGURE_ITEM;
-        private CharSequence name;
+        @NullAllowed private static WeakReference<ExcludeFromCompletionItem> CONFIGURE_ITEM;
+        @NullAllowed private CharSequence name;
         private String text;
 
-        private ExcludeFromCompletionItem(CharSequence name) {
+        private ExcludeFromCompletionItem(@NullAllowed CharSequence name) {
             this.name = name;
             this.text = name == null ? Bundle.configure_Excludes_Lbl() : Bundle.exclude_Lbl(name);
         }
@@ -4526,7 +4574,8 @@ public abstract class JavaCompletionItem implements CompletionItem {
         return PACKAGE_LEVEL;
     }
 
-    private static String escape(String s) {
+    @CheckForNull
+    private static String escape(@NullAllowed String s) {
         if (s != null) {
             try {
                 return XMLUtil.toElementContent(s);
@@ -4621,6 +4670,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
         return -1;
     }
 
+    @CheckForNull
     private static TokenSequence<JavaTokenId> findLastNonWhitespaceToken(TokenSequence<JavaTokenId> ts, int startPos, int endPos) {
         ts.move(endPos);
         while(ts.movePrevious()) {
@@ -4704,7 +4754,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
         return sb;
     }
 
-    private static CharSequence createAssignToVarText(CompilationInfo info, TypeMirror type, String name) {
+    private static CharSequence createAssignToVarText(CompilationInfo info, @NullAllowed TypeMirror type, String name) {
         name = adjustName(name);
         type = SourceUtils.resolveCapturedType(info, type);
         StringBuilder sb = new StringBuilder();
@@ -4721,6 +4771,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
         return sb;
     }
     
+    @CheckForNull
     private static String adjustName(String name) {
         if (name == null) {
             return null;
@@ -4742,6 +4793,7 @@ public abstract class JavaCompletionItem implements CompletionItem {
         }
     }
 
+    @CheckForNull
     private static String firstToLower(String name) {
         if (name.length() == 0) {
             return null;
@@ -4791,9 +4843,9 @@ public abstract class JavaCompletionItem implements CompletionItem {
     static class MemberDesc {
         private final ElementKind kind;
         private final String name;
-        private final List<ParamDesc> params;
+        @NullAllowed private final List<ParamDesc> params;
 
-        public MemberDesc(ElementKind kind, String name, List<ParamDesc> params) {
+        public MemberDesc(ElementKind kind, String name, @NullAllowed List<ParamDesc> params) {
             this.kind = kind;
             this.name = name;
             this.params = params;
@@ -4801,11 +4853,11 @@ public abstract class JavaCompletionItem implements CompletionItem {
     }
     
     static class ParamDesc {
-        private final String fullTypeName;
+        @NullAllowed private final String fullTypeName;
         private final String typeName;
         private String name;
 
-        public ParamDesc(String fullTypeName, String typeName, String name) {
+        public ParamDesc(@NullAllowed String fullTypeName, String typeName, String name) {
             this.fullTypeName = fullTypeName;
             this.typeName = typeName;
             this.name = name;

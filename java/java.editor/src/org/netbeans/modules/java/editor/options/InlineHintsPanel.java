@@ -28,6 +28,7 @@ import java.util.Map;
 import java.util.prefs.BackingStoreException;
 import java.util.prefs.Preferences;
 import javax.swing.JCheckBox;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.modules.editor.NbEditorUtilities;
 import org.netbeans.modules.parsing.api.indexing.IndexingManager;
@@ -53,7 +54,7 @@ public class InlineHintsPanel extends javax.swing.JPanel {
     }
 
     private List<JCheckBox> parameterBoxes;
-    private InlineHintsOptionsPanelController controller;
+    @NullAllowed private InlineHintsOptionsPanelController controller;
     private boolean changed = false;
 
     public InlineHintsPanel(InlineHintsOptionsPanelController controller) {
@@ -170,7 +171,7 @@ public class InlineHintsPanel extends javax.swing.JPanel {
         );
     }// </editor-fold>//GEN-END:initComponents
 
-    private void updateCheckBoxEnabledState(ActionEvent evt) {
+    private void updateCheckBoxEnabledState(@NullAllowed ActionEvent evt) {
         if (javaInlineHintsCB.isSelected() && parameterBoxes.stream().noneMatch(JCheckBox::isSelected)) {
             if (evt != null && evt.getSource() == javaInlineHintsCB) {
                 // restore default if hints are toggled on and no other parameter boxes are selected

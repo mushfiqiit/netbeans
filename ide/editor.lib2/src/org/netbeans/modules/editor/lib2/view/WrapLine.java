@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.editor.lib2.view;
 
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * Information about a single visual line in a wrapped paragraph.
  * 
@@ -32,7 +34,7 @@ final class WrapLine {
      * at (firstViewIndex - 1). It may be null if this line starts at view boundary
      * with a view at viewIndex.
      */
-    ViewPart startPart;
+    @NullAllowed ViewPart startPart;
 
     /**
      * Ending view of this line that was obtained by breaking a view

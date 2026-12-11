@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.java.platform;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.platform.implspi.JavaPlatformProvider;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
@@ -40,12 +42,12 @@ public class DefaultJavaPlatformProvider implements JavaPlatformProvider, FileCh
 
     private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
     //@GuardedBy("this")
-    private FileObject storageCache;
+    @NullAllowed private FileObject storageCache;
     //@GuardedBy("this")
-    private FileObject lastFound;
+    @NullAllowed private FileObject lastFound;
     //@GuardedBy("this")
-    private FileChangeListener pathListener;
-    private JavaPlatform defaultPlatform;
+    @NullAllowed private FileChangeListener pathListener;
+    @NullAllowed private JavaPlatform defaultPlatform;
 
     private static final Logger LOG = Logger.getLogger(DefaultJavaPlatformProvider.class.getName());
 
@@ -95,6 +97,7 @@ public class DefaultJavaPlatformProvider implements JavaPlatformProvider, FileCh
         return platforms.toArray(new JavaPlatform[0]);
     }
 
+    @CheckForNull
     @Override
     public JavaPlatform getDefaultPlatform() {
         if (this.defaultPlatform == null) {
@@ -160,6 +163,7 @@ public class DefaultJavaPlatformProvider implements JavaPlatformProvider, FileCh
         return "default_platform".equals(platform.getProperties().get("platform.ant.name"));    //NOI18N
     }
 
+    @CheckForNull
     private JavaPlatform getDefaultPlatformByHint() {
         final FileObject storage = getStorage();
         if (storage != null) {

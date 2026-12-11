@@ -34,6 +34,7 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.lexer.JavaTokenId;
 import org.netbeans.api.java.source.CodeStyle;
 import org.netbeans.api.java.source.Comment;
@@ -55,14 +56,14 @@ public class DiffContext {
     public final Context context;
     public final JCCompilationUnit origUnit;
     public final Trees trees;
-    public final Document doc;
+    @NullAllowed public final Document doc;
     public final PositionConverter positionConverter;
     public final FileObject file;
     public final Set<Tree> syntheticTrees;
     public final Map<CompilationUnitTree, Set<Tree>> cut2ContainedTrees = new HashMap<>();
     
-    public final JCCompilationUnit mainUnit;
-    public final String mainCode;
+    @NullAllowed public final JCCompilationUnit mainUnit;
+    @NullAllowed public final String mainCode;
     
     public final int textLength;
     
@@ -101,7 +102,7 @@ public class DiffContext {
     /**
      * Note: the constructor is only used when creating new compilation units; a special flag will be set up, so an initial comment is not skipped.
      */
-    public DiffContext(CompilationInfo copy, CompilationUnitTree cut, String code, PositionConverter positionConverter, FileObject file, Set<Tree> syntheticTrees, CompilationUnitTree mainUnit, String mainCode) {
+    public DiffContext(CompilationInfo copy, CompilationUnitTree cut, String code, PositionConverter positionConverter, FileObject file, Set<Tree> syntheticTrees, @NullAllowed CompilationUnitTree mainUnit, @NullAllowed String mainCode) {
         this.tokenSequence = TokenHierarchy.create(code, JavaTokenId.language()).tokenSequence(JavaTokenId.language());
         this.origText = code;
         this.style = getCodeStyle(copy);
@@ -141,7 +142,7 @@ public class DiffContext {
         return CodeStyle.getDefault((Document)null);
     }
 
-    public int getEndPosition(JCCompilationUnit unit, JCTree t) {
+    public int getEndPosition(JCCompilationUnit unit, @NullAllowed JCTree t) {
         int endPos = TreeInfo.getEndPos(t);
 
         if (endPos == Position.NOPOS && unit == origUnit) {
@@ -157,7 +158,7 @@ public class DiffContext {
 
             new TreePathScanner<>() {
                 @Override
-                public Object scan(Tree tree, Object p) {
+                public Object scan(Tree tree, @NullAllowed Object p) {
                     if (tree != null) {
                         containedTree.add(tree);
                     }

@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.gradle.java.api;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.api.NbGradleProject;
 import java.io.File;
 import java.io.Serializable;
@@ -41,18 +43,19 @@ public final class GradleJavaProject implements Serializable {
     public static final String CLASSIFIER_JAVADOC = "javadoc"; //NOI18N
     public static final String CLASSIFIER_SOURCES = "sources"; //NOI18N
 
-    File mainJar;
-    Set<File> testClassesRoots;
-    Set<File> coverageData;
-    Map<String, File> archives;
+    @NullAllowed File mainJar;
+    @NullAllowed Set<File> testClassesRoots;
+    @NullAllowed Set<File> coverageData;
+    @NullAllowed Map<String, File> archives;
 
-    transient Map<File, GradleJavaSourceSet> fileToSourceSetCache;
+    @NullAllowed transient Map<File, GradleJavaSourceSet> fileToSourceSetCache;
 
     Map<String, GradleJavaSourceSet> sourceSets = new LinkedHashMap<>();
 
     GradleJavaProject() {
     }
 
+    @CheckForNull
     public File getMainJar() {
         return mainJar;
     }

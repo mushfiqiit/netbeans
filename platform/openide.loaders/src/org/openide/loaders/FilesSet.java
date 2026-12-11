@@ -21,6 +21,8 @@ package org.openide.loaders;
 
 import java.util.*;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 
 /** This class is a lazy initialized set of FileObjects representing entries
@@ -43,7 +45,7 @@ final class FilesSet implements Set<FileObject> {
     private boolean lazyWorkDone;
 
     /** Primary file. It is returned first. */
-    private FileObject primaryFile;
+    @NullAllowed private FileObject primaryFile;
     
     /** The link to secondary variable of MultiDataObject. Reading of the content
      * must be synchronized on this map.
@@ -53,7 +55,7 @@ final class FilesSet implements Set<FileObject> {
     /** The set containing all files. It is <code>null</code> and is lazy initialized
      * when necessary.
      */
-    private TreeSet<FileObject> delegate;
+    @NullAllowed private TreeSet<FileObject> delegate;
     
     /** Creates a new instance of FilesSet for the MultiDataObject.
      * @param primaryFile The primary file - this object is returned first.
@@ -186,7 +188,7 @@ final class FilesSet implements Set<FileObject> {
         /** Delegation iterator for secondary files. It is lazy initialized after
          * the first element is returned.
          */
-        private Iterator<FileObject> itDelegate = null;
+        @NullAllowed private Iterator<FileObject> itDelegate = null;
         
         FilesIterator() {}
         
@@ -194,6 +196,7 @@ final class FilesSet implements Set<FileObject> {
             return first ? true : getIteratorDelegate().hasNext();
         }
         
+        @CheckForNull
         public FileObject next() {
             if (first) {
                 first = false;

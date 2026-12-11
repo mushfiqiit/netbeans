@@ -19,6 +19,8 @@
 package org.netbeans.modules.html.knockout;
 
 import java.util.LinkedList;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenSequence;
 import org.netbeans.modules.javascript2.lexer.api.JsTokenId;
@@ -39,21 +41,22 @@ public class KODataBindDescriptor {
 
     private static final String AS_PROPERTY = "as"; // NOI18N
 
-    private final String name;
+    @NullAllowed private final String name;
 
     private final String data;
 
     private final boolean isForEach;
     
-    private final String alias;
+    @NullAllowed private final String alias;
 
-    private KODataBindDescriptor(String name, String data, boolean isForEach, String alias) {
+    private KODataBindDescriptor(@NullAllowed String name, String data, boolean isForEach, @NullAllowed String alias) {
         this.name = name;
         this.data = data;
         this.isForEach = isForEach;
         this.alias = alias;
     }
 
+    @CheckForNull
     public static KODataBindDescriptor getDataBindDescriptor(Snapshot snapshot, TokenSequence<? extends JsTokenId> ts, boolean simpleForEach) {
         if (ts == null) {
             return null;
@@ -108,6 +111,7 @@ public class KODataBindDescriptor {
         return null;
     }
 
+    @CheckForNull
     private static Token<? extends JsTokenId> findNext(TokenSequence<? extends JsTokenId> ts, JsTokenId toFind, boolean findEnd) {
         LinkedList<JsTokenId> stack = new LinkedList<>();
         while (ts.moveNext()) {
@@ -146,6 +150,7 @@ public class KODataBindDescriptor {
         return null;
     }
 
+    @CheckForNull
     public String getName() {
         return name;
     }
@@ -158,6 +163,7 @@ public class KODataBindDescriptor {
         return isForEach;
     }
 
+    @CheckForNull
     public String getAlias() {
         return alias;
     }

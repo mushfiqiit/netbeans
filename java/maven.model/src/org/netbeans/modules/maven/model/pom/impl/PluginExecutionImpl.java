@@ -19,6 +19,7 @@
 package org.netbeans.modules.maven.model.pom.impl;
 
 import java.util.ArrayList;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.maven.model.pom.*;
 import org.w3c.dom.Element;
 
@@ -89,6 +90,7 @@ public class PluginExecutionImpl extends IdPOMComponentImpl implements PluginExe
                 getClassesBefore(ORDER, Configuration.class));
     }
 
+    @CheckForNull
     @Override
     public java.util.List<String> getGoals() {
         java.util.List<StringList> lists = getChildren(StringList.class);

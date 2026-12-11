@@ -28,6 +28,8 @@ import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.Executor;
 import java.util.logging.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.cookies.InstanceCookie;
 import org.openide.filesystems.FileObject;
 import org.openide.util.*;
@@ -231,6 +233,7 @@ public class FolderLookup extends FolderInstance {
      * @param run runable to start
      * @return <code>null</code>, because the runnable is started immediatelly
      */
+    @CheckForNull
     protected final Task postCreationTask (Runnable run) {
         run.run ();
         return null;
@@ -459,7 +462,7 @@ public class FolderLookup extends FolderInstance {
         /** source data object */
         private transient DataObject obj;
         /** reference to created object */
-        private transient Reference<Object> ref;
+        @NullAllowed private transient Reference<Object> ref;
         /** root folder */
         private String rootName;
 
@@ -506,8 +509,8 @@ public class FolderLookup extends FolderInstance {
          */
         private static final class BrokenInstance implements InstanceCookie.Of {
             private final String message;
-            private final Exception ex;
-            public BrokenInstance(String message, Exception ex) {
+            @NullAllowed private final Exception ex;
+            public BrokenInstance(String message, @NullAllowed Exception ex) {
                 this.message = message;
                 this.ex = ex;
             }

@@ -21,7 +21,9 @@ package org.netbeans.spi.jumpto.symbol;
 
 import java.util.Collection;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.jumpto.symbol.SymbolProviderAccessor;
 import org.netbeans.spi.jumpto.type.SearchType;
@@ -103,7 +105,7 @@ public interface SymbolProvider {
      *
      */
     public static final class Context extends Object {
-        private final Project project;
+        @NullAllowed private final Project project;
         private final String text;
         private final SearchType type;
 
@@ -111,7 +113,7 @@ public interface SymbolProvider {
             SymbolProviderAccessor.DEFAULT = new SymbolProviderAccessor() {
 
                 @Override
-                public Context createContext(Project p, String text, SearchType t) {
+                public Context createContext(@NullAllowed Project p, String text, SearchType t) {
                     return new Context(p, text, t);
                 }
 
@@ -141,6 +143,7 @@ public interface SymbolProvider {
                     desc.setHighlightText(text);
                 }
 
+                @CheckForNull
                 @Override
                 public SymbolProvider getSymbolProvider(SymbolDescriptor desc) {
                     return desc.getSymbolProvider();
@@ -153,7 +156,7 @@ public interface SymbolProvider {
             };
         }
 
-        Context(Project project, String text, SearchType type) {
+        Context(@NullAllowed Project project, String text, SearchType type) {
             this.project = project;
             this.text = text;
             this.type = type;
@@ -165,6 +168,7 @@ public interface SymbolProvider {
          *
          * @return project If not null, the type search is limited to the given project.
          */
+        @CheckForNull
         public Project getProject() { return project; }
 
         /**

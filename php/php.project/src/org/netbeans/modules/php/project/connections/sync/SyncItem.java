@@ -20,6 +20,8 @@ package org.netbeans.modules.php.project.connections.sync;
 
 import java.util.LinkedList;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.modules.php.project.connections.TmpLocalFile;
 import org.netbeans.modules.php.project.connections.transfer.TransferFile;
@@ -81,7 +83,7 @@ public final class SyncItem {
 
 
         private final String titleWithMnemonic;
-        private final String toolTip;
+        @NullAllowed private final String toolTip;
         private final String iconPath;
         private final String mirroredIconPath;
         private final boolean progress;
@@ -95,7 +97,7 @@ public final class SyncItem {
             this(titleWithMnemonic, toolTip, iconPath, iconPath, progress);
         }
 
-        private Operation(String titleWithMnemonic, String toolTip, String iconPath, String mirroredIconPath, boolean progress) {
+        private Operation(String titleWithMnemonic, @NullAllowed String toolTip, String iconPath, String mirroredIconPath, boolean progress) {
             this.titleWithMnemonic = titleWithMnemonic;
             this.toolTip = toolTip;
             this.iconPath = iconPath;
@@ -111,6 +113,7 @@ public final class SyncItem {
             return titleWithMnemonic;
         }
 
+        @CheckForNull
         public String getToolTip() {
             return toolTip;
         }
@@ -135,9 +138,9 @@ public final class SyncItem {
     private final Operation defaultOperation;
     private final boolean hasLastTimestamp;
 
-    private volatile Operation operation;
+    @NullAllowed private volatile Operation operation;
     // for merging
-    private volatile TmpLocalFile tmpLocalFile = null;
+    @NullAllowed private volatile TmpLocalFile tmpLocalFile = null;
 
 
     SyncItem(SyncItems syncItems, TransferFile remoteTransferFile, TransferFile localTransferFile, long lastTimestamp) {
@@ -171,6 +174,7 @@ public final class SyncItem {
         return localTransferFile.getSize();
     }
 
+    @CheckForNull
     public String getRemotePath() {
         if (remoteTransferFile == null) {
             return null;
@@ -178,6 +182,7 @@ public final class SyncItem {
         return remoteTransferFile.getRemotePath();
     }
 
+    @CheckForNull
     public String getLocalPath() {
         if (localTransferFile == null) {
             return null;
@@ -301,6 +306,7 @@ public final class SyncItem {
         return tmpLocalFile != null;
     }
 
+    @CheckForNull
     public TmpLocalFile getTmpLocalFile() {
         return tmpLocalFile;
     }

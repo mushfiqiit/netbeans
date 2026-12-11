@@ -28,6 +28,7 @@ import java.io.OutputStream;
 import java.util.Collections;
 import java.util.Date;
 import java.util.Enumeration;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.filesystems.AbstractFileSystem;
 
 /** Filesystem that allows to virtually move some files next to each other.
@@ -63,6 +64,7 @@ implements AbstractFileSystem.List, AbstractFileSystem.Info, AbstractFileSystem.
         return f.equals("") ? names : null;
     }
 
+    @CheckForNull
     private File findFile(String name) {
         for (int i = 0; i < names.length; i++) {
             if (name.equals(names[i])) {
@@ -128,6 +130,7 @@ implements AbstractFileSystem.List, AbstractFileSystem.Info, AbstractFileSystem.
         throw new UnsupportedOperationException(name);
     }
 
+    @CheckForNull
     @Override
     public Object readAttribute(String name, String attrName) {
         if ("java.io.File".equals(attrName)) {  // NOI18N

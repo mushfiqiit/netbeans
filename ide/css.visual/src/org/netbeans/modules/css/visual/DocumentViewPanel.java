@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.css.visual;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.visual.spi.Location;
 import org.netbeans.modules.css.visual.spi.RuleHandle;
 import java.awt.BorderLayout;
@@ -102,7 +104,7 @@ public class DocumentViewPanel extends javax.swing.JPanel implements ExplorerMan
      * Filter for the tree displayed in this panel.
      */
     private Filter filter = new Filter();
-    private DocumentViewModel documentModel;
+    @NullAllowed private DocumentViewModel documentModel;
     private DocumentNode documentNode;
     private final EditCSSRulesAction createRuleAction;
     
@@ -448,6 +450,7 @@ public class DocumentViewPanel extends javax.swing.JPanel implements ExplorerMan
      * @param rule rule to find.
      * @return node that represents the rule or {@code null}.
      */
+    @CheckForNull
     public static Node findLocation(Node root, Location location) {
         Location candidate = root.getLookup().lookup(Location.class);
         if (candidate != null && location.equals(candidate)) {
@@ -499,7 +502,7 @@ public class DocumentViewPanel extends javax.swing.JPanel implements ExplorerMan
 
     static class PanelLookup extends ProxyLookup {
         private final Lookup base;
-        private Project project;
+        @NullAllowed private Project project;
         private boolean emptySelection = true;
 
         PanelLookup(Lookup base) {

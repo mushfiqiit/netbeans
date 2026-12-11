@@ -22,6 +22,7 @@ package org.netbeans.spi.editor.highlighting;
 import java.util.NoSuchElementException;
 import javax.swing.text.AttributeSet;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * An iterator through highlights in a <code>HighlightsContainer</code>.
@@ -103,5 +104,6 @@ public interface HighlightsSequence {
      * 
      * @see org.netbeans.spi.editor.highlighting.HighlightsLayer
      */
+    @CheckForNull
     AttributeSet getAttributes();
 }

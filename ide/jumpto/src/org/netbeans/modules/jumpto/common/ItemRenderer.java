@@ -60,9 +60,12 @@ public final class ItemRenderer<T> extends DefaultListCellRenderer implements Ch
         String getName(T item);
         String getHighlightText(T item);
         String getOwnerName(T item);
+        @CheckForNull
         String getProjectName(T item);
         String getFilePath(T item);
+        @CheckForNull
         Icon getItemIcon(T item);
+        @CheckForNull
         Icon getProjectIcon(T item);
         boolean isFromCurrentProject(T item);
     }
@@ -71,9 +74,9 @@ public final class ItemRenderer<T> extends DefaultListCellRenderer implements Ch
         private final JList<T> list;
         private final ButtonModel caseSensitive;
         private final Convertor<T> convertor;
-        private String separatorPattern;
-        private ButtonModel colorPrefered;
-        private ButtonModel searchFolders;
+        @NullAllowed private String separatorPattern;
+        @NullAllowed private ButtonModel colorPrefered;
+        @NullAllowed private ButtonModel searchFolders;
 
         private Builder(
             @NonNull final JList<T> list,
@@ -128,7 +131,7 @@ public final class ItemRenderer<T> extends DefaultListCellRenderer implements Ch
     private static final int LIGHTER_COLOR_COMPONENT = 80;
     private final GoToSettings.HighlightingMode highlightMode;
     private final HighlightingNameFormatter nameFormater;
-    private final String mainProjectName = EntityComparator.getMainProjectName();
+    @NullAllowed private final String mainProjectName = EntityComparator.getMainProjectName();
     private final Convertor<T> convertor;
     private final MyPanel<T> rendererComponent;
     private final JLabel jlName;
@@ -144,10 +147,10 @@ public final class ItemRenderer<T> extends DefaultListCellRenderer implements Ch
     private final Color bgColorDarkerGreener;
     private final JList<T> jList;
     private final ButtonModel caseSensitive;
-    private final ButtonModel colorPrefered;
-    private final ButtonModel searchFolders;
+    @NullAllowed private final ButtonModel colorPrefered;
+    @NullAllowed private final ButtonModel searchFolders;
 
-    private Class<T> clzCache;
+    @NullAllowed private Class<T> clzCache;
 
     private ItemRenderer(
             @NonNull final JList<T> list,
@@ -340,7 +343,7 @@ public final class ItemRenderer<T> extends DefaultListCellRenderer implements Ch
             null;
     }
 
-    private void setProjectName(JLabel jlPrj, String projectName) {
+    private void setProjectName(JLabel jlPrj, @NullAllowed String projectName) {
         if(isMainProject(projectName)) {
             jlPrj.setText(getBoldText(projectName));
         } else {
@@ -348,21 +351,21 @@ public final class ItemRenderer<T> extends DefaultListCellRenderer implements Ch
         }
     }
 
-    private String getBoldText(String text) {
+    private String getBoldText(@NullAllowed String text) {
         StringBuilder sb = new StringBuilder("<html><b>"); // NOI18N
         sb.append(text);
         sb.append("</b></html>"); // NOI18N
         return sb.toString();
     }
 
-    private boolean isMainProject(String projectName) {
+    private boolean isMainProject(@NullAllowed String projectName) {
         return projectName != null && projectName.equals(mainProjectName);
     }
 
     private static class MyPanel<T> extends JPanel {
 
         private final Convertor<T> convertor;
-	private T item;
+	@NullAllowed private T item;
 
         MyPanel(@NonNull final Convertor<T> convertor) {
             this.convertor = convertor;

@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.php.zend;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.api.framework.BadgeIcon;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.api.phpmodule.PhpModuleProperties;
@@ -78,6 +79,7 @@ public final class ZendPhpFrameworkProvider extends PhpFrameworkProvider {
         return new ConfigurationFiles(phpModule);
     }
 
+    @CheckForNull
     @Override
     public PhpModuleExtender createPhpModuleExtender(PhpModule phpModule) {
 //        return new ZendPhpModuleExtender();
@@ -109,6 +111,7 @@ public final class ZendPhpFrameworkProvider extends PhpFrameworkProvider {
         return new ZendPhpModuleActionsExtender();
     }
 
+    @CheckForNull
     @Override
     public PhpModuleIgnoredFilesExtender getIgnoredFilesExtender(PhpModule phpModule) {
         return null;

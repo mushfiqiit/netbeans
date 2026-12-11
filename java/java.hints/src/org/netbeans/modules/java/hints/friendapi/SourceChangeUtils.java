@@ -20,6 +20,7 @@ package org.netbeans.modules.java.hints.friendapi;
 
 import java.util.Set;
 import javax.lang.model.element.Element;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.WorkingCopy;
 import org.netbeans.modules.java.hints.OrganizeImports;
 
@@ -39,7 +40,7 @@ public class SourceChangeUtils {
      * @param cleanImports if true, attempts to cleanup star imports
      * @throws IllegalStateException 
      */
-    public static void doOrganizeImports(WorkingCopy copy, Set<Element> addImports, boolean cleanImports) throws IllegalStateException {
+    public static void doOrganizeImports(WorkingCopy copy, @NullAllowed Set<Element> addImports, boolean cleanImports) throws IllegalStateException {
         OrganizeImports.doOrganizeImports(copy, addImports, cleanImports);
     }
 }

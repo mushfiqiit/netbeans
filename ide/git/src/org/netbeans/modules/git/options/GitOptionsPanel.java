@@ -23,6 +23,7 @@ package org.netbeans.modules.git.options;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.options.OptionsPanelController;
 import org.openide.util.NbBundle;
 
@@ -37,7 +38,7 @@ import org.openide.util.NbBundle;
 })
 final class GitOptionsPanel extends javax.swing.JPanel {
     
-    private String[] keywords;
+    @NullAllowed private String[] keywords;
     
     GitOptionsPanel () {
         initComponents();

@@ -40,6 +40,8 @@ import javax.swing.AbstractAction;
 import javax.swing.Action;
 //import javax.swing.Action;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.nativeexecution.ConnectionManagerAccessor;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironmentFactory;
@@ -92,10 +94,10 @@ public final class ConnectionManager {
     private final ConnectionContinuation DEFAULT_CC;
     private final AbstractList<ExecutionEnvironment> recentConnections = new ArrayList<>();
 
-    private final ConnectionWatcher connectionWatcher;
+    @NullAllowed private final ConnectionWatcher connectionWatcher;
     final int connectionWatcherInterval;
     
-    private final SlowListenerDetector slowConnectionListenerDetector;
+    @NullAllowed private final SlowListenerDetector slowConnectionListenerDetector;
 
     static {
         ConnectionManagerAccessor.setDefault(new ConnectionManagerAccessorImpl());
@@ -746,6 +748,7 @@ public final class ConnectionManager {
             this.env = env;
         }
 
+        @CheckForNull
         @Override
         public String getServerVersion() throws JSchException {
             synchronized (channelsSupportLock) {
@@ -758,6 +761,7 @@ public final class ConnectionManager {
             return null;
         }
 
+        @CheckForNull
         @Override
         public Channel openChannel(String type) throws JSchException, InterruptedException, JSchException {
             try {
@@ -814,6 +818,7 @@ public final class ConnectionManager {
             }
         }
 
+        @CheckForNull
         @Override
         public String getConfig(String key) {
             synchronized (channelsSupportLock) {

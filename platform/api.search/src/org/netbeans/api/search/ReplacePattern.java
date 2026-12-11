@@ -18,6 +18,8 @@
  */
 package org.netbeans.api.search;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 /**
  * Pattern describes the replace conditions
  * ReplacePattern is a wrap class for replace expression.
@@ -102,6 +104,7 @@ public final class ReplacePattern {
         return "" + p + "-" + getReplaceExpression(); //NOI18N
     }
 
+    @CheckForNull
     static ReplacePattern parsePattern(String canonicalString) {
         //format p-replaceWith
         if (canonicalString == null

@@ -23,6 +23,7 @@ import java.awt.Component;
 import java.awt.Cursor;
 import java.awt.event.ActionEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.project.ui.api.ProjectTemplates;
 import org.openide.ErrorManager;
 import org.openide.WizardDescriptor;
@@ -48,10 +49,10 @@ public class ProjectTemplatePanel implements WizardDescriptor.Panel<WizardDescri
     
     private final ChangeSupport changeSupport = new ChangeSupport(this);
     private TemplatesPanelGUI panel;
-    private WarmupJob warmUp;
+    @NullAllowed private WarmupJob warmUp;
     private boolean warmUpActive;
     private boolean needsReselect = false;   // WelcomeScreen hack, XXX Delete after WS is redesigned
-    private WizardDescriptor wizard;
+    @NullAllowed private WizardDescriptor wizard;
         
     /** Creates a new instance of ProjectTemplatePanel */
     public ProjectTemplatePanel() {
@@ -183,9 +184,9 @@ public class ProjectTemplatePanel implements WizardDescriptor.Panel<WizardDescri
     private static class CategoriesChildren extends Children.Keys<DataObject> {
         
         private DataFolder root;
-        private final String filterText;
+        @NullAllowed private final String filterText;
                 
-        public CategoriesChildren (DataFolder folder, String filterText) {
+        public CategoriesChildren (DataFolder folder, @NullAllowed String filterText) {
             this.root = folder;
             this.filterText = filterText;
         }
@@ -241,9 +242,9 @@ public class ProjectTemplatePanel implements WizardDescriptor.Panel<WizardDescri
     private static class TemplateChildren extends Children.Keys<DataObject> {
         
         private DataFolder folder;
-        private final String filterText;
+        @NullAllowed private final String filterText;
                 
-        public TemplateChildren (DataFolder folder, String filterText) {
+        public TemplateChildren (DataFolder folder, @NullAllowed String filterText) {
             this.folder = folder;
             this.filterText = filterText;
         }
@@ -273,8 +274,8 @@ public class ProjectTemplatePanel implements WizardDescriptor.Panel<WizardDescri
     private class WarmupJob implements AsyncGUIJob {
 
         private FileObject templatesFolder;
-        private String category;
-        private String template;
+        @NullAllowed private String category;
+        @NullAllowed private String template;
 
         @Override
         public void construct () {
@@ -306,7 +307,7 @@ public class ProjectTemplatePanel implements WizardDescriptor.Panel<WizardDescri
             this.category = s;
         }
 
-        void setSelectedTemplate (String s) {
+        void setSelectedTemplate (@NullAllowed String s) {
             this.template = s;
         }
     }
@@ -314,13 +315,13 @@ public class ProjectTemplatePanel implements WizardDescriptor.Panel<WizardDescri
     private class Builder implements TemplatesPanelGUI.Builder {
 
         @Override
-        public org.openide.nodes.Children createCategoriesChildren (DataFolder folder, String filterText) {
+        public org.openide.nodes.Children createCategoriesChildren (DataFolder folder, @NullAllowed String filterText) {
             assert folder != null : "Folder cannot be null.";  //NOI18N
             return new CategoriesChildren (folder, filterText);
         }
 
         @Override
-        public org.openide.nodes.Children createTemplatesChildren(DataFolder folder, String filterText) {
+        public org.openide.nodes.Children createTemplatesChildren(DataFolder folder, @NullAllowed String filterText) {
             return new TemplateChildren (folder, filterText);
         }
 

@@ -31,6 +31,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import javax.swing.JButton;
 import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.java.api.common.project.ui.wizards.FolderList;
 import org.netbeans.spi.project.ui.templates.support.Templates;
 import org.openide.DialogDisplayer;
@@ -140,6 +141,7 @@ public class PanelSourceFolders extends SettingsPanel implements PropertyChangeL
         }
     }
 
+    @CheckForNull
     static String checkValidity (final File projectLocation, final File[] sources, final File[] tests ) {
         String ploc = projectLocation.getAbsolutePath ();        
         for (int i=0; i<sources.length;i++) {

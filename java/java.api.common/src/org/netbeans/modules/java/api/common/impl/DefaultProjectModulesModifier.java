@@ -63,6 +63,7 @@ import org.openide.util.lookup.ServiceProvider;
  */
 @ServiceProvider(service = ProjectModulesModifier.class)
 public class DefaultProjectModulesModifier implements ProjectModulesModifier {
+    @CheckForNull
     @Override
     public String provideModularClasspath(FileObject projectArtifact, String classPathType) {
         assert projectArtifact != null;
@@ -350,6 +351,7 @@ public class DefaultProjectModulesModifier implements ProjectModulesModifier {
             this.resultMap = resultMap;
         }
          
+        @CheckForNull
         @Override
         public Object visitRequires(RequiresTree node, Object p) {
             String s = node.getModuleName().toString();

@@ -29,6 +29,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.Documentation;
 import org.netbeans.modules.csl.api.ElementHandle;
@@ -74,7 +75,7 @@ public final class ModelElementFactory {
         super();
     }
 
-    public JsFunction newGlobalObject(FileObject fileObject, int length) {
+    public JsFunction newGlobalObject(@NullAllowed FileObject fileObject, int length) {
         return JsFunctionImpl.createGlobal(fileObject, length, null);
     }
 
@@ -118,7 +119,7 @@ public final class ModelElementFactory {
         return newObject(parent, name, offsetRange, isDeclared, null);
     }
 
-    public JsObject newObject(JsObject parent, String name, OffsetRange offsetRange, boolean isDeclared, String sourceLabel) {
+    public JsObject newObject(JsObject parent, String name, OffsetRange offsetRange, boolean isDeclared, @NullAllowed String sourceLabel) {
         return new JsObjectImpl(parent, new Identifier(name, offsetRange), offsetRange, isDeclared, null, sourceLabel);
     }
 
@@ -126,7 +127,7 @@ public final class ModelElementFactory {
         return newFunction(scope, parent, name, params, null);
     }
 
-    public JsFunction newFunction(DeclarationScope scope, JsObject parent, String name, Collection<String> params, String sourceLabel) {
+    public JsFunction newFunction(DeclarationScope scope, JsObject parent, String name, Collection<String> params, @NullAllowed String sourceLabel) {
         List<Identifier> realParams = new ArrayList<>();
         for (String param : params) {
             realParams.add(new Identifier(param, OffsetRange.NONE));
@@ -134,7 +135,7 @@ public final class ModelElementFactory {
         return newFunction(scope, parent, new Identifier(name, OffsetRange.NONE), realParams, OffsetRange.NONE, sourceLabel);
     }
 
-    public JsFunction newFunction(DeclarationScope scope, JsObject parent, String name, Collection<String> params, OffsetRange range, String sourceLabel) {
+    public JsFunction newFunction(DeclarationScope scope, JsObject parent, String name, Collection<String> params, OffsetRange range, @NullAllowed String sourceLabel) {
         List<Identifier> realParams = new ArrayList<>();
         for (String param : params) {
             realParams.add(new Identifier(param, OffsetRange.NONE));
@@ -146,7 +147,7 @@ public final class ModelElementFactory {
         return newFunction(scope, parent, name, params, range, null);
     }
 
-    public JsFunction newFunction(DeclarationScope scope, JsObject parent, Identifier name, List<Identifier> params, OffsetRange range, String sourceLabel) {
+    public JsFunction newFunction(DeclarationScope scope, JsObject parent, Identifier name, List<Identifier> params, OffsetRange range, @NullAllowed String sourceLabel) {
         return new JsFunctionImpl(scope, parent, name, params, range, null, sourceLabel);
     }
 
@@ -322,6 +323,7 @@ public final class ModelElementFactory {
             return delegate.hasExactName();
         }
 
+        @CheckForNull
         @Override
         public Documentation getDocumentation() {
             return delegate.getDocumentation();
@@ -352,6 +354,7 @@ public final class ModelElementFactory {
             return delegate.isDeclared();
         }
 
+        @CheckForNull
         @Override
         public String getSourceLabel() {
             return delegate.getSourceLabel();
@@ -362,11 +365,13 @@ public final class ModelElementFactory {
             return delegate.isPlatform();
         }
 
+        @CheckForNull
         @Override
         public FileObject getFileObject() {
             return delegate.getFileObject();
         }
 
+        @CheckForNull
         @Override
         public String getMimeType() {
             return delegate.getMimeType();
@@ -377,6 +382,7 @@ public final class ModelElementFactory {
             return delegate.getName();
         }
 
+        @CheckForNull
         @Override
         public String getIn() {
             return delegate.getIn();
@@ -563,6 +569,7 @@ public final class ModelElementFactory {
             return delegate.hasExactName();
         }
 
+        @CheckForNull
         @Override
         public Documentation getDocumentation() {
             return delegate.getDocumentation();
@@ -593,6 +600,7 @@ public final class ModelElementFactory {
             return delegate.isDeclared();
         }
 
+        @CheckForNull
         @Override
         public String getSourceLabel() {
             return delegate.getSourceLabel();
@@ -603,11 +611,13 @@ public final class ModelElementFactory {
             return delegate.isPlatform();
         }
 
+        @CheckForNull
         @Override
         public FileObject getFileObject() {
             return delegate.getFileObject();
         }
 
+        @CheckForNull
         @Override
         public String getMimeType() {
             return delegate.getMimeType();
@@ -618,6 +628,7 @@ public final class ModelElementFactory {
             return delegate.getName();
         }
 
+        @CheckForNull
         @Override
         public String getIn() {
             return delegate.getIn();

@@ -31,6 +31,8 @@ import java.util.Set;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.xml.namespace.QName;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.xml.xam.AbstractModel;
 import org.netbeans.modules.xml.xam.Component;
 import org.netbeans.modules.xml.xam.ComponentEvent;
@@ -61,9 +63,9 @@ public abstract class AbstractDocumentModel<T extends DocumentComponent<T>>
      * <p>
      * The field will be soon deprecated
      */
-    protected DocumentModelAccess access;
+    @NullAllowed protected DocumentModelAccess access;
     
-    private volatile DocumentModelAccess accessPrivate;
+    @NullAllowed private volatile DocumentModelAccess accessPrivate;
     
     /**
      * needsSync contains timestamp of the last dirtying operation. Non-zero
@@ -71,7 +73,7 @@ public abstract class AbstractDocumentModel<T extends DocumentComponent<T>>
      */
     private volatile long needsSync;
     private DocumentListener docListener;
-    private javax.swing.text.Document swingDocument;
+    @NullAllowed private javax.swing.text.Document swingDocument;
     private final Object getAccessLock = new Object();
     
     public AbstractDocumentModel(ModelSource source) {
@@ -155,6 +157,7 @@ public abstract class AbstractDocumentModel<T extends DocumentComponent<T>>
 	    this.delegate = new WeakReference<DocumentListener>(delegate);
 	}
 	
+	@CheckForNull
 	private DocumentListener getDelegate() {
 	    DocumentListener l = delegate.get();
 	    if (l == null) {
@@ -215,7 +218,7 @@ public abstract class AbstractDocumentModel<T extends DocumentComponent<T>>
     /**
      * Allows match just by tag name, in case full QName is not available.
      */
-    private Set<String> elementNames = null;
+    @NullAllowed private Set<String> elementNames = null;
     public Set<String> getElementNames() {
         if (elementNames == null) {
             elementNames = new HashSet<String>();

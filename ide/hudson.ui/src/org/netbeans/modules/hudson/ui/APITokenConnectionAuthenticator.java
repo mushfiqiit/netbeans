@@ -29,6 +29,7 @@ import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JPanel;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.keyring.Keyring;
 import org.netbeans.modules.hudson.api.HudsonManager;
 import org.netbeans.modules.hudson.api.HudsonVersion;
@@ -69,6 +70,7 @@ public class APITokenConnectionAuthenticator extends JPanel {
             }
         }
 
+        @CheckForNull
         @Messages({"# {0} - server location", "# {1} - user name", "APITokenConnectionAuthenticator.password_description=API token for {1} on {0}"})
         @org.netbeans.api.annotations.common.SuppressWarnings("DM_DEFAULT_ENCODING")
         @Override public URLConnection forbidden(URLConnection conn, URL home) {

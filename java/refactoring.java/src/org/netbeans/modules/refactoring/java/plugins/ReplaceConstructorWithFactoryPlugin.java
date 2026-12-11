@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.refactoring.java.plugins;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.refactoring.java.api.ReplaceConstructorWithFactoryRefactoring;
 import com.sun.source.tree.*;
 import com.sun.source.util.TreePath;
@@ -61,6 +62,7 @@ public class ReplaceConstructorWithFactoryPlugin extends JavaRefactoringPlugin {
         treePathHandle = refactoring.getRefactoringSource().lookup(TreePathHandle.class);
     }
 
+    @CheckForNull
     @Override
     protected Problem preCheck(CompilationController javac) throws IOException {
         javac.toPhase(JavaSource.Phase.RESOLVED);
@@ -75,11 +77,13 @@ public class ReplaceConstructorWithFactoryPlugin extends JavaRefactoringPlugin {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         return null;
     }
 
+    @CheckForNull
     @Override
     public Problem fastCheckParameters() {
         String factoryName = refactoring.getFactoryName();
@@ -95,6 +99,7 @@ public class ReplaceConstructorWithFactoryPlugin extends JavaRefactoringPlugin {
         return null;
     }
 
+    @CheckForNull
     public final Problem prepare(RefactoringElementsBag refactoringElements) {
         cancel.set(false);
 //        TreePathHandle tph = refactoring.getRefactoringSource().lookup(TreePathHandle.class);

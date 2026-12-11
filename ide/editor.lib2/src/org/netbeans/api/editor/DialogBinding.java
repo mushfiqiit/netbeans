@@ -25,6 +25,7 @@ import javax.swing.JTextField;
 import javax.swing.text.Document;
 import javax.swing.text.EditorKit;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.lexer.InputAttributes;
 import org.netbeans.api.lexer.Language;
@@ -137,8 +138,8 @@ public final class DialogBinding {
     
     private static void bind(
         JTextComponent component,
-        Document document,
-        FileObject fileObject,
+        @NullAllowed Document document,
+        @NullAllowed FileObject fileObject,
         int offset,
         int line,
         int column,

@@ -26,6 +26,7 @@ import javax.swing.JLabel;
 import javax.swing.JTable;
 import javax.swing.UIManager;
 import javax.swing.table.TableCellRenderer;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 
 /**
@@ -37,7 +38,7 @@ public class ButtonCellRenderer implements TableCellRenderer {
 
     private TableCellRenderer defaultRenderer;
 
-    private static ShortcutCellPanel panel;
+    @NullAllowed private static ShortcutCellPanel panel;
 
     public ButtonCellRenderer (TableCellRenderer defaultRenderer) {
         this.defaultRenderer = defaultRenderer;

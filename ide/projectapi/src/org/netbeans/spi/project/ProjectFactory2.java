@@ -19,6 +19,7 @@
 
 package org.netbeans.spi.project;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.ProjectManager;
 import org.openide.filesystems.FileObject;
 
@@ -44,6 +45,7 @@ public interface ProjectFactory2 extends ProjectFactory {
      * @param projectDirectory a directory which might refer to a project
      * @return Result instance if this factory recognizes it, or null if the directory is not recognized
      */
+    @CheckForNull
     ProjectManager.Result isProject2(FileObject projectDirectory);
 
 }

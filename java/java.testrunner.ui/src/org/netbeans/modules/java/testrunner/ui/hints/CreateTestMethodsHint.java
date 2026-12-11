@@ -28,6 +28,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import javax.lang.model.element.Modifier;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.source.ClasspathInfo;
 import org.netbeans.api.java.source.CompilationInfo;
@@ -52,6 +53,7 @@ import org.openide.util.NbBundle.Messages;
 })
 public class CreateTestMethodsHint {
 
+    @CheckForNull
     @TriggerTreeKind(Tree.Kind.METHOD)
     @Messages("ERR_CreateTestMethodsHint=Generate All Test Methods")
     public static ErrorDescription computeWarning(HintContext context) {
@@ -131,6 +133,7 @@ public class CreateTestMethodsHint {
 	    return Bundle.FIX_CreateTestMethodsHint(testingFramework, Utils.getLocationText(location));
 	}
 
+	@CheckForNull
 	@Override
 	public ChangeInfo implement() throws Exception {
 	    TestCreatorPanelDisplayer.getDefault().displayPanel(activatedFOs, location, testingFramework);

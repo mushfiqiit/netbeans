@@ -31,6 +31,7 @@ import javax.swing.JFileChooser;
 import javax.swing.JTextField;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.api.UIUtil;
 import org.netbeans.modules.apisupport.project.spi.NbModuleProvider;
 import org.netbeans.modules.apisupport.project.ui.wizard.common.BasicWizardIterator;
@@ -51,7 +52,7 @@ import org.openide.util.Utilities;
  */
 final class OptionsPanel0 extends BasicWizardIterator.Panel {
     private NewOptionsIterator.DataModel data;
-    private DocumentListener fieldsDL;
+    @NullAllowed private DocumentListener fieldsDL;
     
     public OptionsPanel0(final WizardDescriptor setting, final NewOptionsIterator.DataModel data) {
         super(setting);
@@ -62,7 +63,7 @@ final class OptionsPanel0 extends BasicWizardIterator.Panel {
                 NbBundle.getMessage(OptionsPanel0.class,"LBL_OptionsWizardTitle")); // NOI18N
         primaryPanelCombo.setModel(UIUtil.createComboWaitModel());
         Utilities.attachInitJob(primaryPanelCombo, new AsyncGUIJob() {
-            ComboBoxModel model;
+            @NullAllowed ComboBoxModel model;
             @Override public void construct() {
                 model = new DefaultComboBoxModel(getPrimaryIdsFromLayer());
             }

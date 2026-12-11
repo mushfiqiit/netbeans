@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.profiler.oql.engine.api.impl;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.profiler.oql.engine.api.OQLEngine.OQLQuery;
 
 /**
@@ -28,7 +29,7 @@ import org.netbeans.modules.profiler.oql.engine.api.OQLEngine.OQLQuery;
  */
 public class OQLQueryImpl extends OQLQuery {
     OQLQueryImpl(String selectExpr, boolean isInstanceOf, 
-             String className, String identifier, String whereExpr) {
+             @NullAllowed String className, @NullAllowed String identifier, @NullAllowed String whereExpr) {
         this.selectExpr = selectExpr;
         this.isInstanceOf = isInstanceOf;
         this.className = className;
@@ -38,7 +39,7 @@ public class OQLQueryImpl extends OQLQuery {
 
     String   selectExpr;
     boolean  isInstanceOf;
-    String   className;
-    String   identifier;
-    String   whereExpr;
+    @NullAllowed String   className;
+    @NullAllowed String   identifier;
+    @NullAllowed String   whereExpr;
 }

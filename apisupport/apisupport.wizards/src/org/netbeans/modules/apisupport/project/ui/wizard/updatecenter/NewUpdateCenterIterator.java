@@ -22,6 +22,7 @@ package org.netbeans.modules.apisupport.project.ui.wizard.updatecenter;
 import java.io.IOException;
 import java.util.Collections;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.templates.TemplateRegistration;
 import org.netbeans.modules.apisupport.project.api.LayerHandle;
 import org.netbeans.modules.apisupport.project.api.UIUtil;
@@ -46,7 +47,7 @@ import org.openide.util.NbBundle.Messages;
 @Messages("template_updatecenter=Update Center")
 public final class NewUpdateCenterIterator extends BasicWizardIterator {
 
-    private DataModel data;
+    @NullAllowed private DataModel data;
     
     public Set instantiate() throws IOException {
         CreatedModifiedFiles cmf = data.refreshCreatedModifiedFiles();

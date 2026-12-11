@@ -20,6 +20,7 @@
 package org.netbeans.spi.java.queries;
 
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.queries.JavadocForBinaryQuery;
 
 /**
@@ -55,6 +56,7 @@ public interface JavadocForBinaryQueryImplementation {
      * @return a result object encapsulating the roots and permitting changes to
      *         be listened to, or null if the binary root is not recognized
      */
+    @CheckForNull
     JavadocForBinaryQuery.Result findJavadoc(URL binaryRoot);
     
 }

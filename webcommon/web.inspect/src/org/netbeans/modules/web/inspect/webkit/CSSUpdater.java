@@ -27,6 +27,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.css.live.LiveUpdater;
@@ -52,27 +53,27 @@ public class CSSUpdater {
     /**
      * Singleton instance.
      */
-    private static CSSUpdater instance;
+    @NullAllowed private static CSSUpdater instance;
     
     /**
      * Current webkit session.
      */
-    private WebKitDebugging webKit;
+    @NullAllowed private WebKitDebugging webKit;
     
     /**
      * Owning project.
      */
-    private Project project;
+    @NullAllowed private Project project;
     
     /**
      * Address of the local-host.
      */
-    private InetAddress localhost;
+    @NullAllowed private InetAddress localhost;
 
     /**
      * Listener for the addition/removal of style-sheets.
      */
-    private CSS.Listener listener;
+    @NullAllowed private CSS.Listener listener;
     
     /**
      * Mapping between url represented by string and StyleSheetHeader

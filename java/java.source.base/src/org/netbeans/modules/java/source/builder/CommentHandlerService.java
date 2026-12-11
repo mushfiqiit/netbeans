@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.java.source.builder;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.Comment;
 import org.netbeans.modules.java.source.query.CommentHandler;
 
@@ -93,7 +94,7 @@ public class CommentHandlerService implements CommentHandler {
         }
     }
     
-    public CommentSetImpl getComments(Tree tree) {
+    public CommentSetImpl getComments(@NullAllowed Tree tree) {
         synchronized (map) {
             CommentSetImpl cs = map.get(tree);
             if (cs == null) {
@@ -123,7 +124,7 @@ public class CommentHandlerService implements CommentHandler {
      * when moving comments to an unrelated Tree, often changing RelativePosition (copyToPos != null) - whitespaces at the start
      * or end only mess up the source.
      */
-    public void copyComments(Tree fromTree, Tree toTree, RelativePosition copyToPos, Collection<Comment> copied, boolean nonEmpty) {
+    public void copyComments(Tree fromTree, Tree toTree, @NullAllowed RelativePosition copyToPos, Collection<Comment> copied, boolean nonEmpty) {
         if (fromTree == toTree) {
             return;
         }
@@ -175,8 +176,8 @@ public class CommentHandlerService implements CommentHandler {
     }
     
     private static class CopyEntry {
-        private Tree target;
-        private RelativePosition pos;
+        @NullAllowed private Tree target;
+        @NullAllowed private RelativePosition pos;
         private Collection<Comment> comments = new ArrayList<>();
     }
     
@@ -184,7 +185,7 @@ public class CommentHandlerService implements CommentHandler {
      * Add a comment to a tree's comment set.  If a comment set
      * for the tree doesn't exist, one will be created.
      */
-    public void addComment(Tree tree, Comment c) {
+    public void addComment(@NullAllowed Tree tree, Comment c) {
         synchronized (map) {
             CommentSetImpl set = map.get(tree);
             if (set == null) {

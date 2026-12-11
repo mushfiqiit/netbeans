@@ -20,6 +20,7 @@
 package org.netbeans.modules.php.project;
 
 import java.io.IOException;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.project.support.ant.EditableProperties;
 import org.w3c.dom.Element;
 
@@ -50,7 +51,7 @@ public interface UpdateImplementation {
      *          {@link UpdateHelper} does it.
      * @throws IOException if error occurs during saving.
      */
-    void saveUpdate(final EditableProperties props) throws IOException;
+    void saveUpdate(@NullAllowed final EditableProperties props) throws IOException;
 
     /**
      * Creates probably an in memory update of shared configuration data and return it.
@@ -79,7 +80,7 @@ public interface UpdateImplementation {
         }
 
         @Override
-        public void saveUpdate(EditableProperties props) throws IOException {
+        public void saveUpdate(@NullAllowed EditableProperties props) throws IOException {
             throw new UnsupportedOperationException("Nothing to do");
         }
 

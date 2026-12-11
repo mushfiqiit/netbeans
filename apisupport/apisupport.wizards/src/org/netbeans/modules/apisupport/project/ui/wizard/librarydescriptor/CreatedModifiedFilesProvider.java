@@ -30,6 +30,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.libraries.Library;
 import org.netbeans.modules.apisupport.project.ui.wizard.common.CreatedModifiedFiles;
@@ -74,6 +75,7 @@ final class CreatedModifiedFilesProvider {
                 data.getLibraryName(), data.getLibraryDisplayName()));
     }
 
+    @CheckForNull
     private static String getPackagePlusBundle(Project project) {
         NbModuleProvider mod = project.getLookup().lookup(NbModuleProvider.class);
         if (mod != null) {
@@ -152,6 +154,7 @@ final class CreatedModifiedFilesProvider {
      * returns archive name or temporarily null cause there is no zip support
      * for file protocol
      */
+    @CheckForNull
     private static String addArchiveToCopy(CreatedModifiedFiles fileSupport, NewLibraryDescriptor.DataModel data, URL originalURL, String pathPrefix) {
         String retval = null;
 

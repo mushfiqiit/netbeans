@@ -27,6 +27,8 @@ import javax.lang.model.element.*;
 import javax.lang.model.type.*;
 import javax.swing.Icon;
 import javax.swing.JEditorPane;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.ElementHandle;
 import org.netbeans.api.java.source.TreePathHandle;
@@ -54,23 +56,23 @@ final class Call implements CallDescriptor {
 
     private static final String TYPE_COLOR = "#707070"; // NOI18N
 
-    private List<Call> references;
+    @NullAllowed private List<Call> references;
     private List<CallOccurrence> occurrences;
     CallHierarchyModel model;
 
-    private String displayName;
-    private String htmlDisplayName;
+    @NullAllowed private String displayName;
+    @NullAllowed private String htmlDisplayName;
     private Icon icon;
     TreePathHandle selection;
-    TreePathHandle declaration;
-    private TreePathHandle overridden;
-    private ElementHandle identity;
-    private Call parent;
+    @NullAllowed TreePathHandle declaration;
+    @NullAllowed private TreePathHandle overridden;
+    @NullAllowed private ElementHandle identity;
+    @NullAllowed private Call parent;
     private boolean leaf;
     /** collection of references might not be complete */
     private boolean canceled = false;
     private enum State { CANCELED, BROKEN, INCOMPLETE }
-    private State state;
+    @NullAllowed private State state;
 
     private Call() {
     }
@@ -91,11 +93,13 @@ final class Call implements CallDescriptor {
         return model;
     }
 
+    @CheckForNull
     @Override
     public String getDisplayName() {
         return displayName;
     }
 
+    @CheckForNull
     @Override
     public String getHtmlDisplayName() {
         return htmlDisplayName;
@@ -177,7 +181,7 @@ final class Call implements CallDescriptor {
         return createReference(javac, selection, selectionElm, parent, parent.model.getType() == CallHierarchyModel.HierarchyType.CALLER, occurrences);
     }
 
-    private static Call createReference(CompilationInfo javac, TreePath selection, Element selectionElm, Call parent, boolean isCallerGraph, List<TreePath> occurrences) {
+    private static Call createReference(CompilationInfo javac, TreePath selection, Element selectionElm, @NullAllowed Call parent, boolean isCallerGraph, List<TreePath> occurrences) {
         Call c = new Call();
         if (selectionElm.getKind() == ElementKind.INSTANCE_INIT || selectionElm.getKind() == ElementKind.STATIC_INIT) {
             c.displayName = "<init>"; // NOI18N
@@ -244,7 +248,7 @@ final class Call implements CallDescriptor {
         return String.format("name='%s', handle='%s', refs='%s'", displayName, selection, references); // NOI18N
     }
 
-    private static boolean isLeaf(Element elm, ElementHandle handle, Call parent, boolean isCallerGraph, boolean[] recursion) {
+    private static boolean isLeaf(Element elm, ElementHandle handle, @NullAllowed Call parent, boolean isCallerGraph, boolean[] recursion) {
         recursion[0] = false;
         if (!RefactoringUtils.isExecutableElement(elm)) {
             return true;

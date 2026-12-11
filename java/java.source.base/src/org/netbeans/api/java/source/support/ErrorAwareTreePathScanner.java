@@ -22,6 +22,7 @@ import com.sun.source.tree.ErroneousTree;
 import com.sun.source.tree.CaseTree;
 import com.sun.source.tree.CaseTree.CaseKind;
 import com.sun.source.util.TreePathScanner;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  *
@@ -29,6 +30,7 @@ import com.sun.source.util.TreePathScanner;
  */
 public class ErrorAwareTreePathScanner<R,P> extends TreePathScanner<R,P> {
 
+    @CheckForNull
     @Override
     public R visitErroneous(ErroneousTree et, P p) {
         return scan(et.getErrorTrees(), p);

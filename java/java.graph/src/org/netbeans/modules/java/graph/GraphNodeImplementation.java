@@ -19,6 +19,7 @@
 package org.netbeans.modules.java.graph;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  *
@@ -32,8 +33,10 @@ public interface GraphNodeImplementation {
     
     String getTooltipText();
     
+    @CheckForNull
     <I extends GraphNodeImplementation> List<I> getChildren();
     
+    @CheckForNull
     <I extends GraphNodeImplementation> I getParent();
     
 }

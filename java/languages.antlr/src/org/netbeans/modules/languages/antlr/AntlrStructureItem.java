@@ -23,6 +23,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 import javax.swing.ImageIcon;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.ElementHandle;
 import org.netbeans.modules.csl.api.ElementKind;
 import org.netbeans.modules.csl.api.HtmlFormatter;
@@ -76,6 +77,7 @@ public abstract class AntlrStructureItem implements ElementHandle, StructureItem
         return stopOffset;
     }
 
+    @CheckForNull
     @Override
     public ImageIcon getCustomIcon() {
         return null;
@@ -96,6 +98,7 @@ public abstract class AntlrStructureItem implements ElementHandle, StructureItem
         return name;
     }
 
+    @CheckForNull
     @Override
     public String getIn() {
         return null;

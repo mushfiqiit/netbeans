@@ -22,6 +22,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.j2ee.persistence.wizard.fromdb.UpdateType;
 import org.openide.filesystems.FileObject;
 
@@ -32,13 +34,13 @@ import org.openide.filesystems.FileObject;
  * @author Chris Webster, Martin Adamek, Andrei Badea
  */
 public class EntityClass {
-    private final String catalogName;
-    private final String schemaName;
+    @NullAllowed private final String catalogName;
+    @NullAllowed private final String schemaName;
     private final String tableName;
     private final FileObject rootFolder;
     private final String className;
     private final String packageName;
-    private final Set<List<String>> uniqueConstraints;
+    @NullAllowed private final Set<List<String>> uniqueConstraints;
     private final UpdateType updateType;
     
     private List<RelationshipRole> roles;
@@ -51,8 +53,8 @@ public class EntityClass {
     private boolean forTable = true;  // false means forView
     private final boolean useDefaults;
     
-    public EntityClass( String catalogName, String schemaName, String tableName, 
-            FileObject rootFolder, String packageName, String className, UpdateType updateType, boolean useDefaults, Set<List<String>> uniqueConstraints) {
+    public EntityClass( @NullAllowed String catalogName, @NullAllowed String schemaName, String tableName, 
+            FileObject rootFolder, String packageName, String className, UpdateType updateType, boolean useDefaults, @NullAllowed Set<List<String>> uniqueConstraints) {
         this.catalogName = catalogName;
         this.schemaName = schemaName;
         this.tableName = tableName;
@@ -76,6 +78,7 @@ public class EntityClass {
         this.forTable = forTable;
     }
     
+    @CheckForNull
     public Set<List<String>> getUniqueConstraints() {
         return this.uniqueConstraints;
     }
@@ -121,10 +124,12 @@ public class EntityClass {
         return packageName;
     }
     
+    @CheckForNull
     public String getCatalogName() {
         return catalogName;
     }
     
+    @CheckForNull
     public String getSchemaName() {
         return schemaName;
     }

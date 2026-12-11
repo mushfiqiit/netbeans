@@ -37,6 +37,8 @@ import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.CompletableFuture;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.modules.project.dependency.ProjectOperationException;
@@ -100,7 +102,7 @@ public class ProjectReloadInternal {
     /**
      * Instance of this support.
      */
-    private static ProjectReloadInternal INSTANCE;
+    @NullAllowed private static ProjectReloadInternal INSTANCE;
 
     /**
      * A RequestProcessor dedicated for reloading. This RP will deliver completions and failures of client-facing 
@@ -178,19 +180,20 @@ public class ProjectReloadInternal {
         /**
          * Keeps the ProjectState in memory for a limited time.
          */
-        private volatile ProjectReload.ProjectState hard;
+        @NullAllowed private volatile ProjectReload.ProjectState hard;
 
         /**
          * State listener that propagates changes from ProjectStateData to ProjectState.
          */
         // @GuardedBy(this)
-        StateDataListener toDetach;
+        @NullAllowed StateDataListener toDetach;
 
         StateRef(Collection variant, ProjectReload.ProjectState referent) {
             super(referent, BaseUtilities.activeReferenceQueue());
             this.variantKey = variant;
         }
         
+        @CheckForNull
         public ProjectReload.ProjectState touch() {
             ProjectReload.ProjectState o = hard;
             if (o == null) {
@@ -263,7 +266,7 @@ public class ProjectReloadInternal {
     
     public static final StateParts EMPTY_PARTS = new StatePartsImpl();
     
-    static Collection variantKey(Project p, StateParts parts, Lookup context) {
+    static Collection variantKey(Project p, @NullAllowed StateParts parts, @NullAllowed Lookup context) {
         Collection c = new HashList();
         c.add(p);
         if (parts == null) {
@@ -291,7 +294,7 @@ public class ProjectReloadInternal {
      * @param req the request
      * @return created state
      */
-    ProjectState doCreateState(Project p, StateParts parts, StateRequest req) {
+    ProjectState doCreateState(Project p, StateParts parts, @NullAllowed StateRequest req) {
         ProjectReload.Quality status = null;
         boolean consistent = true;
         Set<FileObject> edited = new LinkedHashSet<>();
@@ -384,7 +387,7 @@ public class ProjectReloadInternal {
         return fwd != null;
     }
 
-    Pair<StateRef, ProjectState> createState(ProjectReload.ProjectState previous, Project p, Collection variant, StateParts parts,
+    Pair<StateRef, ProjectState> createState(@NullAllowed ProjectReload.ProjectState previous, Project p, Collection variant, StateParts parts,
             boolean rejectInconsistent, StateRequest req) {
         ProjectReload.ProjectState state = doCreateState(p, parts, req);
 
@@ -450,7 +453,7 @@ public class ProjectReloadInternal {
         return Pair.of(ref, state);
     }
 
-    private void invalidatePreviousState(StateParts parts, ProjectState previous) {
+    private void invalidatePreviousState(StateParts parts, @NullAllowed ProjectState previous) {
         if (previous == null) {
             return;
         }
@@ -728,9 +731,10 @@ public class ProjectReloadInternal {
         /**
          * The reload being currently executed. Must be one of {@link #pendingReloads}.
          */
-        Reloader currentReload;
+        @NullAllowed Reloader currentReload;
         
         // @GuardedBy(ProjectReloadInternal.this)
+        @CheckForNull
         Reloader nextReloader() {
             if (pendingReloads.isEmpty()) {
                 return null;
@@ -839,7 +843,7 @@ public class ProjectReloadInternal {
      * @param reload if not null, specifies the ending reload.
      * @return runnable that sends out events and potentially continues next reload.
      */
-    private void endOperation(Project p, Reloader reload, Runnable futureCompleter) {
+    private void endOperation(Project p, @NullAllowed Reloader reload, Runnable futureCompleter) {
         Reloader nextReloader;
         Collection<IdentityHolder>   releases = Collections.emptyList();
         Collection<Runnable> postponedActions;

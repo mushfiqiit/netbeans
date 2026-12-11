@@ -21,6 +21,8 @@ package org.netbeans.modules.autoupdate.updateprovider;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.autoupdate.services.UpdateLicenseImpl;
 import org.netbeans.spi.autoupdate.UpdateItem;
 
@@ -29,7 +31,7 @@ import org.netbeans.spi.autoupdate.UpdateItem;
  * @author Jiri Rechtacek
  */
 public abstract class UpdateItemImpl {
-    private UpdateItem originalUpdateItem;
+    @NullAllowed private UpdateItem originalUpdateItem;
     private List<MessageDigestValue> messageDigests = new ArrayList<>();
     private boolean catalogTrusted = false;
 
@@ -41,6 +43,7 @@ public abstract class UpdateItemImpl {
         originalUpdateItem = item;
     }
     
+    @CheckForNull
     public UpdateItem getUpdateItem () {
         return originalUpdateItem;
     }
@@ -57,6 +60,7 @@ public abstract class UpdateItemImpl {
     /** 
      * @return category or null
      */
+    @CheckForNull
     public abstract String getCategory ();
     
     public abstract void setNeedsRestart(Boolean needsRestart);
@@ -65,6 +69,7 @@ public abstract class UpdateItemImpl {
         return getFragmentHost() != null;
     }
     
+    @CheckForNull
     public String getFragmentHost() {
         return null;
     }

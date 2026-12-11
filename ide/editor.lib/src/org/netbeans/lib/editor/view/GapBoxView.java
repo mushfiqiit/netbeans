@@ -34,6 +34,8 @@ import javax.swing.text.Element;
 import javax.swing.text.Position;
 import javax.swing.text.View;
 import javax.swing.text.ViewFactory;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.editor.view.spi.EstimatedSpanView;
 import org.netbeans.editor.view.spi.ViewInsets;
 import org.netbeans.editor.view.spi.ViewLayoutState;
@@ -369,6 +371,7 @@ EstimatedSpanView {
      * but it can be redefined by subclasses.
      * @return insets of this view or null for no insets.
      */
+    @CheckForNull
     public ViewInsets getInsets() {
         return null;
     }
@@ -887,7 +890,7 @@ EstimatedSpanView {
      * <br>
      * Children are guaranteed to be non-null once this method gets called.
      */
-    protected void processRepaint(ViewLayoutState.Parent lsParent) {
+    protected void processRepaint(@NullAllowed ViewLayoutState.Parent lsParent) {
         if (lsParent != null) { // parent view is ViewLayoutState.Parent
             int firstRepaintChildIndex = children.getFirstRepaintChildIndex();
             double majorAxisOffset = children.getMajorAxisOffset(firstRepaintChildIndex);
@@ -1092,6 +1095,7 @@ EstimatedSpanView {
         this.layoutStateMajorAxisRawOffset = majorAxisRawOffset;
     }
     
+    @CheckForNull
     protected final ViewLayoutState.Parent getLayoutStateParent() {
         View parent = getParent();
         return (parent instanceof ViewLayoutState.Parent)
@@ -1361,6 +1365,7 @@ EstimatedSpanView {
      * @param a  the allocation to this view.
      * @return the allocation to the child
      */
+    @CheckForNull
     public @Override Shape getChildAllocation(int index, Shape a) {
         if (a == null) {
             return null;
@@ -1650,6 +1655,7 @@ EstimatedSpanView {
      *  of the area to be rebuilt or <code>null</code> in case
      *  no views should be rebuilt.
      */
+    @CheckForNull
     protected int[] getInsertUpdateRebuildOffsetRange(DocumentEvent evt) {
         DocumentEvent.ElementChange lineChange = evt.getChange(evt.getDocument().getDefaultRootElement());
         if (lineChange == null) {
@@ -1697,6 +1703,7 @@ EstimatedSpanView {
      *  of the area to be rebuilt or <code>null</code> in case
      *  no views should be rebuilt.
      */
+    @CheckForNull
     protected int[] getRemoveUpdateRebuildOffsetRange(DocumentEvent evt) {
         DocumentEvent.ElementChange lineChange = evt.getChange(evt.getDocument().getDefaultRootElement());
         if (lineChange == null) {
@@ -1908,6 +1915,7 @@ EstimatedSpanView {
      *  is responsible for. If this view is not based by element then this
      *  parameter will be -1.
      */
+    @CheckForNull
     protected View createCustomView(ViewFactory f,
     int startOffset, int maxEndOffset, int elementIndex) {
 

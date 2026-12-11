@@ -21,6 +21,7 @@ package org.netbeans.modules.php.editor.api.elements;
 
 import java.util.Collections;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.ElementHandle;
 import org.netbeans.modules.csl.api.Modifier;
 import org.netbeans.modules.csl.api.OffsetRange;
@@ -42,6 +43,7 @@ public abstract class AbstractElementHandle implements ElementHandle {
         // XXX TODO
         return false;
     }
+    @CheckForNull
     @Override
     public FileObject getFileObject() {
         return null;
@@ -50,6 +52,7 @@ public abstract class AbstractElementHandle implements ElementHandle {
     public Set<Modifier> getModifiers() {
         return Collections.emptySet();
     }
+    @CheckForNull
     @Override
     public String getIn() {
         return null;

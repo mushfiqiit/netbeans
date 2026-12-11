@@ -22,6 +22,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.lexer.JavaTokenId;
 import org.netbeans.api.lexer.TokenHierarchy;
 import org.netbeans.api.lexer.TokenSequence;
@@ -33,7 +35,7 @@ import org.netbeans.modules.java.source.save.CasualDiff.Diff;
  */
 class DiffFacility {
     private final Collection<Diff> gdiff;
-    private int[] sections;
+    @NullAllowed private int[] sections;
     private int lineStart;
     
     public DiffFacility(Collection<Diff> diff) {
@@ -87,7 +89,7 @@ class DiffFacility {
         return list;
     }
     
-    public DiffFacility withSections(int[] sections, int lineStart) {
+    public DiffFacility withSections(@NullAllowed int[] sections, int lineStart) {
         this.sections = sections;
         this.lineStart = lineStart;
         return this;
@@ -132,6 +134,7 @@ class DiffFacility {
         return res;
     }
     
+    @CheckForNull
     public List<Diff> makeListMatch(String text1, String text2, int offset) {
         if (sections == null) {
             sections = new int[] { text1.length(), text2.length() };
@@ -246,6 +249,7 @@ class DiffFacility {
         }
     }
     
+    @CheckForNull
     public List<Diff> makeTokenListMatch(String text1, String text2, int currentPos) {
         TokenSequence<JavaTokenId> seq1 = TokenHierarchy.create(text1, JavaTokenId.language()).tokenSequence(JavaTokenId.language());
         TokenSequence<JavaTokenId> seq2 = TokenHierarchy.create(text2, JavaTokenId.language()).tokenSequence(JavaTokenId.language());

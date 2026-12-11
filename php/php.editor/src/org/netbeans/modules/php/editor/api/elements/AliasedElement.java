@@ -21,6 +21,8 @@ package org.netbeans.modules.php.editor.api.elements;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.ElementHandle;
 import org.netbeans.modules.csl.api.ElementKind;
 import org.netbeans.modules.csl.api.Modifier;
@@ -46,7 +48,7 @@ public class AliasedElement implements FullyQualifiedElement {
 
     protected final FullyQualifiedElement element;
     private final AliasedName aliasedName;
-    private QualifiedName aliasFqn;
+    @NullAllowed private QualifiedName aliasFqn;
     private Trait trait = Trait.ELEMENT;
 
     public AliasedElement(final AliasedName aliasedName, final FullyQualifiedElement element) {
@@ -159,16 +161,19 @@ public class AliasedElement implements FullyQualifiedElement {
         return element.isDeprecated();
     }
 
+    @CheckForNull
     @Override
     public final FileObject getFileObject() {
         return element.getFileObject();
     }
 
+    @CheckForNull
     @Override
     public final String getMimeType() {
         return element.getMimeType();
     }
 
+    @CheckForNull
     @Override
     public final String getIn() {
         return element.getIn();

@@ -20,6 +20,7 @@
 package org.netbeans.modules.web.client.samples.wizard.ui;
 
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.client.samples.wizard.WizardConstants;
 import org.openide.WizardDescriptor;
 import org.openide.WizardValidationException;
@@ -33,7 +34,7 @@ import org.openide.util.NbBundle;
 public class OnlineSamplePanel implements WizardDescriptor.AsynchronousValidatingPanel<WizardDescriptor> {
 
     private WizardDescriptor descriptor;
-    private OnlineSampleVisualPanel myPanel;
+    @NullAllowed private OnlineSampleVisualPanel myPanel;
 
 
     public OnlineSamplePanel(WizardDescriptor descriptor) {

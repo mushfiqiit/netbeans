@@ -22,6 +22,7 @@ package org.netbeans.modules.refactoring.spi.impl;
 import java.io.File;
 import java.util.LinkedHashSet;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileChangeListener;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileStateInvalidException;
@@ -42,7 +43,7 @@ public class Util {
     //http://core.netbeans.org/source/browse/core/src/org/netbeans/core/actions/RefreshAllFilesystemsAction.java
     //http://java.netbeans.org/source/browse/java/api/src/org/netbeans/api/java/classpath/ClassPath.java
         
-    private static FileSystem[] fileSystems;
+    @NullAllowed private static FileSystem[] fileSystems;
 
     private static FileSystem[] getFileSystems() {
         if (fileSystems != null) {

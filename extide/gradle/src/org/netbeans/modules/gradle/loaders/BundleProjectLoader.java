@@ -20,6 +20,7 @@ package org.netbeans.modules.gradle.loaders;
 
 import java.io.File;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.gradle.GradleProject;
 import org.netbeans.modules.gradle.api.NbGradleProject;
 import org.netbeans.modules.gradle.tooling.internal.NbProjectInfo;
@@ -40,6 +41,7 @@ public class BundleProjectLoader extends AbstractProjectLoader {
     }
 
 
+    @CheckForNull
     @Override
     GradleProject load() {
         File rootDir = ctx.project.getGradleFiles().getRootDir();

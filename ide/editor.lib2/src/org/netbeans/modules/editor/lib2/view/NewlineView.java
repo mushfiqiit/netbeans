@@ -27,6 +27,8 @@ import javax.swing.text.AttributeSet;
 import javax.swing.text.Position;
 import javax.swing.text.Position.Bias;
 import javax.swing.text.View;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * View that spans a newline character at an end of a line element.
@@ -40,9 +42,9 @@ public final class NewlineView extends EditorView {
     /** Offset of start offset of this view. */
     private int rawEndOffset; // 24-super + 4 = 28 bytes
 
-    private final AttributeSet attributes;
+    @NullAllowed private final AttributeSet attributes;
 
-    public NewlineView(AttributeSet attributes) {
+    public NewlineView(@NullAllowed AttributeSet attributes) {
         super(null);
         this.rawEndOffset = 1;
         this.attributes = attributes;
@@ -74,6 +76,7 @@ public final class NewlineView extends EditorView {
         return 1;
     }
 
+    @CheckForNull
     @Override
     public AttributeSet getAttributes() {
         return attributes;

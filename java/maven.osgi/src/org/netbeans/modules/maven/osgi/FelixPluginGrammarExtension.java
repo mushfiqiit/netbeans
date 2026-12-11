@@ -24,6 +24,8 @@ import java.util.Collections;
 import java.util.Enumeration;
 import java.util.List;
 import org.jdom2.Element;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.grammar.spi.AbstractSchemaBasedGrammar;
 import org.netbeans.modules.maven.grammar.spi.GrammarExtensionProvider;
 import org.netbeans.modules.xml.api.model.GrammarResult;
@@ -52,7 +54,7 @@ public class FelixPluginGrammarExtension implements GrammarExtensionProvider {
 
     @Override
     @NonNull
-    public List<GrammarResult> getDynamicCompletion(String path, HintContext hintCtx, Element parent) {
+    public List<GrammarResult> getDynamicCompletion(String path, HintContext hintCtx, @NullAllowed Element parent) {
         //TODO also plugin/executions/execution/configuration should apply
         if (path.endsWith("plugins/plugin/configuration") && isFelixPlugin(hintCtx.getParentNode())) { //NOI18N
             List<GrammarResult> result = new ArrayList<>();
@@ -72,6 +74,7 @@ public class FelixPluginGrammarExtension implements GrammarExtensionProvider {
         return Collections.<GrammarResult>emptyList();
     }
 
+    @CheckForNull
     @Override
     public Enumeration<GrammarResult> getDynamicValueCompletion(String path, HintContext virtualTextCtx, Element el) {
         return null;

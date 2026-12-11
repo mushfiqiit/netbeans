@@ -43,6 +43,7 @@ import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.ElementFilter;
 import javax.swing.JComponent;
 import javax.tools.Diagnostic;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.TreeMaker;
 import org.netbeans.api.java.source.WorkingCopy;
@@ -91,6 +92,7 @@ public class ConvertToDiamondBulkHint {
         key2Pattern.put("other", Arrays.asList(new String[] {null}));
     }
     
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern("new $clazz<$tparams$>($params$)")
     })

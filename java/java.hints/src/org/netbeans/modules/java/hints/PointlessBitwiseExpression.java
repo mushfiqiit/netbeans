@@ -24,6 +24,7 @@ import com.sun.source.tree.Tree;
 import com.sun.source.util.TreePath;
 import java.util.Map;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.WorkingCopy;
 import org.netbeans.spi.java.hints.Hint;
@@ -44,6 +45,7 @@ import org.openide.util.NbBundle;
 @Hint(displayName = "#DN_org.netbeans.modules.java.hints.PointlessBitwiseExpression", description = "#DESC_org.netbeans.modules.java.hints.PointlessBitwiseExpression", category="bitwise_operations", suppressWarnings="PointlessBitwiseExpression")
 public class PointlessBitwiseExpression {
 
+    @CheckForNull
     @TriggerPatterns ({
         @TriggerPattern (value="$v >> $c"),
         @TriggerPattern (value="$v >>> $c"),
@@ -74,6 +76,7 @@ true
         return null;
     }
 
+    @CheckForNull
     @TriggerPatterns ({
         @TriggerPattern (value="$v & $c"),
         @TriggerPattern (value="$v | $c"),

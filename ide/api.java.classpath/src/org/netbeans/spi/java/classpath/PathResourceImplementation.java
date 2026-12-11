@@ -20,6 +20,7 @@ package org.netbeans.spi.java.classpath;
 
 import java.beans.PropertyChangeListener;
 import java.net.URL;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * SPI interface for one classpath entry.
@@ -47,6 +48,7 @@ public interface PathResourceImplementation {
      * it is unlikely anyone will call this method anyway.
      * @return classpath handle in case of composite resource; null for leaf resource
      */
+    @CheckForNull
     public ClassPathImplementation getContent();
 
     /**

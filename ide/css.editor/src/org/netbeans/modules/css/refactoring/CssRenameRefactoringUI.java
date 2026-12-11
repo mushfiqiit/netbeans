@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.css.refactoring;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.css.refactoring.api.CssRefactoringExtraInfo;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -80,6 +81,7 @@ public class CssRenameRefactoringUI implements RefactoringUI, RefactoringUIBypas
 	return panel;
     }
 
+    @CheckForNull
     @Override
     public Problem setParameters() {
         extraInfo.setRefactorAll(panel.isRefactorAllOccurances());
@@ -91,6 +93,7 @@ public class CssRenameRefactoringUI implements RefactoringUI, RefactoringUIBypas
 	return refactoring.checkParameters();
     }
 
+    @CheckForNull
     @Override
     public Problem checkParameters() {
 	if (!panel.isUpdateReferences()) {
@@ -112,6 +115,7 @@ public class CssRenameRefactoringUI implements RefactoringUI, RefactoringUIBypas
 	return this.refactoring;
     }
 
+    @CheckForNull
     @Override
     public HelpCtx getHelpCtx() {
 	return null;

@@ -47,7 +47,9 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
@@ -89,7 +91,7 @@ public class TaskCache {
 //        LOG.setLevel(Level.FINEST);
     }
     
-    private static TaskCache theInstance;
+    @NullAllowed private static TaskCache theInstance;
     
     private TaskCache() {
     }
@@ -101,6 +103,7 @@ public class TaskCache {
         return theInstance;
     }
 
+    @CheckForNull
     private String getTaskType( ErrorKind k ) {
         switch( k ) {
             case ERROR:
@@ -474,6 +477,7 @@ public class TaskCache {
         return new File[] {errorCacheFile, warningCacheFile};
     }
     
+    @CheckForNull
     private File computePersistentFile(FileObject file, String extension) throws IOException {
         ClassPath cp = Utilities.getSourceClassPathFor(file);
         

@@ -43,6 +43,7 @@ import org.apache.maven.model.Model;
 import org.apache.maven.model.building.ModelBuildingException;
 import org.apache.maven.project.MavenProject;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.aggregate.AggregateProgressHandle;
 import org.netbeans.api.progress.aggregate.BasicAggregateProgressFactory;
 import org.netbeans.api.progress.aggregate.ProgressContributor;
@@ -286,7 +287,7 @@ public final class NbMavenProject {
         support.addPropertyChangeListener(propertyChangeListener);
     }
     
-    public void removePropertyChangeListener(PropertyChangeListener propertyChangeListener) {
+    public void removePropertyChangeListener(@NullAllowed PropertyChangeListener propertyChangeListener) {
         support.removePropertyChangeListener(propertyChangeListener);
     }
     
@@ -334,7 +335,7 @@ public final class NbMavenProject {
         return project.isMavenProjectLoaded();
     }
 
-    public @NonNull MavenProject loadAlternateMavenProject(MavenEmbedder embedder, List<String> activeProfiles, Properties properties) {
+    public @NonNull MavenProject loadAlternateMavenProject(MavenEmbedder embedder, List<String> activeProfiles, @NullAllowed Properties properties) {
         return project.loadMavenProject(embedder, activeProfiles, properties);
     }
 

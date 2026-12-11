@@ -22,6 +22,7 @@ package org.netbeans.modules.javascript.v8debug.frames;
 import java.util.HashMap;
 import java.util.Map;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.v8debug.V8Frame;
 import org.netbeans.lib.v8debug.V8Script;
 import org.netbeans.lib.v8debug.vars.ReferencedValue;
@@ -41,8 +42,8 @@ public final class CallStack {
     private final V8Debugger dbg;
     private final V8Frame[] frames;
     private final ReferencedValues rvals;
-    private CallFrame[] callFrames;
-    private CallFrame topFrame;
+    @NullAllowed private CallFrame[] callFrames;
+    @NullAllowed private CallFrame topFrame;
     
     public CallStack(V8Debugger dbg, V8Frame[] frames, ReferencedValue[] referencedValues) {
         this.dbg = dbg;
@@ -98,6 +99,7 @@ public final class CallStack {
         }
     }
     
+    @CheckForNull
     public V8Script getScript(V8Frame frame) {
         long ref = frame.getScriptRef();
         V8Value val = rvals.getReferencedValue(ref);

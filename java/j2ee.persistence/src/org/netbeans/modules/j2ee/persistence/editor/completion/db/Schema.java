@@ -24,6 +24,7 @@ import java.sql.SQLException;
 import java.util.LinkedList;
 import java.util.Set;
 import java.util.TreeSet;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.dbschema.DBException;
 import org.netbeans.modules.dbschema.DBIdentifier;
 import org.netbeans.modules.dbschema.SchemaElement;
@@ -41,11 +42,11 @@ public class Schema {
     private DBMetaDataProvider provider;
     private Catalog catalog;
     private String name;
-    private Set<String> tableNames;
+    @NullAllowed private Set<String> tableNames;
     
     private ConnectionProvider cp;
     private SchemaElementImpl schemaElementImpl;
-    private SchemaElement schemaElement;
+    @NullAllowed private SchemaElement schemaElement;
     
     // XXX views
     

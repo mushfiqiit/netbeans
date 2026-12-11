@@ -47,6 +47,8 @@ import org.apache.maven.artifact.resolver.ArtifactNotFoundException;
 import org.apache.maven.artifact.resolver.ArtifactResolutionException;
 import org.apache.maven.execution.MavenExecutionRequest;
 import org.apache.maven.plugin.PluginArtifactsCache;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.NbMavenProjectImpl;
 import org.netbeans.modules.maven.api.problem.ProblemReport;
 import org.netbeans.modules.maven.api.problem.ProblemReporter;
@@ -244,6 +246,7 @@ public final class ProblemReporterImpl implements ProblemReporter, Comparator<Pr
         return getReportWithId(id) != null;
     }
 
+    @CheckForNull
     public ProblemReport getReportWithId(String id) {
         assert id != null;
         synchronized (reports) {
@@ -359,10 +362,10 @@ public final class ProblemReporterImpl implements ProblemReporter, Comparator<Pr
     }
 
     public static class MavenProblemResolver implements ProjectProblemResolver {
-        private final Action action;
+        @NullAllowed private final Action action;
         private final String id;
 
-        public MavenProblemResolver(Action correctiveAction, String id) {
+        public MavenProblemResolver(@NullAllowed Action correctiveAction, String id) {
             this.action = correctiveAction;
             this.id = id;
         }

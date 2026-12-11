@@ -59,6 +59,7 @@ public abstract class SourceFactory {
     @CheckForNull
     public abstract Source removeSource(@NonNull FileObject fo);
 
+    @CheckForNull
     protected final Source newSource(
             @NonNull final FileObject fo,
             @NonNull final String mimeType,
@@ -70,6 +71,7 @@ public abstract class SourceFactory {
 
         private final Map<FileObject, Reference<Source>> instances = new WeakHashMap<>();
 
+        @CheckForNull
         @Override
         public Source createSource(
                 @NonNull FileObject file,
@@ -87,6 +89,7 @@ public abstract class SourceFactory {
             return source;
         }
 
+        @CheckForNull
         @Override
         public Source getSource(@NonNull final FileObject file) {
             Parameters.notNull("file", file);   //NOI18N
@@ -94,6 +97,7 @@ public abstract class SourceFactory {
             return ref == null ? null : ref.get();
         }
 
+        @CheckForNull
         @Override
         public Source removeSource(@NonNull final FileObject file) {
             Parameters.notNull("file", file);   //NOI18N

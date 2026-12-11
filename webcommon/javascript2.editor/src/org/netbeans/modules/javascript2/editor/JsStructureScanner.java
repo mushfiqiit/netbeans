@@ -29,6 +29,8 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript2.model.api.JsFunction;
 import org.netbeans.modules.javascript2.model.api.JsElement;
 import org.netbeans.modules.javascript2.model.api.Model;
@@ -408,7 +410,7 @@ public class JsStructureScanner implements StructureScanner {
         protected final ParserResult parserResult;
         private final String fqn;
 
-        public JsStructureItem(JsObject elementHandle, List<? extends StructureItem> children, String sortPrefix, ParserResult parserResult) {
+        public JsStructureItem(JsObject elementHandle, @NullAllowed List<? extends StructureItem> children, String sortPrefix, ParserResult parserResult) {
             this.modelElement = elementHandle;
             this.sortPrefix = sortPrefix;
             this.parserResult = parserResult;
@@ -513,6 +515,7 @@ public class JsStructureScanner implements StructureScanner {
             return parserResult.getSnapshot().getOriginalOffset(modelElement.getOffsetRange().getEnd());
         }
 
+        @CheckForNull
         @Override
         public ImageIcon getCustomIcon() {
             return null;
@@ -584,11 +587,11 @@ public class JsStructureScanner implements StructureScanner {
 
     }
 
-    private static ImageIcon priviligedIcon = null;
-    private static ImageIcon callbackIcon = null;
-    private static ImageIcon publicGenerator = null;
-    private static ImageIcon privateGenerator = null;
-    private static ImageIcon priviligedGenerator = null;
+    @NullAllowed private static ImageIcon priviligedIcon = null;
+    @NullAllowed private static ImageIcon callbackIcon = null;
+    @NullAllowed private static ImageIcon publicGenerator = null;
+    @NullAllowed private static ImageIcon privateGenerator = null;
+    @NullAllowed private static ImageIcon priviligedGenerator = null;
 
     private class JsFunctionStructureItem extends JsStructureItem {
 
@@ -664,6 +667,7 @@ public class JsStructureScanner implements StructureScanner {
             return getFunctionScope().getDeclarationName().getName();
         }
 
+        @CheckForNull
         @Override
         public ImageIcon getCustomIcon() {
             if (getFunctionScope().getJSKind() == JsElement.Kind.CALLBACK) {
@@ -741,7 +745,7 @@ public class JsStructureScanner implements StructureScanner {
             this(elementHandle, null, sortPrefix, parserResult);
         }
 
-        public JsSimpleStructureItem(JsObject elementHandle, List<? extends StructureItem> children, String sortPrefix, ParserResult parserResult) {
+        public JsSimpleStructureItem(JsObject elementHandle, @NullAllowed List<? extends StructureItem> children, String sortPrefix, ParserResult parserResult) {
             super(elementHandle, children, sortPrefix, parserResult);
             this.object = elementHandle;
 

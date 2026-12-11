@@ -34,6 +34,7 @@ import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Utilities;
 
 /**
@@ -44,7 +45,7 @@ import org.openide.util.Utilities;
 public class UseSpecificCatchCustomizer extends javax.swing.JPanel 
     implements ActionListener, DocumentListener, ListSelectionListener {
     private final Preferences prefs;
-    private Color textBkColor;
+    @NullAllowed private Color textBkColor;
     
     /**
      * Creates new form BroadCatchCustomizer

@@ -22,6 +22,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.api.classpath.ProjectSourcesClassPathProvider;
 import org.netbeans.modules.maven.api.output.OutputProcessor;
 import org.netbeans.modules.maven.api.output.OutputUtils;
@@ -46,13 +48,14 @@ public class IDEOutputListenerProvider implements OutputProcessor {
         "mojo-execute#nbm:run-platform" //NOI18N
     };
     private final Project project;
-    private ClassPath classpath;
+    @NullAllowed private ClassPath classpath;
     
     /** Creates a new instance of TestOutputListenerProvider */
     public IDEOutputListenerProvider(Project proj) {
         project = proj;
     }
     
+    @CheckForNull
     private ClassPath createCP(Project prj, HashSet<Project> parents) {
         parents.add(prj);
         List<ClassPath> list = new ArrayList<ClassPath>();

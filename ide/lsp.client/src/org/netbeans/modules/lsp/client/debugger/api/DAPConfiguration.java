@@ -22,6 +22,8 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.HashMap;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.lsp.client.debugger.DAPConfigurationAccessor;
 import org.netbeans.modules.lsp.client.debugger.DAPDebugger;
 import org.netbeans.modules.lsp.client.debugger.DAPDebugger.Type;
@@ -36,7 +38,7 @@ public class DAPConfiguration {
     private final InputStream in;
     private final OutputStream out;
     private Map<String, Object> configuration = new HashMap<>();
-    private String sessionName = "";
+    @NullAllowed private String sessionName = "";
     private boolean delayLaunch;
 
     /**
@@ -73,7 +75,7 @@ public class DAPConfiguration {
      * @param sessionName the name of the UI session.
      * @return the DAP client configuration
      */
-    public DAPConfiguration setSessionName(String sessionName) {
+    public DAPConfiguration setSessionName(@NullAllowed String sessionName) {
         this.sessionName = sessionName;
         return this;
     }
@@ -135,6 +137,7 @@ public class DAPConfiguration {
                 return config.configuration;
             }
 
+            @CheckForNull
             @Override
             public String getSessionName(DAPConfiguration config) {
                 return config.sessionName;

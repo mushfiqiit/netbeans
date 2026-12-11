@@ -21,6 +21,8 @@ package org.netbeans.modules.debugger.jpda.projects;
 import com.sun.source.tree.Tree;
 import com.sun.source.util.TreePath;
 import com.sun.source.util.Trees;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -29,10 +31,10 @@ import com.sun.source.util.Trees;
 class ParsedData {
 
     private final TreePath treePath;
-    private final Tree tree;
-    private final Trees trees;
+    @NullAllowed private final Tree tree;
+    @NullAllowed private final Trees trees;
 
-    ParsedData(TreePath treePath, Tree tree, Trees trees) {
+    ParsedData(TreePath treePath, @NullAllowed Tree tree, @NullAllowed Trees trees) {
         this.treePath = treePath;
         this.tree = tree;
         this.trees = trees;
@@ -42,10 +44,12 @@ class ParsedData {
         return treePath;
     }
 
+    @CheckForNull
     Tree getTree() {
         return tree;
     }
     
+    @CheckForNull
     Trees getTrees() {
         return trees;
     }

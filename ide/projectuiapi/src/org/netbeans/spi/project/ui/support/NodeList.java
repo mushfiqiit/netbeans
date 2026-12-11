@@ -21,6 +21,7 @@ package org.netbeans.spi.project.ui.support;
 
 import java.util.List;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.openide.nodes.Node;
 
 /**
@@ -55,6 +56,7 @@ public interface NodeList<K> {
      * @param key a key which was included in {@link #keys}
      * @return a node which should represent that key visually or null if no such node can be created currently.
      */
+    @CheckForNull
     Node node(K key);
     /**
      * Called when the node list is to be active. Equivalent to {@link org.openide.nodes.Children#addNotify}.

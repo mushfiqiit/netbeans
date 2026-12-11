@@ -25,6 +25,7 @@ import com.sun.tools.javac.tree.JCTree.JCVariableDecl;
 import com.sun.tools.javac.tree.JCTree.Visitor;
 import com.sun.tools.javac.tree.TreeInfo;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * Fake tree. Represents fields separated by comma.
@@ -72,6 +73,7 @@ public class FieldGroupTree extends JCTree implements Tree {
         return TreeInfo.endPos(vars.get(vars.size()-1));
     }
 
+    @CheckForNull
     public <R, D> R accept(TreeVisitor<R, D> arg0, D arg1) {
         R ret = null;
         for (JCVariableDecl v : vars) {

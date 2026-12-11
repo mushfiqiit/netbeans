@@ -23,6 +23,7 @@ import java.awt.GridBagLayout;
 import java.beans.Customizer;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.debugger.jpda.ui.breakpoints.ControllerProvider;
 import org.netbeans.spi.debugger.ui.Controller;
 
@@ -32,7 +33,7 @@ import org.netbeans.spi.debugger.ui.Controller;
  */
 public class ComponentBreakpointCustomizer extends JPanel implements Customizer, Controller {
 
-    private ComponentBreakpoint b;
+    @NullAllowed private ComponentBreakpoint b;
     private JComponent c;
     
     @Override

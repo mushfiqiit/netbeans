@@ -31,6 +31,7 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.spi.java.queries.CompilerOptionsQueryImplementation;
@@ -106,7 +107,7 @@ final class CompilerOptionsQueryMerger implements LookupMerger<CompilerOptionsQu
             private final Lookup.Result<CompilerOptionsQueryImplementation> providers;
             private final ChangeSupport listeners;
             //@GuardedBy("this")
-            private volatile List<Pair<Result,ChangeListener>> currentResults;
+            @NullAllowed private volatile List<Pair<Result,ChangeListener>> currentResults;
             //@GuardedBy("this")
             private volatile List<String> currentArgs;
 

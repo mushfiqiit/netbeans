@@ -31,6 +31,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.eclipse.lsp4j.ConfigurationItem;
 import org.eclipse.lsp4j.ConfigurationParams;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Cache for configuration values with support for hierarchical keys and change
@@ -53,7 +55,8 @@ public class ConfigValueCache {
         }
     }
 
-    public JsonElement getConfigValue(String section, String scope) {
+    @CheckForNull
+    public JsonElement getConfigValue(String section, @NullAllowed String scope) {
         ConfigData configData = getCachedConfigData(section);
         if (configData == null) {
             return null;
@@ -63,7 +66,7 @@ public class ConfigValueCache {
         return configData.getScopedValue(scope);
     }
 
-    public void updateCache(NbCodeLanguageClient client, String section, Object cacheValue, JsonElement tree) {
+    public void updateCache(NbCodeLanguageClient client, @NullAllowed String section, Object cacheValue, JsonElement tree) {
         if (tree == null || cacheValue == null) {
             return;
         }
@@ -128,7 +131,7 @@ public class ConfigValueCache {
         }
     }
 
-    public void cacheConfigValue(String section, JsonElement value, String scope) {
+    public void cacheConfigValue(String section, JsonElement value, @NullAllowed String scope) {
         registerCache(section);
         ConfigData configData = getCachedConfigData(section);
         if (configData != null) {
@@ -149,10 +152,12 @@ public class ConfigValueCache {
     }
     
     // Method used only in unit test
+    @CheckForNull
     protected ConfigData getConfigData(String section) {
         return getCachedConfigData(section);
     }
 
+    @CheckForNull
     private ConfigData getCachedConfigData(String section) {
         if (section == null || section.isEmpty()) {
             return null;
@@ -188,6 +193,7 @@ public class ConfigValueCache {
         return rootCache.get(section);
     }
 
+    @CheckForNull
     private ConfigData getRootCacheValue() {
         return (ConfigData) rootCache.get(ROOT_KEY_VALUE);
     }
@@ -251,8 +257,8 @@ public class ConfigValueCache {
     // protected due to unit test requirements
     protected class ConfigData {
 
-        private JsonElement rootValue;
-        private BiConsumer<String, JsonElement> consumer;
+        @NullAllowed private JsonElement rootValue;
+        @NullAllowed private BiConsumer<String, JsonElement> consumer;
         private final ConcurrentHashMap<String, JsonElement> scopedValues = new ConcurrentHashMap<>();
 
         public ConfigData() {
@@ -266,11 +272,12 @@ public class ConfigValueCache {
             this(value, null);
         }
 
-        public ConfigData(JsonElement value, BiConsumer<String, JsonElement> consumer) {
+        public ConfigData(@NullAllowed JsonElement value, @NullAllowed BiConsumer<String, JsonElement> consumer) {
             this.rootValue = value;
             this.consumer = consumer;
         }
 
+        @CheckForNull
         public JsonElement getRootValue() {
             return rootValue;
         }
@@ -279,6 +286,7 @@ public class ConfigValueCache {
             this.rootValue = value;
         }
 
+        @CheckForNull
         public BiConsumer<String, JsonElement> getConsumer() {
             return consumer;
         }
@@ -287,6 +295,7 @@ public class ConfigValueCache {
             this.consumer = consumer;
         }
 
+        @CheckForNull
         public JsonElement getScopedValue(String fo) {
             return scopedValues.get(fo);
         }

@@ -39,6 +39,7 @@ import javax.swing.DefaultListCellRenderer;
 import javax.swing.JButton;
 import javax.swing.JList;
 import javax.swing.UIManager;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
@@ -73,7 +74,7 @@ final class FixPlatform extends javax.swing.JPanel {
     private final String requiredPlatformId;
     private final PropertyEvaluator eval;
     private final AntProjectHelper helper;
-    private final BrokenReferencesSupport.PlatformUpdatedCallBack callback;
+    @NullAllowed private final BrokenReferencesSupport.PlatformUpdatedCallBack callback;
     private final JButton ok;
 
     /**
@@ -220,6 +221,7 @@ final class FixPlatform extends javax.swing.JPanel {
         PlatformsCustomizer.showCustomizer(null);
     }//GEN-LAST:event_createActionPerformed
 
+    @CheckForNull
     private static String getJavaPlatformAntName(@NonNull final JavaPlatform jp) {
         return jp.getProperties().get(ProjectProblemsProviders.PLAT_PROP_ANT_NAME);
     }
@@ -267,11 +269,11 @@ final class FixPlatform extends javax.swing.JPanel {
     private static final class PlatformsModel extends AbstractListModel<JavaPlatform>
             implements ComboBoxModel<JavaPlatform>, PropertyChangeListener {
         private final String requiredPlatformId;
-        private final String platformType;
+        @NullAllowed private final String platformType;
         private final JavaPlatformManager pm;
         private final BrokenPlatform broken;
         private JavaPlatform[] platforms;
-        private JavaPlatform selected;
+        @NullAllowed private JavaPlatform selected;
 
         PlatformsModel(
                 @NonNull final String requiredPlatformId,
@@ -320,6 +322,7 @@ final class FixPlatform extends javax.swing.JPanel {
             selected = (JavaPlatform) anItem;
         }
 
+        @CheckForNull
         @Override
         public Object getSelectedItem() {
             return selected;

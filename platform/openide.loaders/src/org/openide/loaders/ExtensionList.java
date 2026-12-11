@@ -22,6 +22,7 @@ package org.openide.loaders;
 import java.io.*;
 import java.util.*;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 import org.openide.util.Enumerations;
 import org.openide.util.Utilities;
@@ -40,9 +41,9 @@ public class ExtensionList extends Object
             (Utilities.isWindows () || (Utilities.getOperatingSystem () == Utilities.OS_OS2)) || Utilities.getOperatingSystem() == Utilities.OS_VMS;
 
     /** set of extensions to recognize */
-    private Set<String> list;
+    @NullAllowed private Set<String> list;
     /** set of mime types to recognize */
-    private Set<String> mimeTypes;
+    @NullAllowed private Set<String> mimeTypes;
 
     static final long serialVersionUID =8868581349510386291L;
     /** Default constructor.
@@ -189,13 +190,13 @@ public class ExtensionList extends Object
     
     // Helper methods for equals/hashCode.
     // Note that these are unsorted sets; we don't care about order.
-    private static boolean equalSets(Set<String> s1, Set<String> s2, boolean flattenCase) {
+    private static boolean equalSets(@NullAllowed Set<String> s1, @NullAllowed Set<String> s2, boolean flattenCase) {
         if (s1 == null && s2 == null) return true; // quick return
         Set s1a = normalizeSet(s1, flattenCase);
         Set s2a = normalizeSet(s2, flattenCase);
         return s1a.equals(s2a);
     }
-    private static Set<String> normalizeSet(Set<String> s, boolean flattenCase) {
+    private static Set<String> normalizeSet(@NullAllowed Set<String> s, boolean flattenCase) {
         if (s == null || s.isEmpty()) return Collections.emptySet();
         if (flattenCase) {
             Set<String> s2 = new HashSet<String>(s.size() * 4 / 3 + 1);
@@ -211,7 +212,7 @@ public class ExtensionList extends Object
     /** Enumeration from set
      * @param set set or null
      */
-    private static Enumeration<String> en(Collection<String> c) {
+    private static Enumeration<String> en(@NullAllowed Collection<String> c) {
         if (c == null) {
             return Enumerations.empty();
         } else {

@@ -24,6 +24,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.SortedMap;
 import javax.xml.namespace.QName;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.maven.api.ModelUtils;
 import org.netbeans.modules.maven.api.PluginPropertyUtils;
@@ -49,8 +51,8 @@ public class FelixExportPersister implements SelectedItemsTablePersister {
 
     private final ModelHandle2 handle;
     private final Project project;
-    private ModelOperation<POMModel> operation;
-    private ModelOperation<POMModel> defaultOperation;
+    @NullAllowed private ModelOperation<POMModel> operation;
+    @NullAllowed private ModelOperation<POMModel> defaultOperation;
 
     private boolean isDefined = false;
 
@@ -192,6 +194,7 @@ public class FelixExportPersister implements SelectedItemsTablePersister {
                         }
                     }
 
+                    @CheckForNull
                     private POMExtensibilityElement findInstructions(PluginContainer cont) {
                         Plugin felixPlugin = cont.findPluginById(OSGiConstants.GROUPID_FELIX, OSGiConstants.ARTIFACTID_BUNDLE_PLUGIN);
                         if (felixPlugin != null) {
@@ -208,7 +211,7 @@ public class FelixExportPersister implements SelectedItemsTablePersister {
                         return null;
                     }
 
-                    private void removeExportPrivate(POMExtensibilityElement instructionsEl) {
+                    private void removeExportPrivate(@NullAllowed POMExtensibilityElement instructionsEl) {
                         if (instructionsEl != null) {
                             for (POMExtensibilityElement el : instructionsEl.getAnyElements()) {
                                 if (OSGiConstants.EXPORT_PACKAGE.equals(el.getQName().getLocalPart())) {

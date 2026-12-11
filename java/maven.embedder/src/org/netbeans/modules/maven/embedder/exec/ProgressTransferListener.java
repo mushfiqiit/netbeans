@@ -21,6 +21,7 @@ package org.netbeans.modules.maven.embedder.exec;
 
 import java.util.Stack;
 import java.util.concurrent.atomic.AtomicBoolean;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.aggregate.BasicAggregateProgressFactory;
 import org.netbeans.api.progress.aggregate.AggregateProgressHandle;
 import org.netbeans.api.progress.aggregate.ProgressContributor;
@@ -45,12 +46,12 @@ public class ProgressTransferListener implements TransferListener {
     }
 
     private int length;
-    private ProgressContributor contrib;
+    @NullAllowed private ProgressContributor contrib;
     private ProgressContributor pomcontrib;
     private int pomCount;
     private final Stack<ProgressContributor> contribStack = new Stack<ProgressContributor>();
-    private AggregateProgressHandle handle;
-    public AtomicBoolean cancel;
+    @NullAllowed private AggregateProgressHandle handle;
+    @NullAllowed public AtomicBoolean cancel;
     private static final int POM_MAX = 20;
 
     public static void setAggregateHandle(AggregateProgressHandle hndl) {

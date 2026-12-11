@@ -22,6 +22,8 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.Set;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.lexer.TokenHierarchy;
 import org.netbeans.api.xml.lexer.XMLTokenId;
@@ -50,7 +52,7 @@ public abstract class FxmlParserResult extends Parser.Result {
      */
     private final Collection<ErrorMark>   problems;
     
-    private FxTreeUtilities treeUtils;
+    @NullAllowed private FxTreeUtilities treeUtils;
     
     private final TokenHierarchy<?> tokenHierarchy;
 
@@ -97,5 +99,6 @@ public abstract class FxmlParserResult extends Parser.Result {
         }
     }
     
+    @CheckForNull
     public abstract Set<String> resolveClassName(CompilationInfo info, String className);
 }

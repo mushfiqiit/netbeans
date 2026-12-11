@@ -42,6 +42,7 @@ import javax.swing.text.Caret;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.StyleConstants;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 
 import org.netbeans.editor.BaseDocument;
@@ -107,35 +108,35 @@ import org.openide.windows.TopComponent;
  */
 public class MethodChooser {
 
-    private static AttributeSet defaultHyperlinkHighlight;
+    @NullAllowed private static AttributeSet defaultHyperlinkHighlight;
 
     private String url;
     private Segment[] segments;
     private int selectedIndex = -1;
-    private String hintText;
+    @NullAllowed private String hintText;
     private KeyStroke[] stopEvents;
     private KeyStroke[] confirmEvents;
     
-    private AttributeSet attribsLeft = null;
-    private AttributeSet attribsRight = null;
-    private AttributeSet attribsMiddle = null;
-    private AttributeSet attribsAll = null;
+    @NullAllowed private AttributeSet attribsLeft = null;
+    @NullAllowed private AttributeSet attribsRight = null;
+    @NullAllowed private AttributeSet attribsMiddle = null;
+    @NullAllowed private AttributeSet attribsAll = null;
 
-    private AttributeSet attribsLeftUnc = null;
-    private AttributeSet attribsRightUnc = null;
-    private AttributeSet attribsMiddleUnc = null;
-    private AttributeSet attribsAllUnc = null;
+    @NullAllowed private AttributeSet attribsLeftUnc = null;
+    @NullAllowed private AttributeSet attribsRightUnc = null;
+    @NullAllowed private AttributeSet attribsMiddleUnc = null;
+    @NullAllowed private AttributeSet attribsAllUnc = null;
     
     private AttributeSet attribsArea = null;
-    private AttributeSet attribsMethod = null;
-    private AttributeSet attribsMethodUnc = null;
+    @NullAllowed private AttributeSet attribsMethod = null;
+    @NullAllowed private AttributeSet attribsMethodUnc = null;
     private AttributeSet attribsHyperlink = null;
 
-    private Cursor handCursor;
-    private Cursor arrowCursor;
-    private Cursor originalCursor;
+    @NullAllowed private Cursor handCursor;
+    @NullAllowed private Cursor arrowCursor;
+    @NullAllowed private Cursor originalCursor;
 
-    private CentralListener mainListener;
+    @NullAllowed private CentralListener mainListener;
     private Document doc;
     private JEditorPane editorPane;
     private List<ReleaseListener> releaseListeners = new ArrayList<ReleaseListener>();
@@ -179,7 +180,7 @@ public class MethodChooser {
      *      By default, a selection can be confirmed by Enter or Space Bar. It is possible
      *      to extend this set of confirmation keys.
      */
-    public MethodChooser(String url, Segment[] segments, int initialIndex, String hintText,
+    public MethodChooser(String url, Segment[] segments, int initialIndex, @NullAllowed String hintText,
             KeyStroke[] stopEvents, KeyStroke[] confirmEvents) {
         this.url = url;
         this.segments = segments;
@@ -775,7 +776,7 @@ public class MethodChooser {
         }
 
         @Override
-        public String getValue(JTextComponent component, Document document, Object attributeKey, int startOffset, int endOffset) {
+        public String getValue(@NullAllowed JTextComponent component, Document document, Object attributeKey, int startOffset, int endOffset) {
             return NbBundle.getMessage(MethodChooser.class, "MSG_Step_Into_Method");
         }
 

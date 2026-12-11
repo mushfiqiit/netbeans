@@ -50,6 +50,8 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.Style;
 import javax.swing.text.StyleConstants;
 import javax.swing.text.StyledDocument;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.git.client.GitClient;
 import org.netbeans.libs.git.GitException;
 import org.netbeans.libs.git.GitObjectType;
@@ -69,15 +71,15 @@ import org.openide.util.NbBundle;
  */
 public class RevisionListPanel extends javax.swing.JPanel implements ActionListener, DocumentListener {
 
-    private ProgressMonitor.DefaultProgressMonitor listHistoryMonitor;
+    @NullAllowed private ProgressMonitor.DefaultProgressMonitor listHistoryMonitor;
     private final List<GitRevisionInfoDelegate> revisionModel;
     private final DefaultListModel revisionDisplayModel;
-    private GitProgressSupport supp;
+    @NullAllowed private GitProgressSupport supp;
     private final Object LOCK = new Object();
-    private String lastHWRevision;
-    private File lastHWRepository;
-    private Revision currRevision;
-    private File currRepository;
+    @NullAllowed private String lastHWRevision;
+    @NullAllowed private File lastHWRepository;
+    @NullAllowed private Revision currRevision;
+    @NullAllowed private File currRepository;
     private File[] currRoots;
     private int currLimit;
     private boolean addition;
@@ -144,6 +146,7 @@ public class RevisionListPanel extends javax.swing.JPanel implements ActionListe
         updateHistory(repo, roots, revision, limit, add);
     }
 
+    @CheckForNull
     GitRevisionInfo getSelectedRevision () {
         GitRevisionInfoDelegate delegate = (GitRevisionInfoDelegate) lstRevisions.getSelectedValue();
         return delegate == null ? null : delegate.info;
@@ -261,11 +264,11 @@ public class RevisionListPanel extends javax.swing.JPanel implements ActionListe
         }
     }
     
-    void updateHistory (File repository, File[] roots, Revision revision) {
+    void updateHistory (File repository, File[] roots, @NullAllowed Revision revision) {
         updateHistory(repository, roots, revision, DEFAULT_LIMIT, null);
     }
     
-    private void updateHistory (File repository, File[] roots, Revision revision, int limit, Boolean addition) {
+    private void updateHistory (@NullAllowed File repository, File[] roots, @NullAllowed Revision revision, int limit, @NullAllowed Boolean addition) {
         synchronized (LOCK) {
             if (addition == null && (repository == lastHWRepository || lastHWRepository != null && lastHWRepository.equals(repository))
                     && (revision == null && lastHWRevision == null || lastHWRevision != null && revision != null && lastHWRevision.equals(revision.getCommitId()))) {
@@ -290,7 +293,7 @@ public class RevisionListPanel extends javax.swing.JPanel implements ActionListe
         private final List<GitRevisionInfo> revisions = new LinkedList<GitRevisionInfo>();
         private final Set<String> displayedRevisions = new HashSet<String>(10);
         private boolean reselected;
-        private GitRevisionInfoDelegate selectedRevision;
+        @NullAllowed private GitRevisionInfoDelegate selectedRevision;
         private int limit;
         
         @Override

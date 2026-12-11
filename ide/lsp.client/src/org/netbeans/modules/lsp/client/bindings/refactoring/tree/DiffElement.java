@@ -21,6 +21,8 @@ package org.netbeans.modules.lsp.client.bindings.refactoring.tree;
 import java.io.IOException;
 import java.lang.ref.WeakReference;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.lsp.client.bindings.refactoring.ModificationResult;
 import org.netbeans.modules.lsp.client.bindings.refactoring.ModificationResult.Difference;
 import org.netbeans.modules.refactoring.spi.SimpleRefactoringElementImplementation;
@@ -40,15 +42,15 @@ import org.openide.util.lookup.Lookups;
  * @author Jan Becicka
  */
  public final class DiffElement extends SimpleRefactoringElementImplementation {
-    private PositionBounds bounds;
+    @NullAllowed private PositionBounds bounds;
     private String displayText;
     private FileObject parentFile;
     private Difference diff;
     private ModificationResult modification;
-    private WeakReference<String> newFileContent;
+    @NullAllowed private WeakReference<String> newFileContent;
     
     @Messages("LBL_NotAvailable=Update")
-    private DiffElement(Difference diff, PositionBounds bounds, FileObject parentFile, ModificationResult modification) {
+    private DiffElement(Difference diff, @NullAllowed PositionBounds bounds, FileObject parentFile, ModificationResult modification) {
         this.bounds = bounds;
         final String description = diff.getDescription();
         if (description == null) {
@@ -85,6 +87,7 @@ import org.openide.util.lookup.Lookups;
         super.setEnabled(enabled);
     }
 
+    @CheckForNull
     @Override
     public PositionBounds getPosition() {
         return bounds;
@@ -107,6 +110,7 @@ import org.openide.util.lookup.Lookups;
         return parentFile;
     }
     
+    @CheckForNull
     @Override
     protected String getNewFileContent() {
         String result;

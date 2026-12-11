@@ -19,6 +19,8 @@
 package org.netbeans.modules.php.editor.model.impl;
 
 import java.util.Locale;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.spi.indexing.support.IndexDocument;
 import org.netbeans.modules.php.editor.api.PhpElementKind;
 import org.netbeans.modules.php.editor.api.elements.EnumCaseElement;
@@ -33,7 +35,7 @@ import org.netbeans.modules.php.editor.model.nodes.CaseDeclarationInfo;
 class CaseElementImpl extends ModelElementImpl implements CaseElement {
 
     private final String typeName;
-    private final String value;
+    @NullAllowed private final String value;
     private final boolean isBacked;
     private static final String UNKOWN_VALUE = "?"; // NOI18N
 
@@ -85,6 +87,7 @@ class CaseElementImpl extends ModelElementImpl implements CaseElement {
         return sb.toString();
     }
 
+    @CheckForNull
     @Override
     public String getValue() {
         return value;

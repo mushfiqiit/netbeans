@@ -22,6 +22,8 @@ import java.util.EnumSet;
 import java.util.prefs.Preferences;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.smarty.editor.utlis.LexerUtils;
 import org.netbeans.modules.php.smarty.ui.customizer.SmartyCustomizerPanel;
@@ -39,7 +41,7 @@ public class SmartyPhpModuleCustomizerExtender extends PhpModuleCustomizerExtend
     private final String customCloseDelimiter;
     private final boolean originalEnabled;
 
-    private SmartyCustomizerPanel component;
+    @NullAllowed private SmartyCustomizerPanel component;
 
     SmartyPhpModuleCustomizerExtender(PhpModule phpModule) {
         this.phpModule = phpModule;
@@ -76,6 +78,7 @@ public class SmartyPhpModuleCustomizerExtender extends PhpModuleCustomizerExtend
         return getPanel();
     }
 
+    @CheckForNull
     @Override
     public HelpCtx getHelp() {
         return null;
@@ -87,6 +90,7 @@ public class SmartyPhpModuleCustomizerExtender extends PhpModuleCustomizerExtend
         return true;
     }
 
+    @CheckForNull
     @Override
     public String getErrorMessage() {
         // always valid

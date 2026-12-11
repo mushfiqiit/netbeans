@@ -32,6 +32,7 @@ import javax.lang.model.element.Element;
 import javax.lang.model.type.TypeMirror;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.support.CancellableTreeScanner;
 import org.openide.nodes.AbstractNode;
@@ -158,7 +159,7 @@ public class TreeNode extends AbstractNode implements OffsetProvider {
     private static class FindChildrenTreeVisitor extends CancellableTreeScanner<Void, List<Node>> {
         
         private final CompilationInfo info;
-        private TreePath currentPath;
+        @NullAllowed private TreePath currentPath;
         
         public FindChildrenTreeVisitor(CompilationInfo info, AtomicBoolean cancel) {
             super(cancel);

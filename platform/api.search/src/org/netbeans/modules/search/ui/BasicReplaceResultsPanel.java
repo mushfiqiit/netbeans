@@ -29,6 +29,7 @@ import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.search.BasicComposition;
 import org.netbeans.modules.search.Manager;
 import org.netbeans.modules.search.ReplaceTask;
@@ -133,7 +134,7 @@ public class BasicReplaceResultsPanel extends BasicSearchResultsPanel {
     /**
      */
     public void displayIssuesToUser(final ReplaceTask task, final String title,
-            final String[] problems, final boolean reqAtt) {
+            @NullAllowed final String[] problems, final boolean reqAtt) {
 
         Mutex.EVENT.writeAccess(() -> {
             IssuesPanel issuesPanel = new IssuesPanel(title, problems);

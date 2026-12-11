@@ -41,6 +41,8 @@ import java.util.concurrent.locks.ReadWriteLock;
 import java.util.function.Function;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.Session;
 import org.netbeans.modules.debugger.jpda.JPDADebuggerImpl;
@@ -104,7 +106,7 @@ public class Operator {
     private boolean           stop;
     private boolean           canInterrupt;
     private JPDADebuggerImpl  debugger;
-    private RequestProcessor  eventHandler;
+    @NullAllowed private RequestProcessor  eventHandler;
     private Map<ThreadReference, HandlerTask> eventHandlers = new HashMap<ThreadReference, HandlerTask>();
     private final List<EventSet> parallelEvents = new LinkedList<EventSet>();
     private boolean           haveParallelEventsToProcess = false;
@@ -712,6 +714,7 @@ public class Operator {
         dumpThreadsStatus(vm, Level.FINER);
     }
     
+    @CheckForNull
     public static ThreadReference getEventThread(Event e) throws InternalExceptionWrapper, VMDisconnectedExceptionWrapper {
         ThreadReference tref = null;
         if (e instanceof LocatableEvent) {
@@ -985,6 +988,7 @@ public class Operator {
      * @throws InternalExceptionWrapper
      * @throws VMDisconnectedExceptionWrapper 
      */
+    @CheckForNull
     private Set<ThreadReference> testIgnoreEvent(EventSet eventSet) throws InternalExceptionWrapper, VMDisconnectedExceptionWrapper {
         int suspendPolicy = EventSetWrapper.suspendPolicy(eventSet);
         ThreadReference tref = null;
@@ -1033,7 +1037,7 @@ public class Operator {
         return threadsToResume;
     }
 
-    private void printEvent (Event e, Executor exec) {
+    private void printEvent (Event e, @NullAllowed Executor exec) {
         try {
             if (e instanceof ClassPrepareEvent) {
                 logger.fine("JDI EVENT: ClassPrepareEvent " + ClassPrepareEventWrapper.referenceType((ClassPrepareEvent) e)); // NOI18N
@@ -1131,7 +1135,7 @@ public class Operator {
             }
         }
         
-        public synchronized int removeSuspendCountFor(ThreadReference t) {
+        public synchronized int removeSuspendCountFor(@NullAllowed ThreadReference t) {
             MutableInteger i = threads.remove(t);
             if (i == null) {
                 return 0;

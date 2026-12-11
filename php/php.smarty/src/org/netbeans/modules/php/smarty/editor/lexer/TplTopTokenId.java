@@ -22,6 +22,8 @@ import java.util.Collection;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.html.lexer.HTMLTokenId;
 import org.netbeans.api.lexer.InputAttributes;
 import org.netbeans.api.lexer.Language;
@@ -50,14 +52,15 @@ public enum TplTopTokenId implements TokenId {
     T_ERROR(null, "error"),
     T_PHP(null, "php_embedding"),
     T_PHP_DEL(null, "php_del");
-    private final String fixedText;
+    @NullAllowed private final String fixedText;
     private final String primaryCategory;
 
-    TplTopTokenId(String fixedText, String primaryCategory) {
+    TplTopTokenId(@NullAllowed String fixedText, String primaryCategory) {
         this.fixedText = fixedText;
         this.primaryCategory = primaryCategory;
     }
 
+    @CheckForNull
     public String fixedText() {
         return fixedText;
     }

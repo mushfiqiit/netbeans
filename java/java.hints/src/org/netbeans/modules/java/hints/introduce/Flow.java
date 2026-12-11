@@ -76,6 +76,8 @@ import com.sun.source.tree.WhileLoopTree;
 import com.sun.source.tree.WildcardTree;
 import com.sun.source.tree.YieldTree;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -183,7 +185,7 @@ public class Flow {
         private final Map<Tree, Iterable<? extends TreePath>> assignmentsForUse;
         private final Set<? extends Tree> deadBranches;
         private final Set<VariableElement> finalCandidates;
-        private Map<Tree, TreePath> locations;
+        @NullAllowed private Map<Tree, TreePath> locations;
         private volatile Map<Tree, Collection<Tree>> dataFlow;
         private final Map<Element, Collection<Element>> finalFieldConstructors;
         
@@ -234,6 +236,7 @@ public class Flow {
             return c == null ? Collections.<Tree>emptyList(): c;
         }
         
+        @CheckForNull
         public TreePath findPath(Tree node, CompilationUnitTree cut) {
             if (locations == null) {
                 Map<Tree, TreePath> locs = new IdentityHashMap<Tree, TreePath>(assignmentsForUse.size());
@@ -322,7 +325,7 @@ public class Flow {
     }
     
     private static boolean definitellyAssignedImpl(CompilationInfo info, 
-            Element var, TypeElement scope, 
+            Element var, @NullAllowed TypeElement scope, 
             Iterable<? extends TreePath> trees, boolean reassignAllowed, Cancel cancel) {
         VisitorImpl v = new VisitorImpl(info, scope, cancel);
         if (scope != null) {
@@ -379,7 +382,7 @@ public class Flow {
     private static final class VisitorImpl extends CancellableTreeScanner<Boolean, ConstructorData> {
         
         private final CompilationInfo info;
-        private final TypeElement undefinedSymbolScope;
+        @NullAllowed private final TypeElement undefinedSymbolScope;
         // just an optimization for comparisons
         private final Name thisName;
         /**
@@ -402,7 +405,7 @@ public class Flow {
         private Map<Tree, Collection<Map<Element, State>>> resumeBefore = new IdentityHashMap<Tree, Collection<Map<Element, State>>>();
         private Map<Tree, Collection<Map<Element, State>>> resumeAfter = new IdentityHashMap<Tree, Collection<Map<Element, State>>>();
         private Map<TypeMirror, Map<Element, State>> resumeOnExceptionHandler = new IdentityHashMap<TypeMirror, Map<Element, State>>();
-        private Tree nearestMethod;
+        @NullAllowed private Tree nearestMethod;
         private Set<Element> currentMethodVariables = Collections.newSetFromMap(new IdentityHashMap<Element, Boolean>());
         private final Set<Tree> deadBranches = new HashSet<Tree>();
         private final List<TreePath> pendingFinally = new LinkedList<TreePath>();
@@ -420,7 +423,7 @@ public class Flow {
          * The target type for a qualified L-value reference. Null for unqualified symbols.
          * Undefined (null or non-null) in other cases.
          */
-        private TypeElement referenceTarget;
+        @NullAllowed private TypeElement referenceTarget;
 
         /**
          * Blocks 'use' marks for visited variables; indicates that lValue is being processed.
@@ -428,8 +431,8 @@ public class Flow {
         private boolean lValueDereference;
 
         private final TypeElement throwableEl;
-        private final TypeMirror runtimeExceptionType;
-        private final TypeMirror errorType;
+        @NullAllowed private final TypeMirror runtimeExceptionType;
+        @NullAllowed private final TypeMirror errorType;
         
         /**
          * For a Tree, collects variables scoped into that tree. The Map is used
@@ -439,7 +442,7 @@ public class Flow {
         private final Map<Tree, Collection<Element>> scopedVariables = new IdentityHashMap<Tree, Collection<Element>>();
                 
 
-        public VisitorImpl(CompilationInfo info, TypeElement undefinedSymbolScope, Cancel cancel) {
+        public VisitorImpl(CompilationInfo info, @NullAllowed TypeElement undefinedSymbolScope, Cancel cancel) {
             super();
             this.info = info;
             this.cancel = cancel;
@@ -472,6 +475,7 @@ public class Flow {
             return currentPath;
         }
 
+        @CheckForNull
         public Boolean scan(TreePath path, ConstructorData p) {
             TreePath oldPath = currentPath;
             try {
@@ -482,8 +486,9 @@ public class Flow {
             }
         }
 
+        @CheckForNull
         @Override
-        public Boolean scan(Tree tree, ConstructorData p) {
+        public Boolean scan(@NullAllowed Tree tree, ConstructorData p) {
             resume(tree, resumeBefore);
             
             Boolean result;
@@ -515,7 +520,7 @@ public class Flow {
             return result;
         }
 
-        private void resume(Tree tree, Map<Tree, Collection<Map<Element, State>>> resume) {
+        private void resume(@NullAllowed Tree tree, Map<Tree, Collection<Map<Element, State>>> resume) {
             // note: the 'tree' might be just a head of a Tree list, i.e. 1st item of update statment list in a for-loop.
             Collection<Map<Element, State>> toResume = resume.remove(tree);
 
@@ -526,6 +531,7 @@ public class Flow {
             }
         }
 
+        @CheckForNull
         @Override
         public Boolean visitAssignment(AssignmentTree node, ConstructorData p) {
             TypeElement oldQName = this.referenceTarget;
@@ -551,7 +557,7 @@ public class Flow {
         }
         
         
-        private void recordVariableState(Element ve, TreePath tp) {
+        private void recordVariableState(Element ve, @NullAllowed TreePath tp) {
              State prevState = variable2State.get(ve);
              variable2State.put(ve, State.create(tp, prevState));
         }
@@ -605,6 +611,7 @@ public class Flow {
             }
         }
         
+        @CheckForNull
         @Override
         public Boolean visitCompoundAssignment(CompoundAssignmentTree node, ConstructorData p) {
             TypeElement oldQName = this.referenceTarget;
@@ -657,6 +664,7 @@ public class Flow {
             c.add(ve);
         }
  
+        @CheckForNull
         @Override
         public Boolean visitVariable(VariableTree node, ConstructorData p) {
             super.visitVariable(node, p);
@@ -696,6 +704,7 @@ public class Flow {
             return null;
         }
         
+        @CheckForNull
         @Override
         public Boolean visitMemberSelect(MemberSelectTree node, ConstructorData p) {
             boolean lVal = lValueDereference;
@@ -755,6 +764,7 @@ public class Flow {
             }
         }
 
+        @CheckForNull
         @Override
         public Boolean visitLiteral(LiteralTree node, ConstructorData p) {
             Object val = node.getValue();
@@ -766,6 +776,7 @@ public class Flow {
             }
         }
 
+        @CheckForNull
         @Override
         public Boolean visitIf(IfTree node, ConstructorData p) {
             generalizedIf(node.getCondition(), node.getThenStatement(), node.getElseStatement() != null ? Collections.singletonList(node.getElseStatement()) : Collections.<Tree>emptyList(), true);
@@ -803,6 +814,7 @@ public class Flow {
             variable2State = mergeOr(variable2State, variableStatesAfterThen);
         }
 
+        @CheckForNull
         @Override
         public Boolean visitBinary(BinaryTree node, ConstructorData p) {
             Boolean left = scan(node.getLeftOperand(), p);
@@ -845,6 +857,7 @@ public class Flow {
             return null;
         }
 
+        @CheckForNull
         @Override
         public Boolean visitConditionalExpression(ConditionalExpressionTree node, ConstructorData p) {
             Boolean result = scan(node.getCondition(), p);
@@ -880,6 +893,7 @@ public class Flow {
             return null;
         }
 
+        @CheckForNull
         @Override
         public Boolean visitIdentifier(IdentifierTree node, ConstructorData p) {
             super.visitIdentifier(node, p);
@@ -887,6 +901,7 @@ public class Flow {
             return null;
         }
 
+        @CheckForNull
         @Override
         public Boolean visitUnary(UnaryTree node, ConstructorData p) {
             Boolean val = super.visitUnary(node, p);
@@ -933,6 +948,7 @@ public class Flow {
             ctors.add(ctor);
         }
 
+        @CheckForNull
         @Override
         public Boolean visitMethod(MethodTree node, ConstructorData p) {
             Tree oldNearestMethod = nearestMethod;
@@ -1020,11 +1036,13 @@ public class Flow {
             return what.getLeaf().getKind() == Kind.METHOD && ((MethodTree) what.getLeaf()).getName().contentEquals("<init>"); //TODO: not really a proper way to detect constructors
         }
 
+        @CheckForNull
         @Override
         public Boolean visitWhileLoop(WhileLoopTree node, ConstructorData p) {
             return handleGeneralizedForLoop(null, node.getCondition(), null, node.getStatement(), node.getCondition(), p);
         }
 
+        @CheckForNull
         @Override
         public Boolean visitDoWhileLoop(DoWhileLoopTree node, ConstructorData p) {
             Map< Element, State> beforeLoop = variable2State;
@@ -1061,12 +1079,14 @@ public class Flow {
             return null;
         }
 
+        @CheckForNull
         @Override
         public Boolean visitForLoop(ForLoopTree node, ConstructorData p) {
             return handleGeneralizedForLoop(node.getInitializer(), node.getCondition(), node.getUpdate(), node.getStatement(), node.getCondition(), p);
         }
         
-        private Boolean handleGeneralizedForLoop(Iterable<? extends Tree> initializer, Tree condition, Iterable<? extends Tree> update, Tree statement, Tree resumeOn, ConstructorData p) {
+        @CheckForNull
+        private Boolean handleGeneralizedForLoop(@NullAllowed Iterable<? extends Tree> initializer, @NullAllowed Tree condition, Iterable<? extends Tree> update, Tree statement, Tree resumeOn, ConstructorData p) {
             scan(initializer, null);
             
             Map< Element, State> beforeLoop = variable2State;
@@ -1106,6 +1126,7 @@ public class Flow {
             return null;
         }
         
+        @CheckForNull
         public Boolean visitTry(TryTree node, ConstructorData p) {
             if (node.getFinallyBlock() != null) {
                 pendingFinally.add(0, new TreePath(getCurrentPath(), node.getFinallyBlock()));
@@ -1207,6 +1228,7 @@ public class Flow {
             }
         }
 
+        @CheckForNull
         public Boolean visitReturn(ReturnTree node, ConstructorData p) {
             super.visitReturn(node, p);
             variable2State = new HashMap< Element, State>(variable2State);
@@ -1222,6 +1244,7 @@ public class Flow {
             return null;
         }
 
+        @CheckForNull
         public Boolean visitBreak(BreakTree node, ConstructorData p) {
             super.visitBreak(node, p);
 
@@ -1232,6 +1255,7 @@ public class Flow {
             return null;
         }
 
+        @CheckForNull
         @Override
         public Boolean visitYield(YieldTree node, ConstructorData p) {
             scan(node.getValue(), p);
@@ -1249,11 +1273,13 @@ public class Flow {
             variable2State = new HashMap<>();
         }
 
+        @CheckForNull
         public Boolean visitSwitch(SwitchTree node, ConstructorData p) {
             generalizedSwitch(node, node.getExpression(), node.getCases());
             return null;
         }
 
+        @CheckForNull
         @Override
         public Boolean visitSwitchExpression(SwitchExpressionTree node, ConstructorData p) {
             generalizedSwitch(node, node.getExpression(), node.getCases());
@@ -1288,10 +1314,12 @@ public class Flow {
             }
         }
 
+        @CheckForNull
         public Boolean visitEnhancedForLoop(EnhancedForLoopTree node, ConstructorData p) {
             return handleGeneralizedForLoop(Arrays.asList(node.getVariable(), node.getExpression()), null, null, node.getStatement(), node.getStatement(), p);
         }
 
+        @CheckForNull
         @Override
         public Boolean visitAssert(AssertTree node, ConstructorData p) {
             Map< Element, State> oldVariable2State = variable2State;
@@ -1314,6 +1342,7 @@ public class Flow {
             return null;
         }
 
+        @CheckForNull
         public Boolean visitContinue(ContinueTree node, ConstructorData p) {
             StatementTree loop = info.getTreeUtilities().getBreakContinueTarget(getCurrentPath());
 
@@ -1368,6 +1397,7 @@ public class Flow {
             return null;
         }
 
+        @CheckForNull
         public Boolean visitThrow(ThrowTree node, ConstructorData p) {
             super.visitThrow(node, p);
 
@@ -1380,6 +1410,7 @@ public class Flow {
             return null;
         }
 
+        @CheckForNull
         @Override
         public Boolean visitMethodInvocation(MethodInvocationTree node, ConstructorData p) {
             super.visitMethodInvocation(node, p);
@@ -1396,6 +1427,7 @@ public class Flow {
             return null;
         }
 
+        @CheckForNull
         @Override
         public Boolean visitLambdaExpression(LambdaExpressionTree node, ConstructorData p) {
             TypeElement oldTarget = this.referenceTarget;
@@ -1444,6 +1476,7 @@ public class Flow {
             return b;
         }
 
+        @CheckForNull
         public Boolean visitNewClass(NewClassTree node, ConstructorData p) {
             TypeElement oldTarget = referenceTarget;
             super.visitNewClass(node, p);
@@ -1457,6 +1490,7 @@ public class Flow {
             return null;
         }
 
+        @CheckForNull
         public Boolean visitClass(ClassTree node, ConstructorData p) {
             TypeElement oldTarget = referenceTarget;
             List<Tree> staticInitializers = new ArrayList<Tree>(node.getMembers().size());
@@ -1555,6 +1589,7 @@ public class Flow {
             return null;
         }
 
+        @CheckForNull
         public Boolean visitBlock(BlockTree node, ConstructorData p) {
             List<? extends StatementTree> statements = new ArrayList<StatementTree>(node.getStatements());
             
@@ -1600,7 +1635,7 @@ public class Flow {
          * 
          * @param thrown thrown exception type
          */
-        private void recordResumeOnExceptionHandler(TypeMirror thrown) {
+        private void recordResumeOnExceptionHandler(@NullAllowed TypeMirror thrown) {
             if (thrown == null || thrown.getKind() != TypeKind.DECLARED) return;
             DeclaredType dtt = (DeclaredType)thrown;
             do {
@@ -1627,7 +1662,7 @@ public class Flow {
             return super.visitParenthesized(node, p);
         }
 
-        private void resumeAfter(Tree target, Map< Element, State> state) {
+        private void resumeAfter(@NullAllowed Tree target, Map< Element, State> state) {
             for (TreePath tp : pendingFinally) {
                 boolean shouldBeRun = false;
 
@@ -1648,7 +1683,7 @@ public class Flow {
             recordResume(resumeAfter, target, state);
         }
 
-        private static void recordResume(Map<Tree, Collection<Map< Element, State>>> resume, Tree target, Map< Element, State> state) {
+        private static void recordResume(Map<Tree, Collection<Map< Element, State>>> resume, @NullAllowed Tree target, Map< Element, State> state) {
             Collection<Map< Element, State>> r = resume.get(target);
 
             if (r == null) {
@@ -1658,107 +1693,128 @@ public class Flow {
             r.add(new HashMap< Element, State>(state));
         }
 
+        @CheckForNull
         public Boolean visitWildcard(WildcardTree node, ConstructorData p) {
             super.visitWildcard(node, p);
             return null;
         }
 
+        @CheckForNull
         public Boolean visitUnionType(UnionTypeTree node, ConstructorData p) {
             super.visitUnionType(node, p);
             return null;
         }
 
+        @CheckForNull
         public Boolean visitTypeParameter(TypeParameterTree node, ConstructorData p) {
             super.visitTypeParameter(node, p);
             return null;
         }
 
+        @CheckForNull
         public Boolean visitTypeCast(TypeCastTree node, ConstructorData p) {
             super.visitTypeCast(node, p);
             return null;
         }
 
+        @CheckForNull
         public Boolean visitSynchronized(SynchronizedTree node, ConstructorData p) {
             super.visitSynchronized(node, p);
             return null;
         }
 
+        @CheckForNull
         public Boolean visitPrimitiveType(PrimitiveTypeTree node, ConstructorData p) {
             super.visitPrimitiveType(node, p);
             return null;
         }
 
+        @CheckForNull
         public Boolean visitParameterizedType(ParameterizedTypeTree node, ConstructorData p) {
             super.visitParameterizedType(node, p);
             return null;
         }
 
+        @CheckForNull
         public Boolean visitOther(Tree node, ConstructorData p) {
             super.visitOther(node, p);
             return null;
         }
 
+        @CheckForNull
         public Boolean visitNewArray(NewArrayTree node, ConstructorData p) {
             super.visitNewArray(node, p);
             return null;
         }
 
+        @CheckForNull
         public Boolean visitModifiers(ModifiersTree node, ConstructorData p) {
             super.visitModifiers(node, p);
             return null;
         }
 
+        @CheckForNull
         public Boolean visitLabeledStatement(LabeledStatementTree node, ConstructorData p) {
             super.visitLabeledStatement(node, p);
             return null;
         }
 
+        @CheckForNull
         public Boolean visitInstanceOf(InstanceOfTree node, ConstructorData p) {
             super.visitInstanceOf(node, p);
             return null;
         }
 
+        @CheckForNull
         public Boolean visitImport(ImportTree node, ConstructorData p) {
             super.visitImport(node, p);
             return null;
         }
 
+        @CheckForNull
         public Boolean visitExpressionStatement(ExpressionStatementTree node, ConstructorData p) {
             super.visitExpressionStatement(node, p);
             return null;
         }
 
+        @CheckForNull
         public Boolean visitErroneous(ErroneousTree node, ConstructorData p) {
             super.visitErroneous(node, p);
             return null;
         }
 
+        @CheckForNull
         public Boolean visitEmptyStatement(EmptyStatementTree node, ConstructorData p) {
             super.visitEmptyStatement(node, p);
             return null;
         }
 
+        @CheckForNull
         public Boolean visitCompilationUnit(CompilationUnitTree node, ConstructorData p) {
             super.visitCompilationUnit(node, p);
             return null;
         }
 
+        @CheckForNull
         public Boolean visitCatch(CatchTree node, ConstructorData p) {
             scan(node.getParameter(), p);
             scan(node.getBlock(), p);
             return null;
         }
 
+        @CheckForNull
         public Boolean visitCase(CaseTree node, ConstructorData p) {
             super.visitCase(node, p);
             return null;
         }
 
+        @CheckForNull
         public Boolean visitArrayType(ArrayTypeTree node, ConstructorData p) {
             super.visitArrayType(node, p);
             return null;
         }
 
+        @CheckForNull
         public Boolean visitArrayAccess(ArrayAccessTree node, ConstructorData p) {
             boolean lv = lValueDereference;
             // even the array reference is just read from. There's no support to track array-item lvalues.
@@ -1769,6 +1825,7 @@ public class Flow {
             return null;
         }
 
+        @CheckForNull
         public Boolean visitAnnotation(AnnotationTree node, ConstructorData p) {
             super.visitAnnotation(node, p);
             return null;
@@ -1836,10 +1893,10 @@ public class Flow {
             this.assignments = assignments;
             this.reassigned = reassigned;
         }
-        public static State create(TreePath assignment, boolean reassigned) {
+        public static State create(@NullAllowed TreePath assignment, boolean reassigned) {
             return new State(Collections.singleton(assignment), reassigned);
         }
-        public static State create(TreePath assignment, State previous) {
+        public static State create(@NullAllowed TreePath assignment, @NullAllowed State previous) {
             return new State(Collections.singleton(assignment), previous != null && (previous.assignments.size() > 1 || !previous.assignments.contains(null)));
         }
         public State merge(State value) {

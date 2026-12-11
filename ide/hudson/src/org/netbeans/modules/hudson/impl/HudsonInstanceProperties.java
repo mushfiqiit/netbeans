@@ -30,6 +30,8 @@ import java.util.Map;
 import java.util.prefs.BackingStoreException;
 import java.util.prefs.Preferences;
 import static org.netbeans.modules.hudson.constants.HudsonInstanceConstants.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Exceptions;
 import org.openide.util.RequestProcessor;
 
@@ -56,7 +58,7 @@ public class HudsonInstanceProperties extends HashMap<String,String> {
     }
 
     @Override
-    public final synchronized String put(String key, String value) {
+    public final synchronized String put(String key, @NullAllowed String value) {
         String o = super.put(key, value);
         pcs.firePropertyChange(key, o, value);
         if (key.equals(INSTANCE_NAME)) {
@@ -66,6 +68,7 @@ public class HudsonInstanceProperties extends HashMap<String,String> {
         return o;
     }
     
+    @CheckForNull
     @Override
     public synchronized String remove(Object key) {
         String o = super.remove((String) key);
@@ -91,7 +94,7 @@ public class HudsonInstanceProperties extends HashMap<String,String> {
         return Arrays.asList(pcs.getPropertyChangeListeners());
     }
 
-    public static List<String> split(String prop) {
+    public static List<String> split(@NullAllowed String prop) {
         if (prop != null && prop.trim().length() > 0) {
             String[] escaped = prop.split("(?<!/)/(?!/)");              //NOI18N
             List<String> list = new ArrayList<String>(escaped.length);
@@ -149,6 +152,7 @@ public class HudsonInstanceProperties extends HashMap<String,String> {
     /**
      * Get Preferences node name for this properties instance.
      */
+    @CheckForNull
     private String getNodeName() {
         String name = get(INSTANCE_NAME);
         if (name != null && !name.isEmpty()) {

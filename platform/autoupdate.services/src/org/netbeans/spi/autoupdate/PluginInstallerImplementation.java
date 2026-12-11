@@ -19,6 +19,7 @@
 package org.netbeans.spi.autoupdate;
 
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.autoupdate.OperationException;
 import org.openide.NotifyDescriptor;
@@ -59,6 +60,7 @@ public interface PluginInstallerImplementation {
      * @throws OperationException on a failed operation.
      * @throws UserCancelException if the user cancels the operation.
      */
+    @CheckForNull
     public Object install(@NonNull Set<String> codenamebases, String displayName, Lookup context, @NonNull Object... alternativeOptions)
             throws OperationException, UserCancelException;
 }

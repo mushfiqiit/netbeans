@@ -28,6 +28,8 @@ import com.sun.jdi.ObjectReference;
 import com.sun.jdi.PrimitiveValue;
 import com.sun.jdi.StackFrame;
 import com.sun.jdi.Value;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.jpda.InvalidExpressionException;
 import org.netbeans.api.debugger.jpda.JPDAThread;
 import org.netbeans.api.debugger.jpda.MutableVariable;
@@ -49,14 +51,14 @@ org.netbeans.api.debugger.jpda.LocalVariable {
     JPDAThread          thread;
     int                 depth;
     String              className;
-    String              genericSignature;
+    @NullAllowed String              genericSignature;
     
     Local (
         JPDADebuggerImpl debugger,
         PrimitiveValue value, 
         String className,
         LocalVariable local,
-        CallStackFrameImpl frame
+        @NullAllowed CallStackFrameImpl frame
     ) {
         super (
             debugger, 
@@ -71,6 +73,7 @@ org.netbeans.api.debugger.jpda.LocalVariable {
         this.className = className;
     }
 
+    @CheckForNull
     private static String getID(LocalVariable local, PrimitiveValue value) {
         try {
             return LocalVariableWrapper.name(local) + LocalVariableWrapper.hashCode(local) + (value instanceof ObjectReference ? "^" : "");
@@ -89,6 +92,7 @@ org.netbeans.api.debugger.jpda.LocalVariable {
     *
     * @return string representation of type of this variable.
     */
+    @CheckForNull
     public String getName () {
         try {
             return LocalVariableWrapper.name(local);
@@ -117,6 +121,7 @@ org.netbeans.api.debugger.jpda.LocalVariable {
     *
     * @return string representation of type of this variable.
     */
+    @CheckForNull
     public String getDeclaredType () {
         try {
             return LocalVariableWrapper.typeName(local);
@@ -162,6 +167,7 @@ org.netbeans.api.debugger.jpda.LocalVariable {
         return clon;
     }
     
+    @CheckForNull
     public String toString () {
         try {
             return "LocalVariable " + LocalVariableWrapper.name(local);

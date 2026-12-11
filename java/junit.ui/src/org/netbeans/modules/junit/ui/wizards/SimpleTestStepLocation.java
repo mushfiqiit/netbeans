@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.junit.ui.wizards;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.junit.api.JUnitUtils;
 import java.awt.BorderLayout;
 import java.awt.Component;
@@ -119,7 +121,7 @@ public final class SimpleTestStepLocation implements WizardDescriptor.Panel<Wiza
                                   "PROP_test_classname_suffix");        //NOI18N
     
     private Component visualComp;
-    private List<ChangeListener> changeListeners;
+    @NullAllowed private List<ChangeListener> changeListeners;
     private JTextField tfClassToTest;
     private JButton btnBrowse;
     private JTextField tfTestClass;
@@ -139,16 +141,16 @@ public final class SimpleTestStepLocation implements WizardDescriptor.Panel<Wiza
     private JCheckBox chkHints;
 
     /** error message */
-    private String errMsg;
-    private String msgClassNameInvalid;
-    private String msgClassToTestDoesNotExist;
+    @NullAllowed private String errMsg;
+    @NullAllowed private String msgClassNameInvalid;
+    @NullAllowed private String msgClassToTestDoesNotExist;
 
     
     /**
      * project to create a test class in
      */
-    private Project project;
-    private WizardDescriptor wizard;
+    @NullAllowed private Project project;
+    @NullAllowed private WizardDescriptor wizard;
     
 
     // focus change detection mechanism
@@ -191,29 +193,29 @@ public final class SimpleTestStepLocation implements WizardDescriptor.Panel<Wiza
      *
      * @see  #focusChangeDetectionEnabled
      */
-    private HierarchyListener displayabilityListener;
+    @NullAllowed private HierarchyListener displayabilityListener;
     /** root pane of the wizard dialog */
     private JRootPane rootPane;
     /**
      * default button of the wizard.
      * It is actually the default button of the dialog's {@link #rootPane}.
      */
-    private JButton defaultButton;
+    @NullAllowed private JButton defaultButton;
     /**
      * action key of the root pane's original default action
      * <!-- PENDING -->
      */
-    private String rootPaneDefaultActionKey;
+    @NullAllowed private String rootPaneDefaultActionKey;
     /**
      * root pane's original default action
      * <!-- PENDING -->
      */
-    private Action rootPaneDefaultAction;
+    @NullAllowed private Action rootPaneDefaultAction;
     /**
      * mouse listener of the wizard dialog's glass pane.
      * It is a part of the focus change detection mechanism.
      */
-    private MouseInputListener glassPaneListener;
+    @NullAllowed private MouseInputListener glassPaneListener;
     /**
      * UI components on which mouse events are checked and evauluated.
      * The mouse events are checked only if there are
@@ -243,7 +245,7 @@ public final class SimpleTestStepLocation implements WizardDescriptor.Panel<Wiza
      * to the button, so that the focus listener does not interrupt
      * focus transfer to the button.
      */
-    private Component focusGainAllowedFor;
+    @NullAllowed private Component focusGainAllowedFor;
     
 
     // project structure (static)
@@ -284,8 +286,8 @@ public final class SimpleTestStepLocation implements WizardDescriptor.Panel<Wiza
      */
     private int sourceGroupParentIndex = -1;
     /** */
-    private FileObject srcFile;
-    private SourceGroup srcGroup = null;
+    @NullAllowed private FileObject srcFile;
+    @NullAllowed private SourceGroup srcGroup = null;
     private String testsRootDirName = "";                               //NOI18N
     private String srcRelFileNameSys = "";                              //NOI18N
     private String testRelFileName = "";                                //NOI18N
@@ -302,7 +304,7 @@ public final class SimpleTestStepLocation implements WizardDescriptor.Panel<Wiza
     /** <!-- PENDING --> */
     private ClsNameNavigationFilter clsNameNavigationFilter;
     /** <!-- PENDING --> */
-    private ClsNameDocumentFilter clsNameDocumentFilter;
+    @NullAllowed private ClsNameDocumentFilter clsNameDocumentFilter;
     
     /** */
     private boolean ignoreCboxItemChanges = false;
@@ -777,6 +779,7 @@ public final class SimpleTestStepLocation implements WizardDescriptor.Panel<Wiza
      * @return  the chosen source root,
      *          or <code>null</code> if the user cancelled the choice
      */
+    @CheckForNull
     private SourceGroup chooseSrcGroup(final SourceGroup[] candidates) {
         assert (candidates != null) && (candidates.length != 0);
 
@@ -894,7 +897,7 @@ public final class SimpleTestStepLocation implements WizardDescriptor.Panel<Wiza
     
     /**
      */
-    private static String getSrcGrpDisp(SourceGroup srcGroup) {
+    private static String getSrcGrpDisp(@NullAllowed SourceGroup srcGroup) {
         if (srcGroup == null) {
             return "";                                                  //NOI18N
         } else {
@@ -1147,7 +1150,7 @@ public final class SimpleTestStepLocation implements WizardDescriptor.Panel<Wiza
      * @param  message  message to be displayed, or <code>null</code>
      *                  if the message area should be cleared
      */
-    private void setErrorMsg(String message) {
+    private void setErrorMsg(@NullAllowed String message) {
         if (wizard != null) {
             wizard.putProperty(WizardDescriptor.PROP_ERROR_MESSAGE, message);
         }
@@ -1902,7 +1905,7 @@ public final class SimpleTestStepLocation implements WizardDescriptor.Panel<Wiza
      */
     private static class ActionMappingInfo {
         /** action key for action which activates the component */
-        String actionKey;
+        @NullAllowed String actionKey;
         /** original action mapped to the actionKey */
         Action originalAction;
         /**
@@ -1924,6 +1927,7 @@ public final class SimpleTestStepLocation implements WizardDescriptor.Panel<Wiza
             this.component = comp;
         }
         
+        @CheckForNull
         @Override
         public Action get(Object key) {
             if (key.equals("press")) {                                  //NOI18N
@@ -2250,7 +2254,7 @@ public final class SimpleTestStepLocation implements WizardDescriptor.Panel<Wiza
     
     /**
      */
-    private static boolean checkObjChanged(Object oldObj, Object newObj) {
+    private static boolean checkObjChanged(@NullAllowed Object oldObj, Object newObj) {
         return ((oldObj != null) || (newObj != null))
                && ((oldObj == null) || !oldObj.equals(newObj));
     }

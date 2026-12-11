@@ -33,6 +33,7 @@ import javax.swing.text.AttributeSet;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.DocumentFilter;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.openide.util.ImageUtilities;
 import org.openide.util.RequestProcessor;
@@ -54,7 +55,7 @@ public class QuickSearch {
     private static final Object CLIENT_PROPERTY_KEY = new Object();
     
     private final JComponent component;
-    private final Object constraints;
+    @NullAllowed private final Object constraints;
     private final Callback callback;
     private final JMenu popupMenu;
     private final boolean asynchronous;
@@ -62,14 +63,14 @@ public class QuickSearch {
     private SearchTextField searchTextField;
     private KeyAdapter quickSearchKeyAdapter;
     private SearchFieldListener searchFieldListener;
-    private JPanel searchPanel;
+    @NullAllowed private JPanel searchPanel;
     private final RequestProcessor rp;
     private static enum QS_FIRE { UPDATE, NEXT, MAX }
     private AnimationTimer animationTimer;
     private boolean alwaysShown = false;
     private volatile boolean hasSearchText = false;
     
-    private QuickSearch(JComponent component, Object constraints,
+    private QuickSearch(JComponent component, @NullAllowed Object constraints,
                         Callback callback, boolean asynchronous, JMenu popupMenu) {
         this.component = component;
         this.constraints = constraints;
@@ -97,7 +98,7 @@ public class QuickSearch {
      * quick search field submissions.
      * @return An instance of QuickSearch class.
      */
-    public static QuickSearch attach(JComponent component, Object constraints,
+    public static QuickSearch attach(JComponent component, @NullAllowed Object constraints,
                                      Callback callback) {
         return attach(component, constraints, callback, false, null);
     }
@@ -165,8 +166,8 @@ public class QuickSearch {
      * is taken from {@link JMenu#getPopupMenu()}.
      * @return An instance of QuickSearch class.
      */
-    public static QuickSearch attach(JComponent component, Object constraints,
-                                     Callback callback, boolean asynchronous, JMenu popupMenu) {
+    public static QuickSearch attach(JComponent component, @NullAllowed Object constraints,
+                                     Callback callback, boolean asynchronous, @NullAllowed JMenu popupMenu) {
         Object qso = component.getClientProperty(CLIENT_PROPERTY_KEY);
         if (qso instanceof QuickSearch) {
             throw new IllegalStateException("A quick search is attached to this component already, detach it first."); // NOI18N
@@ -434,7 +435,7 @@ public class QuickSearch {
         searchTextField.selectAll(); // Select an existing text for an easy rewrite
     }
     
-    protected void maybeShowPopup(MouseEvent evt, Component comp) {
+    protected void maybeShowPopup(@NullAllowed MouseEvent evt, Component comp) {
         if (evt != null && !SwingUtilities.isLeftMouseButton(evt)) {
             return;
         }
@@ -511,7 +512,7 @@ public class QuickSearch {
             this.findIcon = findIcon;
             animationTimer = new Timer(100, new ActionListener() {
 
-                ImageIcon icons[];
+                @NullAllowed ImageIcon icons[];
                 int index = 0;
 
                 @Override
@@ -574,7 +575,7 @@ public class QuickSearch {
         }
         
         LazyFire(QS_FIRE fire, String searchText, boolean forward,
-                 Consumer<String> newPrefixSetter) {
+                 @NullAllowed Consumer<String> newPrefixSetter) {
             this.fire = fire;
             //this.qsls = qsls;
             this.searchText = searchText;

@@ -21,6 +21,7 @@ package org.netbeans.modules.xml.dtd.grammar;
 
 import java.beans.FeatureDescriptor;
 import java.util.Enumeration;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.xml.api.model.*;
 import org.w3c.dom.Node;
 
@@ -30,6 +31,7 @@ import org.w3c.dom.Node;
  * @author  Petr Kuzel <petr.kuzel@sun.com>
  */
 public class DTDGrammarQueryProvider extends GrammarQueryManager {
+    @CheckForNull
     public Enumeration enabled(GrammarEnvironment ctx) {
         Enumeration en = ctx.getDocumentChildren();
         while (en.hasMoreElements()) {

@@ -23,6 +23,8 @@ import com.sun.source.doctree.DocTree;
 import com.sun.source.tree.*;
 import com.sun.source.util.SourcePositions;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreeScanner;
 import com.sun.source.util.Trees;
 
@@ -57,7 +59,7 @@ public class MoveMembersTransformer extends RefactoringVisitor {
 
     private static final int NOPOS = -2;
     private static final Set<Modifier> ALL_ACCESS_MODIFIERS = EnumSet.of(Modifier.PRIVATE, Modifier.PROTECTED, Modifier.PUBLIC);
-    private Problem problem;
+    @NullAllowed private Problem problem;
     private Collection<? extends TreePathHandle> allElements;
     private final Visibility visibility;
     private final HashMap<TreePathHandle, Boolean> usageOutsideOfPackage;
@@ -91,6 +93,7 @@ public class MoveMembersTransformer extends RefactoringVisitor {
         super.setWorkingCopy(workingCopy);
     }
 
+    @CheckForNull
     public Problem getProblem() {
         return problem;
     }
@@ -929,6 +932,7 @@ public class MoveMembersTransformer extends RefactoringVisitor {
         return comment;
     }
 
+    @CheckForNull
     private TreePathHandle isElementBeingMoved(Element el) {
         for (TreePathHandle mh : allElements) {
             Element element = mh.resolveElement(workingCopy);

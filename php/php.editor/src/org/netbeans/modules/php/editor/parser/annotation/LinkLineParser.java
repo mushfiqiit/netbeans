@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.php.editor.parser.annotation;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.spi.annotation.AnnotationLineParser;
 import org.netbeans.modules.php.spi.annotation.AnnotationParsedLine;
 
@@ -28,6 +29,7 @@ import org.netbeans.modules.php.spi.annotation.AnnotationParsedLine;
 class LinkLineParser implements AnnotationLineParser {
     static final String ANNOTATION_NAME = "link"; //NOI18N
 
+    @CheckForNull
     @Override
     public AnnotationParsedLine parse(final String line) {
         AnnotationParsedLine result = null;

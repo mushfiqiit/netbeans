@@ -26,6 +26,7 @@ import javax.swing.Action;
 
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.extexecution.ExecutionDescriptor.RerunCallback;
 import org.netbeans.api.extexecution.ExecutionDescriptor.RerunCondition;
 import org.netbeans.api.extexecution.ExecutionService;
@@ -43,13 +44,13 @@ import org.openide.windows.InputOutput;
  */
 public final class RerunAction extends AbstractAction implements ChangeListener {
 
-    private InputOutput parent;
+    @NullAllowed private InputOutput parent;
 
-    private ExecutionService service;
+    @NullAllowed private ExecutionService service;
 
-    private RerunCondition condition;
+    @NullAllowed private RerunCondition condition;
 
-    private RerunCallback callback;
+    @NullAllowed private RerunCallback callback;
 
     private ChangeListener listener;
 
@@ -71,7 +72,7 @@ public final class RerunAction extends AbstractAction implements ChangeListener 
         }
     }
 
-    public void setRerunCondition(RerunCondition condition) {
+    public void setRerunCondition(@NullAllowed RerunCondition condition) {
         synchronized (this) {
             if (this.condition != null) {
                 this.condition.removeChangeListener(listener);
@@ -85,7 +86,7 @@ public final class RerunAction extends AbstractAction implements ChangeListener 
         stateChanged(null);
     }
 
-    public void setRerunCallback(RerunCallback callback) {
+    public void setRerunCallback(@NullAllowed RerunCallback callback) {
         synchronized (this) {
             this.callback = callback;
         }
@@ -111,7 +112,7 @@ public final class RerunAction extends AbstractAction implements ChangeListener 
         }
     }
 
-    public void stateChanged(ChangeEvent e) {
+    public void stateChanged(@NullAllowed ChangeEvent e) {
         Boolean value = null;
         synchronized (this) {
             if (condition != null) {
@@ -159,7 +160,7 @@ public final class RerunAction extends AbstractAction implements ChangeListener 
             return accessor;
         }
 
-        public abstract Future<Integer> run(ExecutionService service, InputOutput required);
+        public abstract Future<Integer> run(ExecutionService service, @NullAllowed InputOutput required);
     }
 
 }

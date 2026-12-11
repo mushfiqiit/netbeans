@@ -23,6 +23,7 @@ import java.beans.PropertyChangeListener;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.ProjectManager;
 import org.openide.filesystems.FileObject;
 import org.netbeans.api.queries.FileBuiltQuery;
@@ -44,7 +45,7 @@ import org.openide.util.Mutex.Action;
  */
 final class FileBuiltQueryImpl implements FileBuiltQueryImplementation, PropertyChangeListener {
 
-    private FileBuiltQueryImplementation delegate;
+    @NullAllowed private FileBuiltQueryImplementation delegate;
     private final AntProjectHelper helper;
     private final PropertyEvaluator evaluator;
     private final SourceRoots sourceRoots;

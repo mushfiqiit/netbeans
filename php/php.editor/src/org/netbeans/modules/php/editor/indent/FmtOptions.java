@@ -49,6 +49,8 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.settings.SimpleValueNames;
 import org.netbeans.editor.BaseDocument;
 import org.netbeans.modules.editor.indent.api.Reformat;
@@ -240,7 +242,7 @@ public final class FmtOptions {
     public static final String ALIASES_CAPITALS_OF_NAMESPACES = "aliasesCapitalsOfNamespacesNames"; //NOI18N
     public static final String PUT_IN_PSR12_ORDER = "putInPSR12Order"; //NOI18N
     public static final String USES_KEEP_EXISTING_TYPE_ORDER = "usesKeepExistingTypeOrder"; //NOI18N
-    public static CodeStyleProducer codeStyleProducer;
+    @NullAllowed public static CodeStyleProducer codeStyleProducer;
 
     private FmtOptions() {
     }
@@ -482,7 +484,7 @@ public final class FmtOptions {
         private final String id;
         protected final JPanel panel;
         private final List<JComponent> components = new LinkedList<>();
-        private JEditorPane previewPane;
+        @NullAllowed private JEditorPane previewPane;
         private final Preferences preferences;
         private final Preferences previewPrefs;
 
@@ -793,6 +795,7 @@ public final class FmtOptions {
             return null;
         }
 
+        @CheckForNull
         private static ComboItem whichItem(String value, ComboBoxModel model) {
 
             for (int i = 0; i < model.getSize(); i++) {
@@ -834,6 +837,7 @@ public final class FmtOptions {
             map.put(key, value);
         }
 
+        @CheckForNull
         @Override
         protected String getSpi(String key) {
             return (String) map.get(key);
@@ -891,6 +895,7 @@ public final class FmtOptions {
             throw new UnsupportedOperationException("Not supported yet.");
         }
 
+        @CheckForNull
         @Override
         protected String getSpi(String key) {
             for (Preferences p : delegates) {

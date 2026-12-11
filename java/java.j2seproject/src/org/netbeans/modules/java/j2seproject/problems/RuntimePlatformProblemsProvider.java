@@ -41,6 +41,7 @@ import java.util.logging.Logger;
 import javax.swing.JButton;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.platform.JavaPlatform;
@@ -95,7 +96,7 @@ public class RuntimePlatformProblemsProvider implements ProjectProblemsProvider,
     //@GuardedBy("this")
     private long eventId;
     //@GuardedBy("this")
-    private Collection<? extends ProjectProblem> problemCache;
+    @NullAllowed private Collection<? extends ProjectProblem> problemCache;
 
     public RuntimePlatformProblemsProvider(@NonNull final Project project) {
         Parameters.notNull("project", project); //NOI18N
@@ -283,6 +284,7 @@ public class RuntimePlatformProblemsProvider implements ProjectProblemsProvider,
         });
     }
 
+    @CheckForNull
     private static JavaPlatform findPlatform(@NonNull final String platformId)  {
         for (JavaPlatform jp : JavaPlatformManager.getDefault().getInstalledPlatforms()) {
             if (platformId.equals(jp.getProperties().get(J2SEProjectProperties.PROP_PLATFORM_ANT_NAME))) {
@@ -535,7 +537,7 @@ public class RuntimePlatformProblemsProvider implements ProjectProblemsProvider,
         }
 
         @Override
-        public void stateChanged(ChangeEvent e) {
+        public void stateChanged(@NullAllowed ChangeEvent e) {
             setEnabled(panel.hasValidData());
         }
 

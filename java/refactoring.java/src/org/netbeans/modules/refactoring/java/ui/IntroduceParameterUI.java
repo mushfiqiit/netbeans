@@ -30,6 +30,8 @@ import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.swing.JEditorPane;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.fileinfo.NonRecursiveFolder;
 import org.netbeans.api.java.lexer.JavaTokenId;
 import org.netbeans.api.java.source.CompilationInfo;
@@ -57,7 +59,7 @@ public class IntroduceParameterUI implements RefactoringUI, JavaRefactoringUIFac
     private TreePathHandle expression;
     private IntroduceParameterPanel panel;
     private IntroduceParameterRefactoring refactoring;
-    private Lookup lookup;
+    @NullAllowed private Lookup lookup;
     
     /** Creates a new instance of IntroduceParameterUI */
     private IntroduceParameterUI(TreePathHandle expression) {
@@ -69,6 +71,7 @@ public class IntroduceParameterUI implements RefactoringUI, JavaRefactoringUIFac
         this.lookup = lookup;
     }
     
+    @CheckForNull
     @Override
     public RefactoringUI create(CompilationInfo info, TreePathHandle[] handles, FileObject[] files, NonRecursiveFolder[] packages) {
         if(handles.length > 0) {
@@ -108,6 +111,7 @@ public class IntroduceParameterUI implements RefactoringUI, JavaRefactoringUIFac
         return false;
     }
     
+    @CheckForNull
     private Problem setParameters(boolean checkOnly) {
         Problem problem = null;
         refactoring.setFinal(panel.isDeclareFinal());
@@ -128,11 +132,13 @@ public class IntroduceParameterUI implements RefactoringUI, JavaRefactoringUIFac
         return NbBundle.getMessage(IntroduceParameterUI.class, "LBL_IntroduceParameter");
     }
     
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         return setParameters(true);
     }
 
+    @CheckForNull
     @Override
     public Problem setParameters() {
         return setParameters(false);

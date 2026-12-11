@@ -31,7 +31,7 @@ public final class PhingPreferences {
     private final Project project;
 
     // @GuardedBy("this")
-    private Preferences sharedPreferences;
+    @NullAllowed private Preferences sharedPreferences;
 
 
     public PhingPreferences(Project project) {

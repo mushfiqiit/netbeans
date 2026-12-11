@@ -33,6 +33,7 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.StyleConstants;
 import javax.swing.text.StyledDocument;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.editor.settings.AttributesUtilities;
@@ -187,6 +188,7 @@ public class EditorTestPerformer extends ParserResultTask<TestResult>{
             return "Put actual output into golden section";
         }
 
+        @CheckForNull
         @Override
         public ChangeInfo implement() throws Exception {
             NbDocument.runAtomic(doc, () -> {

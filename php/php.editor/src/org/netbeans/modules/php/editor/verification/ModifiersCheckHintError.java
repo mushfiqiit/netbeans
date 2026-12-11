@@ -1225,7 +1225,7 @@ public class ModifiersCheckHintError extends HintErrorRule {
             this(doc, modifier, elementOffset, null);
         }
 
-        public RemoveModifierFix(BaseDocument doc, String modifier, int elementOffset, OffsetRange offsetRange) {
+        public RemoveModifierFix(BaseDocument doc, String modifier, int elementOffset, @NullAllowed OffsetRange offsetRange) {
             super(doc, modifier, CodeUtils.EMPTY_STRING, elementOffset, offsetRange);
         }
 
@@ -1243,14 +1243,14 @@ public class ModifiersCheckHintError extends HintErrorRule {
 
         protected final String modifier;
         private final int elementOffset;
-        private final OffsetRange offsetRange;
+        @NullAllowed private final OffsetRange offsetRange;
         private final String newModifier;
 
         public ChangeModifierFix(BaseDocument doc, String modifier, String newModifier, int elementOffset) {
             this(doc, modifier, newModifier, elementOffset, null);
         }
 
-        public ChangeModifierFix(BaseDocument doc, String modifier, String newModifier, int elementOffset, OffsetRange offsetRange) {
+        public ChangeModifierFix(BaseDocument doc, String modifier, String newModifier, int elementOffset, @NullAllowed OffsetRange offsetRange) {
             super(doc);
             this.offsetRange = offsetRange;
             this.modifier = modifier;

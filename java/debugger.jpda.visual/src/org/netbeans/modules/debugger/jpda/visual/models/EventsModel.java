@@ -42,6 +42,8 @@ import javax.swing.Action;
 import javax.swing.JList;
 import javax.swing.JScrollPane;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.jpda.JPDADebugger;
 import org.netbeans.modules.debugger.jpda.EditorContextBridge;
 import org.netbeans.modules.debugger.jpda.JPDADebuggerImpl;
@@ -94,10 +96,10 @@ public class EventsModel implements TreeModel, NodeModel, TableModel, NodeAction
     
     private Set<ModelListener> listeners = new CopyOnWriteArraySet<ModelListener>();
     
-    private JavaComponentInfo selectedCI = null;
+    @NullAllowed private JavaComponentInfo selectedCI = null;
     private final List<RemoteEvent> events = new ArrayList<RemoteEvent>();
-    private volatile List<RemoteListener> customListenersList;
-    private volatile List<RemoteListener> swingListenersList;
+    @NullAllowed private volatile List<RemoteListener> customListenersList;
+    @NullAllowed private volatile List<RemoteListener> swingListenersList;
     private JPDADebugger debugger;
     private final Map<ObjectReference, Set<LoggingEventListener>> loggingListeners =
             new HashMap<ObjectReference, Set<LoggingEventListener>>();
@@ -375,6 +377,7 @@ public class EventsModel implements TreeModel, NodeModel, TableModel, NodeAction
         return null;
     }
 
+    @CheckForNull
     @Override
     public String getShortDescription(Object node) throws UnknownTypeException {
         if (node instanceof RemoteListener) {
@@ -539,7 +542,7 @@ public class EventsModel implements TreeModel, NodeModel, TableModel, NodeAction
         }
 
         @Override
-        public void actionPerformed(ActionEvent e) {
+        public void actionPerformed(@NullAllowed ActionEvent e) {
             final JavaComponentInfo ci = selectedCI;
             if (ci == null) return ;
             final ReferenceType[] listenerClasses;
@@ -609,6 +612,7 @@ public class EventsModel implements TreeModel, NodeModel, TableModel, NodeAction
             });
         }
         
+        @CheckForNull
         private ReferenceType[] selectListenerClass(JavaComponentInfo ci, Collection<LoggingEventListener> listenersToRemove) {
             List<ReferenceType> attachableListeners = RemoteServices.getAttachableListeners(ci);
             //System.err.println("Attachable Listeners = "+attachableListeners);
@@ -747,6 +751,7 @@ public class EventsModel implements TreeModel, NodeModel, TableModel, NodeAction
             
         }
         
+        @CheckForNull
         private ReferenceType getReferenceType(VirtualMachine vm, String name) {
             ReferenceType clazz = null;
             try {
@@ -764,6 +769,7 @@ public class EventsModel implements TreeModel, NodeModel, TableModel, NodeAction
             return clazz;
         }
         
+        @CheckForNull
         private String selectListenerClass(JavaComponentInfo ci) {
             List<ReferenceType> attachableListeners = RemoteServices.getAttachableListeners(ci);
             //System.err.println("Attachable Listeners = "+attachableListeners);
@@ -886,8 +892,8 @@ public class EventsModel implements TreeModel, NodeModel, TableModel, NodeAction
     private static class Stack {
         
         private String[] stack;
-        private String listener = null;
-        private Element[] elements = null;
+        @NullAllowed private String listener = null;
+        @NullAllowed private Element[] elements = null;
         
         public Stack(String[] stack) {
             this.stack = stack;
@@ -908,8 +914,8 @@ public class EventsModel implements TreeModel, NodeModel, TableModel, NodeAction
             private String line;
             private boolean parsed = false;
             private String className;
-            private String methodName;
-            private String fileName;
+            @NullAllowed private String methodName;
+            @NullAllowed private String fileName;
             private int lineNumber;
             
             // <class name>.<method>(<file name>:<line number>)
@@ -934,11 +940,13 @@ public class EventsModel implements TreeModel, NodeModel, TableModel, NodeAction
                 return className;
             }
             
+            @CheckForNull
             public String getMethodName() {
                 parse();
                 return methodName;
             }
             
+            @CheckForNull
             public String getFileName() {
                 parse();
                 return fileName;

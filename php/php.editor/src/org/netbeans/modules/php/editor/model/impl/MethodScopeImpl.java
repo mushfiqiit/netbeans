@@ -22,6 +22,8 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.spi.indexing.support.IndexDocument;
 import org.netbeans.modules.php.editor.PredefinedSymbols;
 import org.netbeans.modules.php.editor.api.PhpElementKind;
@@ -56,8 +58,8 @@ final class MethodScopeImpl extends FunctionScopeImpl implements MethodScope, Va
 
     private final String classNormName;
     private boolean scanned;
-    private MethodDeclaration originalNode;
-    private ModelVisitor visitor;
+    @NullAllowed private MethodDeclaration originalNode;
+    @NullAllowed private ModelVisitor visitor;
 
     static {
         for (String methodName : PredefinedSymbols.MAGIC_METHODS) {
@@ -116,6 +118,7 @@ final class MethodScopeImpl extends FunctionScopeImpl implements MethodScope, Va
         return super.getDeclaredVariables();
     }
 
+    @CheckForNull
     @Override
     public String getDeclaredReturnType() {
         scan();

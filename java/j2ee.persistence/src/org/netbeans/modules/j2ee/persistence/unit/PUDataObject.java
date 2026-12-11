@@ -27,6 +27,7 @@ import java.io.Writer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.j2ee.persistence.dd.PersistenceMetadata;
@@ -83,7 +84,7 @@ public class PUDataObject extends XmlMultiViewDataObject {
      */
     public static final int UPDATE_DELAY = 200;
     private static final int TYPE_TOOLBAR = 0;
-    private Persistence persistence;
+    @NullAllowed private Persistence persistence;
     private static final String DESIGN_VIEW_ID = "persistence_multiview_design"; // NOI18N
     private static final Logger LOG = Logger.getLogger(PUDataObject.class.getName());
     public static final String NO_UI_PU_CLASSES_CHANGED = "non ui pu classes modified";  //NOI18N

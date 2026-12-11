@@ -26,6 +26,8 @@ import java.util.Map.Entry;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.git.utils.GitUtils;
 import org.netbeans.modules.versioning.spi.VCSContext;
 import org.netbeans.modules.versioning.util.Utils;
@@ -43,7 +45,7 @@ public abstract class SingleRepositoryAction extends GitAction {
         this(null);
     }
 
-    protected SingleRepositoryAction (String iconResource) {
+    protected SingleRepositoryAction (@NullAllowed String iconResource) {
         super(iconResource);
     }
     
@@ -68,6 +70,7 @@ public abstract class SingleRepositoryAction extends GitAction {
     
     protected abstract void performAction (File repository, File[] roots, VCSContext context);
 
+    @CheckForNull
     protected static Entry<File, File[]> getActionRoots (VCSContext context) {
         Set<File> repositories = GitUtils.getRepositoryRoots(context);
         if (repositories.isEmpty()) {

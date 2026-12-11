@@ -30,6 +30,7 @@ import java.util.Map.Entry;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.csl.spi.support.CancelSupport;
 import org.netbeans.modules.php.api.util.StringUtils;
@@ -164,7 +165,7 @@ class OccurenceBuilder {
     private Map<PropertyHookDeclarationInfo, PropertyHookScope> propertyHookDeclarations;
     private Map<ASTNodeInfo<FieldAccess>, Scope> fieldInvocations;
     private volatile ElementInfo elementInfo;
-    private volatile ElementInfo promotedVariableElementInfo;
+    @NullAllowed private volatile ElementInfo promotedVariableElementInfo;
     private Map<ASTNodeInfo<GotoLabel>, Scope> gotoLabel;
     private Map<ASTNodeInfo<GotoStatement>, Scope> gotoStatement;
     private Map<ASTNodeInfo<Expression>, Scope> useAliases;
@@ -266,7 +267,7 @@ class OccurenceBuilder {
         }
     }
 
-    void prepare(Variable variable, Scope scope) {
+    void prepare(Variable variable, @NullAllowed Scope scope) {
         if (canBePrepared(variable, scope)) {
             ASTNodeInfo<Variable> node = ASTNodeInfo.create(variable);
             variables.put(node, scope);
@@ -2526,6 +2527,7 @@ class OccurenceBuilder {
         }
     }
 
+    @CheckForNull
     Occurence build(FileScopeImpl fileScope, final int offset) {
         Occurence retval = findOccurenceByOffset(offset);
         if (retval == null && setElementInfo(offset)) {
@@ -2557,6 +2559,7 @@ class OccurenceBuilder {
         }
     }
 
+    @CheckForNull
     private Occurence findOccurenceByOffset(final int offset) {
         Occurence retval = null;
         for (Occurence occ : cachedOccurences) {
@@ -2568,7 +2571,7 @@ class OccurenceBuilder {
         return retval;
     }
 
-    private boolean canBePrepared(ASTNode node, ModelElement scope) {
+    private boolean canBePrepared(ASTNode node, @NullAllowed ModelElement scope) {
         return scope != null && node != null;
     }
 
@@ -2655,7 +2658,8 @@ class OccurenceBuilder {
     }
 
     // #247082 - 'self', '$this' etc. can be used also inside anonymous functions
-    private static QualifiedName resolveClassName(QualifiedName clzName, Scope scope) {
+    @CheckForNull
+    private static QualifiedName resolveClassName(QualifiedName clzName, @NullAllowed Scope scope) {
         if (!clzName.getKind().isUnqualified()) {
             return clzName;
         }
@@ -2687,7 +2691,7 @@ class OccurenceBuilder {
     private class OccurenceImpl implements Occurence {
         private final OffsetRange occurenceRange;
         private final PhpElement declaration;
-        private Collection<? extends PhpElement> allDeclarations;
+        @NullAllowed private Collection<? extends PhpElement> allDeclarations;
         private Accuracy accuracy = Accuracy.EXACT;
 
         public OccurenceImpl(Collection<? extends PhpElement> allDeclarations, OffsetRange occurenceRange) {
@@ -2775,6 +2779,7 @@ class OccurenceBuilder {
             return scope;
         }
 
+        @CheckForNull
         public FileScope getFileScope() {
             return ModelUtils.getFileScope(scope);
         }
@@ -2853,6 +2858,7 @@ class OccurenceBuilder {
             return getModelElemnt().getName();
         }
 
+        @CheckForNull
         public ASTNodeInfo.Kind getKind() {
             ASTNodeInfo nodeInfo = getNodeInfo();
             if (nodeInfo != null) {

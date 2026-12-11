@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.php.project.ui.actions;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.php.project.PhpProject;
 import org.netbeans.modules.php.project.ProjectPropertiesSupport;
 import org.netbeans.modules.php.project.ui.actions.support.CommandUtils;
@@ -67,6 +68,7 @@ public class RunTestCommand extends Command implements Displayable {
         return DISPLAY_NAME;
     }
 
+    @CheckForNull
     private FileObject findTest(Lookup context) {
         FileObject fo = CommandUtils.fileForContextOrSelectedNodes(context, ProjectPropertiesSupport.getSourcesDirectory(getProject()));
         if (fo == null) {

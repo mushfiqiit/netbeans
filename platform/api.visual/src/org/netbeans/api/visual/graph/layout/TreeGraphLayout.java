@@ -18,6 +18,7 @@
  */
 package org.netbeans.api.visual.graph.layout;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.graph.GraphScene;
 import org.netbeans.api.visual.widget.Widget;
 
@@ -111,7 +112,7 @@ public class TreeGraphLayout<N, E> extends GraphLayout<N, E> {
         private Rectangle relativeBounds;
         private int space;
         private int totalSpace;
-        private Point point;
+        @NullAllowed private Point point;
 
         private Node (N node, HashSet<N> loadedSet) {
             this.node = node;

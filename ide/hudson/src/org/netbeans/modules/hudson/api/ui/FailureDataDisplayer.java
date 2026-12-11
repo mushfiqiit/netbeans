@@ -20,6 +20,8 @@ package org.netbeans.modules.hudson.api.ui;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.hudson.api.HudsonJobBuild;
 import org.netbeans.modules.hudson.api.HudsonMavenModuleBuild;
 import org.netbeans.modules.hudson.spi.BuilderConnector.FailureDataProvider;
@@ -60,9 +62,9 @@ public interface FailureDataDisplayer {
      */
     public static final class Suite {
 
-        private String name;
-        private String stdout;
-        private String stderr;
+        @NullAllowed private String name;
+        @NullAllowed private String stdout;
+        @NullAllowed private String stderr;
         private long duration;
         private final List<Case> cases = new ArrayList<Case>();
 
@@ -70,10 +72,12 @@ public interface FailureDataDisplayer {
             return name;
         }
 
+        @CheckForNull
         public String getStdout() {
             return stdout;
         }
 
+        @CheckForNull
         public String getStderr() {
             return stderr;
         }
@@ -82,15 +86,15 @@ public interface FailureDataDisplayer {
             return duration;
         }
 
-        public void setName(String name) {
+        public void setName(@NullAllowed String name) {
             this.name = name;
         }
 
-        public void setStdout(String stdout) {
+        public void setStdout(@NullAllowed String stdout) {
             this.stdout = stdout;
         }
 
-        public void setStderr(String stderr) {
+        public void setStderr(@NullAllowed String stderr) {
             this.stderr = stderr;
         }
 
@@ -102,7 +106,7 @@ public interface FailureDataDisplayer {
             return cases;
         }
 
-        public void addCase(Case cs) {
+        public void addCase(@NullAllowed Case cs) {
             cases.add(cs);
         }
     }
@@ -112,9 +116,9 @@ public interface FailureDataDisplayer {
      */
     public static final class Case {
 
-        private String className;
-        private String name;
-        private String errorStackTrace;
+        @NullAllowed private String className;
+        @NullAllowed private String name;
+        @NullAllowed private String errorStackTrace;
         private long duration;
 
         public String getClassName() {
@@ -125,6 +129,7 @@ public interface FailureDataDisplayer {
             return name;
         }
 
+        @CheckForNull
         public String getErrorStackTrace() {
             return errorStackTrace;
         }
@@ -133,15 +138,15 @@ public interface FailureDataDisplayer {
             return duration;
         }
 
-        public void setClassName(String className) {
+        public void setClassName(@NullAllowed String className) {
             this.className = className;
         }
 
-        public void setName(String name) {
+        public void setName(@NullAllowed String name) {
             this.name = name;
         }
 
-        public void setErrorStackTrace(String errorStackTrace) {
+        public void setErrorStackTrace(@NullAllowed String errorStackTrace) {
             this.errorStackTrace = errorStackTrace;
         }
 

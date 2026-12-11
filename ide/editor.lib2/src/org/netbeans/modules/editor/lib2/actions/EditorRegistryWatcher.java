@@ -29,6 +29,7 @@ import javax.swing.Action;
 import javax.swing.SwingUtilities;
 import javax.swing.text.EditorKit;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.modules.editor.lib2.WeakReferenceStableList;
 
@@ -85,7 +86,7 @@ public class EditorRegistryWatcher implements PropertyChangeListener {
         }
     }
     
-    private void updateActiveActionInPresenters(JTextComponent c) {
+    private void updateActiveActionInPresenters(@NullAllowed JTextComponent c) {
         if (c == activeTextComponentRef.get()) {
             return;
         }

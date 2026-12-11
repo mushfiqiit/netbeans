@@ -25,6 +25,7 @@ import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.extexecution.ExecutionDescriptor;
@@ -86,8 +87,9 @@ public abstract class SassCli {
         return new SassExecutable(path);
     }
 
+    @CheckForNull
     @NbBundle.Messages("SassCli.executable.label=Sass executable")
-    public static String validate(String path) {
+    public static String validate(@NullAllowed String path) {
         return ExternalExecutableValidator.validateCommand(path, Bundle.SassCli_executable_label());
     }
 

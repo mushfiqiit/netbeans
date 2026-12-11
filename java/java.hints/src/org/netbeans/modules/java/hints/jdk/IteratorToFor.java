@@ -35,6 +35,8 @@ import com.sun.source.tree.Tree;
 import com.sun.source.tree.Tree.Kind;
 import com.sun.source.tree.VariableTree;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -82,6 +84,7 @@ import org.openide.util.NbBundle.Messages;
 })
 public class IteratorToFor {
 
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(value = "java.util.Iterator $it = $coll.iterator(); while ($it.hasNext()) {$type $elem = ($type) $it.next(); $rest$;}",
                 constraints = @ConstraintVariableType(variable = "$coll", type = "java.lang.Iterable")),
@@ -104,6 +107,7 @@ public class IteratorToFor {
                 JavaFixUtilities.rewriteFix(ctx, Bundle.FIX_IteratorToFor(), ctx.getPath(), "for ($type $elem : " + colString + ") {$rest$;}"));
     }
 
+    @CheckForNull
     @TriggerPatterns({
         @TriggerPattern(value = "for (java.util.Iterator $it = $coll.iterator(); $it.hasNext(); ) {$type $elem = ($type) $it.next(); $rest$;}",
                 constraints = @ConstraintVariableType(variable = "$coll", type = "java.lang.Iterable")),
@@ -186,6 +190,7 @@ public class IteratorToFor {
         SAFE_COLLECTION_METHODS.add("get"); // NOI18N
     }
     
+    @CheckForNull
     @TriggerPattern(value = "for (int $index = 0; $index < $col.size(); $index++) $statement;", constraints = @ConstraintVariableType(variable = "$col", type = "java.util.List"))
     public static ErrorDescription forListCollection(final HintContext ctx) {
         final boolean implicitThis = !ctx.getVariableNames().containsKey("$col"); // NOI18N
@@ -235,6 +240,7 @@ public class IteratorToFor {
                 v.toReplace, v.definedVariables).toEditorFix());
     }
     
+    @CheckForNull
     @TriggerPattern(value="for (int $index = 0; $index < $arr.length; $index++) $statement;", constraints=@ConstraintVariableType(variable="$arr", type="Object[]"))
     public static ErrorDescription forIndexedArray(final HintContext ctx) {
         AccessAndVarVisitor v = new AccessAndVarVisitor(ctx) {
@@ -266,7 +272,7 @@ public class IteratorToFor {
     }
 
     // adapted from org.netbeans.modules.java.hints.declarative.conditionapi.Matcher.referencedIn
-    private static boolean uses(final HintContext ctx, Collection<? extends TreePath> statements, TreePath var) {
+    private static boolean uses(final HintContext ctx, Collection<? extends TreePath> statements, @NullAllowed TreePath var) {
         final Element e = ctx.getInfo().getTrees().getElement(var);
         if (e == null) {
             return false;
@@ -301,7 +307,7 @@ public class IteratorToFor {
         return false;
     }
 
-    private static boolean iterable(HintContext ctx, TreePath collection, TreePath type) {
+    private static boolean iterable(HintContext ctx, @NullAllowed TreePath collection, @NullAllowed TreePath type) {
         TypeMirror collectionType = null;
         
         if (collection != null) {
@@ -329,11 +335,11 @@ public class IteratorToFor {
     
     private static final class ReplaceIndexedForEachLoop extends JavaFix {
 
-        private final TreePathHandle arrHandle;
+        @NullAllowed private final TreePathHandle arrHandle;
         private final List<TreePathHandle> toReplace;
         private final Set<String> definedVariables;
         
-        public ReplaceIndexedForEachLoop(CompilationInfo info, TreePath tp, TreePath arr, List<TreePath> toReplace, Set<String> definedVariables) {
+        public ReplaceIndexedForEachLoop(CompilationInfo info, TreePath tp, @NullAllowed TreePath arr, List<TreePath> toReplace, Set<String> definedVariables) {
             super(info, tp);
             this.arrHandle = arr == null ? null : TreePathHandle.create(arr, info);
             this.toReplace = new ArrayList<>();
@@ -349,6 +355,7 @@ public class IteratorToFor {
             return Bundle.FIX_IteratorToFor();
         }
 
+        @CheckForNull
         private String assignedToVariable(TransformationContext ctx, TypeMirror variableType, TreePath forStatement, List<TreePath> toReplace) {
             if (forStatement.getLeaf().getKind() != Kind.BLOCK) return null;
 

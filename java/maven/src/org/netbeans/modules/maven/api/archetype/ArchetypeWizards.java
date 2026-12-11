@@ -76,7 +76,7 @@ public class ArchetypeWizards {
         ArchetypeWizardUtils.logUsage(groupId, artifactId, version);
     }
 
-    public static ModelOperation<POMModel> addDependencyOperation(ProjectInfo info, String type) {
+    public static ModelOperation<POMModel> addDependencyOperation(ProjectInfo info, @NullAllowed String type) {
         return new ArchetypeWizardUtils.AddDependencyOperation(info, type);
     }
 
@@ -106,15 +106,15 @@ public class ArchetypeWizards {
      * @see TemplateRegistration
      * @see #TEMPLATE_FOLDER
      */
-    public static WizardDescriptor.InstantiatingIterator<?> definedArchetype(String groupId, String artifactId, String version, @NullAllowed String repository, String title) {
+    public static WizardDescriptor.InstantiatingIterator<?> definedArchetype(String groupId, String artifactId, String version, @NullAllowed String repository, @NullAllowed String title) {
         return definedArchetype(groupId, artifactId, version, repository, title, null);
     }
     /** 
      * @since 2.138
      */
     public static WizardDescriptor.InstantiatingIterator<?> definedArchetype(
-        String groupId, String artifactId, String version, @NullAllowed String repository, String title,
-        Map<String,String> defaultProps
+        String groupId, String artifactId, String version, @NullAllowed String repository, @NullAllowed String title,
+        @NullAllowed Map<String,String> defaultProps
     ) {
         Archetype arch = new Archetype();
         arch.setGroupId(groupId);

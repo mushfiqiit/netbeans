@@ -31,6 +31,7 @@ import java.util.Set;
 import javax.swing.JPanel;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.api.project.SourceGroup;
@@ -59,9 +60,9 @@ public class NewFileWizardIterator implements WizardDescriptor.InstantiatingIter
     private final CssPreprocessorType type;
 
     WizardDescriptor wizard;
-    private WizardDescriptor.Panel<WizardDescriptor> wizardPanel;
+    @NullAllowed private WizardDescriptor.Panel<WizardDescriptor> wizardPanel;
     // used in a background thread in instantiate() method
-    private volatile BottomPanel bottomPanel;
+    @NullAllowed private volatile BottomPanel bottomPanel;
 
 
     public NewFileWizardIterator(CssPreprocessorType type) {
@@ -281,7 +282,7 @@ public class NewFileWizardIterator implements WizardDescriptor.InstantiatingIter
         private final CssPreprocessorType type;
         private final ChangeSupport changeSupport = new ChangeSupport(this);
 
-        private volatile OptionsPanel panel;
+        @NullAllowed private volatile OptionsPanel panel;
         private volatile WizardDescriptor settings = null;
 
 

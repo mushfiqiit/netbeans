@@ -24,6 +24,8 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.util.HashMap;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.DebuggerManagerAdapter;
@@ -70,7 +72,7 @@ public class WatchesModel extends VariablesModel implements TreeModelFilter {
     
     private final RequestProcessor RP = new RequestProcessor(WatchesModel.class);
     private final Map<Watch, Pair<V8Value, String>> evaluatedWatches = new HashMap<>();
-    private WatchesListener wlistener;
+    @NullAllowed private WatchesListener wlistener;
 
     public WatchesModel(final ContextProvider contextProvider) {
         super(contextProvider);
@@ -149,6 +151,7 @@ public class WatchesModel extends VariablesModel implements TreeModelFilter {
         }
     }
     
+    @CheckForNull
     @Override
     public String getShortDescription(Object node)
             throws UnknownTypeException {
@@ -257,7 +260,7 @@ public class WatchesModel extends VariablesModel implements TreeModelFilter {
         }
     }
     
-    private void evaluateWatches(CallFrame frame) {
+    private void evaluateWatches(@NullAllowed CallFrame frame) {
         if (frame == null) {
             synchronized (evaluatedWatches) {
                 evaluatedWatches.clear();
@@ -325,11 +328,11 @@ public class WatchesModel extends VariablesModel implements TreeModelFilter {
     static final class WatchCB implements V8Debugger.CommandResponseCallback {
         
         private boolean responded;
-        private V8Value value;
-        private String error;
+        @NullAllowed private V8Value value;
+        @NullAllowed private String error;
 
         @Override
-        public synchronized void notifyResponse(V8Request request, V8Response response) {
+        public synchronized void notifyResponse(V8Request request, @NullAllowed V8Response response) {
             if (response != null) {
                 if (response.isSuccess()) {
                     this.error = null;

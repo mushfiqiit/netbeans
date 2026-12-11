@@ -19,6 +19,7 @@
 
 package org.netbeans.spi.java.queries;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.queries.AnnotationProcessingQuery;
 import org.netbeans.api.java.queries.AnnotationProcessingQuery.Result;
 import org.openide.filesystems.FileObject;
@@ -36,6 +37,7 @@ public interface AnnotationProcessingQueryImplementation {
      * @param file Java source file, Java package or source folder in question
      * @return non-null Result if this provider can provide annotation processing configuration for the given file/folder.
      */
+    @CheckForNull
     public Result getAnnotationProcessingOptions(FileObject file);
 
 }

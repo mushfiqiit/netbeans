@@ -30,6 +30,7 @@ import java.util.Map;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.java.queries.SourceForBinaryQuery;
 import org.netbeans.api.project.FileOwnerQuery;
@@ -57,6 +58,7 @@ public class GlobalSourceForBinaryQuery implements SourceForBinaryQueryImplement
 
     private final Map<URL, Reference<Project>> projectCache = new HashMap<>();
 
+    @CheckForNull
     @Override
     public Result findSourceRoots2(URL binaryRoot) {
         Reference<Project> cachedProject = projectCache.get(binaryRoot);
@@ -104,6 +106,7 @@ public class GlobalSourceForBinaryQuery implements SourceForBinaryQueryImplement
         }
     }
 
+    @CheckForNull
     @Override
     public SourceForBinaryQuery.Result findSourceRoots(URL binaryRoot) {
         return findSourceRoots2(binaryRoot);

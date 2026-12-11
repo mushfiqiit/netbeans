@@ -31,6 +31,8 @@ import javax.swing.Icon;
 import javax.swing.JButton;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.UpdateUnitProvider;
 import org.netbeans.api.autoupdate.UpdateUnitProviderFactory;
 import org.openide.util.ImageUtilities;
@@ -40,11 +42,11 @@ import org.openide.util.NbBundle;
  * @author  Radek Matous
  */
 public class UpdateUnitProviderPanel extends javax.swing.JPanel {
-    private DocumentListener listener;
-    private FocusListener focusNameListener;
-    private FocusListener focusUrlListener;
+    @NullAllowed private DocumentListener listener;
+    @NullAllowed private FocusListener focusNameListener;
+    @NullAllowed private FocusListener focusUrlListener;
     private final JButton bOK = new JButton(NbBundle.getMessage(UpdateUnitProviderPanel.class, "UpdateUnitProviderPanel_OK"));//NOI18N
-    private Set<String> namesOfProviders = null;
+    @NullAllowed private Set<String> namesOfProviders = null;
     private final boolean isEdit;
     private final String originalName;
     private final Icon errorIcon = ImageUtilities.loadImageIcon("org/netbeans/modules/autoupdate/ui/resources/error.png", false);
@@ -73,7 +75,7 @@ public class UpdateUnitProviderPanel extends javax.swing.JPanel {
         addListeners ();
     }
 
-    public void updateErrorMessage(String error) {
+    public void updateErrorMessage(@NullAllowed String error) {
         if (error == null) {
             errorLabel.setText("");
             errorLabel.setIcon(null);
@@ -107,6 +109,7 @@ public class UpdateUnitProviderPanel extends javax.swing.JPanel {
                     updateErrorMessage(getErrorMessage());
                 }
 
+                @CheckForNull
                 private String getErrorMessage() {
                     final String providerName = getProviderName();
                     String url = getProviderURL();

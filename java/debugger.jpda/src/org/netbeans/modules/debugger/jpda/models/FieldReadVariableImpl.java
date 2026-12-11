@@ -19,6 +19,7 @@
 package org.netbeans.modules.debugger.jpda.models;
 
 import com.sun.jdi.Value;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.jpda.Field;
 import org.netbeans.modules.debugger.jpda.JPDADebuggerImpl;
 
@@ -34,8 +35,8 @@ public class FieldReadVariableImpl extends AbstractObjectVariable {
     /** Creates a new instance of FieldReadVariableImpl */
     public FieldReadVariableImpl(
         JPDADebuggerImpl debugger,
-        Value readValue,
-        String parentID,
+        @NullAllowed Value readValue,
+        @NullAllowed String parentID,
         Field fieldVar
     ) {
         super (

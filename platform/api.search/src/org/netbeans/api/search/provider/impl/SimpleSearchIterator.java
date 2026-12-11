@@ -26,6 +26,8 @@ import java.util.NoSuchElementException;
 import java.util.Stack;
 import java.util.TreeMap;
 import java.util.concurrent.atomic.AtomicBoolean;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.search.SearchScopeOptions;
 import org.netbeans.api.search.provider.FileNameMatcher;
 import org.netbeans.api.search.provider.SearchListener;
@@ -57,7 +59,7 @@ public class SimpleSearchIterator extends AbstractFileObjectIterator {
      * <code>FileObject</code> to be returned the next time method {@link #next()}
      * is called
      */
-    private FileObject nextObject;
+    @NullAllowed private FileObject nextObject;
     /**
      * Search root
      */
@@ -77,7 +79,7 @@ public class SimpleSearchIterator extends AbstractFileObjectIterator {
      */
     public SimpleSearchIterator(FileObject root,
             SearchScopeOptions options,
-            List<SearchFilterDefinition> filters,
+            @NullAllowed List<SearchFilterDefinition> filters,
             SearchListener listener,
             AtomicBoolean terminated) {
         this.rootFile = root;
@@ -106,6 +108,7 @@ public class SimpleSearchIterator extends AbstractFileObjectIterator {
 
     /**
      */
+    @CheckForNull
     @Override
     public FileObject next() {
         if (!hasNext()) {

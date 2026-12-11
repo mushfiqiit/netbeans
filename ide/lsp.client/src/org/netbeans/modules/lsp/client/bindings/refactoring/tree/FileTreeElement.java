@@ -23,6 +23,7 @@ import java.beans.BeanInfo;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import org.netbeans.api.actions.Openable;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.refactoring.spi.ui.TreeElement;
@@ -63,6 +64,7 @@ public class FileTreeElement implements TreeElement, Openable {
         }
     }
 
+    @CheckForNull
     @Override
     public Icon getIcon() {
         try {

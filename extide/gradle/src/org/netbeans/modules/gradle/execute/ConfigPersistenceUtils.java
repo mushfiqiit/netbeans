@@ -21,6 +21,8 @@ package org.netbeans.modules.gradle.execute;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.api.execute.GradleExecConfiguration;
 import org.netbeans.spi.project.AuxiliaryConfiguration;
 import org.openide.xml.XMLUtil;
@@ -48,12 +50,13 @@ public final class ConfigPersistenceUtils {
     public static final String CONFIG_ATTRIBUTE_NAME = "name"; // NOI18N
     public static final String CONFIG_ATTRIBUTE_DISPLAY = "displayName"; // NOI18N
     
-    public static void writeConfigurations(List<GradleExecConfiguration> configs, AuxiliaryConfiguration aux, String configId, boolean shared) {
+    public static void writeConfigurations(List<GradleExecConfiguration> configs, AuxiliaryConfiguration aux, @NullAllowed String configId, boolean shared) {
         writeConfigurations0(configs, aux, configId, shared);
     }
 
     // for testing purposes
-    static Element writeConfigurations0(List<GradleExecConfiguration> configs, AuxiliaryConfiguration aux, String configId, boolean shared) {
+    @CheckForNull
+    static Element writeConfigurations0(List<GradleExecConfiguration> configs, AuxiliaryConfiguration aux, @NullAllowed String configId, boolean shared) {
         Element el = aux.getConfigurationFragment(CONFIG_ELEMENT_CONFIGURATIONS, CONFIG_NAMESPACE, shared);
         boolean defConfig = shared || (null == configId || GradleExecConfiguration.DEFAULT.equals(configId));
         if (el == null) {

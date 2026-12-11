@@ -30,7 +30,9 @@ import java.util.WeakHashMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.css.editor.csl.CssLanguage;
 import org.netbeans.modules.css.indexing.CssIndexModelSupport;
@@ -101,7 +103,7 @@ public class CssIndex {
     private final Collection<FileObject> sourceRoots;
     private final ChangeSupport changeSupport;
 
-    private AllDependenciesMaps allDepsCache;
+    @NullAllowed private AllDependenciesMaps allDepsCache;
     private long allDepsCache_hashCode;
 
     /** Creates a new instance of JsfIndex */
@@ -153,6 +155,7 @@ public class CssIndex {
      * @return instance of the model or null if the model cann't be build upon the requested file index data.
      * @throws IOException
      */
+    @CheckForNull
     public <T extends CssIndexModel> T getIndexModel(Class factoryClass, FileObject file) throws IOException {
         if(file == null) {
             throw new NullPointerException("The file argument cannot be null!");
@@ -542,6 +545,7 @@ public class CssIndex {
     }
 
     //some hardcoded SASS logic here, may be refactored to some nice resolver SPI though :-)
+    @CheckForNull
     @SuppressWarnings("AssignmentToMethodParameter")
     private FileReference resolveImport(final FileObject source, String importedFileName) {
         //possibly remove the query part of the link
@@ -609,7 +613,7 @@ public class CssIndex {
 
     }
 
-    /* test */ static String createImpliedFileName(@NonNull String original, String extension, boolean underscore) {
+    /* test */ static String createImpliedFileName(@NonNull String original, @NullAllowed String extension, boolean underscore) {
         if(extension == null && !underscore) {
             //no change
             return original;

@@ -24,6 +24,7 @@ import java.beans.PropertyChangeSupport;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.UiUtils;
 import org.netbeans.modules.php.phpdoc.PhpDocScript;
 import org.netbeans.spi.options.OptionsPanelController;
@@ -86,7 +87,7 @@ public class PhpDocOptionsPanelController extends OptionsPanelController impleme
     }
 
     @Override
-    public JComponent getComponent(Lookup masterLookup) {
+    public JComponent getComponent(@NullAllowed Lookup masterLookup) {
         if (phpDocOptionsPanel == null) {
             phpDocOptionsPanel = new PhpDocOptionsPanel();
             phpDocOptionsPanel.addChangeListener(this);

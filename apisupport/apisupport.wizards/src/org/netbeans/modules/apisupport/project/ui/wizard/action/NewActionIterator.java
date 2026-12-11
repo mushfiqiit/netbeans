@@ -21,6 +21,7 @@ package org.netbeans.modules.apisupport.project.ui.wizard.action;
 
 import java.io.IOException;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.templates.TemplateRegistration;
 import org.netbeans.modules.apisupport.project.api.UIUtil;
 import org.netbeans.modules.apisupport.project.ui.wizard.common.BasicWizardIterator;
@@ -45,7 +46,7 @@ import org.openide.util.NbBundle.Messages;
 @Messages("template_action=Action")
 public final class NewActionIterator extends BasicWizardIterator {
 
-    private DataModel data;
+    @NullAllowed private DataModel data;
 
     public Set instantiate() throws IOException {
         CreatedModifiedFiles cmf = data.getCreatedModifiedFiles();

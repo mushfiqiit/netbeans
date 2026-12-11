@@ -24,6 +24,7 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Properties;
 import org.netbeans.api.io.Hyperlink;
 import org.netbeans.api.io.IOProvider;
@@ -92,14 +93,14 @@ public class IOManager {
     // public interface ........................................................
 
     private final LinkedList<Text> buffer = new LinkedList<Text>();
-    private RequestProcessor.Task task;
+    @NullAllowed private RequestProcessor.Task task;
     
     /**
      * Prints given text to the output.
      */
     public void println (
         String text, 
-        Line line
+        @NullAllowed Line line
     ) {
         println(text, line, false);
     }
@@ -109,7 +110,7 @@ public class IOManager {
      */
     public void println (
         String text, 
-        Line line,
+        @NullAllowed Line line,
         boolean important
     ) {
         print(text, line == null ? null : new HyperlinkRunnable(line), true, important);
@@ -123,7 +124,7 @@ public class IOManager {
      */
     public void print (
         String text,
-        Runnable action,
+        @NullAllowed Runnable action,
         boolean newLine,
         boolean important
     ) {
@@ -225,11 +226,11 @@ public class IOManager {
     
     private static class Text {
         final String text;
-        final Runnable action;
+        @NullAllowed final Runnable action;
         final boolean newLine;
         final boolean important;
         
-        private Text (String text, Runnable action, boolean newLine, boolean important) {
+        private Text (String text, @NullAllowed Runnable action, boolean newLine, boolean important) {
             this.text = text;
             this.action = action;
             this.newLine = newLine;

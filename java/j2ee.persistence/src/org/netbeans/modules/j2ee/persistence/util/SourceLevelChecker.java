@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.j2ee.persistence.util;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.spi.java.queries.SourceLevelQueryImplementation;
 import org.netbeans.spi.java.queries.SourceLevelQueryImplementation2;
@@ -50,6 +51,7 @@ public class SourceLevelChecker {
      *
      * @return source level for the project
      */
+    @CheckForNull
     public static String getSourceLevel(Project project) {
         String srcLevel = null;
         SourceLevelQueryImplementation2 sl2 = project.getLookup().lookup(SourceLevelQueryImplementation2.class);

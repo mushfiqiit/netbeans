@@ -19,6 +19,7 @@
 package org.netbeans.modules.j2ee.persistence.wizard.jpacontroller;
 
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.aggregate.ProgressContributor;
 import org.netbeans.modules.j2ee.persistence.wizard.fromdb.ProgressPanel;
 
@@ -37,7 +38,7 @@ public class ProgressReporterDelegate implements ProgressReporter {
      * @see org.netbeans.modules.j2ee.persistence.wizard.jpacontroller.ProgressReporter#progress(java.lang.String, int)
      */
     @Override
-    public void progress( String msg, int i ) {
+    public void progress( @NullAllowed String msg, int i ) {
         if ( msg != null ){
             contributor.progress(msg, i);
             panel.setText(msg);

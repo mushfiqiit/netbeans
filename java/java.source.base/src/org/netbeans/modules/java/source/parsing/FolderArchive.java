@@ -38,6 +38,7 @@ import java.util.function.Function;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.tools.JavaFileObject;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
@@ -60,10 +61,10 @@ public class FolderArchive implements Archive {
     private static final boolean normalize = Boolean.getBoolean("FolderArchive.normalize"); //NOI18N
     
     final File root;
-    volatile Charset encoding;
+    @NullAllowed volatile Charset encoding;
     
     private boolean sourceRootInitialized;
-    private URL sourceRoot;
+    @NullAllowed private URL sourceRoot;
 
     /** Creates a new instance of FolderArchive */
     public FolderArchive (final File root) {
@@ -145,7 +146,7 @@ public class FolderArchive implements Archive {
     }
 
     @Override
-    public JavaFileObject create (String relativePath, final JavaFileFilterImplementation filter) throws UnsupportedOperationException {
+    public JavaFileObject create (String relativePath, @NullAllowed final JavaFileFilterImplementation filter) throws UnsupportedOperationException {
         if (File.separatorChar != '/') {    //NOI18N
             relativePath = relativePath.replace('/', File.separatorChar);
         }
@@ -157,6 +158,7 @@ public class FolderArchive implements Archive {
     public void clear () {
     }
 
+    @CheckForNull
     @Override
     public JavaFileObject getFile(final @NonNull String name) {
         final String path = name.replace('/', File.separatorChar);        //NOI18N
@@ -196,6 +198,7 @@ public class FolderArchive implements Archive {
         return null;
     }
 
+    @CheckForNull
     @Override
     public URI getDirectory(String dirName) throws IOException {
         final String path = dirName.replace('/', File.separatorChar);        //NOI18N
@@ -222,6 +225,7 @@ public class FolderArchive implements Archive {
         return false;
     }
 
+    @CheckForNull
     private URL getBaseSourceRoot(final URL binRoot) {
         synchronized (this) {
             if (sourceRootInitialized) {

@@ -30,6 +30,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.classpath.GlobalPathRegistry;
 import org.netbeans.modules.javascript2.editor.index.JsIndexer;
@@ -62,10 +64,10 @@ public class ClassPathProviderImpl implements ClassPathProvider, PlatformProvide
     public static final AtomicBoolean JS_CLASSPATH_REGISTERED = new AtomicBoolean(false);
 
     // GuardedBy(ClassPathProviderImpl.class)
-    private static ClassPath cachedBootClassPath;
+    @NullAllowed private static ClassPath cachedBootClassPath;
 
     // GuardedBy(ClassPathProviderImpl.class)
-    private static List<FileObject> roots;
+    @NullAllowed private static List<FileObject> roots;
 
     /** Names of JavaScript signature bundles. */
     private static final StubsBundle[] STUBS_BUNDLES = { // Keep order, unittests assume core is first
@@ -73,6 +75,7 @@ public class ClassPathProviderImpl implements ClassPathProvider, PlatformProvide
         new StubsBundle("dom-stubs.zip", "dom-doc-stubs.zip"),  //NOI18N
     };
 
+    @CheckForNull
     @Override
     public ClassPath findClassPath(FileObject file, String type) {
         if (type.equals(BOOT_CP)) {

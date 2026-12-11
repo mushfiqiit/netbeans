@@ -24,6 +24,8 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
 import java.util.NoSuchElementException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * List holding non-null items weakly with automatic collection of GCed items.
@@ -153,6 +155,7 @@ public final class WeakReferenceStableList<E> {
             this.array = array;
         }
         
+        @CheckForNull
         @Override
         public E get(int index) {
             WeakRef<E> eRef = array[index];
@@ -173,7 +176,7 @@ public final class WeakReferenceStableList<E> {
             
             int index;
             
-            E next;
+            @NullAllowed E next;
             
             Itr() {
                 updateNext();

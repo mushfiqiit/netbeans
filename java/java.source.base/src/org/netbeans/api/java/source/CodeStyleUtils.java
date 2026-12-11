@@ -124,7 +124,7 @@ public final class CodeStyleUtils {
      * @return the capizalized name
      */
     @NonNull
-    public static String getCapitalizedName(CharSequence name) {
+    public static String getCapitalizedName(@NullAllowed CharSequence name) {
         StringBuilder sb = new StringBuilder(name);
         while (sb.length() > 1 && sb.charAt(0) == '_') { //NOI18N
             sb.deleteCharAt(0);

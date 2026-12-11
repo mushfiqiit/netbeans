@@ -32,6 +32,8 @@ import javax.swing.text.Document;
 import javax.swing.text.Element;
 import javax.swing.text.Position;
 import javax.swing.text.View;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Base class for views in editor view hierarchy.
@@ -65,7 +67,7 @@ public abstract class EditorView extends View {
      */
     private double rawEndVisualOffset; // 16=super + 8 = 24 bytes
 
-    public EditorView(Element element) {
+    public EditorView(@NullAllowed Element element) {
         super(element);
     }
 
@@ -216,6 +218,7 @@ public abstract class EditorView extends View {
     /**
      * {@inheritDoc}
      */
+    @CheckForNull
     @Override
     public final Shape modelToView(int offset, Shape alloc, Position.Bias bias) throws BadLocationException {
         checkBounds(offset);
@@ -274,6 +277,7 @@ public abstract class EditorView extends View {
     /**
      * {@inheritDoc}
      */
+    @CheckForNull
     @Override
     public final Shape modelToView(int offset0, Position.Bias bias0, int offset1, Position.Bias bias1,
             Shape alloc) throws BadLocationException
@@ -319,15 +323,18 @@ public abstract class EditorView extends View {
         }
     }
 
+    @CheckForNull
     public String getToolTipTextChecked(double x, double y, Shape allocation) {
         return null;
     }
 
+    @CheckForNull
     @Override
     public String getToolTipText(float x, float y, Shape allocation) {
             return getToolTipTextChecked(x, y, allocation); // Use coords in doubles
     }
 
+    @CheckForNull
     public JComponent getToolTip(double x, double y, Shape allocation) {
         return null;
     }
@@ -399,6 +406,7 @@ public abstract class EditorView extends View {
         }
     }
 
+    @CheckForNull
     public String findIntegrityError() {
         String err = null;
         if (getStartOffset() + getLength() != getEndOffset()) {
@@ -408,6 +416,7 @@ public abstract class EditorView extends View {
         return err;
     }
 
+    @CheckForNull
     public String findTreeIntegrityError() {
         String err = findIntegrityError();
         if (err == null) { // Check children

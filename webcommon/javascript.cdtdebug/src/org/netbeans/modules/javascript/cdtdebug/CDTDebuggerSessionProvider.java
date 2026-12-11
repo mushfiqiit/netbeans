@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.javascript.cdtdebug;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.debugger.ContextProvider;
 import org.netbeans.spi.debugger.SessionProvider;
 import org.openide.util.NbBundle;
@@ -54,6 +55,7 @@ public class CDTDebuggerSessionProvider extends SessionProvider {
         return Bundle.CTL_CDTRemoteAttach(dbg.getWebSocketDebuggerUrl().toASCIIString());
     }
 
+    @CheckForNull
     @Override
     public String getLocationName() {
         return null;

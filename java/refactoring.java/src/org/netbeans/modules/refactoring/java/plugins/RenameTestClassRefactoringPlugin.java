@@ -39,6 +39,8 @@ import java.util.logging.Logger;
 import javax.lang.model.element.Element;
 import javax.lang.model.element.ElementKind;
 import javax.lang.model.type.TypeKind;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.JavaSource;
 import org.netbeans.api.java.source.Task;
@@ -74,11 +76,13 @@ public class RenameTestClassRefactoringPlugin extends JavaRefactoringPlugin {
         treePathHandle = rename.getRefactoringSource().lookup(TreePathHandle.class);
     }
 
+    @CheckForNull
     @Override
     protected JavaSource getJavaSource(Phase phase) {
         return JavaSource.forFileObject(treePathHandle.getFileObject());
     }
 
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         if (!isRenameTestClass() && !isRenameTestClassMethod()) {
@@ -97,6 +101,7 @@ public class RenameTestClassRefactoringPlugin extends JavaRefactoringPlugin {
         return JavaPluginUtils.chainProblems(p, super.checkParameters());
     }
 
+    @CheckForNull
     @Override
     public Problem fastCheckParameters() {
         if (!isRenameTestClass() && !isRenameTestClassMethod()) {
@@ -118,6 +123,7 @@ public class RenameTestClassRefactoringPlugin extends JavaRefactoringPlugin {
         return JavaPluginUtils.chainProblems(p, super.fastCheckParameters());
     }
 
+    @CheckForNull
     @Override
     protected Problem preCheck(CompilationController javac) throws IOException {
         if (!isRenameTestClass() && !isRenameTestClassMethod()) {
@@ -134,6 +140,7 @@ public class RenameTestClassRefactoringPlugin extends JavaRefactoringPlugin {
         return JavaPluginUtils.chainProblems(p, super.preCheck(javac));
     }
 
+    @CheckForNull
     @Override
     public Problem prepare(RefactoringElementsBag reb) {
         if (!isRenameTestClass() && !isRenameTestClassMethod()) {
@@ -222,7 +229,7 @@ public class RenameTestClassRefactoringPlugin extends JavaRefactoringPlugin {
         inited = true;
     }
     
-    private static String newName(FileObject testedFile, FileObject testFile, String newName) {
+    private static String newName(FileObject testedFile, FileObject testFile, @NullAllowed String newName) {
         String testedName = testedFile.getName();
         String testName = testFile.getName();
         

@@ -20,6 +20,7 @@ package org.netbeans.modules.java.j2seplatform.queries;
 
 import java.net.URL;
 import java.util.Map;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.java.queries.JavadocForBinaryQuery;
 import org.netbeans.api.java.queries.JavadocForBinaryQuery.Result;
@@ -33,6 +34,7 @@ import org.openide.util.lookup.ServiceProvider;
 @ServiceProvider(service=JavadocForBinaryQueryImplementation.class) //position = last
 public class DefaultJavadocForBinaryQuery implements JavadocForBinaryQueryImplementation {
 
+    @CheckForNull
     @Override
     public Result findJavadoc(@NonNull final URL binaryRoot) {
         final Map<URL,? extends JavadocForBinaryQuery.Result> mapping = QueriesCache.getJavadoc().getRoots();

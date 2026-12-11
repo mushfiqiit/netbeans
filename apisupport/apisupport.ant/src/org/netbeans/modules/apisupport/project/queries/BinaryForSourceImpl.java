@@ -26,6 +26,7 @@ import java.net.URL;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.java.queries.BinaryForSourceQuery;
 import org.netbeans.api.java.queries.BinaryForSourceQuery.Result;
@@ -51,6 +52,7 @@ public class BinaryForSourceImpl implements BinaryForSourceQueryImplementation {
         this.cache = new ConcurrentHashMap<URI, Result>();
     }
 
+    @CheckForNull
     @Override
     public Result findBinaryRoots(@NonNull final URL sourceRoot) {
         try {

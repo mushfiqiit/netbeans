@@ -24,6 +24,7 @@ import java.util.logging.Logger;
 import org.apache.tools.ant.module.spi.AntEvent;
 import org.apache.tools.ant.module.spi.AntLogger;
 import org.apache.tools.ant.module.spi.AntSession;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.jshell.launch.ShellAgent;
 import org.netbeans.modules.jshell.launch.ShellLaunchManager;
 import org.openide.util.Lookup;
@@ -56,7 +57,7 @@ public class LaunchAntListener extends AntLogger {
         "run",
     };
     
-    private ShellLaunchManager mgr;
+    @NullAllowed private ShellLaunchManager mgr;
     
     private ShellLaunchManager getManager() {
         if (mgr == null) {

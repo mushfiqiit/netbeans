@@ -25,6 +25,7 @@ import javax.swing.Icon;
 import javax.swing.JButton;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.libs.git.GitBranch;
 import org.netbeans.modules.git.ui.shelve.ShelveChangesAction;
 import org.openide.DialogDescriptor;
@@ -126,7 +127,7 @@ class SaveStash implements DocumentListener {
     @Override
     public void changedUpdate (DocumentEvent e) { }
 
-    private void setInfoMessage (String message) {
+    private void setInfoMessage (@NullAllowed String message) {
         panel.lblInfo.setText(message);
         if (message == null || message.isEmpty()) {
             panel.lblInfo.setIcon(null);

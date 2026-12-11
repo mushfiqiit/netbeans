@@ -41,6 +41,8 @@ import javax.swing.JLabel;
 import org.checkerframework.checker.guieffect.qual.UIEffect;
 import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
 import org.checkerframework.checker.nullness.qual.NonNull;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Exceptions;
 import org.openide.util.NbBundle;
 
@@ -53,7 +55,7 @@ public class QuickPanel extends javax.swing.JPanel {
     private final DefaultComboBoxModel<Distribution> distrosModel = new DefaultComboBoxModel<>();
     private final SelectPackagePanel parentPanel;
 
-    private Pkg pkg;
+    @NullAllowed private Pkg pkg;
     private boolean ignoreChanges;
 
     @Deprecated
@@ -171,7 +173,7 @@ public class QuickPanel extends javax.swing.JPanel {
         return distrosModel;
     }
 
-    public void updateDistributions(List<Distribution> distributions, Distribution defaultDist) {
+    public void updateDistributions(List<Distribution> distributions, @NullAllowed Distribution defaultDist) {
         ignoreChanges = true;
         distrosModel.removeAllElements();
         distributions.stream()
@@ -286,6 +288,7 @@ public class QuickPanel extends javax.swing.JPanel {
         return versionsModel.getJDK(versions.getValue());
     }
 
+    @CheckForNull
     Pkg getSelectedPackage() {
         return pkg;
     }

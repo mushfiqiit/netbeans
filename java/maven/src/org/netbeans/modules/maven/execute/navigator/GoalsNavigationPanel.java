@@ -21,6 +21,7 @@ package org.netbeans.modules.maven.execute.navigator;
 
 import java.util.Collection;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.api.Constants;
 
 import org.netbeans.spi.navigator.NavigatorPanel;
@@ -40,9 +41,9 @@ import static org.netbeans.modules.maven.execute.navigator.Bundle.*;
     @NavigatorPanel.Registration(mimeType="application/maven-project", position=250, displayName="#GOALS_NAME")
 })
 public class GoalsNavigationPanel implements NavigatorPanel {
-    private GoalsPanel component;
+    @NullAllowed private GoalsPanel component;
     
-    protected Lookup.Result<DataObject> selection;
+    @NullAllowed protected Lookup.Result<DataObject> selection;
 
     protected final LookupListener selectionListener = new LookupListener() {
         @Override

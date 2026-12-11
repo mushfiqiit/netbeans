@@ -66,6 +66,7 @@ public final class ClientSideProjectConvertor implements ProjectConvertor {
     };
 
 
+    @CheckForNull
     @Override
     public Result isProject(FileObject projectDirectory) {
         assert projectDirectory != null;

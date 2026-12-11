@@ -21,6 +21,7 @@ package org.netbeans.modules.java.source.usages;
 
 import com.sun.tools.javac.api.ClientCodeWrapper;
 import java.net.URISyntaxException;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.preprocessorbridge.spi.VirtualSourceProvider;
 import java.io.File;
 import java.io.IOException;
@@ -55,7 +56,7 @@ public final class VirtualSourceProviderQuery {
     private VirtualSourceProviderQuery () {}
     
     private static final Lookup.Result<VirtualSourceProvider> result = Lookup.getDefault().lookupResult(VirtualSourceProvider.class);
-    private static Map<String,VirtualSourceProvider> ext2prov;
+    @NullAllowed private static Map<String,VirtualSourceProvider> ext2prov;
     private static final LookupListener l = new LookupListener() {
         public void resultChanged(LookupEvent ev) {
             reset();
@@ -165,7 +166,7 @@ public final class VirtualSourceProviderQuery {
         private final File root;
         private final Map<? extends File,Indexable> file2indexables;
         private final String rootURL;
-        private VirtualSourceProvider currentProvider;
+        @NullAllowed private VirtualSourceProvider currentProvider;
         final List<CompileTuple> res = new LinkedList<CompileTuple>();
         
         public R (final File root, final Map<? extends File, Indexable> file2indexables) throws IOException {

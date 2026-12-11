@@ -39,6 +39,8 @@ import com.sun.source.tree.Tree.Kind;
 import com.sun.source.tree.VariableTree;
 import com.sun.source.util.SourcePositions;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import com.sun.source.util.Trees;
 import org.netbeans.api.java.source.support.ErrorAwareTreeScanner;
@@ -233,11 +235,13 @@ public final class Utilities {
         return false;
     }
         
+    @CheckForNull
     public static TreePath getPathElementOfKind(Tree.Kind kind, TreePath path) {
         return getPathElementOfKind(EnumSet.of(kind), path);
     }
     
-    public static TreePath getPathElementOfKind(Set<Tree.Kind> kinds, TreePath path) {
+    @CheckForNull
+    public static TreePath getPathElementOfKind(Set<Tree.Kind> kinds, @NullAllowed TreePath path) {
         while (path != null) {
             if (kinds.contains(path.getLeaf().getKind()))
                 return path;
@@ -302,11 +306,11 @@ public final class Utilities {
         }
     }
     
-    public static CharSequence getTypeName(CompilationInfo info, TypeMirror type, boolean fqn) {
+    public static CharSequence getTypeName(CompilationInfo info, @NullAllowed TypeMirror type, boolean fqn) {
         return getTypeName(info, type, fqn, false);
     }
 
-    public static CharSequence getTypeName(CompilationInfo info, TypeMirror type, boolean fqn, boolean varArg) {
+    public static CharSequence getTypeName(CompilationInfo info, @NullAllowed TypeMirror type, boolean fqn, boolean varArg) {
         Set<TypeNameOptions> options = EnumSet.noneOf(TypeNameOptions.class);
         if (fqn) {
             options.add(TypeNameOptions.PRINT_FQN);
@@ -357,7 +361,7 @@ public final class Utilities {
         return refs;
     }
     
-    public static List<String> varNamesSuggestions(TypeMirror type, ElementKind kind, Set<Modifier> modifiers, String suggestedName, String prefix, Types types, Elements elements, Iterable<? extends Element> locals, CodeStyle codeStyle) {
+    public static List<String> varNamesSuggestions(TypeMirror type, ElementKind kind, Set<Modifier> modifiers, @NullAllowed String suggestedName, String prefix, Types types, Elements elements, Iterable<? extends Element> locals, CodeStyle codeStyle) {
         List<String> result = new ArrayList<String>();
         if (type == null && suggestedName == null)
             return result;
@@ -456,6 +460,7 @@ public final class Utilities {
         return result;
     }
 
+    @CheckForNull
     public static String varNameSuggestion(TreePath path) {
         return adjustName(varNameForPath(path));   
     }
@@ -689,6 +694,7 @@ public final class Utilities {
         return false;
     }
     
+    @CheckForNull
     private static String varNameForPath(TreePath path) {
         if (path == null)
             return null;
@@ -715,6 +721,7 @@ public final class Utilities {
         return varNameForTree(path.getLeaf());
     }
 
+    @CheckForNull
     private static String varNameForTree(Tree et) {
         if (et == null)
             return null;
@@ -757,6 +764,7 @@ public final class Utilities {
         }
     }
     
+    @CheckForNull
     private static String getSingular(String name) {
         if (name.endsWith("ies") && name.length() > 3) { //NOI18N
             return name.substring(0, name.length() - 3) + 'y';
@@ -767,7 +775,8 @@ public final class Utilities {
         return null;
     }
     
-    static String adjustName(String name) {
+    @CheckForNull
+    static String adjustName(@NullAllowed String name) {
         if (name == null || ERROR.contentEquals(name))
             return null;
         
@@ -792,6 +801,7 @@ public final class Utilities {
         }
     }
     
+    @CheckForNull
     private static String firstToLower(String name) {
         if (name.length() == 0)
             return null;
@@ -820,6 +830,7 @@ public final class Utilities {
         }
     }
 
+    @CheckForNull
     private static String guessLiteralName(String str) {
         if(str.isEmpty())
             return null;
@@ -875,7 +886,7 @@ public final class Utilities {
         return type;
     }
     
-    private static TypeMirror resolveCapturedTypeInt(CompilationInfo info, TypeMirror tm) {
+    private static TypeMirror resolveCapturedTypeInt(CompilationInfo info, @NullAllowed TypeMirror tm) {
         if (tm == null) return tm;
         
         TypeMirror orig = SourceUtils.resolveCapturedType(tm);

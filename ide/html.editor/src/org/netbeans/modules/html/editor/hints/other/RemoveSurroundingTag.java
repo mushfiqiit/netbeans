@@ -20,6 +20,7 @@ package org.netbeans.modules.html.editor.hints.other;
 
 import java.util.Collections;
 import javax.swing.text.BadLocationException;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.Hint;
 import org.netbeans.modules.csl.api.HintFix;
 import org.netbeans.modules.csl.api.HintSeverity;
@@ -136,6 +137,7 @@ public class RemoveSurroundingTag extends Hint {
         }
     }
 
+    @CheckForNull
     private static Element[] findPairNodesAtSelection(RuleContext context) {
         HtmlParserResult result = (HtmlParserResult) context.parserResult;
         if (context.selectionStart == -1 || context.selectionEnd == -1) {

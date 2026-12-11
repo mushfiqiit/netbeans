@@ -26,6 +26,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.java.j2sedeploy.J2SEDeployProperties;
 import org.netbeans.modules.java.j2seproject.api.J2SEPropertyEvaluator;
@@ -46,8 +48,9 @@ public final class JSEDeploymentCategoryProvider implements ProjectCustomizer.Co
     private static final String CAT_DEPLOYMENT = "Deployment"; // NOI18N
     
     private static final Map<String, J2SEDeployProperties> projectProperties = new HashMap<String, J2SEDeployProperties>();
-    private WeakReference<JSEDeploymentPanel> panelRef = null;
+    @NullAllowed private WeakReference<JSEDeploymentPanel> panelRef = null;
 
+    @CheckForNull
     @Override
     public Category createCategory(Lookup context) {
         boolean deploymentEnabled = true;

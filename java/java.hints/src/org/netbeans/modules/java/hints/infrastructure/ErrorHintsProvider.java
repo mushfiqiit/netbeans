@@ -50,6 +50,8 @@ import javax.swing.text.Position;
 import javax.swing.text.Position.Bias;
 import javax.swing.text.StyledDocument;
 import javax.tools.Diagnostic;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.EditorDocumentUtils;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.java.lexer.JavaTokenId;
@@ -116,11 +118,13 @@ public final class ErrorHintsProvider extends JavaParserResultTask {
     /**
      * @return errors for whole file
      */
+    @CheckForNull
     public List<ErrorDescription> computeErrors(CompilationInfo info, Document doc, String mimeType) throws IOException {
         return computeErrors(info, doc, null, mimeType);
     }
     
-    ErrorDescription processRule(CompilationInfo info, Integer forPosition, Diagnostic d, String code, Map<String, List<ErrorRule>> code2Rules,
+    @CheckForNull
+    ErrorDescription processRule(CompilationInfo info, @NullAllowed Integer forPosition, Diagnostic d, String code, Map<String, List<ErrorRule>> code2Rules,
             Map<Class, Data> data, Document doc, boolean processDefault) throws IOException {
         List<ErrorRule> rules = code2Rules.get(code);
         List<ErrorRule> allRules = rules == null ? new ArrayList<ErrorRule>() : new ArrayList<>(rules);
@@ -208,7 +212,8 @@ public final class ErrorHintsProvider extends JavaParserResultTask {
      * @return errors for line specified by forPosition
      * @throws IOException
      */
-    List<ErrorDescription> computeErrors(CompilationInfo info, Document doc, Integer forPosition, String mimeType) throws IOException {
+    @CheckForNull
+    List<ErrorDescription> computeErrors(CompilationInfo info, Document doc, @NullAllowed Integer forPosition, String mimeType) throws IOException {
         if ("text/x-javahints".equals(mimeType)) {
             if (info.getText().startsWith("//no-errors")) return Collections.emptyList();
         }
@@ -294,6 +299,7 @@ public final class ErrorHintsProvider extends JavaParserResultTask {
         return result;
     }
     
+    @CheckForNull
     public static Token findUnresolvedElementToken(CompilationInfo info, int offset) throws IOException {
         TokenHierarchy<?> th = info.getTokenHierarchy();
         TokenSequence<JavaTokenId> ts = th.tokenSequence(JavaTokenId.language());
@@ -348,6 +354,7 @@ public final class ErrorHintsProvider extends JavaParserResultTask {
         return null;
     }
 
+    @CheckForNull
     private static Token skipWhitespaces(TokenSequence<JavaTokenId> ts) {
         boolean cont = ts.moveNext();
 
@@ -362,6 +369,7 @@ public final class ErrorHintsProvider extends JavaParserResultTask {
         return ts.token();
     }
     
+    @CheckForNull
     private static int[] findUnresolvedElementSpan(CompilationInfo info, int offset) throws IOException {
         Token t = findUnresolvedElementToken(info, offset);
         
@@ -375,6 +383,7 @@ public final class ErrorHintsProvider extends JavaParserResultTask {
         return null;
     }
     
+    @CheckForNull
     public static TreePath findUnresolvedElement(CompilationInfo info, int offset) throws IOException {
         int[] span = findUnresolvedElementSpan(info, offset);
         
@@ -422,6 +431,7 @@ public final class ErrorHintsProvider extends JavaParserResultTask {
 
     private static final Set<JavaTokenId> WHITESPACE = EnumSet.of(JavaTokenId.BLOCK_COMMENT, JavaTokenId.JAVADOC_COMMENT, JavaTokenId.LINE_COMMENT, JavaTokenId.WHITESPACE);
     
+    @CheckForNull
     private int[] handlePossibleMethodInvocation(CompilationInfo info, Diagnostic d, final Document doc, int startOffset, int endOffset) throws IOException {
         int pos = (int) getPrefferedPosition(info, d);
         TreePath tp = info.getTreeUtilities().pathFor(pos + 1);
@@ -466,13 +476,13 @@ public final class ErrorHintsProvider extends JavaParserResultTask {
         private int endOffset;
         private final boolean rangePrepared;
         private final StyledDocument sdoc;
-        private final DataObject dobj;
+        @NullAllowed private final DataObject dobj;
         
-        private String text;
+        @NullAllowed private String text;
         private int lineOffset;
         private Position[] result = new Position[2];
 
-        public PosExtractor(CompilationInfo info, StyledDocument doc, int startOffset, int endOffset, DataObject dobj, boolean rangePrepared) {
+        public PosExtractor(CompilationInfo info, StyledDocument doc, int startOffset, int endOffset, @NullAllowed DataObject dobj, boolean rangePrepared) {
             this.info = info;
             this.sdoc = doc;
             this.startOffset = startOffset;
@@ -574,6 +584,7 @@ public final class ErrorHintsProvider extends JavaParserResultTask {
         
     }
     
+    @CheckForNull
     private Position[] getLine(CompilationInfo info, Diagnostic d, final Document doc, int startOffset, int endOffset) throws IOException {
         StyledDocument sdoc = (StyledDocument) doc;
         FileObject f = EditorDocumentUtils.getFileObject(doc);
@@ -772,7 +783,8 @@ public final class ErrorHintsProvider extends JavaParserResultTask {
         return Scheduler.EDITOR_SENSITIVE_TASK_SCHEDULER;
     }
 
-    private static int[] translatePositions(CompilationInfo info, int[] span) {
+    @CheckForNull
+    private static int[] translatePositions(CompilationInfo info, @NullAllowed int[] span) {
         if (span == null || span[0] == (-1) || span[1] == (-1))
             return null;
         
@@ -838,6 +850,7 @@ public final class ErrorHintsProvider extends JavaParserResultTask {
         return d.getPosition();
     }
 
+    @CheckForNull
     private static int[] findIdentifierSpan(CompilationInfo info, int offset) {
         TokenSequence<JavaTokenId> ts = info.getTokenHierarchy().tokenSequence(JavaTokenId.language());
 

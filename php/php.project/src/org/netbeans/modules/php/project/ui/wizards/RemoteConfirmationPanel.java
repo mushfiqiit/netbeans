@@ -28,6 +28,7 @@ import java.util.logging.Logger;
 import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.modules.php.project.connections.RemoteClient;
 import org.netbeans.modules.php.project.connections.RemoteException;
@@ -60,7 +61,7 @@ public class RemoteConfirmationPanel implements WizardDescriptor.Panel<WizardDes
     private RemoteConfirmationPanelVisual confirmationPanel = null;
     private WizardDescriptor descriptor = null;
     private volatile boolean canceled;
-    private volatile RemoteClient remoteClient;
+    @NullAllowed private volatile RemoteClient remoteClient;
 
     public RemoteConfirmationPanel(String[] steps) {
         this.steps = steps.clone();

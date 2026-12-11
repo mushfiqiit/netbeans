@@ -19,6 +19,7 @@
 package org.netbeans.modules.maven.model.settings.impl;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.maven.model.settings.Mirror;
 import org.netbeans.modules.maven.model.settings.ModelList;
 import org.netbeans.modules.maven.model.settings.Profile;
@@ -58,6 +59,7 @@ public class SettingsImpl extends SettingsComponentImpl implements Settings {
     // attributes
 
 
+    @CheckForNull
     @Override
     public List<Profile> getProfiles() {
         ModelList<Profile> childs = getChild(ProfileImpl.List.class);
@@ -96,6 +98,7 @@ public class SettingsImpl extends SettingsComponentImpl implements Settings {
         visitor.visit(this);
     }
 
+    @CheckForNull
     @Override
     public List<String> getActiveProfiles() {
         List<StringList> lists = getChildren(StringList.class);
@@ -140,6 +143,7 @@ public class SettingsImpl extends SettingsComponentImpl implements Settings {
         }
     }
 
+    @CheckForNull
     @Override
     public Profile findProfileById(String id) {
         assert id != null;
@@ -154,6 +158,7 @@ public class SettingsImpl extends SettingsComponentImpl implements Settings {
         return null;
     }
 
+    @CheckForNull
     @Override
     public List<String> getPluginGroups() {
         List<StringList> lists = getChildren(StringList.class);
@@ -198,6 +203,7 @@ public class SettingsImpl extends SettingsComponentImpl implements Settings {
         }
     }
 
+    @CheckForNull
     @Override
     public List<Proxy> getProxies() {
         ModelList<Proxy> childs = getChild(ProxyImpl.List.class);
@@ -229,6 +235,7 @@ public class SettingsImpl extends SettingsComponentImpl implements Settings {
         }
     }
 
+    @CheckForNull
     @Override
     public List<Server> getServers() {
         ModelList<Server> childs = getChild(ServerImpl.List.class);
@@ -260,6 +267,7 @@ public class SettingsImpl extends SettingsComponentImpl implements Settings {
         }
     }
 
+    @CheckForNull
     @Override
     public List<Mirror> getMirrors() {
         ModelList<Mirror> childs = getChild(MirrorImpl.List.class);
@@ -291,6 +299,7 @@ public class SettingsImpl extends SettingsComponentImpl implements Settings {
         }
     }
 
+    @CheckForNull
     @Override
     public Mirror findMirrorById(String id) {
         assert id != null;
@@ -317,6 +326,7 @@ public class SettingsImpl extends SettingsComponentImpl implements Settings {
                 getModel().getSettingsQNames().LOCALREPOSITORY.getQName());
     }
 
+    @CheckForNull
     @Override
     public Boolean isInteractiveMode() {
         String str = getChildElementText(getModel().getSettingsQNames().INTERACTIVEMODE.getQName());
@@ -333,6 +343,7 @@ public class SettingsImpl extends SettingsComponentImpl implements Settings {
                 getModel().getSettingsQNames().INTERACTIVEMODE.getQName());
     }
 
+    @CheckForNull
     @Override
     public Boolean isUsePluginRegistry() {
         String str = getChildElementText(getModel().getSettingsQNames().USEPLUGINREGISTRY.getQName());
@@ -349,6 +360,7 @@ public class SettingsImpl extends SettingsComponentImpl implements Settings {
                 getModel().getSettingsQNames().USEPLUGINREGISTRY.getQName());
     }
 
+    @CheckForNull
     @Override
     public Boolean isOffline() {
         String str = getChildElementText(getModel().getSettingsQNames().OFFLINE.getQName());

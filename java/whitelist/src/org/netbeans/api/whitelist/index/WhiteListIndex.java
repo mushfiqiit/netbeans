@@ -44,7 +44,7 @@ public final class WhiteListIndex {
         WhiteListIndexAccessor.setInstance(new WhiteListIndexAccessorImpl());
     }
 
-    private static WhiteListIndex instance;
+    @NullAllowed private static WhiteListIndex instance;
     private final List<WhiteListIndexListener> listeners = new CopyOnWriteArrayList<WhiteListIndexListener>();
 
     private WhiteListIndex() {}

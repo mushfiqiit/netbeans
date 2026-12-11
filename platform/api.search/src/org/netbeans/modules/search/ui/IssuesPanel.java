@@ -24,6 +24,7 @@ import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Panel for displaying a list of issues encountered either before or during
@@ -36,7 +37,7 @@ final class IssuesPanel extends JPanel {
     
     /**
      */
-    IssuesPanel(String title, String[] issues) {
+    IssuesPanel(String title, @NullAllowed String[] issues) {
         super(new BorderLayout());
         add(new JLabel(title), BorderLayout.NORTH);
         add(new JScrollPane(issues != null ? new JList<>(issues) : new JList<String>()), // defensive fix against #120879

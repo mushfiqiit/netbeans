@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.visual.graph.layout;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.graph.layout.TreeGraphLayoutAlignment;
 import org.netbeans.api.visual.graph.layout.GraphLayout;
 import org.netbeans.api.visual.graph.layout.UniversalGraph;
@@ -48,7 +49,7 @@ public final class TreeGraphLayout<N,E> extends GraphLayout<N,E> {
     /** Inicates where the nodes should be aligned within the level. */
     private TreeGraphLayoutAlignment alignment;
 
-    private N rootNode;
+    @NullAllowed private N rootNode;
 
      /**
      * Constructor

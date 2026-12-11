@@ -20,6 +20,7 @@ package org.netbeans.modules.php.dbgp.packets;
 
 import java.util.List;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.w3c.dom.Node;
 
 /**
@@ -37,6 +38,7 @@ abstract class BaseMessageChildElement {
         return myNode;
     }
 
+    @CheckForNull
     protected Node getChild(String nodeName) {
         return DbgpMessage.getChild(getNode(), nodeName);
     }

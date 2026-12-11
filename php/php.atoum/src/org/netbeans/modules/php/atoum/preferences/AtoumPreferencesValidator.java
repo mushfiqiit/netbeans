@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.php.atoum.preferences;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.netbeans.modules.php.api.util.FileUtils;
 import org.netbeans.modules.php.api.validation.ValidationResult;
@@ -41,18 +42,18 @@ public final class AtoumPreferencesValidator {
     }
 
     @NbBundle.Messages("AtoumPreferencesValidator.bootstrap.label=Bootstrap")
-    public AtoumPreferencesValidator validateBootstrap(boolean bootstrapEnabled, String bootstrapPath) {
+    public AtoumPreferencesValidator validateBootstrap(boolean bootstrapEnabled, @NullAllowed String bootstrapPath) {
         validatePath(bootstrapEnabled, bootstrapPath, Bundle.AtoumPreferencesValidator_bootstrap_label(), "bootstrap.path"); // NOI18N
         return this;
     }
 
     @NbBundle.Messages("AtoumPreferencesValidator.configuration.label=Configuration")
-    public AtoumPreferencesValidator validateConfiguration(boolean configurationEnabled, String configurationPath) {
+    public AtoumPreferencesValidator validateConfiguration(boolean configurationEnabled, @NullAllowed String configurationPath) {
         validatePath(configurationEnabled, configurationPath, Bundle.AtoumPreferencesValidator_configuration_label(), "configuration.path"); // NOI18N
         return this;
     }
 
-    public AtoumPreferencesValidator validateAtoum(boolean atoumEnabled, String atoumPath) {
+    public AtoumPreferencesValidator validateAtoum(boolean atoumEnabled, @NullAllowed String atoumPath) {
         if (atoumEnabled) {
             String warning = AtoumUtils.validateAtoumPath(atoumPath);
             if (warning != null) {
@@ -62,7 +63,7 @@ public final class AtoumPreferencesValidator {
         return this;
     }
 
-    private void validatePath(boolean pathEnabled, String path, String label, String source) {
+    private void validatePath(boolean pathEnabled, @NullAllowed String path, String label, String source) {
         if (!pathEnabled) {
             return;
         }

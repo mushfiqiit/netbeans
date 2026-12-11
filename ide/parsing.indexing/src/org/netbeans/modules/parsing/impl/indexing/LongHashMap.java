@@ -19,6 +19,8 @@
 package org.netbeans.modules.parsing.impl.indexing;
 
 import java.util.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Hash table based implementation of the <tt>Map</tt> interface.  This
@@ -237,13 +239,14 @@ public class LongHashMap<K> //extends AbstractMap<K>
     /**
      * Returns internal representation for key. Use NULL_KEY if key is null.
      */
-    static <T> Object maskNull(T key) {
+    static <T> Object maskNull(@NullAllowed T key) {
         return key == null ? NULL_KEY : key;
     }
 
     /**
      * Returns key represented by specified internal representation.
      */
+    @CheckForNull
     static <T> T unmaskNull(T key) {
         return (key == NULL_KEY ? null : key);
     }
@@ -351,7 +354,7 @@ public class LongHashMap<K> //extends AbstractMap<K>
      * LongHashMap.  Returns null if the LongHashMap contains no mapping
      * for this key.
      */
-    public Entry<K> getEntry(Object key) {
+    public Entry<K> getEntry(@NullAllowed Object key) {
         Object k = maskNull(key);
         int hash = k.hashCode();
         int i = indexFor(hash, table.length);
@@ -529,6 +532,7 @@ public class LongHashMap<K> //extends AbstractMap<K>
     /**
      * Special version of remove for EntrySet.
      */
+    @CheckForNull
     Entry<K> removeMapping(Object o) {
         if (!(o instanceof Map.Entry)) {
             return null;
@@ -627,6 +631,7 @@ public class LongHashMap<K> //extends AbstractMap<K>
             key = k;
         }
 
+        @CheckForNull
         public K getKey() {
             return LongHashMap.<K>unmaskNull(key);
         }
@@ -706,10 +711,10 @@ public class LongHashMap<K> //extends AbstractMap<K>
 
     private abstract class HashIterator<E> implements Iterator<E> {
 
-        Entry<K> next;	// next entry to return
+        @NullAllowed Entry<K> next;	// next entry to return
         int expectedModCount;	// For fast-fail 
         int index;		// current slot 
-        Entry<K> current;	// current entry
+        @NullAllowed Entry<K> current;	// current entry
 
         HashIterator() {
             expectedModCount = modCount;
@@ -764,6 +769,7 @@ public class LongHashMap<K> //extends AbstractMap<K>
 
     private class KeyIterator extends HashIterator<K> {
 
+        @CheckForNull
         public K next() {
             return nextEntry().getKey();
         }
@@ -785,13 +791,13 @@ public class LongHashMap<K> //extends AbstractMap<K>
         return new EntryIterator();
     }
     // Views
-    private transient Set<LongHashMap.Entry<K>> entrySet = null;
+    @NullAllowed private transient Set<LongHashMap.Entry<K>> entrySet = null;
     /**
      * Each of these fields are initialized to contain an instance of the
      * appropriate view the first time this view is requested.  The views are
      * stateless, so there's no reason to create more than one of each.
      */
-    transient volatile Set<K> keySet = null;
+    @NullAllowed transient volatile Set<K> keySet = null;
 
     /**
      * Returns a set view of the keys contained in this map.  The set is

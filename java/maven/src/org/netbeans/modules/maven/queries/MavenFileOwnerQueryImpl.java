@@ -47,6 +47,7 @@ import org.apache.maven.model.io.ModelReader;
 import org.apache.maven.project.MavenProject;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.api.project.ui.OpenProjects;
@@ -137,7 +138,7 @@ public class MavenFileOwnerQueryImpl implements FileOwnerQueryImplementation {
         project.getProjectWatcher().addPropertyChangeListener(projectListener);       
     }
 
-    public static String cacheKey(String groupId, String artifactId, String version) {
+    public static String cacheKey(@NullAllowed String groupId, @NullAllowed String artifactId, @NullAllowed String version) {
         return groupId + ':' + artifactId + ":" + version;
     }
 
@@ -224,6 +225,7 @@ public class MavenFileOwnerQueryImpl implements FileOwnerQueryImplementation {
         }
     }
     
+    @CheckForNull
     public @Override Project getOwner(URI uri) {
         LOG.log(Level.FINEST, "getOwner of uri={0}", uri);
         if ("file".equals(uri.getScheme())) { //NOI18N
@@ -233,6 +235,7 @@ public class MavenFileOwnerQueryImpl implements FileOwnerQueryImplementation {
         return null;
     }
     
+    @CheckForNull
     public @Override Project getOwner(FileObject fileObject) {
         LOG.log(Level.FINEST, "getOwner of fileobject={0}", fileObject);
         File file = FileUtil.toFile(fileObject);
@@ -284,6 +287,7 @@ public class MavenFileOwnerQueryImpl implements FileOwnerQueryImplementation {
         }
     }
 
+    @CheckForNull
     private Project getOwner(File file) {
         //#223841 at least one project opened is a stronger condition, embedder gets sometimes reset.
         //once we have the project loaded, not loaded embedder doesn't matter anymore, we have to process.
@@ -301,6 +305,7 @@ public class MavenFileOwnerQueryImpl implements FileOwnerQueryImplementation {
         return getOwner(coordinates[0], coordinates[1], coordinates[2]);
     }
 
+    @CheckForNull
     public Project getOwner(String groupId, String artifactId, String version) {
         LOG.log(Level.FINER, "Checking {0} / {1} / {2}", new Object[] {groupId, artifactId, version});
         String oldKey = groupId + ":" + artifactId;
@@ -367,6 +372,7 @@ public class MavenFileOwnerQueryImpl implements FileOwnerQueryImplementation {
 
     
     //NOTE: called from NBArtifactFixer, cannot contain references to ProjectManager
+    @CheckForNull
     public File getOwnerPOM(String groupId, String artifactId, String version) {
         LOG.log(Level.FINER, "Checking {0} / {1} / {2} (POM only)", new Object[] {groupId, artifactId, version});
         String oldKey = groupId + ":" + artifactId;

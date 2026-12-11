@@ -23,6 +23,7 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.CompletableFuture;
 import javax.lang.model.element.Element;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.mimelookup.MimeRegistration;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.ui.ElementJavadoc;
@@ -46,7 +47,7 @@ public class JavaHoverProvider implements HoverProvider {
         try {
             JavaDocumentationTask<CompletableFuture<String>> task = JavaDocumentationTask.create(offset, null, new JavaDocumentationTask.DocumentationFactory<CompletableFuture<String>>() {
                 @Override
-                public CompletableFuture<String> create(CompilationInfo compilationInfo, Element element, Callable<Boolean> cancel) {
+                public CompletableFuture<String> create(CompilationInfo compilationInfo, Element element, @NullAllowed Callable<Boolean> cancel) {
                     ElementJavadoc doc = ElementJavadoc.create(compilationInfo, element, cancel);
                     return ((CompletableFuture<String>) doc.getTextAsync()).thenApplyAsync(content -> {
                         return Utilities.resolveLinks(content, doc);

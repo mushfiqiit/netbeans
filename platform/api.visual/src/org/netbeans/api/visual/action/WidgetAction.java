@@ -18,6 +18,7 @@
  */
 package org.netbeans.api.visual.action;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.visual.widget.Widget;
 
 import java.awt.*;
@@ -62,7 +63,9 @@ public interface WidgetAction {
         public static final State REJECTED = new State() {
             public boolean isLockedInChain() { return false; }
             public boolean isConsumed() { return false; }
+            @CheckForNull
             public Widget getLockedWidget() { return null; }
+            @CheckForNull
             public WidgetAction getLockedAction() { return null; }
         };
 
@@ -72,7 +75,9 @@ public interface WidgetAction {
         public static final State CONSUMED = new State() {
             public boolean isLockedInChain() { return false; }
             public boolean isConsumed() { return true; }
+            @CheckForNull
             public Widget getLockedWidget() { return null; }
+            @CheckForNull
             public WidgetAction getLockedAction() { return null; }
         };
 
@@ -82,7 +87,9 @@ public interface WidgetAction {
         public static final State CHAIN_ONLY = new State() {
             public boolean isLockedInChain() { return true; }
             public boolean isConsumed() { return false; }
+            @CheckForNull
             public Widget getLockedWidget() { return null; }
+            @CheckForNull
             public WidgetAction getLockedAction() { return null; }
         };
 
@@ -123,12 +130,14 @@ public interface WidgetAction {
          * Returns whether (and by which widget) the next event has to be processed prior to regular processing.
          * @return the locked widget; if null, then there is no prior widget
          */
+        @CheckForNull
         public abstract Widget getLockedWidget();
 
         /**
          * Returns whether (and by which action) the next event has to be processed prior to regular processing.
          * @return the locked action; if null, then there is no prior action
          */
+        @CheckForNull
         public abstract WidgetAction getLockedAction();
         
     }

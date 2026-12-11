@@ -20,6 +20,7 @@ package org.netbeans.modules.languages.neon.completion;
 
 import java.util.Collections;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.ElementHandle;
 import org.netbeans.modules.csl.api.ElementKind;
 import org.netbeans.modules.csl.api.Modifier;
@@ -72,6 +73,7 @@ public interface NeonElement extends ElementHandle {
             return name;
         }
 
+        @CheckForNull
         @Override
         public FileObject getFileObject() {
             return null;

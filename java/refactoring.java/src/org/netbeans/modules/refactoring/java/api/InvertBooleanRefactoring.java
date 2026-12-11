@@ -34,7 +34,7 @@ import org.openide.util.lookup.Lookups;
  */
 public final class InvertBooleanRefactoring extends AbstractRefactoring {
     
-    private String newName;
+    @NullAllowed private String newName;
 
     /**
      * Constructor for refactoring accepts TreePathHandles representing field or

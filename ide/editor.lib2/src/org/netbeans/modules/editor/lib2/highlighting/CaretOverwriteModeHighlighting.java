@@ -28,6 +28,8 @@ import javax.swing.text.Caret;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.StyleConstants;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.caret.CaretInfo;
 import org.netbeans.api.editor.caret.EditorCaret;
 import org.netbeans.api.editor.caret.EditorCaretEvent;
@@ -61,17 +63,17 @@ public final class CaretOverwriteModeHighlighting implements ReleasableHighlight
     
     private boolean visible;
 
-    private EditorCaret editorCaret;
+    @NullAllowed private EditorCaret editorCaret;
 
-    private EditorCaretListener weakEditorCaretListener;
+    @NullAllowed private EditorCaretListener weakEditorCaretListener;
     
     private ListenerList<HighlightsChangeListener> listenerList = new ListenerList<>();
     
-    private AttributeSet coloringAttrs;
+    @NullAllowed private AttributeSet coloringAttrs;
     
-    private CharSequence docText;
+    @NullAllowed private CharSequence docText;
     
-    private List<CaretInfo> sortedCarets;
+    @NullAllowed private List<CaretInfo> sortedCarets;
     
     /** Creates a new instance of CaretSelectionLayer */
     public CaretOverwriteModeHighlighting(JTextComponent component) {
@@ -321,6 +323,7 @@ public final class CaretOverwriteModeHighlighting implements ReleasableHighlight
             return caretSplitOffset;
         }
         
+        @CheckForNull
         @Override
         public AttributeSet getAttributes() {
             return coloringAttrs;

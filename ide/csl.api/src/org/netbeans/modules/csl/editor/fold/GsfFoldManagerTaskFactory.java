@@ -21,6 +21,7 @@ package org.netbeans.modules.csl.editor.fold;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.logging.Level;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.core.AbstractTaskFactory;
 import org.netbeans.modules.csl.core.Language;
 import org.netbeans.modules.parsing.api.Snapshot;
@@ -43,6 +44,7 @@ public final class GsfFoldManagerTaskFactory extends AbstractTaskFactory {
         super(true);
     }
 
+    @CheckForNull
     @Override
     protected Collection<? extends SchedulerTask> createTasks(Language l, Snapshot snapshot) {
         FileObject file = snapshot.getSource().getFileObject();

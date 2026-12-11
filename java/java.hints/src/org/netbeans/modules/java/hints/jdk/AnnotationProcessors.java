@@ -41,6 +41,8 @@ import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.ElementFilter;
 import javax.lang.model.util.Types;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.TreeMaker;
 import org.netbeans.api.java.source.WorkingCopy;
@@ -66,6 +68,7 @@ public class AnnotationProcessors {
     private AnnotationProcessors() {
     }
 
+    @CheckForNull
     @Hint(displayName="#DN_AnnotationProcessors.overridingGetSupportedAnnotations",
           description="#DESC_AnnotationProcessors.overridingGetSupportedAnnotations",
           category="rules15")
@@ -122,6 +125,7 @@ public class AnnotationProcessors {
      * @param ctx
      * @return 
      */
+    @CheckForNull
     @Hint(
         category = "rules15",
         displayName = "#DN_AnnoProcessor_ObsoleteSupportedSource",
@@ -191,23 +195,24 @@ public class AnnotationProcessors {
         private final TreePath processorPath;
         
         private TypeElement baseProcessor;
-        private TypeMirror baseProcessorType;
-        private TypeElement abstractProcessor;
-        private TypeMirror abstractProcessorType;
-        private TypeElement supportedSource;
-        private TypeMirror supportedSourceType;
+        @NullAllowed private TypeMirror baseProcessorType;
+        @NullAllowed private TypeElement abstractProcessor;
+        @NullAllowed private TypeMirror abstractProcessorType;
+        @NullAllowed private TypeElement supportedSource;
+        @NullAllowed private TypeMirror supportedSourceType;
 
         private TypeElement processor;
         
         private ExecutableElement abstractGetSupported;
 
-        private ExecutableElement overridenGetSupported;
+        @NullAllowed private ExecutableElement overridenGetSupported;
         
         public ProcessorHintSupport(CompilationInfo info, TreePath path) {
             this.info = info;
             this.processorPath = path;
         }
         
+        @CheckForNull
         public ExecutableElement findOverridenSupportedSource() {
             Element e = info.getElementUtilities().getImplementationOf(abstractGetSupported, processor);
             if (e == null || e.getEnclosingElement() == abstractProcessor || e.getKind() != ElementKind.METHOD) {
@@ -258,6 +263,7 @@ public class AnnotationProcessors {
             return info.getTypes().isSubtype(processor.asType(), abstractProcessor.getSuperclass());
         }
         
+        @CheckForNull
         public ExecutableElement findGetSupported(Element clazz) {
             return ElementFilter.methodsIn(
                     clazz.getEnclosedElements()).
@@ -319,6 +325,7 @@ public class AnnotationProcessors {
             return processor;
         }
         
+        @CheckForNull
         public TreePath findSupportedAnnotation() {
             ClassTree ct = (ClassTree) processorPath.getLeaf();
             TreePath modPath = new TreePath(processorPath, ct.getModifiers());
@@ -332,6 +339,7 @@ public class AnnotationProcessors {
             return null;
         }
 
+        @CheckForNull
         public ExecutableElement getOverridenGetSupported() {
             return overridenGetSupported;
         }
@@ -341,7 +349,7 @@ public class AnnotationProcessors {
         }
         
         @SuppressWarnings("element-type-mismatch")
-        public void makeGetSupportedOverride(WorkingCopy wc, SourceVersion projectSource, 
+        public void makeGetSupportedOverride(WorkingCopy wc, @NullAllowed SourceVersion projectSource, 
                 boolean removeSupportedAnnotation) {
             TreeMaker make = wc.getTreeMaker();
             
@@ -398,6 +406,7 @@ public class AnnotationProcessors {
      * @param target the target source version
      * @return 
      */
+    @CheckForNull
     @NbBundle.Messages({
         "# {0} - project source level",
         "FIX_AnnoProcessor_UseProjectSourceLevel=Use the project's source level ({0})",
@@ -438,7 +447,7 @@ public class AnnotationProcessors {
             "FIX_AnnoProcessor_OverrideLatestSupported=Override getSupportedSourceVersion() and return SourceVersion.latest()"
     })
     public static class OverrideReturnLatest extends JavaFix {
-        private final SourceVersion projectSource;
+        @NullAllowed private final SourceVersion projectSource;
         
         public OverrideReturnLatest(CompilationInfo info, TreePath tp, boolean project) {
             super(info, tp, createSortedText(project));

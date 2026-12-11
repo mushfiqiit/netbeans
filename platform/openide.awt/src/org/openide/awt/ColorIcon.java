@@ -22,6 +22,7 @@ import java.awt.Color;
 import java.awt.Component;
 import java.awt.Graphics;
 import javax.swing.Icon;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Icon to paint a colored rectangle in color picker combo box.
@@ -31,10 +32,10 @@ import javax.swing.Icon;
  */
 final class ColorIcon implements Icon {
 
-    private final Color color;
+    @NullAllowed private final Color color;
     private final int size;
 
-    public ColorIcon( Color color, int size ) {
+    public ColorIcon( @NullAllowed Color color, int size ) {
         this.color = color;
         this.size = size;
     }

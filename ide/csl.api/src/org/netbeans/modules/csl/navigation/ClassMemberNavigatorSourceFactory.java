@@ -21,6 +21,8 @@ package org.netbeans.modules.csl.navigation;
 import java.beans.PropertyChangeListener;
 import java.util.Collection;
 import java.util.Collections;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.core.AbstractTaskFactory;
 import org.netbeans.modules.csl.core.CancelSupportImplementation;
 import org.netbeans.modules.csl.core.Language;
@@ -44,10 +46,10 @@ import org.netbeans.modules.parsing.spi.*;
  */
 public final class ClassMemberNavigatorSourceFactory extends AbstractTaskFactory {
 
-    private static ClassMemberNavigatorSourceFactory instance = null;
-    private ClassMemberPanelUI ui;
-    private PropertyChangeListener listener;
-    private Lookup context;
+    @NullAllowed private static ClassMemberNavigatorSourceFactory instance = null;
+    @NullAllowed private ClassMemberPanelUI ui;
+    @NullAllowed private PropertyChangeListener listener;
+    @NullAllowed private Lookup context;
     
     public static synchronized ClassMemberNavigatorSourceFactory getInstance() {
         if (instance == null) {
@@ -65,7 +67,7 @@ public final class ClassMemberNavigatorSourceFactory extends AbstractTaskFactory
         return Collections.singleton(new ProxyElementScanningTask(CSLNavigatorScheduler.class));
     }
 
-    public synchronized void setLookup(Lookup l, ClassMemberPanelUI ui) {
+    public synchronized void setLookup(Lookup l, @NullAllowed ClassMemberPanelUI ui) {
         this.ui = ui;
         this.context = l;
         firePropertyChangeEvent();
@@ -81,13 +83,14 @@ public final class ClassMemberNavigatorSourceFactory extends AbstractTaskFactory
         listener = l;
     }
 
+    @CheckForNull
     Lookup getContext() {
         return context;
     }
 
     private final class ProxyElementScanningTask extends IndexingAwareParserResultTask<ParserResult> {
         private final CancelSupportImplementation cancel = SchedulerTaskCancelSupportImpl.create(this);
-        private ElementScanningTask task = null;
+        @NullAllowed private ElementScanningTask task = null;
         private Class<? extends Scheduler> clazz;
 
         public ProxyElementScanningTask(Class<? extends Scheduler> c) {
@@ -95,6 +98,7 @@ public final class ClassMemberNavigatorSourceFactory extends AbstractTaskFactory
             this.clazz = c;
         }
 
+        @CheckForNull
         private ElementScanningTask getTask() {
             synchronized (ClassMemberNavigatorSourceFactory.this) {
                 if (task == null && ui != null) {

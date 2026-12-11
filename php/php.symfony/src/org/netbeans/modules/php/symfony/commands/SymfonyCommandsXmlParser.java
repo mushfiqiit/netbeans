@@ -24,6 +24,7 @@ import java.io.Reader;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.FileUtils;
 import org.xml.sax.Attributes;
 import org.xml.sax.InputSource;
@@ -41,8 +42,8 @@ public final class SymfonyCommandsXmlParser extends DefaultHandler {
     private final XMLReader xmlReader;
     private final List<SymfonyCommandVO> commands;
 
-    private String currentCommand = null;
-    private String currentDescription = null;
+    @NullAllowed private String currentCommand = null;
+    @NullAllowed private String currentDescription = null;
     private Content content = Content.NONE;
 
     public SymfonyCommandsXmlParser(List<SymfonyCommandVO> commands) throws SAXException {

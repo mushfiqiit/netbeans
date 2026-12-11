@@ -20,6 +20,7 @@ package org.netbeans.modules.javafx2.editor.completion.beans;
 
 import javax.lang.model.element.TypeElement;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ElementHandle;
 
 /**
@@ -31,12 +32,12 @@ public final class FxEvent extends FxDefinition {
     /**
      * FQN of the event fired
      */
-    private String eventClassName;
+    @NullAllowed private String eventClassName;
     
     /**
      * Java type of the event
      */
-    private ElementHandle<TypeElement>  eventType;
+    @NullAllowed private ElementHandle<TypeElement>  eventType;
 
     /**
      * True, if the event is a property change
@@ -71,11 +72,11 @@ public final class FxEvent extends FxDefinition {
         this.propertyChange = change;
     }
 
-    void setEventClassName(String eventClassName) {
+    void setEventClassName(@NullAllowed String eventClassName) {
         this.eventClassName = eventClassName;
     }
 
-    void setEventType(ElementHandle<TypeElement> eventType) {
+    void setEventType(@NullAllowed ElementHandle<TypeElement> eventType) {
         this.eventType = eventType;
     }
     
@@ -93,6 +94,7 @@ public final class FxEvent extends FxDefinition {
         return propertyChange;
     }
     
+    @CheckForNull
     public String getPropertyName() {
         if (!propertyChange) {
             return null;

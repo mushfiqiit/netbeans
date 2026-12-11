@@ -19,6 +19,8 @@
 package org.netbeans.modules.debugger.jpda;
 
 import com.sun.jdi.AbsentInformationException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import java.beans.PropertyChangeListener;
 import java.io.File;
@@ -52,7 +54,7 @@ public class EditorContextBridge {
     public static final String CLASS = "class";
     public static final String LINE = "line";
 
-    private static EditorContext context;
+    @NullAllowed private static EditorContext context;
 
     public static EditorContext getContext () {
         if (context == null) {
@@ -94,6 +96,7 @@ public class EditorContextBridge {
     }
      */
 
+    @CheckForNull
     public static <R,D> R interpretOrCompileCode(final Expression<Object> expression,
                                                  final String url, final int line,
                                                  final ErrorAwareTreePathScanner<Boolean,D> canInterpret,
@@ -132,6 +135,7 @@ public class EditorContextBridge {
 
     // Utility methods .........................................................
 
+    @CheckForNull
     public static String getFileName (LineBreakpoint b) {
         try {
             return new File (new URL (b.getURL ()).getFile ()).getName ();
@@ -345,6 +349,7 @@ public class EditorContextBridge {
             return ca;
         }
 
+        @CheckForNull
         public <R,D> R interpretOrCompileCode(final Expression<Object> expression,
                                               final String url, final int line,
                                               final ErrorAwareTreePathScanner<Boolean,D> canInterpret,

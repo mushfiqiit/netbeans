@@ -21,6 +21,8 @@ package org.netbeans.modules.php.project.connections.spi;
 
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.keyring.Keyring;
 import org.netbeans.modules.php.api.util.StringUtils;
 import org.netbeans.modules.php.project.connections.ConfigManager;
@@ -252,6 +254,7 @@ public abstract class RemoteConfiguration {
         return value;
     }
 
+    @CheckForNull
     protected String readPassword(String key) {
         if (cfg == null) {
             throw new IllegalStateException("Cannot read password, no configuration provided");
@@ -268,6 +271,7 @@ public abstract class RemoteConfiguration {
         return password;
     }
 
+    @CheckForNull
     private String readPasswordFromKeyring() {
         // new password key
         char[] newPassword = Keyring.read(passwordKey);
@@ -282,7 +286,7 @@ public abstract class RemoteConfiguration {
         return null;
     }
 
-    protected void savePassword(final String password, final String type) {
+    protected void savePassword(@NullAllowed final String password, final String type) {
         if (password == null) {
             // password not set at all, do nothing
             //  (e.g. when user opens Remote Configurations and clicks OK but not all configs were displayed [= passwords were not fetched from keyring])

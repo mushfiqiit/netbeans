@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.php.dbgp.packets;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.dbgp.DebugSession;
 import org.netbeans.modules.php.dbgp.breakpoints.AbstractBreakpoint;
 import org.netbeans.modules.php.dbgp.breakpoints.BreakpointModel;
@@ -35,7 +36,7 @@ public class RunResponse extends StatusResponse {
     }
 
     @Override
-    public void process(DebugSession dbgSession, DbgpCommand command) {
+    public void process(DebugSession dbgSession, @NullAllowed DbgpCommand command) {
         Status status = getStatus();
         Reason reason = getReason();
         if (status != null && reason != null) {
@@ -70,7 +71,7 @@ public class RunResponse extends StatusResponse {
         }
     }
 
-    private void setCurrentBreakpointText(DebugSession session, String message, String code) {
+    private void setCurrentBreakpointText(DebugSession session, String message, @NullAllowed String code) {
         DebugSession.IDESessionBridge bridge = session.getBridge();
         if (bridge != null) {
             BreakpointModel breakpointModel = bridge.getBreakpointModel();

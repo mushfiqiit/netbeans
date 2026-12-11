@@ -22,6 +22,7 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.csl.api.OffsetRange;
 import org.netbeans.modules.php.editor.api.PhpModifiers;
 import org.netbeans.modules.php.editor.api.QualifiedName;
@@ -66,6 +67,7 @@ public class ClassInstanceCreationInfo extends ASTNodeInfo<ClassInstanceCreation
         return getOriginalNode().getSuperClass();
     }
 
+    @CheckForNull
     public QualifiedName getSuperClassName() {
         final Expression superClass = getSuperClass();
         return superClass != null ? QualifiedName.create(superClass) : null;

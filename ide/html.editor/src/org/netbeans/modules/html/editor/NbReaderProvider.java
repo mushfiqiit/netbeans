@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.html.editor;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.html.editor.lib.api.HtmlVersion;
 import java.io.*;
 import java.net.URL;
@@ -50,8 +52,9 @@ public class NbReaderProvider implements ReaderProvider {
         return mapping.keySet();
     }
 
+    @CheckForNull
     @Override
-    public Reader getReaderForIdentifier(String identifier, String filename) {
+    public Reader getReaderForIdentifier(String identifier, @NullAllowed String filename) {
         FileObject file = getSystemId(identifier);
         if(file == null) {
             return null;
@@ -70,6 +73,7 @@ public class NbReaderProvider implements ReaderProvider {
         return HtmlVersion.find(identifier, null).isXhtml();
     }
 
+    @CheckForNull
     @Override
     public FileObject getSystemId(String publicId) {
          String fileName = mapping.get(publicId);
@@ -95,6 +99,7 @@ public class NbReaderProvider implements ReaderProvider {
         }
     }
 
+    @CheckForNull
     private Map<String, String> parseCatalog(Reader catalogReader) {
         HashMap<String, String> hashmap = new HashMap<>();
         LineNumberReader reader = new LineNumberReader(catalogReader);

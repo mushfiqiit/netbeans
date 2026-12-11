@@ -59,6 +59,8 @@ import javax.lang.model.util.SimpleTypeVisitor6;
 import javax.lang.model.util.SimpleTypeVisitor7;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ClasspathInfo;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.ElementHandle;
@@ -138,7 +140,7 @@ public class ControllerGenerator implements Task<WorkingCopy> {
     /**
      * Tree for the FXML annotation
      */
-    private AnnotationTree fxmlAnnotationTree;
+    @NullAllowed private AnnotationTree fxmlAnnotationTree;
     
     @Override
     public void run(WorkingCopy parameter) throws Exception {
@@ -245,6 +247,7 @@ public class ControllerGenerator implements Task<WorkingCopy> {
         }
     }
     
+    @CheckForNull
     private TypeElement    getInstanceType(FxInstance decl) {
         ElementHandle<TypeElement> compType = decl.getJavaType();
         if (compType == null) {
@@ -254,7 +257,7 @@ public class ControllerGenerator implements Task<WorkingCopy> {
         return tel;
     }
     
-    private TreePath controllerPath;
+    @NullAllowed private TreePath controllerPath;
     
     private TreePath getControllerPath() {
         if (controllerPath == null) {
@@ -391,7 +394,7 @@ public class ControllerGenerator implements Task<WorkingCopy> {
         addMethod(handlerName.toString(), eventType.asType());
     }
     
-    private GeneratorUtilities genUtils;
+    @NullAllowed private GeneratorUtilities genUtils;
     
     private GeneratorUtilities genUtils() {
         if (genUtils == null) {
@@ -586,6 +589,7 @@ public class ControllerGenerator implements Task<WorkingCopy> {
         
     }
     
+    @CheckForNull
     private AnnotationTree findFxmlAnnotation(ModifiersTree modTree) {
         for (AnnotationTree annTree : modTree.getAnnotations()) {
             TreePath tp = new TreePath(new TreePath(wcopy.getCompilationUnit()), annTree.getAnnotationType());

@@ -101,7 +101,8 @@ public final class VariableScopeFinder {
         return subResult.containsRange(retval) ? retval : subResult;
     }
 
-    public VariableScope findNearestVarScope(Scope scope, int offset, VariableScope atOffset) {
+    @CheckForNull
+    public VariableScope findNearestVarScope(Scope scope, int offset, @NullAllowed VariableScope atOffset) {
         Collection<? extends ModelElement> elements = scope.getElements();
         for (ModelElement varScope : elements) {
             if (varScope instanceof ClassScope || varScope instanceof NamespaceScope) {
@@ -289,7 +290,7 @@ public final class VariableScopeFinder {
             return containsRange(baseRange, targetRange);
         }
 
-        private static boolean containsRange(OffsetRange baseRange, OffsetRange targetRange) {
+        private static boolean containsRange(@NullAllowed OffsetRange baseRange, @NullAllowed OffsetRange targetRange) {
             if (baseRange == null || targetRange == null) {
                 return false;
             }

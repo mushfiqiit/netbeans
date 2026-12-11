@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.html.knockout;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.html.knockout.api.KODataBindTokenId;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -67,7 +68,7 @@ public class KOJsEmbeddingProviderPlugin extends JsEmbeddingProviderPlugin {
     private List<Embedding> embeddings;
     private final Language JS_LANGUAGE;
     private final LinkedList<StackItem> stack;
-    private String lastTagOpen = null;
+    @NullAllowed private String lastTagOpen = null;
 
     private final Map<String, KOTemplateContext.TemplateUsage> templateUsages = new HashMap<>();
 
@@ -79,7 +80,7 @@ public class KOJsEmbeddingProviderPlugin extends JsEmbeddingProviderPlugin {
 
     private KODataBindContext currentTemplateContext;
 
-    private String generatedSource;
+    @NullAllowed private String generatedSource;
 
     public KOJsEmbeddingProviderPlugin() {
         JS_LANGUAGE = Language.find(KOUtils.JAVASCRIPT_MIMETYPE); //NOI18N
@@ -323,7 +324,7 @@ public class KOJsEmbeddingProviderPlugin extends JsEmbeddingProviderPlugin {
         startKnockoutSnippet(context, null);
     }
 
-    private void startKnockoutSnippet(KODataBindContext context, Integer position) {
+    private void startKnockoutSnippet(KODataBindContext context, @NullAllowed Integer position) {
         StringBuilder sb = new StringBuilder();
         sb.append("(function(){\n"); // NOI18N
 
@@ -390,7 +391,7 @@ public class KOJsEmbeddingProviderPlugin extends JsEmbeddingProviderPlugin {
         endKnockoutSnippet(null);
     }
 
-    private void endKnockoutSnippet(Integer position) {
+    private void endKnockoutSnippet(@NullAllowed Integer position) {
         StringBuilder sb = new StringBuilder();
         sb.append("}\n");
         sb.append("});\n");

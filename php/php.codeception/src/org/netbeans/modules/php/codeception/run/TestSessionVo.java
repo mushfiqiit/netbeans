@@ -21,6 +21,7 @@ package org.netbeans.modules.php.codeception.run;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.extexecution.print.LineConvertor;
 import org.netbeans.api.extexecution.print.LineConvertors;
 import org.netbeans.api.extexecution.print.LineProcessors;
@@ -67,11 +68,13 @@ public final class TestSessionVo {
         this.time = time;
     }
 
+    @CheckForNull
     public String getInitMessage() {
         // XXX if there is an initial message, add it here
         return null;
     }
 
+    @CheckForNull
     @NbBundle.Messages("TestSessionVo.msg.output=Full output can be found in Output window.")
     public String getFinishMessage() {
         if (testSuites.isEmpty()) {

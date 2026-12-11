@@ -35,6 +35,7 @@ import java.util.Map;
 
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.java.platform.JavaPlatformManager;
@@ -62,7 +63,7 @@ public final class CachingArchiveProvider {
     private static final boolean USE_CT_SYM = !Boolean.getBoolean("CachingArchiveProvider.disableCtSym");   //NOI18N
     private static final Pair<Archive,URI> EMPTY = Pair.of(null, null);
     //@GuardedBy("CachingArchiveProvider.class")
-    private static CachingArchiveProvider instance;
+    @NullAllowed private static CachingArchiveProvider instance;
 
     /** Names to caching zip files.
      *

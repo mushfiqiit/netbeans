@@ -61,7 +61,7 @@ public class ComposerScriptsAction extends AbstractAction implements ContextAwar
         this(null, null);
     }
 
-    public ComposerScriptsAction(Project project, Collection<String> scripts) {
+    public ComposerScriptsAction(@NullAllowed Project project, Collection<String> scripts) {
         this.project = project;
         if (scripts != null) {
             this.scripts.addAll(scripts);

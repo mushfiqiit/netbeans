@@ -224,6 +224,7 @@ public final class OpenAction extends AbstractAction {
         }
     }
 
+    @CheckForNull
     private static TreePathHandle resolveDirectiveHandle(
             @NonNull final FileObject file,
             @NonNull final Object[] handle) {

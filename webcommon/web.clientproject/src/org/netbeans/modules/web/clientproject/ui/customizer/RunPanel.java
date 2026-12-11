@@ -39,6 +39,7 @@ import javax.swing.ListCellRenderer;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.clientproject.ClientSideProject;
 import org.netbeans.modules.web.clientproject.api.CustomizerPanel;
 import org.netbeans.modules.web.clientproject.api.platform.PlatformProvider;
@@ -55,7 +56,7 @@ public class RunPanel extends JPanel implements HelpCtx.Provider, ChangeListener
     private final BrowserRunPanel browserRunPanel;
     private final List<CustomizerPanel> platformPanels = new CopyOnWriteArrayList<>();
 
-    private volatile CustomizerPanel selectedPanel = null;
+    @NullAllowed private volatile CustomizerPanel selectedPanel = null;
 
 
     public RunPanel(ProjectCustomizer.Category category, ClientSideProjectProperties uiProperties) {

@@ -33,6 +33,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.lexer.JavaTokenId;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.lexer.Token;
@@ -51,8 +52,8 @@ public class TokenList {
     private AtomicBoolean cancel;
 
     private boolean topLevelIsJava;
-    private TokenSequence topLevel;
-    private TokenSequence ts;
+    @NullAllowed private TokenSequence topLevel;
+    @NullAllowed private TokenSequence ts;
         
     public TokenList(CompilationInfo info, final Document doc, AtomicBoolean cancel) {
         this.info = info;

@@ -20,6 +20,8 @@
 package org.netbeans.spi.project;
 
 import java.util.Objects;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 
 /**
@@ -32,7 +34,7 @@ public final class SingleMethod {
 
     private final FileObject file;
     private final String methodName;
-    private final NestedClass nestedClass;
+    @NullAllowed private final NestedClass nestedClass;
 
     /**
      * Creates a new instance holding the specified identification
@@ -44,7 +46,7 @@ public final class SingleMethod {
      * 
      * @since 1.99
      */
-    private SingleMethod(NestedClass nestedClass, FileObject file, String methodName) {
+    private SingleMethod(@NullAllowed NestedClass nestedClass, FileObject file, String methodName) {
         this.methodName = methodName;
         this.file = file;
         this.nestedClass = nestedClass;
@@ -92,6 +94,7 @@ public final class SingleMethod {
      * @return nested class containing the method
      * @since 1.99
      */
+    @CheckForNull
     public NestedClass getNestedClass() {
         return nestedClass;
     }

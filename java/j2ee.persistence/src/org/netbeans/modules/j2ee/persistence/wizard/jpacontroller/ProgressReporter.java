@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.j2ee.persistence.wizard.jpacontroller;
 
+import org.netbeans.api.annotations.common.NullAllowed;
+
 
 /**
  * @author ads
@@ -25,6 +27,6 @@ package org.netbeans.modules.j2ee.persistence.wizard.jpacontroller;
  */
 public interface ProgressReporter {
 
-    public void progress( String progressMsg, int i );
+    public void progress( @NullAllowed String progressMsg, int i );
 
 }

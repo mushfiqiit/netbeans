@@ -19,6 +19,7 @@
 package org.netbeans.modules.refactoring.spi.ui;
 
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
 import org.netbeans.modules.refactoring.api.Problem;
 import org.openide.util.HelpCtx;
@@ -54,6 +55,7 @@ public interface RefactoringUI {
      * @see #hasParameters
      * @return Refactoring-specific parameters panel.
      */
+    @CheckForNull
     CustomRefactoringPanel getPanel(ChangeListener parent);
 
     /** Implementation of this method should set the refactoring parameters entered
@@ -62,6 +64,7 @@ public interface RefactoringUI {
      * @return Chain of problems returned from the underlying refactoring object
      * when trying to set its parameters.
      */
+    @CheckForNull
     Problem setParameters();
     
     /**
@@ -69,6 +72,7 @@ public interface RefactoringUI {
      * @return Chain of problems returned from the underlying refactoring object
      * when trying to check its parameters.
      */
+    @CheckForNull
     Problem checkParameters();
     
     /**
@@ -86,5 +90,6 @@ public interface RefactoringUI {
     /**
      * @return helpcontext
      */
+    @CheckForNull
     public HelpCtx getHelpCtx();
 }

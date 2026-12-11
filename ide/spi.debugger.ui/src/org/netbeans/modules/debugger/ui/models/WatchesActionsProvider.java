@@ -24,6 +24,7 @@ import java.awt.event.ActionEvent;
 import javax.swing.*;
 import javax.swing.KeyStroke;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerManager;
 
 import org.netbeans.api.debugger.Watch;
@@ -191,7 +192,7 @@ public class WatchesActionsProvider implements NodeActionsProvider {
 
     private abstract static class CheckBoxAction extends AbstractAction implements Presenter.Popup {
 
-        private JCheckBoxMenuItem popupItem;
+        @NullAllowed private JCheckBoxMenuItem popupItem;
 
         CheckBoxAction(String name, String id) {
             super(name);

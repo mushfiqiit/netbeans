@@ -37,6 +37,7 @@ import javax.swing.AbstractAction;
 import javax.swing.Action;
 import javax.swing.UIManager;
 import org.netbeans.api.actions.Openable;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.modules.search.MatchingObject;
 import org.netbeans.modules.search.MatchingObject.InvalidityStatus;
@@ -79,12 +80,12 @@ public class MatchingObjectNode extends AbstractNode implements Removable {
 
     private MatchingObject matchingObject;
     private Node original;
-    private OrigNodeListener origNodeListener;
+    @NullAllowed private OrigNodeListener origNodeListener;
     private boolean valid = true;
-    private PropertyChangeListener validityListener;
-    private PropertyChangeListener selectionListener;
+    @NullAllowed private PropertyChangeListener validityListener;
+    @NullAllowed private PropertyChangeListener selectionListener;
     private final boolean replacing;
-    PropertySet[] propertySets;
+    @NullAllowed PropertySet[] propertySets;
 
     public MatchingObjectNode(Node original,
             org.openide.nodes.Children children, MatchingObject matchingObject,

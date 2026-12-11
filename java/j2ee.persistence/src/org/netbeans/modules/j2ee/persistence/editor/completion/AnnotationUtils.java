@@ -22,6 +22,7 @@ package org.netbeans.modules.j2ee.persistence.editor.completion;
 import java.util.List;
 import javax.lang.model.element.AnnotationMirror;
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.j2ee.persistence.wizard.jpacontroller.JpaControllerUtil;
 
 /**
@@ -37,6 +38,7 @@ public class AnnotationUtils {
     
     // XXX maybe just put this in JMIUtils
     
+    @CheckForNull
     public static AnnotationMirror getAnnotationByTypeName(TypeElement cls, String typeName) {
         assert cls != null;
         assert typeName != null;
@@ -46,6 +48,7 @@ public class AnnotationUtils {
     /**
      * Returns an annotation member value when this value is a string literal.
      */
+    @CheckForNull
     public static String getStringMemberValue(AnnotationMirror annotation, String memberName) {
         assert annotation != null;
         assert memberName != null;

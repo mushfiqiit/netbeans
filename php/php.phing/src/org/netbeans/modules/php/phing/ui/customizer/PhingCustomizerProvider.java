@@ -19,6 +19,8 @@
 package org.netbeans.modules.php.phing.ui.customizer;
 
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.php.phing.PhingBuildTool;
 import org.netbeans.modules.php.phing.preferences.PhingPreferences;
@@ -33,6 +35,7 @@ public final class PhingCustomizerProvider implements ProjectCustomizer.Composit
     public static final String CUSTOMIZER_IDENT = "Phing"; // NOI18N
 
 
+    @CheckForNull
     @NbBundle.Messages("PhingCustomizerProvider.name=Phing")
     @Override
     public ProjectCustomizer.Category createCategory(Lookup context) {
@@ -86,6 +89,7 @@ public final class PhingCustomizerProvider implements ProjectCustomizer.Composit
             return Bundle.CustomizerSupportImpl_header();
         }
 
+        @CheckForNull
         @Override
         public String getTask(String commandId) {
             assert commandId != null;
@@ -93,11 +97,12 @@ public final class PhingCustomizerProvider implements ProjectCustomizer.Composit
         }
 
         @Override
-        public void setTask(String commandId, String task) {
+        public void setTask(String commandId, @NullAllowed String task) {
             assert commandId != null;
             preferences.setTarget(commandId, task);
         }
 
+        @CheckForNull
         @Override
         public CustomizerPanelImplementation getCustomizerPanel() {
             return null;

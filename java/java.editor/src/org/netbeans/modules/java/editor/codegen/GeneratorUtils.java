@@ -45,7 +45,9 @@ import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.text.JTextComponent;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.ElementUtilities;
 import org.netbeans.api.java.source.GeneratorUtilities;
@@ -119,7 +121,7 @@ public class GeneratorUtils {
         }
     }
 
-    public static void generateConstructor(WorkingCopy wc, TreePath path, Iterable<? extends VariableElement> initFields, ExecutableElement inheritedConstructor, int offset) {
+    public static void generateConstructor(WorkingCopy wc, TreePath path, Iterable<? extends VariableElement> initFields, @NullAllowed ExecutableElement inheritedConstructor, int offset) {
         ClassTree clazz = (ClassTree)path.getLeaf();
         TypeElement te = (TypeElement) wc.getTrees().getElement(path);
         Tree c2 = wc.resolveRewriteTarget(clazz);
@@ -173,7 +175,7 @@ public class GeneratorUtils {
         return GeneratorUtilities.get(wc).insertClassMembers(clazz, members, offset);
     }
     
-    public static ClassTree insertClassMember(WorkingCopy wc, ClassTree clazz, Tree member, int offset) throws IllegalStateException {
+    public static ClassTree insertClassMember(WorkingCopy wc, ClassTree clazz, @NullAllowed Tree member, int offset) throws IllegalStateException {
         return insertClassMembers(wc, clazz, Collections.singletonList(member), offset);
     }
     
@@ -234,6 +236,7 @@ public class GeneratorUtils {
         }
     }
     
+    @CheckForNull
     private static Tree checkDuplicates(WorkingCopy wc, ClassTree clazz, Tree member) {
         List<? extends VariableTree> memberParams = null;
         TreePath tp = null;

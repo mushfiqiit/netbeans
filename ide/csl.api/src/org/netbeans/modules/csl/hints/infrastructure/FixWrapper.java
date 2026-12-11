@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.csl.hints.infrastructure;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.spi.editor.hints.ChangeInfo;
 import org.netbeans.spi.editor.hints.EnhancedFix;
 
@@ -39,6 +40,7 @@ final class FixWrapper implements EnhancedFix {
         return fix.getDescription();
     }
 
+    @CheckForNull
     public ChangeInfo implement() throws Exception {
         fix.implement();
 

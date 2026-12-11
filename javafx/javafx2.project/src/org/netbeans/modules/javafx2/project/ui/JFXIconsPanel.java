@@ -33,7 +33,9 @@ import javax.swing.JTextField;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.filechooser.FileFilter;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.javafx2.project.JFXProjectProperties;
 import org.netbeans.modules.javafx2.project.JFXProjectUtils;
@@ -48,16 +50,16 @@ public class JFXIconsPanel extends javax.swing.JPanel {
 
     private final Project project;
     private final JFXProjectProperties jfxProps;
-    private File lastImageFolder = null;
+    @NullAllowed private File lastImageFolder = null;
     
-    private IconFieldListener wsIconListener = null;
-    private IconFieldListener splashListener = null;
-    private IconFieldListener nativeIconListener = null;
+    @NullAllowed private IconFieldListener wsIconListener = null;
+    @NullAllowed private IconFieldListener splashListener = null;
+    @NullAllowed private IconFieldListener nativeIconListener = null;
     
     /**
      * Creates new form JFXIconsPanel
      */
-    public JFXIconsPanel(JFXProjectProperties props, File lastFolder) {
+    public JFXIconsPanel(JFXProjectProperties props, @NullAllowed File lastFolder) {
         this.jfxProps = props;
         this.project = jfxProps.getProject();
         this.lastImageFolder = lastFolder;
@@ -463,6 +465,7 @@ public class JFXIconsPanel extends javax.swing.JPanel {
         return null;
     }
     
+    @CheckForNull
     String getRelativePath(@NonNull File file) {
         return JFXProjectUtils.getRelativePath(project.getProjectDirectory(), FileUtil.toFileObject(file));
     }

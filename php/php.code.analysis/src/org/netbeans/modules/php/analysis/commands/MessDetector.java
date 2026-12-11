@@ -30,6 +30,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.extexecution.ExecutionDescriptor;
 import org.netbeans.modules.php.analysis.MessDetectorParams;
 import org.netbeans.modules.php.analysis.options.AnalysisOptions;
@@ -96,7 +97,7 @@ public final class MessDetector {
      * @return the custom, <b>valid only</b> Mess Detector.
      * @throws InvalidPhpExecutableException if Mess Detector is not valid.
      */
-    public static MessDetector getCustom(String messDetectorPath) throws InvalidPhpExecutableException {
+    public static MessDetector getCustom(@NullAllowed String messDetectorPath) throws InvalidPhpExecutableException {
         String error = validate(messDetectorPath);
         if (error != null) {
             throw new InvalidPhpExecutableException(error);
@@ -104,8 +105,9 @@ public final class MessDetector {
         return new MessDetector(messDetectorPath);
     }
 
+    @CheckForNull
     @NbBundle.Messages("MessDetector.script.label=Mess detector")
-    public static String validate(String messDetectorPath) {
+    public static String validate(@NullAllowed String messDetectorPath) {
         return PhpExecutableValidator.validateCommand(messDetectorPath, Bundle.MessDetector_script_label());
     }
 
@@ -205,7 +207,7 @@ public final class MessDetector {
         return paths.toString();
     }
 
-    private String joinRuleSets(List<String> ruleSets, FileObject ruleSetFile) {
+    private String joinRuleSets(List<String> ruleSets, @NullAllowed FileObject ruleSetFile) {
         StringBuilder ruleSetsBuilder = new StringBuilder(200);
         if (ruleSets != null) {
             for (String ruleSet : ruleSets) {

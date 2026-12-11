@@ -32,6 +32,8 @@ import javax.swing.text.EditorKit;
 import javax.swing.text.StyleContext;
 import javax.swing.text.StyledDocument;
 import javax.swing.text.StyledEditorKit;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.diff.DiffController;
 import org.netbeans.api.diff.Difference;
 import org.netbeans.api.diff.StreamSource;
@@ -71,7 +73,7 @@ final class DiffResultsViewForLine extends DiffResultsView {
     }
 
     @Override
-    protected GitProgressSupport createShowDiffTask (Event revision1, Event revision2, boolean showLastDifference) {
+    protected GitProgressSupport createShowDiffTask (@NullAllowed Event revision1, Event revision2, boolean showLastDifference) {
         if (revision1 == null) {
             return new ShowDiffTask(revision2.getFile(), revision2.getLogInfoHeader().getLog().getRevision(), showLastDifference);
         } else {
@@ -205,6 +207,7 @@ final class DiffResultsViewForLine extends DiffResultsView {
         return org.openide.text.NbDocument.findLineNumber(styledDoc, styledDoc.getEndPosition().getOffset());
     }
 
+    @CheckForNull
     private Document getSourceDocument(StreamSource ss) {
         Document sdoc = null;
         FileObject fo = ss.getLookup().lookup(FileObject.class);
@@ -243,7 +246,7 @@ final class DiffResultsViewForLine extends DiffResultsView {
         private final FileObject    fileObject;
         private final boolean       isRight;
         private File file;
-        private String mimeType;
+        @NullAllowed private String mimeType;
 
         public LocalFileDiffStreamSource (File file, boolean isRight) {
             this.file = FileUtil.normalizeFile(file);

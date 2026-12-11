@@ -24,6 +24,8 @@ import java.beans.PropertyChangeListener;
 import java.nio.charset.Charset;
 import java.nio.charset.IllegalCharsetNameException;
 import java.nio.charset.UnsupportedCharsetException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.clientproject.env.Values;
 import org.netbeans.spi.queries.FileEncodingQueryImplementation;
 import org.openide.filesystems.FileObject;
@@ -38,7 +40,7 @@ class FileEncodingQueryImpl extends FileEncodingQueryImplementation implements P
 
     private final Values eval;
     private final String sourceEncodingPropertyName;
-    private Charset cache;
+    @NullAllowed private Charset cache;
 
     public FileEncodingQueryImpl(final Values eval, final String sourceEncodingPropertyName) {
         assert eval != null;
@@ -49,6 +51,7 @@ class FileEncodingQueryImpl extends FileEncodingQueryImplementation implements P
         this.eval.addPropertyChangeListener(this);
     }
 
+    @CheckForNull
     public Charset getEncoding(FileObject file) {
         Parameters.notNull("file", file); // NOI18N
 

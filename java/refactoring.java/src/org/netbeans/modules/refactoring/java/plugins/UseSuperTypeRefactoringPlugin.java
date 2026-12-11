@@ -34,6 +34,7 @@ import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.ElementFilter;
 import javax.lang.model.util.Elements;
 import javax.lang.model.util.Types;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.ModificationResult.Difference;
 import org.netbeans.api.java.source.*;
 import org.netbeans.modules.refactoring.api.AbstractRefactoring;
@@ -79,6 +80,7 @@ public class UseSuperTypeRefactoringPlugin extends JavaRefactoringPlugin {
      * Prepares the underlying where used query & checks
      * for the visibility of the target type.
      */
+    @CheckForNull
     @Override
     public Problem prepare(RefactoringElementsBag refactoringElements) {
         TreePathHandle subClassHandle = refactoring.getTypeElement();
@@ -86,6 +88,7 @@ public class UseSuperTypeRefactoringPlugin extends JavaRefactoringPlugin {
         return null;
     }
 
+    @CheckForNull
     @Override
     protected JavaSource getJavaSource(Phase p) {
         switch (p) {
@@ -98,6 +101,7 @@ public class UseSuperTypeRefactoringPlugin extends JavaRefactoringPlugin {
      *Checks whether the candidate element is a valid Type.
      *@return Problem The problem instance indicating that an invalid element was selected.
      */
+    @CheckForNull
     @Override
     public Problem preCheck() {
         cancelRequest = false;
@@ -114,6 +118,7 @@ public class UseSuperTypeRefactoringPlugin extends JavaRefactoringPlugin {
     /**
      * @return A problem indicating that no super type was selected.
      */
+    @CheckForNull
     @Override
     public Problem fastCheckParameters() {
         if (refactoring.getTargetSuperType() == null) {
@@ -125,6 +130,7 @@ public class UseSuperTypeRefactoringPlugin extends JavaRefactoringPlugin {
     /**
      * A no op. Returns null
      */
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         return null;

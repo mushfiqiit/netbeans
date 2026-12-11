@@ -22,6 +22,7 @@ import java.awt.Container;
 import java.awt.EventQueue;
 import java.awt.event.ActionEvent;
 import javax.swing.KeyStroke;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.jellytools.MainWindowOperator;
 import org.netbeans.jellytools.nodes.Node;
 import org.netbeans.jellytools.nodes.OutlineNode;
@@ -50,7 +51,7 @@ public class ActionNoBlock extends Action {
      * @param popupPath action path in popup menu (use null value if popup mode
      * shell is not supported)
      */
-    public ActionNoBlock(String menuPath, String popupPath) {
+    public ActionNoBlock(@NullAllowed String menuPath, @NullAllowed String popupPath) {
         super(menuPath, popupPath);
     }
 
@@ -64,7 +65,7 @@ public class ActionNoBlock extends Action {
      * @param systemActionClass String class name of SystemAction (use null
      * value if API mode is not supported)
      */
-    public ActionNoBlock(String menuPath, String popupPath, String systemActionClass) {
+    public ActionNoBlock(@NullAllowed String menuPath, @NullAllowed String popupPath, String systemActionClass) {
         super(menuPath, popupPath, systemActionClass);
     }
 
@@ -184,7 +185,7 @@ public class ActionNoBlock extends Action {
      * @param systemActionClass String class name of SystemAction (use null
      * value if API mode is not supported)
      */
-    public ActionNoBlock(String menuPath, String popupPath, String systemActionClass, KeyStroke keystroke) {
+    public ActionNoBlock(@NullAllowed String menuPath, @NullAllowed String popupPath, String systemActionClass, KeyStroke keystroke) {
         super(menuPath, popupPath, systemActionClass, new KeyStroke[]{keystroke});
     }
 

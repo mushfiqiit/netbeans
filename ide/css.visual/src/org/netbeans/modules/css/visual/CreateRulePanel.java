@@ -56,6 +56,8 @@ import javax.swing.event.ListSelectionListener;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.editor.BaseDocument;
@@ -463,6 +465,7 @@ public class CreateRulePanel extends javax.swing.JPanel {
     /**
      * Returns value of the class attribute of the selected html source element.
      */
+    @CheckForNull
     private String getSelectedElementClassName() {
         if (activeElementClass == null) {
             activeElementClass = new AtomicReference<>();
@@ -480,6 +483,7 @@ public class CreateRulePanel extends javax.swing.JPanel {
     /**
      * Returns value of the id attribute of the selected html source element.
      */
+    @CheckForNull
     private String getSelectedElementIdName() {
         if (activeElementId == null) {
             activeElementId = new AtomicReference<>();
@@ -1502,15 +1506,15 @@ public class CreateRulePanel extends javax.swing.JPanel {
         public static final int COMPOUND_TYPE = 3;
         private final int type;
         private final String clz, id, element;
-        private final FileObject existsIn;
+        @NullAllowed private final FileObject existsIn;
         private FileObject createNewIn;
-        private AtRuleItem createIn;
+        @NullAllowed private AtRuleItem createIn;
 
-        private static SelectorItem createClass(String name, FileObject existsIn) {
+        private static SelectorItem createClass(@NullAllowed String name, @NullAllowed FileObject existsIn) {
             return new SelectorItem(CLASS_TYPE, name, null, null, existsIn);
         }
 
-        private static SelectorItem createId(String name, FileObject existsIn) {
+        private static SelectorItem createId(@NullAllowed String name, @NullAllowed FileObject existsIn) {
             return new SelectorItem(ID_TYPE, null, name, null, existsIn);
         }
 
@@ -1522,7 +1526,7 @@ public class CreateRulePanel extends javax.swing.JPanel {
             return new SelectorItem(COMPOUND_TYPE, null, null, name, null);
         }
 
-        public SelectorItem(int type, String clz, String id, String element, FileObject existsIn) {
+        public SelectorItem(int type, @NullAllowed String clz, @NullAllowed String id, String element, @NullAllowed FileObject existsIn) {
             this.type = type;
             this.clz = clz;
             this.id = id;
@@ -1553,10 +1557,12 @@ public class CreateRulePanel extends javax.swing.JPanel {
         /**
          * Gets the selected at-rule (location where the rule should be created).
          */
+        @CheckForNull
         public AtRuleItem getCreateInAtRule() {
             return createIn;
         }
 
+        @CheckForNull
         public String getCreateInAtRuleDisplayName() {
             return getCreateInAtRule() != null ? getCreateInAtRule().getDisplayName() : null;
         }
@@ -1583,10 +1589,12 @@ public class CreateRulePanel extends javax.swing.JPanel {
          * its fileobject will be returned. If the element doesn't
          * exist yet, it will return the {@link #getCreateInFile() } return value.
          */
+        @CheckForNull
         public FileObject getFile() {
             return getCreateInFile() != null ? getCreateInFile() : getExistsInFile();
         }
 
+        @CheckForNull
         public String getCreateInFileDisplayName() {
             return getCreateInFile() != null ? getCreateInFile().getNameExt() : null;
         }
@@ -1594,10 +1602,12 @@ public class CreateRulePanel extends javax.swing.JPanel {
         /**
          * Gets the location where the element already exist or null if it doesn't exist.
          */
+        @CheckForNull
         public FileObject getExistsInFile() {
             return existsIn;
         }
 
+        @CheckForNull
         public String getFileDisplayName() {
             return existsIn != null ? existsIn.getNameExt() : null;
         }
@@ -1755,7 +1765,7 @@ public class CreateRulePanel extends javax.swing.JPanel {
         }
 
         @Override
-        public boolean equals(Object obj) {
+        public boolean equals(@NullAllowed Object obj) {
             if (obj == null) {
                 return false;
             }
@@ -1835,7 +1845,7 @@ public class CreateRulePanel extends javax.swing.JPanel {
     public class ExtDefaultComboBoxModel extends AbstractListModel implements MutableComboBoxModel, Serializable {
 
         private final List<Object> objects;
-        private Object selectedObject;
+        @NullAllowed private Object selectedObject;
 
         /**
          * Constructs an empty DefaultComboBoxModel object.
@@ -1870,7 +1880,7 @@ public class CreateRulePanel extends javax.swing.JPanel {
          * @param anObject The combo box value or null for no selection.
          */
         @Override
-        public void setSelectedItem(Object anObject) {
+        public void setSelectedItem(@NullAllowed Object anObject) {
             if ((selectedObject != null && !selectedObject.equals(anObject))
                     || selectedObject == null && anObject != null) {
                 selectedObject = anObject;
@@ -1879,6 +1889,7 @@ public class CreateRulePanel extends javax.swing.JPanel {
         }
 
         // implements javax.swing.ComboBoxModel
+        @CheckForNull
         @Override
         public Object getSelectedItem() {
             return selectedObject;
@@ -1891,6 +1902,7 @@ public class CreateRulePanel extends javax.swing.JPanel {
         }
 
         // implements javax.swing.ListModel
+        @CheckForNull
         @Override
         public Object getElementAt(int index) {
             if (index >= 0 && index < objects.size()) {

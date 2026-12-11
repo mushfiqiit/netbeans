@@ -534,6 +534,7 @@ public class CreateJREPanel extends javax.swing.JPanel {
         return remoteJREPath.getText();
     }
 
+    @CheckForNull
     public String getProfile() {
         String profile = (String) comboBoxProfile.getSelectedItem();
         if (profile == null ||
@@ -608,13 +609,14 @@ public class CreateJREPanel extends javax.swing.JPanel {
         private static final Icon EMPTY = ImageUtilities.loadIcon("org/netbeans/modules/java/j2seembedded/resources/empty.gif"); // NOI18N
 
         private final FileSystemView fsv;
-        private Icon lastOrig;
-        private Icon lastMerged;
+        @NullAllowed private Icon lastOrig;
+        @NullAllowed private Icon lastMerged;
 
         public EJDKFileView(@NonNull final FileSystemView fsv) {
             this.fsv = fsv;
         }
 
+        @CheckForNull
         @Override
         public Icon getIcon(@NonNull final File file) {
             final File f = FileUtil.normalizeFile(file);

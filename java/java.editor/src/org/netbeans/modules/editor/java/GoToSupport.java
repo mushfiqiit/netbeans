@@ -40,6 +40,8 @@ import com.sun.source.tree.Tree.Kind;
 import com.sun.source.tree.TypeParameterTree;
 import com.sun.source.tree.VariableTree;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import com.sun.source.util.Trees;
 import java.awt.Toolkit;
@@ -126,12 +128,14 @@ public class GoToSupport {
     public GoToSupport() {
     }
 
+    @CheckForNull
     private static FileObject getFileObject(Document doc) {
         DataObject od = (DataObject) doc.getProperty(Document.StreamDescriptionProperty);
 
         return od != null ? od.getPrimaryFile() : null;
     }
 
+    @CheckForNull
     public static String getGoToElementTooltip(final Document doc, final int offset, final boolean goToSource, final HyperlinkType type) {
         try {
             final FileObject fo = getFileObject(doc);
@@ -210,7 +214,7 @@ public class GoToSupport {
         }
     }
 
-    private static boolean isError(Element el) {
+    private static boolean isError(@NullAllowed Element el) {
         return el == null || el.asType() == null || el.asType().getKind() == TypeKind.ERROR;
     }
 
@@ -336,6 +340,7 @@ public class GoToSupport {
         }
     }
 
+    @CheckForNull
     public static int[] getNameSpan(Tree tree, TreeUtilities tu) {
         int[] span = null;
         switch(tree.getKind()) {
@@ -358,19 +363,19 @@ public class GoToSupport {
     public static final class GoToTarget {
         public final int offsetToOpen;
         public final int endPos;
-        public final int[] nameSpan;
+        @NullAllowed public final int[] nameSpan;
         public final ClasspathInfo cpInfo;
         public final ElementHandle elementToOpen;
-        public final String resourceName;
+        @NullAllowed public final String resourceName;
         public final String fileName;
         public final String displayNameForError;
         public final boolean success;
 
-        public GoToTarget(int offsetToOpen, int endPos, int[] nameSpan, ClasspathInfo cpInfo, ElementHandle elementToOpen, String resourceName, String displayNameForError, boolean success) {
+        public GoToTarget(int offsetToOpen, int endPos, @NullAllowed int[] nameSpan, @NullAllowed ClasspathInfo cpInfo, ElementHandle elementToOpen, @NullAllowed String resourceName, String displayNameForError, boolean success) {
             this(offsetToOpen, endPos, nameSpan, cpInfo, elementToOpen, null, resourceName, displayNameForError, success);
         }
 
-        GoToTarget(int offsetToOpen, int endPos, int[] nameSpan, ClasspathInfo cpInfo, ElementHandle elementToOpen, String fileName, String resourceName, String displayNameForError, boolean success) {
+        GoToTarget(int offsetToOpen, int endPos, @NullAllowed int[] nameSpan, @NullAllowed ClasspathInfo cpInfo, ElementHandle elementToOpen, @NullAllowed String fileName, @NullAllowed String resourceName, String displayNameForError, boolean success) {
             this.offsetToOpen = offsetToOpen;
             this.endPos = endPos;
             this.nameSpan = nameSpan;
@@ -391,6 +396,7 @@ public class GoToSupport {
         performGoTo(doc, offset, false, true);
     }
 
+    @CheckForNull
     public static Context resolveContext(CompilationInfo controller, Document doc, int offset, boolean goToSource, boolean tooltip) {
         Token<JavaTokenId>[] token = new Token[1];
         int[] span = getIdentifierOrLambdaArrowSpan(doc, offset, token);
@@ -624,7 +630,8 @@ public class GoToSupport {
 
     private static final Set<JavaTokenId> USABLE_TOKEN_IDS = EnumSet.of(JavaTokenId.IDENTIFIER, JavaTokenId.THIS, JavaTokenId.SUPER, JavaTokenId.ARROW);
 
-    public static int[] getIdentifierOrLambdaArrowSpan(final Document doc, final int offset, final Token<JavaTokenId>[] token) {
+    @CheckForNull
+    public static int[] getIdentifierOrLambdaArrowSpan(final Document doc, final int offset, @NullAllowed final Token<JavaTokenId>[] token) {
         if (getFileObject(doc) == null) {
             //do nothing if FO is not attached to the document - the goto would not work anyway:
             return null;
@@ -682,6 +689,7 @@ public class GoToSupport {
         return ret[0];
     }
 
+    @CheckForNull
     private static Element handlePossibleAnonymousInnerClass(CompilationInfo info, final Element el) {
         Element encl = el.getEnclosingElement();
         Element doubleEncl = encl != null ? encl.getEnclosingElement() : null;
@@ -727,6 +735,7 @@ public class GoToSupport {
      * Tries to guess element referenced by static import. It may not be deterministic
      * as in <code>import static java.awt.Color.getColor</code>.
      */
+    @CheckForNull
     private static Element handleStaticImport(CompilationInfo javac, ImportTree impt) {
         Tree impIdent = impt.getQualifiedIdentifier();
         if (!impt.isStatic() || impIdent == null || impIdent.getKind() != Kind.MEMBER_SELECT) {
@@ -844,11 +853,12 @@ public class GoToSupport {
         return path;
     }
 
+    @CheckForNull
     private static TreePath getPath(final CompilationInfo info, Element el) {
         final Element toFind = info.getElementUtilities().isSynthetic(el) ? el.getEnclosingElement() : el;
 
         class S extends ErrorAwareTreePathScanner<Void, Void> {
-            private TreePath found;
+            @NullAllowed private TreePath found;
             @Override
             public Void scan(Tree tree, Void p) {
                 if (found != null) {
@@ -912,6 +922,7 @@ public class GoToSupport {
 
     private static final class FindSuperConstructorCall extends ErrorAwareTreePathScanner<TreePath, Void> {
 
+        @CheckForNull
         @Override
         public TreePath visitMethodInvocation(MethodInvocationTree tree, Void v) {
             if (tree.getMethodSelect().getKind() == Kind.IDENTIFIER && "super".equals(((IdentifierTree) tree.getMethodSelect()).getName().toString())) {
@@ -977,7 +988,7 @@ public class GoToSupport {
             return printType(e, null, highlightName);
         }
 
-        Void printType(TypeElement e, DeclaredType dt, Boolean highlightName) {
+        Void printType(TypeElement e, @NullAllowed DeclaredType dt, Boolean highlightName) {
             modifier(e.getModifiers());
             switch (e.getKind()) {
                 case CLASS:
@@ -1052,7 +1063,7 @@ public class GoToSupport {
             return printExecutable(e, null, highlightName);
         }
 
-        Void printExecutable(ExecutableElement e, DeclaredType dt, Boolean highlightName) {
+        Void printExecutable(ExecutableElement e, @NullAllowed DeclaredType dt, Boolean highlightName) {
             switch (e.getKind()) {
                 case CONSTRUCTOR:
                     modifier(e.getModifiers());
@@ -1165,7 +1176,7 @@ public class GoToSupport {
             result.append("&gt;");
         }
 
-        private void dumpArguments(List<? extends VariableElement> list, List<? extends TypeMirror> types) {
+        private void dumpArguments(List<? extends VariableElement> list, @NullAllowed List<? extends TypeMirror> types) {
             boolean addSpace = false;
 
             result.append('(');
@@ -1228,6 +1239,7 @@ public class GoToSupport {
         return input;
     }
 
+    @CheckForNull
     static String findFileName(Element resolved) {
         return SourceUtils.findSourceFileName(resolved);
     }
@@ -1262,9 +1274,9 @@ public class GoToSupport {
     }
 
     public static final class Context {
-        public final TypeMirror classType;
+        @NullAllowed public final TypeMirror classType;
         public final Element resolved;
-        public Context(TypeMirror classType, Element resolved) {
+        public Context(@NullAllowed TypeMirror classType, Element resolved) {
             this.classType = classType;
             this.resolved = resolved;
         }

@@ -27,6 +27,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.logging.Level;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.nativeexecution.api.ExecutionEnvironment;
 import org.netbeans.modules.nativeexecution.api.util.Authentication;
 import org.netbeans.modules.nativeexecution.support.Logger;
@@ -53,7 +54,7 @@ public final class JschSupport {
      * @throws JSchException - if JSch exception occured
      * @throws InterruptedException - if the thread was interrupted
      */
-    public static ChannelStreams startCommand(final ExecutionEnvironment env, final String command, final ChannelParams params)
+    public static ChannelStreams startCommand(final ExecutionEnvironment env, final String command, @NullAllowed final ChannelParams params)
             throws IOException, JSchException, InterruptedException {
 
         JSchWorker<ChannelStreams> worker = new JSchWorker<ChannelStreams>() {
@@ -156,9 +157,9 @@ public final class JschSupport {
         public final InputStream out;
         public final InputStream err;
         public final OutputStream in;
-        public final Channel channel;
+        @NullAllowed public final Channel channel;
 
-        public ChannelStreams(Channel channel, InputStream out,
+        public ChannelStreams(@NullAllowed Channel channel, InputStream out,
                 InputStream err, OutputStream in) {
             this.channel = channel;
             this.out = out;

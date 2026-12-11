@@ -19,6 +19,7 @@
 package org.netbeans.spi.project.ui;
 
 import java.util.concurrent.CompletableFuture;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.project.Project;
 
@@ -38,6 +39,7 @@ public interface ProjectProblemsImplementation {
      * @param project to show the alert for.
      * @return future that will be completed when the user finishes the UI.
      */
+    @CheckForNull
     CompletableFuture<Void> showAlert(@NonNull Project project);
 
     /**

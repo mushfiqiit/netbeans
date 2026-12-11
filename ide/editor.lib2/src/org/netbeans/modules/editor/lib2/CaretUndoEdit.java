@@ -31,7 +31,9 @@ import javax.swing.undo.AbstractUndoableEdit;
 import javax.swing.undo.CannotRedoException;
 import javax.swing.undo.CannotUndoException;
 import javax.swing.undo.UndoableEdit;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.api.editor.caret.CaretInfo;
 import org.netbeans.api.editor.caret.EditorCaret;
@@ -49,6 +51,7 @@ class CaretUndoEdit extends AbstractUndoableEdit {
     
     static final int BACKWARD_BIAS_BIT = 1 << 31;
     
+    @CheckForNull
     public static UndoableEdit create(@NonNull Caret caret, @NonNull Document doc) {
         UndoableEdit ret;
         if (caret instanceof EditorCaret) {
@@ -263,7 +266,7 @@ class CaretUndoEdit extends AbstractUndoableEdit {
          */
         int[] extraOffsets; // 32 bytes
         
-        ComplexEdit(Document doc, int dotOffsetAndBias, int markOffsetAndBias, int[] extraOffsets)
+        ComplexEdit(Document doc, int dotOffsetAndBias, int markOffsetAndBias, @NullAllowed int[] extraOffsets)
         {
             super(doc, dotOffsetAndBias);
             this.markOffsetAndBias = markOffsetAndBias;
@@ -329,7 +332,8 @@ class CaretUndoEdit extends AbstractUndoableEdit {
             }
         }
 
-        static List<Position.Bias> addBias(List<Position.Bias> biases, int offsetAndBias, int index) {
+        @CheckForNull
+        static List<Position.Bias> addBias(@NullAllowed List<Position.Bias> biases, int offsetAndBias, int index) {
             if ((offsetAndBias & BACKWARD_BIAS_BIT) != 0) {
                 if (biases == null) {
                     biases = new ArrayList<>(index + 1);

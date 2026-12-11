@@ -55,8 +55,8 @@ public class CheckStyleReportParser extends DefaultHandler {
     private final List<Result> results = new ArrayList<>();
     private final XMLReader xmlReader;
 
-    private Result currentResult = null;
-    private String currentFile = null;
+    @NullAllowed private Result currentResult = null;
+    @NullAllowed private String currentFile = null;
     private final FileObject root;
     @NullAllowed
     private final FileObject workDir;

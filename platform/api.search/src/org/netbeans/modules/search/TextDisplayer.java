@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.search;
 
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  * Interface used for displaying item text.
  *
@@ -36,8 +38,8 @@ interface TextDisplayer {
      *                    {@code location.y} = end position);
      *                   if {@code null}, nothing is to be highlighted
      */
-    public void setText(String txt,
+    public void setText(@NullAllowed String txt,
                         String mimeType,
-                        TextDetail location);
+                        @NullAllowed TextDetail location);
     
 }

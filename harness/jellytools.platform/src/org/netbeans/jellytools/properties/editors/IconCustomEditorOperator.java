@@ -21,6 +21,7 @@ package org.netbeans.jellytools.properties.editors;
 import java.awt.Container;
 import javax.swing.JButton;
 import javax.swing.JDialog;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.jellytools.NbDialogOperator;
 import org.netbeans.jellytools.WizardOperator;
 import org.netbeans.jemmy.operators.JButtonOperator;
@@ -35,15 +36,15 @@ import org.netbeans.jemmy.operators.JTextFieldOperator;
  */
 public class IconCustomEditorOperator extends NbDialogOperator {
 
-    private JRadioButtonOperator _rbExternalImage;
-    private JRadioButtonOperator _rbImageWithinProject;
-    private JRadioButtonOperator _rbNoImage;
-    private JTextFieldOperator _txtFileOrURL;
-    private JComboBoxOperator _cbPackage;
-    private JComboBoxOperator _cbFile;
-    private JButtonOperator _btBrowseClasspath;
-    private JButtonOperator _btBrowseLocalDisk;
-    private JButtonOperator _btImportToProject;
+    @NullAllowed private JRadioButtonOperator _rbExternalImage;
+    @NullAllowed private JRadioButtonOperator _rbImageWithinProject;
+    @NullAllowed private JRadioButtonOperator _rbNoImage;
+    @NullAllowed private JTextFieldOperator _txtFileOrURL;
+    @NullAllowed private JComboBoxOperator _cbPackage;
+    @NullAllowed private JComboBoxOperator _cbFile;
+    @NullAllowed private JButtonOperator _btBrowseClasspath;
+    @NullAllowed private JButtonOperator _btBrowseLocalDisk;
+    @NullAllowed private JButtonOperator _btImportToProject;
 
     /** Creates new IconCustomEditorOperator that can handle it.
      * Throws TimeoutExpiredException when NbDialog not found.

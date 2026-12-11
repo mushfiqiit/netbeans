@@ -23,6 +23,7 @@ import java.awt.Component;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.io.File;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.projectimport.eclipse.core.EclipseUtils;
 import org.openide.WizardDescriptor;
 import org.openide.WizardValidationException;
@@ -77,6 +78,7 @@ final class SelectionWizardPanel extends ImporterWizardPanel implements
     }
     
     /** Returns destination directory for single-selected project. */
+    @CheckForNull
     public String getProjectDestinationDir() {
         return panel.getProjectDestinationDir();
     }

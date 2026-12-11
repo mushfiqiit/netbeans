@@ -20,6 +20,7 @@ package org.netbeans.modules.docker.api;
 
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -27,7 +28,7 @@ import java.util.List;
  */
 public class DockerContainerDetail {
 
-    private final String name;
+    @NullAllowed private final String name;
 
     private final DockerContainer.Status status;
 
@@ -37,7 +38,7 @@ public class DockerContainerDetail {
     
     private final List<PortMapping> portMappings;
 
-    public DockerContainerDetail(String name, DockerContainer.Status status, boolean stdin, boolean tty) {
+    public DockerContainerDetail(@NullAllowed String name, DockerContainer.Status status, boolean stdin, boolean tty) {
         this.name = name;
         this.status = status;
         this.stdin = stdin;
@@ -45,7 +46,7 @@ public class DockerContainerDetail {
         this.portMappings = Collections.emptyList();
     }
     
-    public DockerContainerDetail(String name, DockerContainer.Status status, boolean stdin, boolean tty, List<PortMapping> portMappings) {
+    public DockerContainerDetail(@NullAllowed String name, DockerContainer.Status status, boolean stdin, boolean tty, List<PortMapping> portMappings) {
         this.name = name;
         this.status = status;
         this.stdin = stdin;

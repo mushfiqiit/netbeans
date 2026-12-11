@@ -37,7 +37,9 @@ import javax.lang.model.element.ExecutableElement;
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.util.ElementFilter;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.extexecution.print.LineConvertors.FileLocator;
 import org.netbeans.api.java.source.CompilationController;
 import org.netbeans.api.java.source.JavaSource;
@@ -90,6 +92,7 @@ public final class UIJavaUtils {
         }
     }
     
+    @CheckForNull
     private static NodeOpener getNodeOpener(String projectType, String testingFramework) {
         Collection<? extends Lookup.Item<NodeOpener>> providers = Lookup.getDefault().lookupResult(NodeOpener.class).allItems();
         for (Lookup.Item<NodeOpener> provider : providers) {
@@ -169,6 +172,7 @@ public final class UIJavaUtils {
      * @return string describing the chosen call-stack frame, or {@code null} if
      * no frame has been chosen
      */
+    @CheckForNull
     public static String determineStackFrame(Trouble trouble) {
         String[] frames = trouble.getStackTrace();
         return ((frames != null) && (frames.length != 0))
@@ -191,6 +195,7 @@ public final class UIJavaUtils {
      * @param callstackLine string representation of a callstack window returned
      * by the JUnit framework
      */
+    @CheckForNull
     public static FileObject getFile(final String callstackLine,
             final int[] lineNumStorage,
             final FileLocator locator) {
@@ -302,13 +307,13 @@ public final class UIJavaUtils {
         return file;
     }
     
-    public static void openFile(FileObject file, int lineNum) {
+    public static void openFile(@NullAllowed FileObject file, int lineNum) {
         openFile(file, lineNum, Integer.MIN_VALUE);
     }
 
     /**
      */
-    public static void openFile(final FileObject file, final int lineNum, final int columnNum) {
+    public static void openFile(@NullAllowed final FileObject file, final int lineNum, final int columnNum) {
 
         /*
          * Most of the following code was copied from the Ant module, method

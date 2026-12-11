@@ -42,6 +42,8 @@ import javax.swing.event.AncestorEvent;
 import javax.swing.event.AncestorListener;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.editor.util.ArrayUtilities;
 import org.netbeans.modules.editor.lib2.EditorApiPackageAccessor;
 
@@ -146,11 +148,11 @@ public final class EditorRegistry {
     /**
      * Double linked list of weak references to text components.
      */
-    private static Item items;
+    @NullAllowed private static Item items;
     
     private static final PropertyChangeSupport pcs = new PropertyChangeSupport(EditorRegistry.class);
     
-    private static Class ignoredAncestorClass;
+    @NullAllowed private static Class ignoredAncestorClass;
 
 
     /**
@@ -217,6 +219,7 @@ public final class EditorRegistry {
      *
      * @since 2.8.0
      */
+    @CheckForNull
     public static synchronized JTextComponent findComponent(Document doc) {
         Item item = items;
         while (item != null) {
@@ -344,7 +347,7 @@ public final class EditorRegistry {
         fireEvents(events);
     }
 
-    private static synchronized void _focusGained(JTextComponent c, Component origFocused, List<PropertyChangeEvent> events) {
+    private static synchronized void _focusGained(JTextComponent c, @NullAllowed Component origFocused, List<PropertyChangeEvent> events) {
         Item item = item(c);
         assert (item != null) : "Not registered!"; // NOI18N
 
@@ -373,7 +376,7 @@ public final class EditorRegistry {
         fireEvents(events);
     }
 
-    private static synchronized void _focusLost(JTextComponent c, Component newFocused, List<PropertyChangeEvent> events) {
+    private static synchronized void _focusLost(JTextComponent c, @NullAllowed Component newFocused, List<PropertyChangeEvent> events) {
         Item item = item(c);
         assert (item != null) : "Not registered!"; // NOI18N
         // For explicit close notifications: in practice the closing comes first before focus lost.
@@ -468,6 +471,7 @@ public final class EditorRegistry {
     /**
      * Remove given entry and return a next one.
      */
+    @CheckForNull
     private static Item removeFromItemList(Item item) {
         if (!item.linked)
             return null;
@@ -494,6 +498,7 @@ public final class EditorRegistry {
      * @param item item to remove.
      * @return next item in registry.
      */
+    @CheckForNull
     static Item removeFromRegistry(Item item, List<PropertyChangeEvent> events) {
         boolean lastFocused = (items == item);
         // Remove component from item chain
@@ -574,7 +579,7 @@ public final class EditorRegistry {
         return sb.toString();
     }
     
-    static String dumpComponent(JComponent c) {
+    static String dumpComponent(@NullAllowed JComponent c) {
         Document doc = null;
         Object streamDesc = null;
         if (c instanceof JTextComponent) {
@@ -600,7 +605,7 @@ public final class EditorRegistry {
         return sb;
     }
 
-    private static String s2s(Object o) {
+    private static String s2s(@NullAllowed Object o) {
         return o == null ? "null" : o.getClass().getName() + "@" + Integer.toHexString(System.identityHashCode(o)); //NOI18N
     }
 
@@ -627,12 +632,12 @@ public final class EditorRegistry {
         /**
          * Next item in items double linked list.
          */
-        Item next;
+        @NullAllowed Item next;
         
         /**
          * Previous item in items double linked list.
          */
-        Item previous;
+        @NullAllowed Item previous;
         
         /**
          * Whether component should not be removed from registry upon removeNotify(),
@@ -649,12 +654,12 @@ public final class EditorRegistry {
         /**
          * The ancestor which was ignored in removeNotify().
          */
-        Reference<Container> ignoredAncestor;
+        @NullAllowed Reference<Container> ignoredAncestor;
         
         /**
          * Timer for removal of component from registry after removeNotify() was called on component.
          */
-        Timer runningTimer;
+        @NullAllowed Timer runningTimer;
 
         @Override
         public String toString() {

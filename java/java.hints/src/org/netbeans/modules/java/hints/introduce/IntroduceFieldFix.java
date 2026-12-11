@@ -47,6 +47,8 @@ import javax.lang.model.element.Modifier;
 import javax.lang.model.type.TypeMirror;
 import javax.swing.JButton;
 import javax.swing.text.BadLocationException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.JavaSource;
 import org.netbeans.api.java.source.ModificationResult;
 import org.netbeans.api.java.source.SourceUtils;
@@ -73,7 +75,7 @@ import org.openide.util.NbBundle;
 class IntroduceFieldFix extends IntroduceFixBase implements Fix {
     protected final String guessedName;
     protected final boolean permitDuplicates;
-    private final int[] initilizeIn;
+    @NullAllowed private final int[] initilizeIn;
     private final boolean statik;
     private final boolean allowFinalInCurrentMethod;
     private final TreePathHandle targetHandle;
@@ -95,7 +97,7 @@ class IntroduceFieldFix extends IntroduceFixBase implements Fix {
     }
     
     public IntroduceFieldFix(TreePathHandle handle, Source source, String guessedName,
-            int numDuplicates, int[] initilizeIn, boolean statik, boolean allowFinalInCurrentMethod, int offset, boolean allowDuplicates, TreePathHandle target) {
+            int numDuplicates, @NullAllowed int[] initilizeIn, boolean statik, boolean allowFinalInCurrentMethod, int offset, boolean allowDuplicates, TreePathHandle target) {
         super(source, handle, numDuplicates, offset);
         this.guessedName = guessedName;
         this.initilizeIn = initilizeIn;
@@ -128,6 +130,7 @@ class IntroduceFieldFix extends IntroduceFixBase implements Fix {
         return NbBundle.getMessage(IntroduceHint.class, "CAP_IntroduceField");
     }
     
+    @CheckForNull
     protected TreePath findTargetClass(WorkingCopy copy, TreePath resolved) {
         TreePath pathToClass = resolved;
         while (pathToClass != null && !TreeUtilities.CLASS_TREE_KINDS.contains(pathToClass.getLeaf().getKind())) {
@@ -144,6 +147,7 @@ class IntroduceFieldFix extends IntroduceFixBase implements Fix {
         return pathToClass;
     }
 
+    @CheckForNull
     @Override
     public ChangeInfo implement() throws IOException, BadLocationException, ParseException {
         JButton btnOk = new JButton(NbBundle.getMessage(IntroduceHint.class, "LBL_Ok"));
@@ -188,11 +192,11 @@ class IntroduceFieldFix extends IntroduceFixBase implements Fix {
         final MemberSearchResult searchResult;
 
         private ClassTree nueClass;
-        private TreePath toRemoveFromParent;
+        @NullAllowed private TreePath toRemoveFromParent;
         private boolean variableRewrite;
         private boolean expressionStatementRewrite;
 
-        public Worker(String name, boolean replaceAll, boolean declareFinal, Set<Modifier> access, int initializeIn, MemberSearchResult searchResult, boolean refactorExisting) {
+        public Worker(String name, boolean replaceAll, boolean declareFinal, Set<Modifier> access, int initializeIn, @NullAllowed MemberSearchResult searchResult, boolean refactorExisting) {
             this.name = name;
             this.replaceAll = replaceAll;
             this.declareFinal = declareFinal;
@@ -263,7 +267,7 @@ class IntroduceFieldFix extends IntroduceFixBase implements Fix {
          * @param assignment 
          */
         private void insertStatement(WorkingCopy parameter, 
-                TreePath target, Tree anchor, StatementTree assignment, boolean replace) {
+                TreePath target, @NullAllowed Tree anchor, StatementTree assignment, boolean replace) {
             if ((variableRewrite || expressionStatementRewrite) && replace) {
                 parameter.rewrite(toRemoveFromParent.getLeaf(), assignment);
                 toRemoveFromParent = null;

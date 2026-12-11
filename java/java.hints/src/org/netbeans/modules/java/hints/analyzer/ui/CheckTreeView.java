@@ -34,6 +34,7 @@ import javax.swing.KeyStroke;
 import javax.swing.UIManager;
 import javax.swing.tree.TreePath;
 import javax.swing.tree.TreeSelectionModel;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.hints.analyzer.ui.CheckRenderer.State;
 import org.netbeans.spi.editor.hints.Fix;
 import org.openide.explorer.view.BeanTreeView;
@@ -47,7 +48,7 @@ import org.openide.nodes.Node;
  */
 public class CheckTreeView extends BeanTreeView  {
     
-    private NodeTreeModel nodeTreeModel;
+    @NullAllowed private NodeTreeModel nodeTreeModel;
     
     /** Creates a new instance of CheckTreeView */
     public CheckTreeView() {

@@ -51,6 +51,7 @@ import javax.swing.filechooser.FileFilter;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.project.libraries.LibraryChooser.Filter;
 import org.openide.filesystems.FileObject;
@@ -100,11 +101,11 @@ public final class EditMediator implements ActionListener, ListSelectionListener
     private final ButtonModel edit;
     private final boolean allowRemoveClassPath;
     private Document libraryPath;
-    private ClassPathUiSupport.Callback callback;
+    @NullAllowed private ClassPathUiSupport.Callback callback;
     private AntProjectHelper helper;
     private ReferenceHelper refHelper;
     private Project project;
-    private FileFilter filter;
+    @NullAllowed private FileFilter filter;
     private String[] antArtifactTypes;
     private int fileSelectionMode;
 
@@ -121,9 +122,9 @@ public final class EditMediator implements ActionListener, ListSelectionListener
                          ButtonModel edit,
                          boolean allowRemoveClassPath,
                          Document libPath,
-                         ClassPathUiSupport.Callback callback,
+                         @NullAllowed ClassPathUiSupport.Callback callback,
                          String[] antArtifactTypes,
-                         FileFilter filter,
+                         @NullAllowed FileFilter filter,
                          int fileSelectionMode) {
 
         // Remember all buttons
@@ -161,7 +162,7 @@ public final class EditMediator implements ActionListener, ListSelectionListener
                                 ButtonModel moveDown, 
                                 ButtonModel edit,
                                 Document libPath,
-                                ClassPathUiSupport.Callback callback) {    
+                                @NullAllowed ClassPathUiSupport.Callback callback) {    
         register(project, helper, refHelper, list, addJar, addLibrary, 
                 addAntArtifact, remove, moveUp, moveDown, edit, false, libPath,
                 callback);
@@ -180,7 +181,7 @@ public final class EditMediator implements ActionListener, ListSelectionListener
                                 ButtonModel edit,
                                 boolean allowRemoveClassPath,
                                 Document libPath,
-                                ClassPathUiSupport.Callback callback) {
+                                @NullAllowed ClassPathUiSupport.Callback callback) {
         register(project, helper, refHelper, list, addJar, addLibrary,
                 addAntArtifact, remove, moveUp, moveDown, edit, allowRemoveClassPath, libPath,
                 callback, DEFAULT_ANT_ARTIFACT_TYPES, JAR_ZIP_FILTER,
@@ -199,9 +200,9 @@ public final class EditMediator implements ActionListener, ListSelectionListener
                                 ButtonModel moveDown,
                                 ButtonModel edit,
                                 Document libPath,
-                                ClassPathUiSupport.Callback callback,
+                                @NullAllowed ClassPathUiSupport.Callback callback,
                                 String[] antArtifactTypes,
-                                FileFilter filter,
+                                @NullAllowed FileFilter filter,
                                 int fileSelectionMode) {
         register(project, helper, refHelper, list, addJar, addLibrary, addAntArtifact, remove, moveUp, moveDown, edit, false, libPath, callback, antArtifactTypes, filter, fileSelectionMode);
     }
@@ -223,9 +224,9 @@ public final class EditMediator implements ActionListener, ListSelectionListener
                                 ButtonModel edit,
                                 boolean allowRemoveClassPath,
                                 Document libPath,
-                                ClassPathUiSupport.Callback callback,
+                                @NullAllowed ClassPathUiSupport.Callback callback,
                                 String[] antArtifactTypes,
-                                FileFilter filter,
+                                @NullAllowed FileFilter filter,
                                 int fileSelectionMode) {    
 
         EditMediator em = new EditMediator( project, 
@@ -464,7 +465,7 @@ public final class EditMediator implements ActionListener, ListSelectionListener
 
     /** Handles changes in the selection
      */        
-    public void valueChanged( ListSelectionEvent e ) {
+    public void valueChanged( @NullAllowed ListSelectionEvent e ) {
 
         // remove enabled only if selection is not empty
         boolean canRemove = false;

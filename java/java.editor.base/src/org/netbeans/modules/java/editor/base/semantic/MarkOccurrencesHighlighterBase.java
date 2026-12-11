@@ -38,6 +38,8 @@ import com.sun.source.tree.TryTree;
 import com.sun.source.tree.WhileLoopTree;
 import com.sun.source.util.SourcePositions;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 
 import java.util.ArrayList;
@@ -115,6 +117,7 @@ public abstract class MarkOccurrencesHighlighterBase extends JavaParserResultTas
         return span.offset(null) <= caretPosition && caretPosition <= span.offset(null) + span.length();
     }
 
+    @CheckForNull
     protected List<int[]> processImpl(CompilationInfo info, Preferences node, Document doc, int caretPosition) {
         caretPosition = info.getSnapshot().getEmbeddedOffset(caretPosition);
 
@@ -382,6 +385,7 @@ public abstract class MarkOccurrencesHighlighterBase extends JavaParserResultTas
 
     private static final Set<Kind> TYPE_PATH_ELEMENT = EnumSet.of(Kind.IDENTIFIER, Kind.PRIMITIVE_TYPE, Kind.PARAMETERIZED_TYPE, Kind.MEMBER_SELECT, Kind.ARRAY_TYPE);
 
+    @CheckForNull
     private static TreePath findTypePath(TreePath tp) {
         if (!TYPE_PATH_ELEMENT.contains(tp.getLeaf().getKind()))
             return null;
@@ -432,14 +436,14 @@ public abstract class MarkOccurrencesHighlighterBase extends JavaParserResultTas
     }
 
     private boolean canceled;
-    private MethodExitDetector exitDetector;
-    private FindLocalUsagesQuery localUsages;
+    @NullAllowed private MethodExitDetector exitDetector;
+    @NullAllowed private FindLocalUsagesQuery localUsages;
 
-    private final synchronized void setExitDetector(MethodExitDetector detector) {
+    private final synchronized void setExitDetector(@NullAllowed MethodExitDetector detector) {
         this.exitDetector = detector;
     }
 
-    private final synchronized void setLocalUsages(FindLocalUsagesQuery localUsages) {
+    private final synchronized void setLocalUsages(@NullAllowed FindLocalUsagesQuery localUsages) {
         this.localUsages = localUsages;
     }
 
@@ -463,10 +467,12 @@ public abstract class MarkOccurrencesHighlighterBase extends JavaParserResultTas
         canceled = false;
     }
 
+    @CheckForNull
     private List<int[]> detectMethodsForClass(CompilationInfo info, Document document, TreePath clazz, TypeElement superType, TypeElement thisType) {
         return detectMethodsForClass(info, document, clazz, Collections.singletonList(superType), thisType);
     }
 
+    @CheckForNull
     private List<int[]> detectMethodsForClass(CompilationInfo info, Document document, TreePath clazz, List<TypeElement> superTypes, TypeElement thisType) {
         List<int[]> highlights = new ArrayList<>();
         ClassTree clazzTree = (ClassTree) clazz.getLeaf();
@@ -501,6 +507,7 @@ public abstract class MarkOccurrencesHighlighterBase extends JavaParserResultTas
         return highlights;
     }
 
+    @CheckForNull
     private List<int[]> detectBreakOrContinueTarget(CompilationInfo info, Document document, TreePath breakOrContinue, int caretPosition) {
         List<int[]> result = new ArrayList<>();
         Tree target = info.getTreeUtilities().getBreakContinueTargetTree(breakOrContinue);

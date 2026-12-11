@@ -21,6 +21,8 @@ package org.netbeans.modules.refactoring.java.ui;
 import com.sun.source.tree.*;
 import com.sun.source.util.SourcePositions;
 import com.sun.source.util.TreePath;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.support.ErrorAwareTreePathScanner;
 import com.sun.source.util.Trees;
 import java.awt.*;
@@ -96,9 +98,9 @@ public class MoveMembersPanel extends javax.swing.JPanel implements CustomRefact
     private boolean naturalSort;
     private final Action[] actions;
     private Project project;
-    private SourceGroup[] groups;
+    @NullAllowed private SourceGroup[] groups;
     private JLabel label;
-    private ComponentListener componenListener;
+    @NullAllowed private ComponentListener componenListener;
 
     /**
      * Creates new form MoveMembersPanel
@@ -489,6 +491,7 @@ public class MoveMembersPanel extends javax.swing.JPanel implements CustomRefact
         }
     }
 
+    @CheckForNull
     private ElementNode getRootNode() {
         Node n = manager.getRootContext();
         if (n instanceof ElementNode) {
@@ -928,6 +931,7 @@ public class MoveMembersPanel extends javax.swing.JPanel implements CustomRefact
         return manager;
     }
 
+    @CheckForNull
     public TreePathHandle getTarget() {
         Object selectedItem = classComboBox.getSelectedItem();
         if (selectedItem instanceof ClassItem) {
@@ -1024,7 +1028,8 @@ public class MoveMembersPanel extends javax.swing.JPanel implements CustomRefact
             }
         }
 
-        private Description element2description(final Element e, final Element parent,
+        @CheckForNull
+        private Description element2description(final Element e, @NullAllowed final Element parent,
                 final boolean isParentInherited, final CompilationInfo info,
                 final Map<Element, Long> pos) {
             if (info.getElementUtilities().isSynthetic(e)) {
@@ -1095,7 +1100,7 @@ public class MoveMembersPanel extends javax.swing.JPanel implements CustomRefact
         private final Trees trees;
         private final SourcePositions sourcePositions;
         private final AtomicBoolean canceled;
-        private CompilationUnitTree cu;
+        @NullAllowed private CompilationUnitTree cu;
 
         public PositionVisitor(final Trees trees, final AtomicBoolean canceled) {
             assert trees != null;

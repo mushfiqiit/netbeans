@@ -19,8 +19,11 @@
 package org.netbeans.modules.jshell.launch;
 
 import jdk.jshell.spi.ExecutionControlProvider;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 public interface RemoteJShellAccessor extends ExecutionControlProvider {
+    @CheckForNull
     public String           getTargetSpec();
+    @CheckForNull
     public JShellConnection getOpenedConnection();
 }

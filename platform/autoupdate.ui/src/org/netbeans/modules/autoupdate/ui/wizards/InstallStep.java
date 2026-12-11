@@ -48,6 +48,8 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.TreeSelectionEvent;
 import javax.swing.event.TreeSelectionListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.autoupdate.InstallSupport;
 import org.netbeans.api.autoupdate.InstallSupport.Installer;
 import org.netbeans.api.autoupdate.InstallSupport.Validator;
@@ -92,15 +94,15 @@ class InstallStep implements WizardDescriptor.FinishablePanel<WizardDescriptor> 
     private InstallUnitWizardModel model = null;
     private boolean clearLazyUnits = false;
     private WizardDescriptor wd = null;
-    private Restarter restarter = null;
-    private ProgressHandle systemHandle = null;
+    @NullAllowed private Restarter restarter = null;
+    @NullAllowed private ProgressHandle systemHandle = null;
     private ProgressHandle spareHandle = null;
     private boolean spareHandleStarted = false;
     private boolean indeterminateProgress = false;
     private int processedUnits = 0;
     private int totalUnits = 0;
     private boolean userdirAsFallback;
-    private static Notification restartNotification = null;
+    @NullAllowed private static Notification restartNotification = null;
     private static  final Logger log = Logger.getLogger (InstallStep.class.getName ());
     private final List<ChangeListener> listeners = new ArrayList<ChangeListener> ();
     
@@ -127,7 +129,7 @@ class InstallStep implements WizardDescriptor.FinishablePanel<WizardDescriptor> 
     private boolean wasStored = false;
     private boolean runInBg = false;
     private boolean canceled = false;
-    private OperationException installException;
+    @NullAllowed private OperationException installException;
     private final boolean allowRunInBackground;
     private final boolean runInBackground;
     
@@ -259,8 +261,9 @@ class InstallStep implements WizardDescriptor.FinishablePanel<WizardDescriptor> 
         }
     }
     
-    private Validator validator;
+    @NullAllowed private Validator validator;
     
+    @CheckForNull
     private Validator handleDownload(final InstallSupport support) {
         if (canceled) {
             log.fine("Quit handleDownload() because an previous installation was canceled.");
@@ -438,6 +441,7 @@ class InstallStep implements WizardDescriptor.FinishablePanel<WizardDescriptor> 
         
     }
     
+    @CheckForNull
     private Installer handleValidation(Validator v, final InstallSupport support) {
         if (canceled) {
             log.fine("Quit handleValidation() because an previous installation was canceled.");
@@ -644,6 +648,7 @@ class InstallStep implements WizardDescriptor.FinishablePanel<WizardDescriptor> 
         return inst;
     }
     
+    @CheckForNull
     private Restarter handleInstall(Installer i, final InstallSupport support) {
         if (canceled) {
             log.fine("Quit handleInstall() because an previous installation was canceled.");
@@ -978,7 +983,7 @@ class InstallStep implements WizardDescriptor.FinishablePanel<WizardDescriptor> 
         return NbPreferences.forModule(Utilities.class);
     }
 
-    private UpdateElement findCulprit(String codeName) {
+    private UpdateElement findCulprit(@NullAllowed String codeName) {
         if (codeName == null || codeName.isEmpty()) {
             return null;
         }

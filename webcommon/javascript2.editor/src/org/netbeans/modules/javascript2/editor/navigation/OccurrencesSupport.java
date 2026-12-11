@@ -21,6 +21,7 @@ package org.netbeans.modules.javascript2.editor.navigation;
 import java.util.IdentityHashMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.javascript2.model.api.JsElement;
 import org.netbeans.modules.javascript2.model.api.JsFunction;
 import org.netbeans.modules.javascript2.model.api.JsObject;
@@ -43,6 +44,7 @@ public class OccurrencesSupport {
         this.model = model;
     }
 
+    @CheckForNull
     public Occurrence getOccurrence(int offset) {
         Occurrence result;
         long start = System.currentTimeMillis();
@@ -58,6 +60,7 @@ public class OccurrencesSupport {
         return result;
     }
 
+    @CheckForNull
     private Occurrence findOccurrence(JsObject object, int offset, IdentityHashMap<JsObject,Void> scannedElements) {
         if(scannedElements.containsKey(object)) {
             return null;
@@ -101,6 +104,7 @@ public class OccurrencesSupport {
         return result;
     }
 
+    @CheckForNull
     private Occurrence findDeclaration (JsObject object, int offset, IdentityHashMap<JsObject,Void> scannedElements) {
         if(scannedElements.containsKey(object)) {
             return null;

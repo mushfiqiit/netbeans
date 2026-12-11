@@ -22,6 +22,8 @@ package org.netbeans.modules.php.spi.framework;
 import java.util.Set;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
 import org.openide.filesystems.FileObject;
 import org.openide.util.HelpCtx;
@@ -65,6 +67,7 @@ public abstract class PhpModuleExtender {
      *
      * @return a help context; can be <code>null</code>.
      */
+    @CheckForNull
     public abstract HelpCtx getHelp();
 
     /**
@@ -86,6 +89,7 @@ public abstract class PhpModuleExtender {
      * @see #isValid()
      * @see #getWarningMessage()
      */
+    @CheckForNull
     public abstract String getErrorMessage();
 
     /**
@@ -95,6 +99,7 @@ public abstract class PhpModuleExtender {
      * @see #isValid()
      * @see #getErrorMessage()
      */
+    @CheckForNull
     public abstract String getWarningMessage();
 
     /**
@@ -132,7 +137,7 @@ public abstract class PhpModuleExtender {
          * {@link #getCause()} method).  (A <tt>null</tt> value is permitted,
          * and indicates that the cause is nonexistent or unknown.)
          */
-        public ExtendingException(String failureMessage, Throwable cause) {
+        public ExtendingException(String failureMessage, @NullAllowed Throwable cause) {
             super(failureMessage, cause);
             Parameters.notEmpty("failureMessage", failureMessage);
         }

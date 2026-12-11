@@ -59,6 +59,7 @@ import javax.swing.text.AbstractDocument;
 import javax.swing.text.BadLocationException;
 import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.jumpto.SearchHistory;
 import org.netbeans.modules.jumpto.common.ItemRenderer;
 import org.netbeans.modules.jumpto.common.UiUtils;
@@ -83,7 +84,7 @@ class GoToPanelImpl extends JPanel implements GoToPanel<SymbolDescriptor> {
     private final ContentProvider contentProvider;
     private boolean containsScrollPane;
     private final JLabel messageLabel;
-    private SymbolDescriptor selectedSymbol;
+    @NullAllowed private SymbolDescriptor selectedSymbol;
 
     // Time when the serach stared (for debugging purposes)
     private long time = -1;
@@ -215,6 +216,7 @@ class GoToPanelImpl extends JPanel implements GoToPanel<SymbolDescriptor> {
         selectedSymbol = matchesList.getSelectedValue();
     }
 
+    @CheckForNull
     public SymbolDescriptor getSelectedSymbol() {
         return selectedSymbol;
     }
@@ -420,6 +422,7 @@ class GoToPanelImpl extends JPanel implements GoToPanel<SymbolDescriptor> {
     private JCheckBox preferOpen;
     // End of variables declaration//GEN-END:variables
 
+    @CheckForNull
     private String getText() {
         try {
             String text = nameField.getDocument().getText(0, nameField.getDocument().getLength());
@@ -434,7 +437,7 @@ class GoToPanelImpl extends JPanel implements GoToPanel<SymbolDescriptor> {
         return this.jLabelList.getFont().getSize();
     }
 
-    void setListPanelContent( String message ,boolean waitIcon ) {
+    void setListPanelContent( @NullAllowed String message ,boolean waitIcon ) {
 
         if ( message == null && !containsScrollPane ) {
            listPanel.remove( messageLabel );
@@ -589,7 +592,7 @@ class GoToPanelImpl extends JPanel implements GoToPanel<SymbolDescriptor> {
 
         public ItemRenderer<SymbolDescriptor> getListCellRenderer(JList<SymbolDescriptor> list, ButtonModel caseSensitive);
 
-        public boolean setListModel(GoToPanel<SymbolDescriptor> panel, String text);
+        public boolean setListModel(GoToPanel<SymbolDescriptor> panel, @NullAllowed String text);
 
         public void closeDialog();
 

@@ -20,6 +20,7 @@ package org.netbeans.modules.php.editor.model.impl;
 
 import java.util.Collection;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.editor.CodeUtils;
 import org.netbeans.modules.php.editor.api.AliasedName;
 import org.netbeans.modules.php.editor.api.PhpElementKind;
@@ -35,7 +36,7 @@ import org.netbeans.modules.php.editor.parser.astnodes.Identifier;
 class UseScopeImpl extends ScopeImpl implements UseScope {
 
     private final boolean partOfGroupUse;
-    private AliasedName aliasName;
+    @NullAllowed private AliasedName aliasName;
     private final UseScope.Type type;
 
     UseScopeImpl(NamespaceScopeImpl inScope, SingleUseStatementPartInfo nodeInfo) {
@@ -53,6 +54,7 @@ class UseScopeImpl extends ScopeImpl implements UseScope {
         partOfGroupUse = nodeInfo.isPartOfGroupUse();
     }
 
+    @CheckForNull
     @Override
     public AliasedName getAliasedName() {
         return aliasName;

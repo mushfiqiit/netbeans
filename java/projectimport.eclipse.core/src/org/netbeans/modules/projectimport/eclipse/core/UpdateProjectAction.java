@@ -21,6 +21,7 @@ package org.netbeans.modules.projectimport.eclipse.core;
 import java.awt.event.ActionEvent;
 import javax.swing.AbstractAction;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.projectimport.eclipse.core.spi.UpgradableProjectLookupProvider;
 import org.openide.awt.ActionID;
@@ -36,13 +37,13 @@ import org.openide.util.NbBundle;
 @ActionReference(position = 234, path = "Projects/Actions")
 public final class UpdateProjectAction extends AbstractAction implements ContextAwareAction {
     
-    private Lookup context;
+    @NullAllowed private Lookup context;
     
     public UpdateProjectAction() {
         this(null);
     }
 
-    public UpdateProjectAction(Lookup actionContext) {
+    public UpdateProjectAction(@NullAllowed Lookup actionContext) {
         super(NbBundle.getMessage(UpdateProjectAction.class, "UpdateProjectAction.Name"));
         this.context = actionContext;
         putValue(DynamicMenuContent.HIDE_WHEN_DISABLED, true);

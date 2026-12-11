@@ -30,6 +30,7 @@ import javax.swing.UIManager;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.java.platform.JavaPlatformManager;
 import org.netbeans.api.java.platform.PlatformsCustomizer;
@@ -66,7 +67,7 @@ public class PanelOptionsVisual extends SettingsPanel implements PropertyChangeL
     private JavaPlatformChangeListener jpcl;
 
     private String currentLibrariesLocation;
-    private String projectLocation;
+    @NullAllowed private String projectLocation;
 
     private boolean isMainClassValid;
     private boolean isPreloaderNameValid;

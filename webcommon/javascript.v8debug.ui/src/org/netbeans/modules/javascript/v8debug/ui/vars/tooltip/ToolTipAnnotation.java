@@ -21,6 +21,7 @@ package org.netbeans.modules.javascript.v8debug.ui.vars.tooltip;
 
 import java.util.concurrent.CancellationException;
 import javax.swing.SwingUtilities;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.Session;
 import org.netbeans.editor.ext.ToolTipSupport;
@@ -61,7 +62,7 @@ public class ToolTipAnnotation extends AbstractJSToolTipAnnotation {
             }
 
             @Override
-            public void notifyCurrentFrame(CallFrame cf) {
+            public void notifyCurrentFrame(@NullAllowed CallFrame cf) {
                 doClose();
             }
 

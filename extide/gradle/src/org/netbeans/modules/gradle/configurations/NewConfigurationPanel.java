@@ -28,6 +28,8 @@ import java.util.stream.Collectors;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.text.EditorKit;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.gradle.api.execute.GradleExecConfiguration;
 import org.netbeans.modules.gradle.customizer.BuildActionsCustomizer;
@@ -45,7 +47,7 @@ public class NewConfigurationPanel extends javax.swing.JPanel implements Documen
     private final Supplier<Collection<? extends GradleExecConfiguration>> configProvider;
     private final Project project;
     
-    private NotificationLineSupport notifications;
+    @NullAllowed private NotificationLineSupport notifications;
     
     @SuppressWarnings("LeakingThisInConstructor")
     public NewConfigurationPanel(Project project, Supplier<Collection<? extends GradleExecConfiguration>> confProvider, boolean isNew) {
@@ -65,7 +67,7 @@ public class NewConfigurationPanel extends javax.swing.JPanel implements Documen
         }
     }
 
-    public void setDisplayName(String dn) {
+    public void setDisplayName(@NullAllowed String dn) {
         if (dn == null) {
             txLabel.setText("");
         } else {
@@ -82,6 +84,7 @@ public class NewConfigurationPanel extends javax.swing.JPanel implements Documen
         return txId.getText().trim();
     }
     
+    @CheckForNull
     public String getLabel() {
         String l = txLabel.getText().trim();
         return l.isEmpty() ? null : l;
@@ -103,6 +106,7 @@ public class NewConfigurationPanel extends javax.swing.JPanel implements Documen
         txParameters.setText(parameters);
     }
 
+    @CheckForNull
     public String getParameters() {
         String s = txParameters.getText().trim();
         return s.isEmpty() ? null : s;
@@ -130,6 +134,7 @@ public class NewConfigurationPanel extends javax.swing.JPanel implements Documen
         txProperties.setText(content);
     }
     
+    @CheckForNull
     public Map<String, String> getProperties() {
         Map<String, String> propList = new LinkedHashMap<>();
         String[] lines = txProperties.getText().trim().split("\n");

@@ -21,6 +21,7 @@ package org.netbeans.modules.java.j2seproject;
 
 import java.io.File;
 import java.io.IOException;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.java.platform.JavaPlatformManager;
 import org.netbeans.modules.java.j2seproject.api.J2SEProjectBuilder;
@@ -45,7 +46,7 @@ public class J2SEProjectGenerator {
      * @throws IOException in case something went wrong
      */
     public static AntProjectHelper createProject(final File dir, final String name, final String mainClass, 
-            final String manifestFile, final String librariesDefinition, boolean skipTests) throws IOException {
+            @NullAllowed final String manifestFile, final String librariesDefinition, boolean skipTests) throws IOException {
         Parameters.notNull("dir", dir); //NOI18N
         Parameters.notNull("name", name);   //NOI18N
         return new J2SEProjectBuilder (dir, name).
@@ -61,8 +62,8 @@ public class J2SEProjectGenerator {
 
     public static AntProjectHelper createProject(final File dir, final String name,
                                                   final File[] sourceFolders, final File[] testFolders, 
-                                                  final String manifestFile, final String librariesDefinition,
-                                                  final String buildXmlName) throws IOException {
+                                                  @NullAllowed final String manifestFile, final String librariesDefinition,
+                                                  @NullAllowed final String buildXmlName) throws IOException {
         Parameters.notNull("dir", dir); //NOI18N
         Parameters.notNull("name", name);   //NOI8N
         Parameters.notNull("sourceFolders", sourceFolders); //NOI18N
@@ -85,7 +86,7 @@ public class J2SEProjectGenerator {
     }
                     
     //------------ Used by unit tests -------------------
-    private static SpecificationVersion defaultSourceLevel;
+    @NullAllowed private static SpecificationVersion defaultSourceLevel;
                 
     /**
      * Unit test only method. Sets the default source level for tests

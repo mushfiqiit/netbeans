@@ -23,6 +23,7 @@ import java.awt.Graphics;
 import java.net.URL;
 import javax.swing.ImageIcon;
 import javax.swing.text.Caret;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.completion.Completion;
 import org.netbeans.editor.BaseDocument;
 import org.netbeans.editor.Utilities;
@@ -236,6 +237,7 @@ public class TplCompletionItem implements CompletionItem {
 
     /** Returns a url or null, if the help is not URL or the help is not defined.
      */
+    @CheckForNull
     public URL getHelpURL() {
         if (help == null || help.equals("")) {
             return null;

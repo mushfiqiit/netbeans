@@ -21,6 +21,7 @@ package org.netbeans.modules.css.visual.api;
 import java.awt.BorderLayout;
 import java.awt.EventQueue;
 import javax.swing.JComponent;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.visual.CssStylesPanel;
 import org.netbeans.modules.css.visual.CssStylesTCController;
 import org.openide.awt.ActionID;
@@ -101,7 +102,7 @@ public final class CssStylesTC extends TopComponent {
      * Sets context file to the CSSStylesTC.
      * Must be called in EDT
      */
-    public void setContext(FileObject file) {
+    public void setContext(@NullAllowed FileObject file) {
         assert EventQueue.isDispatchThread();
         
         setContent(cssStylesPanel);
@@ -131,7 +132,7 @@ public final class CssStylesTC extends TopComponent {
      * 
      * @param title new title of this view.
      */
-    public void setTitle(String title) {
+    public void setTitle(@NullAllowed String title) {
         String name = (title == null) ? "" : (title + " - "); // NOI18N
         setName(Bundle.CTL_CssStylesTC_title(name));
     }

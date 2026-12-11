@@ -32,6 +32,7 @@ import jdk.jshell.SourceCodeAnalysis.SnippetWrapper;
 import jdk.jshell.spi.ExecutionControl;
 import jdk.jshell.spi.ExecutionControl.ExecutionControlException;
 import jdk.jshell.spi.ExecutionControl.InternalException;
+import org.netbeans.api.annotations.common.CheckForNull;
 /**
  *
  * @author sdedic
@@ -103,6 +104,7 @@ public class JShellAccessor {
      * @param input source text
      * @return wrapped source
      */
+    @CheckForNull
     public static SnippetWrapping wrapInput(JShell state, String input) {
         if (input.trim().isEmpty()) {
             input = input + ";"; // NOI18N

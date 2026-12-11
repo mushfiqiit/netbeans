@@ -19,6 +19,7 @@
 package org.netbeans.modules.debugger.jpda.models;
 
 import com.sun.jdi.Value;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.debugger.jpda.JPDADebuggerImpl;
 
 /**
@@ -34,7 +35,7 @@ public class ExceptionVariableImpl extends AbstractObjectVariable {
     public ExceptionVariableImpl(
         JPDADebuggerImpl debugger,
         Value exceptionValue,
-        String parentID,
+        @NullAllowed String parentID,
         String exceptionClassName
     ) {
         super (

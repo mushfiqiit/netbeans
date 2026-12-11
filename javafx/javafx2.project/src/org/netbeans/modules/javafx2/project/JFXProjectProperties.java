@@ -45,7 +45,9 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.TableModel;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.platform.JavaPlatform;
 import org.netbeans.api.java.project.JavaProjectConstants;
@@ -218,12 +220,13 @@ public final class JFXProjectProperties {
     private StoreGroup fxPropGroup = new StoreGroup();
     
     // Packaging
-    JToggleButton.ToggleButtonModel binaryEncodeCSS;
+    @NullAllowed JToggleButton.ToggleButtonModel binaryEncodeCSS;
+    @CheckForNull
     public JToggleButton.ToggleButtonModel getBinaryEncodeCSSModel() {
         return binaryEncodeCSS;
     }
 
-    private JFXPackagingPanel packagingPanel = null;
+    @NullAllowed private JFXPackagingPanel packagingPanel = null;
     public JFXPackagingPanel getPackagingPanel() {
         if(packagingPanel == null) {
             packagingPanel = new JFXPackagingPanel(this);
@@ -231,7 +234,7 @@ public final class JFXProjectProperties {
         return packagingPanel;
     }
 
-    private JFXApplicationPanel applicationPanel = null;
+    @NullAllowed private JFXApplicationPanel applicationPanel = null;
     public JFXApplicationPanel getApplicationPanel() {
         if(applicationPanel == null) {
             applicationPanel = new JFXApplicationPanel(this);
@@ -239,7 +242,7 @@ public final class JFXProjectProperties {
         return applicationPanel;
     }
 
-    private JSEDeploymentPanel seDeploymentPanel = null;
+    @NullAllowed private JSEDeploymentPanel seDeploymentPanel = null;
     public JSEDeploymentPanel getSEDeploymentPanel() {
         if(seDeploymentPanel == null) {
             seDeploymentPanel = new JSEDeploymentPanel(this);
@@ -302,51 +305,60 @@ public final class JFXProjectProperties {
             return defaultConfig;
         }
     }
-    JToggleButton.ToggleButtonModel runStandalone;
-    JToggleButton.ToggleButtonModel runAsWebStart;
-    JToggleButton.ToggleButtonModel runInBrowser;
+    @NullAllowed JToggleButton.ToggleButtonModel runStandalone;
+    @NullAllowed JToggleButton.ToggleButtonModel runAsWebStart;
+    @NullAllowed JToggleButton.ToggleButtonModel runInBrowser;
     
     // Deployment
-    JToggleButton.ToggleButtonModel allowOfflineModel;
+    @NullAllowed JToggleButton.ToggleButtonModel allowOfflineModel;
+    @CheckForNull
     public JToggleButton.ToggleButtonModel getAllowOfflineModel() {
         return allowOfflineModel;
     }
-    JToggleButton.ToggleButtonModel backgroundUpdateCheck;
+    @NullAllowed JToggleButton.ToggleButtonModel backgroundUpdateCheck;
+    @CheckForNull
     public JToggleButton.ToggleButtonModel getBackgroundUpdateCheckModel() {
         return backgroundUpdateCheck;
     }
-    JToggleButton.ToggleButtonModel installPermanently;
+    @NullAllowed JToggleButton.ToggleButtonModel installPermanently;
+    @CheckForNull
     public JToggleButton.ToggleButtonModel getInstallPermanentlyModel() {
         return installPermanently;
     }
-    JToggleButton.ToggleButtonModel addDesktopShortcut;
+    @NullAllowed JToggleButton.ToggleButtonModel addDesktopShortcut;
+    @CheckForNull
     public JToggleButton.ToggleButtonModel getAddDesktopShortcutModel() {
         return addDesktopShortcut;
     }
-    JToggleButton.ToggleButtonModel addStartMenuShortcut;
+    @NullAllowed JToggleButton.ToggleButtonModel addStartMenuShortcut;
+    @CheckForNull
     public JToggleButton.ToggleButtonModel getAddStartMenuShortcutModel() {
         return addStartMenuShortcut;
     }
-    JToggleButton.ToggleButtonModel disableProxy;
+    @NullAllowed JToggleButton.ToggleButtonModel disableProxy;
+    @CheckForNull
     public JToggleButton.ToggleButtonModel getDisableProxyModel() {
         return disableProxy;
     }
 
-    String wsIconPath;
-    String splashImagePath;
-    String nativeIconPath;
+    @NullAllowed String wsIconPath;
+    @NullAllowed String splashImagePath;
+    @NullAllowed String nativeIconPath;
+    @CheckForNull
     public String getWSIconPath() {
         return wsIconPath;
     }
     public void setWSIconPath(String path) {
         this.wsIconPath = path;
     }
+    @CheckForNull
     public String getSplashImagePath() {
         return splashImagePath;
     }
     public void setSplashImagePath(String path) {
         this.splashImagePath = path;
     }
+    @CheckForNull
     public String getNativeIconPath() {
         return nativeIconPath;
     }
@@ -370,11 +382,11 @@ public final class JFXProjectProperties {
     boolean signingEnabled;
     boolean signingBlob;
     SigningType signingType;
-    String signingKeyStore;
-    String signingKeyAlias;
+    @NullAllowed String signingKeyStore;
+    @NullAllowed String signingKeyAlias;
     boolean permissionsElevated;
-    char [] signingKeyStorePassword;
-    char [] signingKeyPassword;
+    @NullAllowed char [] signingKeyStorePassword;
+    @NullAllowed char [] signingKeyPassword;
 
     public boolean getSigningEnabled() {
         return signingEnabled;
@@ -400,15 +412,18 @@ public final class JFXProjectProperties {
     public void setSigningType(SigningType type) {
         this.signingType = type;
     }
+    @CheckForNull
     public String getSigningKeyStore() {
         return signingKeyStore;
     }
     public String getSigningKeyAlias() {
         return signingKeyAlias;
     }
+    @CheckForNull
     public char[] getSigningKeyStorePassword() {
         return signingKeyStorePassword;
     }
+    @CheckForNull
     public char[] getSigningKeyPassword() {
         return signingKeyPassword;
     }
@@ -511,16 +526,18 @@ public final class JFXProjectProperties {
     }
     
     // Deployment - requested RT
-    String requestedRT;
+    @NullAllowed String requestedRT;
+    @CheckForNull
     public String getRequestedRT() {
         return requestedRT;
     }
-    public void setRequestedRT(String rt) {
+    public void setRequestedRT(@NullAllowed String rt) {
         this.requestedRT = rt;
     }
     
     // Application
-    String implVersion;
+    @NullAllowed String implVersion;
+    @CheckForNull
     public String getImplementationVersion() {
         return implVersion;
     }
@@ -529,7 +546,7 @@ public final class JFXProjectProperties {
     }
         
     // Project related references
-    private J2SEPropertyEvaluator j2sePropEval;
+    @NullAllowed private J2SEPropertyEvaluator j2sePropEval;
     private PropertyEvaluator evaluator;
     private Project project;
 
@@ -602,6 +619,7 @@ public final class JFXProjectProperties {
     }
     
     /** Getter method */
+    @CheckForNull
     public static JFXProjectProperties getInstanceIfExists(Project proj) {
         assert proj != null;
         String projDir = proj.getProjectDirectory().getPath();
@@ -613,6 +631,7 @@ public final class JFXProjectProperties {
     }
 
     /** Getter method */
+    @CheckForNull
     public static JFXProjectProperties getInstanceIfExists(Lookup context) {
         Project proj = context.lookup(Project.class);
         return getInstanceIfExists(proj);
@@ -638,6 +657,7 @@ public final class JFXProjectProperties {
         return prels;
     }
     
+    @CheckForNull
     public String getFXRunTimeJar() {
         assert evaluator != null;
         String active = evaluator.getProperty(PLATFORM_ACTIVE);
@@ -686,18 +706,18 @@ public final class JFXProjectProperties {
         }
     }
     
-    public static boolean isTrue(final String value) {
+    public static boolean isTrue(@NullAllowed final String value) {
         return value != null &&
                 (value.equalsIgnoreCase("true") ||  //NOI18N
                  value.equalsIgnoreCase("yes") ||   //NOI18N
                  value.equalsIgnoreCase("on"));     //NOI18N
     }
 
-    public static boolean isNonEmpty(String s) {
+    public static boolean isNonEmpty(@NullAllowed String s) {
         return s != null && !s.isEmpty();
     }
             
-    public static boolean isEqual(final String s1, final String s2) {
+    public static boolean isEqual(@NullAllowed final String s1, @NullAllowed final String s2) {
         return (s1 == null && s2 == null) ||
                 (s1 != null && s2 != null && s1.equals(s2));
     }                                   
@@ -707,7 +727,7 @@ public final class JFXProjectProperties {
                 (s1 != null && s2 != null && s1.equalsIgnoreCase(s2));
     }                                   
 
-    public static boolean isEqualText(final String s1, final String s2) {
+    public static boolean isEqualText(@NullAllowed final String s1, @NullAllowed final String s2) {
         return ((s1 == null || s1.isEmpty()) && (s2 == null || s2.isEmpty())) ||
                 (s1 != null && s2 != null && s1.equals(s2));
     }                                   
@@ -720,11 +740,11 @@ public final class JFXProjectProperties {
     public static class PropertiesTableModel extends AbstractTableModel {
         
         private List<Map<String,String>> properties;
-        private List<Map<String,String>> defaultProperties;
+        @NullAllowed private List<Map<String,String>> defaultProperties;
         private String propSuffixes[];
         private String columnNames[];
         
-        public PropertiesTableModel(List<Map<String,String>> props, List<Map<String,String>> defaultProps, String sfxs[], String clmns[]) {
+        public PropertiesTableModel(List<Map<String,String>> props, @NullAllowed List<Map<String,String>> defaultProps, String sfxs[], String clmns[]) {
             if (sfxs.length < clmns.length) {
                 throw new IllegalArgumentException();
             }
@@ -804,6 +824,7 @@ public final class JFXProjectProperties {
             fireTableCellUpdated(rowIndex, columnIndex);
         }
         
+        @CheckForNull
         @Override
         public Object getValueAt(int rowIndex, int columnIndex) {
             return properties.get(rowIndex).get(propSuffixes[columnIndex]);
@@ -834,7 +855,7 @@ public final class JFXProjectProperties {
             return !properties.isEmpty();
         }
         
-        private boolean areEqual(List<Map<String,String>> list1, List<Map<String,String>> list2) {
+        private boolean areEqual(List<Map<String,String>> list1, @NullAllowed List<Map<String,String>> list2) {
             String s1 = getAsString(list1);
             String s2 = getAsString(list2);
             if(isEqualText(s1, s2)) {
@@ -843,7 +864,8 @@ public final class JFXProjectProperties {
             return false;
         }
         
-        private String getAsString(List<Map<String,String>> list) {
+        @CheckForNull
+        private String getAsString(@NullAllowed List<Map<String,String>> list) {
             if(list != null) {
                 List<String> l = new LinkedList<String>();
                 for(Map<String, String> entry : list) {
@@ -907,8 +929,8 @@ public final class JFXProjectProperties {
      */
     public static class PropertyCellEditor extends DefaultCellEditor implements CellEditorListener {
 
-        private DocumentListener listener = null;
-        private Document document = null;
+        @NullAllowed private DocumentListener listener = null;
+        @NullAllowed private Document document = null;
 
         public PropertyCellEditor() {
             super(new JTextField());
@@ -1003,6 +1025,7 @@ public final class JFXProjectProperties {
     }
     
     
+    @CheckForNull
     private FileObject getSrcRoot(@NonNull Project project)
     {
         FileObject srcRoot = null;
@@ -1040,6 +1063,7 @@ public final class JFXProjectProperties {
         return false;
     }
     
+    @CheckForNull
     private PreloaderArtifact getPreloaderArtifactFromConfig(@NonNull JFXConfigs configs, @NonNull String config, boolean transparent) throws IOException {       
         // check records on any type of preloader from config
         if(configs.hasConfig(config)) {
@@ -1232,11 +1256,11 @@ public final class JFXProjectProperties {
         storeJSCallbacks(editableProps);
     }
 
-    private void setOrRemove(EditableProperties props, String name, char [] value) {
+    private void setOrRemove(EditableProperties props, String name, @NullAllowed char [] value) {
         setOrRemove(props, name, value != null ? new String(value) : null);
     }
 
-    private void setOrRemove(@NonNull EditableProperties props, @NonNull String name, String value) {
+    private void setOrRemove(@NonNull EditableProperties props, @NonNull String name, @NullAllowed String value) {
         if (value != null) {
             props.setProperty(name, value);
         } else {
@@ -1584,7 +1608,7 @@ public final class JFXProjectProperties {
     public class PreloaderClassComboBoxModel extends DefaultComboBoxModel {
         
         private volatile boolean filling = false;
-        private ChangeListener changeListener = null;
+        @NullAllowed private ChangeListener changeListener = null;
               
         public PreloaderClassComboBoxModel() {
             fillNoPreloaderAvailable();
@@ -1603,7 +1627,7 @@ public final class JFXProjectProperties {
             addElement(NbBundle.getMessage(JFXProjectProperties.class, "MSG_ComboNoPreloaderClassAvailable"));  // NOI18N
         }
         
-        public void fillFromProject(final Project project, final String select, final JFXConfigs configs, final String activeConfig) {
+        public void fillFromProject(final Project project, @NullAllowed final String select, final JFXConfigs configs, @NullAllowed final String activeConfig) {
             final Collection<? extends FileObject> roots = JFXProjectUtils.getClassPathMap(project).keySet();
             RequestProcessor.getDefault().post(new Runnable() {
                 @Override
@@ -1637,7 +1661,7 @@ public final class JFXProjectProperties {
             });            
         }
 
-        public void fillFromJAR(final FileObject jarFile, final JFXProjectProperties fxProps, final String select, final JFXConfigs configs, final String activeConfig) {
+        public void fillFromJAR(final FileObject jarFile, final JFXProjectProperties fxProps, @NullAllowed final String select, final JFXConfigs configs, @NullAllowed final String activeConfig) {
             RequestProcessor.getDefault().post(new Runnable() {
                 @Override
                 public void run() {

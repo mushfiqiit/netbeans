@@ -30,6 +30,7 @@ import javax.swing.Icon;
 import javax.swing.UIManager;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.project.JavaProjectConstants;
@@ -103,8 +104,8 @@ public final class LogicalViewProviders {
         private final Project project;
         private final PropertyEvaluator eval;
         private final String projectType;
-        private HelpCtx helpContext;
-        private CompileOnSaveBadge badgeStatus;
+        @NullAllowed private HelpCtx helpContext;
+        @NullAllowed private CompileOnSaveBadge badgeStatus;
         
 
         private LogicalViewProviderBuilder(
@@ -195,8 +196,8 @@ public final class LogicalViewProviders {
         private final Project project;
         private final PropertyEvaluator evaluator;
         private final String projectType;
-        private final HelpCtx helpContext;
-        private final CompileOnSaveBadge badgeStatus;
+        @NullAllowed private final HelpCtx helpContext;
+        @NullAllowed private final CompileOnSaveBadge badgeStatus;
         private final ChangeSupport changeSupport = new ChangeSupport(this);
         private final PropertyChangeListener pcl;
         private final RequestProcessor.Task task = RP.create(new Runnable() {
@@ -283,6 +284,7 @@ public final class LogicalViewProviders {
                 }
             });
             ic.add(project, new InstanceContent.Convertor<Project, DataObject>() {
+                @CheckForNull
                 @Override
                 public DataObject convert(Project obj) {
                     try {
@@ -309,6 +311,7 @@ public final class LogicalViewProviders {
             return new LogicalViewRootNode(new AbstractLookup(ic));
         }    
 
+        @CheckForNull
         @Override
         public Node findPath(Node root, Object target) {
             Project prj = root.getLookup().lookup(Project.class);

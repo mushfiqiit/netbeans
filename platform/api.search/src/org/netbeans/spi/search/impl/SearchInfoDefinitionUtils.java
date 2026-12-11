@@ -19,6 +19,8 @@
 package org.netbeans.spi.search.impl;
 
 import java.util.List;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.search.SearchFilterDefinition;
 import org.netbeans.spi.search.SearchInfoDefinition;
 import org.netbeans.spi.search.SearchInfoDefinitionFactory;
@@ -47,6 +49,7 @@ public final class SearchInfoDefinitionUtils {
      * SubTreeSearchOptions instance is found, create an appropriate
      * SearchInfoDefinition for it. If it is not found, return null.
      */
+    @CheckForNull
     public static SearchInfoDefinition findSearchInfoDefinition(Node node) {
         return getSearchInfoDefinition(node, false);
     }
@@ -55,6 +58,7 @@ public final class SearchInfoDefinitionUtils {
      * Gets or creates a SearchInfoDefinition for a node. If no explicit search
      * info is defined, a default one is created.
      */
+    @CheckForNull
     public static SearchInfoDefinition getSearchInfoDefinition(Node node) {
         return getSearchInfoDefinition(node, true);
     }
@@ -67,6 +71,7 @@ public final class SearchInfoDefinitionUtils {
      * no explicit settings are defined. If false, null will be returned in such
      * case.
      */
+    @CheckForNull
     private static SearchInfoDefinition getSearchInfoDefinition(
             Node node, boolean createDefault) {
         /*
@@ -106,7 +111,7 @@ public final class SearchInfoDefinitionUtils {
      * filters are returned if no SubTreeSearchOptions is defined.
      */
     private static SearchFilterDefinition[] getFiltersForNode(
-            SubTreeSearchOptions subTreeSearchOptions) {
+            @NullAllowed SubTreeSearchOptions subTreeSearchOptions) {
 
         if (subTreeSearchOptions != null) {
             List<SearchFilterDefinition> filterList =
@@ -129,6 +134,7 @@ public final class SearchInfoDefinitionUtils {
      * @return SubTreeSearchOptions instance of the nearest ancestor node that
      * contains one in its lookup, or null if no such ancestor was found.
      */
+    @CheckForNull
     private static SubTreeSearchOptions findSubTreeSearchOptions(Node node) {
         for (Node n = node; n != null; n = n.getParentNode()) {
             SubTreeSearchOptions subTreeSearchOptions =

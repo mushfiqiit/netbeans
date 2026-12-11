@@ -42,6 +42,7 @@ import javax.swing.UIManager;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript.bower.exec.BowerExecutable;
 import org.netbeans.modules.javascript.bower.util.FileUtils;
 import org.netbeans.spi.options.OptionsPanelController;
@@ -86,13 +87,13 @@ public class BowerOptionsPanel extends JPanel {
         changeSupport.removeChangeListener(listener);
     }
 
-    public void setError(String message) {
+    public void setError(@NullAllowed String message) {
         errorLabel.setText(" "); // NOI18N
         errorLabel.setForeground(UIManager.getColor("nb.errorForeground")); // NOI18N
         errorLabel.setText(message);
     }
 
-    public void setWarning(String message) {
+    public void setWarning(@NullAllowed String message) {
         errorLabel.setText(" "); // NOI18N
         errorLabel.setForeground(UIManager.getColor("nb.warningForeground")); // NOI18N
         errorLabel.setText(message);
@@ -102,7 +103,7 @@ public class BowerOptionsPanel extends JPanel {
         return bowerTextField.getText();
     }
 
-    public void setBower(String bower) {
+    public void setBower(@NullAllowed String bower) {
         bowerTextField.setText(bower);
     }
 

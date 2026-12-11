@@ -21,6 +21,7 @@ package org.netbeans.modules.javafx2.editor.completion.impl;
 import java.util.HashMap;
 import java.util.Map;
 import javax.swing.ImageIcon;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.ImageUtilities;
 
 /**
@@ -29,7 +30,7 @@ import org.openide.util.ImageUtilities;
  */
 final class ValueItem extends AbstractCompletionItem {
     private String iconResource;
-    private ImageIcon icon;
+    @NullAllowed private ImageIcon icon;
     private boolean attribute;
     private String valPrefix;
     

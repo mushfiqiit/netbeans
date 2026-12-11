@@ -31,9 +31,9 @@ public final class KarmaRunInfo {
 
     private final Project project;
     private final RerunHandler rerunHandler;
-    private final String nbConfigFile;
-    private final String projectConfigFile;
-    private final String testFile;
+    @NullAllowed private final String nbConfigFile;
+    @NullAllowed private final String projectConfigFile;
+    @NullAllowed private final String testFile;
     private final boolean failOnBrowserError;
     private final Map<String, String> envVars = new ConcurrentHashMap<>();
 
@@ -61,10 +61,12 @@ public final class KarmaRunInfo {
         return rerunHandler;
     }
 
+    @CheckForNull
     public String getNbConfigFile() {
         return nbConfigFile;
     }
 
+    @CheckForNull
     public String getProjectConfigFile() {
         return projectConfigFile;
     }
@@ -95,9 +97,9 @@ public final class KarmaRunInfo {
 
         final Project project;
         RerunHandler rerunHandler;
-        String nbConfigFile;
-        String projectConfigFile;
-        String testFile;
+        @NullAllowed String nbConfigFile;
+        @NullAllowed String projectConfigFile;
+        @NullAllowed String testFile;
         boolean failOnBrowserError;
         Map<String, String> envVars = new HashMap<>();
 

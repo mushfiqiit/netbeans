@@ -21,6 +21,7 @@ package org.netbeans.modules.project.uiapi;
 
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Support for listening on changes in a category's properties. Separated from
@@ -31,12 +32,12 @@ import java.beans.PropertyChangeSupport;
 public class CategoryChangeSupport {
 
     public static final CategoryChangeSupport NULL_INSTANCE = new CategoryChangeSupport() {
-        public void firePropertyChange(String pn, Object o, Object n) {}
+        public void firePropertyChange(String pn, @NullAllowed Object o, Object n) {}
         public void removePropertyChangeListener(PropertyChangeListener l) {}
         void addPropertyChangeListener(PropertyChangeListener l) {}
     };
     
-    private PropertyChangeSupport changeSupport;
+    @NullAllowed private PropertyChangeSupport changeSupport;
     
     /** Name for the <code>valid</code> property. */
     public static final String VALID_PROPERTY = "isCategoryValid"; // NOI18N
@@ -65,7 +66,7 @@ public class CategoryChangeSupport {
     
     
     public void firePropertyChange(String propertyName,
-            Object oldValue, Object newValue) {
+            @NullAllowed Object oldValue, Object newValue) {
         if (changeSupport == null ||
                 (oldValue != null && newValue != null && oldValue.equals(newValue))) {
             return;

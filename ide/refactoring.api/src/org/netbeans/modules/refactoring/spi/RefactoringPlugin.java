@@ -19,6 +19,7 @@
 package org.netbeans.modules.refactoring.spi;
 
 import java.util.Collection;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.refactoring.api.Problem;
 import org.netbeans.modules.refactoring.spi.RefactoringElementsBag;
 
@@ -33,17 +34,20 @@ public interface RefactoringPlugin {
     /** Checks pre-conditions of the refactoring and returns problems.
      * @return Problems found or null (if no problems were identified)
      */
+    @CheckForNull
     Problem preCheck();
     
     /** Checks parameters of the refactoring.
      * @return Problems found or null (if no problems were identified)
      */
+    @CheckForNull
     Problem checkParameters();
     
     /** Fast checks parameters of the refactoring. This method will be used for 
      * online error checking.
      * @return Problems found or null (if no problems were identified)
      */
+    @CheckForNull
     Problem fastCheckParameters();
     
     
@@ -58,5 +62,6 @@ public interface RefactoringPlugin {
      * content.
      * @return Problems found or null (if no problems were identified)
      */
+    @CheckForNull
     Problem prepare(RefactoringElementsBag refactoringElements);
 }

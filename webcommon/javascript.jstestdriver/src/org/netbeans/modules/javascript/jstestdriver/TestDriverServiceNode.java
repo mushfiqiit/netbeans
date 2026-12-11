@@ -21,6 +21,7 @@ package org.netbeans.modules.javascript.jstestdriver;
 
 import java.awt.Image;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.core.ide.ServicesTabNodeRegistration;
 import org.netbeans.libs.jstestdriver.api.BrowserInfo;
 import org.netbeans.libs.jstestdriver.api.ServerListener;
@@ -45,7 +46,7 @@ public class TestDriverServiceNode extends AbstractNode {
     private static final String WAITING_BADGE = 
             "org/netbeans/modules/javascript/jstestdriver/resources/waiting.png"; // NOI18N
 
-    private static TestDriverServiceNode node;
+    @NullAllowed private static TestDriverServiceNode node;
 
     private TestDriverServiceNode() {
         super(Children.LEAF);

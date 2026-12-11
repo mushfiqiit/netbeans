@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.maven.model.pom;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
 
 /**
  *
@@ -40,6 +42,7 @@ public interface DistributionManagement extends POMComponent {
      * POM RELATED PROPERTY
      * @return
      */
+    @CheckForNull
     public DeploymentRepository getRepository();
     public void setRepository(DeploymentRepository distRepository);
 
@@ -47,6 +50,7 @@ public interface DistributionManagement extends POMComponent {
      * POM RELATED PROPERTY
      * @return
      */
+    @CheckForNull
     public DeploymentRepository getSnapshotRepository();
     public void setSnapshotRepository(DeploymentRepository distSnapshotRepository);
 

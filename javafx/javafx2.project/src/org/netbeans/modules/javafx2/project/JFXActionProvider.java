@@ -342,6 +342,7 @@ public class JFXActionProvider implements ActionProvider {
      * is made, return false. Otherwise, continue with the current choice.
      * @return true if current Application class is valid, false otherwise
      */
+    @CheckForNull
     private Properties verifyApplicationClass() {
         final JButton okButton = new JButton (NbBundle.getMessage (JFXRunPanel.class, "LBL_ChooseMainClass_OK")); // NOI18N
         okButton.getAccessibleContext().setAccessibleDescription (NbBundle.getMessage (JFXRunPanel.class, "AD_ChooseMainClass_OK"));  // NOI18N

@@ -26,6 +26,8 @@ import javax.swing.JEditorPane;
 import javax.swing.JOptionPane;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.css.lib.api.CssParserFactory;
 import org.netbeans.modules.css.lib.api.CssParserResult;
 import static org.netbeans.modules.css.lib.api.NodeType.cp_mixin_name;
@@ -192,6 +194,7 @@ public class CPActionsImplementationProvider extends ActionsImplementationProvid
         return false;
     }
 
+    @CheckForNull
     private static FileObject getFileObjectFromNode(Node node) {
         DataObject dobj = node.getLookup().lookup(DataObject.class);
         return dobj != null ? dobj.getPrimaryFile() : null;
@@ -213,7 +216,7 @@ public class CPActionsImplementationProvider extends ActionsImplementationProvid
         private final int caretOffset;
         private final int selectionStart;
         private final int selectionEnd;
-        private RefactoringUI ui;
+        @NullAllowed private RefactoringUI ui;
 
         public TextComponentTask(EditorCookie ec) {
             JTextComponent textC = ec.getOpenedPanes()[0];

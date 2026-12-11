@@ -22,6 +22,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.Charset;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -37,7 +39,7 @@ public class DirectStreamResult implements StreamResult {
 
     private final InputStream stdOut;
 
-    private final InputStream stdErr;
+    @NullAllowed private final InputStream stdErr;
 
     public DirectStreamResult(Endpoint s, Charset charset, InputStream is) throws IOException {
         this.s = s;
@@ -57,6 +59,7 @@ public class DirectStreamResult implements StreamResult {
         return stdOut;
     }
 
+    @CheckForNull
     @Override
     public InputStream getStdErr() {
         return stdErr;

@@ -31,6 +31,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.lexer.Token;
 import org.netbeans.api.lexer.TokenSequence;
 import org.netbeans.api.project.FileOwnerQuery;
@@ -271,6 +272,7 @@ public class AngularJsDeclarationFinder implements DeclarationFinder {
         return DeclarationLocation.NONE;
     }
     
+    @CheckForNull
     private OffsetRange isValueOfProperty(String propertyName, TokenSequence<? extends JsTokenId> ts, int caretOffset) {
         ts.move(caretOffset);
         if (ts.moveNext()) {
@@ -291,6 +293,7 @@ public class AngularJsDeclarationFinder implements DeclarationFinder {
         return null;
     }
 
+    @CheckForNull
     private OffsetRange isInObjectValueOfProperty(String propertyName, TokenSequence<? extends JsTokenId> ts, int caretOffset) {
         // e.g. check if "demo" is inside the object which is value of "components" property
         // components: { propA: 'a', propB: 'demo' }
@@ -335,6 +338,7 @@ public class AngularJsDeclarationFinder implements DeclarationFinder {
             return fileObject;
         }
 
+        @CheckForNull
         @Override
         public String getMimeType() {
             return null;
@@ -345,6 +349,7 @@ public class AngularJsDeclarationFinder implements DeclarationFinder {
             return displayName;
         }
 
+        @CheckForNull
         @Override
         public String getIn() {
             return null;

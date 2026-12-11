@@ -24,6 +24,8 @@ import java.util.logging.Logger;
 import javax.swing.text.AttributeSet;
 import javax.swing.text.Document;
 import javax.swing.text.Position;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.settings.AttributesUtilities;
 import org.netbeans.lib.editor.util.GapList;
 import org.netbeans.spi.editor.highlighting.*;
@@ -449,6 +451,7 @@ public final class PositionsBag extends AbstractHighlightsContainer {
     //  Private implementation
     // ----------------------------------------------------------------------
 
+    @CheckForNull
     private int [] addHighlightImpl(Position startPosition, Position endPosition, AttributeSet attributes) {
         if (startPosition.getOffset() == endPosition.getOffset()) {
             return null;
@@ -563,6 +566,7 @@ public final class PositionsBag extends AbstractHighlightsContainer {
         }
     }
     
+    @CheckForNull
     private int [] addAllHighlightsImpl(PositionsBag bag) {
         int changeStart = Integer.MAX_VALUE;
         int changeEnd = Integer.MIN_VALUE;
@@ -595,6 +599,7 @@ public final class PositionsBag extends AbstractHighlightsContainer {
         }
     }
     
+    @CheckForNull
     private int [] clearImpl() {
         if (!marks.isEmpty()) {
             int changeStart = marks.get(0).getOffset();
@@ -664,7 +669,7 @@ public final class PositionsBag extends AbstractHighlightsContainer {
 
         private int highlightStart;
         private int highlightEnd;
-        private AttributeSet highlightAttributes;
+        @NullAllowed private AttributeSet highlightAttributes;
         
         private int idx = -1;
 
@@ -717,6 +722,7 @@ public final class PositionsBag extends AbstractHighlightsContainer {
             }
         }
 
+        @CheckForNull
         public AttributeSet getAttributes() {
             synchronized (PositionsBag.this.marks) {
                 assert idx != -1 : "Sequence not initialized, call moveNext() first."; //NOI18N

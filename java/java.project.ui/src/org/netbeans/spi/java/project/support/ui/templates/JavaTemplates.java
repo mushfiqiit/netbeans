@@ -19,6 +19,7 @@
 
 package org.netbeans.spi.java.project.support.ui.templates;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.modules.java.project.ui.JavaTargetChooserPanel;
@@ -70,7 +71,7 @@ public class JavaTemplates {
      * @throws IllegalArgumentException if folders is empty
      */
     public static WizardDescriptor.Panel<WizardDescriptor> createPackageChooser(Project project, SourceGroup[] folders,
-            WizardDescriptor.Panel<WizardDescriptor> bottomPanel) throws IllegalArgumentException {
+            @NullAllowed WizardDescriptor.Panel<WizardDescriptor> bottomPanel) throws IllegalArgumentException {
         return createPackageChooser(project, folders, bottomPanel, false);
     }
     
@@ -90,7 +91,7 @@ public class JavaTemplates {
      * @since org.netbeans.modules.java.project/1 1.3 
      */
     public static WizardDescriptor.Panel<WizardDescriptor> createPackageChooser(Project project, SourceGroup[] folders, 
-        WizardDescriptor.Panel<WizardDescriptor> bottomPanel, boolean validPackageRequired) throws IllegalArgumentException {
+        @NullAllowed WizardDescriptor.Panel<WizardDescriptor> bottomPanel, boolean validPackageRequired) throws IllegalArgumentException {
         if (folders.length == 0) {
             throw new IllegalArgumentException("No folders selected"); // NOI18N
         }

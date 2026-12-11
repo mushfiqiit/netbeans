@@ -45,6 +45,7 @@ import javax.swing.event.ChangeListener;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.table.AbstractTableModel;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.api.util.StringUtils;
 import org.netbeans.modules.php.api.util.UiUtils;
 import org.netbeans.modules.php.project.annotations.UserAnnotationPanel;
@@ -194,7 +195,7 @@ public class PhpAnnotationsPanel extends JPanel {
         editButton.setEnabled(selectedRowCount == 1);
     }
 
-    void openAnnotationPanel(Integer index) {
+    void openAnnotationPanel(@NullAllowed Integer index) {
         assert EventQueue.isDispatchThread();
         UserAnnotationPanel panel = new UserAnnotationPanel(getAnnotation(index));
         if (panel.open()) {
@@ -222,7 +223,7 @@ public class PhpAnnotationsPanel extends JPanel {
         tableModel.fireAnnotationsChange();
     }
 
-    private UserAnnotationTag getAnnotation(Integer index) {
+    private UserAnnotationTag getAnnotation(@NullAllowed Integer index) {
         assert EventQueue.isDispatchThread();
         if (index == null) {
             return new UserAnnotationTag(

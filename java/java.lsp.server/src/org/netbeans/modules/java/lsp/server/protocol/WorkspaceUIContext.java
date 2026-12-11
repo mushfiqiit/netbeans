@@ -27,6 +27,7 @@ import org.eclipse.lsp4j.MessageActionItem;
 import org.eclipse.lsp4j.MessageParams;
 import org.eclipse.lsp4j.ShowMessageRequestParams;
 import org.eclipse.lsp4j.jsonrpc.messages.Either;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.java.lsp.server.input.QuickPickItem;
 import org.netbeans.modules.java.lsp.server.input.ShowQuickPickParams;
 import org.netbeans.modules.java.lsp.server.input.ShowInputBoxParams;
@@ -82,6 +83,7 @@ class WorkspaceUIContext extends UIContext {
         client.logMessage(msg);
     }
 
+    @CheckForNull
     @Override
     public StatusDisplayer.Message showStatusMessage(ShowStatusMessageParams msg) {
         if (client.getNbCodeCapabilities().hasStatusBarMessageSupport()) {

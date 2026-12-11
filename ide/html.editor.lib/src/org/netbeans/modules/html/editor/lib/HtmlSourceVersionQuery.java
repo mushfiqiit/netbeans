@@ -20,6 +20,8 @@
 package org.netbeans.modules.html.editor.lib;
 
 import java.util.Collection;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.html.editor.lib.api.HtmlVersion;
 import org.netbeans.modules.html.editor.lib.api.SyntaxAnalyzerResult;
 import org.netbeans.modules.html.editor.lib.api.HtmlSourceVersionController;
@@ -34,7 +36,8 @@ public final class HtmlSourceVersionQuery {
     private HtmlSourceVersionQuery() {
     }
 
-    public static HtmlVersion getSourceCodeVersion(SyntaxAnalyzerResult analyzerResult, HtmlVersion detectedVersion) {
+    @CheckForNull
+    public static HtmlVersion getSourceCodeVersion(SyntaxAnalyzerResult analyzerResult, @NullAllowed HtmlVersion detectedVersion) {
         Collection<? extends HtmlSourceVersionController> controllers = Lookup.getDefault().lookupAll(HtmlSourceVersionController.class);
         for(HtmlSourceVersionController c : controllers) {
             HtmlVersion found = c.getSourceCodeVersion(analyzerResult, detectedVersion);

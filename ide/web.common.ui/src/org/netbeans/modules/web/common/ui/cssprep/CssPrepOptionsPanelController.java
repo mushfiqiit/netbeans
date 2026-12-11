@@ -31,6 +31,7 @@ import javax.swing.JComponent;
 import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.web.common.ui.api.CssPreprocessorUI;
 import org.netbeans.modules.web.common.ui.spi.CssPreprocessorUIImplementation;
 import org.netbeans.spi.options.OptionsPanelController;
@@ -46,7 +47,7 @@ public final class CssPrepOptionsPanelController extends OptionsPanelController 
     private final List<CssPreprocessorUIImplementation.Options> allOptions = new CopyOnWriteArrayList<>();
 
     // @GuardedBy("EDT")
-    private volatile CssPrepOptionsPanel cssPrepOptionsPanel = null;
+    @NullAllowed private volatile CssPrepOptionsPanel cssPrepOptionsPanel = null;
     private volatile boolean changed = false;
 
 

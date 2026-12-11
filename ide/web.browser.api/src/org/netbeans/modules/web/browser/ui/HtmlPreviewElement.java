@@ -42,6 +42,8 @@ import javax.swing.event.DocumentListener;
 import javax.swing.plaf.LayerUI;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.core.spi.multiview.CloseOperationState;
 import org.netbeans.core.spi.multiview.MultiViewDescription;
 import org.netbeans.core.spi.multiview.MultiViewElement;
@@ -68,7 +70,7 @@ public class HtmlPreviewElement implements MultiViewElement {
     private final JPanel panel = new JPanel(new BorderLayout());
     private final JLayer<JPanel> layer;
     private final DeveloperToolbar toolbar = DeveloperToolbar.create();
-    private HtmlBrowser.Impl browser = null;
+    @NullAllowed private HtmlBrowser.Impl browser = null;
 
     private final EditorCookie.Observable editorCookie;
     private final DocumentListener documentListener;
@@ -76,9 +78,9 @@ public class HtmlPreviewElement implements MultiViewElement {
 
     private final Lookup lookup;
 
-    private Method methodSetBrowserContent;
+    @NullAllowed private Method methodSetBrowserContent;
     
-    private Timer refreshTimer;
+    @NullAllowed private Timer refreshTimer;
 
     private static final Logger LOG = Logger.getLogger( HtmlPreviewElement.class.getName() );
 
@@ -122,6 +124,7 @@ public class HtmlPreviewElement implements MultiViewElement {
         };
     }
 
+    @CheckForNull
     static MultiViewDescription createMultiViewDescription(Map map) {
         if( Boolean.getBoolean( "nb.html.preview.enabled" ) ) { //NOI18N
             try {

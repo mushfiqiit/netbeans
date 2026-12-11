@@ -22,6 +22,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Represents base class for class declaration and interface declaration.
@@ -37,7 +38,7 @@ public abstract class TypeDeclaration extends Statement implements Attributed {
         this(start, end, name, interfaces, body, Collections.emptyList());
     }
 
-    public TypeDeclaration(int start, int end, final Identifier name, final Expression[] interfaces, final Block body, List<Attribute> attributes) {
+    public TypeDeclaration(int start, int end, final Identifier name, @NullAllowed final Expression[] interfaces, final Block body, List<Attribute> attributes) {
         super(start, end);
 
         if (name == null || body == null) {

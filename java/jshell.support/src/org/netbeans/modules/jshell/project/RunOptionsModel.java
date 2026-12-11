@@ -18,6 +18,10 @@
  */
 package org.netbeans.modules.jshell.project;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+
+import org.netbeans.api.annotations.common.NullAllowed;
+
 /**
  *
  * @author sdedic
@@ -29,9 +33,9 @@ public class RunOptionsModel {
     
     private boolean         jshellEnabled;
     private LoaderPolicy    policy;
-    private String          loadClassName;
-    private String          methodName;
-    private String          fieldName;
+    @NullAllowed private String          loadClassName;
+    @NullAllowed private String          methodName;
+    @NullAllowed private String          fieldName;
 
     public boolean isJshellEnabled() {
         return jshellEnabled;
@@ -49,6 +53,7 @@ public class RunOptionsModel {
         this.policy = policy;
     }
 
+    @CheckForNull
     public String getLoadClassName() {
         return loadClassName;
     }
@@ -57,6 +62,7 @@ public class RunOptionsModel {
         this.loadClassName = loadClassName;
     }
 
+    @CheckForNull
     public String getMethodName() {
         return methodName;
     }
@@ -65,6 +71,7 @@ public class RunOptionsModel {
         this.methodName = methodName;
     }
 
+    @CheckForNull
     public String getFieldName() {
         return fieldName;
     }

@@ -20,6 +20,7 @@
 package org.netbeans.modules.php.editor.model;
 
 import java.util.Collection;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  *
@@ -28,6 +29,7 @@ import java.util.Collection;
 public interface  FileScope extends Scope  {
 
     Collection<? extends NamespaceScope> getDeclaredNamespaces();
+    @CheckForNull
     NamespaceScope getDefaultDeclaredNamespace();
     IndexScope getIndexScope();
 

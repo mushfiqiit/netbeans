@@ -23,6 +23,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.parsing.spi.indexing.support.IndexResult;
 import org.netbeans.modules.php.api.PhpVersion;
@@ -82,6 +83,7 @@ public final class FunctionElementImpl extends FullyQualifiedElementImpl impleme
         return retval;
     }
 
+    @CheckForNull
     public static FunctionElement fromSignature(final NameKind query, IndexQueryImpl indexScopeQuery, Signature sig) {
         Parameters.notNull("NameKind query: can't be null", query);
         FunctionSignatureParser signParser = new FunctionSignatureParser(sig);
@@ -264,7 +266,7 @@ public final class FunctionElementImpl extends FullyQualifiedElementImpl impleme
     private static final class ParametersFromSignature implements BaseFunctionElementSupport.Parameters {
         private final FunctionSignatureParser functionSignatureParser;
         //@GuardedBy("this")
-        private List<ParameterElement> retrievedParameters = null;
+        @NullAllowed private List<ParameterElement> retrievedParameters = null;
 
         public ParametersFromSignature(FunctionSignatureParser functionSignatureParser) {
             this.functionSignatureParser = functionSignatureParser;
@@ -282,7 +284,7 @@ public final class FunctionElementImpl extends FullyQualifiedElementImpl impleme
     private static final class ReturnTypesFromSignature implements BaseFunctionElementSupport.ReturnTypes {
         private final FunctionSignatureParser functionSignatureParser;
         //@GuardedBy("this")
-        private Set<TypeResolver> retrievedReturnTypes = null;
+        @NullAllowed private Set<TypeResolver> retrievedReturnTypes = null;
         private final boolean isUnionType;
         private final boolean isIntersectionType;
         @NullAllowed
@@ -313,6 +315,7 @@ public final class FunctionElementImpl extends FullyQualifiedElementImpl impleme
             return isIntersectionType;
         }
 
+        @CheckForNull
         @Override
         public String getDeclaredReturnType() {
             return declaredReturnType;

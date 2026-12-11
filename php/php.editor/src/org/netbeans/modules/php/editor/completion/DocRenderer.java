@@ -115,6 +115,7 @@ final class DocRenderer {
     private DocRenderer() {
     }
 
+    @CheckForNull
     static Documentation document(ParserResult info, ElementHandle element) {
         if (element instanceof PHPDOCTagElement) {
             PHPDOCTagElement pHPDOCTagElement = (PHPDOCTagElement) element;
@@ -194,6 +195,7 @@ final class DocRenderer {
         return result;
     }
 
+    @CheckForNull
     @NbBundle.Messages("PHPPlatform=PHP Platform")
     private static String getLocation(PhpElement indexedElement) {
         String location = null;
@@ -260,11 +262,11 @@ final class DocRenderer {
         private final StringBuilder phpDoc = new StringBuilder();
         private final PhpElement indexedElement;
         private final List<String> links = new ArrayList<>();
-        private final ASTNode node;
+        @NullAllowed private final ASTNode node;
         @NullAllowed
         private PHPDocBlock phpDocBlock;
 
-        public PHPDocExtractor(CCDocHtmlFormatter header, PhpElement indexedElement, ASTNode node, @NullAllowed PHPDocBlock phpDocBlock) {
+        public PHPDocExtractor(CCDocHtmlFormatter header, PhpElement indexedElement, @NullAllowed ASTNode node, @NullAllowed PHPDocBlock phpDocBlock) {
             this.header = header;
             this.indexedElement = indexedElement;
             this.node = node;
@@ -462,6 +464,7 @@ final class DocRenderer {
                     others.toString()));
         }
 
+        @CheckForNull
         private String getType(PHPDocTypeTag typeTag) {
             // e.g. @var (A&B)|C description
             String[] split = CodeUtils.WHITE_SPACES_PATTERN.split(typeTag.getValue().trim(), 2);
@@ -518,7 +521,7 @@ final class DocRenderer {
             "Parameters=Parameters:",
             "ReturnValue=Returns:"
         })
-        private String composeFunctionDoc(String description, String parameters, String returnValue, String others) {
+        private String composeFunctionDoc(String description, String parameters, String returnValue, @NullAllowed String others) {
             StringBuilder value = new StringBuilder();
 
             value.append(description);
@@ -548,11 +551,11 @@ final class DocRenderer {
             return composeParameterLine(param, param.getDocumentation());
         }
 
-        private String composeParameterLine(PHPDocVarTypeTag param, String documentation) {
+        private String composeParameterLine(PHPDocVarTypeTag param, @NullAllowed String documentation) {
             return composeParameterLine(composeParamType(param), param.getVariable().getValue(), documentation);
         }
 
-        private String composeParameterLine(@NullAllowed String type, String variableValue, String documentation) {
+        private String composeParameterLine(@NullAllowed String type, String variableValue, @NullAllowed String documentation) {
             String typeString = type == null ? "" : putTypeSeparatorBetweenWhitespaces(type); // NOI18N
             String pline = String.format("<tr><td>&nbsp;</td><td valign=\"top\" %s><nobr>%s</nobr></td><td valign=\"top\" %s><nobr><b>%s</b></nobr></td><td valign=\"top\" %s>%s</td></tr>%n", //NOI18N
                     TD_STYLE,
@@ -568,7 +571,7 @@ final class DocRenderer {
             "Type=Type",
             "Description=Description"
         })
-        private String composeTypesAndDescription(String type, String description) {
+        private String composeTypesAndDescription(@NullAllowed String type, @NullAllowed String description) {
             StringBuilder returnValue = new StringBuilder();
             if (StringUtils.hasText(type)) {
                 returnValue.append(String.format("<tr><th align=\"left\">%s:</th><td>%s</td></tr>", //NOI18N
@@ -630,11 +633,11 @@ final class DocRenderer {
         }
 
         // because of unit tests
-        static String processPhpDoc(String phpDoc) {
+        static String processPhpDoc(@NullAllowed String phpDoc) {
             return processPhpDoc(phpDoc, Bundle.PHPDocNotFound());
         }
 
-        static String processPhpDoc(String phpDoc, String defaultText) {
+        static String processPhpDoc(@NullAllowed String phpDoc, String defaultText) {
             String result = defaultText;
             if (StringUtils.hasText(phpDoc)) {
                 String notags = KEEP_TAGS_PATTERN.matcher(phpDoc).replaceAll("&lt;"); // NOI18N
@@ -644,7 +647,8 @@ final class DocRenderer {
             return result;
         }
 
-        private String composeDescription(String description, List<PHPDocBlock> comments) {
+        @CheckForNull
+        private String composeDescription(@NullAllowed String description, List<PHPDocBlock> comments) {
             String ret = description;
             if (ret != null) {
                 for (PHPDocBlock comment : comments) {
@@ -733,6 +737,7 @@ final class DocRenderer {
             return params.toString();
         }
 
+        @CheckForNull
         private String composeParamTagDescription(PHPDocVarTypeTag tag, List<PHPDocBlock> phpDocBlocks) {
             String documentation = tag.getDocumentation();
             for (PHPDocBlock docBlock : phpDocBlocks) {
@@ -741,7 +746,8 @@ final class DocRenderer {
             return documentation;
         }
 
-        private String composeParamTagDescription(String documentation, PHPDocVarTypeTag varTypeTag, PHPDocBlock phpDocBlock) {
+        @CheckForNull
+        private String composeParamTagDescription(@NullAllowed String documentation, PHPDocVarTypeTag varTypeTag, PHPDocBlock phpDocBlock) {
             String ret = documentation;
             if (ret != null && hasInlineInheritdoc(ret)) {
                 List<PHPDocTag> tags = phpDocBlock.getTags();
@@ -905,10 +911,11 @@ final class DocRenderer {
             return INLINE_INHERITDOC_PATTERN.matcher(description).replaceAll(Matcher.quoteReplacement(inheritdoc));
         }
 
-        static boolean hasInlineInheritdoc(String description) {
+        static boolean hasInlineInheritdoc(@NullAllowed String description) {
             return description == null ? false : INLINE_INHERITDOC_PATTERN.matcher(description).find();
         }
 
+        @CheckForNull
         static String removeDescriptionHeader(String description) {
             return description == null ? null : DESC_HEADER_PATTERN.matcher(description).replaceFirst(""); // NOI18N
         }
@@ -1098,6 +1105,7 @@ final class DocRenderer {
             return null;
         }
 
+        @CheckForNull
         private static String putTypeSeparatorBetweenWhitespaces(@NullAllowed String type) {
             if (type == null) {
                 return null;
@@ -1109,8 +1117,8 @@ final class DocRenderer {
     private static final class ASTNodeFinder extends UserTask {
 
         private final PhpElement indexedElement;
-        private ASTNode node;
-        private PHPDocBlock phpDocBlock;
+        @NullAllowed private ASTNode node;
+        @NullAllowed private PHPDocBlock phpDocBlock;
 
         public ASTNodeFinder(PhpElement indexedElement) {
             this.indexedElement = indexedElement;
@@ -1196,9 +1204,9 @@ final class DocRenderer {
 
         static final class PhpDocumentationImpl implements PhpDocumentation {
             private final String description;
-            private final URL url;
+            @NullAllowed private final URL url;
 
-            private PhpDocumentationImpl(String description, URL url) {
+            private PhpDocumentationImpl(String description, @NullAllowed URL url) {
                 this.description = description;
                 this.url = url;
             }

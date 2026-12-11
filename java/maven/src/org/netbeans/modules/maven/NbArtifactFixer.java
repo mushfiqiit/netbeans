@@ -35,6 +35,8 @@ import java.util.logging.Logger;
 import org.apache.maven.artifact.DefaultArtifact;
 import org.apache.maven.artifact.handler.DefaultArtifactHandler;
 import org.apache.maven.artifact.repository.ArtifactRepository;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.maven.api.NbMavenProject;
 import org.netbeans.modules.maven.embedder.ArtifactFixer;
 import org.netbeans.modules.maven.embedder.EmbedderFactory;
@@ -54,13 +56,15 @@ public class NbArtifactFixer implements ArtifactFixer {
 
     private final ThreadLocal<Set<String>> gav = new ThreadLocal<Set<String>>();        //#234586
 
+    @CheckForNull
     @Override
     public File resolve(Artifact artifact) {
         return resolve(artifact, null);
     }
 
+    @CheckForNull
     @Override
-    public File resolve(Artifact artifact, PlaceholderCapture capture) {
+    public File resolve(Artifact artifact, @NullAllowed PlaceholderCapture capture) {
         if (!artifact.getExtension().equals(NbMavenProject.TYPE_POM)) {
             return null;
         }

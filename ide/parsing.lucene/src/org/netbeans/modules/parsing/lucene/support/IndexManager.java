@@ -32,7 +32,9 @@ import java.util.concurrent.locks.ReentrantReadWriteLock;
 import org.apache.lucene.analysis.Analyzer;
 import org.apache.lucene.analysis.core.KeywordAnalyzer;
 import org.apache.lucene.util.BytesRef;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.masterfs.providers.ProvidedExtensions;
 import org.netbeans.modules.parsing.lucene.DocumentIndexImpl;
 import org.netbeans.modules.parsing.lucene.IndexDocumentImpl;
@@ -65,7 +67,7 @@ public final class IndexManager {
             scanSuspendImpls = null;
         }
     };
-    private static volatile Collection<? extends ScanSuspendImplementation> scanSuspendImpls;
+    @NullAllowed private static volatile Collection<? extends ScanSuspendImplementation> scanSuspendImpls;
 
     static IndexFactory factory = new LuceneIndexFactory();    //Unit tests overrides the factory
     
@@ -88,6 +90,7 @@ public final class IndexManager {
          * @throws IOException
          * @throws InterruptedException
          */
+        @CheckForNull
         public R run () throws IOException, InterruptedException;
     }
         

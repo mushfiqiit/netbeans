@@ -27,6 +27,7 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.regex.Pattern;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.apisupport.project.NbModuleProject;
 import org.netbeans.modules.apisupport.project.ui.customizer.SingleModuleProperties;
 import org.netbeans.spi.java.queries.CompilerOptionsQueryImplementation;
@@ -61,7 +62,7 @@ public class CompilerOptionsQueryImpl implements CompilerOptionsQueryImplementat
         private static final Pattern SPACE_SPLIT = Pattern.compile(" +");
         private final PropertyEvaluator evaluator;
         private final ChangeSupport cs = new ChangeSupport(this);
-        private List<? extends String> cachedArguments;
+        @NullAllowed private List<? extends String> cachedArguments;
 
         public ResultImpl(NbModuleProject project) {
             this.evaluator = project.evaluator();

@@ -18,6 +18,7 @@
  */
 package org.netbeans.api.visual.widget;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.action.WidgetAction;
 import org.netbeans.api.visual.border.Border;
 import org.netbeans.api.visual.border.BorderFactory;
@@ -82,47 +83,47 @@ public class Widget implements Accessible, Lookup.Provider {
     private List<Widget> children;
     private List<Widget> childrenUm;
 
-    private HashMap<Widget,Object> constraints;
+    @NullAllowed private HashMap<Widget,Object> constraints;
 
     private WidgetAction.Chain actionsChain;
     private HashMap<String, WidgetAction.Chain> toolsActions = EMPTY_HASH_MAP;
 
-    private ArrayList<Widget.Dependency> dependencies;
+    @NullAllowed private ArrayList<Widget.Dependency> dependencies;
 
     private boolean visible = true;
 
     private boolean opaque;
     private Paint background;
     private Color foreground;
-    private Font font;
+    @NullAllowed private Font font;
     private Border border;
     private Layout layout;
-    private Point preferredLocation;
-    private Dimension minimumSize;
-    private Dimension maximumSize;
-    private Dimension preferredSize;
-    private Rectangle preferredBounds;
+    @NullAllowed private Point preferredLocation;
+    @NullAllowed private Dimension minimumSize;
+    @NullAllowed private Dimension maximumSize;
+    @NullAllowed private Dimension preferredSize;
+    @NullAllowed private Rectangle preferredBounds;
     private boolean checkClipping;
     private boolean enabled;
     
-    private String foregroundProperty = null;
-    private String backgroundProperty = null;
-    private String fontProperties = null;
+    @NullAllowed private String foregroundProperty = null;
+    @NullAllowed private String backgroundProperty = null;
+    @NullAllowed private String fontProperties = null;
     
-    private PropertyChangeListener foregroundListener = null;
-    private PropertyChangeListener backgroundListener = null;
-    private PropertyChangeListener fontListener = null;
+    @NullAllowed private PropertyChangeListener foregroundListener = null;
+    @NullAllowed private PropertyChangeListener backgroundListener = null;
+    @NullAllowed private PropertyChangeListener fontListener = null;
     
 
     private ObjectState state = ObjectState.createNormal ();
 
-    private Cursor cursor;
-    private String toolTipText;
-    private AccessibleContext accessibleContext;
+    @NullAllowed private Cursor cursor;
+    @NullAllowed private String toolTipText;
+    @NullAllowed private AccessibleContext accessibleContext;
 
     private Point location;
     private Rectangle bounds;
-    private Rectangle calculatedPreferredBounds;
+    @NullAllowed private Rectangle calculatedPreferredBounds;
 
     private boolean requiresFullValidation;
     private boolean requiresPartValidation;
@@ -140,7 +141,7 @@ public class Widget implements Accessible, Lookup.Provider {
      * Creates a new widget which will be used in a specified scene.
      * @param scene the scene where the widget is going to be used
      */
-    public Widget (Scene scene) {
+    public Widget (@NullAllowed Scene scene) {
         if (scene == null)
             scene = (Scene) this;
         this.scene = scene;
@@ -213,7 +214,7 @@ public class Widget implements Accessible, Lookup.Provider {
      * @param child the child widget to be added
      * @param constraint the constraint assigned to the child widget
      */
-    public final void addChild (Widget child, Object constraint) {
+    public final void addChild (Widget child, @NullAllowed Object constraint) {
         assert child.parentWidget == null;
         assert SwingUtilities.isEventDispatchThread();
         Widget widget = this;
@@ -245,7 +246,7 @@ public class Widget implements Accessible, Lookup.Provider {
      * @param child the child widget
      * @param constraint the constraint assigned to the child widget
      */
-    public final void addChild (int index, Widget child, Object constraint) {
+    public final void addChild (int index, Widget child, @NullAllowed Object constraint) {
         assert child.parentWidget == null;
         assert SwingUtilities.isEventDispatchThread();
         children.add (index, child);
@@ -376,6 +377,7 @@ public class Widget implements Accessible, Lookup.Provider {
      * @param child the child widget
      * @return the constraint
      */
+    @CheckForNull
     public final Object getChildConstraint (Widget child) {
         return constraints != null ? constraints.get (child) : null;
     }
@@ -385,7 +387,7 @@ public class Widget implements Accessible, Lookup.Provider {
      * @param child the child widget
      * @param constraint the constraint
      */
-    public final void setChildConstraint (Widget child, Object constraint) {
+    public final void setChildConstraint (Widget child, @NullAllowed Object constraint) {
         assert children.contains (child);
         if (constraint == null) {
             if (constraints != null)
@@ -445,7 +447,8 @@ public class Widget implements Accessible, Lookup.Provider {
      * @param tool the tool
      * @return the action chain; null, if no chain for the tool exists
      */
-    public final WidgetAction.Chain getActions (String tool) {
+    @CheckForNull
+    public final WidgetAction.Chain getActions (@NullAllowed String tool) {
         return toolsActions.get (tool);
     }
 
@@ -528,6 +531,7 @@ public class Widget implements Accessible, Lookup.Provider {
      * Returns the widget background paint.
      * @return the background paint
      */
+    @CheckForNull
     public final Paint getBackground () {
         return background != null ? background : parentWidget != null ? parentWidget.getBackground () : null;
     }
@@ -869,6 +873,7 @@ public class Widget implements Accessible, Lookup.Provider {
      * Returns a minimum size of the widget.
      * @return the minimum size; if null, then no minumum size are set.
      */
+    @CheckForNull
     public final Dimension getMinimumSize () {
         return minimumSize != null ? new Dimension (minimumSize) : null;
     }
@@ -888,6 +893,7 @@ public class Widget implements Accessible, Lookup.Provider {
      * Returns a maximum size of the widget.
      * @return the maximum size; if null, then no maximum size are set.
      */
+    @CheckForNull
     public final Dimension getMaximumSize () {
         return maximumSize != null ? new Dimension (maximumSize) : null;
     }
@@ -907,6 +913,7 @@ public class Widget implements Accessible, Lookup.Provider {
      * Returns a preferred size of the widget.
      * @return the preferred size; if null, then no preferred size are set.
      */
+    @CheckForNull
     public final Dimension getPreferredSize () {
         return preferredSize != null ? new Dimension (preferredSize) : null;
     }
@@ -926,6 +933,7 @@ public class Widget implements Accessible, Lookup.Provider {
      * Returns a preferred location of the widget.
      * @return the preferred location; if null, then no preferred location is set
      */
+    @CheckForNull
     public final Point getPreferredLocation () {
         return preferredLocation != null ? new Point (preferredLocation) : null;
     }
@@ -934,7 +942,7 @@ public class Widget implements Accessible, Lookup.Provider {
      * Sets a preferred location of the widget.
      * @param preferredLocation the preferred location; if null, then the preferred location is unset
      */
-    public final void setPreferredLocation (Point preferredLocation) {
+    public final void setPreferredLocation (@NullAllowed Point preferredLocation) {
         if (GeomUtil.equals (this.preferredLocation, preferredLocation))
             return;
         this.preferredLocation = preferredLocation;
@@ -1016,7 +1024,7 @@ public class Widget implements Accessible, Lookup.Provider {
      * Sets a preferred bounds that are specified relatively to the location of the widget.
      * @param preferredBounds the preferred bounds; if null, then the preferred bounds are unset
      */
-    public final void setPreferredBounds (Rectangle preferredBounds) {
+    public final void setPreferredBounds (@NullAllowed Rectangle preferredBounds) {
         if (GeomUtil.equals (this.preferredBounds, preferredBounds))
             return;
         this.preferredBounds = preferredBounds;
@@ -1046,6 +1054,7 @@ public class Widget implements Accessible, Lookup.Provider {
      * @return the mouse cursor; default implementation return value of cursor property.
      * @since 2.3
      */
+    @CheckForNull
     protected Cursor getCursorAt (Point localLocation) {
         return getCursor ();
     }
@@ -1054,6 +1063,7 @@ public class Widget implements Accessible, Lookup.Provider {
      * Returns a mouse cursor for the widget.
      * @return the mouse cursor
      */
+    @CheckForNull
     public final Cursor getCursor () {
         return cursor;
     }
@@ -1070,6 +1080,7 @@ public class Widget implements Accessible, Lookup.Provider {
      * Returns a tool-tip text of the widget.
      * @return the tool-tip text
      */
+    @CheckForNull
     public final String getToolTipText () {
         return toolTipText;
     }
@@ -1078,7 +1089,7 @@ public class Widget implements Accessible, Lookup.Provider {
      * Sets a tool-tip of the widget.
      * @param toolTipText the tool tip text
      */
-    public final void setToolTipText (String toolTipText) {
+    public final void setToolTipText (@NullAllowed String toolTipText) {
         this.toolTipText = toolTipText;
     }
 
@@ -1234,7 +1245,7 @@ public class Widget implements Accessible, Lookup.Provider {
      * @param location the resolved location; if null then [0,0] point is used instead
      * @param bounds the resolved bounds; if null then the preferred bounds are used instead
      */
-    public final void resolveBounds (Point location, Rectangle bounds) {
+    public final void resolveBounds (@NullAllowed Point location, @NullAllowed Rectangle bounds) {
         this.location = location != null ? location : new Point ();
         this.bounds = bounds != null ? new Rectangle (bounds) : new Rectangle (getPreferredBounds ());
     }

@@ -22,6 +22,7 @@ import com.sun.jdi.ArrayType;
 import com.sun.jdi.ClassNotLoadedException;
 import com.sun.jdi.ReferenceType;
 import com.sun.jdi.Type;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.jpda.JPDAArrayType;
 import org.netbeans.api.debugger.jpda.VariableType;
 import org.netbeans.modules.debugger.jpda.JPDADebuggerImpl;
@@ -53,6 +54,7 @@ public class JPDAArrayTypeImpl extends JPDAClassTypeImpl implements JPDAArrayTyp
         }
     }
 
+    @CheckForNull
     @Override
     public VariableType getComponentType() {
         try {

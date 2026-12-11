@@ -25,6 +25,7 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.locks.ReadWriteLock;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
 import org.netbeans.api.annotations.common.NonNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.filesystems.FileObject;
 import org.openide.util.Parameters;
 
@@ -35,7 +36,7 @@ import org.openide.util.Parameters;
 final class FileLockManager {
 
     //@GuardedBy("FileLockManager.class")
-    private static volatile FileLockManager INSTANCE;
+    @NullAllowed private static volatile FileLockManager INSTANCE;
 
     //@GuardedBy("locks");
     private final Map<FileObject,ReadWriteLock> locks = Collections.synchronizedMap(new WeakHashMap<FileObject, ReadWriteLock>());

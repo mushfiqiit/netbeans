@@ -23,6 +23,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
+import org.netbeans.api.annotations.common.CheckForNull;
 
 /**
  * Simple cache with a max capacity. Encapsulates {@link java.util.Map Map}.
@@ -75,6 +76,7 @@ public class SimpleObjCache<K,V> {
      * @return the previous value associated with key, or null if there 
      *         was no mapping for the key
      */
+     @CheckForNull
      public V put(K key, V value) {
         evictIfFull();
         ValueWrapper existingValue = map.put(key, new ValueWrapper(value));
@@ -93,6 +95,7 @@ public class SimpleObjCache<K,V> {
      * @return  the value to which the specified key is mapped, or {@code null}
      *          if this map contains no mapping for the key
      */
+    @CheckForNull
     public V get(K key) {
         ValueWrapper wrapper = map.get(key);
         if (wrapper != null) {
@@ -127,6 +130,7 @@ public class SimpleObjCache<K,V> {
         }
     }
     
+    @CheckForNull
     private K findEvictionCandidate() {
         // Finds minimum of all timestamps of all elements in the cache.
         

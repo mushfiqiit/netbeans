@@ -31,6 +31,7 @@ import javax.swing.JComponent;
 import javax.swing.JPanel;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.BaseProgressUtils;
 import org.netbeans.modules.apisupport.project.api.BasicWizardPanel;
 import static org.netbeans.modules.apisupport.project.ui.platform.Bundle.*;
@@ -60,7 +61,7 @@ public final class NbPlatformCustomizer extends JPanel {
     static final String PLAF_DIR_PROPERTY = "selectedPlafDir"; // NOI18N
     static final String PLAF_LABEL_PROPERTY = "selectedPlafLabel"; // NOI18N
     
-    private NbPlatformCustomizerSources sourcesTab;
+    @NullAllowed private NbPlatformCustomizerSources sourcesTab;
     private NbPlatformCustomizerModules modulesTab;
     private NbPlatformCustomizerJavadoc javadocTab;
     private NbPlatformCustomizerHarness harnessTab;

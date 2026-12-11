@@ -33,6 +33,7 @@ import java.util.stream.Collectors;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.project.JavaProjectConstants;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
@@ -57,7 +58,7 @@ import org.openide.util.NbBundle;
 public class NewModuleWizardIterator implements WizardDescriptor.AsynchronousInstantiatingIterator<WizardDescriptor> {
 
     private final transient Set<ChangeListener> listeners = new HashSet<ChangeListener>(1);    
-    private transient WizardDescriptor.Panel panel;
+    @NullAllowed private transient WizardDescriptor.Panel panel;
     private transient WizardDescriptor wiz;
 
     @TemplateRegistration(

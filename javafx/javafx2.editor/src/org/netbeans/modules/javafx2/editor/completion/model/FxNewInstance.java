@@ -19,6 +19,8 @@
 package org.netbeans.modules.javafx2.editor.completion.model;
 
 import javax.lang.model.element.TypeElement;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ElementHandle;
 
 /**
@@ -28,8 +30,8 @@ import org.netbeans.api.java.source.ElementHandle;
  */
 public final class FxNewInstance extends FxInstance {
     private String          typeName;
-    private String          initValue;
-    private String          factoryMethod;
+    @NullAllowed private String          initValue;
+    @NullAllowed private String          factoryMethod;
     /**
      * true, if the init value is a declared constant (fx:constant)
      */
@@ -77,12 +79,12 @@ public final class FxNewInstance extends FxInstance {
         v.visitInstance(this);
     }
     
-    FxNewInstance fromValue(CharSequence val) {
+    FxNewInstance fromValue(@NullAllowed CharSequence val) {
         this.initValue = val == null ? null : val.toString();
         return this;
     }
     
-    FxNewInstance usingFactory(String factory) {
+    FxNewInstance usingFactory(@NullAllowed String factory) {
         this.factoryMethod = factory;
         return this;
     }
@@ -106,6 +108,7 @@ public final class FxNewInstance extends FxInstance {
         return initValue;
     }
 
+    @CheckForNull
     public String getFactoryMethod() {
         return factoryMethod;
     }

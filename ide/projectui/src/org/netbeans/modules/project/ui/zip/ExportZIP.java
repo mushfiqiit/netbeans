@@ -50,6 +50,7 @@ import javax.swing.JFileChooser;
 import javax.swing.JPanel;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
@@ -355,7 +356,7 @@ public class ExportZIP extends JPanel {
         firePropertyChange("validity", null, null);
     }
     
-    private static void copyStreams(InputStream in, OutputStream out, CRC32 crc32) {
+    private static void copyStreams(InputStream in, @NullAllowed OutputStream out, CRC32 crc32) {
         if ( out == null && crc32 == null ) {
             return;
         }

@@ -32,6 +32,8 @@ import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JList;
 import javax.swing.ListModel;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.NbBundle;
 
 /**
@@ -43,7 +45,7 @@ public class SearchPanel extends javax.swing.JPanel {
     /** Listener for library provider. */
     private final Listener listener = new Listener();
     /** The last search term. */
-    private String lastSearchTerm;
+    @NullAllowed private String lastSearchTerm;
     /** Determines whether we should have searched in package names only in the last search. */
     private boolean lastSearchInNames;
     /** Library provider used by this panel. */
@@ -83,6 +85,7 @@ public class SearchPanel extends javax.swing.JPanel {
      * @return name of the selected library (or {@code null} when no library
      * is selected).
      */
+    @CheckForNull
     String getSelectedLibrary() {
         Library library = librariesList.getSelectedValue();
         return (library == null) ? null : library.getName();
@@ -102,6 +105,7 @@ public class SearchPanel extends javax.swing.JPanel {
      * 
      * @return installed version of the library.
      */
+    @CheckForNull
     String getInstalledVersion() {
         return editPanel.getInstalledVersion();
     }
@@ -244,7 +248,7 @@ public class SearchPanel extends javax.swing.JPanel {
      * @param searchTerm sub-string to look for in library names.
      * @return libraries that contain the specified sub-string in their name.
      */
-    Library[] filterByName(Library[] libraries, String searchTerm) {
+    Library[] filterByName(Library[] libraries, @NullAllowed String searchTerm) {
         List<Library> list = new ArrayList<>();
         for (Library library : libraries) {
             if (library.getName().contains(searchTerm)) {

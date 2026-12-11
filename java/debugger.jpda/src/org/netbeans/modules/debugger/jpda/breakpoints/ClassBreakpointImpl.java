@@ -27,6 +27,7 @@ import com.sun.jdi.request.ClassPrepareRequest;
 import com.sun.jdi.request.ClassUnloadRequest;
 import com.sun.jdi.request.EventRequest;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.Session;
 import org.netbeans.api.debugger.jpda.ClassLoadUnloadBreakpoint;
 import org.netbeans.modules.debugger.jpda.JPDADebuggerImpl;
@@ -79,6 +80,7 @@ public class ClassBreakpointImpl extends ClassBasedBreakpoint {
         );
     }
     
+    @CheckForNull
     @Override
     protected EventRequest createEventRequest(EventRequest oldRequest) throws VMDisconnectedExceptionWrapper, InternalExceptionWrapper {
         if (oldRequest instanceof ClassPrepareRequest) {

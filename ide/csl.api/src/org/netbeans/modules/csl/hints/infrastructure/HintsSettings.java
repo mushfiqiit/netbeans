@@ -19,6 +19,7 @@
 package org.netbeans.modules.csl.hints.infrastructure;
 
 import java.util.prefs.Preferences;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.csl.api.HintSeverity;
 import org.netbeans.modules.csl.api.HintsProvider.HintsManager;
 import org.netbeans.modules.csl.api.Rule.UserConfigurableRule;
@@ -55,7 +56,7 @@ public class HintsSettings {
      * @profile Profile to get the node for. May be null for current profile
      * @return Preferences node for given hint.
      */
-    public static Preferences getPreferences(GsfHintsManager manager, UserConfigurableRule rule, String profile) { 
+    public static Preferences getPreferences(GsfHintsManager manager, UserConfigurableRule rule, @NullAllowed String profile) { 
         profile = profile == null ? HintsSettings.getCurrentProfileId() : profile;
         return NbPreferences.forModule(HintsSettings.class).node(profile).node(manager.getId() + rule.getId());
     }

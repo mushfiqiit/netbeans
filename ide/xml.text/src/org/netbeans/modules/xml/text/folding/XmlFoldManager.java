@@ -28,6 +28,8 @@ import java.util.TimerTask;
 import java.util.prefs.Preferences;
 import javax.swing.event.DocumentEvent;
 import javax.swing.text.BadLocationException;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.editor.fold.Fold;
 import org.netbeans.api.editor.fold.FoldHierarchy;
@@ -60,8 +62,8 @@ public class XmlFoldManager implements FoldManager {
     private FoldOperation operation;
     // synchronized (this)
     private long dirtyTimeMillis = 0;
-    private Timer timer;
-    private TimerTask timerTask;
+    @NullAllowed private Timer timer;
+    @NullAllowed private TimerTask timerTask;
    
     public static final int DELAY_SYNCER = 2000;  // milisecs.
     public static final int DELAY_DIRTY = 1000;  // milisecs.
@@ -255,6 +257,7 @@ public class XmlFoldManager implements FoldManager {
     /**
      * Creates a new fold and adds to the fold hierarchy.
      */
+    @CheckForNull
     private Fold createFold(FoldType type, String description, boolean collapsed,
             int startOffset, int endOffset, FoldHierarchyTransaction transaction)
                 throws BadLocationException {

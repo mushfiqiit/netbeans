@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.gradle.customizer;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.api.NbGradleProject;
 import org.netbeans.api.project.Project;
 import org.netbeans.spi.project.ProjectServiceProvider;
@@ -65,7 +67,7 @@ public class GradleCustomizerProvider implements CustomizerProvider2 {
         "TIT_Unloadable_Project_Properties=Project Properties - {0} (Unloadable)",
     })
     @Override
-    public void showCustomizer(final String preselectedCategory, final String preselectedSubCategory) {
+    public void showCustomizer(@NullAllowed final String preselectedCategory, final String preselectedSubCategory) {
         String displayName = ProjectUtils.getInformation(project).getDisplayName();
         String title = NbGradleProject.get(project).isUnloadable()
                 ? TIT_Unloadable_Project_Properties(displayName)
@@ -98,6 +100,7 @@ public class GradleCustomizerProvider implements CustomizerProvider2 {
             position=200)
     public static ProjectCustomizer.CompositeCategoryProvider projectInfoProvider() {
         return new ProjectCustomizer.CompositeCategoryProvider() {
+            @CheckForNull
             @Override
             public ProjectCustomizer.Category createCategory(Lookup context) {
                 return null;
@@ -119,6 +122,7 @@ public class GradleCustomizerProvider implements CustomizerProvider2 {
             position = 305)
     public static ProjectCustomizer.CompositeCategoryProvider buildCompileCustomizerProvider() {
         ProjectCustomizer.CompositeCategoryProvider provider =  new ProjectCustomizer.CompositeCategoryProvider() {
+            @CheckForNull
             @Override
             public ProjectCustomizer.Category createCategory(Lookup context) {
                 return null;
@@ -144,6 +148,7 @@ public class GradleCustomizerProvider implements CustomizerProvider2 {
             position=310)
     public static ProjectCustomizer.CompositeCategoryProvider buildActionCustomizerProvider() {
         return new ProjectCustomizer.CompositeCategoryProvider() {
+            @CheckForNull
             @Override
             public ProjectCustomizer.Category createCategory(Lookup context) {
                 return null;

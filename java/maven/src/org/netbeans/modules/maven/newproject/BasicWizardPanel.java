@@ -32,17 +32,17 @@ import org.openide.util.NbBundle.Messages;
 
 public class BasicWizardPanel implements WizardDescriptor.FinishablePanel<WizardDescriptor> {
     
-    private WizardDescriptor wizardDescriptor;
-    private BasicPanelVisual component;
+    @NullAllowed private WizardDescriptor wizardDescriptor;
+    @NullAllowed private BasicPanelVisual component;
 
     private final boolean isFinish;
     private final boolean additional;
     private final ValidationGroup validationGroup;
-    private final Archetype arch;
-    private final Map<String, String> defaultProps;
+    @NullAllowed private final Archetype arch;
+    @NullAllowed private final Map<String, String> defaultProps;
     
     public BasicWizardPanel(ValidationGroup vg, @NullAllowed
-            Archetype arch, boolean isFinish, boolean additional, Map<String,String> defaultArgs
+            Archetype arch, boolean isFinish, boolean additional, @NullAllowed Map<String,String> defaultArgs
     ) {
         this.isFinish = isFinish;
         this.additional = additional;

@@ -84,6 +84,7 @@ public final class PathArchive extends AbstractPathArchive {
                 null;
     }
 
+    @CheckForNull
     @Override
     public URI getDirectory(String dirName) throws IOException {
         if (separator != FileObjects.NBFS_SEPARATOR_CHAR) {
@@ -96,7 +97,7 @@ public final class PathArchive extends AbstractPathArchive {
     }
 
     @Override
-    public JavaFileObject create(String relativeName, JavaFileFilterImplementation filter) throws UnsupportedOperationException {
+    public JavaFileObject create(String relativeName, @NullAllowed JavaFileFilterImplementation filter) throws UnsupportedOperationException {
         throw new UnsupportedOperationException("Write not supported");   //NOI18N
     }
 }

@@ -19,6 +19,7 @@
 
 package org.netbeans.modules.gradle.loaders;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.gradle.api.GradleConfiguration;
 import org.netbeans.modules.gradle.api.GradleDependency;
 import org.netbeans.modules.gradle.api.NbGradleProject.Quality;
@@ -84,11 +85,13 @@ public class GradleArtifactStore {
         return INSTANCE;
     }
 
+    @CheckForNull
     public Set<File> getBinaries(String id) {
         Set<File> ret = binaries.get(id);
         return ret;
     }
     
+    @CheckForNull
     public Set<File> getSources(Set<File> binaries) {
         if (binaries.size() != 1) {
             return null;
@@ -98,6 +101,7 @@ public class GradleArtifactStore {
         }
     }
     
+    @CheckForNull
     public Set<File> getJavadocs(Set<File> binaries) {
         if (binaries.size() != 1) {
             return null;

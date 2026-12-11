@@ -81,8 +81,8 @@ public enum Command {
         }
         commands = Collections.unmodifiableMap(cmds);
     }
-    private static Map<Command,Documentation> docCache;
-    private static Future<String> download;
+    @NullAllowed private static Map<Command,Documentation> docCache;
+    @NullAllowed private static Future<String> download;
 
     private final String name;
     private final boolean onBuildSupported;
@@ -217,6 +217,7 @@ public enum Command {
             this.commandName = commandName;
         }
 
+        @CheckForNull
         @Override
         public FileObject getFileObject() {
             return null;
@@ -232,6 +233,7 @@ public enum Command {
             return commandName;
         }
 
+        @CheckForNull
         @Override
         public String getIn() {
             return null;

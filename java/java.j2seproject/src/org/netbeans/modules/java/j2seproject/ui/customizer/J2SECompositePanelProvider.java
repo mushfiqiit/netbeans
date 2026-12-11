@@ -23,6 +23,7 @@ import java.util.ResourceBundle;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
 import javax.swing.text.BadLocationException;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
@@ -57,6 +58,7 @@ public class J2SECompositePanelProvider implements ProjectCustomizer.CompositeCa
         this.name = name;
     }
 
+    @CheckForNull
     @Override
     public ProjectCustomizer.Category createCategory(Lookup context) {
         ResourceBundle bundle = NbBundle.getBundle( CustomizerProviderImpl.class );
@@ -139,11 +141,13 @@ public class J2SECompositePanelProvider implements ProjectCustomizer.CompositeCa
                     return uiProps.LICENSE_PATH_VALUE;
                 }
 
+                @CheckForNull
                 @Override
                 public String getGlobalLicenseName() {
                     return uiProps.LICENSE_NAME_VALUE;
                 }
 
+                @CheckForNull
                 @Override
                 public FileObject resolveProjectLocation(@NonNull String path) {
                     final J2SEProject project = context.lookup(J2SEProject.class);

@@ -20,13 +20,15 @@
 package org.netbeans.modules.javascript.cdtdebug.vars;
 
 import java.util.Objects;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.chrome_devtools_protocol.debugger.Scope;
 import org.netbeans.lib.chrome_devtools_protocol.runtime.RemoteObject;
 
 
 public class Variable {
 
-    private final Scope scope;
+    @NullAllowed private final Scope scope;
     private final String name;
     private final String parentPath;
     private RemoteObject value;
@@ -38,7 +40,7 @@ public class Variable {
         this.value = value;
     }
 
-    public Variable(Scope scope, String name, String parentPath, RemoteObject value) {
+    public Variable(@NullAllowed Scope scope, String name, String parentPath, RemoteObject value) {
         this.scope = scope;
         this.name = name;
         this.parentPath = parentPath;
@@ -53,6 +55,7 @@ public class Variable {
         return value;
     }
 
+    @CheckForNull
     public Scope getScope() {
         return scope;
     }

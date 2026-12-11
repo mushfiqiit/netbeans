@@ -20,6 +20,8 @@ package org.netbeans.modules.java.lsp.server.explorer;
 
 import java.net.MalformedURLException;
 import java.net.URI;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.java.lsp.server.explorer.api.ExplorerManagerFactory;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionStage;
@@ -54,6 +56,7 @@ public class ProjectExplorer implements ExplorerManagerFactory, PathFinder, Tree
     
     private static final RequestProcessor PROJECT_INIT_RP = new RequestProcessor(ProjectExplorer.class.getName());
     
+    @CheckForNull
     @Override
     public CompletionStage<ExplorerManager> createManager(String id, Lookup context) {
         if (!ID_PROJECT_LOGICAL_VIEW.equals(id)) {
@@ -62,8 +65,9 @@ public class ProjectExplorer implements ExplorerManagerFactory, PathFinder, Tree
         return CompletableFuture.supplyAsync(() -> OpenProjects.getDefault().createLogicalView(), PROJECT_INIT_RP);
     }
 
+    @CheckForNull
     @Override
-    public Node findPath(Node root, Object target) {
+    public Node findPath(Node root, @NullAllowed Object target) {
         FileObject file = null;
         
         if (target instanceof FileObject) {

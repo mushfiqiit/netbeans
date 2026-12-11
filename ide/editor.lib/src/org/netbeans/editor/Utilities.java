@@ -70,6 +70,8 @@ import javax.swing.text.AbstractDocument;
 import javax.swing.text.Element;
 import javax.swing.text.Position;
 import javax.swing.text.View;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.EditorRegistry;
 import org.netbeans.api.editor.document.LineDocument;
 import org.netbeans.api.editor.document.LineDocumentUtils;
@@ -130,7 +132,7 @@ public class Utilities {
     public static final int CASE_SWITCH = 2;
     
     /** Fake TextAction for getting the info of the focused component */
-    private static TextAction focusedComponentAction;
+    @NullAllowed private static TextAction focusedComponentAction;
 
     private static final Logger logger = Logger.getLogger(Utilities.class.getName());
     
@@ -642,6 +644,7 @@ public class Utilities {
     /** Get the identifier around the given position or null if there's no identifier
     * @see #getIdentifierBlock(BaseDocument,int)
     */
+    @CheckForNull
     public static String getIdentifier(BaseDocument doc, int offset)
     throws BadLocationException {
         int[] blk = getIdentifierBlock(doc, offset);
@@ -656,6 +659,7 @@ public class Utilities {
      * @return the block (starting and ending position) enclosing the identifier
      * or null if no identifier was found
      */
+    @CheckForNull
     public static int[] getIdentifierBlock(JTextComponent c, int offset)
     throws BadLocationException {
         CharSequence id = null;
@@ -725,6 +729,7 @@ public class Utilities {
      * @param offset position in document - usually the caret.getDot()
      * @return the word.
      */
+    @CheckForNull
     public static String getWord(JTextComponent c, int offset)
     throws BadLocationException {
         int[] blk = getIdentifierBlock(c, offset);
@@ -740,6 +745,7 @@ public class Utilities {
     * @return the block (starting and ending position) enclosing the identifier
     *   or null if no identifier was found
     */
+    @CheckForNull
     public static int[] getSelectionOrIdentifierBlock(JTextComponent c, int offset)
     throws BadLocationException {
         Document doc = c.getDocument();
@@ -758,6 +764,7 @@ public class Utilities {
     /** Get the selection or identifier at the current caret position
      * @see #getSelectionOrIdentifierBlock(JTextComponent, int)
      */
+    @CheckForNull
     public static int[] getSelectionOrIdentifierBlock(JTextComponent c) {
         try {
             return getSelectionOrIdentifierBlock(c, c.getCaret().getDot());
@@ -769,6 +776,7 @@ public class Utilities {
     /** Get the identifier before the given position (ending at given offset)
     * or null if there's no identifier
     */
+    @CheckForNull
     public static String getIdentifierBefore(BaseDocument doc, int offset)
     throws BadLocationException {
         int wordStart = getWordStart(doc, offset);
@@ -785,6 +793,7 @@ public class Utilities {
     /** Get the selection if there's any or get the identifier around
     * the position if there's no selection.
     */
+    @CheckForNull
     public static String getSelectionOrIdentifier(JTextComponent c, int offset)
     throws BadLocationException {
         Document doc = c.getDocument();
@@ -803,6 +812,7 @@ public class Utilities {
     }
 
     /** Get the selection or identifier at the current caret position */
+    @CheckForNull
     public static String getSelectionOrIdentifier(JTextComponent c) {
         try {
             return getSelectionOrIdentifier(c, c.getCaret().getDot());
@@ -1052,6 +1062,7 @@ public class Utilities {
         }
     }
 
+    @CheckForNull
     public static String getStatusText(JTextComponent c) {
         EditorUI eui = getEditorUI(c);
         StatusBar sb = eui == null ? null : eui.getStatusBar();
@@ -1233,6 +1244,7 @@ public class Utilities {
      * @return The implementation class of the editor kit or <code>null</code>
      *   if the <code>target</code> is <code>null</code>.
      */
+    @CheckForNull
     public static Class getKitClass(JTextComponent target) {
         EditorKit kit = (target != null) ? target.getUI().getEditorKit(target) : null;
         return (kit != null) ? kit.getClass() : null;
@@ -1259,6 +1271,7 @@ public class Utilities {
     * @param target JTextComponent for which the syntax-support should be obtained
     * @return SyntaxSupport instance or null
     */
+    @CheckForNull
     public static SyntaxSupport getSyntaxSupport(JTextComponent target) {
         Document doc = target.getDocument();
         return (doc instanceof BaseDocument) ? ((BaseDocument)doc).getSyntaxSupport() : null;
@@ -1447,10 +1460,12 @@ public class Utilities {
     //but the views are layed-out using doubles. The rounding (truncating) truncating errors case problems
     //with navigation (up/down, end line). Below are methods that return exact double-based rectangle
     //for the given position, and also double-based viewToModel method:
+    @CheckForNull
     static Rectangle2D modelToView(JTextComponent tc, int pos) throws BadLocationException {
 	return modelToView(tc, pos, Position.Bias.Forward);
     }
 
+    @CheckForNull
     static Rectangle2D modelToView(JTextComponent tc, int pos, Position.Bias bias) throws BadLocationException {
 	Document doc = tc.getDocument();
 	if (doc instanceof AbstractDocument) {
@@ -1506,6 +1521,7 @@ public class Utilities {
         return offs;
     }
     
+    @CheckForNull
     private static Rectangle getVisibleEditorRect(JTextComponent tc) {
 	Rectangle alloc = tc.getBounds();
 	if ((alloc.width > 0) && (alloc.height > 0)) {

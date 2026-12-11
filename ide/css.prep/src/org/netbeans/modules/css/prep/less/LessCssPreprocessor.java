@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.css.prep.less;
 
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.css.prep.process.LessProcessor;
 import org.netbeans.modules.css.prep.util.BaseCssPreprocessor;
@@ -49,7 +50,7 @@ public final class LessCssPreprocessor extends BaseCssPreprocessor {
     }
 
     @Override
-    public void process(Project project, FileObject fileObject, String originalName, String originalExtension) {
+    public void process(Project project, FileObject fileObject, @NullAllowed String originalName, String originalExtension) {
         new LessProcessor(this).process(project, fileObject, originalName, originalExtension);
     }
 

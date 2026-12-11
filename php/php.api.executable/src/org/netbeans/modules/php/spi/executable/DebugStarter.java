@@ -63,7 +63,7 @@ public interface DebugStarter {
         // path mapping (remote, local); strings, never null
         private final List<Pair<String, String>> pathMapping;
         // <host, port> - can be null if not used
-        private final Pair<String, Integer> debugProxy;
+        @NullAllowed private final Pair<String, Integer> debugProxy;
         private final String encoding;
 
 
@@ -132,7 +132,7 @@ public interface DebugStarter {
             // path mapping (remote, local); strings, never null
             private List<Pair<String, String>> pathMapping = Collections.<Pair<String, String>>emptyList();
             // <host, port> - can be null if not used
-            private Pair<String, Integer> debugProxy;
+            @NullAllowed private Pair<String, Integer> debugProxy;
             private String encoding;
 
 

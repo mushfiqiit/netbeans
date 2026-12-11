@@ -33,6 +33,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.annotations.common.NonNull;
 import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.EditorMimeTypes;
@@ -46,7 +47,7 @@ import org.openide.util.BaseUtilities;
 public final class Util {
 
 
-    /*tests*/ static Set<String> allMimeTypes;
+    /*tests*/ @NullAllowed static Set<String> allMimeTypes;
     private static volatile boolean hadCycles =
         Boolean.getBoolean("disable.reversedeps.fastpath"); //NOI18N
 
@@ -56,6 +57,7 @@ public final class Util {
             EditorMimeTypes.getDefault().getSupportedMimeTypes();
     }
 
+    @CheckForNull
     public static StackTraceElement findCaller(StackTraceElement[] elements, Object... classesToFilterOut) {
         loop: for (StackTraceElement e : elements) {
             if (e.getClassName().equals(Util.class.getName()) || e.getClassName().startsWith("java.lang.")) { //NOI18N
@@ -327,7 +329,7 @@ public final class Util {
                     }
                 };
 
-        private final Boolean isDirectory;
+        @NullAllowed private final Boolean isDirectory;
 
         FastFile(
             @NonNull final File file,

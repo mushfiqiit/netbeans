@@ -22,6 +22,8 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.Set;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.php.editor.api.NameKind.Exact;
 import org.netbeans.modules.php.editor.api.elements.ClassElement;
 import org.netbeans.modules.php.editor.api.elements.ConstantElement;
@@ -182,7 +184,7 @@ public class AbstractElementQuery implements ElementQuery {
         return ElementFilter.allOf(ElementFilter.forName(memberQuery), ElementFilter.forMembersOfTypeName(typeQuery)).filter(getElements(clz));
     }
 
-    public final synchronized void addElement(final PhpElement retval) {
+    public final synchronized void addElement(@NullAllowed final PhpElement retval) {
         getElements().add(retval);
     }
 
@@ -201,6 +203,7 @@ public class AbstractElementQuery implements ElementQuery {
         return null;
     }
 
+    @CheckForNull
     public final synchronized PhpElement getAnyLast(Class... classes) {
         final Set<ElementFilter> filters = new HashSet<>();
         for (Class clz : classes) {

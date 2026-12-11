@@ -21,6 +21,7 @@ package org.netbeans.modules.project.ant;
 
 import java.io.File;
 import java.net.URI;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ant.AntArtifact;
@@ -39,6 +40,7 @@ public class StandardAntArtifactQueryImpl implements AntArtifactQueryImplementat
     /** Default constructor for lookup. */
     public StandardAntArtifactQueryImpl() {}
     
+    @CheckForNull
     public AntArtifact findArtifact(File file) {
         Project p = FileOwnerQuery.getOwner(BaseUtilities.toURI(file));
         if (p == null) {

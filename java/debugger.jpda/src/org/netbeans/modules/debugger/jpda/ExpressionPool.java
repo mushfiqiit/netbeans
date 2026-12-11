@@ -39,6 +39,7 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.debugger.DebuggerManager;
 import org.netbeans.api.debugger.Session;
 import org.netbeans.modules.debugger.jpda.jdi.IllegalThreadStateExceptionWrapper;
@@ -73,6 +74,7 @@ public class ExpressionPool {
     ExpressionPool() {
     }
     
+    @CheckForNull
     public synchronized Expression getExpressionAt(Location loc, String url) {
         try {
             ExpressionLocation exprLocation = new ExpressionLocation(LocationWrapper.method(loc), LocationWrapper.lineNumber(loc));
@@ -152,6 +154,7 @@ public class ExpressionPool {
         expressions.clear();
     }
 
+    @CheckForNull
     private Expression createExpressionAt(final Location loc, final String url,
                                           final Set<Location> lineLocationsInExpression)
                 throws InternalExceptionWrapper, VMDisconnectedExceptionWrapper, ObjectCollectedExceptionWrapper {
@@ -241,6 +244,7 @@ public class ExpressionPool {
      * @return pairs of code indexes on individual lines.
      *         Every pair is an interval of code indexes on the respective lines.
      */
+    @CheckForNull
     private static int[] getIndexesAtLines(List<Location> allLocations, String language,
                                            int startLine, int endLine, int methodEndIndex,
                                            Set<Location> lineLocationsInExpression) {
@@ -325,6 +329,7 @@ public class ExpressionPool {
         }
     }
     
+    @CheckForNull
     private static Location getLocationOfLine(List<Location> allLocations, String language, int line) throws InternalExceptionWrapper, VMDisconnectedExceptionWrapper {
         for (Location l : allLocations) {
             if (LocationWrapper.lineNumber(l, language) == line) {
@@ -379,6 +384,7 @@ public class ExpressionPool {
             return -1;
         }
         
+        @CheckForNull
         int[] findNextOperationIndexes(int codeIndex) {
             for (int i = 0; i < operations.length; i++) {
                 int operationIndex = operations[i].getBytecodeIndex();
@@ -409,6 +415,7 @@ public class ExpressionPool {
             return null;
         }
         
+        @CheckForNull
         OperationLocation[] findNextOperationLocations(int codeIndex) {
             for (int i = 0; i < operations.length; i++) {
                 int operationIndex = operations[i].getBytecodeIndex();

@@ -23,6 +23,7 @@ import com.sun.source.util.TreePath;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.modules.java.hints.providers.spi.HintMetadata;
 import org.netbeans.modules.java.hints.spi.AbstractHint;
@@ -39,16 +40,16 @@ import org.openide.util.lookup.ServiceProvider;
  */
 public class StandardJavacWarnings extends AbstractHint {
   
-    private static StandardJavacWarnings deprecated;
-    private static StandardJavacWarnings unchecked;
-    private static StandardJavacWarnings fallthrough;
-    private static StandardJavacWarnings serialization;
-    private static StandardJavacWarnings fajnly;
-    private static StandardJavacWarnings unnecessaryCast;
-    private static StandardJavacWarnings emptyStatementAfterIf;
-    private static StandardJavacWarnings overrides;
-    private static StandardJavacWarnings divisionByZero;
-    private static StandardJavacWarnings rawTypes;
+    @NullAllowed private static StandardJavacWarnings deprecated;
+    @NullAllowed private static StandardJavacWarnings unchecked;
+    @NullAllowed private static StandardJavacWarnings fallthrough;
+    @NullAllowed private static StandardJavacWarnings serialization;
+    @NullAllowed private static StandardJavacWarnings fajnly;
+    @NullAllowed private static StandardJavacWarnings unnecessaryCast;
+    @NullAllowed private static StandardJavacWarnings emptyStatementAfterIf;
+    @NullAllowed private static StandardJavacWarnings overrides;
+    @NullAllowed private static StandardJavacWarnings divisionByZero;
+    @NullAllowed private static StandardJavacWarnings rawTypes;
         
     private static final String JAVAC_ID = "Javac_"; // NOI18N
     
@@ -194,7 +195,7 @@ public class StandardJavacWarnings extends AbstractHint {
    
     @ServiceProvider(service=CompilerSettings.class)
     public static final class CompilerSettingsImpl extends CompilerSettings {
-        @Override protected String buildCommandLine(FileObject file) {
+        @Override protected String buildCommandLine(@NullAllowed FileObject file) {
             HintsSettings hs = file != null ? HintsSettings.getSettingsFor(file) : HintsSettings.getGlobalSettings();
 
             StringBuilder sb = new StringBuilder();

@@ -32,6 +32,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.queries.SourceForBinaryQuery;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.spi.java.queries.SourceForBinaryQueryImplementation;
@@ -64,7 +66,7 @@ final class SourceForBinaryQueryImpl implements SourceForBinaryQueryImplementati
      * Map from known binary roots to lists of source roots.
      */
     //@GuardedBy("this")
-    private Map<URL,FileObject[]> roots = null;
+    @NullAllowed private Map<URL,FileObject[]> roots = null;
 
     public SourceForBinaryQueryImpl(AntProjectHelper helper, PropertyEvaluator evaluator, AuxiliaryConfiguration aux) {
         this.helper = helper;
@@ -78,6 +80,7 @@ final class SourceForBinaryQueryImpl implements SourceForBinaryQueryImplementati
         roots = null;
     }
 
+    @CheckForNull
     public SourceForBinaryQuery.Result findSourceRoots(final URL binaryRoot) {
         final Map<URL,FileObject[]> rts = getRoots();
         assert rts != null;

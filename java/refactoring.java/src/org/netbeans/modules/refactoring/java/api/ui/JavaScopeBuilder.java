@@ -21,6 +21,8 @@ package org.netbeans.modules.refactoring.java.api.ui;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.concurrent.atomic.AtomicBoolean;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.refactoring.api.Scope;
 import org.netbeans.modules.refactoring.java.ui.scope.CustomScopePanel;
 import org.openide.DialogDescriptor;
@@ -43,7 +45,8 @@ public final class JavaScopeBuilder {
      * @param scope - the scope to use to preselect parts
      * @return a new Scope or null if the dialog was canceled
      */
-    public static Scope open(String title, final Scope scope) {
+    @CheckForNull
+    public static Scope open(String title, @NullAllowed final Scope scope) {
         final CustomScopePanel panel = new CustomScopePanel();
         final AtomicBoolean successful = new AtomicBoolean();
 

@@ -39,6 +39,8 @@ import java.util.logging.Logger;
 import javax.net.ssl.KeyManagerFactory;
 import javax.net.ssl.SSLContext;
 import javax.net.ssl.TrustManagerFactory;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.docker.api.DockerInstance;
 
 /**
@@ -118,7 +120,7 @@ public final class ContextProvider {
         }
     }
 
-    private SSLContext createSSLContext(File caCert, File clientCert, File clientKey) throws IOException {
+    private SSLContext createSSLContext(@NullAllowed File caCert, File clientCert, File clientKey) throws IOException {
         assert (clientCert != null && clientKey != null) || (clientCert == null && clientKey == null);
         try {
             char[] keyStorePassword = new BigInteger(130, random).toString(32).toCharArray();
@@ -169,7 +171,7 @@ public final class ContextProvider {
 
     private static class ContextHolder {
 
-        private final File caCertificateFile;
+        @NullAllowed private final File caCertificateFile;
 
         private final File certificateFile;
 
@@ -177,13 +179,14 @@ public final class ContextProvider {
 
         private final SSLContext context;
 
-        public ContextHolder(File caCertificateFile, File certificateFile, File keyFile, SSLContext context) {
+        public ContextHolder(@NullAllowed File caCertificateFile, File certificateFile, File keyFile, SSLContext context) {
             this.caCertificateFile = caCertificateFile;
             this.certificateFile = certificateFile;
             this.keyFile = keyFile;
             this.context = context;
         }
 
+        @CheckForNull
         public File getCaCertificateFile() {
             return caCertificateFile;
         }

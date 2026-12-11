@@ -27,6 +27,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.classpath.ClassPath;
 import org.netbeans.api.java.classpath.GlobalPathRegistry;
 import org.netbeans.api.java.project.JavaProjectConstants;
@@ -47,12 +49,13 @@ import org.openide.filesystems.FileObject;
  */
 public final class JavaFrameDisplayer implements FrameDisplayer {
 
-    private final ClassPath sourcePath;
+    @NullAllowed private final ClassPath sourcePath;
 
-    public JavaFrameDisplayer(Project project) {
+    public JavaFrameDisplayer(@NullAllowed Project project) {
         this.sourcePath = findSourcePath(project);
     }
 
+    @CheckForNull
     @Override
     public DisplayedFrame displayed(NIFrame frame) {
         String functionName = frame.getFunctionName();
@@ -126,6 +129,7 @@ public final class JavaFrameDisplayer implements FrameDisplayer {
         }
     }
 
+    @CheckForNull
     private URI getSourceURI(NIFrame frame) {
         String functionName = frame.getFunctionName();
         int methodEnd = functionName.indexOf('(');
@@ -153,7 +157,8 @@ public final class JavaFrameDisplayer implements FrameDisplayer {
         }
     }
 
-    private static URI findClassURI(ClassPath sourcePath, String className) {
+    @CheckForNull
+    private static URI findClassURI(@NullAllowed ClassPath sourcePath, String className) {
         String sourceName = className;
         int i = sourceName.indexOf ('$');
         if (i > 0) {
@@ -173,7 +178,8 @@ public final class JavaFrameDisplayer implements FrameDisplayer {
         }
     }
 
-    private static ClassPath findSourcePath(Project project) {
+    @CheckForNull
+    private static ClassPath findSourcePath(@NullAllowed Project project) {
         if (project != null) {
             List<FileObject> allSourceRoots = new ArrayList<>();
             Set<FileObject> preferredRoots = new HashSet<>();

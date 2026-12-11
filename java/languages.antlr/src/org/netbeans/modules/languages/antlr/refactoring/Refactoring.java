@@ -33,6 +33,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Position;
 import javax.swing.text.StyledDocument;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.editor.document.LineDocument;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.modules.csl.api.OffsetRange;
@@ -75,16 +76,19 @@ public class Refactoring {
             this.symbolInformation = symbolInformation;
         }
 
+        @CheckForNull
         @Override
         public Problem preCheck() {
             return null;
         }
 
+        @CheckForNull
         @Override
         public Problem checkParameters() {
             return null;
         }
 
+        @CheckForNull
         @Override
         public Problem fastCheckParameters() {
             return null;
@@ -95,6 +99,7 @@ public class Refactoring {
             cancel.set(true);
         }
 
+        @CheckForNull
         @Override
         public Problem prepare(RefactoringElementsBag refactoringElements) {
             try {
@@ -201,6 +206,7 @@ public class Refactoring {
     @ServiceProvider(service=RefactoringPluginFactory.class)
     public static class FactoryImpl implements RefactoringPluginFactory {
 
+        @CheckForNull
         @Override
         public RefactoringPlugin createInstance(AbstractRefactoring refactoring) {
             if (refactoring instanceof WhereUsedQuery) {

@@ -29,6 +29,7 @@ import java.io.File;
 import java.util.ArrayList;
 import javax.swing.JDialog;
 import javax.swing.ListModel;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.jellytools.Bundle;
 import org.netbeans.jellytools.NbDialogOperator;
 import org.netbeans.jemmy.operators.*;
@@ -51,12 +52,12 @@ public class ClasspathCustomEditorOperator extends NbDialogOperator {
         super((JDialog)wrapper.getSource());
     }
 
-    private JButtonOperator _btAddDirectory;
-    private JButtonOperator _btMoveDown;
-    private JListOperator _lstClasspath;
-    private JButtonOperator _btAddJARZIP;
-    private JButtonOperator _btRemove;
-    private JButtonOperator _btMoveUp;
+    @NullAllowed private JButtonOperator _btAddDirectory;
+    @NullAllowed private JButtonOperator _btMoveDown;
+    @NullAllowed private JListOperator _lstClasspath;
+    @NullAllowed private JButtonOperator _btAddJARZIP;
+    @NullAllowed private JButtonOperator _btRemove;
+    @NullAllowed private JButtonOperator _btMoveUp;
 
 
     /** Tries to find Add Directory... JButton in this dialog.

@@ -39,6 +39,8 @@ import java.util.logging.Logger;
 import javax.swing.JEditorPane;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.LineDocumentUtils;
 import org.netbeans.api.lexer.TokenHierarchy;
 import org.netbeans.api.lexer.TokenSequence;
@@ -63,7 +65,7 @@ public class CssExternalDropHandler extends ExternalDropHandler {
 
     private static final Logger LOG = Logger.getLogger(CssExternalDropHandler.class.getName());
 
-    private static DataFlavor uriListDataFlavor;
+    @NullAllowed private static DataFlavor uriListDataFlavor;
 
     private boolean containsLanguageAtOffset(final Document document, final int offset) {
         if (offset == -1) {
@@ -238,6 +240,7 @@ public class CssExternalDropHandler extends ExternalDropHandler {
         return true;
     }
 
+    @CheckForNull
     private JEditorPane findPane(Component component) {
         while (component != null) {
             if (component instanceof JEditorPane) {
@@ -249,6 +252,7 @@ public class CssExternalDropHandler extends ExternalDropHandler {
     }
 
     //copied from org.netbeans.modules.openfile.DefaultExternalDropHandler
+    @CheckForNull
     private List<File> getFileList(Transferable t) {
         try {
             if (t.isDataFlavorSupported(DataFlavor.javaFileListFlavor)) {

@@ -22,6 +22,7 @@ package org.netbeans.modules.apisupport.project.ui.wizard.layer;
 import java.io.IOException;
 import java.util.Collections;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.templates.TemplateRegistration;
 import org.netbeans.modules.apisupport.project.api.LayerHandle;
 import org.netbeans.modules.apisupport.project.api.UIUtil;
@@ -35,7 +36,7 @@ import org.openide.filesystems.FileSystem;
 @TemplateRegistration(folder = UIUtil.TEMPLATE_FOLDER, position = 1300, displayName = "#template_label", iconBase = LayerUtil.LAYER_ICON, description = "newLayer.html", category = UIUtil.TEMPLATE_CATEGORY)
 public class NewLayerIterator extends BasicWizardIterator {
 
-    private BasicDataModel data;
+    @NullAllowed private BasicDataModel data;
     private CreatedModifiedFiles cmf;
 
     @Override protected Panel[] createPanels(WizardDescriptor wiz) {

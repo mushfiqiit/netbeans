@@ -24,6 +24,8 @@ import java.util.HashMap;
 import java.util.Map;
 import org.eclipse.persistence.config.PersistenceUnitProperties;
 import org.eclipse.persistence.jpa.PersistenceProvider;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.j2ee.persistence.dd.common.Persistence;
 import static org.netbeans.modules.j2ee.persistence.dd.common.PersistenceUnit.JAKARTA_NAMESPACE;
 import static org.netbeans.modules.j2ee.persistence.dd.common.PersistenceUnit.JAVAX_NAMESPACE;
@@ -36,7 +38,7 @@ import org.openide.util.NbBundle;
  */
 class EclipseLinkProvider extends Provider {
 
-    public EclipseLinkProvider(String version){
+    public EclipseLinkProvider(@NullAllowed String version){
         super(PersistenceProvider.class.getName(), version); //NOI18N
     }
 
@@ -69,6 +71,7 @@ class EclipseLinkProvider extends Provider {
         return Persistence.VERSION_1_0.equals(getVersion()) ? "eclipselink.jdbc.password" : super.getJdbcPassword();
     }
 
+    @CheckForNull
     @Override
     public String getAnnotationProcessor() {
         return (getVersion()!=null && !Persistence.VERSION_1_0.equals(getVersion())) ? "org.eclipse.persistence.internal.jpa.modelgen.CanonicalModelProcessor" : super.getAnnotationProcessor();

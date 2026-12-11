@@ -23,6 +23,7 @@ import java.util.Objects;
 import javax.swing.JFileChooser;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.spi.editor.hints.projects.support.StandardProjectSettings.Standard;
 import org.openide.util.NbBundle.Messages;
 
@@ -33,7 +34,7 @@ import org.openide.util.NbBundle.Messages;
 class AdvancedLocationPanel extends javax.swing.JPanel {
     private final Standard standard;
 
-    public AdvancedLocationPanel(String currentHintFileLocation, Standard standard) {
+    public AdvancedLocationPanel(@NullAllowed String currentHintFileLocation, Standard standard) {
         initComponents();
         this.fileLocation.setText(currentHintFileLocation);
         this.standard = standard;

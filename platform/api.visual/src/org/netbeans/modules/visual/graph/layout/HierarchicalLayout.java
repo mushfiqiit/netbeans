@@ -35,6 +35,7 @@ import java.util.Set;
 import java.util.SortedSet;
 import java.util.Stack;
 import java.util.TreeSet;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.visual.graph.GraphScene;
 import org.netbeans.api.visual.graph.layout.GraphLayout;
 import org.netbeans.api.visual.graph.layout.UniversalGraph;
@@ -60,14 +61,14 @@ public class HierarchicalLayout<N, E> extends GraphLayout<N, E> {
     private int layerCount;    // Variables
     private UniversalGraph<N, E> graph;
     private List<LayoutNode> nodes;
-    private Collection<N> nodesSubset = null;
+    @NullAllowed private Collection<N> nodesSubset = null;
     private HashMap<N, LayoutNode> vertexToLayoutNode;
     private Set<E> reversedLinks;
     private List<LayoutNode>[] layers;
     private boolean animate = false;
     private boolean invert = true;
 
-    public HierarchicalLayout(GraphScene<N, E> scene, boolean animate,
+    public HierarchicalLayout(@NullAllowed GraphScene<N, E> scene, boolean animate,
             boolean inverted, int xOffset, int layerOffset) {
 
         dummyWidth = DUMMY_WIDTH;
@@ -91,11 +92,11 @@ public class HierarchicalLayout<N, E> extends GraphLayout<N, E> {
         this.invert = inverted;
     }
 
-    public HierarchicalLayout(GraphScene<N, E> scene, boolean animate, boolean inverted) {
+    public HierarchicalLayout(@NullAllowed GraphScene<N, E> scene, boolean animate, boolean inverted) {
         this(scene, animate, inverted, X_OFFSET, LAYER_OFFSET);
     }
 
-    public HierarchicalLayout(GraphScene<N, E> scene, boolean animate) {
+    public HierarchicalLayout(@NullAllowed GraphScene<N, E> scene, boolean animate) {
         this(scene, animate, false);
     }
 
@@ -113,7 +114,7 @@ public class HierarchicalLayout<N, E> extends GraphLayout<N, E> {
         public int xOffset;
         public int yOffset;
         public int bottomYOffset;
-        public N vertex; // Only used for non-dummy nodes, otherwise null
+        @NullAllowed public N vertex; // Only used for non-dummy nodes, otherwise null
         public List<LayoutEdge> preds = new ArrayList<LayoutEdge>();
         public List<LayoutEdge> succs = new ArrayList<LayoutEdge>();
         public int pos = -1; // Position within layer
@@ -130,7 +131,7 @@ public class HierarchicalLayout<N, E> extends GraphLayout<N, E> {
         public LayoutNode to;
         public int relativeFrom;
         public int relativeTo;
-        public E link;
+        @NullAllowed public E link;
     }
 
     private abstract class AlgorithmPart {

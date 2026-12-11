@@ -30,6 +30,7 @@ import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.ExecutableElement;
 import javax.lang.model.element.TypeElement;
 import javax.swing.Action;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.fileinfo.NonRecursiveFolder;
 import org.netbeans.api.java.source.*;
 import org.netbeans.modules.refactoring.api.*;
@@ -82,6 +83,7 @@ public class SafeDeleteRefactoringPlugin extends JavaRefactoringPlugin {
      * WhereUsed refactorings and returns a Problem (if any)
      * returned by any of these queries.
      */
+    @CheckForNull
     @Override
     public Problem checkParameters() {
         //This class expects too many details from SafeDeleteRefactoring
@@ -186,6 +188,7 @@ public class SafeDeleteRefactoringPlugin extends JavaRefactoringPlugin {
     /**
      * A No-op for this particular refactoring.
      */
+    @CheckForNull
     @Override
     public Problem fastCheckParameters() {
         //Nothing to be done for Safe Delete
@@ -250,6 +253,7 @@ public class SafeDeleteRefactoringPlugin extends JavaRefactoringPlugin {
      * @param refactoringElements
      * @return
      */
+    @CheckForNull
     @Override
     public Problem prepare(RefactoringElementsBag refactoringElements) {
         RefactoringSession usages = RefactoringSession.create("delete"); // NOI18N
@@ -288,6 +292,7 @@ public class SafeDeleteRefactoringPlugin extends JavaRefactoringPlugin {
         return false;
     }
     
+    @CheckForNull
     private Problem findUsagesAndDelete(Set<TreePathHandle> refactoredObjects, RefactoringSession usages, Collection<? extends FileObject> files, RefactoringElementsBag refactoringElements) throws IllegalArgumentException {
         fireProgressListenerStart(AbstractRefactoring.PARAMETERS_CHECK, whereUsedQueries.length + 1);
         Problem problem = null;
@@ -417,6 +422,7 @@ public class SafeDeleteRefactoringPlugin extends JavaRefactoringPlugin {
         return javaFiles;
     }
     
+    @CheckForNull
     @Override
     protected JavaSource getJavaSource(Phase p) {
         return null;

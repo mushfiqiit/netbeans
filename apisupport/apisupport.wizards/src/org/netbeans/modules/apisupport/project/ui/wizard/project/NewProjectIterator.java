@@ -36,6 +36,8 @@ import java.util.zip.ZipOutputStream;
 import javax.imageio.ImageIO;
 import javax.swing.Icon;
 import javax.swing.JLabel;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectUtils;
 import org.netbeans.api.project.SourceGroup;
@@ -66,7 +68,7 @@ import org.openide.util.Exceptions;
 @TemplateRegistration(folder = UIUtil.TEMPLATE_FOLDER, position = 1000, displayName = "#Templates/NetBeansModuleDevelopment/newProject", iconBase = "org/netbeans/modules/apisupport/project/ui/wizard/project/newProject.png", description = "newProject.html", category = UIUtil.TEMPLATE_CATEGORY)
 public final class NewProjectIterator extends BasicWizardIterator {
     
-    private NewProjectIterator.DataModel data;
+    @NullAllowed private NewProjectIterator.DataModel data;
     
     public static final String[] MODULES = {
         "org.openide.filesystems", // NOI18N
@@ -105,8 +107,8 @@ public final class NewProjectIterator extends BasicWizardIterator {
     static final class DataModel extends BasicWizardIterator.BasicDataModel {
         
         private Project template;
-        private String name;
-        private String displayName;
+        @NullAllowed private String name;
+        @NullAllowed private String displayName;
         private String category;
         
         private CreatedModifiedFiles files;
@@ -131,6 +133,7 @@ public final class NewProjectIterator extends BasicWizardIterator {
             this.template = template;
         }
         
+        @CheckForNull
         public String getName() {
             return name;
         }
@@ -139,6 +142,7 @@ public final class NewProjectIterator extends BasicWizardIterator {
             this.name = name;
         }
         
+        @CheckForNull
         public String getDisplayName() {
             return displayName;
         }
@@ -270,8 +274,8 @@ public final class NewProjectIterator extends BasicWizardIterator {
         model.setCreatedModifiedFiles(fileChanges);
     }
     
-    private static String getRelativePath(String rootPath, String fullyQualifiedPackageName,
-            String prefix, String postfix) {
+    private static String getRelativePath(@NullAllowed String rootPath, String fullyQualifiedPackageName,
+            @NullAllowed String prefix, String postfix) {
         StringBuilder sb = new StringBuilder();
         sb.append(rootPath).append('/').
                 append(fullyQualifiedPackageName.replace('.','/')).
@@ -344,13 +348,13 @@ public final class NewProjectIterator extends BasicWizardIterator {
     
     private static class LayerCreateProjectZipOperation implements CreatedModifiedFiles.LayerOperation {
         
-        private final String name;
+        @NullAllowed private final String name;
         private final String packageName;
         private final Project templateProject;
         private final String category;
         private final ManifestManager manifestManager;
         
-        LayerCreateProjectZipOperation(Project template, String name, String packageName,
+        LayerCreateProjectZipOperation(Project template, @NullAllowed String name, String packageName,
                 String category, ManifestManager manifestManager) {
             this.packageName = packageName;
             this.name = name;

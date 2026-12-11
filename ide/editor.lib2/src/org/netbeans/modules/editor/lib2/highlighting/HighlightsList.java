@@ -23,6 +23,8 @@ import java.awt.Font;
 import java.util.Objects;
 import java.util.logging.Logger;
 import javax.swing.text.AttributeSet;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.lib.editor.util.ArrayUtilities;
 import org.netbeans.modules.editor.lib2.view.ViewUtils;
 
@@ -121,6 +123,7 @@ public final class HighlightsList {
      * @param usePrependText reflect the prepended text setting.
      * @return either simple or compound attribute set.
      */
+    @CheckForNull
     public AttributeSet cutSameFont(Font defaultFont, int maxEndOffset, int wsEndOffset, CharSequence docText) {
         assert (maxEndOffset <= endOffset()) :
                 "maxEndOffset=" + maxEndOffset + " > endOffset()=" + endOffset() + ", " + this; // NOI18N
@@ -205,6 +208,7 @@ public final class HighlightsList {
         }
     }
     
+    @CheckForNull
     public AttributeSet cut(int endOffset) {
         assert (endOffset <= endOffset()) :
                 "endOffset=" + endOffset + " > endOffset()=" + endOffset() + ", " + this; // NOI18N
@@ -240,6 +244,7 @@ public final class HighlightsList {
      *
      * @return attribute set.
      */
+    @CheckForNull
     public AttributeSet cutSingleChar() {
         HighlightItem item = get(0);
         startOffset++;
@@ -288,7 +293,7 @@ public final class HighlightsList {
         return cAttrs;
     }
     
-    private CompoundAttributes cutCompoundAndPart(int count, int cutEndOffset, AttributeSet lastAttrs) {
+    private CompoundAttributes cutCompoundAndPart(int count, int cutEndOffset, @NullAllowed AttributeSet lastAttrs) {
         HighlightItem[] cutItems = new HighlightItem[count + 1];
         cutItems[count] = new HighlightItem(cutEndOffset, lastAttrs);
         System.arraycopy(highlightItems, startIndex, cutItems, 0, count);

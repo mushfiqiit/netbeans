@@ -639,7 +639,7 @@ public class CustomizerRun extends JPanel implements HelpCtx.Provider {
         }
     }//GEN-LAST:event_jTextVMOptionsKeyPressed
 
-    private void configChanged(String activeConfig) {
+    private void configChanged(@NullAllowed String activeConfig) {
         DefaultComboBoxModel model = new DefaultComboBoxModel();
         model.addElement("");
         SortedSet<String> alphaConfigs = new TreeSet<String>(new Comparator<String>() {

@@ -20,6 +20,8 @@
 package org.netbeans.modules.xml.core.lib;
 
 import java.io.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  * Generic unicode textreader, which will use BOM mark
@@ -28,7 +30,7 @@ import java.io.*;
  */
 public class UnicodeReader extends Reader {
    PushbackInputStream internalIn;
-   InputStreamReader   internalIn2;
+   @NullAllowed InputStreamReader   internalIn2;
    String              defaultEncoding;
 
    private static final int BOM_SIZE = 4;
@@ -52,6 +54,7 @@ public class UnicodeReader extends Reader {
     * Get stream encoding or NULL if stream is uninitialized.
     * Call init() or read() method to initialize it.
     */
+   @CheckForNull
    public String getEncoding() {
       if (internalIn2 == null) return null;
       return internalIn2.getEncoding();

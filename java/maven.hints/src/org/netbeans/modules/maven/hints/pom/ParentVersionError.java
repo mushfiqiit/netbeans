@@ -28,6 +28,8 @@ import javax.swing.JComponent;
 import org.apache.maven.artifact.versioning.ArtifactVersion;
 import org.apache.maven.artifact.versioning.DefaultArtifactVersion;
 import org.apache.maven.project.MavenProject;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.modules.editor.NbEditorUtilities;
@@ -59,7 +61,7 @@ public class ParentVersionError implements POMErrorFixProvider {
     private final Configuration configuration;
     static final String PROP_SOURCES = "sources";//NOI18N
     static final String PROP_SNAPSHOT = "snapshot";//NOI18N
-    private JComponent component;
+    @NullAllowed private JComponent component;
 
     @Messages({
         "TIT_ParentVersionError=Use latest version of parent POM", 
@@ -72,6 +74,7 @@ public class ParentVersionError implements POMErrorFixProvider {
     }
 
 
+    @CheckForNull
     @Override
     @Messages({
         "# {0} - parent artifact version",

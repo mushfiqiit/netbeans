@@ -38,6 +38,7 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipException;
 import java.util.zip.ZipFile;
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.queries.SourceForBinaryQuery;
 import org.netbeans.modules.apisupport.project.api.Util;
 import org.netbeans.modules.apisupport.project.universe.ModuleList;
@@ -70,6 +71,7 @@ public final class GlobalSourceForBinaryImpl implements SourceForBinaryQueryImpl
     /** for use from unit tests */
     static boolean quiet = false;
     
+    @CheckForNull
     public SourceForBinaryQuery.Result findSourceRoots(URL binaryRoot) {
         try {
             String binaryRootS = binaryRoot.toExternalForm();
@@ -191,6 +193,7 @@ public final class GlobalSourceForBinaryImpl implements SourceForBinaryQueryImpl
             return candidates.toArray(new FileObject[0]);
         }
 
+        @CheckForNull
         protected abstract String resolveRelativePath(URL sourceRoot) throws IOException;
 
         // TODO C.P listening on cluster sources change? probably not needed
@@ -208,6 +211,7 @@ public final class GlobalSourceForBinaryImpl implements SourceForBinaryQueryImpl
             super(sourceRootsSupport, cnb);
         }
 
+        @CheckForNull
         @Override
         protected String resolveRelativePath(URL sourceRoot) throws IOException {
             // TODO C.P cache root + cnb -> relpath? dig into library wrappers?
@@ -269,6 +273,7 @@ public final class GlobalSourceForBinaryImpl implements SourceForBinaryQueryImpl
             }
         }
 
+        @CheckForNull
         @Override
         protected String resolveRelativePath(URL sourceRoot) throws IOException {
             return null;
@@ -291,6 +296,7 @@ public final class GlobalSourceForBinaryImpl implements SourceForBinaryQueryImpl
          * May return <code>null</code> if the given zip is not a valid
          * NetBeans sources zip.
          */
+        @CheckForNull
         public static NetBeansSourcesParser getInstance(File nbSrcZip) throws ZipException, IOException {
             NetBeansSourcesParser nbsp = instances.get(nbSrcZip);
             if (nbsp == null) {
@@ -309,6 +315,7 @@ public final class GlobalSourceForBinaryImpl implements SourceForBinaryQueryImpl
             this.zipNBRoot = zipNBRoot;
         }
         
+        @CheckForNull
         String findSourceRoot(final String cnb) {
             if (cnbToPrjDir == null) {
                 try {
@@ -320,6 +327,7 @@ public final class GlobalSourceForBinaryImpl implements SourceForBinaryQueryImpl
             return cnbToPrjDir.get(cnb);
         }
         
+        @CheckForNull
         private static String findNBRoot(final ZipFile nbSrcZip) {
             String nbRoot = null;
             for (Enumeration<? extends ZipEntry> en = nbSrcZip.entries(); en.hasMoreElements(); ) {
@@ -378,6 +386,7 @@ public final class GlobalSourceForBinaryImpl implements SourceForBinaryQueryImpl
             }
         }
         
+        @CheckForNull
         private String parseCNB(final ZipEntry projectXML) throws IOException {
             Document doc;
             try (InputStream is = nbSrcZip.getInputStream(projectXML)) {

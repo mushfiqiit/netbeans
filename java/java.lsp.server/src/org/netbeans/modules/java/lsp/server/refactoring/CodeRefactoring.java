@@ -44,6 +44,7 @@ import org.eclipse.lsp4j.TextEdit;
 import org.eclipse.lsp4j.VersionedTextDocumentIdentifier;
 import org.eclipse.lsp4j.WorkspaceEdit;
 import org.eclipse.lsp4j.jsonrpc.messages.Either;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.java.source.ModificationResult;
 import org.netbeans.modules.java.lsp.server.Utils;
 import org.netbeans.modules.java.lsp.server.protocol.CodeActionsProvider;
@@ -135,6 +136,7 @@ public abstract class CodeRefactoring extends CodeActionsProvider {
         return new WorkspaceEdit(resultChanges);
     }
 
+    @CheckForNull
     private static Problem prepare(AbstractRefactoring refactoring, RefactoringSession session) {
         Problem p = refactoring.checkParameters();
         p = JavaPluginUtils.chainProblems(p, refactoring.preCheck());

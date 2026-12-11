@@ -18,6 +18,8 @@
  */
 package org.netbeans.modules.html.editor.lib.dtd;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.html.editor.lib.api.dtd.ReaderProvider;
 import java.io.Reader;
 import java.io.PushbackReader;
@@ -33,10 +35,11 @@ import java.util.*;
 class DTDParser extends Object {
 
     // The provider used to provide the Readers for this DTD.
-    private ReaderProvider provider = null;
+    @NullAllowed private ReaderProvider provider = null;
 
     // Asks for Reader for given DTD.
-    private Reader getReader( String identifier, String fileName ) {
+    @CheckForNull
+    private Reader getReader( String identifier, @NullAllowed String fileName ) {
         if( provider == null ) return null;
         return provider.getReaderForIdentifier( identifier, fileName );
     }
@@ -76,7 +79,7 @@ class DTDParser extends Object {
 
     public boolean xmlDTD; //if true we parse XML DTD, not SGML!
     
-    public DTD createDTD( ReaderProvider provider, String identifier, String fileName ) throws WrongDTDException {
+    public DTD createDTD( ReaderProvider provider, String identifier, @NullAllowed String fileName ) throws WrongDTDException {
         this.provider = provider;
         xmlDTD = provider.isXMLContent(identifier);
         Reader reader = getReader( identifier, fileName );
@@ -144,7 +147,7 @@ class DTDParser extends Object {
     
     /** Method for adding new entities to their map. Obeys the rule that
      * entity, once defined, can not be overriden */
-    void addPublicEntity( String name, String identifier, String file ) throws WrongDTDException {
+    void addPublicEntity( String name, String identifier, @NullAllowed String file ) throws WrongDTDException {
         if( entityMap.get( name ) == null ) {
 
             StringBuffer sb = new StringBuffer();
@@ -198,7 +201,7 @@ class DTDParser extends Object {
     }
     
     /** Creates new or lookups old attribute with given properites */
-    DTD.Attribute createAttribute( String name, int type, String baseType, String typeHelper, String defaultMode, SortedMap values, boolean xmlDTD ) {
+    DTD.Attribute createAttribute( String name, int type, @NullAllowed String baseType, @NullAllowed String typeHelper, String defaultMode, SortedMap values, boolean xmlDTD ) {
         DTD.Attribute attr = new AttributeImpl( name, type,
             (String)stringCache.put( baseType ),
             (String)stringCache.put( typeHelper ),
@@ -763,6 +766,7 @@ class DTDParser extends Object {
     private static final int CO_AGROUP = 6;
     /** This automata would parse content model definitions and return them
      * as a Content instance of root of generated CM tree */
+    @CheckForNull
     private DTD.Content parseContent( PushbackReader in ) throws IOException, WrongDTDException {
         int state = EL_INIT;
         StringBuffer name = new StringBuffer();
@@ -1266,6 +1270,7 @@ class DTDParser extends Object {
         }
         
         /** Get the Element of given name. */
+        @CheckForNull
         public DTD.Element getElement( String name ) {
             return (DTD.Element)elements.get( xmlDTD ? name : name.toUpperCase(Locale.ENGLISH) );
         }
@@ -1288,6 +1293,7 @@ class DTDParser extends Object {
         }
         
        /** Get the CharRef of given name */
+        @CheckForNull
         public DTD.CharRef getCharRef( String name ) {
             return (DTD.CharRef)charRefs.get( name );
         }
@@ -1342,7 +1348,7 @@ class DTDParser extends Object {
         
         /** Get the List of Attributes of this Element, which starts with
          * given <CODE>prefix</CODE>. */
-        public List getAttributeList( String prefix ) {
+        public List getAttributeList( @NullAllowed String prefix ) {
             TreeSet set = new TreeSet(new Comparator() {
                 public int compare( Object o1, Object o2 ) {
                     if( isRequired( o1 ) && ! isRequired( o2 ) ) return -1;
@@ -1372,6 +1378,7 @@ class DTDParser extends Object {
         }
         
         /** Get the Attribute of given name. */
+        @CheckForNull
         public DTD.Attribute getAttribute( String name ) {
             return (DTD.Attribute)attributes.get( name );
         }
@@ -1395,8 +1402,8 @@ class DTDParser extends Object {
         
         private String name;
         private int type;
-        private String baseType;
-        private String typeHelper;
+        @NullAllowed private String baseType;
+        @NullAllowed private String typeHelper;
         private String defaultMode;
         private SortedMap values;
         private int hashcode;
@@ -1428,11 +1435,13 @@ class DTDParser extends Object {
             return type;
         }
 
+        @CheckForNull
         public String getBaseType() {
             return baseType;
         }
         
         /** The last entity name through which was this Attribute's type defined. */
+        @CheckForNull
         public String getTypeHelper() {
             return typeHelper;
         }
@@ -1454,7 +1463,8 @@ class DTDParser extends Object {
          * if it is of TYPE_SET. For other types, it doesn't make a sense
          * and returns null.
          */
-        public List getValueList( String prefix ) {
+        @CheckForNull
+        public List getValueList( @NullAllowed String prefix ) {
             if( type != TYPE_SET ) return null;
 
             if( prefix == null ) prefix = ""; else prefix = xmlDTD ? prefix : prefix.toLowerCase(Locale.ENGLISH);
@@ -1474,6 +1484,7 @@ class DTDParser extends Object {
         }
         
         /** Get the value of given name. */
+        @CheckForNull
         public DTD.Value getValue( String name ) {
             return (DTD.Value)values.get( name );
         }
@@ -1641,7 +1652,7 @@ class DTDParser extends Object {
     /** ContentLeaf is leaf of content tree, matches just one Element name (String)*/
     static class ContentLeafImpl implements DTD.ContentLeaf {
         String elemName;
-        DTD.Element elem;
+        @NullAllowed DTD.Element elem;
         
         public ContentLeafImpl( String name ) {
             this.elemName = name;
@@ -1653,6 +1664,7 @@ class DTDParser extends Object {
             return elemName;
         }
         
+        @CheckForNull
         public DTD.Element getElement() {
             return elem;
         }
@@ -1681,6 +1693,7 @@ class DTDParser extends Object {
         
         /** ContentLeaf is either reduced to EMPTY_CONTENT or doesn't
          * match at all */
+        @CheckForNull
         public DTD.Content reduce(String elementName) {
             if( elemName.equals( elementName ) ) return EMPTY_CONTENT;
             return null;
@@ -1742,6 +1755,7 @@ class DTDParser extends Object {
             return content.isDiscardable();
         }
 
+        @CheckForNull
         public DTD.Content reduce(String elementName) {
             DTD.Content sub = content.reduce( elementName );
             if( sub == null ) return null;
@@ -1826,6 +1840,7 @@ class DTDParser extends Object {
             return false;
         }
 
+        @CheckForNull
         public DTD.Content reduce(String elementName) {
             
             if( type == '|' ) {
@@ -1967,6 +1982,7 @@ class DTDParser extends Object {
         }
 
         /** Return the object equals to this object */
+        @CheckForNull
         public Object get(Object obj) {
             if (obj == null) {
                 return null;
@@ -1998,7 +2014,7 @@ class DTDParser extends Object {
             return null;
         }
 
-        public Object put(Object obj) {
+        public Object put(@NullAllowed Object obj) {
             if (obj == null) {
                 return null;
             }

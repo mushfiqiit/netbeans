@@ -18,6 +18,7 @@
  */
 package org.netbeans.modules.maven.model.pom;
 
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.xml.xam.Component;
 import org.netbeans.modules.xml.xam.ModelSource;
 import org.netbeans.modules.xml.xam.dom.AbstractDocumentModel;
@@ -46,6 +47,7 @@ public abstract class POMModel extends AbstractDocumentModel<POMComponent> {
         super.refresh();
     }
     
+    @CheckForNull
     public <T/* extends POMComponent is this safe to add?*/> T findComponent(int position, Class<T> clazz, boolean recursive) {
         Component dc = findComponent(position);
         while (dc != null) {

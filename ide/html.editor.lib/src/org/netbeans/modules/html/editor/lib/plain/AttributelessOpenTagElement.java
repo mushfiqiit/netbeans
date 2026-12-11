@@ -20,6 +20,7 @@ package org.netbeans.modules.html.editor.lib.plain;
 
 import java.util.Collection;
 import java.util.Collections;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.modules.html.editor.lib.api.ProblemDescription;
 import org.netbeans.modules.html.editor.lib.api.elements.*;
 
@@ -79,6 +80,7 @@ public class AttributelessOpenTagElement extends AbstractTagElement implements O
         return null;
     }
 
+    @CheckForNull
     @Override
     public Collection<Element> children(ElementFilter filter) {
         return null;
@@ -104,6 +106,7 @@ public class AttributelessOpenTagElement extends AbstractTagElement implements O
         return Collections.emptyList();
     }
 
+    @CheckForNull
     @Override
     public Attribute getAttribute(String name) {
         return null;

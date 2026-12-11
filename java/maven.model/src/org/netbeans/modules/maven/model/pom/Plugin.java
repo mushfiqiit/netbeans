@@ -19,6 +19,8 @@
 package org.netbeans.modules.maven.model.pom;
 
 import java.util.*;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 
 /**
  *
@@ -51,6 +53,7 @@ public interface Plugin extends VersionablePOMComponent, DependencyContainer {
     List<PluginExecution> getExecutions();
     void addExecution(PluginExecution execution);
     void removeExecution(PluginExecution execution);
+    @CheckForNull
     PluginExecution findExecutionById(String id);
 
     
@@ -58,6 +61,7 @@ public interface Plugin extends VersionablePOMComponent, DependencyContainer {
      * POM RELATED PROPERTY
      * @return
      */
+    @CheckForNull
     Boolean isExtensions();
     void setExtensions(Boolean extensions);
 
@@ -65,6 +69,7 @@ public interface Plugin extends VersionablePOMComponent, DependencyContainer {
      * POM RELATED PROPERTY
      * @return
      */
+    @CheckForNull
     Boolean isInherited();
     void setInherited(Boolean inherited);
 
@@ -72,6 +77,7 @@ public interface Plugin extends VersionablePOMComponent, DependencyContainer {
      * POM RELATED PROPERTY
      * @return
      */
+    @CheckForNull
     List<String> getGoals();
     void addGoal(String goal);
     void removeGoal(String goal);
@@ -81,6 +87,6 @@ public interface Plugin extends VersionablePOMComponent, DependencyContainer {
      * @return
      */
     Configuration getConfiguration();
-    void setConfiguration(Configuration config);
+    void setConfiguration(@NullAllowed Configuration config);
 
 }

@@ -49,6 +49,7 @@ public interface CompileOnSaveAction {
      * @return true in case of success, false in case of failure, null in case of no changes.
      * @throws IOException 
      */
+    @CheckForNull
     Boolean performAction (@NonNull final Context ctx) throws IOException;
     /**
      * Returns true when this action is enabled.
@@ -108,7 +109,7 @@ public interface CompileOnSaveAction {
         private final Iterable<? extends File> updated;
         private final Iterable<? extends File> deleted;
         private final Object owner;
-        private final Consumer<Iterable<File>> firer;
+        @NullAllowed private final Consumer<Iterable<File>> firer;
         
         private Context(
                 @NonNull final Operation operation,
@@ -427,6 +428,7 @@ public interface CompileOnSaveAction {
          * @param root the root to find the Compile On Save performer for.
          * @return the {@link CompileOnSaveAction} or null when the root is not recognized.
          */
+        @CheckForNull
         CompileOnSaveAction forRoot(@NonNull final URL root);
     }
 }

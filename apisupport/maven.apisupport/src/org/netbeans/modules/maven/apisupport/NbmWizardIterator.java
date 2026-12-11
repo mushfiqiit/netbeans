@@ -31,6 +31,7 @@ import java.util.Set;
 import javax.swing.JComponent;
 import javax.swing.event.ChangeListener;
 import org.apache.maven.project.MavenProject;
+import org.netbeans.api.annotations.common.CheckForNull;
 import org.netbeans.api.project.Project;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.api.validation.adapters.WizardDescriptorAdapter;
@@ -272,6 +273,7 @@ public class NbmWizardIterator implements WizardDescriptor.BackgroundInstantiati
     @Override
     public final void removeChangeListener(ChangeListener l) {}
 
+    @CheckForNull
     private static ModelOperation<POMModel> addNbmPluginOsgiParameter(File projFile) throws IOException {
         FileObject prjDir = FileUtil.toFileObject(projFile);
         if (prjDir != null) {

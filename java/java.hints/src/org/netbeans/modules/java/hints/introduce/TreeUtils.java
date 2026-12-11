@@ -28,6 +28,8 @@ import java.util.List;
 import java.util.Set;
 import javax.lang.model.element.Element;
 import javax.lang.model.element.ElementKind;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.lexer.JavaTokenId;
 import org.netbeans.api.java.source.CompilationInfo;
 import org.netbeans.api.java.source.TreeUtilities;
@@ -63,7 +65,7 @@ public final class TreeUtils {
         return true;
     }
 
-    public static TreePath findClass(TreePath path) {
+    public static TreePath findClass(@NullAllowed TreePath path) {
         while (path != null) {
             if (TreeUtilities.CLASS_TREE_KINDS.contains(path.getLeaf().getKind())) {
                 return path;
@@ -137,6 +139,7 @@ public final class TreeUtils {
      * @param statementPath path
      * @return enclosing statement whose parent is a block, case, lambda or initializer.
      */
+    @CheckForNull
     static TreePath findStatementInBlock(TreePath statementPath) {
         return findBlockOrStatement(statementPath, false);
     }
@@ -146,10 +149,12 @@ public final class TreeUtils {
      * @param statementPath path
      * @return the enclosing statement or null.
      */
+    @CheckForNull
     static TreePath findStatement(TreePath statementPath) {
         return findBlockOrStatement(statementPath, true);
     }
 
+    @CheckForNull
     static TreePath findBlockOrStatement(TreePath statementPath, boolean statement) {
         CYCLE: while (statementPath != null) {
             Tree leaf = statementPath.getLeaf();

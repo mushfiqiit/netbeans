@@ -19,6 +19,8 @@
 
 package org.netbeans.modules.gradle.java.classpath;
 
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.gradle.java.api.GradleJavaSourceSet;
 import org.netbeans.modules.gradle.api.NbGradleProject;
 import org.netbeans.modules.gradle.java.api.GradleJavaProject;
@@ -132,6 +134,7 @@ public final class ClassPathProviderImpl extends ProjectOpenedHook implements Cl
      */
     private boolean lateProjectLoadAttempted;
 
+    @CheckForNull
     @NbBundle.Messages({
         "MSG_ObtainClasspath=Attempting to obtain classpath"
     })
@@ -166,6 +169,7 @@ public final class ClassPathProviderImpl extends ProjectOpenedHook implements Cl
         return sourceSet != null ? getSourceSetPath(type, sourceSet) : null;
     }
 
+    @CheckForNull
     private ClassPath getSourceSetPath(String type, GradleJavaSourceSet sourceSet) {
         SourceSetCP scp = groups.get(sourceSet.getName());
         return scp != null ? scp.getClassPath(type) : null;
@@ -206,23 +210,23 @@ public final class ClassPathProviderImpl extends ProjectOpenedHook implements Cl
     }
 
     private class SourceSetCP {
-        ClassPath boot;
-        ClassPath source;
-        ClassPath compile;
-        ClassPath runtime;
+        @NullAllowed ClassPath boot;
+        @NullAllowed ClassPath source;
+        @NullAllowed ClassPath compile;
+        @NullAllowed ClassPath runtime;
 
-        ClassPath platformModules;
+        @NullAllowed ClassPath platformModules;
 
-        ClassPath compileTime;
-        ClassPath runTime;
-        ClassPath annotationProcessor;
+        @NullAllowed ClassPath compileTime;
+        @NullAllowed ClassPath runTime;
+        @NullAllowed ClassPath annotationProcessor;
 
-        ClassPath moduleBoot;
-        ClassPath moduleCompile;
-        ClassPath moduleAnnotationProcessor;
-        ClassPath moduleLegacy;
-        ClassPath moduleExecute;
-        ClassPath moduleLegacyRuntime;
+        @NullAllowed ClassPath moduleBoot;
+        @NullAllowed ClassPath moduleCompile;
+        @NullAllowed ClassPath moduleAnnotationProcessor;
+        @NullAllowed ClassPath moduleLegacy;
+        @NullAllowed ClassPath moduleExecute;
+        @NullAllowed ClassPath moduleLegacyRuntime;
 
         final String group;
         
@@ -233,6 +237,7 @@ public final class ClassPathProviderImpl extends ProjectOpenedHook implements Cl
             this.group = group;
         }
 
+        @CheckForNull
         public ClassPath getClassPath(String type) {
             switch (type) {
                 case BOOT: return getBootClassPath();
@@ -395,7 +400,7 @@ public final class ClassPathProviderImpl extends ProjectOpenedHook implements Cl
             final ClassPath modulePath;
             final ClassPath classPath;
 
-            ClassPath active;
+            @NullAllowed ClassPath active;
 
             public SourceSetAwareSelector(ClassPath modulePath, ClassPath classPath) {
                 this.modulePath = modulePath;

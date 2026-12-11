@@ -28,6 +28,7 @@ import java.util.regex.Pattern;
 import javax.lang.model.element.ElementKind;
 import javax.swing.Icon;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.FileOwnerQuery;
 import org.netbeans.api.project.Project;
 import org.netbeans.modules.java.ui.Icons;
@@ -69,7 +70,7 @@ public final class FastTypeProvider implements TypeProvider {
     /**
      * Cached class icon for results; we do not use other icons :)
      */
-    private Icon classIcon;
+    @NullAllowed private Icon classIcon;
 
     public FastTypeProvider() {
         this(OpenProjectFastIndex.getDefault());
@@ -80,6 +81,7 @@ public final class FastTypeProvider implements TypeProvider {
         this.fastIndex = fastIndex;
     }
 
+    @CheckForNull
     private Icon getClassIcon() {
         if (classIcon == null) {
             classIcon = Icons.getElementIcon (ElementKind.CLASS, null);
@@ -180,7 +182,7 @@ public final class FastTypeProvider implements TypeProvider {
         private FileObject      root;
         private String          simpleName;
         private String          pkgName;
-        private Project         project;
+        @NullAllowed private Project         project;
 
         public SimpleDescriptor(Project project, FileObject root, CharSequence simpleName, CharSequence pkgName) {
             this.root = root;
@@ -207,6 +209,7 @@ public final class FastTypeProvider implements TypeProvider {
             return root.getFileObject(s + JAVA_EXTENSION);
         }
 
+        @CheckForNull
         @Override
         public Icon getIcon() {
             return getClassIcon();
@@ -217,16 +220,19 @@ public final class FastTypeProvider implements TypeProvider {
             return -1;
         }
 
+        @CheckForNull
         @Override
         public String getOuterName() {
             return null;
         }
 
+        @CheckForNull
         @Override
         public Icon getProjectIcon() {
             return fastIndex.getProjectIcon(project);
         }
 
+        @CheckForNull
         @Override
         public String getProjectName() {
             return fastIndex.getProjectName(project);

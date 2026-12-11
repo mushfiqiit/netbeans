@@ -30,6 +30,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.*;
 import javax.swing.event.ChangeEvent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.*;
 import org.openide.cookies.*;
 import org.openide.filesystems.*;
@@ -73,7 +75,7 @@ public class DataFolder extends MultiDataObject implements DataObject.Container 
     private static final String ROOT_SHADOW_NAME = "Root"; // NOI18N
 
     /** Drag'n'drop DataFlavor used on Linux for file dragging */
-    private static DataFlavor uriListDataFlavor;
+    @NullAllowed private static DataFlavor uriListDataFlavor;
 
     /** listener that contains array of children
     * Also represents the folder as the node delegate.
@@ -81,7 +83,7 @@ public class DataFolder extends MultiDataObject implements DataObject.Container 
     private FolderList list;
 
     /** Listener for changes in FolderList */
-    private PropertyChangeListener pcl;
+    @NullAllowed private PropertyChangeListener pcl;
 
     private DataTransferSupport dataTransferSupport = new Paste ();
 
@@ -1156,6 +1158,7 @@ public class DataFolder extends MultiDataObject implements DataObject.Container 
 
     /** Gets an icon from UIManager and converts it to Image
      */
+    @CheckForNull
     private static Image icon2image(String key) {
         Object obj = UIManager.get(key);
         if (obj instanceof Image) {
@@ -1173,6 +1176,7 @@ public class DataFolder extends MultiDataObject implements DataObject.Container 
     /** array to cache images in */
     private static Image[] IMGS = new Image[2];
 
+    @CheckForNull
     static Image findIcon(int index, String k1, String k2) {
         if (IMGS[index] != null) {
             return IMGS[index];
@@ -1324,6 +1328,7 @@ public class DataFolder extends MultiDataObject implements DataObject.Container 
         /* No default action on data folder node.
          * @return null
          */
+        @CheckForNull
         @Override
         public Action getPreferredAction() {
             return null;
@@ -1346,6 +1351,7 @@ public class DataFolder extends MultiDataObject implements DataObject.Container 
             }
  */
         }
+        @CheckForNull
         private synchronized FolderRenameHandler getRenameHandler() {
             Collection<? extends FolderRenameHandler> handlers = Lookup.getDefault().lookupAll(FolderRenameHandler.class);
             if (handlers.size() == 0) {
@@ -1409,6 +1415,7 @@ public class DataFolder extends MultiDataObject implements DataObject.Container 
             }
         }
 
+        @CheckForNull
         Transferable createNodeTransferable( File f ) {
             Transferable result = null;
             FileObject fo = FileUtil.toFileObject(FileUtil.normalizeFile(f));
@@ -1434,6 +1441,7 @@ public class DataFolder extends MultiDataObject implements DataObject.Container 
             return result;
         }
 
+        @CheckForNull
         private List<File> getDraggedFilesList( Transferable t ) {
             try {
                 if( t.isDataFlavorSupported( DataFlavor.javaFileListFlavor ) ) {

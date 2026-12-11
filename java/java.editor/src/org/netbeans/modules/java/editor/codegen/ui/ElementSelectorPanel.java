@@ -32,6 +32,7 @@ import java.util.List;
 import javax.lang.model.element.Element;
 import javax.swing.JButton;
 import javax.swing.JPanel;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.java.source.ElementHandle;
 import org.openide.awt.Mnemonics;
 import org.openide.explorer.ExplorerManager;
@@ -162,7 +163,7 @@ public class ElementSelectorPanel extends JPanel implements ExplorerManager.Prov
         return handles;
     }
     
-    public void setRootElement(ElementNode.Description elementDescription, boolean singleSelection) {  
+    public void setRootElement(@NullAllowed ElementNode.Description elementDescription, boolean singleSelection) {  
         
         Node n;
         if ( elementDescription != null ) {

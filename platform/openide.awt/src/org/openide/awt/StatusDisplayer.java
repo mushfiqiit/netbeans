@@ -19,6 +19,7 @@
 package org.openide.awt;
 
 import javax.swing.event.ChangeListener;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.openide.util.Lookup;
 import org.openide.util.ChangeSupport;
 import org.openide.util.RequestProcessor;
@@ -48,7 +49,7 @@ public abstract class StatusDisplayer {
      */
     public static final int IMPORTANCE_ERROR_HIGHLIGHT = 700;
 
-    private static StatusDisplayer INSTANCE = null;
+    @NullAllowed private static StatusDisplayer INSTANCE = null;
 
     /** Subclass constructor. */
     protected StatusDisplayer() {

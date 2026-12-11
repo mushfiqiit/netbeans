@@ -106,7 +106,7 @@ public class ProjectsRootNode extends AbstractNode {
     public static final String ACTIONS_FOLDER = "ProjectsTabActions"; // NOI18N
     public static final String ACTIONS_FOLDER_PHYSICAL = "FilesTabActions";
 
-    private ResourceBundle bundle;
+    @NullAllowed private ResourceBundle bundle;
     private final int type;
     
     public ProjectsRootNode( int type ) {
@@ -154,6 +154,7 @@ public class ProjectsRootNode extends AbstractNode {
     /** Finds node for given object in the view
      * @return the node or null if the node was not found
      */
+    @CheckForNull
     Node findNode(FileObject target) {        
 
         ProjectChildren ch = (ProjectChildren)getChildren();
@@ -379,7 +380,7 @@ public class ProjectsRootNode extends AbstractNode {
         final Node logicalViewForProject(
                 @NonNull final Project project,
                 final ProjectsRootKeys.PrjInfo p,
-                final boolean[] projectInLookup) {
+                @NullAllowed final boolean[] projectInLookup) {
             Node node;
             var lvp = p.getLocalViewProvider();
             if (lvp == null) {
@@ -484,13 +485,13 @@ public class ProjectsRootNode extends AbstractNode {
         private static final String MAGIC = "BadgingNode.μαγικ"; // #199591
         private final Object privateLock = new Object();
         private Set<FileObject> files;
-        private Map<FileSystem,FileStatusListener> fileSystemListeners;
-        private ChangeListener sourcesListener;
-        private Map<SourceGroup,PropertyChangeListener> groupsListeners;
-        RequestProcessor.Task task;
+        @NullAllowed private Map<FileSystem,FileStatusListener> fileSystemListeners;
+        @NullAllowed private ChangeListener sourcesListener;
+        @NullAllowed private Map<SourceGroup,PropertyChangeListener> groupsListeners;
+        @NullAllowed RequestProcessor.Task task;
         private boolean nameChange;
         private boolean iconChange;
-        private volatile Boolean mainCache;
+        @NullAllowed private volatile Boolean mainCache;
         private final ProjectChildren ch;
         private final boolean logicalView;
         final ProjectsRootKeys.PrjInfo pair;
@@ -541,7 +542,7 @@ public class ProjectsRootNode extends AbstractNode {
                 init();
                 stateChanged(null);
             }
-            public @Override void stateChanged(ChangeEvent e) {
+            public @Override void stateChanged(@NullAllowed ChangeEvent e) {
                 BadgingNode n = node.get();
                 if (n == null) {
                     return;
@@ -995,6 +996,7 @@ public class ProjectsRootNode extends AbstractNode {
             return null;
         }
 
+        @CheckForNull
         @Override
         public Project getOwner(final FileObject file) {
             final Object[] currentTuple = current.get();

@@ -28,6 +28,8 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.Caret;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
+import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.editor.document.AtomicLockDocument;
 import org.netbeans.api.editor.document.LineDocument;
 import org.netbeans.api.editor.document.LineDocumentUtils;
@@ -55,7 +57,7 @@ public class ToggleBlockCommentAction extends BaseAction {
     
     static final long serialVersionUID = -1L;
 
-    private final CommentHandler commentHandler;
+    @NullAllowed private final CommentHandler commentHandler;
 
     /**
      * Creates an action, which toggles block comments according to the supplied
@@ -66,7 +68,7 @@ public class ToggleBlockCommentAction extends BaseAction {
      * @deprecated Use the no-arg constructir and supply your <code>CommentHandler</code> implementation
      *   from <code>DefaultLanguageConfig.getCommentHandler</code>.
      */
-    public ToggleBlockCommentAction(CommentHandler commentHandler) {
+    public ToggleBlockCommentAction(@NullAllowed CommentHandler commentHandler) {
         super(ExtKit.toggleCommentAction);
         this.commentHandler = commentHandler;
     }
@@ -409,6 +411,7 @@ public class ToggleBlockCommentAction extends BaseAction {
         return -length;
     }
 
+    @CheckForNull
     private int[] getCommentRange(int[] comments, int offset, CommentHandler handler) {
         CharSequence commentEnd = handler.getCommentEndDelimiter();
         

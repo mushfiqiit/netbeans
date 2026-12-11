@@ -35,6 +35,7 @@ import javax.swing.event.ChangeListener;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.modules.javascript.nodejs.util.NodeJsUtils;
 import org.netbeans.modules.web.clientproject.api.util.StringUtilities;
 import org.netbeans.modules.web.clientproject.api.util.ValidationUtilities;
@@ -133,6 +134,7 @@ public class ExistingProjectVisual extends JPanel {
         changeSupport.removeChangeListener(listener);
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "ExistingProjectVisual.siteRoot.label=Site Root",
         "ExistingProjectVisual.sources.label=Source folder",
@@ -163,6 +165,7 @@ public class ExistingProjectVisual extends JPanel {
         return null;
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "# {0} - folder name",
         "ExistingProjectVisual.error.folder.invalid={0} is not a valid path.",
@@ -182,6 +185,7 @@ public class ExistingProjectVisual extends JPanel {
         return null;
     }
 
+    @CheckForNull
     @NbBundle.Messages("ExistingProjectVisual.error.name.empty=Project name must be provided.")
     private String validateProjectName() {
         String projectName = getProjectName();
@@ -191,6 +195,7 @@ public class ExistingProjectVisual extends JPanel {
         return null;
     }
 
+    @CheckForNull
     @NbBundle.Messages({
         "ExistingProjectVisual.error.projectDirectory.invalid=Project directory is not a valid path.",
         "ExistingProjectVisual.error.projectDirectory.empty=Project directory must be selected.",
@@ -429,14 +434,14 @@ public class ExistingProjectVisual extends JPanel {
 
     private final class DefaultDocumentListener implements DocumentListener {
 
-        private final Runnable task;
+        @NullAllowed private final Runnable task;
 
 
         public DefaultDocumentListener() {
             this(null);
         }
 
-        public DefaultDocumentListener(Runnable task) {
+        public DefaultDocumentListener(@NullAllowed Runnable task) {
             this.task = task;
         }
 

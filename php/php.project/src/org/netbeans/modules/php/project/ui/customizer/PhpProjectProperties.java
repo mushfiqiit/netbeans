@@ -37,6 +37,7 @@ import java.util.logging.Logger;
 import javax.swing.DefaultListModel;
 import javax.swing.ListCellRenderer;
 import org.netbeans.api.annotations.common.CheckForNull;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.project.ProjectManager;
 import org.netbeans.api.queries.FileEncodingQuery;
 import org.netbeans.modules.php.api.phpmodule.PhpModule;
@@ -211,59 +212,59 @@ public final class PhpProjectProperties implements ConfigManager.ConfigProvider 
 
     // all these fields don't have to be volatile - this ensures request processor
     // CustomizerSources
-    private String srcDir;
-    private String copySrcFiles;
-    private String copySrcTarget;
-    private Boolean copySrcOnOpen;
-    private String browserId;
-    private String browserReloadOnSave;
-    private String webRoot;
-    private String url;
-    private String indexFile;
-    private String encoding;
-    private String shortTags;
-    private String aspTags;
-    private String phpVersion;
-    private Set<PhpModuleCustomizerExtender> customizerExtenders;
-    private List<String> testingProviders;
+    @NullAllowed private String srcDir;
+    @NullAllowed private String copySrcFiles;
+    @NullAllowed private String copySrcTarget;
+    @NullAllowed private Boolean copySrcOnOpen;
+    @NullAllowed private String browserId;
+    @NullAllowed private String browserReloadOnSave;
+    @NullAllowed private String webRoot;
+    @NullAllowed private String url;
+    @NullAllowed private String indexFile;
+    @NullAllowed private String encoding;
+    @NullAllowed private String shortTags;
+    @NullAllowed private String aspTags;
+    @NullAllowed private String phpVersion;
+    @NullAllowed private Set<PhpModuleCustomizerExtender> customizerExtenders;
+    @NullAllowed private List<String> testingProviders;
 
     // CustomizerRun
     final Map<String/*|null*/, Map<String, String/*|null*/>/*|null*/> runConfigs;
     private final ConfigManager configManager;
 
     // CustomizerPhpIncludePath
-    private DefaultListModel<BasePathSupport.Item> includePathListModel = null;
-    private DefaultListModel<BasePathSupport.Item> privateIncludePathListModel = null;
-    private ListCellRenderer<BasePathSupport.Item> includePathListRenderer = null;
+    @NullAllowed private DefaultListModel<BasePathSupport.Item> includePathListModel = null;
+    @NullAllowed private DefaultListModel<BasePathSupport.Item> privateIncludePathListModel = null;
+    @NullAllowed private ListCellRenderer<BasePathSupport.Item> includePathListRenderer = null;
 
     // CustomizerIgnorePath
-    private DefaultListModel<BasePathSupport.Item> ignorePathListModel = null;
-    private ListCellRenderer<BasePathSupport.Item> ignorePathListRenderer = null;
-    private DefaultListModel<BasePathSupport.Item> codeAnalysisExcludesListModel = null;
-    private ListCellRenderer<BasePathSupport.Item> codeAnalysisExcludesListRenderer = null;
+    @NullAllowed private DefaultListModel<BasePathSupport.Item> ignorePathListModel = null;
+    @NullAllowed private ListCellRenderer<BasePathSupport.Item> ignorePathListRenderer = null;
+    @NullAllowed private DefaultListModel<BasePathSupport.Item> codeAnalysisExcludesListModel = null;
+    @NullAllowed private ListCellRenderer<BasePathSupport.Item> codeAnalysisExcludesListRenderer = null;
 
     // Testing
-    private DefaultListModel<BasePathSupport.Item> testDirectoriesListModel = null;
-    private ListCellRenderer<BasePathSupport.Item> testDirectoriesListRenderer = null;
+    @NullAllowed private DefaultListModel<BasePathSupport.Item> testDirectoriesListModel = null;
+    @NullAllowed private ListCellRenderer<BasePathSupport.Item> testDirectoriesListRenderer = null;
     // Selenium Testing
-    private DefaultListModel<BasePathSupport.Item> seleniumTestDirectoriesListModel = null;
-    private ListCellRenderer<BasePathSupport.Item> seleniumTestDirectoriesListRenderer = null;
+    @NullAllowed private DefaultListModel<BasePathSupport.Item> seleniumTestDirectoriesListModel = null;
+    @NullAllowed private ListCellRenderer<BasePathSupport.Item> seleniumTestDirectoriesListRenderer = null;
 
     // license
-    private String licenseNameValue;
+    @NullAllowed private String licenseNameValue;
     private boolean licenseNameChanged = false;
-    private String licensePathValue;
+    @NullAllowed private String licensePathValue;
     private boolean licensePathChanged = false;
-    private String changedLicensePathContent;
+    @NullAllowed private String changedLicensePathContent;
 
-    private volatile Boolean autoconfigured = null;
+    @NullAllowed private volatile Boolean autoconfigured = null;
 
 
     public PhpProjectProperties(PhpProject project) {
         this(project, null, null, null, null);
     }
 
-    public PhpProjectProperties(PhpProject project, IncludePathSupport includePathSupport, IgnorePathSupport ignorePathSupport,
+    public PhpProjectProperties(PhpProject project, @NullAllowed IncludePathSupport includePathSupport, IgnorePathSupport ignorePathSupport,
             TestDirectoriesPathSupport testDirectoriesPathSupport, SeleniumTestDirectoriesPathSupport seleniumTestDirectoriesPathSupport) {
         assert project != null;
 
@@ -292,6 +293,7 @@ public final class PhpProjectProperties implements ConfigManager.ConfigProvider 
         return configManager;
     }
 
+    @CheckForNull
     public String getCopySrcFiles() {
         if (copySrcFiles == null) {
             copySrcFiles = ProjectPropertiesSupport.getPropertyEvaluator(project).getProperty(COPY_SRC_FILES);
@@ -303,6 +305,7 @@ public final class PhpProjectProperties implements ConfigManager.ConfigProvider 
         this.copySrcFiles = copySrcFiles;
     }
 
+    @CheckForNull
     public String getCopySrcTarget() {
         if (copySrcTarget == null) {
             copySrcTarget = ProjectPropertiesSupport.getPropertyEvaluator(project).getProperty(COPY_SRC_TARGET);
@@ -337,6 +340,7 @@ public final class PhpProjectProperties implements ConfigManager.ConfigProvider 
         this.phpVersion = phpVersion;
     }
 
+    @CheckForNull
     public String getBrowserId() {
         if (browserId == null) {
             browserId = ProjectPropertiesSupport.getPropertyEvaluator(project).getProperty(BROWSER_ID);
@@ -372,10 +376,11 @@ public final class PhpProjectProperties implements ConfigManager.ConfigProvider 
     /**
      * @param webRoot the webRoot to set
      */
-    public void setWebRoot(String webRoot) {
+    public void setWebRoot(@NullAllowed String webRoot) {
         this.webRoot = webRoot;
     }
 
+    @CheckForNull
     public String getEncoding() {
         if (encoding == null) {
             encoding = ProjectPropertiesSupport.getPropertyEvaluator(project).getProperty(SOURCE_ENCODING);
@@ -387,6 +392,7 @@ public final class PhpProjectProperties implements ConfigManager.ConfigProvider 
         this.encoding = encoding;
     }
 
+    @CheckForNull
     public String getSrcDir() {
         if (srcDir == null) {
             srcDir = ProjectPropertiesSupport.getPropertyEvaluator(project).getProperty(SRC_DIR);
@@ -399,6 +405,7 @@ public final class PhpProjectProperties implements ConfigManager.ConfigProvider 
         this.srcDir = srcDir;
     }
 
+    @CheckForNull
     public String getUrl() {
         if (url == null) {
             url = ProjectPropertiesSupport.getPropertyEvaluator(project).getProperty(URL);
@@ -410,6 +417,7 @@ public final class PhpProjectProperties implements ConfigManager.ConfigProvider 
         this.url = url;
     }
 
+    @CheckForNull
     public String getIndexFile() {
         if (indexFile == null) {
             indexFile = ProjectPropertiesSupport.getPropertyEvaluator(project).getProperty(INDEX_FILE);
@@ -542,6 +550,7 @@ public final class PhpProjectProperties implements ConfigManager.ConfigProvider 
         customizerExtenders.add(customizerExtender);
     }
 
+    @CheckForNull
     public String getLicenseNameValue() {
         if (licenseNameValue == null) {
             licenseNameChanged = true;
@@ -550,11 +559,12 @@ public final class PhpProjectProperties implements ConfigManager.ConfigProvider 
         return licenseNameValue;
     }
 
-    public void setLicenseNameValue(String licenseNameValue) {
+    public void setLicenseNameValue(@NullAllowed String licenseNameValue) {
         licenseNameChanged = true;
         this.licenseNameValue = licenseNameValue;
     }
 
+    @CheckForNull
     public String getLicensePathValue() {
         if (licensePathValue == null) {
             licensePathChanged = true;
@@ -563,16 +573,17 @@ public final class PhpProjectProperties implements ConfigManager.ConfigProvider 
         return licensePathValue;
     }
 
-    public void setLicensePathValue(String licensePathValue) {
+    public void setLicensePathValue(@NullAllowed String licensePathValue) {
         licensePathChanged = true;
         this.licensePathValue = licensePathValue;
     }
 
+    @CheckForNull
     public String getChangedLicensePathContent() {
         return changedLicensePathContent;
     }
 
-    public void setChangedLicensePathContent(String changedLicensePathContent) {
+    public void setChangedLicensePathContent(@NullAllowed String changedLicensePathContent) {
         this.changedLicensePathContent = changedLicensePathContent;
     }
 
@@ -923,7 +934,7 @@ public final class PhpProjectProperties implements ConfigManager.ConfigProvider 
     }
 
     @CheckForNull
-    private File resolveFile(String path) {
+    private File resolveFile(@NullAllowed String path) {
         if (path == null || path.isEmpty()) {
             return null;
         }

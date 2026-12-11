@@ -53,6 +53,7 @@ public class Descriptor {
 
     private static final class DescriptorAccessorImpl extends DescriptorAccessor {
 
+        @CheckForNull
         @Override
         public Object getAttribute(
                 @NonNull final Descriptor descriptor,

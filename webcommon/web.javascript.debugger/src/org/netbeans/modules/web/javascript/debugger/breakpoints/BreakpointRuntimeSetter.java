@@ -26,6 +26,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.netbeans.api.annotations.common.NullAllowed;
 import org.netbeans.api.debugger.Breakpoint;
 import org.netbeans.api.debugger.DebuggerEngine;
 import org.netbeans.api.debugger.DebuggerManager;
@@ -68,7 +69,7 @@ public class BreakpointRuntimeSetter extends LazyActionsManagerListener
     private final Debugger d;
     private final WebKitDebugging wd;
     private final ProjectContext pc;
-    private final List<FileObject> projectSourceRoots;
+    @NullAllowed private final List<FileObject> projectSourceRoots;
     private final Map<Breakpoint, WebKitBreakpointManager> breakpointImpls = new HashMap<>();
     
     public BreakpointRuntimeSetter(ContextProvider lookupProvider) {
@@ -124,7 +125,7 @@ public class BreakpointRuntimeSetter extends LazyActionsManagerListener
         return WebKitBreakpointManager.create(d, pc, lb);
     }
     
-    private WebKitBreakpointManager createWebKitBreakpointManager(AbstractBreakpoint ab) {
+    private WebKitBreakpointManager createWebKitBreakpointManager(@NullAllowed AbstractBreakpoint ab) {
         if (ab instanceof DOMBreakpoint) {
             return WebKitBreakpointManager.create(wd, pc, (DOMBreakpoint) ab);
         }
